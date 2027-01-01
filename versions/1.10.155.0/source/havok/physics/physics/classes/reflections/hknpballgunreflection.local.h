@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpBallGun_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,13 +11,13 @@ struct hknpBallGun_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[11];  // 0x0
-    float m_bulletRadius;  // 0x2c
-    float m_bulletVelocity;  // 0x30
-    float m_bulletMass;  // 0x34
-    float m_damageMultiplier;  // 0x38
-    int m_maxBulletsInWorld;  // 0x3c
-    float m_bulletOffsetFromCenter[4];  // 0x40
+    int s_defaultOffsets[11];
+    float m_bulletRadius;
+    float m_bulletVelocity;
+    float m_bulletMass;
+    float m_damageMultiplier;
+    int m_maxBulletsInWorld;
+    float m_bulletOffsetFromCenter[4];
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

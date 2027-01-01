@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbParametricMotionGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -14,4 +14,4 @@ struct hkbParametricMotionGenerator_DefaultStruct {
     int s_defaultOffsets[7];  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

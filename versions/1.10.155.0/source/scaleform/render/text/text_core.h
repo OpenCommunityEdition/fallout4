@@ -48,15 +48,18 @@ class TextFormat : public Scaleform::NewOverrideBase<74> {
 public:
     struct HashFunctor {
         static unsigned __int64 CalcHash(const Scaleform::Render::Text::TextFormat &);
-        unsigned __int64 operator()(const Scaleform::Render::Text::TextFormat *) const;
-        unsigned __int64 operator()(const Scaleform::Render::Text::TextFormat &) const;
+        unsigned __int64 operator()(const TextFormat *data) const { return CalcHash(*data); }
+        unsigned __int64 operator()(const TextFormat &data) const { return CalcHash(data); }
     };
     TextFormat(const Scaleform::Render::Text::TextFormat &, Scaleform::Render::Text::Allocator *);
     TextFormat(Scaleform::Render::Text::Allocator *);
     TextFormat(Scaleform::MemoryHeap *);
     ~TextFormat();
-    void AddRef() const;
-    void Release() const;
+    void AddRef() const { ++RefCount; }
+    void Release() const {
+        if (--RefCount == 0)
+            delete this;
+    }
     unsigned int GetRefCount() const;
     Scaleform::MemoryHeap * GetHeap() const;
     Scaleform::Render::Text::Allocator * GetAllocator() const;
@@ -133,7 +136,7 @@ public:
     void InitByDefaultValues();
 private:
     Scaleform::Render::Text::Allocator * pAllocator;  // 0x0
-    unsigned int RefCount;  // 0x8
+    mutable unsigned int RefCount;
 protected:
     Scaleform::StringDH FontList;  // 0x10
     Scaleform::StringDH Url;  // 0x20
@@ -155,8 +158,8 @@ public:
     };
     struct HashFunctor {
         static unsigned __int64 CalcHash(const Scaleform::Render::Text::ParagraphFormat &);
-        unsigned __int64 operator()(const Scaleform::Render::Text::ParagraphFormat *) const;
-        unsigned __int64 operator()(const Scaleform::Render::Text::ParagraphFormat &) const;
+        unsigned __int64 operator()(const ParagraphFormat *data) const { return CalcHash(*data); }
+        unsigned __int64 operator()(const ParagraphFormat &data) const { return CalcHash(data); }
     };
     enum AlignType {
         Align_Left,
@@ -167,8 +170,11 @@ public:
     ParagraphFormat(const Scaleform::Render::Text::ParagraphFormat &, Scaleform::Render::Text::Allocator *);
     ParagraphFormat();
     ~ParagraphFormat();
-    void AddRef() const;
-    void Release() const;
+    void AddRef() const { ++RefCount; }
+    void Release() const {
+        if (--RefCount == 0)
+            delete this;
+    }
     unsigned int GetRefCount() const;
     Scaleform::Render::Text::Allocator * GetAllocator() const;
     void SetAlignment(Scaleform::Render::Text::ParagraphFormat::AlignType);
@@ -227,7 +233,7 @@ protected:
     void CopyTabStops(const unsigned int *);
 private:
     Scaleform::Render::Text::Allocator * pAllocator;  // 0x0
-    unsigned int RefCount;  // 0x8
+    mutable unsigned int RefCount;
 protected:
     unsigned int * pTabStops;  // 0x10
     unsigned short BlockIndent;  // 0x18

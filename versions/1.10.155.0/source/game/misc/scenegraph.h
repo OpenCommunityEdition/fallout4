@@ -6,7 +6,7 @@ class NiRTTI;
 
 class SceneGraph : public BSSceneGraph {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     SceneGraph(const char * apSceneGraphName, bool abMenuSceneGraph, NiCamera * apCamera);
     virtual ~SceneGraph();
     void SetCustomNearDistance(const float & afDistance);

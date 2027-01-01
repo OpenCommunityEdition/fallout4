@@ -140,8 +140,9 @@ public:
 };
 
 template <class T>
-class Matrix4x4Ref : public Scaleform::Render::Matrix4x4<T>, public Scaleform::RefCountBase<Scaleform::Render::Matrix4x4<T>, DEPENDENT> {
-    // TODO operator=: DEPENDENT operator=(const Scaleform::Render::Matrix4x4<T> &)
+class Matrix4x4Ref : public Scaleform::Render::Matrix4x4<T>, public Scaleform::RefCountBase<Scaleform::Render::Matrix4x4<T>, 2> {
+public:
+    void operator=(const Scaleform::Render::Matrix4x4<T> &src) { Scaleform::Render::Matrix4x4<T>::operator=(src); }
 };
 
 }  // namespace Render

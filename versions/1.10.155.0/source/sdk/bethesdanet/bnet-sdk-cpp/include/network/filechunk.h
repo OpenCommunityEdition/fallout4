@@ -9,28 +9,32 @@ namespace bnet {
 class FileChunk {
 public:
     ~FileChunk();
-    bnet::BNetError GetNextChunk(unsigned char *, unsigned __int64);
-    const unsigned char * GetBuffer() const;
-    unsigned char * GetBuffer();
-    unsigned __int64 GetBytesRead() const;
+    BNetError GetNextChunk(unsigned char *, unsigned __int64);
+    const unsigned char *GetBuffer() const { return m_buffer; }
+    unsigned char *GetBuffer();
+    unsigned __int64 GetBytesRead() const { return m_bytesRead; }
     unsigned __int64 GetBytesToRead() const;
     float GetProgress() const;
-    bool IsDownloadCompleted() const;
+    bool IsDownloadCompleted() const {
+        if (m_bytesToRead == UNKNOWN_SIZE)
+            return m_bytesRead == 0;
+        return m_bytesToRead == 0;
+    }
 private:
-    FileChunk(bnet::IDownloader *, unsigned char *, unsigned __int64, unsigned __int64, bnet::_impl::SharedMutex *);
-    FileChunk(bnet::FileChunk &&);
-    FileChunk(const bnet::FileChunk &);
-    bnet::FileChunk & operator=(const bnet::FileChunk &);
+    FileChunk(IDownloader *, unsigned char *, unsigned __int64, unsigned __int64, _impl::SharedMutex *);
+    FileChunk(FileChunk &&);
+    FileChunk(const FileChunk &);
+    FileChunk &operator=(const FileChunk &);
     void UnsetDownloader();
 public:
     static const unsigned __int64 UNKNOWN_SIZE;
 private:
-    bnet::IDownloader * m_fileDownloader;  // 0x0
-    bnet::_impl::SharedMutex * m_fileDownloaderMutex;  // 0x8
-    unsigned char * m_buffer;  // 0x10
-    unsigned __int64 m_bytesRead;  // 0x18
-    unsigned __int64 m_bytesToRead;  // 0x20
-    bool m_chunkRequested;  // 0x28
+    IDownloader *m_fileDownloader;
+    _impl::SharedMutex *m_fileDownloaderMutex;
+    unsigned char *m_buffer;
+    unsigned __int64 m_bytesRead;
+    unsigned __int64 m_bytesToRead;
+    bool m_chunkRequested;
 };
 
 }  // namespace bnet

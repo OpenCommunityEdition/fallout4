@@ -4,6 +4,7 @@
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/gfx_types.h"
+#include "scaleform/gfx/text/text_stylesheet.h"
 
 namespace Scaleform { class String; }
 namespace Scaleform { namespace GFx { class AvmButtonBase; class AvmDisplayObjContainerBase; class AvmInteractiveObjBase; class AvmSpriteBase; class EventId; struct TextFieldDef; }}

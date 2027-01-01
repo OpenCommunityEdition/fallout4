@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -13,12 +14,7 @@ struct hkbNodePartitionInfoInternal;
 template <class T, class U> class hkArray;
 
 struct hkbNodePartitionInfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbNodePartitionInfo);
     int m_cpuOutputIndex;  // 0x0
     int m_numNodesInPartition;  // 0x4
     int m_numGeneratorsInPartition;  // 0x8
@@ -27,12 +23,7 @@ struct hkbNodePartitionInfo {
 };
 
 struct hkbNodePartitionInfoInternal {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbNodePartitionInfoInternal);
     int m_partitionIndex;  // 0x0
     int m_nodeIndexInPartition;  // 0x4
     int m_spuOutputIndex;  // 0x8

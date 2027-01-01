@@ -10,22 +10,22 @@ namespace BSScript {
 
 namespace Internal {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class SaveTargetFunctor {
-    SaveTargetFunctor(const BSScript::Internal::`anonymous-namespace'::SaveTargetFunctor &);
+    SaveTargetFunctor(const SaveTargetFunctor &);
 public:
-    SaveTargetFunctor(BSStorage &, const BSScript::IVMSaveLoadInterface &);
+    SaveTargetFunctor(BSStorage &, const IVMSaveLoadInterface &);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    BSScript::Internal::`anonymous-namespace'::SaveTargetFunctor & operator=(const BSScript::Internal::`anonymous-namespace'::SaveTargetFunctor &);
-    BSStorage & rkStorage;  // 0x0
-    const BSScript::IVMSaveLoadInterface & kSaveLoadInterface;  // 0x8
-    bool bSuccess;  // 0x10
+    SaveTargetFunctor &operator=(const SaveTargetFunctor &);
+    BSStorage &rkStorage;
+    const IVMSaveLoadInterface &kSaveLoadInterface;
+    bool bSuccess;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace Internal
 

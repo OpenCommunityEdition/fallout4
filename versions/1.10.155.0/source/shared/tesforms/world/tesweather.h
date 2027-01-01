@@ -123,9 +123,9 @@ public:
     struct WeatherSound {
         WeatherSound();
         WeatherSound(BGSSoundDescriptorForm *, TESWeather::SoundType);
-        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-        BGSSoundDescriptorForm * pSoundForm;  // 0x0
-        TESWeather::SoundType eType;  // 0x8
+        void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+        BGSSoundDescriptorForm *pSoundForm;
+        TESWeather::SoundType eType;
     };
     class WeatherSoundList : public BSSimpleList<TESWeather::WeatherSound *> {
     public:
@@ -139,41 +139,46 @@ public:
     struct SpellData {
         static unsigned int GetSaveSize();
         SpellData();
-        void Clear();
+        void Clear() {
+            pSpell = 0;
+            fThreshold = 0;
+        }
         bool operator==(const TESWeather::SpellData &) const;
         bool operator!=(const TESWeather::SpellData &) const;
-        TESWeather::SpellData & operator=(const TESWeather::SpellData &);
-        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-        MagicItem * pSpell;  // 0x0
-        float fThreshold;  // 0x8
+        TESWeather::SpellData &operator=(const TESWeather::SpellData &);
+        void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+        MagicItem *pSpell;
+        float fThreshold;
     };
     struct SkyStaticFunctor {
         virtual BSContainer::ForEachResult operator()(TESObjectSTAT *) = 0;
     };
     static TESWeather::WeatherDataFlag GetWeatherDataFlag(unsigned int auiFlagNum);
-    bool QPermanentAurora() const;
+    bool QPermanentAurora() const { return (ucWeatherData[11] >> 4) & 1; }
     bool QAuroraFollowsSun() const;
     void SetPermanentAurora(bool);
     void SetAuroraFollowsSun(bool);
-    MagicItem * CheckApplySpell(TESWeather::SpellContext aeContext, float afData) const;
-    MagicItem * GetSpell(TESWeather::SpellContext aeContext) const;
+    MagicItem *CheckApplySpell(TESWeather::SpellContext aeContext, float afData) const;
+    MagicItem *GetSpell(TESWeather::SpellContext aeContext) const;
     TESWeather();
     virtual ~TESWeather();
     unsigned int QNumCloudLayers() const;
     void SetNumCloudLayers(unsigned int);
-    const TESTexture * GetCloudTexture(int aiLayer) const;
+    const TESTexture *GetCloudTexture(int aiLayer) const;
     float GetFogData(TESWeather::FogData aType) const;
-    const TESWeather::WeatherSoundList * GetSoundList() const;
+    const TESWeather::WeatherSoundList *GetSoundList() const { return &soundList; }
     bool GetCloudLayerEnabled(unsigned int auiLayer) const;
     void SetCloudLayerEnabled(unsigned int, bool);
-    void ForEachSkyStatic(TESWeather::SkyStaticFunctor & arFunctor) const;
-    TESImageSpace * GetImageSpace(unsigned int auiTime) const;
-    void SetImageSpace(unsigned int auiTime, TESImageSpace * apImageSpace);
-    BGSGodRays * GetGodRays(unsigned int auiTime) const;
+    void ForEachSkyStatic(TESWeather::SkyStaticFunctor &arFunctor) const {
+        SkyStaticsA.ForEach<struct TESWeather::SkyStaticFunctor>(arFunctor);
+    }
+    TESImageSpace *GetImageSpace(unsigned int auiTime) const;
+    void SetImageSpace(unsigned int auiTime, TESImageSpace *apImageSpace);
+    BGSGodRays *GetGodRays(unsigned int auiTime) const;
     void SetGodRays(unsigned int, BGSGodRays *);
     float GetWeatherData(TESWeather::WeatherData aeType, float fMax, float fMin) const;
     unsigned char GetWeatherDataRaw(TESWeather::WeatherData aeType) const;
-    void GetCloudLayerSpeed(unsigned int auiLayer, NiPoint2 * apOut, float fMax, float fMin) const;
+    void GetCloudLayerSpeed(unsigned int auiLayer, NiPoint2 *apOut, float fMax, float fMin) const;
     unsigned int GetColor(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime) const;
     void SetColor(TESWeather::ColorType, TESWeather::ColorTime, unsigned int);
     float GetFogColorScale(TESWeather::ColorType aeColorType, TESWeather::ColorTime aeColorTime);
@@ -184,54 +189,54 @@ public:
     unsigned int GetDirectionalAmbientLightingColor(TESWeather::ColorTime aeColorTime, BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const;
     void SetDirectionalAmbientLightingColor(TESWeather::ColorTime, BGSDirectionalAmbientLightingColors::ColorIndex, unsigned int);
     float GetAmbientFresnelPower(TESWeather::ColorTime aeColorTime) const;
-    const BGSShaderParticleGeometryData * QPrecipitationData() const;
-    BGSReferenceEffect * QReferenceEffect() const;
-    bool IsPleasant() const;
-    bool IsCloudy() const;
-    bool IsRain() const;
-    bool IsSnow() const;
-    bool QEnableRainOcclusion() const;
-    bool QEnableHUDRain() const;
+    const BGSShaderParticleGeometryData *QPrecipitationData() const;
+    BGSReferenceEffect *QReferenceEffect() const { return pReferenceEffect; }
+    bool IsPleasant() const { return ucWeatherData[11] & 1; }
+    bool IsCloudy() const { return (ucWeatherData[11] >> 1) & 1; }
+    bool IsRain() const { return (ucWeatherData[11] >> 2) & 1; }
+    bool IsSnow() const { return (ucWeatherData[11] >> 3) & 1; }
+    bool QEnableRainOcclusion() const { return (ucWeatherData[11] >> 6) & 1; }
+    bool QEnableHUDRain() const { return ucWeatherData[11] >> 7; }
     bool QAurora() const;
-    const char * QAuroraModel() const;
-    BGSLensFlare * QLensFlare() const;
-    float QVolatilityMult() const;
-    float QVisibilityMult() const;
+    const char *QAuroraModel() const;
+    BGSLensFlare *QLensFlare() const { return pSunGlareLensFlare; }
+    float QVolatilityMult() const { return fVolatilityMult; }
+    float QVisibilityMult() const { return fVisibilityMult; }
 private:
     void SetFlag(TESWeather::WeatherDataFlag, bool);
 public:
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void InitializeData();
     virtual void ClearData();
     void MakeDefault();
-    static const int MAX_CLOUD_LAYERS;
-    static const unsigned int uiTypeID;
+    static const int MAX_CLOUD_LAYERS = 32;
+    static const unsigned int uiTypeID = WTHR_ID;
     static ImageSpaceBaseData kImageSpaceBaseData;
     static ImageSpaceLUTData kImageSpaceLUTData;
-    TESWeather::SpellContext eContext;  // 0x20
+    TESWeather::SpellContext eContext;
 protected:
-    TESTexture1024 cloudTexture[32];  // 0x28
-    unsigned char ucCloudLayerSpeedY[32];  // 0x228
-    unsigned char ucCloudLayerSpeedX[32];  // 0x248
-    unsigned int uiCloudColorData[32][8];  // 0x268
-    float fCloudAlpha[32][8];  // 0x668
-    unsigned int uiCloudLayerDisabledBits;  // 0xa68
-    unsigned char ucWeatherData[20];  // 0xa6c
-    float fFogData[18];  // 0xa80
-    unsigned int uiColorData[19][8];  // 0xac8
-    float FogColorScales[4][8];  // 0xd28
-    TESWeather::SpellData WeatherSpellData[2];  // 0xda8
-    TESWeather::WeatherSoundList soundList;  // 0xdc8
-    BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator> SkyStaticsA;  // 0xdd8
-    unsigned int uiNumCloudLayers;  // 0xdf0
-    TESImageSpace * pImageSpace[8];  // 0xdf8
-    BGSGodRays * pGodRaysA[8];  // 0xe38
-    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors[8];  // 0xe78
-    TESModel Aurora;  // 0xf78
-    BGSLensFlare * pSunGlareLensFlare;  // 0xfa8
-    float fVolatilityMult;  // 0xfb0
-    float fVisibilityMult;  // 0xfb4
-    BGSShaderParticleGeometryData * pPrecipitationData;  // 0xfb8
-    BGSReferenceEffect * pReferenceEffect;  // 0xfc0
+    TESTexture1024 cloudTexture[32];
+    unsigned char ucCloudLayerSpeedY[32];
+    unsigned char ucCloudLayerSpeedX[32];
+    unsigned int uiCloudColorData[32][8];
+    float fCloudAlpha[32][8];
+    unsigned int uiCloudLayerDisabledBits;
+    unsigned char ucWeatherData[20];
+    float fFogData[18];
+    unsigned int uiColorData[19][8];
+    float FogColorScales[4][8];
+    TESWeather::SpellData WeatherSpellData[2];
+    TESWeather::WeatherSoundList soundList;
+    BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator> SkyStaticsA;
+    unsigned int uiNumCloudLayers;
+    TESImageSpace *pImageSpace[8];
+    BGSGodRays *pGodRaysA[8];
+    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors[8];
+    TESModel Aurora;
+    BGSLensFlare *pSunGlareLensFlare;
+    float fVolatilityMult;
+    float fVisibilityMult;
+    BGSShaderParticleGeometryData *pPrecipitationData;
+    BGSReferenceEffect *pReferenceEffect;
 };

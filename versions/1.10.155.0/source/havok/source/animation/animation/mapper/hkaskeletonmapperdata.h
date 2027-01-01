@@ -1,6 +1,8 @@
 #pragma once
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -10,7 +12,7 @@ class hkFinishLoadedObjectFlag;
 class hkaSkeleton;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 class hkaSkeletonMapperData {
 public:
@@ -19,12 +21,7 @@ public:
         HK_RETARGETING_MAPPING,
     };
     struct SimpleMapping {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SimpleMapping);
         static const hkClass & staticClass();
         char operator==(const hkTrait::TraitBool<1> &) const;
         SimpleMapping();
@@ -34,12 +31,7 @@ public:
         hkQsTransformf m_aFromBTransform;  // 0x10
     };
     struct ChainMapping {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ChainMapping);
         static const hkClass & staticClass();
         char operator==(const hkTrait::TraitBool<1> &) const;
         ChainMapping();
@@ -52,26 +44,20 @@ public:
         hkQsTransformf m_endAFromBTransform;  // 0x40
     };
     struct PartitionMappingRange {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PartitionMappingRange);
         static const hkClass & staticClass();
         char operator==(const hkTrait::TraitBool<1> &) const;
         static const hkInternalClassMember Members[0];
         int m_startMappingIndex;  // 0x0
         int m_numMappings;  // 0x4
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaSkeletonMapperData);
     static const hkClass & staticClass();
-    hkaSkeletonMapperData(hkFinishLoadedObjectFlag);
+
+    hkaSkeletonMapperData(hkFinishLoadedObjectFlag flag)
+        : m_skeletonA(flag), m_skeletonB(flag), m_partitionMap(flag), m_simpleMappingPartitionRanges(flag),
+          m_chainMappingPartitionRanges(flag), m_simpleMappings(flag), m_chainMappings(flag), m_unmappedBones(flag) {}
+
     hkaSkeletonMapperData();
     ~hkaSkeletonMapperData();
     static const hkInternalClassMember Members[0];

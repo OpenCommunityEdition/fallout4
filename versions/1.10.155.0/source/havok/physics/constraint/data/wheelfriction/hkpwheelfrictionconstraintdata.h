@@ -1,6 +1,7 @@
 #pragma once
-#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
-#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
 
 class hkBool;
 class hkClass;
@@ -14,44 +15,29 @@ struct hkpConstraintRuntime;
 class hkpWheelFrictionConstraintData : public hkpConstraintData {
 public:
     struct Runtime {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
-        static const hkInternalClassMember Members[0];
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Runtime);
+        static const hkClass &staticClass();
+        static const hkInternalClassMember Members[];
     };
     struct Atoms {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
+        static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom * getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const;
         int getSizeOfAllAtoms() const;
-        static const hkInternalClassMember Members[0];
-        hkpSetLocalTransformsConstraintAtom m_transforms;  // 0x0
-        hkpWheelFrictionConstraintAtom m_friction;  // 0x90
+        static const hkInternalClassMember Members[];
+        hkpSetLocalTransformsConstraintAtom m_transforms;
+        hkpWheelFrictionConstraintAtom m_friction;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkpWheelFrictionConstraintData);
+    static const hkClass &staticClass();
     hkpWheelFrictionConstraintData(hkFinishLoadedObjectFlag);
     hkpWheelFrictionConstraintData();
     void init(hkpWheelFrictionConstraintAtom::Axle *, float);
     virtual hkBool isValid() const;
     virtual int getType() const;
-    static hkpWheelFrictionConstraintData::Runtime * getRuntime(hkpConstraintRuntime *);
+    static Runtime *getRuntime(hkpConstraintRuntime *);
     virtual void getRuntimeInfo(hkBool, hkpConstraintData::RuntimeInfo &) const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &);
@@ -66,6 +52,6 @@ public:
     float getForwardSlipImpulse();
     float getSideSlipImpulse();
     void resetSolverData();
-    static const hkInternalClassMember Members[0];
-    hkpWheelFrictionConstraintData::Atoms m_atoms;  // 0x20
+    static const hkInternalClassMember Members[];
+    Atoms m_atoms;
 };

@@ -14,17 +14,17 @@ class BGSIdleMarker : public TESBoundObject, public BGSKeywordForm, public TESMo
 public:
     BGSIdleMarker();
     virtual ~BGSIdleMarker();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual bool GetIgnoredBySandbox() const;
+    virtual bool GetIgnoredBySandbox() const { return (cIdleFlags >> 4) & 1; }
     virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &);
-    virtual void UnClone3D(TESObjectREFR * apRequester);
-    BGSKeyword * GetAnimArchType() const;
+    virtual void UnClone3D(TESObjectREFR *apRequester);
+    BGSKeyword *GetAnimArchType() const { return pAnimArchType; }
     void SetAnimArchType(BGSKeyword *);
-    BGSKeyword * GetFlavorAnim() const;
+    BGSKeyword *GetFlavorAnim() const { return pFlavorAnim; }
     void SetFlavorAnim(BGSKeyword *);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = IDLM_ID;
 protected:
-    BGSKeyword * pAnimArchType;  // 0xd8
-    BGSKeyword * pFlavorAnim;  // 0xe0
+    BGSKeyword *pAnimArchType;
+    BGSKeyword *pFlavorAnim;
 };

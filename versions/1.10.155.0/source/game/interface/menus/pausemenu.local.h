@@ -31,7 +31,7 @@ public:
 
 }  // namespace nsPauseMenu
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NoExitSaveQuitConfirmCallBack : public IMessageBoxCallback {
 public:
@@ -56,4 +56,4 @@ private:
     DifficultyLevel eNewDifficulty;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

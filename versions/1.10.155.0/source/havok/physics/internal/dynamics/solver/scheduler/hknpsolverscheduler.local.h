@@ -1,34 +1,30 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h"
 
 class hknpCsJacGridSchedulerInfo;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CellInfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CellInfo);
     CellInfo(int, int);
     CellInfo();
-    int m_numElements;  // 0x0
-    int m_cellIndex;  // 0x4
+    int m_numElements;
+    int m_cellIndex;
 };
 
 struct JacGridGroupSorter {
     JacGridGroupSorter(const hknpCsJacGridSchedulerInfo *);
     bool operator()(int, int) const;
-    const hknpCsJacGridSchedulerInfo * m_gridInfos;  // 0x0
+    const hknpCsJacGridSchedulerInfo *m_gridInfos;
 };
 
 struct SortByLinkCost {
     SortByLinkCost(int *, hknpSpaceSplitter *);
     bool operator()(const hknpSpaceSplitter::Link &, const hknpSpaceSplitter::Link &);
-    int * m_costs;  // 0x0
-    hknpSpaceSplitter * m_split;  // 0x8
+    int *m_costs;
+    hknpSpaceSplitter *m_split;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

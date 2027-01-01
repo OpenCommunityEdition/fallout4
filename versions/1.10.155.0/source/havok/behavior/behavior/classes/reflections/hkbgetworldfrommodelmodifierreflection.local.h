@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbGetWorldFromModelModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbGetWorldFromModelModifier_DefaultStruct {
     float m_rotationOut[4];  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

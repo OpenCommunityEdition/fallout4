@@ -12,7 +12,7 @@ struct PipboyValueChangedEvent {
 
 class PipboyDataGroup : public BSTEventSource<PipboyValueChangedEvent> {
 public:
-    virtual ~PipboyDataGroup();
+    virtual ~PipboyDataGroup() {}
     virtual void Populate(bool) = 0;
 protected:
     virtual void DoClearData() = 0;
@@ -20,16 +20,16 @@ protected:
 private:
     PipboyDataGroup(const PipboyDataGroup &);
 public:
-    PipboyDataGroup(PipboyThrottleManager & arThrottleManager, PipboyValue & arRootValue);
+    PipboyDataGroup(PipboyThrottleManager &arThrottleManager, PipboyValue &arRootValue);
     void Clear();
     void LockDataGroup();
     void UnlockDataGroup();
     void DispatchChanges();
 private:
-    PipboyDataGroup & operator=(const PipboyDataGroup &);
+    PipboyDataGroup &operator=(const PipboyDataGroup &);
 protected:
-    BSCriticalSection PipboyDataMutex;  // 0x60
-    PipboyThrottleManager & rThrottleManager;  // 0x88
+    BSCriticalSection PipboyDataMutex;
+    PipboyThrottleManager &rThrottleManager;
 private:
-    PipboyValue & rRootValue;  // 0x90
+    PipboyValue &rRootValue;
 };

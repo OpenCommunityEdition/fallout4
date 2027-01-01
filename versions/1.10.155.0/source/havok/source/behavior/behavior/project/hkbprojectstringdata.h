@@ -10,14 +10,14 @@ struct hkInternalClassMember;
 
 class hkbProjectStringData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbProjectStringData);
     static const hkClass & staticClass();
-    hkbProjectStringData(hkFinishLoadedObjectFlag);
+
+    hkbProjectStringData(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_animationFilenames(flag), m_behaviorFilenames(flag), m_characterFilenames(flag), m_eventNames(flag),
+          m_animationPath(flag), m_behaviorPath(flag), m_characterPath(flag), m_scriptsPath(flag), m_fullPathToSource(flag),
+          m_rootPath(flag) {}
+
     hkbProjectStringData();
     static const hkInternalClassMember Members[0];
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_animationFilenames;  // 0x10

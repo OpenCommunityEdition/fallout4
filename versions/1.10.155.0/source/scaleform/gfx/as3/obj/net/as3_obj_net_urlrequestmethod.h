@@ -9,6 +9,9 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Classes { namesp
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl { class Object; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
 
+// windows.h
+#undef DELETE
+
 namespace Scaleform {
 
 namespace GFx {

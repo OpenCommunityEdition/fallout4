@@ -1,6 +1,7 @@
 #pragma once
-#include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/physics/constraint/motor/limitedforce/hkplimitedforceconstraintmotor.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraint/motor/limitedforce/hkplimitedforceconstraintmotor.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -20,20 +21,15 @@ public:
         CALLBACK_MOTOR_TYPE_USER_3,
     };
     typedef void (*CalcMotorDataCallbackFunc)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkpCallbackConstraintMotor);
+    static const hkClass &staticClass();
     hkpCallbackConstraintMotor(hkFinishLoadedObjectFlag);
-    hkpCallbackConstraintMotor(hkpCallbackConstraintMotor::CallbackType, void (*)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *));
-    virtual hkpConstraintMotor * clone() const;
-    static const hkInternalClassMember Members[0];
-    void (*m_callbackFunc)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *);  // 0x20
-    hkEnum<hkpCallbackConstraintMotor::CallbackType, unsigned int> m_callbackType;  // 0x28
-    unsigned __int64 m_userData0;  // 0x30
-    unsigned __int64 m_userData1;  // 0x38
-    unsigned __int64 m_userData2;  // 0x40
+    hkpCallbackConstraintMotor(CallbackType, void (*)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *));
+    virtual hkpConstraintMotor *clone() const;
+    static const hkInternalClassMember Members[];
+    void (*m_callbackFunc)(const hkpCallbackConstraintMotor &, const hkpConstraintMotorInput *, hkpConstraintMotorOutput *);
+    hkEnum<CallbackType, unsigned int> m_callbackType;
+    unsigned __int64 m_userData0;
+    unsigned __int64 m_userData1;
+    unsigned __int64 m_userData2;
 };

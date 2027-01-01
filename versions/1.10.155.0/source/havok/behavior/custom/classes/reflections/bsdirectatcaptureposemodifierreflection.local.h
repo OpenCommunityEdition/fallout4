@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSDirectAtCapturePoseModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct BSDirectAtCapturePoseModifier_DefaultStruct {
     int m_capturePoseEventId;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

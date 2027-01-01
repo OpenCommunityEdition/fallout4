@@ -6,7 +6,7 @@ class BSIMusicType;
 struct BSMusicEvent;
 template <class T> class BSTEventSource;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct NoMusic : public BSIMusicType {
     NoMusic();
@@ -24,4 +24,4 @@ class MusicEventSink : public BSTEventSink<BSMusicEvent> {
     virtual BSEventNotifyControl ProcessEvent(const BSMusicEvent &, BSTEventSource<BSMusicEvent> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

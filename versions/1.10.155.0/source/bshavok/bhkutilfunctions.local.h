@@ -1,8 +1,8 @@
 #pragma once
 #include "bscore/bstscraphashmap.h"
 #include "gamebryo/gamebryoenums.h"
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class NiAVObject;
 class hkTransformf;
@@ -11,36 +11,36 @@ struct hkContainerHeapAllocator;
 struct hknpBodyCinfo;
 struct hknpShapeInstance;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AVLevel {
-    NiAVObject * pObj;  // 0x0
-    unsigned int uiLevel;  // 0x8
+    NiAVObject *pObj;
+    unsigned int uiLevel;
 };
 
 class ScaleDynamicMassFunctor {
-    ScaleDynamicMassFunctor(const `anonymous-namespace'::ScaleDynamicMassFunctor &);
+    ScaleDynamicMassFunctor(const ScaleDynamicMassFunctor &);
 public:
     ScaleDynamicMassFunctor(float);
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
-    `anonymous-namespace'::ScaleDynamicMassFunctor & operator=(const `anonymous-namespace'::ScaleDynamicMassFunctor &);
-    const float fScale;  // 0x0
+    ScaleDynamicMassFunctor &operator=(const ScaleDynamicMassFunctor &);
+    const float fScale;
 };
 
 struct MaterialData {
     MaterialData(const hknpBodyCinfo &);
     MaterialData();
-    unsigned int FilterInfo;  // 0x0
-    unsigned int MaterialCRC;  // 0x4
+    unsigned int FilterInfo;
+    unsigned int MaterialCRC;
 };
 
 struct CombinedData {
-    void AddShape(const hknpShape *, const hkTransformf &, unsigned int, `anonymous-namespace'::MaterialData);
-    unsigned short GetMaterialIndex(const `anonymous-namespace'::MaterialData &);
-    hkGeometry Geometry;  // 0x0
-    hkArray<hknpShapeInstance, hkContainerHeapAllocator> ConvexShapesA;  // 0x30
-    BSTScrapHashMap<MaterialData, unsigned short> MaterialMap;  // 0x40
+    void AddShape(const hknpShape *, const hkTransformf &, unsigned int, MaterialData);
+    unsigned short GetMaterialIndex(const MaterialData &);
+    hkGeometry Geometry;
+    hkArray<hknpShapeInstance, hkContainerHeapAllocator> ConvexShapesA;
+    BSTScrapHashMap<MaterialData, unsigned short> MaterialMap;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

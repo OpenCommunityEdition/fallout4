@@ -37,11 +37,11 @@ public:
         HR_HANDLED_STOP,
     };
     virtual ~InputEvent();
-    virtual bool HasIDCode() const;
+    virtual bool HasIDCode() const { return false; }
     virtual const BSFixedString & QUserEvent() const;
     InputEvent();
-    INPUT_DEVICE QDevice() const;
-    int QDeviceID() const;
+    INPUT_DEVICE QDevice() const { return eDevice; }
+    int QDeviceID() const { return _DeviceID; }
     INPUT_EVENT_TYPE QEventType() const;
     InputEvent * QNext() const;
     bool GetHandled() const;
@@ -61,12 +61,12 @@ class IDEvent : public InputEvent {
 public:
     IDEvent();
     virtual const BSFixedString & QUserEvent() const;
-    const BSFixedString & QRawUserEvent() const;
+    const BSFixedString & QRawUserEvent() const { return strUserEvent; }
     void SetUserEvent(const BSFixedString & arstrEventName);
-    bool QDisabled() const;
-    void SetDisabled(bool abFlag);
-    int QIDCode() const;
-    virtual bool HasIDCode() const;
+    bool QDisabled() const { return bDisabled; }
+    void SetDisabled(bool abFlag) { bDisabled = abFlag; }
+    int QIDCode() const { return iIDCode; }
+    virtual bool HasIDCode() const { return true; }
     static const BSFixedString UnmappedEventSC;
     static const BSFixedString DisabledEventSC;
 protected:
@@ -80,8 +80,8 @@ public:
     ButtonEvent(const ButtonEvent & arCopyEvent);
     ButtonEvent();
     void Init(INPUT_DEVICE aeDevice, int aDeviceID, int aiButtonID, float afValue, float afHeldDownSecs);
-    float QAnalogValue() const;
-    float QHeldDownSecs() const;
+    float QAnalogValue() const { return fValue; }
+    float QHeldDownSecs() const { return fHeldDownSecs; }
     bool QJustPressed() const;
     bool QHeldDown(float afNumHeldSecs) const;
     bool QReleased(float afNumHeldSecs) const;
@@ -95,8 +95,8 @@ class MouseMoveEvent : public IDEvent {
 public:
     MouseMoveEvent();
     void Init(int aDeviceID, int aiInputX, int aiInputY);
-    int QMouseInputX() const;
-    int QMouseInputY() const;
+    int QMouseInputX() const { return iMouseInputX; }
+    int QMouseInputY() const { return iMouseInputY; }
     static const int c_iMouseMoveIDS;
 protected:
     int iMouseInputX;  // 0x38
@@ -107,8 +107,8 @@ class CursorMoveEvent : public IDEvent {
 public:
     CursorMoveEvent();
     void Init(int aDeviceID, int aiPosX, int aiPosY);
-    int QCursorPosX() const;
-    int QCursorPosY() const;
+    int QCursorPosX() const { return iCursorPosX; }
+    int QCursorPosY() const { return iCursorPosY; }
 protected:
     int iCursorPosX;  // 0x38
     int iCursorPosY;  // 0x3c
@@ -122,8 +122,8 @@ public:
     };
     ThumbstickEvent();
     void Init(int aDeviceID, ThumbstickEvent::THUMBSTICK_ID aeID, float afXValue, float afYValue, DIRECTION_VAL aePrevDirection, DIRECTION_VAL aeCurrentDir);
-    float QXValue() const;
-    float QYValue() const;
+    float QXValue() const { return fXValue; }
+    float QYValue() const { return fYValue; }
     DIRECTION_VAL GetDirectionalPress() const;
     DIRECTION_VAL GetDirectionalRelease() const;
 protected:
@@ -137,7 +137,7 @@ class CharacterEvent : public InputEvent {
 public:
     CharacterEvent();
     void Init(unsigned int auiChar);
-    unsigned int QChar() const;
+    unsigned int QChar() const { return uiChar; }
 protected:
     unsigned int uiChar;  // 0x28
 };
@@ -146,7 +146,7 @@ class DeviceConnectEvent : public InputEvent {
 public:
     DeviceConnectEvent();
     void Init(INPUT_DEVICE aeDevice, int aDeviceID, bool abConnected);
-    bool QConnected() const;
+    bool QConnected() const { return bConnected; }
 protected:
     bool bConnected;  // 0x28
 };
@@ -208,18 +208,18 @@ protected:
 class BSInputEventUser {
 public:
     virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent *);
-    virtual void HandleEvent(const ButtonEvent *);
-    virtual void HandleEvent(const CharacterEvent *);
-    virtual void HandleEvent(const MouseMoveEvent *);
-    virtual void HandleEvent(const CursorMoveEvent *);
-    virtual void HandleEvent(const ThumbstickEvent *);
-    virtual void HandleEvent(const DeviceConnectEvent *);
-    virtual void HandleEvent(const KinectEvent *);
+    virtual bool ShouldHandleEvent(const InputEvent *) { return false; }
+    virtual void HandleEvent(const ButtonEvent *) {}
+    virtual void HandleEvent(const CharacterEvent *) {}
+    virtual void HandleEvent(const MouseMoveEvent *) {}
+    virtual void HandleEvent(const CursorMoveEvent *) {}
+    virtual void HandleEvent(const ThumbstickEvent *) {}
+    virtual void HandleEvent(const DeviceConnectEvent *) {}
+    virtual void HandleEvent(const KinectEvent *) {}
     BSInputEventUser();
     void HandleInputEvent(const InputEvent * apEvent);
-    bool QInputEventHandlingEnabled() const;
-    void SetInputEventHandlingEnabled(bool abEnabled);
+    bool QInputEventHandlingEnabled() const { return InputEventHandlingEnabled; }
+    void SetInputEventHandlingEnabled(bool abEnabled) { InputEventHandlingEnabled = abEnabled; }
 protected:
     bool InputEventHandlingEnabled;  // 0x8
 };

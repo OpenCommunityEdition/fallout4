@@ -38,7 +38,7 @@ public:
     BSScaleformRenderer();
     ~BSScaleformRenderer();
     void Initialize();
-    bool QInitialized() const;
+    bool QInitialized() const { return bInitialized; }
     void BeginFrame();
     void EndFrame();
     void BeginScene();

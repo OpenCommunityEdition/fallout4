@@ -19,6 +19,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_net {
+
+extern const Scaleform::GFx::AS3::TypeInfo URLRequestTI;
+
+}  // namespace fl_net
+
 namespace Instances {
 
 namespace fl_net {
@@ -54,7 +60,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::URLRequest SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLRequest ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequest TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::URLRequestTI; }
 protected:
     URLRequest(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;

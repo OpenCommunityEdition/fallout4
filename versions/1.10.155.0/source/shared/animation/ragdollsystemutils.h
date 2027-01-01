@@ -16,7 +16,7 @@ struct HasRagdollFunctor {
 private:
     HasRagdollFunctor(const RagdollSystemUtils::HasRagdollFunctor &);
 public:
-    HasRagdollFunctor();
+    HasRagdollFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::HasRagdollFunctor & operator=(const RagdollSystemUtils::HasRagdollFunctor &);
@@ -28,7 +28,7 @@ struct RemoveRagdollFromWorldFunctor {
 private:
     RemoveRagdollFromWorldFunctor(const RagdollSystemUtils::RemoveRagdollFromWorldFunctor &);
 public:
-    RemoveRagdollFromWorldFunctor();
+    RemoveRagdollFromWorldFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::RemoveRagdollFromWorldFunctor & operator=(const RagdollSystemUtils::RemoveRagdollFromWorldFunctor &);
@@ -40,7 +40,7 @@ struct AddRagdollToWorldFunctor {
 private:
     AddRagdollToWorldFunctor(const RagdollSystemUtils::AddRagdollToWorldFunctor &);
 public:
-    AddRagdollToWorldFunctor();
+    AddRagdollToWorldFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::AddRagdollToWorldFunctor & operator=(const RagdollSystemUtils::AddRagdollToWorldFunctor &);
@@ -65,7 +65,7 @@ struct ResetRagdollFunctor {
 private:
     ResetRagdollFunctor(const RagdollSystemUtils::ResetRagdollFunctor &);
 public:
-    ResetRagdollFunctor();
+    ResetRagdollFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::ResetRagdollFunctor & operator=(const RagdollSystemUtils::ResetRagdollFunctor &);
@@ -77,7 +77,7 @@ struct InitRagdollFunctor {
 private:
     InitRagdollFunctor(const RagdollSystemUtils::InitRagdollFunctor &);
 public:
-    InitRagdollFunctor();
+    InitRagdollFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::InitRagdollFunctor & operator=(const RagdollSystemUtils::InitRagdollFunctor &);
@@ -89,7 +89,7 @@ struct UpdateRagdollConstraints {
 private:
     UpdateRagdollConstraints(const RagdollSystemUtils::UpdateRagdollConstraints &);
 public:
-    UpdateRagdollConstraints();
+    UpdateRagdollConstraints() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::UpdateRagdollConstraints & operator=(const RagdollSystemUtils::UpdateRagdollConstraints &);
@@ -127,7 +127,7 @@ struct RemoveAttachmentsFromWorldFunctor {
 private:
     RemoveAttachmentsFromWorldFunctor(const RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor &);
 public:
-    RemoveAttachmentsFromWorldFunctor();
+    RemoveAttachmentsFromWorldFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor & operator=(const RagdollSystemUtils::RemoveAttachmentsFromWorldFunctor &);
@@ -139,7 +139,7 @@ struct RestoreOriginalMassInRagdollFunctor {
 private:
     RestoreOriginalMassInRagdollFunctor(const RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor &);
 public:
-    RestoreOriginalMassInRagdollFunctor();
+    RestoreOriginalMassInRagdollFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor & operator=(const RagdollSystemUtils::RestoreOriginalMassInRagdollFunctor &);
@@ -177,7 +177,7 @@ struct UpdateRagdollConstraintStateFunctor {
 private:
     UpdateRagdollConstraintStateFunctor(const RagdollSystemUtils::UpdateRagdollConstraintStateFunctor &);
 public:
-    UpdateRagdollConstraintStateFunctor();
+    UpdateRagdollConstraintStateFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::UpdateRagdollConstraintStateFunctor & operator=(const RagdollSystemUtils::UpdateRagdollConstraintStateFunctor &);
@@ -202,7 +202,7 @@ struct GetRagdollPhysicsWorldFunctor {
 private:
     GetRagdollPhysicsWorldFunctor(const RagdollSystemUtils::GetRagdollPhysicsWorldFunctor &);
 public:
-    GetRagdollPhysicsWorldFunctor();
+    GetRagdollPhysicsWorldFunctor() : pWorld(0), pbhkWorld(0), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::GetRagdollPhysicsWorldFunctor & operator=(const RagdollSystemUtils::GetRagdollPhysicsWorldFunctor &);
@@ -216,7 +216,7 @@ struct RagdollInstanceCreated {
 private:
     RagdollInstanceCreated(const RagdollSystemUtils::RagdollInstanceCreated &);
 public:
-    RagdollInstanceCreated();
+    RagdollInstanceCreated() : pWorld(0), bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
 private:
     RagdollSystemUtils::RagdollInstanceCreated & operator=(const RagdollSystemUtils::RagdollInstanceCreated &);

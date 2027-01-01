@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbDetectCloseToGroundModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -19,4 +19,4 @@ struct hkbDetectCloseToGroundModifier_DefaultStruct {
     short m_animBoneIndex;  // 0x2a
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

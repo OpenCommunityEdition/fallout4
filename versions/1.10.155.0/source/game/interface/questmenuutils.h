@@ -5,8 +5,8 @@ class BGSInstancedQuestObjective;
 
 class QuestMenuUtils {
 public:
-    static bool GetDisplayingMiscObjectives();
+    static bool GetDisplayingMiscObjectives() { return true; }
     static void SetDisplayingMiscObjectives(bool);
-    static bool IsValidForJournal(const BGSInstancedQuestObjective & arObjInst);
+    static bool IsValidForJournal(const BGSInstancedQuestObjective &arObjInst);
     static void ToggleQuestActiveStatus(unsigned int auiQuestId, unsigned int auiInstanceId, QUEST_TYPE aeQuestType);
 };

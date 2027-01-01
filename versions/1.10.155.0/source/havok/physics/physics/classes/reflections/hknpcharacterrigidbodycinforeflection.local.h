@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpCharacterRigidBodyCinfo_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,15 +11,15 @@ struct hknpCharacterRigidBodyCinfo_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[18];  // 0x0
-    float m_mass;  // 0x48
-    float m_weldingTolerance;  // 0x4c
-    unsigned char m_additionMode;  // 0x50
-    unsigned char m_additionFlags;  // 0x51
-    float m_maxSlope;  // 0x54
-    float m_maxForce;  // 0x58
-    float m_maxSpeedForSimplexSolver;  // 0x5c
-    float m_supportDistance;  // 0x60
+    int s_defaultOffsets[18];
+    float m_mass;
+    float m_weldingTolerance;
+    unsigned char m_additionMode;
+    unsigned char m_additionFlags;
+    float m_maxSlope;
+    float m_maxForce;
+    float m_maxSpeedForSimplexSolver;
+    float m_supportDistance;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

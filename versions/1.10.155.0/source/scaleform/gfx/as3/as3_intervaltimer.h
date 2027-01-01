@@ -21,14 +21,14 @@ public:
     IntervalTimer(const Scaleform::GFx::AS3::Value &, unsigned int, bool);
     virtual void Start(Scaleform::GFx::MovieImpl *);
     virtual bool Invoke(Scaleform::GFx::MovieImpl *, float);
-    virtual bool IsActive() const;
+    virtual bool IsActive() const { return Active; }
     virtual void Clear();
     virtual bool ClearFor(Scaleform::GFx::MovieImpl *, Scaleform::GFx::MovieDefImpl *);
-    virtual unsigned __int64 GetNextInvokeTime() const;
-    virtual void SetId(int);
-    virtual int GetId() const;
+    virtual unsigned __int64 GetNextInvokeTime() const { return InvokeTime; }
+    virtual void SetId(int id) { Id = id; }
+    virtual int GetId() const { return Id; }
     void SetArguments(unsigned int, const Scaleform::GFx::AS3::Value *);
-    unsigned int GetCurrentCount() const;
+    unsigned int GetCurrentCount() const { return CurrentCount; }
 private:
     Scaleform::GFx::AS3::Value Function;  // 0x10
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::Timer> TimerObj;  // 0x30

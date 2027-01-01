@@ -7,8 +7,8 @@ class UIMessage;
 class ConsoleNativeUIMenu : public GameMenuBase {
 public:
     ConsoleNativeUIMenu(const UIMessage &);
-    virtual ~ConsoleNativeUIMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual ~ConsoleNativeUIMenu() {}
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
 protected:
-    bool bShiftKeyUpDetected;  // 0xe0
+    bool bShiftKeyUpDetected;
 };

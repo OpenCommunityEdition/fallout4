@@ -17,7 +17,7 @@ class NiTransform;
 
 class BSMultiBoundOBB : public BSMultiBoundAABB {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSMultiBoundOBB * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -29,7 +29,7 @@ public:
     BSMultiBoundOBB(const NiPoint3 & arCenter, const NiPoint3 & arHalfExtents, const NiMatrix3 & arAxis);
     BSMultiBoundOBB();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
-    const NiMatrix3 & QAxis() const;
+    const NiMatrix3 & QAxis() const { return Axis; }
     void SetAxis(const NiMatrix3 & arAxis);
     void GetVertices(NiPoint3 * apPoints) const;
     void GetPlanes(NiPlane * apPlanes) const;

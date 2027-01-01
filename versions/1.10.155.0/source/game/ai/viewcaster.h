@@ -38,8 +38,8 @@ struct ViewCasterData {
 struct ViewCasterUpdateData {
     ViewCasterUpdateData(const ViewCasterData & arVCData);
     bool operator==(const ViewCasterUpdateData & arRHS) const;
-    const ViewCasterData & QCurrentVCData() const;
-    bool QPlayerShouldActivate() const;
+    const ViewCasterData & QCurrentVCData() const { return CurrentVCData; }
+    bool QPlayerShouldActivate() const { return PlayerShouldActivate; }
 private:
     ViewCasterData CurrentVCData;  // 0x0
     bool PlayerShouldActivate;  // 0x28

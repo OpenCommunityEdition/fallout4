@@ -7,6 +7,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/processlists.h"
 #include "game/interface/uimessagedata.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/speedtree/bstreemanager.h"
 
 class Actor;
@@ -26,15 +27,15 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace MainStatus { struct StageEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class MainCullingCamera : public BSTreeManager::IQueryCullingCamera, public BSTSingletonSDM<MainCullingCamera, BSTSingletonSDMOpStaticBuffer> {
-    MainCullingCamera(const `anonymous-namespace'::MainCullingCamera &);
+    MainCullingCamera(const MainCullingCamera &);
 public:
     MainCullingCamera();
     virtual NiCamera * GetCamera() const;
 private:
-    const `anonymous-namespace'::MainCullingCamera & operator=(const `anonymous-namespace'::MainCullingCamera &);
+    const MainCullingCamera & operator=(const MainCullingCamera &);
 };
 
 struct StageEventSource : public BSTEventSource<MainStatus::StageEvent>, public BSTSingletonImplicit<StageEventSource> {
@@ -47,7 +48,7 @@ public:
     static bool WaitEnd();
     static void Start();
 private:
-    static `anonymous-namespace'::VMInitThread * pInstance;
+    static VMInitThread * pInstance;
     BSEventFlag WorkDoneEvent;  // 0x50
 };
 
@@ -59,11 +60,11 @@ public:
     static bool IsActive();
     static void Start();
 private:
-    static `anonymous-namespace'::InitGameDataThread * pInstance;
+    static InitGameDataThread * pInstance;
     BSEventFlag WorkDone;  // 0x50
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class MovementAvoidBoxEventAdapter : public BSTEventSink<PositionPlayerEvent> {
 public:
@@ -113,7 +114,7 @@ public:
     void WaitFinished();
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class MessageMenuCallback : public IMessageBoxCallback {
 public:
@@ -127,4 +128,4 @@ struct FindStartingWorld {
     BSFixedString cSearchString;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

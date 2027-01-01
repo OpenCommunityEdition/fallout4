@@ -13,12 +13,12 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     void Load(TESFile *);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC, TESForm * apOwner);
-    virtual void InitComponent(TESForm * apOwner);
-    BGSMessage * QFeaturedItemMessage() const;
-    static BGSMessage * GetFeaturedItemMessage(TESForm * apForm);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
+    virtual void InitComponent(TESForm *apOwner);
+    BGSMessage *QFeaturedItemMessage() const { return pFeaturedItemMessage; }
+    static BGSMessage *GetFeaturedItemMessage(TESForm *apForm);
     void SetFeaturedItemMessage(BGSMessage *);
-    static const unsigned int uiComponentType;
+    static const unsigned int uiComponentType = 'MIEF';
 protected:
-    BGSMessage * pFeaturedItemMessage;  // 0x8
+    BGSMessage *pFeaturedItemMessage;
 };

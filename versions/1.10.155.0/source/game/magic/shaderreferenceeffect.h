@@ -1,6 +1,7 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "game/magic/referenceeffect.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -40,8 +41,8 @@ public:
         SUSPENDED,
         DISALLOW_TARGET_ROOT,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    ShaderReferenceEffect(ReferenceEffectController & arController);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    ShaderReferenceEffect(ReferenceEffectController &arController);
     ShaderReferenceEffect();
     virtual ~ShaderReferenceEffect();
     virtual bool Init();
@@ -50,57 +51,64 @@ public:
     virtual void Suspend();
     virtual void Resume();
     virtual void Update3D();
-    TESEffectShader * GetEffectShader();
-    BSEffectShaderData * QEffectShaderData() const;
+    TESEffectShader *GetEffectShader() { return pEffectData; }
+    BSEffectShaderData *QEffectShaderData() const { return pEffectShaderData; }
     virtual void ClearTarget();
     float AnimateAlpha(float, float, float, float, float, float, float);
     float GetAlphaTimer();
     void SetAlphaTimer(float);
-    virtual NiAVObject * Get3D() const;
-    virtual NiAVObject * GetAttachRoot();
-    virtual TEMP_EFFECT_TYPE GetType() const;
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    virtual void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static void QueuedClear(const BSPackedTask & arTask);
-    virtual bool IsInterfaceEffect() const;
-    virtual void SetInterfaceEffect(bool abInterfaceEffect);
-    bool IsFlagSet(ShaderReferenceEffect::Flag aeVal) const;
-    void SetFlag(ShaderReferenceEffect::Flag aeVal, bool abVal);
+    virtual NiAVObject *Get3D() const;
+    virtual NiAVObject *GetAttachRoot();
+    virtual TEMP_EFFECT_TYPE GetType() const { return REFERENCE_EFFECT_SHADER; }
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    static void QueuedClear(const BSPackedTask &arTask);
+    virtual bool IsInterfaceEffect() const { return IsFlagSet(INTERFACE_EFFECT); }
+    virtual void SetInterfaceEffect(bool abInterfaceEffect) { SetFlag(INTERFACE_EFFECT, abInterfaceEffect); }
+    bool IsFlagSet(ShaderReferenceEffect::Flag aeVal) const { return (uiFlags &(1 << aeVal)) != 0; }
+
+    void SetFlag(ShaderReferenceEffect::Flag aeVal, bool abVal) {
+        if (abVal)
+            uiFlags |= 1 << aeVal;
+        else
+            uiFlags &= ~(1 << aeVal);
+    }
+
     virtual void Push();
     virtual void Pop();
     virtual bool GetStackable() const;
-    virtual bool GetStackableMatch(BSTempEffect * apMatch) const;
+    virtual bool GetStackableMatch(BSTempEffect *apMatch) const;
 protected:
     virtual void DetachImpl();
 private:
     void ClearTextureRequests();
-    void RequestTexture(TESTexture * apTexture, NiPointer<NiTexture> * aspTexture, bool abSRGB);
+    void RequestTexture(TESTexture *apTexture, NiPointer<NiTexture> *aspTexture, bool abSRGB);
     void RequestTextures();
     bool CheckTextures();
     void StartParticleShaders();
-    bool QIsPushed() const;
-    static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BSEffectShaderData * apData, TESEffectShader * apShader, NiAVObject * apAttachRoot);
+    bool QIsPushed() const { return uiPushCount != 0; }
+    static void ClearEffectShaderData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, BSEffectShaderData *apData, TESEffectShader *apShader, NiAVObject *apAttachRoot);
 public:
     static const NiRTTI ms_RTTI;
 private:
-    BSMagicShaderParticles Particles;  // 0x48
-    BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> >, NiPointer<NiTexture> *>, BSTArrayHeapAllocator> TextureRequestA;  // 0x68
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> AddOnObjects;  // 0x80
-    BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> >, BSTArrayHeapAllocator> ModelHandlesA;  // 0x98
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> TargetArray;  // 0xb0
-    BSSoundHandle hSoundHandle;  // 0xc8
-    NiPointer<NiTexture> spTextureShaderTexture;  // 0xd0
-    NiPointer<NiTexture> spTextureBlockOutTexture;  // 0xd8
-    NiPointer<NiTexture> spTexturePaletteTexture;  // 0xe0
-    TESBoundObject * pWornObject;  // 0xe8
-    TESEffectShader * pEffectData;  // 0xf0
-    BSEffectShaderData * pEffectShaderData;  // 0xf8
-    NiPointer<NiAVObject> spLastRootNode;  // 0x100
-    float fAlphaTimer;  // 0x108
-    float fAddonAlpha;  // 0x10c
-    float fAddonScale;  // 0x110
-    float fEffectShaderAge;  // 0x114
-    unsigned int uiFlags;  // 0x118
-    unsigned int uiPushCount;  // 0x11c
+    BSMagicShaderParticles Particles;
+    BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> >, NiPointer<NiTexture> *>, BSTArrayHeapAllocator> TextureRequestA;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> AddOnObjects;
+    BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> >, BSTArrayHeapAllocator> ModelHandlesA;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> TargetArray;
+    BSSoundHandle hSoundHandle;
+    NiPointer<NiTexture> spTextureShaderTexture;
+    NiPointer<NiTexture> spTextureBlockOutTexture;
+    NiPointer<NiTexture> spTexturePaletteTexture;
+    TESBoundObject *pWornObject;
+    TESEffectShader *pEffectData;
+    BSEffectShaderData *pEffectShaderData;
+    NiPointer<NiAVObject> spLastRootNode;
+    float fAlphaTimer;
+    float fAddonAlpha;
+    float fAddonScale;
+    float fEffectShaderAge;
+    unsigned int uiFlags;
+    unsigned int uiPushCount;
 };

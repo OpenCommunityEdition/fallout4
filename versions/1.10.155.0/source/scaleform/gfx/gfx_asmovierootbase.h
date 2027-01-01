@@ -14,7 +14,7 @@ namespace GFx {
 
 class ASMovieRootBase : public Scaleform::RefCountBase<Scaleform::GFx::ASMovieRootBase, 327> {
 public:
-    virtual void SetMovie(Scaleform::GFx::MovieImpl *);
+    virtual void SetMovie(Scaleform::GFx::MovieImpl * pmovieImpl) { pMovieImpl = pmovieImpl; }
     virtual void AdvanceFrame(bool) = 0;
     virtual void ChangeMouseCursorType(unsigned int, unsigned int) = 0;
     virtual bool CheckAvm() = 0;
@@ -27,8 +27,9 @@ public:
     virtual void SuspendGC(bool) = 0;
     virtual void ScheduleGC(unsigned int) = 0;
     virtual void GenerateMouseEvents(unsigned int) = 0;
-    virtual void GenerateTouchEvents(unsigned int);
-    virtual void GenerateGestureEvents(Scaleform::GFx::InteractiveObject *, unsigned int, const Scaleform::Render::Point<float> &, const Scaleform::Render::Point<float> &, const Scaleform::Render::Point<float> &, float, unsigned int);
+    virtual void GenerateTouchEvents(unsigned int) {}
+    virtual void GenerateGestureEvents(Scaleform::GFx::InteractiveObject *, unsigned int, const Scaleform::Render::Point<float> &, const Scaleform::Render::Point<float> &, const Scaleform::Render::Point<float> &, float, unsigned int) {
+    }
     virtual Scaleform::GFx::DisplayObjContainer * GetRootMovie(Scaleform::GFx::DisplayObject *) const = 0;
     virtual bool Init(Scaleform::GFx::MovieDefImpl *) = 0;
     virtual void NotifyMouseEvent(const Scaleform::GFx::InputEventsQueueEntry *, const Scaleform::GFx::MouseState &, int) = 0;
@@ -36,22 +37,24 @@ public:
     virtual void NotifyQueueSetFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType) = 0;
     virtual void NotifyTransferFocus(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, unsigned int) = 0;
     virtual bool NotifyOnFocusChange(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType, Scaleform::GFx::ProcessFocusKeyInfo *) = 0;
-    virtual void NotifyGamePadAnalogEvent(const Scaleform::GFx::EventId *);
-    virtual void NotifyStatusEvent(const Scaleform::GFx::EventId *);
-    virtual void NotifyAccelerometerEvent(const Scaleform::GFx::EventId *, int);
-    virtual void NotifyGeolocationEvent(const Scaleform::GFx::EventId *, int);
+    virtual void NotifyGamePadAnalogEvent(const Scaleform::GFx::EventId *) {}
+    virtual void NotifyStatusEvent(const Scaleform::GFx::EventId *) {}
+    virtual void NotifyAccelerometerEvent(const Scaleform::GFx::EventId *, int) {}
+    virtual void NotifyGeolocationEvent(const Scaleform::GFx::EventId *, int) {}
     virtual void OnMovieFocus(bool) = 0;
     virtual void OnNextFrame() = 0;
-    virtual void OnDeviceOrientationChanged(const Scaleform::GFx::OrientationEvent &);
-    virtual void OnAppLifecycleEvent(const Scaleform::GFx::AppLifecycleEvent &);
-    virtual void OnAccelerometerEvent(const Scaleform::GFx::AccelerometerEvent &);
-    virtual void OnGeolocationEvent(const Scaleform::GFx::GeolocationEvent &);
-    virtual void PrintObjectsReport(unsigned long, Scaleform::Log *, const char *);
-    virtual void GetObjectsTree(Scaleform::Array<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>, 2, Scaleform::ArrayDefaultPolicy> *, Scaleform::MemoryHeap *);
-    virtual Scaleform::AmpMovieObjectDesc * GetDisplayObjectsTree(Scaleform::MemoryHeap *) const;
+    virtual void OnDeviceOrientationChanged(const Scaleform::GFx::OrientationEvent &) {}
+    virtual void OnAppLifecycleEvent(const Scaleform::GFx::AppLifecycleEvent &) {}
+    virtual void OnAccelerometerEvent(const Scaleform::GFx::AccelerometerEvent &) {}
+    virtual void OnGeolocationEvent(const Scaleform::GFx::GeolocationEvent &) {}
+    virtual void PrintObjectsReport(unsigned long, Scaleform::Log *, const char *) {}
+    virtual void GetObjectsTree(Scaleform::Array<Scaleform::Ptr<Scaleform::AmpMovieObjectDesc>, 2, Scaleform::ArrayDefaultPolicy> *, Scaleform::MemoryHeap *) {
+    }
+    virtual Scaleform::AmpMovieObjectDesc * GetDisplayObjectsTree(Scaleform::MemoryHeap *) const { return 0; }
     virtual void ProcessLoadQueueEntry(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *) = 0;
     virtual void ProcessLoadVarsMT(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *, const Scaleform::String &, unsigned __int64, bool) = 0;
-    virtual void ProcessLoadBinaryMT(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *, const Scaleform::ArrayPOD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> &, unsigned __int64, bool);
+    virtual void ProcessLoadBinaryMT(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *, const Scaleform::ArrayPOD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> &, unsigned __int64, bool) {
+    }
     virtual void RegisterAuxASClasses() = 0;
     virtual void ResolveStickyVariables(Scaleform::GFx::InteractiveObject *) = 0;
     virtual void SetExternalInterfaceRetVal(const Scaleform::GFx::Value &) = 0;
@@ -77,9 +80,9 @@ public:
     virtual Scaleform::Render::Text::Allocator * GetTextAllocator() = 0;
     ASMovieRootBase(Scaleform::GFx::ASSupport *);
     virtual ~ASMovieRootBase();
-    int GetAVMVersion() const;
+    int GetAVMVersion() const { return AVMVersion; }
     Scaleform::GFx::ASSupport * GetASSupport() const;
-    Scaleform::GFx::MovieImpl * GetMovieImpl() const;
+    Scaleform::GFx::MovieImpl * GetMovieImpl() const { return pMovieImpl; }
 protected:
     Scaleform::GFx::MovieImpl * pMovieImpl;  // 0x10
     Scaleform::Ptr<Scaleform::GFx::ASSupport> pASSupport;  // 0x18

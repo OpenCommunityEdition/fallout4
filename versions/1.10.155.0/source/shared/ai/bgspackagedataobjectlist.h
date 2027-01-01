@@ -40,7 +40,7 @@ public:
         TYPE_OWNED_NPC_WORN,
         TYPE_COUNT,
     };
-    virtual void Save();
+    virtual void Save() {}
     virtual ~ObjectListItem();
     virtual const IAIWorldLocation * AllocateLocation(AIWorldLocationContext & arContext) const;
     virtual bool IsRefAtLocation(AIWorldLocationContext & arContext, TESObjectREFR * apThatRef) const;
@@ -51,12 +51,12 @@ public:
     virtual bool GetHasFurtherTargets() const;
     virtual void AdvanceToNextTarget();
     virtual int GetCount() const;
-    virtual void InitItem(TESForm *);
-    virtual void Load(TESFile *);
-    virtual void Copy(const IPackageData *);
-    virtual bool Compare(const IPackageData *) const;
+    virtual void InitItem(TESForm *) {}
+    virtual void Load(TESFile *) {}
+    virtual void Copy(const IPackageData *) {}
+    virtual bool Compare(const IPackageData *) const { return true; }
     virtual bool Validate(BGSPackageDataValidationContext &) const;
-    virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const;
+    virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const {}
     virtual const BSFixedString & QType() const;
     ObjectListItem();
     bool operator<(const ObjectListItem & arThat) const;
@@ -109,7 +109,7 @@ public:
     virtual bool GetHasFurtherTargets() const;
     virtual void AdvanceToNextTarget();
     virtual int GetCount() const;
-    virtual ObjectListIterInterface * GetIterInterface();
+    virtual ObjectListIterInterface *GetIterInterface() { return &IterInterface; }
     bool IsEmpty() const;
     void SortedInsert(ObjectListItem & arItem);
     void Clear();

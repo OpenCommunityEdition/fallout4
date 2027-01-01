@@ -58,20 +58,20 @@ struct GlyphParam {
     };
     void Clear();
     float GetFontSize() const;
-    bool IsOptRead() const;
-    bool IsAutoFit() const;
-    bool IsBitmapFont() const;
+    bool IsOptRead() const { return Flags & 1; }
+    bool IsAutoFit() const { return (Flags >> 1) & 1; }
+    bool IsBitmapFont() const { return (Flags >> 8) & 1; }
     float GetStretch() const;
     bool GetUseRaster() const;
-    bool IsFauxBold() const;
-    bool IsFauxItalic() const;
-    bool IsKnockOut() const;
+    bool IsFauxBold() const { return (Flags >> 3) & 1; }
+    bool IsFauxItalic() const { return (Flags >> 4) & 1; }
+    bool IsKnockOut() const { return (Flags >> 5) & 1; }
     bool IsHiddenObject() const;
     bool IsFineBlur() const;
     float GetBlurX() const;
     float GetBlurY() const;
     float GetBlurStrength() const;
-    unsigned int GetOutline() const;
+    unsigned int GetOutline() const { return Flags >> 12; }
     void SetFontSize(float);
     void SetOptRead(bool);
     void SetAutoFit(bool);

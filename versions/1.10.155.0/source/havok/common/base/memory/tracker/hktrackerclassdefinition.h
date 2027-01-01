@@ -1,20 +1,16 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/memory/tracker/hkmemorytracker.h"
 
 class hkTrackerTypeInit;
 
 class hkTrackerTypeInit {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTrackerTypeInit);
     hkTrackerTypeInit(const hkMemoryTracker::TypeDefinition &);
     static void registerTypes(hkMemoryTracker *);
 protected:
-    static hkTrackerTypeInit * s_initLinkedList;
-    const hkMemoryTracker::TypeDefinition & m_definition;  // 0x0
-    hkTrackerTypeInit * m_next;  // 0x8
+    static hkTrackerTypeInit *s_initLinkedList;
+    const hkMemoryTracker::TypeDefinition &m_definition;
+    hkTrackerTypeInit *m_next;
 };

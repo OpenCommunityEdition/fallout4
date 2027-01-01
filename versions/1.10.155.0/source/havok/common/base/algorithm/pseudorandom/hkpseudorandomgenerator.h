@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkQuaternionf;
 class hkRotationf;
@@ -6,14 +7,12 @@ class hkVector4f;
 
 class hkPseudoRandomGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkPseudoRandomGenerator);
     hkPseudoRandomGenerator(int);
-    void setSeed(int s);
+    void setSeed(int s) {
+        m_seed = s;
+        m_current = s;
+    }
     int getSeed();
     int getCurrent();
     unsigned int getRand32();
@@ -31,6 +30,6 @@ public:
     void getRandomPointInTriangle(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
     void randomizeMemory(void *, int);
 private:
-    unsigned int m_seed;  // 0x0
-    unsigned int m_current;  // 0x4
+    unsigned int m_seed;
+    unsigned int m_current;
 };

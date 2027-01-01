@@ -51,24 +51,24 @@ public:
     bool QFlag(int aFlags) const;
     bool QFlags(int) const;
     void SetFlag(int aFlags, bool abValue);
-    void SetInvalid();
-    bool IsValid() const;
+    void SetInvalid() { iThreatID = 0; }
+    bool IsValid() const { return iThreatID != 0; }
     bool Update();
     bool CheckDangerous(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
     bool CheckVelocityDirection(const NiPoint3 & arLocation) const;
     bool CheckCollision(Actor * apActor, const NiPoint3 & arLocation, float afStartTime, float afEndTime) const;
     bool CheckCollision(const CombatMathUtilities::Shape & arShape, float afStartTime, float afEndTime) const;
-    const NiPoint3 & QThreatLocation() const;
-    const NiPoint3 & QThreatLinearVelocity() const;
+    const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
+    const NiPoint3 & QThreatLinearVelocity() const { return CachedLinearVelocity; }
     float GetThreatSpeed() const;
-    unsigned int QThreatID() const;
+    unsigned int QThreatID() const { return iThreatID; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QThreatRef() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const;
-    float QRadius() const;
-    float QDamage() const;
+    float QRadius() const { return fRadius; }
+    float QDamage() const { return fDamage; }
     float QLength() const;
     float QHeight() const;
-    float QGravity() const;
+    float QGravity() const { return fGravity; }
     AITimeStamp QStartTime() const;
     AITimeStamp QEndTime() const;
     bool CheckActive(float afStartTime, float afEndTime) const;

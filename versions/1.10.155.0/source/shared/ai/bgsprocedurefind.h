@@ -13,23 +13,25 @@ class IAIWorldLocation;
 class IProcedureTreeExecState;
 class TESObjectREFR;
 
-class BGSProcedureFind : public BGSProcedureTyped<BGSProcedureBase, &kProcedureFindParamTypes> {
+extern const BGSProcedureParamInfo kProcedureFindParamTypes[];
+
+class BGSProcedureFind : public BGSProcedureTyped<BGSProcedureBase, kProcedureFindParamTypes> {
 public:
-    BGSProcedureFind();
-    virtual ~BGSProcedureFind();
+    BGSProcedureFind() {}
+    virtual ~BGSProcedureFind() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
     virtual void InitActorAnimPose(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     static void InitSDM();
     static bool EvaluateReferenceforFind(TESObjectREFR * apCandidateRef, __int64 aiFilterData);
 };
 
 class BGSProcedureFindExecState : public BGSTypedItem<BGSProcedureFindExecState, IProcedureTreeExecState> {
 public:
-    BGSProcedureFindExecState();
+    BGSProcedureFindExecState() : pLocation(0), fRepeatSearchDelay(0.0f), bInitializing(true) {}
     virtual ~BGSProcedureFindExecState();
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

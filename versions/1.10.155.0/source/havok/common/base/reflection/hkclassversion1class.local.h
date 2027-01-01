@@ -1,7 +1,7 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
 
 class hkClass;
 class hkClassEnum;
@@ -12,49 +12,39 @@ struct hkInternalClassMember;
 
 class hkClassVersion1 {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassVersion1);
+    static const hkClass &staticClass();
     hkClassVersion1();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    const char * m_name;  // 0x0
-    const hkClass * m_parent;  // 0x8
-    int m_objectSize;  // 0x10
-    int m_numImplementedInterfaces;  // 0x14
-    const hkClassEnumVersion1 * m_declaredEnums;  // 0x18
-    int m_numDeclaredEnums;  // 0x20
-    const hkClassMember * m_declaredMembers;  // 0x28
-    int m_numDeclaredMembers;  // 0x30
-    hkBool m_hasVtable;  // 0x34
-    char m_padToSizeOfClass[7];  // 0x35
+    const char *m_name;
+    const hkClass *m_parent;
+    int m_objectSize;
+    int m_numImplementedInterfaces;
+    const hkClassEnumVersion1 *m_declaredEnums;
+    int m_numDeclaredEnums;
+    const hkClassMember *m_declaredMembers;
+    int m_numDeclaredMembers;
+    hkBool m_hasVtable;
+    char m_padToSizeOfClass[7];
 };
 
 class hkClassVersion2 {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassVersion2);
+    static const hkClass &staticClass();
     hkClassVersion2();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    const char * m_name;  // 0x0
-    const hkClass * m_parent;  // 0x8
-    int m_objectSize;  // 0x10
-    int m_numImplementedInterfaces;  // 0x14
-    const hkClassEnumVersion1 * m_declaredEnums;  // 0x18
-    int m_numDeclaredEnums;  // 0x20
-    const hkClassMember * m_declaredMembers;  // 0x28
-    int m_numDeclaredMembers;  // 0x30
-    void * m_defaults;  // 0x38
+    const char *m_name;
+    const hkClass *m_parent;
+    int m_objectSize;
+    int m_numImplementedInterfaces;
+    const hkClassEnumVersion1 *m_declaredEnums;
+    int m_numDeclaredEnums;
+    const hkClassMember *m_declaredMembers;
+    int m_numDeclaredMembers;
+    void *m_defaults;
 };
 
 class hkClassMemberVersion1 {
@@ -111,51 +101,36 @@ public:
         SOFT_MAX = 16,
         RANGE_MAX = 32,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassMemberVersion1);
+    static const hkClass &staticClass();
     hkClassMemberVersion1();
-    static const hkInternalClassMember Members[0];
-    const char * m_name;  // 0x0
-    const hkClass * m_class;  // 0x8
-    const hkClassEnumVersion1 * m_enum;  // 0x10
-    hkEnum<hkClassMemberVersion1::Type, unsigned char> m_type;  // 0x18
-    hkEnum<hkClassMemberVersion1::Type, unsigned char> m_subtype;  // 0x19
-    short m_cArraySize;  // 0x1a
-    unsigned short m_flags;  // 0x1c
-    unsigned short m_offset;  // 0x1e
+    static const hkInternalClassMember Members[];
+    const char *m_name;
+    const hkClass *m_class;
+    const hkClassEnumVersion1 *m_enum;
+    hkEnum<Type, unsigned char> m_type;
+    hkEnum<Type, unsigned char> m_subtype;
+    short m_cArraySize;
+    unsigned short m_flags;
+    unsigned short m_offset;
 };
 
 class hkClassEnumVersion1 {
 public:
     class Item {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
-        static const hkInternalClassMember Members[0];
-        int m_value;  // 0x0
-        const char * m_name;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Item);
+        static const hkClass &staticClass();
+        static const hkInternalClassMember Members[];
+        int m_value;
+        const char *m_name;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
-    const char * m_name;  // 0x0
-    const hkClassEnumVersion1::Item * m_items;  // 0x8
-    int m_numItems;  // 0x10
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassEnumVersion1);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
+    const char *m_name;
+    const Item *m_items;
+    int m_numItems;
 };
 
 class hkClassMemberVersion3 {
@@ -213,36 +188,26 @@ public:
         DEPRECATED_ENUM_32 = 32,
     };
     struct TypeProperties {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkEnum<hkClassMember::Type, unsigned char> m_type;  // 0x0
-        const char * m_name;  // 0x8
-        short m_size;  // 0x10
-        short m_align;  // 0x12
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TypeProperties);
+        hkEnum<hkClassMember::Type, unsigned char> m_type;
+        const char *m_name;
+        short m_size;
+        short m_align;
     };
-    typedef hkFlags<hkClassMemberVersion3::FlagValues, unsigned short> Flags;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
+    typedef hkFlags<FlagValues, unsigned short> Flags;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassMemberVersion3);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
 private:
-    const char * m_name;  // 0x0
-    const hkClass * m_class;  // 0x8
-    const hkClassEnum * m_enum;  // 0x10
-    hkEnum<hkClassMemberVersion3::Type, unsigned char> m_type;  // 0x18
-    hkEnum<hkClassMemberVersion3::Type, unsigned char> m_subtype;  // 0x19
-    short m_cArraySize;  // 0x1a
-    hkFlags<hkClassMemberVersion3::FlagValues, unsigned short> m_flags;  // 0x1c
-    unsigned short m_offset;  // 0x1e
-    const hkCustomAttributes * m_attributes;  // 0x20
+    const char *m_name;
+    const hkClass *m_class;
+    const hkClassEnum *m_enum;
+    hkEnum<Type, unsigned char> m_type;
+    hkEnum<Type, unsigned char> m_subtype;
+    short m_cArraySize;
+    hkFlags<FlagValues, unsigned short> m_flags;
+    unsigned short m_offset;
+    const hkCustomAttributes *m_attributes;
 };
 
 class hkClassVersion3 {
@@ -254,26 +219,21 @@ public:
         FLAGS_NONE,
         FLAGS_NOT_SERIALIZABLE,
     };
-    typedef hkFlags<hkClassVersion3::FlagValues, unsigned int> Flags;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
+    typedef hkFlags<FlagValues, unsigned int> Flags;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassVersion3);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
 protected:
-    const char * m_name;  // 0x0
-    const hkClass * m_parent;  // 0x8
-    int m_objectSize;  // 0x10
-    int m_numImplementedInterfaces;  // 0x14
-    const hkClassEnum * m_declaredEnums;  // 0x18
-    int m_numDeclaredEnums;  // 0x20
-    const hkClassMember * m_declaredMembers;  // 0x28
-    int m_numDeclaredMembers;  // 0x30
-    const void * m_defaults;  // 0x38
-    const hkCustomAttributes * m_attributes;  // 0x40
-    hkFlags<hkClassVersion3::FlagValues, unsigned int> m_flags;  // 0x48
-    int m_describedVersion;  // 0x4c
+    const char *m_name;
+    const hkClass *m_parent;
+    int m_objectSize;
+    int m_numImplementedInterfaces;
+    const hkClassEnum *m_declaredEnums;
+    int m_numDeclaredEnums;
+    const hkClassMember *m_declaredMembers;
+    int m_numDeclaredMembers;
+    const void *m_defaults;
+    const hkCustomAttributes *m_attributes;
+    hkFlags<FlagValues, unsigned int> m_flags;
+    int m_describedVersion;
 };

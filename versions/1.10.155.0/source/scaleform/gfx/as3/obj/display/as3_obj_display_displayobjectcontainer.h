@@ -20,6 +20,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo DisplayObjectContainerTI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -51,7 +57,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::DisplayObjectContainer ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::DisplayObjectContainerTI; }
 protected:
     DisplayObjectContainer(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~DisplayObjectContainer();

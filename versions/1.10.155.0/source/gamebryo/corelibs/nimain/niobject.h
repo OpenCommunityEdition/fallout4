@@ -1,5 +1,7 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -15,23 +17,22 @@ class NiControllerManager;
 class NiGeometry;
 class NiLight;
 class NiNode;
-class NiObject;
 class NiObjectGroup;
 class NiParticleSystem;
 class NiParticles;
-class NiRTTI;
 class NiStream;
 class NiSwitchNode;
 class NiTriBasedGeom;
 class NiTriShape;
 class NiTriStrips;
-class NiUpdateData;
 class bhkBlendCollisionObject;
 class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-template <class T> class NiPointer;
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\gamebryo\\corelibs\\nimain\\NiObject.h"
 
 enum UPDATE_FLAGS {
     UF_UPDATE_CONTROLLERS = 1,
@@ -50,100 +51,144 @@ enum UPDATE_FLAGS {
     UF_SETONUPDATE_MASK = -65536,
 };
 
+// What an update of the scene graph hands down.
 class NiUpdateData {
 public:
     class AutoFadeNodeDepth {
-        AutoFadeNodeDepth(const NiUpdateData::AutoFadeNodeDepth & arData);
+        AutoFadeNodeDepth(const AutoFadeNodeDepth &arData);
     public:
-        AutoFadeNodeDepth(NiUpdateData & arData);
-        ~AutoFadeNodeDepth();
+        AutoFadeNodeDepth(NiUpdateData &arData) : rData(arData) { rData.FadeNodeDepth++; }
+        ~AutoFadeNodeDepth() { rData.FadeNodeDepth--; }
+
     private:
-        NiUpdateData::AutoFadeNodeDepth & operator=(const NiUpdateData::AutoFadeNodeDepth &);
-        NiUpdateData & rData;  // 0x0
+        AutoFadeNodeDepth &operator=(const AutoFadeNodeDepth &);
+        NiUpdateData &rData;
     };
-    NiUpdateData(float aTime, unsigned int aFlags);
-    void Reset();
-    void ClearFlags();
-    bool GetFlag(unsigned int aFlags) const;
-    unsigned int QFlags() const;
-    void SetFlag(unsigned int aFlags, bool abTF);
-    void SetCamera(NiCamera * apCamera);
-    NiCamera * QCamera() const;
-    unsigned int QRenderObjects() const;
-    void ResetRenderObjects();
-    void AddRenderObject(unsigned int aCount);
-    unsigned int QFadeNodeDepth() const;
-    float fTime;  // 0x0
+
+    NiUpdateData(float aTime = 0.0f, unsigned int aFlags = 0) : fTime(aTime), pCamera(0), Flags(aFlags), RenderObjects(0), FadeNodeDepth(0) {}
+
+    void Reset() {
+        Flags &= ~UF_SETONUPDATE_MASK;
+        RenderObjects = 0;
+    }
+    void ClearFlags() { Flags = 0; }
+    bool GetFlag(unsigned int aFlags) const { return (Flags & aFlags) != 0; }
+    unsigned int QFlags() const { return Flags; }
+    void SetFlag(unsigned int aFlags, bool abTF) {
+        if (abTF)
+            Flags |= aFlags;
+        else
+            Flags &= ~aFlags;
+    }
+    void SetCamera(NiCamera *apCamera) { pCamera = apCamera; }
+    NiCamera *QCamera() const { return pCamera; }
+    unsigned int QRenderObjects() const { return RenderObjects; }
+    void ResetRenderObjects() { RenderObjects = 0; }
+    void AddRenderObject(unsigned int aCount) { RenderObjects += aCount; }
+    unsigned int QFadeNodeDepth() const { return FadeNodeDepth; }
+
+    float fTime;
+
 protected:
-    NiCamera * pCamera;  // 0x8
-    unsigned int Flags;  // 0x10
-    unsigned int RenderObjects;  // 0x14
-    unsigned int FadeNodeDepth;  // 0x18
+    NiCamera *pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
 };
 
 class NiObject : public NiRefObject {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiNode * IsNode();
-    virtual const NiNode * IsNode() const;
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
-    virtual NiObject * CreateClone(NiCloningProcess &);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiNode *IsNode() { return 0; }
+    virtual const NiNode *IsNode() const { return 0; }
+    virtual NiSwitchNode *IsSwitchNode() { return 0; }
+    virtual BSFadeNode *IsFadeNode() { return 0; }
+    virtual BSMultiBoundNode *IsMultiBoundNode() { return 0; }
+    virtual BSGeometry *IsGeometry() { return 0; }
+    virtual NiTriStrips *IsTriStrips() { return 0; }
+    virtual BSTriShape *IsTriShape() { return 0; }
+    virtual BSDynamicTriShape *IsDynamicTriShape() { return 0; }
+    virtual BSSegmentedTriShape *IsSegmentedTriShape() { return 0; }
+    virtual BSSubIndexTriShape *IsSubIndexTriShape() { return 0; }
+    virtual NiGeometry *IsNiGeometry() { return 0; }
+    virtual NiTriBasedGeom *IsNiTriBasedGeom() { return 0; }
+    virtual NiTriShape *IsNiTriShape() { return 0; }
+    virtual NiParticles *IsParticlesGeom() { return 0; }
+    virtual NiParticleSystem *IsParticleSystem() { return 0; }
+    virtual BSLines *IsLinesGeom() { return 0; }
+    virtual NiLight *IsLight() { return 0; }
+    virtual bhkNiCollisionObject *IsBhkNiCollisionObject() { return 0; }
+    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject() { return 0; }
+    virtual bhkRigidBody *IsBhkRigidBody() const { return 0; }
+    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint() { return 0; }
+    virtual bhkNPCollisionObject *IsbhkNPCollisionObject() { return 0; }
+    virtual NiObject *CreateClone(NiCloningProcess &);
     virtual void LoadBinary(NiStream &);
     virtual void LinkObject(NiStream &);
-    virtual bool RegisterStreamables(NiStream & stream);
+    virtual bool RegisterStreamables(NiStream &stream);
     virtual void SaveBinary(NiStream &);
-    virtual bool IsEqual(NiObject * pObject);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual bool IsEqual(NiObject *pObject);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void PostLinkObject(NiStream &);
     virtual bool StreamCanSkip();
-    virtual const NiRTTI * GetStreamableRTTI() const;
+    virtual const NiRTTI *GetStreamableRTTI() const;
     virtual unsigned int GetBlockAllocationSize() const;
-    virtual NiObjectGroup * GetGroup() const;
+    virtual NiObjectGroup *GetGroup() const;
     virtual void SetGroup(NiObjectGroup *);
-    virtual NiControllerManager * IsNiControllerManager();
-    bool IsExactKindOf(const NiRTTI * pkRTTI) const;
-    static bool IsExactKindOf(const NiRTTI * pkRTTI, const NiObject * pkObject);
-    bool IsKindOf(const NiRTTI * pkRTTI) const;
-    static bool IsKindOf(const NiRTTI * pkRTTI, const NiObject * pkObject);
-    bool IsFinalKindOf(const NiRTTI * pkRTTI) const;
-    static bool IsFinalKindOf(const NiRTTI * pkRTTI, const NiObject * pkObject);
-    NiObject * DynamicCast(const NiRTTI * pkRTTI) const;
-    static NiObject * DynamicCast(const NiRTTI * pkRTTI, const NiObject * pkObject);
-    NiObject * DynamicCastFinal(const NiRTTI *) const;
-    static NiObject * DynamicCastFinal(const NiRTTI *, const NiObject *);
-    void CopyMembers(NiObject * pDest, NiCloningProcess & kCloning);
-    static NiObject * CreateObject();
-    virtual ~NiObject();
-    NiObject * Clone(NiCloningProcess & kCloning);
-    NiObject * Clone();
-    NiObject * CreateSharedClone(NiCloningProcess & kCloning);
-    void CreateDeepCopy(NiPointer<NiObject> & aspObject);
+    virtual NiControllerManager *IsNiControllerManager();
+    bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
+    static bool IsExactKindOf(const NiRTTI *pkRTTI, const NiObject *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsExactKindOf(pkRTTI);
+    }
+    bool IsKindOf(const NiRTTI *pkRTTI) const {
+        for (const NiRTTI *pkCurrent = GetRTTI(); pkCurrent; pkCurrent = pkCurrent->GetBaseRTTI()) {
+            if (pkCurrent == pkRTTI)
+                return true;
+        }
+        return false;
+    }
+    static bool IsKindOf(const NiRTTI *pkRTTI, const NiObject *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsKindOf(pkRTTI);
+    }
+    bool IsFinalKindOf(const NiRTTI *pkRTTI) const {
+        BSASSERT(152, IsExactKindOf(pkRTTI) || !IsKindOf(pkRTTI),
+                 "A class that was assumed to have no descendants has been subclassed. Use NiIsKindOf instead of NiIsFinalKindOf for such cases.");
+        return IsExactKindOf(pkRTTI);
+    }
+    static bool IsFinalKindOf(const NiRTTI *pkRTTI, const NiObject *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsFinalKindOf(pkRTTI);
+    }
+    NiObject *DynamicCast(const NiRTTI *pkRTTI) const { return IsKindOf(pkRTTI) ? (NiObject *)this : 0; }
+    static NiObject *DynamicCast(const NiRTTI *pkRTTI, const NiObject *pkObject) {
+        if (!pkObject)
+            return 0;
+        return pkObject->DynamicCast(pkRTTI);
+    }
+    NiObject *DynamicCastFinal(const NiRTTI *pkRTTI) const { return IsFinalKindOf(pkRTTI) ? (NiObject *)this : 0; }
+    static NiObject *DynamicCastFinal(const NiRTTI *pkRTTI, const NiObject *pkObject) {
+        if (!pkObject)
+            return 0;
+        return pkObject->DynamicCastFinal(pkRTTI);
+    }
+    void CopyMembers(NiObject *pDest, NiCloningProcess &kCloning);
+    static NiObject *CreateObject();
+    virtual ~NiObject() {}
+    NiObject *Clone(NiCloningProcess &kCloning);
+    NiObject *Clone();
+    NiObject *CreateSharedClone(NiCloningProcess &kCloning);
+    void CreateDeepCopy(NiPointer<NiObject> &aspObject);
 private:
     NiObject(const NiObject &);
 protected:
     NiObject();
 private:
-    NiObject & operator=(const NiObject &);
+    NiObject &operator=(const NiObject &);
 public:
     static const NiRTTI ms_RTTI;
 };

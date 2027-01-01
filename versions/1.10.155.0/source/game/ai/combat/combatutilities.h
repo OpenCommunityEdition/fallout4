@@ -37,7 +37,7 @@ public:
         float fOffsetDistance;  // 0x4
     };
     static void Init();
-    static float GetWorldGravity();
+    static float GetWorldGravity() { return fWorldGravity; }
     static Actor * GetFacingTarget(Actor * apAttacker, float afRadius, BGSAttackData * apAttackData);
     static bool CalculateAnticipatedMeleeAttackResult(Actor * apAttacker, Actor * apTarget);
     static float GetForwardExtent(const TESObjectREFR & arRef);
@@ -98,7 +98,9 @@ public:
     static bool CheckNavmeshLocation(const BSPathingLocation & arLocation, float afRadius, unsigned char aucTraversalFlags);
     static bool CheckNavmeshLocation(BSPathingLocation & arLocation, float afRadius, unsigned char aucTraversalFlags);
     static bool FindValidNavmeshLocation(BSPathingLocation & arLocation, float afRadius, unsigned char aucTraversalFlags, BSPathingLocation & arValidLocation);
-    static bool FindValidNavmeshLocation(BSPathingLocation & arLocation, float afRadius, unsigned char aucTraversalFlags);
+    static bool FindValidNavmeshLocation(BSPathingLocation & arLocation, float afRadius, unsigned char aucTraversalFlags) {
+        return FindValidNavmeshLocation(arLocation, afRadius, aucTraversalFlags, arLocation);
+    }
     static bool CheckNavmeshLineOfSight(BSPathingLocation & arStartLocation, const NiPoint3 & arEndLocation, BSPathingLocation & arIntersection);
     static bool CheckNavmeshLineOfSight(BSPathingLocation & arStartLocation, const NiPoint3 & arEndLocation);
     static bool CheckPathingLineOfSight(BSPathingLocation & arStartLocation, const NiPoint3 & arEndLocation, BSPathingLocation & arIntersection);

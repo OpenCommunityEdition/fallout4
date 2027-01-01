@@ -22,7 +22,7 @@ template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 namespace BSAudioMonitor { class Request; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ReverbSendData {
     ReverbSendData();
@@ -48,12 +48,12 @@ public:
 };
 
 struct XAudio2Monitor {
-    `anonymous-namespace'::MonitorAPO * pDSP;  // 0x0
+    MonitorAPO * pDSP;  // 0x0
     IXAudio2SubmixVoice * pSubmixVoice;  // 0x8
 };
 
 struct MonitorReleaser {
-    BSContainer::ForEachResult operator()(`anonymous-namespace'::XAudio2Monitor &);
+    BSContainer::ForEachResult operator()(XAudio2Monitor &);
 };
 
 class BSXAudio2Graph : public IXAudio2EngineCallback {
@@ -83,7 +83,7 @@ public:
 private:
     IXAudio2 * pXAudio2;  // 0x8
     IXAudio2MasteringVoice * pMasteringVoice;  // 0x10
-    `anonymous-namespace'::ReverbSendData ReverbSendA[2];  // 0x18
+    ReverbSendData ReverbSendA[2];  // 0x18
     unsigned int uiMasterChannelMask;  // 0x128
     unsigned int uiOutputChannels;  // 0x12c
     bool bReverbInitialized;  // 0x130
@@ -91,4 +91,4 @@ private:
     bool CanMonitor;  // 0x132
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

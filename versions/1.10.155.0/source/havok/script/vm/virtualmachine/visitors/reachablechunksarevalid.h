@@ -10,9 +10,9 @@ namespace hks {
 
 class ReachableChunksAreValid : public hkbInternal::hks::ChunkVisitor {
 public:
-    virtual void visit_chunk(hkbInternal::hks::ChunkHeader *);
+    virtual void visit_chunk(hkbInternal::hks::ChunkHeader *) {}
     ReachableChunksAreValid(hkbInternal::lua_State *);
-    virtual void visit_chunk(hkbInternal::hks::GenericChunkHeader *);
+    virtual void visit_chunk(hkbInternal::hks::GenericChunkHeader *) {}
 };
 
 }  // namespace hks

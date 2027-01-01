@@ -15,12 +15,12 @@ class NiStream;
 
 class NiInterpolator : public NiObject {
 public:
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
     virtual bool IsBoolValueSupported() const;
     virtual bool IsFloatValueSupported() const;
     virtual bool IsQuaternionValueSupported() const;
@@ -29,24 +29,24 @@ public:
     virtual bool IsTransformValueSupported() const;
     virtual void Collapse();
     virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
-    virtual NiInterpolator * GetSequenceInterpolator(float aStartTime, float aEndTime);
-    virtual bool ResolveDependencies(NiAVObjectPalette * pkPalette);
+    virtual NiInterpolator *GetSequenceInterpolator(float aStartTime, float aEndTime);
+    virtual bool ResolveDependencies(NiAVObjectPalette *pkPalette);
     virtual bool SetUpDependencies();
     virtual bool AlwaysUpdate() const;
-    virtual NiBoolInterpolator * IsNiBoolInterpolator();
+    virtual NiBoolInterpolator *IsNiBoolInterpolator() { return 0; }
 private:
     virtual void GetActiveTimeRangeImpl(float &, float &) const = 0;
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiInterpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiInterpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiInterpolator();
     void ForceNextUpdate();
-    void GetActiveTimeRange(float & arBeginTime, float & arEndTime, bool aZeroRangeOnError) const;
+    void GetActiveTimeRange(float &arBeginTime, float &arEndTime, bool aZeroRangeOnError) const;
 protected:
     NiInterpolator();
     bool TimeHasChanged(float fTime);
@@ -58,5 +58,5 @@ public:
     static const NiPoint3 INVALID_POINT3;
     static const NiColorA INVALID_COLORA;
 protected:
-    float m_fLastTime;  // 0x10
+    float m_fLastTime;
 };

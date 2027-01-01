@@ -2,6 +2,7 @@
 #include "scaleform/gfx/gfx_fontcompactor.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_resource.h"
+#include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/gfx/gfx_tags.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraypaged.h"

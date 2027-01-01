@@ -55,7 +55,7 @@ public:
     const Scaleform::String & GetName() const;
     const Scaleform::String & GetLocalPath() const;
     bool SetNameAndLocalPath(const Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &);
-    void SetDataObject(Scaleform::GFx::AS3::Instances::fl::Object *);
+    void SetDataObject(Scaleform::GFx::AS3::Instances::fl::Object * pobject) { DataObj.SetPtr(pobject); }
 protected:
     bool FlushImpl(Scaleform::GFx::SharedObjectVisitor *);
 public:

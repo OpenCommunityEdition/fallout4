@@ -88,7 +88,7 @@ protected:
 public:
     virtual bool HasFrameScript() const;
     virtual bool GetFrameScript(unsigned int, Scaleform::GFx::AS3::Value *);
-    virtual bool IsMovieClip() const;
+    virtual bool IsMovieClip() const { return true; }
     long currentFrameGet();
     void currentFrameGet(long &);
     Scaleform::GFx::ASString currentFrameLabelGet();

@@ -12,14 +12,9 @@ struct hkInternalClassMember;
 class hkbLayerGeneratorInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbLayerGeneratorInternalState(hkFinishLoadedObjectFlag);
-    hkbLayerGeneratorInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbLayerGeneratorInternalState);
+    hkbLayerGeneratorInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_layerInternalStates(flag) {}
+    hkbLayerGeneratorInternalState() {}
     static const hkInternalClassMember Members[0];
     int m_numActiveLayers;  // 0x10
     hkArray<hkbLayerGenerator::LayerInternalState, hkContainerHeapAllocator> m_layerInternalStates;  // 0x18

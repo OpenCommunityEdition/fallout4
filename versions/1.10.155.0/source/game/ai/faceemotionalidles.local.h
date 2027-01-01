@@ -3,7 +3,7 @@
 class BSFixedString;
 namespace FaceEmotionalIdles { struct InstanceData; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum StateIdentifiers {
     uiBlendInC,
@@ -32,7 +32,7 @@ struct InternalInstanceData {
     unsigned char pTransitionData[28];  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace FaceEmotionalIdles {
 

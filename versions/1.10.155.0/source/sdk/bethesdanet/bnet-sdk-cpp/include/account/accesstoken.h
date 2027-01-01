@@ -2,7 +2,6 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
 namespace bnet { class AccessToken; }
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
 
 namespace bnet {
 
@@ -18,20 +17,20 @@ public:
         Undefined,
     };
 private:
-    AccessToken(bnet::_impl::FixedString<1100, 1, 1, bnet::_impl::StdAllocator<char> > &&, int);
-    AccessToken(bnet::_impl::FixedString<1100, 1, 1, bnet::_impl::StdAllocator<char> > &&, bnet::AccessToken::Type);
+    AccessToken(_impl::FixedString<1100> &&, int);
+    AccessToken(_impl::FixedString<1100> &&, AccessToken::Type);
 public:
-    AccessToken(bnet::AccessToken &&);
-    AccessToken(const bnet::AccessToken &);
+    AccessToken(AccessToken &&);
+    AccessToken(const AccessToken &);
     AccessToken();
-    bnet::AccessToken & operator=(bnet::AccessToken &&);
-    const char * GetToken() const;
-    bnet::AccessToken::Type GetType() const;
+    AccessToken &operator=(AccessToken &&);
+    const char *GetToken() const { return m_content.c_str(); }
+    AccessToken::Type GetType() const { return m_tokenType; }
     bool IsSet() const;
 private:
-    static bnet::AccessToken::Type GetTokenTypeFromStatusCode(int);
-    bnet::_impl::FixedString<1100, 1, 1, bnet::_impl::StdAllocator<char> > m_content;  // 0x0
-    bnet::AccessToken::Type m_tokenType;  // 0x470
+    static AccessToken::Type GetTokenTypeFromStatusCode(int);
+    _impl::FixedString<1100> m_content;
+    AccessToken::Type m_tokenType;
 };
 
 }  // namespace bnet

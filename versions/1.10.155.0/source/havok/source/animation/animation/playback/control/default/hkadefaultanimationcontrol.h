@@ -21,12 +21,7 @@ public:
         EASING_OUT,
         EASED_OUT,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaDefaultAnimationControl);
     hkaDefaultAnimationControl(const hkaDefaultAnimationControl &);
     hkaDefaultAnimationControl(const hkaAnimationBinding *, hkBool, int);
     virtual ~hkaDefaultAnimationControl();
@@ -50,7 +45,7 @@ public:
     void removeDefaultControlListener(hkaDefaultAnimationControlListener *);
     void setCropStartAmountLocalTime(float);
     void setCropEndAmountLocalTime(float);
-    float getCropStartAmountLocalTime();
+    float getCropStartAmountLocalTime() { return m_cropStartAmountLocalTime; }
     float getCropEndAmountLocalTime();
     virtual const hkaSkeletonMapper * getSkeletonMapper() const;
     void setSkeletonMapper(const hkaSkeletonMapper *);
@@ -80,12 +75,7 @@ protected:
 
 class hkaDefaultAnimationControlMapperData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaDefaultAnimationControlMapperData);
     hkaDefaultAnimationControlMapperData(const hkaSkeletonMapper *, const hkaAnimationBinding *);
     virtual ~hkaDefaultAnimationControlMapperData();
     const hkaSkeletonMapper * m_mapper;  // 0x10

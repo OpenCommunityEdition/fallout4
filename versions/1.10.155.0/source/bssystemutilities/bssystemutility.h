@@ -39,29 +39,29 @@ public:
     typedef void (*FocusNotificationCallback)(bool);
     typedef void (*UserAuthNotificationCallback)(int);
     virtual ~BSSystemUtility();
-    virtual void GetAuthenticationInfo(char *& astrAuthID, unsigned __int64 & aAuthIDSize);
-    virtual bool QHardwareDipSwitch(unsigned int);
+    virtual void GetAuthenticationInfo(char *& astrAuthID, unsigned __int64 & aAuthIDSize) {}
+    virtual bool QHardwareDipSwitch(unsigned int) { return false; }
 private:
-    virtual void DoInitialize(const char *, const char *, unsigned int, bool, bool);
-    virtual void DoDestroy();
-    virtual void DoUpdate();
-    virtual bool DoGetUserSignedIn() const;
+    virtual void DoInitialize(const char *, const char *, unsigned int, bool, bool) {}
+    virtual void DoDestroy() {}
+    virtual void DoUpdate() {}
+    virtual bool DoGetUserSignedIn() const { return true; }
     virtual void DoGetUserName(char * apBuffer, unsigned __int64 auiBufferSize) const;
-    virtual bool DoGetUserIcon(MemoryManager::AutoScrapBuffer &, int &, int &) const;
-    virtual void DoDisplaySelectUserDialog();
-    virtual void DoDisplayNoUserWarningDialog();
+    virtual bool DoGetUserIcon(MemoryManager::AutoScrapBuffer &, int &, int &) const { return false; }
+    virtual void DoDisplaySelectUserDialog() {}
+    virtual void DoDisplayNoUserWarningDialog() {}
     virtual void DoDisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool));
-    virtual void DoDisplayMarketplaceDialog(unsigned int);
-    virtual bool DoGetAdditionalContentIsOwned(unsigned int) const;
-    virtual bool DoGetAdditionalContentIsInstalled(unsigned int) const;
-    virtual bool DoGetAdditionalContentIsAvailable(unsigned int) const;
-    virtual bool DoGetAdditionalContentIsDownloaded(unsigned int) const;
-    virtual bool DoDeleteAdditionalContent(unsigned int);
-    virtual const char * DoGetAdditionalContentDataPrefix(unsigned int) const;
-    virtual void DoRequireMinimumProcessorResources(bool);
-    virtual bool DoSetUserFromController(BSInputDevice *);
-    virtual void DoResumeDeferredSignOut();
-    virtual void DoAuthenticateUser();
+    virtual void DoDisplayMarketplaceDialog(unsigned int) {}
+    virtual bool DoGetAdditionalContentIsOwned(unsigned int) const { return false; }
+    virtual bool DoGetAdditionalContentIsInstalled(unsigned int) const { return false; }
+    virtual bool DoGetAdditionalContentIsAvailable(unsigned int) const { return false; }
+    virtual bool DoGetAdditionalContentIsDownloaded(unsigned int) const { return false; }
+    virtual bool DoDeleteAdditionalContent(unsigned int) { return false; }
+    virtual const char * DoGetAdditionalContentDataPrefix(unsigned int) const { return ""; }
+    virtual void DoRequireMinimumProcessorResources(bool) {}
+    virtual bool DoSetUserFromController(BSInputDevice *) { return false; }
+    virtual void DoResumeDeferredSignOut() {}
+    virtual void DoAuthenticateUser() {}
 public:
     static BSSystemUtility & QInstance();
     void Initialize(const char * apcTitle, const char * apcDefaultTitleID, unsigned int auiDefaultParentalLevel, bool abAllowDiscEjectChange, bool abClearCacheDrive, const void * apTitleNetworkId, const void * apTitleNetworkSignature);
@@ -71,9 +71,9 @@ public:
     void GetUserNameA(char * apBuffer, unsigned __int64 auiBufferSize) const;
     bool GetUserIcon(MemoryManager::AutoScrapBuffer & arImage, int & arWidth, int & arHeight) const;
     void AuthenticateUser();
-    bool QUserEngaged() const;
+    bool QUserEngaged() const { return UserEngaged; }
     bool QUserDisengaged() const;
-    void DisengageUser();
+    void DisengageUser() { UserEngaged = false; }
     bool CheckAndClearDLCNewlyInstalled();
     void DisplaySelectUserDialog();
     void DisplaySelectUserDialogAsync(void (*apfnValidateCB)(bool));
@@ -98,20 +98,20 @@ public:
     BSSystemUtilitiesStrings & QSystemStringsUtility();
     BSGameDataSystemUtility & QGameDataUtility();
     BSCacheDriveSystemUtility & QCacheDriveUtility();
-    void SetEventNotificationCallback(void (*apCallback)(BSSystemUtility::EVENT_NOTIFICATION));
+    void SetEventNotificationCallback(void (*apCallback)(BSSystemUtility::EVENT_NOTIFICATION)) { pEventNotificationCallback = apCallback; }
     void SetFocusNotificationCallback(void (*)(bool));
-    void SetUserAuthNotificationCallback(void (*apCallback)(int));
+    void SetUserAuthNotificationCallback(void (*apCallback)(int)) { pUserAuthNotificationCallback = apCallback; }
     const unsigned int QMainThreadID() const;
     const bool QVisible() const;
     void SetLostFocus(bool abLostFocus);
-    const bool QLostFocus() const;
-    const bool QExitApp() const;
-    void SetMainThreadID(unsigned int aMainThreadID);
+    const bool QLostFocus() const { return bLostFocus; }
+    const bool QExitApp() const { return bExitApp; }
+    void SetMainThreadID(unsigned int aMainThreadID) { MainThreadID = aMainThreadID; }
     void RequireMinimumProcessorResources(bool aRequire);
     void SetNoUserWarningCallback(std::function<void __cdecl(void)> val);
 protected:
     BSSystemUtility();
-    void SetUserEngaged(bool aEngaged);
+    void SetUserEngaged(bool aEngaged) { UserEngaged = aEngaged; }
     static const unsigned int BSSYSTEMUTILITY_MAX_TITLE_LENGTH;
     char cTitle[128];  // 0x8
     const void * pTitleNetworkId;  // 0x88

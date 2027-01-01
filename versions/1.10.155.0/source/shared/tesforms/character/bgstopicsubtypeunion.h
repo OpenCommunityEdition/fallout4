@@ -15,8 +15,8 @@ template <class T, int U> class DynamicMemoryManagementPol;
 class BGSTopicSubtypeUnion {
 public:
     struct SaveData {
-        unsigned char eMode;  // 0x0
-        unsigned int eGeneralTopicSubtype4CCOrSpecificTopicNumericID;  // 0x4
+        unsigned char eMode;
+        unsigned int eGeneralTopicSubtype4CCOrSpecificTopicNumericID;
     };
     enum TOPIC_MODE {
         TOPIC_MODE_SPECIFIC,
@@ -24,22 +24,22 @@ public:
     };
     BGSTopicSubtypeUnion();
     ~BGSTopicSubtypeUnion();
-    TESTopicInfo * GetTopicInfo(TESObjectREFR * apSpeaker, TESObjectREFR * apTalkTarget, bool & arbDispositionFailureOut) const;
-    TESTopic * QTopicSpecific() const;
+    TESTopicInfo *GetTopicInfo(TESObjectREFR *apSpeaker, TESObjectREFR *apTalkTarget, bool &arbDispositionFailureOut) const;
+    TESTopic *QTopicSpecific() const;
     DIALOGUE_SUBTYPE QTopicSubtype() const;
-    void SetTopic(TESTopic * apTopic);
+    void SetTopic(TESTopic *apTopic);
     void SetTopicSubtype(DIALOGUE_SUBTYPE aeSubtype);
-    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> & arBuf) const;
-    void InitItem(TESForm * apOwner);
-    void Load(TESFile * apFile);
-    void Copy(const BGSTopicSubtypeUnion * apOther);
-    bool Compare(const BGSTopicSubtypeUnion * apOther) const;
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arBuf) const;
+    void InitItem(TESForm *apOwner);
+    void Load(TESFile *apFile);
+    void Copy(const BGSTopicSubtypeUnion *apOther);
+    bool Compare(const BGSTopicSubtypeUnion *apOther) const;
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
 protected:
-    BGSTopicSubtypeUnion::TOPIC_MODE eMode;  // 0x0
+    BGSTopicSubtypeUnion::TOPIC_MODE eMode;
     union {
-        DIALOGUE_SUBTYPE eGeneralTopicSubtype;  // 0x4
-        unsigned int uiSpecificTopicID;  // 0x4
+        DIALOGUE_SUBTYPE eGeneralTopicSubtype;
+        unsigned int uiSpecificTopicID;
     };
 };

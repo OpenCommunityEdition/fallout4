@@ -18,7 +18,7 @@ public:
     Scaleform::GFx::AS3::Value & Top0() const;
     Scaleform::GFx::AS3::Value & Top1() const;
     Scaleform::GFx::AS3::Value & TopN(unsigned short) const;
-    Scaleform::GFx::AS3::Value & Back();
+    Scaleform::GFx::AS3::Value & Back() { return *pCurrent; }
     const Scaleform::GFx::AS3::Value & Back() const;
     void PushBack(unsigned int);
     void PushBack(const Scaleform::GFx::AS3::Value &);
@@ -55,7 +55,7 @@ public:
     void Reserve(unsigned short);
     void ReleaseReserved(Scaleform::GFx::AS3::Value *);
     void PopReserved(Scaleform::GFx::AS3::Value *, bool);
-    Scaleform::GFx::AS3::Value * GetFirst() const;
+    Scaleform::GFx::AS3::Value * GetFirst() const { return pStack; }
 private:
     Scaleform::GFx::AS3::ValueStack::Page * AllocPage(unsigned short);
     Scaleform::GFx::AS3::ValueStack::Page * NewPage(unsigned short);

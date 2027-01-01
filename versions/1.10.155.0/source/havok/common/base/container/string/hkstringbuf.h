@@ -1,11 +1,12 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 class hkStringBuf;
 class hkStringPtr;
 struct hkContainerTempAllocator;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 
 class hkStringBuf {
 public:
@@ -13,12 +14,7 @@ public:
         REPLACE_ONE,
         REPLACE_ALL,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkStringBuf);
 private:
     hkStringBuf(char *, int, int);
 public:
@@ -28,13 +24,13 @@ public:
     hkStringBuf(const hkStringPtr &);
     hkStringBuf(const char *);
     hkStringBuf();
-    hkStringBuf & operator=(const char *);
-    hkStringBuf & operator=(const hkStringBuf &);
+    hkStringBuf &operator=(const char *);
+    hkStringBuf &operator=(const hkStringBuf &);
 private:
     void setLength(int);
 public:
     operator const char *() const;
-    const char * cString() const;
+    const char *cString() const;
     int getLength() const;
     char operator[](int) const;
     int indexOf(const char *, int, int) const;
@@ -54,9 +50,9 @@ public:
     void clear();
     void printf(const char *, ...);
     void appendPrintf(const char *, ...);
-    hkStringBuf & operator+=(const char *);
-    hkStringBuf & appendJoin(const char *, const char *, const char *, const char *, const char *, const char *);
-    hkStringBuf & setJoin(const char *, const char *, const char *, const char *, const char *, const char *);
+    hkStringBuf &operator+=(const char *);
+    hkStringBuf &appendJoin(const char *, const char *, const char *, const char *, const char *, const char *);
+    hkStringBuf &setJoin(const char *, const char *, const char *, const char *, const char *, const char *);
     void chompStart(int);
     void chompEnd(int);
     void slice(int, int);
@@ -69,12 +65,12 @@ public:
     void pathChildname();
     void pathNormalize();
     void pathExtension();
-    hkStringBuf & pathAppend(const char *, const char *, const char *);
-    unsigned int replace(const char *, const char *, hkStringBuf::ReplaceType);
-    unsigned int replace(char, char, hkStringBuf::ReplaceType);
+    hkStringBuf &pathAppend(const char *, const char *, const char *);
+    unsigned int replace(const char *, const char *, ReplaceType);
+    unsigned int replace(char, char, ReplaceType);
     void lowerCase();
     void upperCase();
-    hkArray<char, hkContainerTempAllocator> & getArray();
+    hkArray<char, hkContainerTempAllocator> &getArray();
 private:
-    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;  // 0x0
+    hkInplaceArray<char, 128, hkContainerTempAllocator> m_string;
 };

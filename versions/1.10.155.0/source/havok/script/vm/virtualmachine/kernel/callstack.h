@@ -33,9 +33,15 @@ public:
     hkbInternal::HksObject * functionReturn(hkbInternal::lua_State *, int, hkbInternal::HksObject *, bool);
     void functionTailCall(hkbInternal::lua_State *, hkbInternal::HksObject *, hkbInternal::HksObject *);
     void saveCurrentPC(const hkbInternal::hksInstruction *);
-    int getLevel() const;
-    hkbInternal::hks::CallStack::ActivationRecord * getFirstRecord() const;
-    unsigned __int64 getAllocatedSize() const;
+    int getLevel() const { return static_cast<int>(m_current - m_records); }
+    hkbInternal::hks::CallStack::ActivationRecord * getFirstRecord() const { return m_records; }
+
+    unsigned __int64 getAllocatedSize() const {
+        if (!m_records)
+            return 0;
+        return (m_lastrecord - m_records) * sizeof(ActivationRecord);
+    }
+
     hkbInternal::HksObject * getBase(hkbInternal::lua_State *, int) const;
     hkbInternal::HksObject * getTop(hkbInternal::lua_State *, int) const;
     hkbInternal::HksObject * getFunction(hkbInternal::lua_State *, int) const;

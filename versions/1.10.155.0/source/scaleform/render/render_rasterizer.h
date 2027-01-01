@@ -29,30 +29,30 @@ public:
     void SetFillRule(Scaleform::Render::Rasterizer::FillRuleType);
     Scaleform::Render::Rasterizer::FillRuleType GetFillRule() const;
     void SetGamma1(float);
-    float GetGamma1() const;
+    float GetGamma1() const { return Gamma1; }
     void SetGamma2(float);
     float GetGamma2() const;
     virtual void Clear();
     void MoveTo(float, float);
     void LineTo(float, float);
     virtual void AddVertex(float, float);
-    virtual float GetLastX() const;
-    virtual float GetLastY() const;
+    virtual float GetLastX() const { return LastXf; }
+    virtual float GetLastY() const { return LastYf; }
     virtual void ClosePath();
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
-    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
     virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
-    virtual unsigned int GetVertexCount() const;
-    virtual unsigned int GetMeshCount() const;
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
-    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
-    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
-    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
-    int GetMinX() const;
-    int GetMinY() const;
-    int GetMaxX() const;
-    int GetMaxY() const;
+    virtual unsigned int GetVertexCount() const { return 0; }
+    virtual unsigned int GetMeshCount() const { return 0; }
+    virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const { return 0; }
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const {}
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const { return 0; }
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const {}
+    int GetMinX() const { return MinX; }
+    int GetMinY() const { return MinY; }
+    int GetMaxX() const { return MaxX; }
+    int GetMaxY() const { return MaxY; }
     unsigned __int64 GetNumScanlines() const;
     bool SortCells();
     void SweepScanline(unsigned int, unsigned char *, unsigned int, int) const;

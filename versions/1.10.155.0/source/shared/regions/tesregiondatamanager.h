@@ -13,8 +13,8 @@ class TESRegionDataWeather;
 
 class TESRegionDataManager {
 public:
-    virtual ~TESRegionDataManager();
-    virtual TESRegion * GetLastLoadedRegion() const;
+    virtual ~TESRegionDataManager() {}
+    virtual TESRegion * GetLastLoadedRegion() const { return pLastLoadedRegion; }
     virtual TESRegionData * ConstructRegionData(REGION_DATA_ID aType) const;
     virtual TESRegionDataObjects * IsRegionDataObjects(TESRegionData * apData) const;
     virtual TESRegionDataWeather * IsRegionDataWeather(TESRegionData * apData) const;

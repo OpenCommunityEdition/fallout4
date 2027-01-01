@@ -14,32 +14,32 @@ class TESTopicInfo;
 
 class DialogueResponse {
 public:
-    DialogueResponse(TESTopic * apTopic, TESTopicInfo * apInfo, TESObjectREFR * apSpeaker, TESResponse * apResponse, TESQuest * apQuest);
+    DialogueResponse(TESTopic *apTopic, TESTopicInfo *apInfo, TESObjectREFR *apSpeaker, TESResponse *apResponse, TESQuest *apQuest);
     DialogueResponse();
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    const BSFixedStringCS & GetText() const;
-    BGSKeyword * GetAnimArchTypeKeyword() const;
-    const BSFixedString & GetVoice() const;
-    BGSSoundDescriptorForm * GetVoiceSound() const;
-    bool GetUseEmotion() const;
-    unsigned short GetInterruptPercent() const;
-    TESIdleForm * GetSpeakerIdle() const;
-    TESIdleForm * GetListenerIdle() const;
-    bool QSoundLip() const;
-    void SetSoundLip(bool abVal);
-    bool QEndOnSceneEnd() const;
-    void SetText(const BSFixedStringCS & acText);
-    void SetVoiceFile(const BSFixedString & acVoice);
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    const BSFixedStringCS &GetText() const { return cText; }
+    BGSKeyword *GetAnimArchTypeKeyword() const { return pAnimFaceArchType; }
+    const BSFixedString &GetVoice() const { return strVoice; }
+    BGSSoundDescriptorForm *GetVoiceSound() const { return pVoiceSound; }
+    bool GetUseEmotion() const { return bUseEmotion; }
+    unsigned short GetInterruptPercent() const { return uiPercent; }
+    TESIdleForm *GetSpeakerIdle() const { return pSpeakerIdle; }
+    TESIdleForm *GetListenerIdle() const;
+    bool QSoundLip() const { return bSoundLip; }
+    void SetSoundLip(bool abVal) { bSoundLip = abVal; }
+    bool QEndOnSceneEnd() const { return bEndonSceneEnd; }
+    void SetText(const BSFixedStringCS &acText) { cText = acText; }
+    void SetVoiceFile(const BSFixedString &acVoice) { strVoice = acVoice; }
 private:
-    BSFixedStringCS cText;  // 0x0
-    BGSKeyword * pAnimFaceArchType;  // 0x8
-    unsigned short uiPercent;  // 0x10
-    BSFixedString strVoice;  // 0x18
-    TESIdleForm * pSpeakerIdle;  // 0x20
-    TESIdleForm * pListenIdle;  // 0x28
-    BGSSoundDescriptorForm * pVoiceSound;  // 0x30
-    bool bUseEmotion;  // 0x38
-    bool bSoundLip;  // 0x39
-    bool bEndonSceneEnd;  // 0x3a
+    BSFixedStringCS cText;
+    BGSKeyword *pAnimFaceArchType;
+    unsigned short uiPercent;
+    BSFixedString strVoice;
+    TESIdleForm *pSpeakerIdle;
+    TESIdleForm *pListenIdle;
+    BGSSoundDescriptorForm *pVoiceSound;
+    bool bUseEmotion;
+    bool bSoundLip;
+    bool bEndonSceneEnd;
 };

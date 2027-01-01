@@ -11,7 +11,7 @@ class NiStream;
 
 class BSEyeCenterExtraData : public NiFloatsExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BSEyeCenterExtraData * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -23,7 +23,7 @@ public:
     BSEyeCenterExtraData(const NiPoint3 * apCenter0, const NiPoint3 * apCenter1);
     BSEyeCenterExtraData();
     const NiPoint3 * QData(unsigned int auiIndex) const;
-    virtual bool KeepForExport() const;
+    virtual bool KeepForExport() const { return true; }
     static const NiRTTI ms_RTTI;
     static BSFixedString Key;
 };

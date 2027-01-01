@@ -3,18 +3,18 @@
 
 class BGSSaveGameBuffer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ItemPairSaver {
 private:
-    ItemPairSaver(const `anonymous-namespace'::ItemPairSaver &);
+    ItemPairSaver(const ItemPairSaver &);
     ItemPairSaver();
 public:
     ItemPairSaver(BGSSaveGameBuffer *);
     BSContainer::ForEachResult operator()(unsigned __int64);
 private:
-    `anonymous-namespace'::ItemPairSaver & operator=(const `anonymous-namespace'::ItemPairSaver &);
+    ItemPairSaver & operator=(const ItemPairSaver &);
     BGSSaveGameBuffer * apSaveGameBuffer;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

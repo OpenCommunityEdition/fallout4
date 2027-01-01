@@ -15,7 +15,7 @@ public:
         TimedOut,
         Continue,
     };
-    virtual ~BGSStoryManagerTreeVisitor();
+    virtual ~BGSStoryManagerTreeVisitor() {}
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitBranchNode(BGSStoryManagerBranchNode &) = 0;
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitQuestNode(BGSStoryManagerQuestNode &, bool) = 0;
     virtual BGSStoryManagerTreeVisitor::VisitControl VisitQuest(TESQuest &) = 0;

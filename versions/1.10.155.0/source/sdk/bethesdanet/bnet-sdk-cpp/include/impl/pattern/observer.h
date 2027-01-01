@@ -1,63 +1,101 @@
 #pragma once
+#include <utility>
 #include "bsplatform/bsplatformenums.h"
-
-namespace bnet { namespace _impl { class AsyncOperation; class SharedMutex; template <class T, class U> class Observable; template <class T> class Observer; }}
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/thread/scopedmutex.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/thread/sharedmutex.h"
 
 namespace bnet {
 
 namespace _impl {
 
-template <class T>
+template <class T, class MutexT> class LockedPtr;
+template <class T, class MutexT> class ConstLockedPtr;
+
+// Follows an Observable, which may end first and then leaves its state here. Both share the mutex.
+template <class ObservableT>
 class Observer {
 public:
-    typedef bnet::_impl::LockedPtr<bnet::_impl::AsyncOperation, bnet::_impl::SharedMutex> InstancePtrT;
-    typedef bnet::_impl::ConstLockedPtr<bnet::_impl::AsyncOperation, bnet::_impl::SharedMutex> ConstInstancePtrT;
-    // TODO Observer: DEPENDENT Observer(const bnet::_impl::Observer<T> &)
-    // TODO Observer: DEPENDENT Observer(bnet::_impl::Observer<T> &&)
-    // TODO Observer: DEPENDENT Observer(T *)
-    // TODO Observer: DEPENDENT Observer(bnet::BNetError &&)
-    // TODO Observer: DEPENDENT Observer()
-    // TODO ~Observer: DEPENDENT ~Observer()
+    typedef typename ObservableT::TerminationStateT TerminationStateT;
+    typedef LockedPtr<typename ObservableT::ObservedT, SharedMutex> InstancePtrT;
+    typedef ConstLockedPtr<typename ObservableT::ObservedT, SharedMutex> ConstInstancePtrT;
+
+    Observer();
+    Observer(TerminationStateT &&terminationState);
+    Observer(ObservableT *observable);
+    Observer(Observer &&other);
+
+    ~Observer() {
+        Release();
+    }
+
 private:
-    bnet::_impl::Observer<T> & operator=(const bnet::_impl::Observer<T> &);
+    Observer(const Observer &other);
+    Observer &operator=(const Observer &other);
+
 public:
-    bnet::_impl::Observer<T> & operator=(bnet::_impl::Observer<T> &&);
-    // TODO IsValid: DEPENDENT IsValid()
-    // TODO IsAlive: DEPENDENT IsAlive()
-    const bnet::BNetError & GetTerminationState() const;
-    bnet::BNetError && MoveTerminationState();
-    bnet::_impl::ConstLockedPtr<bnet::_impl::AsyncOperation, bnet::_impl::SharedMutex> Get() const;
-    bnet::_impl::LockedPtr<bnet::_impl::AsyncOperation, bnet::_impl::SharedMutex> Get();
-    // TODO Release: DEPENDENT Release()
-    // TODO OnObservableDestruction: DEPENDENT OnObservableDestruction(bnet::BNetError &&)
+    Observer &operator=(Observer &&other);
+
+    bool IsValid() const;
+    bool IsAlive() const;
+    const TerminationStateT &GetTerminationState() const;
+    TerminationStateT &&MoveTerminationState();
+    ConstInstancePtrT Get() const;
+    InstancePtrT Get();
+
+    void Release() {
+        if (m_mutex) {
+            {
+                ScopedMutex<SharedMutex> mutex(m_mutex);
+                if (m_observable)
+                    m_observable->OnObserverDestruction();
+                m_observable = nullptr;
+            }
+            m_mutex->Release();
+            m_mutex = nullptr;
+        }
+    }
+
+    void OnObservableDestruction(TerminationStateT &&terminationState);
+
 private:
-    T * m_observable;
-    bnet::BNetError m_terminationState;
-    bnet::_impl::SharedMutex * m_mutex;
+    ObservableT *m_observable;
+    TerminationStateT m_terminationState;
+    SharedMutex *m_mutex;
 };
 
-template <class T, class U>
+template <class T, class TerminationState>
 class Observable : public T {
 public:
-    typedef U TerminationStateT;
+    typedef TerminationState TerminationStateT;
     typedef T ObservedT;
-    typedef bnet::_impl::Observable<T, U> TypeT;
-    typedef bnet::_impl::Observer<bnet::_impl::Observable<T, U> > ObserverT;
-    typedef bnet::_impl::LockedPtr<T, bnet::_impl::SharedMutex> InstancePtrT;
-    typedef bnet::_impl::ConstLockedPtr<T, bnet::_impl::SharedMutex> ConstInstancePtrT;
-    // TODO Observable: DEPENDENT Observable()
-    // TODO ~Observable: DEPENDENT ~Observable()
-    // TODO SetTerminationState: DEPENDENT SetTerminationState(U)
-    // TODO StartDestruction: DEPENDENT StartDestruction()
+    typedef Observable<T, TerminationState> TypeT;
+    typedef Observer<TypeT> ObserverT;
+    typedef LockedPtr<T, SharedMutex> InstancePtrT;
+    typedef ConstLockedPtr<T, SharedMutex> ConstInstancePtrT;
+
+    Observable();
+    ~Observable();
+
+    void SetTerminationState(TerminationState terminationState);
+    void StartDestruction();
+
 private:
-    bnet::_impl::ConstLockedPtr<T, bnet::_impl::SharedMutex> Get() const;
-    bnet::_impl::LockedPtr<T, bnet::_impl::SharedMutex> Get();
-    // TODO SetObserver: DEPENDENT SetObserver(bnet::_impl::Observer<bnet::_impl::Observable<T, U> > *)
-    // TODO OnObserverDestruction: DEPENDENT OnObserverDestruction()
-    // TODO Destroy: DEPENDENT Destroy()
-    bnet::_impl::Observer<bnet::_impl::Observable<T, U> > * m_observer;
-    bnet::_impl::SharedMutex * m_mutex;
-    U m_terminationState;
+    friend class Observer<Observable<T, TerminationState> >;
+
+    ConstInstancePtrT Get() const;
+    InstancePtrT Get();
+    void SetObserver(ObserverT *observer);
+
+    void OnObserverDestruction() {
+        ScopedMutex<SharedMutex> mutex(m_mutex);
+        m_observer = nullptr;
+    }
+
+    void Destroy();
+
+    ObserverT *m_observer;
+    SharedMutex *m_mutex;
+    TerminationState m_terminationState;
 };
 
 }  // namespace _impl

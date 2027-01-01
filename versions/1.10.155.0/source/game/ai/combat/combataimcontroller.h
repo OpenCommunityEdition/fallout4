@@ -81,9 +81,9 @@ public:
     virtual bool CheckAim(const ActorStance &, const NiPoint3 &, const NiPoint3 &);
     virtual bool CheckAim(const ActorStance &, const NiPoint3 &, TESObjectREFR &);
     virtual bool CheckExactAim(const ActorStance &, const NiPoint3 &, const NiPoint3 &, const NiPoint3 &);
-    virtual const NiPoint3 & GetTargetLocation() const;
+    virtual const NiPoint3 & GetTargetLocation() const { return AimLocation; }
     virtual void Update();
-    virtual void ClearCombatController();
+    virtual void ClearCombatController() { pCombatController = 0; }
     virtual CombatAimController * Clone() const;
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     bool QFlag(int aFlags) const;
@@ -95,12 +95,15 @@ public:
     virtual ~CombatAimController();
     void SetAim(const NiPoint3 & arAimLocation);
     void ClearAim();
-    const NiPoint3 & QAimLocation() const;
+    const NiPoint3 & QAimLocation() const { return AimLocation; }
     bool QActive() const;
     void SetInactive(bool abInactive);
-    void SetPriority(CombatAimController::PRIORITY aePriority);
-    unsigned int GetCurrentPriority() const;
-    unsigned int GetPriority() const;
+    void SetPriority(CombatAimController::PRIORITY aePriority) {
+        ePriority = aePriority;
+        eCurrentPriority = aePriority;
+    }
+    unsigned int GetCurrentPriority() const { return CalculatePriority(eCurrentPriority); }
+    unsigned int GetPriority() const { return CalculatePriority(ePriority); }
     unsigned int CalculatePriority(CombatAimController::PRIORITY aePriority) const;
     void Enable();
     void Disable();
@@ -109,7 +112,7 @@ public:
     bool QAimEnabled() const;
     void SetOwnerID(TESForm * apForm, unsigned int auiID);
     void SetOwnerID(unsigned int);
-    unsigned int QOwnerID() const;
+    unsigned int QOwnerID() const { return uiOwnerID; }
     BGSEquipIndex QEquipIndex() const;
     void Start();
     bool CheckShouldUpdate() const;
@@ -137,8 +140,8 @@ public:
     void TargetChanged();
     void Register();
     void Unregister();
-    void SetCombatController(CombatController * apCombatController);
-    CombatController * QCombatController() const;
+    void SetCombatController(CombatController * apCombatController) { pCombatController = apCombatController; }
+    CombatController * QCombatController() const { return pCombatController; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
@@ -203,17 +206,17 @@ public:
     bool CheckExactAim(Actor & arAttacker, TESObjectREFR & arTarget, const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arRotation, const NiPoint3 & arTargetAimLocation);
     virtual bool CheckExactAim(const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arRotation, const NiPoint3 & arTargetAimLocation);
     bool CheckProjectileAim(Actor * apAttacker, TESObjectREFR * apTarget, const NiPoint3 & arFireLocation, const NiPoint3 & arAimLocation, const NiPoint3 & arTargetLocation) const;
-    virtual const NiPoint3 & GetTargetLocation() const;
-    void SetFireTime(float afFireTime);
-    float QFireTime() const;
-    const NiPoint3 & QImpactLocation() const;
-    float QImpactTime() const;
+    virtual const NiPoint3 & GetTargetLocation() const { return TargetLocation; }
+    void SetFireTime(float afFireTime) { fFireTime = afFireTime; }
+    float QFireTime() const { return fFireTime; }
+    const NiPoint3 & QImpactLocation() const { return TargetLocation; }
+    float QImpactTime() const { return fImpactTime; }
     void SetProjectileSpeed(float);
-    void SetProjectileDelay(float afDelay);
-    void SetAimVariance(float afValue);
+    void SetProjectileDelay(float afDelay) { fProjectileDelay = afDelay; }
+    void SetAimVariance(float afValue) { fAimVariance = afValue; }
     void SetMinRange(float afValue);
     void SetMaxRange(float afValue);
-    const CombatRange & QRange() const;
+    const CombatRange & QRange() const { return Range; }
     void StartFiring();
     void StopFiring();
     void SetReady(bool abReady);

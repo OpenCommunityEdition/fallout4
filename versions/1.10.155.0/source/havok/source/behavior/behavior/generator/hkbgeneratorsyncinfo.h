@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
@@ -11,28 +12,18 @@ struct hkInternalClassMember;
 class hkbGeneratorSyncInfo {
 public:
     struct SyncPoint {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SyncPoint);
         static const hkClass & staticClass();
-        SyncPoint();
+        SyncPoint() {}
         void init();
         static const hkInternalClassMember Members[0];
         int m_id;  // 0x0
         float m_time;  // 0x4
     };
     struct ActiveInterval {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ActiveInterval);
         static const hkClass & staticClass();
-        ActiveInterval(hkFinishLoadedObjectFlag);
+        ActiveInterval(hkFinishLoadedObjectFlag flag) {}
         ActiveInterval();
         bool isValid() const;
         void reset();
@@ -40,21 +31,16 @@ public:
         hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];  // 0x0
         float m_fraction;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGeneratorSyncInfo);
     static const hkClass & staticClass();
-    hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag);
+    hkbGeneratorSyncInfo(hkFinishLoadedObjectFlag flag) : m_activeInterval(flag) {}
     hkbGeneratorSyncInfo(const hkbGeneratorSyncInfo &);
     hkbGeneratorSyncInfo();
     void operator=(const hkbGeneratorSyncInfo &);
     void setUnsyncable();
     bool canSync() const;
     bool isAdditive() const;
-    float getDuration() const;
+    float getDuration() const { return m_duration; }
     void mirrorSyncInfo(const hkbContext &);
     bool computeActiveIntervalFromCommonPoints(int *, int);
     bool computeActiveIntervalFromOther(const hkbGeneratorSyncInfo &, bool);
@@ -81,14 +67,9 @@ public:
 
 class hkbReferencedGeneratorSyncInfo : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbReferencedGeneratorSyncInfo);
     static const hkClass & staticClass();
-    hkbReferencedGeneratorSyncInfo(hkFinishLoadedObjectFlag);
+    hkbReferencedGeneratorSyncInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_syncInfo(flag) {}
     hkbReferencedGeneratorSyncInfo(const hkbGeneratorSyncInfo &);
     static const hkInternalClassMember Members[0];
     hkbGeneratorSyncInfo m_syncInfo;  // 0x10

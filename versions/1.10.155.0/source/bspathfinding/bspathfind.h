@@ -64,9 +64,12 @@ struct FindTriangleForLocationFilter {
 struct FindTriangleForLocationFilterCheckDeltaZ : public FindTriangleForLocationFilter {
     FindTriangleForLocationFilterCheckDeltaZ(float afMaxDistAbove, float afMaxDistBelow);
     FindTriangleForLocationFilterCheckDeltaZ();
-    void Setup(float afMaxDistAbove, float afMaxDistBelow);
+    void Setup(float afMaxDistAbove, float afMaxDistBelow) {
+        fMaxDistAbove = afMaxDistAbove;
+        fMaxDistBelow = afMaxDistBelow;
+    }
     virtual bool IsValidTri(const NiPoint3 & aLocation, const BSNavmesh & arNavMesh, unsigned short aiTri, const NiPoint3 & aPointOnTri);
-    float QMaxDistanceAbove() const;
+    float QMaxDistanceAbove() const { return fMaxDistAbove; }
     float QMaxDistanceBelow() const;
     void SetMaxDistanceAbove(const float aMaxDistAbove);
     void SetMaxDistanceBelow(const float);

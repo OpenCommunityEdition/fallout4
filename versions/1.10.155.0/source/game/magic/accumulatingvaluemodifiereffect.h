@@ -14,8 +14,8 @@ public:
     static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void SetMaximumMagnitude(float afMaximumMagnitude);
-    float QMaximumMagnitude() const;
+    void SetMaximumMagnitude(float afMaximumMagnitude) { fMaximumMagnitude = afMaximumMagnitude; }
+    float QMaximumMagnitude() const { return fMaximumMagnitude; }
     void BeginHold();
     virtual void Start();
     virtual void Finish();

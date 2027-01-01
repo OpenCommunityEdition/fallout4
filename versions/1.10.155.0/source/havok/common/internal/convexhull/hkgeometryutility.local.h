@@ -7,7 +7,7 @@ class hkSphere;
 struct hkContainerHeapAllocator;
 template <class T> class hkArrayBase;
 
-namespace `anonymous-namespace' {
+namespace  {
 
 class MinBoundingSphereFinder {
 public:
@@ -19,20 +19,20 @@ public:
         hkSphere GetHkSphere() const;
     private:
         int GetFirstExternalVert(const hkArrayBase<hkVector4f> &, const hkVector4f &);
-        hkVector4f posAndRadSq;  // 0x0
-        hkVector4f descriptor;  // 0x10
-        hkSimdFloat32 radPlusEpsSq;  // 0x20
-        hkInplaceArray<hkVector4f, 4, hkContainerHeapAllocator> simplex;  // 0x30
-        hkInplaceArray<hkVector4f, 2, hkContainerHeapAllocator> unused;  // 0x80
+        hkVector4f posAndRadSq;
+        hkVector4f descriptor;
+        hkSimdFloat32 radPlusEpsSq;
+        hkInplaceArray<hkVector4f, 4, hkContainerHeapAllocator> simplex;
+        hkInplaceArray<hkVector4f, 2, hkContainerHeapAllocator> unused;
     };
     MinBoundingSphereFinder(hkVector4f *, int);
     hkSphere Find();
 private:
     void FindRecurse(hkVector4f *, int, int);
-    hkVector4f * verts;  // 0x0
-    int numVerts;  // 0x8
-    int current;  // 0xc
-    `anonymous-namespace'::MinBoundingSphereFinder::SimplexBoundingSphere sphere[5];  // 0x10
+    hkVector4f *verts;
+    int numVerts;
+    int current;
+    SimplexBoundingSphere sphere[5];
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

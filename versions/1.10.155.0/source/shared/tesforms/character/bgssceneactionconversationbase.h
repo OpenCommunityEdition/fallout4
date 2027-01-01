@@ -14,40 +14,51 @@ class TESTopic;
 class BGSSceneActionConversationBase : public BGSSceneAction {
 public:
     BGSSceneActionConversationBase();
-    bool LoadChunk(TESFile * apFile);
-    virtual void InitItem(BGSScene * apParentScene);
+    bool LoadChunk(TESFile *apFile);
+    virtual void InitItem(BGSScene *apParentScene);
     virtual void OnDelete();
-    BGSSoundOutput * QSoundOutputModel() const;
-    void SetSoundOutputModel(BGSSoundOutput * apModel);
-    virtual void Copy(BGSSceneAction * apCopy);
-    void CopyHeadTrackArray(BSTArray<unsigned int, BSTArrayHeapAllocator> & aiCopyTo);
+    BGSSoundOutput *QSoundOutputModel() const { return pOutputModel; }
+    void SetSoundOutputModel(BGSSoundOutput *apModel) { pOutputModel = apModel; }
+    virtual void Copy(BGSSceneAction *apCopy);
+    void CopyHeadTrackArray(BSTArray<unsigned int, BSTArrayHeapAllocator> &aiCopyTo);
     void SetHeadTrack(unsigned int);
     unsigned int GetHeadTrackID(unsigned int) const;
-    bool QHeadtrackPlayer() const;
+    bool QHeadtrackPlayer() const { return (iFlags >> 17) & 1; }
     void SetHeadTrackPlayer(bool);
-    virtual bool QFaceHeadTrackTarget(const BGSScene * apParentScene) const;
+    virtual bool QFaceHeadTrackTarget(const BGSScene *apParentScene) const;
     void SetFaceHeadTrackTarget(bool);
-    bool QClearHeadtrackTarget() const;
+    bool QClearHeadtrackTarget() const { return (iFlags >> 12) & 1; }
     void SetClearHeadtrackTarget(bool);
     bool QCameraSpeakerTarget() const;
     void SetCameraSpeakerTarget(bool);
-    bool QFaceTargetComplete() const;
+    bool QFaceTargetComplete() const { return (iFlags >> 22) & 1; }
     void SetFaceTargetComplete(bool);
-    void ComputeCurrentHeadtrackTarget(BGSScene * apParentScene, Actor * apActor);
-    TESTopic * QResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
-    void SetResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic * apTopic);
+    void ComputeCurrentHeadtrackTarget(BGSScene *apParentScene, Actor *apActor);
+    TESTopic *QResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
+    void SetResponseTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, TESTopic *apTopic);
     bool QResponseUsesSubtype(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
     void SetResponseUsesSubType(SCENE_ACTION_PLAYER_RESPONSE_TYPE, bool);
-    void SetResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword * apKeyword);
-    BGSKeyword * QResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
+    void SetResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType, BGSKeyword *apKeyword);
+    BGSKeyword *QResponseSubtypeKeyword(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeType) const;
     bool QResponseUsesSharedTopic(SCENE_ACTION_PLAYER_RESPONSE_TYPE);
-    TESTopic * QCurrentTopic() const;
+    TESTopic *QCurrentTopic() const { return pCurrentTopic; }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachResponseTopic(Functor &functor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int i = 0; eresult == BSContainer::Continue && i < 4; ++i) {
+            if (pResponseTopicsA[i])
+                eresult = functor(pResponseTopicsA[i]);
+        }
+        return eresult;
+    }
+
     static unsigned int pResponseUsesSubtypeFlagA[8];
-    TESTopic * pResponseTopicsA[4];  // 0x20
-    BGSKeyword * pResponseSubtypeKeywordsA[4];  // 0x40
-    BGSSoundOutput * pOutputModel;  // 0x60
-    BSTArray<unsigned int, BSTArrayHeapAllocator> iHeadTrackTargetA;  // 0x68
-    unsigned int iHeadTargetValue;  // 0x80
-    float fHeadTrackChangeTimer;  // 0x84
-    TESTopic * pCurrentTopic;  // 0x88
+    TESTopic *pResponseTopicsA[4];
+    BGSKeyword *pResponseSubtypeKeywordsA[4];
+    BGSSoundOutput *pOutputModel;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> iHeadTrackTargetA;
+    unsigned int iHeadTargetValue;
+    float fHeadTrackChangeTimer;
+    TESTopic *pCurrentTopic;
 };

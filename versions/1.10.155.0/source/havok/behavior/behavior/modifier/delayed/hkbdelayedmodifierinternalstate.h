@@ -9,14 +9,9 @@ struct hkInternalClassMember;
 class hkbDelayedModifierInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbDelayedModifierInternalState(hkFinishLoadedObjectFlag);
-    hkbDelayedModifierInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDelayedModifierInternalState);
+    hkbDelayedModifierInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbDelayedModifierInternalState() {}
     static const hkInternalClassMember Members[0];
     float m_secondsElapsed;  // 0x10
     hkBool m_isActive;  // 0x14

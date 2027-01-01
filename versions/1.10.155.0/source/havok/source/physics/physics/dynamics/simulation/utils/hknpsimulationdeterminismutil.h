@@ -1,8 +1,2 @@
 #pragma once
-
-class hkCommand;
-
-class hknpSimulationDeterminismUtil {
-public:
-    static void checkCommand(const hkCommand *);
-};
+#include "havok/physics/physics/dynamics/simulation/utils/hknpsimulationdeterminismutil.h"

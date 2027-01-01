@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 class hkBool;
 class hkClass;
@@ -66,62 +67,52 @@ public:
         ALIGN_REAL = 256,
     };
     struct TypeProperties {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkEnum<hkClassMember::Type, unsigned char> m_type;  // 0x0
-        const char * m_name;  // 0x8
-        short m_size;  // 0x10
-        short m_align;  // 0x12
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TypeProperties);
+        hkEnum<Type, unsigned char> m_type;
+        const char *m_name;
+        short m_size;
+        short m_align;
     };
-    typedef hkFlags<hkClassMember::FlagValues, unsigned short> Flags;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    const char * getName() const;
-    hkClassMember::Type getType() const;
-    void setType(hkClassMember::Type);
-    hkClassMember::Type getSubType() const;
-    void setSubType(hkClassMember::Type);
-    hkClassMember::Type getArrayType() const;
+    typedef hkFlags<FlagValues, unsigned short> Flags;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkClassMember);
+    static const hkClass &staticClass();
+    const char *getName() const;
+    Type getType() const;
+    void setType(Type);
+    Type getSubType() const;
+    void setSubType(Type);
+    Type getArrayType() const;
     int getSizeInBytes() const;
     int getAlignment() const;
     hkBool isNotOwner() const;
     int getTypeName(char *, int) const;
     int getArrayMemberSize() const;
     hkBool hasClass() const;
-    const hkClass & getStructClass() const;
-    const hkClass * getClass() const;
+    const hkClass &getStructClass() const;
+    const hkClass *getClass() const;
     hkBool hasEnumClass() const;
-    const hkClassEnum & getEnumClass() const;
+    const hkClassEnum &getEnumClass() const;
     int getCstyleArraySize() const;
-    const hkClassEnum & getEnumType() const;
+    const hkClassEnum &getEnumType() const;
     int getEnumValue(const void *) const;
     void setEnumValue(void *, int) const;
     int getOffset() const;
     void setOffset(int);
-    hkFlags<hkClassMember::FlagValues, unsigned short> & getFlags();
-    const hkFlags<hkClassMember::FlagValues, unsigned short> & getFlags() const;
-    const hkVariant * getAttribute(const char *) const;
-    static hkClassMember::Type getTypeOf(const char *);
-    static hkClassMember::Type getSubtypeOf(const char *);
-    static const hkClassMember::TypeProperties & getClassMemberTypeProperties(hkClassMember::Type);
-    static const hkInternalClassMember Members[0];
+    hkFlags<FlagValues, unsigned short> &getFlags();
+    const hkFlags<FlagValues, unsigned short> &getFlags() const;
+    const hkVariant *getAttribute(const char *) const;
+    static Type getTypeOf(const char *);
+    static Type getSubtypeOf(const char *);
+    static const TypeProperties &getClassMemberTypeProperties(Type);
+    static const hkInternalClassMember Members[];
 private:
-    const char * m_name;  // 0x0
-    const hkClass * m_class;  // 0x8
-    const hkClassEnum * m_enum;  // 0x10
-    hkEnum<hkClassMember::Type, unsigned char> m_type;  // 0x18
-    hkEnum<hkClassMember::Type, unsigned char> m_subtype;  // 0x19
-    short m_cArraySize;  // 0x1a
-    hkFlags<hkClassMember::FlagValues, unsigned short> m_flags;  // 0x1c
-    unsigned short m_offset;  // 0x1e
-    const hkCustomAttributes * m_attributes;  // 0x20
+    const char *m_name;
+    const hkClass *m_class;
+    const hkClassEnum *m_enum;
+    hkEnum<Type, unsigned char> m_type;
+    hkEnum<Type, unsigned char> m_subtype;
+    short m_cArraySize;
+    hkFlags<FlagValues, unsigned short> m_flags;
+    unsigned short m_offset;
+    const hkCustomAttributes *m_attributes;
 };

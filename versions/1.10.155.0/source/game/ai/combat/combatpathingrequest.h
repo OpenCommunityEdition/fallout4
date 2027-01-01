@@ -97,14 +97,14 @@ public:
     bool QUpdating() const;
     bool QRepathing() const;
     bool QRebuilding() const;
-    float GetTargetHeight() const;
-    void SetTargetHeight(float afValue);
+    float GetTargetHeight() const { return fTargetHeight; }
+    void SetTargetHeight(float afValue) { fTargetHeight = afValue; }
     CombatPathingRequest::SEARCH_TYPE QSearchType() const;
     void SetSearchType(CombatPathingRequest::SEARCH_TYPE aeSearchType);
-    float QSearchRadius() const;
-    void SetSearchRadius(float afRadius);
-    float QSearchDistance() const;
-    void SetSearchDistance(float afDistance);
+    float QSearchRadius() const { return fSearchRadius; }
+    void SetSearchRadius(float afRadius) { fSearchRadius = afRadius; }
+    float QSearchDistance() const { return fSearchDistance; }
+    void SetSearchDistance(float afDistance) { fSearchDistance = afDistance; }
     void SetActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
     void AddAvoidNode(const BSPathingAvoidNode & arAvoidNode);
@@ -112,7 +112,7 @@ public:
     virtual void CopyTo(BSPathingRequest * apRequest) const;
     static unsigned int GenerateClassType(const char * apString);
     void SetUpdatingPath(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QUpdatingPath() const;
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QUpdatingPath() const { return spUpdatingPath; }
     bool CheckLocation(const NiPoint3 & arLocation) const;
     bool CheckLocationBlocked(const NiPoint3 & arLocation, float afRadius) const;
     bool CheckGoalLocation(const NiPoint3 & arLocation, float afGoalRadius) const;
@@ -124,7 +124,7 @@ public:
     void AddPreferredSearchArea(const CombatMathUtilities::GenericShape & arShape, unsigned short ausSearchAreaID, bool abAddUnique);
     void RemoveSearchAreas(unsigned short ausSearchAreaID);
     void SetSearchArea(CombatPathingSearchArea * apSearchArea);
-    const NiPointer<CombatPathingSearchArea> & QSearchArea() const;
+    const NiPointer<CombatPathingSearchArea> & QSearchArea() const { return spSearchArea; }
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
 protected:
@@ -183,7 +183,7 @@ public:
     CombatPathingRequestMultiGoal();
     void AddGoal(const BSPathingLocation & arPathingLocation, float afRadius, float afCost);
     void SetGoalCost(unsigned int auiIndex, float afCost);
-    unsigned int QChosenGoal() const;
+    unsigned int QChosenGoal() const { return uiChosenGoal; }
     virtual bool SetupSearch(CombatNavmeshSearch * apSearch);
     virtual bool StartSearch(CombatNavmeshSearch * apSearch);
     virtual bool FinishSearch(CombatNavmeshSearch * apSearch);

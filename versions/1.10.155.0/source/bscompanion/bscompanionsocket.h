@@ -15,7 +15,7 @@ public:
     static bool IsDisconnectionError(BSSocketError asocketError, bool abDisconnectOnTimeout);
     virtual BSSocketError Send(const unsigned char * apBufferC, unsigned __int64 auiBufferSize);
     virtual BSSocketError Receive(unsigned char * apBuffer, unsigned __int64 auiBufferSize, unsigned __int64 & aruiBytesReceived);
-    bool QConnected() const;
+    bool QConnected() const { return bisConnected; }
 protected:
     virtual void DoDisconnect();
 private:

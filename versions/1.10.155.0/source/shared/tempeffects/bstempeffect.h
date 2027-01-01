@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -19,7 +20,6 @@ class NiLight;
 class NiNode;
 class NiParticleSystem;
 class NiParticles;
-class NiRTTI;
 class NiSwitchNode;
 class NiTriBasedGeom;
 class NiTriShape;
@@ -30,7 +30,6 @@ class bhkLimitedHingeConstraint;
 class bhkNPCollisionObject;
 class bhkNiCollisionObject;
 class bhkRigidBody;
-template <class T, int U> class ConcreteTempEffectFactory;
 
 enum TEMP_EFFECT_TYPE {
     TEMP_EFFECT_TERRAIN,
@@ -50,75 +49,97 @@ enum TEMP_EFFECT_TYPE {
 
 class ITempEffectFactory {
 public:
-    virtual ~ITempEffectFactory();
+    virtual ~ITempEffectFactory() {}
     virtual BSTempEffect * Create() = 0;
-    ITempEffectFactory();
+    ITempEffectFactory() {}
     static ITempEffectFactory * GetFactory(unsigned char aucType);
     static void RegisterFactory(unsigned char aucType, ITempEffectFactory * apFactory);
     static void UnregisterFactory(unsigned char aucType);
 };
 
-template <class T, int U>
+// Makes the temporary effects of a type. A static object of this class registers itself.
+template <class T, int iType>
 class ConcreteTempEffectFactory : public ITempEffectFactory {
-    ConcreteTempEffectFactory(const ConcreteTempEffectFactory<T, U> &);
+    ConcreteTempEffectFactory(const ConcreteTempEffectFactory<T, iType> &);
 public:
-    ConcreteTempEffectFactory();
-    virtual ~ConcreteTempEffectFactory();
-    virtual BSTempEffect * Create();
+    ConcreteTempEffectFactory() { RegisterFactory(iType, this); }
+    virtual ~ConcreteTempEffectFactory() { UnregisterFactory(iType); }
+    virtual BSTempEffect *Create() { return new T; }
 private:
-    ConcreteTempEffectFactory<T, U> & operator=(const ConcreteTempEffectFactory<T, U> &);
+    ConcreteTempEffectFactory<T, iType> &operator=(const ConcreteTempEffectFactory<T, iType> &);
 };
 
 class BSTempEffect : public NiObject {
 public:
-    virtual void Initialize();
-    virtual void Attach();
-    virtual void Detach();
+    virtual void Initialize() { bInitialized = true; }
+    virtual void Attach() {}
+    virtual void Detach() {}
     virtual bool Update(float afTimeDelta);
     virtual NiAVObject * Get3D() const;
-    virtual bool GetManagerHandlesSaveLoad() const;
-    virtual bool GetClearWhenCellIsUnloaded() const;
-    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual bool GetManagerHandlesSaveLoad() const { return true; }
+    virtual bool GetClearWhenCellIsUnloaded() const { return true; }
+    virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_DEFAULT; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     virtual bool IsInterfaceEffect() const;
-    virtual void SetInterfaceEffect(bool);
+    virtual void SetInterfaceEffect(bool) {}
     virtual bool GetStackable() const;
     virtual bool GetStackableMatch(BSTempEffect *) const;
     virtual void Push();
     virtual void Pop();
 protected:
-    virtual void HandleDeferredDeleteImpl();
+    virtual void HandleDeferredDeleteImpl() {}
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    bool IsExactKindOf(const NiRTTI * pkRTTI) const;
-    static bool IsExactKindOf(const NiRTTI * pkRTTI, const BSTempEffect * pkObject);
-    bool IsKindOf(const NiRTTI * pkRTTI) const;
-    static bool IsKindOf(const NiRTTI * pkRTTI, const BSTempEffect * pkObject);
-    virtual const NiNode * IsNode() const;
-    virtual NiNode * IsNode();
-    virtual NiSwitchNode * IsSwitchNode();
-    virtual BSFadeNode * IsFadeNode();
-    virtual BSMultiBoundNode * IsMultiBoundNode();
-    virtual BSGeometry * IsGeometry();
-    virtual NiTriStrips * IsTriStrips();
-    virtual BSTriShape * IsTriShape();
-    virtual BSDynamicTriShape * IsDynamicTriShape();
-    virtual BSSegmentedTriShape * IsSegmentedTriShape();
-    virtual BSSubIndexTriShape * IsSubIndexTriShape();
-    virtual NiGeometry * IsNiGeometry();
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
-    virtual NiTriShape * IsNiTriShape();
-    virtual NiParticles * IsParticlesGeom();
-    virtual NiParticleSystem * IsParticleSystem();
-    virtual BSLines * IsLinesGeom();
-    virtual NiLight * IsLight();
-    virtual bhkNiCollisionObject * IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject();
-    virtual bhkRigidBody * IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject * IsbhkNPCollisionObject();
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
+
+    bool IsExactKindOf(const NiRTTI *pkRTTI) const { return GetRTTI() == pkRTTI; }
+
+    static bool IsExactKindOf(const NiRTTI *pkRTTI, const BSTempEffect *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsExactKindOf(pkRTTI);
+    }
+
+    bool IsKindOf(const NiRTTI *pkRTTI) const {
+        const NiRTTI *pkTmp = GetRTTI();
+        while (pkTmp) {
+            if (pkTmp == pkRTTI)
+                return true;
+            pkTmp = pkTmp->GetBaseRTTI();
+        }
+        return false;
+    }
+
+    static bool IsKindOf(const NiRTTI *pkRTTI, const BSTempEffect *pkObject) {
+        if (!pkObject)
+            return false;
+        return pkObject->IsKindOf(pkRTTI);
+    }
+
+    virtual const NiNode * IsNode() const { return 0; }
+    virtual NiNode * IsNode() { return 0; }
+    virtual NiSwitchNode * IsSwitchNode() { return 0; }
+    virtual BSFadeNode * IsFadeNode() { return 0; }
+    virtual BSMultiBoundNode * IsMultiBoundNode() { return 0; }
+    virtual BSGeometry * IsGeometry() { return 0; }
+    virtual NiTriStrips * IsTriStrips() { return 0; }
+    virtual BSTriShape * IsTriShape() { return 0; }
+    virtual BSDynamicTriShape * IsDynamicTriShape() { return 0; }
+    virtual BSSegmentedTriShape * IsSegmentedTriShape() { return 0; }
+    virtual BSSubIndexTriShape * IsSubIndexTriShape() { return 0; }
+    virtual NiGeometry * IsNiGeometry() { return 0; }
+    virtual NiTriBasedGeom * IsNiTriBasedGeom() { return 0; }
+    virtual NiTriShape * IsNiTriShape() { return 0; }
+    virtual NiParticles * IsParticlesGeom() { return 0; }
+    virtual NiParticleSystem * IsParticleSystem() { return 0; }
+    virtual BSLines * IsLinesGeom() { return 0; }
+    virtual NiLight * IsLight() { return 0; }
+    virtual bhkNiCollisionObject * IsBhkNiCollisionObject() { return 0; }
+    virtual bhkBlendCollisionObject * IsBhkBlendCollisionObject() { return 0; }
+    virtual bhkRigidBody * IsBhkRigidBody() const { return 0; }
+    virtual bhkLimitedHingeConstraint * IsBhkLimitedHingeConstraint() { return 0; }
+    virtual bhkNPCollisionObject * IsbhkNPCollisionObject() { return 0; }
     bool IsFinalKindOf(const NiRTTI *) const;
     static bool IsFinalKindOf(const NiRTTI *, const BSTempEffect *);
     BSTempEffect * DynamicCast(const NiRTTI *) const;
@@ -131,13 +152,13 @@ public:
     BSTempEffect(TESObjectCELL * apCell, float afLifetime);
     BSTempEffect();
     virtual ~BSTempEffect();
-    float GetLifetime() const;
-    float GetAge() const;
-    TESObjectCELL * GetCell() const;
-    unsigned int QEffectID() const;
-    static unsigned int GetNextID();
-    static void SetNextID(unsigned int auiNextID);
-    void SetCell(TESObjectCELL * apCell);
+    float GetLifetime() const { return fLifetime; }
+    float GetAge() const { return fAge; }
+    TESObjectCELL * GetCell() const { return pCell; }
+    unsigned int QEffectID() const { return uiEffectID; }
+    static unsigned int GetNextID() { return uiNextID; }
+    static void SetNextID(unsigned int auiNextID) { uiNextID = auiNextID; }
+    void SetCell(TESObjectCELL * apCell) { pCell = apCell; }
     static BSTempEffect * CreateEffectForLoadGame(TEMP_EFFECT_TYPE aeType);
     void HandleDeferredDelete();
 private:

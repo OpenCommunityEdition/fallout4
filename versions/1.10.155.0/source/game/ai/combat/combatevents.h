@@ -39,8 +39,8 @@ class CombatNewThreatEvent : public CombatEventT<CombatNewThreatEvent> {
 class CombatActorHitEvent : public CombatEventT<CombatActorHitEvent> {
 public:
     CombatActorHitEvent(Actor * apAttacker, Actor * apTarget);
-    Actor * QAttacker() const;
-    Actor * QTarget() const;
+    Actor * QAttacker() const { return pAttacker; }
+    Actor * QTarget() const { return pTarget; }
 protected:
     Actor * pAttacker;  // 0x0
     Actor * pTarget;  // 0x8
@@ -50,7 +50,7 @@ class CombatNonSupportContactEvent : public CombatEventT<CombatNonSupportContact
 public:
     CombatNonSupportContactEvent(const NiPoint3 & arPoint, NiPointer<TESObjectREFR> aspObstacle);
     const NiPoint3 & QContactPoint() const;
-    const NiPointer<TESObjectREFR> & QObstacle() const;
+    const NiPointer<TESObjectREFR> & QObstacle() const { return spObstacle; }
 protected:
     NiPoint3 ContactPoint;  // 0x0
     NiPointer<TESObjectREFR> spObstacle;  // 0x10
@@ -59,8 +59,8 @@ protected:
 class CombatMeleeAttackEvent : public CombatEventT<CombatMeleeAttackEvent> {
 public:
     CombatMeleeAttackEvent(Actor * apAttacker, Actor * apTarget);
-    Actor * QAttacker() const;
-    Actor * QTarget() const;
+    Actor * QAttacker() const { return pAttacker; }
+    Actor * QTarget() const { return pTarget; }
 protected:
     Actor * pAttacker;  // 0x0
     Actor * pTarget;  // 0x8
@@ -79,10 +79,10 @@ protected:
 class CombatPathStateChangeEvent : public CombatEventT<CombatPathStateChangeEvent> {
 public:
     CombatPathStateChangeEvent(Actor * apAttacker, CombatPath * apPath, unsigned int auiOldState, unsigned int auiNewState);
-    Actor * QAttacker() const;
-    CombatPath * QPath() const;
-    unsigned int QOldState() const;
-    unsigned int QNewState() const;
+    Actor * QAttacker() const { return pAttacker; }
+    CombatPath * QPath() const { return pPath; }
+    unsigned int QOldState() const { return uiOldState; }
+    unsigned int QNewState() const { return uiNewState; }
 protected:
     Actor * pAttacker;  // 0x0
     CombatPath * pPath;  // 0x8
@@ -94,7 +94,7 @@ class CombatUnreachableTargetAddedEvent : public CombatEventT<CombatUnreachableT
 public:
     CombatUnreachableTargetAddedEvent(Actor * apAttacker, Actor * apUnreachableTarget);
     Actor * QAttacker() const;
-    Actor * QUnreachableTarget() const;
+    Actor * QUnreachableTarget() const { return pUnreachableTarget; }
 protected:
     Actor * pAttacker;  // 0x0
     Actor * pUnreachableTarget;  // 0x8
@@ -104,7 +104,7 @@ class CombatPathStartedEvent : public CombatEventT<CombatPathStartedEvent> {
 public:
     CombatPathStartedEvent(Actor * apActor, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath);
     Actor * QActor() const;
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }
 protected:
     Actor * pActor;  // 0x0
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x8
@@ -122,8 +122,8 @@ protected:
 class CombatMovementEvent : public CombatEventT<CombatMovementEvent> {
 public:
     CombatMovementEvent(Actor * apActor, const NiPoint3 & arLocation);
-    Actor * QActor() const;
-    const NiPoint3 & QLocation() const;
+    Actor * QActor() const { return pActor; }
+    const NiPoint3 & QLocation() const { return Location; }
 protected:
     Actor * pActor;  // 0x0
     NiPoint3 Location;  // 0x8
@@ -141,8 +141,8 @@ protected:
 public:
     CombatMotionStateChangeEvent(Actor & arActor, CombatMotionStateChangeEvent::MOTION_STATE aePreviousState, CombatMotionStateChangeEvent::MOTION_STATE aeNewState);
     Actor & QActor() const;
-    CombatMotionStateChangeEvent::MOTION_STATE QPreviousState() const;
-    CombatMotionStateChangeEvent::MOTION_STATE QNewState() const;
+    CombatMotionStateChangeEvent::MOTION_STATE QPreviousState() const { return ePreviousState; }
+    CombatMotionStateChangeEvent::MOTION_STATE QNewState() const { return eNewState; }
 protected:
     CombatMotionStateChangeEvent & operator=(const CombatMotionStateChangeEvent &);
     Actor & rActor;  // 0x0
@@ -153,8 +153,8 @@ protected:
 class CombatAnimationEvent : public CombatEventT<CombatAnimationEvent> {
 public:
     CombatAnimationEvent(Actor & arActor, const BSFixedString & arEvent, const BSFixedString & arPayload);
-    Actor & QActor() const;
-    const BSFixedString & QEvent() const;
+    Actor & QActor() const { return rActor; }
+    const BSFixedString & QEvent() const { return Event; }
     const BSFixedString & QPayload() const;
 protected:
     void operator=(const CombatAnimationEvent &);
@@ -181,7 +181,7 @@ public:
     CombatHoldPositionAreaInvalidatedEvent(Actor & arActor, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahArea, int aiAreaType);
     Actor & QActor() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QArea() const;
-    int QAreaType() const;
+    int QAreaType() const { return iAreaType; }
 protected:
     CombatHoldPositionAreaInvalidatedEvent & operator=(const CombatHoldPositionAreaInvalidatedEvent &);
     Actor & rActor;  // 0x0
@@ -194,7 +194,7 @@ protected:
     CombatActorKilledEvent(const CombatActorKilledEvent &);
 public:
     CombatActorKilledEvent(Actor & arActor, Actor * apAttacker);
-    Actor & QActor() const;
+    Actor & QActor() const { return rActor; }
     Actor * QAttacker() const;
 protected:
     CombatActorKilledEvent & operator=(const CombatActorKilledEvent &);
@@ -207,7 +207,7 @@ protected:
     CombatGroupMergedEvent(const CombatGroupMergedEvent &);
 public:
     CombatGroupMergedEvent(CombatGroup & arNewGroup, CombatGroup & arMergingGroup);
-    CombatGroup & QNewGroup() const;
+    CombatGroup & QNewGroup() const { return rNewGroup; }
     CombatGroup & QMergingGroup() const;
 protected:
     CombatGroupMergedEvent & operator=(const CombatGroupMergedEvent &);
@@ -218,7 +218,7 @@ protected:
 class CombatMovementRequestEvent : public CombatEventT<CombatMovementRequestEvent> {
 public:
     CombatMovementRequestEvent(CombatMovementRequest * apRequest);
-    const NiPointer<CombatMovementRequest> & QRequest() const;
+    const NiPointer<CombatMovementRequest> & QRequest() const { return spRequest; }
 protected:
     NiPointer<CombatMovementRequest> spRequest;  // 0x0
 };

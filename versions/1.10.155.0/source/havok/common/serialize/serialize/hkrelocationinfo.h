@@ -1,72 +1,48 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkRelocationInfo;
 struct hkContainerHeapAllocator;
-template <class T, class U> class hkStorageStringMap;
-namespace hkTrait { template <int T> struct TraitBool; }
+template <class V, class Allocator> class hkStorageStringMap;
 
 class hkRelocationInfo {
 public:
     struct Local {
-        char operator==(const hkTrait::TraitBool<1> &) const;
+        HK_DECLARE_POD_TYPE();
         Local(int, int);
     private:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Local);
     public:
-        int m_fromOffset;  // 0x0
-        int m_toOffset;  // 0x4
+        int m_fromOffset;
+        int m_toOffset;
     };
     struct Global {
-        char operator==(const hkTrait::TraitBool<1> &) const;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_POD_TYPE();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Global);
         Global(int, void *, const hkClass *, unsigned int);
-        int m_fromOffset;  // 0x0
-        void * m_toAddress;  // 0x8
-        const hkClass * m_toClass;  // 0x10
-        unsigned int m_related;  // 0x18
+        int m_fromOffset;
+        void *m_toAddress;
+        const hkClass *m_toClass;
+        unsigned int m_related;
     };
     struct Finish {
-        char operator==(const hkTrait::TraitBool<1> &) const;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_POD_TYPE();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Finish);
         Finish(int, const char *);
-        int m_fromOffset;  // 0x0
-        const char * m_className;  // 0x8
+        int m_fromOffset;
+        const char *m_className;
     };
     struct Import {
-        char operator==(const hkTrait::TraitBool<1> &) const;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_POD_TYPE();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Import);
         Import(int, const char *);
-        int m_fromOffset;  // 0x0
-        const char * m_identifier;  // 0x8
+        int m_fromOffset;
+        const char *m_identifier;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRelocationInfo);
     hkRelocationInfo(const hkRelocationInfo &);
     hkRelocationInfo();
     ~hkRelocationInfo();
@@ -76,9 +52,9 @@ public:
     void addImport(int, const char *);
     void applyLocalAndGlobal(void *);
     void clear();
-    hkArray<hkRelocationInfo::Local, hkContainerHeapAllocator> m_local;  // 0x0
-    hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator> m_global;  // 0x10
-    hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator> m_finish;  // 0x20
-    hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator> m_imports;  // 0x30
-    hkStorageStringMap<int, hkContainerHeapAllocator> * m_pool;  // 0x40
+    hkArray<Local, hkContainerHeapAllocator> m_local;
+    hkArray<Global, hkContainerHeapAllocator> m_global;
+    hkArray<Finish, hkContainerHeapAllocator> m_finish;
+    hkArray<Import, hkContainerHeapAllocator> m_imports;
+    hkStorageStringMap<int, hkContainerHeapAllocator> *m_pool;
 };

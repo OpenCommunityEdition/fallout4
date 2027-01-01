@@ -901,10 +901,12 @@ enum ENUM_NON_FORM_TYPE_ID {
 };
 
 struct FORM_ENUM_STRING {
-    unsigned char cFormID;  // 0x0
-    const char * pFormString;  // 0x8
-    unsigned int iFormString;  // 0x10
+    unsigned char cFormID;
+    const char *pFormString;
+    unsigned int iFormString;
 };
+
+extern FORM_ENUM_STRING formEnumString[];
 
 enum SOUND_LEVEL {
     SOUND_LEVEL_LOUD,

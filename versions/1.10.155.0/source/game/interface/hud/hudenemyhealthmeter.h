@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmeterbase.h"
 
 class HUDEnemyHealthDisplayEvent;

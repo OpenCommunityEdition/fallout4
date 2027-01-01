@@ -43,7 +43,7 @@ public:
     unsigned char GetPackageTargetUID() const;
     PACKAGE_OBJECT_TYPE GetLocObjectType() const;
     BGSKeyword * GetLocLinkedRefKeyword() const;
-    unsigned int QRefCollectionIndex() const;
+    unsigned int QRefCollectionIndex() const { return uiRefCollectionIndex; }
     void SetLocReference(TESObjectREFR * apRef);
     void SetLocRefHandle(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void SetLocCell(TESObjectCELL * apCell);
@@ -55,16 +55,16 @@ public:
     void SetInterruptLoc(PACK_INTERRUPT_LOCATION aeLoc);
     void SetPackageTargetUID(unsigned char auID);
     void SetLocLinkedRefKeyword(BGSKeyword * apKeyword);
-    void Copy(const PackageLocation * apCopy, bool abNoneOK);
+    void Copy(const PackageLocation * apCopy, bool abNoneOK = false);
     bool Compare(PackageLocation * apCompare);
     void Save(CHUNK_ID);
     void InitItem(TESForm * apOwner);
     bool IsLocationGeneric();
     bool GetIsValidLocation(TESForm * apForm) const;
-    bool IsRadiusNonZero() const;
+    bool IsRadiusNonZero() const { return iRad != 0; }
     TESObjectCELL * GetAsInteriorCell(Actor & arActor) const;
     virtual const IAIWorldLocation * AllocateLocation(AIWorldLocationContext & arContext) const;
-    virtual const PackageLocation * GetAsPackageLocation() const;
+    virtual const PackageLocation *GetAsPackageLocation() const { return this; }
     virtual bool IsRefAtLocation(AIWorldLocationContext & arContext, TESObjectREFR * apThatRef) const;
     void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> & aString, TESForm * pparentForm) const;
     TESObjectREFR * GetRunningPackageLocReference(Actor * apActor);

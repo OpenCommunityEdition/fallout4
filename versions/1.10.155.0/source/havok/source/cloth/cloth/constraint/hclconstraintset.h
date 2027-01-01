@@ -37,15 +37,10 @@ public:
     virtual void getBufferUsage(hclBufferUsageTracker &) const;
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclConstraintSet);
     static const hkClass & staticClass();
-    hclConstraintSet(hkFinishLoadedObjectFlag);
-    hclConstraintSet(hclConstraintSetType);
+    hclConstraintSet(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
+    hclConstraintSet(hclConstraintSetType type) : m_type(type) {}
     virtual ~hclConstraintSet();
     hclConstraintSetType getType() const;
     static const hkInternalClassMember Members[0];

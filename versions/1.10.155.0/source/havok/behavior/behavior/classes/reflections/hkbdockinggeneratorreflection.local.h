@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbDockingGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -18,4 +18,4 @@ struct hkbDockingGenerator_DefaultStruct {
     int m_intervalEnd;  // 0x38
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

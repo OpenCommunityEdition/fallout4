@@ -7,7 +7,7 @@ namespace BSThreadEvent { struct ThreadEvent; }
 
 namespace BSThreadEvent {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class Source : public BSTEventSource<BSThreadEvent::ThreadEvent>, public BSTSingletonSDM<Source, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -15,6 +15,6 @@ public:
     Source();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSThreadEvent

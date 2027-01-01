@@ -14,9 +14,9 @@ class BSCacheDriveSystemUtility {
 public:
     virtual ~BSCacheDriveSystemUtility();
 private:
-    virtual void DoInitialize();
-    virtual void DoDestroy();
-    virtual void DoFlush();
+    virtual void DoInitialize() {}
+    virtual void DoDestroy() {}
+    virtual void DoFlush() {}
 public:
     static BSCacheDriveSystemUtility & QInstance();
     void Initialize(bool abClearCacheDrive);

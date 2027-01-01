@@ -17,10 +17,10 @@ namespace BGSCharacterMorph {
 
 struct BONE_MODIFIER_MIN_MAX {
     BONE_MODIFIER_MIN_MAX(float afMinY, float afMinZ, float afMaxY, float afMaxZ);
-    float fMinY;  // 0x0
-    float fMinZ;  // 0x4
-    float fMaxY;  // 0x8
-    float fMaxZ;  // 0xc
+    float fMinY;
+    float fMinZ;
+    float fMaxY;
+    float fMaxZ;
 };
 
 struct Preset {
@@ -29,93 +29,95 @@ struct Preset {
     };
     Preset(unsigned int auiID);
     Preset();
-    unsigned int QID() const;
-    bool QPlayable() const;
+    unsigned int QID() const { return uiID; }
+    bool QPlayable() const { return cFlags & 1; }
     void SetPlayable(bool);
     void operator=(const BGSCharacterMorph::Preset &);
-    BGSLocalizedString Name;  // 0x0
-    BSFixedString cMorph;  // 0x8
-    BGSTextureSet * pTextureSet;  // 0x10
-    unsigned char cFlags;  // 0x18
+    BGSLocalizedString Name;
+    BSFixedString cMorph;
+    BGSTextureSet *pTextureSet;
+    unsigned char cFlags;
 private:
-    unsigned int uiID;  // 0x1c
+    unsigned int uiID;
 };
 
 struct Slider {
 private:
-    Slider(const BGSCharacterMorph::Slider & auiID);
+    Slider(const BGSCharacterMorph::Slider &auiID);
 public:
     Slider(unsigned int auiID);
-    unsigned int QID() const;
+    unsigned int QID() const { return uiUniqueID; }
     bool operator==(const BGSCharacterMorph::Slider &) const;
 private:
-    BGSCharacterMorph::Slider & operator=(const BGSCharacterMorph::Slider &);
+    BGSCharacterMorph::Slider &operator=(const BGSCharacterMorph::Slider &);
 public:
-    BSFixedString pMorphNamesA[2];  // 0x0
+    BSFixedString pMorphNamesA[2];
 private:
-    const unsigned int uiUniqueID;  // 0x10
+    const unsigned int uiUniqueID;
 };
 
 struct Group {
     Group(const BGSCharacterMorph::Group &);
     Group();
-    BSFixedString Name;  // 0x0
-    BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator> PresetsA;  // 0x8
-    BSTArray<unsigned int, BSTArrayHeapAllocator> SlidersA;  // 0x20
-    unsigned short usPresetMaskID;  // 0x38
+    BSFixedString Name;
+    BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator> PresetsA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> SlidersA;
+    unsigned short usPresetMaskID;
 };
 
 struct Transform {
     Transform();
-    void operator=(const BGSCharacterMorph::Transform & arCopy);
-    bool operator==(const BGSCharacterMorph::Transform & arComp) const;
-    void operator+=(const BGSCharacterMorph::Transform & arAddend);
+    void operator=(const BGSCharacterMorph::Transform &arCopy);
+    bool operator==(const BGSCharacterMorph::Transform &arComp) const;
+    void operator+=(const BGSCharacterMorph::Transform &arAddend);
     void operator*=(float afScalar);
     bool GetIsIdentity() const;
-    void SaveTo(BSStreamer::ScrapStreamer & arStream) const;
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStream);
-    NiPoint3 kPosition;  // 0x0
-    NiPoint3 kRotation;  // 0xc
-    NiPoint3 kScale;  // 0x18
+    void SaveTo(BSStreamer::ScrapStreamer &arStream) const;
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStream);
+    NiPoint3 kPosition;
+    NiPoint3 kRotation;
+    NiPoint3 kScale;
 };
 
 struct TransformMinMax {
-    void CalcWeightedTransform(BGSCharacterMorph::Transform & arResult, const BGSCharacterMorph::Transform & arWeights, float aIntensity) const;
+    void CalcWeightedTransform(BGSCharacterMorph::Transform &arResult, const BGSCharacterMorph::Transform &arWeights, float aIntensity) const;
     void operator=(const BGSCharacterMorph::TransformMinMax &);
-    BGSCharacterMorph::Transform Minima;  // 0x0
-    BGSCharacterMorph::Transform Maxima;  // 0x24
+    BGSCharacterMorph::Transform Minima;
+    BGSCharacterMorph::Transform Maxima;
 };
 
 class FacialBoneRegion {
 public:
     FacialBoneRegion(unsigned int auiID);
-    const char * QName() const;
-    void SetName(const char * apName);
-    BGSLocalizedString & QNameAsLocalizedString();
-    const BSFixedString & QAssociatedMorphGroupName() const;
-    void SetAssociatedMorphGroupName(const char * apName);
-    const BGSCharacterTint::EntrySlot & QAssociatedTintSlot() const;
-    void SetAssociatedTintSlot(BGSCharacterTint::EntrySlot aSlot);
-    BGSHeadPart::HeadPartType QAssociatedHeadPartType() const;
-    void SetAssociatedHeadPartType(BGSHeadPart::HeadPartType aeType);
-    unsigned int QID() const;
-    const BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTDefaultScatterTable> & QBoneMinMaxMap() const;
-    BGSCharacterMorph::Transform & QDefaultTransform();
-    void AddBone(const BSFixedString & arcBone);
+    const char *QName() const { return Name.QString(); }
+    void SetName(const char *apName) { Name.SetString(apName); }
+    BGSLocalizedString &QNameAsLocalizedString() { return Name; }
+    const BSFixedString &QAssociatedMorphGroupName() const { return cAssociatedMorphGroupName; }
+    void SetAssociatedMorphGroupName(const char *apName);
+    const BGSCharacterTint::EntrySlot &QAssociatedTintSlot() const { return AssociatedTintSlot; }
+    void SetAssociatedTintSlot(BGSCharacterTint::EntrySlot aSlot) { AssociatedTintSlot = aSlot; }
+    BGSHeadPart::HeadPartType QAssociatedHeadPartType() const { return eAssociatedHeadPartType; }
+    void SetAssociatedHeadPartType(BGSHeadPart::HeadPartType aeType) { eAssociatedHeadPartType = aeType; }
+    unsigned int QID() const { return uiID; }
+    const BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTDefaultScatterTable> &QBoneMinMaxMap() const {
+        return BoneMinMaxMap;
+    }
+    BGSCharacterMorph::Transform &QDefaultTransform() { return DefaultTransform; }
+    void AddBone(const BSFixedString &arcBone);
     void RemoveAllBones();
     void RemoveBone(const BSFixedString &);
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> & QAssociatedMorphSliders() const;
+    const BSTArray<unsigned int, BSTArrayHeapAllocator> &QAssociatedMorphSliders() const { return AssociatedMorphSlidersA; }
     void AddAssociatedMorphSlider(unsigned int auiID);
     unsigned int GetEffectiveAxes() const;
 private:
-    BGSCharacterMorph::Transform DefaultTransform;  // 0x0
-    BGSLocalizedString Name;  // 0x28
-    BSFixedString cAssociatedMorphGroupName;  // 0x30
-    BGSCharacterTint::EntrySlot AssociatedTintSlot;  // 0x38
-    BGSHeadPart::HeadPartType eAssociatedHeadPartType;  // 0x3c
-    BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTDefaultScatterTable> BoneMinMaxMap;  // 0x40
-    BSTArray<unsigned int, BSTArrayHeapAllocator> AssociatedMorphSlidersA;  // 0x70
-    const unsigned int uiID;  // 0x88
+    BGSCharacterMorph::Transform DefaultTransform;
+    BGSLocalizedString Name;
+    BSFixedString cAssociatedMorphGroupName;
+    BGSCharacterTint::EntrySlot AssociatedTintSlot;
+    BGSHeadPart::HeadPartType eAssociatedHeadPartType;
+    BSTHashMap<BSFixedString, BGSCharacterMorph::TransformMinMax *, BSTDefaultScatterTable> BoneMinMaxMap;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> AssociatedMorphSlidersA;
+    const unsigned int uiID;
 };
 
 enum WeightComponent {
@@ -127,7 +129,7 @@ enum WeightComponent {
 
 struct BoneBaseScales {
     bool operator==(const BGSCharacterMorph::BoneBaseScales &) const;
-    NiPoint3 ScalesA[3];  // 0x0
+    NiPoint3 ScalesA[3];
 };
 
 }  // namespace BGSCharacterMorph

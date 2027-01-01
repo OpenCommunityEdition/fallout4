@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbDampingModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -22,4 +22,4 @@ struct hkbDampingModifier_DefaultStruct {
     float m_vecPreviousError[4];  // 0x74
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

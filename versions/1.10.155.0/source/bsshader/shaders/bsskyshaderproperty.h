@@ -28,7 +28,7 @@ public:
         SO_COUNT,
     };
     typedef BSShaderProperty BaseClass;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSSkyShaderProperty * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -48,14 +48,14 @@ public:
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
     void LoadTexture(unsigned int, const char *);
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
-    void SetSkyObjectType(int type);
-    int GetSkyObjectType() const;
-    void SetBlendValue(float afBlend);
-    float GetBlendValue() const;
-    unsigned short GetCloudLayer() const;
-    static void ResetCurrentCloudLayer();
-    bool GetVCOnly() const;
-    bool QFadeSecondTexture() const;
+    void SetSkyObjectType(int type) { SkyObjectType = type; }
+    int GetSkyObjectType() const { return SkyObjectType; }
+    void SetBlendValue(float afBlend) { fBlendValue = afBlend; }
+    float GetBlendValue() const { return fBlendValue; }
+    unsigned short GetCloudLayer() const { return usCloudLayer; }
+    static void ResetCurrentCloudLayer() { uiCurrentCloudLayer = 0; }
+    bool GetVCOnly() const { return (SkyObjectType - 2 & 0xFFFFFFFD) == 0; }
+    bool QFadeSecondTexture() const { return bFadeSecondTexture; }
     static const NiRTTI ms_RTTI;
 protected:
     static unsigned int uiCurrentCloudLayer;

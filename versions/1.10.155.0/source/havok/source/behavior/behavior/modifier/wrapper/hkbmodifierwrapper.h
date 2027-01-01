@@ -14,17 +14,12 @@ struct hkInternalClassMember;
 
 class hkbModifierWrapper : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbModifierWrapper);
     static const hkClass & staticClass();
-    hkbModifierWrapper(hkFinishLoadedObjectFlag);
+    hkbModifierWrapper(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_modifier(flag) {}
 protected:
     hkbModifierWrapper(const hkbModifierWrapper &);
-    hkbModifierWrapper(hkbNodeType);
+    hkbModifierWrapper(hkbNodeType type) : hkbModifier(type) {}
 public:
     virtual ~hkbModifierWrapper();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

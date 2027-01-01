@@ -2,7 +2,7 @@
 
 namespace bnet {
 
-enum Language {
+enum class Language {
     CHINESE_SIMPLIFIED,
     CHINESE_TRADITIONAL,
     ENGLISH,
@@ -21,5 +21,7 @@ enum Language {
     UNKNOWN_LANGUAGE,
     COUNT,
 };
+
+const char *LanguageEnumToString(Language language);
 
 }  // namespace bnet

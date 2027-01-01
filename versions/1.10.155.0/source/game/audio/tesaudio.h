@@ -19,11 +19,11 @@ private:
 public:
     RegionSoundUpdateDisabler();
     ~RegionSoundUpdateDisabler();
-    static void LockRegionUpdates();
-    static void ReleaseRegionUpdates();
-    static bool QRegionUpdatesDisabled();
+    static void LockRegionUpdates() { BSAtomicIncrement(iDisablerCount); }
+    static void ReleaseRegionUpdates() { BSAtomicDecrement(iDisablerCount); }
+    static bool QRegionUpdatesDisabled() { return iDisablerCount > 0; }
 private:
-    const TESAudio::RegionSoundUpdateDisabler & operator=(const TESAudio::RegionSoundUpdateDisabler &);
+    const TESAudio::RegionSoundUpdateDisabler &operator=(const TESAudio::RegionSoundUpdateDisabler &);
 public:
     static int iDisablerCount;
 };
@@ -43,13 +43,13 @@ public:
     ScriptedMusicState();
     virtual ~ScriptedMusicState();
     virtual BSEventNotifyControl ProcessEvent(const TESLoadGameEvent &, BSTEventSource<TESLoadGameEvent> *);
-    void Add(BGSMusicType * apToAdd);
-    void Remove(BGSMusicType * apToRemove);
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    void Add(BGSMusicType *apToAdd);
+    void Remove(BGSMusicType *apToRemove);
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void Revert();
 private:
-    BSTSmallArray<BGSMusicType *, 2> CurrentTypesA;  // 0x10
+    BSTSmallArray<BGSMusicType *, 2> CurrentTypesA;
 };
 
 }  // namespace TESAudio

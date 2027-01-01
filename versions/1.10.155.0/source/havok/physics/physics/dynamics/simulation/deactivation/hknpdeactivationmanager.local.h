@@ -2,10 +2,10 @@
 
 class hknpDeactivatedIsland;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CompareIslands {
     unsigned int operator()(hknpDeactivatedIsland *, hknpDeactivatedIsland *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

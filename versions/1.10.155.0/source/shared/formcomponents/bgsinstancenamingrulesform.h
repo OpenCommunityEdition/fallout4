@@ -7,13 +7,13 @@ class TESForm;
 class BGSInstanceNamingRulesForm : public BaseFormComponent {
 public:
     BGSInstanceNamingRulesForm();
-    virtual unsigned int GetFormComponentType() const;
+    virtual unsigned int GetFormComponentType() const { return 'RNIC'; }
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm * apForm);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    const BGSInstanceNamingRules * QInstanceNamingRules() const;
-    static const unsigned int uiComponentType;
+    virtual void InitComponent(TESForm *apForm);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    const BGSInstanceNamingRules *QInstanceNamingRules() const;
+    static const unsigned int uiComponentType = 'RNIC';
 protected:
-    BGSInstanceNamingRules * pInstanceNamingRules;  // 0x8
+    BGSInstanceNamingRules *pInstanceNamingRules;
 };

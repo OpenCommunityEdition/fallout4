@@ -114,18 +114,18 @@ public:
         };
         ExplosionTarget();
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QReference() const;
-        bool QHitWeakPoint() const;
-        bool QMobile() const;
-        bool QProcessed() const;
-        bool QProcessedLimbs() const;
-        float QHitFromExplosionSqrLen() const;
+        bool QHitWeakPoint() const { return uiFlags & 1; }
+        bool QMobile() const { return (uiFlags >> 1) & 1; }
+        bool QProcessed() const { return (uiFlags >> 2) & 1; }
+        bool QProcessedLimbs() const { return (uiFlags >> 3) & 1; }
+        float QHitFromExplosionSqrLen() const { return fHitFromExplosionSqrLen; }
         void SetHitWeakPoint(bool abTF);
         void SetMobile(bool abTF);
         void SetProcessed(bool abTF);
         void SetProcessedLimbs(bool abTF);
-        void SetHitFromExplosionSqrLen(float afHitFromExplosionSqrLen);
+        void SetHitFromExplosionSqrLen(float afHitFromExplosionSqrLen) { fHitFromExplosionSqrLen = afHitFromExplosionSqrLen; }
     protected:
-        BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> & QLimbArray();
+        BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator> & QLimbArray() { return LimbArray; }
         void SetReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     private:
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
@@ -183,11 +183,11 @@ public:
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    float QAge() const;
+    float QAge() const { return fAge; }
     float QLifetime() const;
-    float QInnerRadius() const;
-    float QOuterRadius() const;
-    float QImageSpaceRadius() const;
+    float QInnerRadius() const { return fInnerRadius; }
+    float QOuterRadius() const { return fOuterRadius; }
+    float QImageSpaceRadius() const { return fImageSpaceRadius; }
     float GetDamage();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QOwner() const;
     Actor * GetOwnerActor() const;
@@ -220,7 +220,7 @@ public:
     virtual MagicCaster * GetMagicCaster(MagicSystem::CastingSource);
     virtual void Release3DRelatedData();
     bool TestExplosionUnderWater();
-    bool IsFlagSet(Explosion::Flags aeFlag) const;
+    bool IsFlagSet(Explosion::Flags aeFlag) const { return (uiFlags & aeFlag) != 0; }
     void SetFlag(Explosion::Flags aeFlag, bool abValue);
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL &) const;
 protected:

@@ -8,14 +8,14 @@ class TESFile;
 class BGSFootstep : public TESForm {
 public:
     BGSFootstep();
-    void SetTag(const BSFixedString & arTag);
-    const BSFixedString & QTag() const;
-    void SetImpactSet(BGSImpactDataSet * apImpactSet);
-    BGSImpactDataSet * QImpactSet() const;
+    void SetTag(const BSFixedString &arTag);
+    const BSFixedString &QTag() const { return TagString; }
+    void SetImpactSet(BGSImpactDataSet *apImpactSet) { pImpactSet = apImpactSet; }
+    BGSImpactDataSet *QImpactSet() const { return pImpactSet; }
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 private:
-    BSFixedString TagString;  // 0x20
-    BGSImpactDataSet * pImpactSet;  // 0x28
+    BSFixedString TagString;
+    BGSImpactDataSet *pImpactSet;
 };

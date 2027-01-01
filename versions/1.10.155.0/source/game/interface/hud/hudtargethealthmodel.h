@@ -2,7 +2,9 @@
 #include "bscore/bstoptional.h"
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/uidebug.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/countdowntimer.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 
 class Actor;
@@ -18,16 +20,16 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class HUDTargetHealthModel : public nsUIDebug::UIDebugLogger_NoOp {
 public:
-    HUDTargetHealthModel();
+    HUDTargetHealthModel() : eCurrentTargetType(EnemyHealthTargetType::NO_TARGET) {}
     void UpdateHUDModel();
 private:
-    float GetAngleDeltaToPlayer(const NiPointer<Actor> & arspActor) const;
-    BSTValueEventSink<VATSCommandTargetEvent> VatsTargetEvent;  // 0x0
-    BSTValueEventSink<PlayerAutoAimActorEvent> PlayerAutoAimActor;  // 0x20
-    BSTValueEventSink<PlayerActivatePickRefEvent> PlayerActivatePickRef;  // 0x40
-    BSTValueEventSink<VATSForcedEnemyHealthPercentEvent> ForcedEnemyHealthPercent;  // 0x60
-    CountdownTimer HealthDisplayTimer;  // 0x80
-    BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > hCurrentHealthTarget;  // 0x98
-    EnemyHealthTargetType eCurrentTargetType;  // 0xa0
-    BSTValueEventSource<HUDEnemyHealthDisplayEvent> CurrentEnemyHealthData;  // 0xa8
+    float GetAngleDeltaToPlayer(const NiPointer<Actor> &arspActor) const;
+    BSTValueEventSink<VATSCommandTargetEvent> VatsTargetEvent;
+    BSTValueEventSink<PlayerAutoAimActorEvent> PlayerAutoAimActor;
+    BSTValueEventSink<PlayerActivatePickRefEvent> PlayerActivatePickRef;
+    BSTValueEventSink<VATSForcedEnemyHealthPercentEvent> ForcedEnemyHealthPercent;
+    CountdownTimer HealthDisplayTimer;
+    BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > hCurrentHealthTarget;
+    EnemyHealthTargetType eCurrentTargetType;
+    BSTValueEventSource<HUDEnemyHealthDisplayEvent> CurrentEnemyHealthData;
 };

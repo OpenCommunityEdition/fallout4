@@ -19,37 +19,37 @@ public:
         FROMEVENT,
         FROMEXTERNAL,
     };
-    BGSLocAlias(TESQuest * apQuest, unsigned int aiID, const BSFixedString & aName);
-    BGSLocAlias(TESQuest * apQuest, unsigned int aiID);
+    BGSLocAlias(TESQuest *apQuest, unsigned int aiID, const BSFixedString &aName);
+    BGSLocAlias(TESQuest *apQuest, unsigned int aiID);
     BGSLocAlias();
     virtual ~BGSLocAlias();
-    static const BGSLocAlias * IsLocAlias(const BGSBaseAlias * apBase);
-    static BGSLocAlias * IsLocAlias(BGSBaseAlias * apBase);
-    virtual bool Load(TESFile * apFile);
-    virtual void InitItem(TESForm * apOwner);
-    BGSLocation * QForcedLoc() const;
-    unsigned int QForcedFromAlias() const;
-    BGSKeyword * QForcedFromAliasFilter() const;
-    unsigned int QForcedFromEvent() const;
-    unsigned int QForcedEventData() const;
-    virtual TESQuest * QExternalQuest() const;
-    virtual void ClearExternalQuest();
-    unsigned int QExternalAlias() const;
-    TESCondition * QConditions() const;
-    unsigned int QClosestToAlias() const;
-    virtual const BSFixedString & QType() const;
+    static const BGSLocAlias *IsLocAlias(const BGSBaseAlias *apBase);
+    static BGSLocAlias *IsLocAlias(BGSBaseAlias *apBase);
+    virtual bool Load(TESFile *apFile);
+    virtual void InitItem(TESForm *apOwner);
+    BGSLocation *QForcedLoc() const { return pForcedLoc; }
+    unsigned int QForcedFromAlias() const { return uiForcedFromAlias; }
+    BGSKeyword *QForcedFromAliasFilter() const { return pForcedFromAliasFilter; }
+    unsigned int QForcedFromEvent() const { return uiForcedFromEvent; }
+    unsigned int QForcedEventData() const { return uiForcedEventData; }
+    virtual TESQuest *QExternalQuest() const { return pExternalQuest; }
+    virtual void ClearExternalQuest() { pExternalQuest = 0; }
+    unsigned int QExternalAlias() const { return uiExternalAlias; }
+    TESCondition *QConditions() const { return pConditions; }
+    unsigned int QClosestToAlias() const { return uiClosestToAlias; }
+    virtual const BSFixedString &QType() const { return Type; }
     virtual void UpdateFromExternalAlias() const;
-    virtual BGSBaseAlias * GetLinkedAlias() const;
-    static const unsigned int uiTypeID;
+    virtual BGSBaseAlias *GetLinkedAlias() const;
+    static const unsigned int uiTypeID = 162;
 protected:
     static BSFixedString Type;
-    BGSLocation * pForcedLoc;  // 0x28
-    BGSKeyword * pForcedFromAliasFilter;  // 0x30
-    TESQuest * pExternalQuest;  // 0x38
-    TESCondition * pConditions;  // 0x40
-    unsigned int uiForcedFromAlias;  // 0x48
-    unsigned int uiForcedFromEvent;  // 0x4c
-    unsigned int uiForcedEventData;  // 0x50
-    unsigned int uiExternalAlias;  // 0x54
-    unsigned int uiClosestToAlias;  // 0x58
+    BGSLocation *pForcedLoc;
+    BGSKeyword *pForcedFromAliasFilter;
+    TESQuest *pExternalQuest;
+    TESCondition *pConditions;
+    unsigned int uiForcedFromAlias;
+    unsigned int uiForcedFromEvent;
+    unsigned int uiForcedEventData;
+    unsigned int uiExternalAlias;
+    unsigned int uiClosestToAlias;
 };

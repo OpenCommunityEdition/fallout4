@@ -15,12 +15,12 @@ template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BehaviorGraphSpecificData {
-    BehaviorGraphSpecificData(`anonymous-namespace'::BehaviorGraphSpecificData &&);
+    BehaviorGraphSpecificData(BehaviorGraphSpecificData &&);
     BehaviorGraphSpecificData();
-    `anonymous-namespace'::BehaviorGraphSpecificData & operator=(`anonymous-namespace'::BehaviorGraphSpecificData &&);
+    BehaviorGraphSpecificData & operator=(BehaviorGraphSpecificData &&);
     BSTArray<ImportantEventData, BSTArrayHeapAllocator> EventDataA;  // 0x0
     BSFixedString WrappedBehavior;  // 0x18
 };
@@ -38,4 +38,4 @@ private:
     BSTHashMap<BSFixedString, BehaviorGraphSpecificData *, BSTDefaultScatterTable> mBehaviorEventLookup;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

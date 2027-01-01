@@ -3,20 +3,18 @@
 #include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
+class hkMatrix3f;
+class hkSimdFloat32;
 template <class T> struct hkMatrixDecompositionImpl;
 
 template <class T>
 struct hkMatrixDecompositionImpl {
     struct Decomposition {
         typedef hkMatrixDecompositionImpl<float>::Decomposition DecompType;
-        // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-        // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-        // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-        // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-        // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-        // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Decomposition);
         hkVector4f m_translation;
         hkQuaternionf m_rotation;
         hkVector4f m_scale;
@@ -28,14 +26,9 @@ struct hkMatrixDecompositionImpl {
         hkBool m_flips;
     };
     typedef hkMatrixDecompositionImpl<T> ThisType;
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-    // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-    // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
-    // TODO decomposeMatrix: DEPENDENT decomposeMatrix(const hkMatrix3f &, hkMatrixDecompositionImpl<float>::Decomposition &)
-    // TODO decomposeMatrix: DEPENDENT decomposeMatrix(const hkMatrix4f &, hkMatrixDecompositionImpl<float>::Decomposition &)
-    // TODO decompose4x4ColTransform: DEPENDENT decompose4x4ColTransform(const T *, hkMatrixDecompositionImpl<float>::Decomposition &)
-    // TODO polarDecompose: hkSimdFloat32 polarDecompose(const hkMatrix3f &, hkMatrix3f &, DEPENDENT)
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrixDecompositionImpl);
+    static void decomposeMatrix(const hkMatrix3f &, hkMatrixDecompositionImpl<float>::Decomposition &);
+    static void decomposeMatrix(const hkMatrix4f &, hkMatrixDecompositionImpl<float>::Decomposition &);
+    static void decompose4x4ColTransform(const T *, hkMatrixDecompositionImpl<float>::Decomposition &);
+    static hkSimdFloat32 polarDecompose(const hkMatrix3f &, hkMatrix3f &, int);
 };

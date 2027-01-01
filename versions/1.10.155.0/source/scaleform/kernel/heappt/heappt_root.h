@@ -74,10 +74,10 @@ public:
     bool ArenaIsEmpty(unsigned __int64);
     Scaleform::SysAllocPaged * GetSysAlloc(unsigned __int64);
     Scaleform::HeapPT::Starter * GetStarter();
-    Scaleform::HeapPT::Bookkeeper * GetBookkeeper();
+    Scaleform::HeapPT::Bookkeeper * GetBookkeeper() { return &AllocBookkeeper; }
     Scaleform::MemoryHeapPT * CreateHeap(const char *, Scaleform::MemoryHeapPT *, const Scaleform::MemoryHeap::HeapDesc &);
     void DestroyHeap(Scaleform::MemoryHeapPT *);
-    Scaleform::LockSafe * GetLock();
+    Scaleform::LockSafe * GetLock() { return &RootLock; }
     void VisitSegments(Scaleform::Heap::SegVisitor *) const;
     void * AllocSysDirect(unsigned __int64);
     void FreeSysDirect(void *, unsigned __int64);

@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bspointerhandle.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/iaitarget.h"
 #include "shared/sharedenums.h"
@@ -20,22 +21,26 @@ class TESFile;
 class TESForm;
 class TESObjectREFR;
 class TESQuest;
-class kPackageDataFloatTypeName;
-class kPackageDataIntTypeName;
-class kPackageDataLocationTypeName;
-class kPackageDataRefTypeName;
-class kPackageDataTargetSelectorTypeName;
 template <class T, class U> class BSPointerHandle;
 template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <int T, int U> class BSUntypedPointerHandle;
 
+extern const BSFixedString kPackageDataBoolTypeName;
+extern const BSFixedString kPackageDataFloatTypeName;
+extern const BSFixedString kPackageDataIntTypeName;
+extern const BSFixedString kPackageDataLocationTypeName;
+extern const BSFixedString kPackageDataRefTypeName;
+extern const BSFixedString kPackageDataTargetSelectorTypeName;
+extern const float fPackageDataFloatDefault;
+extern const int iPackageDataIntDefault;
+
 class BGSPackageDataValidationContext {
     BGSPackageDataValidationContext(const BGSPackageDataValidationContext &);
 public:
     BGSPackageDataValidationContext(TESObjectREFR & arUser, const TESQuest * apQuest);
-    TESObjectREFR & QUser();
-    const TESQuest * QQuest() const;
+    TESObjectREFR &QUser() { return rUser; }
+    const TESQuest *QQuest() const { return pQuest; }
 private:
     const BGSPackageDataValidationContext & operator=(const BGSPackageDataValidationContext &);
     TESObjectREFR & rUser;  // 0x0
@@ -53,7 +58,7 @@ public:
     virtual void Load(TESFile * apFile);
     virtual bool Validate(BGSPackageDataValidationContext &) const;
     virtual const BSFixedString & QType() const;
-    static const BSFixedString & QTypeS();
+    static const BSFixedString &QTypeS() { return kPackageDataBoolTypeName; }
     void SetData(bool abData);
     bool QData() const;
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -82,7 +87,7 @@ public:
     };
     virtual void InitItem(TESForm * apForm);
     virtual const IAIWorldLocation * AllocateLocation(AIWorldLocationContext &) const;
-    virtual bool IsRefAtLocation(AIWorldLocationContext &, TESObjectREFR *) const;
+    virtual bool IsRefAtLocation(AIWorldLocationContext &, TESObjectREFR *) const { return false; }
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRefOrContainer(AITargetContext &) const;
     virtual TESBoundObject * GetObjectA(AITargetContext &) const;
     virtual unsigned int GetAcquireType() const;

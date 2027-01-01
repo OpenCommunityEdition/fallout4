@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbCharacterControllerModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -33,4 +33,4 @@ struct hkbCharacterControllerModifierControlData_DefaultStruct {
     float m_horizontalCatchUpGain;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

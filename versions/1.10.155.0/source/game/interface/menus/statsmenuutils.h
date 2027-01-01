@@ -24,8 +24,8 @@ enum ConditionBoyHead {
 class ConditionBoyFunctor {
 public:
     ConditionBoyFunctor();
-    unsigned int QBodyFlags() const;
-    unsigned int QHeadFlags() const;
+    unsigned int QBodyFlags() const { return BodyFlags; }
+    unsigned int QHeadFlags() const { return HeadFlags; }
     bool operator==(const nsStatsMenuUtils::ConditionBoyFunctor & arRHS) const;
 private:
     unsigned int BodyFlags;  // 0x0

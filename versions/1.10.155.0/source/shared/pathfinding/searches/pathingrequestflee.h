@@ -11,8 +11,8 @@ public:
     PathingRequestFlee(const PathingRequestFlee & aRequest);
     PathingRequestFlee();
     PathingRequestFlee & operator=(const PathingRequestFlee & aRequest);
-    void SetMinFleeDistance(float afDistance);
-    float GetMinFleeDistance() const;
+    void SetMinFleeDistance(float afDistance) { fMinFleeDistance = afDistance; }
+    float GetMinFleeDistance() const { return fMinFleeDistance; }
     virtual void CopyTo(BSPathingRequest * apDest) const;
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

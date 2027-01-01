@@ -1,18 +1,27 @@
 #pragma once
+#include "bsmain/bspointerhandlemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
-template <class T, class U> class BSPointerHandle;
-template <class T> class BSPointerHandleSmartPointer;
-template <int T, int U> class BSUntypedPointerHandle;
-
-template <class T>
-class BSPointerHandleSmartPointer : public NiPointer<typename T::ObjectType> {
+// A smart pointer to the object of a handle: NULL if the handle is not valid any more.
+template <class Interface>
+class BSPointerHandleSmartPointer : public NiPointer<typename Interface::ObjectType> {
 public:
-    typedef typename T::ObjectType ObjectType;
-    typedef BSPointerHandle<typename T::ObjectType, BSUntypedPointerHandle<21, 5> > H;
-    BSPointerHandleSmartPointer(const BSPointerHandle<typename T::ObjectType, BSUntypedPointerHandle<21, 5> > & ahHandle);
-    BSPointerHandleSmartPointer(BSPointerHandle<typename T::ObjectType, BSUntypedPointerHandle<21, 5> > & ahHandle);
-    BSPointerHandle<typename T::ObjectType, BSUntypedPointerHandle<21, 5> > GetHandle();
-    BSPointerHandleSmartPointer<T> & operator=(typename T::ObjectType * aPtr);
-    BSPointerHandleSmartPointer<T> & operator=(const NiPointer<typename T::ObjectType> & aPtr);
+    typedef typename Interface::ObjectType ObjectType;
+    typedef typename Interface::H H;
+
+    // This one also clears a handle that is not valid any more.
+    explicit BSPointerHandleSmartPointer(H &ahHandle) { Interface::GetSmartPointer(ahHandle, *this); }
+    explicit BSPointerHandleSmartPointer(const H &ahHandle) { Interface::GetSmartPointer(ahHandle, *this); }
+
+    H GetHandle() { return Interface::GetHandle(this->m_pObject); }
+
+    BSPointerHandleSmartPointer<Interface> &operator=(const NiPointer<ObjectType> &aPtr) {
+        NiPointer<ObjectType>::operator=(aPtr);
+        return *this;
+    }
+
+    BSPointerHandleSmartPointer<Interface> &operator=(ObjectType *aPtr) {
+        NiPointer<ObjectType>::operator=(aPtr);
+        return *this;
+    }
 };

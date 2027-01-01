@@ -10,18 +10,18 @@ namespace GameScript {
 
 class Logger : public BSScript::ErrorLogger {
 protected:
-    Logger(const GameScript::Logger &);
+    Logger(const Logger &);
 public:
-    Logger(const char * asLogName, const char * asLogFolder);
+    Logger(const char *asLogName, const char *asLogFolder);
     virtual ~Logger();
     void Flush();
 protected:
-    GameScript::Logger & operator=(const GameScript::Logger &);
-    virtual void PostErrorImpl(const BSScript::ICachedErrorMessage & aErrMsg, BSScript::ErrorLogger::Severity aeSeverity);
+    Logger &operator=(const Logger &);
+    virtual void PostErrorImpl(const BSScript::ICachedErrorMessage &aErrMsg, BSScript::ErrorLogger::Severity aeSeverity);
 private:
-    BSLog * GetLog();
-    BSFixedString sLogFolder;  // 0xa0
-    BSLog * pLog;  // 0xa8
+    BSLog *GetLog();
+    BSFixedString sLogFolder;
+    BSLog *pLog;
 };
 
 class NullLogger : public BSScript::ErrorLogger {

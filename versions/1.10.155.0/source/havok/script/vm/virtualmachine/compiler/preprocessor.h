@@ -7,159 +7,169 @@
 namespace hkbInternal { struct HksCompilerSettings; struct lua_State; }
 namespace hkbInternal { namespace hks { class CompilerLexer; class CompilerStateInterface; class InternString; class Preprocessor; struct Method; }}
 
+// What the parser reports, in the order of ActionType: the kind of its arguments, and its method.
+#define HKS_PARSE_ACTIONS(VOID, BOOL, UINT, NUMBER, STRING, BOOL_UINT, UINT64_TID, UNARY, BINARY) \
+    VOID(onParseStart) \
+    VOID(onParseEnd) \
+    BOOL(onEnterBlock) \
+    VOID(onLeaveBlock) \
+    VOID(onIfBranch) \
+    VOID(onIfThenStart) \
+    VOID(onIfThenEnd) \
+    VOID(onIfStart) \
+    VOID(onElseifStart) \
+    VOID(onElseStart) \
+    VOID(onElseEnd) \
+    VOID(onIfEnd) \
+    VOID(onWhileStart) \
+    VOID(onWhileEnd) \
+    VOID(onWhileConditionStart) \
+    VOID(onWhileConditionEnd) \
+    VOID(onWhileBodyStart) \
+    VOID(onWhileBodyEnd) \
+    VOID(onForStart) \
+    VOID(onForEnd) \
+    VOID(onForBody) \
+    VOID(onForBodyStart) \
+    VOID(onForBodyEnd) \
+    UINT(onForNumericStart) \
+    VOID(onForNumericEnd) \
+    STRING(onForNumericIterator) \
+    VOID(onForNumericInitValueStart) \
+    VOID(onForNumericInitValueEnd) \
+    VOID(onForNumericLimitValueStart) \
+    VOID(onForNumericLimitValueEnd) \
+    VOID(onForNumericStepValueStart) \
+    VOID(onForNumericStepValueEnd) \
+    VOID(onForNumericDefaultStep) \
+    VOID(onForListStart) \
+    VOID(onForListEnd) \
+    VOID(onForListIteratorsStart) \
+    VOID(onForListIteratorsEnd) \
+    STRING(onForListIterator) \
+    VOID(onForListIterSourceStart) \
+    UINT(onForListIterSourceEnd) \
+    VOID(onRepeatStart) \
+    VOID(onRepeatEnd) \
+    VOID(onRepeatBodyStart) \
+    VOID(onRepeatBodyEnd) \
+    VOID(onRepeatConditionalStart) \
+    VOID(onRepeatConditionalEnd) \
+    VOID(onFunctionStart) \
+    UINT(onFunctionEnd) \
+    STRING(onFunctionFirstName) \
+    STRING(onFunctionNameField) \
+    STRING(onFunctionNeedsSelf) \
+    VOID(onFunctionArglistStart) \
+    VOID(onFunctionArglistEnd) \
+    STRING(onFunctionParam) \
+    VOID(onFunctionParamVararg) \
+    VOID(onFunctionArglistEmpty) \
+    VOID(onFunctionBodyStart) \
+    VOID(onFunctionBodyEnd) \
+    VOID(onFunctionCall) \
+    VOID(onLocalFunctionStart) \
+    STRING(onLocalFunctionName) \
+    VOID(onLocalFunctionEnd) \
+    VOID(onLocalDefStart) \
+    VOID(onLocalDefEnd) \
+    STRING(onLocalDefined) \
+    VOID(onLocalDefAssignmentStart) \
+    UINT(onLocalDefAssignmentEnd) \
+    VOID(onLocalDefNoAssignment) \
+    VOID(onReturnEmpty) \
+    VOID(onReturnListStart) \
+    UINT(onReturnListEnd) \
+    VOID(onBreak) \
+    VOID(onPrefixSubExpressionStart) \
+    VOID(onPrefixSubExpressionEnd) \
+    STRING(onPrefixIdent) \
+    VOID(onFieldSeparator) \
+    STRING(onField) \
+    VOID(onIndexStart) \
+    VOID(onIndexEnd) \
+    VOID(onFunctionArgumentsStart) \
+    UINT(onFunctionArgumentsEnd) \
+    VOID(onFunctionArgumentsEmpty) \
+    VOID(onFunctionArgumentsTable) \
+    STRING(onFunctionArgumentsLiteral) \
+    VOID(onFunctionArgumentsListStart) \
+    VOID(onFunctionArgumentsListEnd) \
+    BOOL_UINT(onFunctionBodystatStart) \
+    VOID(onFunctionBodystatEnd) \
+    VOID(onFunctionNameParsed) \
+    VOID(onConstructorStart) \
+    VOID(onConstructorEnd) \
+    VOID(onConstructorNextField) \
+    VOID(onConstructorListFieldStart) \
+    VOID(onConstructorListFieldEnd) \
+    VOID(onRecordFieldStart) \
+    VOID(onRecordFieldEnd) \
+    STRING(onRecordFieldIdent) \
+    VOID(onRecordFieldAssignment) \
+    VOID(onExpressionStart) \
+    VOID(onExpressionEnd) \
+    NUMBER(onExpressionNumber) \
+    STRING(onExpressionString) \
+    UINT64_TID(onExpressionIntLiteral) \
+    VOID(onExpressionNil) \
+    VOID(onExpressionTrue) \
+    VOID(onExpressionFalse) \
+    VOID(onExpressionDots) \
+    VOID(onExpressionListNext) \
+    VOID(onSingleExpressionStart) \
+    VOID(onSingleExpressionEnd) \
+    VOID(onSubexpressionStart) \
+    UNARY(onUnaryOperatorStart) \
+    UNARY(onUnaryOperatorEnd) \
+    BINARY(onInfixOperatorStart) \
+    BINARY(onInfixOperatorEnd) \
+    VOID(onSubexpressionEnd) \
+    VOID(onExpressionIndexStart) \
+    VOID(onExpressionIndexEnd) \
+    VOID(onPrimaryExpressionStart) \
+    VOID(onPrimaryExpressionEnd) \
+    STRING(onSelfCall) \
+    UINT(onAssignmentStart) \
+    UINT(onAssignmentEnd) \
+    VOID(onAssignmentNextStart) \
+    VOID(onAssignmentNextEnd) \
+    VOID(onAssignmentBodyStart) \
+    UINT(onAssignmentBodyEnd) \
+    VOID(onStatementStart) \
+    VOID(onStatementEnd) \
+    VOID(onSimpleStatementStart) \
+    VOID(onSimpleStatementEnd) \
+    VOID(onSimpleStatementFuncall) \
+    VOID(onConditionalStart) \
+    VOID(onConditionalEnd)
+
+// The same for the structures, and for variables with a type.
+#define HKS_PARSE_STRUCT_ACTIONS(VOID, STRING, STRING_STRING) \
+    STRING(onDefstruct) \
+    VOID(onDefstructBacktable) \
+    STRING(onDefstructMetaslot) \
+    STRING_STRING(onDefstructDefSlot) \
+    VOID(onDefstructEnd) \
+    STRING(onMkStructStart) \
+    VOID(onMkStructEnd) \
+    STRING_STRING(onForNumericIteratorTyped) \
+    STRING_STRING(onForListIteratorTyped) \
+    STRING_STRING(onFunctionParamTyped) \
+    STRING_STRING(onLocalDefinedTyped)
+
 namespace hkbInternal {
 
 namespace hks {
 
 class Preprocessor : public hkbInternal::hks::CompilerParseAcceptor {
 public:
+#define ACTION_TYPE(method) E_##method,
     enum ActionType {
-        E_onParseStart,
-        E_onParseEnd,
-        E_onEnterBlock,
-        E_onLeaveBlock,
-        E_onIfBranch,
-        E_onIfThenStart,
-        E_onIfThenEnd,
-        E_onIfStart,
-        E_onElseifStart,
-        E_onElseStart,
-        E_onElseEnd,
-        E_onIfEnd,
-        E_onWhileStart,
-        E_onWhileEnd,
-        E_onWhileConditionStart,
-        E_onWhileConditionEnd,
-        E_onWhileBodyStart,
-        E_onWhileBodyEnd,
-        E_onForStart,
-        E_onForEnd,
-        E_onForBody,
-        E_onForBodyStart,
-        E_onForBodyEnd,
-        E_onForNumericStart,
-        E_onForNumericEnd,
-        E_onForNumericIterator,
-        E_onForNumericInitValueStart,
-        E_onForNumericInitValueEnd,
-        E_onForNumericLimitValueStart,
-        E_onForNumericLimitValueEnd,
-        E_onForNumericStepValueStart,
-        E_onForNumericStepValueEnd,
-        E_onForNumericDefaultStep,
-        E_onForListStart,
-        E_onForListEnd,
-        E_onForListIteratorsStart,
-        E_onForListIteratorsEnd,
-        E_onForListIterator,
-        E_onForListIterSourceStart,
-        E_onForListIterSourceEnd,
-        E_onRepeatStart,
-        E_onRepeatEnd,
-        E_onRepeatBodyStart,
-        E_onRepeatBodyEnd,
-        E_onRepeatConditionalStart,
-        E_onRepeatConditionalEnd,
-        E_onFunctionStart,
-        E_onFunctionEnd,
-        E_onFunctionFirstName,
-        E_onFunctionNameField,
-        E_onFunctionNeedsSelf,
-        E_onFunctionArglistStart,
-        E_onFunctionArglistEnd,
-        E_onFunctionParam,
-        E_onFunctionParamVararg,
-        E_onFunctionArglistEmpty,
-        E_onFunctionBodyStart,
-        E_onFunctionBodyEnd,
-        E_onFunctionCall,
-        E_onLocalFunctionStart,
-        E_onLocalFunctionName,
-        E_onLocalFunctionEnd,
-        E_onLocalDefStart,
-        E_onLocalDefEnd,
-        E_onLocalDefined,
-        E_onLocalDefAssignmentStart,
-        E_onLocalDefAssignmentEnd,
-        E_onLocalDefNoAssignment,
-        E_onReturnEmpty,
-        E_onReturnListStart,
-        E_onReturnListEnd,
-        E_onBreak,
-        E_onPrefixSubExpressionStart,
-        E_onPrefixSubExpressionEnd,
-        E_onPrefixIdent,
-        E_onFieldSeparator,
-        E_onField,
-        E_onIndexStart,
-        E_onIndexEnd,
-        E_onFunctionArgumentsStart,
-        E_onFunctionArgumentsEnd,
-        E_onFunctionArgumentsEmpty,
-        E_onFunctionArgumentsTable,
-        E_onFunctionArgumentsLiteral,
-        E_onFunctionArgumentsListStart,
-        E_onFunctionArgumentsListEnd,
-        E_onFunctionBodystatStart,
-        E_onFunctionBodystatEnd,
-        E_onFunctionNameParsed,
-        E_onConstructorStart,
-        E_onConstructorEnd,
-        E_onConstructorNextField,
-        E_onConstructorListFieldStart,
-        E_onConstructorListFieldEnd,
-        E_onRecordFieldStart,
-        E_onRecordFieldEnd,
-        E_onRecordFieldIdent,
-        E_onRecordFieldAssignment,
-        E_onExpressionStart,
-        E_onExpressionEnd,
-        E_onExpressionNumber,
-        E_onExpressionString,
-        E_onExpressionIntLiteral,
-        E_onExpressionNil,
-        E_onExpressionTrue,
-        E_onExpressionFalse,
-        E_onExpressionDots,
-        E_onExpressionListNext,
-        E_onSingleExpressionStart,
-        E_onSingleExpressionEnd,
-        E_onSubexpressionStart,
-        E_onUnaryOperatorStart,
-        E_onUnaryOperatorEnd,
-        E_onInfixOperatorStart,
-        E_onInfixOperatorEnd,
-        E_onSubexpressionEnd,
-        E_onExpressionIndexStart,
-        E_onExpressionIndexEnd,
-        E_onPrimaryExpressionStart,
-        E_onPrimaryExpressionEnd,
-        E_onSelfCall,
-        E_onAssignmentStart,
-        E_onAssignmentEnd,
-        E_onAssignmentNextStart,
-        E_onAssignmentNextEnd,
-        E_onAssignmentBodyStart,
-        E_onAssignmentBodyEnd,
-        E_onStatementStart,
-        E_onStatementEnd,
-        E_onSimpleStatementStart,
-        E_onSimpleStatementEnd,
-        E_onSimpleStatementFuncall,
-        E_onConditionalStart,
-        E_onConditionalEnd,
-        E_onDefstruct,
-        E_onDefstructBacktable,
-        E_onDefstructMetaslot,
-        E_onDefstructDefSlot,
-        E_onDefstructEnd,
-        E_onMkStructStart,
-        E_onMkStructEnd,
-        E_onForNumericIteratorTyped,
-        E_onForListIteratorTyped,
-        E_onFunctionParamTyped,
-        E_onLocalDefinedTyped,
+        HKS_PARSE_ACTIONS(ACTION_TYPE, ACTION_TYPE, ACTION_TYPE, ACTION_TYPE, ACTION_TYPE, ACTION_TYPE, ACTION_TYPE, ACTION_TYPE, ACTION_TYPE)
+        HKS_PARSE_STRUCT_ACTIONS(ACTION_TYPE, ACTION_TYPE, ACTION_TYPE)
     };
+#undef ACTION_TYPE
     enum MatchStatus {
         NO_MATCH,
         MAYBE_MATCH,
@@ -167,16 +177,24 @@ public:
     };
     class PreprocessorStateProxy : public hkbInternal::hks::SimpleCompilerState {
     public:
-        PreprocessorStateProxy(hkbInternal::lua_State *, hkbInternal::hks::CompilerStateInterface *);
-        virtual void signalError(const char *);
-        virtual void signalError(const char *, const hkbInternal::hks::CompilerToken &);
-        virtual hkbInternal::hks::InternString * getSourceName();
-        virtual void setLexer(hkbInternal::hks::CompilerLexer *);
-        void setOwner(hkbInternal::hks::Preprocessor *);
-        virtual unsigned int getCurrentLine();
-        virtual unsigned int getLastLine();
+
+        PreprocessorStateProxy(hkbInternal::lua_State * state, hkbInternal::hks::CompilerStateInterface * stateInterface) : SimpleCompilerState(state) {
+            m_lexer = stateInterface->getLexer();
+        }
+
+        virtual void signalError(const char * message) { SimpleCompilerState::signalError(message, getCurrentToken()); }
+
+        virtual void signalError(const char * message, const hkbInternal::hks::CompilerToken & token) {
+            SimpleCompilerState::signalError(message, token);
+        }
+
+        virtual hkbInternal::hks::InternString * getSourceName() { return SimpleCompilerState::getSourceName(); }
+        virtual void setLexer(hkbInternal::hks::CompilerLexer * lexer) { m_lexer = lexer; }
+        void setOwner(hkbInternal::hks::Preprocessor * owner) { m_owner = owner; }
+        virtual unsigned int getCurrentLine() { return m_owner->m_currentlyDispatchingAction->m_currentLine; }
+        virtual unsigned int getLastLine() { return m_owner->m_currentlyDispatchingAction->m_lastLine; }
         virtual void pushTokenText(const hkbInternal::hks::CompilerToken &);
-        virtual hkbInternal::hks::CompilerToken & getCurrentToken();
+        virtual hkbInternal::hks::CompilerToken & getCurrentToken() { return m_owner->m_currentlyDispatchingAction->m_token; }
     protected:
         hkbInternal::hks::Preprocessor * m_owner;  // 0x20
     };
@@ -229,6 +247,7 @@ public:
             } ArgUint64Tid;
         } m_args;
     };
+    struct Statement;
     class StrippableAssertMatcher {
     public:
         enum State {
@@ -238,18 +257,18 @@ public:
             STATE_NO_MATCH,
             STATE_MATCH,
         };
-        StrippableAssertMatcher();
+        StrippableAssertMatcher() : m_state(STATE_START) {}
         hkbInternal::hks::Preprocessor::MatchStatus match(hkbInternal::hks::Preprocessor::Statement *, hkbInternal::hks::InternString **, unsigned __int64);
-        static const hkbInternal::hks::Preprocessor::ActionType s_matchAssertPrefix[0];
+        static const hkbInternal::hks::Preprocessor::ActionType s_matchAssertPrefix[];
         static const unsigned __int64 s_matchAssertPrefixLen;
         static const unsigned __int64 s_matchAssertIdentPosition;
-        static const hkbInternal::hks::Preprocessor::ActionType s_matchAssertPostfix[0];
+        static const hkbInternal::hks::Preprocessor::ActionType s_matchAssertPostfix[];
         static const unsigned __int64 s_matchAssertPostfixLen;
     private:
         hkbInternal::hks::Preprocessor::StrippableAssertMatcher::State m_state;  // 0x0
     };
     struct Statement {
-        Statement(hkbInternal::lua_State *);
+        Statement(hkbInternal::lua_State * state) : m_buffer(state), m_skippedStatements(0) {}
         hkbInternal::hks::HksDynamicVector<hkbInternal::hks::Preprocessor::Action, 32, 2> m_buffer;  // 0x0
         unsigned __int64 m_skippedStatements;  // 0x648
         hkbInternal::hks::Preprocessor::StrippableAssertMatcher m_assertMatcher;  // 0x650
@@ -258,151 +277,39 @@ public:
     typedef hkbInternal::hks::HksDynamicDestructVector<hkbInternal::hks::Preprocessor::Statement, 4, 1> StatementStack;
     Preprocessor(hkbInternal::lua_State *, hkbInternal::hks::CompilerParseAcceptor *, const hkbInternal::HksCompilerSettings *, hkbInternal::hks::CompilerStateInterface *);
     virtual ~Preprocessor();
-    virtual void onParseStart();
-    virtual void onParseEnd();
-    virtual void onEnterBlock(const int);
-    virtual void onLeaveBlock();
-    virtual void onIfBranch();
-    virtual void onIfThenStart();
-    virtual void onIfThenEnd();
-    virtual void onIfStart();
-    virtual void onElseifStart();
-    virtual void onElseStart();
-    virtual void onElseEnd();
-    virtual void onIfEnd();
-    virtual void onWhileStart();
-    virtual void onWhileEnd();
-    virtual void onWhileConditionStart();
-    virtual void onWhileConditionEnd();
-    virtual void onWhileBodyStart();
-    virtual void onWhileBodyEnd();
-    virtual void onForStart();
-    virtual void onForEnd();
-    virtual void onForBody();
-    virtual void onForBodyStart();
-    virtual void onForBodyEnd();
-    virtual void onForNumericStart(const unsigned int);
-    virtual void onForNumericEnd();
-    virtual void onForNumericIterator(hkbInternal::hks::InternString *);
-    virtual void onForNumericInitValueStart();
-    virtual void onForNumericInitValueEnd();
-    virtual void onForNumericLimitValueStart();
-    virtual void onForNumericLimitValueEnd();
-    virtual void onForNumericStepValueStart();
-    virtual void onForNumericStepValueEnd();
-    virtual void onForNumericDefaultStep();
-    virtual void onForListStart();
-    virtual void onForListEnd();
-    virtual void onForListIteratorsStart();
-    virtual void onForListIteratorsEnd();
-    virtual void onForListIterator(hkbInternal::hks::InternString *);
-    virtual void onForListIterSourceStart();
-    virtual void onForListIterSourceEnd(const unsigned int);
-    virtual void onRepeatStart();
-    virtual void onRepeatEnd();
-    virtual void onRepeatBodyStart();
-    virtual void onRepeatBodyEnd();
-    virtual void onRepeatConditionalStart();
-    virtual void onRepeatConditionalEnd();
-    virtual void onFunctionStart();
-    virtual void onFunctionEnd(const unsigned int);
-    virtual void onFunctionFirstName(hkbInternal::hks::InternString *);
-    virtual void onFunctionNameField(hkbInternal::hks::InternString *);
-    virtual void onFunctionNeedsSelf(hkbInternal::hks::InternString *);
-    virtual void onFunctionArglistStart();
-    virtual void onFunctionArglistEnd();
-    virtual void onFunctionParam(hkbInternal::hks::InternString *);
-    virtual void onFunctionParamVararg();
-    virtual void onFunctionArglistEmpty();
-    virtual void onFunctionBodyStart();
-    virtual void onFunctionBodyEnd();
-    virtual void onFunctionCall();
-    virtual void onLocalFunctionStart();
-    virtual void onLocalFunctionName(hkbInternal::hks::InternString *);
-    virtual void onLocalFunctionEnd();
-    virtual void onLocalDefStart();
-    virtual void onLocalDefEnd();
-    virtual void onLocalDefined(hkbInternal::hks::InternString *);
-    virtual void onLocalDefAssignmentStart();
-    virtual void onLocalDefAssignmentEnd(const unsigned int);
-    virtual void onLocalDefNoAssignment();
-    virtual void onReturnEmpty();
-    virtual void onReturnListStart();
-    virtual void onReturnListEnd(const unsigned int);
-    virtual void onBreak();
-    virtual void onPrefixSubExpressionStart();
-    virtual void onPrefixSubExpressionEnd();
-    virtual void onPrefixIdent(hkbInternal::hks::InternString *);
-    virtual void onFieldSeparator();
-    virtual void onField(hkbInternal::hks::InternString *);
-    virtual void onIndexStart();
-    virtual void onIndexEnd();
-    virtual void onFunctionArgumentsStart();
-    virtual void onFunctionArgumentsEnd(const unsigned int);
-    virtual void onFunctionArgumentsEmpty();
-    virtual void onFunctionArgumentsTable();
-    virtual void onFunctionArgumentsLiteral(hkbInternal::hks::InternString *);
-    virtual void onFunctionArgumentsListStart();
-    virtual void onFunctionArgumentsListEnd();
-    virtual void onFunctionBodystatStart(const int, const unsigned int);
-    virtual void onFunctionBodystatEnd();
-    virtual void onFunctionNameParsed();
-    virtual void onConstructorStart();
-    virtual void onConstructorEnd();
-    virtual void onConstructorNextField();
-    virtual void onConstructorListFieldStart();
-    virtual void onConstructorListFieldEnd();
-    virtual void onRecordFieldStart();
-    virtual void onRecordFieldEnd();
-    virtual void onRecordFieldIdent(hkbInternal::hks::InternString *);
-    virtual void onRecordFieldAssignment();
-    virtual void onExpressionStart();
-    virtual void onExpressionEnd();
-    virtual void onExpressionNumber(const float);
-    virtual void onExpressionString(hkbInternal::hks::InternString *);
-    virtual void onExpressionIntLiteral(const unsigned __int64, const int);
-    virtual void onExpressionNil();
-    virtual void onExpressionTrue();
-    virtual void onExpressionFalse();
-    virtual void onExpressionDots();
-    virtual void onExpressionListNext();
-    virtual void onSingleExpressionStart();
-    virtual void onSingleExpressionEnd();
-    virtual void onSubexpressionStart();
-    virtual void onUnaryOperatorStart(const unsigned int);
-    virtual void onUnaryOperatorEnd(const unsigned int);
-    virtual void onInfixOperatorStart(const unsigned int);
-    virtual void onInfixOperatorEnd(const unsigned int);
-    virtual void onSubexpressionEnd();
-    virtual void onExpressionIndexStart();
-    virtual void onExpressionIndexEnd();
-    virtual void onPrimaryExpressionStart();
-    virtual void onPrimaryExpressionEnd();
-    virtual void onSelfCall(hkbInternal::hks::InternString *);
-    virtual void onAssignmentStart(const unsigned int);
-    virtual void onAssignmentEnd(const unsigned int);
-    virtual void onAssignmentNextStart();
-    virtual void onAssignmentNextEnd();
-    virtual void onAssignmentBodyStart();
-    virtual void onAssignmentBodyEnd(const unsigned int);
-    virtual void onStatementStart();
-    virtual void onStatementEnd();
-    virtual void onSimpleStatementStart();
-    virtual void onSimpleStatementEnd();
-    virtual void onSimpleStatementFuncall();
-    virtual void onConditionalStart();
-    virtual void onConditionalEnd();
-    virtual void onDefstruct(hkbInternal::hks::InternString *);
-    virtual void onDefstructBacktable();
-    virtual void onDefstructMetaslot(hkbInternal::hks::InternString *);
-    virtual void onDefstructDefSlot(hkbInternal::hks::InternString *, hkbInternal::hks::InternString *);
-    virtual void onDefstructEnd();
-    virtual void onMkStructStart(hkbInternal::hks::InternString *);
-    virtual void onMkStructEnd();
-    virtual void onForNumericIteratorTyped(hkbInternal::hks::InternString *, hkbInternal::hks::InternString *);
-    virtual void onForListIteratorTyped(hkbInternal::hks::InternString *, hkbInternal::hks::InternString *);
-    virtual void onFunctionParamTyped(hkbInternal::hks::InternString *, hkbInternal::hks::InternString *);
-    virtual void onLocalDefinedTyped(hkbInternal::hks::InternString *, hkbInternal::hks::InternString *);
+
+// Each action goes to onIncomingAction, which keeps it when it may belong to a statement to strip, and then to the next acceptor.
+#define ON_ACTION(method, initialize, parameters, arguments) \
+    virtual void method parameters { \
+        Action action; \
+        action.initialize; \
+        if (onIncomingAction(action)) \
+            m_nextAcceptor->method arguments; \
+    }
+#define ON_VOID(method) ON_ACTION(method, init(E_##method, m_stateInterface), (), ())
+#define ON_BOOL(method) ON_ACTION(method, initBool(E_##method, m_stateInterface, arg), (const int arg), (arg))
+#define ON_UINT(method) ON_ACTION(method, initUint(E_##method, m_stateInterface, arg), (const unsigned int arg), (arg))
+#define ON_NUMBER(method) ON_ACTION(method, initNumber(E_##method, m_stateInterface, arg), (const float arg), (arg))
+#define ON_STRING(method) ON_ACTION(method, initString(E_##method, m_stateInterface, arg), (hkbInternal::hks::InternString * arg), (arg))
+#define ON_STRING_STRING(method) ON_ACTION(method, initStringString(E_##method, m_stateInterface, arg1, arg2), (hkbInternal::hks::InternString * arg1, hkbInternal::hks::InternString * arg2), (arg1, arg2))
+#define ON_BOOL_UINT(method) ON_ACTION(method, initBoolUint(E_##method, m_stateInterface, arg1, arg2), (const int arg1, const unsigned int arg2), (arg1, arg2))
+#define ON_UINT64_TID(method) ON_ACTION(method, initUint64Tid(E_##method, m_stateInterface, arg1, arg2), (const unsigned __int64 arg1, const int arg2), (arg1, arg2))
+#define ON_UNARY(method) ON_ACTION(method, initUnOpr(E_##method, m_stateInterface, arg), (const unsigned int arg), (arg))
+#define ON_BINARY(method) ON_ACTION(method, initBinOpr(E_##method, m_stateInterface, arg), (const unsigned int arg), (arg))
+    HKS_PARSE_ACTIONS(ON_VOID, ON_BOOL, ON_UINT, ON_NUMBER, ON_STRING, ON_BOOL_UINT, ON_UINT64_TID, ON_UNARY, ON_BINARY)
+    HKS_PARSE_STRUCT_ACTIONS(ON_VOID, ON_STRING, ON_STRING_STRING)
+#undef ON_ACTION
+#undef ON_VOID
+#undef ON_BOOL
+#undef ON_UINT
+#undef ON_NUMBER
+#undef ON_STRING
+#undef ON_STRING_STRING
+#undef ON_BOOL_UINT
+#undef ON_UINT64_TID
+#undef ON_UNARY
+#undef ON_BINARY
+
     virtual hkbInternal::hks::Method * getCompiledFunction();
     virtual hkbInternal::hks::CompilerStateInterface * setStateInterface(hkbInternal::hks::CompilerStateInterface *);
 protected:

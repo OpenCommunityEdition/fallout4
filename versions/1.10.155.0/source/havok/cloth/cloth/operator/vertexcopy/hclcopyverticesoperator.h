@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
@@ -16,12 +17,7 @@ struct hkResult;
 class hclCopyVerticesOperator : public hclOperator {
 public:
     struct CommonParams {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CommonParams);
         hkPadSpu<int> m_inputPosStride;  // 0x0
         hkPadSpu<const unsigned char *> m_inputPosBuf;  // 0x8
         hkPadSpu<int> m_inputNormalStride;  // 0x10
@@ -33,15 +29,13 @@ public:
         hkPadSpu<int> m_numberOfVertices;  // 0x40
         hkMatrix4f m_outputFromInput;  // 0x50
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclCopyVerticesOperator);
     static const hkClass & staticClass();
-    hclCopyVerticesOperator(hkFinishLoadedObjectFlag);
-    hclCopyVerticesOperator();
+    hclCopyVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag) {}
+
+    hclCopyVerticesOperator()
+        : hclOperator(HCL_OPERATOR_COPY_VERTICES), m_numberOfVertices(0), m_startVertexIn(0), m_startVertexOut(0), m_copyNormals(false) {}
+
     virtual ~hclCopyVerticesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

@@ -13,16 +13,11 @@ struct hkInternalClassMember;
 
 class hkbTimerModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbTimerModifier);
     static const hkClass & staticClass();
-    hkbTimerModifier(hkFinishLoadedObjectFlag);
+    hkbTimerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_alarmEvent(flag) {}
     hkbTimerModifier(const hkbTimerModifier &);
-    hkbTimerModifier();
+    hkbTimerModifier() : hkbModifier(HKB_NODE_TYPE_TIMER_MODIFIER), m_alarmTimeSeconds(0.0f), m_secondsElapsed(0.0f) {}
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

@@ -1,5 +1,5 @@
 #pragma once
-#include "havok/source/common/base/container/commandstream/hkcommandstream.h"
+#include "havok/common/base/container/commandstream/hkcommandstream.h"
 
 class hkCommand;
 class hkOstream;

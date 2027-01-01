@@ -28,8 +28,8 @@ struct TextureFormat : public Scaleform::Render::TextureFormat {
     };
     TextureFormat(const Scaleform::Render::D3D1x::TextureFormat::Mapping *, unsigned long);
     virtual Scaleform::Render::ImageFormat GetImageFormat() const;
-    virtual void (*GetScanlineCopyFn())(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *) const;
-    virtual void (*GetScanlineUncopyFn())(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *) const;
+    virtual Scaleform::Render::ImageBase::CopyScanlineFunc GetScanlineCopyFn() const;
+    virtual Scaleform::Render::ImageBase::CopyScanlineFunc GetScanlineUncopyFn() const;
     DXGI_FORMAT GetD3DFormat() const;
     const Scaleform::Render::D3D1x::TextureFormat::Mapping * pMapping;  // 0x8
     unsigned long D3DUsage;  // 0x10

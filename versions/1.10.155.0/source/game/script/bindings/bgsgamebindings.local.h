@@ -11,10 +11,10 @@ namespace BSScript { class IVirtualMachine; class Variable; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
-class PlayBinkFunctor : public GameScript::DelayFunctor {
-    PlayBinkFunctor(const GameScript::`anonymous-namespace'::PlayBinkFunctor &);
+class PlayBinkFunctor : public DelayFunctor {
+    PlayBinkFunctor(const PlayBinkFunctor &);
 public:
     PlayBinkFunctor(const BSFixedString &, bool, bool, bool, bool, bool, BSScript::IVirtualMachine *, unsigned int);
     PlayBinkFunctor();
@@ -22,17 +22,17 @@ public:
     virtual bool WantsRequeue() const;
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::PlayBinkFunctor & operator=(const GameScript::`anonymous-namespace'::PlayBinkFunctor &);
+    PlayBinkFunctor &operator=(const PlayBinkFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    nsPlayBinkMenu::InitData MenuInitData;  // 0x10
-    bool Started;  // 0x20
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x28
+    nsPlayBinkMenu::InitData MenuInitData;
+    bool Started;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
 class FadeThenMainMenuCallback : public IFadeDoneCallback {
@@ -41,6 +41,6 @@ public:
     virtual void OnFadeComplete();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

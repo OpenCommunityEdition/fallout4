@@ -37,10 +37,10 @@ public:
     bool GatherData();
     virtual BSContainer::ForEachResult operator()(EffectItem * apEffect);
     CombatInventoryItemMagic * CreateMagicItem(CombatInventoryItem::TYPE aeType, TESForm * apItem, float afScore) const;
-    float QTotalScore() const;
+    float QTotalScore() const { return fTotalScore; }
     const NiPointer<Actor> & QAttacker() const;
-    const NiPointer<Actor> & QTarget() const;
-    const MagicItem * QMagic() const;
+    const NiPointer<Actor> & QTarget() const { return spTarget; }
+    const MagicItem * QMagic() const { return pMagic; }
     float CalculateCost() const;
     static unsigned __int64 CalculateEffectKey(EffectArchetypes::ArchetypeID aeArchetype, unsigned int aActorValueID, bool abHostile, bool abSelf);
 protected:
@@ -95,8 +95,8 @@ public:
 protected:
     static CombatHandlePtrProxy<Actor> GetMagicTarget(const CombatController * apCombatController, const MagicItem * apMagic);
 public:
-    static void Equip(const CombatController *, const CombatInventoryItemMagic *);
-    static void Unequip(const CombatController *, const CombatInventoryItemMagic *);
+    static void Equip(const CombatController *, const CombatInventoryItemMagic *) {}
+    static void Unequip(const CombatController *, const CombatInventoryItemMagic *) {}
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:
@@ -118,7 +118,7 @@ public:
     CombatMagicCasterOffensive(CombatInventoryItemMagic * apMagicItem);
     CombatMagicCasterOffensive();
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *);
+    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *) { return CombatInventoryItem::OFFENSIVE; }
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual bool CheckStopCast(const CombatController * apCombatController);
     virtual float CalcCastMagicChance(const CombatController * apCombatController) const;
@@ -158,7 +158,7 @@ public:
     CombatMagicCasterRestore(CombatInventoryItemMagic * apMagicItem);
     CombatMagicCasterRestore();
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *);
+    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *) { return CombatInventoryItem::RESTORE; }
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual bool CheckStopCast(const CombatController * apCombatController);
@@ -209,7 +209,7 @@ public:
     CombatMagicCasterDisarm(CombatInventoryItemMagic * apMagicItem);
     CombatMagicCasterDisarm();
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *);
+    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *) { return CombatInventoryItem::TACTICAL; }
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual void NotifyStopCast(const CombatController * apCombatController);
@@ -235,7 +235,7 @@ public:
     CombatMagicCasterLight(CombatInventoryItemMagic * apMagicItem);
     CombatMagicCasterLight();
     virtual CombatInventoryItem::CATEGORY GetCategory() const;
-    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *);
+    static CombatInventoryItem::CATEGORY GetCategory(const CombatInventoryItemMagic *) { return CombatInventoryItem::TACTICAL; }
     static bool CheckShouldEquip(const CombatController * apCombatController, const CombatInventoryItemMagic * apMagicItem);
     virtual bool CheckStartCast(const CombatController * apCombatController);
     virtual bool CheckStopCast(const CombatController * apCombatController);

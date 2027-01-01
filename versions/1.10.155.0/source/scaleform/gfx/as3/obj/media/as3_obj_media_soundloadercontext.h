@@ -15,6 +15,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_media {
+
+extern const Scaleform::GFx::AS3::TypeInfo SoundLoaderContextTI;
+
+}  // namespace fl_media
+
 namespace Instances {
 
 namespace fl_media {
@@ -24,7 +30,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::SoundLoaderContext SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::SoundLoaderContext ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundLoaderContext TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::SoundLoaderContextTI; }
 protected:
     SoundLoaderContext(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

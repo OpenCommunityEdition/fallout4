@@ -17,14 +17,14 @@ class TESLevCharacter : public TESBoundAnimObject, public TESLeveledList, public
 public:
     TESLevCharacter();
     virtual ~TESLevCharacter();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &);
     virtual void UnClone3D(TESObjectREFR *);
     virtual int GetMaxLevelDifference();
     virtual bool GetCanContainFormsOfType(ENUM_FORM_ID aucType) const;
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
     static SettingT<GameSettingCollection> iLevCharLevelDifferenceMax;
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = LVLN_ID;
 };

@@ -6,7 +6,7 @@ class ActorValueInfo;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CountActorValueEffects {
     CountActorValueEffects(const ActorValueInfo &);
@@ -15,4 +15,4 @@ struct CountActorValueEffects {
     bool bFound;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -29,7 +29,7 @@ public:
 struct ISelectIdleFilter {
     virtual ~ISelectIdleFilter();
     virtual const IdleResultMovementData * operator()(const BSTObjectArena<IdleResultMovementData, BSTObjectArenaScrapAlignAlloc<16>, 32> &) = 0;
-    virtual bool QTweenabilityRequired() const;
+    virtual bool QTweenabilityRequired() const { return true; }
 };
 
 enum SyncPointTypes : unsigned int {
@@ -65,7 +65,7 @@ private:
 public:
     IMovementSelectIdle();
     virtual ~IMovementSelectIdle();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     void PlayIdle(const unsigned int aIdleFormIDC, const BSFixedString & arDynamicIdleNameC, const MovementCorrection & arCorrectionC);
 private:
     IMovementSelectIdle & operator=(const IMovementSelectIdle &);

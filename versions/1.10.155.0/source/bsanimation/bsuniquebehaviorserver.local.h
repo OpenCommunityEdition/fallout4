@@ -12,14 +12,14 @@ template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerHavokRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BehaviorGraphQueuePolicy {
     typedef BSTSmartPointer<hkbBehaviorGraph, BSTSmartPointerHavokRefCount> ItemType;
     static const char * QName();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class UniqueBehaviorServerHelper : public BSTSingletonSDM<UniqueBehaviorServerHelper, BSTSingletonSDMOpStaticBuffer> {
 public:

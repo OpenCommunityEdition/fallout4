@@ -22,7 +22,7 @@ class NiTexture;
 
 class BSEffectShaderProperty : public BSShaderProperty {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSEffectShaderProperty * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -84,9 +84,9 @@ public:
     static void SetBaseColorRecurse(NiAVObject * apObject, const NiColorA & aBaseColor);
     static void SetBaseColorAlphaRecurse(NiAVObject * apObject, const float afBaseColorAlpha);
     void SetExternalEmitColor(const NiColor * apColor);
-    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter * apEmitter);
-    BSParticleShaderCubeEmitter * QEnvCubeEmitter() const;
-    const NiColor * QExternalEmitColor() const;
+    void SetEnvCubeEmitter(BSParticleShaderCubeEmitter * apEmitter) { pEnvCubeEmitter = apEmitter; }
+    BSParticleShaderCubeEmitter * QEnvCubeEmitter() const { return pEnvCubeEmitter; }
+    const NiColor * QExternalEmitColor() const { return pExternalEmitColor; }
     static void SetLightingEnabled(bool abLighting);
     static bool QLightingEnabled();
     static void SetShadowLightingEnabled(bool abShadowLighting);
@@ -95,7 +95,7 @@ public:
 protected:
     BSEffectShaderMaterial * QEffectShaderMaterial();
     const BSEffectShaderMaterial * QEffectShaderMaterial() const;
-    virtual unsigned int GetMaterialType() const;
+    virtual unsigned int GetMaterialType() const { return 1; }
 public:
     static const NiRTTI ms_RTTI;
 protected:

@@ -2,16 +2,16 @@
 
 namespace BSSmallBlockAllocatorUtil { struct FreeBlock; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BlockPageInternal {
-    `anonymous-namespace'::BlockPageInternal * pLeft;  // 0x0
-    `anonymous-namespace'::BlockPageInternal * pRight;  // 0x8
-    BSSmallBlockAllocatorUtil::FreeBlock * pBlocks;  // 0x10
-    unsigned short TotalElem;  // 0x18
-    unsigned short FreeElem;  // 0x1a
-    unsigned short ElemSize;  // 0x1c
-    unsigned short Check;  // 0x1e
+    BlockPageInternal * pLeft;
+    BlockPageInternal * pRight;
+    BSSmallBlockAllocatorUtil::FreeBlock * pBlocks;
+    unsigned short TotalElem;
+    unsigned short FreeElem;
+    unsigned short ElemSize;
+    unsigned short Check;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

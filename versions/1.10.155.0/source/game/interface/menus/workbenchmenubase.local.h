@@ -2,7 +2,7 @@
 
 class TESForm;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ComponentSourceData {
     ComponentSourceData(TESForm *, unsigned int, TESForm *, unsigned int);
@@ -12,4 +12,4 @@ struct ComponentSourceData {
     unsigned int ComponentCount;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

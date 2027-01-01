@@ -11,15 +11,10 @@ struct hkInternalClassMember;
 class hclTransformSetDefinition : public hkReferencedObject {
 public:
     virtual hkBool checkTransformSetValidity(const hclTransformSet *) const;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclTransformSetDefinition);
     static const hkClass & staticClass();
-    hclTransformSetDefinition(hkFinishLoadedObjectFlag);
-    hclTransformSetDefinition();
+    hclTransformSetDefinition(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
+    hclTransformSetDefinition() : m_type(0), m_numTransforms(0) {}
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
     int m_type;  // 0x18

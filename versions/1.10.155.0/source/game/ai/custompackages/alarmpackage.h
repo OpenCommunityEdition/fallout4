@@ -27,41 +27,41 @@ public:
     Crime();
     ~Crime();
     void SetCrimeType(PackageNS::CRIME_TYPE);
-    PackageNS::CRIME_TYPE GetCrimeType() const;
+    PackageNS::CRIME_TYPE GetCrimeType() const { return ecrime; }
     unsigned int GetRefCount() const;
     void SetCrimeTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCrimeTarget() const;
     void SetOwnershipCrime(TESForm *);
-    TESForm * GetOwnershipCrime() const;
+    TESForm * GetOwnershipCrime() const { return pOwnership; }
     void SetCriminal(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetCriminal() const;
-    void SetReported(bool abflag);
-    bool GetReportedflag() const;
-    void SetCrimeGoldAdded(unsigned int aiAmount);
-    unsigned int QCrimeGoldAddedAmount() const;
-    float QWeight() const;
-    void SetCrimeFaction(TESFaction * apFaction);
-    TESFaction * QCrimeFaction() const;
-    void SetGuardResponding(bool abflag);
-    bool GetGuardResponding() const;
+    void SetReported(bool abflag) { breported = abflag; }
+    bool GetReportedflag() const { return breported; }
+    void SetCrimeGoldAdded(unsigned int aiAmount) { iCrimeGoldAdded = aiAmount; }
+    unsigned int QCrimeGoldAddedAmount() const { return iCrimeGoldAdded; }
+    float QWeight() const { return fWeight; }
+    void SetCrimeFaction(TESFaction * apFaction) { pCrimeFaction = apFaction; }
+    TESFaction * QCrimeFaction() const { return pCrimeFaction; }
+    void SetGuardResponding(bool abflag) { bguardrespond = abflag; }
+    bool GetGuardResponding() const { return bguardrespond; }
     bool DoesActorKnowaboutCrime(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor) const;
     void AddtoActorKnowList(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void RemoveActorKnowList(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void ClearActorKnowList();
     unsigned int QNumberActorsKnowList();
-    unsigned int GetCrimeNumber();
+    unsigned int GetCrimeNumber() { return iCrimeNumber; }
     AITimeStamp GetCrimeStamp();
-    unsigned int GetCrimeDay();
+    unsigned int GetCrimeDay() { return iCrimeDay; }
     bool ShouldCrimeBeRemoved();
     bool IsCrimeViolent();
-    unsigned short QNumberComments() const;
-    void IncrementComments();
+    unsigned short QNumberComments() const { return iNumberComments; }
+    void IncrementComments() { ++iNumberComments; }
     TESBoundObject * QStolenObject();
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void InitLoadGame(BGSLoadGameBuffer *);
-    bool QIsProcessed();
-    void SetProcessed(bool abValue);
+    bool QIsProcessed() { return bProcessed; }
+    void SetProcessed(bool abValue) { bProcessed = abValue; }
     unsigned int CalculateValueofStolenItem() const;
 private:
     unsigned int iRefCount;  // 0x0
@@ -96,13 +96,13 @@ public:
     virtual void Copy(TESForm * apCopy);
     void AddCrime(Crime * apcrime);
     void RemoveCrime(Crime * apcrime, Actor * apActor);
-    BSSimpleList<Crime *> * GetCrimeList();
+    BSSimpleList<Crime *> * GetCrimeList() { return &Crimes; }
     bool IsCrimeInList(Crime * apCrime);
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    bool QForceGreet() const;
-    void SetForceGreet(bool abFlag);
+    bool QForceGreet() const { return bForceGreet; }
+    void SetForceGreet(bool abFlag) { bForceGreet = abFlag; }
     static float fwarningtimer;
     static int iwarning;
     static int iwarninglevel;

@@ -4,7 +4,7 @@
 
 namespace bnet {
 
-class UgcFilterInfo : public bnet::_detail::UgcFilterInfo, public bnet::_detail::UgcAuthorFilterInfo {
+class UgcFilterInfo : public _detail::UgcFilterInfo, public _detail::UgcAuthorFilterInfo {
 };
 
 }  // namespace bnet

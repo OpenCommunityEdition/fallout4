@@ -62,7 +62,12 @@ public:
     NiNPShortPoint3();
     short & operator[](int) const;
     NiNPShortPoint3 & operator=(const NiPoint3 & arPt);
-    NiNPShortPoint3 & operator=(const NiNPShortPoint3 & arPt);
+    NiNPShortPoint3 & operator=(const NiNPShortPoint3 & arPt) {
+        x = arPt.x;
+        y = arPt.y;
+        z = arPt.z;
+        return *this;
+    }
     bool operator==(const NiPoint3 & arPt) const;
     bool operator==(const NiNPShortPoint3 & arPt) const;
     bool operator!=(const NiPoint3 &) const;

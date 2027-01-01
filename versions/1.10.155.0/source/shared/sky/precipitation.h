@@ -1,5 +1,6 @@
 #pragma once
 #include <directxmath.h>
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

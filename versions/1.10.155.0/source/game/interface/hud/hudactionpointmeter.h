@@ -3,6 +3,7 @@
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/hud/hudactorvaluemeterbase.h"
+#include "game/interface/hud/hudevents.h"
 
 class ActorValueInfo;
 class HUDDataBase;

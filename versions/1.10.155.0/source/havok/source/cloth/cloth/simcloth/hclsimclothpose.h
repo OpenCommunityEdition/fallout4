@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -11,14 +12,9 @@ struct hkInternalClassMember;
 
 class hclSimClothPose : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimClothPose);
     static const hkClass & staticClass();
-    hclSimClothPose(hkFinishLoadedObjectFlag);
+    hclSimClothPose(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag), m_positions(flag) {}
     hclSimClothPose();
     virtual ~hclSimClothPose();
     static const hkInternalClassMember Members[0];

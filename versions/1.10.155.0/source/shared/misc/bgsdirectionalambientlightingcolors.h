@@ -23,8 +23,8 @@ public:
     bool Compare(const BGSDirectionalAmbientLightingColors & aComp);
     unsigned int QColor(BGSDirectionalAmbientLightingColors::ColorIndex aeColor) const;
     void SetColor(BGSDirectionalAmbientLightingColors::ColorIndex aeColor, unsigned int auiColor);
-    void SetFresnel(float afFresnel);
-    float QFresnel() const;
+    void SetFresnel(float afFresnel) {}
+    float QFresnel() const { return fFresnelPower; }
 protected:
     unsigned int uiColorValuesA[7];  // 0x0
     float fFresnelPower;  // 0x1c

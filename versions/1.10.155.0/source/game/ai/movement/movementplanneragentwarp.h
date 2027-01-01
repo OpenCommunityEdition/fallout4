@@ -28,7 +28,7 @@ struct IMovementSetWarp : public IMovementInterface {
     virtual void ResetStateToIdle() = 0;
     IMovementSetWarp();
     virtual ~IMovementSetWarp();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 

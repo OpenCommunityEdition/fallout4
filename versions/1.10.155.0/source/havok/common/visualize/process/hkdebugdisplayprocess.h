@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/visualize/hkdebugdisplayhandler.h"
@@ -12,24 +13,19 @@ class hkTransformf;
 class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkResult;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkArrayBase;
 
 class hkDebugDisplayProcess : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkDebugDisplayProcess);
     hkDebugDisplayProcess();
     virtual ~hkDebugDisplayProcess();
-    static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
+    static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerProcess();
-    virtual int getProcessTag();
-    static int getProcessTagStatic();
-    static const char * getName();
+    virtual int getProcessTag() { return m_tag; }
+    static int getProcessTagStatic() { return m_tag; }
+    static const char *getName();
     virtual hkResult addGeometry(const hkArrayBase<hkDisplayGeometry *> &, const hkTransformf &, unsigned __int64, int, unsigned __int64, hkGeometry::GeometryType);
     virtual hkResult addGeometryInstance(unsigned __int64, const hkTransformf &, unsigned __int64, int, unsigned __int64);
     virtual hkResult setGeometryPickable(hkBool, unsigned __int64, int);

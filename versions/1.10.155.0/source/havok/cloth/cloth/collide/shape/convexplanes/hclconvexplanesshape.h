@@ -15,14 +15,9 @@ struct hkInternalClassMember;
 
 class hclConvexPlanesShape : public hclShape {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclConvexPlanesShape);
     static const hkClass & staticClass();
-    hclConvexPlanesShape(hkFinishLoadedObjectFlag);
+    hclConvexPlanesShape(hkFinishLoadedObjectFlag flag) : hclShape(flag), m_planeEquations(flag) {}
     hclConvexPlanesShape(const hkArray<hkVector4f, hkContainerHeapAllocator> &, const hkAabb &, const hkVector4f &);
     hclConvexPlanesShape(const hkArray<hkVector4f, hkContainerHeapAllocator> &, hkArray<hkVector4f, hkContainerHeapAllocator> &);
     virtual ~hclConvexPlanesShape();

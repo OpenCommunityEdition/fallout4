@@ -17,18 +17,13 @@ template <class T, class U> class hkArray;
 
 class hkbHoldFromBlendingTransitionEffect : public hkbBlendingTransitionEffect {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHoldFromBlendingTransitionEffect);
     static const hkClass & staticClass();
-    hkbHoldFromBlendingTransitionEffect(hkFinishLoadedObjectFlag);
+    hkbHoldFromBlendingTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbBlendingTransitionEffect(flag) {}
 protected:
     hkbHoldFromBlendingTransitionEffect(const hkbHoldFromBlendingTransitionEffect &);
 public:
-    hkbHoldFromBlendingTransitionEffect();
+    hkbHoldFromBlendingTransitionEffect() : m_heldFromPose(0), m_heldFromPoseSize(0), m_heldFromSkeleton(0) {}
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual void deactivate(const hkbContext &);

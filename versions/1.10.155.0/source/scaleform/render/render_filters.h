@@ -19,9 +19,9 @@ public:
     virtual bool IsContributing() const = 0;
     virtual bool CanCacheAcrossTransform(bool, bool, bool) const = 0;
     Filter(Scaleform::Render::FilterType);
-    Scaleform::Render::FilterType GetFilterType() const;
+    Scaleform::Render::FilterType GetFilterType() const { return Type; }
     bool IsFrozen() const;
-    void Freeze();
+    void Freeze() { Frozen = true; }
 protected:
     Scaleform::Render::FilterType Type;  // 0x10
     bool Frozen;  // 0x14
@@ -31,13 +31,13 @@ class BlurFilterImpl : public Scaleform::Render::Filter {
 public:
     BlurFilterImpl(Scaleform::Render::FilterType, const Scaleform::Render::BlurFilterParams &);
     BlurFilterImpl(Scaleform::Render::FilterType);
-    Scaleform::Render::BlurFilterParams & GetParams();
-    const Scaleform::Render::BlurFilterParams & GetParams() const;
+    Scaleform::Render::BlurFilterParams & GetParams() { return Params; }
+    const Scaleform::Render::BlurFilterParams & GetParams() const { return Params; }
     void SetParams(const Scaleform::Render::BlurFilterParams &);
     void SetFlags(unsigned int);
     unsigned int GetFlags() const;
-    float GetDistance() const;
-    float GetAngle() const;
+    float GetDistance() const { return Distance; }
+    float GetAngle() const { return Angle; }
     Scaleform::Render::Point<float> GetOffset() const;
     void SetAngleDistance(float, float);
     virtual bool CanCacheAcrossTransform(bool, bool, bool) const;

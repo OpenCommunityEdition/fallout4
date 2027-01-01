@@ -24,8 +24,8 @@ public:
     BSLegalDocument();
     BSPlatform::BSLegalDocument & operator=(BSPlatform::BSLegalDocument && rhs);
     BSPlatform::BSLegalDocument & operator=(const BSPlatform::BSLegalDocument & rhs);
-    int QDocumentId() const;
-    BSPlatform::BSLegalDocument::DocumentType QType() const;
+    int QDocumentId() const { return iDocumentId; }
+    BSPlatform::BSLegalDocument::DocumentType QType() const { return eType; }
     const char * QName() const;
     const char * QBody() const;
     void SetDocument(const bnet::LegalDocument & arLegalDocument);

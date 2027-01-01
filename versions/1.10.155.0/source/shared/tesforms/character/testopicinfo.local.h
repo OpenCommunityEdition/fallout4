@@ -6,24 +6,24 @@
 class BSFixedString;
 class BSFixedStringCS;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct OLD_TOPIC_INFO_COMPAT {
-    char type;  // 0x0
-    char nextSpeaker;  // 0x1
-    unsigned short usFlags;  // 0x2
-    float fTimeUntilReset;  // 0x4
+    char type;
+    char nextSpeaker;
+    unsigned short usFlags;
+    float fTimeUntilReset;
 };
 
 class TopicResultCallBack : public REFREventCallbacks::IEventCallback {
 protected:
-    TopicResultCallBack(const `anonymous-namespace'::TopicResultCallBack &);
+    TopicResultCallBack(const TopicResultCallBack &);
 public:
     TopicResultCallBack();
     virtual void operator()();
 protected:
-    `anonymous-namespace'::TopicResultCallBack & operator=(const `anonymous-namespace'::TopicResultCallBack &);
-    virtual const BSFixedString & GetType() const;
+    TopicResultCallBack &operator=(const TopicResultCallBack &);
+    virtual const BSFixedString &GetType() const;
 public:
     static const BSFixedString sCallbackTypeC;
 };
@@ -35,19 +35,19 @@ public:
     void VisitEachPlayerAddress();
 };
 
-class PAFinder : public `anonymous-namespace'::PADataVisitor {
-    PAFinder(const `anonymous-namespace'::PAFinder &);
+class PAFinder : public PADataVisitor {
+    PAFinder(const PAFinder &);
 public:
     PAFinder(const BSFixedString &, BSFixedStringCS &, BSFixedString &);
     bool QFound() const;
 private:
-    `anonymous-namespace'::PAFinder & operator=(const `anonymous-namespace'::PAFinder &);
+    PAFinder &operator=(const PAFinder &);
     virtual BSContainer::ForEachResult VisitStringsImpl(const BSFixedString &, const BSFixedStringCS &, const BSFixedString &);
-    BSScrapArray<BSFixedString> SearchNamesA;  // 0x8
-    BSFixedStringCS & rOutDisplayName;  // 0x28
-    BSFixedString & rOutFileName;  // 0x30
-    int BestMatch;  // 0x38
-    bool bFound;  // 0x3c
+    BSScrapArray<BSFixedString> SearchNamesA;
+    BSFixedStringCS &rOutDisplayName;
+    BSFixedString &rOutFileName;
+    int BestMatch;
+    bool bFound;
 };
 
-}  // namespace `anonymous-namespace'
+}

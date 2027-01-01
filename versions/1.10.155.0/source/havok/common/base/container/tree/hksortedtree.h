@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 struct hkContainerHeapAllocator;
 
@@ -13,33 +14,23 @@ struct hkSortedTreeBase {
         void reset();
         unsigned int nextUint32();
         int nextInt32();
-        unsigned int m_x;  // 0x0
-        unsigned int m_y;  // 0x4
-        unsigned int m_z;  // 0x8
-        unsigned int m_w;  // 0xc
-        unsigned int m_c;  // 0x10
+        unsigned int m_x;
+        unsigned int m_y;
+        unsigned int m_z;
+        unsigned int m_w;
+        unsigned int m_c;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSortedTreeBase);
 };
 
-template <class T, class U, class V, int W>
+template <class T, class OPS, class Allocator, int GROWTH>
 struct hkSortedTree : public hkSortedTreeBase {
     struct Node {
         T m_value;
         int m_children[2];
         int m_parent;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSortedTree);
     hkSortedTree(int);
     void clear(int);
     int getSize() const;
@@ -52,9 +43,9 @@ struct hkSortedTree : public hkSortedTreeBase {
     int find(const T &, int &, int &) const;
     int find(const T &) const;
     int getRoot() const;
-    const typename hkSortedTree<T, U, int, 16>::Node & getNode(int) const;
-    T & getValue(int);
-    const T & getValue(int) const;
+    const typename hkSortedTree<T, OPS, int, 16>::Node &getNode(int) const;
+    T &getValue(int);
+    const T &getValue(int) const;
     int getMin() const;
     int getMax() const;
     int getFirst() const;
@@ -62,7 +53,7 @@ struct hkSortedTree : public hkSortedTreeBase {
     void insertNode(int);
     void removeNode(int);
     bool checkIntegrity() const;
-    hkArray<typename hkSortedTree<T, U, int, 16>::Node, hkContainerHeapAllocator> m_nodes;
+    hkArray<typename hkSortedTree<T, OPS, int, 16>::Node, hkContainerHeapAllocator> m_nodes;
     int m_size;
     int m_root;
     int m_free;

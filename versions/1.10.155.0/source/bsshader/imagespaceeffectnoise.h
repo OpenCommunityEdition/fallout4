@@ -33,13 +33,13 @@ public:
     static ImageSpaceEffectNoise * GetInstance();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
-    virtual void Shutdown();
+    virtual void Shutdown() {}
     void InitializeUtilityBuffers();
     void InitTables(const unsigned int aiSeed);
     void DefaultPermutationTable();
     void ReshufflePermutationTable(const unsigned int aiSeed);
-    virtual bool IsActive() const;
-    bool IsLoaded();
+    virtual bool IsActive() const { return true; }
+    bool IsLoaded() { return bIsLoaded; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
 private:
     float ImprovedNoise2(float x, float y, const unsigned int frequencyX, const unsigned int frequencyY, const bool tileX, const bool tileY);

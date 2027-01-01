@@ -49,22 +49,22 @@ public:
     private:
         ListItem(const TerminalMenu::ListItem &);
     public:
-        ListItem(const BGSTerminal::MenuItem & arMenuItem, const BGSTerminal * apTerminal);
+        ListItem(const BGSTerminal::MenuItem &arMenuItem, const BGSTerminal *apTerminal) : rMenuItem(arMenuItem), pTerminal(apTerminal) {}
     private:
-        TerminalMenu::ListItem & operator=(const TerminalMenu::ListItem &);
+        TerminalMenu::ListItem &operator=(const TerminalMenu::ListItem &);
     public:
-        const BGSTerminal::MenuItem & rMenuItem;  // 0x0
-        const BGSTerminal * pTerminal;  // 0x8
+        const BGSTerminal::MenuItem &rMenuItem;
+        const BGSTerminal *pTerminal;
     };
     TerminalMenu(const UIMessage &);
     virtual ~TerminalMenu();
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     void SetMode(TerminalMenu::Mode aeNewMode);
-    bool CurrentModeIs(TerminalMenu::Mode aeMode) const;
-    void InitMenu(IUIMessageData * apShowMessageData);
+    bool CurrentModeIs(TerminalMenu::Mode aeMode) const { return eMode == aeMode; }
+    void InitMenu(IUIMessageData *apShowMessageData);
     void SetElementVisibility(TerminalMenu::Element aeElement, bool abVisible);
     void SetHeaderText();
     void SetWelcomeText();
@@ -73,47 +73,47 @@ public:
     void PopulateList();
     void ActivateList(bool abActive);
     void SetDisplayMode(TerminalMenu::Mode aeMode);
-    void SetDisplayText(const char * apText);
-    void SetDisplayImage(const BSFixedString & arstrFilePath);
-    void SetResponseText(const char * apText, unsigned int auiHowLongMS);
-    void PushResponseLog(const char * apText, bool abPushResponseText);
+    void SetDisplayText(const char *apText);
+    void SetDisplayImage(const BSFixedString &arstrFilePath);
+    void SetResponseText(const char *apText, unsigned int auiHowLongMS);
+    void PushResponseLog(const char *apText, bool abPushResponseText);
     bool IsTextAnimating();
     bool HackingIsActive() const;
     unsigned int GetSelectedIndex() const;
     void OnMenuItemPress();
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
-    virtual bool OnButtonEventRelease(const BSFixedString & arEventName);
-    virtual bool CanHandleWhenDisabled(const ButtonEvent * apEvent);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
+    virtual bool OnButtonEventRelease(const BSFixedString &arEventName);
+    virtual bool CanHandleWhenDisabled(const ButtonEvent *apEvent);
     bool OnHolotapeActivate();
     void RemoveHolotape();
-    TerminalRunResultsCallback & QTerminalRunCallback() const;
+    TerminalRunResultsCallback &QTerminalRunCallback() const;
 protected:
-    void SwapMovies(Scaleform::GFx::Movie & arMovieToAdd, Scaleform::GFx::Movie & arMovieToRemove);
+    void SwapMovies(Scaleform::GFx::Movie &arMovieToAdd, Scaleform::GFx::Movie &arMovieToRemove);
 public:
     static const char MenuName[0];
 private:
-    Scaleform::GFx::Value gfxMenuElements[6];  // 0xe0
-    BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator> MenuItemList;  // 0x1a0
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> CulledObjectsA;  // 0x1b8
-    BSTArray<BGSTerminal *, BSTArrayHeapAllocator> HistoryA;  // 0x1d0
-    BSTHashMap<void *, unsigned int, BSTDefaultScatterTable> LastSelectionMap;  // 0x1e8
-    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> spTerminalRunResultsCallback;  // 0x218
-    BSScaleformExternalTexture DisplayImage;  // 0x220
-    BSSoundHandle hCharScrollLoop;  // 0x238
-    TerminalMenu::Mode eMode;  // 0x240
-    unsigned __int64 uiSoundMark;  // 0x248
-    unsigned __int64 uiResponseTextTimeout;  // 0x250
-    unsigned __int64 uiLoginTextTimeout;  // 0x258
-    bool bAutoEjectHolotapeOnExit;  // 0x260
-    bool CancelPressRegistered;  // 0x261
-    bool AutoLoadHolotape;  // 0x262
+    Scaleform::GFx::Value gfxMenuElements[6];
+    BSTArray<TerminalMenu::ListItem, BSTArrayHeapAllocator> MenuItemList;
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> CulledObjectsA;
+    BSTArray<BGSTerminal *, BSTArrayHeapAllocator> HistoryA;
+    BSTHashMap<void *, unsigned int, BSTDefaultScatterTable> LastSelectionMap;
+    BSTSmartPointer<REFREventCallbacks::IEventCallback, BSTSmartPointerIntrusiveRefCount> spTerminalRunResultsCallback;
+    BSScaleformExternalTexture DisplayImage;
+    BSSoundHandle hCharScrollLoop;
+    TerminalMenu::Mode eMode;
+    unsigned __int64 uiSoundMark;
+    unsigned __int64 uiResponseTextTimeout;
+    unsigned __int64 uiLoginTextTimeout;
+    bool bAutoEjectHolotapeOnExit;
+    bool CancelPressRegistered;
+    bool AutoLoadHolotape;
 };
 
 class TerminalMenuButtons : public GameMenuBase {
 public:
     TerminalMenuButtons(const UIMessage &);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
 };

@@ -4,7 +4,6 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/media/mediaimagefile.h"
 
 namespace bnet { class MediaImage; }
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
 
 namespace bnet {
 
@@ -15,27 +14,27 @@ public:
         BestQualityMatch,
         RequestedSizeOrSmaller,
     };
-    typedef bnet::_impl::FixedVector<bnet::MediaImageFile, 3, 1, bnet::_impl::StdAllocator<bnet::MediaImageFile> > FileArrayT;
+    typedef _impl::FixedVector<MediaImageFile, 3> FileArrayT;
 private:
     MediaImage();
 public:
-    MediaImage(bnet::MediaImage &&);
-    MediaImage(const bnet::MediaImage &);
-    bnet::MediaImage & operator=(bnet::MediaImage &&);
-    bnet::MediaImage & operator=(const bnet::MediaImage &);
+    MediaImage(MediaImage &&);
+    MediaImage(const MediaImage &);
+    MediaImage &operator=(MediaImage &&);
+    MediaImage &operator=(const MediaImage &);
 private:
-    bnet::_impl::FixedString<70, 1, 1, bnet::_impl::StdAllocator<char> > & GetName();
+    _impl::FixedString<70> &GetName();
 public:
-    const char * GetName() const;
-    const bnet::MediaImageFile * FindFile(bnet::MediaImageFile::Size, bnet::MediaImage::SizeOption) const;
+    const char *GetName() const { return m_name.c_str(); }
+    const MediaImageFile *FindFile(MediaImageFile::Size, MediaImage::SizeOption) const;
 private:
-    bnet::_impl::FixedVector<bnet::MediaImageFile, 3, 1, bnet::_impl::StdAllocator<bnet::MediaImageFile> > & GetFiles();
+    _impl::FixedVector<MediaImageFile, 3> &GetFiles();
 public:
-    const bnet::_impl::FixedVector<bnet::MediaImageFile, 3, 1, bnet::_impl::StdAllocator<bnet::MediaImageFile> > & GetFiles() const;
+    const _impl::FixedVector<MediaImageFile, 3> &GetFiles() const;
     static const unsigned __int64 FILE_ARRAY_SIZE;
 private:
-    bnet::_impl::FixedString<70, 1, 1, bnet::_impl::StdAllocator<char> > m_name;  // 0x0
-    bnet::_impl::FixedVector<bnet::MediaImageFile, 3, 1, bnet::_impl::StdAllocator<bnet::MediaImageFile> > m_files;  // 0x68
+    _impl::FixedString<70> m_name;
+    _impl::FixedVector<MediaImageFile, 3> m_files;
 };
 
 }  // namespace bnet

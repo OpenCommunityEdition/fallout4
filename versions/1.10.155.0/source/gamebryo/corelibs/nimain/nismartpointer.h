@@ -5,51 +5,122 @@ template <class T>
 class NiPointer {
 public:
     NiPointer() : m_pObject(0) {}
-    NiPointer(T *pObject) : m_pObject(Acquire(pObject)) {}
-    NiPointer(const NiPointer<T> &ptr) : m_pObject(Acquire(ptr.m_pObject)) {}
-    ~NiPointer() { Release(m_pObject); }
+    NiPointer(T *apObject);
+    NiPointer(const NiPointer<T> &apObject);
+    ~NiPointer();
 
-    operator T *() const { return m_pObject; }
-    T &operator*() const { return *m_pObject; }
-    T *operator->() const { return m_pObject; }
-    T *getPtr() const { return m_pObject; }
+    operator T *() const;
+    T &operator*() const;
+    T *operator->() const;
 
-    NiPointer<T> &operator=(T *pObject) {
-        if (m_pObject != pObject) {
-            T *pOld = m_pObject;
-            m_pObject = Acquire(pObject);
-            Release(pOld);
-        }
-        return *this;
+    NiPointer<T> &operator=(const NiPointer<T> &apObject);
+    NiPointer<T> &operator=(T *apObject);
+
+    bool operator==(T *pObject) const;
+    bool operator!=(T *pObject) const;
+    bool operator==(const NiPointer<T> &pObject) const;
+    bool operator!=(const NiPointer<T> &pObject) const;
+
+    T *getPtr() const;
+
+    static T *MoveConstructHelper(NiPointer<T> &&amRhs) {
+        T *pObject = amRhs.m_pObject;
+        amRhs.m_pObject = 0;
+        return pObject;
     }
-    NiPointer<T> &operator=(const NiPointer<T> &ptr) { return *this = ptr.m_pObject; }
 
-    bool operator==(T *pObject) const { return m_pObject == pObject; }
-    bool operator!=(T *pObject) const { return m_pObject != pObject; }
-    bool operator==(const NiPointer<T> &ptr) const { return m_pObject == ptr.m_pObject; }
-    bool operator!=(const NiPointer<T> &ptr) const { return m_pObject != ptr.m_pObject; }
+    void MoveAssignHelper(NiPointer<T> &&amRhs) {
+        T *pObject = m_pObject;
+        m_pObject = amRhs.m_pObject;
+        amRhs.m_pObject = pObject;
+    }
 
 protected:
-    static T *MoveConstructHelper(NiPointer<T> &&ptr) {
-        T *pObject = ptr.m_pObject;
-        ptr.m_pObject = 0;
-        return pObject;
+    T *Acquire(T *apObject) {
+        if (apObject)
+            apObject->IncRefCount();
+        return apObject;
     }
-    void MoveAssignHelper(NiPointer<T> &&ptr) {
-        T *pOld = m_pObject;
-        m_pObject = ptr.m_pObject;
-        ptr.m_pObject = 0;
-        Release(pOld);
-    }
-    T *Acquire(T *pObject) {
-        if (pObject)
-            pObject->IncRefCount();
-        return pObject;
-    }
-    void Release(T *pObject) {
-        if (pObject)
-            pObject->DecRefCount();
+
+    void Release(T *apObject) {
+        if (apObject)
+            apObject->DecRefCount();
     }
 
     T *m_pObject;
 };
+
+template <class T>
+inline NiPointer<T>::NiPointer(T *apObject) : m_pObject(apObject) {
+    Acquire(apObject);
+}
+
+template <class T>
+inline NiPointer<T>::NiPointer(const NiPointer<T> &apObject) : m_pObject(apObject.m_pObject) {
+    m_pObject = Acquire(apObject.m_pObject);
+}
+
+template <class T>
+inline NiPointer<T>::~NiPointer() {
+    Release(m_pObject);
+}
+
+template <class T>
+inline NiPointer<T>::operator T *() const {
+    return m_pObject;
+}
+
+template <class T>
+inline T &NiPointer<T>::operator*() const {
+    return *m_pObject;
+}
+
+template <class T>
+inline T *NiPointer<T>::operator->() const {
+    return m_pObject;
+}
+
+template <class T>
+inline NiPointer<T> &NiPointer<T>::operator=(const NiPointer<T> &apObject) {
+    if (m_pObject != apObject.m_pObject) {
+        T *pOld = m_pObject;
+        m_pObject = Acquire(apObject.m_pObject);
+        Release(pOld);
+    }
+    return *this;
+}
+
+template <class T>
+inline NiPointer<T> &NiPointer<T>::operator=(T *apObject) {
+    if (m_pObject != apObject) {
+        T *pOld = m_pObject;
+        m_pObject = Acquire(apObject);
+        Release(pOld);
+    }
+    return *this;
+}
+
+template <class T>
+inline bool NiPointer<T>::operator==(T *pObject) const {
+    return m_pObject == pObject;
+}
+
+template <class T>
+inline bool NiPointer<T>::operator!=(T *pObject) const {
+    return m_pObject != pObject;
+}
+
+template <class T>
+inline bool NiPointer<T>::operator==(const NiPointer<T> &pObject) const {
+    return m_pObject == pObject.m_pObject;
+}
+
+template <class T>
+inline bool NiPointer<T>::operator!=(const NiPointer<T> &pObject) const {
+    return m_pObject != pObject.m_pObject;
+}
+
+template <class T>
+inline T *NiPointer<T>::getPtr() const {
+    return m_pObject;
+}

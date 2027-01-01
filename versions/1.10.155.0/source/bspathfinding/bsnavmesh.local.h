@@ -5,7 +5,7 @@
 #include "bspathfinding/bsnavmeshdef.h"
 
 struct SphereEdgeIntersection;
-template <class T, class U> class BSTSet;
+template <class T, template <class> class HashPolicy> class BSTSet;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 struct NavMeshTriangleEdge {
@@ -22,7 +22,7 @@ struct SphereEdgeIntersection {
     ANGLE_DIRECTION Dir;  // 0x14
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct OrphanVertexArray {
     OrphanVertexArray(const BSTSet<unsigned short, BSTScatterTableDefaultHashPolicy> &);
@@ -30,4 +30,4 @@ struct OrphanVertexArray {
     BSScrapArray<unsigned short> Array;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

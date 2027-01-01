@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSOffsetAnimationGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct BSOffsetAnimationGenerator_DefaultStruct {
     float m_fOffsetRangeEnd;  // 0x2c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

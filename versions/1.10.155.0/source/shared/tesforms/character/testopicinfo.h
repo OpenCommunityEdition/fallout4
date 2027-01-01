@@ -28,37 +28,37 @@ template <class T, int U> class DynamicMemoryManagementPol;
 template <int T, int U> class BSUntypedPointerHandle;
 
 struct TOPIC_INFO_DATA {
-    unsigned short usFlags;  // 0x0
-    unsigned short usTimeUntilReset;  // 0x2
+    unsigned short usFlags;
+    unsigned short usTimeUntilReset;
 };
 
 struct TOPIC_INFO_SCENEDATA {
     TOPIC_INFO_SCENEDATA();
-    BGSScene * pScene;  // 0x0
-    unsigned int uiPhase;  // 0x8
+    BGSScene *pScene;
+    unsigned int uiPhase;
 };
 
 struct TOPIC_INFO_QUESTSTAGEDATA {
     TOPIC_INFO_QUESTSTAGEDATA();
-    unsigned short usBeginStageID;  // 0x0
-    unsigned short usEndStageID;  // 0x2
+    unsigned short usBeginStageID;
+    unsigned short usEndStageID;
 };
 
 class ResponseListWrapper {
 public:
     ResponseListWrapper();
     ~ResponseListWrapper();
-    TESResponse * QResponseList() const;
-    void AddTail(TESResponse * apRes);
+    TESResponse *QResponseList() const { return pHead; }
+    void AddTail(TESResponse *apRes);
     void Remove(TESResponse *);
     unsigned int GetListCount() const;
     void ClearResponseList();
-    void CopyResponseList(TESResponse * apHead);
+    void CopyResponseList(TESResponse *apHead);
     void ClearHead();
-    void InsertBefore(TESResponse * apLocation, TESResponse * apItem);
-    void InsertAfter(TESResponse * apLocation, TESResponse * apItem);
+    void InsertBefore(TESResponse *apLocation, TESResponse *apItem);
+    void InsertAfter(TESResponse *apLocation, TESResponse *apItem);
 protected:
-    TESResponse * pHead;  // 0x0
+    TESResponse *pHead;
 };
 
 class TESTopicInfo : public TESForm {
@@ -89,24 +89,24 @@ public:
     TESTopicInfo();
     virtual ~TESTopicInfo();
     static void KillSDM();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void InitializeData();
     virtual void ClearData();
-    void RemoveInfoFromTopic(TESTopic * apTopic);
+    void RemoveInfoFromTopic(TESTopic *apTopic);
     virtual void SetAltered(bool abVal);
-    virtual bool BelongsInGroup(FORM * apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
-    virtual void CreateGroupData(FORM * apOutGroupFORM, FORM_GROUP * apParentGroup);
-    virtual void GetFormDetailedString(char * apDest, unsigned int auiSize) const;
+    virtual bool BelongsInGroup(FORM *apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    virtual void CreateGroupData(FORM *apOutGroupFORM, FORM_GROUP *apParentGroup);
+    virtual void GetFormDetailedString(char *apDest, unsigned int auiSize) const;
     DIALOGUE_TYPE GetTopicType();
-    unsigned short GetInfoIndex() const;
+    unsigned short GetInfoIndex() const { return iInfoIndex; }
     void SetInfoIndex(unsigned short iIdx);
-    TESCondition * GetInfoConditions();
-    const TESCondition * GetInfoConditionsC() const;
+    TESCondition *GetInfoConditions() { return &objConditions; }
+    const TESCondition *GetInfoConditionsC() const;
     void SetInfoConditions(TESCondition *);
-    void GetInfoDisplayText(BSStringT<char, -1, DynamicMemoryManagementPol> & aString, bool abFirstOnly);
-    TESTopic * GetOwnerTopic() const;
-    void SetOwnerTopic(TESTopic * apTopic);
+    void GetInfoDisplayText(BSStringT<char, -1, DynamicMemoryManagementPol> &aString, bool abFirstOnly);
+    TESTopic *GetOwnerTopic() const { return pParentTopic; }
+    void SetOwnerTopic(TESTopic *apTopic) { pParentTopic = apTopic; }
     bool IsPlayerAddress() const;
     void SetPlayerAddress(bool);
     bool QGroupTracksData() const;
@@ -119,43 +119,43 @@ public:
     void SetSayOnce(bool);
     bool IsInfoRefusal() const;
     void SetInfoRefusal(bool);
-    bool QGroupForceRandom() const;
+    bool QGroupForceRandom() const { return (m_Data.usFlags >> 9) & 1; }
     void SetGroupForceRandom(bool);
-    bool QCanMoveWhileGreeting() const;
+    bool QCanMoveWhileGreeting() const { return (m_Data.usFlags >> 10) & 1; }
     void SetCanMoveWhileGreeting(bool);
     bool QHasLipFile() const;
     void SetHasLipFile(bool);
     bool QDoAllBeforeRepeating() const;
     void SetDoAllBeforeRepeating(bool);
-    bool CheckChildInfoSaid(const TESTopicInfo & arInfo);
-    void SetChildInfoSaid(const TESTopicInfo & arInfo);
+    bool CheckChildInfoSaid(const TESTopicInfo &arInfo);
+    void SetChildInfoSaid(const TESTopicInfo &arInfo);
     void ClearChildInfoSaidData();
     bool QHasCustomOutputModel() const;
-    bool QOwnsCustomOutputModel() const;
+    bool QOwnsCustomOutputModel() const { return (m_Data.usFlags >> 13) & 1; }
     void SetOwnsCustomOutputModel(bool abVal);
     float QTimeUntilReset() const;
     bool QHasTimeUntilReset() const;
     void SetTimeUntilReset(float afVal);
-    TESGlobal * QResetGlobal() const;
-    void SetResetGlobal(TESGlobal * apGlobal);
-    bool QStartSceneOnEnd() const;
+    TESGlobal *QResetGlobal() const { return pResetGlobal; }
+    void SetResetGlobal(TESGlobal *apGlobal) { pResetGlobal = apGlobal; }
+    bool QStartSceneOnEnd() const { return m_Data.usFlags & 1; }
     void SetStartSceneOnEnd(bool);
-    bool QEndRunningScene() const;
+    bool QEndRunningScene() const { return (m_Data.usFlags >> 6) & 1; }
     void SetEndRunningScene(bool);
-    bool QForceGreetforScene() const;
+    bool QForceGreetforScene() const { return (m_Data.usFlags >> 7) & 1; }
     void SetForceGreetforScene(bool);
-    bool QHasSaidOnceBeforeRepeat() const;
+    bool QHasSaidOnceBeforeRepeat() const { return (m_Data.usFlags >> 15) & 1; }
     void SetHasSaidOnceBeforeRepeat(bool abVal);
-    bool QHasPlayerHeardAlready() const;
+    bool QHasPlayerHeardAlready() const { return (m_Data.usFlags >> 14) & 1; }
     void SetHasPlayerHeardAlready(bool abVal);
     bool QRequirePlayerActivation() const;
     void SetRequirePlayerActivation(bool abVal);
-    SUBTITLE_PRIORITY QSubtitlePriority() const;
-    void SetSubtitlePriority(SUBTITLE_PRIORITY aePriority);
-    TESTopicInfo * GetParentInfoGroup() const;
-    void SetParentInfoGroup(TESTopicInfo * apGroup);
-    const char * GetOverrideFilename() const;
-    void SetOverrideFilename(const char * apFilename);
+    SUBTITLE_PRIORITY QSubtitlePriority() const { return static_cast<SUBTITLE_PRIORITY>(ucSubtitlePriority); }
+    void SetSubtitlePriority(SUBTITLE_PRIORITY aePriority) { ucSubtitlePriority = aePriority; }
+    TESTopicInfo *GetParentInfoGroup() const;
+    void SetParentInfoGroup(TESTopicInfo *apGroup);
+    const char *GetOverrideFilename() const;
+    void SetOverrideFilename(const char *apFilename);
     unsigned int GetForcedAlias() const;
     void SetForcedAlias(unsigned int auiAliasID);
     CHARISMA_CHALLENGE_DIFFICULTY GetChallengeLevel() const;
@@ -163,58 +163,58 @@ public:
     bool IsRepeatableSpeechChallenge() const;
     CHARISMA_CHALLENGE_SUCCESS GetSuccessLevel() const;
     void SetSuccessLevel(CHARISMA_CHALLENGE_SUCCESS aueLevel);
-    const char * GetPrompt() const;
-    void SetPrompt(const char * apPrompt);
+    const char *GetPrompt() const;
+    void SetPrompt(const char *apPrompt);
     bool HasPrompt() const;
-    TESActorBase * GetSpeaker() const;
-    void SetSpeaker(TESActorBase * apActor);
+    TESActorBase *GetSpeaker() const;
+    void SetSpeaker(TESActorBase *apActor);
     unsigned int GetGreetDistance() const;
     void SetGreetDistance(unsigned int auiDistance);
-    BGSScene * GetScene() const;
+    BGSScene *GetScene() const;
     unsigned int GetSceneStartPhaseIndex() const;
-    void SetScene(BGSScene * apScene);
-    void SetSceneStartPhase(BGSScene * apScene, const char * acName, unsigned int auiIndex);
+    void SetScene(BGSScene *apScene);
+    void SetSceneStartPhase(BGSScene *apScene, const char *acName, unsigned int auiIndex);
     void SetScenePhaseIndex(unsigned int auiIndex);
-    BGSSoundOutput * GetSoundOutputModel() const;
-    void SetSoundOutputModel(BGSSoundOutput * apOutputModel);
-    TESTopicInfo * QDataInfo() const;
-    void SetDataInfo(TESTopicInfo * apDataInfo);
-    void GetQuestStages(unsigned short & arusBeginStage, unsigned short & arusEndStage) const;
+    BGSSoundOutput *GetSoundOutputModel() const;
+    void SetSoundOutputModel(BGSSoundOutput *apOutputModel);
+    TESTopicInfo *QDataInfo() const { return pDataInfo; }
+    void SetDataInfo(TESTopicInfo *apDataInfo);
+    void GetQuestStages(unsigned short &arusBeginStage, unsigned short &arusEndStage) const;
     void SetQuestStages(unsigned short ausBeginStage, unsigned short ausEndStage);
-    void CloneResponseList(ResponseListWrapper & aResponseListWrapper);
-    bool CheckCondition(bool & abDispositionFailure, TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef);
-    bool CheckCondition(TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef);
+    void CloneResponseList(ResponseListWrapper &aResponseListWrapper);
+    bool CheckCondition(bool &abDispositionFailure, TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef);
+    bool CheckCondition(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef);
     void HyperLinkCompile(const char *);
     void RemoveHyperLinks();
-    BGSScene * RunResult(TOPIC_INFO_RESULT_SCRIPT aeScript, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abSkipSceneStart);
-    BGSScene * StartSceneOnEnd(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    bool SaidOnce();
+    BGSScene *RunResult(TOPIC_INFO_RESULT_SCRIPT aeScript, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, bool abSkipSceneStart);
+    BGSScene *StartSceneOnEnd(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    bool SaidOnce() { return bSaidOnce; }
     void SetAllSaidTrackingData();
     void ResetSaidOnceFlags();
-    void StartScene(TESObjectREFR * apRef);
-    static void SaveGameStaticData(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadGameStaticData(BGSLoadGameBuffer * apLoadGameBuffer);
+    void StartScene(TESObjectREFR *apRef);
+    static void SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadGameStaticData(BGSLoadGameBuffer *apLoadGameBuffer);
     static void RevertStaticData(BGSLoadGameBuffer *);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    static bool GetPlayerAddressDataForName(const BSFixedString & arPlayerName, BSFixedStringCS & arOutDisplayName, BSFixedString & arOutFileName);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
+    static bool GetPlayerAddressDataForName(const BSFixedString &arPlayerName, BSFixedStringCS &arOutDisplayName, BSFixedString &arOutFileName);
 protected:
-    ResponseListWrapper * GetResponseList(ResponseListWrapper * apList);
+    ResponseListWrapper *GetResponseList(ResponseListWrapper *apList);
     void ClearResponseList();
-    TOPIC_INFO_DATA * GetData();
+    TOPIC_INFO_DATA *GetData();
 private:
-    void ValidateQuestStage(unsigned short ausStageIndex, const char * asPhaseName);
+    void ValidateQuestStage(unsigned short ausStageIndex, const char *asPhaseName);
 public:
-    static const unsigned int uiTypeID;
-    TESTopic * pParentTopic;  // 0x20
-    TESGlobal * pResetGlobal;  // 0x28
+    static const unsigned int uiTypeID = INFO_ID;
+    TESTopic *pParentTopic;
+    TESGlobal *pResetGlobal;
 protected:
-    TESTopicInfo * pDataInfo;  // 0x30
+    TESTopicInfo *pDataInfo;
 private:
-    TESCondition objConditions;  // 0x38
-    unsigned short iInfoIndex;  // 0x40
-    unsigned char ucSubtitlePriority;  // 0x42
-    bool bSaidOnce;  // 0x43
-    TOPIC_INFO_DATA m_Data;  // 0x44
-    ResponseListWrapper m_ListResponses;  // 0x48
+    TESCondition objConditions;
+    unsigned short iInfoIndex;
+    unsigned char ucSubtitlePriority;
+    bool bSaidOnce;
+    TOPIC_INFO_DATA m_Data;
+    ResponseListWrapper m_ListResponses;
 };

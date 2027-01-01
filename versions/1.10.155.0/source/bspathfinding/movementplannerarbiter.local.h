@@ -21,19 +21,19 @@ private:
     WeightedModifier<T> MovementPlannerAgentReturnDataSmallDelta::* pData;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct VelocitySample {
 private:
-    VelocitySample(const `anonymous-namespace'::VelocitySample &);
+    VelocitySample(const VelocitySample &);
 public:
     VelocitySample(float, float, bool);
 private:
-    const `anonymous-namespace'::VelocitySample & operator=(const `anonymous-namespace'::VelocitySample &);
+    const VelocitySample & operator=(const VelocitySample &);
 public:
     float fHeading;  // 0x0
     float fSpeed;  // 0x4
     bool bCheckObstacles;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

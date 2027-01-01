@@ -23,8 +23,8 @@ public:
     void SetFallbackStartAndEnd(BSPathingLocation & aFallbackStart, BSPathingLocation & aFallbackEnd);
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    TeleportPath * GetTeleportPath();
-    void SetWorldMapOnly(bool abValue);
+    TeleportPath * GetTeleportPath() { return &TelPath; }
+    void SetWorldMapOnly(bool abValue) { TelPath.bWorldMapOnly = abValue; }
     bool QWorldMapOnly();
 private:
     TeleportPath TelPath;  // 0x140

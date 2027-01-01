@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum ACTOR_PATH_STATE {
     IN_LOADED_PORTION,
@@ -8,4 +8,4 @@ enum ACTOR_PATH_STATE {
     OUTSIDE_LOADED_PORTION,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

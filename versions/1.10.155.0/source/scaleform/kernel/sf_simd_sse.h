@@ -10,7 +10,7 @@ namespace SSE {
 
 class InstructionSet {
 public:
-    static bool HasSSE2Support();
+    static bool HasSSE2Support() { return true; }
     static bool SupportsIntegerIntrinsics();
     static __m128i LoadAligned(const __m128i *);
     static __m128 LoadAligned(const float *);

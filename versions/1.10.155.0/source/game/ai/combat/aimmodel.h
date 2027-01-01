@@ -31,11 +31,11 @@ public:
     void Update(float afDeltaSec);
     void CalculateFireVecs(float afYawRad, float afPitchRad, float afConeRadiusMult, BSScrapArray<NiPoint2> & arCalculatedVectors) const;
     void ApplyShotRecoil();
-    const BGSAimModel::Data & QData() const;
+    const BGSAimModel::Data & QData() const { return AimModelData; }
     void GetFireConeRadiusExtents(float & arfMax, float & arfMin) const;
     float GetFireConeRadius() const;
     void ApplyAimAdjust(NiPoint2 & arRecoilEulerRad);
-    float QLastShotDeltaMs() const;
+    float QLastShotDeltaMs() const { return fLastShotDeltaMs; }
     unsigned int QContinuousShots() const;
     const Actor & QActor() const;
 private:

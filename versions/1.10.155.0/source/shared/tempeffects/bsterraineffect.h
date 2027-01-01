@@ -41,7 +41,7 @@ public:
     void BeginEffect();
     NiNode * QModel();
     void SetFollowNode(NiAVObject * apFollowNode);
-    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_TERRAIN; }
     virtual bool Update(float afTimeDelta);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

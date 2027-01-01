@@ -1,58 +1,94 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
-template <class T, template <class> class U> class BSAutoLock;
-template <class T> struct BSAutoLockDefaultPolicy;
-template <class T> struct BSAutoLockReadLockPolicy;
-template <class T> struct BSAutoLockWriteLockPolicy;
-
+// How a BSAutoLock locks: exclusively, or for reading or writing with a BSReadWriteLock.
 template <class T>
 struct BSAutoLockDefaultPolicy {
-    static void Lock(T & aLock);
-    static void Unlock(T & aLock);
+    static void Lock(T &aLock) { aLock.Lock(); }
+    static void Unlock(T &aLock) { aLock.Unlock(); }
+
 private:
     BSAutoLockDefaultPolicy(const BSAutoLockDefaultPolicy<T> &);
+
 protected:
-    BSAutoLockDefaultPolicy();
-    ~BSAutoLockDefaultPolicy();
+    BSAutoLockDefaultPolicy() {}
+    ~BSAutoLockDefaultPolicy() {}
+
 private:
-    const BSAutoLockDefaultPolicy<T> & operator=(const BSAutoLockDefaultPolicy<T> &);
+    const BSAutoLockDefaultPolicy<T> &operator=(const BSAutoLockDefaultPolicy<T> &);
 };
 
 template <class T>
 struct BSAutoLockReadLockPolicy {
-    // TODO Lock: void Lock(DEPENDENT &)
-    // TODO Unlock: void Unlock(DEPENDENT &)
+    static void Lock(T &aLock) { aLock.LockForRead(); }
+    static void Unlock(T &aLock) { aLock.UnlockRead(); }
+
 private:
     BSAutoLockReadLockPolicy(const BSAutoLockReadLockPolicy<T> &);
+
 protected:
-    BSAutoLockReadLockPolicy();
-    ~BSAutoLockReadLockPolicy();
+    BSAutoLockReadLockPolicy() {}
+    ~BSAutoLockReadLockPolicy() {}
+
 private:
-    const BSAutoLockReadLockPolicy<T> & operator=(const BSAutoLockReadLockPolicy<T> &);
+    const BSAutoLockReadLockPolicy<T> &operator=(const BSAutoLockReadLockPolicy<T> &);
 };
 
 template <class T>
 struct BSAutoLockWriteLockPolicy {
-    // TODO Lock: void Lock(DEPENDENT &)
-    // TODO Unlock: void Unlock(DEPENDENT &)
+    static void Lock(T &aLock) { aLock.LockForWrite(); }
+    static void Unlock(T &aLock) { aLock.UnlockWrite(); }
+
 private:
     BSAutoLockWriteLockPolicy(const BSAutoLockWriteLockPolicy<T> &);
+
 protected:
-    BSAutoLockWriteLockPolicy();
-    ~BSAutoLockWriteLockPolicy();
+    BSAutoLockWriteLockPolicy() {}
+    ~BSAutoLockWriteLockPolicy() {}
+
 private:
-    const BSAutoLockWriteLockPolicy<T> & operator=(const BSAutoLockWriteLockPolicy<T> &);
+    const BSAutoLockWriteLockPolicy<T> &operator=(const BSAutoLockWriteLockPolicy<T> &);
 };
 
-template <class T, template <class> class U>
-class BSAutoLock : private U<T> {
+// Holds a lock for a scope.
+template <class T, template <class> class LockPolicy = BSAutoLockDefaultPolicy>
+class BSAutoLock : private LockPolicy<T> {
     BSAutoLock();
+
 public:
-    BSAutoLock(BSAutoLock<T, U> && arLock);
-    // TODO BSAutoLock: void BSAutoLock(DEPENDENT *)
-    // TODO BSAutoLock: void BSAutoLock(DEPENDENT &)
-    BSAutoLock<T, U> & operator=(BSAutoLock<T, U> && arRhs);
-    // TODO operator=: BSAutoLock<T, U> & operator=(DEPENDENT &)
-    ~BSAutoLock();
-    // TODO pLock: its type differs between instantiations, such as ?
+    BSAutoLock(T &arLock) : pLock(&arLock) { LockPolicy<T>::Lock(*pLock); }
+
+    BSAutoLock(T *apLock) : pLock(apLock) {
+        if (pLock)
+            LockPolicy<T>::Lock(*pLock);
+    }
+
+    BSAutoLock(BSAutoLock<T, LockPolicy> &&arLock) : pLock(arLock.pLock) { arLock.pLock = nullptr; }
+
+    BSAutoLock<T, LockPolicy> &operator=(T &arLock) {
+        if (&arLock != pLock) {
+            LockPolicy<T>::Lock(arLock);
+            if (pLock)
+                LockPolicy<T>::Unlock(*pLock);
+            pLock = &arLock;
+        }
+        return *this;
+    }
+
+    BSAutoLock<T, LockPolicy> &operator=(BSAutoLock<T, LockPolicy> &&arRhs) {
+        if (arRhs.pLock != pLock) {
+            T *pOldLock = pLock;
+            pLock = arRhs.pLock;
+            arRhs.pLock = pOldLock;
+        }
+        return *this;
+    }
+
+    ~BSAutoLock() {
+        if (pLock)
+            LockPolicy<T>::Unlock(*pLock);
+    }
+
+private:
+    T *pLock;
 };

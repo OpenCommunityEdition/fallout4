@@ -9,14 +9,14 @@ class TESObjectANIO : public TESForm, public BGSModelMaterialSwap {
 public:
     TESObjectANIO();
     virtual ~TESObjectANIO();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    const BSFixedString & GetUnloadEventName() const;
-    const char * GetUnloadEventNameString() const;
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char * GetFormEditorID() const;
+    const BSFixedString &GetUnloadEventName() const { return UnloadEventName; }
+    const char *GetUnloadEventNameString() const;
+    virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
+    virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
 private:
-    BSFixedString cFormEditorID;  // 0x60
-    BSFixedString UnloadEventName;  // 0x68
+    BSFixedString cFormEditorID;
+    BSFixedString UnloadEventName;
 };

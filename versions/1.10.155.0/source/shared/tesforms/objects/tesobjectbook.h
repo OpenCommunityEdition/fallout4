@@ -30,10 +30,10 @@ namespace BSStreamer { class ScrapStreamer; }
 namespace BooksRead {
 
 struct Event {
-    Event(TESObjectBOOK * apBook, bool abAdvancedActorValue, bool abAddedPerk);
-    const TESObjectBOOK * pBook;  // 0x0
-    bool bAdvancedActorValue;  // 0x8
-    bool bAddedPerk;  // 0x9
+    Event(TESObjectBOOK *apBook, bool abAdvancedActorValue, bool abAddedPerk);
+    const TESObjectBOOK *pBook;
+    bool bAdvancedActorValue;
+    bool bAddedPerk;
 };
 
 }  // namespace BooksRead
@@ -41,9 +41,9 @@ struct Event {
 struct OBJ_BOOK {
     union Teaches {
         union {
-            ActorValueInfo * pActorValueToAdvance;  // 0x0
-            SpellItem * pSpell;  // 0x0
-            BGSPerk * pPerk;  // 0x0
+            ActorValueInfo *pActorValueToAdvance;
+            SpellItem *pSpell;
+            BGSPerk *pPerk;
         };
     };
     enum Flag {
@@ -58,11 +58,11 @@ struct OBJ_BOOK {
     void SetFlag(OBJ_BOOK::Flag aeFlag, bool abVal);
     static bool IsTeachingFlag(OBJ_BOOK::Flag aeFlag);
     void TurnOffTeachingFlagsExcept(OBJ_BOOK::Flag aeException);
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    unsigned char cFlags;  // 0x0
-    OBJ_BOOK::Teaches uTeaches;  // 0x8
-    unsigned int uiTextOffsetX;  // 0x10
-    unsigned int uiTextOffsetY;  // 0x14
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    unsigned char cFlags;
+    OBJ_BOOK::Teaches uTeaches;
+    unsigned int uiTextOffsetX;
+    unsigned int uiTextOffsetY;
 };
 
 class TESObjectBOOK : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public TESValueForm, public TESWeightForm, public TESDescription, public BGSDestructibleObjectForm, public BGSMessageIcon, public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage {
@@ -71,43 +71,43 @@ public:
     virtual ~TESObjectBOOK();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual BGSKeyword * GetDefaultKeyword() const;
-    const ActorValueInfo * GetActorValueToAdvance() const;
-    void SetActorValueToAdvance(ActorValueInfo * apVal);
-    SpellItem * GetSpellTaught() const;
-    void SetTeaches(SpellItem * apSpell);
-    BGSPerk * GetPerkToAdd() const;
-    void SetPerkToAdd(BGSPerk * apPerk);
-    bool GetCantTake() const;
+    virtual BGSKeyword *GetDefaultKeyword() const;
+    const ActorValueInfo *GetActorValueToAdvance() const;
+    void SetActorValueToAdvance(ActorValueInfo *apVal);
+    SpellItem *GetSpellTaught() const;
+    void SetTeaches(SpellItem *apSpell);
+    BGSPerk *GetPerkToAdd() const;
+    void SetPerkToAdd(BGSPerk *apPerk);
+    bool GetCantTake() const { return (Data.cFlags >> 1) & 1; }
     void SetCantTake(bool);
-    bool GetAdvancesActorValue() const;
+    bool GetAdvancesActorValue() const { return Data.cFlags & 1; }
     void SetAdvancesActorValue(bool abVal);
-    bool GetTeachesSpell() const;
+    bool GetTeachesSpell() const { return (Data.cFlags >> 2) & 1; }
     void SetTeachesSpell(bool abVal);
-    bool GetAddsPerk() const;
+    bool GetAddsPerk() const { return (Data.cFlags >> 4) & 1; }
     void SetAddsPerk(bool abVal);
-    bool GetHasBeenRead() const;
+    bool GetHasBeenRead() const { return (Data.cFlags >> 3) & 1; }
     void SetHasBeenRead(bool abVal);
     void SetDoesNotTeach();
     bool CanBeOpened() const;
-    TESObjectSTAT * QInventoryModel() const;
-    unsigned int GetTextOffsetX();
-    unsigned int GetTextOffsetY();
+    TESObjectSTAT *QInventoryModel() const { return pInventoryModel; }
+    unsigned int GetTextOffsetX() { return Data.uiTextOffsetX; }
+    unsigned int GetTextOffsetY() { return Data.uiTextOffsetY; }
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual bool GetActivateText(TESObjectREFR * apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> & arstrResultString);
-    bool Read(TESObjectREFR * apActionRef);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    bool Read(TESObjectREFR *apActionRef);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void GetItemCardDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &) const;
-    void GetText(BSStringT<char, -1, DynamicMemoryManagementPol> & arOutString) const;
+    void GetText(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const;
 protected:
-    OBJ_BOOK * GetData();
+    OBJ_BOOK *GetData();
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = BOOK_ID;
 private:
-    OBJ_BOOK Data;  // 0x170
-    TESObjectSTAT * pInventoryModel;  // 0x188
-    TESDescription ItemCardDescription;  // 0x190
+    OBJ_BOOK Data;
+    TESObjectSTAT *pInventoryModel;
+    TESDescription ItemCardDescription;
 };

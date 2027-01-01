@@ -31,7 +31,7 @@ public:
     void Clear();
     virtual bool IsEmpty() const;
     void SetHintedSize(unsigned int);
-    unsigned int GetHintedSize() const;
+    unsigned int GetHintedSize() const { return HintedSize; }
 private:
     Scaleform::ArrayLH_POD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> Data;  // 0x60
     unsigned int HintedSize;  // 0x78
@@ -90,20 +90,20 @@ public:
     virtual float GetGlyphWidth(unsigned int) const = 0;
     virtual float GetGlyphHeight(unsigned int) const = 0;
     virtual Scaleform::Render::Rect<float> & GetGlyphBounds(unsigned int, Scaleform::Render::Rect<float> *) const = 0;
-    virtual bool IsHintedVectorGlyph(unsigned int, unsigned int) const;
-    virtual bool IsHintedRasterGlyph(unsigned int, unsigned int) const;
-    virtual const Scaleform::Render::TextureGlyph * GetTextureGlyph(unsigned int) const;
-    virtual void * GetTextureGlyphData() const;
-    virtual void SetTextureGlyphData(void *);
-    virtual float GetTextureGlyphHeight() const;
+    virtual bool IsHintedVectorGlyph(unsigned int, unsigned int) const { return false; }
+    virtual bool IsHintedRasterGlyph(unsigned int, unsigned int) const { return false; }
+    virtual const Scaleform::Render::TextureGlyph * GetTextureGlyph(unsigned int) const { return 0; }
+    virtual void * GetTextureGlyphData() const { return 0; }
+    virtual void SetTextureGlyphData(void *) {}
+    virtual float GetTextureGlyphHeight() const { return 0.0f; }
     virtual const Scaleform::Render::ShapeDataInterface * GetPermanentGlyphShape(unsigned int) const = 0;
-    virtual bool GetTemporaryGlyphShape(unsigned int, unsigned int, Scaleform::Render::GlyphShape *);
-    virtual bool GetGlyphRaster(unsigned int, unsigned int, Scaleform::Render::GlyphRaster *);
-    virtual int GetCharValue(unsigned int) const;
-    virtual unsigned int GetGlyphShapeCount() const;
-    virtual bool HasVectorOrRasterGlyphs() const;
+    virtual bool GetTemporaryGlyphShape(unsigned int, unsigned int, Scaleform::Render::GlyphShape *) { return false; }
+    virtual bool GetGlyphRaster(unsigned int, unsigned int, Scaleform::Render::GlyphRaster *) { return false; }
+    virtual int GetCharValue(unsigned int) const { return -1; }
+    virtual unsigned int GetGlyphShapeCount() const { return 0; }
+    virtual bool HasVectorOrRasterGlyphs() const { return true; }
     virtual Scaleform::String GetCharRanges() const;
-    virtual float GetNominalGlyphWidth() const;
+    virtual float GetNominalGlyphWidth() const { return 512.0f; }
     virtual float GetNominalGlyphHeight() const;
     Font(const Scaleform::Render::Font &);
     Font(unsigned int);
@@ -111,25 +111,25 @@ public:
     static bool IsMissingGlyph(unsigned int);
     bool MatchSubstituteFont(Scaleform::Render::Font *) const;
     bool HasTextureGlyphs() const;
-    float GetLeading() const;
-    float GetDescent() const;
-    float GetAscent() const;
-    unsigned int GetFontFlags() const;
-    unsigned int GetFontStyleFlags() const;
-    unsigned int GetCreateFontFlags() const;
-    bool IsItalic() const;
+    float GetLeading() const { return Leading; }
+    float GetDescent() const { return Descent; }
+    float GetAscent() const { return Ascent; }
+    unsigned int GetFontFlags() const { return Flags; }
+    unsigned int GetFontStyleFlags() const { return Flags & 3; }
+    unsigned int GetCreateFontFlags() const { return Flags & 0x303; }
+    bool IsItalic() const { return Flags & 1; }
     bool IsBold() const;
     bool IsDeviceFont() const;
     bool HasNativeHinting() const;
     bool IsRasterOnly() const;
     Scaleform::Render::Font::FontFlags GetCodePage() const;
     bool AreUnicodeChars() const;
-    bool GlyphShapesStripped() const;
-    bool HasLayout() const;
-    bool AreWideCodes() const;
-    bool IsPixelAligned() const;
+    bool GlyphShapesStripped() const { return (Flags >> 12) & 1; }
+    bool HasLayout() const { return (Flags >> 13) & 1; }
+    bool AreWideCodes() const { return (Flags >> 14) & 1; }
+    bool IsPixelAligned() const { return (Flags >> 15) & 1; }
     bool IsResolved() const;
-    void SetNotResolvedFlag();
+    void SetNotResolvedFlag() { Flags |= 0x40; }
     static bool MatchFontFlags_Static(unsigned int, unsigned int);
     bool IsCJK(unsigned short) const;
     bool MatchFontFlags(unsigned int) const;
@@ -143,7 +143,7 @@ protected:
     void SetItalic(bool);
     void SetBold(bool);
     void SetCodePage(Scaleform::Render::Font::FontFlags);
-    void SetGlyphShapesStripped();
+    void SetGlyphShapesStripped() { Flags |= 0x1000; }
     void SetHasLayout(bool);
     void SetWideCodes(bool);
     void SetPixelAligned(bool);

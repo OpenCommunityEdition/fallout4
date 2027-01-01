@@ -30,7 +30,7 @@ struct ImageWriteArgs : public Scaleform::Render::ImageWriteArgs {
 
 class FileReader : public Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::SIF::FileReader, Scaleform::Render::ImageFileReader> {
 public:
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const { return Scaleform::Render::ImageFile_SIF; }
     virtual bool MatchFormat(Scaleform::File *, unsigned char *, unsigned __int64) const;
     virtual Scaleform::Render::ImageSource * ReadImageSource(Scaleform::File *, const Scaleform::Render::ImageCreateArgs &) const;
     static Scaleform::Render::SIF::FileReader Instance;

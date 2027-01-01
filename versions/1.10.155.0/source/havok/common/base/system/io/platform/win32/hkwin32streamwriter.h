@@ -7,8 +7,8 @@ struct hkResult;
 
 class hkWin32StreamWriter : public hkStreamWriter {
 public:
-    typedef void * HANDLE;
-    static hkWin32StreamWriter * open(const char *, int);
+    typedef void *HANDLE;
+    static hkWin32StreamWriter *open(const char *, int);
     hkWin32StreamWriter(void *);
     virtual ~hkWin32StreamWriter();
     void close();
@@ -19,5 +19,5 @@ public:
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const;
 protected:
-    void * m_handle;  // 0x10
+    void *m_handle;
 };

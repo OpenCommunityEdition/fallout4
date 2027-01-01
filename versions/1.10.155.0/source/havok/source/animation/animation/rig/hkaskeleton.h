@@ -1,6 +1,10 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/geometry/localframe/hklocalframe.h"
+#include "havok/source/animation/animation/rig/hkabone.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -17,30 +21,20 @@ struct hkInternalClassMember;
 class hkaSkeleton : public hkReferencedObject {
 public:
     struct LocalFrameOnBone {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LocalFrameOnBone);
         static const hkClass & staticClass();
-        LocalFrameOnBone(hkFinishLoadedObjectFlag);
+        LocalFrameOnBone(hkFinishLoadedObjectFlag flag) : m_localFrame(flag) {}
         LocalFrameOnBone();
         static const hkInternalClassMember Members[0];
         hkRefPtr<hkLocalFrame> m_localFrame;  // 0x0
         short m_boneIndex;  // 0x8
     };
     struct Partition {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Partition);
         static const hkClass & staticClass();
         Partition(const hkaSkeleton::Partition & partition);
-        Partition(hkFinishLoadedObjectFlag partition);
-        Partition(short, short);
+        Partition(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+        Partition(short startBoneIndex, short numBones) : m_startBoneIndex(startBoneIndex), m_numBones(numBones) {}
         Partition();
         void initWithoutName(short, short);
         unsigned int isBonePresentWithinPartition(short) const;
@@ -54,16 +48,15 @@ public:
     public:
         hkBool operator()(const hkaSkeleton::Partition &, const hkaSkeleton::Partition &);
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaSkeleton);
     static const hkClass & staticClass();
-    hkaSkeleton(hkFinishLoadedObjectFlag skel);
+
+    hkaSkeleton(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_name(flag), m_parentIndices(flag), m_bones(flag), m_referencePose(flag), m_referenceFloats(flag),
+          m_floatSlots(flag), m_localFrames(flag), m_partitions(flag) {}
+
     hkaSkeleton(const hkaSkeleton & skel);
-    hkaSkeleton();
+    hkaSkeleton() {}
     hkLocalFrame * getLocalFrameForBone(int) const;
     short getPartitionIndexFromName(const char *) const;
     short getPartitionIndexForBone(short) const;

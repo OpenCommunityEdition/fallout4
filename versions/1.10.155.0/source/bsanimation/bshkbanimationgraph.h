@@ -1,10 +1,12 @@
 #pragma once
+#include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bsiragdolldriver.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -49,7 +51,7 @@ struct BSTObjectArenaScrapAlloc;
 struct BShkbAnimationGraphSwapData;
 template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> class BSTSet;
+template <class T, template <class> class HashPolicy> class BSTSet;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
 template <class T, template <class> class U> class BSTSmartPointer;
@@ -72,11 +74,16 @@ public:
         int iStateNum;  // 0x8
     };
     struct PushedSpeedContourInfo {
-        PushedSpeedContourInfo(const BShkbAnimationGraph::PushedSpeedContourInfo & arCopy);
-        PushedSpeedContourInfo();
-        bool operator==(const BShkbAnimationGraph::PushedSpeedContourInfo & arPushedInfoC) const;
-        bool operator!=(const BShkbAnimationGraph::PushedSpeedContourInfo & arPushedInfoC) const;
-        bool QIsValid() const;
+        PushedSpeedContourInfo() : bInUse(true) {}
+        PushedSpeedContourInfo(const PushedSpeedContourInfo &arCopy)
+            : Identifier(arCopy.Identifier), BehaviorPrependedStateMachineName(arCopy.BehaviorPrependedStateMachineName), bInUse(arCopy.bInUse) {}
+
+        bool operator==(const BShkbAnimationGraph::PushedSpeedContourInfo & arPushedInfoC) const {
+            return Identifier == arPushedInfoC.Identifier && BehaviorPrependedStateMachineName == arPushedInfoC.BehaviorPrependedStateMachineName;
+        }
+
+        bool operator!=(const BShkbAnimationGraph::PushedSpeedContourInfo & arPushedInfoC) const { return !(*this == arPushedInfoC); }
+        bool QIsValid() const { return Identifier.QIsValid() && BehaviorPrependedStateMachineName.QLength(); }
         SubgraphIdentifier Identifier;  // 0x0
         BSFixedString BehaviorPrependedStateMachineName;  // 0x8
         bool bInUse;  // 0x10
@@ -87,42 +94,90 @@ public:
     static void operator delete(void * ptr);
     BShkbAnimationGraph(unsigned __int64 auiHolderID, bool abSetupBoneLOD);
     virtual ~BShkbAnimationGraph();
-    bool Init(const char * apFilename);
-    bool Activate();
-    const BSFixedString & GetProjectName() const;
-    void Update(const BSAnimationUpdateData & arUpdateData);
+    bool Init(const char * apFilename) { return InitImpl(apFilename); }
+    bool Activate() { return ActivateImpl(); }
+    const BSFixedString & GetProjectName() const { return GetProjectNameImpl(); }
+    void Update(const BSAnimationUpdateData & arUpdateData) { UpdateImpl(arUpdateData); }
     bool ShouldBroadcastEvents();
-    void BroadcastQueuedEvents(const BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > & arEvents);
-    void Generate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue);
-    void ReceiveChannels(const BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> & arChannelA);
-    bool ReceiveRequest(const BSFixedString & arRequest, BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue);
-    bool ClearCachedEvent(const BSFixedString &);
-    void PublishChannels(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> & arChannels);
-    bool QueryAnimations(float afDeltaTime, BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> & arAnimationsA) const;
-    void SetTarget(NiAVObject & arRoot, const bool abMapBonesC);
-    NiAVObject * GetTarget() const;
-    bool GetState(BSFixedString & arState) const;
-    bool Save(IAnimationStreamWrite & arWriteTo, bool abSaveClipInfo) const;
-    bool Load(IAnimationStreamRead & arReadFrom);
-    bool Deactivate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue);
-    const BSFixedString & GetGraphType() const;
-    void SceneGraphChanged();
-    bool GetRootTransform(NiTransform & arTransf) const;
-    void SyncFromTarget();
-    unsigned __int64 GetHolderID() const;
+
+    void BroadcastQueuedEvents(const BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > & arEvents) {
+        BroadcastQueuedEventsImpl(arEvents);
+    }
+
+    void Generate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue) { GenerateImpl(apEventQueue); }
+
+    void ReceiveChannels(const BSTArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> & arChannelA) {
+        ReceiveChannelsImpl(arChannelA);
+    }
+
+    bool ReceiveRequest(const BSFixedString & arRequest, BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue) {
+        return ReceiveRequestImpl(arRequest, apEventQueue);
+    }
+
+    bool ClearCachedEvent(const BSFixedString & arg0) { return ClearCachedEventImpl(arg0); }
+    void PublishChannels(BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> & arChannels) { PublishChannelsImpl(arChannels); }
+
+    bool QueryAnimations(float afDeltaTime, BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> & arAnimationsA) const {
+        return QueryAnimationsImpl(afDeltaTime, arAnimationsA);
+    }
+
+    void SetTarget(NiAVObject & arRoot, const bool abMapBonesC) { SetTargetImpl(arRoot, abMapBonesC); }
+    NiAVObject * GetTarget() const { return GetTargetImpl(); }
+    bool GetState(BSFixedString & arState) const { return GetStateImpl(arState); }
+    bool Save(IAnimationStreamWrite & arWriteTo, bool abSaveClipInfo) const { return SaveImpl(arWriteTo, abSaveClipInfo); }
+    bool Load(IAnimationStreamRead & arReadFrom) { return LoadImpl(arReadFrom); }
+    bool Deactivate(BSScrapArray<BSTTuple<BSFixedString, BSFixedString> > * apEventQueue) { return DeactivateImpl(apEventQueue); }
+    const BSFixedString & GetGraphType() const { return GetGraphTypeImpl(); }
+    void SceneGraphChanged() { SceneGraphChangedImpl(); }
+    bool GetRootTransform(NiTransform & arTransf) const { return GetRootTransformImpl(arTransf); }
+    void SyncFromTarget() { SyncFromTargetImpl(); }
+    unsigned __int64 GetHolderID() const { return GetHolderIDImpl(); }
+
+    template <class T>
+    bool SetVariable(const BSFixedString &arVarName, const T &arVal) { return SetVariableImpl(arVarName, arVal); }
+
+    template <class T>
+    bool GetVariable(const BSFixedString &arVarName, T &arVal) const { return GetVariableImpl(arVarName, arVal); }
+
     hkbVariableValue * GetVariableSlot(const BSFixedString & arVarName) const;
-    hkbCharacter & QCharacter() const;
+    hkbCharacter & QCharacter() const { return const_cast<hkbCharacter &>(CharacterInstance); }
     const hkbProjectData * QProjectData() const;
-    const SubgraphIdentifier & QIdentifier() const;
-    unsigned __int64 QHolderID() const;
-    bool QUsesSubgraphs() const;
-    const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> * QEventMap() const;
-    const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> * QVariableMap() const;
-    const BSTArray<BSFixedString, BSTArrayHeapAllocator> * QEventNameA() const;
-    const BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> * QSyncEventSet() const;
-    const BSTArray<BSFixedString, BSTArrayHeapAllocator> * QPossibleStates() const;
-    const BSTHashMap<unsigned short, hkbStateMachine *, BSTDefaultScatterTable> * QStateMachineTemplateMap() const;
-    const BSTSmartPointer<BShkbGlobalTransitionData, BSTSmartPointerHavokRefCount> * QRootGlobalTransitionData() const;
+
+    const SubgraphIdentifier & QIdentifier() const {
+        return pProjectDBData ? pProjectDBData->Identifier : SubgraphDataUtils::EmptyIdentifierSC;
+    }
+
+    unsigned __int64 QHolderID() const { return uiHolderID; }
+    bool QUsesSubgraphs() const { return pSwapData != nullptr; }
+
+    const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> * QEventMap() const {
+        return pProjectDBData ? &pProjectDBData->mNameToEventID : nullptr;
+    }
+
+    const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> * QVariableMap() const {
+        return pProjectDBData ? &pProjectDBData->mNameToVariableID : nullptr;
+    }
+
+    const BSTArray<BSFixedString, BSTArrayHeapAllocator> * QEventNameA() const {
+        return pProjectDBData ? &pProjectDBData->EventNamesA : nullptr;
+    }
+
+    const BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> * QSyncEventSet() const {
+        return pProjectDBData ? &pProjectDBData->SyncAnimEvents : nullptr;
+    }
+
+    const BSTArray<BSFixedString, BSTArrayHeapAllocator> * QPossibleStates() const {
+        return pProjectDBData ? &pProjectDBData->PossibleStatesA : nullptr;
+    }
+
+    const BSTHashMap<unsigned short, hkbStateMachine *, BSTDefaultScatterTable> * QStateMachineTemplateMap() const {
+        return pProjectDBData ? &pProjectDBData->StateMachineTemplateMap : nullptr;
+    }
+
+    const BSTSmartPointer<BShkbGlobalTransitionData, BSTSmartPointerHavokRefCount> * QRootGlobalTransitionData() const {
+        return pProjectDBData ? &pProjectDBData->spGlobalTransitionData : nullptr;
+    }
+
     void VisitGraph(BSAnimGraphVisit::BShkbVisitor & arVisitor) const;
     void PushiState(int aiiStateToSet, int aiPriority, const hkbStateMachine & arStateMachine);
     void PopiState(int aiiStateToSet, int aiPriority, const hkbStateMachine & arStateMachine);
@@ -132,13 +187,13 @@ public:
     void BeforeWholePhysicsUpdate(void * apWorkingMemory);
     void AfterWholePhysicsUpdate(void * apWorkingMemory, BShkbAnimationGraph::DeferredMove * apDeferredMove);
     void PerformDeferredMove(const BShkbAnimationGraph::DeferredMove & arDeferredMove);
-    void SetControlsGamebryoSequence();
-    bool QFootIKEnabled() const;
-    bool QIsInLoad() const;
-    void QueueRelinkGlobalTransitions();
-    bool QHasUserControlledClipGenerators();
+    void SetControlsGamebryoSequence() { bControlsGamebryoAnimation = true; }
+    bool QFootIKEnabled() const { return bFootIKEnabled; }
+    bool QIsInLoad() const { return bIsInLoad; }
+    void QueueRelinkGlobalTransitions() { bQueuedRelinkGlobalTransitions = true; }
+    bool QHasUserControlledClipGenerators() { return pProjectDBData && pProjectDBData->bHasUserControlledClipGenerators; }
 protected:
-    BShkbAnimationGraphSwapData *& QSwapData();
+    BShkbAnimationGraphSwapData *& QSwapData() { return pSwapData; }
 private:
     void UpdateHavokState(float afDeltaTime);
     void GenerateHavokBones();
@@ -181,6 +236,10 @@ private:
     bool GetRootTransformImpl(NiTransform & arTransf) const;
     void SceneGraphChangedImpl();
     unsigned __int64 GetHolderIDImpl() const;
+    template <class T> bool SetWordVariableImplHelper(const BSFixedString &arVarName, T arVal);
+    template <class T> bool SetQuadVariableImplHelper(const BSFixedString &arVarName, const T &arVal);
+    template <class T> bool GetWordVariableImplHelper(const BSFixedString &arVarName, T &arVal) const;
+    template <class T> bool GetQuadVariableImplHelper(const BSFixedString &arVarName, T &arVal) const;
     bool SetVariableImpl(const BSFixedString & arVarName, const hkQuaternionf & arVal);
     bool SetVariableImpl(const BSFixedString & arVarName, const hkVector4f & arVal);
     bool SetVariableImpl(const BSFixedString & arVarName, const NiQuaternion & arVal);

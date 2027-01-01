@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsttuple.h"
 #include "bsmain/iomanagerdef.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/formcomponents/bgsattachparentarray.h"
@@ -62,215 +63,221 @@ class TESObjectWEAP : public TESBoundObject, public TESFullName, public BGSModel
 public:
     struct RangedData {
         RangedData();
-        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-        bool operator==(const TESObjectWEAP::RangedData & arCompare) const;
-        bool operator!=(const TESObjectWEAP::RangedData & arCompare) const;
-        BGSProjectile * pOverrideProjectile;  // 0x0
-        float fFireSeconds;  // 0x8
-        float fFiringRumbleLeftMotorStrength;  // 0xc
-        float fFiringRumbleRightMotorStrength;  // 0x10
-        float fFiringRumbleDuration;  // 0x14
-        float fReloadSeconds;  // 0x18
-        float fBoltChargeSeconds;  // 0x1c
-        float fSightedTransitionSeconds;  // 0x20
-        unsigned int fRumblePeriod;  // 0x24
-        WEAPON_RUMBLE_PATTERN eRumblePattern;  // 0x28
-        unsigned char cNumProjectiles;  // 0x2c
+        void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+        bool operator==(const TESObjectWEAP::RangedData &arCompare) const;
+        bool operator!=(const TESObjectWEAP::RangedData &arCompare) const;
+        BGSProjectile *pOverrideProjectile;
+        float fFireSeconds;
+        float fFiringRumbleLeftMotorStrength;
+        float fFiringRumbleRightMotorStrength;
+        float fFiringRumbleDuration;
+        float fReloadSeconds;
+        float fBoltChargeSeconds;
+        float fSightedTransitionSeconds;
+        unsigned int fRumblePeriod;
+        WEAPON_RUMBLE_PATTERN eRumblePattern;
+        unsigned char cNumProjectiles;
     };
     struct InstanceData : public TBO_InstanceData {
         InstanceData();
         virtual ~InstanceData();
-        const TESObjectWEAP::InstanceData & operator=(const TESObjectWEAP::InstanceData & arData);
-        bool operator==(const TESObjectWEAP::InstanceData & arCompare) const;
+        const TESObjectWEAP::InstanceData &operator=(const TESObjectWEAP::InstanceData &arData);
+        bool operator==(const TESObjectWEAP::InstanceData &arCompare) const;
         bool operator!=(const TESObjectWEAP::InstanceData &) const;
         void Clear();
-        void SetupBowData(const TESObjectWEAP::RangedData & arRangedData);
-        bool GetFlags(unsigned int auiFlags) const;
+        void SetupBowData(const TESObjectWEAP::RangedData &arRangedData);
+        bool GetFlags(unsigned int auiFlags) const { return (uiFlags & auiFlags) != 0; }
         void SetFlags(unsigned int auiFlags, bool abVal);
-        virtual BGSKeywordForm * GetKeywordData() const;
+        virtual BGSKeywordForm *GetKeywordData() const;
         virtual void CreateKeywordData();
         virtual void DeleteKeywordData();
-        virtual BGSBlockBashData * GetBlockBashData() const;
+        virtual BGSBlockBashData *GetBlockBashData() const;
         virtual void CreateBlockBashData();
         virtual void DeleteBlockBashData();
-        virtual BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> * GetEnchantmentArray() const;
+        virtual BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *GetEnchantmentArray() const;
         virtual void CreateEnchantmentArray();
         virtual void DeleteEnchantmentArray();
-        virtual BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> * GetMaterialSwapArray() const;
+        virtual BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *GetMaterialSwapArray() const;
         virtual void CreateMaterialSwapArray();
         virtual void DeleteMaterialSwapArray();
         virtual float GetWeight() const;
         virtual int GetValue() const;
         virtual float GetColorRemappingIndex() const;
-        virtual void PostApplyMods(const TESBoundObject * apObj);
-        virtual void PostAttach3D(NiAVObject * ap3D, TESObjectREFR * apRef) const;
-        BGSSoundDescriptorForm * pAttackSound;  // 0x10
-        BGSSoundDescriptorForm * pAttackSound2D;  // 0x18
-        BGSSoundDescriptorForm * pAttackLoop;  // 0x20
-        BGSSoundDescriptorForm * pAttackFailSound;  // 0x28
-        BGSSoundDescriptorForm * pIdleSound;  // 0x30
-        BGSSoundDescriptorForm * pEquipSound;  // 0x38
-        BGSSoundDescriptorForm * pUnEquipSound;  // 0x40
-        BGSSoundDescriptorForm * pFastEquipSound;  // 0x48
-        BGSBlockBashData * pBlockBashData;  // 0x50
-        BGSImpactDataSet * pImpactDataSet;  // 0x58
-        TESLevItem * pNPCAddAmmoList;  // 0x60
-        TESAmmo * pAmmo;  // 0x68
-        BGSEquipSlot * pEquipSlot;  // 0x70
-        SpellItem * pEffect;  // 0x78
-        BGSKeywordForm * pKeywords;  // 0x80
-        BGSAimModel * pAimModel;  // 0x88
-        BGSZoomData * pZoomData;  // 0x90
-        TESObjectWEAP::RangedData * pRangedData;  // 0x98
-        BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> * pEnchantments;  // 0xa0
-        BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> * pMaterialSwapA;  // 0xa8
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * pDamageTypesA;  // 0xb0
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * pActorValuesA;  // 0xb8
-        float fAttackSeconds;  // 0xc0
-        float fReloadSpeed;  // 0xc4
-        float fSpeed;  // 0xc8
-        float fReach;  // 0xcc
-        float fMinRange;  // 0xd0
-        float fMaxRange;  // 0xd4
-        float fAttackDelaySec;  // 0xd8
-        float fDamageToWeaponMult;  // 0xdc
-        float fOutOfRangeDamageMult;  // 0xe0
-        float fSecondaryDamage;  // 0xe4
-        float fCriticalChargeBonus;  // 0xe8
-        float fWeight;  // 0xec
-        float fSoundLevelMult;  // 0xf0
-        float fAttackActionPointCost;  // 0xf4
-        float fFullPowerSeconds;  // 0xf8
-        float fMinPowerPerShot;  // 0xfc
-        float fColorRemappingIndex;  // 0x100
-        float fCriticalDamageMult;  // 0x104
-        STAGGER_MAGNITUDE eStaggerValue;  // 0x108
-        unsigned int uiValue;  // 0x10c
-        unsigned int uiFlags;  // 0x110
-        SOUND_LEVEL eSoundLevel;  // 0x114
-        WEAPONHITBEHAVIOR eHitBehavior;  // 0x118
-        ActorValueInfo * pSkill;  // 0x120
-        ActorValueInfo * pResistance;  // 0x128
-        unsigned short usAmmoCapacity;  // 0x130
-        unsigned short usAttackDamage;  // 0x132
-        unsigned short usRank;  // 0x134
-        unsigned char cAccuracyBonus;  // 0x136
-        char eType;  // 0x137
+        virtual void PostApplyMods(const TESBoundObject *apObj);
+        virtual void PostAttach3D(NiAVObject *ap3D, TESObjectREFR *apRef) const;
+
+        template <class Functor>
+        void ForEachDamageType(const Functor &arFunc) const { BGSTypedFormValuePair::ForEachPair(arFunc, pDamageTypesA); }
+        template <class Functor>
+        void ForEachActorValue(const Functor &arFunc) const { BGSTypedFormValuePair::ForEachPair(arFunc, pActorValuesA); }
+
+        BGSSoundDescriptorForm *pAttackSound;
+        BGSSoundDescriptorForm *pAttackSound2D;
+        BGSSoundDescriptorForm *pAttackLoop;
+        BGSSoundDescriptorForm *pAttackFailSound;
+        BGSSoundDescriptorForm *pIdleSound;
+        BGSSoundDescriptorForm *pEquipSound;
+        BGSSoundDescriptorForm *pUnEquipSound;
+        BGSSoundDescriptorForm *pFastEquipSound;
+        BGSBlockBashData *pBlockBashData;
+        BGSImpactDataSet *pImpactDataSet;
+        TESLevItem *pNPCAddAmmoList;
+        TESAmmo *pAmmo;
+        BGSEquipSlot *pEquipSlot;
+        SpellItem *pEffect;
+        BGSKeywordForm *pKeywords;
+        BGSAimModel *pAimModel;
+        BGSZoomData *pZoomData;
+        TESObjectWEAP::RangedData *pRangedData;
+        BSTArray<EnchantmentItem *, BSTArrayHeapAllocator> *pEnchantments;
+        BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator> *pMaterialSwapA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pDamageTypesA;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pActorValuesA;
+        float fAttackSeconds;
+        float fReloadSpeed;
+        float fSpeed;
+        float fReach;
+        float fMinRange;
+        float fMaxRange;
+        float fAttackDelaySec;
+        float fDamageToWeaponMult;
+        float fOutOfRangeDamageMult;
+        float fSecondaryDamage;
+        float fCriticalChargeBonus;
+        float fWeight;
+        float fSoundLevelMult;
+        float fAttackActionPointCost;
+        float fFullPowerSeconds;
+        float fMinPowerPerShot;
+        float fColorRemappingIndex;
+        float fCriticalDamageMult;
+        STAGGER_MAGNITUDE eStaggerValue;
+        unsigned int uiValue;
+        unsigned int uiFlags;
+        SOUND_LEVEL eSoundLevel;
+        WEAPONHITBEHAVIOR eHitBehavior;
+        ActorValueInfo *pSkill;
+        ActorValueInfo *pResistance;
+        unsigned short usAmmoCapacity;
+        unsigned short usAttackDamage;
+        unsigned short usRank;
+        unsigned char cAccuracyBonus;
+        char eType;
     };
     struct Data : public TESObjectWEAP::InstanceData {
         void Save() const;
-        void Load(TESFile * apFile);
-        void LoadCriticalData(TESFile * apFile);
-        void Init(TESObjectWEAP * apOwner);
+        void Load(TESFile *apFile);
+        void LoadCriticalData(TESFile *apFile);
+        void Init(TESObjectWEAP *apOwner);
     };
-    static bool QAutomaticWeaponCombinationS();
+    static bool QAutomaticWeaponCombinationS() { return AutomaticWeaponCombinationS; }
     static void SetAutomaticWeaponCombinationS(bool val);
-    static void RegisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent> * apSink);
-    static void UnregisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent> * apSink);
-    static void SendWeaponFiredEvent(WeaponFiredEvent & arEvt);
-    static void EjectShellCasing(TESObjectREFR & arSource, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
+    static void RegisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent> *apSink);
+    static void UnregisterWeaponFiredEvent(BSTEventSink<WeaponFiredEvent> *apSink);
+    static void SendWeaponFiredEvent(WeaponFiredEvent &arEvt);
+    static void EjectShellCasing(TESObjectREFR &arSource, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, BGSEquipIndex aEquipIndex);
     TESObjectWEAP();
     virtual ~TESObjectWEAP();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    void CopyHelper(TESObjectWEAP * apCopy);
+    void CopyHelper(TESObjectWEAP *apCopy);
     void CopyFromTemplate();
-    virtual TESFile * GetDescriptionOwnerFile() const;
-    virtual TBO_InstanceData * CreateInstanceData(const TBO_InstanceData * apCopyFrom) const;
-    virtual BGSKeyword * GetDefaultKeyword() const;
-    const TESObjectWEAP::InstanceData & QWeaponData() const;
-    virtual const TESObjectWEAP::InstanceData * GetBaseInstanceData() const;
-    virtual BGSEquipSlot * GetEquipSlot(const TBO_InstanceData * apData) const;
-    unsigned short QAttackDamage(const TESObjectWEAP::InstanceData * apData) const;
+    virtual TESFile *GetDescriptionOwnerFile() const;
+    virtual TBO_InstanceData *CreateInstanceData(const TBO_InstanceData *apCopyFrom) const;
+    virtual BGSKeyword *GetDefaultKeyword() const;
+    const TESObjectWEAP::InstanceData &QWeaponData() const;
+    virtual const TESObjectWEAP::InstanceData *GetBaseInstanceData() const;
+    virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *apData) const;
+    unsigned short QAttackDamage(const TESObjectWEAP::InstanceData *apData) const;
     void SetAttackDamage(unsigned short ausDamage);
-    unsigned int GetFormValue() const;
+    unsigned int GetFormValue() const { return WeaponData.uiValue; }
     void SetFormValue(unsigned int auiValue);
-    float GetFormWeight() const;
+    float GetFormWeight() const { return WeaponData.fWeight; }
     void SetFormWeight(float afWeight);
-    float GetReloadSpeed(const TESObjectWEAP::InstanceData * apData) const;
+    float GetReloadSpeed(const TESObjectWEAP::InstanceData *apData) const;
     void SetReloadSpeed(float);
-    float GetSpeed(const TESObjectWEAP::InstanceData * apData) const;
+    float GetSpeed(const TESObjectWEAP::InstanceData *apData) const;
     void SetSpeed(float afVal);
-    float GetAttackDelay(const TESObjectWEAP::InstanceData * apData) const;
+    float GetAttackDelay(const TESObjectWEAP::InstanceData *apData) const;
     void SetAttackDelay(float afVal);
-    float GetAttackDelayTime(const TESObjectWEAP::InstanceData * apData) const;
-    float GetReach(const TESObjectWEAP::InstanceData * apData) const;
+    float GetAttackDelayTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetReach(const TESObjectWEAP::InstanceData *apData) const;
     void SetReach(float afVal);
-    bool IsAutomaticWeapon(const TESObjectWEAP::InstanceData * apData) const;
+    bool IsAutomaticWeapon(const TESObjectWEAP::InstanceData *apData) const;
     void SetAutomaticWeapon(bool abVal);
-    bool HasScope(const TESObjectWEAP::InstanceData * apData) const;
+    bool HasScope(const TESObjectWEAP::InstanceData *apData) const;
     void SetHasScope(bool abVal);
-    bool GetCantDrop(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetCantDrop(const TESObjectWEAP::InstanceData *apData) const;
     void SetCantDrop(bool abVal);
     bool GetHideBackpack() const;
     void SetHideBackpack(bool abVal);
-    bool IsEmbeddedWeapon() const;
+    bool IsEmbeddedWeapon() const { return (WeaponData.uiFlags >> 19) & 1; }
     void SetEmbeddedWeapon(bool);
-    BGSMod::Attachment::Mod * QEmbeddedWeaponMod() const;
-    static TESObjectWEAP * FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attachment::Mod * apMod, BGSEquipSlot * apSlot, BSScrapArray<TESObjectWEAP *> * apAllMatchingA);
-    unsigned int GetAccuracyBonus(const TESObjectWEAP::InstanceData * apData) const;
+    BGSMod::Attachment::Mod *QEmbeddedWeaponMod() const { return pEmbeddedWeaponMod; }
+    static TESObjectWEAP *FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attachment::Mod *apMod, BGSEquipSlot *apSlot, BSScrapArray<TESObjectWEAP *> *apAllMatchingA);
+    unsigned int GetAccuracyBonus(const TESObjectWEAP::InstanceData *apData) const;
     void SetAccuracyBonus(unsigned int auiVal);
-    float GetAttackActionPointCost(const TESObjectWEAP::InstanceData * apData) const;
+    float GetAttackActionPointCost(const TESObjectWEAP::InstanceData *apData) const;
     void SetAttackActionPointCost(float afVal);
-    float GetFullPowerSeconds(const TESObjectWEAP::InstanceData * apData) const;
+    float GetFullPowerSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetFullPowerSeconds(float);
-    float GetMinPowerPerShot(const TESObjectWEAP::InstanceData * apData) const;
+    float GetMinPowerPerShot(const TESObjectWEAP::InstanceData *apData) const;
     void SetMinPowerPerShot(float);
-    float GetAttackSeconds(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAttackSeconds(float afVal);
-    float GetAttackTime(const TESObjectWEAP::InstanceData * apData) const;
-    float GetFireSeconds(const TESObjectWEAP::InstanceData * apData) const;
+    float GetAttackSeconds(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAttackSeconds(float afVal) { WeaponData.fAttackSeconds = afVal; }
+    float GetAttackTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetFireSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetFireSeconds(float afVal);
-    float GetFireTime(const TESObjectWEAP::InstanceData * apData) const;
-    float GetReloadSeconds(const TESObjectWEAP::InstanceData * apData) const;
+    float GetFireTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetReloadSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetReloadSeconds(float afSeconds);
-    float GetReloadTime(const TESObjectWEAP::InstanceData * apData) const;
-    float GetBoltChargeSeconds(const TESObjectWEAP::InstanceData * apData) const;
+    float GetReloadTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetBoltChargeSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetBoltChargeSeconds(float afSeconds);
-    float GetBoltChargeTime(const TESObjectWEAP::InstanceData * apData) const;
-    float GetSightedTransitionSeconds(const TESObjectWEAP::InstanceData * apData) const;
+    float GetBoltChargeTime(const TESObjectWEAP::InstanceData *apData) const;
+    float GetSightedTransitionSeconds(const TESObjectWEAP::InstanceData *apData) const;
     void SetSightedTransitionSeconds(float afSeconds);
-    unsigned char GetNumProjectiles(const TESObjectWEAP::InstanceData * apData) const;
+    unsigned char GetNumProjectiles(const TESObjectWEAP::InstanceData *apData) const;
     void SetNumProjectiles(unsigned char aucProjectiles);
-    BGSProjectile * GetOverrideProjectile(const TESObjectWEAP::InstanceData * apData) const;
-    BGSProjectile * GetProjectile(const TESAmmo * apAmmo, const TESObjectWEAP::InstanceData * apData) const;
-    void SetOverrideProjectile(BGSProjectile * apProj);
-    float GetIronSightFOV(const TESObjectWEAP::InstanceData * apData) const;
+    BGSProjectile *GetOverrideProjectile(const TESObjectWEAP::InstanceData *apData) const;
+    BGSProjectile *GetProjectile(const TESAmmo *apAmmo, const TESObjectWEAP::InstanceData *apData) const;
+    void SetOverrideProjectile(BGSProjectile *apProj);
+    float GetIronSightFOV(const TESObjectWEAP::InstanceData *apData) const;
     void SetIronSightFOV(float afVal);
-    float CalcSightsAdjustedFOV(float afDefaultFOV, const TESObjectWEAP::InstanceData * apData) const;
+    float CalcSightsAdjustedFOV(float afDefaultFOV, const TESObjectWEAP::InstanceData *apData) const;
     static float QDefaultFOVMult();
-    float GetCriticalDamageMult(const TESObjectWEAP::InstanceData * apData) const;
+    float GetCriticalDamageMult(const TESObjectWEAP::InstanceData *apData) const;
     void SetCriticalDamageMult(float afVal);
-    float GetCriticalChargeBonus(const TESObjectWEAP::InstanceData * apData) const;
+    float GetCriticalChargeBonus(const TESObjectWEAP::InstanceData *apData) const;
     void SetCriticalChargeBonus(float afVal);
-    SpellItem * GetCriticalEffect(const TESObjectWEAP::InstanceData * apData) const;
-    void SetCriticalEffect(SpellItem * apVal);
-    bool GetCriticalEffectOnDeath(const TESObjectWEAP::InstanceData * apData) const;
+    SpellItem *GetCriticalEffect(const TESObjectWEAP::InstanceData *apData) const;
+    void SetCriticalEffect(SpellItem *apVal);
+    bool GetCriticalEffectOnDeath(const TESObjectWEAP::InstanceData *apData) const;
     void SetCriticalEffectOnDeath(bool abVal);
-    void CollectSoundKeywords(BSScrapArray<const BGSKeyword *> & arOutArray, const TESObjectWEAP::InstanceData * apData) const;
-    BGSSoundDescriptorForm * GetAttackSound(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAttackSound(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetAttackSound2D(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAttackSound2D(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetAttackLoop(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAttackLoop(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetAttackFailSound(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAttackFailSound(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetIdleSound(const TESObjectWEAP::InstanceData * apData) const;
-    void SetIdleSound(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetEquipSound(const TESObjectWEAP::InstanceData * apData) const;
-    void SetEquipSound(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetUnEquipSound(const TESObjectWEAP::InstanceData * apData) const;
-    void SetUnEquipSound(BGSSoundDescriptorForm * apSnd);
-    BGSSoundDescriptorForm * GetFastEquipSound(const TESObjectWEAP::InstanceData * apData) const;
-    void SetFastEquipSound(BGSSoundDescriptorForm * apSnd);
-    float GetMinRange(const TESObjectWEAP::InstanceData * apData) const;
+    void CollectSoundKeywords(BSScrapArray<const BGSKeyword *> &arOutArray, const TESObjectWEAP::InstanceData *apData) const;
+    BGSSoundDescriptorForm *GetAttackSound(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAttackSound(BGSSoundDescriptorForm *apSnd) { WeaponData.pAttackSound = apSnd; }
+    BGSSoundDescriptorForm *GetAttackSound2D(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAttackSound2D(BGSSoundDescriptorForm *apSnd) { WeaponData.pAttackSound2D = apSnd; }
+    BGSSoundDescriptorForm *GetAttackLoop(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAttackLoop(BGSSoundDescriptorForm *apSnd) { WeaponData.pAttackLoop = apSnd; }
+    BGSSoundDescriptorForm *GetAttackFailSound(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAttackFailSound(BGSSoundDescriptorForm *apSnd) { WeaponData.pAttackFailSound = apSnd; }
+    BGSSoundDescriptorForm *GetIdleSound(const TESObjectWEAP::InstanceData *apData) const;
+    void SetIdleSound(BGSSoundDescriptorForm *apSnd) { WeaponData.pIdleSound = apSnd; }
+    BGSSoundDescriptorForm *GetEquipSound(const TESObjectWEAP::InstanceData *apData) const;
+    void SetEquipSound(BGSSoundDescriptorForm *apSnd) { WeaponData.pEquipSound = apSnd; }
+    BGSSoundDescriptorForm *GetUnEquipSound(const TESObjectWEAP::InstanceData *apData) const;
+    void SetUnEquipSound(BGSSoundDescriptorForm *apSnd) { WeaponData.pUnEquipSound = apSnd; }
+    BGSSoundDescriptorForm *GetFastEquipSound(const TESObjectWEAP::InstanceData *apData) const;
+    void SetFastEquipSound(BGSSoundDescriptorForm *apSnd);
+    float GetMinRange(const TESObjectWEAP::InstanceData *apData) const;
     void SetMinRange(float afRange);
-    float GetMaxRange(const TESObjectWEAP::InstanceData * apData) const;
+    float GetMaxRange(const TESObjectWEAP::InstanceData *apData) const;
     void SetMaxRange(float afRange);
-    float QOutOfRangeDamageMult(const TESObjectWEAP::InstanceData * apData) const;
+    float QOutOfRangeDamageMult(const TESObjectWEAP::InstanceData *apData) const;
     void SetOutOfRangeDamageMult(float afMult);
     float GetFiringRumbleLeftMotorStrength() const;
     void SetFiringRumbleLeftMotorStrength(float afStrength);
@@ -282,116 +289,116 @@ public:
     void SetFiringRumblePeriod(unsigned int afRumblePeriod);
     WEAPON_RUMBLE_PATTERN GetRumblePattern() const;
     void SetRumblePattern(WEAPON_RUMBLE_PATTERN aeRP);
-    BGSImpactDataSet * GetImpactDataSet(const TESObjectWEAP::InstanceData * apData) const;
-    void SetImpactDataSet(BGSImpactDataSet * apSet);
-    WEAPONHITBEHAVIOR GetHitBehavior(const TESObjectWEAP::InstanceData * apData) const;
+    BGSImpactDataSet *GetImpactDataSet(const TESObjectWEAP::InstanceData *apData) const;
+    void SetImpactDataSet(BGSImpactDataSet *apSet) { WeaponData.pImpactDataSet = apSet; }
+    WEAPONHITBEHAVIOR GetHitBehavior(const TESObjectWEAP::InstanceData *apData) const;
     void SetHitBehavior(WEAPONHITBEHAVIOR aeHB);
-    BGSModelMaterialSwap * Get1stPersonModel() const;
-    void Set1stPersonModel(BGSModelMaterialSwap * apModel);
+    BGSModelMaterialSwap *Get1stPersonModel() const { return p1stPersonModel; }
+    void Set1stPersonModel(BGSModelMaterialSwap *apModel);
     float QColorRemappingIndex() const;
     void SetColorRemappingIndex(float);
-    BGSTextureSet * GetDecalTextureSet(unsigned int aehkMatType, const TESObjectWEAP::InstanceData * apData) const;
-    BGSImpactData * GetImpactData(unsigned int aehkMatType, const TESObjectWEAP::InstanceData * apData) const;
-    int GetDamagePerSecond(TESObjectWEAP::InstanceData * apData) const;
+    BGSTextureSet *GetDecalTextureSet(unsigned int aehkMatType, const TESObjectWEAP::InstanceData *apData) const;
+    BGSImpactData *GetImpactData(unsigned int aehkMatType, const TESObjectWEAP::InstanceData *apData) const;
+    int GetDamagePerSecond(TESObjectWEAP::InstanceData *apData) const;
     float GetStaggerArmorRating() const;
-    const ActorValueInfo * QWeaponSkill(const TESObjectWEAP::InstanceData * apData) const;
-    const ActorValueInfo * QWeaponResistance(const TESObjectWEAP::InstanceData * apData) const;
+    const ActorValueInfo *QWeaponSkill(const TESObjectWEAP::InstanceData *apData) const;
+    const ActorValueInfo *QWeaponResistance(const TESObjectWEAP::InstanceData *apData) const;
     unsigned short QRank(const TESObjectWEAP::InstanceData *) const;
-    WEAPON_TYPE QWeaponType() const;
-    void SetWeaponType(WEAPON_TYPE aeType);
+    WEAPON_TYPE QWeaponType() const { return static_cast<WEAPON_TYPE>(WeaponData.eType); }
+    void SetWeaponType(WEAPON_TYPE aeType) { WeaponData.eType = aeType; }
     static bool IsTwoHandedWeapon(WEAPON_TYPE aeType);
     bool IsTwoHandedWeapon() const;
     static bool IsOneHandedWeapon(WEAPON_TYPE aeType);
     bool IsOneHandedWeapon() const;
     static bool IsMeleeWeapon(WEAPON_TYPE aeType);
     bool IsMeleeWeapon() const;
-    bool IsRangedWeapon() const;
-    bool IsGunWeapon() const;
-    bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData * apData) const;
-    bool IsThrownWeapon() const;
-    bool GetIgnoreResist(const TESObjectWEAP::InstanceData * apData) const;
+    bool IsRangedWeapon() const { return WeaponData.eType - 7 <= 2; }
+    bool IsGunWeapon() const { return (WeaponData.eType - 7 & 0xFD) == 0; }
+    bool IsVariablePowerWeapon(const TESObjectWEAP::InstanceData *apData) const;
+    bool IsThrownWeapon() const { return WeaponData.eType - 10 <= 1; }
+    bool GetIgnoreResist(const TESObjectWEAP::InstanceData *apData) const;
     void SetIgnoreResist(bool abVal);
-    virtual bool GetPlayable(const TBO_InstanceData * apData) const;
-    bool GetIsPlayable(const TESObjectWEAP::InstanceData * apData) const;
+    virtual bool GetPlayable(const TBO_InstanceData *apData) const;
+    bool GetIsPlayable(const TESObjectWEAP::InstanceData *apData) const;
     void SetIsPlayable(bool abVal);
-    bool GetIsPlayerOnly(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetIsPlayerOnly(const TESObjectWEAP::InstanceData *apData) const;
     void SetIsPlayerOnly(bool abVal);
-    bool GetIsMinorCrime(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetIsMinorCrime(const TESObjectWEAP::InstanceData *apData) const;
     void SetIsMinorCrime(bool abVal);
-    bool GetIsRangeFixed(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetIsRangeFixed(const TESObjectWEAP::InstanceData *apData) const;
     void SetIsRangeFixed(bool abVal);
-    bool GetPreventUseInNormalCombat() const;
+    bool GetPreventUseInNormalCombat() const { return (WeaponData.uiFlags >> 6) & 1; }
     void SetPreventUseInNormalCombat(bool abVal);
-    bool GetNPCsUseAmmo(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetNPCsUseAmmo(const TESObjectWEAP::InstanceData *apData) const;
     void SetNPCsUseAmmo(bool abVal);
     bool GetNoJamAfterReload() const;
     void SetNoJamAfterReload(bool abVal);
     bool GetOverrideDamageToWeaponMult() const;
     void SetOverrideDamageToWeaponMult(bool abVal);
-    bool GetAlternateRumble(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetAlternateRumble(const TESObjectWEAP::InstanceData *apData) const;
     void SetAlternateRumble(bool abVal);
-    bool GetNonHostile(const TESObjectWEAP::InstanceData * apData) const;
+    bool GetNonHostile(const TESObjectWEAP::InstanceData *apData) const;
     void SetNonHostile(bool abVal);
-    bool GetBoundWeapon() const;
+    bool GetBoundWeapon() const { return (WeaponData.uiFlags >> 13) & 1; }
     void SetBoundWeapon(bool abVal);
     float GetDamageToWeaponMult() const;
     void SetDamageToWeaponMult(float afNewMult);
-    STAGGER_MAGNITUDE QStaggerValue(const TESObjectWEAP::InstanceData * apData) const;
+    STAGGER_MAGNITUDE QStaggerValue(const TESObjectWEAP::InstanceData *apData) const;
     void SetStaggerValue(STAGGER_MAGNITUDE aeStagger);
-    SOUND_LEVEL GetSoundLevel(const TESObjectWEAP::InstanceData * apData) const;
-    int GetSoundLevelValue(const TESObjectWEAP::InstanceData * apData) const;
-    float QSoundLevelMult(const TESObjectWEAP::InstanceData * apData) const;
+    SOUND_LEVEL GetSoundLevel(const TESObjectWEAP::InstanceData *apData) const;
+    int GetSoundLevelValue(const TESObjectWEAP::InstanceData *apData) const;
+    float QSoundLevelMult(const TESObjectWEAP::InstanceData *apData) const;
     void SetSoundLevel(SOUND_LEVEL aeValue);
     void SetSoundLevelMult(float afMult);
-    COMBAT_WEAPON_TYPE GetCombatWeaponType(const TESObjectWEAP::InstanceData * apData) const;
-    WEAPON_ATTACK_TYPE GetWeaponAttackType(const TESObjectWEAP::InstanceData * apData) const;
-    const BSFixedString & GetFireNodeName() const;
-    NiAVObject * GetFireNode(NiAVObject * apObject, NiAVObject * apWeaponBone, bool abActorShooter) const;
-    virtual const char * GetObjectTypeName() const;
+    COMBAT_WEAPON_TYPE GetCombatWeaponType(const TESObjectWEAP::InstanceData *apData) const;
+    WEAPON_ATTACK_TYPE GetWeaponAttackType(const TESObjectWEAP::InstanceData *apData) const;
+    const BSFixedString &GetFireNodeName() const;
+    NiAVObject *GetFireNode(NiAVObject *apObject, NiAVObject *apWeaponBone, bool abActorShooter) const;
+    virtual const char *GetObjectTypeName() const;
     float GetSneakAttackMultiplier() const;
-    bool IsBoundWeapon() const;
-    TESObjectWEAP * QTemplate() const;
-    unsigned short QAmmoCapacity(const TESObjectWEAP::InstanceData * apData) const;
+    bool IsBoundWeapon() const { return (WeaponData.uiFlags >> 13) & 1; }
+    TESObjectWEAP *QTemplate() const;
+    unsigned short QAmmoCapacity(const TESObjectWEAP::InstanceData *apData) const;
     void SetAmmoCapacity(unsigned short ausCapacity);
-    BGSAimModel * QAimModel(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAimModel(BGSAimModel * apModel);
-    BGSZoomData * QZoomData(const TESObjectWEAP::InstanceData * apData) const;
-    void SetZoomData(BGSZoomData * apZoomData);
-    TESAmmo * QAmmo(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAmmo(TESAmmo * apAmmo);
-    TESLevItem * QAddAmmoList(const TESObjectWEAP::InstanceData * apData) const;
-    void SetAddAmmoList(TESLevItem * apAmmoList);
-    bool QChargingAttack(const TESObjectWEAP::InstanceData * apData) const;
+    BGSAimModel *QAimModel(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAimModel(BGSAimModel *apModel) { WeaponData.pAimModel = apModel; }
+    BGSZoomData *QZoomData(const TESObjectWEAP::InstanceData *apData) const;
+    void SetZoomData(BGSZoomData *apZoomData) { WeaponData.pZoomData = apZoomData; }
+    TESAmmo *QAmmo(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAmmo(TESAmmo *apAmmo);
+    TESLevItem *QAddAmmoList(const TESObjectWEAP::InstanceData *apData) const;
+    void SetAddAmmoList(TESLevItem *apAmmoList) { WeaponData.pNPCAddAmmoList = apAmmoList; }
+    bool QChargingAttack(const TESObjectWEAP::InstanceData *apData) const;
     void SetChargingAttack(bool);
-    bool QChargingReload(const TESObjectWEAP::InstanceData * apData) const;
+    bool QChargingReload(const TESObjectWEAP::InstanceData *apData) const;
     void SetChargingReload(bool abVal);
-    bool QBoltAction(const TESObjectWEAP::InstanceData * apData) const;
+    bool QBoltAction(const TESObjectWEAP::InstanceData *apData) const;
     void SetBoltAction(bool abVal);
-    bool QDisableShells(const TESObjectWEAP::InstanceData * apData) const;
+    bool QDisableShells(const TESObjectWEAP::InstanceData *apData) const;
     void SetDisableShells(bool);
-    bool QHoldInputToPower(const TESObjectWEAP::InstanceData * apData) const;
+    bool QHoldInputToPower(const TESObjectWEAP::InstanceData *apData) const;
     void SetHoldInputToPower(bool);
-    bool QRepeatableSingleFire(const TESObjectWEAP::InstanceData * apData) const;
+    bool QRepeatableSingleFire(const TESObjectWEAP::InstanceData *apData) const;
     void SetRepeatableSingleFire(bool);
-    bool QSecondaryWeapon(const TESObjectWEAP::InstanceData * apData) const;
+    bool QSecondaryWeapon(const TESObjectWEAP::InstanceData *apData) const;
     void SetSecondaryWeapon(bool);
-    float QSecondaryDamage(const TESObjectWEAP::InstanceData * apData) const;
+    float QSecondaryDamage(const TESObjectWEAP::InstanceData *apData) const;
     void SetSecondaryDamage(float afDamage);
-    static float CalculateAttackDamage(const TESObjectWEAP::InstanceData & arData, const TESAmmo * apAmmo);
-    float CalculateAttackDamage(const TESAmmo * apAmmo) const;
-    float GetShotsPerSecond(const TESObjectWEAP::InstanceData * apInstanceData) const;
+    static float CalculateAttackDamage(const TESObjectWEAP::InstanceData &arData, const TESAmmo *apAmmo);
+    float CalculateAttackDamage(const TESAmmo *apAmmo) const;
+    float GetShotsPerSecond(const TESObjectWEAP::InstanceData *apInstanceData) const;
     MELEE_ATTACK_SPEED GetMeleeAttackSpeed() const;
     void SetMeleeAttackSpeed(MELEE_ATTACK_SPEED aSpeed);
-    static const char * GetMeleeAttackSpeedLabel(MELEE_ATTACK_SPEED aSpeed);
-    static void Fire(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, TESObjectREFR * apSource, BGSEquipIndex aEquipIndex, TESAmmo * apAmmo, AlchemyItem * apPoison);
+    static const char *GetMeleeAttackSpeedLabel(MELEE_ATTACK_SPEED aSpeed);
+    static void Fire(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, TESObjectREFR *apSource, BGSEquipIndex aEquipIndex, TESAmmo *apAmmo, AlchemyItem *apPoison);
     void SetupBowData(const TESObjectWEAP::RangedData &);
     virtual unsigned int GetFilledSlotsImpl() const;
-    virtual float GetDesirability(TBO_InstanceData * apInstanceData, const TESForm * apUser) const;
+    virtual float GetDesirability(TBO_InstanceData *apInstanceData, const TESForm *apUser) const;
 private:
-    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> & arQueued, IO_TASK_PRIORITY aePriority, QueuedFile * apParent, const TBO_InstanceData * apData);
+    virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued, IO_TASK_PRIORITY aePriority, QueuedFile *apParent, const TBO_InstanceData *apData);
     static bool AutomaticWeaponCombinationS;
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = WEAP_ID;
     static const float fDefaultAttackSeconds;
     static const float fDefaultFireSeconds;
     static const float fDefaultReloadSeconds;
@@ -401,26 +408,26 @@ public:
     static const float fDefaultFiringRumbleDuration;
     static const float fDefaultShotsPerSecond;
     static const float fDefaultSightedTransitionSeconds;
-    static const unsigned int fDefaultFiringRumblePeriod;
-    static const WEAPON_RUMBLE_PATTERN eDefaultFiringRumblePattern;
-    static const unsigned char ucDefaultNumProjectiles;
+    static const unsigned int fDefaultFiringRumblePeriod = 0;
+    static const WEAPON_RUMBLE_PATTERN eDefaultFiringRumblePattern = RUMBLE_CONSTANT;
+    static const unsigned char ucDefaultNumProjectiles = 1;
 private:
-    TESObjectWEAP::Data WeaponData;  // 0x198
-    BGSModelMaterialSwap * p1stPersonModel;  // 0x2d0
-    TESObjectWEAP * pTemplate;  // 0x2d8
-    BGSMod::Attachment::Mod * pEmbeddedWeaponMod;  // 0x2e0
-    BGSAttachParentArray AttachParents;  // 0x2e8
+    TESObjectWEAP::Data WeaponData;
+    BGSModelMaterialSwap *p1stPersonModel;
+    TESObjectWEAP *pTemplate;
+    BGSMod::Attachment::Mod *pEmbeddedWeaponMod;
+    BGSAttachParentArray AttachParents;
 };
 
 class WeaponFiredEvent {
     WeaponFiredEvent(const WeaponFiredEvent &);
 public:
-    WeaponFiredEvent(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, const NiPointer<TESObjectREFR> & aspShooter, const BSScrapArray<NiPointer<Projectile> > & arLaunchedProjectileA);
+    WeaponFiredEvent(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, const NiPointer<TESObjectREFR> &aspShooter, const BSScrapArray<NiPointer<Projectile> > &arLaunchedProjectileA);
     ~WeaponFiredEvent();
 private:
-    WeaponFiredEvent & operator=(const WeaponFiredEvent &);
+    WeaponFiredEvent &operator=(const WeaponFiredEvent &);
 public:
-    const BGSObjectInstanceT<TESObjectWEAP> & rWeapon;  // 0x0
-    const NiPointer<TESObjectREFR> spShooter;  // 0x8
-    const BSScrapArray<NiPointer<Projectile> > & rLaunchedProjectileA;  // 0x10
+    const BGSObjectInstanceT<TESObjectWEAP> &rWeapon;
+    const NiPointer<TESObjectREFR> spShooter;
+    const BSScrapArray<NiPointer<Projectile> > &rLaunchedProjectileA;
 };

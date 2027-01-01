@@ -10,22 +10,24 @@ class NiStream;
 
 class NiParticleMeshesData : public NiParticlesData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     NiParticleMeshesData();
     virtual ~NiParticleMeshesData();
-    NiAVObject * GetMeshAt(unsigned int) const;
-    void SetMeshAt(unsigned short usIndex, NiAVObject * pkMesh);
+    NiAVObject *GetMeshAt(unsigned int) const;
+    void SetMeshAt(unsigned short usIndex, NiAVObject *pkMesh);
     virtual void SetActiveVertexCount(unsigned short usActive);
     virtual void RemoveParticle(unsigned short usParticle);
-    NiNode * GetContainerNode() const;
+    NiNode *GetContainerNode() const;
     void UpdateParticles();
     static const NiRTTI ms_RTTI;
 protected:
-    NiPointer<NiNode> m_spParticleMeshes;  // 0x90
+    NiPointer<NiNode> m_spParticleMeshes;
 };
+
+#include "gamebryo/corelibs/nimain/niparticlemeshesdata.inl"

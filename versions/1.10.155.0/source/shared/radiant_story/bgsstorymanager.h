@@ -46,7 +46,7 @@ public:
     BGSStoryManagerEventNode * GetNodeForEvent(const BGSRegisteredStoryEvent * apEvent) const;
     void ClearData();
     BGSStoryManagerBranchNode * QRoot() const;
-    void SetRoot(BGSStoryManagerBranchNode * apRoot);
+    void SetRoot(BGSStoryManagerBranchNode *apRoot) { pRoot = apRoot; }
 protected:
     BGSStoryManagerBranchNode * pRoot;  // 0x10
     BSTHashMap<const BGSRegisteredStoryEvent *, BGSStoryManagerEventNode *, BSTDefaultScatterTable> EventBranchMap;  // 0x18

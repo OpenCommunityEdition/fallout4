@@ -38,36 +38,44 @@ public:
     const BSPathingActorAttributes & operator=(const BSPathingActorAttributes & arAttributes);
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
-    void SetBipedShape(float afRadius, float afHeight);
+    void SetBipedShape(float afRadius, float afHeight) {
+        uiData &= ~0x2;
+        uiData |= 1;
+        fRadius = afRadius;
+        fHeight = afHeight;
+    }
     void SetQuadrupedShape(float, float);
     void SetPointShape(float, float);
     BSPathingActorAttributes::ACTOR_SHAPE_TYPE QShapeType() const;
-    float QHeight() const;
-    float QRadius() const;
-    float QFloatHeight() const;
-    void SetRadius(float afRadius);
+    float QHeight() const { return fHeight; }
+    float QRadius() const { return fRadius; }
+    float QFloatHeight() const { return fFloatHeight; }
+    void SetRadius(float afRadius) { fRadius = afRadius; }
     void SetHeight(float afHeight);
     void SetFloatHeight(float afFloatHeight);
     void SetLockData(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType, const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLock);
     const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & QLockData() const;
     BSPathingActorAttributes::LOCK_HANDLING_TYPE QLockHandlingType() const;
-    void SetLockHandlingType(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType);
-    bool QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const;
-    void SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag);
+    void SetLockHandlingType(BSPathingActorAttributes::LOCK_HANDLING_TYPE aeType) {
+        uiData &= ~0xC;
+        uiData |= aeType;
+    }
+    bool QFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) const { return (uiData & aeFlag) != 0; }
+    void SetFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag) { uiData |= aeFlag; }
     void ClearFlag(BSPathingActorAttributes::ATTRIBUTE aeFlag);
-    unsigned char QTraversalFlags() const;
+    unsigned char QTraversalFlags() const { return ucTraversalFlags; }
     void SetTraversalFlags(const unsigned char aucTraversalFlags);
     bool QTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag) const;
     void SetTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
     void ClearTraversalFlag(const BSPathingActorAttributes::TRAVERSAL_TYPE aeFlag);
     void SetDisableRepathing(bool abDisable);
-    bool QDisableRepathing() const;
+    bool QDisableRepathing() const { return (uiData >> 8) & 1; }
     void SetStaticPathing(bool abIsStatic);
-    bool QStaticPathing() const;
+    bool QStaticPathing() const { return (uiData >> 11) & 1; }
     void SetSkipRepathRestrictions(bool abSkip);
-    bool QSkipRepathRestrictions() const;
+    bool QSkipRepathRestrictions() const { return (uiData >> 9) & 1; }
     void SetAllowWarpOnConsecutiveFailure(bool abAllow);
-    bool QAllowWarpOnConsecutiveFailure() const;
+    bool QAllowWarpOnConsecutiveFailure() const { return (uiData >> 10) & 1; }
     static const unsigned char ucDefaultActorTraversalFlagsSC;
     static const unsigned int uiDisableRepathingFlagSC;
     static const unsigned int uiSkipRepathRestrictionsFlagSC;

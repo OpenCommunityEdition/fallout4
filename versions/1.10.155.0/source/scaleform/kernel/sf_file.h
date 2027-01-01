@@ -193,23 +193,29 @@ protected:
 class MemoryFile : public Scaleform::File {
 public:
     virtual const char * GetFilePath();
-    virtual bool IsValid();
-    virtual bool IsWritable();
-    virtual bool Flush();
-    virtual int GetErrorCode();
-    virtual int Tell();
-    virtual __int64 LTell();
-    virtual int GetLength();
-    virtual __int64 LGetLength();
-    virtual bool Close();
-    virtual int CopyFromStream(Scaleform::File * pstream, int byteSize);
-    virtual int Write(const unsigned char * pbuffer, int numBytes);
+    virtual bool IsValid() { return Valid; }
+    virtual bool IsWritable() { return false; }
+    virtual bool Flush() { return true; }
+    virtual int GetErrorCode() { return 0; }
+    virtual int Tell() { return FileIndex; }
+    virtual __int64 LTell() { return FileIndex; }
+    virtual int GetLength() { return FileSize; }
+    virtual __int64 LGetLength() { return FileSize; }
+    virtual bool Close() {
+        Valid = false;
+        return false;
+    }
+    virtual int CopyFromStream(Scaleform::File * pstream, int byteSize) { return 0; }
+    virtual int Write(const unsigned char * pbuffer, int numBytes) { return 0; }
     virtual int Read(unsigned char * pbufer, int numBytes);
     virtual int SkipBytes(int numBytes);
     virtual int BytesAvailable();
     virtual int Seek(int offset, int origin);
     virtual __int64 LSeek(__int64 offset, int origin);
-    virtual bool ChangeSize(int newSize);
+    virtual bool ChangeSize(int newSize) {
+        FileSize = newSize;
+        return true;
+    }
     MemoryFile(const char * pfileName, const unsigned char * pBuffer, int buffSize);
     MemoryFile(const Scaleform::String & pfileName, const unsigned char * pBuffer, int buffSize);
 private:

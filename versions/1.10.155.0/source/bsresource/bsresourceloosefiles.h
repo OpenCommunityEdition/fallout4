@@ -15,7 +15,7 @@ public:
     LooseFileLocation(const char * apPrefix, unsigned int auiMinimumAsyncPacketSize, bool abAsyncSupported);
     LooseFileLocation(const char * apPrefix);
     virtual ~LooseFileLocation();
-    const BSFixedString & QPrefix() const;
+    const BSFixedString & QPrefix() const { return Prefix; }
     const bool QAsyncSupported() const;
     BSResource::ErrorCode CreateStreamFromNames(const char * apDirName, const char * apFileName, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & apResult, BSResource::Location *& arpLocation, bool abWritable);
     BSResource::ErrorCode CreateAsyncStreamFromNames(const char * apDirName, const char * apFileName, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> & arspResult, BSResource::Location *& arpLocation, bool abWritable);

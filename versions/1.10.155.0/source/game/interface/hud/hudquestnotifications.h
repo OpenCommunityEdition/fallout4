@@ -5,6 +5,7 @@
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 
 class BSGFxShaderFXTarget;
 class CanDisplayNextHUDObjective;

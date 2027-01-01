@@ -31,7 +31,7 @@ public:
     bool QHasPatrolPoints() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentReference();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFutureReference(const unsigned int auiNumberToLookAheadC, const bool abAllowLoopC);
-    virtual PTYPE GetPackageType();
+    virtual PTYPE GetPackageType() { return PTYPE_PATROL; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     virtual void InitLoadGame(ActorPackageLoadFormBuffer * apActorPackageLoadGameBuffer);

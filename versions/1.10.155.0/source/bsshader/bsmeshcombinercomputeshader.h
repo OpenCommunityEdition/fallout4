@@ -26,17 +26,17 @@ public:
     static void ReloadShaders();
     static void KillSDM();
     static void ClearShaders();
-    static unsigned int QThreadsExponentPerGroup();
+    static unsigned int QThreadsExponentPerGroup() { return Threads2ExponentS; }
     static void SetThreadsPerGroup(unsigned int a2Exponent);
     static unsigned int QThreadsPerGroup();
     static void PrepareMeshCombinerMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);
     static void PrepareVertexBufferCopyMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);
     static void PrepareIndexBufferCopyMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);
     static void PrepareMergeInstancedVertexBufferCopyMacros(unsigned int aTechnique, BSGraphics::ShaderMacro * apMacros, unsigned int aMacroSize);
-    static unsigned int QMeshCombinerTechniqueNumber();
-    static unsigned int QIndexBufferCSTechniqueNumber();
-    static unsigned int QVertexBufferCopyCSTechniqueNumber();
-    static unsigned int QMergeInstancedVertexBufferCopyCSTechniqueNumber();
+    static unsigned int QMeshCombinerTechniqueNumber() { return 32; }
+    static unsigned int QIndexBufferCSTechniqueNumber() { return 8; }
+    static unsigned int QVertexBufferCopyCSTechniqueNumber() { return 2; }
+    static unsigned int QMergeInstancedVertexBufferCopyCSTechniqueNumber() { return 2; }
 private:
     static const char * GetMacroName(BSMeshCombinerComputeShader::Macros aMacro);
     static const char * GetIndexBufferCSMacroName(BSMeshCombinerComputeShader::IndexBufferCSMacros aMacro);

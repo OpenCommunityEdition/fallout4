@@ -459,7 +459,10 @@ struct CubeMapRenderTargetProperties {
 };
 
 struct ShaderMacro {
-    void Set(const char * apName, const char * apDef);
+    void Set(const char * apName, const char * apDef) {
+        Name = apName;
+        Definition = apDef;
+    }
     const char * Name;  // 0x0
     const char * Definition;  // 0x8
 };

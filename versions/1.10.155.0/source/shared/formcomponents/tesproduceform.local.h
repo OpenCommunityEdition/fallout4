@@ -3,7 +3,7 @@
 
 class BSGeometry;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FloraAlphaTestSetter {
 private:
@@ -12,7 +12,7 @@ public:
     FloraAlphaTestSetter(bool);
     BSVisit::BSVisitControl operator()(BSGeometry *);
 private:
-    bool bEmpty;  // 0x0
+    bool bEmpty;
 };
 
-}  // namespace `anonymous-namespace'
+}

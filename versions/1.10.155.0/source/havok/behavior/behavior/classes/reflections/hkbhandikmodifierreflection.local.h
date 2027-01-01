@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbHandIkModifierHand_DefaultStruct {
     typedef signed char _hkBool;
@@ -38,4 +38,4 @@ struct hkbHandIkModifier_DefaultStruct {
     signed char m_fadeInOutCurve;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

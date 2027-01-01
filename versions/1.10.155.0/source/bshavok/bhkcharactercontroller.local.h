@@ -5,7 +5,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/gamebryoenums.h"
-#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/common/base/types/hkrefptr.h"
 
 class NiPoint3A;
 class bhkCharacterControllerShapeManager;
@@ -13,59 +13,59 @@ class bhkNPCollisionObject;
 class hknpCapsuleShape;
 class hknpConvexShape;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 class bhkCharacterControllerShapeManager : public BSTSingletonSDM<bhkCharacterControllerShapeManager, BSTSingletonSDMOpStaticBuffer> {
 public:
     struct ConvexKey {
-        bool operator==(const bhkCharacterControllerShapeManager::ConvexKey & other);
-        char operator==(const hkTrait::TraitBool<1> & other) const;
-        NiPoint3 Top;  // 0x0
-        NiPoint3 Bottom;  // 0xc
-        float fRadius;  // 0x18
-        float fStepHeight;  // 0x1c
-        bool bShrinkConvex;  // 0x20
+        bool operator==(const ConvexKey &other);
+        char operator==(const hkTrait::TraitBool<1> &other) const;
+        NiPoint3 Top;
+        NiPoint3 Bottom;
+        float fRadius;
+        float fStepHeight;
+        bool bShrinkConvex;
     };
     struct CapsuleKey {
-        bool operator==(const bhkCharacterControllerShapeManager::CapsuleKey & other);
-        char operator==(const hkTrait::TraitBool<1> & other) const;
-        NiPoint3 VertA;  // 0x0
-        NiPoint3 VertB;  // 0xc
-        float fRadius;  // 0x18
+        bool operator==(const CapsuleKey &other);
+        char operator==(const hkTrait::TraitBool<1> &other) const;
+        NiPoint3 VertA;
+        NiPoint3 VertB;
+        float fRadius;
     };
     bhkCharacterControllerShapeManager();
-    hknpConvexShape * GetPencilShape(const NiPoint3A & arTop, const NiPoint3A & arBottom, float afRadius, float afStepHeight, bool abShrinkConvex);
-    hknpCapsuleShape * GetCapsuleShape(const NiPoint3 & arVertA, const NiPoint3 & arVertB, float afRadius);
+    hknpConvexShape *GetPencilShape(const NiPoint3A &arTop, const NiPoint3A &arBottom, float afRadius, float afStepHeight, bool abShrinkConvex);
+    hknpCapsuleShape *GetCapsuleShape(const NiPoint3 &arVertA, const NiPoint3 &arVertB, float afRadius);
 private:
-    hknpConvexShape * CreatePencilShape(const NiPoint3A & arTop, const NiPoint3A & arBottom, float afRadius, float afStepHeight, bool abShrinkConvex);
-    bhkCharacterControllerShapeManager::ConvexKey ConvexShapeIndicesA[10];  // 0x4
-    hkRefPtr<hknpConvexShape> ConvexShapesA[10];  // 0x170
-    unsigned int uiCurrentConvexSlot;  // 0x1c0
-    bhkCharacterControllerShapeManager::CapsuleKey CapsuleShapeIndicesA[10];  // 0x1c4
-    hkRefPtr<hknpCapsuleShape> CapsuleShapesA[10];  // 0x2e0
-    unsigned int uiCurrentCapsuleSlot;  // 0x330
-    BSReadWriteLock Lock;  // 0x334
+    hknpConvexShape *CreatePencilShape(const NiPoint3A &arTop, const NiPoint3A &arBottom, float afRadius, float afStepHeight, bool abShrinkConvex);
+    ConvexKey ConvexShapeIndicesA[10];
+    hkRefPtr<hknpConvexShape> ConvexShapesA[10];
+    unsigned int uiCurrentConvexSlot;
+    CapsuleKey CapsuleShapeIndicesA[10];
+    hkRefPtr<hknpCapsuleShape> CapsuleShapesA[10];
+    unsigned int uiCurrentCapsuleSlot;
+    BSReadWriteLock Lock;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindCharacterWorldObjFunctor {
 private:
-    FindCharacterWorldObjFunctor(const `anonymous-namespace'::FindCharacterWorldObjFunctor &);
+    FindCharacterWorldObjFunctor(const FindCharacterWorldObjFunctor &);
 public:
     FindCharacterWorldObjFunctor();
-    bhkNPCollisionObject * QBumper() const;
+    bhkNPCollisionObject *QBumper() const;
     bool QMultipleBumpers() const;
     bool QNonCapsuleBumperFound() const;
     BSVisit::BSVisitControl operator()(bhkNPCollisionObject *);
 private:
-    `anonymous-namespace'::FindCharacterWorldObjFunctor & operator=(const `anonymous-namespace'::FindCharacterWorldObjFunctor &);
+    FindCharacterWorldObjFunctor &operator=(const FindCharacterWorldObjFunctor &);
 public:
-    BSScrapArray<NiPointer<bhkNPCollisionObject> > CollisionObjectA;  // 0x0
+    BSScrapArray<NiPointer<bhkNPCollisionObject> > CollisionObjectA;
 private:
-    NiPointer<bhkNPCollisionObject> spBumper;  // 0x20
-    bool bMultipleBumpers;  // 0x28
-    bool bNonCapsuleBumperFound;  // 0x29
+    NiPointer<bhkNPCollisionObject> spBumper;
+    bool bMultipleBumpers;
+    bool bNonCapsuleBumperFound;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -19,21 +19,16 @@ public:
         hkVector4f m_center;  // 0x0
         hkSimdFloat32 m_distanceSqr;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclConvexHeightFieldShape);
     static const hkClass & staticClass();
-    hclConvexHeightFieldShape(hkFinishLoadedObjectFlag);
+    hclConvexHeightFieldShape(hkFinishLoadedObjectFlag flag) : hclShape(flag), m_heights(flag) {}
     hclConvexHeightFieldShape();
     virtual ~hclConvexHeightFieldShape();
     void setResolution(int);
     void setLocalToMapBasis(const hkTransformf &, const hkVector4f &);
     void setHeight(int, int, int, unsigned char);
     unsigned char getHeight(int, int, int) const;
-    int getResolution() const;
+    int getResolution() const { return m_res; }
     int getResolutionIncBorder() const;
     const unsigned char * getAllHeights() const;
     unsigned char * accessHeights();

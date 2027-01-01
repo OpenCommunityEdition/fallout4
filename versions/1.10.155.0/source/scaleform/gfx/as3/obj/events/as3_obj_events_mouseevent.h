@@ -14,6 +14,10 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { name
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class MouseEvent; }}}}}
 namespace Scaleform { namespace Render { template <class T> class Point; }}
 
+// windows.h
+#undef CONTEXT_MENU
+#undef DOUBLE_CLICK
+
 namespace Scaleform {
 
 namespace GFx {

@@ -8,7 +8,7 @@ class NiAVObject;
 class NiNode;
 class TESObjectCELL;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ScopedCull {
 public:
@@ -22,12 +22,12 @@ private:
 struct AccumulateSceneFunctor {
     AccumulateSceneFunctor(LocalMapRenderer &);
     BSContainer::ForEachResult operator()(TESObjectCELL &) const;
-    `anonymous-namespace'::AccumulateSceneFunctor & operator=(const `anonymous-namespace'::AccumulateSceneFunctor &);
+    AccumulateSceneFunctor & operator=(const AccumulateSceneFunctor &);
     LocalMapRenderer & Renderer;  // 0x0
     bool bAccumulateLand;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class BuildOverlayFunctor {
 public:

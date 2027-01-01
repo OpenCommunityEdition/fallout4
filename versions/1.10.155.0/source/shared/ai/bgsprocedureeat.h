@@ -12,12 +12,14 @@ class CustomActorPackageData;
 class IProcedureTreeExecState;
 class TESBoundObject;
 
-class BGSProcedureEat : public BGSProcedureTyped<BGSProcedureBase, &kProcedureEatParamTypes> {
+extern const BGSProcedureParamInfo kProcedureEatParamTypes[];
+
+class BGSProcedureEat : public BGSProcedureTyped<BGSProcedureBase, kProcedureEatParamTypes> {
 public:
-    BGSProcedureEat();
-    virtual ~BGSProcedureEat();
+    BGSProcedureEat() {}
+    virtual ~BGSProcedureEat() {}
     virtual unsigned int GetNumParamsExpected() const;
-    virtual bool GetCanSucceed() const;
+    virtual bool GetCanSucceed() const { return false; }
     virtual void Process(BGSProcessContext & arContext) const;
     static void InitSDM();
 };

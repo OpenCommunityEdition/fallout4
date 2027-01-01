@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
@@ -9,16 +10,11 @@ struct hkInternalClassMember;
 
 class hkaBone {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaBone);
     static const hkClass & staticClass();
-    hkaBone(hkFinishLoadedObjectFlag other);
+    hkaBone(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
     hkaBone(const hkaBone & other);
-    hkaBone();
+    hkaBone() : m_lockTranslation(false) {}
     hkaBone & operator=(const hkaBone & other);
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x0

@@ -19,15 +19,15 @@ class NiRTTI;
 
 class BSPortalSharedNode : public NiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSPortalSharedNode *, NiCloningProcess &);
     BSPortalSharedNode(BSPortal * apPortal);
     virtual ~BSPortalSharedNode();
     virtual void OnVisible(NiCullingProcess & kCuller);
-    const BSTArray<BSLight *, BSTArrayHeapAllocator> & QLights() const;
-    BSTArray<BSLight *, BSTArrayHeapAllocator> & QLights();
-    BSPortal * QPortal();
+    const BSTArray<BSLight *, BSTArrayHeapAllocator> & QLights() const { return kLights; }
+    BSTArray<BSLight *, BSTArrayHeapAllocator> & QLights() { return kLights; }
+    BSPortal * QPortal() { return pPortal; }
     static const NiRTTI ms_RTTI;
 protected:
     BSTArray<BSLight *, BSTArrayHeapAllocator> kLights;  // 0x140
@@ -36,16 +36,16 @@ protected:
 
 class BSPortal : public BSOcclusionPlane {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSPortal *, NiCloningProcess &);
     BSPortal(const NiPoint3 & arCenter, const NiPoint2 & arHalfExtents, const NiMatrix3 & arRotation);
     BSPortal();
     bool AnyRoomsVisible() const;
-    BSMultiBoundRoom * QMultiBoundRoomLeft() const;
-    BSMultiBoundRoom * QMultiBoundRoomRight() const;
-    void SetMultiBoundRoomLeft(BSMultiBoundRoom * apRoom);
-    void SetMultiBoundRoomRight(BSMultiBoundRoom * apRoom);
+    BSMultiBoundRoom * QMultiBoundRoomLeft() const { return pMultiBoundRoom[0]; }
+    BSMultiBoundRoom * QMultiBoundRoomRight() const { return pMultiBoundRoom[1]; }
+    void SetMultiBoundRoomLeft(BSMultiBoundRoom * apRoom) { pMultiBoundRoom[0] = apRoom; }
+    void SetMultiBoundRoomRight(BSMultiBoundRoom * apRoom) { pMultiBoundRoom[1] = apRoom; }
     void SetMultiBoundRooms(BSMultiBoundRoom *, BSMultiBoundRoom *);
     BSPortalSharedNode * QSharedGeometryNode();
     void SetSharedGeometryNode(BSPortalSharedNode * apNode);

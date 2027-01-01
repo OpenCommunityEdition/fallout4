@@ -2,6 +2,7 @@
 #include "bsanimation/bshkbhkxdb.h"
 #include "bscore/bsstring.h"
 #include "bsmain/iomanagerdef.h"
+#include "bssystem/bstsmartpointer.h"
 
 class BSAnimationGraphChannel;
 class BSAnimationGraphManager;
@@ -15,9 +16,7 @@ class NiAVObject;
 class NiPoint3;
 class NiQuaternion;
 struct BSAnimationUpdateData;
-template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSScrapArray;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T> class BSStaticStringT;
 
 class IAnimationGraphManagerHolder {
@@ -50,12 +49,15 @@ private:
     virtual void PreLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &);
     virtual void PostLoadAnimationGraphManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &);
 public:
-    bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & aspAnimGraphMgr) const;
+    bool GetAnimationGraphManager(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &aspAnimGraphMgr) const {
+        return GetAnimationGraphManagerImpl(aspAnimGraphMgr);
+    }
+
     bool HasAnimationGraphManager() const;
     void GetAnimationGraphProjectName(BSFixedString & arProjectName) const;
     bool UpdateAnimationGraphManager(const BSAnimationUpdateData & afDeltaTime);
     bool UpdateAnimationGraphManager(float afDeltaTime);
-    bool NotifyAnimationGraph(const BSFixedString & arEventName);
+    bool NotifyAnimationGraph(const BSFixedString &arEventName) { return NotifyAnimationGraphImpl(arEventName); }
     static bool SaveAnimationGraphManager(IAnimationStreamWrite & arWriteTo, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & aspGraphManagerToSave, bool abSaveClipInfo);
     bool SaveAnimationGraphManager(IAnimationStreamWrite & arWriteTo, bool abSaveClipInfo) const;
     static bool LoadAnimationGraphManager(IAnimationStreamRead & arReadFrom, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & aspGraphManagerToLoad);
@@ -65,12 +67,27 @@ private:
 public:
     bool RevertAnimationGraphManager(const bool abPerformModifyInitialAnimationStateC);
     bool GetGraphVariable(const BSFixedString & aGraphVarId, NiPoint3 & ariOut) const;
-    bool GetGraphVariable(unsigned int aGraphVarId, float & ariOut) const;
-    bool GetGraphVariable(unsigned int aGraphVarId, int & ariOut) const;
-    bool GetGraphVariable(unsigned int aGraphVarId, bool & ariOut) const;
-    bool GetGraphVariable(const BSFixedString & aGraphVarId, float & ariOut) const;
-    bool GetGraphVariable(const BSFixedString & aGraphVarId, int & ariOut) const;
-    bool GetGraphVariable(const BSFixedString & aGraphVarId, bool & ariOut) const;
+    bool GetGraphVariable(unsigned int aGraphVarId, float &arfOut) const { return GetGraphVariableImpl(aGraphVarId, arfOut); }
+    bool GetGraphVariable(unsigned int aGraphVarId, int &ariOut) const { return GetGraphVariableImpl(aGraphVarId, ariOut); }
+    bool GetGraphVariable(unsigned int aGraphVarId, bool &arbOut) const { return GetGraphVariableImpl(aGraphVarId, arbOut); }
+    bool GetGraphVariable(const BSFixedString &arVariable, float &arfOut) const { return GetGraphVariableImpl(arVariable, arfOut); }
+    bool GetGraphVariable(const BSFixedString &arVariable, int &ariOut) const { return GetGraphVariableImpl(arVariable, ariOut); }
+    bool GetGraphVariable(const BSFixedString &arVariable, bool &arbOut) const { return GetGraphVariableImpl(arVariable, arbOut); }
+
+    template <class Functor>
+    void ForEachAnimationGraph(Functor &arFunctor) {
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
+        if (GetAnimationGraphManager(spmanager))
+            spmanager->ForEachAnimationGraph(arFunctor);
+    }
+
+    template <class Functor>
+    void ForEachAnimationGraph(const Functor &arFunctor) {
+        BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spmanager;
+        if (GetAnimationGraphManager(spmanager))
+            spmanager->ForEachAnimationGraph(arFunctor);
+    }
+
     bool SetGraphVariable(const BSFixedString & arVariable, const NiQuaternion & arValue);
     bool SetGraphVariable(const BSFixedString & arVariable, const NiPoint3 & arValue);
     bool SetGraphVariable(const BSFixedString & arVariable, float arValue);

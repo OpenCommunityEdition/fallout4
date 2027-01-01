@@ -11,24 +11,24 @@ class NiTriBasedGeomData;
 
 class NiTriBasedGeom : public NiGeometry {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiTriBasedGeom * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiTriBasedGeom *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiTriBasedGeom();
-    virtual void SetModelData(NiGeometryData * pkModelData);
+    virtual void SetModelData(NiGeometryData *pkModelData);
     virtual unsigned int GetRenderableTris(unsigned int auiLODMode);
     unsigned short GetTriangleCount() const;
     void SetActiveTriangleCount(unsigned short);
     unsigned short GetActiveTriangleCount() const;
-    virtual NiTriBasedGeom * IsNiTriBasedGeom();
+    virtual NiTriBasedGeom *IsNiTriBasedGeom() { return this; }
     void GetTriangleIndices(unsigned short, unsigned short &, unsigned short &, unsigned short &) const;
 protected:
     NiTriBasedGeom();
-    NiTriBasedGeom(NiTriBasedGeomData * pkModelData);
+    NiTriBasedGeom(NiTriBasedGeomData *pkModelData);
 public:
     static const NiRTTI ms_RTTI;
 };

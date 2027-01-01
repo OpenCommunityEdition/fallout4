@@ -21,13 +21,13 @@ template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class SettingT;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 class AutoRegisterCombatMagicCaster : public AutoRegisterCombatObject<T>, public AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemMagic, T> >, public AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemStaff, T> >, public AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemPotion, T> >, public AutoRegisterCombatObject<CombatInventoryItemMagicT<CombatInventoryItemScroll, T> > {
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct CombatMagicEffectData {
     EffectArchetypes::ArchetypeID eArchetype;  // 0x0
@@ -41,7 +41,7 @@ struct CombatMagicEffectData {
     float (*GetEffectScore)(const CombatMagicItemData *, EffectItem *, CombatMagicEffectData *, float);  // 0x28
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct MagicCastOnTarget {
     MagicCastOnTarget(const MagicItem *);
@@ -50,7 +50,7 @@ struct MagicCastOnTarget {
     bool bFound;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class CheckForHostileCasterFunctor {
 public:

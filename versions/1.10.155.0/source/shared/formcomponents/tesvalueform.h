@@ -13,13 +13,13 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    static int GetFormValue(const TESForm * apForm, const TBO_InstanceData * apData);
-    int GetFormValue() const;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    static int GetFormValue(const TESForm *apForm, const TBO_InstanceData *apData);
+    int GetFormValue() const { return iValue; }
     void SetFormValue(int aiValue);
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static const unsigned int uiComponentType;
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    static const unsigned int uiComponentType = 'LAVC';
 private:
-    int iValue;  // 0x8
+    int iValue;
 };

@@ -8,7 +8,7 @@ namespace bnet {
 namespace _impl {
 
 class WinSRWMutex {
-    WinSRWMutex(const bnet::_impl::WinSRWMutex &);
+    WinSRWMutex(const _impl::WinSRWMutex &);
 public:
     WinSRWMutex();
     void lock();
@@ -18,8 +18,8 @@ public:
     bool try_lock_shared();
     void unlock_shared();
 private:
-    bnet::_impl::WinSRWMutex & operator=(const bnet::_impl::WinSRWMutex &);
-    _RTL_SRWLOCK m_lock;  // 0x0
+    _impl::WinSRWMutex &operator=(const _impl::WinSRWMutex &);
+    _RTL_SRWLOCK m_lock;
 };
 
 }  // namespace _impl

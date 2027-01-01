@@ -1,9 +1,13 @@
 #pragma once
+#include "havok/behavior/behavior/character/hkbboneweightarray.h"
+#include "havok/behavior/behavior/utils/hkbcustomidselector.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/generator/referencepose/hkbreferenceposegenerator.h"
+#include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -33,16 +37,11 @@ struct hkbCustomTestGeneratorNestedTypesBase;
 struct hkbCustomTestGeneratorSimpleTypes;
 
 struct hkbCustomTestGeneratorHiddenTypes : public hkbReferencePoseGenerator {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorHiddenTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorHiddenTypes(hkFinishLoadedObjectFlag);
+    hkbCustomTestGeneratorHiddenTypes(hkFinishLoadedObjectFlag flag) : hkbReferencePoseGenerator(flag) {}
     hkbCustomTestGeneratorHiddenTypes(const hkbCustomTestGeneratorHiddenTypes &);
-    hkbCustomTestGeneratorHiddenTypes();
+    hkbCustomTestGeneratorHiddenTypes() {}
     static const hkInternalClassMember Members[0];
     bool m_inheritedHiddenMember;  // 0x90
 protected:
@@ -52,16 +51,21 @@ private:
 };
 
 struct hkbCustomTestGeneratorSimpleTypes : public hkbCustomTestGeneratorHiddenTypes {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorSimpleTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorSimpleTypes(hkFinishLoadedObjectFlag);
+
+    hkbCustomTestGeneratorSimpleTypes(hkFinishLoadedObjectFlag flag)
+        : hkbCustomTestGeneratorHiddenTypes(flag), m_simpleTypeHkStringPtr(flag) {}
+
     hkbCustomTestGeneratorSimpleTypes(const hkbCustomTestGeneratorSimpleTypes &);
-    hkbCustomTestGeneratorSimpleTypes();
+
+    hkbCustomTestGeneratorSimpleTypes()
+        : m_simpleTypeHkInt64(0), m_simpleTypeHkUint64(0), m_simpleTypeBool(false), m_simpleTypeHkBool(false), m_simpleTypeCString(0),
+          m_simpleTypeHkInt8(0), m_simpleTypeHkInt16(0), m_simpleTypeHkInt32(0), m_simpleTypeHkUint8(0), m_simpleTypeHkUint16(0),
+          m_simpleTypeHkUint32(0), m_simpleTypeHkReal(0.0f), m_simpleTypeHkInt8Clamp(0), m_simpleTypeHkInt16Clamp(0),
+          m_simpleTypeHkInt32Clamp(0), m_simpleTypeHkUint8Clamp(0), m_simpleTypeHkUint16Clamp(0), m_simpleTypeHkUint32Clamp(0),
+          m_simpleTypeHkRealClamp(0.0f) {}
+
     static const hkInternalClassMember Members[0];
     __int64 m_simpleTypeHkInt64;  // 0x98
     unsigned __int64 m_simpleTypeHkUint64;  // 0xa0
@@ -107,14 +111,12 @@ struct hkbCustomTestGeneratorComplexTypes : public hkbCustomTestGeneratorSimpleT
         CUSTOM_FLAG_SHI_OR_YON = 4,
         CUSTOM_FLAG_LOTS_O_BITS = 240,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorComplexTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorComplexTypes(hkFinishLoadedObjectFlag);
+
+    hkbCustomTestGeneratorComplexTypes(hkFinishLoadedObjectFlag flag)
+        : hkbCustomTestGeneratorSimpleTypes(flag), m_complexTypeHkObjectPtr(flag) {}
+
     hkbCustomTestGeneratorComplexTypes(const hkbCustomTestGeneratorComplexTypes &);
     hkbCustomTestGeneratorComplexTypes();
     static const hkInternalClassMember Members[0];
@@ -150,16 +152,23 @@ struct hkbCustomTestGeneratorComplexTypes : public hkbCustomTestGeneratorSimpleT
 };
 
 struct hkbCustomTestGeneratorNestedTypesBase : public hkbCustomTestGeneratorComplexTypes {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorNestedTypesBase);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag);
+
+    hkbCustomTestGeneratorNestedTypesBase(hkFinishLoadedObjectFlag flag)
+        : hkbCustomTestGeneratorComplexTypes(flag), m_nestedTypeHkbGeneratorRefPtr(flag), m_nestedTypeHkbModifierRefPtr(flag),
+          m_nestedTypeHkbCustomIdSelectorRefPtr(flag), m_nestedTypeArrayBool(flag), m_nestedTypeArrayHkBool(flag),
+          m_nestedTypeArrayCString(flag), m_nestedTypeArrayHkStringPtr(flag), m_nestedTypeArrayHkInt8(flag),
+          m_nestedTypeArrayHkInt16(flag), m_nestedTypeArrayHkInt32(flag), m_nestedTypeArrayHkUint8(flag), m_nestedTypeArrayHkUint16(flag),
+          m_nestedTypeArrayHkUint32(flag), m_nestedTypeArrayHkReal(flag), m_nestedTypeArrayHkbGeneratorPtr(flag),
+          m_nestedTypeArrayHkbGeneratorRefPtr(flag), m_nestedTypeArrayHkbModifierPtr(flag), m_nestedTypeArrayHkbModifierRefPtr(flag),
+          m_nestedTypeArrayHkbCustomIdSelectorPtr(flag), m_nestedTypeArrayHkbCustomIdSelectorRefPtr(flag) {}
+
     hkbCustomTestGeneratorNestedTypesBase(const hkbCustomTestGeneratorNestedTypesBase &);
-    hkbCustomTestGeneratorNestedTypesBase();
+
+    hkbCustomTestGeneratorNestedTypesBase()
+        : m_nestedTypeHkbGeneratorPtr(0), m_nestedTypeHkbModifierPtr(0), m_nestedTypeHkbCustomIdSelectorPtr(0) {}
+
     static const hkInternalClassMember Members[0];
     hkbGenerator * m_nestedTypeHkbGeneratorPtr;  // 0x180
     hkRefPtr<hkbGenerator> m_nestedTypeHkbGeneratorRefPtr;  // 0x188
@@ -187,14 +196,12 @@ struct hkbCustomTestGeneratorNestedTypesBase : public hkbCustomTestGeneratorComp
 };
 
 struct hkbCustomTestGeneratorNestedTypes : public hkbCustomTestGeneratorNestedTypesBase {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorNestedTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag);
+
+    hkbCustomTestGeneratorNestedTypes(hkFinishLoadedObjectFlag flag)
+        : hkbCustomTestGeneratorNestedTypesBase(flag), m_nestedTypeStruct(flag), m_nestedTypeArrayStruct(flag) {}
+
     hkbCustomTestGeneratorNestedTypes(const hkbCustomTestGeneratorNestedTypes &);
     hkbCustomTestGeneratorNestedTypes();
     static const hkInternalClassMember Members[0];
@@ -203,14 +210,12 @@ struct hkbCustomTestGeneratorNestedTypes : public hkbCustomTestGeneratorNestedTy
 };
 
 struct hkbCustomTestGeneratorBoneTypes : public hkbCustomTestGeneratorNestedTypes {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorBoneTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorBoneTypes(hkFinishLoadedObjectFlag);
+
+    hkbCustomTestGeneratorBoneTypes(hkFinishLoadedObjectFlag flag)
+        : hkbCustomTestGeneratorNestedTypes(flag), m_boneWeightArray(flag), m_boneIndexArray(flag) {}
+
     hkbCustomTestGeneratorBoneTypes(const hkbCustomTestGeneratorBoneTypes &);
     hkbCustomTestGeneratorBoneTypes();
     static const hkInternalClassMember Members[0];
@@ -231,14 +236,14 @@ struct hkbCustomTestGeneratorBoneTypes : public hkbCustomTestGeneratorNestedType
 };
 
 struct hkbCustomTestGeneratorAnnotatedTypes : public hkbCustomTestGeneratorBoneTypes {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGeneratorAnnotatedTypes);
     static const hkClass & staticClass();
-    hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag);
+
+    hkbCustomTestGeneratorAnnotatedTypes(hkFinishLoadedObjectFlag flag)
+        : hkbCustomTestGeneratorBoneTypes(flag), m_annotatedTypeHkStringPtrFilename(flag), m_annotatedTypeHkStringPtrScript(flag),
+          m_annotatedTypeHkStringPtrBoneAttachment(flag), m_annotatedTypeHkStringPtrLocalFrame(flag),
+          m_annotatedHiddenTypeHkStringPtr1(flag), m_annotatedHiddenTypeHkStringPtr2(flag) {}
+
     hkbCustomTestGeneratorAnnotatedTypes(const hkbCustomTestGeneratorAnnotatedTypes &);
     hkbCustomTestGeneratorAnnotatedTypes();
     static const hkInternalClassMember Members[0];
@@ -290,14 +295,9 @@ struct hkbCustomTestGeneratorAnnotatedTypes : public hkbCustomTestGeneratorBoneT
 
 class hkbCustomTestGenerator : public hkbCustomTestGeneratorAnnotatedTypes {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomTestGenerator);
     static const hkClass & staticClass();
-    hkbCustomTestGenerator(hkFinishLoadedObjectFlag);
+    hkbCustomTestGenerator(hkFinishLoadedObjectFlag flag) : hkbCustomTestGeneratorAnnotatedTypes(flag) {}
 protected:
     hkbCustomTestGenerator(const hkbCustomTestGenerator &);
 public:

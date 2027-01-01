@@ -11,11 +11,11 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    unsigned int GetFormHealth() const;
-    static unsigned int GetFormHealth(const TESForm * apForm, const TBO_InstanceData * apData);
-    void SetFormHealth(unsigned int aiHealth);
-    static const unsigned int uiComponentType;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    unsigned int GetFormHealth() const { return uiHealth; }
+    static unsigned int GetFormHealth(const TESForm *apForm, const TBO_InstanceData *apData);
+    void SetFormHealth(unsigned int aiHealth) { uiHealth = aiHealth; }
+    static const unsigned int uiComponentType = 'TLHC';
 private:
-    unsigned int uiHealth;  // 0x8
+    unsigned int uiHealth;
 };

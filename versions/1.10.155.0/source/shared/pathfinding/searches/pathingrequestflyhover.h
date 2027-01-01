@@ -20,9 +20,13 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    void SetHoverLocation(const NiPoint3 & arLocation);
-    const NiPoint3 & QHoverLocation() const;
-    void AddProspectiveGoal(const BSPathingGoal & arGoal);
+    void SetHoverLocation(const NiPoint3 & arLocation) {
+        HoverLocation.x = arLocation.x;
+        HoverLocation.y = arLocation.y;
+        HoverLocation.z = arLocation.z;
+    }
+    const NiPoint3 & QHoverLocation() const { return HoverLocation; }
+    void AddProspectiveGoal(const BSPathingGoal & arGoal) { ProspectiveGoalsA.Add(arGoal); }
     unsigned int QProspectiveGoalCount() const;
     const BSPathingGoal & QProspectiveGoal(unsigned int auiIndex) const;
 private:

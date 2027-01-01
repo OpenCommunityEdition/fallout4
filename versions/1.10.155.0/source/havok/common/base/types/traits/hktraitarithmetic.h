@@ -2,12 +2,12 @@
 
 namespace hkTrait {
 
-template <int T, int U>
+template <int N, int M>
 struct MatchingIntType {
-    // TODO typedef DEPENDENT IntType
+    typedef short IntType;
 };
 
-template <int T>
+template <int N>
 struct GreatestPowerOfTwoDivisor {
 };
 

@@ -8,7 +8,7 @@ namespace BSStreamer { class ScrapStreamer; }
 
 struct BGSLensFlareSpriteData : public BSLensFlareSpriteData {
     void Initialize();
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
 };
 
 class BGSLensFlareSprite : public BSLensFlareSpriteRenderData {
@@ -22,12 +22,12 @@ public:
         COLUMN_SIZE,
     };
     BGSLensFlareSprite();
-    BGSLensFlareSpriteData * GetData();
-    const BGSLensFlareSpriteData & QData() const;
-    TESTexture & QSpriteTexture();
+    BGSLensFlareSpriteData *GetData();
+    const BGSLensFlareSpriteData &QData() const;
+    TESTexture &QSpriteTexture();
     virtual void StartTextureLoad();
-    bool Load(TESFile * apFile);
-    static const unsigned int uiTypeID;
+    bool Load(TESFile *apFile);
+    static const unsigned int uiTypeID = LSPR_ID;
 private:
-    TESTexture SpriteTexture;  // 0x50
+    TESTexture SpriteTexture;
 };

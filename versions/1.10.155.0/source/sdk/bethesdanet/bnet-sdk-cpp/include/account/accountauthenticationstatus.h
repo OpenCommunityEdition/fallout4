@@ -2,8 +2,6 @@
 #include "bsplatform/bsplatformenums.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
-
 namespace bnet {
 
 class AccountAuthenticationStatus {
@@ -23,31 +21,32 @@ public:
             FailedActivation,
             NotRequested,
         };
-        typedef bnet::_impl::FixedString<256, 1, 1, bnet::_impl::StdAllocator<char> > MessageStringT;
-        System();
-        bnet::AccountAuthenticationStatus::System::Status GetSystemStatus() const;
-        bnet::BNetError GetError() const;
-        int GetHttpStatus() const;
-        int GetHttpCode() const;
-        const char * GetServerMessage() const;
-        const char * GetAdditionalInformation() const;
+        typedef _impl::FixedString<256> MessageStringT;
+        System()
+        : m_systemStatus(NotRequested), m_error(BNetError::Success), m_httpStatus(-1), m_httpCode(-1) {}
+        AccountAuthenticationStatus::System::Status GetSystemStatus() const { return m_systemStatus; }
+        BNetError GetError() const { return m_error; }
+        int GetHttpStatus() const { return m_httpStatus; }
+        int GetHttpCode() const { return m_httpCode; }
+        const char *GetServerMessage() const;
+        const char *GetAdditionalInformation() const;
     private:
         static const unsigned __int64 AUTH_MESSAGE_SIZE;
-        bnet::AccountAuthenticationStatus::System::Status m_systemStatus;  // 0x0
-        bnet::BNetError m_error;  // 0x8
-        int m_httpStatus;  // 0x10
-        int m_httpCode;  // 0x14
-        bnet::_impl::FixedString<256, 1, 1, bnet::_impl::StdAllocator<char> > m_serverMessage;  // 0x18
-        bnet::_impl::FixedString<256, 1, 1, bnet::_impl::StdAllocator<char> > m_additionalInformation;  // 0x138
+        AccountAuthenticationStatus::System::Status m_systemStatus;
+        BNetError m_error;
+        int m_httpStatus;
+        int m_httpCode;
+        _impl::FixedString<256> m_serverMessage;
+        _impl::FixedString<256> m_additionalInformation;
     };
-    AccountAuthenticationStatus();
+    AccountAuthenticationStatus() {  }
 private:
-    bnet::AccountAuthenticationStatus::System & GetSystem(bnet::AccountAuthenticationStatus::SystemIndex system);
+    AccountAuthenticationStatus::System &GetSystem(AccountAuthenticationStatus::SystemIndex system);
 public:
-    const bnet::AccountAuthenticationStatus::System & GetSystem(bnet::AccountAuthenticationStatus::SystemIndex system) const;
+    const AccountAuthenticationStatus::System &GetSystem(AccountAuthenticationStatus::SystemIndex system) const { return m_systems[system]; }
     bool HasError() const;
 private:
-    bnet::AccountAuthenticationStatus::System m_systems[5];  // 0x0
+    AccountAuthenticationStatus::System m_systems[5];
 };
 
 }  // namespace bnet

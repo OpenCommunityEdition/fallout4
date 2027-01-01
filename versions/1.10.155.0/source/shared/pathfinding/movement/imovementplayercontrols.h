@@ -17,7 +17,7 @@ struct PlayerControlsMovementData : public MovementData {
 
 struct IMovementPlayerControls : public IMovementInterface {
     virtual void GetControllerOutput(const unsigned int, PlayerControlsMovementData &) = 0;
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 
@@ -31,7 +31,7 @@ struct IMovementPlayerControlsFilter : public IMovementInterface {
     virtual void FilterDampenedOutput(const MovementData &, MovementData &) const = 0;
     virtual bool ForceWalkBeforeRun() const = 0;
     virtual float GetNormalizedAngleAccelerationMultiplier() const = 0;
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 
@@ -42,6 +42,6 @@ struct IMovementSetPlayerControls : public IMovementInterface {
         PLAYER_CONTROLLED_INPUT_NONE,
     };
     virtual void SetDampenAccelerationMultiplier(float) = 0;
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

@@ -1,28 +1,24 @@
 #pragma once
-#include "havok/source/common/base/types/hkbasedefs.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasedefs.h"
 
 class hkBool;
 class hkUnionFind;
 struct hkContainerHeapAllocator;
 struct hkResult;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkFixedArray;
 
 class hkUnionFind {
 public:
     typedef hkFixedArray<int> IntArray;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkUnionFind);
     hkUnionFind(hkFixedArray<int> &, int);
     ~hkUnionFind();
     void clear();
-    void beginAddEdges();
+    void beginAddEdges() { m_isCollapsed = 0; }
     void addEdge(int, int);
-    void endAddEdges();
+    void endAddEdges() {}
     hkResult assignGroups(hkArray<int, hkContainerHeapAllocator> &);
     hkBool isOneGroup();
     hkResult sortByGroupId(const hkArray<int, hkContainerHeapAllocator> &, hkArray<int, hkContainerHeapAllocator> &) const;
@@ -36,9 +32,9 @@ private:
     int _findRootOfNode(int);
     void _unionRoots(int, int);
 public:
-    hkFixedArray<int> & m_parents;  // 0x0
-    int m_numNodes;  // 0x8
-    unsigned int m_isCollapsed;  // 0xc
-    int m_numRoots;  // 0x10
-    hkDebugOnlyMember<unsigned int> m_isAddingEdges;  // 0x14
+    hkFixedArray<int> &m_parents;
+    int m_numNodes;
+    unsigned int m_isCollapsed;
+    int m_numRoots;
+    hkDebugOnlyMember<unsigned int> m_isAddingEdges;
 };

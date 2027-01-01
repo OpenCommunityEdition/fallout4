@@ -56,7 +56,7 @@ struct HighlightInfo : public Scaleform::NewOverrideBase<74> {
     void SetUnderlineColor(const Scaleform::Render::Color &);
     Scaleform::Render::Color GetUnderlineColor() const;
     void ClearUnderlineColor();
-    bool HasUnderlineColor() const;
+    bool HasUnderlineColor() const { return (Flags >> 5) & 1; }
     Scaleform::Render::Color BackgroundColor;  // 0x0
     Scaleform::Render::Color TextColor;  // 0x4
     Scaleform::Render::Color UnderlineColor;  // 0x8
@@ -68,7 +68,7 @@ struct HighlightDesc {
     HighlightDesc();
     bool ContainsPos(unsigned __int64) const;
     bool ContainsIndex(unsigned __int64) const;
-    bool IsEmpty() const;
+    bool IsEmpty() const { return Length == 0; }
     unsigned __int64 StartPos;  // 0x0
     unsigned __int64 Length;  // 0x8
     __int64 Offset;  // 0x10
@@ -83,7 +83,7 @@ class HighlighterPosIterator {
 public:
     HighlighterPosIterator(const Scaleform::Render::Text::Highlighter *, unsigned __int64, unsigned __int64);
     HighlighterPosIterator();
-    const Scaleform::Render::Text::HighlightDesc & operator*() const;
+    const Scaleform::Render::Text::HighlightDesc & operator*() const { return CurDesc; }
     void operator++();
     void operator++(int);
     void operator+=(unsigned __int64);
@@ -127,8 +127,8 @@ public:
     Scaleform::Render::Text::HighlighterRangeIterator GetRangeIterator(unsigned __int64, unsigned int) const;
     void UpdateGlyphIndices(const Scaleform::Render::Text::CompositionStringBase *);
     void Invalidate();
-    void Validate();
-    bool IsValid() const;
+    void Validate() { Valid = true; }
+    bool IsValid() const { return Valid; }
     bool HasUnderlineHighlight() const;
     void Add(Scaleform::Render::Text::HighlightDesc &);
     void Remove(const Scaleform::Render::Text::HighlightDesc &);

@@ -12,7 +12,7 @@ public:
     bool operator!=(const NiParallelogram &) const;
     void LoadBinary(NiStream &);
     void SaveBinary(NiStream &);
-    NiPoint3 m_kOrigin;  // 0x0
-    NiPoint3 m_kEdge0;  // 0xc
-    NiPoint3 m_kEdge1;  // 0x18
+    NiPoint3 m_kOrigin;
+    NiPoint3 m_kEdge0;
+    NiPoint3 m_kEdge1;
 };

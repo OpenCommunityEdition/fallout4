@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbExtractRagdollPoseModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -17,4 +17,4 @@ struct hkbExtractRagdollPoseModifier_DefaultStruct {
     short m_poseMatchingBone2;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

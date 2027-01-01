@@ -1,8 +1,9 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 #include "havok/geometry/collide/datastructures/planar/predicates/hkcdplanargeometrypredicates.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -18,12 +19,7 @@ class hkcdPlanarEntityDebugger : public hkReferencedObject {
 public:
     virtual void addTrace(const char *, const hkcdPlanarEntity *);
     virtual int addGeometry(const char *, const hkGeometry *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdPlanarEntityDebugger);
     hkcdPlanarEntityDebugger();
 };
 
@@ -33,23 +29,18 @@ public:
     typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
     typedef hkcdPlanarGeometryPredicates::OrientationCacheBase<12> OrientationCache;
     typedef hkcdPlanarGeometryPlanesCollection PlanesCollection;
-    virtual void extractGeometry(hkGeometry &) const;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    virtual void extractGeometry(hkGeometry &) const {}
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdPlanarEntity);
+    static const hkClass &staticClass();
     hkcdPlanarEntity(hkFinishLoadedObjectFlag);
     hkcdPlanarEntity(const hkcdPlanarEntity &);
     hkcdPlanarEntity(hkcdPlanarEntityDebugger *);
-    const hkcdPlanarEntityDebugger * getDebugger() const;
-    hkcdPlanarEntityDebugger * accessDebugger();
+    const hkcdPlanarEntityDebugger *getDebugger() const;
+    hkcdPlanarEntityDebugger *accessDebugger();
 protected:
     void addTrace(const char *) const;
 public:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;  // 0x10
+    hkRefPtr<hkcdPlanarEntityDebugger> m_debugger;
 };

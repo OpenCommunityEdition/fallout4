@@ -29,7 +29,7 @@ struct ClosestQuestTarget {
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTrackingRef;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FindNearestObjectiveFunctor {
 public:
@@ -45,7 +45,7 @@ private:
     float fClosestDistance;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class GuideEffect : public ActiveEffect {
 public:

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
 template <class T, int U>
 class BSWeightedRandom {

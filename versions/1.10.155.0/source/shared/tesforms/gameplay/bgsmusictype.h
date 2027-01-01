@@ -17,12 +17,12 @@ public:
     BGSMusicType();
     virtual ~BGSMusicType();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char * GetFormEditorID() const;
+    virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
+    virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = MUSC_ID;
 private:
-    BSFixedString cFormEditorID;  // 0x70
+    BSFixedString cFormEditorID;
 };

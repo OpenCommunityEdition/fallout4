@@ -23,7 +23,7 @@ template <class T, int U> class BSTSmallArray;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSRagdollDriverInterface : public BSIRagdollDriverSingleton, public BSTSingletonSDM<BSRagdollDriverInterface, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -39,13 +39,13 @@ private:
 
 struct SubBehaviorLoadingFunctor {
 private:
-    SubBehaviorLoadingFunctor(const `anonymous-namespace'::SubBehaviorLoadingFunctor &);
+    SubBehaviorLoadingFunctor(const SubBehaviorLoadingFunctor &);
 public:
     SubBehaviorLoadingFunctor(BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32> &, const TESRace &, const BGSAnimationSubGraphDataSingleton::Role &, const Actor &, const BSScrapArray<const IKeywordFormBase *> &, const IO_TASK_PRIORITY &, BSTSmallArray<SubgraphHandle, 2> &, BSTSmallArray<SubgraphIdentifier, 2> &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
     bool QSuccess() const;
 private:
-    `anonymous-namespace'::SubBehaviorLoadingFunctor & operator=(const `anonymous-namespace'::SubBehaviorLoadingFunctor &);
+    SubBehaviorLoadingFunctor & operator=(const SubBehaviorLoadingFunctor &);
     BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaScrapAlloc, 32> & rIdleManagerRootsA;  // 0x0
     const TESRace & rRaceC;  // 0x8
     const BGSAnimationSubGraphDataSingleton::Role eRoleC;  // 0x10
@@ -61,13 +61,13 @@ private:
 template <class T>
 struct SubgraphDataLoadingFunctor {
 private:
-    SubgraphDataLoadingFunctor(const `anonymous-namespace'::SubgraphDataLoadingFunctor<T> &);
+    SubgraphDataLoadingFunctor(const SubgraphDataLoadingFunctor<T> &);
 public:
     SubgraphDataLoadingFunctor(const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> &, const IO_TASK_PRIORITY &, AIProcess *, T &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
     bool QSuccess() const;
 private:
-    `anonymous-namespace'::SubgraphDataLoadingFunctor<T> & operator=(const `anonymous-namespace'::SubgraphDataLoadingFunctor<T> &);
+    SubgraphDataLoadingFunctor<T> & operator=(const SubgraphDataLoadingFunctor<T> &);
     const BSTObjectArena<SubGraphData, BSTObjectArenaScrapAlloc, 32> & rDataToLoadA;
     AIProcess * pProcess;
     T & rLoadedHandleA;
@@ -78,13 +78,13 @@ private:
 
 struct SubBehaviorReleaseFunctor {
 private:
-    SubBehaviorReleaseFunctor(const `anonymous-namespace'::SubBehaviorReleaseFunctor &);
+    SubBehaviorReleaseFunctor(const SubBehaviorReleaseFunctor &);
 public:
     SubBehaviorReleaseFunctor(BSTSmallArray<SubgraphHandle, 2> &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::SubBehaviorReleaseFunctor & operator=(const `anonymous-namespace'::SubBehaviorReleaseFunctor &);
+    SubBehaviorReleaseFunctor & operator=(const SubBehaviorReleaseFunctor &);
     BSTSmallArray<SubgraphHandle, 2> & rHandleContainer;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

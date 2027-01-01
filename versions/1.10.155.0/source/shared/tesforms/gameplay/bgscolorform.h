@@ -11,22 +11,22 @@ public:
     virtual void InitializeData();
     virtual void ClearData();
     virtual void InitItemImpl();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     unsigned int QColor() const;
     void SetColor(unsigned int);
     float QRemappingIndex() const;
     void SetRemappingIndex(float);
-    bool QPlayable() const;
+    bool QPlayable() const { return uiFlags & 1; }
     void SetPlayable(bool);
     bool QIsRemappingIndex() const;
     bool QUsesExtendedLUT() const;
     void SetUsesExtendLUT(bool);
-    const TESCondition & QConditions() const;
+    const TESCondition &QConditions() const { return Conditions; }
 protected:
     union {
-        unsigned int uiColor;  // 0x30
-        float fRemappingIndex;  // 0x30
+        unsigned int uiColor;
+        float fRemappingIndex;
     };
-    TESCondition Conditions;  // 0x38
-    unsigned int uiFlags;  // 0x40
+    TESCondition Conditions;
+    unsigned int uiFlags;
 };

@@ -18,7 +18,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class CombatBehaviorContextAvoidThreat : public CombatBehaviorContext<CombatBehaviorContextAvoidThreat> {
 public:
     bool ProcessThreats();
-    const NiPointer<CombatThreat> & QThreat() const;
+    const NiPointer<CombatThreat> & QThreat() const { return spThreat; }
     bool CheckShouldEvade() const;
     bool CheckShouldDodge() const;
     bool CheckShouldAvoid() const;

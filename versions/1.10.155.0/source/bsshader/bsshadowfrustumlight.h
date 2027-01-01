@@ -14,13 +14,16 @@ public:
     virtual void Accumulate(BSCullingGroup * apFullCuller);
     virtual void Render(unsigned int auiIndexFlags);
     virtual void SetLight(NiLight * apLight);
-    virtual bool GetIsFrustumLight() const;
+    virtual bool GetIsFrustumLight() const { return true; }
     void TransformWorldSpacePlanes();
     void GetFOV(float &, float &) const;
     void SetNearAndFarClip(float, float);
-    void QNearAndFarClip(float & afNear, float & afFar) const;
+    void QNearAndFarClip(float & afNear, float & afFar) const {
+        afNear = fNearClip;
+        afFar = fFarClip;
+    }
     void SetFocusObject(BSFadeNode * apFocusObj);
-    BSFadeNode * QFocusObject();
+    BSFadeNode * QFocusObject() { return pFocusObject; }
     void UpdateCameraFocused(const NiPoint3 & aLightDirection, const NiPoint3 & aLightUp, const NiCamera * apWorldCamera);
 protected:
     virtual bool UpdateCamerasI(const NiCamera * apViewCamera);

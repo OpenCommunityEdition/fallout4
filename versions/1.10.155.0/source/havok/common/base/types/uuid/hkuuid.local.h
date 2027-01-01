@@ -1,22 +1,18 @@
 #pragma once
 #include "havok/common/base/algorithm/pseudorandom/hkmt19937randomgenerator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/object/hksingleton.h"
+#include "havok/common/base/object/hksingleton.h"
 
 class hkUuidPseudoRandomGenerator;
 
 class hkUuidPseudoRandomGenerator : public hkReferencedObject, public hkSingleton<hkUuidPseudoRandomGenerator> {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkUuidPseudoRandomGenerator);
     hkUuidPseudoRandomGenerator();
     unsigned int getRand32();
 protected:
-    hkMT19937RandomGenerator m_randomGenerator;  // 0x10
+    hkMT19937RandomGenerator m_randomGenerator;
 };
 
 union hkUuidImpl {
@@ -29,6 +25,6 @@ union hkUuidImpl {
             unsigned char m_clockSeqLow;
             unsigned char m_node[6];
         } m_uuid;
-        unsigned int m_val[4];  // 0x0
+        unsigned int m_val[4];
     };
 };

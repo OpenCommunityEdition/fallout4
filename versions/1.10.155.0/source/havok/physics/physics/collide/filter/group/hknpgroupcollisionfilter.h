@@ -1,55 +1,61 @@
 #pragma once
-#include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/physics/physics/collide/query/hknpcollisionquery.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
+class hknpBody;
+class hknpWorld;
 struct hkInternalClassMember;
+struct hknpBodyId;
+struct hknpBodyIdPair;
+struct hknpQueryFilterData;
 
-template <class T>
+namespace hknpGroupCollisionFilterTypes {
+
+// How many bits of the filter info each of its parts has.
+template <int LAYER_BITS, int SUB_SYSTEM_ID_BITS, int SUB_SYSTEM_DONT_COLLIDE_WITH_BITS, int SYSTEM_GROUP_BITS>
+struct Config {
+};
+
+}  // namespace hknpGroupCollisionFilterTypes
+
+template <class CONFIG>
 class hknpGroupCollisionFilterBase : public hknpCollisionFilter {
-    // TODO typedef DEPENDENT Mask
-    // TODO calcFilterInfo: DEPENDENT calcFilterInfo(DEPENDENT, DEPENDENT, DEPENDENT, DEPENDENT)
-    // TODO getLayerFromFilterInfo: DEPENDENT getLayerFromFilterInfo(DEPENDENT)
-    // TODO setLayer: DEPENDENT setLayer(DEPENDENT, DEPENDENT)
-    // TODO getSystemGroupFromFilterInfo: DEPENDENT getSystemGroupFromFilterInfo(DEPENDENT)
-    // TODO getSubSystemIdFromFilterInfo: DEPENDENT getSubSystemIdFromFilterInfo(DEPENDENT)
-    // TODO getSubSystemDontCollideWithFromFilterInfo: DEPENDENT getSubSystemDontCollideWithFromFilterInfo(DEPENDENT)
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-    // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-    // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
 public:
-    static const hkClass & staticClass();
-    // TODO hknpGroupCollisionFilterBase: DEPENDENT hknpGroupCollisionFilterBase(hkFinishLoadedObjectFlag)
-    // TODO hknpGroupCollisionFilterBase: DEPENDENT hknpGroupCollisionFilterBase()
-    // TODO enableCollisionsBetween: DEPENDENT enableCollisionsBetween(DEPENDENT, DEPENDENT)
-    // TODO disableCollisionsBetween: DEPENDENT disableCollisionsBetween(DEPENDENT, DEPENDENT)
-    // TODO enableCollisionsUsingBitfield: DEPENDENT enableCollisionsUsingBitfield(DEPENDENT, DEPENDENT)
-    // TODO disableCollisionsUsingBitfield: DEPENDENT disableCollisionsUsingBitfield(DEPENDENT, DEPENDENT)
-    // TODO _isCollisionEnabled: DEPENDENT _isCollisionEnabled(DEPENDENT, DEPENDENT)
-    // TODO getNewSystemGroup: DEPENDENT getNewSystemGroup()
-    // TODO filterBodyPairs: DEPENDENT filterBodyPairs(const hknpWorld &, hknpBodyIdPair *, DEPENDENT)
-    // TODO isCollisionEnabled: DEPENDENT isCollisionEnabled(hknpCollisionQueryType::Enum, DEPENDENT, const hknpCollisionFilter::FilterInput &, const hknpCollisionFilter::FilterInput &)
-    // TODO isCollisionEnabled: DEPENDENT isCollisionEnabled(hknpCollisionQueryType::Enum, const hknpQueryFilterData &, const hknpBody &)
-    // TODO isCollisionEnabled: DEPENDENT isCollisionEnabled(hknpCollisionQueryType::Enum, hknpBodyId, hknpBodyId)
-    // TODO isCollisionEnabled: DEPENDENT isCollisionEnabled(hknpCollisionQueryType::Enum, DEPENDENT)
-    static const hkInternalClassMember Members[0];
-    // TODO m_nextFreeSystemGroup: its type differs between instantiations, such as int
-    // TODO m_collisionLookupTable: its type differs between instantiations, such as ?
+    typedef unsigned int Mask;
+    static unsigned int calcFilterInfo(int, int, int, int);
+    static int getLayerFromFilterInfo(unsigned int);
+    static int setLayer(unsigned int, int);
+    static int getSystemGroupFromFilterInfo(unsigned int);
+    static int getSubSystemIdFromFilterInfo(unsigned int);
+    static int getSubSystemDontCollideWithFromFilterInfo(unsigned int);
+    HK_DECLARE_CLASS_ALLOCATOR(hknpGroupCollisionFilterBase);
+    static const hkClass &staticClass();
+    hknpGroupCollisionFilterBase(hkFinishLoadedObjectFlag);
+    hknpGroupCollisionFilterBase();
+    void enableCollisionsBetween(int, int);
+    void disableCollisionsBetween(int, int);
+    void enableCollisionsUsingBitfield(unsigned int, unsigned int);
+    void disableCollisionsUsingBitfield(unsigned int, unsigned int);
+    unsigned int _isCollisionEnabled(unsigned int, unsigned int) const;
+    int getNewSystemGroup();
+    virtual int filterBodyPairs(const hknpWorld &, hknpBodyIdPair *, int) const;
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, bool, const hknpCollisionFilter::FilterInput &, const hknpCollisionFilter::FilterInput &) const;
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, const hknpQueryFilterData &, const hknpBody &) const;
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, hknpBodyId, hknpBodyId) const;
+    virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;
+    static const hkInternalClassMember Members[];
+    int m_nextFreeSystemGroup;
+    unsigned int m_collisionLookupTable[32];
 };
 
 class hknpGroupCollisionFilter : public hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16> > {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpGroupCollisionFilter);
+    static const hkClass &staticClass();
     hknpGroupCollisionFilter(hkFinishLoadedObjectFlag);
     hknpGroupCollisionFilter();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };

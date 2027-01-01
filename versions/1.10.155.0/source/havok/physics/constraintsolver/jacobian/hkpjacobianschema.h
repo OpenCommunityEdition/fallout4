@@ -52,12 +52,12 @@ public:
         SCHEMA_TYPE_WHEEL_FRICTION,
         SCHEMA_TYPE_MAX,
     };
-    typedef hkEnum<hkpJacobianSchema::SchemaType, signed char> JointSchemaType;
-    static hkpJacobianSchema::SchemaType getType(const hkpJacobianSchema * schema);
+    typedef hkEnum<SchemaType, signed char> JointSchemaType;
+    static SchemaType getType(const hkpJacobianSchema *schema);
     static int getSize(const hkpJacobianSchema *);
     static int getNumSolverElemTemps(const hkpJacobianSchema *);
-    static void setType(hkpJacobianSchema * schema, hkpJacobianSchema::SchemaType type);
-    static void setTypeAccurate(hkpJacobianSchema *, hkpJacobianSchema::SchemaType);
+    static void setType(hkpJacobianSchema *schema, SchemaType type);
+    static void setTypeAccurate(hkpJacobianSchema *, SchemaType);
     static void clearTypeFromReal(float *);
     static void verifySchemaInfoArrays();
     static unsigned char s_schemaSize[0];

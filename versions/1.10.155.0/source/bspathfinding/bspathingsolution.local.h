@@ -15,18 +15,18 @@ private:
     NiPoint3 Bottom;  // 0xc
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindMinimumTurnRadiusFunctor {
 private:
-    FindMinimumTurnRadiusFunctor(const `anonymous-namespace'::FindMinimumTurnRadiusFunctor &);
+    FindMinimumTurnRadiusFunctor(const FindMinimumTurnRadiusFunctor &);
 public:
     FindMinimumTurnRadiusFunctor();
     void operator()(float, const NiPoint3 &, const NiPoint3 &);
 private:
-    `anonymous-namespace'::FindMinimumTurnRadiusFunctor & operator=(const `anonymous-namespace'::FindMinimumTurnRadiusFunctor &);
+    FindMinimumTurnRadiusFunctor & operator=(const FindMinimumTurnRadiusFunctor &);
 public:
     float fOutRadius;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

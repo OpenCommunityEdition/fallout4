@@ -1,12 +1,11 @@
 #pragma once
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator; template <int T, int U, int V, class W> class FixedString; }}
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
 namespace bnet {
 
 struct MediaType {
-    typedef bnet::_impl::FixedString<300, 1, 1, bnet::_impl::StdAllocator<char> > UrlStringT;
-    typedef bnet::_impl::FixedString<70, 1, 1, bnet::_impl::StdAllocator<char> > NameStringT;
+    typedef _impl::FixedString<300> UrlStringT;
+    typedef _impl::FixedString<70> NameStringT;
 private:
     MediaType();
 public:

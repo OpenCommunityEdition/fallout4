@@ -13,7 +13,7 @@ namespace NVFlex {
 
 class DebrisNode : public BSNiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & cloneData);
     void CopyMembers(NVFlex::DebrisNode * dest, NiCloningProcess & cloneData);
     DebrisNode(NiNode * node);

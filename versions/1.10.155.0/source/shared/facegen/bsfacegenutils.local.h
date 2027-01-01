@@ -15,19 +15,19 @@ class TESNPC;
 template <class T> class BSScrapArray;
 namespace BSFaceGenUtils { class CopyToBackBufferFunctor; class DoUpdateBodyTint; class RemoveHeadPartFromNodeFunctor; class UpdateFaceCustomizationTexturesFunctor; class UpdateHairColorFunctor; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CacheBoneNamesFunctor {
 private:
-    CacheBoneNamesFunctor(const `anonymous-namespace'::CacheBoneNamesFunctor &);
+    CacheBoneNamesFunctor(const CacheBoneNamesFunctor &);
 public:
     CacheBoneNamesFunctor();
     BSVisit::BSVisitControl operator()(BSGeometry *) const;
 private:
-    `anonymous-namespace'::CacheBoneNamesFunctor & operator=(const `anonymous-namespace'::CacheBoneNamesFunctor &);
+    CacheBoneNamesFunctor & operator=(const CacheBoneNamesFunctor &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace BSFaceGenUtils {
 
@@ -95,13 +95,13 @@ private:
     Actor * pActor;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CopyOutHeadParts {
-    CopyOutHeadParts(const BSFaceGenUtils::`anonymous-namespace'::CopyOutHeadParts &);
+    CopyOutHeadParts(const CopyOutHeadParts &);
     CopyOutHeadParts(BSScrapArray<BGSHeadPart *> &, unsigned int);
     BSContainer::ForEachResult operator()(BGSHeadPart *) const;
-    BSFaceGenUtils::`anonymous-namespace'::CopyOutHeadParts & operator=(const BSFaceGenUtils::`anonymous-namespace'::CopyOutHeadParts &);
+    CopyOutHeadParts & operator=(const CopyOutHeadParts &);
     BSScrapArray<BGSHeadPart *> & rIntoArray;  // 0x0
 };
 
@@ -114,11 +114,11 @@ struct BoneData {
 
 struct SortFunctor {
     SortFunctor();
-    int operator()(const BSFaceGenUtils::`anonymous-namespace'::BoneData &, const BSFaceGenUtils::`anonymous-namespace'::BoneData &) const;
+    int operator()(const BoneData &, const BoneData &) const;
 private:
     NiPoint3 kCameraLoc;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSFaceGenUtils

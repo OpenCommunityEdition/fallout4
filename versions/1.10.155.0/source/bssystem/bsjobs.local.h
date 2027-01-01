@@ -22,37 +22,37 @@ enum LOGICAL_PROCESSOR_RELATIONSHIP_LOCAL {
 
 struct cpuInfo_t {
     struct cacheInfo_t {
-        int count;  // 0x0
-        int associativity;  // 0x4
-        int lineSize;  // 0x8
-        int size;  // 0xc
+        int count;
+        int associativity;
+        int lineSize;
+        int size;
     };
-    int processorPackageCount;  // 0x0
-    int processorCoreCount;  // 0x4
-    int logicalProcessorCount;  // 0x8
-    int numaNodeCount;  // 0xc
-    BSJobs::cpuInfo_t::cacheInfo_t cacheLevel[3];  // 0x10
+    int processorPackageCount;
+    int processorCoreCount;
+    int logicalProcessorCount;
+    int numaNodeCount;
+    cacheInfo_t cacheLevel[3];
 };
 
 struct ThreadJobListState {
     ThreadJobListState(int aVersion, bool abSingleThreaded);
     ThreadJobListState(bool abSingleThreaded);
-    BSJobs::JobListLocal * pJobList;  // 0x0
-    int Version;  // 0x8
-    unsigned int SignalIndex;  // 0xc
-    unsigned int LastJobIndex;  // 0x10
-    unsigned int NextJobIndex;  // 0x14
-    bool bSingleThreaded;  // 0x18
-    unsigned char Priority;  // 0x19
+    JobListLocal *pJobList;
+    int Version;
+    unsigned int SignalIndex;
+    unsigned int LastJobIndex;
+    unsigned int NextJobIndex;
+    bool bSingleThreaded;
+    unsigned char Priority;
 };
 
 struct SubmitJobDesc {
-    SubmitJobDesc(BSJobs::JobListLocal * apJobList, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion);
+    SubmitJobDesc(JobListLocal *apJobList, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion);
     SubmitJobDesc();
-    BSJobs::JobListLocal * pJobList;  // 0x0
-    unsigned int JobIndexStart;  // 0x8
-    unsigned int SignalIndexStart;  // 0xc
-    int Version;  // 0x10
+    JobListLocal *pJobList;
+    unsigned int JobIndexStart;
+    unsigned int SignalIndexStart;
+    int Version;
 };
 
 class JobListLocal {
@@ -74,27 +74,27 @@ public:
         RUN_DONE_STALE = 32,
     };
     struct JobInstance {
-        void (*Function)(void *);  // 0x0
-        void * pData;  // 0x8
-        const char * pName;  // 0x10
+        void (*Function)(void *);
+        void *pData;
+        const char *pName;
     };
-    JobListLocal(const BSFixedString & arName, unsigned char aPriority, unsigned int aNumThreads, unsigned int auiMaxJobs, unsigned int auiMaxSyncs, BSEventFlag * apEventFlag, bool abFavorSecondaryIfAvailable);
+    JobListLocal(const BSFixedString &arName, unsigned char aPriority, unsigned int aNumThreads, unsigned int auiMaxJobs, unsigned int auiMaxSyncs, BSEventFlag *apEventFlag, bool abFavorSecondaryIfAvailable);
     ~JobListLocal();
     unsigned int QNumUsedThreads() const;
     bool GetSingleThreaded() const;
-    void AddJob(void (*aFunction)(void *), void * apData, const char * apName);
-    void InsertSyncPoint(BSJobs::SyncType aeSyncType);
-    void Submit(BSJobs::JobListLocal * apWaitForJobList, bool abSingleThreaded);
+    void AddJob(void (*aFunction)(void *), void *apData, const char *apName);
+    void InsertSyncPoint(SyncType aeSyncType);
+    void Submit(JobListLocal *apWaitForJobList, bool abSingleThreaded);
     void Wait();
     void Reset();
     bool TryWait();
     bool QSubmitted() const;
     int QVersion() const;
     unsigned char GetPriority(unsigned int) const;
-    const BSFixedString & QName() const;
+    const BSFixedString &QName() const;
     static unsigned int QNumJobLists();
     bool WaitForOtherJobList() const;
-    int RunJobs(unsigned int auiThreadNum, BSJobs::ThreadJobListState & arState, bool abSingleJob);
+    int RunJobs(unsigned int auiThreadNum, ThreadJobListState &arState, bool abSingleJob);
     void ThreadSignUp(__int64 aNumThreads);
     void ThreadSignUp();
     void ThreadSignOff();
@@ -104,14 +104,14 @@ public:
     bool QDone() const;
     unsigned int QNumJobs() const;
     unsigned int QNumSignals() const;
-    static void Register(BSJobs::JobList * apJobList);
-    static void Free(BSJobs::JobList * apJobList);
-    void InitThreadState(BSJobs::ThreadJobListState & arState, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion);
+    static void Register(JobList *apJobList);
+    static void Free(JobList *apJobList);
+    void InitThreadState(ThreadJobListState &arState, unsigned int aJobIndexStart, unsigned int aSignalIndexStart, int aVersion);
     unsigned int QStalledCount(unsigned int aWhichSync) const;
     bool QAllowSecondary() const;
     void SetConcurrencyParameters(unsigned char aPriority, unsigned int aNumThreads);
 private:
-    int RunJobsInternal(unsigned int auiThreadNum, BSJobs::ThreadJobListState & arState, bool abSingleJob);
+    int RunJobsInternal(unsigned int auiThreadNum, ThreadJobListState &arState, bool abSingleJob);
     static void Nop(void *);
     bool IsFlagSet(unsigned int aFlags) const;
     unsigned int GetFlag(unsigned int aFlags) const;
@@ -131,91 +131,91 @@ private:
     static int JOB_SIGNAL;
     static int JOB_SYNCHRONIZE;
     static int JOB_LIST_DONE;
-    static BSTArray<BSJobs::JobList *, BSTArrayHeapAllocator> JobListA;
-    BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator> JobA;  // 0x0
-    BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator> SignalJobCountA;  // 0x18
-    BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator> SignalJobCountAStatic;  // 0x30
-    BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator> StalledJobCountA;  // 0x48
-    BSFixedString Name;  // 0x60
-    BSEventFlag ThreadSignOffEvent;  // 0x68
-    BSTAtomicValue<__int64> lDoneGuards[4];  // 0x70
-    BSTAtomicValue<__int64> CurrentJob;  // 0x90
-    BSTAtomicValue<__int64> lNumThreadsSignedUp;  // 0x98
-    BSTAtomicValue<__int64> lVersion;  // 0xa0
-    BSTAtomicValue<__int64> * lpWaitForGuard;  // 0xa8
-    BSEventFlag * pEventFlag;  // 0xb0
-    unsigned int NumSyncs;  // 0xb8
-    unsigned int LastSignalJob;  // 0xbc
-    unsigned int CurrentDoneGuard;  // 0xc0
-    unsigned int UsedThreads;  // 0xc4
-    unsigned int Flags;  // 0xc8
-    unsigned char OverallPriority;  // 0xcc
+    static BSTArray<JobList *, BSTArrayHeapAllocator> JobListA;
+    BSTArray<JobInstance, BSTArrayHeapAllocator> JobA;
+    BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator> SignalJobCountA;
+    BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator> SignalJobCountAStatic;
+    BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator> StalledJobCountA;
+    BSFixedString Name;
+    BSEventFlag ThreadSignOffEvent;
+    BSTAtomicValue<__int64> lDoneGuards[4];
+    BSTAtomicValue<__int64> CurrentJob;
+    BSTAtomicValue<__int64> lNumThreadsSignedUp;
+    BSTAtomicValue<__int64> lVersion;
+    BSTAtomicValue<__int64> *lpWaitForGuard;
+    BSEventFlag *pEventFlag;
+    unsigned int NumSyncs;
+    unsigned int LastSignalJob;
+    unsigned int CurrentDoneGuard;
+    unsigned int UsedThreads;
+    unsigned int Flags;
+    unsigned char OverallPriority;
 };
 
 class JobThread : public BSThread {
 public:
     class SubmitRingBuffer {
     public:
-        struct Desc : public BSJobs::SubmitJobDesc {
-            Desc(BSJobs::JobListLocal *, unsigned int, unsigned int, int, int);
-            Desc(const BSJobs::SubmitJobDesc & arRhs, int aToConsume);
-            Desc(BSJobs::JobThread::SubmitRingBuffer::Desc &&);
+        struct Desc : public SubmitJobDesc {
+            Desc(JobListLocal *, unsigned int, unsigned int, int, int);
+            Desc(const SubmitJobDesc &arRhs, int aToConsume);
+            Desc(Desc &&);
             Desc();
-            BSTAtomicValue<int> ToConsume;  // 0x18
-            BSTAtomicValue<int> ToConsumeCommit;  // 0x1c
+            BSTAtomicValue<int> ToConsume;
+            BSTAtomicValue<int> ToConsumeCommit;
         };
         static unsigned __int64 RingIndex(unsigned __int64 aValue);
-        BSJobs::JobThread::SubmitRingBuffer::Desc & BufferAt(unsigned __int64 aValue);
-        const BSJobs::JobThread::SubmitRingBuffer::Desc & BufferAt(unsigned __int64 aValue) const;
+        Desc &BufferAt(unsigned __int64 aValue);
+        const Desc &BufferAt(unsigned __int64 aValue) const;
         SubmitRingBuffer();
         ~SubmitRingBuffer();
         void AdvanceCursor();
-        bool TrySubmit(const BSJobs::SubmitJobDesc & arDesc, int aToConsume);
-        BSJobs::SubmitJobDesc * Next(unsigned __int64 & arLocalCursor);
-        static bool TryConsume(BSJobs::SubmitJobDesc * apDesc);
-        void CommitConsume(BSJobs::SubmitJobDesc * apDesc);
+        bool TrySubmit(const SubmitJobDesc &arDesc, int aToConsume);
+        SubmitJobDesc *Next(unsigned __int64 &arLocalCursor);
+        static bool TryConsume(SubmitJobDesc *apDesc);
+        void CommitConsume(SubmitJobDesc *apDesc);
         static const unsigned __int64 BufferCountC;
         static const unsigned __int64 BufferCountMaskC;
-        BSJobs::JobThread::SubmitRingBuffer::Desc BufferA[256];  // 0x0
-        BSTAtomicValue<volatile unsigned __int64> Cursor;  // 0x4000
-        volatile unsigned __int64 Committed;  // 0x4040
-        BSTAtomicValue<unsigned __int64> Claimed;  // 0x4080
+        Desc BufferA[256];
+        BSTAtomicValue<volatile unsigned __int64> Cursor;
+        volatile unsigned __int64 Committed;
+        BSTAtomicValue<unsigned __int64> Claimed;
     };
     JobThread();
     void Start(BSThread::StackSize aeStackSize, int aiCore, int aiPriority, unsigned int aThreadNum);
-    static void OnSubmit(BSJobs::JobListLocal * apJobList);
-    void OnResubmit(const BSJobs::ThreadJobListState & arState);
+    static void OnSubmit(JobListLocal *apJobList);
+    void OnResubmit(const ThreadJobListState &arState);
     void SetShutDown();
     bool QShutDown() const;
     static unsigned int QNumJobThreads();
     void StopThread();
-    static void InitThreads(BSJobs::ThreadProperties * apThreadProperties, unsigned int auiNumProperties, unsigned int auiThreads);
+    static void InitThreads(ThreadProperties *apThreadProperties, unsigned int auiNumProperties, unsigned int auiThreads);
     static void ShutDown();
-    static const BSJobs::JobThread * QJobThread(unsigned int auiIndex);
+    static const JobThread *QJobThread(unsigned int auiIndex);
 private:
     bool QStateAvail() const;
-    void RemoveFrom(unsigned int & arList, unsigned int aState);
-    void PushTo(unsigned int & arList, unsigned int aState);
+    void RemoveFrom(unsigned int &arList, unsigned int aState);
+    void PushTo(unsigned int &arList, unsigned int aState);
     unsigned int ActivateNextAvail();
     void Deactivate(unsigned int aState);
     void RunJob();
     virtual unsigned int ThreadProc();
     static const unsigned int LinkNull;
-    static BSJobs::JobThread::SubmitRingBuffer PrimaryRingBuffer;
+    static SubmitRingBuffer PrimaryRingBuffer;
     static BSSemaphore PrimaryNewWorkSema;
-    static BSJobs::JobThread::SubmitRingBuffer SecondaryRingBuffer;
+    static SubmitRingBuffer SecondaryRingBuffer;
     static BSSemaphore SecondaryNewWorkSema;
-    static BSJobs::JobThread ThreadA[32];
+    static JobThread ThreadA[32];
     static unsigned int uiNumJobThreads;
-    BSJobs::ThreadJobListState StateA[64];  // 0x50
-    unsigned int LinkA[64][2];  // 0x850
-    BSSemaphore * pSemaphore;  // 0xa50
-    BSJobs::JobThread::SubmitRingBuffer * pRingBuffer;  // 0xa58
-    unsigned __int64 NextRingFetch;  // 0xa60
-    unsigned int NextAvailStateIndex;  // 0xa68
-    unsigned int ActiveStateList;  // 0xa6c
-    unsigned int ThreadNum;  // 0xa70
-    volatile bool bShutDown;  // 0xa74
+    ThreadJobListState StateA[64];
+    unsigned int LinkA[64][2];
+    BSSemaphore *pSemaphore;
+    SubmitRingBuffer *pRingBuffer;
+    unsigned __int64 NextRingFetch;
+    unsigned int NextAvailStateIndex;
+    unsigned int ActiveStateList;
+    unsigned int ThreadNum;
+    volatile bool bShutDown;
 };
 
-}  // namespace BSJobs
+}

@@ -8,15 +8,15 @@ namespace weldVerticesVirtualNs {
 
 struct VertexRef {
     bool operator<(const weldVerticesVirtualNs::VertexRef &) const;
-    hkSimdFloat32 m_value;  // 0x0
-    int m_index;  // 0x10
+    hkSimdFloat32 m_value;
+    int m_index;
 };
 
 }  // namespace weldVerticesVirtualNs
 
 struct triInfo {
-    unsigned __int64 m_key;  // 0x0
-    int m_index;  // 0x8
+    unsigned __int64 m_key;
+    int m_index;
 };
 
 struct sortByKey {

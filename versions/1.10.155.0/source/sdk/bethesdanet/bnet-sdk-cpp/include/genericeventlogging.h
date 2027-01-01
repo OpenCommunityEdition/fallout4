@@ -8,9 +8,9 @@ namespace bnet {
 namespace EventLog {
 
 struct Event {
-    bnet::EventLogType::EventType eventType;  // 0x0
-    std::chrono::time_point<std::chrono::system_clock, std::chrono::duration<__int64, std::ratio<1, 10000000> > > eventTime;  // 0x8
-    const char * payload;  // 0x10
+    EventLogType::EventType eventType;
+    std::chrono::time_point<std::chrono::system_clock, std::chrono::duration<__int64, std::ratio<1, 10000000> > > eventTime;
+    const char *payload;
 };
 
 }  // namespace EventLog

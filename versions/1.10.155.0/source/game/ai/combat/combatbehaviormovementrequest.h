@@ -22,7 +22,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 class CombatBehaviorContextMovementRequest : public CombatBehaviorContext<CombatBehaviorContextMovementRequest> {
 public:
     void Exit();
-    const NiPointer<CombatMovementRequest> & QRequest() const;
+    const NiPointer<CombatMovementRequest> & QRequest() const { return spRequest; }
     void SetRequest(CombatMovementRequest * apRequest);
     bool ClearRequest();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -64,9 +64,9 @@ public:
         HIGH,
         PRIORITY_COUNT,
     };
-    virtual void Start();
-    virtual void Update();
-    virtual void Clear();
+    virtual void Start() {}
+    virtual void Update() {}
+    virtual void Clear() {}
     CombatMovementRequest::PRIORITY QPriority() const;
     void SetPriority(CombatMovementRequest::PRIORITY aValue);
     CombatMovementRequest::STATE QState() const;
@@ -77,7 +77,7 @@ public:
     bool QCompleted() const;
     bool QWaiting() const;
     bool QFailed() const;
-    bool QShared() const;
+    bool QShared() const { return m_uiRefCount >= 2; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:

@@ -1,6 +1,7 @@
 #pragma once
 #include <directxmath.h>
 #include <xmmintrin.h>
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

@@ -4,20 +4,20 @@
 class BGSRelationship;
 class TESForm;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RELATIONSHIP_DATA {
-    unsigned int uiNPC1ID;  // 0x0
-    unsigned int uiNPC2ID;  // 0x4
-    unsigned int uiPackedData;  // 0x8
-    unsigned int uiAssocTypeID;  // 0xc
+    unsigned int uiNPC1ID;
+    unsigned int uiNPC2ID;
+    unsigned int uiPackedData;
+    unsigned int uiAssocTypeID;
 };
 
 struct GetRelationshipFunctor {
     GetRelationshipFunctor(unsigned __int64);
     BSContainer::ForEachResult operator()(TESForm *);
-    unsigned __int64 uiKey;  // 0x0
-    BGSRelationship * pRelation;  // 0x8
+    unsigned __int64 uiKey;
+    BGSRelationship *pRelation;
 };
 
-}  // namespace `anonymous-namespace'
+}

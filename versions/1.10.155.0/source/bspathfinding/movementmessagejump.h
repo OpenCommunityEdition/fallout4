@@ -21,7 +21,7 @@ public:
     virtual IPathFollowerAction * GetPathFollowerActionInterface();
     virtual bool Prepare(const PathFollowerStateUpdateData & arUpdateData, PathFollowerActionPrepareData & arOutPrepareData);
     virtual bool Execute(const PathFollowerStateUpdateData & arUpdateData, PathFollowerActionExecuteData & arOutPrepareData);
-    float QJumpHeight() const;
+    float QJumpHeight() const { return fJumpHeight; }
 private:
     float fJumpHeight;  // 0x18
     bool ClampJumpDistance;  // 0x1c

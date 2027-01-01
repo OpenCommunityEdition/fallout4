@@ -1,16 +1,30 @@
 #pragma once
 
-template <class T, class U>
+// Flags of a class. Parent only makes the flags of different classes different types.
+template <class T, class Parent>
 class NiTFlags {
 public:
-    NiTFlags();
-    NiTFlags(const T & arValue);
-    operator T() const;
-    const T & QFlags() const;
-    void SetField(T aVal, T aMask, T aPos);
-    T GetField(T aMask, T aPos) const;
-    void SetBit(bool abTF, T aMask);
-    bool GetBit(T aMask) const;
+    NiTFlags(const T &arValue) : Flags(arValue) {}
+    NiTFlags() : Flags(0) {}
+
+    operator T() const { return Flags; }
+    NiTFlags<T, Parent> &operator=(const T &arValue) {
+        Flags = arValue;
+        return *this;
+    }
+    const T &QFlags() const { return Flags; }
+
+    void SetField(T aVal, T aMask, T aPos) { Flags = (Flags & ~aMask) | (aVal << aPos); }
+    T GetField(T aMask, T aPos) const { return (Flags & aMask) >> aPos; }
+
+    void SetBit(bool abTF, T aMask) {
+        if (abTF)
+            Flags |= aMask;
+        else
+            Flags &= ~aMask;
+    }
+    bool GetBit(T aMask) const { return (Flags & aMask) != 0; }
+
 private:
     T Flags;
 };

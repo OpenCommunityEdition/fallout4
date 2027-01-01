@@ -34,7 +34,7 @@ public:
         BSWSP_CUBEMAP,
     };
     typedef BSShaderProperty BaseClass;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSWaterShaderProperty * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -62,7 +62,7 @@ public:
     bool QSSREnabled() const;
 protected:
     bool HasVertexColorsUtil(BSGeometry * apGeometry);
-    virtual unsigned int GetMaterialType() const;
+    virtual unsigned int GetMaterialType() const { return 3; }
 private:
     virtual void DoClearRenderPasses();
 public:

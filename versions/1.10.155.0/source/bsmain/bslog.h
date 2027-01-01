@@ -13,7 +13,7 @@ public:
     void CycleLog();
     bool WriteEntry(const char * asEntry, bool abFlush);
     bool FlushBuffer(unsigned int auiBytes, bool abFlushFile);
-    unsigned int QBufferSize() const;
+    unsigned int QBufferSize() const { return uiBufferSizeC; }
     static void MakeLogPath(const char * apLogSubdir, BSFixedString & arOutPath);
     static void MakeLogFilename(const char * apLogPath, const char * apLogName, unsigned int aLogIndex, BSFixedString & arOutFilename);
 private:

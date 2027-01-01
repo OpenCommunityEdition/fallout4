@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/behavior/behavior/variables/hkbvariablebindingsetutils.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -25,12 +26,7 @@ public:
         BEHAVIOR_JOB_UPDATE_CHARACTER,
         BEHAVIOR_JOB_END,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorJob);
 protected:
     hkbBehaviorJob(hkbBehaviorJob::JobSubType, unsigned short, hkJobSpuType);
 public:
@@ -39,33 +35,18 @@ public:
 
 class hkbGenerateBehaviorGraphJob : public hkbBehaviorJob {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbGenerateBehaviorGraphJob();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGenerateBehaviorGraphJob);
+    hkbGenerateBehaviorGraphJob() {}
 };
 
 struct hkbModifierInfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbModifierInfo);
     hkbModifier * m_modifier;  // 0x0
     hkEnum<hkbNodeType, int> m_modifierType;  // 0x8
 };
 
 struct hkbGenerateNodesJobNodeSetup {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGenerateNodesJobNodeSetup);
     hkbNode * m_node;  // 0x0
     void * m_data;  // 0x8
     hkbGeneratorOutput::Tracks * m_tracks;  // 0x10
@@ -83,12 +64,7 @@ struct hkbGenerateNodesJobNodeSetup {
 class hkbGenerateNodesJob : public hkbBehaviorJob {
 public:
     struct CharacterInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CharacterInfo);
         hkQsTransformf m_initialWorldFromModel;  // 0x0
         hkVector4f m_modelUpMS;  // 0x30
         hkVector4f m_modelForwardMS;  // 0x40
@@ -102,23 +78,13 @@ public:
         float m_scale;  // 0x94
     };
     struct VariableAndAttributeSetup {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VariableAndAttributeSetup);
         hkbSyncVariableSetup m_syncVariableSetup;  // 0x0
         const int * m_attributeIdMap;  // 0x50
         int m_numAttributeIds;  // 0x58
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbGenerateNodesJob();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGenerateNodesJob);
+    hkbGenerateNodesJob() {}
     hkbGenerateNodesJob::CharacterInfo * m_characterInfo;  // 0x20
     hkbGenerateNodesJobNodeSetup * m_nodeSetups;  // 0x28
     hkbGeneratorOutput::Tracks * m_tracksTemplate;  // 0x30
@@ -141,7 +107,10 @@ public:
 
 class hkbUpdateCharacterJob : public hkbBehaviorJob {
 public:
-    hkbUpdateCharacterJob(hkbCharacter &, hkbContext &, float);
+
+    hkbUpdateCharacterJob(hkbCharacter &character, hkbContext &context, float deltaTime)
+        : m_character(character), m_context(context), m_deltaTime(deltaTime) {}
+
     hkbCharacter & m_character;  // 0x20
     hkbContext & m_context;  // 0x28
     float m_deltaTime;  // 0x30

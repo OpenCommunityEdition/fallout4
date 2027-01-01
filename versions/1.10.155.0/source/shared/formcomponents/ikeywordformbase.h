@@ -15,5 +15,5 @@ protected:
 public:
     IKeywordFormBase();
 protected:
-    IKeywordFormBase & operator=(const IKeywordFormBase &);
+    IKeywordFormBase &operator=(const IKeywordFormBase &);
 };

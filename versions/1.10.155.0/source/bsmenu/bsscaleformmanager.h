@@ -23,7 +23,7 @@ public:
     virtual ~BSScaleformManager();
     bool LoadMovie(IMenu & arMenu, Scaleform::Ptr<Scaleform::GFx::Movie> & aspMovie, const char * apMenuName, const char * apMenuObjPath, Scaleform::GFx::Movie::ScaleModeType aeScaleMode, float afBackgroundAlpha);
     void SetTranslator(BSScaleformTranslator * apTranslator);
-    BSScaleformRenderer * QRenderer();
+    BSScaleformRenderer * QRenderer() { return pRenderer; }
     void GetTextManager(Scaleform::Ptr<Scaleform::GFx::DrawTextManager> & aspTextManager);
     BSScaleformImageLoader * QImageLoader();
     float GetScreenSafeX() const;

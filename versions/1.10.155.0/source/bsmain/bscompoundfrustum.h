@@ -66,16 +66,16 @@ public:
     void MakeIntoUnion();
     void MakeIntoIntersection();
     void BuildForPortal(BSCompoundFrustum * apExistingFrustum, BSPortal * apPortal);
-    bool QEmpty();
-    int QOpCount();
+    bool QEmpty() { return iFreeOp == 0; }
+    int QOpCount() { return iFreeOp; }
     int QFuncOpCount();
     void GetActivePlaneState(int * apPlaneState, unsigned int auiBufferSize);
     void SetActivePlaneState(int * apPlaneState, unsigned int auiBufferSize);
     void RemoveEmptyGroups();
     void PrethreadOpList();
-    void SetSkipViewFrustum(bool abSkipViewFrustum);
+    void SetSkipViewFrustum(bool abSkipViewFrustum) { bSkipViewFrustum = abSkipViewFrustum; }
     void VerifyGroups();
-    bool QSkipViewFrustum() const;
+    bool QSkipViewFrustum() const { return bSkipViewFrustum; }
 protected:
     bool ProcessNiBound(NiBound *);
     bool ProcessOcclusionPlane(BSOcclusionPlane *);

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -9,12 +10,7 @@ class hkaPose;
 class hkaTwoJointsIkSolver : public hkReferencedObject {
 public:
     struct Setup {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Setup);
         Setup();
         short m_firstJointIdx;  // 0x0
         short m_secondJointIdx;  // 0x2
@@ -35,11 +31,6 @@ public:
         hkBool m_enforceEndPosition;  // 0x80
         hkBool m_enforceEndRotation;  // 0x81
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaTwoJointsIkSolver);
     static hkBool solve(const hkaTwoJointsIkSolver::Setup &, hkaPose &);
 };

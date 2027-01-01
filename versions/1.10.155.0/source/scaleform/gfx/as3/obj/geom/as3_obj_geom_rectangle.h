@@ -16,6 +16,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_geom {
+
+extern const Scaleform::GFx::AS3::TypeInfo RectangleTI;
+
+}  // namespace fl_geom
+
 namespace Instances {
 
 namespace fl_geom {
@@ -56,15 +62,15 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Rectangle SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Rectangle ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Rectangle TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::RectangleTI; }
 protected:
     Rectangle(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
 public:
-    double GetX() const;
-    double GetY() const;
-    double GetWidth() const;
-    double GetHeight() const;
+    double GetX() const { return x; }
+    double GetY() const { return y; }
+    double GetWidth() const { return width; }
+    double GetHeight() const { return height; }
     double bottomGet();
     void bottomGet(double &);
     void bottomSet(double);

@@ -1,5 +1,7 @@
 #pragma once
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/physicsbridge/ragdoll/hknpragdoll.h"
+#include "havok/source/behavior/physicsbridge/hkbnpphysicsinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
@@ -23,15 +25,14 @@ struct hknpBodyId;
 class hkbnpRagdollInterface : public hkbRagdollInterface {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbnpRagdollInterface(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbnpRagdollInterface);
+
+    hkbnpRagdollInterface(hkFinishLoadedObjectFlag flag)
+        : hkbRagdollInterface(flag), m_physicsInterface(flag), m_ragdoll(flag), m_scaledObjects(flag), m_rigidBodyHandles(flag),
+          m_disabledRigidBodies(flag) {}
+
 protected:
-    hkbnpRagdollInterface();
+    hkbnpRagdollInterface() : m_addedToWorld(false) {}
 public:
     hkbnpRagdollInterface(hkbnpPhysicsInterface *, hknpRagdoll *);
     hkbnpRagdollInterface(hkbnpPhysicsInterface *, hknpRagdollData *);

@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 
 class AIWorldLocationContext;
@@ -19,7 +20,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class IAIWorldLocation {
 public:
-    virtual ~IAIWorldLocation();
+    virtual ~IAIWorldLocation() {}
     virtual IAIWorldLocation * Clone() const = 0;
     virtual void RecycleChildren() const = 0;
     virtual bool IsInSameSpaceAs(TESObjectREFR *) const = 0;
@@ -41,7 +42,7 @@ public:
     virtual bool IsValid() const = 0;
     virtual bool IsAirborne() const = 0;
     virtual float GetHeight() const = 0;
-    virtual void SetRadius(float);
+    virtual void SetRadius(float) {}
     virtual const BSFixedString & QType() const = 0;
     virtual void SaveGame(BGSSaveFormBuffer *) const = 0;
     virtual void LoadGame(BGSLoadFormBuffer *) = 0;
@@ -51,10 +52,11 @@ public:
 class AIWorldLocationContext {
     AIWorldLocationContext(const AIWorldLocationContext &);
 public:
-    AIWorldLocationContext(TESObjectREFR & arUser, const BGSPackageDataList & arPackageData, const TESQuest * apQuest);
-    TESObjectREFR & QUser();
-    const BGSPackageDataList & QPackageData() const;
-    const TESQuest * QQuest() const;
+    AIWorldLocationContext(TESObjectREFR &arUser, const BGSPackageDataList &arPackageData, const TESQuest *apQuest)
+        : rUser(arUser), rPackageData(arPackageData), pQuest(apQuest) {}
+    TESObjectREFR &QUser() { return rUser; }
+    const BGSPackageDataList &QPackageData() const { return rPackageData; }
+    const TESQuest *QQuest() const { return pQuest; }
 private:
     const AIWorldLocationContext & operator=(const AIWorldLocationContext &);
 protected:
@@ -65,11 +67,15 @@ protected:
 
 class IAIWorldLocationHandle {
 public:
-    virtual ~IAIWorldLocationHandle();
+    virtual ~IAIWorldLocationHandle() {}
     virtual const IAIWorldLocation * AllocateLocation(AIWorldLocationContext &) const = 0;
-    virtual const PackageLocation * GetAsPackageLocation() const;
+    virtual const PackageLocation *GetAsPackageLocation() const { return 0; }
     virtual bool IsRefAtLocation(AIWorldLocationContext &, TESObjectREFR *) const = 0;
-    static const BSFixedString & QTypeS();
+
+    static const BSFixedString &QTypeS() {
+        static BSFixedString str("Location");
+        return str;
+    }
 };
 
 class BGSAIWorldLocationFactory : public BSTCreateFactoryManager<BSFixedString, IAIWorldLocation, 16> {

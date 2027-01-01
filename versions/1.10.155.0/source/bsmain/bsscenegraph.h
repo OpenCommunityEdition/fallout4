@@ -14,18 +14,18 @@ public:
     virtual float GetFarDistance();
     virtual float GetNearDistance();
     virtual void SetViewDistanceBasedOnFrameRate(float afTime);
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSSceneGraph(const char * apSceneGraphName, bool abMenuSceneGraph, NiCamera * apCamera);
     virtual ~BSSceneGraph();
     NiNode * GetCameraRoot();
     NiCamera * GetCamera();
     void SetCameraScene();
-    float GetCameraFOV();
-    void SetCurrentFOV(float afFOV);
-    bool QMenuSceneGraph() const;
+    float GetCameraFOV() { return fCurrentFOV; }
+    void SetCurrentFOV(float afFOV) { fCurrentFOV = afFOV; }
+    bool QMenuSceneGraph() const { return bMenuSceneGraph; }
     void SetFarDistancePct(float);
-    void Clear();
-    BSCullingProcess * GetCullingProcess();
+    void Clear() {}
+    BSCullingProcess * GetCullingProcess() { return pCuller; }
     static const NiRTTI ms_RTTI;
     static SettingT<INISettingCollection> fNoLODFarDistanceMin;
     static SettingT<INISettingCollection> fNoLODFarDistanceMax;

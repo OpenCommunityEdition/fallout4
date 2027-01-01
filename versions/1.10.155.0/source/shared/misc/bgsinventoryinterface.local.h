@@ -9,7 +9,7 @@ class TESBoundObject;
 class TESObjectREFR;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class AgentSearchFunctor {
 public:
@@ -22,7 +22,7 @@ private:
     unsigned int uiHandleID;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class SetPlayerHasTakenStackFunctor : public BGSInventoryItem::StackDataWriteFunctor {
 public:

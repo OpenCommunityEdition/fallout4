@@ -7,21 +7,21 @@ namespace BSScript {
 
 namespace Internal {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ScopedVariableLock {
-    ScopedVariableLock(const BSScript::Internal::`anonymous-namespace'::ScopedVariableLock &);
+    ScopedVariableLock(const ScopedVariableLock &);
 public:
-    ScopedVariableLock(BSScript::Variable *, const BSTThreadScrapFunction<void __cdecl(BSScript::Variable &)> &, const BSTThreadScrapFunction<void __cdecl(BSScript::Variable &)> &);
+    ScopedVariableLock(Variable *, const BSTThreadScrapFunction<void __cdecl(Variable &)> &, const BSTThreadScrapFunction<void __cdecl(Variable &)> &);
     ~ScopedVariableLock();
 private:
-    BSScript::Internal::`anonymous-namespace'::ScopedVariableLock & operator=(const BSScript::Internal::`anonymous-namespace'::ScopedVariableLock &);
-    BSScript::Variable * pVariable;  // 0x0
-    const BSTThreadScrapFunction<void __cdecl(BSScript::Variable &)> & LockFunc;  // 0x8
-    const BSTThreadScrapFunction<void __cdecl(BSScript::Variable &)> & UnlockFunc;  // 0x10
+    ScopedVariableLock &operator=(const ScopedVariableLock &);
+    Variable *pVariable;
+    const BSTThreadScrapFunction<void __cdecl(Variable &)> &LockFunc;
+    const BSTThreadScrapFunction<void __cdecl(Variable &)> &UnlockFunc;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace Internal
 

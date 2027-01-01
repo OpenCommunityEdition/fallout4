@@ -10,6 +10,7 @@ struct hkPackedVector3;
 namespace hclNSBoneSpaceDeformer {
 
 struct IgnoreComponent {
+    struct BlendData;
     struct BlockData {
         BlockData(const hkPackedVector3 *);
         void next();
@@ -30,6 +31,7 @@ struct IgnoreComponent {
 };
 
 struct BaseComponent {
+    struct BlendData;
     struct VertexData {
         void initBlend();
         void blend(hclNSBoneSpaceDeformer::BaseComponent::BlendData &);
@@ -42,7 +44,7 @@ struct BaseComponent {
 };
 
 struct PackedBlockData {
-    PackedBlockData(const hkPackedVector3 *);
+    PackedBlockData(const hkPackedVector3 *currentPacked) : m_currentPacked(currentPacked) {}
     void next();
     void unpack(hclNSBoneSpaceDeformer::IgnoreComponent::BlendData &);
     void unpack(hclNSBoneSpaceDeformer::BaseComponent::BlendData &);
@@ -50,7 +52,7 @@ struct PackedBlockData {
 };
 
 struct UnpackedBlockData {
-    UnpackedBlockData(const hkVector4f *);
+    UnpackedBlockData(const hkVector4f *currentUnpacked) : m_currentUnpacked(currentUnpacked) {}
     void next();
     void unpack(hclNSBoneSpaceDeformer::IgnoreComponent::BlendData &);
     void unpack(hclNSBoneSpaceDeformer::BaseComponent::BlendData &);

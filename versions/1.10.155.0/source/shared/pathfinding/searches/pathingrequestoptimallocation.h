@@ -11,14 +11,14 @@ public:
     PathingRequestOptimalLocation(const PathingRequestOptimalLocation & aRequest);
     PathingRequestOptimalLocation();
     PathingRequestOptimalLocation & operator=(const PathingRequestOptimalLocation & aRequest);
-    void SetMinDistance(float afDistance);
-    void SetMaxDistance(float afDistance);
-    void SetAbsoluteMinDistance(float afDistance);
-    void SetAbsoluteMaxDistance(float afDistance);
-    float GetMinDistance() const;
-    float GetMaxDistance() const;
-    float GetAbsoluteMinDistance() const;
-    float GetAbsoluteMaxDistance() const;
+    void SetMinDistance(float afDistance) { fMinDistance = afDistance; }
+    void SetMaxDistance(float afDistance) { fMaxDistance = afDistance; }
+    void SetAbsoluteMinDistance(float afDistance) { fAbsoluteMinDistance = afDistance; }
+    void SetAbsoluteMaxDistance(float afDistance) { fAbsoluteMaxDistance = afDistance; }
+    float GetMinDistance() const { return fMinDistance; }
+    float GetMaxDistance() const { return fMaxDistance; }
+    float GetAbsoluteMinDistance() const { return fAbsoluteMinDistance; }
+    float GetAbsoluteMaxDistance() const { return fAbsoluteMaxDistance; }
     virtual void CopyTo(BSPathingRequest * apDest) const;
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

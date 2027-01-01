@@ -15,6 +15,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_ui {
+
+extern const Scaleform::GFx::AS3::TypeInfo ContextMenuBuiltInItemsTI;
+
+}  // namespace fl_ui
+
 namespace Instances {
 
 namespace fl_ui {
@@ -24,7 +30,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_ui::ContextMenuBuiltInItems ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_ui::ContextMenuBuiltInItemsTI; }
 protected:
     ContextMenuBuiltInItems(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

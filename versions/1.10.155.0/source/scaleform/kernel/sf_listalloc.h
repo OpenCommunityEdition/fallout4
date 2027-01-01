@@ -1,69 +1,134 @@
 #pragma once
-
-namespace Scaleform { template <class T, int U, class V> class ListAllocBase; template <class T, int U, int V> class ListAllocDH; template <class T, int U, int V> class ListAllocLH; template <class T, int U, int V> class ListAllocLH_POD; template <class T, int U> struct AllocatorDH; template <class T, int U> struct AllocatorLH; template <class T, int U> struct AllocatorLH_POD; }
+#include "scaleform/kernel/sf_types.h"
+#include "scaleform/kernel/sf_allocator.h"
 
 namespace Scaleform {
 
-template <class T, int U, class V>
+// Allocates single elements from pages of ElementsInPage. Free elements are in a list, and memory is released only all at once.
+template <class T, int ElementsInPage, class Allocator>
 class ListAllocBase {
 public:
     struct PageType {
-        T Data[U];
-        typename Scaleform::ListAllocBase<T, U, V>::PageType * pNext;
+        T Data[ElementsInPage];
+        PageType *pNext;
     };
+
     struct NodeType {
-        typename Scaleform::ListAllocBase<T, U, V>::NodeType * pNext;
+        NodeType *pNext;
     };
+
     typedef T ValueType;
-    typedef V AllocatorType;
-    typedef Scaleform::ListAllocBase<T, U, V> SelfType;
-private:
-    ListAllocBase(const Scaleform::ListAllocBase<T, U, V> &);
-public:
-    ListAllocBase();
+    typedef Allocator AllocatorType;
+    typedef ListAllocBase<T, ElementsInPage, Allocator> SelfType;
+
 protected:
-    ListAllocBase(void *);
+    ListAllocBase(void *pheap) : FirstPage(0), LastPage(0), NumElementsInPage(ElementsInPage), FirstEmptySlot(0), pHeapOrPtr(pheap) { }
+
 public:
-    ~ListAllocBase();
-    void ClearAndRelease();
-    unsigned __int64 GetNumBytes() const;
-    T * Alloc(const T &);
-    T * Alloc();
-    void Free(T *);
+    ListAllocBase() : FirstPage(0), LastPage(0), NumElementsInPage(ElementsInPage), FirstEmptySlot(0), pHeapOrPtr(this) { }
+    ~ListAllocBase() { freeMem(); }
+
+    void ClearAndRelease() {
+        freeMem();
+        FirstPage = LastPage = 0;
+        NumElementsInPage = ElementsInPage;
+        FirstEmptySlot = 0;
+    }
+
+    UPInt GetNumBytes() const {
+        UPInt bytes = 0;
+        for (const PageType *page = FirstPage; page; page = page->pNext)
+            bytes += sizeof(PageType);
+        return bytes;
+    }
+
+    T *Alloc() {
+        T *ptr = allocate();
+        Allocator::Construct(ptr);
+        return ptr;
+    }
+
+    T *Alloc(const T &v) {
+        T *ptr = allocate();
+        Allocator::Construct(ptr, v);
+        return ptr;
+    }
+
+    // The element must come from this allocator.
+    void Free(T *ptr) {
+        Allocator::Destruct(ptr);
+        ((NodeType *)ptr)->pNext = FirstEmptySlot;
+        FirstEmptySlot = (NodeType *)ptr;
+    }
+
 private:
-    const Scaleform::ListAllocBase<T, U, V> & operator=(Scaleform::ListAllocBase<T, U, V> &);
-    T * allocate();
-    void freeMem();
-    typename Scaleform::ListAllocBase<T, U, V>::PageType * FirstPage;
-    typename Scaleform::ListAllocBase<T, U, V>::PageType * LastPage;
-    unsigned int NumElementsInPage;
-    typename Scaleform::ListAllocBase<T, U, V>::NodeType * FirstEmptySlot;
-    void * pHeapOrPtr;
+    ListAllocBase(const SelfType &);
+    const SelfType &operator=(SelfType &);
+
+    T *allocate() {
+        T *ret;
+        if (FirstEmptySlot) {
+            ret = (T *)FirstEmptySlot;
+            FirstEmptySlot = FirstEmptySlot->pNext;
+            return ret;
+        }
+        if (NumElementsInPage < ElementsInPage) {
+            ret = &LastPage->Data[NumElementsInPage];
+            ++NumElementsInPage;
+            return ret;
+        }
+        PageType *newPage = (PageType *)Allocator::Alloc(pHeapOrPtr, sizeof(PageType), __FILE__, __LINE__);
+        newPage->pNext = 0;
+        if (LastPage) {
+            LastPage->pNext = newPage;
+            LastPage = newPage;
+        } else {
+            FirstPage = LastPage = newPage;
+        }
+        NumElementsInPage = 1;
+        return LastPage->Data;
+    }
+
+    void freeMem() {
+        PageType *page = FirstPage;
+        while (page) {
+            PageType *next = page->pNext;
+            Allocator::Free(page);
+            page = next;
+        }
+    }
+
+    PageType *FirstPage;
+    PageType *LastPage;
+    unsigned NumElementsInPage;
+    NodeType *FirstEmptySlot;
+    void *pHeapOrPtr;
 };
 
-template <class T, int U, int V>
-class ListAllocLH_POD : public Scaleform::ListAllocBase<T, 127, Scaleform::AllocatorLH_POD<T, V> > {
+template <class T, int ElementsInPage = 127, int SID = 2>
+class ListAllocLH_POD : public ListAllocBase<T, ElementsInPage, AllocatorLH_POD<T, SID> > {
 public:
-    typedef Scaleform::ListAllocLH_POD<T, 127, V> SelfType;
+    typedef ListAllocLH_POD<T, ElementsInPage, SID> SelfType;
     typedef T ValueType;
-    typedef Scaleform::AllocatorLH_POD<T, V> AllocatorType;
+    typedef AllocatorLH_POD<T, SID> AllocatorType;
 };
 
-template <class T, int U, int V>
-class ListAllocLH : public Scaleform::ListAllocBase<T, 127, Scaleform::AllocatorLH<T, 2> > {
+template <class T, int ElementsInPage = 127, int SID = 2>
+class ListAllocLH : public ListAllocBase<T, ElementsInPage, AllocatorLH<T, SID> > {
 public:
-    typedef Scaleform::ListAllocLH<T, 127, 2> SelfType;
+    typedef ListAllocLH<T, ElementsInPage, SID> SelfType;
     typedef T ValueType;
-    typedef Scaleform::AllocatorLH<T, 2> AllocatorType;
+    typedef AllocatorLH<T, SID> AllocatorType;
 };
 
-template <class T, int U, int V>
-class ListAllocDH : public Scaleform::ListAllocBase<T, U, Scaleform::AllocatorDH<T, V> > {
+template <class T, int ElementsInPage = 127, int SID = 2>
+class ListAllocDH : public ListAllocBase<T, ElementsInPage, AllocatorDH<T, SID> > {
 public:
-    typedef Scaleform::ListAllocDH<T, U, V> SelfType;
+    typedef ListAllocDH<T, ElementsInPage, SID> SelfType;
     typedef T ValueType;
-    typedef Scaleform::AllocatorDH<T, V> AllocatorType;
-    // TODO ListAllocDH: DEPENDENT ListAllocDH(DEPENDENT *)
+    typedef AllocatorDH<T, SID> AllocatorType;
+
+    ListAllocDH(void *pheap) : ListAllocBase<T, ElementsInPage, AllocatorDH<T, SID> >(pheap) { }
 };
 
 }  // namespace Scaleform

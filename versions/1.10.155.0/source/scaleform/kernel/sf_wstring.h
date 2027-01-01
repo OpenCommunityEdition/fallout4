@@ -25,8 +25,8 @@ public:
     bool Resize(unsigned __int64);
     void Clear();
     const wchar_t * ToWStr() const;
-    unsigned __int64 GetLength() const;
-    wchar_t * GetBuffer() const;
+    unsigned __int64 GetLength() const { return Length; }
+    wchar_t * GetBuffer() const { return pText; }
     wchar_t & operator[](unsigned __int64);
     wchar_t operator[](unsigned __int64) const;
     Scaleform::WStringBuffer & operator=(const char *);

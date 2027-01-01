@@ -2,21 +2,17 @@
 #include "havok/behavior/behavior/variables/hkbvariablebindingsetutils.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
+#include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 class hkbVariableInfo;
 struct hkContainerHeapAllocator;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BindingInfo : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BindingInfo);
     void prepare(const hkbSyncVariableSetup &);
     hkbSyncVariableSetup m_patchedVariableSetup;  // 0x10
     hkbVariableBindingSet m_patchedBindingSet;  // 0x60
@@ -26,4 +22,4 @@ public:
     hkArray<hkbVariableInfo, hkContainerHeapAllocator> m_characterPropertyInfos;  // 0xb8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

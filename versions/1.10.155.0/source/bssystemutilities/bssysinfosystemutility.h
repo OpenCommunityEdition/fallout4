@@ -31,8 +31,8 @@ public:
     };
     virtual ~BSSysInfoSystemUtility();
 private:
-    virtual void DoInitialize();
-    virtual void DoDestroy();
+    virtual void DoInitialize() {}
+    virtual void DoDestroy() {}
 public:
     static BSSysInfoSystemUtility & QInstance();
     void Initialize();

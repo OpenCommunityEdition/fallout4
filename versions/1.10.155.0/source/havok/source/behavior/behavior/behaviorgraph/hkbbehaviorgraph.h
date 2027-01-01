@@ -1,7 +1,10 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
+#include "havok/source/behavior/behavior/linker/hkbsymbolidmap.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
@@ -45,13 +48,13 @@ public:
     class GenerateWorkingData {
     public:
         typedef hkPointerMap<hkbNode *, hkbGeneratorOutput *, hkContainerHeapAllocator> NodeToOutputMap;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        GenerateWorkingData(hkbBehaviorGraph &, const hkbContext &, hkbGeneratorOutput &, float);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GenerateWorkingData);
+
+        GenerateWorkingData(hkbBehaviorGraph &behaviorGraph, const hkbContext &context, hkbGeneratorOutput &output, float timeOffset)
+            : m_behaviorGraph(behaviorGraph), m_context(context), m_output(output), m_outputTracksBuffer(0),
+              m_outputTracksBufferOffset(0), m_timeOffsets(0), m_nextData(0), m_timeOffset(timeOffset), m_nodeIndex(0),
+              m_currentSpuPartitionIndex(-1), m_setCharacterPose(true), m_initAtStartUp(true) {}
+
         hkPointerMap<hkbNode *, hkbGeneratorOutput *, hkContainerHeapAllocator> m_nodeToOutputMap;  // 0x0
         hkbBehaviorGraph & m_behaviorGraph;  // 0x10
         const hkbContext & m_context;  // 0x18
@@ -67,12 +70,7 @@ public:
         bool m_initAtStartUp;  // 0x53
     };
     struct StateMachineInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(StateMachineInfo);
         hkbStateMachine * m_stateMachineTemplate;  // 0x0
         hkbBehaviorGraph * m_behaviorTemplate;  // 0x8
         hkArray<short, hkContainerHeapAllocator> * m_eventlessGlobalTransitions;  // 0x10
@@ -83,13 +81,8 @@ public:
     };
     class GlobalTransitionData : public hkReferencedObject {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void * p, void * nbytes);
-        static void operator delete(void * p, unsigned __int64 nbytes);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        GlobalTransitionData();
+        HK_DECLARE_CLASS_ALLOCATOR(GlobalTransitionData);
+        GlobalTransitionData() {}
         virtual ~GlobalTransitionData();
         hkArray<hkbBehaviorGraph::StateMachineInfo, hkContainerHeapAllocator> m_stateMachineInfos;  // 0x10
         hkArray<int, hkContainerHeapAllocator> m_eventlessGlobalTransitionStateMachineIndices;  // 0x20
@@ -99,14 +92,15 @@ public:
     };
     typedef hkArray<hkbNodeInfo *, hkContainerHeapAllocator> NodeList;
     typedef hkPointerMap<const hkbNode *, int, hkContainerHeapAllocator> NodeToIndexMap;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorGraph);
     static const hkClass & staticClass();
-    hkbBehaviorGraph(hkFinishLoadedObjectFlag);
+
+    hkbBehaviorGraph(hkFinishLoadedObjectFlag flag)
+        : hkbGenerator(flag), m_uniqueIdPool(flag), m_mirroredExternalIdMap(flag), m_rootGenerator(flag), m_data(flag), m_template(flag),
+          m_globalTransitionData(flag), m_eventIdMap(flag), m_attributeIdMap(flag), m_variableIdMap(flag), m_characterPropertyIdMap(flag),
+          m_recentlyCreatedClones(flag), m_intermediateOutputSizes(flag), m_jobs(flag), m_allPartitionMemory(flag),
+          m_internalToRootVariableIdMap(flag), m_internalToCharacterCharacterPropertyIdMap(flag), m_internalToRootAttributeIdMap(flag) {}
+
 private:
     hkbBehaviorGraph(hkbGenerator *, hkbBehaviorGraphData *, bool);
 public:
@@ -138,7 +132,7 @@ public:
     hkbBehaviorGraphData * getData() const;
     void setData(hkbBehaviorGraphData *);
     void initVariablesBeforeActivate();
-    hkbVariableValueSet * accessVariableValues();
+    hkbVariableValueSet * accessVariableValues() { return m_variableValueSet; }
     int getNumAttributes() const;
     int getNumVariables() const;
     int getNumCharacterProperties() const;
@@ -155,8 +149,8 @@ public:
     int getMirroredExternalEventId(int) const;
     bool isLinked() const;
     void setIsLinked(bool linked);
-    hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes();
-    const hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() const;
+    hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() { return *m_activeNodes; }
+    const hkArray<hkbNodeInfo *, hkContainerHeapAllocator> & getActiveNodes() const { return *m_activeNodes; }
     void preGenerate(hkbBehaviorGraph::GenerateWorkingData &, bool, bool);
     void postGenerate(hkbBehaviorGraph::GenerateWorkingData &);
     void setActiveGeneratorLocalTime(const hkbContext &, hkbGenerator *, float);
@@ -168,13 +162,13 @@ public:
     hkbStateListener * getOrCreateStateListenerClone(hkbStateListener *);
     void deleteNodeClone(hkbNode *) const;
     hkbNode * getNodeTemplate(const hkbNode *) const;
-    bool isShallowClone() const;
+    bool isShallowClone() const { return m_nodeTemplateToCloneMap != 0; }
     void setStateOfStateMachine(hkbBehaviorGraph *, hkbStateMachine *, int, const hkbContext &, bool, bool, bool);
     void initializeGlobalTransitionData();
     void setGlobalTransitionData(hkbBehaviorGraph::GlobalTransitionData *);
     const hkbBehaviorGraph::GlobalTransitionData * getGlobalTransitionData() const;
-    const hkArray<hkbGenerateNodesJob *, hkContainerHeapAllocator> & getBehaviorJobs() const;
-    hkPseudoRandomGenerator * getPseudoRandomGenerator() const;
+    const hkArray<hkbGenerateNodesJob *, hkContainerHeapAllocator> & getBehaviorJobs() const { return m_jobs; }
+    hkPseudoRandomGenerator * getPseudoRandomGenerator() const { return m_pseudoRandomGenerator; }
     void computeUniqueNodeIds(int &);
     hkbStateMachine * getStateMachineTemplateFromId(unsigned short) const;
     hkbBehaviorGraph * getBehaviorTemplateFromStateMachineTemplate(hkbStateMachine *) const;

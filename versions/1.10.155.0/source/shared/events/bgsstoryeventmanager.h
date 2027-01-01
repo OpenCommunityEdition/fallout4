@@ -4,6 +4,8 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
+#include "shared/events/bgsstoryevent.h"
+#include "shared/events/bgsstoryeventmember.h"
 
 class BGSLoadGameBuffer;
 class BGSRegisteredStoryEvent;
@@ -21,9 +23,9 @@ public:
     BGSRegisteredStoryEvent(const char * apName, unsigned int auiUniqueID, BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> * apMemberArray, bool abImmediate);
     BGSRegisteredStoryEvent();
     const char * QName() const;
-    unsigned int QUniqueID() const;
-    bool QImmediate() const;
-    const BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> * QMemberArray() const;
+    unsigned int QUniqueID() const { return uiUniqueID; }
+    bool QImmediate() const { return bImmediate; }
+    const BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> * QMemberArray() const { return pMemberArray; }
     const BGSStoryEventMember * GetMemberByID(unsigned int auiMemberID) const;
 protected:
     unsigned int uiUniqueID;  // 0x0
@@ -37,13 +39,19 @@ public:
     BGSStoryEventManager();
     ~BGSStoryEventManager();
     unsigned int RegisterEvent(const char * apName, const char * apUniqueID, BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> * apMemberArray, bool abImmediate);
-    unsigned int QEventCount() const;
+    unsigned int QEventCount() const { return RegisteredEventArray.QSize(); }
     const BGSRegisteredStoryEvent * GetEventData(unsigned int auiIndex) const;
     unsigned int GetEventIndex(unsigned int auiUniqueID) const;
     unsigned int GetEventMemberIndex(unsigned int auiEventIndex, unsigned int auiMemberUniqueID) const;
     const BSTArray<BGSStoryEventMember, BSTArrayHeapAllocator> * GetEventMemberArray(unsigned int auiIndex) const;
     void BuildDisplayStringsForEvent(char (*apBuffer)[260], const BGSStoryEvent & arEvent);
     void BuildDisplayStringForEvent(char * apBuffer, unsigned int auiBufSize, const BGSStoryEvent & arEvent);
+
+    template <class T>
+    unsigned int AddEvent(const T &arEvent) {
+        return AddEvent(T::QIndex(), &arEvent);
+    }
+
 protected:
     unsigned int AddEvent(unsigned int auiIndex, const void * apEvent);
 public:

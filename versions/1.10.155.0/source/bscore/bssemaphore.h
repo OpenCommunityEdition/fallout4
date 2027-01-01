@@ -26,7 +26,7 @@ class BSCountedSemaphore : protected BSSemaphoreBase {
 public:
     BSCountedSemaphore(int aiCount, int aiMaxCount);
     BSCountedSemaphore();
-    int QCount();
+    int QCount() { return iCount; }
     int QMaxCount();
     int Signal(int);
     int Signal();

@@ -24,7 +24,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BSJobs { class JobList; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct UpdateAllDecalsRefFunctor : public TESObjectCELL::IDecalRefFunctor {
     virtual BSContainer::ForEachResult operator()(TESObjectREFR *) const;
@@ -42,12 +42,12 @@ public:
         AutoLock(NiNode &);
         ~AutoLock();
     private:
-        `anonymous-namespace'::BSChildLockExtra * pLock;  // 0x0
+        BSChildLockExtra *pLock;
     };
     BSChildLockExtra();
     virtual ~BSChildLockExtra();
 private:
-    BSSpinLock Lock;  // 0x18
+    BSSpinLock Lock;
 };
 
 class QueuedAttachData {
@@ -58,12 +58,12 @@ public:
     void PerformAttach(const NiPointer<NiNode> &, void (*)(TESObjectREFR &, NiNode *, bool)) const;
 private:
     bool VerifyChildHasNotMoved() const;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hChildRef;  // 0x0
-    bool RunMultiboundTest;  // 0x4
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hChildRef;
+    bool RunMultiboundTest;
 };
 
 class QueuedNodeAttaches {
-    QueuedNodeAttaches(const `anonymous-namespace'::QueuedNodeAttaches &);
+    QueuedNodeAttaches(const QueuedNodeAttaches &);
 public:
     QueuedNodeAttaches(const NiPointer<NiNode> &);
     void QParent(NiPointer<NiNode> &) const;
@@ -72,15 +72,15 @@ public:
     void UnqueueAttach(TESObjectREFR &);
     void PerformAttaches() const;
 private:
-    `anonymous-namespace'::QueuedNodeAttaches & operator=(const `anonymous-namespace'::QueuedNodeAttaches &);
-    static bool FindAttachData(const `anonymous-namespace'::QueuedAttachData &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &);
-    const NiPointer<NiNode> spParentNode;  // 0x0
-    void (*pAttachFunc)(TESObjectREFR &, NiNode *, bool);  // 0x8
-    BSTObjectArena<QueuedAttachData, BSTObjectArenaHeapAlloc, 128> ChildrenToAttach;  // 0x10
+    QueuedNodeAttaches &operator=(const QueuedNodeAttaches &);
+    static bool FindAttachData(const QueuedAttachData &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &);
+    const NiPointer<NiNode> spParentNode;
+    void (*pAttachFunc)(TESObjectREFR &, NiNode *, bool);
+    BSTObjectArena<QueuedAttachData, BSTObjectArenaHeapAlloc, 128> ChildrenToAttach;
 };
 
 class QueuedCellAttachManager : public BSTSingletonSDM<QueuedCellAttachManager, BSTSingletonSDMOpStaticBuffer> {
-    QueuedCellAttachManager(const `anonymous-namespace'::QueuedCellAttachManager &);
+    QueuedCellAttachManager(const QueuedCellAttachManager &);
 public:
     QueuedCellAttachManager();
     void Clear();
@@ -90,23 +90,23 @@ public:
     bool DispatchToJobs(void (*)(TESObjectREFR &, NiNode *, bool), BSJobs::JobList &);
     void PerformAttaches(void (*)(TESObjectREFR &, NiNode *, bool));
 private:
-    `anonymous-namespace'::QueuedCellAttachManager & operator=(const `anonymous-namespace'::QueuedCellAttachManager &);
+    QueuedCellAttachManager &operator=(const QueuedCellAttachManager &);
     void ClearImpl();
     void QueueAttachImpl(const NiPointer<NiNode> &, TESObjectREFR &, const bool);
     void UnqueueAttachImpl(TESObjectREFR &, NiPointer<NiNode> &);
     static bool FindAttachList(const std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> > &, const NiPointer<NiNode> &);
     static void RunCellAttachJob(void *);
-    BSTArray<std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> >, BSTArrayHeapAllocator> QueuedAttaches;  // 0x8
-    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;  // 0x20
-    BSNonReentrantSpinLock DataLock;  // 0x50
+    BSTArray<std::unique_ptr<QueuedNodeAttaches, std::default_delete<QueuedNodeAttaches> >, BSTArrayHeapAllocator> QueuedAttaches;
+    BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int, BSTDefaultScatterTable> QueuedReferenceMap;
+    BSNonReentrantSpinLock DataLock;
 };
 
 struct FindUserControlledClipGenerator {
-    FindUserControlledClipGenerator(const `anonymous-namespace'::FindUserControlledClipGenerator &);
+    FindUserControlledClipGenerator(const FindUserControlledClipGenerator &);
     FindUserControlledClipGenerator();
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
-    `anonymous-namespace'::FindUserControlledClipGenerator & operator=(const `anonymous-namespace'::FindUserControlledClipGenerator &);
-    bool bHasUserControlledGenerator;  // 0x0
+    FindUserControlledClipGenerator &operator=(const FindUserControlledClipGenerator &);
+    bool bHasUserControlledGenerator;
 };
 
 enum LoadedRefArrayRefOp {
@@ -116,4 +116,4 @@ enum LoadedRefArrayRefOp {
     REMOVE_MOVING_REF,
 };
 
-}  // namespace `anonymous-namespace'
+}

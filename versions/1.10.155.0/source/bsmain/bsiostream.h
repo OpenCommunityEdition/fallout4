@@ -16,7 +16,7 @@ struct BSIOStreamTraits {
     BSIOStreamTraits();
     ~BSIOStreamTraits();
     const BSIOStreamTraits & operator=(const BSIOStreamTraits &);
-    bool QValid() const;
+    bool QValid() const { return bValid; }
     unsigned int QTotalSize() const;
     const char * QFileName() const;
     void CloseStream();

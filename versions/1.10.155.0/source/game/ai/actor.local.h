@@ -49,43 +49,43 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AddPackagesToListFunc : public PackageList::IPackageVisitor {
 private:
-    AddPackagesToListFunc(const `anonymous-namespace'::AddPackagesToListFunc &);
+    AddPackagesToListFunc(const AddPackagesToListFunc &);
     AddPackagesToListFunc();
 public:
     AddPackagesToListFunc(BSScrapArray<TESPackage *> &);
     virtual BSContainer::ForEachResult VisitPackage(TESPackage *);
     BSContainer::ForEachResult operator()(TESPackage *);
 private:
-    const `anonymous-namespace'::AddPackagesToListFunc & operator=(const `anonymous-namespace'::AddPackagesToListFunc &);
+    const AddPackagesToListFunc & operator=(const AddPackagesToListFunc &);
     BSScrapArray<TESPackage *> & rListA;  // 0x8
 };
 
 class AliasAddPackagesToListFunc : public TESObjectREFRDef::IAliasFunctor {
-    AliasAddPackagesToListFunc(const `anonymous-namespace'::AliasAddPackagesToListFunc &);
+    AliasAddPackagesToListFunc(const AliasAddPackagesToListFunc &);
     AliasAddPackagesToListFunc();
 public:
     AliasAddPackagesToListFunc(BSScrapArray<TESPackage *> &, const TESPackage &);
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
     bool QFoundAlias();
 private:
-    const `anonymous-namespace'::AliasAddPackagesToListFunc & operator=(const `anonymous-namespace'::AliasAddPackagesToListFunc &);
+    const AliasAddPackagesToListFunc & operator=(const AliasAddPackagesToListFunc &);
     BSScrapArray<TESPackage *> & rListA;  // 0x8
     const TESPackage & rCurrentPackage;  // 0x10
     bool bFoundAlias;  // 0x18
 };
 
 class DeathItemAdder : public TESObjectREFRDef::IAliasFunctor {
-    DeathItemAdder(const `anonymous-namespace'::DeathItemAdder &);
+    DeathItemAdder(const DeathItemAdder &);
 public:
     DeathItemAdder(Actor &);
     bool QAdded() const;
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
-    `anonymous-namespace'::DeathItemAdder & operator=(const `anonymous-namespace'::DeathItemAdder &);
+    DeathItemAdder & operator=(const DeathItemAdder &);
     Actor & rActor;  // 0x8
     bool bAdded;  // 0x10
 };
@@ -99,30 +99,30 @@ struct QualifyAsCurrentPackage : public PackageList::IPackageVisitor {
 
 struct RemoveSinksVisitor {
 private:
-    RemoveSinksVisitor(const `anonymous-namespace'::RemoveSinksVisitor &);
+    RemoveSinksVisitor(const RemoveSinksVisitor &);
 public:
     RemoveSinksVisitor(Actor &);
     void operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &) const;
 private:
-    `anonymous-namespace'::RemoveSinksVisitor & operator=(const `anonymous-namespace'::RemoveSinksVisitor &);
+    RemoveSinksVisitor & operator=(const RemoveSinksVisitor &);
 public:
     Actor & rActor;  // 0x0
 };
 
 struct GetActiveGraphInfoFunctor {
 private:
-    GetActiveGraphInfoFunctor(const `anonymous-namespace'::GetActiveGraphInfoFunctor &);
+    GetActiveGraphInfoFunctor(const GetActiveGraphInfoFunctor &);
 public:
     GetActiveGraphInfoFunctor(NiTransform &);
     void operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &) const;
 private:
-    `anonymous-namespace'::GetActiveGraphInfoFunctor & operator=(const `anonymous-namespace'::GetActiveGraphInfoFunctor &);
+    GetActiveGraphInfoFunctor & operator=(const GetActiveGraphInfoFunctor &);
 public:
     NiTransform & rCharacterRootTransform;  // 0x0
     bool bWrote;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FlagRestartMagicShaderForActorFunctor {
 public:
@@ -274,7 +274,7 @@ public:
     bool bSteal;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ProcessDamageImpactsVisitor {
 public:
@@ -285,18 +285,18 @@ private:
 };
 
 class FindActorsToRespondToCrimeinHighListVisitor {
-    FindActorsToRespondToCrimeinHighListVisitor(const `anonymous-namespace'::FindActorsToRespondToCrimeinHighListVisitor &);
+    FindActorsToRespondToCrimeinHighListVisitor(const FindActorsToRespondToCrimeinHighListVisitor &);
 public:
     FindActorsToRespondToCrimeinHighListVisitor(BSScrapArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > > &, const Crime &);
     bool operator()(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &);
 private:
-    `anonymous-namespace'::FindActorsToRespondToCrimeinHighListVisitor & operator=(const `anonymous-namespace'::FindActorsToRespondToCrimeinHighListVisitor &);
+    FindActorsToRespondToCrimeinHighListVisitor & operator=(const FindActorsToRespondToCrimeinHighListVisitor &);
     BSScrapArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > > & arActorArray;  // 0x0
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spCriminal;  // 0x8
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spTarget;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct FindNPCActorInFactionFunctor {
     FindNPCActorInFactionFunctor(TESFaction * apFaction);
@@ -306,20 +306,20 @@ struct FindNPCActorInFactionFunctor {
     TESFaction * pFaction;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CalculateFactionFightReactionFunctor {
     BSContainer::ForEachResult operator()(unsigned int, const NiPointer<ActorKnowledge> &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class ClearMagicNodeVisitor {
 public:
     bool operator()(MagicCaster * apCaster);
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class DefaultMessageMap : public ActorMovementMessageMap<16>, public BSTSingletonSDM<DefaultMessageMap, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -328,23 +328,23 @@ public:
 
 struct OnWarpToMultipleAdapter {
 private:
-    OnWarpToMultipleAdapter(const `anonymous-namespace'::OnWarpToMultipleAdapter &);
+    OnWarpToMultipleAdapter(const OnWarpToMultipleAdapter &);
 public:
     OnWarpToMultipleAdapter(Actor &);
     BSContainer::ForEachResult operator()(const MovementMessageWarpToLocation &);
 private:
-    const `anonymous-namespace'::OnWarpToMultipleAdapter & operator=(const `anonymous-namespace'::OnWarpToMultipleAdapter &);
+    const OnWarpToMultipleAdapter & operator=(const OnWarpToMultipleAdapter &);
     Actor & rActor;  // 0x0
 };
 
 class GetClothingValueVisitor {
-    GetClothingValueVisitor(const `anonymous-namespace'::GetClothingValueVisitor &);
+    GetClothingValueVisitor(const GetClothingValueVisitor &);
 public:
     GetClothingValueVisitor(float, float);
     float QTotal() const;
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
-    `anonymous-namespace'::GetClothingValueVisitor & operator=(const `anonymous-namespace'::GetClothingValueVisitor &);
+    GetClothingValueVisitor & operator=(const GetClothingValueVisitor &);
     float fTotal;  // 0x0
     float fArmorScale;  // 0x4
     float fArmorBase;  // 0x8
@@ -352,12 +352,12 @@ private:
 
 struct SetSubGraphFloatVariableFunctor {
 private:
-    SetSubGraphFloatVariableFunctor(const `anonymous-namespace'::SetSubGraphFloatVariableFunctor &);
+    SetSubGraphFloatVariableFunctor(const SetSubGraphFloatVariableFunctor &);
 public:
     SetSubGraphFloatVariableFunctor(const BSFixedString &, float);
     BSContainer::ForEachResult operator()(BSAnimationGraphManager &);
 private:
-    `anonymous-namespace'::SetSubGraphFloatVariableFunctor & operator=(const `anonymous-namespace'::SetSubGraphFloatVariableFunctor &);
+    SetSubGraphFloatVariableFunctor & operator=(const SetSubGraphFloatVariableFunctor &);
     AnimationSystemUtils::SetGraphVariableFunctor<float> SetVariableFunctor;  // 0x0
 };
 
@@ -368,4 +368,4 @@ public:
     bool CanBePickpocketed;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

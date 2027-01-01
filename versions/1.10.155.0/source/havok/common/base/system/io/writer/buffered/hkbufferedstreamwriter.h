@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
@@ -7,12 +8,7 @@ struct hkResult;
 
 class hkBufferedStreamWriter : public hkStreamWriter {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkBufferedStreamWriter);
     hkBufferedStreamWriter(void *, int, hkBool);
     hkBufferedStreamWriter(hkStreamWriter *, int);
     virtual ~hkBufferedStreamWriter();
@@ -23,12 +19,12 @@ public:
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const;
     virtual hkBool isBuffered() const;
-    virtual const hkClass * getClassType() const;
+    virtual const hkClass *getClassType() const;
 protected:
     int flushBuffer();
-    hkStreamWriter * m_stream;  // 0x10
-    char * m_buf;  // 0x18
-    int m_bufSize;  // 0x20
-    int m_bufCapacity;  // 0x24
-    hkBool m_ownBuffer;  // 0x28
+    hkStreamWriter *m_stream;
+    char *m_buf;
+    int m_bufSize;
+    int m_bufCapacity;
+    hkBool m_ownBuffer;
 };

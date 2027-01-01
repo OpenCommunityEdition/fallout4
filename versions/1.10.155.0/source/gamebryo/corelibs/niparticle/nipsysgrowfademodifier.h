@@ -12,19 +12,19 @@ class NiStream;
 
 class NiPSysGrowFadeModifier : public NiPSysModifier {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysGrowFadeModifier * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysGrowFadeModifier *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysGrowFadeModifier();
 public:
-    NiPSysGrowFadeModifier(const char * pcName, float fGrowTime, unsigned short usGrowGeneration, float fFadeTime, unsigned short usFadeGeneration, float fBaseScale);
+    NiPSysGrowFadeModifier(const char *pcName, float fGrowTime, unsigned short usGrowGeneration, float fFadeTime, unsigned short usFadeGeneration, float fBaseScale);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
     float GetGrowTime() const;
     void SetGrowTime(float);
@@ -36,9 +36,9 @@ public:
     void SetFadeGeneration(unsigned short);
     static const NiRTTI ms_RTTI;
 protected:
-    float m_fGrowTime;  // 0x30
-    unsigned short m_usGrowGeneration;  // 0x34
-    float m_fFadeTime;  // 0x38
-    unsigned short m_usFadeGeneration;  // 0x3c
-    float m_fBaseScale;  // 0x40
+    float m_fGrowTime;
+    unsigned short m_usGrowGeneration;
+    float m_fFadeTime;
+    unsigned short m_usFadeGeneration;
+    float m_fBaseScale;
 };

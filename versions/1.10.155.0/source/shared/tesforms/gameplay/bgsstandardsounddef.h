@@ -18,11 +18,11 @@ public:
             PlaybackPOD();
             bool operator!=(const BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD &) const;
             bool operator==(const BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD &) const;
-            char cFrequencyShift;  // 0x0
-            unsigned char cFrequencyVariance;  // 0x1
-            unsigned char ucPriority;  // 0x2
-            unsigned char ucdBStaticAttenuationVariance;  // 0x3
-            unsigned short usmBStaticAttenuation;  // 0x4
+            char cFrequencyShift;
+            unsigned char cFrequencyVariance;
+            unsigned char ucPriority;
+            unsigned char ucdBStaticAttenuationVariance;
+            unsigned short usmBStaticAttenuation;
         };
         SoundPlaybackCharacteristics();
         virtual char GetFrequencyShift() const;
@@ -35,15 +35,15 @@ public:
         void SetStaticAttenuationVariancedB(unsigned char);
         virtual unsigned short GetStaticAttenuation() const;
         void SetStaticAttenuation(unsigned short);
-        static const unsigned char ucMillibelsPerDecibelC;
-        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;  // 0x8
+        static const unsigned char ucMillibelsPerDecibelC = 100;
+        BGSStandardSoundDef::SoundPlaybackCharacteristics::PlaybackPOD Data;
     };
     BGSStandardSoundDef();
     virtual ~BGSStandardSoundDef();
-    virtual void InitItem(TESForm * apOwner);
-    virtual void Load(TESFile * apFile);
+    virtual void InitItem(TESForm *apOwner);
+    virtual void Load(TESFile *apFile);
     static unsigned int GetTypeS();
-    const BGSSoundOutput * QOutputModel() const;
+    const BGSSoundOutput *QOutputModel() const;
     void SetOutputModel(BGSSoundOutput *);
     char GetFrequencyShift() const;
     void SetFrequencyShift(char);
@@ -55,12 +55,12 @@ public:
     void SetStaticAttenuationVariancedB(unsigned char);
     unsigned short GetStaticAttenuation() const;
     void SetStaticAttenuation(unsigned short);
-    unsigned int QFlags() const;
+    unsigned int QFlags() const { return uiFlags; }
     void ClearLoopingFlags();
     void SetSimpleLoop();
     void SetFastEnvelopeLoop();
     void SetSlowEnvelopeLoop();
-    bool IsLoop() const;
+    bool IsLoop() const { return (uiFlags & 0x3800) != 0; }
     bool IsEnvelopeLoop() const;
     bool IsFastEnvelopeLoop() const;
     bool IsSlowEnvelopeLoop() const;
@@ -70,24 +70,24 @@ protected:
     virtual unsigned int DoGetType() const;
     virtual bool DoAudibilityTest(float afDistance) const;
     virtual bool DoResolve(BSISoundDescriptor::Resolution &, float, BSISoundDescriptor::ExtraResolutionData *) const;
-    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> & arResolutionA, BSISoundDescriptor::ExtraResolutionData * apData) const;
+    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
-    unsigned char QBigRumbleSend() const;
+    unsigned char QBigRumbleSend() const { return (uiFlags >> 28) & 0xF; }
     unsigned char QSmallRumbleSend() const;
     unsigned char QSidechainSend() const;
     void SetBigRumbleSend(unsigned char);
     void SetSmallRumbleSend(unsigned char);
     void SetSidechainSend(unsigned char);
-    static const unsigned int uiSidechainSendMaskC;
-    static const unsigned int uiSmallRumbleMaskC;
-    static const unsigned int uiBigRumbleMaskC;
-    static const unsigned int uiRumbleMaskC;
-    static const unsigned char ucMaxRumbleSend;
-    static const unsigned char ucMaxSidechainSend;
-    BSTArray<BSResource::ID, BSTArrayHeapAllocator> FileA;  // 0x18
-    BGSStandardSoundDef::SoundPlaybackCharacteristics Playback;  // 0x30
-    TESCondition * pConditions;  // 0x40
-    BGSSoundOutput * pOutputModel;  // 0x48
-    unsigned int uiFlags;  // 0x50
-    unsigned int uiLastResolvedTo;  // 0x54
+    static const unsigned int uiSidechainSendMaskC = 0xFF0000;
+    static const unsigned int uiSmallRumbleMaskC = 0xF000000;
+    static const unsigned int uiBigRumbleMaskC = 0xF0000000;
+    static const unsigned int uiRumbleMaskC = 0xFF000000;
+    static const unsigned char ucMaxRumbleSend = 15;
+    static const unsigned char ucMaxSidechainSend = 255;
+    BSTArray<BSResource::ID, BSTArrayHeapAllocator> FileA;
+    BGSStandardSoundDef::SoundPlaybackCharacteristics Playback;
+    TESCondition *pConditions;
+    BGSSoundOutput *pOutputModel;
+    unsigned int uiFlags;
+    unsigned int uiLastResolvedTo;
 };

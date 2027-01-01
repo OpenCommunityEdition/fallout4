@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -43,19 +44,28 @@ protected:
     virtual const hkbGeneratorSyncInfo & getFromGeneratorSyncInfo(hkbBehaviorGraph &);
     virtual float getTransitionDuration() const;
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBlendingTransitionEffect);
     static const hkClass & staticClass();
-    hkbBlendingTransitionEffect(hkFinishLoadedObjectFlag);
-    hkbBlendingTransitionEffect(float, unsigned short, hkbBlendingTransitionEffect::EndMode);
+    hkbBlendingTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbTransitionEffect(flag), m_characterPoseAtBeginningOfTransition(flag) {}
+
+    hkbBlendingTransitionEffect(float duration, unsigned short flags, hkbBlendingTransitionEffect::EndMode endMode)
+        : hkbTransitionEffect(HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT), m_duration(duration), m_toGeneratorStartTimeFraction(0.0f),
+          m_flags(flags), m_endMode(endMode), m_blendCurve(hkbBlendCurveUtils::BLEND_CURVE_SMOOTH), m_alignmentBone(-1),
+          m_timeRemaining(0.0f), m_timeInTransition(0.0f),
+          m_toGeneratorSelfTranstitionMode(static_cast<hkbTransitionEffect::SelfTransitionMode>(-1)), m_initializeCharacterPose(false),
+          m_alignThisFrame(false) {}
+
 protected:
     hkbBlendingTransitionEffect(const hkbBlendingTransitionEffect &);
 public:
-    hkbBlendingTransitionEffect();
+
+    hkbBlendingTransitionEffect()
+        : hkbTransitionEffect(HKB_NODE_TYPE_FIRST_TRANSITION_EFFECT), m_duration(0.0f), m_toGeneratorStartTimeFraction(0.0f),
+          m_flags(FLAG_NONE), m_endMode(END_MODE_NONE), m_blendCurve(hkbBlendCurveUtils::BLEND_CURVE_SMOOTH), m_alignmentBone(-1),
+          m_timeRemaining(0.0f), m_timeInTransition(0.0f),
+          m_toGeneratorSelfTranstitionMode(static_cast<hkbTransitionEffect::SelfTransitionMode>(-1)), m_initializeCharacterPose(false),
+          m_alignThisFrame(false) {}
+
     virtual void activate(const hkbContext &);
     void update(const hkbContext &, float, const hkbGenerator *);
     virtual void update(const hkbContext &, float);
@@ -70,7 +80,7 @@ public:
     virtual float getFromGeneratorBlendOutTime();
     virtual float getToGeneratorBlendInTime();
     float QDuration() const;
-    float QTimeInTransition() const;
+    float QTimeInTransition() const { return m_timeInTransition; }
     hkBool QApplySelfTransition() const;
     void SetTransitionPercent(float);
     void SetTimeInTransition(float afTimeInTransition);

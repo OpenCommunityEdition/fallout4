@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 
 class hkBool;
@@ -21,12 +22,7 @@ class hkbLuaBase {
 public:
     class LuaOptions {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LuaOptions);
         LuaOptions(const hkbContext *);
         LuaOptions(const hkbCharacter *, const hkbContext *);
         LuaOptions();
@@ -44,34 +40,19 @@ public:
         const char * m_callerName;  // 0x40
     };
     struct LuaFileInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LuaFileInfo);
         hkStringPtr m_fileName;  // 0x0
         int m_lineNumber;  // 0x8
     };
     class LuaBufferWriter {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LuaBufferWriter);
         LuaBufferWriter(hkArray<char, hkContainerHeapAllocator> *);
         static int write(hkbInternal::lua_State *, const void *, unsigned __int64, void *);
     private:
         hkArray<char, hkContainerHeapAllocator> * m_bytecode;  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbLuaBase);
     static void * initLua();
     static void * openLua();
     static void closeLua(void *);

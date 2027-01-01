@@ -17,18 +17,17 @@ struct hkInternalClassMember;
 
 class hkbDetectCloseToGroundModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDetectCloseToGroundModifier);
     static const hkClass & staticClass();
-    hkbDetectCloseToGroundModifier(hkFinishLoadedObjectFlag);
+    hkbDetectCloseToGroundModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_closeToGroundEvent(flag) {}
 protected:
     hkbDetectCloseToGroundModifier(const hkbDetectCloseToGroundModifier &);
 public:
-    hkbDetectCloseToGroundModifier();
+
+    hkbDetectCloseToGroundModifier()
+        : hkbModifier(HKB_NODE_TYPE_END_OF_SPU_MODIFIERS), m_closeToGroundHeight(0.5f), m_raycastDistanceDown(0.8f),
+          m_collisionFilterInfo(3), m_boneIndex(-1), m_animBoneIndex(-1), m_isCloseToGround(false) {}
+
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

@@ -6,20 +6,20 @@ namespace GameScript { namespace Internal { class LatentPathingCallback; }}
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class SavePathingCallbackFunctor {
-    SavePathingCallbackFunctor(const GameScript::`anonymous-namespace'::SavePathingCallbackFunctor &);
+    SavePathingCallbackFunctor(const SavePathingCallbackFunctor &);
 public:
     SavePathingCallbackFunctor(BSStorage &);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const unsigned int &, const GameScript::Internal::LatentPathingCallback &);
+    BSContainer::ForEachResult operator()(const unsigned int &, const Internal::LatentPathingCallback &);
 private:
-    GameScript::`anonymous-namespace'::SavePathingCallbackFunctor & operator=(const GameScript::`anonymous-namespace'::SavePathingCallbackFunctor &);
-    bool bSuccess;  // 0x0
-    BSStorage & rkStorage;  // 0x8
+    SavePathingCallbackFunctor &operator=(const SavePathingCallbackFunctor &);
+    bool bSuccess;
+    BSStorage &rkStorage;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

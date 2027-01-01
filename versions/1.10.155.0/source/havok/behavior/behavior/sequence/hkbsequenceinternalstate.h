@@ -11,14 +11,12 @@ struct hkInternalClassMember;
 class hkbSequenceInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSequenceInternalState(hkFinishLoadedObjectFlag);
-    hkbSequenceInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSequenceInternalState);
+
+    hkbSequenceInternalState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_nextSampleEvents(flag), m_nextSampleReals(flag), m_nextSampleBools(flag), m_nextSampleInts(flag) {}
+
+    hkbSequenceInternalState() {}
     static const hkInternalClassMember Members[0];
     hkArray<int, hkContainerHeapAllocator> m_nextSampleEvents;  // 0x10
     hkArray<int, hkContainerHeapAllocator> m_nextSampleReals;  // 0x20

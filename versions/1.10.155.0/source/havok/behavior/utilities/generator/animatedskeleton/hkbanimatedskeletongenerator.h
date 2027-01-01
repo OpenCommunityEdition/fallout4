@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/animation/animation/playback/hkaanimatedskeleton.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -14,18 +15,13 @@ struct hkInternalClassMember;
 
 class hkbAnimatedSkeletonGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAnimatedSkeletonGenerator);
     static const hkClass & staticClass();
-    hkbAnimatedSkeletonGenerator(hkFinishLoadedObjectFlag);
+    hkbAnimatedSkeletonGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_animatedSkeleton(flag) {}
 protected:
     hkbAnimatedSkeletonGenerator(const hkbAnimatedSkeletonGenerator &);
 public:
-    hkbAnimatedSkeletonGenerator();
+    hkbAnimatedSkeletonGenerator() : hkbGenerator(HKB_NODE_TYPE_OTHER_GENERATOR) {}
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;

@@ -47,8 +47,8 @@ public:
     };
     class HashFunctor {
     public:
-        unsigned __int64 operator()(const Scaleform::Render::MeshCacheItem::MeshBaseContent &) const;
-        unsigned __int64 operator()(Scaleform::Render::MeshCacheItem *) const;
+        unsigned __int64 operator()(const MeshBaseContent &data) const { return data.HashKey; }
+        unsigned __int64 operator()(MeshCacheItem *data) const { return data->HashKey; }
     };
     typedef Scaleform::Render::MeshCacheItem::MeshBaseContent AltLookupKey;
 private:
@@ -78,6 +78,16 @@ public:
     unsigned int IndexCount;  // 0x4c
     Scaleform::Ptr<Scaleform::Render::Fence> GPUFence;  // 0x50
 };
+
+inline bool operator==(MeshCacheItem *pitem, const MeshCacheItem::MeshBaseContent &content) {
+    if (pitem->MeshCount != (unsigned)content.Meshes.GetSize())
+        return false;
+    for (unsigned i = 0; i < pitem->MeshCount; i++) {
+        if (pitem->pMeshes[i] != content.Meshes[i])
+            return false;
+    }
+    return true;
+}
 
 class MeshCacheListSet {
 public:

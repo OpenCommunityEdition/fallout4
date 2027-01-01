@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbMirroredSkeletonInfo_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbMirroredSkeletonInfo_DefaultStruct {
     float m_mirrorAxis[4];  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

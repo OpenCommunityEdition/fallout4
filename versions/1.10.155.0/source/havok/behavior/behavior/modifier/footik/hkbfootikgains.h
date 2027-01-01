@@ -1,19 +1,20 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
 struct hkInternalClassMember;
 
 struct hkbFootIkGains {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbFootIkGains);
     static const hkClass & staticClass();
-    hkbFootIkGains(hkFinishLoadedObjectFlag);
-    hkbFootIkGains();
+    hkbFootIkGains(hkFinishLoadedObjectFlag flag) {}
+
+    hkbFootIkGains()
+        : m_onOffGain(0.2f), m_groundAscendingGain(1.0f), m_groundDescendingGain(1.0f), m_footPlantedGain(1.0f), m_footRaisedGain(1.0f),
+          m_footLockingGain(1.0f), m_worldFromModelFeedbackGain(0.0f), m_errorUpDownBias(1.0f), m_alignWorldFromModelGain(0.0f),
+          m_hipOrientationGain(0.0f), m_maxKneeAngleDifference(0.0f), m_ankleOrientationGain(0.5f) {}
+
     static const hkInternalClassMember Members[0];
     float m_onOffGain;  // 0x0
     float m_groundAscendingGain;  // 0x4

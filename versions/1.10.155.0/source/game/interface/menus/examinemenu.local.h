@@ -23,11 +23,11 @@ namespace BGSMod { namespace Attachment { class Mod; }}
 namespace BGSTypedFormValuePair { union SharedVal; }
 namespace Scaleform { namespace GFx { class Movie; class Value; }}
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct InspectModeRepeatHandler : public BSInputEventUser {
 protected:
-    InspectModeRepeatHandler(const `anonymous-namespace'::InspectModeRepeatHandler &);
+    InspectModeRepeatHandler(const InspectModeRepeatHandler &);
 public:
     InspectModeRepeatHandler();
     virtual bool ShouldHandleEvent(const InputEvent *);
@@ -36,7 +36,7 @@ public:
     void SetProcessInputEvent(bool);
     const BSFixedString * QLastButtonPressed() const;
 protected:
-    `anonymous-namespace'::InspectModeRepeatHandler & operator=(const `anonymous-namespace'::InspectModeRepeatHandler &);
+    InspectModeRepeatHandler & operator=(const InspectModeRepeatHandler &);
     float RepeatTimer;  // 0x10
     const float fRepeatRate;  // 0x14
     const BSFixedString * pLastEvent;  // 0x18
@@ -63,13 +63,13 @@ public:
 };
 
 class ApplyChangesFunctor : public BGSInventoryItem::StackDataWriteFunctor {
-    ApplyChangesFunctor(const `anonymous-namespace'::ApplyChangesFunctor &);
+    ApplyChangesFunctor(const ApplyChangesFunctor &);
 public:
     ApplyChangesFunctor(TESBoundObject *, BGSObjectInstanceExtra *, const BGSMod::Attachment::Mod *, unsigned char, bool, bool, char);
     virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
     bool QShouldSplitStacks() const;
 private:
-    `anonymous-namespace'::ApplyChangesFunctor & operator=(const `anonymous-namespace'::ApplyChangesFunctor &);
+    ApplyChangesFunctor & operator=(const ApplyChangesFunctor &);
     BGSObjectInstanceExtra * pExtra;  // 0x10
     TESBoundObject * pObject;  // 0x18
     const BGSMod::Attachment::Mod * pMod;  // 0x20
@@ -89,13 +89,13 @@ public:
 };
 
 class MiscItemFinder {
-    MiscItemFinder(const `anonymous-namespace'::MiscItemFinder &);
+    MiscItemFinder(const MiscItemFinder &);
 public:
     MiscItemFinder(ExamineMenu &, TESBoundObject *, Scaleform::GFx::Value *, Scaleform::GFx::Movie &, unsigned int, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *, const BGSInventoryList &);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
     unsigned int QAccountedFor();
 private:
-    `anonymous-namespace'::MiscItemFinder & operator=(const `anonymous-namespace'::MiscItemFinder &);
+    MiscItemFinder & operator=(const MiscItemFinder &);
     BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > RequiredItems;  // 0x0
     TESBoundObject * pSearchIngredient;  // 0x20
     Scaleform::GFx::Value * pOutItemsA;  // 0x28
@@ -141,4 +141,4 @@ public:
     char pText[2048];  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

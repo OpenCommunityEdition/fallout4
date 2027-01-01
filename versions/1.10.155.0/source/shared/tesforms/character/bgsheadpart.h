@@ -45,56 +45,59 @@ public:
     virtual ~BGSHeadPart();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     bool IsPlayable();
     void SetPlayable(bool abVal);
-    TESModelTri * QMorph(BGSHeadPart::MorphIndex aeIndex);
-    const TESModelTri * QMorph(BGSHeadPart::MorphIndex aeIndex) const;
+    TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex);
+    const TESModelTri *QMorph(BGSHeadPart::MorphIndex aeIndex) const;
     void SetMorph(BGSHeadPart::MorphIndex, const char *);
-    const char * GetChargenModel();
-    BGSTextureSet * QTextureSet() const;
-    void SetTextureSet(BGSTextureSet * apTextureSet);
-    BGSColorForm * QColorForm() const;
-    void SetColorForm(BGSColorForm * apColorForm);
-    BGSListForm * QValidRaceList() const;
-    void SetValidRaceList(BGSListForm * apValidRaces);
-    bool GetIsValidForRace(TESRace * apRace) const;
-    BGSHeadPart::HeadPartType QHeadPartType() const;
+    const char *GetChargenModel();
+    BGSTextureSet *QTextureSet() const { return pTextureSet; }
+    void SetTextureSet(BGSTextureSet *apTextureSet) { pTextureSet = apTextureSet; }
+    BGSColorForm *QColorForm() const { return pColorForm; }
+    void SetColorForm(BGSColorForm *apColorForm) { pColorForm = apColorForm; }
+    BGSListForm *QValidRaceList() const;
+    void SetValidRaceList(BGSListForm *apValidRaces) { pValidRaces = apValidRaces; }
+    bool GetIsValidForRace(TESRace *apRace) const;
+    BGSHeadPart::HeadPartType QHeadPartType() const { return eType; }
     static bool GetMustHeadPartBeUnique(BGSHeadPart::HeadPartType aeType);
     static BGSHeadPart::HeadPartType GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex);
-    static const char * QHeadPartTypeName(BGSHeadPart::HeadPartType aeType);
-    BGSHeadPart::HeadPartType QType() const;
+    static const char *QHeadPartTypeName(BGSHeadPart::HeadPartType aeType);
+    BGSHeadPart::HeadPartType QType() const { return eType; }
     bool QCanBeMale() const;
     bool QCanBeFemale() const;
     void SetCanBeMale(bool);
     void SetCanBeFemale(bool);
     bool GetIsValidForSex(SEX aeSex);
-    bool QIsExtraPart() const;
+    bool QIsExtraPart() const { return (cFlags & 8) >> 3; }
     void SetIsExtraPart(bool);
-    bool QUseSolidTint() const;
+    bool QUseSolidTint() const { return (cFlags & 0x10) >> 4; }
     void SetUseSolidTint(bool);
-    bool QUseBodyTexture() const;
+    bool QUseBodyTexture() const { return (cFlags & 0x20) >> 5; }
     void SetUseBodyTexture(bool);
-    const TESCondition & QChargenConditions() const;
-    bool IsHeadPartInList(BGSHeadPart * apPart) const;
-    virtual unsigned int GetFormEditorIDLength() const;
-    virtual const char * GetFormEditorID() const;
+    const TESCondition &QChargenConditions() const { return ChargenConditions; }
+    bool IsHeadPartInList(BGSHeadPart *apPart) const;
+    virtual unsigned int GetFormEditorIDLength() const { return cFormEditorID.QLength(); }
+    virtual const char *GetFormEditorID() const;
     virtual bool SetFormEditorID(const char *);
-    const BSFixedString & QFormEditorIDFixedString() const;
+    const BSFixedString &QFormEditorIDFixedString() const { return cFormEditorID; }
 protected:
-    void CopyExtraPartsTo(BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> & arExtraParts);
+    void CopyExtraPartsTo(BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> &arExtraParts);
 public:
-    static const unsigned int uiTypeID;
+    template <class Functor>
+    void ForEachExtraHeadPart(const Functor &t) { ExtraParts.ForEach(t); }
+public:
+    static const unsigned int uiTypeID = HDPT_ID;
 protected:
-    char cFlags;  // 0x70
-    BGSHeadPart::HeadPartType eType;  // 0x74
-    BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> ExtraParts;  // 0x78
-    BGSTextureSet * pTextureSet;  // 0x90
-    TESModel ChargenModel;  // 0x98
-    TESModelTri MorphsA[3];  // 0xc8
-    BGSColorForm * pColorForm;  // 0x158
-    BGSListForm * pValidRaces;  // 0x160
-    TESCondition ChargenConditions;  // 0x168
-    BSFixedString cFormEditorID;  // 0x170
+    char cFlags;
+    BGSHeadPart::HeadPartType eType;
+    BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> ExtraParts;
+    BGSTextureSet *pTextureSet;
+    TESModel ChargenModel;
+    TESModelTri MorphsA[3];
+    BGSColorForm *pColorForm;
+    BGSListForm *pValidRaces;
+    TESCondition ChargenConditions;
+    BSFixedString cFormEditorID;
 };

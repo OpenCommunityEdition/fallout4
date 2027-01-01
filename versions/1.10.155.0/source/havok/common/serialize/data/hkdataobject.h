@@ -1,7 +1,8 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/serialize/typemanager/hktypemanager.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkBool;
 class hkDataArray;
@@ -28,20 +29,15 @@ struct hkDataClass_MemberInfo;
 struct hkDataObject_Handle;
 struct hkResult;
 struct hkStridedBasicArray;
-template <class T, class U> class hkArray;
-template <class T, class U> class hkEnum;
+template <class ENUM, class STORAGE> class hkEnum;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkArrayBase;
 
 class hkDataObject_Value {
 public:
-    typedef const _hkDataObject_MemberHandle * MemberHandle;
-    typedef hkTypeManager::Type * Type;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    typedef const _hkDataObject_MemberHandle *MemberHandle;
+    typedef hkTypeManager::Type *Type;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObject_Value);
     void operator=(const hkTransformf &);
     void operator=(const hkMatrix4f &);
     void operator=(const hkQsTransformf &);
@@ -63,40 +59,35 @@ public:
     int asInt() const;
     __int64 asInt64() const;
     float asReal() const;
-    const char * asString() const;
+    const char *asString() const;
     hkDataArray asArray() const;
     hkDataObject asObject() const;
-    const float * asVec(int) const;
+    const float *asVec(int) const;
     unsigned int isSet() const;
-    unsigned int isValid() const;
-    hkTypeManager::Type * getType() const;
+    unsigned int isValid() const { return m_impl != 0; }
+    hkTypeManager::Type *getType() const;
     void getMemberInfo(hkDataClass_MemberInfo &) const;
     void setVec(const float *, int);
-    const hkVector4f & asVector4() const;
-    const hkQuaternionf & asQuaternion() const;
-    const hkMatrix3f & asMatrix3() const;
-    const hkRotationf & asRotation() const;
-    const hkQsTransformf & asQsTransform() const;
-    const hkMatrix4f & asMatrix4() const;
-    const hkTransformf & asTransform() const;
+    const hkVector4f &asVector4() const;
+    const hkQuaternionf &asQuaternion() const;
+    const hkMatrix3f &asMatrix3() const;
+    const hkRotationf &asRotation() const;
+    const hkQsTransformf &asQsTransform() const;
+    const hkMatrix4f &asMatrix4() const;
+    const hkTransformf &asTransform() const;
     hkDataObject_Value(hkDataObjectImpl *, const _hkDataObject_MemberHandle *);
-    hkDataObjectImpl * m_impl;  // 0x0
-    const _hkDataObject_MemberHandle * m_handle;  // 0x8
+    hkDataObjectImpl *m_impl;
+    const _hkDataObject_MemberHandle *m_handle;
 };
 
 class hkDataObject {
 public:
-    typedef hkTypeManager::Type * Type;
-    typedef const _hkDataObject_MemberHandle * MemberHandle;
+    typedef hkTypeManager::Type *Type;
+    typedef const _hkDataObject_MemberHandle *MemberHandle;
     typedef int Iterator;
     typedef hkDataObject_Value Value;
     typedef hkDataObject_Handle Handle;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObject);
     hkDataObject(const hkDataObject &);
     hkDataObject(hkDataObjectImpl *);
     hkDataObject();
@@ -107,32 +98,27 @@ public:
     const hkDataObject_Value operator[](const char *) const;
     hkDataObject_Value operator[](const char *);
     hkDataObject_Handle getHandle() const;
-    const hkDataObjectImpl * getImplementation() const;
-    hkDataObjectImpl * getImplementation();
+    const hkDataObjectImpl *getImplementation() const;
+    hkDataObjectImpl *getImplementation();
     const hkDataClass getClass() const;
-    unsigned int isNull() const;
+    unsigned int isNull() const { return m_impl == 0; }
     int getMemberIterator() const;
     unsigned int isValid(int) const;
     int getNextMember(int) const;
     const hkDataObject_Value getMemberValue(int) const;
-    const char * getMemberName(int) const;
+    const char *getMemberName(int) const;
     unsigned int hasMember(const char *) const;
     void getAllMemberHandles(hkArrayBase<const _hkDataObject_MemberHandle *> &) const;
     void destroy();
     void destroyMember(const char *);
 private:
-    hkDataObjectImpl * m_impl;  // 0x0
+    hkDataObjectImpl *m_impl;
 };
 
 class hkDataArray_Value {
 public:
-    typedef hkTypeManager::Type * Type;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    typedef hkTypeManager::Type *Type;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataArray_Value);
     void operator=(const hkTransformf &);
     void operator=(const hkMatrix4f &);
     void operator=(const hkQsTransformf &);
@@ -155,34 +141,29 @@ public:
     float asReal() const;
     hkDataObject asObject() const;
     hkDataArray asArray() const;
-    const char * asString() const;
-    const float * asVec(int) const;
+    const char *asString() const;
+    const float *asVec(int) const;
     void clear();
-    hkTypeManager::Type * getType() const;
+    hkTypeManager::Type *getType() const;
     void setVec(const float *, int);
-    const hkVector4f & asVector4() const;
-    const hkQuaternionf & asQuaternion() const;
-    const hkMatrix3f & asMatrix3() const;
-    const hkRotationf & asRotation() const;
-    const hkQsTransformf & asQsTransform() const;
-    const hkMatrix4f & asMatrix4() const;
-    const hkTransformf & asTransform() const;
+    const hkVector4f &asVector4() const;
+    const hkQuaternionf &asQuaternion() const;
+    const hkMatrix3f &asMatrix3() const;
+    const hkRotationf &asRotation() const;
+    const hkQsTransformf &asQsTransform() const;
+    const hkMatrix4f &asMatrix4() const;
+    const hkTransformf &asTransform() const;
 private:
     hkDataArray_Value(hkDataArrayImpl *, int);
-    hkDataArrayImpl * m_impl;  // 0x0
-    int m_index;  // 0x8
+    hkDataArrayImpl *m_impl;
+    int m_index;
 };
 
 class hkDataArray {
 public:
-    typedef hkTypeManager::Type * Type;
+    typedef hkTypeManager::Type *Type;
     typedef hkDataArray_Value Value;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataArray);
     hkDataArray(const hkDataArray &);
     hkDataArray(hkDataArrayImpl *);
     void operator=(const hkDataArray &);
@@ -195,7 +176,7 @@ public:
     int getUnderlyingIntegerSize() const;
     const hkDataArray_Value operator[](int) const;
     hkDataArray_Value operator[](int);
-    hkTypeManager::Type * getType() const;
+    hkTypeManager::Type *getType() const;
     hkDataClass getClass() const;
     hkDataArray swizzleObjectMember(const char *) const;
     void setAll(const hkHalf *, int);
@@ -210,53 +191,38 @@ public:
     void setAll(const signed char *, int);
     void setAll(const char *, int);
     void setAll(const hkBool *, int);
-    hkDataWorld * getWorld() const;
-    const hkDataArrayImpl * getImplementation() const;
-    hkDataArrayImpl * getImplementation();
+    hkDataWorld *getWorld() const;
+    const hkDataArrayImpl *getImplementation() const;
+    hkDataArrayImpl *getImplementation();
 private:
-    hkDataArrayImpl * m_impl;  // 0x0
+    hkDataArrayImpl *m_impl;
 };
 
 class hkDataClass {
 public:
     struct Cinfo {
         struct Member {
-            static void * operator new(unsigned __int64, void *);
-            static void * operator new(unsigned __int64);
-            static void operator delete(void *, void *);
-            static void operator delete(void *, unsigned __int64);
-            static void * operator new[](unsigned __int64, void *);
-            static void operator delete[](void *, void *);
+            HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Member);
             void set(const char *, hkTypeManager::Type *);
-            const char * name;  // 0x0
-            hkTypeManager::Type * type;  // 0x8
-            const void * valuePtr;  // 0x10
+            const char *name;
+            hkTypeManager::Type *type;
+            const void *valuePtr;
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        const char * name;  // 0x0
-        int version;  // 0x8
-        const char * parent;  // 0x10
-        hkArray<hkDataClass::Cinfo::Member, hkContainerHeapAllocator> members;  // 0x18
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Cinfo);
+        const char *name;
+        int version;
+        const char *parent;
+        hkArray<Cinfo::Member, hkContainerHeapAllocator> members;
     };
     typedef hkDataClass_MemberInfo MemberInfo;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataClass);
     hkDataClass(hkDataClassImpl *);
     ~hkDataClass();
-    unsigned int isNull() const;
-    const char * getName() const;
+    unsigned int isNull() const { return m_impl == 0; }
+    const char *getName() const;
     int getVersion() const;
     hkDataClass getParent() const;
-    const hkDataWorld * getWorld() const;
+    const hkDataWorld *getWorld() const;
     hkBool isSuperClass(const hkDataClass &) const;
     int getNumDeclaredMembers() const;
     void getDeclaredMemberInfo(int, hkDataClass_MemberInfo &) const;
@@ -266,11 +232,11 @@ public:
     void getMemberInfo(int, hkDataClass_MemberInfo &) const;
     int getMemberIndexByName(const char *) const;
     void getAllMemberInfo(hkArrayBase<hkDataClass_MemberInfo> &) const;
-    hkDataClassImpl * getImplementation();
-    const hkDataClassImpl * getImplementation() const;
-    void getCinfo(hkDataClass::Cinfo &) const;
+    hkDataClassImpl *getImplementation();
+    const hkDataClassImpl *getImplementation() const;
+    void getCinfo(Cinfo &) const;
 private:
-    hkDataClassImpl * m_impl;  // 0x0
+    hkDataClassImpl *m_impl;
 };
 
 class hkDataWorld : public hkReferencedObject {
@@ -279,15 +245,15 @@ public:
         TYPE_NATIVE,
         TYPE_DICTIONARY,
     };
-    virtual hkDataClassImpl * newClass(const hkDataClass::Cinfo &) = 0;
-    virtual hkDataObjectImpl * newObject(const hkDataClass &, bool) const = 0;
-    virtual hkDataArrayImpl * newArray(hkDataObject &, const _hkDataObject_MemberHandle *, const hkDataClass_MemberInfo &) const = 0;
-    virtual hkEnum<hkDataWorld::DataWorldType, int> getType() const = 0;
+    virtual hkDataClassImpl *newClass(const hkDataClass::Cinfo &) = 0;
+    virtual hkDataObjectImpl *newObject(const hkDataClass &, bool) const = 0;
+    virtual hkDataArrayImpl *newArray(hkDataObject &, const _hkDataObject_MemberHandle *, const hkDataClass_MemberInfo &) const = 0;
+    virtual hkEnum<DataWorldType, int> getType() const = 0;
     virtual hkDataObject getContents() const = 0;
     virtual void findAllClasses(hkArray<hkDataClassImpl *, hkContainerTempAllocator> &) const = 0;
-    virtual hkDataClassImpl * findClass(const char *) const = 0;
+    virtual hkDataClassImpl *findClass(const char *) const = 0;
     virtual hkDataObject findObject(const hkDataObject_Handle &) const = 0;
-    virtual hkTypeManager & getTypeManager() = 0;
+    virtual hkTypeManager &getTypeManager() = 0;
     virtual void renameClass(hkDataClass &, const char *);
     virtual void removeClass(hkDataClass &);
     virtual void setClassVersion(hkDataClass &, int);
@@ -299,12 +265,7 @@ public:
     virtual void findObjectsByBaseClass(const char *, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
     virtual void findObjectsByExactClass(const char *, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
     virtual void castObject(hkDataObject &, const hkDataClass &);
-    virtual hkDataClassImpl * copyClassFromWorld(const char *, const hkDataWorld &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    virtual hkDataClassImpl *copyClassFromWorld(const char *, const hkDataWorld &);
+    HK_DECLARE_CLASS_ALLOCATOR(hkDataWorld);
     void addClassMemberTypeExpression(hkDataClass &, const char *, const char *, const char *, const void *);
 };

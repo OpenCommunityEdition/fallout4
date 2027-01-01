@@ -6,14 +6,14 @@ class BSTaskletGroupData;
 
 class BSTaskletGroup {
 public:
-    BSTaskletGroup(const BSTaskletGroup & apGroupData);
-    BSTaskletGroup(BSTaskletGroupData * apGroupData);
+    BSTaskletGroup(const BSTaskletGroup &apGroupData);
+    BSTaskletGroup(BSTaskletGroupData *apGroupData);
     BSTaskletGroup();
-    ~BSTaskletGroup();
-    BSTaskletGroupData * QGroupData();
-    const BSTaskletGroupData * QGroupData() const;
-    void SetGroupData(BSTaskletGroupData * apData);
-    const BSTaskletGroup & operator=(BSTaskletGroup &);
+    ~BSTaskletGroup() {}
+    BSTaskletGroupData *QGroupData() { return pData; }
+    const BSTaskletGroupData *QGroupData() const;
+    void SetGroupData(BSTaskletGroupData *apData) { pData = apData; }
+    const BSTaskletGroup &operator=(BSTaskletGroup &);
     bool Open();
     void SetMaxConcurrent(unsigned int);
     bool AttachTask(BSTasklet &, bool);
@@ -23,5 +23,5 @@ public:
     void ForceProcess(float);
     void Cancel();
 private:
-    BSTaskletGroupData * pData;  // 0x0
+    BSTaskletGroupData *pData;
 };

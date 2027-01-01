@@ -18,7 +18,7 @@ public:
     void Free(void *, unsigned __int64);
     void VisitMem(Scaleform::Heap::MemVisitor *, unsigned int) const;
     void VisitSegments(Scaleform::Heap::SegVisitor *) const;
-    unsigned __int64 GetFootprint() const;
+    unsigned __int64 GetFootprint() const { return Footprint; }
     unsigned __int64 GetUsedSpace() const;
 private:
     unsigned __int64 getHeaderSize(unsigned __int64) const;

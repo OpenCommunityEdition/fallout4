@@ -21,19 +21,19 @@ struct HksCompilerSettings {
         INT_LITERALS_ALL,
     };
     HksCompilerSettings();
-    int isEmitStruct() const;
-    void setEmitStruct(int);
+    int isEmitStruct() const { return m_emitStructCode; }
+    void setEmitStruct(int emit) { m_emitStructCode = emit; }
     void setStrip(const char **);
-    const char ** getStrip() const;
+    const char ** getStrip() const { return m_stripNames; }
     unsigned __int64 getStripSize() const;
-    int isGlobalMemoization() const;
-    void setGlobalMemoization(int);
-    int _isHksGlobalMemoTestingMode() const;
-    void _setHksGlobalMemoTestingMode(int);
-    hkbInternal::HksCompilerSettings::BytecodeSharingFormat getBytecodeSharingFormat() const;
-    void setBytecodeSharingFormat(hkbInternal::HksCompilerSettings::BytecodeSharingFormat);
-    void setIntLiteralsEnabled(hkbInternal::HksCompilerSettings::IntLiteralOptions);
-    hkbInternal::HksCompilerSettings::IntLiteralOptions getIntLiteralsEnabled() const;
+    int isGlobalMemoization() const { return m_emitGlobalMemoization; }
+    void setGlobalMemoization(int emit) { m_emitGlobalMemoization = emit; }
+    int _isHksGlobalMemoTestingMode() const { return _m_isHksGlobalMemoTestingMode; }
+    void _setHksGlobalMemoTestingMode(int mode) { _m_isHksGlobalMemoTestingMode = mode; }
+    hkbInternal::HksCompilerSettings::BytecodeSharingFormat getBytecodeSharingFormat() const { return m_bytecodeSharingFormat; }
+    void setBytecodeSharingFormat(hkbInternal::HksCompilerSettings::BytecodeSharingFormat format) { m_bytecodeSharingFormat = format; }
+    void setIntLiteralsEnabled(hkbInternal::HksCompilerSettings::IntLiteralOptions options) { m_enableIntLiterals = options; }
+    hkbInternal::HksCompilerSettings::IntLiteralOptions getIntLiteralsEnabled() const { return m_enableIntLiterals; }
 protected:
     int m_emitStructCode;  // 0x0
     const char ** m_stripNames;  // 0x8

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -20,17 +21,12 @@ struct hkInternalClassMember;
 
 class BSOffsetAnimationGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSOffsetAnimationGenerator);
     static const hkClass & staticClass();
 private:
     BSOffsetAnimationGenerator(const BSOffsetAnimationGenerator &);
 public:
-    BSOffsetAnimationGenerator(hkFinishLoadedObjectFlag);
+    BSOffsetAnimationGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_BoneOffsetA(flag), m_BoneIndexA(flag) {}
     BSOffsetAnimationGenerator();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

@@ -20,16 +20,16 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class IProcedure {
 public:
-    virtual ~IProcedure();
-    virtual void Copy(IProcedure *);
-    virtual bool Compare(IProcedure *);
-    virtual void Save();
-    virtual void Load(TESFile *);
+    virtual ~IProcedure() {}
+    virtual void Copy(IProcedure *) {}
+    virtual bool Compare(IProcedure *) { return true; }
+    virtual void Save() {}
+    virtual void Load(TESFile *) {}
     virtual void InitItem(TESForm *) = 0;
     virtual bool Validate(BGSProcessContext &) const = 0;
     virtual bool ValidateExecState(const IProcedureTreeExecState &) const = 0;
     virtual IProcedureTreeExecState * CreateExecState() const = 0;
-    virtual void InitExecState(BGSProcessContext &) const;
+    virtual void InitExecState(BGSProcessContext &) const {}
     virtual void InitActorLocation(BGSProcessContext &, BGSVisitProceduresInitActorLocation &) const = 0;
     virtual void InitActorAnimPose(BGSProcessContext &) const = 0;
     virtual void Process(BGSProcessContext &) const = 0;
@@ -52,5 +52,5 @@ public:
     virtual void SetFlagOverrides(BGSPackageFlagOverrides *) = 0;
     virtual void SetParameterListToPointerMode(const BGSPackageDataList &, bool) = 0;
     virtual const BSFixedString & QType() const = 0;
-    IProcedure();
+    IProcedure() {}
 };

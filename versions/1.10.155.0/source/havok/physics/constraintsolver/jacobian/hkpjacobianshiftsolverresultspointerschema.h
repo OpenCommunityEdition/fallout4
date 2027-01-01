@@ -1,18 +1,14 @@
 #pragma once
-#include "havok/source/physics/constraint/data/hkpconstraintinfo.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraint/data/hkpconstraintinfo.h"
 
 class hkpJacobianShiftSolverResultsPointerSchema : public hkpJacobianSchemaInfo::ShiftSolverResults {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobianShiftSolverResultsPointerSchema);
     void initShiftSolverResultsPointer(unsigned char numSolverResultsToSkip);
-    int getNumSolverResults() const;
+    int getNumSolverResults() const { return m_numSolverResultsToSkip; }
 private:
-    unsigned int m_padding_1;  // 0x0
-    unsigned char m_numSolverResultsToSkip;  // 0x4
-    unsigned int m_padding2[2];  // 0x8
+    unsigned int m_padding_1;
+    unsigned char m_numSolverResultsToSkip;
+    unsigned int m_padding2[2];
 };

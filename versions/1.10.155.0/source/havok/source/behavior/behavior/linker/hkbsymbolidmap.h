@@ -7,12 +7,7 @@ struct hkContainerHeapAllocator;
 
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSymbolIdMap);
     int getExternal(int internal) const;
     int getInternal(int external) const;
     hkArray<int, hkContainerHeapAllocator> m_internalToExternalMap;  // 0x10

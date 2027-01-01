@@ -3,5 +3,5 @@
 
 class TESTexture1024 : public TESTexture {
 public:
-    virtual unsigned int GetMaxAllowedSize();
+    virtual unsigned int GetMaxAllowedSize() { return 1024; }
 };

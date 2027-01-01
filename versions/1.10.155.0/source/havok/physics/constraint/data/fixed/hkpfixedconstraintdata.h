@@ -1,7 +1,8 @@
 #pragma once
-#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
-#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
-#include "havok/source/physics/constraintsolver/solve/hkpsolverresults.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/physics/constraintsolver/solve/hkpsolverresults.h"
 
 class hkBool;
 class hkClass;
@@ -14,44 +15,29 @@ struct hkpConstraintRuntime;
 class hkpFixedConstraintData : public hkpConstraintData {
 public:
     struct Runtime {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkpSolverResults m_solverResults[6];  // 0x0
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Runtime);
+        hkpSolverResults m_solverResults[6];
     };
     struct Atoms {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
+        static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom * getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const;
         int getSizeOfAllAtoms() const;
-        static const hkInternalClassMember Members[0];
-        hkpSetLocalTransformsConstraintAtom m_transforms;  // 0x0
-        hkpSetupStabilizationAtom m_setupStabilization;  // 0x90
-        hkpBallSocketConstraintAtom m_ballSocket;  // 0xa0
-        hkp3dAngConstraintAtom m_ang;  // 0xb0
+        static const hkInternalClassMember Members[];
+        hkpSetLocalTransformsConstraintAtom m_transforms;
+        hkpSetupStabilizationAtom m_setupStabilization;
+        hkpBallSocketConstraintAtom m_ballSocket;
+        hkp3dAngConstraintAtom m_ang;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkpFixedConstraintData);
+    static const hkClass &staticClass();
     hkpFixedConstraintData(hkFinishLoadedObjectFlag);
     hkpFixedConstraintData();
     void setInBodySpace(const hkTransformf &, const hkTransformf &);
     void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkTransformf &);
-    static hkpFixedConstraintData::Runtime * getRuntime(hkpConstraintRuntime *);
+    static Runtime *getRuntime(hkpConstraintRuntime *);
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;
@@ -65,6 +51,6 @@ public:
     virtual hkResult getInertiaStabilizationFactor(float &) const;
     virtual hkResult setInertiaStabilizationFactor(const float);
     virtual void getRuntimeInfo(hkBool, hkpConstraintData::RuntimeInfo &) const;
-    static const hkInternalClassMember Members[0];
-    hkpFixedConstraintData::Atoms m_atoms;  // 0x20
+    static const hkInternalClassMember Members[];
+    Atoms m_atoms;
 };

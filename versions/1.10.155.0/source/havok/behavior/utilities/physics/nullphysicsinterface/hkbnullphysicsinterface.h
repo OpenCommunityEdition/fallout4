@@ -28,12 +28,7 @@ template <class T, class U> class hkArray;
 class hkbNullPhysicsInterface : public hkbPhysicsInterface {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNullPhysicsInterface);
     virtual hkbRagdollInterface * createRagdollInterface(const hkbCharacterSetup *, const hkRootLevelContainer &) const;
     virtual hkbCharacterController * createCharacterController(const hkbCharacterControllerSetup &, const hkbCharacterControllerInstanceSetup &) const;
     virtual hkbRagdollController * createRagdollController(const hkbRagdollControllerSetup &, const hkbRagdollControllerInstanceSetup &) const;
@@ -66,7 +61,7 @@ protected:
 public:
     virtual void lock();
     virtual void unlock();
-    hkbNullPhysicsInterface(hkFinishLoadedObjectFlag);
+    hkbNullPhysicsInterface(hkFinishLoadedObjectFlag flag) : hkbPhysicsInterface(flag) {}
     hkbNullPhysicsInterface();
     static const hkInternalClassMember Members[0];
 };

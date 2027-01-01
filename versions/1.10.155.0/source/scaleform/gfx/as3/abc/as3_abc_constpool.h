@@ -51,10 +51,10 @@ public:
     NamespaceInfo(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::StringDataPtr &);
     NamespaceInfo();
     bool HasKind() const;
-    Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const;
-    bool IsUserDefined() const;
-    bool IsPublic() const;
-    const Scaleform::StringDataPtr & GetNameURI() const;
+    Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const { return Kind; }
+    bool IsUserDefined() const { return (Kind & 0xFFFFFFFB) == 0; }
+    bool IsPublic() const { return (Kind & 0xFFFFFFFB) == 0; }
+    const Scaleform::StringDataPtr & GetNameURI() const { return NameURI; }
 private:
     bool IsValidKind() const;
     Scaleform::GFx::AS3::Abc::NamespaceKind Kind;  // 0x0
@@ -63,7 +63,7 @@ private:
 
 class NamespaceSetInfo {
 public:
-    const unsigned char * GetData() const;
+    const unsigned char * GetData() const { return Data; }
     unsigned __int64 GetSize() const;
 private:
     const unsigned char * Data;  // 0x0
@@ -95,9 +95,9 @@ enum MultinameKind {
 
 class Multiname {
 public:
-    Scaleform::GFx::AS3::Abc::MultinameKind GetKind() const;
+    Scaleform::GFx::AS3::Abc::MultinameKind GetKind() const { return Scaleform::GFx::AS3::Abc::MultinameKind(Kind); }
     bool isValidKind() const;
-    Scaleform::GFx::AS3::Abc::MultinameKindBits getNamespaceBits() const;
+    Scaleform::GFx::AS3::Abc::MultinameKindBits getNamespaceBits() const { return Scaleform::GFx::AS3::Abc::MultinameKindBits(Kind & 3); }
     bool IsNameLate() const;
     bool IsAttr() const;
     bool IsQName() const;
@@ -105,17 +105,17 @@ public:
     bool IsCompileTime() const;
     bool IsMultiname() const;
     bool IsTypename() const;
-    long GetNameInd() const;
+    long GetNameInd() const { return NameIndex; }
     Scaleform::StringDataPtr GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetNamespace(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
-    long GetNamespaceInd() const;
+    long GetNamespaceInd() const { return Ind; }
     const Scaleform::GFx::AS3::Abc::NamespaceSetInfo & GetNamespaceSetInfo(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
-    long GetNamespaceSetInd() const;
+    long GetNamespaceSetInd() const { return Ind; }
     const Scaleform::GFx::AS3::Abc::Multiname & GetNextMultiname(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
-    long GetNextMultinameIndex() const;
+    long GetNextMultinameIndex() const { return NextIndex; }
     bool IsAnyType() const;
-    bool IsAnyNamespace() const;
-    static const Scaleform::GFx::AS3::Abc::Multiname & GetAnyType();
+    bool IsAnyNamespace() const { return Ind == 0; }
+    static const Scaleform::GFx::AS3::Abc::Multiname & GetAnyType() { return AnyType; }
     bool IsBoolean(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     bool IsInt(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     bool IsUInt(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
@@ -125,7 +125,7 @@ public:
     bool IsNumericType(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     bool IsPrimitiveType(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
 private:
-    void setKind(Scaleform::GFx::AS3::Abc::MultinameKind);
+    void setKind(Scaleform::GFx::AS3::Abc::MultinameKind kind) { Kind = kind; }
     static const Scaleform::GFx::AS3::Abc::Multiname AnyType;
 public:
     long Ind;  // 0x0
@@ -172,7 +172,7 @@ public:
     const Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::Multiname, 339, Scaleform::ArrayDefaultPolicy> & GetMultinames() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64) const;
     unsigned __int64 GetMultinameCount() const;
-    const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetAnyNamespace() const;
+    const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetAnyNamespace() const { return any_namespace; }
     void Clear();
 private:
     Scaleform::GFx::AS3::Abc::ConstPool & operator=(const Scaleform::GFx::AS3::Abc::ConstPool &);

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSComputeAddBoneAnimModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -18,4 +18,4 @@ struct BSComputeAddBoneAnimModifier_DefaultStruct {
     float m_scaleLSOut[4];  // 0x38
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

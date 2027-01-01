@@ -1,17 +1,14 @@
 #pragma once
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/bsttuple.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 
-class BSFixedString;
-class BShkbAnimationGraph;
 class BoundAnimationData;
 class ClipGeneratorData;
 class hkbCharacter;
-struct BSTObjectArenaScrapAlloc;
-template <class T, class U> struct BSTTuple;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace AnimationSystemUtils { struct GetAnimCharacterFunctor; struct GetMotionStateFunctor; struct GetNameFunctor; struct UtilsClipData; template <class T> struct SetGraphVariableFunctor; }
 
 namespace AnimationSystemUtils {
@@ -23,6 +20,15 @@ struct UtilsClipData {
     UtilsClipData();
     AnimationSystemUtils::UtilsClipData & operator=(const AnimationSystemUtils::UtilsClipData & arCopy);
     ~UtilsClipData();
+
+    template <class Functor>
+    void ForEachEvent(const Functor &arfunctor) const {
+        if (pClipData)
+            pClipData->ForEachEvent(arfunctor);
+        if (pAnimData)
+            pAnimData->ForEachEvent(arfunctor);
+    }
+
     const ClipGeneratorData * pClipData;  // 0x0
     const BoundAnimationData * pAnimData;  // 0x8
     float fPlaybackSpeed;  // 0x10
@@ -31,7 +37,7 @@ struct UtilsClipData {
 };
 
 struct ActiveSyncInfo {
-    ActiveSyncInfo();
+    ActiveSyncInfo() : fCurrentTime(0.0f), fTimeMultiplier(1.0f), fDuration(-1.0f) {}
     BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32> SyncPointA;  // 0x0
     float fCurrentTime;  // 0x40
     float fTimeMultiplier;  // 0x44
@@ -39,7 +45,7 @@ struct ActiveSyncInfo {
 };
 
 struct SyncFromTargetFunctor {
-    SyncFromTargetFunctor();
+    SyncFromTargetFunctor() : bSuccess(false) {}
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
     bool bSuccess;  // 0x0
 };
@@ -48,7 +54,7 @@ struct GetAnimCharacterFunctor {
 private:
     GetAnimCharacterFunctor(const AnimationSystemUtils::GetAnimCharacterFunctor &);
 public:
-    GetAnimCharacterFunctor();
+    GetAnimCharacterFunctor() : pCharacterC(0) {}
     BSContainer::ForEachResult operator()(const BShkbAnimationGraph & arGraph);
 private:
     AnimationSystemUtils::GetAnimCharacterFunctor & operator=(const AnimationSystemUtils::GetAnimCharacterFunctor &);
@@ -60,7 +66,7 @@ struct GetMotionStateFunctor {
 private:
     GetMotionStateFunctor(const AnimationSystemUtils::GetMotionStateFunctor & arMotionState);
 public:
-    GetMotionStateFunctor(BSFixedString & arMotionState);
+    GetMotionStateFunctor(BSFixedString &arMotionState) : rMotionState(arMotionState), bSuccessful(false) {}
     void operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph) const;
 private:
     AnimationSystemUtils::GetMotionStateFunctor & operator=(const AnimationSystemUtils::GetMotionStateFunctor &);
@@ -73,7 +79,7 @@ struct GetNameFunctor {
 private:
     GetNameFunctor(const AnimationSystemUtils::GetNameFunctor & arProjectName);
 public:
-    GetNameFunctor(BSFixedString & arProjectName);
+    GetNameFunctor(BSFixedString &arProjectName) : rProjectName(arProjectName) {}
     void operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph) const;
 private:
     AnimationSystemUtils::GetNameFunctor & operator=(const AnimationSystemUtils::GetNameFunctor &);
@@ -86,8 +92,14 @@ struct SetGraphVariableFunctor {
 private:
     SetGraphVariableFunctor(const AnimationSystemUtils::SetGraphVariableFunctor<T> &);
 public:
-    SetGraphVariableFunctor(const BSFixedString & arVariableName, const T & arVariable);
-    BSContainer::ForEachResult operator()(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
+    SetGraphVariableFunctor(const BSFixedString &arVariableName, const T &arVariable)
+        : VariableName(arVariableName), Variable(arVariable), bSuccessful(true) {}
+
+    BSContainer::ForEachResult operator()(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspGraph) {
+        if (aspGraph)
+            bSuccessful = aspGraph->SetVariable(VariableName, Variable) || bSuccessful;
+        return BSContainer::Continue;
+    }
 private:
     AnimationSystemUtils::SetGraphVariableFunctor<T> & operator=(const AnimationSystemUtils::SetGraphVariableFunctor<T> &);
 public:

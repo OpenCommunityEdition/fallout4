@@ -71,7 +71,7 @@ public:
     };
     typedef BSScrapArray<BSNavmeshEdgeLocation> EdgeScrapArray;
     typedef BSScrapArray<BSFastNavmeshTriLocation> StartNodeScrapArray;
-    virtual float GetGoalRadius() const;
+    virtual float GetGoalRadius() const { return GetTargetRadius(); }
 protected:
     virtual void BuildPathStep() = 0;
     virtual void FinishPath();
@@ -80,11 +80,11 @@ public:
     CombatPathBuilder(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
     virtual ~CombatPathBuilder();
     virtual bool BuildPath();
-    const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const;
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
+    const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const { return spRequest; }
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spSolution; }
     const BSTSmartPointer<CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount> & QSearch() const;
     bool QWaiting() const;
-    bool QFailed() const;
+    bool QFailed() const { return eState == FAILURE; }
     bool FindCloseEdges(BSPathingLocation & arLocation, float afRadius, BSScrapArray<BSNavmeshEdgeLocation> & arEdgeArray) const;
     bool FindCloseLocation(const NiPoint3 & arLocation, float afRadius, const NiPoint3 & arStartLocation, const BSScrapArray<BSNavmeshEdgeLocation> & arEdgeArray, BSPathingLocation & arCloseLocation) const;
     bool FindCloseLocation(BSPathingLocation & arLocation, float afRadius, const NiPoint3 & arStartLocation, BSPathingLocation & arCloseLocation) const;
@@ -92,10 +92,10 @@ public:
     bool CheckStraightPath(BSPathingLocation & arStartLocation, BSPathingLocation & arEndLocation, bool abIgnoreAvoidNodes);
     bool CheckStraightPath(BSPathingLocation &, bool);
     bool CheckNavmeshPath(BSPathingLocation & arStartLocation, BSPathingLocation & arEndLocation);
-    bool CheckNavmeshPath(BSPathingLocation & arEndLocation);
+    bool CheckNavmeshPath(BSPathingLocation & arEndLocation) { return CheckNavmeshPath(StartLocation, arEndLocation); }
     bool ResolvePathingLocation(BSPathingLocation & arLocation, bool abResolveHeight) const;
-    const BSPathingLocation & QStartLocation() const;
-    BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> & QBadLinkArray();
+    const BSPathingLocation & QStartLocation() const { return StartLocation; }
+    BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> & QBadLinkArray() { return BadLinkArray; }
     static void SetupPath(const BSPathingRequest & arRequest, BSPathingSolution & arPath);
     static bool SetupIncompletePath(BSPathingSolution & arPath);
 protected:
@@ -139,7 +139,7 @@ public:
         STAGE_COUNT,
     };
     CombatPathBuilderStandard(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspSolution);
-    const BSPathingLocation & QGoalLocation();
+    const BSPathingLocation & QGoalLocation() { return GoalLocation; }
     virtual float GetGoalRadius() const;
     static unsigned int GetClassType();
 protected:
@@ -178,6 +178,8 @@ protected:
 };
 
 class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
+    template <class T, class U> friend class AStarNode;
+
 public:
     enum FLAGS {
         PROCESSED = 1,
@@ -189,12 +191,12 @@ public:
     unsigned char QFlags() const;
     bool QFlags(char) const;
     void SetFlag(char aFlags, bool abValue);
-    float QDistance() const;
-    void SetDistance(float afDistance);
-    unsigned short QUserData() const;
-    void SetUserData(unsigned short ausUserData);
-    unsigned char QGoalIndex() const;
-    void IncrementGoalIndex();
+    float QDistance() const { return fDistance; }
+    void SetDistance(float afDistance) { fDistance = afDistance; }
+    unsigned short QUserData() const { return usUserData; }
+    void SetUserData(unsigned short ausUserData) { usUserData = ausUserData; }
+    unsigned char QGoalIndex() const { return ucGoalIndex; }
+    void IncrementGoalIndex() { ++ucGoalIndex; }
 protected:
     CombatNavmeshSearchNode(const BSFastNavmeshTriLocation & arSearchNode, float afDistance, unsigned short ausUserData, unsigned char aucGoalIndex, CombatFlagsT<char> aFlags);
     CombatNavmeshSearchNode();
@@ -229,17 +231,17 @@ public:
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * GetOrAddNode(const CombatNavmeshSearchNode & arNode, const BSFastNavmeshEdgeHandle & arLink, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * apParentNode, float afCostMult);
     CombatNavmeshSearchNode CreateSearchNode(const BSPathingLocation & arLocation);
     CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation & arSearchNode, float afDistance, unsigned short ausUserData, unsigned char aucGoalIndex, CombatFlagsT<char> aFlags);
-    const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const;
-    CombatPathBuilder & QBuilder() const;
-    const BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> & QNodeArray() const;
-    BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> & QNodeArray();
-    const BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> & QLinkArray() const;
-    BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> & QLinkArray();
-    const BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> & QWaypointArray() const;
+    const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const { return spRequest; }
+    CombatPathBuilder & QBuilder() const { return *pBuilder; }
+    const BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> & QNodeArray() const { return NodeArray; }
+    BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> & QNodeArray() { return NodeArray; }
+    const BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> & QLinkArray() const { return LinkArray; }
+    BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> & QLinkArray() { return LinkArray; }
+    const BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator> & QWaypointArray() const { return WaypointArray; }
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> & QCurrentNode() const;
-    bool QHasAlternateGoal() const;
-    CombatNavmeshSearch::STATE QState() const;
-    void SetState(CombatNavmeshSearch::STATE aeState);
+    bool QHasAlternateGoal() const { return pAlternateGoalNode != 0; }
+    CombatNavmeshSearch::STATE QState() const { return eState; }
+    void SetState(CombatNavmeshSearch::STATE aeState) { eState = aeState; }
 protected:
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AddWaypoint(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * apNode);
     void SetupSearch();

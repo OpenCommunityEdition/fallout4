@@ -21,17 +21,17 @@ public:
     ~Geometry();
     void Clear();
     void Initialize(unsigned short ausNumVerts, unsigned short ausNumTris, NiGeometryData::TPtrAllocation<NiPoint3> aVerts, NiGeometryData::TPtrAllocation<NiPoint2> aTexCoords, unsigned short * apTriIndices, NiGeometryData::TPtrAllocation<NiColorA> aVertColors, NiGeometryData::TPtrAllocation<NiPoint3> aNormals, bool abTangentSpace);
-    unsigned short QNumVerts() const;
-    unsigned short QNumTris() const;
-    const NiGeometryData::TPtrAllocation<NiPoint3> & QVerts() const;
-    const NiGeometryData::TPtrAllocation<NiPoint2> & QTexCoords() const;
-    unsigned short * QTriIndices() const;
-    const NiGeometryData::TPtrAllocation<NiColorA> & QVertColors() const;
+    unsigned short QNumVerts() const { return usNumVerts; }
+    unsigned short QNumTris() const { return usNumTris; }
+    const NiGeometryData::TPtrAllocation<NiPoint3> & QVerts() const { return Verts; }
+    const NiGeometryData::TPtrAllocation<NiPoint2> & QTexCoords() const { return TexCoords; }
+    unsigned short * QTriIndices() const { return pTriIndices; }
+    const NiGeometryData::TPtrAllocation<NiColorA> & QVertColors() const { return VertColors; }
     const NiGeometryData::TPtrAllocation<NiPoint3> QNormals() const;
-    const NiBound & QBound() const;
-    bool QTangentSpace() const;
+    const NiBound & QBound() const { return Bound; }
+    bool QTangentSpace() const { return bTangentSpace; }
     void SetBound(const NiBound & aBound);
-    void SetFreeResources(bool abFreeResources);
+    void SetFreeResources(bool abFreeResources) { bFreeResources = abFreeResources; }
 private:
     unsigned short usNumVerts;  // 0x0
     unsigned short usNumTris;  // 0x2
@@ -80,7 +80,7 @@ public:
         unsigned short usDepth;  // 0xa
     };
     BSProceduralGeometry::Lightning::Instance & operator=(const BSProceduralGeometry::Lightning::Instance & arRHS);
-    BSProceduralGeometry::Geometry & QGeometry();
+    BSProceduralGeometry::Geometry & QGeometry() { return Resources; }
     BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> & QBranches();
 protected:
     BSProceduralGeometry::Geometry Resources;  // 0x0

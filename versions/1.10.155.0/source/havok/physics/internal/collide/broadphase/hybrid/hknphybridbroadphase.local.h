@@ -1,13 +1,13 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/bitfield/hkbitfield.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphase.h"
-#include "havok/source/common/base/container/bitfield/hkbitfield.h"
 
 class hknpBody;
 struct hkContainerHeapAllocator;
 struct hknpBodyId;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class hkBitFieldEx : public hkBitField {
     hkBitFieldEx();
@@ -21,16 +21,18 @@ private:
     hknpHybridBroadPhaseInternals();
 };
 
-template <int T>
+template <int N>
 class DirtyBodyDispatcher {
-    // TODO DirtyBodyDispatcher: DEPENDENT DirtyBodyDispatcher(`anonymous-namespace'::hknpHybridBroadPhaseInternals *, hknpBody *)
-    // TODO ~DirtyBodyDispatcher: DEPENDENT ~DirtyBodyDispatcher()
-    // TODO onBitSet: DEPENDENT onBitSet(DEPENDENT)
-    // TODO flush: DEPENDENT flush()
-    // TODO m_layerIndices: its type differs between instantiations, such as ?
-    `anonymous-namespace'::hknpHybridBroadPhaseInternals * m_bpi;
-    hknpBody * m_bodies;
-    hkInplaceArray<hknpBodyId, T, hkContainerHeapAllocator> m_bodyIds;
+public:
+    DirtyBodyDispatcher(hknpHybridBroadPhaseInternals *, hknpBody *);
+    ~DirtyBodyDispatcher();
+    void onBitSet(int);
+private:
+    void flush();
+    hknpHybridBroadPhaseInternals *m_bpi;
+    hknpBody *m_bodies;
+    hkInplaceArray<hknpBodyId, N, hkContainerHeapAllocator> m_bodyIds;
+    unsigned char m_layerIndices[256];
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

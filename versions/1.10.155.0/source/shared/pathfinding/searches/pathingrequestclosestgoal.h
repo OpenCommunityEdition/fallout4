@@ -24,7 +24,7 @@ private:
 public:
     PathingRequestClosestGoal();
     void SetGoals(const BSScrapArray<BSPathingLocation> & arGoals);
-    const BSTArray<BSPathingLocation, BSTArrayHeapAllocator> & QGoals() const;
+    const BSTArray<BSPathingLocation, BSTArrayHeapAllocator> & QGoals() const { return Goals; }
     unsigned int QClosestGoalIndex() const;
     virtual void CopyTo(BSPathingRequest * apDest) const;
     virtual unsigned int GetType() const;

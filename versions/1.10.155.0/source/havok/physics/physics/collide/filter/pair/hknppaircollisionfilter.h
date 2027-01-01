@@ -1,9 +1,10 @@
 #pragma once
 #include "havok/common/base/container/pointermap/hkmap.h"
-#include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
-#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/physics/physics/collide/query/hknpcollisionquery.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -17,42 +18,27 @@ struct hknpQueryFilterData;
 class hknpPairCollisionFilter : public hknpCollisionFilter {
 public:
     struct Key {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hknpBodyId m_bodyIdA;  // 0x0
-        hknpBodyId m_bodyIdB;  // 0x4
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Key);
+        hknpBodyId m_bodyIdA;
+        hknpBodyId m_bodyIdB;
     };
     struct MapOperations {
-        static unsigned int hash(hknpPairCollisionFilter::Key, unsigned int);
-        static void invalidate(hknpPairCollisionFilter::Key &);
-        static unsigned int isValid(hknpPairCollisionFilter::Key);
-        static unsigned int equal(hknpPairCollisionFilter::Key, hknpPairCollisionFilter::Key);
+        static unsigned int hash(Key, unsigned int);
+        static void invalidate(Key &);
+        static unsigned int isValid(Key);
+        static unsigned int equal(Key, Key);
     };
     class MapPairFilterKeyOverrideType {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
-        static const hkInternalClassMember Members[0];
-        void * m_elem;  // 0x0
-        int m_numElems;  // 0x8
-        int m_hashMod;  // 0xc
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MapPairFilterKeyOverrideType);
+        static const hkClass &staticClass();
+        static const hkInternalClassMember Members[];
+        void *m_elem;
+        int m_numElems;
+        int m_hashMod;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpPairCollisionFilter);
+    static const hkClass &staticClass();
     hknpPairCollisionFilter(hkFinishLoadedObjectFlag);
     hknpPairCollisionFilter(const hknpCollisionFilter *);
     int disableCollisionsBetween(hknpWorld *, hknpBodyId, hknpBodyId);
@@ -64,10 +50,10 @@ public:
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, hknpBodyId, hknpBodyId) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, unsigned char) const;
 protected:
-    void calcKey(hknpBodyId, hknpBodyId, hknpPairCollisionFilter::Key &) const;
+    void calcKey(hknpBodyId, hknpBodyId, Key &) const;
     bool _isCollisionEnabled(hknpBodyId, hknpBodyId) const;
 public:
-    static const hkInternalClassMember Members[0];
-    hkMap<hknpPairCollisionFilter::Key, unsigned int, hknpPairCollisionFilter::MapOperations, hkContainerHeapAllocator> m_disabledPairs;  // 0x18
-    hkRefPtr<const hknpCollisionFilter> m_childFilter;  // 0x28
+    static const hkInternalClassMember Members[];
+    hkMap<Key, unsigned int, MapOperations, hkContainerHeapAllocator> m_disabledPairs;
+    hkRefPtr<const hknpCollisionFilter> m_childFilter;
 };

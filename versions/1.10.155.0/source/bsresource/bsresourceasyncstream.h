@@ -26,7 +26,9 @@ private:
     virtual BSResource::ErrorCode DoStartPacketAlignedBufferedRead(BSResource::AsyncStream::PacketAlignedBuffer *, unsigned __int64, unsigned __int64) const = 0;
     virtual BSResource::ErrorCode DoStartWrite(const void *, unsigned __int64, unsigned __int64) const = 0;
     virtual BSResource::ErrorCode DoTruncate(unsigned __int64) const = 0;
-    virtual BSResource::ErrorCode DoPrefetchAt(unsigned __int64, unsigned __int64, unsigned int) const;
+    virtual BSResource::ErrorCode DoPrefetchAt(unsigned __int64, unsigned __int64, unsigned int) const {
+        return BSResource::EC_UNSUPPORTED;
+    }
     virtual BSResource::ErrorCode DoWait(unsigned __int64 &, bool) = 0;
     AsyncStream();
 protected:
@@ -44,7 +46,7 @@ public:
     BSResource::ErrorCode PrefetchAt(unsigned __int64, unsigned __int64, unsigned int) const;
     BSResource::ErrorCode Truncate(unsigned __int64 auiBytes) const;
     BSResource::ErrorCode Wait(unsigned __int64 & auiTransferred, bool abBlock);
-    unsigned int QMinPacketSize() const;
+    unsigned int QMinPacketSize() const { return uiMinPacketSize; }
 private:
     const BSResource::AsyncStream & operator=(const BSResource::AsyncStream &);
 protected:

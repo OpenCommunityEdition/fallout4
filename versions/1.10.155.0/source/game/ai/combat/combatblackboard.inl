@@ -1,0 +1,278 @@
+#include <new>
+#include <string.h>
+#include "bscore/memorycontexttracker.h"
+#include "game/ai/combat/combatobject.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+
+template <class T>
+void CombatBlackboard::Set(const CombatBlackboardKey<T> &arKey, const T &arData) {
+    unsigned int uiOffset = static_cast<unsigned int>(-1);
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    if (!Map.GetAt(&arKey, uiOffset) || !IsOffsetValid(uiOffset)) {
+        if (uiOffset != static_cast<unsigned int>(-1))
+            uiOffset &= ~REMOVED_FLAG;
+        else
+            uiOffset = Stack.AllocateObject(arKey.GetObjectSize()).QPosition();
+        arKey.CreateObject(Stack.GetObjectA<void>(uiOffset));
+        Map.SetAt(&arKey, uiOffset);
+    }
+
+    *Stack.GetObjectA<T>(uiOffset) = arData;
+}
+
+template <class T>
+bool CombatBlackboard::Get(const CombatBlackboardKey<T> &arKey, T &arData) const {
+    unsigned int uiOffset = static_cast<unsigned int>(-1);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    if (Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset))
+        arData = *Stack.GetObjectA<T>(uiOffset);
+    return IsOffsetValid(uiOffset);
+}
+
+template <class T>
+T *CombatBlackboard::Get(const CombatBlackboardKey<T> &arKey) const {
+    unsigned int uiOffset;
+    T *pData = 0;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    if (Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset))
+        pData = Stack.GetObjectA<T>(uiOffset);
+    return pData;
+}
+
+template <class T>
+T CombatBlackboard::GetValue(const CombatBlackboardKey<T> &arKey) const {
+    unsigned int uiOffset;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    return Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset) ? *Stack.GetObjectA<T>(uiOffset) : T();
+}
+
+template <class T>
+T &CombatBlackboard::GetData(const CombatBlackboardKey<T> &arKey) {
+    unsigned int uiOffset = 0;
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    if (!Map.GetAt(&arKey, uiOffset) || !IsOffsetValid(uiOffset)) {
+        unsigned int uiObjectSize = arKey.GetObjectSize();
+        CombatBehaviorStack::ObjectPtr objectPtr = IsOffsetValid(uiOffset)
+                                                       ? Stack.AllocateObject(uiObjectSize)
+                                                       : CombatBehaviorStack::ObjectPtr(&Stack, uiOffset & ~REMOVED_FLAG);
+        uiOffset = objectPtr.QPosition();
+        void *pObject = objectPtr.GetObjectA<void>();
+        memset(pObject, 0, uiObjectSize);
+        arKey.CreateObject(pObject);
+        Map.SetAt(&arKey, uiOffset);
+    }
+
+    return *Stack.GetObjectA<T>(uiOffset);
+}
+
+template <class T>
+void CombatBlackboard::Remove(const CombatBlackboardKey<T> &arKey) {
+    unsigned int uiOffset;
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    if (Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset)) {
+        arKey.DestroyObject(Stack.GetObjectA<void>(uiOffset));
+        Map.SetAt(&arKey, uiOffset | REMOVED_FLAG);
+    }
+}
+
+template <class T>
+bool CombatBlackboard::HasData(const CombatBlackboardKey<T> &arKey) const {
+    unsigned int uiOffset;
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    return Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset);
+}
+
+template <class T, class U>
+void CombatBlackboard::Add(const CombatBlackboardKey<BSTSet<T> > &arKey, const U &arData) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    GetData(arKey).SetElement(arData);
+}
+
+template <class T, class U>
+bool CombatBlackboard::HasData(const CombatBlackboardKey<BSTSet<T> > &arKey, const U &arData) const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    BSTSet<T> *pSet = Get(arKey);
+    return pSet && pSet->GetIsElement(arData);
+}
+
+// How the types of values are saved, loaded and merged. A value of a class saves itself unless there is a function for it here.
+namespace CombatBlackboardUtilities {
+
+template <class T>
+void SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, T &arObject) {
+    arObject.SaveGame(apSaveGameBuffer);
+}
+
+template <class T>
+void LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, T &arObject) {
+    arObject.LoadGame(apLoadGameBuffer);
+}
+
+// What both blackboards have keeps the first value, except times, where the later one wins. True if the second value was taken.
+inline bool MergeObjects(...) {
+    return false;
+}
+
+template <class T>
+bool MergeObjects(T &arObject1, const T &arObject2) {
+    return false;
+}
+
+template <>
+inline bool MergeObjects(AITimer &arObject1, const AITimer &arObject2) {
+    bool bResult = arObject1.QEndTime() > arObject2.QEndTime();
+    arObject1 = bResult ? arObject2 : arObject1;
+    return bResult;
+}
+
+template <>
+inline bool MergeObjects(AITimeStamp &arObject1, const AITimeStamp &arObject2) {
+    bool bResult = arObject1 < arObject2;
+    arObject1 = bResult ? arObject2 : arObject1;
+    return bResult;
+}
+
+}  // namespace CombatBlackboardUtilities
+
+template <class T, class U>
+void CombatBlackboardMember<T, U>::MergeObjects(void *apObject1, const void *apObject2) const {
+    CombatBlackboardUtilities::MergeObjects<U>(*static_cast<U *>(apObject1), *static_cast<const U *>(apObject2));
+}
+
+template <class T, class U>
+void CombatBlackboardMember<T, U>::SaveObject(BGSSaveGameBuffer *apSaveGameBuffer, void *apObject) const {
+    CombatBlackboardUtilities::SaveObject<U>(apSaveGameBuffer, *static_cast<U *>(apObject));
+}
+
+template <class T, class U>
+void CombatBlackboardMember<T, U>::LoadObject(BGSLoadGameBuffer *apLoadGameBuffer, void *apObject) const {
+    CombatBlackboardUtilities::LoadObject<U>(apLoadGameBuffer, *static_cast<U *>(apObject));
+}
+
+template <class T>
+CombatBlackboardKey<T>::CombatBlackboardKey(const char *apName) : CombatBlackboardMember<CombatBlackboardMemberBase, T>(apName) {
+    AutoMemContext tempMemContext(MC_AI_COMBAT, false, __FILE__, __LINE__);
+    CombatBlackboardManager::QInstance().AddMember(this);
+}
+
+template <class T, class U>
+CombatStaticBlackboardMember<T, U>::CombatStaticBlackboardMember(const char *apName)
+    : CombatBlackboardMember<CombatStaticBlackboardMemberBase, U>(apName) {
+    T::AddMember(this);
+}
+
+// Members are aligned like what is on a stack.
+template <class T>
+template <class U>
+void CombatStaticBlackboardMemberArray<T>::AddMember(CombatStaticBlackboardMember<T, U> *apMember, unsigned int auiOffset) {
+    unsigned int uiEnd = uiMemberSize + auiOffset;
+    unsigned int uiOffset = CombatBehaviorStackUtilities::AlignSize(uiEnd);
+    apMember->SetOffset(uiOffset);
+    MemberArray.Add(apMember);
+    uiMemberSize += uiOffset - uiEnd + sizeof(U);
+}
+
+inline bool FindCombatBlackboardMember(const CombatBlackboardMemberBase *const apMember, const BSFixedString &arName) {
+    return apMember->QName() == arName;
+}
+
+template <class T>
+const CombatStaticBlackboardMemberBase *CombatStaticBlackboardMemberArray<T>::FindMember(const BSFixedString &arName) const {
+    unsigned int uiIndex = Find(MemberArray, arName, 0, FindCombatBlackboardMember);
+    return uiIndex != static_cast<unsigned int>(-1) ? MemberArray[uiIndex] : 0;
+}
+
+template <class T>
+CombatStaticBlackboard<T>::CombatStaticBlackboard() {
+    const CombatStaticBlackboardMemberArray<T> &memberArray = CombatStaticBlackboardMemberArray<T>::QInstance();
+    if (memberArray.QMemberCount() > 0) {
+        AllocateBuffer(memberArray.QMemberSize());
+        for (unsigned int i = 0; i < memberArray.QMemberCount(); i++) {
+            const CombatStaticBlackboardMemberBase *pMember = memberArray.QMember(i);
+            pMember->CreateObject(GetBuffer() + pMember->QOffset());
+        }
+    }
+}
+
+template <class T>
+CombatStaticBlackboard<T>::~CombatStaticBlackboard() {
+    const CombatStaticBlackboardMemberArray<T> &memberArray = CombatStaticBlackboardMemberArray<T>::QInstance();
+    if (memberArray.QMemberCount() > 0) {
+        for (unsigned int i = 0; i < memberArray.QMemberCount(); i++) {
+            const CombatStaticBlackboardMemberBase *pMember = memberArray.QMember(i);
+            pMember->DestroyObject(GetBuffer() + pMember->QOffset());
+        }
+        DeallocateBuffer(memberArray.QMemberSize());
+    }
+}
+
+// Each member is saved with its name and size, so that one that is not known any more can be left out.
+template <class T>
+void CombatStaticBlackboard<T>::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    const CombatStaticBlackboardMemberArray<T> &memberArray = CombatStaticBlackboardMemberArray<T>::QInstance();
+    apSaveGameBuffer->SaveVariableSizedValue(memberArray.QMemberCount());
+    for (unsigned int i = 0; i < memberArray.QMemberCount(); i++) {
+        const CombatStaticBlackboardMemberBase *pMember = memberArray.QMember(i);
+        apSaveGameBuffer->SaveString(pMember->QName(), 0);
+        unsigned int uiSizePosition = apSaveGameBuffer->StartVariableSizedValue();
+        unsigned int uiStartPosition = apSaveGameBuffer->GetBufferPosition();
+        pMember->SaveObject(apSaveGameBuffer, GetBuffer() + pMember->QOffset());
+        apSaveGameBuffer->SaveVariableSizedValue(apSaveGameBuffer->GetBufferPosition() - uiStartPosition, uiSizePosition);
+    }
+}
+
+template <class T>
+void CombatStaticBlackboard<T>::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    const CombatStaticBlackboardMemberArray<T> &memberArray = CombatStaticBlackboardMemberArray<T>::QInstance();
+    unsigned int uiCount = apLoadGameBuffer->LoadVariableSizedValue();
+    for (unsigned int i = 0; i < uiCount; i++) {
+        BSFixedString name;
+        apLoadGameBuffer->LoadStringA(name);
+        const CombatStaticBlackboardMemberBase *pMember = memberArray.FindMember(name);
+        unsigned int uiSize = apLoadGameBuffer->LoadVariableSizedValue();
+        unsigned int uiStartPosition = apLoadGameBuffer->QBufferPosition();
+        if (pMember)
+            pMember->LoadObject(apLoadGameBuffer, GetBuffer() + pMember->QOffset());
+        if (apLoadGameBuffer->QBufferPosition() < uiStartPosition + uiSize)
+            apLoadGameBuffer->AdvanceBuffer(uiStartPosition + uiSize - apLoadGameBuffer->QBufferPosition());
+    }
+}
+
+template <class T>
+template <class U, class V>
+void CombatStaticBlackboard<T>::SetMember(const CombatStaticBlackboardMember<T, U> &arMember, const V &arData) {
+    GetMember(arMember) = U(arData);
+}
+
+template <class T>
+template <class U>
+U &CombatStaticBlackboard<T>::GetMember(const CombatStaticBlackboardMember<T, U> &arMember) {
+    return *reinterpret_cast<U *>(GetBuffer() + arMember.QOffset());
+}
+
+template <class T, class U>
+void CombatBehaviorStaticBlackboardBase<T, U>::AllocateBuffer(unsigned int auiSize) {
+    memset(GetBuffer() + CombatBehaviorStackUtilities::AlignSize(sizeof(T)), 0, auiSize);
+}
+
+template <class T, class U>
+void CombatBehaviorStaticBlackboardBase<T, U>::DeallocateBuffer(unsigned int auiSize) {}
+
+template <class T, class U>
+char *CombatBehaviorStaticBlackboardBase<T, U>::GetBuffer() const {
+    return reinterpret_cast<char *>(const_cast<CombatBehaviorStaticBlackboardBase<T, U> *>(this));
+}
+
+template <class T, class U>
+template <class V>
+void CombatBehaviorStaticBlackboardBase<T, U>::AddMember(
+    CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<T, U>, V> *apMember) {
+    CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<T, U> >::QInstance().AddMember(
+        apMember, CombatBehaviorStackUtilities::AlignSize(sizeof(T)));
+}
+
+template <class T, class U>
+unsigned int CombatBehaviorStaticBlackboardBase<T, U>::GetMemberSize() {
+    return CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<T, U> >::QInstance().QMemberSize();
+}

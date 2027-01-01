@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbComputeWorldFromModelModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -17,4 +17,4 @@ struct hkbComputeWorldFromModelModifier_DefaultStruct {
     short m_poseMatchingAnotherBoneIndex;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

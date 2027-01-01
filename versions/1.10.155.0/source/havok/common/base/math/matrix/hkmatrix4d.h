@@ -1,5 +1,7 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkMatrix4d;
 class hkQTransformd;
@@ -7,11 +9,10 @@ class hkQsTransformd;
 class hkSimdDouble64;
 class hkTransformd;
 struct hkResult;
-namespace hkTrait { template <int T> struct TraitBool; }
 
 namespace hkCompileError {
 
-template <int T>
+template <int N>
 struct HK_MATRIX4d_FUNC_NOT_IMPLEMENTED {
 };
 
@@ -19,20 +20,15 @@ struct HK_MATRIX4d_FUNC_NOT_IMPLEMENTED {
 
 class hkMatrix4d {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    char operator==(const hkTrait::TraitBool<1> &) const;
-    hkVector4d & getColumn(int);
-    const hkVector4d & getColumn(int) const;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix4d);
+    HK_DECLARE_POD_TYPE();
+    hkVector4d &getColumn(int);
+    const hkVector4d &getColumn(int) const;
     void setColumn(int, const hkVector4d &);
     void getRow(int, hkVector4d &) const;
     void setRow(int, const hkVector4d &);
-    const double & operator()(int, int) const;
-    double & operator()(int, int);
+    const double &operator()(int, int) const;
+    double &operator()(int, int);
     void setRows(const hkVector4d &, const hkVector4d &, const hkVector4d &, const hkVector4d &);
     void getRows(hkVector4d &, hkVector4d &, hkVector4d &, hkVector4d &) const;
     void setCols(const hkVector4d &, const hkVector4d &, const hkVector4d &, const hkVector4d &);
@@ -43,7 +39,7 @@ public:
     void setDiagonal(double, double, double, double);
     void getDiagonal(hkVector4d &) const;
     void setIdentity();
-    static const hkMatrix4d & getIdentity();
+    static const hkMatrix4d &getIdentity();
     void set(const hkQsTransformd &);
     void set(const hkQTransformd &);
     void set(const hkTransformd &);
@@ -79,8 +75,8 @@ public:
     void transformInverseDirection(const hkVector4d &, hkVector4d &) const;
     void multiplyVector(const hkVector4d &, hkVector4d &) const;
 protected:
-    hkVector4d m_col0;  // 0x0
-    hkVector4d m_col1;  // 0x20
-    hkVector4d m_col2;  // 0x40
-    hkVector4d m_col3;  // 0x60
+    hkVector4d m_col0;
+    hkVector4d m_col1;
+    hkVector4d m_col2;
+    hkVector4d m_col3;
 };

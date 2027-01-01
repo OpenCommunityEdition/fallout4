@@ -20,8 +20,8 @@ template <int T, int U> class BSUntypedPointerHandle;
 namespace HoursPassed {
 
 struct Event {
-    Event(bool abSleeping);
-    bool bSleeping;  // 0x0
+    Event(bool abSleeping) : bSleeping(abSleeping) {}
+    bool bSleeping;
 };
 
 }  // namespace HoursPassed
@@ -30,11 +30,11 @@ class SleepWaitMenu : public GameMenuBase, public BSTEventSink<BGSAppPausedEvent
 public:
     SleepWaitMenu(const UIMessage &);
     virtual ~SleepWaitMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
-    virtual bool OnButtonEventRelease(const BSFixedString & arEventName);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
+    virtual bool OnButtonEventRelease(const BSFixedString &arEventName);
     bool QResting() const;
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     static void ToggleOpenSleepWaitMenu(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahFurnitureRef, bool abSleeping);
     virtual BSEventNotifyControl ProcessEvent(const BGSAppPausedEvent &, BSTEventSource<BGSAppPausedEvent> *);
 protected:
@@ -42,11 +42,11 @@ protected:
     void OnButtonPress(unsigned int);
 private:
     void OnAccept();
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurnitureRef;  // 0xe8
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spDisableGetUpLayer;  // 0xf0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBGRect_mc;  // 0xf8
-    float fElapsedRestingSecs;  // 0x100
-    bool bSleeping;  // 0x104
-    bool bResting;  // 0x105
-    bool bPauseUpdate;  // 0x106
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hFurnitureRef;
+    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spDisableGetUpLayer;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBGRect_mc;
+    float fElapsedRestingSecs;
+    bool bSleeping;
+    bool bResting;
+    bool bPauseUpdate;
 };

@@ -4,7 +4,7 @@
 
 namespace Scaleform { namespace Render { class MappedTextureBase; class Texture; class ThreadCommandQueue; }}
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSScaleformTextureManager : public Scaleform::Render::D3D1x::TextureManager {
 public:
@@ -14,4 +14,4 @@ protected:
     virtual void unmapTexture(Scaleform::Render::Texture *, bool);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

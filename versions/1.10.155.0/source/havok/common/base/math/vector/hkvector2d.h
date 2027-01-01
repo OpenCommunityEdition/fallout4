@@ -1,13 +1,13 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
 
 class hkSimdDouble64;
 class hkVector2d;
 class hkVector4d;
-namespace hkTrait { template <int T> struct TraitBool; }
 
 class hkVector2d {
 public:
-    char operator==(const hkTrait::TraitBool<1> &) const;
+    HK_DECLARE_POD_TYPE();
     double signedDistanceToLineTimesLength(const hkVector2d &, const hkVector2d &) const;
     unsigned int rightOfLine(const hkVector2d &, const hkVector2d &) const;
     unsigned int leftOfLine(const hkVector2d &, const hkVector2d &) const;
@@ -46,6 +46,6 @@ public:
     void setNeg(const hkVector2d &);
     static double cross(const hkVector2d &, const hkVector2d &);
     static void cross(const hkVector2d &, const hkVector2d &, hkVector4d &);
-    double x;  // 0x0
-    double y;  // 0x8
+    double x;
+    double y;
 };

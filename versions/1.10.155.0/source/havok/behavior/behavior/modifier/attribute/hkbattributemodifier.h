@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -17,12 +18,7 @@ struct hkInternalClassMember;
 class hkbAttributeModifier : public hkbModifier {
 public:
     struct Assignment {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Assignment);
         static const hkClass & staticClass();
         Assignment(int, float);
         Assignment();
@@ -30,14 +26,9 @@ public:
         int m_attributeIndex;  // 0x0
         float m_attributeValue;  // 0x4
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAttributeModifier);
     static const hkClass & staticClass();
-    hkbAttributeModifier(hkFinishLoadedObjectFlag);
+    hkbAttributeModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_assignments(flag) {}
 protected:
     hkbAttributeModifier(const hkbAttributeModifier &);
 public:

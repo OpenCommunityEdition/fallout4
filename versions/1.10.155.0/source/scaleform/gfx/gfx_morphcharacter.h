@@ -18,7 +18,7 @@ public:
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
-    virtual unsigned long ComputeGeometryHash() const;
+    virtual unsigned long ComputeGeometryHash() const { return 0; }
     virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const;
     virtual Scaleform::Render::ShapeDataInterface * GetShape();
     virtual Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) const;

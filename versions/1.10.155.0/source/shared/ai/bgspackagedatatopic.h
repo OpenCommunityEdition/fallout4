@@ -16,13 +16,13 @@ class BGSPackageDataTopic : public BGSNamedPackageData<IPackageData> {
 public:
     virtual void Copy(const IPackageData * apSource);
     virtual bool Compare(const IPackageData * apCompare) const;
-    const BGSTopicSubtypeUnion & QData() const;
+    const BGSTopicSubtypeUnion &QData() const { return Data; }
     virtual bool Validate(BGSPackageDataValidationContext &) const;
     TESTopicInfo * GetTopicInfo(TESObjectREFR * apSpeaker, TESObjectREFR * apTalkTarget, bool & arbDispositionFailureOut) const;
     virtual void InitItem(TESForm * apOwner);
     virtual void Load(TESFile * apFile);
-    virtual const BSFixedString & QType() const;
-    static const BSFixedString & QTypeS();
+    virtual const BSFixedString &QType() const { return Type; }
+    static const BSFixedString &QTypeS() { return Type; }
     virtual void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &, TESForm *) const;
     static void InitSDM();
 protected:

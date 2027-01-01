@@ -22,9 +22,12 @@ public:
     DetectionLevels(int aiVisualLevel, int aiSoundLevel);
     void Clear();
     int QDetectionLevel() const;
-    int QVisualDetectionLevel() const;
-    int QSoundDetectionLevel() const;
-    void SetDetectionLevels(int aiVisualLevel, int aiSoundLevel);
+    int QVisualDetectionLevel() const { return sVisualLevel; }
+    int QSoundDetectionLevel() const { return sSoundLevel; }
+    void SetDetectionLevels(int aiVisualLevel, int aiSoundLevel) {
+        sVisualLevel = aiVisualLevel;
+        sSoundLevel = aiSoundLevel;
+    }
     bool Merge(DetectionLevels aDetectionLevel);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

@@ -52,7 +52,7 @@ public:
         BSTArray<unsigned int, BSTArrayHeapAllocator> * pHandles;  // 0x10
     };
     typedef BSTArrayHeapAllocator ArrayAllocType;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSMultiStreamInstanceTriShape * pkDest, NiCloningProcess & kCloning);
 private:
@@ -76,7 +76,7 @@ public:
     virtual void RemoveGroup(unsigned int auiIndex);
     void SaveGroup(unsigned int auiIndex, BSOStream * apOStream, unsigned int auiFloatsPerInstance, bool abEndianSwap);
     unsigned int QGroupCount() const;
-    unsigned int QActiveGroupCount() const;
+    unsigned int QActiveGroupCount() const { return uiActiveGroupCount; }
     unsigned int QNumTrianglesPerInstance() const;
     unsigned int QCurrentGroupInstanceCount() const;
     unsigned int QCurrentGroupFloatPerInstance() const;
@@ -89,7 +89,7 @@ public:
     static void ProcessGroupAttachQueue();
     static void RemoveFromGroupAttachQueue(BSTArray<unsigned int, BSTArrayHeapAllocator> * apTriShape);
     static void RemoveFromGroupAttachQueue(BSMultiStreamInstanceTriShape * apTriShape);
-    void SetMaxFar(float afFar);
+    void SetMaxFar(float afFar) { fMaxFar = afFar; }
     const BSMultiStreamInstanceTriShape::InstanceGroup * QGroup(unsigned int auiIndex) const;
     void ShowGroup(unsigned int auiIndex, bool abShow) const;
 private:

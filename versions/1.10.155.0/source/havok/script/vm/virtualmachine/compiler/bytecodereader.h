@@ -77,8 +77,8 @@ public:
     static const char * reader(hkbInternal::lua_State *, void *, unsigned __int64 *);
     int hasNextByte() const;
     char peekNextByte() const;
-    const char * getLastReadData() const;
-    unsigned __int64 getLastReadSize() const;
+    const char * getLastReadData() const { return m_lastReadData; }
+    unsigned __int64 getLastReadSize() const { return m_lastReadSize; }
 private:
     void operator=(const hkbInternal::hks::LookaheadReader &);
 protected:

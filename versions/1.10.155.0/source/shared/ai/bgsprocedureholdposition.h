@@ -12,22 +12,24 @@ class CustomActorPackageData;
 class IAIWorldLocation;
 class IProcedureTreeExecState;
 
-class BGSProcedureHoldPosition : public BGSProcedureTyped<BGSProcedureBase, &kProcedureHoldPositionParamTypes> {
+extern const BGSProcedureParamInfo kProcedureHoldPositionParamTypes[];
+
+class BGSProcedureHoldPosition : public BGSProcedureTyped<BGSProcedureBase, kProcedureHoldPositionParamTypes> {
 public:
-    BGSProcedureHoldPosition();
-    virtual ~BGSProcedureHoldPosition();
+    BGSProcedureHoldPosition() {}
+    virtual ~BGSProcedureHoldPosition() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
-    virtual bool GetCombatProcedure() const;
+    virtual bool GetMentalOnly() const { return true; }
+    virtual bool GetCombatProcedure() const { return true; }
     static void InitSDM();
 };
 
 class BGSProcedureHoldPositionExecState : public BGSTypedItem<BGSProcedureHoldPositionExecState, IProcedureTreeExecState> {
 public:
-    BGSProcedureHoldPositionExecState();
+    BGSProcedureHoldPositionExecState() : pHoldLocation(0), pHoldPreferredLocation(0), pHoldUntilEngagedLocation(0) {}
     virtual ~BGSProcedureHoldPositionExecState();
-    virtual const IAIWorldLocation * GetHoldPositionLocation() const;
+    virtual const IAIWorldLocation *GetHoldPositionLocation() const { return pHoldLocation; }
     virtual void CleanUp(BGSProcedureCleanUpContext & arContext);
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

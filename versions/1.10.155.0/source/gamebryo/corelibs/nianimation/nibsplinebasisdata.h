@@ -9,20 +9,20 @@ class NiStream;
 
 class NiBSplineBasisData : public NiObject {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & stream);
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBSplineBasisData * pkDest, NiCloningProcess & kCloning);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &stream);
+    virtual bool RegisterStreamables(NiStream &stream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBSplineBasisData *pkDest, NiCloningProcess &kCloning);
     NiBSplineBasisData();
     virtual ~NiBSplineBasisData();
-    void SetBasis(const NiBSplineBasis<float, 3> * pkBasisDegree3);
-    NiBSplineBasis<float, 3> & GetDegree3Basis();
+    void SetBasis(const NiBSplineBasis<float, 3> *pkBasisDegree3);
+    NiBSplineBasis<float, 3> &GetDegree3Basis();
     static const NiRTTI ms_RTTI;
 protected:
-    NiBSplineBasis<float, 3> m_kBasisDegree3;  // 0x10
+    NiBSplineBasis<float, 3> m_kBasisDegree3;
 };

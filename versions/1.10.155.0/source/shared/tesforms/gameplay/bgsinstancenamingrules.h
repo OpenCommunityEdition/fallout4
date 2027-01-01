@@ -28,27 +28,29 @@ public:
             OP_COUNT,
         };
     private:
-        RuleData(const BGSInstanceNamingRules::RuleData & arFile);
+        RuleData(const BGSInstanceNamingRules::RuleData &arFile);
     public:
-        RuleData(TESFile & arFile);
+        RuleData(TESFile &arFile);
         RuleData();
-        void * SavePropertyDataChunkStart();
-        unsigned int SavePropertyDataChunkSize() const;
+        void *SavePropertyDataChunkStart();
+        unsigned int SavePropertyDataChunkSize() const { return 6; }
         void ClearPropertyData();
-        BGSInstanceNamingRules::RuleData::Operator QOp() const;
-        BGSKeywordForm & QKeywordList();
+        BGSInstanceNamingRules::RuleData::Operator QOp() const {
+            return static_cast<BGSInstanceNamingRules::RuleData::Operator>(ucOperator);
+        }
+        BGSKeywordForm &QKeywordList();
     private:
-        BGSInstanceNamingRules::RuleData & operator=(const BGSInstanceNamingRules::RuleData & arCopy);
+        BGSInstanceNamingRules::RuleData &operator=(const BGSInstanceNamingRules::RuleData &arCopy);
     public:
-        static const unsigned short usDefaultIndexVal;
+        static const unsigned short usDefaultIndexVal = 10000;
     private:
-        BGSLocalizedString strText;  // 0x0
-        BGSKeywordForm KeywordList;  // 0x8
-        float fCompareVal;  // 0x28
-        unsigned char ucPropertyBridgeArrayIndex;  // 0x2c
-        unsigned char ucOperator;  // 0x2d
-        unsigned short usIndex;  // 0x2e
-        bool bRevert;  // 0x30
+        BGSLocalizedString strText;
+        BGSKeywordForm KeywordList;
+        float fCompareVal;
+        unsigned char ucPropertyBridgeArrayIndex;
+        unsigned char ucOperator;
+        unsigned short usIndex;
+        bool bRevert;
     };
     class RuleSet : public BSTArray<BGSInstanceNamingRules::RuleData, BSTArrayHeapAllocator> {
     public:
@@ -58,20 +60,27 @@ public:
     virtual void InitializeData();
     virtual void InitItemImpl();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
-    virtual void Copy(TESForm * apCopy);
+    virtual bool Load(TESFile *apFile);
+    virtual void Copy(TESForm *apCopy);
     static void Export();
-    ENUM_FORM_ID QFormType() const;
-    bool GenerateName(const TESBoundObject & arObj, TBO_InstanceData * apInstanceData, BSStringT<char, -1, DynamicMemoryManagementPol> & arOut) const;
-    void MergeWith(const BGSInstanceNamingRules & arSourceForm);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    ENUM_FORM_ID QFormType() const { return eType; }
+    bool GenerateName(const TESBoundObject &arObj, TBO_InstanceData *apInstanceData, BSStringT<char, -1, DynamicMemoryManagementPol> &arOut) const;
+    void MergeWith(const BGSInstanceNamingRules &arSourceForm);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void InitLoadGame(BGSLoadFormBuffer *);
     virtual void Revert(BGSLoadFormBuffer *);
-    static const unsigned int uiNumPieces;
-    static const unsigned int uiTypeID;
+
+    template <class Functor>
+    void ForEachRuleSet(const Functor &arFunctor) {
+        for (unsigned int i = 0; i < uiNumPieces; ++i)
+            arFunctor(pRuleSetA[i]);
+    }
+
+    static const unsigned int uiNumPieces = 10;
+    static const unsigned int uiTypeID = INNR_ID;
 private:
-    ENUM_FORM_ID eType;  // 0x20
-    BGSInstanceNamingRules::RuleSet pRuleSetA[10];  // 0x28
-    BSTArray<const BGSInstanceNamingRules *, BSTArrayHeapAllocator> MergeSourceA;  // 0x118
+    ENUM_FORM_ID eType;
+    BGSInstanceNamingRules::RuleSet pRuleSetA[10];
+    BSTArray<const BGSInstanceNamingRules *, BSTArrayHeapAllocator> MergeSourceA;
 };

@@ -7,7 +7,7 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatNavmeshSearchNode;
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum EVADE_DIRECTION {
     EVADE_RIGHT,
@@ -15,7 +15,7 @@ enum EVADE_DIRECTION {
     EVADE_DIRECTION_COUNT,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class CombatBehaviorTreeAvoidThreat : public CombatBehaviorTree {
 public:

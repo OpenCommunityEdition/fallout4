@@ -14,21 +14,21 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class PeakValueModifierEffect : public ValueModifierEffect {
 public:
-    PeakValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    PeakValueModifierEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     virtual ~PeakValueModifierEffect();
     virtual void ClearTargetImpl();
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    virtual void OnAdd(MagicTarget * apOriginalTarget);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    virtual void OnAdd(MagicTarget *apOriginalTarget);
     virtual void OnRemove();
-    virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual int Compare(ActiveEffect * apCompare);
-    bool IsPeakValue() const;
+    virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual int Compare(ActiveEffect *apCompare);
+    bool IsPeakValue() const { return IsFlagSet(IS_PEAK_LIST_HEAD | IS_PEAK_OVERRIDE); }
     virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate);
-    BGSKeyword * GetKeyword();
-    bool HasMatchingKeyword(PeakValueModifierEffect * apOtherEffect);
-    bool IsPeakValueMatch(PeakValueModifierEffect * apEffect);
+    BGSKeyword *GetKeyword();
+    bool HasMatchingKeyword(PeakValueModifierEffect *apOtherEffect);
+    bool IsPeakValueMatch(PeakValueModifierEffect *apEffect);
     void FindListPosition();
-    PeakValueModifierEffect * GetNext() const;
+    PeakValueModifierEffect *GetNext() const { return static_cast<PeakValueModifierEffect *>(spNext.GetPtr()); }
 private:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spNext;  // 0xa8
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spNext;
 };

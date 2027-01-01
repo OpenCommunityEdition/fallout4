@@ -1,6 +1,7 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 class hkMatrixfNm;
@@ -12,12 +13,7 @@ struct hkResult;
 
 class hkMatrixfNm {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrixfNm);
     hkBool isSquare() const;
     void setIdentity();
     hkBool isIdentity(float) const;
@@ -41,12 +37,12 @@ public:
     int getNumColumns() const;
     int getVectorStride() const;
     int getRealStride() const;
-    const float * getRealElements() const;
-    float * getRealElements();
-    const float & operator()(int, int) const;
-    float & operator()(int, int);
-    const hkVector4f * getVectors() const;
-    hkVector4f * getVectors();
+    const float *getRealElements() const;
+    float *getRealElements();
+    const float &operator()(int, int) const;
+    float &operator()(int, int);
+    const hkVector4f *getVectors() const;
+    hkVector4f *getVectors();
     void multiply(const hkVectorNf &, hkVectorNf &) const;
     hkResult invert();
     void setMul(const hkMatrixfNm &, const hkMatrixfNm &);
@@ -59,7 +55,7 @@ protected:
     void _setSize(int, int);
     static void _setValues(int, int, const float *, hkVector4f *);
     static const hkVector4ComparisonMask::Mask s_zeroMask[4];
-    hkArray<hkVector4f, hkContainerHeapAllocator> m_elements;  // 0x0
-    int m_numRows;  // 0x10
-    int m_numCols;  // 0x14
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_elements;
+    int m_numRows;
+    int m_numCols;
 };

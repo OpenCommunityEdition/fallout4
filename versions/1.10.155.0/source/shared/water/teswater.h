@@ -3,6 +3,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niplane.h"

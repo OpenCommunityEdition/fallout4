@@ -56,10 +56,10 @@ public:
     void ForceUpdateAllObstacles();
     void RequestPause();
     void Resume();
-    bool QIsPaused() const;
+    bool QIsPaused() const { return eState == OBSTACLE_MANAGER_BACKGROUND_STATE_PAUSED; }
     void PrintDebugText(IDebugText * apText);
     void AddProcessedTask(ObstacleTaskData * apTaskData);
-    BSPerformanceTimer * GetPerformanceTimer();
+    BSPerformanceTimer *GetPerformanceTimer() { return &TaskletsPerformaceTimer; }
     bool IsDoorInLists(TESObjectREFR * apDoor) const;
     static bool AddObstaclesForReference(TESObjectREFR * apRef, NiPointer<BSNavmeshReferenceObstacleArray> & arspOUTObstacleArray);
     static bool AddObstaclesFor3D(NiAVObject * ap3D, NiPointer<BSNavmeshReferenceObstacleArray> & arspOUTObstacleArray);

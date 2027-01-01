@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -13,12 +14,7 @@ struct hkInternalClassMember;
 class hclCompressibleLinkConstraintSet : public hclConstraintSet {
 public:
     struct Link {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Link);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         unsigned short m_particleA;  // 0x0
@@ -27,15 +23,10 @@ public:
         float m_compressionLength;  // 0x8
         float m_stiffness;  // 0xc
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclCompressibleLinkConstraintSet);
     static const hkClass & staticClass();
-    hclCompressibleLinkConstraintSet(hkFinishLoadedObjectFlag);
-    hclCompressibleLinkConstraintSet();
+    hclCompressibleLinkConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_links(flag) {}
+    hclCompressibleLinkConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_COMPRESSIBLE_LINK) {}
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

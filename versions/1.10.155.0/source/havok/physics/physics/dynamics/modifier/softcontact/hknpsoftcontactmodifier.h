@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/dynamics/modifier/hknpmodifier.h"
 
 class hknpModifierSharedData;
 class hknpSimulationThreadContext;
@@ -14,23 +15,13 @@ struct hknpStreamContactJacobian;
 class hknpSoftContactModifier : public hknpModifier {
 public:
     struct SoftContactProperties {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        float m_softContactSeperationVelocity;  // 0x0
-        float m_rhsFactor;  // 0x4
-        float m_effMassFactor;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SoftContactProperties);
+        float m_softContactSeperationVelocity;
+        float m_rhsFactor;
+        float m_effMassFactor;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    virtual int getEnabledFunctions();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSoftContactModifier);
+    virtual int getEnabledFunctions() { return 15; }
     virtual void manifoldCreatedCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBody &, const hknpCdBody &, hknpModifier::ManifoldCreatedCallbackInput *);
     virtual void manifoldProcessCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBody &, const hknpCdBody &, hknpManifold *);
     virtual void postContactJacobianReused(const hknpSimulationThreadContext &, const hknpSolverInfo &, const hknpCdBodyBase &, const hknpCdBodyBase &, hknpManifoldCollisionCache *, hknpStreamContactJacobian *);

@@ -14,15 +14,10 @@ struct hkInternalClassMember;
 
 class hclGatherAllVerticesOperator : public hclOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclGatherAllVerticesOperator);
     static const hkClass & staticClass();
-    hclGatherAllVerticesOperator(hkFinishLoadedObjectFlag);
-    hclGatherAllVerticesOperator();
+    hclGatherAllVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_vertexInputFromVertexOutput(flag) {}
+    hclGatherAllVerticesOperator() : hclOperator(HCL_OPERATOR_GATHER_ALL_VERTICES), m_gatherNormals(false) {}
     virtual ~hclGatherAllVerticesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

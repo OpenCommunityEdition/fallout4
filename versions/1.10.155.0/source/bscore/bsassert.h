@@ -8,13 +8,14 @@
 
 namespace BSCoreMessage {
 void Assert(const char *pFile, unsigned int uiLine, const char *pFormat, ...);
-void Warning(const char *pFile, unsigned int uiLine, const char *pFormat, ...);
+void Warning(const char *pFormat, ...);
 }
 
 #ifdef F4_BETA
 #define BSASSERT(line, condition, ...) \
     do { \
-        if (!(condition)) \
+        bool bCondition = (condition); \
+        if (!bCondition) \
             BSCoreMessage::Assert(BS_FILE, line, __VA_ARGS__); \
     } while (0)
 #else

@@ -12,11 +12,11 @@ class BGSLensFlare : public TESForm, public BSLensFlareRenderData {
 public:
     BGSLensFlare();
     virtual ~BGSLensFlare();
-    BGSLensFlareSprite * QSprite(int);
-    const BSTArray<NiPointer<BGSLensFlareSprite>, BSTArrayHeapAllocator> & QSprites() const;
-    BSTArray<NiPointer<BGSLensFlareSprite>, BSTArrayHeapAllocator> & QSprites();
-    virtual bool Load(TESFile * apFile);
+    BGSLensFlareSprite *QSprite(int);
+    const BSTArray<NiPointer<BGSLensFlareSprite>, BSTArrayHeapAllocator> &QSprites() const;
+    BSTArray<NiPointer<BGSLensFlareSprite>, BSTArrayHeapAllocator> &QSprites();
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = LENS_ID;
 };

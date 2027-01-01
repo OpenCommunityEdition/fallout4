@@ -14,21 +14,21 @@ class TESObjectWEAP;
 template <class T> class BSAutoQueuedResourceCollection;
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class QueuedMagicItem : public AnimationSystemUtils::TESModelAndAnimationHandles {
-    QueuedMagicItem(const `anonymous-namespace'::QueuedMagicItem &);
+    QueuedMagicItem(const QueuedMagicItem &);
     QueuedMagicItem();
 public:
     QueuedMagicItem(MagicItem *, EffectSetting *);
     virtual ~QueuedMagicItem();
 private:
-    const `anonymous-namespace'::QueuedMagicItem & operator=(const `anonymous-namespace'::QueuedMagicItem &);
+    const QueuedMagicItem & operator=(const QueuedMagicItem &);
     MagicItem * pMagicItem;  // 0xe0
     TESModel * pProjectileModel;  // 0xe8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FindNonExcludedDeliveryFunctor : public MagicItemFindFunctor {
 public:
@@ -38,7 +38,7 @@ protected:
     MagicSystem::Delivery eExcludedDelivery;  // 0x18
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class PreloadCountVisitor : public MagicItem::PreloadableVisitor {
 public:
@@ -59,7 +59,7 @@ private:
     BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> * pQueued;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FindEqualsFunctor : public MagicItemFindFunctor {
 public:

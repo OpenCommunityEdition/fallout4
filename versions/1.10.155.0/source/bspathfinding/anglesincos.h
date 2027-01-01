@@ -11,7 +11,11 @@ struct AngleSinCos {
     AngleSinCos(float afCos, float afSin);
     AngleSinCos(float arSinCos);
     AngleSinCos();
-    AngleSinCos & operator=(const AngleSinCos & arSinCos);
+    AngleSinCos & operator=(const AngleSinCos & arSinCos) {
+        fCos = arSinCos.fCos;
+        fSin = arSinCos.fSin;
+        return *this;
+    }
     AngleSinCos operator+(const AngleSinCos & arSinCos) const;
     AngleSinCos operator-(const AngleSinCos & arSinCos) const;
     AngleSinCos & operator+=(const AngleSinCos & arSinCos);

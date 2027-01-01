@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 
 class hkQsTransformf;
@@ -10,12 +11,7 @@ template <class T, class U> class hkArray;
 class hkaPartitionedAnimationUtility {
 public:
     struct Input {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Input);
         int m_numberOfTransformTracks;  // 0x0
         int m_numberOfPoses;  // 0x4
         const hkQsTransformf * m_animationData;  // 0x8
@@ -24,23 +20,13 @@ public:
         hkStringPtr * m_partitionNames;  // 0x20
     };
     struct Output {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Output);
         hkQsTransformf * m_transformsOut;  // 0x0
         short * m_partitionIndicesOut;  // 0x8
         int m_numTotalTranformsOut;  // 0x10
         int m_numTransformTracksOut;  // 0x14
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaPartitionedAnimationUtility);
     static void createPartitionedAnimation(const hkaPartitionedAnimationUtility::Input &, hkaPartitionedAnimationUtility::Output &);
     static void getPartitionIndices(hkStringPtr *, int, const hkaSkeleton *, short *);
     static void setPartitionPoseToReference(const hkaSkeleton *, const short *, int, hkQsTransformf *);

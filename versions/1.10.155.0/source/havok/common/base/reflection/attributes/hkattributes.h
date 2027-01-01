@@ -1,40 +1,30 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
 
 class hkClass;
 struct hkInternalClassMember;
 
 struct hkRangeRealAttribute {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRangeRealAttribute);
+    static const hkClass &staticClass();
     hkRangeRealAttribute(float, float, float, float);
-    static const hkInternalClassMember Members[0];
-    float m_absmin;  // 0x0
-    float m_absmax;  // 0x4
-    float m_softmin;  // 0x8
-    float m_softmax;  // 0xc
+    static const hkInternalClassMember Members[];
+    float m_absmin;
+    float m_absmax;
+    float m_softmin;
+    float m_softmax;
 };
 
 struct hkRangeInt32Attribute {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRangeInt32Attribute);
+    static const hkClass &staticClass();
     hkRangeInt32Attribute(int, int, int, int);
-    static const hkInternalClassMember Members[0];
-    int m_absmin;  // 0x0
-    int m_absmax;  // 0x4
-    int m_softmin;  // 0x8
-    int m_softmax;  // 0xc
+    static const hkInternalClassMember Members[];
+    int m_absmin;
+    int m_absmax;
+    int m_softmin;
+    int m_softmax;
 };
 
 struct hkUiAttribute {
@@ -45,23 +35,18 @@ struct hkUiAttribute {
         UI_SCHEME_IS_DESTRUCTION = 4,
         UI_SCHEME_IS_DESTRUCTION_2012 = 8,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
-    hkBool m_visible;  // 0x0
-    hkBool m_editable;  // 0x1
-    hkEnum<hkUiAttribute::HideCriteria, signed char> m_hideCriteria;  // 0x2
-    const char * m_label;  // 0x8
-    const char * m_group;  // 0x10
-    const char * m_hideBaseClassMembers;  // 0x18
-    hkBool m_endGroup;  // 0x20
-    hkBool m_endGroup2;  // 0x21
-    hkBool m_advanced;  // 0x22
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkUiAttribute);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
+    hkBool m_visible;
+    hkBool m_editable;
+    hkEnum<HideCriteria, signed char> m_hideCriteria;
+    const char *m_label;
+    const char *m_group;
+    const char *m_hideBaseClassMembers;
+    hkBool m_endGroup;
+    hkBool m_endGroup2;
+    hkBool m_advanced;
 };
 
 struct hkGizmoAttribute {
@@ -71,17 +56,12 @@ struct hkGizmoAttribute {
         PLANE,
         ARROW,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
-    hkBool m_visible;  // 0x0
-    const char * m_label;  // 0x8
-    hkEnum<hkGizmoAttribute::GizmoType, signed char> m_type;  // 0x10
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkGizmoAttribute);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
+    hkBool m_visible;
+    const char *m_label;
+    hkEnum<GizmoType, signed char> m_type;
 };
 
 struct hkModelerNodeTypeAttribute {
@@ -89,15 +69,10 @@ struct hkModelerNodeTypeAttribute {
         DEFAULT,
         LOCATOR,
     };
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    hkEnum<hkModelerNodeTypeAttribute::ModelerType, signed char> m_type;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkModelerNodeTypeAttribute);
+    static const hkInternalClassMember Members[];
+    hkEnum<ModelerType, signed char> m_type;
 };
 
 struct hkLinkAttribute {
@@ -109,15 +84,10 @@ struct hkLinkAttribute {
         PARENT_NAME,
         IMGSELECT,
     };
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    hkEnum<hkLinkAttribute::Link, signed char> m_type;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkLinkAttribute);
+    static const hkInternalClassMember Members[];
+    hkEnum<Link, signed char> m_type;
 };
 
 struct hkSemanticsAttribute {
@@ -129,27 +99,17 @@ struct hkSemanticsAttribute {
         POSITION,
         COSINE_ANGLE,
     };
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    hkEnum<hkSemanticsAttribute::Semantics, signed char> m_type;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSemanticsAttribute);
+    static const hkInternalClassMember Members[];
+    hkEnum<Semantics, signed char> m_type;
 };
 
 struct hkDescriptionAttribute {
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    const char * m_string;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDescriptionAttribute);
+    static const hkInternalClassMember Members[];
+    const char *m_string;
 };
 
 struct hkArrayTypeAttribute {
@@ -158,60 +118,35 @@ struct hkArrayTypeAttribute {
         POINTSOUP,
         ENTITIES,
     };
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    hkEnum<hkArrayTypeAttribute::ArrayType, signed char> m_type;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkArrayTypeAttribute);
+    static const hkInternalClassMember Members[];
+    hkEnum<ArrayType, signed char> m_type;
 };
 
 struct hkDataObjectTypeAttribute {
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    const char * m_typeName;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObjectTypeAttribute);
+    static const hkInternalClassMember Members[];
+    const char *m_typeName;
 };
 
 struct hkDocumentationAttribute {
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    const char * m_docsSectionTag;  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDocumentationAttribute);
+    static const hkInternalClassMember Members[];
+    const char *m_docsSectionTag;
 };
 
 struct hkPostFinishAttribute {
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
-    void (*m_postFinishFunction)(void *);  // 0x0
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkPostFinishAttribute);
+    static const hkInternalClassMember Members[];
+    void (*m_postFinishFunction)(void *);
 };
 
 struct hkScriptableAttribute {
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkInternalClassMember Members[0];
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkScriptableAttribute);
+    static const hkInternalClassMember Members[];
 };

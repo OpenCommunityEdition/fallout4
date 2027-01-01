@@ -174,20 +174,20 @@ enum DIALOGUE_SUBTYPE {
 };
 
 struct DIALOGUE_TYPE_DATA {
-    const char * pName;  // 0x0
-    DIALOGUE_SUBTYPE eDefaultSubtype;  // 0x8
-    DIALOGUE_TYPE eType;  // 0xc
+    const char *pName;
+    DIALOGUE_SUBTYPE eDefaultSubtype;
+    DIALOGUE_TYPE eType;
 };
 
 struct DIALOGUE_SUBTYPE_DATA {
-    const char * pName;  // 0x0
-    DIALOGUE_TYPE eType;  // 0x8
-    unsigned int uiUniqueID;  // 0xc
-    DIALOGUE_SUBTYPE eSubtype;  // 0x10
-    bool bIsMenuTopic;  // 0x14
-    bool bAllowMultiples;  // 0x15
-    SettingT<GameSettingCollection> * pDefaultTopicTextSetting;  // 0x18
-    BSFixedString * pDefaultTopicTextSettingString;  // 0x20
+    const char *pName;
+    DIALOGUE_TYPE eType;
+    unsigned int uiUniqueID;
+    DIALOGUE_SUBTYPE eSubtype;
+    bool bIsMenuTopic;
+    bool bAllowMultiples;
+    SettingT<GameSettingCollection> *pDefaultTopicTextSetting;
+    BSFixedString *pDefaultTopicTextSettingString;
 };
 
 enum QuestFlag {

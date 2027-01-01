@@ -1,10 +1,11 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/reflection/hkclassmemberaccessor.h"
 #include "havok/common/base/types/hkrefvariant.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkClass;
 class hkClassMember;
@@ -18,7 +19,7 @@ class hkStringBuf;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 struct hkResult;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkRefPtr;
 
 class hkResourceBase : public hkReferencedObject {
@@ -27,81 +28,61 @@ public:
         TYPE_RESOURCE,
         TYPE_CONTAINER,
     };
-    virtual hkResourceBase::Type getType() const = 0;
-    virtual const char * getName(hkStringBuf &) const = 0;
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    virtual Type getType() const = 0;
+    virtual const char *getName(hkStringBuf &) const = 0;
+    static const hkClass &staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkResourceBase);
     hkResourceBase(hkFinishLoadedObjectFlag);
     hkResourceBase();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };
 
 class hkResourceHandle : public hkResourceBase {
 public:
     struct Link {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Link);
         Link(void *, const hkClassMember *);
         Link();
-        const char * m_memberName;  // 0x0
-        const char * m_externalId;  // 0x8
-        hkClassMemberAccessor m_memberAccessor;  // 0x10
+        const char *m_memberName;
+        const char *m_externalId;
+        hkClassMemberAccessor m_memberAccessor;
     };
     virtual void setName(const char *) = 0;
-    virtual void * getObject() const = 0;
-    virtual const hkClass * getClass() const = 0;
+    virtual void *getObject() const = 0;
+    virtual const hkClass *getClass() const = 0;
     virtual void setObject(void *, const hkClass *) = 0;
     virtual void addExternalLink(const char *, const char *) = 0;
     virtual void removeExternalLink(const char *) = 0;
-    virtual void getExternalLinks(hkArray<hkResourceHandle::Link, hkContainerHeapAllocator> &) = 0;
+    virtual void getExternalLinks(hkArray<Link, hkContainerHeapAllocator> &) = 0;
     virtual void clearExternalLinks() = 0;
     virtual void tryToResolveLinks(hkResourceMap &);
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    virtual hkResourceBase::Type getType() const;
+    static const hkClass &staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkResourceHandle);
+    virtual hkResourceBase::Type getType() const { return hkResourceBase::TYPE_RESOURCE; }
     virtual ~hkResourceHandle();
 protected:
     hkResourceHandle();
     hkResourceHandle(hkFinishLoadedObjectFlag);
 public:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };
 
 class hkResourceContainer : public hkResourceBase {
 public:
-    virtual hkResourceHandle * createResource(const char *, void *, const hkClass *) = 0;
+    virtual hkResourceHandle *createResource(const char *, void *, const hkClass *) = 0;
     virtual void destroyResource(hkResourceHandle *) = 0;
     virtual int getNumResources() = 0;
-    virtual hkResourceHandle * findResourceByName(const char *, const hkClass *, const hkResourceHandle *) const = 0;
-    virtual hkResourceContainer * getParent() = 0;
-    virtual hkResourceContainer * createContainer(const char *) = 0;
+    virtual hkResourceHandle *findResourceByName(const char *, const hkClass *, const hkResourceHandle *) const = 0;
+    virtual hkResourceContainer *getParent() = 0;
+    virtual hkResourceContainer *createContainer(const char *) = 0;
     virtual void destroyContainer(hkResourceContainer *) = 0;
     virtual int getNumContainers() = 0;
-    virtual hkResourceContainer * findContainerByName(const char *, const hkResourceContainer *) const = 0;
+    virtual hkResourceContainer *findContainerByName(const char *, const hkResourceContainer *) const = 0;
     virtual hkResult parentTo(hkResourceContainer *) = 0;
     virtual void tryToResolveLinks(hkResourceMap &);
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    virtual hkResourceBase::Type getType() const;
+    static const hkClass &staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkResourceContainer);
+    virtual hkResourceBase::Type getType() const { return hkResourceBase::TYPE_RESOURCE; }
     void findAllResourceRecursively(hkArray<hkResourceHandle *, hkContainerHeapAllocator> &);
     void findAllContainersRecursively(hkArray<hkResourceContainer *, hkContainerHeapAllocator> &);
     void getPath(hkStringBuf &);
@@ -110,21 +91,16 @@ protected:
     hkResourceContainer(hkFinishLoadedObjectFlag);
     hkResourceContainer();
 public:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };
 
 class hkResourceMap {
 public:
-    virtual void * findObjectByName(const char *, const hkClass **) const = 0;
+    virtual void *findObjectByName(const char *, const hkClass **) const = 0;
 protected:
     virtual ~hkResourceMap();
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkResourceMap);
 protected:
     hkResourceMap();
 };
@@ -132,85 +108,65 @@ protected:
 class hkMemoryResourceHandle : public hkResourceHandle {
 public:
     struct ExternalLink {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExternalLink);
+        static const hkClass &staticClass();
         ExternalLink(hkFinishLoadedObjectFlag);
         ExternalLink();
-        static const hkInternalClassMember Members[0];
-        hkStringPtr m_memberName;  // 0x0
-        hkStringPtr m_externalId;  // 0x8
+        static const hkInternalClassMember Members[];
+        hkStringPtr m_memberName;
+        hkStringPtr m_externalId;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkMemoryResourceHandle);
+    static const hkClass &staticClass();
     hkMemoryResourceHandle(hkFinishLoadedObjectFlag);
     hkMemoryResourceHandle();
     virtual ~hkMemoryResourceHandle();
-    virtual const char * getName(hkStringBuf &) const;
+    virtual const char *getName(hkStringBuf &) const;
     virtual void setName(const char *);
-    virtual void * getObject() const;
-    virtual const hkClass * getClass() const;
+    virtual void *getObject() const;
+    virtual const hkClass *getClass() const;
     virtual void setObject(void *, const hkClass *);
     virtual void addExternalLink(const char *, const char *);
     virtual void removeExternalLink(const char *);
     virtual void getExternalLinks(hkArray<hkResourceHandle::Link, hkContainerHeapAllocator> &);
     virtual void clearExternalLinks();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hkRefVariant m_variant;  // 0x10
-    hkStringPtr m_name;  // 0x18
-    hkArray<hkMemoryResourceHandle::ExternalLink, hkContainerHeapAllocator> m_references;  // 0x20
+    hkRefVariant m_variant;
+    hkStringPtr m_name;
+    hkArray<ExternalLink, hkContainerHeapAllocator> m_references;
 };
 
 class hkMemoryResourceContainer : public hkResourceContainer {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkMemoryResourceContainer);
+    static const hkClass &staticClass();
     hkMemoryResourceContainer(hkFinishLoadedObjectFlag);
     hkMemoryResourceContainer(const char *);
     virtual ~hkMemoryResourceContainer();
-    virtual const char * getName(hkStringBuf &) const;
-    virtual hkResourceHandle * createResource(const char *, void *, const hkClass *);
+    virtual const char *getName(hkStringBuf &) const;
+    virtual hkResourceHandle *createResource(const char *, void *, const hkClass *);
     virtual int getNumResources();
-    virtual hkResourceHandle * findResourceByName(const char *, const hkClass *, const hkResourceHandle *) const;
+    virtual hkResourceHandle *findResourceByName(const char *, const hkClass *, const hkResourceHandle *) const;
     virtual void destroyResource(hkResourceHandle *);
-    virtual hkResourceContainer * getParent();
-    virtual hkResourceContainer * createContainer(const char *);
+    virtual hkResourceContainer *getParent();
+    virtual hkResourceContainer *createContainer(const char *);
     virtual void destroyContainer(hkResourceContainer *);
     virtual int getNumContainers();
     virtual hkResult parentTo(hkResourceContainer *);
-    virtual hkResourceContainer * findContainerByName(const char *, const hkResourceContainer *) const;
-    static const hkInternalClassMember Members[0];
+    virtual hkResourceContainer *findContainerByName(const char *, const hkResourceContainer *) const;
+    static const hkInternalClassMember Members[];
 protected:
-    hkStringPtr m_name;  // 0x10
-    hkMemoryResourceContainer * m_parent;  // 0x18
-    hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator> m_resourceHandles;  // 0x20
-    hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAllocator> m_children;  // 0x30
+    hkStringPtr m_name;
+    hkMemoryResourceContainer *m_parent;
+    hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocator> m_resourceHandles;
+    hkArray<hkRefPtr<hkMemoryResourceContainer>, hkContainerHeapAllocator> m_children;
 };
 
 class hkContainerResourceMap : public hkResourceMap {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContainerResourceMap);
     hkContainerResourceMap(hkResourceContainer *);
-    virtual void * findObjectByName(const char *, const hkClass **) const;
-    hkStringMap<hkResourceHandle *, hkContainerHeapAllocator> m_resources;  // 0x8
+    virtual void *findObjectByName(const char *, const hkClass **) const;
+    hkStringMap<hkResourceHandle *, hkContainerHeapAllocator> m_resources;
 };

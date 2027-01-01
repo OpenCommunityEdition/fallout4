@@ -21,7 +21,9 @@ class WeaponFiredEvent;
 template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureUseWeapon : public BGSProcedureTyped<BGSProcedureBase, &kProcedureUseWeaponParamTypes> {
+extern const BGSProcedureParamInfo kProcedureUseWeaponParamTypes[];
+
+class BGSProcedureUseWeapon : public BGSProcedureTyped<BGSProcedureBase, kProcedureUseWeaponParamTypes> {
 public:
     BGSProcedureUseWeapon();
     virtual ~BGSProcedureUseWeapon();

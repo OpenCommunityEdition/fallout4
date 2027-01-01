@@ -164,28 +164,28 @@ public:
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses(BSGeometry *, unsigned int, BSShaderAccumulator *) = 0;
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses_ShadowMapOrMask(BSGeometry *, unsigned int, BSShaderAccumulator *);
     virtual BSShaderProperty::RenderPassArray * GetRenderPasses_LocalMap(BSGeometry *, unsigned int, BSShaderAccumulator *);
-    virtual BSRenderPass * CreateVatsMaskRenderPass(BSGeometry *);
-    virtual unsigned short GetNumberofPasses(BSGeometry * apGeom);
-    virtual BSRenderPass * GetRenderDepthPass(BSGeometry *);
+    virtual BSRenderPass * CreateVatsMaskRenderPass(BSGeometry *) { return 0; }
+    virtual unsigned short GetNumberofPasses(BSGeometry * apGeom) { return 1; }
+    virtual BSRenderPass * GetRenderDepthPass(BSGeometry *) { return 0; }
     virtual bool CanMerge(const BSShaderProperty * apProp) const;
-    virtual void SetMaterialAlpha(float);
-    virtual float QMaterialAlpha() const;
+    virtual void SetMaterialAlpha(float) {}
+    virtual float QMaterialAlpha() const { return 1.0f; }
     virtual const BSFixedString & GetRootName() const;
-    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor &);
-    virtual int QShader() const;
-    virtual void ClearUnusedMaterialValues();
-    virtual BSShaderProperty * ClarifyShader(BSGeometry *, bool, bool);
-    virtual NiTexture * GetBaseTexture() const;
-    virtual BSShaderProperty::RenderPassArray * GetWaterFogPassList(BSGeometry *);
-    virtual bool AcceptsEffectData() const;
-    virtual void PrecacheTextures();
+    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor &) { return 1; }
+    virtual int QShader() const { return 0; }
+    virtual void ClearUnusedMaterialValues() {}
+    virtual BSShaderProperty * ClarifyShader(BSGeometry *, bool, bool) { return 0; }
+    virtual NiTexture * GetBaseTexture() const { return 0; }
+    virtual BSShaderProperty::RenderPassArray * GetWaterFogPassList(BSGeometry *) { return 0; }
+    virtual bool AcceptsEffectData() const { return false; }
+    virtual void PrecacheTextures() {}
 protected:
-    virtual unsigned int DetermineUtilityShaderDecl() const;
-    virtual unsigned int GetMaterialType() const;
+    virtual unsigned int DetermineUtilityShaderDecl() const { return 0; }
+    virtual unsigned int GetMaterialType() const { return 0; }
 private:
     virtual void DoClearRenderPasses();
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSShaderProperty * pDest, NiCloningProcess & arCloneData);
     void LoadBinary(NiStream & kStream, BSShaderMaterial * apMaterial);
@@ -205,33 +205,33 @@ public:
     bool CompareFlags(BSShaderProperty *);
     bool GetFlag(unsigned int auiFlag) const;
     unsigned int GetTwoSidedBatchRendererFlag() const;
-    void SetFlags(unsigned __int64 auiFlags);
-    unsigned __int64 QFlags() const;
+    void SetFlags(unsigned __int64 auiFlags) { ulFlags = auiFlags; }
+    unsigned __int64 QFlags() const { return ulFlags; }
     void SetFlag(unsigned int aiFlag, bool abSetFlag);
     void SetFlagNoRenderPassClear(unsigned int aiFlag, bool abSetFlag);
 protected:
     void SetAlpha(float afAlpha);
 public:
-    float GetAlpha() const;
+    float GetAlpha() const { return fAlpha; }
     float GetFadeAlpha() const;
     float GetMeshLODFadeAlpha() const;
-    void SetFadeNode(BSFadeNode * apFadeNode);
+    void SetFadeNode(BSFadeNode * apFadeNode) { pFadeNode = apFadeNode; }
     const BSFadeNode * QFadeNode() const;
     BSFadeNode * GetFadeNode() const;
     float GetFadeNodeLODLevel() const;
-    void SetLODFade(float afLODFade);
+    void SetLODFade(float afLODFade) { fLODFade = afLODFade; }
     const BSEffectShaderData * QEffectShaderData() const;
     void SetEffectShaderData(BSEffectShaderData * apData);
     BSShaderPropertyLightData * QLightData();
     const BSShaderPropertyLightData * QLightData() const;
-    void InvalidateRenderPasses();
+    void InvalidateRenderPasses() { iLastRenderPassState = 0x7FFFFFFF; }
     void ClearRenderPasses();
-    void DeepCopyMaterial();
+    void DeepCopyMaterial() { SetMaterial(pMaterial, true); }
     bool MakeUnique();
     void SetMaterial(BSShaderMaterial * apMaterial, bool abUnique);
     void SetPreRegisteredMaterial(BSShaderMaterial * apMaterial);
     const BSShaderMaterial * QMaterial() const;
-    BSShaderMaterial * GetWritableMaterial();
+    BSShaderMaterial * GetWritableMaterial() { return pMaterial; }
     const NiPoint2 & QTexCoordOffset() const;
     void SetTexCoordOffset(const NiPoint2 & aOffset);
     const NiPoint2 & QTexCoordScale() const;
@@ -241,8 +241,8 @@ public:
     static bool SetFlagRecurse(NiAVObject * apObject, BSShaderProperty::EShaderPropertyFlag aeFlag, bool abEnable, bool abLightingShaderOnly, BSShaderProperty::EShaderPropertyFlag aDontSetFlag);
     static void ClearDebugStats();
     static void GetDebugStats(unsigned int & auiNewRenderPassCount);
-    void SetLastAccumTime(unsigned int auiTime);
-    unsigned int QLastAccumTime() const;
+    void SetLastAccumTime(unsigned int auiTime) { uiLastAccumTime = auiTime; }
+    unsigned int QLastAccumTime() const { return uiLastAccumTime; }
     void SetMotionBlurred(bool abIsMotionBlurred);
     bool QCanBeAffectedByLight(BSLight * apLight) const;
 protected:

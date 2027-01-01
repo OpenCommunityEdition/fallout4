@@ -27,20 +27,20 @@ public:
     };
     CombatPathingGoalPolicy();
     bool IsGoal(const CombatNavmeshSearchNode &) const;
-    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const;
-    float GetHeuristic(const CombatNavmeshSearchNode &) const;
-    bool GetGoalLocation(NiPoint3 &) const;
-    void Update(CombatPathingRequest *);
-    void Setup(CombatNavmeshSearch * apSearch);
-    void StartSearch(CombatNavmeshSearch *);
-    void FinishSearch(CombatNavmeshSearch *);
-    void FinishPath(CombatPathBuilder *);
-    CombatNavmeshSearch & QSearch() const;
+    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const { return 3.4028235e38f; }
+    float GetHeuristic(const CombatNavmeshSearchNode &) const { return 0.0f; }
+    bool GetGoalLocation(NiPoint3 &) const { return false; }
+    void Update(CombatPathingRequest *) {}
+    void Setup(CombatNavmeshSearch * apSearch) { pSearch = apSearch; }
+    void StartSearch(CombatNavmeshSearch *) {}
+    void FinishSearch(CombatNavmeshSearch *) {}
+    void FinishPath(CombatPathBuilder *) {}
+    CombatNavmeshSearch & QSearch() const { return *pSearch; }
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> & QCurrentNode() const;
     CombatPathBuilder & QBuilder() const;
     CombatPathingRequest * QRequest() const;
-    void SaveGame(BGSSaveGameBuffer *) const;
-    void LoadGame(BGSLoadGameBuffer *);
+    void SaveGame(BGSSaveGameBuffer *) const {}
+    void LoadGame(BGSLoadGameBuffer *) {}
 protected:
     static unsigned int GenerateClassType(const char * apString);
     CombatNavmeshSearch * pSearch;  // 0x0
@@ -51,9 +51,20 @@ public:
     CombatPathingGoalPolicyLocation();
     bool IsGoal(const CombatNavmeshSearchNode & arNode) const;
     float GetHeuristic(const CombatNavmeshSearchNode & arNode) const;
-    bool GetGoalLocation(NiPoint3 & arLocation) const;
-    const BSFastNavmeshTriLocation & QGoal() const;
-    void SetGoal(const BSFastNavmeshTriLocation & arGoal);
+    bool GetGoalLocation(NiPoint3 & arLocation) const {
+        arLocation.x = Goal.Location.x;
+        arLocation.y = Goal.Location.y;
+        arLocation.z = Goal.Location.z;
+        return true;
+    }
+    const BSFastNavmeshTriLocation & QGoal() const { return Goal; }
+    void SetGoal(const BSFastNavmeshTriLocation & arGoal) {
+        Goal.pNavMesh = arGoal.pNavMesh;
+        Goal.usTriangle = arGoal.usTriangle;
+        Goal.Location.x = arGoal.Location.x;
+        Goal.Location.y = arGoal.Location.y;
+        Goal.Location.z = arGoal.Location.z;
+    }
     void SetupGoal(CombatPathingRequest * apRequest);
     static unsigned int GetClassType();
 protected:
@@ -71,16 +82,18 @@ public:
     bool CanCrossEdge(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &) const;
     float CalculateCost(const CombatNavmeshSearchNode &, const CombatNavmeshSearchNode &, const BSFastNavmeshEdgeHandle &, float) const;
     unsigned int GetNodeKey(const CombatNavmeshSearchNode & arNode) const;
-    bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > &) const;
-    CombatNavmeshSearch & QSearch() const;
+    bool GetNodeConnections(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > &) const {
+        return false;
+    }
+    CombatNavmeshSearch & QSearch() const { return *pSearch; }
     AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> & QCurrentNode() const;
     CombatPathBuilder & QBuilder() const;
     CombatPathingRequest * QRequest() const;
-    void Update(CombatPathingRequest *);
-    void Setup(CombatNavmeshSearch * apSearch);
-    void StartSearch(CombatNavmeshSearch *);
-    void FinishSearch(CombatNavmeshSearch *);
-    void FinishPath(CombatPathBuilder *);
+    void Update(CombatPathingRequest *) {}
+    void Setup(CombatNavmeshSearch * apSearch) { pSearch = apSearch; }
+    void StartSearch(CombatNavmeshSearch *) {}
+    void FinishSearch(CombatNavmeshSearch *) {}
+    void FinishPath(CombatPathBuilder *) {}
 protected:
     static unsigned int GenerateClassType(const char * apString);
     CombatNavmeshSearch * pSearch;  // 0x0
@@ -91,8 +104,8 @@ public:
     CombatPathingSearchPolicyStandard();
     bool CanCrossEdge(const BSFastNavmeshEdgeHandle & arStartEdge, const BSFastNavmeshEdgeHandle & arEndEdge) const;
     float CalculateCost(const CombatNavmeshSearchNode &, const CombatNavmeshSearchNode &, const BSFastNavmeshEdgeHandle &, float) const;
-    bool QLargeActor() const;
-    void SetBackwardSearch(bool abBackwardSearch);
+    bool QLargeActor() const { return bLargeActor; }
+    void SetBackwardSearch(bool abBackwardSearch) { bBackwardSearch = abBackwardSearch; }
     void Setup(Actor * apSearch);
     void Setup(CombatPathingRequest * apSearch);
     void Setup(CombatNavmeshSearch * apSearch);

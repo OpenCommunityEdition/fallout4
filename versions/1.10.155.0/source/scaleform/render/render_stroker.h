@@ -81,16 +81,16 @@ public:
     virtual void AddVertex(float, float);
     virtual void ClosePath();
     void GenerateStroke(Scaleform::Render::TessBase *);
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
-    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
     virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
-    virtual unsigned int GetVertexCount() const;
-    virtual unsigned int GetMeshCount() const;
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
-    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
-    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
-    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
+    virtual unsigned int GetVertexCount() const { return 0; }
+    virtual unsigned int GetMeshCount() const { return 0; }
+    virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const { return 0; }
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const {}
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const { return 0; }
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const {}
     void CalcEquidistant(Scaleform::Render::TessBase *, Scaleform::Render::StrokerTypes::EquidistantDir);
 private:
     void operator=(Scaleform::Render::Stroker &);
@@ -114,21 +114,21 @@ private:
 class StrokeScaler : public Scaleform::Render::TessBase {
 public:
     StrokeScaler(Scaleform::Render::Stroker &, float, float);
-    virtual void Clear();
-    virtual float GetLastX() const;
-    virtual float GetLastY() const;
+    virtual void Clear() {}
+    virtual float GetLastX() const { return LastX; }
+    virtual float GetLastY() const { return LastY; }
     virtual void AddVertex(float, float);
-    virtual void ClosePath();
-    virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
-    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual void ClosePath() {}
+    virtual void FinalizePath(unsigned int, unsigned int, bool, bool) {}
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
     virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
-    virtual unsigned int GetVertexCount() const;
-    virtual unsigned int GetMeshCount() const;
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
-    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
-    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
-    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
+    virtual unsigned int GetVertexCount() const { return 0; }
+    virtual unsigned int GetMeshCount() const { return 0; }
+    virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const { return 0; }
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const {}
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const { return 0; }
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const {}
 private:
     void operator=(Scaleform::Render::StrokeScaler &);
     Scaleform::Render::Stroker & Str;  // 0x8
@@ -166,18 +166,18 @@ public:
     virtual float GetLastY() const;
     virtual void AddVertex(float, float);
     virtual void FinalizePath(unsigned int, unsigned int, bool, bool);
-    virtual void ClosePath();
+    virtual void ClosePath() {}
     void Transform(const Scaleform::Render::TransformerBase *);
-    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &);
+    virtual void Transform(const Scaleform::Render::Matrix2x4<float> &) {}
     virtual Scaleform::Render::Matrix2x4<float> StretchTo(float, float, float, float);
     unsigned int GetVertexCount(unsigned int) const;
-    virtual unsigned int GetVertexCount() const;
-    virtual unsigned int GetMeshCount() const;
-    virtual unsigned int GetMeshVertexCount(unsigned int) const;
-    virtual unsigned int GetMeshTriangleCount(unsigned int) const;
-    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const;
-    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const;
-    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const;
+    virtual unsigned int GetVertexCount() const { return 0; }
+    virtual unsigned int GetMeshCount() const { return 0; }
+    virtual unsigned int GetMeshVertexCount(unsigned int) const { return 0; }
+    virtual unsigned int GetMeshTriangleCount(unsigned int) const { return 0; }
+    virtual void GetMesh(unsigned int, Scaleform::Render::TessMesh *) const {}
+    virtual unsigned int GetVertices(Scaleform::Render::TessMesh *, Scaleform::Render::TessVertex *, unsigned int) const { return 0; }
+    virtual void GetTrianglesI16(unsigned int, unsigned short *, unsigned int, unsigned int) const {}
     void AddVertexNV(float, float, unsigned int);
     void AddQuad(float, float, float, float);
     void AddCubic(float, float, float, float, float, float);

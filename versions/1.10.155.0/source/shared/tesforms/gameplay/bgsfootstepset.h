@@ -12,10 +12,10 @@ public:
     BGSFootstepSet();
     void AddFootstepEntry(unsigned int, BGSFootstep *);
     void RemoveFootstepEntry(unsigned int, BGSFootstep *);
-    BGSFootstep * FindFootstep(unsigned int auiMode, const BSFixedString & arTag) const;
+    BGSFootstep *FindFootstep(unsigned int auiMode, const BSFixedString &arTag) const;
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 private:
-    BSTArray<BGSFootstep *, BSTArrayHeapAllocator> EntriesA[5];  // 0x20
+    BSTArray<BGSFootstep *, BSTArrayHeapAllocator> EntriesA[5];
 };

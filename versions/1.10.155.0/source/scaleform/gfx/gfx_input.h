@@ -152,14 +152,14 @@ public:
         };
     };
     typedef unsigned short ButtonsStateType;
-    bool IsMouseEntry() const;
-    bool IsKeyEntry() const;
+    bool IsMouseEntry() const { return t == QE_Mouse; }
+    bool IsKeyEntry() const { return t == QE_Key; }
     bool IsTouchEntry() const;
     bool IsGestureEntry() const;
-    bool IsAnalogGampadEntry() const;
-    bool IsAccelerometerEntry() const;
-    bool IsGeolocationEntry() const;
-    bool IsStatusEntry() const;
+    bool IsAnalogGampadEntry() const { return t == QE_AnalogGamePad; }
+    bool IsAccelerometerEntry() const { return t == QE_Accelerometer; }
+    bool IsGeolocationEntry() const { return t == QE_Geolocation; }
+    bool IsStatusEntry() const { return t == QE_Status; }
     const Scaleform::GFx::InputEventsQueueEntry::MouseEntry & GetMouseEntry() const;
     Scaleform::GFx::InputEventsQueueEntry::MouseEntry & GetMouseEntry();
     const Scaleform::GFx::InputEventsQueueEntry::KeyEntry & GetKeyEntry() const;
@@ -236,12 +236,15 @@ public:
     void UpdateState(const Scaleform::GFx::InputEventsQueueEntry &);
     bool IsMouseMoved() const;
     void SetCursorType(unsigned int);
-    unsigned int GetCursorType() const;
-    void PresetCursorType(unsigned int);
-    unsigned int GetPresetCursorType() const;
+    unsigned int GetCursorType() const { return CursorType; }
+    void PresetCursorType(unsigned int value) {
+        mPresetCursorType = value;
+        CursorType = value;
+    }
+    unsigned int GetPresetCursorType() const { return mPresetCursorType; }
     Scaleform::Render::Point<float> GetLastPosition() const;
-    unsigned int GetButtonsState() const;
-    unsigned int GetPrevButtonsState() const;
+    unsigned int GetButtonsState() const { return CurButtonsState; }
+    unsigned int GetPrevButtonsState() const { return PrevButtonsState; }
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetActiveEntity() const;
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetTopmostEntity() const;
     Scaleform::Ptr<Scaleform::GFx::InteractiveObject> GetMouseButtonDownEntity(unsigned int) const;
@@ -252,9 +255,9 @@ public:
     void SetMouseInsideEntityLast(bool);
     bool IsMouseInsideEntityLast() const;
     bool IsActivated() const;
-    void ResetPrevButtonsState();
+    void ResetPrevButtonsState() { PrevButtonsState = CurButtonsState; }
     void ResetMouseMovedState();
-    int GetWheelDelta() const;
+    int GetWheelDelta() const { return WheelDelta; }
 protected:
     Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject> TopmostEntity;  // 0x0
     Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject> PrevTopmostEntity;  // 0x8
@@ -353,7 +356,17 @@ public:
     bool IsButtonEvent() const;
     bool IsKeyEvent() const;
     bool operator==(const Scaleform::GFx::EventId &) const;
-    Scaleform::GFx::EventId & operator=(const Scaleform::GFx::EventId &);
+    Scaleform::GFx::EventId & operator=(const Scaleform::GFx::EventId & eventId) {
+        Id = eventId.Id;
+        WcharCode = eventId.WcharCode;
+        KeyCode = eventId.KeyCode;
+        AsciiCode = eventId.AsciiCode;
+        RollOverCnt = eventId.RollOverCnt;
+        ControllerIndex = eventId.ControllerIndex;
+        KeysState.States = eventId.KeysState.States;
+        MouseWheelDelta = eventId.MouseWheelDelta;
+        return *this;
+    }
     int ConvertToButtonKeyCode() const;
     unsigned char ConvertKeyCodeToAscii() const;
     unsigned __int64 HashCode() const;

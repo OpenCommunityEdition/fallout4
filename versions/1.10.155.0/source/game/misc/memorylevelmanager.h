@@ -14,9 +14,19 @@ protected:
 public:
     MemoryLevelManager();
     void CheckMemoryLevel(bool abInIdle);
-    bool QCloseToLow() const;
-    bool QSubOptimal() const;
+    bool QCloseToLow() const { return CloseToLow; }
+    bool QSubOptimal() const { return SubOptimal; }
     void FreeReleasedObjects() const;
+
+    template <class Functor>
+    void OnMemoryFree(Functor &arFunctor) {
+        MEM_FREE_DATA freeData;
+        BeginMemoryFree(freeData, false, true);
+        arFunctor();
+        FreeReleasedObjects();
+        EndMemoryFree(freeData);
+    }
+
 protected:
     MemoryLevelManager & operator=(const MemoryLevelManager &);
     bool HasMemoryToFree(bool abInIdle) const;

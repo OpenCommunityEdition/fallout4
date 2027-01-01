@@ -1,10 +1,10 @@
 #pragma once
 
-template <int T> class hkSimdInt;
+template <int N> class hkSimdInt;
 
 namespace hkSimdInt128Impl {
 
-template <int T, int U>
+template <int N, int M>
 struct Shr {
     static void shr(const hkSimdInt<128> &, hkSimdInt<128> &);
 };

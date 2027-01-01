@@ -130,18 +130,18 @@ public:
     CombatPath();
     virtual ~CombatPath();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
-    bool QFollowing() const;
-    bool QStarted() const;
-    bool QFailed() const;
-    bool QComplete() const;
-    bool QBuilding() const;
+    bool QFollowing() const { return eState == FOLLOWING; }
+    bool QStarted() const { return eState != NONE; }
+    bool QFailed() const { return eState == FAILED; }
+    bool QComplete() const { return eState == COMPLETED; }
+    bool QBuilding() const { return eState == BUILDING; }
     bool QWaiting() const;
-    bool QQueued() const;
-    bool QRetrying() const;
-    bool QRequeuing() const;
-    bool QBuilt() const;
-    bool QPaused() const;
-    bool QFinished() const;
+    bool QQueued() const { return eState == QUEUED; }
+    bool QRetrying() const { return eState == RETRYING; }
+    bool QRequeuing() const { return eState == REQUEUING; }
+    bool QBuilt() const { return eState == BUILT; }
+    bool QPaused() const { return eState == PAUSED; }
+    bool QFinished() const { return eState - 5 <= 1; }
     bool QFinishedBuilding() const;
     bool QFinishedQueuing() const;
     bool QStartedFollowing() const;
@@ -168,7 +168,7 @@ public:
     void RemovePathController(CombatPathController * apPathController);
     void StartPathControllers();
     void UpdatePathControllers();
-    CombatPath::SPEED QSpeed() const;
+    CombatPath::SPEED QSpeed() const { return eSpeed; }
     static float CalculateSpeed(Actor * apActor, CombatPath::SPEED aeSpeed, CombatPath::DIRECTION aeDirection);
     static float CalculateSpeed(Actor * apActor, CombatPath::SPEED aeSpeed);
     float CalculateSpeed(CombatPath::SPEED aeSpeed) const;
@@ -197,8 +197,8 @@ protected:
     void StopMoving(float afDecelerationMult);
     void SetState(CombatPath::STATE aeState);
     void SetLastState(CombatPath::STATE aeState);
-    CombatPath::STATE QState() const;
-    CombatPath::STATE QInternalState() const;
+    CombatPath::STATE QState() const { return eState; }
+    CombatPath::STATE QInternalState() const { return eState; }
 public:
     static const float DEFAULT_RADIUS;
     static const float SMALL_RADIUS;
@@ -301,7 +301,7 @@ protected:
 class CombatPathRequestStraightPath : public CombatPathRequest<CombatPathingRequestStandard> {
 public:
     bool Start(CombatPath * apPath);
-    bool Queue(CombatPath * apPath);
+    bool Queue(CombatPath * apPath) { return Build(apPath); }
     bool Build(CombatPath * apPath);
     static const char * GetRequestType();
     static unsigned int GetClassType();
@@ -405,8 +405,8 @@ public:
         UPDATED,
     };
     CombatPathDestination::UPDATE_RESULT Update(CombatPath * apPath);
-    void SaveGame(BGSSaveGameBuffer *) const;
-    void LoadGame(BGSLoadGameBuffer *);
+    void SaveGame(BGSSaveGameBuffer *) const {}
+    void LoadGame(BGSLoadGameBuffer *) {}
 };
 
 class CombatPathDestinationNone : public CombatPathDestination {
@@ -500,12 +500,12 @@ protected:
 
 class CombatPathController : public CombatObject {
 public:
-    virtual void Init(CombatPath *);
-    virtual void Start(CombatPath *);
+    virtual void Init(CombatPath *) {}
+    virtual void Start(CombatPath *) {}
     virtual void Update(CombatPath *) = 0;
-    virtual void Finish(CombatPath *);
-    virtual void Fail(CombatPath *);
-    virtual void Shutdown(CombatPath *);
+    virtual void Finish(CombatPath *) {}
+    virtual void Fail(CombatPath *) {}
+    virtual void Shutdown(CombatPath *) {}
     CombatPathController * QNextController() const;
     void SetNextController(CombatPathController * apPathController);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -544,7 +544,7 @@ public:
     virtual ~CombatAnimatedPath();
     virtual void Update();
 protected:
-    virtual void * GetPathDestination(unsigned int arDestination);
+    virtual void * GetPathDestination(unsigned int arDestination) { return 0; }
 public:
     virtual bool GetPathDestination(BSPathingLocation & arDestination) const;
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -554,16 +554,16 @@ public:
     virtual unsigned int GetRequestType() const;
     static unsigned int GetClassType();
 protected:
-    virtual CombatPathingRequest * GetRequest() const;
-    virtual BSPathingRequest * GetPathingRequest() const;
-    virtual void UpdateDestination();
-    virtual void SetupDestination();
-    virtual void SetupRequest();
-    virtual bool StartRequest();
-    virtual bool QueueRequest();
-    virtual bool BuildPath();
-    virtual CombatPathingRequest * CreateRequest();
-    virtual CombatPathingRequest * CloneRequest();
-    virtual void * GetPathRequest(unsigned int);
+    virtual CombatPathingRequest * GetRequest() const { return 0; }
+    virtual BSPathingRequest * GetPathingRequest() const { return 0; }
+    virtual void UpdateDestination() {}
+    virtual void SetupDestination() {}
+    virtual void SetupRequest() {}
+    virtual bool StartRequest() { return false; }
+    virtual bool QueueRequest() { return false; }
+    virtual bool BuildPath() { return false; }
+    virtual CombatPathingRequest * CreateRequest() { return 0; }
+    virtual CombatPathingRequest * CloneRequest() { return 0; }
+    virtual void * GetPathRequest(unsigned int) { return 0; }
     NiPoint3 Destination;  // 0x40
 };

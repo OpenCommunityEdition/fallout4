@@ -13,7 +13,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class IValidateGoalFunctor : public BSIntrusiveRefCounted {
 public:
-    virtual ~IValidateGoalFunctor();
+    virtual ~IValidateGoalFunctor() {}
     virtual bool ValidateGoalCandidate(const BSPathingLocation &, const BSPathingLocation &) const = 0;
 };
 
@@ -22,21 +22,21 @@ public:
     PathingRequestClosePoint(const PathingRequestClosePoint & aRequest);
     PathingRequestClosePoint();
     virtual void CopyTo(BSPathingRequest * apDest) const;
-    void SetMinDistance(float afDistance);
-    void SetMaxDistance(float afDistance);
+    void SetMinDistance(float afDistance) { fMinDistance = afDistance; }
+    void SetMaxDistance(float afDistance) { fMaxDistance = afDistance; }
     void SetPreferredTrisOnly(bool abPreferredTrisOnly);
     void SetNonPreferredTrisOnly(bool aNonPreferredTrisOnly);
     void SetMinDistanceLocation(const BSPathingLocation & arLoc);
-    void SetStochasticGoalSearch(bool abStochastic);
-    void SetSucceeded(bool abSucceeded);
+    void SetStochasticGoalSearch(bool abStochastic) { bStochastic = abStochastic; }
+    void SetSucceeded(bool abSucceeded) { bSucceeded = abSucceeded; }
     void SetValidateGoalFunctor(const BSTSmartPointer<IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount> & aspFunctor);
-    float GetMinDistance() const;
-    float GetMaxDistance() const;
-    bool GetPreferredTrisOnly() const;
-    bool GetNonPreferredTrisOnly() const;
-    const BSPathingLocation & GetMinDistLoc() const;
-    bool QStochasticGoalSearch() const;
-    bool QSucceeded() const;
+    float GetMinDistance() const { return fMinDistance; }
+    float GetMaxDistance() const { return fMaxDistance; }
+    bool GetPreferredTrisOnly() const { return bPreferredTrisOnly; }
+    bool GetNonPreferredTrisOnly() const { return NonPreferredTrisOnly; }
+    const BSPathingLocation & GetMinDistLoc() const { return MinDistLoc; }
+    bool QStochasticGoalSearch() const { return bStochastic; }
+    bool QSucceeded() const { return bSucceeded; }
     bool ValidateGoal(const BSPathingLocation & arOrigin, const BSPathingLocation & arPotentialGoal);
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

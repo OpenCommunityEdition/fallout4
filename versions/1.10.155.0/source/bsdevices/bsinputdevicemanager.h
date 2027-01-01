@@ -36,9 +36,12 @@ public:
     BSVirtualKeyboardDevice * QVkeyboard();
     BSMouseDevice * QMouse();
     void ClearInputState();
-    void QueueGamepadEnabledChange(bool abFlag);
+    void QueueGamepadEnabledChange(bool abFlag) {
+        bQueuedGamepadEnableValue = abFlag;
+        bValueQueued = true;
+    }
     void ProcessGamepadEnabledChange();
-    void SetPollingEnabled(bool abFlag);
+    void SetPollingEnabled(bool abFlag) { bPollingEnabled = abFlag; }
     void SetInputDeviceLightState(const INPUT_DEVICE_LIGHT_STATE aeLightState, const bool abBeginState);
 protected:
     void CreateInputDevices();

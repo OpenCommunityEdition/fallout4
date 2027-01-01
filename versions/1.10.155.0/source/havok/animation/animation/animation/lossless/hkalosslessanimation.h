@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -18,14 +19,14 @@ public:
         TRACK_TYPE_STATIC,
         TRACK_TYPE_DYNAMIC,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaLosslessCompressedAnimation);
     static const hkClass & staticClass();
-    hkaLosslessCompressedAnimation(hkFinishLoadedObjectFlag);
+
+    hkaLosslessCompressedAnimation(hkFinishLoadedObjectFlag flag)
+        : hkaAnimation(flag), m_dynamicTranslations(flag), m_staticTranslations(flag), m_translationTypeAndOffsets(flag),
+          m_dynamicRotations(flag), m_staticRotations(flag), m_rotationTypeAndOffsets(flag), m_dynamicScales(flag), m_staticScales(flag),
+          m_scaleTypeAndOffsets(flag), m_floats(flag) {}
+
     hkaLosslessCompressedAnimation(const hkaInterleavedUncompressedAnimation &, float, float, float);
     hkaLosslessCompressedAnimation();
     virtual void sampleTracks(float, hkQsTransformf *, float *) const;

@@ -14,12 +14,12 @@ public:
     virtual unsigned short GetActiveTriangleCount() const;
     virtual void GetTriangleIndices(unsigned short, unsigned short &, unsigned short &, unsigned short &) const;
     virtual void GetStripData(unsigned short &, const unsigned short *&, const unsigned short *&, unsigned int &) const;
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiTriBasedGeomData();
     unsigned short GetTriangleCount() const;
     void SetTriangleCount(unsigned short);
@@ -29,5 +29,7 @@ protected:
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    unsigned short m_usTriangles;  // 0x70
+    unsigned short m_usTriangles;
 };
+
+#include "gamebryo/corelibs/nimain/nitribasedgeomdata.inl"

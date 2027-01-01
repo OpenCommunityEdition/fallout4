@@ -74,7 +74,9 @@ public:
     virtual void ExecuteUnsafe(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual unsigned long GetMaxParamNum() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType() const;
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetStoredScopeStack() const;
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetStoredScopeStack() const {
+        return StoredScopeStack;
+    }
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
     Scaleform::GFx::AS3::Instances::Function & GetSelf();
     const Scaleform::GFx::AS3::InstanceTraits::Function & GetInstanceTraitsFunction() const;
@@ -91,7 +93,7 @@ protected:
 public:
     virtual void ExecuteUnsafe(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void Execute(const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *, bool);
-    const Scaleform::GFx::AS3::ThunkInfo & GetThunk() const;
+    const Scaleform::GFx::AS3::ThunkInfo & GetThunk() const { return Thunk; }
     void length(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
 private:
     const Scaleform::GFx::AS3::ThunkInfo & Thunk;  // 0x48

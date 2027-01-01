@@ -22,14 +22,9 @@ public:
         HANDLE_CHANGE_MODE_ABRUPT,
         HANDLE_CHANGE_MODE_CONSTANT_VELOCITY,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEvaluateHandleModifier);
     static const hkClass & staticClass();
-    hkbEvaluateHandleModifier(hkFinishLoadedObjectFlag);
+    hkbEvaluateHandleModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_handle(flag), m_oldHandle(flag) {}
 protected:
     hkbEvaluateHandleModifier(const hkbEvaluateHandleModifier &);
 public:

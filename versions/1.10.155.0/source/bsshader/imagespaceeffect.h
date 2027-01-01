@@ -26,22 +26,22 @@ public:
     virtual ~ImageSpaceEffect();
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual void Dispatch(ImageSpaceEffectParam *, bool, unsigned int, ImageSpaceEffect::EffectDesc *);
-    virtual void Setup(ImageSpaceManager * apManager, ImageSpaceEffectParam * apParam);
-    virtual void Shutdown();
-    virtual void BorrowTextures(ImageSpaceEffectParam * apParam);
-    virtual void ReturnTextures();
-    virtual void UpdateComputeShaderParam(unsigned int);
-    virtual bool IsActive() const;
-    virtual bool UpdateParams(ImageSpaceEffectParam * apParam);
-    virtual bool SetRenderStates(ImageSpaceEffectParam * apParam);
-    virtual bool RestoreRenderStates(ImageSpaceEffectParam * apParam);
+    virtual void Setup(ImageSpaceManager * apManager, ImageSpaceEffectParam * apParam) {}
+    virtual void Shutdown() {}
+    virtual void BorrowTextures(ImageSpaceEffectParam * apParam) {}
+    virtual void ReturnTextures() {}
+    virtual void UpdateComputeShaderParam(unsigned int) {}
+    virtual bool IsActive() const { return bIsActive; }
+    virtual bool UpdateParams(ImageSpaceEffectParam * apParam) { return false; }
+    virtual bool SetRenderStates(ImageSpaceEffectParam * apParam) { return false; }
+    virtual bool RestoreRenderStates(ImageSpaceEffectParam * apParam) { return false; }
     ImageSpaceEffect();
     void AcquireRenderTargets();
     void ReleaseRenderTargets();
-    void SetActive(bool abActive);
-    bool IsComputeShader();
-    bool UseDynamicResolution();
-    void SetDynamicResolution(bool abUseDynamicResolution);
+    void SetActive(bool abActive) { bIsActive = abActive; }
+    bool IsComputeShader() { return bIsComputeShader; }
+    bool UseDynamicResolution() { return bUseDynamicResolution; }
+    void SetDynamicResolution(bool abUseDynamicResolution) { bUseDynamicResolution = abUseDynamicResolution; }
     void SetDynamicResolutionWholeEffect(bool abUseDynamicResolution);
     ImageSpaceTexture * GetTexture(int aiIndex) const;
     void ApplyEffectTextures(int aiEffectIndex);
@@ -58,8 +58,8 @@ public:
     void SetEffectInputs(int aiEffectIndex, int aiInput1, BSGraphics::TextureFilterMode aiFilterMode1);
     void SetTexture(int aiIndex, ImageSpaceTexture * apTex, BSGraphics::TextureFilterMode aiFilterMode);
     void SetVSTexture(int aiIndex, ImageSpaceTexture * apTex, BSGraphics::TextureFilterMode aiFilterMode);
-    void SetNbOutput(int aiNbOutput);
-    int GetNbOutput();
+    void SetNbOutput(int aiNbOutput) { iNbOutput = aiNbOutput; }
+    int GetNbOutput() { return iNbOutput; }
 protected:
     bool bIsActive;  // 0x8
     bool bParamsChanged;  // 0x9

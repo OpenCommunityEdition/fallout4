@@ -16,16 +16,18 @@ struct QuickReleaseParameters {
 private:
     QuickReleaseParameters(const MagicUtilities::QuickReleaseParameters &);
 public:
-    QuickReleaseParameters(MagicItem * apSpell, TESObjectREFR * apTarget);
+    QuickReleaseParameters(MagicItem *apSpell, TESObjectREFR *apTarget)
+        : pSpell(apSpell), pTarget(apTarget), pSource(nullptr), pSuccessCallback(nullptr), SuccessCallbackPayload(0), LoadCast(false) {}
+
 private:
-    MagicUtilities::QuickReleaseParameters & operator=(const MagicUtilities::QuickReleaseParameters &);
+    MagicUtilities::QuickReleaseParameters &operator=(const MagicUtilities::QuickReleaseParameters &);
 public:
-    MagicItem * pSpell;  // 0x0
-    TESObjectREFR * pTarget;  // 0x8
-    TESBoundObject * pSource;  // 0x10
-    void (*pSuccessCallback)(MagicItem &, TESObjectREFR *, unsigned int);  // 0x18
-    unsigned int SuccessCallbackPayload;  // 0x20
-    bool LoadCast;  // 0x24
+    MagicItem *pSpell;
+    TESObjectREFR *pTarget;
+    TESBoundObject *pSource;
+    void (*pSuccessCallback)(MagicItem &, TESObjectREFR *, unsigned int);
+    unsigned int SuccessCallbackPayload;
+    bool LoadCast;
 };
 
 }  // namespace MagicUtilities
@@ -38,24 +40,31 @@ public:
         DC_SKIP_AREA_CHECK = 4,
         DC_FIRST_EFFECT_ONLY = 8,
     };
-    MagicItemDataCollector(MagicItem & arSpell);
-    virtual ~MagicItemDataCollector();
-    virtual BSContainer::ForEachResult operator()(EffectItem * apItem);
-    EffectItem * QCostliestEffect() const;
+    MagicItemDataCollector(MagicItem &arSpell);
+    virtual ~MagicItemDataCollector() {}
+    virtual BSContainer::ForEachResult operator()(EffectItem *apItem);
+    EffectItem *QCostliestEffect() const { return pCostliestEffect; }
     int QHighestCost() const;
-    EffectItem * QLargestAreaEffect() const;
-    float QHighestArea() const;
-    EffectItem * QProjectileEffect(unsigned int auiIndex) const;
-    unsigned int QProjectileEffectListSize() const;
-    bool QSummonsExtraLargeCreature() const;
-    void SetFlag(MagicItemDataCollector::Flag aeFlag, bool abSetting);
-    bool IsFlagSet(MagicItemDataCollector::Flag aeFlag) const;
+    EffectItem *QLargestAreaEffect() const { return pLargestAreaEffect; }
+    float QHighestArea() const { return fHighestArea; }
+    EffectItem *QProjectileEffect(unsigned int auiIndex) const { return ProjectileEffectList[auiIndex]; }
+    unsigned int QProjectileEffectListSize() const { return ProjectileEffectList.QSize(); }
+    bool QSummonsExtraLargeCreature() const { return bSummonsExtraLargeCreature; }
+
+    void SetFlag(MagicItemDataCollector::Flag aeFlag, bool abSetting) {
+        if (abSetting)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
+
+    bool IsFlagSet(MagicItemDataCollector::Flag aeFlag) const { return (uiFlags &aeFlag) != 0; }
 private:
-    BSTArray<EffectItem *, BSTArrayHeapAllocator> ProjectileEffectList;  // 0x10
-    EffectItem * pCostliestEffect;  // 0x28
-    int iHighestCost;  // 0x30
-    EffectItem * pLargestAreaEffect;  // 0x38
-    float fHighestArea;  // 0x40
-    unsigned int uiFlags;  // 0x44
-    bool bSummonsExtraLargeCreature;  // 0x48
+    BSTArray<EffectItem *, BSTArrayHeapAllocator> ProjectileEffectList;
+    EffectItem *pCostliestEffect;
+    int iHighestCost;
+    EffectItem *pLargestAreaEffect;
+    float fHighestArea;
+    unsigned int uiFlags;
+    bool bSummonsExtraLargeCreature;
 };

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hclSimClothDataCollidableTransformMap_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hclSimClothDataCollidableTransformMap_DefaultStruct {
     int m_transformSetIndex;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

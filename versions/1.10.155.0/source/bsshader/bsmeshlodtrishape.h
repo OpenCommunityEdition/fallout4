@@ -10,7 +10,7 @@ class NiStream;
 
 class BSMeshLODTriShape : public BSTriShape {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSMeshLODTriShape * pkDest, NiCloningProcess & kCloning);
     virtual void LoadBinary(NiStream & kStream);

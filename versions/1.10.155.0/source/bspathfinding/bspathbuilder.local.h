@@ -8,7 +8,7 @@ struct BSNavmeshFlagFilters;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class PathBuilderBSPathingRequest {
 public:
@@ -17,13 +17,13 @@ public:
 
 struct CheckLineOfSightTriangleFlagFiltersAdapter : public BSPathing::CheckLineOfSightFilter {
 private:
-    CheckLineOfSightTriangleFlagFiltersAdapter(const `anonymous-namespace'::CheckLineOfSightTriangleFlagFiltersAdapter &);
+    CheckLineOfSightTriangleFlagFiltersAdapter(const CheckLineOfSightTriangleFlagFiltersAdapter &);
 public:
     CheckLineOfSightTriangleFlagFiltersAdapter(const BSNavmeshFlagFilters &);
     virtual bool CanCrossEdge(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &);
 private:
-    const `anonymous-namespace'::CheckLineOfSightTriangleFlagFiltersAdapter & operator=(const `anonymous-namespace'::CheckLineOfSightTriangleFlagFiltersAdapter &);
+    const CheckLineOfSightTriangleFlagFiltersAdapter & operator=(const CheckLineOfSightTriangleFlagFiltersAdapter &);
     const BSNavmeshFlagFilters & rFlagFilters;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

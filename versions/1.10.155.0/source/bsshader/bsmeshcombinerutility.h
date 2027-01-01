@@ -13,11 +13,14 @@ struct MeshOffsetsEntry {
     MeshOffsetsEntry(const MeshOffsetsEntry & arRhs);
     MeshOffsetsEntry();
     ~MeshOffsetsEntry();
-    void Set(const void * apKey, unsigned short ausValue);
+    void Set(const void * apKey, unsigned short ausValue) {
+        pKey = apKey;
+        usValue = ausValue;
+    }
     void SetKey(const void *);
-    void SetValue(unsigned short ausValue);
-    const void * QKey() const;
-    unsigned short QValue() const;
+    void SetValue(unsigned short ausValue) { usValue = ausValue; }
+    const void * QKey() const { return pKey; }
+    unsigned short QValue() const { return usValue; }
 private:
     const void * pKey;  // 0x0
     unsigned short usValue;  // 0x8

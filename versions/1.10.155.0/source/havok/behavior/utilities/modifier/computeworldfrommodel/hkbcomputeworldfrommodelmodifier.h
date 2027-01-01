@@ -11,15 +11,14 @@ struct hkInternalClassMember;
 
 class hkbComputeWorldFromModelModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbComputeWorldFromModelModifier);
     static const hkClass & staticClass();
-    hkbComputeWorldFromModelModifier(hkFinishLoadedObjectFlag);
-    hkbComputeWorldFromModelModifier();
+    hkbComputeWorldFromModelModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
+
+    hkbComputeWorldFromModelModifier()
+        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_poseMatchingRootBoneIndex(-1), m_poseMatchingOtherBoneIndex(-1),
+          m_poseMatchingAnotherBoneIndex(-1) {}
+
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     static const hkInternalClassMember Members[0];

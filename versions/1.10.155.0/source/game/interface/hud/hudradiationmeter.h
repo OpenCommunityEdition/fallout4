@@ -3,6 +3,8 @@
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
+#include "game/interface/hud/hudradiationmodel.h"
 
 class ShowingWideSubtitleEvent;
 struct CurrentRadsDisplayMagnitude;

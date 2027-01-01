@@ -13,10 +13,10 @@ public:
     virtual ~BGSLightingTemplate();
     virtual void InitializeData();
     unsigned int GetDataAmbient();
-    void GetDataAmbientColor(NiColor & acolColor);
+    void GetDataAmbientColor(NiColor &acolColor);
     void SetDataAmbient(unsigned int aiVal);
     unsigned int GetDataDirectional();
-    void GetDataDirectionalColor(NiColor & acolColor);
+    void GetDataDirectionalColor(NiColor &acolColor);
     void SetDataDirectional(unsigned int aiVal);
     unsigned int GetDataDirectionalXY();
     void SetDataDirectionalXY(unsigned int aiVal);
@@ -28,10 +28,10 @@ public:
     unsigned int GetDataFogFar();
     unsigned int GetDataFogHighNear();
     unsigned int GetDataFogHighFar();
-    void GetDataFogColorNear(NiColor & acolColor);
-    void GetDataFogColorFar(NiColor & acolColor);
-    void GetDataFogColorHighNear(NiColor & acolColor);
-    void GetDataFogColorHighFar(NiColor & acolColor);
+    void GetDataFogColorNear(NiColor &acolColor);
+    void GetDataFogColorFar(NiColor &acolColor);
+    void GetDataFogColorHighNear(NiColor &acolColor);
+    void GetDataFogColorHighFar(NiColor &acolColor);
     void SetDataFogNear(unsigned int aiVal);
     void SetDataFogFar(unsigned int aiVal);
     void SetDataFogHighNear(unsigned int aiVal);
@@ -70,13 +70,13 @@ public:
     void SetDataLightFadeEnd(float afVal);
     unsigned int GetDataDirectionalAmbientColor(BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const;
     float GetDataAmbientFresnel() const;
-    const BGSDirectionalAmbientLightingColors & GetDirectionalAmbientData() const;
-    BGSGodRays * QGodRays() const;
+    const BGSDirectionalAmbientLightingColors &GetDirectionalAmbientData() const { return DirectionalAmbientLightingColors; }
+    BGSGodRays *QGodRays() const { return pGodRays; }
     void SetGodRays(BGSGodRays *);
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 protected:
-    INTERIOR_DATA Data;  // 0x20
-    BGSGodRays * pGodRays;  // 0xb0
-    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors;  // 0xb8
+    INTERIOR_DATA Data;
+    BGSGodRays *pGodRays;
+    BGSDirectionalAmbientLightingColors DirectionalAmbientLightingColors;
 };

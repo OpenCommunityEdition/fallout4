@@ -19,7 +19,9 @@ class TESBoundObject;
 class TESObjectREFR;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureAcquire : public BGSProcedureTyped<BGSProcedureBase, &kProcedureAcquireParamTypes> {
+extern const BGSProcedureParamInfo kProcedureAcquireParamTypes[];
+
+class BGSProcedureAcquire : public BGSProcedureTyped<BGSProcedureBase, kProcedureAcquireParamTypes> {
 public:
     BGSProcedureAcquire();
     virtual ~BGSProcedureAcquire();

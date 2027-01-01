@@ -10,7 +10,7 @@ template <class T> class NiPointer;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource { struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct Timer {
     Timer();
@@ -21,15 +21,15 @@ struct Timer {
 
 struct SendModelInfoFunctor {
 private:
-    SendModelInfoFunctor(const `anonymous-namespace'::SendModelInfoFunctor &);
+    SendModelInfoFunctor(const SendModelInfoFunctor &);
 public:
     SendModelInfoFunctor(BSSystemMonitor &, BSSystemMonitorMessageModelInfoSendPacket &);
     ~SendModelInfoFunctor();
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &);
 private:
-    const `anonymous-namespace'::SendModelInfoFunctor & operator=(const `anonymous-namespace'::SendModelInfoFunctor &);
+    const SendModelInfoFunctor & operator=(const SendModelInfoFunctor &);
     BSSystemMonitor & Monitor;  // 0x0
     BSSystemMonitorMessageModelInfoSendPacket & PacketMessage;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

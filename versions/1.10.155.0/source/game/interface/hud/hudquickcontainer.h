@@ -5,6 +5,7 @@
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/components/buttonhintbar.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudquickcontainerdatamodel.h"
 #include "game/interface/menus/buttonbarmenu.h"
 
 class ControlsRemappedEvent;

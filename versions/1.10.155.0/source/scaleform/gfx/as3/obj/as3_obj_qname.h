@@ -44,7 +44,7 @@ public:
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     Scaleform::GFx::AS3::Instances::fl::Namespace * GetNamespace() const;
     bool IsAnyNamespace() const;
-    const Scaleform::GFx::ASString & GetLocalName() const;
+    const Scaleform::GFx::ASString & GetLocalName() const { return LocalName; }
     virtual void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual Scaleform::GFx::AS3::GlobalSlotIndex GetNextDynPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;
     virtual void GetNextPropertyValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex);

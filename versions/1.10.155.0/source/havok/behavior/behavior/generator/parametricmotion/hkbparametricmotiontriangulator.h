@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkAabb;
 class hkSimdFloat32;
@@ -6,7 +7,7 @@ class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkGeometry;
 template <class T, class U> class hkArray;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 class hkbParametricMotionTriangulator {
 public:
@@ -16,12 +17,7 @@ public:
         int m_startVtxIdx;  // 0x0
         int m_endVtxIdx;  // 0x4
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbParametricMotionTriangulator);
     static void triangulate(const hkVector4f *, int, hkGeometry &, hkAabb &, hkArray<int, hkContainerHeapAllocator> &);
     static int findTriangleIndex(const hkVector4f &, const hkSimdFloat32 *, const hkGeometry &, hkVector4f &);
     static int findNearestTriangleIndex(const hkVector4f &, const hkGeometry &, hkVector4f *);

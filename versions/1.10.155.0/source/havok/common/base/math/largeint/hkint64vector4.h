@@ -1,22 +1,18 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
 #include "havok/common/base/math/types/sse/hkssemathtypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkInt64Vector4;
 class hkIntVector;
 class hkVector4d;
 class hkVector4fComparison;
-template <int T> class hkSimdInt;
-namespace hkTrait { template <int T> struct TraitBool; }
+template <int N> class hkSimdInt;
 
 class hkInt64Vector4 {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    char operator==(const hkTrait::TraitBool<1> &) const;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkInt64Vector4);
+    HK_DECLARE_POD_TYPE();
     void setAll(__int64);
     void set(__int64, __int64, __int64, __int64);
     void setZero();
@@ -40,5 +36,5 @@ public:
     void storeXy(hkSimdInt<128> &) const;
     void storeZw(hkSimdInt<128> &) const;
     void convertS64ToF64(hkVector4d &) const;
-    hkQuadUlong m_quad;  // 0x0
+    hkQuadUlong m_quad;
 };

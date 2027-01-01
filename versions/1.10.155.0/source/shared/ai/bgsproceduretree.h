@@ -36,13 +36,13 @@ template <class T> class BSTArrayConstIterator;
 
 class BGSProcedureTreeConditionalItem : public IProcedureTreeItem {
 public:
-    BGSProcedureTreeConditionalItem();
-    virtual ~BGSProcedureTreeConditionalItem();
+    BGSProcedureTreeConditionalItem() {}
+    virtual ~BGSProcedureTreeConditionalItem() {}
     virtual void Copy(const IProcedureTreeItem * apSource, TESForm * apOwner);
     virtual void InitItem(TESForm * apOwner);
     virtual void Load(TESFile * apFile);
     virtual IProcedureTreeExecState * CreateExecState() const;
-    TESCondition & QCondition();
+    TESCondition &QCondition() { return Condition; }
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
 private:
     TESCondition Condition;  // 0x8
@@ -64,7 +64,7 @@ public:
     virtual bool GetAllowPreferredSpeed() const;
     virtual void ReceiveVisitor(IProcedureTreeVisitor & arVisitor) const;
     virtual const BGSPackageFlagOverrides * GetFlagOverrides() const;
-    virtual bool CanHaveFlagOverrides() const;
+    virtual bool CanHaveFlagOverrides() const { return true; }
     virtual void SetFlagOverrides(BGSPackageFlagOverrides * apOverrides);
     virtual bool GetSuccessCompletesPackage() const;
     virtual bool GetCombatProcedure() const;
@@ -93,12 +93,12 @@ public:
     virtual void SetParameterListToPointerMode(const BGSPackageDataList & aPackageDataList, bool bmode);
     BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator> & QChildren();
     virtual bool GetCanSucceed() const;
-    virtual const BGSPackageFlagOverrides * GetFlagOverrides() const;
-    virtual bool CanHaveFlagOverrides() const;
-    virtual void SetFlagOverrides(BGSPackageFlagOverrides *);
-    bool QRepeatWhenComplete() const;
-    bool QCompleteWhenAllChildrenComplete() const;
-    virtual bool Validate(BGSProcessContext &) const;
+    virtual const BGSPackageFlagOverrides *GetFlagOverrides() const { return 0; }
+    virtual bool CanHaveFlagOverrides() const { return false; }
+    virtual void SetFlagOverrides(BGSPackageFlagOverrides *) {}
+    bool QRepeatWhenComplete() const { return uiFlags & 1; }
+    bool QCompleteWhenAllChildrenComplete() const { return (uiFlags >> 1) & 1; }
+    virtual bool Validate(BGSProcessContext &) const { return true; }
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
     virtual void ReceiveVisitor(IProcedureTreeVisitor & arVisitor) const;
 protected:
@@ -109,15 +109,20 @@ protected:
 class BGSProcedureTreeOneChildExecState : public IProcedureTreeExecState {
 public:
     virtual unsigned int QNodeIndex() const = 0;
-    BGSProcedureTreeOneChildExecState();
+    BGSProcedureTreeOneChildExecState() : pChildState(0) {}
     virtual ~BGSProcedureTreeOneChildExecState();
-    virtual void CleanUp(BGSProcedureCleanUpContext & arContext);
+    virtual void CleanUp(BGSProcedureCleanUpContext &arContext) {
+        if (pChildState)
+            pChildState->CleanUp(arContext);
+    }
     virtual void RecycleChildren();
     const IProcedureTreeExecState * QChildState() const;
-    IProcedureTreeExecState * QChildState();
+    IProcedureTreeExecState *QChildState() { return pChildState; }
     void SetChildState(IProcedureTreeExecState * apChildState, BGSProcessContext & arContext);
-    virtual const BGSTopicSubtypeUnion * GetDialogueTopicSelection() const;
-    virtual const IAIWorldLocation * GetHoldPositionLocation() const;
+    virtual const BGSTopicSubtypeUnion *GetDialogueTopicSelection() const {
+        return pChildState ? pChildState->GetDialogueTopicSelection() : 0;
+    }
+    virtual const IAIWorldLocation *GetHoldPositionLocation() const { return pChildState ? pChildState->GetHoldPositionLocation() : 0; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -132,8 +137,8 @@ class BGSProcedureTreeSequence : public BGSTypedItem<BGSProcedureTreeSequence, B
 class BGSProcedureTreeSequenceExecState : public BGSTypedItem<BGSProcedureTreeSequenceExecState, BGSProcedureTreeOneChildExecState> {
 public:
     BGSProcedureTreeSequenceExecState();
-    virtual unsigned int QNodeIndex() const;
-    void SetNodeIndex(unsigned int aiNodeIndex);
+    virtual unsigned int QNodeIndex() const { return iNodeIndex; }
+    void SetNodeIndex(unsigned int aiNodeIndex) { iNodeIndex = aiNodeIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -148,8 +153,8 @@ class BGSProcedureTreeStacked : public BGSTypedItem<BGSProcedureTreeStacked, BGS
 class BGSProcedureTreeStackedExecState : public BGSTypedItem<BGSProcedureTreeStackedExecState, BGSProcedureTreeOneChildExecState> {
 public:
     BGSProcedureTreeStackedExecState();
-    virtual unsigned int QNodeIndex() const;
-    void SetNodeIndex(unsigned int aiNodeIndex);
+    virtual unsigned int QNodeIndex() const { return iNodeIndex; }
+    void SetNodeIndex(unsigned int aiNodeIndex) { iNodeIndex = aiNodeIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -163,7 +168,7 @@ public:
     virtual void Process(BGSProcessContext & arContext) const;
     virtual const BGSPackageFlagOverrides * GetFlagOverrides() const;
     virtual void SetFlagOverrides(BGSPackageFlagOverrides * apOverrides);
-    virtual bool CanHaveFlagOverrides() const;
+    virtual bool CanHaveFlagOverrides() const { return true; }
     virtual void Load(TESFile * apFile);
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
     virtual bool GetCanSucceed() const;
@@ -177,10 +182,12 @@ class BGSProcedureTreeSimultaneousExecState : public BGSTypedItem<BGSProcedureTr
 public:
     struct ChildInfo {
         struct EqualityFunctor {
-            bool operator()(const BGSProcedureTreeSimultaneousExecState::ChildInfo & arInfo, unsigned int aiIndex) const;
+            bool operator()(const BGSProcedureTreeSimultaneousExecState::ChildInfo &arInfo, unsigned int aiIndex) const {
+                return arInfo.iIndex == aiIndex;
+            }
         };
-        ChildInfo();
-        bool operator>(const BGSProcedureTreeSimultaneousExecState::ChildInfo & arOther) const;
+        ChildInfo() : iIndex(0), pExecState(0) {}
+        bool operator>(const BGSProcedureTreeSimultaneousExecState::ChildInfo &arOther) const { return iIndex > arOther.iIndex; }
         void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData) const;
         void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);
         void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -190,8 +197,8 @@ public:
     struct ChildInfoEqualityFunctor {
         bool operator()(const BGSProcedureTreeSimultaneousExecState::ChildInfo &, unsigned int) const;
     };
-    BGSProcedureTreeSimultaneousExecState();
-    virtual ~BGSProcedureTreeSimultaneousExecState();
+    BGSProcedureTreeSimultaneousExecState() {}
+    virtual ~BGSProcedureTreeSimultaneousExecState() { RecycleChildren(); }
     virtual void CleanUp(BGSProcedureCleanUpContext & arContext);
     virtual void RecycleChildren();
     virtual const BGSTopicSubtypeUnion * GetDialogueTopicSelection() const;
@@ -218,7 +225,7 @@ public:
     void CreateNewPermutation();
     virtual unsigned int QNodeIndex() const;
     unsigned int QIsDone() const;
-    void NextNode();
+    void NextNode() { ++iPermutationArrayIndex; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

@@ -37,13 +37,13 @@ public:
     void HighlightAll();
     void UnhighlightAll();
     bool QPartLit(unsigned int auiPart) const;
-    bool QPartiallyLit() const;
-    const BSGeometrySegmentFlagData & QEnabledParts() const;
-    BSTSmallArray<NiPointer<NiAVObject>, 4> & QObjects();
+    bool QPartiallyLit() const { return bPartiallyLit; }
+    const BSGeometrySegmentFlagData &QEnabledParts() const { return Parts; }
+    BSTSmallArray<NiPointer<NiAVObject>, 4> &QObjects() { return Objects; }
     void AddTargetObject(const NiPointer<NiAVObject> & aspObj);
     void SetEnabledParts(const BSGeometrySegmentFlagData & arVisData);
     void SetPartiallyLit(const bool abPartiallyLit);
-    BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator> & QSavedSegmentStates();
+    BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator> &QSavedSegmentStates() { return SavedSegmentStates; }
     void CreateOcclusionQueries();
     bool QHasOcclusionQueries() const;
     BSGraphics::OcclusionQuery * QOcclusionQuery(VatsEffectTarget::QueryIndex aeIndex) const;
@@ -65,18 +65,18 @@ public:
     static void Enable(bool abDebugMode, bool abDepthTestMask);
     static void Disable(bool abClearTargets);
     static void Update();
-    static bool QEnabled();
+    static bool QEnabled() { return bEffectEnabled; }
     static void AddTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & aspTarget);
     static void AddOcclusionQuery(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & aspTarget);
     static void RemoveTarget(const BSTSmartPointer<VatsEffectTarget, BSTSmartPointerIntrusiveRefCount> & arspTarget);
     static void ClearTargets();
     static void AddEffectOccluder(const NiPointer<NiAVObject> & aspOccluder);
     static bool QHasTargets();
-    static bool QDepthTestMask();
+    static bool QDepthTestMask() { return bDepthTestMask; }
     static void FindAvailableParts(BSTArray<unsigned int, BSTArrayHeapAllocator> & auiParts_out, NiAVObject * apObject);
     static void SetCustomCamera(NiCamera * apCamera);
-    static void SetAlwaysRenderMask(bool abValue);
-    static OldScreenEffectControl & QScreenEffects();
+    static void SetAlwaysRenderMask(bool abValue) { bAlwaysRenderMask = abValue; }
+    static OldScreenEffectControl &QScreenEffects() { return ScreenEffects; }
     static void RenderQueriesAndMask(NiCamera * apCamera);
     static void RenderMask(NiCamera * apCamera);
     static void RenderDebugMask(NiCamera * apCamera);

@@ -10,7 +10,7 @@ class FlameProjectile : public Projectile {
 public:
     FlameProjectile(const ProjectileLaunchData & arLaunchData);
     FlameProjectile();
-    float GetConeAngle();
+    float GetConeAngle() { return fConeAngle; }
     void ResetExpirationTimer();
     static float FindFlameConeAngle(NiAVObject * apObject);
 protected:

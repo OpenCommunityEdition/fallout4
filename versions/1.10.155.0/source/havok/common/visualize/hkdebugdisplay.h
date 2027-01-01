@@ -1,10 +1,11 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/object/hksingleton.h"
 
 class hkAabb;
 class hkBool;
@@ -28,50 +29,35 @@ struct debugRenderNowCallbacks {
     virtual ~debugRenderNowCallbacks();
     virtual void handleKey(unsigned char);
     virtual void render(debugRenderNow *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(debugRenderNowCallbacks);
     debugRenderNowCallbacks();
     void setTweakee(void *, const hkClass *);
-    void * m_tweakee;  // 0x8
-    const hkClass * m_tweakeeClass;  // 0x10
-    hkBool (*m_hideMembers)(const hkClassMember &);  // 0x18
-    hkBool m_doRenderCallback;  // 0x20
+    void *m_tweakee;
+    const hkClass *m_tweakeeClass;
+    hkBool (*m_hideMembers)(const hkClassMember &);
+    hkBool m_doRenderCallback;
 };
 
 struct debugRenderNow : public hkBaseObject {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(debugRenderNow);
     debugRenderNow();
     virtual ~debugRenderNow();
-    debugRenderNow & setTitle(const char *);
-    debugRenderNow & setCamera(const hkVector4f &);
-    debugRenderNow & clearDebug(hkBool);
-    debugRenderNow & wait(hkBool);
-    debugRenderNow & setCallbacks(debugRenderNowCallbacks *);
-    static debugRenderNowCallbacks * s_callbacks;
-    const char * m_title;  // 0x8
-    hkBool m_clearDebug;  // 0x10
-    hkBool m_wait;  // 0x11
-    hkBool m_cameraSet;  // 0x12
-    hkVector4f m_cameraTo;  // 0x20
+    debugRenderNow &setTitle(const char *);
+    debugRenderNow &setCamera(const hkVector4f &);
+    debugRenderNow &clearDebug(hkBool);
+    debugRenderNow &wait(hkBool);
+    debugRenderNow &setCallbacks(debugRenderNowCallbacks *);
+    static debugRenderNowCallbacks *s_callbacks;
+    const char *m_title;
+    hkBool m_clearDebug;
+    hkBool m_wait;
+    hkBool m_cameraSet;
+    hkVector4f m_cameraTo;
 };
 
 class hkDebugDisplay : public hkReferencedObject, public hkSingleton<hkDebugDisplay> {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkDebugDisplay);
     hkDebugDisplay();
     virtual ~hkDebugDisplay();
     void addDebugDisplayHandler(hkDebugDisplayHandler *);
@@ -114,6 +100,6 @@ public:
     void displayAabb(const hkAabb &, unsigned int, int, int);
     void displayLitTriangle(const hkVector4f &, const hkVector4f &, const hkVector4f &, unsigned int);
 protected:
-    hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator> m_debugDisplayHandlers;  // 0x10
-    hkCriticalSection * m_arrayLock;  // 0x20
+    hkArray<hkDebugDisplayHandler *, hkContainerHeapAllocator> m_debugDisplayHandlers;
+    hkCriticalSection *m_arrayLock;
 };

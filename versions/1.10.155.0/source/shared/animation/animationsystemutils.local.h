@@ -8,28 +8,28 @@ class BShkbAnimationGraph;
 struct SubgraphHandle;
 namespace AnimationSystemUtils { struct ActiveSyncInfo; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct WillEventChangeStateFunctor {
 private:
-    WillEventChangeStateFunctor(const `anonymous-namespace'::WillEventChangeStateFunctor &);
+    WillEventChangeStateFunctor(const WillEventChangeStateFunctor &);
 public:
     WillEventChangeStateFunctor(const BSFixedString &, bool &);
     BSContainer::ForEachResult operator()(const BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::WillEventChangeStateFunctor & operator=(const `anonymous-namespace'::WillEventChangeStateFunctor &);
+    WillEventChangeStateFunctor & operator=(const WillEventChangeStateFunctor &);
     const BSFixedString & rEventToCheck;  // 0x0
     bool & rbWillChangeState;  // 0x8
 };
 
 struct GetSyncInfoFunctor {
 private:
-    GetSyncInfoFunctor(const `anonymous-namespace'::GetSyncInfoFunctor &);
+    GetSyncInfoFunctor(const GetSyncInfoFunctor &);
 public:
     GetSyncInfoFunctor(AnimationSystemUtils::ActiveSyncInfo &);
     BSContainer::ForEachResult operator()(const BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::GetSyncInfoFunctor & operator=(const `anonymous-namespace'::GetSyncInfoFunctor &);
+    GetSyncInfoFunctor & operator=(const GetSyncInfoFunctor &);
 public:
     AnimationSystemUtils::ActiveSyncInfo & SyncInfo;  // 0x0
 };
@@ -42,16 +42,16 @@ struct GraphInTransitionFunctor {
 
 struct SubBehaviorLoadedQueryFunctor {
 private:
-    SubBehaviorLoadedQueryFunctor(const `anonymous-namespace'::SubBehaviorLoadedQueryFunctor &);
+    SubBehaviorLoadedQueryFunctor(const SubBehaviorLoadedQueryFunctor &);
 public:
     SubBehaviorLoadedQueryFunctor(const BSTSmallArray<SubgraphHandle, 2> &, const IO_TASK_PRIORITY &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
     bool QLoaded();
 private:
-    `anonymous-namespace'::SubBehaviorLoadedQueryFunctor & operator=(const `anonymous-namespace'::SubBehaviorLoadedQueryFunctor &);
+    SubBehaviorLoadedQueryFunctor & operator=(const SubBehaviorLoadedQueryFunctor &);
     BSTSmallArray<SubgraphHandle, 2> HandleContainer;  // 0x0
     const IO_TASK_PRIORITY ePriorityC;  // 0x20
     bool bLoaded;  // 0x24
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

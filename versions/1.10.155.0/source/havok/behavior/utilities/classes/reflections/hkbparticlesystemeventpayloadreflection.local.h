@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbParticleSystemEventPayload_DefaultStruct {
     typedef signed char _hkBool;
@@ -20,4 +20,4 @@ struct hkbParticleSystemEventPayload_DefaultStruct {
     float m_speed;  // 0x40
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

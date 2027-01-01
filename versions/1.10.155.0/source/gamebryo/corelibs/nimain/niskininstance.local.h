@@ -5,17 +5,17 @@ class BSFlattenedBoneRef;
 class NiAVObject;
 class NiTransform;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FindFlattenedBoneReferenceFromWorldPointer {
 public:
     FindFlattenedBoneReferenceFromWorldPointer(const NiTransform *, const NiAVObject *, BSFlattenedBoneRef &);
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
-    `anonymous-namespace'::FindFlattenedBoneReferenceFromWorldPointer & operator=(const `anonymous-namespace'::FindFlattenedBoneReferenceFromWorldPointer &);
-    const NiTransform * pWorldTransform;  // 0x0
-    const NiAVObject * pFromChild;  // 0x8
-    BSFlattenedBoneRef & rOutBoneRef;  // 0x10
+    FindFlattenedBoneReferenceFromWorldPointer &operator=(const FindFlattenedBoneReferenceFromWorldPointer &);
+    const NiTransform *pWorldTransform;
+    const NiAVObject *pFromChild;
+    BSFlattenedBoneRef &rOutBoneRef;
 };
 
-}  // namespace `anonymous-namespace'
+}

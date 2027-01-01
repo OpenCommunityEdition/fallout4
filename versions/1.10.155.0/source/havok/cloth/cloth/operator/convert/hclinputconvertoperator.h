@@ -13,15 +13,10 @@ struct hkInternalClassMember;
 
 class hclInputConvertOperator : public hclOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclInputConvertOperator);
     static const hkClass & staticClass();
-    hclInputConvertOperator(hkFinishLoadedObjectFlag);
-    hclInputConvertOperator();
+    hclInputConvertOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag) {}
+    hclInputConvertOperator() : hclOperator(HCL_OPERATOR_CONVERT_INPUT), m_userBufferIndex(0), m_shadowBufferIndex(0) {}
     virtual ~hclInputConvertOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

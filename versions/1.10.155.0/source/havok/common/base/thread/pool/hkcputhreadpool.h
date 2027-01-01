@@ -1,11 +1,12 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/thread/jobqueue/hkjobqueue.h"
+#include "havok/common/base/thread/pool/hkthreadpool.h"
+#include "havok/common/base/thread/semaphore/hksemaphore.h"
+#include "havok/common/base/thread/task/hktaskqueue.h"
+#include "havok/common/base/thread/thread/hkthread.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/thread/jobqueue/hkjobqueue.h"
-#include "havok/source/common/base/thread/pool/hkthreadpool.h"
-#include "havok/source/common/base/thread/semaphore/hksemaphore.h"
-#include "havok/source/common/base/thread/task/hktaskqueue.h"
-#include "havok/source/common/base/thread/thread/hkthread.h"
 
 class hkCpuThreadPool;
 class hkJobQueue;
@@ -17,18 +18,13 @@ struct hkTimerData;
 template <class T> class hkArrayBase;
 
 struct hkCpuThreadPoolCinfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkCpuThreadPoolCinfo);
     hkCpuThreadPoolCinfo();
-    int m_numThreads;  // 0x0
-    hkArray<int, hkContainerHeapAllocator> m_hardwareThreadIds;  // 0x8
-    int m_stackSize;  // 0x18
-    int m_timerBufferPerThreadAllocation;  // 0x1c
-    const char * m_threadName;  // 0x20
+    int m_numThreads;
+    hkArray<int, hkContainerHeapAllocator> m_hardwareThreadIds;
+    int m_stackSize;
+    int m_timerBufferPerThreadAllocation;
+    const char *m_threadName;
 };
 
 class hkCpuThreadPool : public hkThreadPool {
@@ -38,44 +34,29 @@ public:
         START_THREADS_MANUALLY,
     };
     struct TaskQueueWorkLoad {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkTaskQueue * m_taskQueue;  // 0x0
-        hkTaskQueue::WaitingMode m_waitingMode;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TaskQueueWorkLoad);
+        hkTaskQueue *m_taskQueue;
+        hkTaskQueue::WaitingMode m_waitingMode;
     };
     struct ThreadData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ThreadData);
         ThreadData();
-        hkCpuThreadPool * m_threadPool;  // 0x0
-        hkThread m_thread;  // 0x8
-        int m_threadId;  // 0x18
-        int m_hardwareThreadId;  // 0x1c
-        bool m_killThread;  // 0x20
-        bool m_clearTimers;  // 0x21
-        hkSemaphore m_semaphore;  // 0x28
-        char * m_monitorStreamBegin;  // 0x30
-        char * m_monitorStreamEnd;  // 0x38
+        hkCpuThreadPool *m_threadPool;
+        hkThread m_thread;
+        int m_threadId;
+        int m_hardwareThreadId;
+        bool m_killThread;
+        bool m_clearTimers;
+        hkSemaphore m_semaphore;
+        char *m_monitorStreamBegin;
+        char *m_monitorStreamEnd;
     };
     typedef void (*WorkerFunction)(void *);
 protected:
     virtual void threadMain(int);
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkCpuThreadPool(const hkCpuThreadPoolCinfo &, hkCpuThreadPool::ThreadStartMode);
+    HK_DECLARE_CLASS_ALLOCATOR(hkCpuThreadPool);
+    hkCpuThreadPool(const hkCpuThreadPoolCinfo &, ThreadStartMode);
     virtual ~hkCpuThreadPool();
     void startThreads(const hkCpuThreadPoolCinfo &);
     void processWorkLoad(void (*)(void *), void *);
@@ -92,19 +73,19 @@ public:
 protected:
     void addThread();
     void removeThread();
-    static void * threadMainForwarder(void *);
+    static void *threadMainForwarder(void *);
     void threadProcessingLoop(int, hkMemoryRouter *);
     static void jobQueueWorkerFunction(void *);
     static void taskQueueWorkerFunction(void *);
-    hkCpuThreadPool::ThreadData m_workerThreads[12];  // 0x10
-    void (*m_workerFunction)(void *);  // 0x310
-    void * m_workLoad;  // 0x318
-    hkCpuThreadPool::TaskQueueWorkLoad m_taskQueueWorkLoad;  // 0x320
-    hkSemaphore m_workerThreadFinished;  // 0x330
-    int m_numThreads;  // 0x338
-    int m_timerBufferAllocation;  // 0x33c
-    hkBool m_gcThreadMemoryOnCompletion;  // 0x340
-    hkBool m_isRunning;  // 0x341
-    const char * m_threadName;  // 0x348
-    int m_stackSize;  // 0x350
+    ThreadData m_workerThreads[12];
+    void (*m_workerFunction)(void *);
+    void *m_workLoad;
+    TaskQueueWorkLoad m_taskQueueWorkLoad;
+    hkSemaphore m_workerThreadFinished;
+    int m_numThreads;
+    int m_timerBufferAllocation;
+    hkBool m_gcThreadMemoryOnCompletion;
+    hkBool m_isRunning;
+    const char *m_threadName;
+    int m_stackSize;
 };

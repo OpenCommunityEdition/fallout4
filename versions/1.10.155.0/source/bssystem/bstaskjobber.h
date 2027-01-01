@@ -12,44 +12,44 @@ public:
         virtual ~Task();
     private:
         virtual void Process() = 0;
-        Task(const BSTaskJobber::Task &);
+        Task(const Task &);
     public:
         Task();
         void TaskYield();
     private:
-        BSTaskJobber::Task & operator=(const BSTaskJobber::Task &);
-        BSTaskJobber::Task * pNext;  // 0x8
-        BSTaskJobber * pOwner;  // 0x10
+        Task &operator=(const Task &);
+        Task *pNext;
+        BSTaskJobber *pOwner;
     };
     virtual ~BSTaskJobber();
 private:
     BSTaskJobber(const BSTaskJobber &);
 public:
     BSTaskJobber(bool abSharedSlots, unsigned int auiMaxJobs);
-    bool Initialize(const BSFixedString & arName0, const BSFixedString & arName1, unsigned char aPrioritiy, unsigned int aNumThreads, bool abFavorSecondaryIfAvailable);
+    bool Initialize(const BSFixedString &arName0, const BSFixedString &arName1, unsigned char aPrioritiy, unsigned int aNumThreads, bool abFavorSecondaryIfAvailable);
     void Shutdown();
-    bool AttachTask(BSTaskJobber::Task * apTask);
+    bool AttachTask(Task *apTask);
     void ForceProcess(float afUpdateBudgetMS);
-    void YieldTask(BSTaskJobber::Task * apTask);
+    void YieldTask(Task *apTask);
     void Flush();
     void Reset();
 private:
-    BSTaskJobber & operator=(const BSTaskJobber &);
-    static void JobFn(void * apData);
-    bool AddTaskJob(BSTaskJobber::Task * apTask);
+    BSTaskJobber &operator=(const BSTaskJobber &);
+    static void JobFn(void *apData);
+    bool AddTaskJob(Task *apTask);
     bool GetJobListAvailable();
     void SubmitCurrentJobListAndSwap();
-    void PushYield(BSTaskJobber::Task * apTask);
-    BSTaskJobber::Task * PopYield();
-    BSJobs::JobList * pJobListA[2];  // 0x8
-    BSTaskJobber::Task ** pJobListAddingHeads;  // 0x18
-    BSTaskJobber::Task *** ppJobListAddingTails;  // 0x20
-    BSTaskJobber::Task * pYieldingTaskHead;  // 0x28
-    BSTaskJobber::Task ** ppYieldingTaskTail;  // 0x30
-    unsigned int uiMaxJobs;  // 0x38
-    unsigned int uiWhichJoblistAdding;  // 0x3c
-    unsigned int uiAddedCount[2];  // 0x40
-    BSNonReentrantSpinLock kListProtect;  // 0x48
-    BSNonReentrantSpinLock kAddProtect;  // 0x4c
-    bool bSharedSlots;  // 0x50
+    void PushYield(Task *apTask);
+    Task *PopYield();
+    BSJobs::JobList *pJobListA[2];
+    Task **pJobListAddingHeads;
+    Task ***ppJobListAddingTails;
+    Task *pYieldingTaskHead;
+    Task **ppYieldingTaskTail;
+    unsigned int uiMaxJobs;
+    unsigned int uiWhichJoblistAdding;
+    unsigned int uiAddedCount[2];
+    BSNonReentrantSpinLock kListProtect;
+    BSNonReentrantSpinLock kAddProtect;
+    bool bSharedSlots;
 };

@@ -10,22 +10,22 @@ class NiStream;
 
 class NiPSysEmitterPlanarAngleVarCtlr : public NiPSysModifierFloatCtlr {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysEmitterPlanarAngleVarCtlr * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysEmitterPlanarAngleVarCtlr *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysEmitterPlanarAngleVarCtlr();
 public:
-    NiPSysEmitterPlanarAngleVarCtlr(const char * pcModifierName);
+    NiPSysEmitterPlanarAngleVarCtlr(const char *pcModifierName);
 protected:
-    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
-    virtual void GetTargetFloatValue(float & fValue);
+    virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
+    virtual void GetTargetFloatValue(float &fValue);
     virtual void SetTargetFloatValue(float fValue);
 public:
     static const NiRTTI ms_RTTI;

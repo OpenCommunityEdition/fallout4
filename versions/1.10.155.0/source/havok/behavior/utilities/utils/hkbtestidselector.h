@@ -11,17 +11,12 @@ struct hkInternalClassMember;
 
 class hkbTestIdSelector : public hkbCustomIdSelector {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbTestIdSelector);
     static const hkClass & staticClass();
-    hkbTestIdSelector(hkFinishLoadedObjectFlag);
+    hkbTestIdSelector(hkFinishLoadedObjectFlag flag) : hkbCustomIdSelector(flag), m_string(flag) {}
     hkbTestIdSelector();
     virtual bool canSelect(hkbNodeType);
-    virtual int selectCustomId(const hkbContext &, const hkbNode &, int);
+    virtual int selectCustomId(const hkbContext &, const hkbNode &, int) { return 0; }
     static const hkInternalClassMember Members[0];
     int m_int;  // 0x10
     float m_real;  // 0x14

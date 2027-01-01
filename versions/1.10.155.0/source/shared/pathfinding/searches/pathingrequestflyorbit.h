@@ -22,9 +22,9 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    float QRadius() const;
-    void SetRadius(float afRadius);
-    PathingRequestFlyOrbit::DIRECTION QDirection() const;
+    float QRadius() const { return fRadius; }
+    void SetRadius(float afRadius) { fRadius = afRadius; }
+    PathingRequestFlyOrbit::DIRECTION QDirection() const { return eDirection; }
 private:
     float fRadius;  // 0x160
     PathingRequestFlyOrbit::DIRECTION eDirection;  // 0x164

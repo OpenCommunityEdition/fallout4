@@ -7,6 +7,6 @@ class BGSReferenceGroup : public TESForm {
 public:
     BGSReferenceGroup();
     virtual ~BGSReferenceGroup();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 };

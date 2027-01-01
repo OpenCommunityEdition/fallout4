@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbHandIkDriverInfoHand_DefaultStruct {
     typedef signed char _hkBool;
@@ -38,4 +38,4 @@ struct hkbHandIkDriverInfo_DefaultStruct {
     signed char m_fadeInOutCurve;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

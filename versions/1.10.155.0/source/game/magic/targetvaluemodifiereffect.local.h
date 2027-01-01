@@ -5,7 +5,7 @@ class Actor;
 template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FinishFrenzyFunctor {
 public:
@@ -15,4 +15,4 @@ private:
     NiPointer<Actor> spTargetActor;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -34,12 +34,15 @@ public:
     };
     RenderBuffer(Scaleform::Render::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
     virtual ~RenderBuffer();
-    virtual void AddRef();
-    virtual void Release();
-    void SetRenderTargetData(Scaleform::Render::RenderBuffer::RenderTargetData * data);
-    Scaleform::Render::RenderBuffer::RenderTargetData * GetRenderTargetData() const;
-    Scaleform::Render::RenderBufferType GetType() const;
-    const Scaleform::Render::Size<unsigned long> & GetBufferSize() const;
+    virtual void AddRef() { InterlockedExchangeAdd((volatile long *)&RefCount, 1); }
+    virtual void Release() {
+        if (InterlockedDecrement((volatile long *)&RefCount) == 0)
+            delete this;
+    }
+    void SetRenderTargetData(Scaleform::Render::RenderBuffer::RenderTargetData * data) { pRenderTargetData = data; }
+    Scaleform::Render::RenderBuffer::RenderTargetData * GetRenderTargetData() const { return pRenderTargetData; }
+    Scaleform::Render::RenderBufferType GetType() const { return Type; }
+    const Scaleform::Render::Size<unsigned long> & GetBufferSize() const { return BufferSize; }
 protected:
     Scaleform::Render::RenderBufferManager * getManager() const;
     void destroyRenderTargetData();
@@ -65,11 +68,11 @@ enum RenderTargetUse {
 
 class RenderTarget : public Scaleform::Render::RenderBuffer {
 public:
-    virtual Scaleform::Render::Texture * GetTexture() const;
-    virtual Scaleform::Render::RenderTargetStatus GetStatus() const;
-    virtual void SetInUse(Scaleform::Render::RenderTargetUse);
+    virtual Scaleform::Render::Texture * GetTexture() const { return 0; }
+    virtual Scaleform::Render::RenderTargetStatus GetStatus() const { return Scaleform::Render::RTS_Lost; }
+    virtual void SetInUse(Scaleform::Render::RenderTargetUse) {}
     RenderTarget(Scaleform::Render::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
-    const Scaleform::Render::Rect<int> & GetRect() const;
+    const Scaleform::Render::Rect<int> & GetRect() const { return ViewRect; }
     void SetRect(const Scaleform::Render::Rect<int> &);
     const Scaleform::Render::Size<unsigned long> GetSize() const;
 protected:
@@ -78,7 +81,7 @@ protected:
 
 class DepthStencilBuffer : public Scaleform::Render::RenderBuffer {
 public:
-    virtual Scaleform::Render::DepthStencilSurface * GetSurface() const;
+    virtual Scaleform::Render::DepthStencilSurface * GetSurface() const { return 0; }
     DepthStencilBuffer(Scaleform::Render::RenderBufferManager *, const Scaleform::Render::Size<unsigned long> &, bool);
     virtual ~DepthStencilBuffer();
 };

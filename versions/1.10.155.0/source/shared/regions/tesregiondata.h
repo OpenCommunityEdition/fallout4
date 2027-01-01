@@ -15,7 +15,7 @@ class TESRegionData {
 public:
     virtual ~TESRegionData();
     virtual bool LoadRegionData(REGION_DATA_BASE * apData);
-    virtual void Initialize(TESRegion *);
+    virtual void Initialize(TESRegion *) {}
     virtual REGION_DATA_ID GetID() const = 0;
     virtual TESRegionData * Copy() const = 0;
     virtual TESRegionData * Blend(const TESRegionData *) const = 0;
@@ -23,11 +23,11 @@ public:
     virtual bool Validate() const = 0;
     TESRegionData(const TESRegionData & aData);
     TESRegionData();
-    bool GetOverride() const;
+    bool GetOverride() const { return bOverride; }
     void SetOverride(const bool abNewOverride);
-    bool GetIgnore() const;
+    bool GetIgnore() const { return bIgnore; }
     void SetIgnore(const bool);
-    unsigned char GetPriority() const;
+    unsigned char GetPriority() const { return cPriority; }
     bool SetPriority(unsigned char acPriority);
 protected:
     bool bOverride;  // 0x8

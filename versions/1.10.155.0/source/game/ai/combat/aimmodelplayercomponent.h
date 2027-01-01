@@ -32,8 +32,8 @@ public:
         ActorTargetCollector();
         bool operator()(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > & ahActor);
         void Initialize();
-        BSTSmallArray<AimModelPlayerComponent::ActorTarget, 4> & QActors();
-        const NiPoint3A & QAimingPos() const;
+        BSTSmallArray<AimModelPlayerComponent::ActorTarget, 4> & QActors() { return Actors; }
+        const NiPoint3A & QAimingPos() const { return AimingPos; }
         const NiPoint3A & QAimDir() const;
     private:
         BSTSmallArray<AimModelPlayerComponent::ActorTarget, 4> Actors;  // 0x0

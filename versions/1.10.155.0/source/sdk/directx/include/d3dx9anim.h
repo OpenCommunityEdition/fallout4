@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include <objidl.h>
 #include "sdk/directx/include/d3dx9math.h"
 
 struct D3DXMATRIX;

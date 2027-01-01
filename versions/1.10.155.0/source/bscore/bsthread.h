@@ -33,11 +33,11 @@ public:
     void SetThreadProcessor(unsigned int);
     void SetThreadPriority(int aiPriority);
     bool QIsThreadActive() const;
-    unsigned int GetThreadID() const;
+    unsigned int GetThreadID() const { return m_ThreadID; }
     void SetName(const char * apName);
     unsigned int CallThreadProc();
-    static bool QAllowAffinity();
-    void * QHandle();
+    static bool QAllowAffinity() { return bAllowAffinityS; }
+    void * QHandle() { return m_ThreadHandle; }
 private:
     BSThread & operator=(const BSThread &);
     static bool bAllowAffinityS;

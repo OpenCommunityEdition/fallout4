@@ -5,6 +5,7 @@
 #include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/uidebug.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 #include "shared/misc/enums.h"
 

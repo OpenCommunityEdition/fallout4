@@ -22,53 +22,53 @@ public:
         GWS_COUNT,
     };
     struct GRASS_DATA {
-        unsigned char cDensity;  // 0x0
-        unsigned char cMinSlopeDegrees;  // 0x1
-        unsigned char cMaxSlopeDegrees;  // 0x2
-        unsigned short sDistanceFromWaterLevel;  // 0x4
-        TESGrass::GRASS_WATER_STATE eUnderwater;  // 0x8
-        float fPositionRange;  // 0xc
-        float fHeightRange;  // 0x10
-        float fColorRange;  // 0x14
-        float fWavePeriod;  // 0x18
-        char cFlags;  // 0x1c
+        unsigned char cDensity;
+        unsigned char cMinSlopeDegrees;
+        unsigned char cMaxSlopeDegrees;
+        unsigned short sDistanceFromWaterLevel;
+        TESGrass::GRASS_WATER_STATE eUnderwater;
+        float fPositionRange;
+        float fHeightRange;
+        float fColorRange;
+        float fWavePeriod;
+        char cFlags;
     };
-    virtual unsigned char GetDensity() const;
+    virtual unsigned char GetDensity() const { return Data.cDensity; }
     virtual bool SetDensity(const unsigned char acDensity);
-    virtual unsigned char GetMinSlopeDegrees() const;
+    virtual unsigned char GetMinSlopeDegrees() const { return Data.cMinSlopeDegrees; }
     virtual bool SetMinSlopeDegrees(const unsigned char acMinSlopeDegrees);
-    virtual unsigned char GetMaxSlopeDegrees() const;
+    virtual unsigned char GetMaxSlopeDegrees() const { return Data.cMaxSlopeDegrees; }
     virtual bool SetMaxSlopeDegrees(const unsigned char acMaxSlopeDegrees);
     virtual float GetMinSlope() const;
     virtual float GetMaxSlope() const;
-    virtual unsigned short GetDistanceFromWaterLevel() const;
+    virtual unsigned short GetDistanceFromWaterLevel() const { return Data.sDistanceFromWaterLevel; }
     virtual void SetDistanceFromWaterLevel(const unsigned short asDistanceFromWaterLevel);
-    virtual TESGrass::GRASS_WATER_STATE GetUnderwaterState() const;
+    virtual TESGrass::GRASS_WATER_STATE GetUnderwaterState() const { return Data.eUnderwater; }
     virtual void SetUnderwaterState(const TESGrass::GRASS_WATER_STATE aeUnderwater);
-    virtual float GetPositionRange() const;
+    virtual float GetPositionRange() const { return Data.fPositionRange; }
     virtual bool SetPositionRange(const float afRange);
-    virtual float GetHeightRange() const;
+    virtual float GetHeightRange() const { return Data.fHeightRange; }
     virtual bool SetHeightRange(const float afRange);
-    virtual float GetColorRange() const;
+    virtual float GetColorRange() const { return Data.fColorRange; }
     virtual bool SetColorRange(const float afRange);
-    virtual float GetWavePeriod() const;
+    virtual float GetWavePeriod() const { return Data.fWavePeriod; }
     virtual bool SetWavePeriod(const float afPeriod);
-    virtual bool GetVertexLighting() const;
+    virtual bool GetVertexLighting() const { return Data.cFlags & 1; }
     virtual void SetVertexLighting(bool abFlag);
-    virtual bool GetUniformScaling() const;
+    virtual bool GetUniformScaling() const { return (Data.cFlags >> 1) & 1; }
     virtual void SetUniformScaling(bool abFlag);
-    virtual bool GetFitToSlope() const;
+    virtual bool GetFitToSlope() const { return (Data.cFlags >> 2) & 1; }
     virtual void SetFitToSlope(bool abFlag);
 protected:
-    TESGrass::GRASS_DATA * GetData();
+    TESGrass::GRASS_DATA *GetData();
 public:
     TESGrass();
     virtual ~TESGrass();
-    static float GetWaveOffsetRange();
+    static float GetWaveOffsetRange() { return 1.75f; }
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
-    static void GetTextForWaterState(TESGrass::GRASS_WATER_STATE aState, BSStringT<char, -1, DynamicMemoryManagementPol> & aOutString);
+    virtual bool Load(TESFile *apFile);
+    static void GetTextForWaterState(TESGrass::GRASS_WATER_STATE aState, BSStringT<char, -1, DynamicMemoryManagementPol> &aOutString);
 protected:
     static SettingT<INISettingCollection> fWaveOffsetRange;
-    TESGrass::GRASS_DATA Data;  // 0x98
+    TESGrass::GRASS_DATA Data;
 };

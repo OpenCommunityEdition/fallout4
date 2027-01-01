@@ -7,6 +7,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 #include "scaleform/gfx/gfx_player.h"
 

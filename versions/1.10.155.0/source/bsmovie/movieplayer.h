@@ -48,9 +48,9 @@ public:
     void Pause();
     void Resume();
     void ClearData();
-    bool QPlaying();
-    bool QPlayingBackground();
-    bool QLoading();
+    bool QPlaying() { return ePlayingState != MOVIE_NOT_PLAYING; }
+    bool QPlayingBackground() { return ePlayingState == MOVIE_PLAYING_BACKGROUND; }
+    bool QLoading() { return bLoading; }
     static void HandleDelete(BINKTEXTURESET * apTextureSet);
 private:
     static void AppendSuffixToFilename(char * const apPath, const unsigned __int64 aPathSize, const char * const apSuffix);
@@ -113,7 +113,7 @@ public:
     float CalculateScale(unsigned int afWidth, unsigned int afHeight, bool abLetterBoxed);
     float CalculateXOffset(float afScale, unsigned int afWidth, bool abLetterBoxed);
     float CalculateYOffset(float afScale, unsigned int afHeight, bool abLetterBoxed);
-    bool GetStopSequence();
+    bool GetStopSequence() { return bStopSequence; }
     void SetSequenceThreadPriority(int aiPriority);
     void IncreaseSequenceThreadPriority();
     void DecreaseSequenceThreadPriority();
@@ -125,7 +125,7 @@ public:
     void SetUseThreadLoadedMovie(bool);
     void SetThreadLoadedMovie(Movie * apMovie);
     void StopCurrentMovie();
-    void SetStreamingInstallComplete(bool aDataAvailable);
+    void SetStreamingInstallComplete(bool aDataAvailable) { StreamingInstallComplete = aDataAvailable; }
     bool GetStreamingInstallComplete() const;
     void WaitBinkOpen();
     void SignalBinkOpen();

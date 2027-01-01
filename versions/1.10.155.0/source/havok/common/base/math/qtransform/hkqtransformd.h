@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/math/quaternion/hkquaterniond.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkFinishLoadedObjectFlag;
 class hkQTransformd;
@@ -9,12 +10,7 @@ class hkTransformd;
 
 class hkQTransformd {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkQTransformd);
     hkQTransformd(hkFinishLoadedObjectFlag);
     hkQTransformd(const hkQTransformd &);
     hkQTransformd(const hkQuaterniond &, const hkVector4d &);
@@ -24,10 +20,10 @@ public:
     void setIdentity();
     void setZero();
     void add(const hkQTransformd &);
-    static const hkQTransformd & getIdentity();
-    const hkVector4d & getTranslation() const;
+    static const hkQTransformd &getIdentity();
+    const hkVector4d &getTranslation() const;
     void setTranslation(const hkVector4d &);
-    const hkQuaterniond & getRotation() const;
+    const hkQuaterniond &getRotation() const;
     void setRotation(const hkQuaterniond &);
     void setInverse(const hkQTransformd &);
     void _setInverse(const hkQTransformd &);
@@ -47,6 +43,6 @@ public:
     bool _isApproximatelyEqual(const hkQTransformd &, const hkSimdDouble64 &) const;
     void setInterpolate4(const hkQTransformd &, const hkQTransformd &, const hkSimdDouble64 &);
     bool isOk() const;
-    hkQuaterniond m_rotation;  // 0x0
-    hkVector4d m_translation;  // 0x20
+    hkQuaterniond m_rotation;
+    hkVector4d m_translation;
 };

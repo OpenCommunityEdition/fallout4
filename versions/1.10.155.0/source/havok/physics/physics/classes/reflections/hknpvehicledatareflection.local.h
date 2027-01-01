@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpVehicleData_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,8 +11,8 @@ struct hknpVehicleData_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[19];  // 0x0
-    float m_maxFrictionSolverMassRatio;  // 0x4c
+    int s_defaultOffsets[19];
+    float m_maxFrictionSolverMassRatio;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

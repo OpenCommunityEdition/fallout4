@@ -3,7 +3,7 @@
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct IdleThresholds {
     IdleThresholds();
@@ -15,4 +15,4 @@ struct IdleThresholds {
     float fRotationSpeedThreshold;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

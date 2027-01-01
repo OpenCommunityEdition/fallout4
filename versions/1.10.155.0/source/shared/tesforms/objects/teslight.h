@@ -61,20 +61,20 @@ enum TES_LIGHT_FLAGS {
 };
 
 struct OBJ_LIGH {
-    int time;  // 0x0
-    unsigned int radius;  // 0x4
-    unsigned int color;  // 0x8
-    unsigned int flags;  // 0xc
-    float fFallOffExponent;  // 0x10
-    float fFOV;  // 0x14
-    float fNearDistance;  // 0x18
-    float fFlickerPeriodRecip;  // 0x1c
-    float fFlickerIntensityAmplitude;  // 0x20
-    float fFlickerMovementAmplitude;  // 0x24
-    float fAttenConstant;  // 0x28
-    float fAttenScalar;  // 0x2c
-    float fAttenExponent;  // 0x30
-    float GodrayNearClipDistance;  // 0x34
+    int time;
+    unsigned int radius;
+    unsigned int color;
+    unsigned int flags;
+    float fFallOffExponent;
+    float fFOV;
+    float fNearDistance;
+    float fFlickerPeriodRecip;
+    float fFlickerIntensityAmplitude;
+    float fFlickerMovementAmplitude;
+    float fAttenConstant;
+    float fAttenScalar;
+    float fAttenExponent;
+    float GodrayNearClipDistance;
 };
 
 class TESObjectLIGH : public TESBoundAnimObject, public BGSModelMaterialSwap, public TESIcon, public BGSMessageIcon, public TESWeightForm, public TESValueForm, public BGSDestructibleObjectForm, public BGSEquipType, public BGSPropertySheet, public BGSOpenCloseForm, public BGSKeywordForm {
@@ -84,27 +84,27 @@ public:
     TESObjectLIGH();
     virtual ~TESObjectLIGH();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d);
-    virtual void UnClone3D(TESObjectREFR * pRequester);
-    void SetSound(BGSSoundDescriptorForm * apSound);
-    BGSSoundDescriptorForm * GetSound() const;
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d);
+    virtual void UnClone3D(TESObjectREFR *pRequester);
+    void SetSound(BGSSoundDescriptorForm *apSound) { pSound = apSound; }
+    BGSSoundDescriptorForm *GetSound() const { return pSound; }
     float GetWeight();
     void SetWeight(float);
     int GetValue();
     void SetValue(int);
-    int GetTime();
+    int GetTime() { return data.time; }
     void SetTime(int);
-    unsigned int GetRadius();
+    unsigned int GetRadius() { return data.radius; }
     void SetRadius(unsigned int);
-    float GetAttenuationConstant() const;
+    float GetAttenuationConstant() const { return data.fAttenConstant; }
     void SetAttenuationConstant(float);
-    float GetAttenuationScalar() const;
+    float GetAttenuationScalar() const { return data.fAttenScalar; }
     void SetAttenuationScalar(float);
-    float GetAttenuationExponent() const;
+    float GetAttenuationExponent() const { return data.fAttenExponent; }
     void SetAttenuationExponent(float);
-    float GetNearDistance();
+    float GetNearDistance() { return data.fNearDistance; }
     void SetNearDistance(float);
     float QFlickerPeriod() const;
     void SetFlickerPeriod(float);
@@ -112,44 +112,44 @@ public:
     void SetFlickerIntensityAmplitude(float);
     float QFlickerMovementAmplitude() const;
     void SetFlickerMovementAmplitude(float);
-    unsigned int GetColor();
+    unsigned int GetColor() { return data.color; }
     void SetColor(int aiRed, int aiGreen, int aiBlue);
     void SetColor(unsigned int);
-    float GetFade();
+    float GetFade() { return fFade; }
     void SetFade(float);
-    float GetFallOffExponent();
+    float GetFallOffExponent() { return data.fFallOffExponent; }
     void SetFallOffExponent(float);
-    float GetFOV();
+    float GetFOV() { return data.fFOV; }
     void SetFOV(float);
-    bool GetDynamic() const;
+    bool GetDynamic() const { return data.flags & 1; }
     void SetDynamic(bool abVal);
-    bool GetCanCarry() const;
+    bool GetCanCarry() const { return (data.flags >> 1) & 1; }
     void SetCanCarry(bool);
     bool GetNegative() const;
     void SetNegative(bool);
     bool GetDeepCopy() const;
     void SetDeepCopy(bool);
-    bool GetOffByDefault() const;
+    bool GetOffByDefault() const { return (data.flags >> 5) & 1; }
     void SetOffByDefault(bool abVal);
     bool GetShowRadius() const;
     void SetShowRadius(bool);
-    bool GetFlicker() const;
+    bool GetFlicker() const { return (data.flags >> 3) & 1; }
     void SetFlicker(bool);
-    bool GetFlickerSlow() const;
+    bool GetFlickerSlow() const { return (data.flags >> 6) & 1; }
     void SetFlickerSlow(bool);
-    bool GetPulse() const;
+    bool GetPulse() const { return (data.flags >> 7) & 1; }
     void SetPulse(bool);
-    bool GetPulseSlow() const;
+    bool GetPulseSlow() const { return (data.flags >> 8) & 1; }
     void SetPulseSlow(bool);
-    bool GetSpotShadow() const;
+    bool GetSpotShadow() const { return (data.flags >> 10) & 1; }
     void SetSpotShadow(bool);
-    bool GetHemiShadow() const;
+    bool GetHemiShadow() const { return (data.flags >> 11) & 1; }
     void SetHemiShadow(bool);
-    bool GetOmniShadow() const;
+    bool GetOmniShadow() const { return (data.flags >> 12) & 1; }
     void SetOmniShadow(bool);
-    bool GetPortalStrict() const;
+    bool GetPortalStrict() const { return (data.flags >> 13) & 1; }
     void SetPortalStrict(bool);
-    bool GetSpotNonShadow() const;
+    bool GetSpotNonShadow() const { return (data.flags >> 14) & 1; }
     void SetSpotNonShadow(bool);
     bool GetBoxNonShadow() const;
     void SetBoxNonShadow(bool);
@@ -157,54 +157,54 @@ public:
     void SetSpecular(bool);
     bool GetAttenuationOnly() const;
     void SetAttenuationOnly(bool);
-    bool GetIgnoreRoughness() const;
+    bool GetIgnoreRoughness() const { return (data.flags >> 18) & 1; }
     void SetIgnoreRoughness(bool);
-    bool GetIgnoreRim() const;
+    bool GetIgnoreRim() const { return (data.flags >> 19) & 1; }
     void SetIgnoreRim(bool);
-    bool GetAmbientOnly() const;
+    bool GetAmbientOnly() const { return (data.flags >> 20) & 1; }
     void SetAmbientOnly(bool);
-    float QGodRayNearClipDistance() const;
+    float QGodRayNearClipDistance() const { return data.GodrayNearClipDistance; }
     void SetGodRayNearClipDistance(float);
-    BGSLensFlare * GetLensFlare() const;
+    BGSLensFlare *GetLensFlare() const { return pLensFlare; }
     void SetLensFlare(BGSLensFlare *);
-    BGSGodRays * QGodRays() const;
+    BGSGodRays *QGodRays() const { return pGodRays; }
     void SetGodRays(BGSGodRays *);
     bool GetShadow() const;
     bool GetNoFlicker() const;
     void SetNoFlicker();
-    const char * GetFlickerEffectText();
-    NiColor * GetEmittanceColor();
-    static void SwitchLight(TESObjectREFR & arLight, bool abOff);
+    const char *GetFlickerEffectText();
+    NiColor *GetEmittanceColor() { return &EmittanceColor; }
+    static void SwitchLight(TESObjectREFR &arLight, bool abOff);
     virtual void HandleOpenStart(TESObjectREFR *, TESObjectREFR *, bool);
     virtual void HandleCloseStart(TESObjectREFR *, TESObjectREFR *, bool);
-    NiLight * GenDynamic(TESObjectREFR * apRequester, NiAVObject * apModel, bool abForceDynamic, bool abUseLightRadius, bool abAffectRequesterOnly, NiPointer<BSLight> * apBSLightOut, float afShadowDepthBias, bool abForceShadowsOff);
-    static NiNode * GetLightAttachNode(NiAVObject * apModel);
-    static void StopParticlesRecursive(NiNode * pNode);
+    NiLight *GenDynamic(TESObjectREFR *apRequester, NiAVObject *apModel, bool abForceDynamic, bool abUseLightRadius, bool abAffectRequesterOnly, NiPointer<BSLight> *apBSLightOut, float afShadowDepthBias, bool abForceShadowsOff);
+    static NiNode *GetLightAttachNode(NiAVObject *apModel);
+    static void StopParticlesRecursive(NiNode *pNode);
     void FixGravity(const NiPoint3 &);
-    void Update(const NiPointer<NiLight> & arLightData, TESObjectREFR * apRequester, float afDeltaTime);
-    void Update(const REFR_LIGHT & arLightData, TESObjectREFR * apRequester, float afDeltaTime);
-    const BSFixedString & QGoboTexture() const;
-    virtual bool Activate(TESObjectREFR * apItemActivated, TESObjectREFR * apActionRef, TESBoundObject * apObjecttoGet, int aiCount);
+    void Update(const NiPointer<NiLight> &arLightData, TESObjectREFR *apRequester, float afDeltaTime);
+    void Update(const REFR_LIGHT &arLightData, TESObjectREFR *apRequester, float afDeltaTime);
+    const BSFixedString &QGoboTexture() const;
+    virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount);
     void InitializeGlowLight(Actor *);
-    virtual NiAVObject * LoadGraphics(TESObjectREFR * apRef);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual BGSEquipSlot * GetEquipSlot(const TBO_InstanceData *) const;
+    virtual NiAVObject *LoadGraphics(TESObjectREFR *apRef);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual BGSEquipSlot *GetEquipSlot(const TBO_InstanceData *) const;
     virtual void SetEquipSlot(BGSEquipSlot *);
     virtual float GetDesirability(TBO_InstanceData *, const TESForm *) const;
 protected:
-    OBJ_LIGH * GetData();
+    OBJ_LIGH *GetData();
     void FixGravityRecursive(NiNode *, const NiPoint3 &);
 private:
-    static bool GetLightDistance(NiAVObject * pObject, const NiPoint3 & rLightPoint, float & rfRadius);
+    static bool GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLightPoint, float &rfRadius);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = LIGH_ID;
 private:
-    OBJ_LIGH data;  // 0x148
-    float fFade;  // 0x180
-    BGSSoundDescriptorForm * pSound;  // 0x188
-    TESTexture kGoboTexture;  // 0x190
-    NiColor EmittanceColor;  // 0x1a0
-    BGSLensFlare * pLensFlare;  // 0x1b0
-    BGSGodRays * pGodRays;  // 0x1b8
+    OBJ_LIGH data;
+    float fFade;
+    BGSSoundDescriptorForm *pSound;
+    TESTexture kGoboTexture;
+    NiColor EmittanceColor;
+    BGSLensFlare *pLensFlare;
+    BGSGodRays *pGodRays;
 };

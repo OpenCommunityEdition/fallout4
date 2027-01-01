@@ -1,345 +1,638 @@
 #pragma once
-#include "scaleform/render/text/text_styledtext.h"
-
-namespace Scaleform { class MemoryHeap; struct ArrayDefaultPolicy; struct MemAddressStub; template <class T, class U, class V> struct ArrayData; template <class T, class U, class V> struct ArrayDataBase; template <class T, class U, class V> struct ArrayDataCC; template <class T, class U, class V> struct ArrayDataDH; template <class T, int U, class V> class Array; template <class T, int U, class V> class ArrayCC; template <class T, int U, class V> class ArrayCPP; template <class T, int U, class V> class ArrayDH; template <class T, int U, class V> class ArrayDH_POD; template <class T, int U, class V> class ArrayLH; template <class T, int U, class V> class ArrayLH_POD; template <class T, int U, class V> class ArrayPOD; template <class T, int U> struct AllocatorDH; template <class T, int U> struct AllocatorDH_POD; template <class T, int U> struct AllocatorGH; template <class T, int U> struct AllocatorGH_CPP; template <class T, int U> struct AllocatorGH_POD; template <class T, int U> struct AllocatorLH; template <class T, int U> struct AllocatorLH_POD; template <class T> class ArrayBase; template <int T, int U, int V> struct ArrayConstPolicy; }
+#include "scaleform/kernel/sf_types.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_allocator.h"
 
 namespace Scaleform {
 
+// Size policies. Capacities are multiples of the granularity.
 struct ArrayDefaultPolicy {
-    ArrayDefaultPolicy(const Scaleform::ArrayDefaultPolicy &);
-    ArrayDefaultPolicy();
-    unsigned __int64 GetMinCapacity() const;
-    unsigned __int64 GetGranularity() const;
-    bool NeverShrinking() const;
-    unsigned __int64 GetCapacity() const;
-    void SetCapacity(unsigned __int64);
+    ArrayDefaultPolicy() : Capacity(0) { }
+    ArrayDefaultPolicy(const ArrayDefaultPolicy &) : Capacity(0) { }
+
+    UPInt GetMinCapacity() const { return 0; }
+    UPInt GetGranularity() const { return 4; }
+    bool NeverShrinking() const { return 0; }
+
+    UPInt GetCapacity() const { return Capacity; }
+    void SetCapacity(UPInt capacity) { Capacity = capacity; }
+
 private:
-    unsigned __int64 Capacity;  // 0x0
+    UPInt Capacity;
 };
 
-template <int T, int U, int V>
+template <int MinCapacity, int Granularity, int NeverShrink>
 struct ArrayConstPolicy {
-    typedef Scaleform::ArrayConstPolicy<T, U, V> SelfType;
-    ArrayConstPolicy(const Scaleform::ArrayConstPolicy<T, U, V> &);
-    ArrayConstPolicy();
-    unsigned __int64 GetMinCapacity() const;
-    unsigned __int64 GetGranularity() const;
-    bool NeverShrinking() const;
-    unsigned __int64 GetCapacity() const;
-    void SetCapacity(unsigned __int64);
+    typedef ArrayConstPolicy<MinCapacity, Granularity, NeverShrink> SelfType;
+
+    ArrayConstPolicy() : Capacity(0) { }
+    ArrayConstPolicy(const SelfType &) : Capacity(0) { }
+
+    UPInt GetMinCapacity() const { return MinCapacity; }
+    UPInt GetGranularity() const { return Granularity; }
+    bool NeverShrinking() const { return NeverShrink != 0; }
+
+    UPInt GetCapacity() const { return Capacity; }
+    void SetCapacity(UPInt capacity) { Capacity = capacity; }
+
 private:
-    unsigned __int64 Capacity;
+    UPInt Capacity;
 };
 
-template <class T, class U, class V>
+// The memory of an array. pheapAddr is for the allocator: an address in the heap to use, or the heap itself.
+template <class T, class Allocator, class SizePolicy>
 struct ArrayDataBase {
     typedef T ValueType;
-    typedef U AllocatorType;
-    typedef V SizePolicyType;
-    typedef Scaleform::ArrayDataBase<T, U, V> SelfType;
-    ArrayDataBase(const V &);
-    ArrayDataBase();
-    ~ArrayDataBase();
-    unsigned __int64 GetCapacity() const;
-    void ClearAndRelease();
-    void Reserve(const void *, unsigned __int64);
-    void ResizeNoConstruct(const void *, unsigned __int64);
-    T * Data;
-    unsigned __int64 Size;
-    V Policy;
+    typedef Allocator AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayDataBase<T, Allocator, SizePolicy> SelfType;
+
+    ArrayDataBase() : Data(0), Size(0), Policy() { }
+    ArrayDataBase(const SizePolicy &p) : Data(0), Size(0), Policy(p) { }
+
+    ~ArrayDataBase() {
+        Allocator::DestructArray(Data, Size);
+        Allocator::Free(Data);
+    }
+
+    UPInt GetCapacity() const { return Policy.GetCapacity(); }
+
+    void ClearAndRelease() {
+        Allocator::DestructArray(Data, Size);
+        Allocator::Free(Data);
+        Data = 0;
+        Size = 0;
+        Policy.SetCapacity(0);
+    }
+
+    void Reserve(const void *pheapAddr, UPInt newCapacity) {
+        if (Policy.NeverShrinking() && newCapacity < GetCapacity())
+            return;
+
+        if (newCapacity < Policy.GetMinCapacity())
+            newCapacity = Policy.GetMinCapacity();
+
+        // Resize the buffer.
+        if (newCapacity == 0) {
+            if (Data) {
+                Allocator::Free(Data);
+                Data = 0;
+            }
+            Policy.SetCapacity(0);
+        } else {
+            UPInt gran = Policy.GetGranularity();
+            newCapacity = (newCapacity + gran - 1) / gran * gran;
+            if (Data) {
+                if (Allocator::IsMovable()) {
+                    Data = (T *)Allocator::Realloc(Data, sizeof(T) * newCapacity, __FILE__, __LINE__);
+                } else {
+                    T *newData = (T *)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity, __FILE__, __LINE__);
+                    UPInt i, s;
+                    s = (Size < newCapacity) ? Size : newCapacity;
+                    for (i = 0; i < s; ++i) {
+                        Allocator::Construct(&newData[i], Data[i]);
+                        Allocator::Destruct(&Data[i]);
+                    }
+                    for (i = s; i < Size; ++i)
+                        Allocator::Destruct(&Data[i]);
+                    Allocator::Free(Data);
+                    Data = newData;
+                }
+            } else {
+                Data = (T *)Allocator::Alloc(pheapAddr, sizeof(T) * newCapacity, __FILE__, __LINE__);
+            }
+            Policy.SetCapacity(newCapacity);
+        }
+    }
+
+    // Destroys the elements that no longer fit, but leaves it to the caller to construct new ones.
+    void ResizeNoConstruct(const void *pheapAddr, UPInt newSize) {
+        UPInt oldSize = Size;
+
+        if (newSize < oldSize) {
+            Allocator::DestructArray(Data + newSize, oldSize - newSize);
+            if (newSize < (Policy.GetCapacity() >> 1))
+                Reserve(pheapAddr, newSize);
+        } else if (newSize > Policy.GetCapacity()) {
+            Reserve(pheapAddr, newSize + (newSize >> 2));
+        }
+        Size = newSize;
+    }
+
+    ValueType *Data;
+    UPInt Size;
+    SizePolicy Policy;
 };
 
-template <class T, class U, class V>
-struct ArrayData : public Scaleform::ArrayDataBase<T, U, V> {
+// Array memory in the heap that holds the array, or in the global heap.
+template <class T, class Allocator, class SizePolicy>
+struct ArrayData : public ArrayDataBase<T, Allocator, SizePolicy> {
     typedef T ValueType;
-    typedef U AllocatorType;
-    typedef V SizePolicyType;
-    typedef Scaleform::ArrayDataBase<T, U, V> BaseType;
-    typedef Scaleform::ArrayData<T, U, V> SelfType;
-    ArrayData(const Scaleform::ArrayData<T, U, V> &);
-    ArrayData(int);
-    ArrayData();
-    void Reserve(unsigned __int64);
-    void Resize(unsigned __int64);
-    void PushBack(const T &);
-    void Append(const T *, unsigned __int64);
+    typedef Allocator AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayDataBase<T, Allocator, SizePolicy> BaseType;
+    typedef ArrayData<T, Allocator, SizePolicy> SelfType;
+
+    ArrayData() : BaseType() { }
+    ArrayData(int size) : BaseType() { Resize(size); }
+    ArrayData(const SelfType &a) : BaseType(a.Policy) { Append(a.Data, a.Size); }
+
+    void Reserve(UPInt newCapacity) { BaseType::Reserve(this, newCapacity); }
+
+    void Resize(UPInt newSize) {
+        UPInt oldSize = this->Size;
+        BaseType::ResizeNoConstruct(this, newSize);
+        if (newSize > oldSize)
+            Allocator::ConstructArray(this->Data + oldSize, newSize - oldSize);
+    }
+
+    void PushBack(const ValueType &val) {
+        BaseType::ResizeNoConstruct(this, this->Size + 1);
+        Allocator::Construct(this->Data + this->Size - 1, val);
+    }
+
+    void Append(const ValueType other[], UPInt count) {
+        if (count) {
+            UPInt oldSize = this->Size;
+            BaseType::ResizeNoConstruct(this, this->Size + count);
+            Allocator::ConstructArray(this->Data + oldSize, count, other);
+        }
+    }
 };
 
-template <class T, class U, class V>
-struct ArrayDataDH : public Scaleform::ArrayDataBase<T, U, Scaleform::ArrayDefaultPolicy> {
+// Array memory in a given heap.
+template <class T, class Allocator, class SizePolicy>
+struct ArrayDataDH : public ArrayDataBase<T, Allocator, SizePolicy> {
     typedef T ValueType;
-    typedef U AllocatorType;
-    typedef Scaleform::ArrayDefaultPolicy SizePolicyType;
-    typedef Scaleform::ArrayDataBase<T, U, Scaleform::ArrayDefaultPolicy> BaseType;
-    typedef Scaleform::ArrayDataDH<T, U, Scaleform::ArrayDefaultPolicy> SelfType;
-    ArrayDataDH(const Scaleform::ArrayDataDH<T, U, Scaleform::ArrayDefaultPolicy> &);
-    ArrayDataDH(Scaleform::MemoryHeap *, int);
-    ArrayDataDH(Scaleform::MemoryHeap *);
-    void Reserve(unsigned __int64);
-    void Resize(unsigned __int64);
-    void PushBack(const T &);
-    void Append(const T *, unsigned __int64);
-    const Scaleform::MemoryHeap * pHeap;
+    typedef Allocator AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayDataBase<T, Allocator, SizePolicy> BaseType;
+    typedef ArrayDataDH<T, Allocator, SizePolicy> SelfType;
+
+    ArrayDataDH(MemoryHeap *heap) : BaseType(), pHeap(heap) { }
+    ArrayDataDH(MemoryHeap *heap, int size) : BaseType(), pHeap(heap) { Resize(size); }
+    ArrayDataDH(const SelfType &a) : BaseType(a.Policy), pHeap(a.pHeap) { Append(a.Data, a.Size); }
+
+    void Reserve(UPInt newCapacity) { BaseType::Reserve(pHeap, newCapacity); }
+
+    void Resize(UPInt newSize) {
+        UPInt oldSize = this->Size;
+        BaseType::ResizeNoConstruct(pHeap, newSize);
+        if (newSize > oldSize)
+            Allocator::ConstructArray(this->Data + oldSize, newSize - oldSize);
+    }
+
+    void PushBack(const ValueType &val) {
+        BaseType::ResizeNoConstruct(pHeap, this->Size + 1);
+        Allocator::Construct(this->Data + this->Size - 1, val);
+    }
+
+    void Append(const ValueType other[], UPInt count) {
+        if (count) {
+            UPInt oldSize = this->Size;
+            BaseType::ResizeNoConstruct(pHeap, this->Size + count);
+            Allocator::ConstructArray(this->Data + oldSize, count, other);
+        }
+    }
+
+    const MemoryHeap *pHeap;
 };
 
-template <class T, class U, class V>
-struct ArrayDataCC : public Scaleform::ArrayDataBase<T, U, V> {
+// Array memory whose new elements are copies of a default value.
+template <class T, class Allocator, class SizePolicy>
+struct ArrayDataCC : public ArrayDataBase<T, Allocator, SizePolicy> {
     typedef T ValueType;
-    typedef U AllocatorType;
-    typedef V SizePolicyType;
-    typedef Scaleform::ArrayDataBase<T, U, V> BaseType;
-    typedef Scaleform::ArrayDataCC<T, U, V> SelfType;
-    // TODO ArrayDataCC: DEPENDENT ArrayDataCC(const Scaleform::ArrayDataCC<T, U, V> &)
-    // TODO ArrayDataCC: DEPENDENT ArrayDataCC(const T &, DEPENDENT)
-    // TODO ArrayDataCC: DEPENDENT ArrayDataCC(const T &)
-    // TODO Reserve: DEPENDENT Reserve(DEPENDENT)
-    // TODO Resize: DEPENDENT Resize(DEPENDENT)
-    // TODO PushBack: DEPENDENT PushBack(const T &)
-    // TODO Append: DEPENDENT Append(const T *, DEPENDENT)
-    T DefaultValue;
+    typedef Allocator AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayDataBase<T, Allocator, SizePolicy> BaseType;
+    typedef ArrayDataCC<T, Allocator, SizePolicy> SelfType;
+
+    ArrayDataCC(const ValueType &defval) : BaseType(), DefaultValue(defval) { }
+    ArrayDataCC(const ValueType &defval, int size) : BaseType(), DefaultValue(defval) { Resize(size); }
+    ArrayDataCC(const SelfType &a) : BaseType(a.Policy), DefaultValue(a.DefaultValue) { Append(a.Data, a.Size); }
+
+    void Reserve(UPInt newCapacity) { BaseType::Reserve(this, newCapacity); }
+
+    void Resize(UPInt newSize) {
+        UPInt oldSize = this->Size;
+        BaseType::ResizeNoConstruct(this, newSize);
+        if (newSize > oldSize)
+            Allocator::ConstructArray(this->Data + oldSize, newSize - oldSize, DefaultValue);
+    }
+
+    void PushBack(const ValueType &val) {
+        BaseType::ResizeNoConstruct(this, this->Size + 1);
+        Allocator::Construct(this->Data + this->Size - 1, val);
+    }
+
+    void Append(const ValueType other[], UPInt count) {
+        if (count) {
+            UPInt oldSize = this->Size;
+            BaseType::ResizeNoConstruct(this, this->Size + count);
+            Allocator::ConstructArray(this->Data + oldSize, count, other);
+        }
+    }
+
+    ValueType DefaultValue;
 };
 
-template <class T>
+// The interface of all arrays, over one of the memory classes above.
+template <class ArrayData>
 class ArrayBase {
 public:
+    typedef typename ArrayData::ValueType ValueType;
+    typedef typename ArrayData::AllocatorType AllocatorType;
+    typedef typename ArrayData::SizePolicyType SizePolicyType;
+    typedef ArrayBase<ArrayData> SelfType;
+
+    SF_MEMORY_REDEFINE_NEW(ArrayBase, 2)
+
+    ArrayBase() : Data() { }
+    ArrayBase(int size) : Data(size) { }
+    ArrayBase(const SelfType &a) : Data(a.Data) { }
+    ArrayBase(MemoryHeap *heap) : Data(heap) { }
+    ArrayBase(MemoryHeap *heap, int size) : Data(heap, size) { }
+    ArrayBase(const ValueType &defval) : Data(defval) { }
+    ArrayBase(const ValueType &defval, int size) : Data(defval, size) { }
+
+    SizePolicyType *GetSizePolicy() const { return const_cast<SizePolicyType *>(&Data.Policy); }
+    void SetSizePolicy(const SizePolicyType &p) { Data.Policy = p; }
+
+    bool NeverShrinking() const { return Data.Policy.NeverShrinking(); }
+    UPInt GetSize() const { return Data.Size; }
+    bool IsEmpty() const { return Data.Size == 0; }
+    UPInt GetCapacity() const { return Data.GetCapacity(); }
+    UPInt GetNumBytes() const { return Data.GetCapacity() * sizeof(ValueType); }
+
+    void ClearAndRelease() { Data.ClearAndRelease(); }
+    void Clear() { Data.Resize(0); }
+    void Resize(UPInt newSize) { Data.Resize(newSize); }
+
+    // Only grows.
+    void Reserve(UPInt newCapacity) {
+        if (newCapacity > Data.GetCapacity())
+            Data.Reserve(newCapacity);
+    }
+
+    ValueType &At(UPInt index) { return Data.Data[index]; }
+    const ValueType &At(UPInt index) const { return Data.Data[index]; }
+    ValueType ValueAt(UPInt index) const { return Data.Data[index]; }
+
+    ValueType &operator[](UPInt index) { return Data.Data[index]; }
+    const ValueType &operator[](UPInt index) const { return Data.Data[index]; }
+
+    const ValueType *GetDataPtr() const { return Data.Data; }
+    ValueType *GetDataPtr() { return Data.Data; }
+
+    void PushBack(const ValueType &val) { Data.PushBack(val); }
+
+    template <class S>
+    void PushBackAlt(const S &val) {
+        Data.PushBackAlt(val);
+    }
+
+    void PopBack(UPInt count = 1) { Data.Resize(Data.Size - count); }
+
+    ValueType &PushDefault() {
+        Data.PushBack(ValueType());
+        return Back();
+    }
+
+    ValueType Pop() {
+        ValueType t = Back();
+        PopBack();
+        return t;
+    }
+
+    ValueType &Front() { return At(0); }
+    const ValueType &Front() const { return At(0); }
+    ValueType &Back() { return At(Data.Size - 1); }
+    const ValueType &Back() const { return At(Data.Size - 1); }
+
+    const SelfType &operator=(const SelfType &a) {
+        Resize(a.GetSize());
+        for (UPInt i = 0; i < Data.Size; i++)
+            *(Data.Data + i) = a[i];
+        return *this;
+    }
+
+    void RemoveMultipleAt(UPInt index, UPInt num) {
+        if (Data.Size == num) {
+            Clear();
+        } else {
+            AllocatorType::DestructArray(Data.Data + index, num);
+            AllocatorType::CopyArrayForward(Data.Data + index, Data.Data + index + num, Data.Size - num - index);
+            Data.Size -= num;
+        }
+    }
+
+    void RemoveAt(UPInt index) {
+        if (Data.Size == 1) {
+            Clear();
+        } else {
+            AllocatorType::Destruct(Data.Data + index);
+            AllocatorType::CopyArrayForward(Data.Data + index, Data.Data + index + 1, Data.Size - 1 - index);
+            --Data.Size;
+        }
+    }
+
+    void InsertAt(UPInt index, const ValueType &val = ValueType()) {
+        Data.Resize(Data.Size + 1);
+        if (index < Data.Size - 1)
+            AllocatorType::CopyArrayBackward(Data.Data + index + 1, Data.Data + index, Data.Size - 1 - index);
+        AllocatorType::Construct(Data.Data + index, val);
+    }
+
+    void InsertMultipleAt(UPInt index, UPInt num, const ValueType &val = ValueType()) {
+        Data.Resize(Data.Size + num);
+        if (index < Data.Size - num)
+            AllocatorType::CopyArrayBackward(Data.Data + index + num, Data.Data + index, Data.Size - num - index);
+        for (UPInt i = 0; i < num; ++i)
+            AllocatorType::Construct(Data.Data + index + i, val);
+    }
+
+    void Append(const SelfType &other) { Data.Append(other.Data.Data, other.GetSize()); }
+    void Append(const ValueType other[], UPInt count) { Data.Append(other, count); }
+
     class Iterator {
+        friend class ArrayBase;
+
+        SelfType *pArray;
+        SPInt CurIndex;
+
     public:
-        Iterator(Scaleform::ArrayBase<T> *, __int64);
-        Iterator();
-        bool operator==(const typename Scaleform::ArrayBase<T>::Iterator &) const;
-        bool operator!=(const typename Scaleform::ArrayBase<T>::Iterator &) const;
-        typename Scaleform::ArrayBase<T>::Iterator operator++(int);
-        typename Scaleform::ArrayBase<T>::Iterator & operator++();
-        typename Scaleform::ArrayBase<T>::Iterator operator--(int);
-        typename Scaleform::ArrayBase<T>::Iterator & operator--();
-        typename Scaleform::ArrayBase<T>::Iterator operator+(int) const;
-        __int64 operator-(const typename Scaleform::ArrayBase<T>::Iterator &) const;
-        typename Scaleform::ArrayBase<T>::Iterator operator-(int) const;
-        typename T::ValueType & operator*() const;
-        typename T::ValueType * operator->() const;
-        typename T::ValueType * GetPtr() const;
-        bool IsFinished() const;
-        void Remove();
-        __int64 GetIndex() const;
-    private:
-        Scaleform::ArrayBase<T> * pArray;
-        __int64 CurIndex;
+        Iterator() : pArray(0), CurIndex(-1) { }
+        Iterator(SelfType *parr, SPInt idx = 0) : pArray(parr), CurIndex(idx) { }
+
+        bool operator==(const Iterator &it) const { return pArray == it.pArray && CurIndex == it.CurIndex; }
+        bool operator!=(const Iterator &it) const { return pArray != it.pArray || CurIndex != it.CurIndex; }
+
+        Iterator &operator++() {
+            if (pArray) {
+                if (CurIndex < (SPInt)pArray->GetSize())
+                    ++CurIndex;
+            }
+            return *this;
+        }
+        Iterator operator++(int) {
+            Iterator it(*this);
+            operator++();
+            return it;
+        }
+        Iterator &operator--() {
+            if (pArray) {
+                if (CurIndex >= 0)
+                    --CurIndex;
+            }
+            return *this;
+        }
+        Iterator operator--(int) {
+            Iterator it(*this);
+            operator--();
+            return it;
+        }
+        Iterator operator+(int delta) const { return Iterator(pArray, CurIndex + delta); }
+        Iterator operator-(int delta) const { return Iterator(pArray, CurIndex - delta); }
+        SPInt operator-(const Iterator &right) const { return CurIndex - right.CurIndex; }
+
+        ValueType &operator*() const { return (*pArray)[CurIndex]; }
+        ValueType *operator->() const { return &(*pArray)[CurIndex]; }
+        ValueType *GetPtr() const { return &(*pArray)[CurIndex]; }
+
+        bool IsFinished() const { return !pArray || CurIndex < 0 || CurIndex >= (int)pArray->GetSize(); }
+
+        void Remove() {
+            if (!IsFinished())
+                pArray->RemoveAt(CurIndex);
+        }
+
+        SPInt GetIndex() const { return CurIndex; }
     };
+
+    Iterator Begin() { return Iterator(this); }
+    Iterator End() { return Iterator(this, (SPInt)GetSize()); }
+    Iterator Last() { return Iterator(this, (SPInt)GetSize() - 1); }
+
     class ConstIterator {
-        // TODO ConstIterator: DEPENDENT ConstIterator(const Scaleform::ArrayBase<T> *, DEPENDENT)
-        // TODO ConstIterator: DEPENDENT ConstIterator()
-        // TODO operator==: DEPENDENT operator==(const Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator &)
-        // TODO operator!=: DEPENDENT operator!=(const Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator &)
-        // TODO operator++: Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator operator++(DEPENDENT)
+        friend class ArrayBase;
+
+        const SelfType *pArray;
+        SPInt CurIndex;
+
     public:
-        Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator & operator++();
-        // TODO operator--: Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator operator--(DEPENDENT)
-        Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator & operator--();
-        // TODO operator+: Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator operator+(DEPENDENT)
-        // TODO operator-: DEPENDENT operator-(const Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator &)
-        // TODO operator-: Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator operator-(DEPENDENT)
-        const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & operator*() const;
-        const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper * operator->() const;
-        const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper * GetPtr() const;
-        // TODO IsFinished: DEPENDENT IsFinished()
-        // TODO GetIndex: DEPENDENT GetIndex()
-        // TODO CurIndex: its type differs between instantiations, such as __int64
-    private:
-        const Scaleform::ArrayBase<T> * pArray;
+        ConstIterator() : pArray(0), CurIndex(-1) { }
+        ConstIterator(const SelfType *parr, SPInt idx = 0) : pArray(parr), CurIndex(idx) { }
+
+        bool operator==(const ConstIterator &it) const { return pArray == it.pArray && CurIndex == it.CurIndex; }
+        bool operator!=(const ConstIterator &it) const { return pArray != it.pArray || CurIndex != it.CurIndex; }
+
+        ConstIterator &operator++() {
+            if (pArray) {
+                if (CurIndex < (int)pArray->GetSize())
+                    ++CurIndex;
+            }
+            return *this;
+        }
+        ConstIterator operator++(int) {
+            ConstIterator it(*this);
+            operator++();
+            return it;
+        }
+        ConstIterator &operator--() {
+            if (pArray) {
+                if (CurIndex >= 0)
+                    --CurIndex;
+            }
+            return *this;
+        }
+        ConstIterator operator--(int) {
+            ConstIterator it(*this);
+            operator--();
+            return it;
+        }
+        ConstIterator operator+(int delta) const { return ConstIterator(pArray, CurIndex + delta); }
+        ConstIterator operator-(int delta) const { return ConstIterator(pArray, CurIndex - delta); }
+        SPInt operator-(const ConstIterator &right) const { return CurIndex - right.CurIndex; }
+
+        const ValueType &operator*() const { return (*pArray)[CurIndex]; }
+        const ValueType *operator->() const { return &(*pArray)[CurIndex]; }
+        const ValueType *GetPtr() const { return &(*pArray)[CurIndex]; }
+
+        bool IsFinished() const { return !pArray || CurIndex < 0 || CurIndex >= (int)pArray->GetSize(); }
+
+        SPInt GetIndex() const { return CurIndex; }
     };
-    typedef typename T::ValueType ValueType;
-    typedef typename T::AllocatorType AllocatorType;
-    typedef typename T::SizePolicyType SizePolicyType;
-    typedef Scaleform::ArrayBase<T> SelfType;
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
-    ArrayBase(const typename T::ValueType &, int);
-    ArrayBase(const typename T::ValueType &);
-    ArrayBase(Scaleform::MemoryHeap *, int);
-    ArrayBase(Scaleform::MemoryHeap *);
-    ArrayBase(const Scaleform::ArrayBase<T> &);
-    ArrayBase(int);
-    ArrayBase();
-    typename T::SizePolicyType * GetSizePolicy() const;
-    void SetSizePolicy(const typename T::SizePolicyType &);
-    bool NeverShrinking() const;
-    unsigned __int64 GetSize() const;
-    bool IsEmpty() const;
-    unsigned __int64 GetCapacity() const;
-    unsigned __int64 GetNumBytes() const;
-    void ClearAndRelease();
-    void Clear();
-    void Resize(unsigned __int64);
-    void Reserve(unsigned __int64);
-    const typename T::ValueType & At(unsigned __int64) const;
-    typename T::ValueType & At(unsigned __int64);
-    typename T::ValueType ValueAt(unsigned __int64) const;
-    const typename T::ValueType & operator[](unsigned __int64) const;
-    typename T::ValueType & operator[](unsigned __int64);
-    typename T::ValueType * GetDataPtr();
-    const typename T::ValueType * GetDataPtr() const;
-    void PushBack(const typename T::ValueType &);
-    void PopBack(unsigned __int64);
-    typename T::ValueType & PushDefault();
-    typename T::ValueType Pop();
-    const typename T::ValueType & Front() const;
-    typename T::ValueType & Front();
-    const typename T::ValueType & Back() const;
-    typename T::ValueType & Back();
-    const Scaleform::ArrayBase<T> & operator=(const Scaleform::ArrayBase<T> &);
-    void RemoveMultipleAt(unsigned __int64, unsigned __int64);
-    void RemoveAt(unsigned __int64);
-    void InsertAt(unsigned __int64, const typename T::ValueType &);
-    void InsertMultipleAt(unsigned __int64, unsigned __int64, const typename T::ValueType &);
-    void Append(const typename T::ValueType *, unsigned __int64);
-    void Append(const Scaleform::ArrayBase<T> &);
-    typename Scaleform::ArrayBase<T>::ConstIterator Begin() const;
-    typename Scaleform::ArrayBase<T>::Iterator Begin();
-    typename Scaleform::ArrayBase<T>::ConstIterator End() const;
-    typename Scaleform::ArrayBase<T>::Iterator End();
-    typename Scaleform::ArrayBase<T>::ConstIterator Last() const;
-    typename Scaleform::ArrayBase<T>::Iterator Last();
+
+    ConstIterator Begin() const { return ConstIterator(this); }
+    ConstIterator End() const { return ConstIterator(this, (SPInt)GetSize()); }
+    ConstIterator Last() const { return ConstIterator(this, (SPInt)GetSize() - 1); }
+
 protected:
-    T Data;
+    ArrayData Data;
 };
 
-template <class T, int U, class V>
-class Array : public Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorGH<T, U>, V> > {
+// Arrays in the global heap: of movable objects, of plain data, and of objects that must be copied.
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class Array : public ArrayBase<ArrayData<T, AllocatorGH<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorGH<T, U> AllocatorType;
-    typedef V SizePolicyType;
-    typedef Scaleform::Array<T, U, V> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorGH<T, U>, V> > BaseType;
-    Array(const Scaleform::Array<T, U, V> &);
-    Array(const V &);
-    Array(int);
-    Array();
-    const Scaleform::Array<T, U, V> & operator=(const Scaleform::Array<T, U, V> &);
+    typedef AllocatorGH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef Array<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayData<T, AllocatorGH<T, SID>, SizePolicy> > BaseType;
+
+    Array() : BaseType() { }
+    Array(int size) : BaseType(size) { }
+    Array(const SizePolicyType &p) : BaseType() { this->SetSizePolicy(p); }
+    Array(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayPOD : public Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorGH_POD<T, 2>, Scaleform::ArrayDefaultPolicy> > {
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayPOD : public ArrayBase<ArrayData<T, AllocatorGH_POD<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorGH<T, 2> AllocatorType;
-    typedef Scaleform::ArrayDefaultPolicy SizePolicyType;
-    typedef Scaleform::ArrayPOD<T, 2, Scaleform::ArrayDefaultPolicy> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorGH_POD<T, 2>, Scaleform::ArrayDefaultPolicy> > BaseType;
-    ArrayPOD(const Scaleform::ArrayPOD<T, 2, Scaleform::ArrayDefaultPolicy> &);
-    ArrayPOD(const Scaleform::ArrayDefaultPolicy &);
-    ArrayPOD(int);
-    ArrayPOD();
-    const Scaleform::ArrayPOD<T, 2, Scaleform::ArrayDefaultPolicy> & operator=(const Scaleform::ArrayPOD<T, 2, Scaleform::ArrayDefaultPolicy> &);
+    typedef AllocatorGH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayPOD<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayData<T, AllocatorGH_POD<T, SID>, SizePolicy> > BaseType;
+
+    ArrayPOD() : BaseType() { }
+    ArrayPOD(int size) : BaseType(size) { }
+    ArrayPOD(const SizePolicyType &p) : BaseType() { this->SetSizePolicy(p); }
+    ArrayPOD(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayCPP : public Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorGH_CPP<T, 2>, Scaleform::ArrayDefaultPolicy> > {
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayCPP : public ArrayBase<ArrayData<T, AllocatorGH_CPP<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorGH<T, 2> AllocatorType;
-    typedef Scaleform::ArrayDefaultPolicy SizePolicyType;
-    typedef Scaleform::ArrayCPP<T, 2, Scaleform::ArrayDefaultPolicy> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorGH_CPP<T, 2>, Scaleform::ArrayDefaultPolicy> > BaseType;
-    ArrayCPP(const Scaleform::ArrayCPP<T, 2, Scaleform::ArrayDefaultPolicy> &);
-    ArrayCPP(const Scaleform::ArrayDefaultPolicy &);
-    ArrayCPP(int);
-    ArrayCPP();
-    const Scaleform::ArrayCPP<T, 2, Scaleform::ArrayDefaultPolicy> & operator=(const Scaleform::ArrayCPP<T, 2, Scaleform::ArrayDefaultPolicy> &);
+    typedef AllocatorGH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayCPP<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayData<T, AllocatorGH_CPP<T, SID>, SizePolicy> > BaseType;
+
+    ArrayCPP() : BaseType() { }
+    ArrayCPP(int size) : BaseType(size) { }
+    ArrayCPP(const SizePolicyType &p) : BaseType() { this->SetSizePolicy(p); }
+    ArrayCPP(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayLH : public Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorLH<T, U>, V> > {
+// Arrays in the heap that holds them.
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorLH<T, U> AllocatorType;
-    typedef V SizePolicyType;
-    typedef Scaleform::ArrayLH<T, U, V> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorLH<T, U>, V> > BaseType;
-    ArrayLH(const Scaleform::ArrayLH<T, U, V> &);
-    ArrayLH(const V &);
-    ArrayLH(int);
-    ArrayLH();
-    const Scaleform::ArrayLH<T, U, V> & operator=(const Scaleform::ArrayLH<T, U, V> &);
+    typedef AllocatorLH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayLH<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> > BaseType;
+
+    ArrayLH() : BaseType() { }
+    ArrayLH(int size) : BaseType(size) { }
+    ArrayLH(const SizePolicyType &p) : BaseType() { this->SetSizePolicy(p); }
+    ArrayLH(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayLH_POD : public Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorLH_POD<T, U>, Scaleform::ArrayDefaultPolicy> > {
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayLH_POD : public ArrayBase<ArrayData<T, AllocatorLH_POD<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorLH<T, U> AllocatorType;
-    typedef Scaleform::ArrayDefaultPolicy SizePolicyType;
-    typedef Scaleform::ArrayLH_POD<T, U, Scaleform::ArrayDefaultPolicy> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayData<T, Scaleform::AllocatorLH_POD<T, U>, Scaleform::ArrayDefaultPolicy> > BaseType;
-    ArrayLH_POD(const Scaleform::ArrayLH_POD<T, U, Scaleform::ArrayDefaultPolicy> &);
-    ArrayLH_POD(const Scaleform::ArrayDefaultPolicy &);
-    ArrayLH_POD(int);
-    ArrayLH_POD();
-    const Scaleform::ArrayLH_POD<T, U, Scaleform::ArrayDefaultPolicy> & operator=(const Scaleform::ArrayLH_POD<T, U, Scaleform::ArrayDefaultPolicy> &);
+    typedef AllocatorLH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayLH_POD<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayData<T, AllocatorLH_POD<T, SID>, SizePolicy> > BaseType;
+
+    ArrayLH_POD() : BaseType() { }
+    ArrayLH_POD(int size) : BaseType(size) { }
+    ArrayLH_POD(const SizePolicyType &p) : BaseType() { this->SetSizePolicy(p); }
+    ArrayLH_POD(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayDH : public Scaleform::ArrayBase<Scaleform::ArrayDataDH<T, Scaleform::AllocatorDH<T, U>, Scaleform::ArrayDefaultPolicy> > {
+// Arrays in a given heap.
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayDH : public ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorDH<T, U> AllocatorType;
-    typedef Scaleform::ArrayDefaultPolicy SizePolicyType;
-    typedef Scaleform::ArrayDH<T, U, Scaleform::ArrayDefaultPolicy> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayDataDH<T, Scaleform::AllocatorDH<T, U>, Scaleform::ArrayDefaultPolicy> > BaseType;
-    ArrayDH(const Scaleform::ArrayDH<T, U, Scaleform::ArrayDefaultPolicy> &);
-    ArrayDH(Scaleform::MemoryHeap *, const Scaleform::ArrayDefaultPolicy &);
-    ArrayDH(Scaleform::MemoryHeap *, int);
-    ArrayDH(Scaleform::MemoryHeap *);
-    const Scaleform::ArrayDH<T, U, Scaleform::ArrayDefaultPolicy> & operator=(const Scaleform::ArrayDH<T, U, Scaleform::ArrayDefaultPolicy> &);
+    typedef AllocatorDH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayDH<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayDataDH<T, AllocatorDH<T, SID>, SizePolicy> > BaseType;
+
+    ArrayDH(MemoryHeap *heap) : BaseType(heap) { }
+    ArrayDH(MemoryHeap *heap, int size) : BaseType(heap, size) { }
+    ArrayDH(MemoryHeap *heap, const SizePolicyType &p) : BaseType(heap) { this->SetSizePolicy(p); }
+    ArrayDH(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayDH_POD : public Scaleform::ArrayBase<Scaleform::ArrayDataDH<T, Scaleform::AllocatorDH_POD<T, U>, Scaleform::ArrayDefaultPolicy> > {
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayDH_POD : public ArrayBase<ArrayDataDH<T, AllocatorDH_POD<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorDH<T, U> AllocatorType;
-    typedef Scaleform::ArrayDefaultPolicy SizePolicyType;
-    typedef Scaleform::ArrayDH_POD<T, U, Scaleform::ArrayDefaultPolicy> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayDataDH<T, Scaleform::AllocatorDH_POD<T, U>, Scaleform::ArrayDefaultPolicy> > BaseType;
-    ArrayDH_POD(const Scaleform::ArrayDH_POD<T, U, Scaleform::ArrayDefaultPolicy> &);
-    ArrayDH_POD(Scaleform::MemoryHeap *, const Scaleform::ArrayDefaultPolicy &);
-    ArrayDH_POD(Scaleform::MemoryHeap *, int);
-    ArrayDH_POD(Scaleform::MemoryHeap *);
-    const Scaleform::ArrayDH_POD<T, U, Scaleform::ArrayDefaultPolicy> & operator=(const Scaleform::ArrayDH_POD<T, U, Scaleform::ArrayDefaultPolicy> &);
+    typedef AllocatorDH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayDH_POD<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayDataDH<T, AllocatorDH_POD<T, SID>, SizePolicy> > BaseType;
+
+    ArrayDH_POD(MemoryHeap *heap) : BaseType(heap) { }
+    ArrayDH_POD(MemoryHeap *heap, int size) : BaseType(heap, size) { }
+    ArrayDH_POD(MemoryHeap *heap, const SizePolicyType &p) : BaseType(heap) { this->SetSizePolicy(p); }
+    ArrayDH_POD(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U, class V>
-class ArrayCC : public Scaleform::ArrayBase<Scaleform::ArrayDataCC<T, Scaleform::AllocatorLH<T, U>, V> > {
+// An array with a default value for new elements.
+template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
+class ArrayCC : public ArrayBase<ArrayDataCC<T, AllocatorLH<T, SID>, SizePolicy> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorLH<T, U> AllocatorType;
-    typedef V SizePolicyType;
-    typedef Scaleform::ArrayCC<T, U, V> SelfType;
-    typedef Scaleform::ArrayBase<Scaleform::ArrayDataCC<T, Scaleform::AllocatorLH<T, U>, V> > BaseType;
-    // TODO ArrayCC: DEPENDENT ArrayCC(const Scaleform::ArrayCC<T, U, V> &)
-    // TODO ArrayCC: DEPENDENT ArrayCC(const T &, const V &)
-    // TODO ArrayCC: DEPENDENT ArrayCC(const T &, DEPENDENT)
-    // TODO ArrayCC: DEPENDENT ArrayCC(const T &)
-    const Scaleform::ArrayCC<T, U, V> & operator=(const Scaleform::ArrayCC<T, U, V> &);
+    typedef AllocatorLH<T, SID> AllocatorType;
+    typedef SizePolicy SizePolicyType;
+    typedef ArrayCC<T, SID, SizePolicy> SelfType;
+    typedef ArrayBase<ArrayDataCC<T, AllocatorLH<T, SID>, SizePolicy> > BaseType;
+
+    ArrayCC(const ValueType &defval) : BaseType(defval) { }
+    ArrayCC(const ValueType &defval, int size) : BaseType(defval, size) { }
+    ArrayCC(const ValueType &defval, const SizePolicyType &p) : BaseType(defval) { this->SetSizePolicy(p); }
+    ArrayCC(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
 }  // namespace Scaleform

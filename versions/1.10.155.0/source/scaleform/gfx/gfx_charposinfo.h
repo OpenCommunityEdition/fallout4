@@ -14,26 +14,26 @@ namespace GFx {
 struct CharPosInfoFlags {
     CharPosInfoFlags(unsigned short);
     CharPosInfoFlags();
-    void SetMatrixFlag();
-    void SetCxFormFlag();
-    void SetBlendModeFlag();
-    void SetFiltersFlag();
-    void SetDepthFlag();
-    void SetClipDepthFlag();
-    void SetRatioFlag();
-    void SetCharacterIdFlag();
-    void SetClassNameFlag();
-    void SetVisibilityFlag();
-    bool HasMatrix() const;
-    bool HasCxform() const;
-    bool HasBlendMode() const;
-    bool HasFilters() const;
-    bool HasDepth() const;
-    bool HasClipDepth() const;
-    bool HasRatio() const;
-    bool HasCharacterId() const;
-    bool HasClassName() const;
-    bool HasVisibility() const;
+    void SetMatrixFlag() { Flags |= 4; }
+    void SetCxFormFlag() { Flags |= 8; }
+    void SetBlendModeFlag() { Flags |= 0x80; }
+    void SetFiltersFlag() { Flags |= 0x20; }
+    void SetDepthFlag() { Flags |= 1; }
+    void SetClipDepthFlag() { Flags |= 0x40; }
+    void SetRatioFlag() { Flags |= 0x10; }
+    void SetCharacterIdFlag() { Flags |= 2; }
+    void SetClassNameFlag() { Flags |= 0x100; }
+    void SetVisibilityFlag() { Flags |= 0x200; }
+    bool HasMatrix() const { return (Flags >> 2) & 1; }
+    bool HasCxform() const { return (Flags >> 3) & 1; }
+    bool HasBlendMode() const { return (Flags >> 7) & 1; }
+    bool HasFilters() const { return (Flags >> 5) & 1; }
+    bool HasDepth() const { return Flags & 1; }
+    bool HasClipDepth() const { return (Flags >> 6) & 1; }
+    bool HasRatio() const { return (Flags >> 4) & 1; }
+    bool HasCharacterId() const { return (Flags >> 1) & 1; }
+    bool HasClassName() const { return (Flags >> 8) & 1; }
+    bool HasVisibility() const { return (Flags >> 9) & 1; }
     unsigned short Flags;  // 0x0
 };
 
@@ -41,26 +41,26 @@ class CharPosInfo {
 public:
     CharPosInfo(Scaleform::GFx::ResourceId, int, bool, const Scaleform::Render::Cxform &, bool, const Scaleform::Render::Matrix2x4<float> &, const char *, float, unsigned short, bool, Scaleform::Render::BlendMode);
     CharPosInfo();
-    void SetMatrixFlag();
-    void SetCxFormFlag();
-    void SetBlendModeFlag();
-    void SetFiltersFlag();
-    void SetDepthFlag();
-    void SetClipDepthFlag();
-    void SetRatioFlag();
-    void SetCharacterIdFlag();
-    void SetClassNameFlag();
-    void SetVisibilityFlag();
-    bool HasMatrix() const;
-    bool HasCxform() const;
-    bool HasBlendMode() const;
+    void SetMatrixFlag() { Flags.Flags |= 4; }
+    void SetCxFormFlag() { Flags.Flags |= 8; }
+    void SetBlendModeFlag() { Flags.Flags |= 0x80; }
+    void SetFiltersFlag() { Flags.Flags |= 0x20; }
+    void SetDepthFlag() { Flags.Flags |= 1; }
+    void SetClipDepthFlag() { Flags.Flags |= 0x40; }
+    void SetRatioFlag() { Flags.Flags |= 0x10; }
+    void SetCharacterIdFlag() { Flags.Flags |= 2; }
+    void SetClassNameFlag() { Flags.Flags |= 0x100; }
+    void SetVisibilityFlag() { Flags.Flags |= 0x200; }
+    bool HasMatrix() const { return (Flags.Flags >> 2) & 1; }
+    bool HasCxform() const { return (Flags.Flags >> 3) & 1; }
+    bool HasBlendMode() const { return (Flags.Flags >> 7) & 1; }
     bool HasFilters() const;
     bool HasDepth() const;
     bool HasClipDepth() const;
     bool HasRatio() const;
     bool HasCharacterId() const;
-    bool HasClassName() const;
-    bool HasVisibility() const;
+    bool HasClassName() const { return (Flags.Flags >> 8) & 1; }
+    bool HasVisibility() const { return (Flags.Flags >> 9) & 1; }
     Scaleform::Render::Cxform ColorTransform;  // 0x0
     Scaleform::Render::Matrix2x4<float> Matrix_1;  // 0x20
     Scaleform::Ptr<Scaleform::Render::FilterSet> pFilters;  // 0x40

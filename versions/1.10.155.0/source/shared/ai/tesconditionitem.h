@@ -51,10 +51,10 @@ struct CONDITION_ITEM_DATA {
     CONDITION_ITEM_DATA();
     void Copy(const CONDITION_ITEM_DATA & arCopyFrom);
     bool Compare(const CONDITION_ITEM_DATA & arCompare) const;
-    CONDITIONITEMOBJECT QObject() const;
-    void SetObject(CONDITIONITEMOBJECT aeObj);
-    char QFlags() const;
-    void SetFlags(char aiNewFlags);
+    CONDITIONITEMOBJECT QObject() const { return static_cast<CONDITIONITEMOBJECT>(eObject); }
+    void SetObject(CONDITIONITEMOBJECT aeObj) { eObject = aeObj; }
+    char QFlags() const { return iFlags; }
+    void SetFlags(char aiNewFlags) { iFlags = aiNewFlags; }
     BGSKeyword * GetLinkedKeyword() const;
     union {
         TESGlobal * pGlobal;  // 0x0
@@ -72,10 +72,10 @@ class TESConditionItem {
 public:
     TESConditionItem();
     ~TESConditionItem();
-    TESConditionItem * QNext();
+    TESConditionItem * QNext() { return pNext; }
     const TESConditionItem * const QNext() const;
-    TESConditionItem ** QNextAddr();
-    void SetNext(TESConditionItem * apNext);
+    TESConditionItem ** QNextAddr() { return &pNext; }
+    void SetNext(TESConditionItem * apNext) { pNext = apNext; }
     void Save();
     void Load(TESFile * apFile);
     void InitItem(TESForm * apOwner);
@@ -88,9 +88,9 @@ public:
     unsigned int GetRunOnAlias() const;
     CONDITIONITEMOBJECT GetObjectA() const;
     void SetObject(CONDITIONITEMOBJECT aeCheck);
-    SCRIPT_OUTPUT GetConditionFunction() const;
+    SCRIPT_OUTPUT GetConditionFunction() const { return static_cast<SCRIPT_OUTPUT>(Data.FunctionData.iFunction); }
     void SetConditionFunction(SCRIPT_OUTPUT aiFunc);
-    const FUNCTION_DATA & GetConditionFunctionData() const;
+    const FUNCTION_DATA & GetConditionFunctionData() const { return Data.FunctionData; }
     void SetDefaultDataForFunction(SCRIPT_OUTPUT aiFunc, TESForm * apCondOwner);
     bool HasAliasParams() const;
     void SetHasAliasParams(bool abVal);
@@ -113,7 +113,7 @@ public:
     bool IsTrue(TESObjectREFR *, TESObjectREFR *, BGSRefAlias *) const;
     FUNCTION_DATA * GetConditionFunctionDataWritable();
 protected:
-    const CONDITION_ITEM_DATA * GetData() const;
+    const CONDITION_ITEM_DATA * GetData() const { return &Data; }
 public:
     static ConditionItemObjectDesc ObjectDescA[11];
 private:

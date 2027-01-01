@@ -46,68 +46,73 @@ protected:
     LooksInputRepeatHandler(const LooksInputRepeatHandler &);
 public:
     LooksInputRepeatHandler();
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
-    void SetProcessInputEvent(LooksInputRepeatHandler::InputSource aSource, bool aSetting);
-    bool QProcessInputEvent(LooksInputRepeatHandler::InputSource aSource);
-    const BSFixedString & QLastButtonPressed(LooksInputRepeatHandler::InputSource aSource) const;
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
+    void SetProcessInputEvent(LooksInputRepeatHandler::InputSource aSource, bool aSetting) { ProcessInputEventA[aSource] = aSetting; }
+    bool QProcessInputEvent(LooksInputRepeatHandler::InputSource aSource) { return ProcessInputEventA[aSource]; }
+    const BSFixedString &QLastButtonPressed(LooksInputRepeatHandler::InputSource aSource) const { return *pLastEventA[aSource]; }
     void SetSculptMode(bool abVal);
-    bool QInSculptMode() const;
+    bool QInSculptMode() const { return SculptMode; }
     void SetFeatureMode(bool abVal);
     void SetBumpersRepeat(bool abVal);
 protected:
-    LooksInputRepeatHandler & operator=(const LooksInputRepeatHandler &);
-    float RepeatTimerA[3];  // 0x10
-    const float fLongRepeatRate;  // 0x1c
-    const float fShortRepeatRate;  // 0x20
-    const BSFixedString * pLastEventA[3];  // 0x28
-    bool ProcessInputEventA[3];  // 0x40
-    bool SculptMode;  // 0x43
-    bool FeatureMode;  // 0x44
-    bool BumpersRepeat;  // 0x45
+    LooksInputRepeatHandler &operator=(const LooksInputRepeatHandler &);
+    float RepeatTimerA[3];
+    const float fLongRepeatRate;
+    const float fShortRepeatRate;
+    const BSFixedString *pLastEventA[3];
+    bool ProcessInputEventA[3];
+    bool SculptMode;
+    bool FeatureMode;
+    bool BumpersRepeat;
 };
 
 class LooksMenuEventHelper : public BSTSingletonSDM<LooksMenuEventHelper, BSTSingletonSDMOpStaticBuffer>, public BSTEventSource<LooksMenuEvent> {
 public:
-    void SendEvent(LooksMenuEvent::EventType aeType);
+    void SendEvent(LooksMenuEvent::EventType aeType) { Notify(LooksMenuEvent(aeType)); }
 };
 
 class LooksMenu : public GameMenuBase, public BSTEventSink<ChargenCharacterUpdateEvent> {
 public:
     struct QueuedPresetIntensityChangeData {
-        QueuedPresetIntensityChangeData();
-        void Clear();
-        unsigned int uiRegion;  // 0x0
-        float fIntensity;  // 0x4
+        QueuedPresetIntensityChangeData() : uiRegion(UINT_MAX), fIntensity(0.0f) {}
+
+        void Clear() {
+            uiRegion = UINT_MAX;
+            fIntensity = 0.0f;
+        }
+
+        unsigned int uiRegion;
+        float fIntensity;
     };
     struct QueuedSaveData {
-        QueuedSaveData();
-        void Clear();
-        BGSChargenUtils::UndoType Type;  // 0x0
-        unsigned int Region;  // 0x4
+        QueuedSaveData() : Type(BGSChargenUtils::UNDO_NONE) {}
+        void Clear() { Type = BGSChargenUtils::UNDO_NONE; }
+        BGSChargenUtils::UndoType Type;
+        unsigned int Region;
     };
     LooksMenu(const UIMessage &);
     virtual ~LooksMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ThumbstickEvent * apEvent);
-    virtual void HandleEvent(const MouseMoveEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ThumbstickEvent *apEvent);
+    virtual void HandleEvent(const MouseMoveEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
     virtual BSEventNotifyControl ProcessEvent(const ChargenCharacterUpdateEvent &, BSTEventSource<ChargenCharacterUpdateEvent> *);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & aParams);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &aParams);
     void ClearBoneRegionTint();
     void CommitCharacterPresetChange(unsigned int aNewPreset);
     static void ThrowPick();
 protected:
     void InitializeControls();
-    void AddControl(Scaleform::GFx::Value & entryList, const char * pLabel, unsigned int uiChangeType);
+    void AddControl(Scaleform::GFx::Value &entryList, const char *pLabel, unsigned int uiChangeType);
     void InitializeBoneRegions();
     bool ChangeHeadPart(BGSHeadPart::HeadPartType aeType, unsigned int aNewIndex);
     void ChangePresetIntensity(unsigned int auiRegionID, float afNewIntensity);
     void UpdateLookTarget();
-    void ComputeWeightPoint(const NiPoint2 & arCurrLoc);
+    void ComputeWeightPoint(const NiPoint2 &arCurrLoc);
     void MoveAroundBody(float aDelta);
     void MoveHead(float aDeltaYaw, float aDeltaPitch);
     void MoveSculptCursor(float aX, float aY);
@@ -115,27 +120,27 @@ private:
     static unsigned int uiSelectedCharacter;
     static unsigned int uiPickedRegionMask;
     static NiPoint2 CursorLocation;
-    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;  // 0xe8
-    LooksInputRepeatHandler InputRepeatHandler;  // 0xf0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBracketExtents;  // 0x138
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > hFacePickMask[2];  // 0x140
-    unsigned int uiCurrentRegionID;  // 0x150
-    unsigned int uiLastRegionID;  // 0x154
-    LooksMenu::QueuedPresetIntensityChangeData QueuedPresetIntensityChange[2];  // 0x158
-    BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable> QueuedHeadPartChange[2];  // 0x168
-    unsigned int QueuedEyeColorChange[2];  // 0x1c8
-    unsigned int QueuedHairColorChange[2];  // 0x1d0
-    unsigned int QueuedSkinColorChange[2];  // 0x1d8
-    LooksMenu::QueuedSaveData QueuedSave;  // 0x1e0
-    NiPointer<TESObjectREFR> spLookTarget;  // 0x1e8
-    NiPointer<TESObjectREFR> spMirrorTarget;  // 0x1f0
-    unsigned __int64 LastFaceUpdateTime;  // 0x1f8
-    float fLookAtOnGain;  // 0x200
-    bool DirtyA[2];  // 0x204
-    bool ChangesCanceled;  // 0x206
-    bool QueueHeadtracking;  // 0x207
-    bool MotionBlurActive;  // 0x208
-    bool LeftMouseDrag;  // 0x209
-    bool RightMouseDrag;  // 0x20a
-    NiPoint2 OldMousePosition;  // 0x20c
+    BSTSmartPointer<BSInputEnableLayer, BSTSmartPointerIntrusiveRefCount> spInputLayer;
+    LooksInputRepeatHandler InputRepeatHandler;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBracketExtents;
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > hFacePickMask[2];
+    unsigned int uiCurrentRegionID;
+    unsigned int uiLastRegionID;
+    LooksMenu::QueuedPresetIntensityChangeData QueuedPresetIntensityChange[2];
+    BSTHashMap<BGSHeadPart::HeadPartType, unsigned int, BSTDefaultScatterTable> QueuedHeadPartChange[2];
+    unsigned int QueuedEyeColorChange[2];
+    unsigned int QueuedHairColorChange[2];
+    unsigned int QueuedSkinColorChange[2];
+    LooksMenu::QueuedSaveData QueuedSave;
+    NiPointer<TESObjectREFR> spLookTarget;
+    NiPointer<TESObjectREFR> spMirrorTarget;
+    unsigned __int64 LastFaceUpdateTime;
+    float fLookAtOnGain;
+    bool DirtyA[2];
+    bool ChangesCanceled;
+    bool QueueHeadtracking;
+    bool MotionBlurActive;
+    bool LeftMouseDrag;
+    bool RightMouseDrag;
+    NiPoint2 OldMousePosition;
 };

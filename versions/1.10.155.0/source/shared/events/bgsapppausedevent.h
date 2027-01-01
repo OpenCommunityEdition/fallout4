@@ -6,8 +6,8 @@ struct BGSAppPausedEvent {
 private:
     BGSAppPausedEvent(const BGSAppPausedEvent & aPaused);
 public:
-    BGSAppPausedEvent(bool aPaused);
-    bool QAppPaused() const;
+    BGSAppPausedEvent(bool aPaused) : Paused(aPaused) {}
+    bool QAppPaused() const { return Paused; }
 private:
     BGSAppPausedEvent & operator=(const BGSAppPausedEvent &);
     bool Paused;  // 0x0

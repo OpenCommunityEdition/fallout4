@@ -1,11 +1,2 @@
 #pragma once
-
-template <class T>
-class hkThreadLocalData {
-public:
-    hkThreadLocalData();
-    ~hkThreadLocalData();
-    T getData() const;
-    void setData(T);
-    unsigned long m_slotID;
-};
+#include "havok/common/base/thread/thread/hkthreadlocaldata.h"

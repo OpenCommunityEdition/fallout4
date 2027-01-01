@@ -15,12 +15,25 @@ public:
         WHITE,
         BLACK,
     };
-    unsigned __int64 getOccupiedMemory() const;
-    unsigned __int64 getHighWaterMark() const;
-    void * (*getAllocator(void **))(void *, void *, unsigned __int64, unsigned __int64);
-    void setAllocator(void * (*)(void *, void *, unsigned __int64, unsigned __int64), void *);
+    unsigned __int64 getOccupiedMemory() const { return m_used; }
+    unsigned __int64 getHighWaterMark() const { return m_highwatermark; }
+
+    void * (*getAllocator(void ** ud))(void *, void *, unsigned __int64, unsigned __int64) {
+        if (ud)
+            *ud = m_allocatorUd;
+        return m_allocator;
+    }
+
+    void setAllocator(void * (*allocator)(void *, void *, unsigned __int64, unsigned __int64), void * ud) {
+        m_allocator = allocator;
+        m_allocatorUd = ud;
+    }
+
 private:
-    void * externalAllocate(void *, unsigned __int64, unsigned __int64);
+    void * externalAllocate(void * ptr, unsigned __int64 oldSize, unsigned __int64 newSize) {
+        return m_allocator(m_allocatorUd, ptr, oldSize, newSize);
+    }
+
 public:
     void init(void * (*)(void *, void *, unsigned __int64, unsigned __int64), void *);
     void shutdown();
@@ -31,9 +44,9 @@ public:
     hkbInternal::lua_State * allocateMainState();
     void initializeSweep();
     int sweep(int, int, int, int);
-    void setNewAllocations(hkbInternal::hks::MemoryManager::ChunkColor);
-    void * allocateExternal(unsigned __int64);
-    void freeExternal(void *, unsigned __int64);
+    void setNewAllocations(hkbInternal::hks::MemoryManager::ChunkColor color) { m_chunkColor = color; }
+    void * allocateExternal(unsigned __int64 size) { return externalAllocate(0, 0, size); }
+    void freeExternal(void * ptr, unsigned __int64 size) { externalAllocate(ptr, size, 0); }
     void SweepChunk(hkbInternal::hks::ChunkHeader *);
     int isSweeping();
     void release(void *, const unsigned __int64, hkbInternal::hks::AllocTypes);

@@ -17,7 +17,7 @@ public:
 protected:
     virtual void SendCore(const unsigned char * apData, unsigned __int64 aLength);
     virtual void ReceiveCore(unsigned char * apData, unsigned __int64 aLength, unsigned __int64 & arBytesReceived);
-    virtual bool RequiresKeepAlive() const;
+    virtual bool RequiresKeepAlive() const { return true; }
     virtual void Disconnect();
 private:
     BSCompanionDirectConnection & operator=(const BSCompanionDirectConnection &);

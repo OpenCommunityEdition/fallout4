@@ -8,17 +8,17 @@ class NiRTTI;
 
 class BSLines : public BSGeometry {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(BSLines * pkDest, NiCloningProcess & kCloning);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(BSLines *pkDest, NiCloningProcess &kCloning);
     BSLines();
-    BSLines(void * apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiLineCount);
+    BSLines(void *apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiLineCount);
     virtual ~BSLines();
-    unsigned int QLineCount() const;
+    unsigned int QLineCount() const { return usLineCount; }
     unsigned int QVertexCount() const;
-    virtual BSLines * IsLinesGeom();
+    virtual BSLines *IsLinesGeom() { return this; }
     static const NiRTTI ms_RTTI;
 protected:
-    unsigned short usLineCount;  // 0x160
-    unsigned short usVertexCount;  // 0x162
+    unsigned short usLineCount;
+    unsigned short usVertexCount;
 };

@@ -8,40 +8,40 @@ namespace BSScript { class TypeInfo; class Variable; }
 
 namespace BSScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class InitObjectMembersFunctor {
-    InitObjectMembersFunctor(const BSScript::`anonymous-namespace'::InitObjectMembersFunctor &);
+    InitObjectMembersFunctor(const InitObjectMembersFunctor &);
 public:
-    InitObjectMembersFunctor(BSScript::Variable *);
-    BSContainer::ForEachResult operator()(const BSFixedString &, const BSScript::TypeInfo &, unsigned int, bool);
+    InitObjectMembersFunctor(Variable *);
+    BSContainer::ForEachResult operator()(const BSFixedString &, const TypeInfo &, unsigned int, bool);
 private:
-    BSScript::`anonymous-namespace'::InitObjectMembersFunctor & operator=(BSScript::`anonymous-namespace'::InitObjectMembersFunctor &);
-    BSScript::Variable * pNextMember;  // 0x0
+    InitObjectMembersFunctor &operator=(InitObjectMembersFunctor &);
+    Variable *pNextMember;
 };
 
 class MemberHashBuilderFunctor {
-    MemberHashBuilderFunctor(const BSScript::`anonymous-namespace'::MemberHashBuilderFunctor &);
+    MemberHashBuilderFunctor(const MemberHashBuilderFunctor &);
 public:
     MemberHashBuilderFunctor(unsigned int, BSTScrapHashMap<BSFixedString, unsigned int> &);
-    BSContainer::ForEachResult operator()(const BSFixedString &, const BSScript::TypeInfo &, unsigned int, bool);
+    BSContainer::ForEachResult operator()(const BSFixedString &, const TypeInfo &, unsigned int, bool);
 private:
-    BSScript::`anonymous-namespace'::MemberHashBuilderFunctor & operator=(const BSScript::`anonymous-namespace'::MemberHashBuilderFunctor &);
-    BSTScrapHashMap<BSFixedString, unsigned int> & rMemberVariableHash;  // 0x0
-    unsigned int uiNextIndex;  // 0x8
+    MemberHashBuilderFunctor &operator=(const MemberHashBuilderFunctor &);
+    BSTScrapHashMap<BSFixedString, unsigned int> &rMemberVariableHash;
+    unsigned int uiNextIndex;
 };
 
 class MemberArrayBuilderFunctor {
-    MemberArrayBuilderFunctor(const BSScript::`anonymous-namespace'::MemberArrayBuilderFunctor &);
+    MemberArrayBuilderFunctor(const MemberArrayBuilderFunctor &);
 public:
     MemberArrayBuilderFunctor(unsigned int);
-    BSContainer::ForEachResult operator()(const BSFixedString &, const BSScript::TypeInfo &, unsigned int, bool);
+    BSContainer::ForEachResult operator()(const BSFixedString &, const TypeInfo &, unsigned int, bool);
     void SwapOutput(BSScrapArray<BSFixedString> &);
 private:
-    BSScript::`anonymous-namespace'::MemberArrayBuilderFunctor & operator=(const BSScript::`anonymous-namespace'::MemberArrayBuilderFunctor &);
-    BSScrapArray<BSFixedString> MemberVariableArray;  // 0x0
+    MemberArrayBuilderFunctor &operator=(const MemberArrayBuilderFunctor &);
+    BSScrapArray<BSFixedString> MemberVariableArray;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSScript

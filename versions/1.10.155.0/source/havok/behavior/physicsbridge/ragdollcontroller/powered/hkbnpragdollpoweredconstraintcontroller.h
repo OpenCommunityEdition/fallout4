@@ -9,12 +9,7 @@ struct hkbRagdollControllerData;
 
 class hkbnpRagdollPoweredConstraintController : public hkbRagdollController {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbnpRagdollPoweredConstraintController);
     hkbnpRagdollPoweredConstraintController(hkbnpRagdollInterface *);
     virtual ~hkbnpRagdollPoweredConstraintController();
     virtual void driveToPose(const hkbRagdollControllerData &, float);

@@ -23,11 +23,15 @@ public:
         Create_SourceImage,
     };
     ImageCreateInfo(Scaleform::GFx::ImageCreateInfo::CreateType, Scaleform::MemoryHeap *, unsigned int, Scaleform::GFx::Resource::ResourceUse);
-    void SetStates(Scaleform::Log *, Scaleform::GFx::FileOpener *, Scaleform::GFx::ImageFileHandlerRegistry *);
+    void SetStates(Scaleform::Log * plog, Scaleform::GFx::FileOpener * pfileOpener, Scaleform::GFx::ImageFileHandlerRegistry * pifhRegistry) {
+        pFileOpener = pfileOpener;
+        pLog = plog;
+        pIFHRegistry = pifhRegistry;
+    }
     Scaleform::MemoryHeap * GetHeap() const;
     Scaleform::Log * GetLog() const;
-    Scaleform::GFx::FileOpener * GetFileOpener() const;
-    Scaleform::GFx::ImageFileHandlerRegistry * GetImageFileHandlerRegistry() const;
+    Scaleform::GFx::FileOpener * GetFileOpener() const { return pFileOpener; }
+    Scaleform::GFx::ImageFileHandlerRegistry * GetImageFileHandlerRegistry() const { return pIFHRegistry; }
     Scaleform::GFx::ImageCreateInfo::CreateType Type;  // 0x0
     Scaleform::MemoryHeap * pHeap;  // 0x8
     unsigned int Use;  // 0x10
@@ -56,7 +60,7 @@ public:
     virtual Scaleform::Render::Image * LoadImageFile(const Scaleform::GFx::ImageCreateInfo &, const Scaleform::String &);
     virtual Scaleform::Render::Image * LoadExportedImage(const Scaleform::GFx::ImageCreateExportInfo &, const Scaleform::String &);
     virtual Scaleform::Render::Image * CreateImage(const Scaleform::GFx::ImageCreateInfo &, Scaleform::Render::ImageSource *);
-    virtual Scaleform::RefCountImpl * GetBindKey(Scaleform::GFx::ImageCreator::LoadStage);
+    virtual Scaleform::RefCountImpl * GetBindKey(Scaleform::GFx::ImageCreator::LoadStage) { return 0; }
     ImageCreator(Scaleform::Render::TextureManager *);
     Scaleform::Render::TextureManager * GetTextureManager() const;
 private:

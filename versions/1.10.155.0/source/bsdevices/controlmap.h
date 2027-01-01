@@ -48,14 +48,14 @@ public:
     void PushInputContext(UserEvents::INPUT_CONTEXT_ID aeNewActiveContext);
     bool PopInputContext(UserEvents::INPUT_CONTEXT_ID aeContext);
     void SetInputContext(UserEvents::INPUT_CONTEXT_ID aeContext, bool aPush);
-    void SetIgnoreKeyboardMouse(bool abVal);
+    void SetIgnoreKeyboardMouse(bool abVal) { bIgnoreKeyboardMouse = abVal; }
     void SetIgnoreActivateDisabledEvents(bool);
     bool IsEventDefined(const BSFixedString & arSearchString);
-    bool QTextEntryMode() const;
+    bool QTextEntryMode() const { return byTextEntryCount > 0; }
     void SetTextEntryMode(bool abAllow);
     bool GetButtonNameFromUserEvent(const BSFixedString & arUserEvent, const INPUT_DEVICE aeDevice, unsigned int aInputContextIdx, BSFixedStringCS & arButtonName);
     void RefreshLinkedMappings();
-    unsigned char QNumMappedDevices() const;
+    unsigned char QNumMappedDevices() const { return 3; }
 protected:
     void ClearControlMap();
     void ParseInputKey(const char * apcInputKeyString, BSTArray<int, BSTArrayHeapAllocator> & arInputKeyArray, INPUT_DEVICE aeDevice) const;

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -20,12 +21,7 @@ struct hkInternalClassMember;
 
 class hclVolumeConstraintMxInstanceData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclVolumeConstraintMxInstanceData);
     hkTransformf m_transform;  // 0x10
     hkMatrix3f m_cachedEigenVec;  // 0x50
 };
@@ -33,12 +29,7 @@ public:
 class hclVolumeConstraintMx : public hclConstraintSet {
 public:
     struct FrameBatchData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FrameBatchData);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkVector4f m_frameVector[16];  // 0x0
@@ -46,12 +37,7 @@ public:
         float m_weight[16];  // 0x120
     };
     struct FrameSingleData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FrameSingleData);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkVector4f m_frameVector;  // 0x0
@@ -59,12 +45,7 @@ public:
         float m_weight;  // 0x14
     };
     struct ApplyBatchData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ApplyBatchData);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkVector4f m_frameVector[16];  // 0x0
@@ -72,27 +53,20 @@ public:
         float m_stiffness[16];  // 0x120
     };
     struct ApplySingleData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ApplySingleData);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkVector4f m_frameVector;  // 0x0
         unsigned short m_particleIndex;  // 0x10
         float m_stiffness;  // 0x14
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclVolumeConstraintMx);
     static const hkClass & staticClass();
-    hclVolumeConstraintMx(hkFinishLoadedObjectFlag);
-    hclVolumeConstraintMx();
+
+    hclVolumeConstraintMx(hkFinishLoadedObjectFlag flag)
+        : hclConstraintSet(flag), m_frameBatchDatas(flag), m_frameSingleDatas(flag), m_applyBatchDatas(flag), m_applySingleDatas(flag) {}
+
+    hclVolumeConstraintMx() : hclConstraintSet(HCL_CONSTRAINTSET_VOLUME_MX) {}
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;

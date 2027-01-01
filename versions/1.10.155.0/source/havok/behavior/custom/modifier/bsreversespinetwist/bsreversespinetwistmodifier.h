@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -18,15 +19,10 @@ struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 
 struct BSSpringState {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BSSpringState);
     static const hkClass & staticClass();
-    BSSpringState(hkFinishLoadedObjectFlag);
-    BSSpringState();
+    BSSpringState(hkFinishLoadedObjectFlag flag) {}
+    BSSpringState() : m_SpringConstant(1e+01f), m_IN_ValueToSmooth(0.0f), m_Current(0.0f), m_Equilibrium(0.0f), m_Velocity(0.0f) {}
     float Update(const float, const float, const float);
     static const hkInternalClassMember Members[0];
     float m_SpringConstant;  // 0x0
@@ -38,14 +34,9 @@ struct BSSpringState {
 
 class BSReverseSpineTwistModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSReverseSpineTwistModifier);
     static const hkClass & staticClass();
-    BSReverseSpineTwistModifier(hkFinishLoadedObjectFlag);
+    BSReverseSpineTwistModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_SpringZ(flag), m_parentOfBone0ToCOMIndices(flag) {}
 protected:
     BSReverseSpineTwistModifier(const BSReverseSpineTwistModifier &);
 public:

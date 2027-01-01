@@ -11,64 +11,64 @@ template <class T, class U> struct BSTTuple;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 struct FetchConnectedNavmeshinfoFunctor {
 private:
-    FetchConnectedNavmeshinfoFunctor(const `anonymous-namespace'::FetchConnectedNavmeshinfoFunctor<T> &);
+    FetchConnectedNavmeshinfoFunctor(const FetchConnectedNavmeshinfoFunctor<T> &);
 public:
     FetchConnectedNavmeshinfoFunctor(BSTArray<const BSNavmeshInfo *, T> &);
     BSContainer::ForEachResult operator()(const BSNavmeshInfo &);
 private:
-    const `anonymous-namespace'::FetchConnectedNavmeshinfoFunctor<T> & operator=(const `anonymous-namespace'::FetchConnectedNavmeshinfoFunctor<T> &);
+    const FetchConnectedNavmeshinfoFunctor<T> & operator=(const FetchConnectedNavmeshinfoFunctor<T> &);
     BSTArray<const BSNavmeshInfo *, T> & rArray;
 };
 
 template <class T>
 struct FetchConnectedNavmeshPtrFunctor {
 private:
-    FetchConnectedNavmeshPtrFunctor(const `anonymous-namespace'::FetchConnectedNavmeshPtrFunctor<T> &);
+    FetchConnectedNavmeshPtrFunctor(const FetchConnectedNavmeshPtrFunctor<T> &);
 public:
     FetchConnectedNavmeshPtrFunctor(T &);
     BSContainer::ForEachResult operator()(const BSNavmeshInfo &);
 private:
-    const `anonymous-namespace'::FetchConnectedNavmeshPtrFunctor<T> & operator=(const `anonymous-namespace'::FetchConnectedNavmeshPtrFunctor<T> &);
+    const FetchConnectedNavmeshPtrFunctor<T> & operator=(const FetchConnectedNavmeshPtrFunctor<T> &);
     T & rArray;
 };
 
 template <class T>
 struct FetchNavmeshPtr {
 private:
-    FetchNavmeshPtr(const `anonymous-namespace'::FetchNavmeshPtr<T> &);
+    FetchNavmeshPtr(const FetchNavmeshPtr<T> &);
 public:
     FetchNavmeshPtr(T &);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    const `anonymous-namespace'::FetchNavmeshPtr<T> & operator=(const `anonymous-namespace'::FetchNavmeshPtr<T> &);
+    const FetchNavmeshPtr<T> & operator=(const FetchNavmeshPtr<T> &);
     T & rArray;
 };
 
 template <class T>
 struct FetchNavmeshInfo {
 private:
-    FetchNavmeshInfo(const `anonymous-namespace'::FetchNavmeshInfo<T> &);
+    FetchNavmeshInfo(const FetchNavmeshInfo<T> &);
 public:
     FetchNavmeshInfo(BSTArray<const BSNavmeshInfo *, T> &);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    const `anonymous-namespace'::FetchNavmeshInfo<T> & operator=(const `anonymous-namespace'::FetchNavmeshInfo<T> &);
+    const FetchNavmeshInfo<T> & operator=(const FetchNavmeshInfo<T> &);
     BSTArray<const BSNavmeshInfo *, T> & rArray;
 };
 
 struct FetchNavmeshPtrIntoScrapMap {
 private:
-    FetchNavmeshPtrIntoScrapMap(const `anonymous-namespace'::FetchNavmeshPtrIntoScrapMap &);
+    FetchNavmeshPtrIntoScrapMap(const FetchNavmeshPtrIntoScrapMap &);
 public:
     FetchNavmeshPtrIntoScrapMap(BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > &);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    const `anonymous-namespace'::FetchNavmeshPtrIntoScrapMap & operator=(const `anonymous-namespace'::FetchNavmeshPtrIntoScrapMap &);
+    const FetchNavmeshPtrIntoScrapMap & operator=(const FetchNavmeshPtrIntoScrapMap &);
     BSTScrapHashMap<unsigned int, BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> > & rMap;  // 0x0
 };
 
@@ -76,4 +76,4 @@ struct FindCellByInfoFunctor {
     bool operator()(const BSTTuple<unsigned __int64, BSTSmartPointer<PathingCell, BSTSmartPointerIntrusiveRefCount> > &, const PathingCellInfo &) const;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

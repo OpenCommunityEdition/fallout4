@@ -72,10 +72,10 @@ public:
     bool IsTrueForAllButFunction(ConditionCheckParams & aParamData, unsigned int aiFunction) const;
     static const char * GetComparisonConditionSymbol(ENUM_COMPARISON_CONDITION aiComp);
     static bool CheckValue(ENUM_COMPARISON_CONDITION aiCondition, float afVal1, float afVal2);
-    bool IsEmpty() const;
+    bool IsEmpty() const { return pHead == 0; }
     const TESConditionItem * const GetConditionItems() const;
 protected:
-    TESConditionItem * GetConditions();
+    TESConditionItem * GetConditions() { return pHead; }
 private:
     const TESConditionItem * const GetConditionItem(int aiIndex) const;
 public:

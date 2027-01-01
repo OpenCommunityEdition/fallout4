@@ -1,5 +1,2 @@
 #pragma once
-
-template <class T>
-struct hkSizeOfTypeOrVoid {
-};
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"

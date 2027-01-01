@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum UnwrapMode {
     UNWRAP_QUERY,
@@ -8,4 +8,4 @@ enum UnwrapMode {
     UNWRAP_BOTH,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

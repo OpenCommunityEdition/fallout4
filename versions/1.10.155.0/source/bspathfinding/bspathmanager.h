@@ -80,13 +80,13 @@ public:
     float QUpdateTimeRemaining() const;
     void CancelCurrentPathsAndPause();
     void CompleteAllBackgroundPaths();
-    void SetForceImmediatePathing(bool abForceImmediate);
+    void SetForceImmediatePathing(bool abForceImmediate) { bForceImmediate = abForceImmediate; }
     bool QForceImmediatePathing() const;
-    BSPerformanceTimer * GetPerformanceTimer();
+    BSPerformanceTimer * GetPerformanceTimer() { return &PerformanceTimer; }
     void SetRequestPathBuilder(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, IPathBuilder * apPathBuilder);
     IPathBuilder * GetRequestPathBuilder(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest) const;
     void PrintDebugText(IDebugText * apText);
-    PathManagerImpl * QImpl();
+    PathManagerImpl * QImpl() { return pImpl; }
 private:
     PathManagerImpl * pImpl;  // 0x0
     BSPrecisionTimer UpdateTimer;  // 0x8

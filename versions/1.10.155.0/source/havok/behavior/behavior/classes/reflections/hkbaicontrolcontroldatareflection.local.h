@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbAiControlControlDataBlendable_DefaultStruct {
     typedef signed char _hkBool;
@@ -29,4 +29,4 @@ struct hkbAiControlControlDataNonBlendable_DefaultStruct {
     signed char m_canControl;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -15,14 +15,9 @@ struct hkInternalClassMember;
 
 class hkbComputeRotationFromAxisAngleModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbComputeRotationFromAxisAngleModifier);
     static const hkClass & staticClass();
-    hkbComputeRotationFromAxisAngleModifier(hkFinishLoadedObjectFlag);
+    hkbComputeRotationFromAxisAngleModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
 protected:
     hkbComputeRotationFromAxisAngleModifier(const hkbComputeRotationFromAxisAngleModifier &);
 public:

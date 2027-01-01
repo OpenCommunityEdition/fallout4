@@ -13,20 +13,20 @@ public:
     struct FILE_DATA {
         FILE_DATA();
         ~FILE_DATA();
-        char * pBuffer;  // 0x0
-        unsigned int uiBufferSize;  // 0x8
+        char *pBuffer;
+        unsigned int uiBufferSize;
     };
     struct PropertyFreeFunc {
-        BSContainer::ForEachResult operator()(TESForm * apForm);
+        BSContainer::ForEachResult operator()(TESForm *apForm);
     };
     BGSMaterialObject();
     virtual ~BGSMaterialObject();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     void UpdatePropertiesFromModel();
     virtual void EnsureLoaded();
     void LoadPropertiesFromFileData();
     static void ReleaseAllProperties();
 private:
-    BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator> FileDataA;  // 0xa0
+    BSTArray<BGSMaterialObject::FILE_DATA, BSTArrayHeapAllocator> FileDataA;
 };

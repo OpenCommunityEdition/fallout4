@@ -19,7 +19,7 @@ template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BSResource { namespace Archive2 { struct ClearRegistryEvent; }}
 
-namespace `anonymous-namespace' {
+namespace {
 
 class InitJL : public BSJobs::JobList {
 public:
@@ -49,7 +49,7 @@ private:
     static const unsigned int NumThreadsC;
 protected:
     static std::unique_ptr<InitJL, std::default_delete<InitJL> > spInitJL;
-    TESDataHandler * pHandler;  // 0x8
+    TESDataHandler *pHandler;
 };
 
 struct ArchiveClearRegistrationListener : public BSTEventSink<BSResource::Archive2::ClearRegistryEvent> {
@@ -59,11 +59,11 @@ struct ArchiveClearRegistrationListener : public BSTEventSink<BSResource::Archiv
 struct ObjectCountHelper : public IFormFactory::IFactoryVisitor {
     ObjectCountHelper(int *, char *, unsigned int);
     virtual BSContainer::ForEachResult VisitFactory(const IFormFactory &);
-    char pMessageA[260];  // 0x8
-    char pMessage2A[260];  // 0x10c
-    int * pCount;  // 0x210
-    char * pBuffer;  // 0x218
-    unsigned int uiSize;  // 0x220
+    char pMessageA[260];
+    char pMessage2A[260];
+    int *pCount;
+    char *pBuffer;
+    unsigned int uiSize;
 };
 
 struct ObstacleAdder {
@@ -74,16 +74,16 @@ struct ObstacleRemover {
     BSContainer::ForEachResult operator()(TESObjectCELL &) const;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class BSSynchTest {
 protected:
     BSSynchTest();
 public:
-    BSSynchTest(unsigned int * apWatchVar);
+    BSSynchTest(unsigned int *apWatchVar);
     ~BSSynchTest();
 protected:
-    unsigned int * pWatchVar;  // 0x0
+    unsigned int *pWatchVar;
 };
 
 struct AutoSetConstructingObjectFlag {
@@ -91,25 +91,25 @@ struct AutoSetConstructingObjectFlag {
     ~AutoSetConstructingObjectFlag();
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FormAdder {
     BSContainer::ForEachResult operator()(TESForm *);
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class BarterFindFunctor {
-    BarterFindFunctor(const BarterFindFunctor & arRef);
+    BarterFindFunctor(const BarterFindFunctor &arRef);
 public:
-    BarterFindFunctor(TESObjectREFR & arRef);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReference(const BGSInventoryItem & arItem);
+    BarterFindFunctor(TESObjectREFR &arRef);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetOriginalReference(const BGSInventoryItem &arItem);
     bool QFound() const;
 private:
-    BarterFindFunctor & operator=(const BarterFindFunctor &);
-    TESObjectREFR & rRef;  // 0x0
-    bool bFound;  // 0x8
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginalRef;  // 0xc
+    BarterFindFunctor &operator=(const BarterFindFunctor &);
+    TESObjectREFR &rRef;
+    bool bFound;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hOriginalRef;
 };

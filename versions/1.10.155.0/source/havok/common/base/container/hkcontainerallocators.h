@@ -1,92 +1,56 @@
 #pragma once
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
-
-class hkMemoryAllocator;
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 struct hkContainerTempAllocator {
     struct Allocator : public hkMemoryAllocator {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        virtual void * blockAlloc(int);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Allocator);
+        virtual void *blockAlloc(int);
         virtual void blockFree(void *, int);
-        virtual void * bufAlloc(int &);
+        virtual void *bufAlloc(int &);
         virtual void bufFree(void *, int);
-        virtual void * bufRealloc(void *, int, int &);
+        virtual void *bufRealloc(void *, int, int &);
         virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &) const;
         virtual int getAllocatedSize(const void *, int) const;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMemoryAllocator & get(const void *);
-    static hkContainerTempAllocator::Allocator s_alloc;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContainerTempAllocator);
+    hkMemoryAllocator &get(const void *) { return s_alloc; }
+    static Allocator s_alloc;
 };
 
 struct hkContainerHeapAllocator {
     struct Allocator : public hkMemoryAllocator {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        virtual void * blockAlloc(int);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Allocator);
+        virtual void *blockAlloc(int);
         virtual void blockFree(void *, int);
-        virtual void * bufAlloc(int &);
+        virtual void *bufAlloc(int &);
         virtual void bufFree(void *, int);
-        virtual void * bufRealloc(void *, int, int &);
+        virtual void *bufRealloc(void *, int, int &);
         virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &) const;
         virtual int getAllocatedSize(const void *, int) const;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMemoryAllocator & get(const void *);
-    static hkContainerHeapAllocator::Allocator s_alloc;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContainerHeapAllocator);
+    hkMemoryAllocator &get(const void *) { return s_alloc; }
+    static Allocator s_alloc;
 };
 
 struct hkContainerDebugAllocator {
     struct Allocator : public hkMemoryAllocator {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        virtual void * blockAlloc(int);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Allocator);
+        virtual void *blockAlloc(int);
         virtual void blockFree(void *, int);
-        virtual void * bufAlloc(int &);
+        virtual void *bufAlloc(int &);
         virtual void bufFree(void *, int);
-        virtual void * bufRealloc(void *, int, int &);
+        virtual void *bufRealloc(void *, int, int &);
         virtual void getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &) const;
         virtual int getAllocatedSize(const void *, int) const;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMemoryAllocator & get(const void *);
-    static hkContainerDebugAllocator::Allocator s_alloc;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContainerDebugAllocator);
+    hkMemoryAllocator &get(const void *) { return s_alloc; }
+    static Allocator s_alloc;
 };
 
 struct hkContainerDefaultMallocAllocator {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMemoryAllocator & get(const void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContainerDefaultMallocAllocator);
+    hkMemoryAllocator &get(const void *);
 };

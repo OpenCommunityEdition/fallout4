@@ -41,10 +41,10 @@ public:
     void Reset();
     void SetInitialPosition(const NiPoint3 & arInitialPos);
     void FocusOnPosition(const NiPoint3 arFocusPos);
-    float QZRotation();
+    float QZRotation() { return fZRotation; }
     void SetZRotation(float afRot);
-    const NiPoint3 & QMaxExtent() const;
-    const NiPoint3 & QMinExtent() const;
+    const NiPoint3 &QMaxExtent() const { return MaxExtent; }
+    const NiPoint3 &QMinExtent() const { return MinExtent; }
     void SetExtents(const NiPoint3 & arMaxExtent, const NiPoint3 & arMinExtent);
     void SetMinFrustum(float afWidth, float afHeight);
     void SetZoom(float afZoom);
@@ -61,15 +61,15 @@ public:
     LocalMapRenderer(bool abIsCompanionMap);
     ~LocalMapRenderer();
     NiTexture * Render(bool aSaveToTexture);
-    LocalMapCamera & QCamera();
-    BSCullingProcess & QCuller();
+    LocalMapCamera &QCamera() { return Camera; }
+    BSCullingProcess &QCuller() { return Culler; }
     void SetRenderTarget(int);
     void SetRenderMode(int);
     void SetupFogOfWar();
-    static void SetFogOfWarEnabled(bool abEnable);
-    static bool QFogOfWarEnabled();
+    static void SetFogOfWarEnabled(bool abEnable) { bFogOfWarEnabled = abEnable; }
+    static bool QFogOfWarEnabled() { return bFogOfWarEnabled; }
 private:
-    bool QIsCompanionRender() const;
+    bool QIsCompanionRender() const { return iRenderTarget == 20; }
     void BuildFogOfWarOverlayForCell(TESObjectCELL *, unsigned short);
     static const unsigned short usFogOfWarSampleDensityInterior;
     static const unsigned short usFogOfWarSampleDensityExterior;

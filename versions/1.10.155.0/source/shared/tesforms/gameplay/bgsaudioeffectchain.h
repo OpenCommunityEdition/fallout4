@@ -13,10 +13,10 @@ public:
     BGSAudioEffectChain();
     virtual ~BGSAudioEffectChain();
     virtual unsigned int QEffectCount() const;
-    virtual const char * GetDebugID() const;
+    virtual const char *GetDebugID() const;
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
 protected:
-    virtual void ForEachEffectImpl(const BSIAudioEffectVisitorBase & arVisitor) const;
-    BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator> EffectA;  // 0x28
+    virtual void ForEachEffectImpl(const BSIAudioEffectVisitorBase &arVisitor) const;
+    BSTArray<BSIAudioEffectParameters *, BSTArrayHeapAllocator> EffectA;
 };

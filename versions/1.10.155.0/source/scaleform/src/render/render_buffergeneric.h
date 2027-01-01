@@ -85,9 +85,9 @@ protected:
 class RenderTarget : public Scaleform::Render::RenderTarget, public Scaleform::Render::RBGenericImpl::CacheData {
 public:
     RenderTarget(Scaleform::Render::RBGenericImpl::RenderBufferManager *, Scaleform::Render::RenderBufferType, const Scaleform::Render::Size<unsigned long> &);
-    Scaleform::Render::RBGenericImpl::RenderTarget * getThis();
+    Scaleform::Render::RBGenericImpl::RenderTarget * getThis() { return this; }
     virtual Scaleform::Render::Texture * GetTexture() const;
-    virtual Scaleform::Render::RenderTargetStatus GetStatus() const;
+    virtual Scaleform::Render::RenderTargetStatus GetStatus() const { return RTStatus; }
     virtual void SetInUse(Scaleform::Render::RenderTargetUse);
     void SetInUse(bool);
     virtual void AddRef();
@@ -104,7 +104,7 @@ protected:
 class DepthStencilBuffer : public Scaleform::Render::DepthStencilBuffer, public Scaleform::Render::RBGenericImpl::CacheData {
 public:
     DepthStencilBuffer(Scaleform::Render::RBGenericImpl::RenderBufferManager *, const Scaleform::Render::Size<unsigned long> &, bool);
-    Scaleform::Render::RBGenericImpl::DepthStencilBuffer * getThis();
+    Scaleform::Render::RBGenericImpl::DepthStencilBuffer * getThis() { return this; }
     virtual Scaleform::Render::DepthStencilSurface * GetSurface() const;
     virtual void AddRef();
     virtual void Release();

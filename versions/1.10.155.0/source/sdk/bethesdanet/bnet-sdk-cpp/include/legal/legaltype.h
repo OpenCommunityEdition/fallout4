@@ -1,14 +1,13 @@
 #pragma once
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator; template <int T, int U, int V, class W> class FixedString; }}
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
 namespace bnet {
 
 struct LegalType {
-    typedef bnet::_impl::FixedString<70, 1, 1, bnet::_impl::StdAllocator<char> > DocUrlStringT;
-    typedef bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > DocTypeStringT;
-    typedef bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> > DocNameStringT;
-    typedef bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char> > DocIdStringT;
+    typedef _impl::FixedString<70> DocUrlStringT;
+    typedef _impl::FixedString<32> DocTypeStringT;
+    typedef _impl::FixedString<40> DocNameStringT;
+    typedef _impl::FixedString<10> DocIdStringT;
 private:
     LegalType();
 public:

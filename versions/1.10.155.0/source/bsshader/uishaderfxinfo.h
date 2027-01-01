@@ -19,13 +19,13 @@ struct UIShaderColors {
     };
     UIShaderColors();
     bool HasAnyFXEnabled() const;
-    bool HasBackgroundQuad() const;
+    bool HasBackgroundQuad() const { return EnabledStates & 1; }
     bool HasColorEffects() const;
     bool HasVerticalGradient() const;
     void ClearFlag(unsigned int aFlags);
-    void SetFlag(unsigned int aFlags);
+    void SetFlag(unsigned int aFlags) { EnabledStates |= aFlags; }
     void UpdateFlag(unsigned int aFlags, bool aSet);
-    bool HasFlag(unsigned int aFlags) const;
+    bool HasFlag(unsigned int aFlags) const { return (EnabledStates & aFlags) != 0; }
     NiRect<float> BackgroundQuad;  // 0x0
     NiColorA BackgroundColor;  // 0x10
     NiColorA ColorMultipliers;  // 0x20

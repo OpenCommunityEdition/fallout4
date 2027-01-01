@@ -29,7 +29,7 @@ public:
         DISABLED,
     };
     virtual void Update();
-    virtual void ClearCombatController();
+    virtual void ClearCombatController() { pCombatController = 0; }
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     bool QFlag(int aFlags) const;
     bool QFlags(int) const;
@@ -40,13 +40,13 @@ public:
     bool CheckShouldUpdate() const;
     void SetView(const NiPoint3 & arViewLocation);
     void ClearView();
-    const NiPoint3 & QViewLocation() const;
-    CombatViewController::PRIORITY QPriority() const;
+    const NiPoint3 & QViewLocation() const { return ViewLocation; }
+    CombatViewController::PRIORITY QPriority() const { return ePriority; }
     bool QActive() const;
     void Enable();
     void Disable();
     bool QEnabled() const;
-    void SetCombatController(CombatController * apCombatController);
+    void SetCombatController(CombatController * apCombatController) { pCombatController = apCombatController; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;

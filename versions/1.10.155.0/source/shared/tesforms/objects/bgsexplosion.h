@@ -31,26 +31,26 @@ namespace BSStreamer { class ScrapStreamer; }
 struct BGSExplosionData {
     BGSExplosionData();
     void Initialize();
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    TESObjectLIGH * pLight;  // 0x0
-    BGSSoundDescriptorForm * pSound1;  // 0x8
-    BGSSoundDescriptorForm * pSound2;  // 0x10
-    BGSImpactDataSet * pImpactDataSet;  // 0x18
-    TESBoundObject * pImpactPlacedObject;  // 0x20
-    BGSProjectile * pSpawnProjectile;  // 0x28
-    NiPoint3 ProjectileVector;  // 0x30
-    float fProjectileSpread;  // 0x3c
-    unsigned int uiProjectileCount;  // 0x40
-    float fForce;  // 0x44
-    float fDamage;  // 0x48
-    float fInnerRadius;  // 0x4c
-    float fOuterRadius;  // 0x50
-    float fImageSpaceRadius;  // 0x54
-    float fVerticalOffsetMult;  // 0x58
-    unsigned int uiFlags;  // 0x5c
-    SOUND_LEVEL eSoundLevel;  // 0x60
-    float fPlacedObjectFadeDelay;  // 0x64
-    STAGGER_MAGNITUDE eStaggerMagnitude;  // 0x68
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    TESObjectLIGH *pLight;
+    BGSSoundDescriptorForm *pSound1;
+    BGSSoundDescriptorForm *pSound2;
+    BGSImpactDataSet *pImpactDataSet;
+    TESBoundObject *pImpactPlacedObject;
+    BGSProjectile *pSpawnProjectile;
+    NiPoint3 ProjectileVector;
+    float fProjectileSpread;
+    unsigned int uiProjectileCount;
+    float fForce;
+    float fDamage;
+    float fInnerRadius;
+    float fOuterRadius;
+    float fImageSpaceRadius;
+    float fVerticalOffsetMult;
+    unsigned int uiFlags;
+    SOUND_LEVEL eSoundLevel;
+    float fPlacedObjectFadeDelay;
+    STAGGER_MAGNITUDE eStaggerMagnitude;
 };
 
 class BGSExplosion : public TESBoundObject, public TESFullName, public TESModel, public TESEnchantableForm, public BGSPreloadable, public TESImageSpaceModifiableForm {
@@ -80,62 +80,62 @@ public:
     };
     BGSExplosion();
     virtual ~BGSExplosion();
-    BGSExplosionData * GetData();
+    BGSExplosionData *GetData();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d, bool aDeepCopy);
-    virtual void UnClone3D(TESObjectREFR * apRequester);
-    float GetForce() const;
-    float GetDamage() const;
-    float GetVerticalOffsetMult() const;
-    TESObjectLIGH * GetLight() const;
-    BGSSoundDescriptorForm * GetSound1() const;
-    BGSSoundDescriptorForm * GetSound2() const;
-    float GetImageSpaceRadius() const;
-    float GetInnerRadius() const;
-    float GetOuterRadius() const;
-    BGSImpactDataSet * GetImpactDataSet() const;
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
+    virtual void UnClone3D(TESObjectREFR *apRequester);
+    float GetForce() const { return Data.fForce; }
+    float GetDamage() const { return Data.fDamage; }
+    float GetVerticalOffsetMult() const { return Data.fVerticalOffsetMult; }
+    TESObjectLIGH *GetLight() const { return Data.pLight; }
+    BGSSoundDescriptorForm *GetSound1() const { return Data.pSound1; }
+    BGSSoundDescriptorForm *GetSound2() const { return Data.pSound2; }
+    float GetImageSpaceRadius() const { return Data.fImageSpaceRadius; }
+    float GetInnerRadius() const { return Data.fInnerRadius; }
+    float GetOuterRadius() const { return Data.fOuterRadius; }
+    BGSImpactDataSet *GetImpactDataSet() const { return Data.pImpactDataSet; }
     SOUND_LEVEL GetSoundLevel() const;
     int GetSoundLevelValue() const;
-    BGSProjectile * QSpawnProjectile() const;
-    const NiPoint3 & QProjectileVector() const;
-    float QProjectileSpread() const;
-    unsigned int QProjectileCount() const;
-    BGSExplosion::KnockDownMode GetKnockDownMode() const;
-    float GetPlacedObjectFadeDelay() const;
-    STAGGER_MAGNITUDE QStaggerValue() const;
+    BGSProjectile *QSpawnProjectile() const { return Data.pSpawnProjectile; }
+    const NiPoint3 &QProjectileVector() const { return Data.ProjectileVector; }
+    float QProjectileSpread() const { return Data.fProjectileSpread; }
+    unsigned int QProjectileCount() const { return Data.uiProjectileCount; }
+    BGSExplosion::KnockDownMode GetKnockDownMode() const { return static_cast<KnockDownMode>((Data.uiFlags >> 2) & 3); }
+    float GetPlacedObjectFadeDelay() const { return Data.fPlacedObjectFadeDelay; }
+    STAGGER_MAGNITUDE QStaggerValue() const { return Data.eStaggerMagnitude; }
     void SetForce(float afValue);
     void SetDamage(float afValue);
     void SetVerticalOffsetMult(float afValue);
-    void SetLight(TESObjectLIGH * apObject);
-    void SetSound1(BGSSoundDescriptorForm * apObject);
-    void SetSound2(BGSSoundDescriptorForm * apObject);
+    void SetLight(TESObjectLIGH *apObject);
+    void SetSound1(BGSSoundDescriptorForm *apObject);
+    void SetSound2(BGSSoundDescriptorForm *apObject);
     void SetInnerRadius(float afValue);
     void SetOuterRadius(float);
     void SetImageSpaceRadius(float afValue);
-    void SetImpactDataSet(BGSImpactDataSet * apObject);
+    void SetImpactDataSet(BGSImpactDataSet *apObject);
     void SetSoundLevel(int aiLevel);
-    void SetSpawnProjectile(BGSProjectile * apProjectile);
+    void SetSpawnProjectile(BGSProjectile *apProjectile);
     void SetProjectileVector(const NiPoint3 &);
     void SetProjectileSpread(float afSpread);
     void SetProjectileCount(unsigned int auiCount);
     void SetKnockDownMode(BGSExplosion::KnockDownMode);
     void SetStaggerValue(STAGGER_MAGNITUDE);
-    bool IsFlagSet(BGSExplosion::BGSExplosionFlags aeFlag) const;
+    bool IsFlagSet(BGSExplosion::BGSExplosionFlags aeFlag) const { return (Data.uiFlags & aeFlag) != 0; }
     void SetFlag(BGSExplosion::BGSExplosionFlags aeFlag, bool abValue);
-    bool QSkipUnderwaterTest() const;
-    BGSTextureSet * GetDecalTextureSet(unsigned int aehkMatType);
-    BGSImpactData * GetImpactData(unsigned int aehkMatType);
-    TESBoundObject * QImpactPlacedObject() const;
-    void SetImpactPlacedObject(TESBoundObject * apObj);
-    BGSExplosion::EXPLOSION_TYPE GetType() const;
-    bool GetHandlesMagicFindTargets() const;
+    bool QSkipUnderwaterTest() const { return (Data.uiFlags >> 10) & 1; }
+    BGSTextureSet *GetDecalTextureSet(unsigned int aehkMatType);
+    BGSImpactData *GetImpactData(unsigned int aehkMatType);
+    TESBoundObject *QImpactPlacedObject() const { return Data.pImpactPlacedObject; }
+    void SetImpactPlacedObject(TESBoundObject *apObj);
+    BGSExplosion::EXPLOSION_TYPE GetType() const { return static_cast<EXPLOSION_TYPE>((Data.uiFlags >> 7) & 1); }
+    bool GetHandlesMagicFindTargets() const { return (Data.uiFlags >> 7) & 1; }
     void TestHavokLayer();
 private:
     virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = EXPL_ID;
 private:
-    BGSExplosionData Data;  // 0xd8
+    BGSExplosionData Data;
 };

@@ -4,6 +4,7 @@
 #include "bsdevices/usereventdefines.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/gamemenubase.h"
 #include "scaleform/gfx/gfx_player.h"
 

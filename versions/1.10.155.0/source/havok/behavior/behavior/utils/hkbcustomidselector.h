@@ -12,14 +12,9 @@ class hkbCustomIdSelector : public hkReferencedObject {
 public:
     virtual bool canSelect(hkbNodeType) = 0;
     virtual int selectCustomId(const hkbContext &, const hkbNode &, int) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCustomIdSelector);
     static const hkClass & staticClass();
-    hkbCustomIdSelector(hkFinishLoadedObjectFlag);
+    hkbCustomIdSelector(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkbCustomIdSelector();
     static const hkInternalClassMember Members[0];
 };

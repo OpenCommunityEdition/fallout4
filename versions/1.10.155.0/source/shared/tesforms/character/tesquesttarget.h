@@ -18,10 +18,10 @@ template <int T, int U> class BSUntypedPointerHandle;
 namespace BSStreamer { class ScrapStreamer; }
 
 struct QUEST_TARGET_FILEDATA {
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    unsigned int uiKeywordID;  // 0x0
-    unsigned int uiTargetAlias;  // 0x4
-    unsigned char cFlags;  // 0x8
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    unsigned int uiKeywordID;
+    unsigned int uiTargetAlias;
+    unsigned char cFlags;
 };
 
 class TESQuestTarget {
@@ -30,33 +30,36 @@ public:
         REF_DATA();
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetReference(bool abAllowPickUpActor) const;
         BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTrackingRef() const;
-        TeleportPath _TeleportPath;  // 0x0
-        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;  // 0x50
-        BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spPathMessageQueue;  // 0x58
-        bool ForceRebuildQueued;  // 0x60
+        TeleportPath _TeleportPath;
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hReference;
+        BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spPathMessageQueue;
+        bool ForceRebuildQueued;
     };
     TESQuestTarget();
     ~TESQuestTarget();
-    void Load(TESFile * apFile);
-    void InitItem(TESForm * apOwner);
-    TESCondition * GetConditions();
-    void SetConditions(TESCondition * apCond);
-    BGSKeyword * QKeyword() const;
+    void Load(TESFile *apFile);
+    void InitItem(TESForm *apOwner);
+    TESCondition *GetConditions() { return &objConditions; }
+    void SetConditions(TESCondition *apCond);
+    BGSKeyword *QKeyword() const;
     void SetKeyword(BGSKeyword *);
-    bool GetIgnoreLocks() const;
+    bool GetIgnoreLocks() const { return (cFlags & 0x1) > 0; }
     void SetIgnoreLocks(bool);
-    bool QHostile() const;
+    bool QHostile() const { return (cFlags & 0x2) > 0; }
     void SetHostile(bool);
-    bool QStraightLinePath() const;
+    bool QStraightLinePath() const { return (cFlags & 0x4) > 0; }
     void SetStraightLinePath(bool);
     bool IsEmpty() const;
-    const TESQuestTarget::REF_DATA * GetRefData(unsigned int auiIndex) const;
-    void UpdateTargetArray(const TESQuest & arQuest, ConditionCheckParams * apCheckParams, bool abForceRepath);
-    void UpdateTargetRef(TESObjectREFR * apUpdateRef);
+    const TESQuestTarget::REF_DATA *GetRefData(unsigned int auiIndex) const;
+    void UpdateTargetArray(const TESQuest &arQuest, ConditionCheckParams *apCheckParams, bool abForceRepath);
+    void UpdateTargetRef(TESObjectREFR *apUpdateRef);
+
+    template <class Functor>
+    void ForEachTargetData(const Functor &arFunc) const { TargetA.ForEach(arFunc); }
 protected:
-    unsigned char cFlags;  // 0x0
-    TESCondition objConditions;  // 0x8
-    unsigned int uiTargetAlias;  // 0x10
-    BGSKeyword * pKeyword;  // 0x18
-    BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator> TargetA;  // 0x20
+    unsigned char cFlags;
+    TESCondition objConditions;
+    unsigned int uiTargetAlias;
+    BGSKeyword *pKeyword;
+    BSTArray<TESQuestTarget::REF_DATA *, BSTArrayHeapAllocator> TargetA;
 };

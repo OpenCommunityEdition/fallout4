@@ -1,12 +1,15 @@
 #pragma once
 
+class hkHalf;
+class hkVector4d;
+
 namespace hkMxVectorUtil {
 
 namespace hkMxVectordUtil_Implementation {
 
-template <int T>
+template <int N>
 struct loadUnpack2H {
-    // TODO apply: DEPENDENT apply(const hkHalf *, hkVector4d *)
+    static void apply(const hkHalf *, hkVector4d *);
 };
 
 }  // namespace hkMxVectordUtil_Implementation

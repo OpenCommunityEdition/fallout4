@@ -1,9 +1,9 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum VIGNETTE_FUNCTION {
     VF_ON_ANIMATE_OUT_COMPLETE,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

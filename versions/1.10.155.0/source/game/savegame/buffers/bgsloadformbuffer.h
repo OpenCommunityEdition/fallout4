@@ -21,54 +21,101 @@ public:
         LOAD_FORM_PACKAGE_FROM_EXTRA = 32,
     };
     BGSLoadFormData();
-    BGSLoadFormData * CreateDataCopy() const;
-    void LoadHeader(BGSSaveLoadFile * apFile);
-    void SkipData(BGSSaveLoadFile * apFile, unsigned int auiAlreadyLoadedAmount);
-    unsigned int GetCompressedSize() const;
-    unsigned int QUncompressedSize() const;
-    unsigned int QSize() const;
-    unsigned int GetFormID();
-    void SetForm(TESForm * apForm);
-    void SetFormID(unsigned int auiFormID);
-    TESForm * GetForm();
-    TESObjectREFR * GetReference();
-    Actor * GetActor();
-    ENUM_FORM_ID GetFormType();
-    BGSChangeFlags GetChangeFlags();
-    void SetChangeFlags(BGSChangeFlags aiChangeFlags);
-    BGSChangeFlags GetOldChangeFlags();
-    void SetOldChangeFlags(BGSChangeFlags aiChangeFlags);
-    void SetVersion(unsigned char acVersion);
-    unsigned char QVersion() const;
-    void SetSkipForm(bool abValue);
-    bool GetSkipForm();
-    void SetFormPending(bool abValue);
-    bool GetFormPending();
-    void SetRevertOnly(bool abValue);
-    bool GetRevertOnly();
-    void SetReconstructedForm(bool abValue);
-    bool GetReconstructedForm();
-    void SetCellChanged(bool abValue);
-    bool GetCellChanged();
-    void SetLoadingPackageFromExtraData(bool abValue);
-    bool GetLoadingPackageFromExtraData();
+    BGSLoadFormData *CreateDataCopy() const { return new BGSLoadFormData(*this); }
+    void LoadHeader(BGSSaveLoadFile *apFile);
+    void SkipData(BGSSaveLoadFile *apFile, unsigned int auiAlreadyLoadedAmount);
+    unsigned int GetCompressedSize() const { return uiUncompressedSize ? uiDataSize : 0; }
+    unsigned int QUncompressedSize() const { return uiUncompressedSize; }
+    unsigned int QSize() const { return uiDataSize; }
+    unsigned int GetFormID() { return iFormID; }
+    void SetForm(TESForm *apForm) { pForm = apForm; }
+    void SetFormID(unsigned int auiFormID) { iFormID = auiFormID; }
+    TESForm *GetForm();
+    TESObjectREFR *GetReference();
+    Actor *GetActor();
+    ENUM_FORM_ID GetFormType() { return FormInfo.GetFormType(); }
+    BGSChangeFlags GetChangeFlags() { return iChangeFlags; }
+    void SetChangeFlags(BGSChangeFlags aiChangeFlags) { iChangeFlags = aiChangeFlags; }
+    BGSChangeFlags GetOldChangeFlags() { return iOldChangeFlags; }
+    void SetOldChangeFlags(BGSChangeFlags aiChangeFlags) { iOldChangeFlags = aiChangeFlags; }
+    void SetVersion(unsigned char acVersion) { cVersion = acVersion; }
+    unsigned char QVersion() const { return cVersion; }
+
+    void SetSkipForm(bool abValue) {
+        if (abValue)
+            usFlags |= LOAD_FORM_SKIP_FORM;
+        else
+            usFlags &= ~LOAD_FORM_SKIP_FORM;
+    }
+
+    bool GetSkipForm() { return (usFlags & LOAD_FORM_SKIP_FORM) != 0; }
+
+    void SetFormPending(bool abValue) {
+        if (abValue)
+            usFlags |= LOAD_FORM_FORM_PENDING;
+        else
+            usFlags &= ~LOAD_FORM_FORM_PENDING;
+    }
+
+    bool GetFormPending() { return (usFlags & LOAD_FORM_FORM_PENDING) != 0; }
+
+    void SetRevertOnly(bool abValue) {
+        if (abValue)
+            usFlags |= LOAD_FORM_REVERT_ONLY;
+        else
+            usFlags &= ~LOAD_FORM_REVERT_ONLY;
+    }
+
+    bool GetRevertOnly() { return (usFlags & LOAD_FORM_REVERT_ONLY) != 0; }
+
+    void SetReconstructedForm(bool abValue) {
+        if (abValue)
+            usFlags |= LOAD_FORM_RECONSTRUCTED_FORM;
+        else
+            usFlags &= ~LOAD_FORM_RECONSTRUCTED_FORM;
+    }
+
+    bool GetReconstructedForm() { return (usFlags & LOAD_FORM_RECONSTRUCTED_FORM) != 0; }
+
+    void SetCellChanged(bool abValue) {
+        if (abValue)
+            usFlags |= LOAD_FORM_CELL_CHANGED;
+        else
+            usFlags &= ~LOAD_FORM_CELL_CHANGED;
+    }
+
+    bool GetCellChanged() { return (usFlags & LOAD_FORM_CELL_CHANGED) != 0; }
+
+    void SetLoadingPackageFromExtraData(bool abValue) {
+        if (abValue)
+            usFlags |= LOAD_FORM_PACKAGE_FROM_EXTRA;
+        else
+            usFlags &= ~LOAD_FORM_PACKAGE_FROM_EXTRA;
+    }
+
+    bool GetLoadingPackageFromExtraData() { return (usFlags & LOAD_FORM_PACKAGE_FROM_EXTRA) != 0; }
 protected:
-    unsigned int iFormID;  // 0x0
-    unsigned int uiDataSize;  // 0x4
-    unsigned int uiUncompressedSize;  // 0x8
-    TESForm * pForm;  // 0x10
-    BGSChangeFlags iChangeFlags;  // 0x18
-    BGSChangeFlags iOldChangeFlags;  // 0x1c
-    unsigned short usFlags;  // 0x20
-    BGSSaveLoadFormInfo FormInfo;  // 0x22
-    unsigned char cVersion;  // 0x23
+    unsigned int iFormID;
+    unsigned int uiDataSize;
+    unsigned int uiUncompressedSize;
+    TESForm *pForm;
+    BGSChangeFlags iChangeFlags;
+    BGSChangeFlags iOldChangeFlags;
+    unsigned short usFlags;
+    BGSSaveLoadFormInfo FormInfo;
+    unsigned char cVersion;
 };
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData {
 public:
     BGSLoadFormBuffer(const BGSLoadFormData &);
-    BGSLoadFormBuffer();
+    BGSLoadFormBuffer() {}
     virtual unsigned char GetVersion();
-    void SetFormData(const BGSLoadFormData & arData);
-    void LoadDataFromFile(BGSSaveLoadFile * apFile);
+
+    void SetFormData(const BGSLoadFormData &arData) {
+        *static_cast<BGSLoadFormData *>(this) = arData;
+        iBufferPosition = 0;
+    }
+
+    void LoadDataFromFile(BGSSaveLoadFile *apFile);
 };

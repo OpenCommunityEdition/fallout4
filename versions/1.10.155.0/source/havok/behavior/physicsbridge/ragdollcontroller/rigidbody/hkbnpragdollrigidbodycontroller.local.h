@@ -4,11 +4,11 @@
 class hknpRagdoll;
 class hknpWorld;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RagdollKeyFrameHierarchyController : public hknpRagdollKeyFrameHierarchyController {
 public:
     RagdollKeyFrameHierarchyController(hknpRagdoll *, hknpWorld *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

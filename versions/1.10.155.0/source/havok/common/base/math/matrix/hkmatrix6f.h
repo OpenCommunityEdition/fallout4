@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkMatrix6f;
 class hkSimdFloat32;
@@ -8,12 +9,7 @@ class hkVector8f;
 
 class hkVector8f {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVector8f);
     void setAll(float);
     void setAll6(float);
     void setZero8();
@@ -24,18 +20,13 @@ public:
     void setNeg8();
     void addMul8(const hkSimdFloat32 &, const hkVector8f &);
     void _setMul6(const hkMatrix6f &, const hkVector8f &);
-    hkVector4f m_lin;  // 0x0
-    hkVector4f m_ang;  // 0x10
+    hkVector4f m_lin;
+    hkVector4f m_ang;
 };
 
 class hkMatrix6f {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix6f);
     hkMatrix6f();
     void operator=(const hkMatrix6f &);
     void setZero();
@@ -47,5 +38,5 @@ public:
     void mul(const hkSimdFloat32 &);
     void mul(const hkMatrix6f &);
     void setInvert(const hkMatrix6f &);
-    hkMatrix3f m_m[2][2];  // 0x0
+    hkMatrix3f m_m[2][2];
 };

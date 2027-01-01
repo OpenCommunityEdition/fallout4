@@ -1,4 +1,7 @@
 #pragma once
+#include "bscore/bsttuple.h"
+#include "bscore/bsassert.h"
+#include "bscore/bscoretypes.h"
 #include "bsmain/bsdatabuffer.h"
 
 class BGSKeyword;
@@ -19,15 +22,15 @@ namespace BGSMod {
 namespace Attachment {
 
 struct Instance {
-    Instance(BGSMod::Attachment::Mod * apMod);
-    void Init(TESForm * apOwner);
-    bool Compare(const BGSMod::Attachment::Instance & arComp) const;
-    void Save(BSStreamer::ScrapStreamer & arStream) const;
-    void Load(BSStreamer::ScrapStreamer & arStream);
-    BGSMod::Attachment::Mod * pMod;  // 0x0
-    unsigned char ucIndex;  // 0x8
-    bool bOptional : 1;  // 0x9
-    bool bChildrenExclusive : 1;  // 0x9
+    Instance(BGSMod::Attachment::Mod *apMod);
+    void Init(TESForm *apOwner);
+    bool Compare(const BGSMod::Attachment::Instance &arComp) const;
+    void Save(BSStreamer::ScrapStreamer &arStream) const;
+    void Load(BSStreamer::ScrapStreamer &arStream);
+    BGSMod::Attachment::Mod *pMod;
+    unsigned char ucIndex;
+    bool bOptional : 1;
+    bool bChildrenExclusive : 1;
 };
 
 }  // namespace Attachment
@@ -38,43 +41,128 @@ enum BLOCKIDS {
 };
 
 struct ObjectIndexData {
-    unsigned int uiObjectID;  // 0x0
-    unsigned char ucIndex;  // 0x4
-    unsigned char ucRank;  // 0x5
-    unsigned char bDisabled;  // 0x6
+    unsigned int uiObjectID;
+    unsigned char ucIndex;
+    unsigned char ucRank;
+    unsigned char bDisabled;
 };
 
 class Container : public BSTDataBuffer<2, BSDataBufferHeapAllocator> {
 public:
     struct Data {
         Data();
-        bool Compare(const BGSMod::Container::Data & arData) const;
-        void Load(BSStreamer::ScrapStreamer & arStream);
+        bool Compare(const BGSMod::Container::Data &arData) const;
+        void Load(BSStreamer::ScrapStreamer &arStream);
         unsigned int GetSaveSize() const;
-        void Save(BSStreamer::ScrapStreamer & arStream) const;
-        BGSMod::Attachment::Instance * AttachmentA;  // 0x0
-        BGSMod::Property::Mod * PropertyModA;  // 0x8
-        unsigned int uiAttachmentCount;  // 0x10
-        unsigned int uiPropertyModCount;  // 0x14
+        void Save(BSStreamer::ScrapStreamer &arStream) const;
+
+        template <class Functor>
+        void ForEachAttachment(const Functor &arFunctor) const {
+            if (AttachmentA) {
+                for (unsigned int i = 0; i < uiAttachmentCount; ++i)
+                    arFunctor(AttachmentA[i]);
+            }
+        }
+
+        template <class Functor>
+        void ForEachPropertyMod(const Functor &arFunctor) const {
+            if (PropertyModA) {
+                for (unsigned int i = 0; i < uiPropertyModCount; ++i)
+                    arFunctor(PropertyModA[i]);
+            }
+        }
+
+        BGSMod::Attachment::Instance *AttachmentA;
+        BGSMod::Property::Mod *PropertyModA;
+        unsigned int uiAttachmentCount;
+        unsigned int uiPropertyModCount;
     };
-    Container(const BGSMod::Container & arCopy, const BGSMod::Container::Data & arData);
-    Container(const BGSMod::Container & arCopy);
-    Container(const BGSMod::Container::Data & arCopy);
+    Container(const BGSMod::Container &arCopy, const BGSMod::Container::Data &arData);
+    Container(const BGSMod::Container &arCopy);
+    Container(const BGSMod::Container::Data &arCopy);
     Container();
-    void Set(const BGSMod::Container::Data & arData);
-    void CollectAttachments(const INSTANCE_FILTER & arFilter, BSScrapArray<BGSMod::Attachment::Instance> & arOutModA, BSScrapArray<const BGSKeyword *> & arOutParentA, BSScrapArray<BSTTuple<const BGSKeyword *, unsigned int> > & arUsedParentsA) const;
-    static BSTDataBuffer<1, BSDataBufferHeapAllocator> * MakeInstance(const BSScrapArray<const BGSMod::Container *> & arContA, BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32> * apModsA, TESForm * apParentForm, const INSTANCE_FILTER & arFilter);
-    BGSMod::Attachment::Instance * Attachments(unsigned int & arCount) const;
-    BGSMod::Property::Mod * PropertyMods(unsigned int & arCount) const;
-    BGSMod::Container::Data & GetData(BGSMod::Container::Data & arDest) const;
+    void Set(const BGSMod::Container::Data &arData);
+    void CollectAttachments(const INSTANCE_FILTER &arFilter, BSScrapArray<BGSMod::Attachment::Instance> &arOutModA, BSScrapArray<const BGSKeyword *> &arOutParentA, BSScrapArray<BSTTuple<const BGSKeyword *, unsigned int> > &arUsedParentsA) const;
+    static BSTDataBuffer<1, BSDataBufferHeapAllocator> *MakeInstance(const BSScrapArray<const BGSMod::Container *> &arContA, BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32> *apModsA, TESForm *apParentForm, const INSTANCE_FILTER &arFilter);
+    BGSMod::Attachment::Instance *Attachments(unsigned int &arCount) const;
+    BGSMod::Property::Mod *PropertyMods(unsigned int &arCount) const;
+    BGSMod::Container::Data &GetData(BGSMod::Container::Data &arDest) const;
     unsigned int GetNumOMods() const;
     unsigned int GetNumPMods() const;
-    bool Compare(const BGSMod::Container & arComp) const;
+    bool Compare(const BGSMod::Container &arComp) const;
 protected:
-    void SaveMods(BSStreamer::ScrapStreamer & arStream) const;
-    void LoadMods(BSStreamer::ScrapStreamer & arStream);
-    void SortPropertyMods(const BGSMod::Property::BridgeI * apBridge);
-    void Init(TESForm * apOwner);
+    void SaveMods(BSStreamer::ScrapStreamer &arStream) const;
+    void LoadMods(BSStreamer::ScrapStreamer &arStream);
+    void SortPropertyMods(const BGSMod::Property::BridgeI *apBridge);
+    void Init(TESForm *apOwner);
+public:
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAttachment(const Functor &arFunctor) {
+        unsigned int uicount;
+        BGSMod::Attachment::Instance *pdata = Attachments(uicount);
+        for (unsigned int i = 0; i < uicount; ++i) {
+            if (arFunctor(pdata[i]) == BSContainer::Stop)
+                return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAttachment(const Functor &arFunctor) const {
+        unsigned int uicount;
+        BGSMod::Attachment::Instance *pdata = Attachments(uicount);
+        for (unsigned int i = 0; i < uicount; ++i) {
+            if (arFunctor(pdata[i]) == BSContainer::Stop)
+                return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAttachmentMod(const Functor &arFunctor) {
+        unsigned int uicount;
+        BGSMod::Attachment::Instance *pdata = Attachments(uicount);
+        BSContainer::ForEachResult eres = BSContainer::Continue;
+        for (unsigned int i = 0; i < uicount && eres == BSContainer::Continue; ++i) {
+            if (pdata[i].pMod)
+                eres = arFunctor(pdata[i].pMod);
+        }
+        return eres;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachPropertyMod(const Functor &arFunctor) {
+        unsigned int uicount;
+        BGSMod::Property::Mod *pdata = PropertyMods(uicount);
+        for (unsigned int i = 0; i < uicount; ++i) {
+            if (arFunctor(pdata[i]) == BSContainer::Stop)
+                return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachPropertyMod(const Functor &arFunctor) const {
+        unsigned int uicount;
+        BGSMod::Property::Mod *pdata = PropertyMods(uicount);
+        for (unsigned int i = 0; i < uicount; ++i) {
+            if (arFunctor(pdata[i]) == BSContainer::Stop)
+                return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+
+    // Also those of the mods that are attached here, and of the mods attached to these.
+    template <class Functor>
+    BSContainer::ForEachResult ForAllPropertyMods(const Functor &arFunctor) {
+        BSContainer::ForEachResult eresult = ForEachPropertyMod(arFunctor);
+        if (eresult == BSContainer::Continue) {
+            eresult = ForEachAttachmentMod([&](BGSMod::Attachment::Mod *apMod) -> BSContainer::ForEachResult {
+                return apMod->ForAllPropertyMods(arFunctor);
+            });
+        }
+        return eresult;
+    }
 };
 
 }  // namespace BGSMod

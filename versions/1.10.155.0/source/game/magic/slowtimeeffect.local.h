@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum UpdateStatus {
     US_NORMAL,
@@ -8,4 +8,4 @@ enum UpdateStatus {
     US_FORCEUPDATE,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

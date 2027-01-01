@@ -3659,7 +3659,11 @@ struct NV_MOSAIC_TOPO_DETAILS {
     unsigned long validityMask;  // 0x10
     unsigned long rowCount;  // 0x14
     unsigned long colCount;  // 0x18
-    NV_MOSAIC_TOPO_DETAILS::<unnamed-type-gpuLayout> gpuLayout[8][8];  // 0x20
+    struct {
+        unsigned long displayOutputId;
+        long overlapX;
+        long overlapY;
+    } gpuLayout[8][8];  // 0x20
 };
 
 enum NV_MOSAIC_TOPO_TYPE {
@@ -3878,7 +3882,12 @@ struct NV_MOSAIC_TOPOLOGY {
     unsigned long version;  // 0x0
     unsigned long rowCount;  // 0x4
     unsigned long colCount;  // 0x8
-    NV_MOSAIC_TOPOLOGY::<unnamed-type-gpuLayout> gpuLayout[8][8];  // 0x10
+    struct {
+        NvPhysicalGpuHandle__ *hPhysicalGPU;
+        unsigned long displayOutputId;
+        long overlapX;
+        long overlapY;
+    } gpuLayout[8][8];  // 0x10
 };
 
 struct NV_MOSAIC_SUPPORTED_TOPOLOGIES {

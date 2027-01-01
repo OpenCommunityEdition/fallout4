@@ -5,33 +5,33 @@ class Actor;
 class BGSPerk;
 struct ReferenceCountedPerk;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class AddTemporaryPerkVisitor {
-    AddTemporaryPerkVisitor(const `anonymous-namespace'::AddTemporaryPerkVisitor &);
+    AddTemporaryPerkVisitor(const AddTemporaryPerkVisitor &);
 public:
     AddTemporaryPerkVisitor(Actor *, BGSPerk *);
     bool QFound() const;
     BSContainer::ForEachResult operator()(ReferenceCountedPerk &);
 private:
-    `anonymous-namespace'::AddTemporaryPerkVisitor & operator=(const `anonymous-namespace'::AddTemporaryPerkVisitor &);
+    AddTemporaryPerkVisitor & operator=(const AddTemporaryPerkVisitor &);
     Actor * pActor;  // 0x0
     BGSPerk * pPerk;  // 0x8
     bool bFound;  // 0x10
 };
 
 class RemoveTemporaryPerkVisitor {
-    RemoveTemporaryPerkVisitor(const `anonymous-namespace'::RemoveTemporaryPerkVisitor &);
+    RemoveTemporaryPerkVisitor(const RemoveTemporaryPerkVisitor &);
 public:
     RemoveTemporaryPerkVisitor(Actor *, BGSPerk *);
     unsigned int QFoundIndex() const;
     BSContainer::ForEachResult operator()(ReferenceCountedPerk &);
 private:
-    `anonymous-namespace'::RemoveTemporaryPerkVisitor & operator=(const `anonymous-namespace'::RemoveTemporaryPerkVisitor &);
+    RemoveTemporaryPerkVisitor & operator=(const RemoveTemporaryPerkVisitor &);
     Actor * pActor;  // 0x0
     BGSPerk * pPerk;  // 0x8
     unsigned int uiIndex;  // 0x10
     unsigned int uiFound;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -14,10 +14,10 @@ class TESFlora : public TESObjectACTI, public TESProduceForm {
 public:
     TESFlora();
     virtual ~TESFlora();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual bool GetActivateText(TESObjectREFR * apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> & arstrResultString);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
     virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *, bool, TESObjectREFR *, float) const;
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = FLOR_ID;
 };

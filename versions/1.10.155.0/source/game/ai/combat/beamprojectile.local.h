@@ -6,7 +6,7 @@ class BeamProjectile;
 class NiNode;
 namespace ScaleBeamUtil { struct SetScaleFunc; struct UpdateGeometryBoundFunc; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RegisterProceduralGeomFunctor {
 public:
@@ -16,7 +16,7 @@ private:
     BeamProjectile * pProjectile;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace ScaleBeamUtil {
 

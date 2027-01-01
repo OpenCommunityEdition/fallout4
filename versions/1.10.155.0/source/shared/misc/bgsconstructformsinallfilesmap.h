@@ -28,9 +28,9 @@ enum CONSTRUCT_FLAGS {
 struct ConstructFormData {
     ConstructFormData(unsigned int);
     ConstructFormData(TESForm * apForm, unsigned int aiFlags);
-    ConstructFormData();
+    ConstructFormData() : pForm(0), iFlags(0) {}
     void SetFlag(unsigned int);
-    bool GetFlag(unsigned int aiFlags) const;
+    bool GetFlag(unsigned int aiFlags) const { return (iFlags & aiFlags) != 0; }
     TESForm * pForm;  // 0x0
     unsigned int iFlags;  // 0x8
 };
@@ -39,9 +39,9 @@ class BGSConstructFormsMap : public BSTHashMap<unsigned int, ConstructFormData, 
 public:
     BGSConstructFormsMap();
     ~BGSConstructFormsMap();
-    void SetFlag(unsigned int aiFlags);
-    bool GetFlag(unsigned int aiFlags) const;
-    unsigned int GetFlags() const;
+    void SetFlag(unsigned int aiFlags) { iFlags |= aiFlags; }
+    bool GetFlag(unsigned int aiFlags) const { return (iFlags & aiFlags) != 0; }
+    unsigned int GetFlags() const { return iFlags; }
     void AddForm(TESForm * apForm, unsigned int aiFormID, unsigned int aiFlags);
 protected:
     unsigned int iFlags;  // 0x30
@@ -69,8 +69,8 @@ public:
     ~BGSConstructCellBlocksMap();
     void AddCellForm(TESWorldSpace * apWorldSpace, int aiCellX, int aiCellY, TESForm * apForm, unsigned int aiFormID, unsigned int aiFlags);
     void AddCellForm(TESObjectCELL * apCell, TESForm * apForm, unsigned int aiFormID, unsigned int aiFlags);
-    BGSConstructFormsMap * GetPersistentCell();
-    bool IsExteriors();
+    BGSConstructFormsMap *GetPersistentCell() { return pPersistentCell; }
+    bool IsExteriors() { return bExteriors; }
     bool GetFormMapFlag(unsigned int aiFlags) const;
 protected:
     BGSConstructFormsMap * pPersistentCell;  // 0x30

@@ -21,31 +21,31 @@ public:
         HASH_DIRECTORY,
         HASH_NORMAL,
     };
-    BSHash();
+    BSHash() {}
     BSHash(unsigned char, unsigned char, unsigned char, unsigned char, unsigned int);
-    BSHash(const char * apString, BSHash::HASHPROCESS aeProcess);
+    BSHash(const char *apString, HASHPROCESS aeProcess);
     void GetAll(unsigned char &, unsigned char &, unsigned char &, unsigned char &, unsigned int &);
-    unsigned char Length();
-    unsigned char First();
+    unsigned char Length() { return cLength; }
+    unsigned char First() { return cFirst & 0x7F; }
     unsigned char Last();
     unsigned char Last2();
-    unsigned int CRC();
-    const unsigned __int64 & Hash();
+    unsigned int CRC() { return iCRC; }
+    const unsigned __int64 &Hash() { return cLast; }
     unsigned char ExtensionIndex();
-    int Compare(BSHash * arHash);
-    int Compare(BSHash & arHash);
-    int WildCardCompare(BSHash * arHash);
-    int WildCardCompare(BSHash & arHash);
+    int Compare(BSHash *arHash);
+    int Compare(BSHash &arHash);
+    int WildCardCompare(BSHash *arHash);
+    int WildCardCompare(BSHash &arHash);
     int operator==(BSHash &);
-    static void Create(const char * apString, const char * apExtension, BSHash & arHash);
-    static void MakeDirAndFile(const char * apString, BSHash & arDirHash, BSHash & arFileHash);
-    void MakeHashString(char * apString);
+    static void Create(const char *apString, const char *apExtension, BSHash &arHash);
+    static void MakeDirAndFile(const char *apString, BSHash &arDirHash, BSHash &arFileHash);
+    void MakeHashString(char *apString);
 protected:
-    unsigned char cLast;  // 0x0
-    unsigned char cLast2;  // 0x1
-    unsigned char cLength;  // 0x2
-    unsigned char cFirst;  // 0x3
-    unsigned int iCRC;  // 0x4
+    unsigned char cLast;
+    unsigned char cLast2;
+    unsigned char cLength;
+    unsigned char cFirst;
+    unsigned int iCRC;
 };
 
 enum ARCHIVE_TYPE_INDEX {
@@ -69,44 +69,44 @@ public:
         unsigned int CheckFlag(unsigned int aiFlag) const;
         void SetFlag(unsigned int aiFlag, bool abTF);
     protected:
-        unsigned int uiFlag;  // 0x0
+        unsigned int uiFlag;
     };
     BSArchiveHeader();
-    static unsigned int CurrentVersion();
-    bool CheckTag(unsigned int aTag) const;
-    bool CheckVersion() const;
+    static unsigned int CurrentVersion() { return 104; }
+    bool CheckTag(unsigned int aTag) const { return uiTag == aTag; }
+    bool CheckVersion() const { return uiVersion <= 104; }
     unsigned int CheckFlag(unsigned int aiFlag) const;
     void SetFlag(unsigned int aiFlag, bool abTF);
-    unsigned int Version() const;
+    unsigned int Version() const { return uiVersion; }
     unsigned int QHeaderSize() const;
-    unsigned int QDirectoryCount() const;
+    unsigned int QDirectoryCount() const { return uiDirectories; }
     unsigned int QFileCount() const;
     unsigned int Tag() const;
-    unsigned int QDirectoryNamesLength() const;
-    unsigned int QFileNamesLength() const;
+    unsigned int QDirectoryNamesLength() const { return uiDirectoryNamesLength; }
+    unsigned int QFileNamesLength() const { return uiFileNamesLength; }
     void IncrementDirectoryNamesLength(unsigned int);
     void IncrementFileNamesLength(unsigned int);
     void DecrementDirectoryNamesLength(unsigned int);
     void DecrementFileNamesLength(unsigned int);
     unsigned short CheckArchiveType(ARCHIVE_TYPE aeType) const;
-    void SetArchiveType(unsigned short ausArchiveType);
+    void SetArchiveType(unsigned short ausArchiveType) { usArchiveType = ausArchiveType; }
 protected:
-    unsigned int uiTag;  // 0x0
-    unsigned int uiVersion;  // 0x4
-    unsigned int uiHeaderSize;  // 0x8
-    BSArchiveHeader::ArchiveFlag oFlags;  // 0xc
-    unsigned int uiDirectories;  // 0x10
-    unsigned int uiFiles;  // 0x14
-    unsigned int uiDirectoryNamesLength;  // 0x18
-    unsigned int uiFileNamesLength;  // 0x1c
-    unsigned short usArchiveType;  // 0x20
+    unsigned int uiTag;
+    unsigned int uiVersion;
+    unsigned int uiHeaderSize;
+    ArchiveFlag oFlags;
+    unsigned int uiDirectories;
+    unsigned int uiFiles;
+    unsigned int uiDirectoryNamesLength;
+    unsigned int uiFileNamesLength;
+    unsigned short usArchiveType;
 };
 
 class BSFileEntry : public BSHash {
 public:
     BSFileEntry();
     BSFileEntry(const char *, BSHash::HASHPROCESS);
-    unsigned int Size() const;
+    unsigned int Size() const { return iSize & 0x3FFFFFFF; }
     unsigned int Offset() const;
     void SetOffset(unsigned int aiOffset);
     void SetSize(unsigned int);
@@ -118,32 +118,32 @@ public:
     void SetCompressionFlag(bool);
 protected:
     void SetFileDataOffset(unsigned int);
-    unsigned int iSize;  // 0x8
-    unsigned int iOffset;  // 0xc
+    unsigned int iSize;
+    unsigned int iOffset;
 };
 
 class BSDirectoryEntry : public BSHash {
 public:
     BSDirectoryEntry();
     BSDirectoryEntry(const char *, BSHash::HASHPROCESS);
-    unsigned int QFileCount() const;
-    BSFileEntry * QFileArray();
+    unsigned int QFileCount() const { return uiFiles; }
+    BSFileEntry *QFileArray() { return pFiles; }
     unsigned __int64 Offset() const;
-    void SetFileArrayPointer(BSFileEntry * apFiles);
-    BSFileEntry * GetAt(unsigned __int64 auiIndex) const;
-    bool IsFileEntryInDirectory(BSFileEntry * apFileEntry) const;
+    void SetFileArrayPointer(BSFileEntry *apFiles) { pFiles = apFiles; }
+    BSFileEntry *GetAt(unsigned __int64 auiIndex) const;
+    bool IsFileEntryInDirectory(BSFileEntry *apFileEntry) const;
 protected:
     void SetFileArrayOffset(__int64);
-    unsigned int uiFiles;  // 0x8
-    BSFileEntry * pFiles;  // 0x10
+    unsigned int uiFiles;
+    BSFileEntry *pFiles;
 };
 
 class BSStringEntry {
 public:
     unsigned int Length();
-    const unsigned char * String();
-    unsigned char cLength;  // 0x0
-    unsigned char pString[1];  // 0x1
+    const unsigned char *String();
+    unsigned char cLength;
+    unsigned char pString[1];
 };
 
 class BSArchive : public BSArchiveHeader {
@@ -172,7 +172,7 @@ public:
     bool QRetainStringsDuringStartup() const;
     bool QEmbeddedFileNames() const;
     bool QXBoxCompressedArchive() const;
-    bool IsFileEntryInArchive(BSFileEntry * apFileEntry) const;
+    bool IsFileEntryInArchive(BSFileEntry *apFileEntry) const;
 protected:
-    BSDirectoryEntry * pDirectories;  // 0x28
+    BSDirectoryEntry *pDirectories;
 };

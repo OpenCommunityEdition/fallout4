@@ -23,15 +23,13 @@ public:
         SCALE_NORMAL_APPLY,
         SCALE_NORMAL_INVERT,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBoneSpaceMeshMeshDeformOperator);
     static const hkClass & staticClass();
-    hclBoneSpaceMeshMeshDeformOperator(hkFinishLoadedObjectFlag);
-    hclBoneSpaceMeshMeshDeformOperator(hclOperatorType);
+
+    hclBoneSpaceMeshMeshDeformOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_inputTrianglesSubset(flag), m_boneSpaceDeformer(flag) {}
+
+    hclBoneSpaceMeshMeshDeformOperator(hclOperatorType type) : hclOperator(type) {}
     virtual ~hclBoneSpaceMeshMeshDeformOperator();
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;

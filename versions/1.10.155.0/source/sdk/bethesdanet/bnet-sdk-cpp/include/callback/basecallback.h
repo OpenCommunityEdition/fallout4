@@ -1,21 +1,28 @@
 #pragma once
 #include "bsplatform/bsplatformenums.h"
-
-namespace bnet { class BaseCallback; template <class T> class UniquePtr; }
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/uniqueptr.h"
 
 namespace bnet {
 
+static const unsigned __int64 INVALID_OPERATION_ID = static_cast<unsigned __int64>(-1);
+
 class BaseCallback {
 public:
-    virtual ~BaseCallback();
+    virtual ~BaseCallback() {}
+
+    BaseCallback() {}
+    BaseCallback(const BaseCallback &) {}
+    BaseCallback(BaseCallback &&) {}
+
+    BaseCallback &operator=(const BaseCallback &) { return *this; }
+    BaseCallback &operator=(BaseCallback &&) { return *this; }
+
     virtual void Call() = 0;
-    virtual bnet::UniquePtr<bnet::BaseCallback> BaseClone() const = 0;
-    virtual bnet::BNetError GetError() const;
-    BaseCallback(bnet::BaseCallback &&);
-    BaseCallback(const bnet::BaseCallback &);
-    BaseCallback();
-    bnet::BaseCallback & operator=(bnet::BaseCallback &&);
-    bnet::BaseCallback & operator=(const bnet::BaseCallback &);
+    virtual UniquePtr<BaseCallback> BaseClone() const = 0;
+
+    virtual BNetError GetError() const {
+        return BNetError::Success;
+    }
 };
 
 }  // namespace bnet

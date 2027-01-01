@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -18,14 +19,13 @@ public:
         HCL_FORCE_UPGRADE6,
     };
     struct LocalConstraint {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LocalConstraint);
         static const hkClass & staticClass();
-        LocalConstraint();
+
+        LocalConstraint()
+            : m_particleIndex(0), m_referenceVertex(0), m_maximumDistance(3.40282e+38f), m_maxNormalDistance(3.40282e+38f),
+              m_minNormalDistance(-3.40282e+38f) {}
+
         static const hkInternalClassMember Members[0];
         unsigned short m_particleIndex;  // 0x0
         unsigned short m_referenceVertex;  // 0x2
@@ -37,15 +37,10 @@ public:
         SHAPE_SPHERE,
         SHAPE_CYLINDER,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclLocalRangeConstraintSet);
     static const hkClass & staticClass();
-    hclLocalRangeConstraintSet(hkFinishLoadedObjectFlag);
-    hclLocalRangeConstraintSet();
+    hclLocalRangeConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_localConstraints(flag) {}
+    hclLocalRangeConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_LOCAL_RANGE), m_stiffness(1.0f), m_shapeType(SHAPE_SPHERE) {}
     virtual ~hclLocalRangeConstraintSet();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual void getBufferUsage(hclBufferUsageTracker &) const;

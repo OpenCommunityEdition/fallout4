@@ -98,21 +98,21 @@ public:
             typedef BSTIntrusiveRBTree<StoreBlock, unsigned int, A0xae24bf95::AddrAccess> AddrTree;
             typedef BSTIntrusiveRBTree<StoreBlock, unsigned int, A0xae24bf95::FreeAccess> FreeTree;
         private:
-            `anonymous-namespace'::StoreBlock * NewStoreBlock() const;
-            void DeleteStoreBlock(`anonymous-namespace'::StoreBlock * apBlock);
-            void InsertActiveStoreBlock(`anonymous-namespace'::StoreBlock * apBlock);
-            void DeleteActiveStoreBlock(`anonymous-namespace'::StoreBlock * apBlock);
-            void InsertFreeBlock(`anonymous-namespace'::StoreBlock * apBlock);
-            void RemoveFreeBlock(`anonymous-namespace'::StoreBlock * apFreeBlock);
-            `anonymous-namespace'::StoreBlock * FindAllocatedBlock(unsigned int aAddress) const;
-            `anonymous-namespace'::StoreBlock * FindBestBlock(unsigned int aAlignMask, unsigned int aAlignPadMask, unsigned int aSize);
-            `anonymous-namespace'::StoreBlock * AllocateBlock(unsigned __int64 aSize, unsigned int aAlignment);
-            `anonymous-namespace'::StoreBlock * DeallocateBlock(`anonymous-namespace'::StoreBlock * apStoreBlock);
+            StoreBlock * NewStoreBlock() const;
+            void DeleteStoreBlock(StoreBlock * apBlock);
+            void InsertActiveStoreBlock(StoreBlock * apBlock);
+            void DeleteActiveStoreBlock(StoreBlock * apBlock);
+            void InsertFreeBlock(StoreBlock * apBlock);
+            void RemoveFreeBlock(StoreBlock * apFreeBlock);
+            StoreBlock * FindAllocatedBlock(unsigned int aAddress) const;
+            StoreBlock * FindBestBlock(unsigned int aAlignMask, unsigned int aAlignPadMask, unsigned int aSize);
+            StoreBlock * AllocateBlock(unsigned __int64 aSize, unsigned int aAlignment);
+            StoreBlock * DeallocateBlock(StoreBlock * apStoreBlock);
             D3DBufferHeap(const BSD3DResourceCreator::BufferAllocator::D3DBufferHeap &);
         public:
             D3DBufferHeap();
             ~D3DBufferHeap();
-            void Init(`anonymous-namespace'::StoreBlockAlloc * apAllocator);
+            void Init(StoreBlockAlloc * apAllocator);
             void AllocateD3DBuffer();
             bool TryAlloc(BSGraphics::Buffer * apBuffer);
             bool TryFree(BSGraphics::Buffer * apBuffer);
@@ -124,13 +124,13 @@ public:
             static const unsigned int SmallBlockMinAlignC;
             static const unsigned int SmallBlockListTotalC;
             static const unsigned int SmallBlockPageSizeC;
-            `anonymous-namespace'::StoreBlock * pSmallBlockA[16];  // 0x0
+            StoreBlock * pSmallBlockA[16];  // 0x0
             unsigned int SmallBlockFreeeCountA[16];  // 0x80
             unsigned int SmallBlockMaxFreeCountA[16];  // 0xc0
-            `anonymous-namespace'::StoreBlockAlloc * pStoreBlockAllocator;  // 0x100
-            `anonymous-namespace'::StoreBlock * pFreeList;  // 0x108
-            `anonymous-namespace'::StoreBlock * pActiveList;  // 0x110
-            `anonymous-namespace'::StoreBlock * pLastBlock;  // 0x118
+            StoreBlockAlloc * pStoreBlockAllocator;  // 0x100
+            StoreBlock * pFreeList;  // 0x108
+            StoreBlock * pActiveList;  // 0x110
+            StoreBlock * pLastBlock;  // 0x118
             ID3D11Buffer * pBuffer;  // 0x120
             unsigned int TotalFree;  // 0x128
             unsigned int TotalAllocated;  // 0x12c
@@ -142,7 +142,7 @@ public:
     private:
         static const unsigned int MaxHeapC;
         BSD3DResourceCreator::BufferAllocator::D3DBufferHeap HeapA[8];  // 0x0
-        `anonymous-namespace'::StoreBlockAlloc StoreBlockAllocator;  // 0x980
+        StoreBlockAlloc StoreBlockAllocator;  // 0x980
         unsigned int CurrAllocHeap;  // 0x9c0
         unsigned int HeapsInUse;  // 0x9c4
     };

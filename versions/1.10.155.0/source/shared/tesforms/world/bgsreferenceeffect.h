@@ -17,24 +17,28 @@ public:
         Data();
         void Clear();
         void Endian();
-        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-        BGSArtObject * pArtObject;  // 0x0
-        TESEffectShader * pEffectShader;  // 0x8
-        unsigned int uiFlags;  // 0x10
+        void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+        BGSArtObject *pArtObject;
+        TESEffectShader *pEffectShader;
+        unsigned int uiFlags;
     };
     BGSReferenceEffect();
     virtual ~BGSReferenceEffect();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void InitializeData();
-    virtual void ClearData();
-    bool IsFlagSet(BGSReferenceEffect::Flag aeFlag) const;
+    virtual void ClearData() {
+        tData.pArtObject = 0;
+        tData.pEffectShader = 0;
+        tData.uiFlags = 0;
+    }
+    bool IsFlagSet(BGSReferenceEffect::Flag aeFlag) const { return (tData.uiFlags & aeFlag) != 0; }
     void SetFlag(BGSReferenceEffect::Flag, bool);
-    BGSArtObject * QArtObject() const;
+    BGSArtObject *QArtObject() const { return tData.pArtObject; }
     void SetArtObject(BGSArtObject *);
-    TESEffectShader * QEffectShader() const;
+    TESEffectShader *QEffectShader() const { return tData.pEffectShader; }
     void SetEffectShader(TESEffectShader *);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = RFCT_ID;
 protected:
-    BGSReferenceEffect::Data tData;  // 0x20
+    BGSReferenceEffect::Data tData;
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/cloth/cloth/collide/collisiontriangles/hclcollisionconvexes.h"
 #include "havok/source/cloth/cloth/collide/collisiontriangles/hclcollisiontriangles.h"
 
@@ -13,12 +14,7 @@ template <class T> class hkLocalBuffer;
 
 class hclLandscapeUtil {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclLandscapeUtil);
     static void computeContactPlanesBegin(const hclSimClothInstance *, const hkAabb &, hkVector4f *, hkLocalBuffer<hkAabb16> &, int &);
     static void computeContactPlanesAddTriangles(const hclSimClothInstance *, const hclCollisionTriangles::Triangle *, int, hkLocalBuffer<hkAabb16> &, int, hkVector4f *);
     static void computeContactPlanesAddConvex(const hclSimClothInstance *, const hclCollisionConvexes::Convex *, hkLocalBuffer<hkAabb16> &, int, hkVector4f *);

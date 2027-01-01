@@ -10,17 +10,17 @@ class NiStream;
 
 class NiPointLight : public NiLight {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPointLight * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & stream);
-    virtual void LinkObject(NiStream & stream);
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & stream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPointLight *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &stream);
+    virtual void LinkObject(NiStream &stream);
+    virtual bool RegisterStreamables(NiStream &stream);
+    virtual void SaveBinary(NiStream &stream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
     NiPointLight();
-    const NiPoint3 & GetWorldLocation() const;
+    const NiPoint3 &GetWorldLocation() const { return m_kWorld.m_Translate; }
     void SetConstantAttenuation(float fC);
     float GetConstantAttenuation() const;
     void SetLinearAttenuation(float fL);
@@ -28,11 +28,13 @@ public:
     void SetQuadraticAttenuation(float fQ);
     float GetQuadraticAttenuation() const;
     void SetAnimOffsets(float afOffset0, float afOffset1, float afOffset2);
-    void GetAnimOffsets(float & afOffset0, float & afOffset1, float & afOffset2);
+    void GetAnimOffsets(float &afOffset0, float &afOffset1, float &afOffset2);
     static const NiRTTI ms_RTTI;
 protected:
-    float m_fAtten0;  // 0x170
-    float m_fAtten1;  // 0x174
-    float m_fAtten2;  // 0x178
-    float fAnimOffset[3];  // 0x17c
+    float m_fAtten0;
+    float m_fAtten1;
+    float m_fAtten2;
+    float fAnimOffset[3];
 };
+
+#include "gamebryo/corelibs/nimain/nipointlight.inl"

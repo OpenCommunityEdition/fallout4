@@ -1,12 +1,17 @@
 #pragma once
+#include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/process/hkremoteobjectprocess.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
+#include "havok/source/behavior/utilities/visualdebugger/hkbvdbcommands.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -62,24 +67,20 @@ public:
     virtual void onVariableValueChanged(hkbBehaviorClient *, unsigned __int64, int);
     virtual void onActiveNodesChanged(hkbBehaviorClient *, unsigned __int64);
     virtual void onBehaviorInternalStateChanged(hkbBehaviorClient *, unsigned __int64, hkbBehaviorGraphInternalState *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorClientListener);
 };
 
 class hkbClientCharacterState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbClientCharacterState(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbClientCharacterState);
+
+    hkbClientCharacterState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_deformableSkinIds(flag), m_rigidSkinIds(flag), m_externalEventIds(flag), m_auxiliaryInfo(flag),
+          m_activeEventIds(flag), m_activeVariableIds(flag), m_instanceName(flag), m_templateName(flag), m_fullPathToProject(flag),
+          m_localScriptsPath(flag), m_remoteScriptsPath(flag), m_behaviorData(flag), m_behaviorInternalState(flag), m_skeleton(flag),
+          m_poseModelSpace(flag), m_rigidAttachmentTransforms(flag) {}
+
     hkbClientCharacterState(unsigned __int64);
     virtual ~hkbClientCharacterState();
     static const hkInternalClassMember Members[0];
@@ -108,12 +109,7 @@ public:
 
 class hkbBehaviorClient : public hkReferencedObject, public hkRemoteObjectClientSideListener {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorClient);
     hkbBehaviorClient(void (*)(hkReferencedObject *));
     virtual ~hkbBehaviorClient();
     void playAll();

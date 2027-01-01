@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -21,18 +22,13 @@ class hkbProceduralBlenderGenerator : public hkbGenerator {
 protected:
     virtual void cleanup();
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbProceduralBlenderGenerator);
     static const hkClass & staticClass();
 protected:
     hkbProceduralBlenderGenerator(const hkbProceduralBlenderGenerator &);
 public:
-    hkbProceduralBlenderGenerator(hkFinishLoadedObjectFlag);
-    hkbProceduralBlenderGenerator(hkbNodeType);
+    hkbProceduralBlenderGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_blender(flag) {}
+    hkbProceduralBlenderGenerator(hkbNodeType type) : hkbGenerator(type) {}
     virtual ~hkbProceduralBlenderGenerator();
     virtual void activate(const hkbContext &);
     virtual int getMaxNumChildren(int);

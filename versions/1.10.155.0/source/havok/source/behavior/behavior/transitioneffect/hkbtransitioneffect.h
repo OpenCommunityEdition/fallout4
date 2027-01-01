@@ -31,20 +31,19 @@ public:
     virtual bool isDone() = 0;
     virtual float getFromGeneratorBlendOutTime() = 0;
     virtual float getToGeneratorBlendInTime() = 0;
-    virtual void setParentStateMachine(const hkbContext &, const hkbStateMachine &);
+    virtual void setParentStateMachine(const hkbContext &, const hkbStateMachine &) {}
     virtual void computePatchedBindings(const hkbContext &, const hkbBehaviorGraph &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbTransitionEffect);
     static const hkClass & staticClass();
-    hkbTransitionEffect(hkFinishLoadedObjectFlag);
+    hkbTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_patchedBindingInfo(flag) {}
 protected:
     hkbTransitionEffect(const hkbTransitionEffect &);
 public:
-    hkbTransitionEffect(hkbNodeType);
+
+    hkbTransitionEffect(hkbNodeType type)
+        : hkbGenerator(type), m_selfTransitionMode(SELF_TRANSITION_MODE_BLEND), m_eventMode(EVENT_MODE_DEFAULT),
+          m_defaultEventMode(EVENT_MODE_IGNORE_FROM_GENERATOR), m_fromGenerator(0), m_toGenerator(0) {}
+
     void setFromGenerator(hkbGenerator *);
     void setToGenerator(hkbGenerator *);
     const hkbGenerator * getFromGenerator() const;

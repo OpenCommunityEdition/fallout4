@@ -12,13 +12,13 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    static void LoadMessageIcon(BGSMessageIcon * apIcon, TESFile * apFile);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    TESIcon * GetIcon();
-    const char * GetMessageIconTextureName();
+    static void LoadMessageIcon(BGSMessageIcon *apIcon, TESFile *apFile);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    TESIcon *GetIcon() { return &Icon; }
+    const char *GetMessageIconTextureName();
     unsigned int GetMessageIconTextureNameLength() const;
-    void SetMessageIconTextureName(const char * apTexture);
-    static const unsigned int uiComponentType;
+    void SetMessageIconTextureName(const char *apTexture);
+    static const unsigned int uiComponentType = 'IBMC';
 private:
-    TESIcon Icon;  // 0x8
+    TESIcon Icon;
 };

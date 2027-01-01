@@ -4,7 +4,7 @@
 class TESForm;
 class TESQuest;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct PackListFilterFunc {
 protected:
@@ -14,8 +14,8 @@ public:
     BSContainer::ForEachResult operator()(TESForm *);
     bool QValid() const;
 protected:
-    const TESQuest * pFilterQuest;  // 0x0
-    bool bValid;  // 0x8
+    const TESQuest *pFilterQuest;
+    bool bValid;
 };
 
-}  // namespace `anonymous-namespace'
+}

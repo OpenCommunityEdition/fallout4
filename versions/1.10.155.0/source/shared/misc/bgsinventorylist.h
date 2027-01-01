@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
@@ -14,7 +15,6 @@ class BGSEquipIndex;
 class BGSLoadFormBuffer;
 class BGSRefAlias;
 class BGSSaveFormBuffer;
-class BSTArrayHeapAllocator;
 class EnchantmentItem;
 class ExtraDataList;
 class TESBoundObject;
@@ -32,7 +32,8 @@ struct Event {
 private:
     Event(const BGSInventoryListEvent::Event &);
 public:
-    Event(BGSInventoryListEvent::Type aChangeType, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, TESBoundObject * apItem, unsigned int auiStackId, unsigned int auiCount);
+    Event(BGSInventoryListEvent::Type aChangeType, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOwner, TESBoundObject *apItem, unsigned int auiStackId, unsigned int auiCount)
+        : ChangeType(aChangeType), hOwner(ahOwner), pObjAffected(apItem), uiCount(auiCount), uiStackId(auiStackId) {}
 private:
     BGSInventoryListEvent::Event & operator=(const BGSInventoryListEvent::Event &);
 public:
@@ -51,17 +52,17 @@ public:
     public:
         virtual BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
         virtual float CalcItemWeight(const BGSInventoryItem &) = 0;
-        InventoryWeightFunctor();
-        float QWeight() const;
+        InventoryWeightFunctor() : fWeight(0.0f) {}
+        float QWeight() const { return fWeight; }
     protected:
         float fWeight;  // 0x8
     };
     class IsQuestObjectFunctor {
         IsQuestObjectFunctor(const BGSInventoryList::IsQuestObjectFunctor &);
     public:
-        IsQuestObjectFunctor(TESBoundObject * apObj, unsigned int auiStackID);
+        IsQuestObjectFunctor(TESBoundObject *apObj, unsigned int auiStackID) : pObj(apObj), uiStackID(auiStackID), bResult(false) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-        bool QResult() const;
+        bool QResult() const { return bResult; }
     private:
         BGSInventoryList::IsQuestObjectFunctor & operator=(const BGSInventoryList::IsQuestObjectFunctor &);
         TESBoundObject * pObj;  // 0x0
@@ -70,9 +71,10 @@ public:
     };
     class CanUnequipObjectFunctor {
     public:
-        CanUnequipObjectFunctor(const BGSObjectInstance & arObject, BGSInventoryEquipSlotIndex aSlotIndex);
+        CanUnequipObjectFunctor(const BGSObjectInstance &arObject, BGSInventoryEquipSlotIndex aSlotIndex)
+            : Object(arObject), SlotIndex(aSlotIndex), bOK(true) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem & arEquippedItem);
-        bool QOK() const;
+        bool QOK() const { return bOK; }
     private:
         BGSObjectInstance Object;  // 0x0
         BGSInventoryEquipSlotIndex SlotIndex;  // 0x10
@@ -89,10 +91,31 @@ public:
     void Clear();
     unsigned int GetCount(const TESBoundObject * apObject) const;
     unsigned int GetQuestItemCount(const TESBoundObject * apObject) const;
-    const BGSInventoryItem * GetItemAt(unsigned int auiIndex) const;
+    const BGSInventoryItem *GetItemAt(unsigned int auiIndex) const { return auiIndex < DataA.QSize() ? &DataA[auiIndex] : 0; }
     unsigned int FindItemIndex(const TESBoundObject * apObject) const;
-    bool QEmpty() const;
-    unsigned int QItemCount() const;
+    bool QEmpty() const { return DataA.QEmpty(); }
+    unsigned int QItemCount() const { return DataA.QSize(); }
+
+    template <class Functor>
+    void ForEach(Functor &arFunctor) const {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(QLock());
+        DataA.ForEach(arFunctor);
+    }
+
+    template <class Functor>
+    void ForEach(const Functor &arFunctor) const {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(QLock());
+        DataA.ForEach(arFunctor);
+    }
+
+    template <class Functor>
+    void UnequipAll(Functor &arFunc) {
+        ForEach([&](BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
+            arItem.Unequip(arFunc);
+            return BSContainer::Continue;
+        });
+    }
+
     void EquipItem(TESBoundObject * apObject, unsigned int auiNumber, const ExtraDataList * apExtra, BGSEquipIndex aEquipIndex, bool abForceEquip);
     void SetEquipStateLocked(TESBoundObject * apObject, bool abLock);
     void ProcessShouldEquipItems(BSScrapArray<BSTTuple<unsigned int, unsigned int> > & arItemsToReEquipOUT);
@@ -108,14 +131,14 @@ public:
     void PoisonObject(TESBoundObject * apTargetObj, AlchemyItem * apPoison, unsigned int auiUses);
     void EnchantObject(TESBoundObject * apTargetObj, EnchantmentItem * apEnchantment);
     bool RefreshItemCharge(TESBoundObject *, float);
-    static bool StandardObjectCompareCallbackFn(TESBoundObject * apObj1, TESBoundObject * apObj2);
+    static bool StandardObjectCompareCallbackFn(TESBoundObject *apObj1, TESBoundObject *apObj2) { return apObj1 == apObj2; }
     void FindAndWriteStackDataForItem(BGSInventoryItem::StackDataCompareFunctor & arCompareFunc, BGSInventoryItem::StackDataWriteFunctor & arWriteFunc, bool abAlwaysContinue);
     void FindAndWriteStackDataForItem(TESBoundObject * apObject, BGSInventoryItem::StackDataCompareFunctor & arCompareFunc, BGSInventoryItem::StackDataWriteFunctor & arWriteFunc, bool (*apfObjCompFn)(TESBoundObject *, TESBoundObject *), bool abAlwaysContinue);
     float GetWeight(BGSInventoryList::InventoryWeightFunctor & arFunc) const;
-    static void SetPlayerPreviousWeight(float afValue);
-    static float QPlayerPreviousWeight();
+    static void SetPlayerPreviousWeight(float afValue) { fPreviousPlayerInventoryWeight = afValue; }
+    static float QPlayerPreviousWeight() { return fPreviousPlayerInventoryWeight; }
     void SetCachedWeightDirty();
-    bool GetCacheDirty();
+    bool GetCacheDirty() { return fCachedWeight == CACHED_WEIGHT_DIRTY; }
     void SetItemOwnership(TESBoundObject * apObject, unsigned int auiStackID, TESForm * apOwner);
     void SetItemOriginalReference(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahOriginalRef, bool abOverwrite, TESForm * apSpecificForm);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -123,8 +146,20 @@ public:
     void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void RemoveQuestAlias(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSRefAlias & arRefAlias);
-    BSReadWriteLock & QLock() const;
+
+    template <class Functor>
+    void QuickSort(const Functor &arFunc) {
+        ::QuickSort(DataA, arFunc);
+    }
+
+    BSReadWriteLock &QLock() const { return const_cast<BSReadWriteLock &>(RWLock); }
 protected:
+    template <class Functor>
+    void ForEach(const Functor &arFunctor) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(QLock());
+        DataA.ForEach(arFunctor);
+    }
+
     void RemoveItem(unsigned int auiIndex);
     void AddItem_PostLock(TESBoundObject * apObj, const BGSInventoryItem::Stack & arStack, unsigned int * apuiOldCount, unsigned int * apuiNewCount);
 private:

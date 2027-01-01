@@ -1,6 +1,7 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 struct hkContainerHeapAllocator;
 
@@ -19,21 +20,16 @@ enum TagType {
 };
 
 struct Header {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    bool supportsPredicates() const;
-    unsigned int m_magic1;  // 0x0
-    unsigned int m_magic2;  // 0x4
-    int m_fileInfo;  // 0x8
-    int m_version;  // 0xc
-    hkStringPtr m_sdk;  // 0x10
-    unsigned short m_numPredicates;  // 0x18
-    unsigned short m_maxpredicate;  // 0x1a
-    hkArray<unsigned short, hkContainerHeapAllocator> m_truePredicates;  // 0x20
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Header);
+    bool supportsPredicates() const { return m_version >= 5; }
+    unsigned int m_magic1;
+    unsigned int m_magic2;
+    int m_fileInfo;
+    int m_version;
+    hkStringPtr m_sdk;
+    unsigned short m_numPredicates;
+    unsigned short m_maxpredicate;
+    hkArray<unsigned short, hkContainerHeapAllocator> m_truePredicates;
 };
 
 }  // namespace hkBinaryTagfile

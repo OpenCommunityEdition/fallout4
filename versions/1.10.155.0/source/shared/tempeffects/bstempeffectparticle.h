@@ -1,5 +1,6 @@
 #pragma once
 #include "bsaudio/bssoundhandle.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"

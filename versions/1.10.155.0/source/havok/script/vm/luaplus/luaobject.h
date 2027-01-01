@@ -17,7 +17,7 @@ public:
     LuaObject();
     ~LuaObject();
     hkbInternal::lua_State * GetCState() const;
-    hkbInternal::LuaPlus::LuaState * GetState() const;
+    hkbInternal::LuaPlus::LuaState * GetState() const { return m_state; }
     hkbInternal::LuaPlus::LuaObject & operator=(const hkbInternal::LuaPlus::LuaObject &);
     bool operator==(const hkbInternal::LuaPlus::LuaObject &);
     bool operator<(const hkbInternal::LuaPlus::LuaObject &) const;
@@ -61,7 +61,7 @@ public:
     const void * GetLuaPointer() const;
     void * GetUserData() const;
     unsigned __int64 ObjLen() const;
-    unsigned __int64 StrLen() const;
+    unsigned __int64 StrLen() const { return ObjLen(); }
     int GetCount() const;
     int GetTableCount() const;
     int GetN() const;
@@ -112,7 +112,10 @@ public:
     void Unregister(const char *);
     void RegisterHelper(const char *, int (*)(hkbInternal::lua_State *), int, const void *, unsigned int, void *, unsigned int);
     void AddToLinkedList(hkbInternal::LuaPlus::LuaState *);
-    void SetInvalidObject();
+    void SetInvalidObject() {
+        m_object.t = 0;
+        m_object.v.number = 0;
+    }
     void RemoveFromLinkedList();
     void ChangeState(hkbInternal::LuaPlus::LuaState *);
     void SimplePush() const;

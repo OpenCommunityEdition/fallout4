@@ -10,9 +10,12 @@ namespace ActiveEffectFactory { struct CheckTargetArgs; }
 class TargetValueModifierEffect : public ValueModifierEffect {
 public:
     virtual float GetTargetValue() const = 0;
-    TargetValueModifierEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs & arArgs);
+
+    TargetValueModifierEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect)
+        : ValueModifierEffect(apCaster, apSpell, apEffect) {}
+
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs);
     virtual bool GetAllowMultipleCastingSourceStacking() const;
 protected:
     virtual void Start();
@@ -20,32 +23,32 @@ protected:
 
 class RallyEffect : public TargetValueModifierEffect {
 public:
-    RallyEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    RallyEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : TargetValueModifierEffect(apCaster, apSpell, apEffect) {}
     virtual float GetTargetValue() const;
 };
 
 class DemoralizeEffect : public TargetValueModifierEffect {
 public:
-    DemoralizeEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    DemoralizeEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : TargetValueModifierEffect(apCaster, apSpell, apEffect) {}
     virtual float GetTargetValue() const;
 };
 
 class TurnUndeadEffect : public DemoralizeEffect {
 public:
-    TurnUndeadEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs & arArgs);
+    TurnUndeadEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : DemoralizeEffect(apCaster, apSpell, apEffect) {}
+    static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs &arArgs);
 };
 
 class BanishEffect : public DemoralizeEffect {
 public:
-    BanishEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    BanishEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : DemoralizeEffect(apCaster, apSpell, apEffect) {}
 protected:
     virtual void Start();
 };
 
 class CalmEffect : public TargetValueModifierEffect {
 public:
-    CalmEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    CalmEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : TargetValueModifierEffect(apCaster, apSpell, apEffect) {}
     virtual float GetTargetValue() const;
 protected:
     virtual void Start();
@@ -53,7 +56,7 @@ protected:
 
 class FrenzyEffect : public TargetValueModifierEffect {
 public:
-    FrenzyEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    FrenzyEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : TargetValueModifierEffect(apCaster, apSpell, apEffect) {}
     virtual float GetTargetValue() const;
 protected:
     virtual void Start();

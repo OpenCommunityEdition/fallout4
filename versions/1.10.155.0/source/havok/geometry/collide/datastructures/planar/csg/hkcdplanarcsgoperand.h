@@ -1,9 +1,10 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 #include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
 class hkBitField;
 class hkClass;
@@ -16,45 +17,35 @@ class hkcdPlanarGeometryPlanesCollection;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 template <class T, int U, class V> struct hkHandle;
-namespace hkcdPlanarGeometryPrimitives { template <class T> class CollectionManager; }
+namespace hkcdPlanarGeometryPrimitives { template <class COLLECTION> class CollectionManager; }
 
 class hkcdPlanarCsgOperand : public hkReferencedObject {
 public:
     struct GeomSource {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GeomSource);
+        static const hkClass &staticClass();
         GeomSource(hkFinishLoadedObjectFlag);
         GeomSource(const hkcdPlanarCsgOperand &, const int);
         GeomSource();
         ~GeomSource();
-        static const hkInternalClassMember Members[0];
-        hkRefPtr<hkcdPlanarGeometry> m_geometry;  // 0x0
-        int m_materialOffset;  // 0x8
-        int m_numMaterialIds;  // 0xc
-        unsigned int m_flipPolygons;  // 0x10
+        static const hkInternalClassMember Members[];
+        hkRefPtr<hkcdPlanarGeometry> m_geometry;
+        int m_materialOffset;
+        int m_numMaterialIds;
+        unsigned int m_flipPolygons;
     };
     typedef hkcdPlanarGeometryPlanesCollection PlanesCollection;
     typedef hkcdPlanarGeometryPrimitives::CollectionManager<hkcdPlanarGeometryPolygonCollection> PolyCollManager;
     typedef hkcdPlanarGeometryPrimitives::CollectionManager<hkcdConvexCellsCollection> CellCollManager;
     typedef hkcdPlanarGeometryPrimitives::CollectionManager<hkcdPlanarSolid::ArrayMgr> ArrayCollManager;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdPlanarCsgOperand);
+    static const hkClass &staticClass();
     hkcdPlanarCsgOperand(hkFinishLoadedObjectFlag);
     hkcdPlanarCsgOperand();
     virtual ~hkcdPlanarCsgOperand();
-    hkcdConvexCellsTree3D * getOrCreateConvexCellTree(bool, bool);
-    hkcdPlanarGeometryPlanesCollection * accessPlanesCollection();
-    const hkcdPlanarGeometryPlanesCollection * getPlanesCollection() const;
+    hkcdConvexCellsTree3D *getOrCreateConvexCellTree(bool, bool);
+    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection();
+    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
     void setPlanesCollection(const hkcdPlanarGeometryPlanesCollection *, const int *);
     void shiftPlaneIds(int);
     void simplifyFromBoundaries();
@@ -70,28 +61,28 @@ public:
 protected:
     void collectUsedPlaneIds(hkBitField &) const;
 public:
-    const hkcdPlanarGeometry * getGeometry() const;
-    hkcdPlanarGeometry * accessGeometry();
+    const hkcdPlanarGeometry *getGeometry() const;
+    hkcdPlanarGeometry *accessGeometry();
     void setGeometry(hkcdPlanarGeometry *);
-    const hkcdPlanarGeometry * getDanglingGeometry() const;
-    hkcdPlanarGeometry * accessDanglingGeometry();
+    const hkcdPlanarGeometry *getDanglingGeometry() const;
+    hkcdPlanarGeometry *accessDanglingGeometry();
     void setDanglingGeometry(hkcdPlanarGeometry *);
-    const hkcdPlanarSolid * getSolid() const;
-    hkcdPlanarSolid * accessSolid();
+    const hkcdPlanarSolid *getSolid() const;
+    hkcdPlanarSolid *accessSolid();
     void setSolid(hkcdPlanarSolid *);
-    const hkcdConvexCellsTree3D * getRegions() const;
-    hkcdConvexCellsTree3D * accessRegions();
+    const hkcdConvexCellsTree3D *getRegions() const;
+    hkcdConvexCellsTree3D *accessRegions();
     void setRegions(hkcdConvexCellsTree3D *);
-    hkcdPlanarCsgOperand::GeomSource * addGeometrySource(const hkcdPlanarCsgOperand::GeomSource &);
-    void appendGeometrySources(const hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator> &, bool);
-    const hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator> & getGeometrySources() const;
-    hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator> & accessGeometrySources();
+    GeomSource *addGeometrySource(const GeomSource &);
+    void appendGeometrySources(const hkArray<GeomSource, hkContainerHeapAllocator> &, bool);
+    const hkArray<GeomSource, hkContainerHeapAllocator> &getGeometrySources() const;
+    hkArray<GeomSource, hkContainerHeapAllocator> &accessGeometrySources();
     void removeGeometrySources();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hkRefPtr<hkcdPlanarGeometry> m_geometry;  // 0x10
-    hkRefPtr<hkcdPlanarGeometry> m_danglingGeometry;  // 0x18
-    hkRefPtr<hkcdPlanarSolid> m_solid;  // 0x20
-    hkArray<hkcdPlanarCsgOperand::GeomSource, hkContainerHeapAllocator> m_geomSources;  // 0x28
-    hkRefPtr<hkcdConvexCellsTree3D> m_regions;  // 0x38
+    hkRefPtr<hkcdPlanarGeometry> m_geometry;
+    hkRefPtr<hkcdPlanarGeometry> m_danglingGeometry;
+    hkRefPtr<hkcdPlanarSolid> m_solid;
+    hkArray<GeomSource, hkContainerHeapAllocator> m_geomSources;
+    hkRefPtr<hkcdConvexCellsTree3D> m_regions;
 };

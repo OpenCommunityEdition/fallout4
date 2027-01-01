@@ -20,8 +20,13 @@ namespace Render {
 struct VectorGlyphKey {
     VectorGlyphKey(Scaleform::Render::FontCacheHandle *, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
     VectorGlyphKey();
-    unsigned __int64 GetHashValue() const;
-    bool operator==(const Scaleform::Render::VectorGlyphKey &) const;
+    unsigned __int64 GetHashValue() const {
+        return (UPInt)pFont ^ ((UPInt)pFont >> 6) ^ (UPInt)GlyphIndex ^ (UPInt)HintedVector ^ (UPInt)HintedRaster ^ (UPInt)Flags ^ (UPInt)Outline;
+    }
+    bool operator==(const VectorGlyphKey &key) const {
+        return pFont == key.pFont && GlyphIndex == key.GlyphIndex && HintedVector == key.HintedVector &&
+               HintedRaster == key.HintedRaster && Flags == key.Flags && Outline == key.Outline;
+    }
     Scaleform::Render::FontCacheHandle * pFont;  // 0x0
     unsigned short GlyphIndex;  // 0x8
     unsigned char HintedVector;  // 0xa
@@ -32,8 +37,8 @@ struct VectorGlyphKey {
 
 struct VectorGlyphShape : public Scaleform::Render::MeshProvider_KeySupport, public Scaleform::ListNode<Scaleform::Render::VectorGlyphShape> {
     struct PtrHashFunctor {
-        unsigned __int64 operator()(const Scaleform::Render::VectorGlyphKey &) const;
-        unsigned __int64 operator()(const Scaleform::Render::VectorGlyphShape *) const;
+        unsigned __int64 operator()(const VectorGlyphKey &data) const { return data.GetHashValue(); }
+        unsigned __int64 operator()(const VectorGlyphShape *data) const { return data->GetHashValue(); }
     };
     VectorGlyphShape(Scaleform::Render::GlyphCache *);
     VectorGlyphShape();
@@ -48,7 +53,7 @@ struct VectorGlyphShape : public Scaleform::Render::MeshProvider_KeySupport, pub
     virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
     virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
-    unsigned __int64 GetHashValue() const;
+    unsigned __int64 GetHashValue() const { return Key.GetHashValue(); }
     bool operator==(const Scaleform::Render::VectorGlyphShape &) const;
     bool generateNullVectorMesh(Scaleform::Render::VertexOutput *);
     Scaleform::Render::VectorGlyphKey Key;  // 0x38
@@ -57,6 +62,8 @@ struct VectorGlyphShape : public Scaleform::Render::MeshProvider_KeySupport, pub
     Scaleform::Render::Rect<float> Bounds;  // 0x60
     Scaleform::Render::GlyphCache * pCache;  // 0x70
 };
+
+inline bool operator==(const VectorGlyphShape *a, const VectorGlyphKey &b) { return a->Key == b; }
 
 struct GlyphRasterEnt {
     float Coord[4];  // 0x0
@@ -215,12 +222,12 @@ public:
     void AddNotifier(Scaleform::Render::TextNotifier *);
     void SetInUseList(bool);
     void SetInPinList(bool);
-    void ClearInList();
+    void ClearInList() { Flags &= ~0x6; }
     bool IsInUseList() const;
     bool IsInPinList() const;
     bool IsInList() const;
-    bool HasVectorGlyphs() const;
-    bool HasDistanceField() const;
+    bool HasVectorGlyphs() const { return (Flags >> 6) & 1; }
+    bool HasDistanceField() const { return (Flags >> 9) & 1; }
     void PinSlots();
     void UnpinSlots();
     void OnEvictSlots();
@@ -229,20 +236,23 @@ public:
     Scaleform::Render::Fence * GetLatestFence() const;
     bool NeedsUpdate(const Scaleform::Render::MatrixPoolImpl::HMatrix &, const Scaleform::Render::Matrix4x4<float> &, const Scaleform::Render::Viewport &, const Scaleform::Render::TextFieldParam &) const;
     bool CreateMeshData(const Scaleform::Render::TextLayout *, Scaleform::Render::Renderer2DImpl *, const Scaleform::Render::MatrixPoolImpl::HMatrix &, const Scaleform::Render::Matrix4x4<float> &, const Scaleform::Render::Viewport &, unsigned int);
-    bool IsCreated() const;
-    float GetHeightRatio() const;
+    bool IsCreated() const { return (Flags >> 5) & 1; }
+    float GetHeightRatio() const { return HeightRatio; }
     virtual unsigned int GetLayerCount() const;
     virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int);
-    virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
+    virtual unsigned int GetFillCount(unsigned int, unsigned int) const { return 1; }
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
     virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
-    void Pin();
-    void Unpin();
-    Scaleform::Render::TextPrimitiveBundle * GetBundle() const;
-    void ClearBundle();
+    void Pin() { ++PinCount; }
+    void Unpin() { --PinCount; }
+    Scaleform::Render::TextPrimitiveBundle * GetBundle() const { return pBundle; }
+    void ClearBundle() {
+        pBundle = 0;
+        pBundleEntry = 0;
+    }
     void SetBundle(Scaleform::Render::TextPrimitiveBundle *, Scaleform::Render::BundleEntry *);
     Scaleform::Render::MeshUseStatus GetMeshUseStatus() const;
-    bool HasMask() const;
+    bool HasMask() const { return (Flags >> 8) & 1; }
     Scaleform::Render::MatrixPoolImpl::HMatrix UpdateMaskClearBounds(Scaleform::Render::MatrixPoolImpl::HMatrix);
     Scaleform::Render::MatrixPoolImpl::HMatrix GetMaskClearBounds() const;
     static unsigned int CalcVectorParams(Scaleform::Render::TextMeshLayer &, const Scaleform::Render::TextMeshEntry &, const Scaleform::Render::Matrix2x4<float> &, float, const Scaleform::Render::MatrixPoolImpl::HMatrix &, Scaleform::Render::Renderer2DImpl *, unsigned int, float *);

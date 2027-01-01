@@ -1,5 +1,7 @@
 #pragma once
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/animation/animation/animation/hkaanimationbinding.h"
+#include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasedefs.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -17,12 +19,7 @@ public:
         float m_time;  // 0x0
         int m_eventId;  // 0x4
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAnimationBindingWithTriggers);
     virtual ~hkbAnimationBindingWithTriggers();
     hkRefPtr<hkaAnimationBinding> m_binding;  // 0x10
     hkArray<hkbAnimationBindingWithTriggers::Trigger, hkContainerHeapAllocator> m_triggers;  // 0x18
@@ -31,12 +28,7 @@ public:
 
 class hkbAnimationBindingSet : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAnimationBindingSet);
     virtual ~hkbAnimationBindingSet();
     void clear();
     hkArray<hkbAnimationBindingWithTriggers *, hkContainerHeapAllocator> m_bindings;  // 0x10

@@ -10,21 +10,21 @@ protected:
     virtual void DoPlay() = 0;
     virtual void DoPause() = 0;
     virtual void DoFinish(bool) = 0;
-    virtual void DoApplyDuckingAttenuation(unsigned short ausDucking);
-    virtual void DoClearDucking();
-    virtual void DoPrepare();
+    virtual void DoApplyDuckingAttenuation(unsigned short ausDucking) {}
+    virtual void DoClearDucking() {}
+    virtual void DoPrepare() {}
 public:
     virtual ~BSIMusicType();
 protected:
-    void SetTypeStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus);
-    bool GetFlag(unsigned int auiFlag) const;
+    void SetTypeStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus) { eTypeStatus = aeNewStatus; }
+    bool GetFlag(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
     void SetFlag(unsigned int auiFlag, bool abValue);
     unsigned int GetFlags() const;
 public:
     BSIMusicType();
-    unsigned char QPriority() const;
+    unsigned char QPriority() const { return ucPriority; }
     void SetPriority(unsigned char);
-    unsigned short QDucksOtherMusicBy() const;
+    unsigned short QDucksOtherMusicBy() const { return usDucksOtherMusicBy; }
     void SetDucksOtherMusicBy(unsigned short);
     void Update();
     void Prepare();
@@ -33,11 +33,11 @@ public:
     void Finish(bool abImmediate);
     void ApplyDuckingAttenuation(unsigned short ausDucking);
     void ClearDucking();
-    bool QInactive() const;
-    bool QPlaying() const;
-    bool QPaused() const;
-    bool QFinishing() const;
-    bool QFinished() const;
+    bool QInactive() const { return eTypeStatus == BSIMusicTrack::MS_INACTIVE; }
+    bool QPlaying() const { return eTypeStatus == BSIMusicTrack::MS_PLAYING; }
+    bool QPaused() const { return eTypeStatus == BSIMusicTrack::MS_PAUSED; }
+    bool QFinishing() const { return eTypeStatus == BSIMusicTrack::MS_FINISHING; }
+    bool QFinished() const { return eTypeStatus == BSIMusicTrack::MS_FINISHED; }
     bool QPlaysOnce() const;
     bool QAbruptTransition() const;
     bool QCycleTracks() const;

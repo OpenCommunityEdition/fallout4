@@ -34,7 +34,7 @@ public:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     TimerEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
-    virtual const char * GetEventName() const;
+    virtual const char * GetEventName() const { return "TimerEvent"; }
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
 public:
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> clone();

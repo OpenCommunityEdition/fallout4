@@ -20,62 +20,37 @@ enum hkbSceneModifierIndexEnum {
 class hkbSceneModifier : public hkReferencedObject {
 public:
     virtual void modify(hkbSceneCharacters &, float) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSceneModifier);
 };
 
 class hkbAttachmentSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbAttachmentSceneModifier();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAttachmentSceneModifier);
+    hkbAttachmentSceneModifier() : m_attachmentManager(0) {}
     virtual void modify(hkbSceneCharacters &, float);
     hkbAttachmentManager * m_attachmentManager;  // 0x10
 };
 
 class hkbAttachmentFixupSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbAttachmentFixupSceneModifier();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAttachmentFixupSceneModifier);
+    hkbAttachmentFixupSceneModifier() : m_attachmentManager(0) {}
     virtual void modify(hkbSceneCharacters &, float);
     hkbAttachmentManager * m_attachmentManager;  // 0x10
 };
 
 class hkbRagdollSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbRagdollSceneModifier();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbRagdollSceneModifier);
+    hkbRagdollSceneModifier() : m_physicsInterface(0) {}
     virtual void modify(hkbSceneCharacters &, float);
     hkbPhysicsInterface * m_physicsInterface;  // 0x10
 };
 
 class hkbCharacterControllerSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterControllerSceneModifier();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterControllerSceneModifier);
+    hkbCharacterControllerSceneModifier() : m_physicsInterface(0), m_stepPhysicsOnlyIfNecessary(false) {}
     virtual void modify(hkbSceneCharacters &, float);
     hkbPhysicsInterface * m_physicsInterface;  // 0x10
     bool m_stepPhysicsOnlyIfNecessary;  // 0x18
@@ -83,45 +58,25 @@ public:
 
 class hkbFootIkSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkSceneModifier);
     virtual void modify(hkbSceneCharacters &, float);
 };
 
 class hkbHandIkSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkSceneModifier);
     virtual void modify(hkbSceneCharacters &, float);
 };
 
 class hkbHandIkFixupSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkFixupSceneModifier);
     virtual void modify(hkbSceneCharacters &, float);
 };
 
 class hkbDockingSceneModifier : public hkbSceneModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDockingSceneModifier);
     virtual void modify(hkbSceneCharacters &, float);
 };
 

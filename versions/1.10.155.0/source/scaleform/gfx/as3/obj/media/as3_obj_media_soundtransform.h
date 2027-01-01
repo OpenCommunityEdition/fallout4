@@ -15,6 +15,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_media {
+
+extern const Scaleform::GFx::AS3::TypeInfo SoundTransformTI;
+
+}  // namespace fl_media
+
 namespace Instances {
 
 namespace fl_media {
@@ -38,7 +44,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::SoundTransform SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::SoundTransform ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::SoundTransformTI; }
 protected:
     SoundTransform(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

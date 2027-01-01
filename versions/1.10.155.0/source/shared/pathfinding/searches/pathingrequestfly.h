@@ -21,17 +21,17 @@ public:
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     void SetRef(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahRef);
-    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & QRef() const;
-    void SetIdle(const TESIdleForm * apIdle);
-    const TESIdleForm * QIdle() const;
-    void SetIdleTargetSpeed(float afSpeed);
+    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & QRef() const { return hRef; }
+    void SetIdle(const TESIdleForm * apIdle) { pIdle = apIdle; }
+    const TESIdleForm * QIdle() const { return pIdle; }
+    void SetIdleTargetSpeed(float afSpeed) { fIdleTargetSpeed = afSpeed; }
     const float QIdleTargetSpeed() const;
-    void SetUseHeightOffset(bool abUseOffset);
-    const bool QUseHeightOffset() const;
-    void SetHeightOffsetMin(float afOffset);
-    const float QHeightOffsetMin() const;
-    void SetHeightOffsetMax(float afOffset);
-    const float QHeightOffsetMax() const;
+    void SetUseHeightOffset(bool abUseOffset) { bUseHeightOffset = abUseOffset; }
+    const bool QUseHeightOffset() const { return bUseHeightOffset; }
+    void SetHeightOffsetMin(float afOffset) { fHeightOffsetMin = afOffset; }
+    const float QHeightOffsetMin() const { return fHeightOffsetMin; }
+    void SetHeightOffsetMax(float afOffset) { fHeightOffsetMax = afOffset; }
+    const float QHeightOffsetMax() const { return fHeightOffsetMax; }
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x140
     const TESIdleForm * pIdle;  // 0x148

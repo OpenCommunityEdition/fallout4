@@ -25,5 +25,5 @@ enum ANIM_GROUP_WEAPON_ENUM {
 };
 
 struct ANIM_GROUP_INFO {
-    const char * pName;  // 0x0
+    const char *pName;
 };

@@ -5,43 +5,44 @@
 #include "havok/common/base/math/vector/hkvector4dcomparison.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
-template <int T>
+template <int N>
 struct hkMxVectorfStorage {
-    hkVector4f v[T];
+    hkVector4f v[N];
 };
 
-template <int T>
+template <int N>
 struct hkMxVectordStorage {
-    hkVector4d v[T];
+    hkVector4d v[N];
 };
 
-template <int T>
+template <int N>
 struct hkMxSinglefStorage {
     hkVector4f s;
 };
 
-template <int T>
+template <int N>
 struct hkMxRealfStorage {
-    hkSimdFloat32 r[T];
+    hkSimdFloat32 r[N];
 };
 
-template <int T>
+template <int N>
 struct hkMxRealdStorage {
-    hkSimdDouble64 r[T];
+    hkSimdDouble64 r[N];
 };
 
-template <int T>
+template <int N>
 struct hkMxMaskfStorage {
-    hkVector4fComparison c[T];
+    hkVector4fComparison c[N];
 };
 
-template <int T>
+template <int N>
 struct hkMxMaskdStorage {
-    hkVector4dComparison c[T];
+    hkVector4dComparison c[N];
 };
 
-template <int T>
+template <int N>
 struct hkMxHalf8Storage {
-    // TODO h: its type differs between instantiations, such as hkHalf[8]
+    hkHalf h[8];
 };

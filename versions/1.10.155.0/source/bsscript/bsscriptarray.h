@@ -1,53 +1,56 @@
 #pragma once
+#include <utility>
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscriptvariable.h"
 #include "bssystem/bstsmartpointer.h"
 
+class BSFixedString;
 class BSStorage;
 class BSTArrayHeapAllocator;
 template <class T> class BSTScrapSet;
 template <class T> class BSTThreadScrapFunction;
-namespace BSScript { class Array; class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Variable; }
+namespace BSScript { class Array; class ErrorLogger; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class Variable; }
 
 namespace BSScript {
 
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-    const BSScript::TypeInfo & QType() const;
-    void Lock() const;
-    void Unlock() const;
-    unsigned int QElementCount() const;
-    const BSScript::Variable & GetElementViaIndex(unsigned int auiIndex) const;
-    BSScript::Variable & GetElementViaIndex(unsigned int auiIndex);
-    void AddElement(const BSScript::Variable & arNewValue);
-    void AddElement(BSScript::Variable && arNewValue);
-    void AddElements(const BSScript::Variable & aNewValue, unsigned int auiCount);
-    void InsertElement(unsigned int auiPos, const BSScript::Variable & arNewValue);
-    void InsertElement(unsigned int auiPos, BSScript::Variable && arNewValue);
-    void RemoveElements(unsigned int auiPos, unsigned int auiCount);
-    void RemoveLastElement();
-    void ClearElements();
-    void CastToString(char * asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
-    void PreSave(BSScript::IVMSaveLoadInterface & arSaveLoadInterface) const;
-    bool SaveArray(BSStorage & arStorage, const BSScript::IVMSaveLoadInterface & aSaveLoadInterface, const BSScript::IVirtualMachine & aVM) const;
-    static bool SaveEmptyArray(BSStorage &, const BSScript::IVMSaveLoadInterface &);
-    static bool LoadArray(BSScript::Array * apArrayToLoad, unsigned int auiElementCount, const BSStorage & arStorage, const BSScript::IVMSaveLoadInterface & aSaveLoadInterface, BSScript::IVirtualMachine & arVM, bool & arbDataValid);
+    const TypeInfo &QType() const { return ElementType; }
+    void Lock() const { ElementsLock.Lock(); }
+    void Unlock() const { ElementsLock.Unlock(); }
+    unsigned int QElementCount() const { return ElementsA.QSize(); }
+    const Variable &GetElementViaIndex(unsigned int auiIndex) const { return ElementsA[auiIndex]; }
+    Variable &GetElementViaIndex(unsigned int auiIndex) { return ElementsA[auiIndex]; }
+    void AddElement(const Variable &arNewValue) { ElementsA.Add(arNewValue); }
+    void AddElement(Variable &&arNewValue) { ElementsA.Add(std::move(arNewValue)); }
+    void AddElements(const Variable &aNewValue, unsigned int auiCount) { ElementsA.AddN(aNewValue, auiCount); }
+    void InsertElement(unsigned int auiPos, const Variable &arNewValue) { ElementsA.Insert(auiPos, arNewValue); }
+    void InsertElement(unsigned int auiPos, Variable &&arNewValue) { ElementsA.Insert(auiPos, std::move(arNewValue)); }
+    void RemoveElements(unsigned int auiPos, unsigned int auiCount) { ElementsA.Remove(auiPos, auiCount); }
+    void RemoveLastElement() { ElementsA.RemoveLast(); }
+    void ClearElements() { ElementsA.Clear(); }
+    void CastToString(char *asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
+    void PreSave(IVMSaveLoadInterface &arSaveLoadInterface) const;
+    bool SaveArray(BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface, const IVirtualMachine &aVM) const;
+    static bool SaveEmptyArray(BSStorage &, const IVMSaveLoadInterface &);
+    static bool LoadArray(Array *apArrayToLoad, unsigned int auiElementCount, const BSStorage &arStorage, const IVMSaveLoadInterface &aSaveLoadInterface, IVirtualMachine &arVM, bool &arbDataValid);
 private:
-    Array(const BSScript::Array &);
-    Array(const BSScript::TypeInfo & aType, unsigned int auiElementCount);
-    BSScript::Array & operator=(const BSScript::Array &);
+    Array(const Array &);
+    Array(const TypeInfo &aType, unsigned int auiElementCount);
+    Array &operator=(const Array &);
     void ClearRefVariables();
     void ClearCircularRefsToSelf();
-    unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> & arCountedObjects, unsigned int auiRecursionLeft) const;
-    void DumpToLogIfObjIs(BSScript::ErrorLogger & arLogger, const BSTThreadScrapFunction<bool __cdecl(BSScript::Object const &)> & aPredicate, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> & aNameGenerator) const;
+    unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> &arCountedObjects, unsigned int auiRecursionLeft) const;
+    void DumpToLogIfObjIs(ErrorLogger &arLogger, const BSTThreadScrapFunction<bool __cdecl(Object const &)> &aPredicate, const BSTThreadScrapFunction<void __cdecl(BSFixedString &)> &aNameGenerator) const;
 public:
     static const unsigned int uiMaxArraySizeC;
 private:
-    BSScript::TypeInfo ElementType;  // 0x8
-    BSSpinLock ElementsLock;  // 0x10
-    BSTArray<BSScript::Variable, BSTArrayHeapAllocator> ElementsA;  // 0x18
+    TypeInfo ElementType;
+    mutable BSSpinLock ElementsLock;
+    BSTArray<Variable, BSTArrayHeapAllocator> ElementsA;
 };
 
 }  // namespace BSScript

@@ -9,14 +9,9 @@ struct hkInternalClassMember;
 
 class hkaDirectionalReferenceFrame : public hkaParameterizedReferenceFrame {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaDirectionalReferenceFrame);
     static const hkClass & staticClass();
-    hkaDirectionalReferenceFrame(hkFinishLoadedObjectFlag);
+    hkaDirectionalReferenceFrame(hkFinishLoadedObjectFlag flag) : hkaParameterizedReferenceFrame(flag) {}
     hkaDirectionalReferenceFrame(const hkaDefaultAnimatedReferenceFrame *);
     hkaDirectionalReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &);
     virtual void getParameters(hkVector4f &) const;

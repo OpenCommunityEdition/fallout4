@@ -24,10 +24,12 @@ class TESObjectREFR;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureFlee : public BGSProcedureTyped<BGSProcedureBase, &kProcedureFleeParamTypes> {
+extern const BGSProcedureParamInfo kProcedureFleeParamTypes[];
+
+class BGSProcedureFlee : public BGSProcedureTyped<BGSProcedureBase, kProcedureFleeParamTypes> {
 public:
-    BGSProcedureFlee();
-    virtual ~BGSProcedureFlee();
+    BGSProcedureFlee() {}
+    virtual ~BGSProcedureFlee() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
     static void InitSDM();
@@ -51,8 +53,8 @@ protected:
     NiPoint3 CalculateFleePointInterior(Actor * apActor, TESObjectREFR * aptarget, bool abusedoor);
     NiPoint3 CalculateFleePointExterior(Actor * apActor, TESObjectREFR * aptarget, bool abusedoor);
     bool FindTeleportDoor(Actor * apActor, TESObjectREFR * apThreat);
-    bool GetFleeSucceeded();
-    void SetFleeSucceeded(bool abflag);
+    bool GetFleeSucceeded() { return bFleeSucceeded; }
+    void SetFleeSucceeded(bool abflag) { bFleeSucceeded = abflag; }
     void UpdateAvoidedRefList(Actor &);
     bool IsFleeListEmpty();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetClosestAvoidedRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);

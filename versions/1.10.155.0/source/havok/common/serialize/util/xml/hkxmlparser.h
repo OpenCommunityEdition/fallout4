@@ -1,7 +1,8 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkStreamReader;
 struct hkContainerHeapAllocator;
@@ -19,79 +20,52 @@ public:
         MAX_ID,
     };
     struct Attribute {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkStringPtr name;  // 0x0
-        hkStringPtr value;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Attribute);
+        hkStringPtr name;
+        hkStringPtr value;
     };
+    struct StartElement;
+    struct EndElement;
+    struct Characters;
     struct Node : public hkReferencedObject {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        Node(hkXmlParser::NodeType);
-        hkXmlParser::StartElement * asStart();
-        hkXmlParser::EndElement * asEnd();
-        hkXmlParser::Characters * asCharacters();
-        hkXmlParser::NodeType type;  // 0x10
+        HK_DECLARE_CLASS_ALLOCATOR(Node);
+        Node(NodeType);
+        StartElement *asStart();
+        EndElement *asEnd();
+        Characters *asCharacters();
+        NodeType type;
     };
-    struct StartElement : public hkXmlParser::Node {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct StartElement : public Node {
+        HK_DECLARE_CLASS_ALLOCATOR(StartElement);
         StartElement(const char *);
-        const char * getAttribute(const char *, const char *) const;
-        hkStringPtr name;  // 0x18
-        hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator> attributes;  // 0x20
+        const char *getAttribute(const char *, const char *) const;
+        hkStringPtr name;
+        hkArray<Attribute, hkContainerHeapAllocator> attributes;
     };
-    struct EndElement : public hkXmlParser::Node {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct EndElement : public Node {
+        HK_DECLARE_CLASS_ALLOCATOR(EndElement);
         EndElement(const char *);
-        hkStringPtr name;  // 0x18
+        hkStringPtr name;
     };
-    struct Characters : public hkXmlParser::Node {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct Characters : public Node {
+        HK_DECLARE_CLASS_ALLOCATOR(Characters);
         Characters(const char *, int);
         Characters(const char *);
         hkResult canonicalize(const char *);
-        hkStringPtr text;  // 0x18
+        hkStringPtr text;
     };
-    typedef hkTree<hkRefPtr<hkXmlParser::Node> > Tree;
-    virtual hkResult nextNode(hkXmlParser::Node **, hkStreamReader *);
-    virtual void putBack(hkXmlParser::Node *);
-    virtual hkResult expandNode(hkXmlParser::StartElement *, hkTree<hkRefPtr<hkXmlParser::Node> > &, hkStreamReader *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    typedef hkTree<hkRefPtr<Node> > Tree;
+    virtual hkResult nextNode(Node **, hkStreamReader *);
+    virtual void putBack(Node *);
+    virtual hkResult expandNode(StartElement *, hkTree<hkRefPtr<Node> > &, hkStreamReader *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkXmlParser);
     hkXmlParser();
     virtual ~hkXmlParser();
-    hkResult parse(hkTree<hkRefPtr<hkXmlParser::Node> > &, hkStreamReader *);
+    hkResult parse(hkTree<hkRefPtr<Node> > &, hkStreamReader *);
     static int translateEntities(char *, const char *);
     static int canonicalize(char *, const char *, const char *);
-    const char * getLastError() const;
+    const char *getLastError() const;
 protected:
-    hkArray<hkXmlParser::Node *, hkContainerHeapAllocator> m_pendingNodes;  // 0x10
-    hkStringPtr m_lastError;  // 0x20
+    hkArray<Node *, hkContainerHeapAllocator> m_pendingNodes;
+    hkStringPtr m_lastError;
 };

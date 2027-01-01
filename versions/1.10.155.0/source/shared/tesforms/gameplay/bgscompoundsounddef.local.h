@@ -6,54 +6,54 @@ class BGSSoundDescriptorForm;
 class TESForm;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ResolveDescriptorFormsFunctor {
-    ResolveDescriptorFormsFunctor(const `anonymous-namespace'::ResolveDescriptorFormsFunctor &);
+    ResolveDescriptorFormsFunctor(const ResolveDescriptorFormsFunctor &);
 public:
     ResolveDescriptorFormsFunctor(TESForm *);
     void SwapResults(BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> &);
     BSContainer::ForEachResult operator()(BGSSoundDescriptorForm *);
 private:
-    `anonymous-namespace'::ResolveDescriptorFormsFunctor & operator=(const `anonymous-namespace'::ResolveDescriptorFormsFunctor &);
-    TESForm * pOwner;  // 0x0
-    BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> kResolvedForms;  // 0x8
+    ResolveDescriptorFormsFunctor &operator=(const ResolveDescriptorFormsFunctor &);
+    TESForm *pOwner;
+    BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> kResolvedForms;
 };
 
 class AudibilityTestFunctor {
-    AudibilityTestFunctor(const `anonymous-namespace'::AudibilityTestFunctor &);
+    AudibilityTestFunctor(const AudibilityTestFunctor &);
 public:
     AudibilityTestFunctor(float);
     bool QAudible() const;
     BSContainer::ForEachResult operator()(const BGSSoundDescriptorForm *);
 private:
-    `anonymous-namespace'::AudibilityTestFunctor & operator=(const `anonymous-namespace'::AudibilityTestFunctor &);
-    float fDistance;  // 0x0
-    bool bAudible;  // 0x4
+    AudibilityTestFunctor &operator=(const AudibilityTestFunctor &);
+    float fDistance;
+    bool bAudible;
 };
 
 class MaxAudibleDistanceFunctor {
-    MaxAudibleDistanceFunctor(const `anonymous-namespace'::MaxAudibleDistanceFunctor &);
+    MaxAudibleDistanceFunctor(const MaxAudibleDistanceFunctor &);
 public:
     MaxAudibleDistanceFunctor();
     float QMaxDistance() const;
     BSContainer::ForEachResult operator()(const BGSSoundDescriptorForm *);
 private:
-    `anonymous-namespace'::MaxAudibleDistanceFunctor & operator=(const `anonymous-namespace'::MaxAudibleDistanceFunctor &);
-    float fMaxDistance;  // 0x0
+    MaxAudibleDistanceFunctor &operator=(const MaxAudibleDistanceFunctor &);
+    float fMaxDistance;
 };
 
 class HasChildFormFunctor {
-    HasChildFormFunctor(const `anonymous-namespace'::HasChildFormFunctor &);
+    HasChildFormFunctor(const HasChildFormFunctor &);
 public:
     HasChildFormFunctor(const TESForm *, unsigned int);
     bool QHasChildForm() const;
     BSContainer::ForEachResult operator()(const BGSSoundDescriptorForm *);
 private:
-    `anonymous-namespace'::HasChildFormFunctor & operator=(const `anonymous-namespace'::HasChildFormFunctor &);
-    const TESForm * pFormToCheckFor;  // 0x0
-    const unsigned int uiRecurseLimit;  // 0x8
-    bool bFound;  // 0xc
+    HasChildFormFunctor &operator=(const HasChildFormFunctor &);
+    const TESForm *pFormToCheckFor;
+    const unsigned int uiRecurseLimit;
+    bool bFound;
 };
 
-}  // namespace `anonymous-namespace'
+}

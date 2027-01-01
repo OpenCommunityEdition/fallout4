@@ -18,11 +18,11 @@ public:
     BGSAssociationType();
     virtual ~BGSAssociationType();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
-    const char * GetAssociationLabel(BGSAssociationType::MEMBER aeMember, SEX aeSex) const;
-    bool QFamilyAssociation() const;
-    static const unsigned int uiTypeID;
+    virtual bool Load(TESFile *apFile);
+    const char *GetAssociationLabel(BGSAssociationType::MEMBER aeMember, SEX aeSex) const;
+    bool QFamilyAssociation() const { return uiFlags & 1; }
+    static const unsigned int uiTypeID = ASTP_ID;
 protected:
-    BSFixedStringCS pAssociationLabel[2][2];  // 0x20
-    unsigned int uiFlags;  // 0x40
+    BSFixedStringCS pAssociationLabel[2][2];
+    unsigned int uiFlags;
 };

@@ -13,20 +13,20 @@ class NiStream;
 
 class NiPSysSpawnModifier : public NiPSysModifier {
 public:
-    virtual void SpawnParticles(float fCurrentTime, float fSpawnTime, unsigned short usOldIndex, NiParticleSystem * pkOldPSystem, const NiPoint3 * apOldPositions, const NiColorA * apOldColors);
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysSpawnModifier * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual void SpawnParticles(float fCurrentTime, float fSpawnTime, unsigned short usOldIndex, NiParticleSystem *pkOldPSystem, const NiPoint3 *apOldPositions, const NiColorA *apOldColors);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysSpawnModifier *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysSpawnModifier();
 public:
-    NiPSysSpawnModifier(const char * pcName, unsigned short usNumSpawnGenerations, float fPercentageSpawned, unsigned short usMinNumToSpawn, unsigned short usMaxNumToSpawn, float fSpawnSpeedChaos, float fSpawnDirChaos, float fLifeSpan, float fLifeSpanVar);
+    NiPSysSpawnModifier(const char *pcName, unsigned short usNumSpawnGenerations, float fPercentageSpawned, unsigned short usMinNumToSpawn, unsigned short usMaxNumToSpawn, float fSpawnSpeedChaos, float fSpawnDirChaos, float fLifeSpan, float fLifeSpanVar);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
     unsigned short GetNumSpawnGenerations() const;
     void SetNumSpawnGenerations(unsigned short);
@@ -46,12 +46,12 @@ public:
     void SetLifeSpanVar(float);
     static const NiRTTI ms_RTTI;
 protected:
-    unsigned short m_usNumSpawnGenerations;  // 0x30
-    float m_fPercentageSpawned;  // 0x34
-    unsigned short m_usMinNumToSpawn;  // 0x38
-    unsigned short m_usMaxNumToSpawn;  // 0x3a
-    float m_fSpawnSpeedChaos;  // 0x3c
-    float m_fSpawnDirChaos;  // 0x40
-    float m_fLifeSpan;  // 0x44
-    float m_fLifeSpanVar;  // 0x48
+    unsigned short m_usNumSpawnGenerations;
+    float m_fPercentageSpawned;
+    unsigned short m_usMinNumToSpawn;
+    unsigned short m_usMaxNumToSpawn;
+    float m_fSpawnSpeedChaos;
+    float m_fSpawnDirChaos;
+    float m_fLifeSpan;
+    float m_fLifeSpanVar;
 };

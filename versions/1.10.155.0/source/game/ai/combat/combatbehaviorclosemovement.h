@@ -23,7 +23,7 @@ public:
     bool CheckOutOfPosition() const;
     bool CheckShouldStop(float afDistance);
     bool CheckShouldFallbackToRanged() const;
-    const NiPointer<CombatTrackTargetAimController> & QAimController() const;
+    const NiPointer<CombatTrackTargetAimController> & QAimController() const { return spAimController; }
     void SetTargetLocation(CombatTargetLocation * apTargetLocation);
     const NiPointer<CombatTargetLocation> & QTargetLocation() const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

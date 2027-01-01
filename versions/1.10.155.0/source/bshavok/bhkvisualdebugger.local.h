@@ -23,18 +23,18 @@ template <class T, class U> class hkArray;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class hkArrayBase;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSFrameLocalGeometry : public NiNode {
 public:
     BSFrameLocalGeometry();
     virtual void UpdateDownwardPass(NiUpdateData &, unsigned int);
-    BSGeometryConstructor & QFrameGeomConstructor();
+    BSGeometryConstructor &QFrameGeomConstructor();
     void AddGeometry(BSGeometry &);
 private:
-    BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> PreConstructedGeomA;  // 0x140
-    BSGeometryConstructor FrameGeomConstructor;  // 0x158
-    NiPointer<NiNode> spConstructedGeom;  // 0x1b0
+    BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> PreConstructedGeomA;
+    BSGeometryConstructor FrameGeomConstructor;
+    NiPointer<NiNode> spConstructedGeom;
 };
 
 class bhkDebugDisplayHandler : public hkDebugDisplayHandler {
@@ -66,13 +66,13 @@ public:
     virtual hkResult displayGeometry(const hkArrayBase<hkDisplayGeometry *> &, const hkTransformf &, unsigned int, int, int);
     virtual hkResult sendMemStatsDump(const char *, int);
     virtual hkResult holdImmediate();
-    NiNode * QDisplayNode() const;
-    const bhkWorld * QDisplayWorld() const;
+    NiNode *QDisplayNode() const;
+    const bhkWorld *QDisplayWorld() const;
 private:
-    BSTHashMap<unsigned __int64, NiPointer<NiNode>, BSTDefaultScatterTable> IdToGeometryM;  // 0x8
-    NiPointer<NiNode> spDisplayNode;  // 0x38
-    NiPointer<BSFrameLocalGeometry> spFrameGeometry;  // 0x40
-    const bhkWorld * pDisplayWorld;  // 0x48
+    BSTHashMap<unsigned __int64, NiPointer<NiNode>, BSTDefaultScatterTable> IdToGeometryM;
+    NiPointer<NiNode> spDisplayNode;
+    NiPointer<BSFrameLocalGeometry> spFrameGeometry;
+    const bhkWorld *pDisplayWorld;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

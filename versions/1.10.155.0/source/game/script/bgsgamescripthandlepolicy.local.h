@@ -15,7 +15,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum HandleType {
     HANDLE_TYPE_FORM_OR_ALIAS,
@@ -25,92 +25,92 @@ enum HandleType {
 };
 
 class FindBaseObjVisitor {
-    FindBaseObjVisitor(const GameScript::`anonymous-namespace'::FindBaseObjVisitor &);
+    FindBaseObjVisitor(const FindBaseObjVisitor &);
 public:
     FindBaseObjVisitor(unsigned short);
     BSContainer::ForEachResult operator()(const ExtraDataList &);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
-    TESForm * QFoundObj() const;
+    TESForm *QFoundObj() const;
 private:
-    GameScript::`anonymous-namespace'::FindBaseObjVisitor & operator=(const GameScript::`anonymous-namespace'::FindBaseObjVisitor &);
-    TESForm * pFoundObj;  // 0x0
-    TESForm * pCurrentObj;  // 0x8
-    unsigned short usTargetInventoryID;  // 0x10
+    FindBaseObjVisitor &operator=(const FindBaseObjVisitor &);
+    TESForm *pFoundObj;
+    TESForm *pCurrentObj;
+    unsigned short usTargetInventoryID;
 };
 
 class FindRefrObjVisitor {
-    FindRefrObjVisitor(const GameScript::`anonymous-namespace'::FindRefrObjVisitor &);
+    FindRefrObjVisitor(const FindRefrObjVisitor &);
 public:
     FindRefrObjVisitor(unsigned short);
     BSContainer::ForEachResult operator()(const ExtraDataList &);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
-    TESObjectREFR * QFoundObj() const;
+    TESObjectREFR *QFoundObj() const;
 private:
-    GameScript::`anonymous-namespace'::FindRefrObjVisitor & operator=(const GameScript::`anonymous-namespace'::FindRefrObjVisitor &);
-    TESObjectREFR * pFoundRef;  // 0x0
-    BSContainer::ForEachResult eResult;  // 0x8
-    unsigned short usTargetInventoryID;  // 0xc
+    FindRefrObjVisitor &operator=(const FindRefrObjVisitor &);
+    TESObjectREFR *pFoundRef;
+    BSContainer::ForEachResult eResult;
+    unsigned short usTargetInventoryID;
 };
 
 class FindUniqueIDVisitor {
-    FindUniqueIDVisitor(const GameScript::`anonymous-namespace'::FindUniqueIDVisitor &);
+    FindUniqueIDVisitor(const FindUniqueIDVisitor &);
 public:
     FindUniqueIDVisitor(const TESObjectREFR *);
     BSContainer::ForEachResult operator()(const ExtraDataList &);
     unsigned short QFoundID() const;
 private:
-    GameScript::`anonymous-namespace'::FindUniqueIDVisitor & operator=(const GameScript::`anonymous-namespace'::FindUniqueIDVisitor &);
-    const TESObjectREFR * pRefr;  // 0x0
-    BSContainer::ForEachResult eResult;  // 0x8
-    unsigned short usUniqueID;  // 0xc
+    FindUniqueIDVisitor &operator=(const FindUniqueIDVisitor &);
+    const TESObjectREFR *pRefr;
+    BSContainer::ForEachResult eResult;
+    unsigned short usUniqueID;
 };
 
 class AddUniqueIDVisitor : public BGSInventoryItem::StackDataCompareFunctor, public BGSInventoryItem::StackDataWriteFunctor {
-    AddUniqueIDVisitor(const GameScript::`anonymous-namespace'::AddUniqueIDVisitor &);
+    AddUniqueIDVisitor(const AddUniqueIDVisitor &);
 public:
     AddUniqueIDVisitor(const TESObjectREFR *, unsigned short, unsigned int);
     virtual bool CompareData(const BGSInventoryItem::Stack &);
     virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
     bool QSuccess() const;
 private:
-    GameScript::`anonymous-namespace'::AddUniqueIDVisitor & operator=(const GameScript::`anonymous-namespace'::AddUniqueIDVisitor &);
-    const TESObjectREFR * pRefr;  // 0x18
-    unsigned int uiNewBaseID;  // 0x20
-    unsigned short usNewUniqueID;  // 0x24
-    bool bSuccess;  // 0x26
+    AddUniqueIDVisitor &operator=(const AddUniqueIDVisitor &);
+    const TESObjectREFR *pRefr;
+    unsigned int uiNewBaseID;
+    unsigned short usNewUniqueID;
+    bool bSuccess;
 };
 
 class HandlePromoteFunctor {
-    HandlePromoteFunctor(const GameScript::`anonymous-namespace'::HandlePromoteFunctor &);
+    HandlePromoteFunctor(const HandlePromoteFunctor &);
 public:
     HandlePromoteFunctor();
     BSContainer::ForEachResult operator()(unsigned __int64, bool, bool &);
 private:
-    GameScript::`anonymous-namespace'::HandlePromoteFunctor & operator=(const GameScript::`anonymous-namespace'::HandlePromoteFunctor &);
+    HandlePromoteFunctor &operator=(const HandlePromoteFunctor &);
 };
 
 class MergeHandlePromoteFunctor {
-    MergeHandlePromoteFunctor(const GameScript::`anonymous-namespace'::MergeHandlePromoteFunctor &);
+    MergeHandlePromoteFunctor(const MergeHandlePromoteFunctor &);
 public:
     MergeHandlePromoteFunctor(BSTHashMap<unsigned __int64, bool, BSTDefaultScatterTable> &);
     BSContainer::ForEachResult operator()(unsigned __int64, bool);
 private:
-    GameScript::`anonymous-namespace'::MergeHandlePromoteFunctor & operator=(const GameScript::`anonymous-namespace'::MergeHandlePromoteFunctor &);
-    BSTHashMap<unsigned __int64, bool, BSTDefaultScatterTable> & rDest;  // 0x0
+    MergeHandlePromoteFunctor &operator=(const MergeHandlePromoteFunctor &);
+    BSTHashMap<unsigned __int64, bool, BSTDefaultScatterTable> &rDest;
 };
 
 class FindActiveEffectFunctor {
-    FindActiveEffectFunctor(const GameScript::`anonymous-namespace'::FindActiveEffectFunctor &);
+    FindActiveEffectFunctor(const FindActiveEffectFunctor &);
 public:
     FindActiveEffectFunctor(unsigned short);
-    ActiveEffect * QEffect() const;
+    ActiveEffect *QEffect() const;
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    GameScript::`anonymous-namespace'::FindActiveEffectFunctor & operator=(const GameScript::`anonymous-namespace'::FindActiveEffectFunctor &);
-    unsigned short usEffectID;  // 0x0
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;  // 0x8
+    FindActiveEffectFunctor &operator=(const FindActiveEffectFunctor &);
+    unsigned short usEffectID;
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

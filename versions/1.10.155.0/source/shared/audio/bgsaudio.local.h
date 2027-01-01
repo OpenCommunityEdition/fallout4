@@ -11,7 +11,7 @@ template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace BSResource { struct NameFoundEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LooseAudioRegistrar : public BSTEventSink<BSResource::NameFoundEvent>, public BSTSingletonSDM<LooseAudioRegistrar, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -22,14 +22,14 @@ public:
 
 struct KeywordStringSearchNode {
 private:
-    KeywordStringSearchNode(const `anonymous-namespace'::KeywordStringSearchNode &);
+    KeywordStringSearchNode(const KeywordStringSearchNode &);
 public:
     KeywordStringSearchNode(const BGSKeyword *);
     unsigned int FindChild(const BGSKeyword *) const;
     unsigned int AddChild(const BGSKeyword *);
     void ClearAllChildren();
 private:
-    `anonymous-namespace'::KeywordStringSearchNode & operator=(const `anonymous-namespace'::KeywordStringSearchNode &);
+    KeywordStringSearchNode & operator=(const KeywordStringSearchNode &);
 public:
     BSTArray<KeywordStringSearchNode *, BSTArrayHeapAllocator> ChildrenA;  // 0x0
     const BGSKeyword * pKey;  // 0x18
@@ -37,7 +37,7 @@ public:
 };
 
 class KeywordStringSearchTree {
-    KeywordStringSearchTree(const `anonymous-namespace'::KeywordStringSearchTree &);
+    KeywordStringSearchTree(const KeywordStringSearchTree &);
 public:
     KeywordStringSearchTree();
     ~KeywordStringSearchTree();
@@ -45,8 +45,8 @@ public:
     void ClearAllData();
     const BGSSoundKeywordMapping * GetClosestMapping(const BSScrapArray<const BGSKeyword *> &) const;
 private:
-    `anonymous-namespace'::KeywordStringSearchTree & operator=(const `anonymous-namespace'::KeywordStringSearchTree &);
-    `anonymous-namespace'::KeywordStringSearchNode Root;  // 0x0
+    KeywordStringSearchTree & operator=(const KeywordStringSearchTree &);
+    KeywordStringSearchNode Root;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

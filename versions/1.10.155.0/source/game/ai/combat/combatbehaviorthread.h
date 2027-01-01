@@ -1,16 +1,16 @@
 #pragma once
 #include "bscore/bstsmallarray.h"
+#include "bscore/bsttuple.h"
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatdefs.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
 class CombatBehaviorController;
-class CombatBehaviorThread;
 class CombatBehaviorTreeNode;
 class CombatDebugText;
-template <class T, class U> struct BSTTuple;
 
+// One line of execution through a behavior tree.
 class CombatBehaviorThread {
 public:
     enum STATUS {
@@ -31,94 +31,118 @@ public:
         CONTEXT_UPDATED = 4,
         CONTEXT_ABORTED = 8,
     };
+
+    // The object of a node that the thread is in.
     class ObjectPtr {
     public:
-        ObjectPtr(CombatBehaviorThread * apThread, unsigned int auiStackIndex);
-        ObjectPtr();
-        const CombatBehaviorTreeNode * GetBehaviorTreeNode() const;
-        CombatBehaviorThread * QThread() const;
+        ObjectPtr() : pThread(0), uiStackIndex(0) {}
+        ObjectPtr(CombatBehaviorThread *apThread, unsigned int auiStackIndex) : pThread(apThread), uiStackIndex(auiStackIndex) {}
+
+        template <class T> T *GetObjectA() const { return pThread->QStack()->GetObjectA<T>(pThread->QStackOffset(uiStackIndex)); }
+        const CombatBehaviorTreeNode *GetBehaviorTreeNode() const { return pThread->QStackNode(uiStackIndex); }
+        CombatBehaviorThread *QThread() const { return pThread; }
+
     protected:
-        CombatBehaviorThread * pThread;  // 0x0
-        unsigned int uiStackIndex;  // 0x8
+        CombatBehaviorThread *pThread;
+        unsigned int uiStackIndex;
     };
-    CombatBehaviorThread(CombatBehaviorController * apController, CombatBehaviorThread * apParentThread);
+
+    CombatBehaviorThread(CombatBehaviorController *apController, CombatBehaviorThread *apParentThread);
     ~CombatBehaviorThread();
-    CombatBehaviorStack * QStack();
-    const CombatBehaviorStack * QStack() const;
-    const CombatBehaviorThread::ObjectPtr & QContext() const;
-    void SetContext(const CombatBehaviorThread::ObjectPtr & arContextPtr);
+
+    const CombatBehaviorStack *QStack() const { return &Stack; }
+    CombatBehaviorStack *QStack() { return &Stack; }
+
+    const ObjectPtr &QContext() const { return ContextPtr; }
+    void SetContext(const ObjectPtr &arContextPtr) { ContextPtr = arContextPtr; }
+
     bool StartUpdate();
     bool Update();
-    void Ascend(const CombatBehaviorTreeNode * apNode);
     void Ascend();
-    void Descend(const CombatBehaviorTreeNode * auiIndex);
+    void Ascend(const CombatBehaviorTreeNode *apNode);
     void Descend(unsigned int auiIndex);
+    void Descend(const CombatBehaviorTreeNode *apNode);
     void Restart();
-    void SetPreviousNode(const CombatBehaviorTreeNode * apNode);
-    CombatBehaviorController * QController() const;
-    CombatBehaviorThread * QParentThread() const;
-    const CombatBehaviorTreeNode * QCurrentNode() const;
-    const CombatBehaviorTreeNode * QPreviousNode() const;
+    void SetPreviousNode(const CombatBehaviorTreeNode *apNode) { pPreviousNode = apNode; }
+
+    CombatBehaviorController *QController() const { return pController; }
+    CombatBehaviorThread *QParentThread() const { return pParentThread; }
+    const CombatBehaviorTreeNode *QCurrentNode() const { return pCurrentNode; }
+    const CombatBehaviorTreeNode *QPreviousNode() const { return pPreviousNode; }
+
 private:
-    bool QFlag(int aFlags) const;
-    bool QFlags(int) const;
-    void SetFlag(int aFlags, bool abValue);
+    bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
+    bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
+    void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
+
 public:
-    void SetStatus(CombatBehaviorThread::STATUS aeStatus);
-    CombatBehaviorThread::STATUS QStatus() const;
-    bool QCompleted() const;
-    bool QPaused() const;
-    bool QSuspended() const;
-    bool QActive() const;
-    bool QSucceeded() const;
-    bool QFailed() const;
-    bool QAborted() const;
-    bool QContextAborted() const;
-    bool QUpdating() const;
+    void SetStatus(STATUS aeStatus) { eStatus = aeStatus; }
+    STATUS QStatus() const { return eStatus; }
+
+    bool QCompleted() const { return pCurrentNode == 0; }
+    bool QPaused() const { return QFlag(PAUSED); }
+    bool QSuspended() const { return QFlag(SUSPENDED); }
+    bool QActive() const { return !QFlag(PAUSED | SUSPENDED); }
+    bool QSucceeded() const { return eStatus == NORMAL; }
+    bool QFailed() const { return eStatus == FAILED; }
+    bool QAborted() const { return eStatus == ABORTED; }
+    bool QContextAborted() const { return QAborted() && QFlag(CONTEXT_ABORTED); }
+    bool QUpdating() const { return eState == UPDATING; }
     bool GetInitialUpdate() const;
     bool GetAscendingUpdate() const;
-    bool CheckParent(const CombatBehaviorThread * apThread) const;
-    bool CheckRelated(const CombatBehaviorThread * apThread) const;
-    unsigned int QThreadID() const;
-    void Pause();
+    bool CheckParent(const CombatBehaviorThread *apThread) const;
+    bool CheckRelated(const CombatBehaviorThread *apThread) const;
+    unsigned int QThreadID() const { return uiThreadID; }
+
+    void Pause() { SetFlag(PAUSED, true); }
     void Resume();
     void Abort();
     void Suspend();
     void Unsuspend();
     void SetFailed(bool abFailed);
-    void ClearAborted();
-    void AddChildThread(CombatBehaviorThread * apChildThread);
-    void RemoveChildThread(CombatBehaviorThread * apChildThread);
-    unsigned int GetChildThreadIndex(const CombatBehaviorThread * apChildThread) const;
+    void ClearAborted() {
+        eStatus = NORMAL;
+        SetFlag(CONTEXT_ABORTED, false);
+    }
+
+    void AddChildThread(CombatBehaviorThread *apChildThread) { ChildThreadArray.Add(apChildThread); }
+    void RemoveChildThread(CombatBehaviorThread *apChildThread);
+    unsigned int GetChildThreadIndex(const CombatBehaviorThread *apChildThread) const;
     unsigned int GetChildIndex() const;
-    unsigned int QStackPosition() const;
-    const CombatBehaviorTreeNode * QStackNode(unsigned int auiIndex) const;
-    unsigned int QStackOffset(unsigned int auiIndex) const;
-    unsigned int QChildThreadCount() const;
-    CombatBehaviorThread * QChildThread(unsigned int auiIndex) const;
-    bool ContainsNode(const CombatBehaviorTreeNode * apNode) const;
-    static void Save(BGSSaveFormBuffer * apSaveGameBuffer, CombatBehaviorThread * apThread);
-    static void Load(BGSLoadFormBuffer * apLoadGameBuffer, CombatBehaviorThread * apThread);
-    void DisplaySimpleDebugText(const CombatDebugText & arDebugText) const;
-    void DisplayDebugText(CombatDebugText & arDebugText) const;
-    CombatBehaviorThread::ObjectPtr QCurrentObject();
+
+    unsigned int QStackPosition() const { return uiStackPosition; }
+    const CombatBehaviorTreeNode *QStackNode(unsigned int auiIndex) const { return StackFrameArray[auiIndex].First; }
+    unsigned int QStackOffset(unsigned int auiIndex) const { return StackFrameArray[auiIndex].Second; }
+
+    unsigned int QChildThreadCount() const { return ChildThreadArray.QSize(); }
+    CombatBehaviorThread *QChildThread(unsigned int auiIndex) const { return ChildThreadArray[auiIndex]; }
+
+    bool ContainsNode(const CombatBehaviorTreeNode *apNode) const;
+    static void Save(BGSSaveFormBuffer *apSaveGameBuffer, CombatBehaviorThread *apThread);
+    static void Load(BGSLoadFormBuffer *apLoadGameBuffer, CombatBehaviorThread *apThread);
+    void DisplaySimpleDebugText(const CombatDebugText &arDebugText) const;
+    void DisplayDebugText(CombatDebugText &arDebugText) const;
+
+    ObjectPtr QCurrentObject() { return ObjectPtr(this, StackFrameArray.QSize() - 1); }
+
 protected:
     void PushStackFrame();
     void PopStackFrame();
     void SetAborted();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    CombatBehaviorStack Stack;  // 0x0
-    BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode *, unsigned int>, 16> StackFrameArray;  // 0x10
-    unsigned int uiStackPosition;  // 0x120
-    CombatBehaviorThread::ObjectPtr ContextPtr;  // 0x128
-    const CombatBehaviorTreeNode * pCurrentNode;  // 0x138
-    const CombatBehaviorTreeNode * pPreviousNode;  // 0x140
-    CombatBehaviorThread::STATUS eStatus;  // 0x148
-    CombatBehaviorThread::STATE eState;  // 0x14c
-    CombatFlagsT<int> Flags;  // 0x150
-    unsigned int uiThreadID;  // 0x154
-    CombatBehaviorController * pController;  // 0x158
-    CombatBehaviorThread * pParentThread;  // 0x160
-    BSTSmallArray<CombatBehaviorThread *, 4> ChildThreadArray;  // 0x168
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+
+    CombatBehaviorStack Stack;
+    BSTSmallArray<BSTTuple<const CombatBehaviorTreeNode *, unsigned int>, 16> StackFrameArray;
+    unsigned int uiStackPosition;
+    ObjectPtr ContextPtr;
+    const CombatBehaviorTreeNode *pCurrentNode;
+    const CombatBehaviorTreeNode *pPreviousNode;
+    STATUS eStatus;
+    STATE eState;
+    CombatFlagsT<int> Flags;
+    unsigned int uiThreadID;
+    CombatBehaviorController *pController;
+    CombatBehaviorThread *pParentThread;
+    BSTSmallArray<CombatBehaviorThread *, 4> ChildThreadArray;
 };

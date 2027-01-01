@@ -1,6 +1,6 @@
 #pragma once
-#include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
-#include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
+#include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
+#include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 
 class hknpBody;
 class hknpCollisionCacheWriter;
@@ -10,9 +10,9 @@ class hknpSignedDistanceFieldChildCollisionCache : public hknpManifoldCollisionC
 public:
     void init();
     void getPointIds(unsigned int *) const;
-    unsigned short m_vertexIds[4];  // 0x50
-    unsigned short m_shapeTag;  // 0x58
-    unsigned char m_padding4[6];  // 0x5a
+    unsigned short m_vertexIds[4];
+    unsigned short m_shapeTag;
+    unsigned char m_padding4[6];
 };
 
 struct hknpSignedDistanceFieldCollisionCache : public hknpCompositeCollisionCache {

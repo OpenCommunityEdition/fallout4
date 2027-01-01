@@ -18,16 +18,16 @@ public:
         FS_FADING_IN,
         FS_FADING_OUT,
     };
-    virtual bool ProcessHUDMessage(const HUDDataBase &);
-    virtual void Reinitialize();
+    virtual bool ProcessHUDMessage(const HUDDataBase &) { return false; }
+    virtual void Reinitialize() {}
     virtual void UpdateDisplayObject();
-    virtual void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> & arModesA);
+    virtual void UpdateHUDMode(const BSTArray<HUDModeType, BSTArrayHeapAllocator> &arModesA);
     virtual void SetColor();
 protected:
     virtual bool CanBeVisible() const;
     virtual bool IsValidHUDMode() const;
 public:
-    HUDComponentBase(const Scaleform::GFx::Value & arFlashObject, const char * apMemberName, const HUDModeInitParams & arInitParams);
+    HUDComponentBase(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName, const HUDModeInitParams &arInitParams);
     void SetValidHUDModes(const HUDModeInitParams &);
     void EnableWidgetDisplay();
     void DisableWidgetDisplay();
@@ -37,18 +37,18 @@ public:
     void OnRegisterFlashElements();
     bool QAreFlashElementsRegistered() const;
 protected:
-    float QFadePerSecond() const;
-    void SetFadePerSecond(float afFadePerSecond);
-    void SetFadeDurationMS(unsigned int aDurationMS);
-    HUDComponentBase::FADE_STATE QFadeState() const;
+    float QFadePerSecond() const { return fFadePerSecond; }
+    void SetFadePerSecond(float afFadePerSecond) { fFadePerSecond = afFadePerSecond; }
+    void SetFadeDurationMS(unsigned int aDurationMS) { fFadePerSecond = 100000.0f / aDurationMS; }
+    HUDComponentBase::FADE_STATE QFadeState() const { return eFadeState; }
     void SetDisplayWarningColor(bool aDisplayWarningColor);
-    bool QDisplayWarningColor() const;
+    bool QDisplayWarningColor() const { return DisplayWarningColor; }
 private:
-    CountdownTimer FadeOutTimer;  // 0xb0
-    HUDModes ValidHUDModes;  // 0xc8
-    float fFadePerSecond;  // 0xe8
-    HUDComponentBase::FADE_STATE eFadeState;  // 0xec
-    bool bFlashElementsRegistered;  // 0xf0
-    bool bWidgetDisplayEnabled;  // 0xf1
-    bool DisplayWarningColor;  // 0xf2
+    CountdownTimer FadeOutTimer;
+    HUDModes ValidHUDModes;
+    float fFadePerSecond;
+    HUDComponentBase::FADE_STATE eFadeState;
+    bool bFlashElementsRegistered;
+    bool bWidgetDisplayEnabled;
+    bool DisplayWarningColor;
 };

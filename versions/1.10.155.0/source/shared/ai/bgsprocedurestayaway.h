@@ -21,7 +21,9 @@ template <class T, class U> class BSPointerHandle;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureStayAway : public BGSProcedureTyped<BGSProcedureBase, &kProcedureStayAwayParamTypes> {
+extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
+
+class BGSProcedureStayAway : public BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes> {
 public:
     BGSProcedureStayAway();
     virtual ~BGSProcedureStayAway();

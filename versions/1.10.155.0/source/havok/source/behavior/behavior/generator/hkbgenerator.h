@@ -19,27 +19,22 @@ public:
     virtual bool canRecycleOutput() const;
     virtual void updateSync(const hkbContext &);
     virtual void setLocalTime(const hkbContext &, float);
-    virtual void startEcho(float);
-    virtual void preUpdate(const hkbContext &, float);
+    virtual void startEcho(float) {}
+    virtual void preUpdate(const hkbContext &, float) {}
     virtual void computePartitionInfo(const hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> &, const hkbContext &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbGenerator);
     static const hkClass & staticClass();
-    hkbGenerator(hkFinishLoadedObjectFlag);
+    hkbGenerator(hkFinishLoadedObjectFlag flag) : hkbNode(flag), m_partitionInfo(flag) {}
 protected:
     hkbGenerator(const hkbGenerator &);
 public:
-    hkbGenerator(hkbNodeType);
+    hkbGenerator(hkbNodeType type) : hkbNode(type), m_syncInfo(0) {}
     virtual ~hkbGenerator();
     hkbGeneratorSyncInfo & accessSyncInfo();
-    const hkbGeneratorSyncInfo & getSyncInfo() const;
+    const hkbGeneratorSyncInfo & getSyncInfo() const { return *m_syncInfo; }
     void discardSyncInfo();
-    hkbGeneratorPartitionInfo & accessPartitionInfo();
-    const hkbGeneratorPartitionInfo & getPartitionInfo() const;
+    hkbGeneratorPartitionInfo & accessPartitionInfo() { return m_partitionInfo; }
+    const hkbGeneratorPartitionInfo & getPartitionInfo() const { return m_partitionInfo; }
     static const hkInternalClassMember Members[0];
 private:
     hkbGeneratorPartitionInfo m_partitionInfo;  // 0x50

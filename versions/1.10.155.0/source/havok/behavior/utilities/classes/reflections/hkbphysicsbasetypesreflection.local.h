@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbRigidBodySetup_DefaultStruct {
     typedef signed char _hkBool;
@@ -29,4 +29,4 @@ struct hkbShapeSetup_DefaultStruct {
     float m_capsuleRadius;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/math/vector/hkvector4f.h"
-#include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/dynamics/modifier/hknpmodifier.h"
 
 class hknpModifierSharedData;
 class hknpSimulationThreadContext;
@@ -14,17 +15,12 @@ struct hknpSolverInfo;
 class hknpRestitutionModifier : public hknpModifier {
 public:
     struct Data {
-        hkVector4f m_minVelocity;  // 0x0
-        unsigned int m_contactIds[4];  // 0x10
+        hkVector4f m_minVelocity;
+        unsigned int m_contactIds[4];
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpRestitutionModifier);
     hknpRestitutionModifier();
-    virtual int getEnabledFunctions();
+    virtual int getEnabledFunctions() { return 5; }
     virtual void manifoldCreatedCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBody &, const hknpCdBody &, hknpModifier::ManifoldCreatedCallbackInput *);
     virtual void postContactJacobianSetup(const hknpSimulationThreadContext &, const hknpSolverInfo &, const hknpCdBodyBase &, const hknpCdBodyBase &, const hknpManifoldCollisionCache *, const hknpManifold *, hknpContactJacobian *, int);
     static const float s_contactRestingVelocityFactor;

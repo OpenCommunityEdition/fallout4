@@ -1,5 +1,6 @@
 #pragma once
 #include "bsanimation/bsanimationenums.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
@@ -22,41 +23,62 @@ namespace AnimationSpeedInformationTypes { struct AnimationStateAdjustment; stru
 namespace AnimationSpeedInformationTypes {
 
 struct RequestedSpeed {
-    RequestedSpeed(const float afRequestedSpeedC);
-    RequestedSpeed();
-    AnimationSpeedInformationTypes::RequestedSpeed & operator=(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeedC);
-    bool operator==(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeedC) const;
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
+    RequestedSpeed(const float afRequestedSpeedC) : fRequestedSpeed(afRequestedSpeedC) {}
+    RequestedSpeed() : fRequestedSpeed(0.0f) {}
+
+    RequestedSpeed &operator=(const RequestedSpeed &arRequestedSpeedC) {
+        fRequestedSpeed = arRequestedSpeedC.fRequestedSpeed;
+        return *this;
+    }
+
+    bool operator==(const RequestedSpeed &arRequestedSpeedC) const { return fRequestedSpeed == arRequestedSpeedC.fRequestedSpeed; }
+    operator const float() const { return fRequestedSpeed; }
+    operator float() { return fRequestedSpeed; }
 private:
     float fRequestedSpeed;  // 0x0
 };
 
 struct GraphSpeedInput {
-    GraphSpeedInput(const float afGraphSpeedInputC);
-    GraphSpeedInput();
-    AnimationSpeedInformationTypes::GraphSpeedInput & operator=(const AnimationSpeedInformationTypes::GraphSpeedInput & arGraphSpeedInputC);
-    bool operator==(const AnimationSpeedInformationTypes::GraphSpeedInput &) const;
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
+    GraphSpeedInput(const float afGraphSpeedInputC) : fGraphSpeedInput(afGraphSpeedInputC) {}
+    GraphSpeedInput() : fGraphSpeedInput(0.0f) {}
+
+    GraphSpeedInput &operator=(const GraphSpeedInput &arGraphSpeedInputC) {
+        fGraphSpeedInput = arGraphSpeedInputC.fGraphSpeedInput;
+        return *this;
+    }
+
+    bool operator==(const GraphSpeedInput &arGraphSpeedInputC) const { return fGraphSpeedInput == arGraphSpeedInputC.fGraphSpeedInput; }
+    operator const float() const { return fGraphSpeedInput; }
+    operator float() { return fGraphSpeedInput; }
 private:
     float fGraphSpeedInput;  // 0x0
 };
 
 struct AnimationStateAdjustment {
     union Variable {
-        Variable(const int aiVariableValueC);
-        Variable(const float aiVariableValueC);
-        union {
-            float fVariableValue;  // 0x0
-            int iVariableValue;  // 0x0
-        };
+        Variable(const float aiVariableValueC) : fVariableValue(aiVariableValueC) {}
+        Variable(const int aiVariableValueC) : iVariableValue(aiVariableValueC) {}
+        float fVariableValue;
+        int iVariableValue;
     };
     AnimationStateAdjustment();
-    AnimationStateAdjustment(const BSFixedString & arEventNameC);
-    AnimationStateAdjustment(const BSFixedString & arVariableNameC, const int aiVariableValueC);
-    AnimationStateAdjustment(const BSFixedString & arVariableNameC, const float aiVariableValueC);
-    bool operator==(const AnimationSpeedInformationTypes::AnimationStateAdjustment & arStateAdjustmentC) const;
+
+    AnimationStateAdjustment(const BSFixedString &arVariableNameC, const float aiVariableValueC)
+        : AdjustmentName(arVariableNameC), AdjustmentVariable(aiVariableValueC), bUseFloat(true), bIsVariable(true) {}
+
+    AnimationStateAdjustment(const BSFixedString &arVariableNameC, const int aiVariableValueC)
+        : AdjustmentName(arVariableNameC), AdjustmentVariable(aiVariableValueC), bUseFloat(false), bIsVariable(true) {}
+
+    AnimationStateAdjustment(const BSFixedString &arEventNameC)
+        : AdjustmentName(arEventNameC), AdjustmentVariable(0), bUseFloat(false), bIsVariable(false) {}
+
+    bool operator==(const AnimationStateAdjustment &arStateAdjustmentC) const {
+        return AdjustmentName == arStateAdjustmentC.AdjustmentName && bIsVariable == arStateAdjustmentC.bIsVariable &&
+               bUseFloat == arStateAdjustmentC.bUseFloat &&
+               (bUseFloat ? AdjustmentVariable.fVariableValue == arStateAdjustmentC.AdjustmentVariable.fVariableValue
+                          : AdjustmentVariable.iVariableValue == arStateAdjustmentC.AdjustmentVariable.iVariableValue);
+    }
+
     static const unsigned int uiMaxExpectedStateAdjustmentsSC;
     BSFixedString AdjustmentName;  // 0x0
     AnimationSpeedInformationTypes::AnimationStateAdjustment::Variable AdjustmentVariable;  // 0x8
@@ -65,6 +87,10 @@ struct AnimationStateAdjustment {
 };
 
 }  // namespace AnimationSpeedInformationTypes
+
+namespace AnimationSpeedInformationConstants {
+const float fMaxDirectionAngleDifferenceToDetermineAlignedSC = DEG_15;
+}
 
 class AnimationSpeedContour : public BSIntrusiveRefCounted {
 public:
@@ -80,14 +106,18 @@ public:
     AnimationSpeedContour();
     float CompareSpeedToContour(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeed, float afDirectionC, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arLastStateAdjustementMadeAC) const;
     AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirection(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeedC, const float afDirectionC, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput & arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arStateAdjustementToMakeA) const;
-    bool GetOptimalSpeedsForDirection(const float afDirectionC, BSScrapArray<AnimationSpeedInformationTypes::RequestedSpeed> & arOptimalSpeedA) const;
+
+    bool GetOptimalSpeedsForDirection(const float afDirectionC, BSScrapArray<AnimationSpeedInformationTypes::RequestedSpeed> &arOptimalSpeedA) const {
+        return GetOptimalSpeedsForDirectionImpl(afDirectionC, arOptimalSpeedA);
+    }
+
     const BSFixedString & GetContourType() const;
-    const BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & QDirectionMin() const;
-    const BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & QDirectionMax() const;
-    float QMoveStopDistanceSpeedFactor() const;
+    const BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & QDirectionMin() const { return DirectionMinA; }
+    const BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & QDirectionMax() const { return DirectionMaxA; }
+    float QMoveStopDistanceSpeedFactor() const { return fMoveStopDistanceSpeedFactor; }
     static bool LoadBinary(NiBinaryStream & arStream, const unsigned int auiStreamVersionC, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount> & aspContourLoaded);
 protected:
-    bool CreateDirectionalMinAndMaxArrays();
+    bool CreateDirectionalMinAndMaxArrays() { return CreateDirectionalMinAndMaxArraysImpl(DirectionMinA, DirectionMaxA); }
     bool AreDirectionsCloseEnoughToUseAsBin(const float afDirection1C, const float afDirection2C) const;
 private:
     AnimationSpeedContour & operator=(const AnimationSpeedContour &);

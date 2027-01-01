@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSRootTwistModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct BSRootTwistModifier_DefaultStruct {
     signed char m_twistType;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

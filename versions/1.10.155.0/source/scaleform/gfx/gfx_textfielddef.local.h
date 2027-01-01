@@ -5,7 +5,7 @@ namespace Scaleform {
 
 namespace GFx {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct KeyMapEntryComparator {
     static int Compare(const Scaleform::GFx::TextKeyMap::KeyMapEntry &, const Scaleform::GFx::TextKeyMap::KeyMapEntry &);
@@ -17,7 +17,7 @@ struct KeyCodeComparator {
     static int Less(const Scaleform::GFx::TextKeyMap::KeyMapEntry &, unsigned int);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GFx
 

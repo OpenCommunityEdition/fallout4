@@ -11,4 +11,4 @@ enum FLAGS {
     ALL = 6,
 };
 
-}  // namespace WildCard
+}

@@ -11,7 +11,7 @@ class NiStream;
 
 class BSMultiBound : public NiObject {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSMultiBound * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -24,7 +24,7 @@ public:
     virtual ~BSMultiBound();
     static unsigned int QFrameCount();
     static void IncFrameCount();
-    unsigned int QBoundFrameCount();
+    unsigned int QBoundFrameCount() { return uiBoundFrameCount; }
     void IncBoundFrameCount();
     BSMultiBoundShape::BSMBCullResult QCullResult();
     BSMultiBoundShape * QShape() const;

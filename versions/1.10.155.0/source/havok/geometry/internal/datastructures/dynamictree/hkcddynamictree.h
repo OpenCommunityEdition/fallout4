@@ -1,6 +1,9 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/math/vector/hksimdfloat32.h"
+#include "havok/common/base/types/geometry/aabb/hkaabb.h"
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictreestorages.h"
 
 class hkBool;
 class hkClass;
@@ -9,8 +12,8 @@ class hkSimdFloat32;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 struct hkResult;
-namespace hkTrait { template <int T> struct TraitBool; }
-namespace hkcdDynamicTree { struct AnisotropicMetric; struct DynamicStorage16; struct DynamicStorage32; struct DynamicStorageInt16; struct DynamicStoragePtr; template <class T> struct Tree; }
+namespace hkTrait { template <bool B> struct TraitBool; }
+namespace hkcdDynamicTree { struct AnisotropicMetric; struct DynamicStorage16; struct DynamicStorage32; struct DynamicStorageInt16; struct DynamicStoragePtr; template <class STORAGE> struct Tree; }
 
 namespace hkcdDynamicTree {
 
@@ -20,182 +23,192 @@ enum RebuildSAH_Flags {
     RSAH_FLAG_DEFAULT,
 };
 
-template <class T>
-struct Tree : public T {
+template <class STORAGE>
+struct Tree : public STORAGE {
     struct NodeContext {
         char operator==(const hkTrait::TraitBool<1> &) const;
-        void updateFromIndex(const hkcdDynamicTree::Tree<T> &);
-        const typename T::Node * operator->() const;
+        void updateFromIndex(const hkcdDynamicTree::Tree<STORAGE> &);
+        const typename STORAGE::Node *operator->() const { return m_node; }
         hkAabb m_aabb;
-        const typename T::Node * m_node;
-        typename T::Index m_index;
+        const typename STORAGE::Node *m_node;
+        typename STORAGE::Index m_index;
     };
     struct SAHTask {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void * p, void * nbytes);
-        static void operator delete(void * p, unsigned __int64 nbytes);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SAHTask);
     private:
-        SAHTask(const typename hkcdDynamicTree::Tree<T>::SAHTask &);
+        SAHTask(const SAHTask &);
     public:
-        SAHTask(typename T::Index parent, int side);
-        void init(typename T::Index parent, int side);
-        hkArray<typename T::Index, hkContainerHeapAllocator> m_nodes;
-        typename T::Index m_parent;
+        SAHTask(typename STORAGE::Index parent, int side) : m_parent(parent), m_side(side) {}
+        void init(typename STORAGE::Index parent, int side) {
+            m_parent = parent;
+            m_side = side;
+        }
+        hkArray<typename STORAGE::Index, hkContainerHeapAllocator> m_nodes;
+        typename STORAGE::Index m_parent;
         int m_side;
     };
     struct SAHBin {
         struct Sorter {
-            Sorter(int axis, const hkcdDynamicTree::Tree<T> & tree);
-            unsigned int operator()(typename T::Index x, typename T::Index y) const;
+            Sorter(int axis, const hkcdDynamicTree::Tree<STORAGE> &tree) : m_axis(axis), m_tree(tree) {}
+            unsigned int operator()(typename STORAGE::Index x, typename STORAGE::Index y) const;
             int m_axis;
-            const hkcdDynamicTree::Tree<T> & m_tree;
+            const hkcdDynamicTree::Tree<STORAGE> &m_tree;
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void * p, void * nbytes);
-        static void operator delete(void * p, unsigned __int64 nbytes);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        void reset();
-        hkArray<typename T::Index, hkContainerHeapAllocator> m_nodes;
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SAHBin);
+        void reset() {
+            m_nodes.clear();
+            m_aabb.setEmpty();
+            m_cost = 0.0f;
+        }
+        hkArray<typename STORAGE::Index, hkContainerHeapAllocator> m_nodes;
         hkAabb m_aabb;
         float m_cost;
     };
     typedef hkcdDynamicTree::AnisotropicMetric Metric;
-    typedef typename T::Node Node;
-    typedef typename T::Index Index;
-    typedef typename T::PackAabb PackAabb;
-    typedef typename T::PackAabb RawAabb;
-    typedef typename T::Index Slot;
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64 n, void * p);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    Tree(hkFinishLoadedObjectFlag f);
-    Tree();
-    void clear();
-    void update(typename T::Index leaf, const typename T::PackAabb & aabb);
-    void kineticUpdate(typename T::Index, const typename T::PackAabb &);
-    void refitUpdate(typename T::Index leaf, const typename T::PackAabb & aabb);
-    bool shrinkRefitUpdate(typename T::Index leaf, const typename T::PackAabb & aabb);
-    void remove(typename T::Index leaf);
-    typename T::Index locateInsertionPoint(const typename T::PackAabb &, typename T::Index) const;
+    typedef typename STORAGE::Node Node;
+    typedef typename STORAGE::Index Index;
+    typedef typename STORAGE::PackAabb PackAabb;
+    typedef typename STORAGE::PackAabb RawAabb;
+    typedef typename STORAGE::Index Slot;
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Tree);
+    Tree(hkFinishLoadedObjectFlag f) : STORAGE(f) {}
+    Tree() : m_numLeaves(0), m_path(0), m_root(0) {}
+    void clear() {
+        this->releaseAll();
+        m_numLeaves = 0;
+        m_path = 0;
+        m_root = 0;
+    }
+    template <class DATA>
+    typename STORAGE::Index insert(const typename STORAGE::PackAabb &aabb, DATA leafData);
+    template <class AABB>
+    void insert(const AABB *aabbs, int numAabbs, int firstLeafData);
+    void update(typename STORAGE::Index leaf, const typename STORAGE::PackAabb &aabb);
+    void kineticUpdate(typename STORAGE::Index, const typename STORAGE::PackAabb &);
+    void refitUpdate(typename STORAGE::Index leaf, const typename STORAGE::PackAabb &aabb);
+    bool shrinkRefitUpdate(typename STORAGE::Index leaf, const typename STORAGE::PackAabb &aabb);
+    void remove(typename STORAGE::Index leaf);
+    typename STORAGE::Index locateInsertionPoint(const typename STORAGE::PackAabb &, typename STORAGE::Index) const;
     int getMemoryFootPrint() const;
-    void getDomain(typename T::PackAabb & aabbOut) const;
+    void getDomain(typename STORAGE::PackAabb &aabbOut) const {
+        if (m_root) {
+            getNode(m_root)->getAabb(aabbOut);
+        } else {
+            aabbOut.setEmpty();
+        }
+    }
     hkSimdFloat32 computeCost() const;
     void optimizeIncremental(int passes, int lookahead);
     hkResult rebuildSAH(int flags, int numBins, int bottomUpThreshold);
-    hkResult rebuildBranchSAH(typename T::Index branch, hkBool minimize, int numBins, int bottomUpThreshold);
+    hkResult rebuildBranchSAH(typename STORAGE::Index branch, hkBool minimize, int numBins, int bottomUpThreshold);
     void rebuildGlobalSAH(int minBins, int maxBins, int step);
     void rebuildFast(int passes);
     int rebuildFastAuto(float, int, hkBool);
+    template <class TREE>
+    void copyTo(TREE &other) const;
     void compactIndices();
-    void detachBranch(typename T::Index node, typename T::Index leafData, hkcdDynamicTree::Tree<T> & branchOut);
-    void attachBranch(const hkcdDynamicTree::Tree<T> & branch, typename T::Index leaf);
-    typename T::Index rotateLeft(typename T::Index node);
-    typename T::Index rotateRight(typename T::Index node);
-    void balance(int maxDelta, typename T::Index node);
+    void detachBranch(typename STORAGE::Index node, typename STORAGE::Index leafData, hkcdDynamicTree::Tree<STORAGE> &branchOut);
+    void attachBranch(const hkcdDynamicTree::Tree<STORAGE> &branch, typename STORAGE::Index leaf);
+    typename STORAGE::Index rotateLeft(typename STORAGE::Index node);
+    typename STORAGE::Index rotateRight(typename STORAGE::Index node);
+    void balance(int maxDelta, typename STORAGE::Index node);
     void rebuildAabbsFromLeaves();
-    typename T::Index getAnscenstor(typename T::Index node, int level) const;
-    hkSimdFloat32 surfaceArea(typename T::Index node) const;
-    typename T::Index nextLeafNode(typename T::Index, typename T::Index) const;
-    const typename T::Node * getNode(typename T::Index node, bool useCache) const;
-    typename T::Node * getNode(typename T::Index node);
-    typename T::Index getIndex(const typename T::Node * node) const;
-    int getLevel(typename T::Index node) const;
-    int getHeight(typename T::Index node) const;
-    int countLeaves(typename T::Index node) const;
-    int getNodeCapacity() const;
-    void collectNodes(typename T::Index node, hkArray<typename T::Index, hkContainerHeapAllocator> & indices) const;
-    void collectLeaves(typename T::Index node, hkArray<typename T::Index, hkContainerHeapAllocator> & indices) const;
-    hkBool checkIntegrity(typename T::Index) const;
+    typename STORAGE::Index getAnscenstor(typename STORAGE::Index node, int level) const;
+    hkSimdFloat32 surfaceArea(typename STORAGE::Index node) const;
+    typename STORAGE::Index nextLeafNode(typename STORAGE::Index, typename STORAGE::Index) const;
+    const typename STORAGE::Node *getNode(typename STORAGE::Index node, bool useCache) const;
+    typename STORAGE::Node *getNode(typename STORAGE::Index node) { return this->getNodesBuffer() + node; }
+    typename STORAGE::Index getIndex(const typename STORAGE::Node *node) const {
+        return static_cast<Index>(node - this->getNodesBuffer());
+    }
+    int getLevel(typename STORAGE::Index node) const {
+        int level = 0;
+        for (Index parent = getNode(node, false)->getParent(); parent; parent = getNode(parent, false)->getParent()) {
+            ++level;
+        }
+        return level;
+    }
+    int getHeight(typename STORAGE::Index node) const;
+    int countLeaves(typename STORAGE::Index node) const;
+    int getNodeCapacity() const { return STORAGE::getNodeCapacity(); }
+    void collectNodes(typename STORAGE::Index node, hkArray<typename STORAGE::Index, hkContainerHeapAllocator> &indices) const;
+    void collectLeaves(typename STORAGE::Index node, hkArray<typename STORAGE::Index, hkContainerHeapAllocator> &indices) const;
+    template <class DATA>
+    void collectLeavesData(typename STORAGE::Index node, hkArray<DATA, hkContainerHeapAllocator> &leavesData) const;
+    template <class COLLECTOR>
+    void collectLeavesWithCollector(typename STORAGE::Index node, COLLECTOR &collector) const;
+    hkBool checkIntegrity(typename STORAGE::Index) const;
 protected:
-    void internalInsert(typename T::Index leafIndex, typename T::Index insertionPoint, const typename T::PackAabb & leafAabb);
-    void internalInsert(typename T::Index leafIndex, typename T::Index insertionPoint);
-    typename T::Index internalRemove(typename T::Index leafIndex);
-    typename T::Index internalRemove(typename T::Index leafIndex, const typename T::PackAabb & aabb);
-    typename T::Index nextOptimizationNode();
-    void replaceChild(typename T::Index node, typename T::Index child, typename T::Index newChild);
-    void updateAabbFromChildren(typename T::Index node);
-    unsigned int updateAabbFromChildrenAndCheckContainement(typename T::Index node, const typename T::PackAabb & aabb);
-    unsigned int updateAabbFromChildrenAndCheckChange(typename T::Index node);
+    void internalInsert(typename STORAGE::Index leafIndex, typename STORAGE::Index insertionPoint,
+                        const typename STORAGE::PackAabb &leafAabb);
+    void internalInsert(typename STORAGE::Index leafIndex, typename STORAGE::Index insertionPoint);
+    typename STORAGE::Index internalRemove(typename STORAGE::Index leafIndex) {
+        hkAabb aabb;
+        getNode(leafIndex)->getAabb(aabb);
+        return internalRemove(leafIndex, aabb);
+    }
+    typename STORAGE::Index internalRemove(typename STORAGE::Index leafIndex, const typename STORAGE::PackAabb &aabb);
+    typename STORAGE::Index nextOptimizationNode();
+    void replaceChild(typename STORAGE::Index node, typename STORAGE::Index child, typename STORAGE::Index newChild);
+    void updateAabbFromChildren(typename STORAGE::Index node);
+    unsigned int updateAabbFromChildrenAndCheckContainement(typename STORAGE::Index node, const typename STORAGE::PackAabb &aabb);
+    unsigned int updateAabbFromChildrenAndCheckChange(typename STORAGE::Index node);
 public:
-    bool isEmpty() const;
-    typename T::Index getRoot() const;
-    typename T::Index nextLeftNode(typename T::Index node, typename T::Index root) const;
-    typename T::Index nextRightNode(typename T::Index node, typename T::Index root) const;
-    int internalIndex(typename T::Index node, typename T::Index child) const;
-    void initializeRootContext(typename hkcdDynamicTree::Tree<T>::NodeContext & context, bool useCache) const;
-    void fetchChildren(const typename hkcdDynamicTree::Tree<T>::NodeContext & context, typename hkcdDynamicTree::Tree<T>::NodeContext * children, bool useCache) const;
-    void setContextFromSlot(const typename T::Index & slot, typename hkcdDynamicTree::Tree<T>::NodeContext & context, bool useCache) const;
-    void setContextFromNode(typename T::Index, typename hkcdDynamicTree::Tree<T>::NodeContext &, bool) const;
-    void setSlotFromContext(const typename hkcdDynamicTree::Tree<T>::NodeContext & context, typename T::Index & slot) const;
-    static const hkInternalClassMember Members[0];
+    bool isEmpty() const { return m_root == 0; }
+    typename STORAGE::Index getRoot() const { return m_root; }
+    typename STORAGE::Index nextLeftNode(typename STORAGE::Index node, typename STORAGE::Index root) const;
+    typename STORAGE::Index nextRightNode(typename STORAGE::Index node, typename STORAGE::Index root) const;
+    int internalIndex(typename STORAGE::Index node, typename STORAGE::Index child) const;
+    void initializeRootContext(NodeContext &context, bool useCache) const;
+    void fetchChildren(const NodeContext &context, NodeContext *children, bool useCache) const;
+    void setContextFromSlot(const typename STORAGE::Index &slot, NodeContext &context, bool useCache) const;
+    void setContextFromNode(typename STORAGE::Index, NodeContext &, bool) const;
+    void setSlotFromContext(const NodeContext &context, typename STORAGE::Index &slot) const;
+    template <class QUERY>
+    void processLeaf(QUERY &query, const NodeContext &leaf) const;
+    static const hkInternalClassMember Members[];
     unsigned int m_numLeaves;
     unsigned int m_path;
-    typename T::Index m_root;
+    typename STORAGE::Index m_root;
 };
 
 class DefaultTreePtrStorage : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr> {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64 n, void * p);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    DefaultTreePtrStorage(hkFinishLoadedObjectFlag flag);
-    DefaultTreePtrStorage();
-    static const hkInternalClassMember Members[0];
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DefaultTreePtrStorage);
+    DefaultTreePtrStorage(hkFinishLoadedObjectFlag flag) : Tree<DynamicStoragePtr>(flag) {}
+    DefaultTreePtrStorage() {}
+    static const hkInternalClassMember Members[];
 };
 
 class DefaultTree48Storage : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32> {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64 n, void * p);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    DefaultTree48Storage(hkFinishLoadedObjectFlag flag);
-    DefaultTree48Storage();
-    static const hkInternalClassMember Members[0];
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DefaultTree48Storage);
+    DefaultTree48Storage(hkFinishLoadedObjectFlag flag) : Tree<DynamicStorage32>(flag) {}
+    DefaultTree48Storage() {}
+    static const hkInternalClassMember Members[];
 };
 
 class DefaultTree32Storage : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16> {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64 n, void * p);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    DefaultTree32Storage(hkFinishLoadedObjectFlag flag);
-    DefaultTree32Storage();
-    static const hkInternalClassMember Members[0];
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DefaultTree32Storage);
+    DefaultTree32Storage(hkFinishLoadedObjectFlag flag) : Tree<DynamicStorage16>(flag) {}
+    DefaultTree32Storage() {}
+    static const hkInternalClassMember Members[];
 };
 
 class DefaultTreeInt16Storage : public hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorageInt16> {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64 n, void * p);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    DefaultTreeInt16Storage(hkFinishLoadedObjectFlag flag);
-    DefaultTreeInt16Storage();
-    static const hkInternalClassMember Members[0];
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DefaultTreeInt16Storage);
+    DefaultTreeInt16Storage(hkFinishLoadedObjectFlag flag) : Tree<DynamicStorageInt16>(flag) {}
+    DefaultTreeInt16Storage() {}
+    static const hkInternalClassMember Members[];
 };
 
 }  // namespace hkcdDynamicTree
+
+#include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.inl"

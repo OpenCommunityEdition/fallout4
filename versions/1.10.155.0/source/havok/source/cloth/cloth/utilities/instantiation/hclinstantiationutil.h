@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
@@ -9,18 +10,13 @@ struct hclInstantiationInput;
 struct hclInstantiationOutput;
 
 struct hclInstantiationInput {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hclInstantiationInput();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclInstantiationInput);
+    hclInstantiationInput() : m_clothInstance(0) {}
     hclClothInstance * m_clothInstance;  // 0x0
 };
 
 struct hclInstantiationOutput {
-    hclInstantiationOutput();
+    hclInstantiationOutput() {}
     hkResult m_result;  // 0x0
 };
 
@@ -30,17 +26,12 @@ public:
     virtual hclBuffer * getUserStaticBuffer(const hclBufferDefinition *) = 0;
     virtual void addDisplayBuffer(unsigned int, hclBuffer *);
     virtual void addStaticBuffer(unsigned int, hclBuffer *);
-    virtual void preInstantiate();
-    virtual void postInstantiate();
+    virtual void preInstantiate() {}
+    virtual void postInstantiate() {}
     virtual void handleBufferVerificationError(unsigned int);
     virtual void handleBufferInstantiationError(unsigned int);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hclInstantiationUtil(hclInstantiationInput & input, hclInstantiationOutput & output);
+    HK_DECLARE_CLASS_ALLOCATOR(hclInstantiationUtil);
+    hclInstantiationUtil(hclInstantiationInput &input, hclInstantiationOutput &output) : m_input(input), m_output(output) {}
     void instantiateBuffers();
     hclInstantiationOutput * getOutput() const;
 protected:

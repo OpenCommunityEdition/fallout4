@@ -4,7 +4,7 @@ class hknpCollisionCacheStream;
 class hknpDeactivatedIsland;
 class hknpModifierSharedData;
 class hknpSimulationThreadContext;
-template <class T> class hknpGrid;
+template <class TYPE> class hknpGrid;
 namespace hkBlockStreamBase { class Range; }
 
 class hknpCollisionCacheSorter {

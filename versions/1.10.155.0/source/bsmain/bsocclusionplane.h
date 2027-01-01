@@ -25,12 +25,12 @@ public:
         BSOP_LINKTYPE_PARENT,
         BSOP_LINKTYPE_CHILD,
     };
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSOcclusionPlane * pDest, NiCloningProcess & arProcess);
     BSOcclusionPlane(const NiPoint3 & arCenter, const NiPoint2 & arHalfExtents, const NiMatrix3 & arRotation);
     BSOcclusionPlane();
-    const NiPoint2 & QHalfExtents() const;
+    const NiPoint2 & QHalfExtents() const { return kHalfExtents; }
     bool QTwoSided() const;
     void SetHalfExtents(const NiPoint2 & arHalfExtents);
     void SetTwoSided(const bool);
@@ -40,7 +40,7 @@ public:
     void UpdateFrustumPlanes(const NiPoint3 & akViewPoint);
     const NiFrustumPlanes & GetFrustumPlanes(const NiPoint3 & akViewPoint);
     void GetFrustumPlanes(const NiPoint3 & akViewPoint, NiFrustumPlanes & akPlanes);
-    const NiFrustumPlanes & QCachedPlanes() const;
+    const NiFrustumPlanes & QCachedPlanes() const { return kCachedPlanes; }
     bool WithinFrustum(const NiFrustumPlanes & aPlanes, bool abViewHitPlane, const NiPoint3 & akViewIntersection);
     bool WithinAdjustedFrustum(const NiPoint3 & aViewPos);
     bool WithinFrustumFullTest(const NiFrustumPlanes & aPlanes);

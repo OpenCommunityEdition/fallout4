@@ -55,19 +55,19 @@ public:
     PackageSchedule(PACK_SCHED_DATA * apPSData);
     PackageSchedule();
     ~PackageSchedule();
-    PSMONTH GetStartMonth();
-    void SetStartMonth(PSMONTH aeMonth);
-    PSDAYOFWEEK GetStartDayOfWeek();
-    void SetStartDayOfWeek(PSDAYOFWEEK aeWeekday);
-    char GetStartDate();
-    void SetStartDate(char acDate);
-    char QStartHour();
-    void SetStartHour(char acHour);
-    char QStartMins();
-    void SetStartMins(char acMin);
+    PSMONTH GetStartMonth() { return static_cast<PSMONTH>(PSData.eMonth); }
+    void SetStartMonth(PSMONTH aeMonth) { PSData.eMonth = aeMonth; }
+    PSDAYOFWEEK GetStartDayOfWeek() { return static_cast<PSDAYOFWEEK>(PSData.eDayOfWeek); }
+    void SetStartDayOfWeek(PSDAYOFWEEK aeWeekday) { PSData.eDayOfWeek = aeWeekday; }
+    char GetStartDate() { return PSData.cDate; }
+    void SetStartDate(char acDate) { PSData.cDate = acDate; }
+    char QStartHour() { return PSData.cHour; }
+    void SetStartHour(char acHour) { PSData.cHour = acHour; }
+    char QStartMins() { return PSData.cMin; }
+    void SetStartMins(char acMin) { PSData.cMin = acMin; }
     float GetPackageStartTime();
-    int GetDuration();
-    void SetDuration(int aiDur);
+    int GetDuration() { return PSData.iDuration; }
+    void SetDuration(int aiDur) { PSData.iDuration = aiDur; }
     void Copy(PackageSchedule * apCopy);
     bool Compare(PackageSchedule * apCompare);
     void Save();

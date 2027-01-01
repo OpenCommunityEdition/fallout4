@@ -43,28 +43,28 @@ public:
     void UpdateTranslation();
     void GetShoulderOffset(NiPoint3 & arOffset, bool abIgnoreY);
     void GetRootOffset(NiPoint3 & arOffset);
-    NiAVObject * QCameraNode();
-    const NiPoint2 & QFreeRotation() const;
+    NiAVObject * QCameraNode() { return p3rdPersonCameraObj; }
+    const NiPoint2 & QFreeRotation() const { return FreeRotation; }
     void SetFreeRotation(const NiPoint2 & arRotation);
     void ModFreeRotation(const NiPoint2 & arMod);
     virtual bool ShouldHandleEvent(const InputEvent * apEvent);
     virtual void HandleEvent(const ButtonEvent * apEvent);
-    void SetPreserveFreeRotation(bool abFlag);
-    void ToggleAnimatorMode();
-    bool QAnimatorMode() const;
+    void SetPreserveFreeRotation(bool abFlag) { bPreserveRotation = abFlag; }
+    void ToggleAnimatorMode() { bAnimatorMode = bAnimatorMode == false; }
+    bool QAnimatorMode() const { return bAnimatorMode; }
     void SetAnimatedBone(NiAVObject * apBone, bool abBlendAnimation);
     void SetAnimatedBoneName(const BSFixedString &);
-    void SetApplyOffsets(bool abApplyOffsets);
+    void SetApplyOffsets(bool abApplyOffsets) { bApplyOffsets = abApplyOffsets; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *);
-    static void SetSkipDialogueCamera(bool abValue);
-    static bool QSkipDialogueCamera();
-    void SetZoomOffset(float afZoomOffset);
-    float QZoomOffset() const;
-    void SetPitchZoomOffset(float afZoomOffset);
-    float QPitchZoomOffset() const;
-    float QCurrentYaw() const;
+    static void SetSkipDialogueCamera(bool abValue) { bSkipDialogueCamera = abValue; }
+    static bool QSkipDialogueCamera() { return bSkipDialogueCamera; }
+    void SetZoomOffset(float afZoomOffset) { fCurrentZoomOffset = afZoomOffset; }
+    float QZoomOffset() const { return fCurrentZoomOffset; }
+    void SetPitchZoomOffset(float afZoomOffset) { fPitchZoomOffset = afZoomOffset; }
+    float QPitchZoomOffset() const { return fPitchZoomOffset; }
+    float QCurrentYaw() const { return fCurrentYaw; }
 protected:
     void UpdateOffsets();
     void HandleFreeRotationInput(const NiPoint2 & arInput);

@@ -4,7 +4,7 @@
 class TESObjectREFR;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct InitParams {
     InitParams(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, bool);
@@ -12,7 +12,7 @@ struct InitParams {
     bool Sleeping;  // 0x4
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace nsSleepWaitMenu {
 

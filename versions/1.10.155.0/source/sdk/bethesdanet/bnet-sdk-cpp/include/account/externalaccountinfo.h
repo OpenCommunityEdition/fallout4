@@ -3,23 +3,21 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/optional.h"
 #include "sdk/sdkenums.h"
 
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
-
 namespace bnet {
 
 class ExternalAccountInfo {
 public:
-    const char * GetUsername() const;
-    const char * GetExternalId() const;
-    const char * GetSecondaryId() const;
-    const char * GetEmail() const;
-    bnet::Optional<bnet::Country, 1> GetCountry() const;
+    const char *GetUsername() const;
+    const char *GetExternalId() const;
+    const char *GetSecondaryId() const;
+    const char *GetEmail() const { return m_email.c_str(); }
+    Optional<Country, 1> GetCountry() const { return m_country; }
 private:
-    bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > m_username;  // 0x0
-    bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > m_externalId;  // 0x40
-    bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > m_secondaryId;  // 0x80
-    bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > m_email;  // 0xc0
-    bnet::Optional<bnet::Country, 1> m_country;  // 0x100
+    _impl::FixedString<32> m_username;
+    _impl::FixedString<32> m_externalId;
+    _impl::FixedString<32> m_secondaryId;
+    _impl::FixedString<32> m_email;
+    Optional<Country, 1> m_country;
 };
 
 }  // namespace bnet

@@ -5,7 +5,7 @@ class NiNode;
 class TESObjectCELL;
 class TESObjectREFR;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class MoveMapRefFunctor {
 public:
@@ -18,8 +18,8 @@ private:
 struct CullCellNodeFunctor {
     CullCellNodeFunctor(bool);
     BSContainer::ForEachResult operator()(TESObjectCELL &) const;
-    `anonymous-namespace'::CullCellNodeFunctor & operator=(const `anonymous-namespace'::CullCellNodeFunctor &);
+    CullCellNodeFunctor & operator=(const CullCellNodeFunctor &);
     bool bCull;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

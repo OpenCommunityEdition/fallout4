@@ -14,12 +14,12 @@ namespace AS3 {
 
 class IMEManager : public Scaleform::GFx::ASIMEManager {
 public:
-    virtual unsigned long Init(Scaleform::Log *);
-    virtual bool SetCompositionString(const char *);
-    virtual bool IsCandidateList(const char *);
-    virtual bool IsStatusWindow(const char *);
-    virtual bool IsLangBar(const char *);
-    virtual void OnShutdown();
+    virtual unsigned long Init(Scaleform::Log *) { return 1; }
+    virtual bool SetCompositionString(const char *) { return false; }
+    virtual bool IsCandidateList(const char *) { return false; }
+    virtual bool IsStatusWindow(const char *) { return false; }
+    virtual bool IsLangBar(const char *) { return false; }
+    virtual void OnShutdown() {}
     virtual Scaleform::GFx::InteractiveObject * HandleFocus(Scaleform::GFx::Movie *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *);
     void OnMouseDown(Scaleform::GFx::Movie *, int, Scaleform::GFx::InteractiveObject *);
     void OnMouseUp(Scaleform::GFx::Movie *, int, Scaleform::GFx::InteractiveObject *);
@@ -36,7 +36,7 @@ public:
     virtual void SetIMEMoviePath(const char *);
     bool GetIMEMoviePath(Scaleform::String &);
     virtual void ASRootMovieCreated(Scaleform::Ptr<Scaleform::GFx::Sprite>);
-    virtual void SetActiveMovie(Scaleform::GFx::Movie *);
+    virtual void SetActiveMovie(Scaleform::GFx::Movie * pmovie) { pMovie = pmovie; }
     void ShowUnsupportedIMEWindows(unsigned int);
     unsigned int GetUnsupportedIMEWindowsFlag();
     virtual void BroadcastIMEConversion(const wchar_t *);
@@ -54,7 +54,7 @@ public:
     bool GetCandidateListErrorMsg(Scaleform::String *);
     bool GetCandidateListStyle(Scaleform::GFx::IMECandidateListStyle *) const;
     virtual void OnOpenCandidateList();
-    virtual void IMECommand(Scaleform::GFx::Movie *, const char *, const char *);
+    virtual void IMECommand(Scaleform::GFx::Movie *, const char *, const char *) {}
 private:
     void DispatchEvent(const char *, const char *, const char *);
 public:

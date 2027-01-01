@@ -1,51 +1,51 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
+class hkFinishLoadedObjectFlag;
+template <class T> class hkSmallArray;
 
 template <class T>
 class hkSmallArray {
 public:
-    typedef T * iterator;
-    typedef const T * const_iterator;
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-    // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-    // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
-    // TODO hkSmallArray: DEPENDENT hkSmallArray(hkFinishLoadedObjectFlag)
-    // TODO hkSmallArray: DEPENDENT hkSmallArray(const hkSmallArray<T> &)
-    // TODO hkSmallArray: DEPENDENT hkSmallArray(DEPENDENT)
-    // TODO hkSmallArray: DEPENDENT hkSmallArray()
-    // TODO ~hkSmallArray: DEPENDENT ~hkSmallArray()
-    // TODO getSize: DEPENDENT getSize()
-    // TODO getCapacity: DEPENDENT getCapacity()
+    typedef T *iterator;
+    typedef const T *const_iterator;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSmallArray);
+    hkSmallArray(hkFinishLoadedObjectFlag);
+protected:
+    hkSmallArray(const hkSmallArray<T> &);
+public:
+    hkSmallArray(int);
+    hkSmallArray();
+    ~hkSmallArray();
+    int getSize() const;
+    int getCapacity() const;
     hkBool isEmpty() const;
     hkBool isLocked();
-    T & expandOne();
-    // TODO insertAt: DEPENDENT insertAt(DEPENDENT, const T &)
-    // TODO insertAt: DEPENDENT insertAt(DEPENDENT, const T *, DEPENDENT)
-    // TODO removeAt: DEPENDENT removeAt(DEPENDENT)
-    // TODO removeAtAndCopy: DEPENDENT removeAtAndCopy(DEPENDENT)
-    // TODO operator[]: const T & operator[](DEPENDENT)
-    // TODO operator[]: T & operator[](DEPENDENT)
-    // TODO indexOf: DEPENDENT indexOf(const T &)
-    // TODO popBack: DEPENDENT popBack(DEPENDENT)
-    // TODO pushBack: DEPENDENT pushBack(const T &)
-    const T & back() const;
-    T & back();
-    // TODO removeAllAndCopy: DEPENDENT removeAllAndCopy(const T &)
-    const T * begin() const;
-    T * begin();
-    const T * end() const;
-    T * end();
-    // TODO reserve: DEPENDENT reserve(DEPENDENT)
-    // TODO copyBackwards: DEPENDENT copyBackwards(T *, const T *, DEPENDENT)
-    // TODO clearAndDeallocate: DEPENDENT clearAndDeallocate()
-    // TODO operator=: DEPENDENT operator=(const hkSmallArray<T> &)
-    // TODO releaseMemory: DEPENDENT releaseMemory()
-    // TODO m_size: its type differs between instantiations, such as unsigned short
-    // TODO m_capacityAndFlags: its type differs between instantiations, such as unsigned short
+    T &expandOne();
+    void insertAt(int, const T &);
+    void insertAt(int, const T *, int);
+    void removeAt(int);
+    void removeAtAndCopy(int);
+    const T &operator[](int i) const;
+    T &operator[](int i);
+    int indexOf(const T &t) const;
+    void popBack(int);
+    void pushBack(const T &);
+    const T &back() const;
+    T &back();
+    void removeAllAndCopy(const T &);
+    const T *begin() const;
+    T *begin();
+    const T *end() const;
+    T *end();
+    void reserve(int);
+    static void copyBackwards(T *, const T *, int);
+    void clearAndDeallocate();
 protected:
-    T * m_data;
+    void operator=(const hkSmallArray<T> &);
+    void releaseMemory();
+    T *m_data;
+    unsigned short m_size;
+    unsigned short m_capacityAndFlags;
 };

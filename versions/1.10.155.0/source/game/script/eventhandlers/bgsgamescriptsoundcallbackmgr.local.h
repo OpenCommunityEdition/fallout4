@@ -16,28 +16,28 @@ namespace GameScript {
 namespace SoundMgrInternal {
 
 class WaitingOnSoundScripts : public BSIntrusiveRefCounted {
-    WaitingOnSoundScripts(const GameScript::SoundMgrInternal::WaitingOnSoundScripts &);
+    WaitingOnSoundScripts(const WaitingOnSoundScripts &);
 public:
     WaitingOnSoundScripts();
-    void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine * apVM);
-    void ResumeAllScripts(const BSScript::Variable & akRetVal);
-    bool Save(BSStorage & arkStorage) const;
-    bool Load(const BSStorage & akStorage);
+    void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
+    void ResumeAllScripts(const BSScript::Variable &akRetVal);
+    bool Save(BSStorage &arkStorage) const;
+    bool Load(const BSStorage &akStorage);
 private:
-    GameScript::SoundMgrInternal::WaitingOnSoundScripts & operator=(const GameScript::SoundMgrInternal::WaitingOnSoundScripts &);
-    BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator> kScripts;  // 0x8
+    WaitingOnSoundScripts &operator=(const WaitingOnSoundScripts &);
+    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
 };
 
 class SaveSoundCallbacksFunctor {
-    SaveSoundCallbacksFunctor(const GameScript::SoundMgrInternal::SaveSoundCallbacksFunctor & arkStorage);
+    SaveSoundCallbacksFunctor(const SaveSoundCallbacksFunctor &arkStorage);
 public:
-    SaveSoundCallbacksFunctor(BSStorage & arkStorage);
+    SaveSoundCallbacksFunctor(BSStorage &arkStorage);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(unsigned int auiSoundID, const BSTSmartPointer<GameScript::SoundMgrInternal::WaitingOnSoundScripts, BSTSmartPointerIntrusiveRefCount> & akWaiting);
+    BSContainer::ForEachResult operator()(unsigned int auiSoundID, const BSTSmartPointer<WaitingOnSoundScripts, BSTSmartPointerIntrusiveRefCount> &akWaiting);
 private:
-    GameScript::SoundMgrInternal::SaveSoundCallbacksFunctor & operator=(const GameScript::SoundMgrInternal::SaveSoundCallbacksFunctor &);
-    bool bSuccess;  // 0x0
-    BSStorage & rkStorage;  // 0x8
+    SaveSoundCallbacksFunctor &operator=(const SaveSoundCallbacksFunctor &);
+    bool bSuccess;
+    BSStorage &rkStorage;
 };
 
 }  // namespace SoundMgrInternal

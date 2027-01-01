@@ -20,14 +20,13 @@ struct hkbNodeChildInfo;
 
 class hkbExtrapolatingTransitionEffect : public hkbBlendingTransitionEffect {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbExtrapolatingTransitionEffect);
     static const hkClass & staticClass();
-    hkbExtrapolatingTransitionEffect(hkFinishLoadedObjectFlag);
+
+    hkbExtrapolatingTransitionEffect(hkFinishLoadedObjectFlag flag)
+        : hkbBlendingTransitionEffect(flag), m_fromGeneratorSyncInfo(flag), m_fromGeneratorPartitionInfo(flag), m_pose(flag),
+          m_additivePose(flag), m_boneWeights(flag) {}
+
 protected:
     hkbExtrapolatingTransitionEffect(const hkbExtrapolatingTransitionEffect &);
 public:

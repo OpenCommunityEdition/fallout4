@@ -15,36 +15,36 @@ namespace BSStreamer { class ScrapStreamer; }
 
 struct TESObjectSTATData {
     TESObjectSTATData();
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
     void Load(TESFile *);
-    BGSMaterialObject * pMaterialObj;  // 0x0
-    float fMaterialThresholdAngle;  // 0x8
-    float fLeafAmplitude;  // 0xc
-    float fLeafFrequency;  // 0x10
+    BGSMaterialObject *pMaterialObj;
+    float fMaterialThresholdAngle;
+    float fLeafAmplitude;
+    float fLeafFrequency;
 };
 
 class TESObjectSTAT : public TESBoundObject, public BGSModelMaterialSwap, public BGSPropertySheet, public BGSForcedLocRefType, public BGSNavmeshableObject {
 public:
     TESObjectSTAT();
     virtual ~TESObjectSTAT();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
     void SetIsSkyObject(bool abSetting);
     bool QIsSkyObject() const;
     virtual bool IsHeadingMarker() const;
-    virtual bool GetPlayable(const TBO_InstanceData *) const;
+    virtual bool GetPlayable(const TBO_InstanceData *) const { return true; }
     virtual bool IsHeadtrackMarker() const;
-    bool GetHasDirectionalMaterial() const;
-    float QDirectionalMaterialThresholdAngle() const;
+    bool GetHasDirectionalMaterial() const { return data.pMaterialObj != 0; }
+    float QDirectionalMaterialThresholdAngle() const { return data.fMaterialThresholdAngle; }
     void SetDirectionalMaterialThresholdAngle(float);
-    BGSMaterialObject * QDirectionalMaterialObject() const;
-    float QLeafAmplitude() const;
+    BGSMaterialObject *QDirectionalMaterialObject() const { return data.pMaterialObj; }
+    float QLeafAmplitude() const { return data.fLeafAmplitude; }
     void SetLeafAmplitude(float);
-    float QLeafFrequency() const;
+    float QLeafFrequency() const { return data.fLeafFrequency; }
     void SetLeafFrequency(float);
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d);
-    static const unsigned int uiTypeID;
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d);
+    static const unsigned int uiTypeID = STAT_ID;
 protected:
-    TESObjectSTATData data;  // 0xd0
+    TESObjectSTATData data;
 };

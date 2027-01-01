@@ -2,7 +2,7 @@
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 
 struct hkContainerHeapAllocator;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkArrayBase;
 
 namespace hkgpIndexedMeshInternals {
@@ -23,8 +23,8 @@ struct RingCollector {
     RingCollector(hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator> &);
     bool operator()(const hkgpIndexedMeshDefinitions::Edge &);
     void appendTriangle(hkgpIndexedMeshDefinitions::Triangle *);
-    hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator> & m_ring;  // 0x0
-    int m_cardinality;  // 0x8
+    hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator> &m_ring;
+    int m_cardinality;
 };
 
 }  // namespace hkgpIndexedMeshInternals

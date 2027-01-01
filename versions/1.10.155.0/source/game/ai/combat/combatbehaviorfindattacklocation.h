@@ -52,7 +52,12 @@ public:
     CombatPathingGoalPolicy::RESULT IsGoal(const CombatNavmeshSearchNode & arNode);
     float GetGoalHeuristic(const CombatNavmeshSearchNode &) const;
     float GetHeuristic(const CombatNavmeshSearchNode & arNode) const;
-    bool GetGoalLocation(NiPoint3 & arGoalLocation);
+    bool GetGoalLocation(NiPoint3 & arGoalLocation) {
+        arGoalLocation.x = GoalLocation.x;
+        arGoalLocation.y = GoalLocation.y;
+        arGoalLocation.z = GoalLocation.z;
+        return true;
+    }
     void Setup(CombatNavmeshSearch * apSearch);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

@@ -10,11 +10,11 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm * apOwner);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    TESImageSpaceModifier * GetFormImageSpaceModifying() const;
-    void SetFormImageSpaceModifying(TESImageSpaceModifier * apMod);
-    static const unsigned int uiComponentType;
+    virtual void InitComponent(TESForm *apOwner);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    TESImageSpaceModifier *GetFormImageSpaceModifying() const { return pFormImageSpaceModifying; }
+    void SetFormImageSpaceModifying(TESImageSpaceModifier *apMod) { pFormImageSpaceModifying = apMod; }
+    static const unsigned int uiComponentType = 'MSIC';
 protected:
-    TESImageSpaceModifier * pFormImageSpaceModifying;  // 0x8
+    TESImageSpaceModifier *pFormImageSpaceModifying;
 };

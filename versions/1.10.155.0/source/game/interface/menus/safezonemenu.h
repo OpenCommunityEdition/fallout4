@@ -6,5 +6,5 @@ class UIMessage;
 class SafeZoneMenu : public GameMenuBase {
 public:
     SafeZoneMenu(const UIMessage &);
-    virtual ~SafeZoneMenu();
+    virtual ~SafeZoneMenu() {}
 };

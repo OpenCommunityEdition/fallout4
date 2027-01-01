@@ -10,14 +10,14 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    virtual void InitComponent(TESForm * apOwner);
-    static TESObjectARMO * QFormSkin(TESForm * apForm);
-    TESObjectARMO * QFormSkin() const;
-    static const char * GetFormSkinEditorID(TESForm * apForm);
-    const char * GetFormSkinEditorID();
-    void SetFormSkin(TESObjectARMO * apSkin);
-    static const unsigned int uiComponentType;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    virtual void InitComponent(TESForm *apOwner);
+    static TESObjectARMO *QFormSkin(TESForm *apForm);
+    TESObjectARMO *QFormSkin() const { return pFormSkin; }
+    static const char *GetFormSkinEditorID(TESForm *apForm);
+    const char *GetFormSkinEditorID();
+    void SetFormSkin(TESObjectARMO *apSkin) { pFormSkin = apSkin; }
+    static const unsigned int uiComponentType = 'FKSC';
 private:
-    TESObjectARMO * pFormSkin;  // 0x8
+    TESObjectARMO *pFormSkin;
 };

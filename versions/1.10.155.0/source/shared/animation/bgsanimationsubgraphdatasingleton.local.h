@@ -52,11 +52,11 @@ private:
     unsigned char ucUseCount;  // 0x1f8
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum RANK {
     RANK_GENDER = 1,
     RANK_ARCHETYPE,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformer.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/cloth/cloth/operator/hcloperatortype.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -23,15 +24,13 @@ public:
         SCALE_NORMAL_APPLY,
         SCALE_NORMAL_INVERT,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclObjectSpaceMeshMeshDeformOperator);
     static const hkClass & staticClass();
-    hclObjectSpaceMeshMeshDeformOperator(hkFinishLoadedObjectFlag);
-    hclObjectSpaceMeshMeshDeformOperator(hclOperatorType);
+
+    hclObjectSpaceMeshMeshDeformOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_inputTrianglesSubset(flag), m_triangleFromMeshTransforms(flag), m_objectSpaceDeformer(flag) {}
+
+    hclObjectSpaceMeshMeshDeformOperator(hclOperatorType type) : hclOperator(type) {}
     virtual ~hclObjectSpaceMeshMeshDeformOperator();
     virtual hkBool spuSupported(const hclClothInstance *) const;
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;

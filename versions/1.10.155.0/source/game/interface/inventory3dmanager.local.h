@@ -3,16 +3,16 @@
 class TESBoundObject;
 struct LoadedInventoryModel;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ModelSearchFunctor {
-    ModelSearchFunctor(const `anonymous-namespace'::ModelSearchFunctor &);
+    ModelSearchFunctor(const ModelSearchFunctor &);
 public:
     ModelSearchFunctor(unsigned __int64);
     bool operator()(const LoadedInventoryModel &, TESBoundObject *) const;
 private:
-    `anonymous-namespace'::ModelSearchFunctor & operator=(const `anonymous-namespace'::ModelSearchFunctor &);
+    ModelSearchFunctor & operator=(const ModelSearchFunctor &);
     unsigned __int64 ItemHash;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

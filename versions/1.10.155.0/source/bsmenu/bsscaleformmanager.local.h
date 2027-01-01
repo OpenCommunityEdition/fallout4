@@ -6,7 +6,7 @@
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace Scaleform { class LogMessageId; class SysAllocMapper; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSScaleformSysMemMapper : public Scaleform::SysMemMapper {
 public:
@@ -28,7 +28,7 @@ public:
     virtual unsigned __int64 GetFootprint() const;
     virtual unsigned __int64 GetUsedSpace() const;
 private:
-    `anonymous-namespace'::BSScaleformSysMemMapper Mapper;  // 0x10
+    BSScaleformSysMemMapper Mapper;  // 0x10
     Scaleform::SysAllocMapper * pAllocator;  // 0x18
 };
 
@@ -36,4 +36,4 @@ class LoggingDisabler : public Scaleform::Log {
     virtual void LogMessageVarg(Scaleform::LogMessageId, const char *, char *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

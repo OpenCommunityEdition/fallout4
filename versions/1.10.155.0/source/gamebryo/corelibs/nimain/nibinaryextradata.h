@@ -9,24 +9,29 @@ class NiStream;
 
 class NiBinaryExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBinaryExtraData * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBinaryExtraData *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
 protected:
     NiBinaryExtraData();
 public:
-    NiBinaryExtraData(const unsigned int uiSize, char * pcBinaryData);
+    NiBinaryExtraData(const unsigned int uiSize, char *pcBinaryData);
     virtual ~NiBinaryExtraData();
-    void SetValue(const unsigned int uiSize, char * pcBinaryData);
-    void GetValue(unsigned int & uiSize, char *& pcBinaryData) const;
+    void SetValue(const unsigned int uiSize, char *pcBinaryData);
+    void GetValue(unsigned int &uiSize, char *&pcBinaryData) const {
+        uiSize = m_uiSize;
+        pcBinaryData = m_pcBinaryData;
+    }
     static const NiRTTI ms_RTTI;
 protected:
-    char * m_pcBinaryData;  // 0x18
-    unsigned int m_uiSize;  // 0x20
+    char *m_pcBinaryData;
+    unsigned int m_uiSize;
 };
+
+#include "gamebryo/corelibs/nimain/nibinaryextradata.inl"

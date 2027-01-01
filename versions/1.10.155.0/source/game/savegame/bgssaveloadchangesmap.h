@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsthashmap.h"
 #include "game/savegame/bgschangeflags.h"
@@ -11,28 +12,38 @@ template <class T, class U> struct BSTDefaultScatterTable;
 
 class BGSFormChanges {
 public:
-    BGSFormChanges(const BGSChangeFlags & ariChangeFlags, BGSUnloadedFormBuffer & arUnloadedFormBuffer);
-    BGSFormChanges();
-    BGSChangeFlags iChangeFlags;  // 0x0
-    BGSUnloadedFormBuffer UnloadedFormBuffer;  // 0x8
+    BGSFormChanges(const BGSChangeFlags &ariChangeFlags, BGSUnloadedFormBuffer &arUnloadedFormBuffer)
+        : iChangeFlags(ariChangeFlags) { UnloadedFormBuffer = arUnloadedFormBuffer; }
+
+    BGSFormChanges() {}
+
+    BGSChangeFlags iChangeFlags;
+    BGSUnloadedFormBuffer UnloadedFormBuffer;
 };
 
 class BGSSaveLoadChangesMap : public BSTHashMap<unsigned int, BGSFormChanges, BSTDefaultScatterTable> {
 public:
-    typedef BSTHashMap<unsigned int, BGSFormChanges, BSTDefaultScatterTable> BaseType;
+    typedef BSTHashMap<unsigned int, BGSFormChanges, ::BSTDefaultScatterTable> BaseType;
     BGSSaveLoadChangesMap();
     ~BGSSaveLoadChangesMap();
     void RemoveAllChanges();
     bool HasChanges(unsigned int aiFormID);
-    bool GetChanges(unsigned int aiFormID, BGSFormChanges & arChanges);
+    bool GetChanges(unsigned int aiFormID, BGSFormChanges &arChanges);
     BGSChangeFlags GetChangeFlags(unsigned int aiFormID) const;
     bool CheckChangeFlags(unsigned int aiFormID, BGSChangeFlags aiChangeFlags) const;
     BGSUnloadedFormBuffer GetChangeBuffer(unsigned int aiFormID) const;
     void AddChangeFlags(unsigned int aiFormID, BGSChangeFlags aiChangeFlags);
     void SetChangeFlags(unsigned int aiFormID, BGSChangeFlags aiChangeFlags);
-    void SetChanges(unsigned int aiFormID, const BGSFormChanges & arChanges);
+    void SetChanges(unsigned int aiFormID, const BGSFormChanges &arChanges);
     bool RemoveChanges(unsigned int aiFormID);
     bool RemoveChangeFlags(unsigned int aiFormID, BGSChangeFlags aiChangeFlags);
+
+    template <class Functor>
+    bool SafeConditionalRemoveAt(unsigned int aiFormID, Functor &arFunctor) {
+        BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RWLock);
+        return BaseType::ConditionalRemoveAt(aiFormID, arFunctor);
+    }
+
 private:
-    BSReadWriteLock RWLock;  // 0x30
+    BSReadWriteLock RWLock;
 };

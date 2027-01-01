@@ -6,6 +6,7 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/gameenums.h"
 #include "game/interface/countdowntimer.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/gamemenubase.h"
 #include "scaleform/gfx/gfx_player.h"
 
@@ -29,14 +30,14 @@ private:
     IPromptMenuRequest(const IPromptMenuRequest &);
 public:
     IPromptMenuRequest();
-    unsigned int GetDurationMS() const;
+    unsigned int GetDurationMS() const { return static_cast<unsigned int>(MessageDurationSecs *1000.0f); }
 private:
-    IPromptMenuRequest & operator=(const IPromptMenuRequest &);
+    IPromptMenuRequest &operator=(const IPromptMenuRequest &);
 public:
-    BSFixedString strPromptInput;  // 0x10
-    BSFixedStringCS strPromptMessage;  // 0x18
-    float MessageDurationSecs;  // 0x20
-    bool bUseHeldInput;  // 0x24
+    BSFixedString strPromptInput;
+    BSFixedStringCS strPromptMessage;
+    float MessageDurationSecs;
+    bool bUseHeldInput;
 };
 
 class PromptMenu : public GameMenuBase, public BSTEventSink<MenuOpenCloseEvent> {
@@ -44,17 +45,17 @@ public:
     PromptMenu(const UIMessage &);
     virtual ~PromptMenu();
 private:
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
-    void AcquireRequestObject(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
+    void AcquireRequestObject(UIMessage &arMessage);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
     void UpdateVisibility();
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> OverridingMenusA;  // 0xe8
-    BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount> spRequestObj;  // 0x100
-    ManualCountdownTimer DisplayTimer;  // 0x108
-    BSTValueEventSink<SaveLoadMessageStringEvent> SaveLoadMessage;  // 0x118
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> OverridingMenusA;
+    BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount> spRequestObj;
+    ManualCountdownTimer DisplayTimer;
+    BSTValueEventSink<SaveLoadMessageStringEvent> SaveLoadMessage;
 };

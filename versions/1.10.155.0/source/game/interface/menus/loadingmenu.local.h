@@ -16,7 +16,7 @@ enum SWF_CODE_FUNCS {
 
 }  // namespace nsLoadingMenu
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LoadScreenSortFunc {
 public:
@@ -25,12 +25,12 @@ public:
 
 struct CollectGoodLoadingScreensFunctor {
 private:
-    CollectGoodLoadingScreensFunctor(const `anonymous-namespace'::CollectGoodLoadingScreensFunctor &);
+    CollectGoodLoadingScreensFunctor(const CollectGoodLoadingScreensFunctor &);
 public:
     CollectGoodLoadingScreensFunctor(LoadingMenu *, unsigned int &, BSScrapArray<TESLoadScreen *> &, BSTArray<TESLoadScreen *, BSTArrayHeapAllocator> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::CollectGoodLoadingScreensFunctor & operator=(const `anonymous-namespace'::CollectGoodLoadingScreensFunctor &);
+    CollectGoodLoadingScreensFunctor & operator=(const CollectGoodLoadingScreensFunctor &);
 public:
     LoadingMenu * pLoad;  // 0x0
     unsigned int & rNumNonDefaultScreens;  // 0x8
@@ -39,4 +39,4 @@ public:
     unsigned int uiArtNonDefault;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

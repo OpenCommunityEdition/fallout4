@@ -11,12 +11,12 @@ public:
     Velocities();
     void Set3(const __m128 &, const __m128 &);
     void Set4(const __m128 & arLinear, const __m128 & arAngular);
-    void SetLinear3(const __m128 & arVel);
-    void SetAngular3(const __m128 & arVel);
+    void SetLinear3(const __m128 & arVel) { SetVel(arVel, Linear); }
+    void SetAngular3(const __m128 & arVel) { SetVel(arVel, Angular); }
     void SetAngularWFloat(float);
     void SetLinearWFloat(float);
-    const __m128 & QLinear() const;
-    const __m128 & QAngular() const;
+    const __m128 & QLinear() const { return Linear; }
+    const __m128 & QAngular() const { return Angular; }
     void operator+=(const BSCurrent::Velocities & arSource);
 protected:
     static void SetVel(const __m128 & arVel, __m128 & arDest);
@@ -34,8 +34,8 @@ public:
     };
     Point(const __m128 & arPoint, const __m128 & arInitialLinear, const __m128 & arInitialAngular);
     void Finalize(bool abApplied, const BSCurrent::Velocities & arVels);
-    const __m128 & QFinalForce() const;
-    const __m128 & QFinalTorque() const;
+    const __m128 & QFinalForce() const { return FinalLinear; }
+    const __m128 & QFinalTorque() const { return FinalAngular; }
 protected:
     __m128 Position;  // 0x0
     __m128 FinalLinear;  // 0x10
@@ -99,9 +99,9 @@ public:
     BSCurrent::Action * QFirst() const;
     const BSCurrent::Action * GetNext(const BSCurrent::Action * apAction) const;
     BSCurrent::Action * GetAt(unsigned int auiSize) const;
-    unsigned int QCount() const;
+    unsigned int QCount() const { return uiCount; }
     const __m128 * QBase() const;
-    unsigned int QEffectiveSize() const;
+    unsigned int QEffectiveSize() const { return uiEffectiveSize; }
 private:
     BSCurrent::Action * Add(unsigned int auiSize);
 public:

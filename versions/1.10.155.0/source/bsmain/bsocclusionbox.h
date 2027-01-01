@@ -14,7 +14,7 @@ class NiRTTI;
 
 class BSOcclusionBox : public BSOcclusionShape {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSOcclusionBox * pDest, NiCloningProcess & arProcess);
     BSOcclusionBox(const NiPoint3 & arCenter, const NiPoint3 & arHalfExtents, const NiMatrix3 & arRotation);
@@ -35,7 +35,7 @@ public:
     int QEdgeVisibleState();
     virtual bool GetIsPlane();
     virtual bool GetIsBox();
-    BSMultiBoundShape * QMBShape() const;
+    BSMultiBoundShape * QMBShape() const { return pMBShape; }
     static const NiRTTI ms_RTTI;
     static const int BSOP_EDGE_ALLVIS;
 protected:

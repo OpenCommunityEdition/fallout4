@@ -19,7 +19,9 @@ struct TESPickNewIdleEvent;
 template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedurePlayIdle : public BGSProcedureTyped<BGSProcedureBase, &kProcedurePlayIdleParamTypes> {
+extern const BGSProcedureParamInfo kProcedurePlayIdleParamTypes[];
+
+class BGSProcedurePlayIdle : public BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes> {
 public:
     BGSProcedurePlayIdle();
     virtual ~BGSProcedurePlayIdle();

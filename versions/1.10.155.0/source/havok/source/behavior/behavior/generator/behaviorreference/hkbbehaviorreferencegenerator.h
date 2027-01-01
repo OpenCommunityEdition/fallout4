@@ -14,16 +14,11 @@ struct hkInternalClassMember;
 
 class hkbBehaviorReferenceGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorReferenceGenerator);
     static const hkClass & staticClass();
-    hkbBehaviorReferenceGenerator(hkFinishLoadedObjectFlag);
+    hkbBehaviorReferenceGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_behaviorName(flag) {}
     hkbBehaviorReferenceGenerator(const hkbBehaviorReferenceGenerator &);
-    hkbBehaviorReferenceGenerator();
+    hkbBehaviorReferenceGenerator() : hkbGenerator(HKB_NODE_TYPE_BEHAVIOR_REFERENCE_GENERATOR) {}
     virtual ~hkbBehaviorReferenceGenerator();
     virtual void getChildren(int, hkbNode::ChildrenInfo &);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
@@ -31,7 +26,7 @@ public:
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
     virtual bool canRecycleOutput() const;
     virtual void updateSync(const hkbContext &);
-    hkbBehaviorGraph * getBehavior() const;
+    hkbBehaviorGraph * getBehavior() const { return m_behavior; }
     void setBehavior(hkbBehaviorGraph *);
     static const hkInternalClassMember Members[0];
     hkStringPtr m_behaviorName;  // 0x88

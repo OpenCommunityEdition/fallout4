@@ -136,7 +136,7 @@ public:
     bool HasNewLine() const;
     void SetTermNullFormat();
     bool IsEmpty() const;
-    void MarkToReformat();
+    void MarkToReformat() { ++ModCounter; }
     Scaleform::Render::Text::Paragraph::CharactersIterator GetCharactersIterator(unsigned __int64) const;
     Scaleform::Render::Text::Paragraph::CharactersIterator GetCharactersIterator() const;
     Paragraph();
@@ -148,7 +148,7 @@ public:
     ~Paragraph();
     Scaleform::Render::Text::Paragraph::FormatRunIterator GetIterator() const;
     Scaleform::Render::Text::Paragraph::FormatRunIterator GetIteratorAt(unsigned __int64) const;
-    unsigned __int64 GetStartIndex() const;
+    unsigned __int64 GetStartIndex() const { return StartIndex; }
     unsigned __int64 GetLength() const;
     unsigned __int64 GetSize() const;
     unsigned __int64 GetNextIndex() const;
@@ -167,11 +167,11 @@ public:
     Scaleform::Render::Text::TextFormat GetTextFormat(unsigned __int64, unsigned __int64) const;
     void ClearTextFormat(unsigned __int64, unsigned __int64);
     const Scaleform::Render::Text::ParagraphFormat * GetFormat() const;
-    unsigned long GetId() const;
-    unsigned short GetModCounter() const;
+    unsigned long GetId() const { return UniqueId; }
+    unsigned short GetModCounter() const { return ModCounter; }
     void Copy(Scaleform::Render::Text::Allocator *, const Scaleform::Render::Text::Paragraph &, unsigned __int64, unsigned __int64, unsigned __int64);
     void Shrink(unsigned __int64);
-    void CheckIntegrity() const;
+    void CheckIntegrity() const {}
 private:
     Scaleform::Render::Text::Paragraph::TextBuffer Text;  // 0x0
     Scaleform::Ptr<Scaleform::Render::Text::ParagraphFormat> pFormat;  // 0x18
@@ -255,11 +255,11 @@ public:
     typedef Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::ConstIterator ParagraphsConstIterator;
 protected:
     virtual void OnTextInserting(unsigned __int64, unsigned __int64, const wchar_t *);
-    virtual void OnTextInserting(unsigned __int64, unsigned __int64, const char *);
+    virtual void OnTextInserting(unsigned __int64, unsigned __int64, const char *) {}
     virtual void OnTextRemoving(unsigned __int64, unsigned __int64);
-    virtual void OnTextInserted(unsigned __int64, unsigned __int64, const wchar_t *);
+    virtual void OnTextInserted(unsigned __int64, unsigned __int64, const wchar_t *) {}
     virtual void OnParagraphRemoving(const Scaleform::Render::Text::Paragraph &);
-    virtual void OnDocumentChanged();
+    virtual void OnDocumentChanged() {}
 private:
     void EnsureTermNull();
 public:
@@ -307,12 +307,12 @@ public:
     unsigned __int64 InsertStyledText(const Scaleform::Render::Text::StyledText &, unsigned __int64, unsigned __int64);
     void Remove(unsigned __int64, unsigned __int64);
     Scaleform::Render::Text::StyledText::CharactersIterator GetCharactersIterator();
-    void SetNewLine0D();
+    void SetNewLine0D() { RTFlags |= 2; }
     void ClearNewLine0D();
-    bool IsNewLine0D() const;
+    bool IsNewLine0D() const { return (RTFlags >> 1) & 1; }
     unsigned char NewLineChar() const;
     const char * NewLineStr() const;
-    void CheckIntegrity() const;
+    void CheckIntegrity() const {}
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphByIndex(unsigned __int64, unsigned __int64 *);
 protected:
@@ -321,9 +321,9 @@ protected:
     void RemoveParagraph(Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator &, Scaleform::Render::Text::Paragraph *);
     Scaleform::MemoryHeap * GetHeap() const;
     Scaleform::Render::Text::Allocator * GetAllocator() const;
-    void SetMayHaveUrl();
-    void ClearMayHaveUrl();
-    bool MayHaveUrl() const;
+    void SetMayHaveUrl() { RTFlags |= 1; }
+    void ClearMayHaveUrl() { RTFlags &= ~0x1; }
+    bool MayHaveUrl() const { return RTFlags & 1; }
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetNearestParagraphByIndex(unsigned __int64, unsigned __int64 *) const;
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetNearestParagraphByIndex(unsigned __int64, unsigned __int64 *);
     Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy> >::Iterator GetParagraphIterator() const;

@@ -8,10 +8,10 @@ template <class T> class NiPointer;
 namespace LockUtils {
 
 struct FindActorToWarn {
-    FindActorToWarn(Actor * apActor);
+    FindActorToWarn(Actor *apActor) : pActor(apActor), pActorToWarn(0), bNeedToRepeat(false) {}
     BSContainer::ForEachResult operator()(unsigned int, const NiPointer<ActorKnowledge> &);
-    Actor * QActorToWarn() const;
-    bool QNeedToRepeat() const;
+    Actor * QActorToWarn() const { return pActorToWarn; }
+    bool QNeedToRepeat() const { return bNeedToRepeat; }
 private:
     Actor * pActor;  // 0x0
     Actor * pActorToWarn;  // 0x8

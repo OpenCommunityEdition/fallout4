@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstvalueevent.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 #include "scaleform/gfx/gfx_player.h"
 
 class HUDPerkVaultBoySwfDisplayEvent;

@@ -18,6 +18,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_utils {
+
+extern const Scaleform::GFx::AS3::TypeInfo ByteArrayTI;
+
+}  // namespace fl_utils
+
 namespace Instances {
 
 namespace fl_utils {
@@ -79,7 +85,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_utils::ByteArray SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_utils::ByteArray ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_utils::ByteArray TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_utils::ByteArrayTI; }
 protected:
     ByteArray(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EncodingType);
     ByteArray(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -88,8 +94,8 @@ protected:
     Scaleform::GFx::AS3::CheckResult EOFError();
     unsigned long GetAvailableNum() const;
     void Resize(unsigned long);
-    static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetNativeEndian();
-    static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetDefaultEndian();
+    static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetNativeEndian() { return endianLittle; }
+    static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetDefaultEndian() { return endianBig; }
     Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetEndian() const;
     static bool IsUTF8BOM(const char *);
     static bool IsUTF16BE(const char *);
@@ -110,7 +116,7 @@ public:
     unsigned char Get(unsigned long) const;
     void Set(const void *, unsigned __int64);
     void Set(unsigned long, unsigned char);
-    unsigned long GetLength() const;
+    unsigned long GetLength() const { return Length; }
     void * GetDataPtr();
     const void * GetDataPtr() const;
     virtual Scaleform::GFx::AS3::CheckResult SetProperty(const Scaleform::GFx::AS3::Multiname &, const Scaleform::GFx::AS3::Value &);
@@ -268,7 +274,7 @@ private:
     ByteArray(Scaleform::GFx::AS3::ClassTraits::Traits &);
     Scaleform::GFx::AS3::Classes::fl_utils::ByteArray & GetSelf();
 public:
-    Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EncodingType GetDefEncoding() const;
+    Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EncodingType GetDefEncoding() const { return DefEncoding; }
     void defaultObjectEncodingSet(unsigned long);
     void defaultObjectEncodingSet(const Scaleform::GFx::AS3::Value &, unsigned long);
     unsigned long defaultObjectEncodingGet();

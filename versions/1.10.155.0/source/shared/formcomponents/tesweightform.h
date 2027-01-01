@@ -11,11 +11,11 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    static float GetFormWeight(const TESForm * apForm, const TBO_InstanceData * apData);
-    float GetFormWeight() const;
-    void SetFormWeight(float afWeight);
-    static const unsigned int uiComponentType;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    static float GetFormWeight(const TESForm *apForm, const TBO_InstanceData *apData);
+    float GetFormWeight() const { return fWeight; }
+    void SetFormWeight(float afWeight) { fWeight = afWeight; }
+    static const unsigned int uiComponentType = 'TGWC';
 private:
-    float fWeight;  // 0x8
+    float fWeight;
 };

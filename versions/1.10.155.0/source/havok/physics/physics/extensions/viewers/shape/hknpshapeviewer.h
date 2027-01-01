@@ -1,14 +1,14 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/physics/collide/shape/hknpshape.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/physics/physics/extensions/viewers/hknpviewer.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/pointermap/hkpointermap.h"
-#include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/physics/physics/collide/shape/hknpshape.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
 class hkDisplayGeometry;
 class hkProcess;
@@ -24,56 +24,36 @@ class hknpShapeViewer : public hknpViewer {
 public:
     struct GroupKey {
         struct MapOps {
-            static unsigned int hash(hknpShapeViewer::GroupKey, unsigned int);
-            static void invalidate(hknpShapeViewer::GroupKey &);
-            static unsigned int isValid(hknpShapeViewer::GroupKey);
-            static unsigned int equal(hknpShapeViewer::GroupKey, hknpShapeViewer::GroupKey);
+            static unsigned int hash(GroupKey, unsigned int);
+            static void invalidate(GroupKey &);
+            static unsigned int isValid(GroupKey);
+            static unsigned int equal(GroupKey, GroupKey);
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        const hknpShape * m_shape;  // 0x0
-        unsigned int m_color;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GroupKey);
+        const hknpShape *m_shape;
+        unsigned int m_color;
     };
     struct Group {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hknpShapeViewer::GroupKey m_key;  // 0x0
-        hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator> m_bodyIds;  // 0x10
-        hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator> m_bodiesToAdd;  // 0x28
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Group);
+        GroupKey m_key;
+        hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator> m_bodyIds;
+        hkInplaceArray<hknpBodyId, 1, hkContainerHeapAllocator> m_bodiesToAdd;
     };
     struct WorldData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        const hknpWorld * m_world;  // 0x0
-        hkArray<hknpShapeViewer::Group *, hkContainerHeapAllocator> m_groups;  // 0x8
-        hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesToAdd;  // 0x18
-        hkMap<hknpShapeViewer::GroupKey, int, hknpShapeViewer::GroupKey::MapOps, hkContainerHeapAllocator> m_keyToGroupIndexMap;  // 0x28
-        hkArray<int, hkContainerHeapAllocator> m_bodyToGroupIndexMap;  // 0x38
-        hkRefPtr<hknpShapeViewerImpl::UpdateDisplayGroupsTask> m_updateDisplayGroupsTask;  // 0x48
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(WorldData);
+        const hknpWorld *m_world;
+        hkArray<Group *, hkContainerHeapAllocator> m_groups;
+        hkArray<hknpBodyId, hkContainerHeapAllocator> m_bodiesToAdd;
+        hkMap<GroupKey, int, GroupKey::MapOps, hkContainerHeapAllocator> m_keyToGroupIndexMap;
+        hkArray<int, hkContainerHeapAllocator> m_bodyToGroupIndexMap;
+        hkRefPtr<hknpShapeViewerImpl::UpdateDisplayGroupsTask> m_updateDisplayGroupsTask;
     };
-    static const char * getName();
-    static const char * getLowDetailName();
+    static const char *getName() { return "NP Shapes"; }
+    static const char *getLowDetailName();
     static void registerViewer(hkProcessFactory &);
-    static hkProcess * create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    static hkProcess * createWithoutRadius(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
+    static hkProcess *createWithoutRadius(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
+    HK_DECLARE_CLASS_ALLOCATOR(hknpShapeViewer);
     virtual ~hknpShapeViewer();
     void setConvexRadiusDisplayMode(hknpShape::ConvexRadiusDisplayMode);
     void addWorld(hknpWorld *);
@@ -84,7 +64,7 @@ public:
     void refreshAllBodies(const hknpWorld *, hknpCollisionFlags);
     void setBodyColor(hknpWorld *, hknpBodyId, unsigned int);
     void precreateDisplayGeometryForShape(const hknpShape *);
-    const hkArray<hkDisplayGeometry *, hkContainerHeapAllocator> * getPrecreatedDisplayGeometriesForShape(const hknpShape *) const;
+    const hkArray<hkDisplayGeometry *, hkContainerHeapAllocator> *getPrecreatedDisplayGeometriesForShape(const hknpShape *) const;
     int getWorldIndex(const hknpWorld *) const;
     unsigned __int64 composeDisplayObjectId(int, hknpBodyId) const;
     unsigned __int64 composeDisplayObjectId(const hknpWorld *, hknpBodyId) const;
@@ -100,16 +80,16 @@ protected:
     static int s_tag;
     static int s_tagNoRadius;
 public:
-    hkBool m_showPreviousFrameTransform;  // 0x60
-    hknpShape::ConvexRadiusDisplayMode m_radiusDisplayMode;  // 0x64
-    hkPointerMap<const hknpShape *, int, hkContainerHeapAllocator> m_cachedGeometriesMap;  // 0x68
-    hkArray<hknpShapeViewerImpl::ShapeDisplayGeometry *, hkContainerHeapAllocator> m_cachedGeometries;  // 0x78
+    hkBool m_showPreviousFrameTransform;
+    hknpShape::ConvexRadiusDisplayMode m_radiusDisplayMode;
+    hkPointerMap<const hknpShape *, int, hkContainerHeapAllocator> m_cachedGeometriesMap;
+    hkArray<hknpShapeViewerImpl::ShapeDisplayGeometry *, hkContainerHeapAllocator> m_cachedGeometries;
 protected:
-    int m_tag;  // 0x88
-    hkArray<hknpShapeViewer::WorldData *, hkContainerHeapAllocator> m_worldDatas;  // 0x90
-    hkRefPtr<hkTaskQueue> m_taskQueue;  // 0xa0
-    hknpWorld * m_pickedWorld;  // 0xa8
-    hknpBodyId m_pickedBodyId;  // 0xb0
-    hkVector4f m_mouseSpringWorldPosition;  // 0xc0
-    hkVector4f m_mouseSpringLocalPosition;  // 0xd0
+    int m_tag;
+    hkArray<WorldData *, hkContainerHeapAllocator> m_worldDatas;
+    hkRefPtr<hkTaskQueue> m_taskQueue;
+    hknpWorld *m_pickedWorld;
+    hknpBodyId m_pickedBodyId;
+    hkVector4f m_mouseSpringWorldPosition;
+    hkVector4f m_mouseSpringLocalPosition;
 };

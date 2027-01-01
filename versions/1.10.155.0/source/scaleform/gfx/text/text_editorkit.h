@@ -54,12 +54,12 @@ public:
     virtual const wchar_t * GetText() const;
     void SetPosition(unsigned __int64);
     virtual unsigned __int64 GetPosition() const;
-    virtual unsigned __int64 GetLength() const;
+    virtual unsigned __int64 GetLength() const { return String.GetLength(); }
     Scaleform::Render::Text::Paragraph & GetParagraph();
-    virtual Scaleform::Render::Text::TextFormat * GetTextFormat(unsigned __int64);
+    virtual Scaleform::Render::Text::TextFormat * GetTextFormat(unsigned __int64 index) { return String.GetTextFormatPtr(index); }
     Scaleform::Render::Text::TextFormat * GetDefaultTextFormat() const;
     void SetCursorPosition(unsigned __int64);
-    unsigned __int64 GetCursorPosition() const;
+    unsigned __int64 GetCursorPosition() const { return CursorPos; }
     void HighlightText(unsigned __int64, unsigned __int64, Scaleform::GFx::Text::IMEStyle::Category);
     void UseStyles(const Scaleform::GFx::Text::IMEStyle &);
     void ClearHighlighting();

@@ -2,6 +2,7 @@
 #include "havok/common/base/math/largeint/hkint64vector4.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -12,48 +13,38 @@ namespace hkcdPlanarGeometryPrimitives { struct Plane; }
 namespace hkcdPlanarGeometryPrimitives {
 
 struct Plane {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Plane);
+    static const hkClass &staticClass();
     Plane(hkFinishLoadedObjectFlag);
     Plane();
     void getExactNormal(hkInt64Vector4 &) const;
     void getExactOffset(hkSimdInt<128> &) const;
-    const hkVector4d & getApproxEquation() const;
+    const hkVector4d &getApproxEquation() const { return m_dEqn; }
     void setExactEquation(const hkInt64Vector4 &, const hkSimdInt<128> &, bool);
     void setOpposite(const hkcdPlanarGeometryPrimitives::Plane &);
     unsigned int isEqual(const hkcdPlanarGeometryPrimitives::Plane &) const;
     void computeApproxEquation();
 protected:
-    hkVector4d & accessApproxEquation();
+    hkVector4d &accessApproxEquation() { return m_dEqn; }
     void setExactNormal(const hkInt64Vector4 &);
     void setExactOffset(const hkSimdInt<128> &);
     void simplify();
 public:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hkInt64Vector4 m_iEqn;  // 0x0
-    hkVector4d m_dEqn;  // 0x20
+    hkInt64Vector4 m_iEqn;
+    hkVector4d m_dEqn;
 };
 
 struct Vertex {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
     void set(const hkIntVector &);
-    const hkIntVector & getExactPosition() const;
-    const hkVector4d & getApproxPosition() const;
+    const hkIntVector &getExactPosition() const;
+    const hkVector4d &getApproxPosition() const;
 protected:
-    hkVector4d & accessApproxPosition();
-    hkIntVector m_iPos;  // 0x0
-    hkVector4d m_dPos;  // 0x20
+    hkVector4d &accessApproxPosition();
+    hkIntVector m_iPos;
+    hkVector4d m_dPos;
 };
 
 enum PlaneIdConstants {

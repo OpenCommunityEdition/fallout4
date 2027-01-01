@@ -38,7 +38,7 @@ public:
     void SetBindProcess(Scaleform::GFx::MovieBindProcess *);
     void SetJpegHeader(Scaleform::Render::JPEG::TablesHeader *);
     Scaleform::Render::JPEG::TablesHeader * GetJpegHeader() const;
-    Scaleform::GFx::MovieDataDef * GetDataDef_Unsafe() const;
+    Scaleform::GFx::MovieDataDef * GetDataDef_Unsafe() const { return pDataDef_Unsafe; }
     const Scaleform::GFx::SWFProcessInfo & GetProcessInfo() const;
     Scaleform::GFx::MovieDataDef::LoadTaskData * GetLoadTaskData() const;
     const char * GetFileURL() const;
@@ -66,12 +66,12 @@ public:
     void ReadRgbaTag(Scaleform::Render::Color *, Scaleform::GFx::TagType);
     Scaleform::GFx::LogState * GetLogState() const;
     Scaleform::Log * GetLog() const;
-    bool IsVerboseParse() const;
+    bool IsVerboseParse() const { return ParseFlags & 1; }
     bool IsVerboseParseShape() const;
     bool IsVerboseParseMorphShape() const;
     bool IsVerboseParseAction() const;
-    bool IsLoadingImageData() const;
-    bool IsLoadingFontShapes() const;
+    bool IsLoadingImageData() const { return true; }
+    bool IsLoadingFontShapes() const { return true; }
     Scaleform::MemoryHeap * GetLoadHeap() const;
     Scaleform::MemoryHeap * GetLoadImageHeap() const;
     void SetMetadata(unsigned char *, unsigned int);

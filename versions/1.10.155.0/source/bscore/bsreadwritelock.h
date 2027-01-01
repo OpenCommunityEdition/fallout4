@@ -15,7 +15,7 @@ public:
     void UnlockRead();
     void UnlockWrite();
     bool IsWritingThread();
-    bool QLocked();
+    bool QLocked() { return (uiLock & 0xFFFFFFF) != 0; }
 private:
     static const unsigned int k_uiWriteFlag;
     static const unsigned int k_uiWriteMask;

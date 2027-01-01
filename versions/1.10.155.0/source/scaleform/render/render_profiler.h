@@ -50,11 +50,11 @@ public:
     virtual bool IsCxformChanged(Scaleform::Render::DrawModeType) const;
     virtual Scaleform::Render::Cxform GetCxform(Scaleform::Render::DrawModeType, const Scaleform::Render::Cxform &) const;
     virtual void SetFillFlags(Scaleform::Render::DrawModeType, unsigned int);
-    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int);
-    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int);
-    virtual bool ShouldDrawMaskVisible() const;
-    virtual bool ShouldDrawCachedPrimArea() const;
-    virtual void BeginScene();
+    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int) {}
+    virtual void SetBatch(Scaleform::Render::DrawModeType, Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int) {}
+    virtual bool ShouldDrawMaskVisible() const { return false; }
+    virtual bool ShouldDrawCachedPrimArea() const { return false; }
+    virtual void BeginScene() {}
     ProfileModifier();
 protected:
     unsigned int FillFlags;  // 0x8
@@ -63,9 +63,9 @@ protected:
 class ProfileViews : public Scaleform::NewOverrideBase<65> {
 public:
     virtual ~ProfileViews();
-    virtual Scaleform::Render::DrawModeType GetDrawMode() const;
-    virtual void SetDrawMode(Scaleform::Render::DrawModeType);
-    virtual bool IsFilterCachingEnabled() const;
+    virtual Scaleform::Render::DrawModeType GetDrawMode() const { return Scaleform::Render::DrawMode_Count; }
+    virtual void SetDrawMode(Scaleform::Render::DrawModeType) {}
+    virtual bool IsFilterCachingEnabled() const { return true; }
     virtual bool IsBlendCachingEnabled() const;
     virtual const Scaleform::Render::ProfileModifier & GetCurrentProfileModifier() const;
     virtual Scaleform::Render::ProfileModifier & GetCurrentProfileModifier();
@@ -73,22 +73,22 @@ public:
     virtual Scaleform::Render::BlendMode GetBlendMode(Scaleform::Render::BlendMode) const;
     virtual Scaleform::Render::PrimitiveFillType GetFillType(Scaleform::Render::PrimitiveFillType) const;
     virtual Scaleform::Render::Color GetColor(Scaleform::Render::Color) const;
-    virtual bool IsCxformChanged() const;
+    virtual bool IsCxformChanged() const { return false; }
     virtual Scaleform::Render::Cxform GetCxform(const Scaleform::Render::Cxform &) const;
-    virtual void SetFillFlags(unsigned int);
-    virtual void SetBatch(Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int);
-    virtual void SetBatch(Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int);
-    virtual bool ShouldDrawMaskVisible() const;
-    virtual bool ShouldDrawCachedPrimArea() const;
+    virtual void SetFillFlags(unsigned int) {}
+    virtual void SetBatch(Scaleform::Render::HAL *, Scaleform::Render::Primitive *, unsigned int) {}
+    virtual void SetBatch(Scaleform::Render::HAL *, Scaleform::Render::ComplexMesh *, unsigned int) {}
+    virtual bool ShouldDrawMaskVisible() const { return false; }
+    virtual bool ShouldDrawCachedPrimArea() const { return false; }
     bool IsModeAvailable(Scaleform::Render::ProfilerModes) const;
     bool IsFlagAvailable(unsigned int) const;
-    void SetModeAvailability(unsigned int);
-    void SetFlagAvailability(unsigned int);
+    void SetModeAvailability(unsigned int) {}
+    void SetFlagAvailability(unsigned int) {}
     void SetProfileMode(Scaleform::Render::ProfilerModes);
-    Scaleform::Render::ProfilerModes GetProfileMode() const;
+    Scaleform::Render::ProfilerModes GetProfileMode() const { return Scaleform::Render::Profile_None; }
     void SetProfileFlags(unsigned int);
     void SetProfileFlag(unsigned int, bool);
-    unsigned int GetProfileFlag(unsigned int) const;
+    unsigned int GetProfileFlag(unsigned int) const { return 0; }
     void SetHighlightedBatch(unsigned int);
     void BeginScene(Scaleform::Render::HAL *);
 protected:

@@ -24,7 +24,7 @@ public:
     void DestroyAllFonts();
     Scaleform::Render::FontCacheHandle * RegisterFont(Scaleform::Render::Font *);
 private:
-    Scaleform::Lock * getLock();
+    Scaleform::Lock * getLock() { return &FontLock; }
     void fontLost(Scaleform::Render::FontCacheHandleRef *);
     void destroyFontList_NTS(Scaleform::Render::FontCacheHandleManager::FontListType);
     Scaleform::Lock FontLock;  // 0x10

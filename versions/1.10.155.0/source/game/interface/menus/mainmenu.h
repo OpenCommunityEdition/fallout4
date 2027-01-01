@@ -45,21 +45,21 @@ public:
     MainMenu(const UIMessage &);
     virtual ~MainMenu();
     virtual void MapCodeObjectFunctions();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     static void UpdateProfileSpecificData();
     static void OpenMainMenu(bool abInitialMainMenu);
     static void OpenMainMenuAfterInstallScreen();
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
     void UpdateDLCList(bool aSelectedOnly);
     void ShowLoading(bool aShowBlack);
-    static bool QNewGameSelected();
-    static bool QLoadFromMainMenu();
-    static void SetNewGameSelected(bool abFlag);
-    static void SetLoadFromMainMenu(bool abFlag);
-    static bool QAddonsMenuOpen();
+    static bool QNewGameSelected() { return bNewGameSelected; }
+    static bool QLoadFromMainMenu() { return bLoadFromMainMenu; }
+    static void SetNewGameSelected(bool abFlag) { bNewGameSelected = abFlag; }
+    static void SetLoadFromMainMenu(bool abFlag) { bLoadFromMainMenu = abFlag; }
+    static bool QAddonsMenuOpen() { return AddonsMenuOpen; }
 protected:
     void NotifyMenuOfNewGame();
     void WarnMinimumDiskSpaceNotMet();
@@ -101,20 +101,20 @@ private:
     static bool bLoadFromMainMenu;
     static bool bShowIntroBink;
     static bool AddonsMenuOpen;
-    MainMenu::MAIN_MENU_EXIT_CONDITION eMainMenuExitCondition;  // 0x230
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> OwnedDLC;  // 0x238
-    unsigned __int64 CreationTime;  // 0x268
-    int iQueuedLoadIndex;  // 0x270
-    bool bChoseContinue;  // 0x274
-    bool bQueueStartNewGame;  // 0x275
-    bool bQueueContinueGame;  // 0x276
-    bool bCreditScreen;  // 0x277
-    bool UserEngaged;  // 0x278
-    bool bMainBinkShown;  // 0x279
-    bool bAllowSkip;  // 0x27a
-    bool DebounceMainListPress;  // 0x27b
-    bool NativeConsolePanelIsOpen;  // 0x27c
-    bool ShouldDebounceMainListPress;  // 0x27d
-    BSScaleformExternalTexture GamerIconTexture;  // 0x280
-    BSScaleformExternalTexture DLCImageTextures[14];  // 0x298
+    MainMenu::MAIN_MENU_EXIT_CONDITION eMainMenuExitCondition;
+    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> OwnedDLC;
+    unsigned __int64 CreationTime;
+    int iQueuedLoadIndex;
+    bool bChoseContinue;
+    bool bQueueStartNewGame;
+    bool bQueueContinueGame;
+    bool bCreditScreen;
+    bool UserEngaged;
+    bool bMainBinkShown;
+    bool bAllowSkip;
+    bool DebounceMainListPress;
+    bool NativeConsolePanelIsOpen;
+    bool ShouldDebounceMainListPress;
+    BSScaleformExternalTexture GamerIconTexture;
+    BSScaleformExternalTexture DLCImageTextures[14];
 };

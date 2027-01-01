@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/facegen/bsfacegendb.h"
 
 class BSFaceGenModel;
 class BSFaceGenModelMeshData;

@@ -10,7 +10,7 @@ class BSNavmeshRender : public BSTSingletonSDM<BSNavmeshRender, BSTSingletonSDMO
 public:
     BSNavmeshRender();
     ~BSNavmeshRender();
-    NiPointer<NiNode> & QRootDrawNode();
+    NiPointer<NiNode> & QRootDrawNode() { return spRootDrawNode; }
     const NiPointer<NiNode> & QRootDrawNode() const;
 private:
     NiPointer<NiNode> spRootDrawNode;  // 0x8

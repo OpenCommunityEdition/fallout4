@@ -32,31 +32,31 @@ namespace BSStreamer { class ScrapStreamer; }
 struct BGSProjectileData {
     BGSProjectileData();
     void Initialize();
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    unsigned int iFlags;  // 0x0
-    float fGravity;  // 0x4
-    float fSpeed;  // 0x8
-    float fRange;  // 0xc
-    TESObjectLIGH * pLight;  // 0x10
-    TESObjectLIGH * pMuzzleFlashLight;  // 0x18
-    float fExplosionProximity;  // 0x20
-    float fExplosionTimer;  // 0x24
-    BGSExplosion * pExplosionType;  // 0x28
-    BGSSoundDescriptorForm * pActiveSoundLoop;  // 0x30
-    float fMuzzleFlashDuration;  // 0x38
-    float fFadeOutTime;  // 0x3c
-    float fForce;  // 0x40
-    BGSSoundDescriptorForm * pCountdownSound;  // 0x48
-    BGSSoundDescriptorForm * pDeactivateSound;  // 0x50
-    TESObjectWEAP * pDefaultWeaponSource;  // 0x58
-    float fConeSpread;  // 0x60
-    float fCollisionRadius;  // 0x64
-    float fLifetime;  // 0x68
-    float fRelaunchInterval;  // 0x6c
-    BGSTextureSet * pDecalData;  // 0x70
-    BGSCollisionLayer * pCollisionLayer;  // 0x78
-    BGSProjectile * pVATSProjectile;  // 0x80
-    unsigned char ucTracerFrequency;  // 0x88
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    unsigned int iFlags;
+    float fGravity;
+    float fSpeed;
+    float fRange;
+    TESObjectLIGH *pLight;
+    TESObjectLIGH *pMuzzleFlashLight;
+    float fExplosionProximity;
+    float fExplosionTimer;
+    BGSExplosion *pExplosionType;
+    BGSSoundDescriptorForm *pActiveSoundLoop;
+    float fMuzzleFlashDuration;
+    float fFadeOutTime;
+    float fForce;
+    BGSSoundDescriptorForm *pCountdownSound;
+    BGSSoundDescriptorForm *pDeactivateSound;
+    TESObjectWEAP *pDefaultWeaponSource;
+    float fConeSpread;
+    float fCollisionRadius;
+    float fLifetime;
+    float fRelaunchInterval;
+    BGSTextureSet *pDecalData;
+    BGSCollisionLayer *pCollisionLayer;
+    BGSProjectile *pVATSProjectile;
+    unsigned char ucTracerFrequency;
 };
 
 class BGSProjectile : public TESBoundObject, public TESFullName, public TESModel, public BGSPreloadable, public BGSDestructibleObjectForm {
@@ -88,53 +88,53 @@ public:
     };
     BGSProjectile();
     virtual ~BGSProjectile();
-    const BGSProjectileData * GetData() const;
+    const BGSProjectileData *GetData() const { return &Data; }
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d, bool aDeepCopy);
-    virtual void UnClone3D(TESObjectREFR * apRequester);
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
+    virtual void UnClone3D(TESObjectREFR *apRequester);
     bool GetHitScan() const;
-    bool GetHasExplosion() const;
-    bool GetHasExplosionAltTrigger() const;
-    bool GetHasMuzzleFlash() const;
-    bool GetCanTurnOff() const;
-    bool GetCanPickup() const;
+    bool GetHasExplosion() const { return (Data.iFlags >> 1) & 1; }
+    bool GetHasExplosionAltTrigger() const { return (Data.iFlags >> 2) & 1; }
+    bool GetHasMuzzleFlash() const { return (Data.iFlags >> 3) & 1; }
+    bool GetCanTurnOff() const { return (Data.iFlags >> 5) & 1; }
+    bool GetCanPickup() const { return (Data.iFlags >> 6) & 1; }
     bool GetSupersonic() const;
-    bool GetPinsLimbs() const;
-    bool GetPassThroughSmTransp() const;
-    bool GetDisableCombatAimCorrection() const;
-    bool GetPenetratesGeometry() const;
-    bool GetContinuousUpdate() const;
-    bool GetSeeksTarget() const;
+    bool GetPinsLimbs() const { return (Data.iFlags >> 8) & 1; }
+    bool GetPassThroughSmTransp() const { return (Data.iFlags >> 9) & 1; }
+    bool GetDisableCombatAimCorrection() const { return (Data.iFlags >> 10) & 1; }
+    bool GetPenetratesGeometry() const { return (Data.iFlags >> 11) & 1; }
+    bool GetContinuousUpdate() const { return (Data.iFlags >> 12) & 1; }
+    bool GetSeeksTarget() const { return (Data.iFlags >> 13) & 1; }
     float GetGravity() const;
-    float GetSpeed() const;
-    float QRange() const;
-    unsigned char GetTracerFrequency() const;
-    float GetExplosionProximity() const;
-    float GetExplosionTimer() const;
-    TESObjectLIGH * GetLight() const;
-    TESObjectLIGH * GetMuzzleFlashLight() const;
-    float GetMuzzleFlashDuration() const;
-    BGSExplosion * GetExplosion() const;
-    TESModel & GetMuzzleFlashModel();
-    BGSProjectile::BGSProjectileFlags GetMotionType() const;
-    BGSSoundDescriptorForm * GetActiveSound() const;
-    BGSSoundDescriptorForm * GetCountdownSound() const;
-    BGSSoundDescriptorForm * GetDeactivateSound() const;
-    BGSSoundDescriptorForm * GetRicochetSound() const;
-    SOUND_LEVEL GetSoundLevel() const;
-    float GetFadeOutTime() const;
-    float GetForce() const;
-    TESObjectWEAP * GetDefaultWeaponSource() const;
-    float QConeSpread() const;
-    float QCollisionRadius() const;
-    float QLifetime() const;
-    float QRelaunchInterval() const;
-    BGSTextureSet * QDecalData() const;
-    BGSCollisionLayer * QCollisionLayer() const;
-    BGSProjectile * QVATSProjectile() const;
+    float GetSpeed() const { return Data.fSpeed; }
+    float QRange() const { return Data.fRange; }
+    unsigned char GetTracerFrequency() const { return Data.ucTracerFrequency; }
+    float GetExplosionProximity() const { return Data.fExplosionProximity; }
+    float GetExplosionTimer() const { return Data.fExplosionTimer; }
+    TESObjectLIGH *GetLight() const { return Data.pLight; }
+    TESObjectLIGH *GetMuzzleFlashLight() const { return Data.pMuzzleFlashLight; }
+    float GetMuzzleFlashDuration() const { return Data.fMuzzleFlashDuration; }
+    BGSExplosion *GetExplosion() const { return Data.pExplosionType; }
+    TESModel &GetMuzzleFlashModel() { return MuzzleFlashModel; }
+    BGSProjectile::BGSProjectileFlags GetMotionType() const { return static_cast<BGSProjectileFlags>(Data.iFlags & 0x7F0000); }
+    BGSSoundDescriptorForm *GetActiveSound() const { return Data.pActiveSoundLoop; }
+    BGSSoundDescriptorForm *GetCountdownSound() const { return Data.pCountdownSound; }
+    BGSSoundDescriptorForm *GetDeactivateSound() const { return Data.pDeactivateSound; }
+    BGSSoundDescriptorForm *GetRicochetSound() const;
+    SOUND_LEVEL GetSoundLevel() const { return eSoundLevel; }
+    float GetFadeOutTime() const { return Data.fFadeOutTime; }
+    float GetForce() const { return Data.fForce; }
+    TESObjectWEAP *GetDefaultWeaponSource() const { return Data.pDefaultWeaponSource; }
+    float QConeSpread() const { return Data.fConeSpread; }
+    float QCollisionRadius() const { return Data.fCollisionRadius; }
+    float QLifetime() const { return Data.fLifetime; }
+    float QRelaunchInterval() const { return Data.fRelaunchInterval; }
+    BGSTextureSet *QDecalData() const { return Data.pDecalData; }
+    BGSCollisionLayer *QCollisionLayer() const { return Data.pCollisionLayer; }
+    BGSProjectile *QVATSProjectile() const { return Data.pVATSProjectile; }
     void SetHitScan(bool);
     void SetHasExplosion(bool);
     void SetHasExplosionAltTrigger(bool);
@@ -154,14 +154,14 @@ public:
     void SetTracerFrequency(unsigned char);
     void SetExplosionProximity(float afValue);
     void SetExplosionTimer(float afValue);
-    void SetLight(TESObjectLIGH * apObject);
-    void SetMuzzleFlashLight(TESObjectLIGH * apObject);
+    void SetLight(TESObjectLIGH *apObject);
+    void SetMuzzleFlashLight(TESObjectLIGH *apObject);
     void SetMuzzleFlashDuration(float afVal);
-    void SetExplosion(BGSExplosion * apObject);
+    void SetExplosion(BGSExplosion *apObject) { Data.pExplosionType = apObject; }
     void SetMotionType(BGSProjectile::BGSProjectileFlags);
     void SetActiveSound(BGSSoundDescriptorForm *);
-    void SetCountdownSound(BGSSoundDescriptorForm * apObject);
-    void SetDeactivateSound(BGSSoundDescriptorForm * apObject);
+    void SetCountdownSound(BGSSoundDescriptorForm *apObject);
+    void SetDeactivateSound(BGSSoundDescriptorForm *apObject);
     void SetSoundLevel(SOUND_LEVEL);
     void SetFadeOutTime(float);
     void SetForce(float afValue);
@@ -170,30 +170,30 @@ public:
     void SetCollisionRadius(float afValue);
     void SetLifetime(float afValue);
     void SetRelaunchInterval(float afValue);
-    void SetDecalData(BGSTextureSet * apTexSet);
+    void SetDecalData(BGSTextureSet *apTexSet);
     void SetCollisionLayer(BGSCollisionLayer *);
     void SetVATSProjectile(BGSProjectile *);
-    static float GetRelaunchInterval(const BGSProjectile * apProjectile);
+    static float GetRelaunchInterval(const BGSProjectile *apProjectile);
     COL_LAYER GetCollisionLayer() const;
     COL_LAYER GetDefaultCollisionLayer() const;
     bool CollidesWithSmallTransparentLayer() const;
     void ClearMotionType();
-    bool IsFlagSet(BGSProjectile::BGSProjectileFlags aeFlag) const;
+    bool IsFlagSet(BGSProjectile::BGSProjectileFlags aeFlag) const { return (Data.iFlags & aeFlag) != 0; }
     void SetFlag(BGSProjectile::BGSProjectileFlags aeFlag, bool abValue);
     ENUM_FORM_ID GetProjectileRefFormType();
     bool IsMine() const;
     bool IsGrenade() const;
     static bool UsesCollisionRadius(BGSProjectile::BGSProjectileFlags aeMotionFlag);
     int GetSoundLevelValue() const;
-    virtual bool Activate(TESObjectREFR * apItemActivated, TESObjectREFR * apActionRef, TESBoundObject * apObjecttoGet, int aiCount);
-    virtual bool GetActivateText(TESObjectREFR * apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> & arstrResultString);
-    unsigned int GetPreCloneCount(const BGSObjectInstanceT<TESObjectWEAP> & arSourceWeapon);
+    virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aiCount);
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    unsigned int GetPreCloneCount(const BGSObjectInstanceT<TESObjectWEAP> &arSourceWeapon);
 private:
     virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = PROJ_ID;
 private:
-    BGSProjectileData Data;  // 0xc0
-    TESModel MuzzleFlashModel;  // 0x150
-    SOUND_LEVEL eSoundLevel;  // 0x180
+    BGSProjectileData Data;
+    TESModel MuzzleFlashModel;
+    SOUND_LEVEL eSoundLevel;
 };

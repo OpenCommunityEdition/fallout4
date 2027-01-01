@@ -1,5 +1,7 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class hkClass;
@@ -36,24 +38,24 @@ struct hkbContextConstants {
 class hkbContext {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbContext);
     hkbContext(hkbCharacter *, hkpWorld *, hkbAttachmentManager *);
     hkbContext(hkbCharacter *, hkbPhysicsInterface *, hkbAttachmentManager *);
     hkbContext(const hkbContext &);
-    hkbContext();
+
+    hkbContext()
+        : m_character(0), m_rootBehavior(0), m_behavior(0), m_nodeToIndexMap(0), m_eventQueue(0), m_sharedEventQueue(0),
+          m_generatorOutputListener(0), m_syncVariableSetup(0), m_eventTriggeredTransition(false), m_nodeIdToInternalState(0),
+          m_attachmentManager(0) {}
+
     ~hkbContext();
-    hkbCharacter * getCharacter() const;
+    hkbCharacter * getCharacter() const { return m_character; }
     hkbPhysicsInterface * getPhysicsInterface() const;
     const hkVector4f & getWorldUpWS() const;
     hkbAttachmentManager * getAttachmentManager() const;
     const hkbProjectData * getProjectData() const;
     hkbBehaviorGraph * getRootBehavior() const;
-    hkbBehaviorGraph * getBehavior() const;
+    hkbBehaviorGraph * getBehavior() const { return m_behavior; }
     hkbRagdollInterface * getRagdollInterface() const;
     hkbEventQueue * getEventQueue() const;
     const hkQsTransformf & getWorldFromModel() const;

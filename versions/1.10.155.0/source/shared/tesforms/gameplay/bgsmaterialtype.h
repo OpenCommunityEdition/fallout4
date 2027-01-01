@@ -20,37 +20,37 @@ public:
     BGSMaterialType();
     virtual ~BGSMaterialType();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
-    const BGSMaterialType * QParentType() const;
-    const BSFixedString & QMaterialName() const;
-    unsigned int QMaterialID() const;
-    const NiColor & QMaterialColor() const;
-    float QBuoyancy() const;
-    bool QIsStairs() const;
-    bool QArrowsStick() const;
-    bool QCanTunnel() const;
-    bool IsDescendant(const BGSMaterialType * apPotentialParent) const;
-    const BSFixedString & GetModelForBreakableFX() const;
-    BGSImpactDataSet * QHavokImpactDataSet() const;
-    static BGSMaterialType * GetMaterialFromID(unsigned int auiID);
-    static unsigned int GetIDFromMaterial(BGSMaterialType * apMaterial);
-    static const NiColor & GetColorByMaterial(unsigned int auiMaterialCRC);
+    const BGSMaterialType *QParentType() const;
+    const BSFixedString &QMaterialName() const { return MaterialName; }
+    unsigned int QMaterialID() const { return uiMaterialID; }
+    const NiColor &QMaterialColor() const { return MaterialColor; }
+    float QBuoyancy() const { return fBuoyancy; }
+    bool QIsStairs() const { return uiFlags & 1; }
+    bool QArrowsStick() const { return (uiFlags >> 1) & 1; }
+    bool QCanTunnel() const { return (uiFlags >> 2) & 1; }
+    bool IsDescendant(const BGSMaterialType *apPotentialParent) const;
+    const BSFixedString &GetModelForBreakableFX() const;
+    BGSImpactDataSet *QHavokImpactDataSet() const { return pHavokImpactDataSet; }
+    static BGSMaterialType *GetMaterialFromID(unsigned int auiID);
+    static unsigned int GetIDFromMaterial(BGSMaterialType *apMaterial);
+    static const NiColor &GetColorByMaterial(unsigned int auiMaterialCRC);
     static bool GetIsStairs(unsigned int auiMaterialCRC);
-    static bool GetMaterialName(unsigned int auiMaterialCRC, BSFixedString & arMaterialName);
+    static bool GetMaterialName(unsigned int auiMaterialCRC, BSFixedString &arMaterialName);
 protected:
     void CalcMaterialID();
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = MATT_ID;
 protected:
     static BSTHashMap<unsigned int, BGSMaterialType *, BSTDefaultScatterTable> MaterialIDMap;
-    TESModel BreakableFXModel;  // 0x20
-    BGSMaterialType * pParentType;  // 0x50
-    BGSImpactDataSet * pHavokImpactDataSet;  // 0x58
-    BSFixedString MaterialName;  // 0x60
-    unsigned int uiMaterialID;  // 0x68
-    NiColor MaterialColor;  // 0x6c
-    float fBuoyancy;  // 0x78
-    unsigned int uiFlags;  // 0x7c
+    TESModel BreakableFXModel;
+    BGSMaterialType *pParentType;
+    BGSImpactDataSet *pHavokImpactDataSet;
+    BSFixedString MaterialName;
+    unsigned int uiMaterialID;
+    NiColor MaterialColor;
+    float fBuoyancy;
+    unsigned int uiFlags;
 };

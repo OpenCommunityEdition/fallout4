@@ -14,47 +14,47 @@ public:
     struct InterpArrayItem {
         InterpArrayItem();
         void ClearValues();
-        void LoadBinary(NiStream & kStream);
-        void SaveBinary(NiStream & kStream);
-        void RegisterStreamables(NiStream & kStream);
-        bool IsEqual(NiBlendInterpolator::InterpArrayItem & kDest);
-        NiPointer<NiInterpolator> m_spInterpolator;  // 0x0
-        float m_fWeight;  // 0x8
-        float m_fNormalizedWeight;  // 0xc
-        char m_cPriority;  // 0x10
-        float m_fEaseSpinner;  // 0x14
-        float m_fUpdateTime;  // 0x18
+        void LoadBinary(NiStream &kStream);
+        void SaveBinary(NiStream &kStream);
+        void RegisterStreamables(NiStream &kStream);
+        bool IsEqual(InterpArrayItem &kDest);
+        NiPointer<NiInterpolator> m_spInterpolator;
+        float m_fWeight;
+        float m_fNormalizedWeight;
+        char m_cPriority;
+        float m_fEaseSpinner;
+        float m_fUpdateTime;
     };
-    virtual unsigned char AddInterpInfo(NiInterpolator * pkInterpolator, float fWeight, char cPriority, float fEaseSpinner);
+    virtual unsigned char AddInterpInfo(NiInterpolator *pkInterpolator, float fWeight, char cPriority, float fEaseSpinner);
     virtual void RemoveInterpInfo(unsigned char ucIndex);
 protected:
     virtual bool InterpolatorIsCorrectType(NiInterpolator *) const = 0;
     virtual bool ReallocateArrays();
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiBlendInterpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiBlendInterpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
 protected:
     void SetField(unsigned char, unsigned char, unsigned char);
     unsigned char GetField(unsigned char, unsigned char) const;
-    void SetBit(bool bVal, unsigned char uMask);
-    bool GetBit(unsigned char uMask) const;
+    void SetBit(bool bVal, unsigned char uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned char uMask) const { return m_uFlags.GetBit(uMask); }
 public:
     virtual ~NiBlendInterpolator();
-    unsigned char GetArraySize() const;
+    unsigned char GetArraySize() const { return m_ucArraySize; }
     static unsigned char GetArrayGrowBy();
     static void SetArrayGrowBy(unsigned char);
-    NiInterpolator * GetInterpolator(unsigned char ucIndex) const;
+    NiInterpolator *GetInterpolator(unsigned char ucIndex) const;
     void SetInterpolator(NiInterpolator *, unsigned char);
     float GetWeight(unsigned char) const;
     void SetWeight(float, unsigned char);
     char GetPriority(unsigned char) const;
     void SetPriority(char cPriority, unsigned char ucIndex);
-    int GetHighestPriority();
+    int GetHighestPriority() { return m_cHighPriority; }
     float GetEaseSpinner(unsigned char) const;
     void SetEaseSpinner(float fEaseSpinner, float fWeight, float fTime, unsigned char ucIndex);
     float GetTime(unsigned char ucIndex) const;
@@ -69,7 +69,7 @@ public:
     void ComputeNormalizedWeights();
     float GetNormalizedWeight(unsigned char) const;
     unsigned char GetHighestWeightedIndex() const;
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
     virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
 protected:
     NiBlendInterpolator();
@@ -78,27 +78,36 @@ protected:
     void ClearWeightSums();
     bool GetComputeNormalizedWeights() const;
     void SetComputeNormalizedWeights(bool bComputeNormalizedWeights);
-    bool GetSingleUpdateTime(float & fTime);
-    bool GetUpdateTimeForItem(float & fTime, NiBlendInterpolator::InterpArrayItem & kItem);
+    bool GetSingleUpdateTime(float &fTime);
+    bool GetUpdateTimeForItem(float &fTime, InterpArrayItem &kItem);
 private:
-    virtual void GetActiveTimeRangeImpl(float & arBegin, float & arEnd) const;
+    virtual void GetActiveTimeRangeImpl(float &arBegin, float &arEnd) const;
 public:
     static const NiRTTI ms_RTTI;
     static const unsigned char INVALID_INDEX;
     static const float INVALID_TIME;
 protected:
     static unsigned char ms_ucArrayGrowBy;
-    NiTFlags<unsigned char, NiBlendInterpolator> m_uFlags;  // 0x18
-    unsigned char m_ucArraySize;  // 0x19
-    unsigned char m_ucInterpCount;  // 0x1a
-    unsigned char m_ucSingleIdx;  // 0x1b
-    char m_cHighPriority;  // 0x1c
-    char m_cNextHighPriority;  // 0x1d
-    NiBlendInterpolator::InterpArrayItem * m_pkInterpArray;  // 0x20
-    NiInterpolator * m_pkSingleInterpolator;  // 0x28
-    float m_fWeightThreshold;  // 0x30
-    float m_fSingleTime;  // 0x34
-    float m_fHighSumOfWeights;  // 0x38
-    float m_fNextHighSumOfWeights;  // 0x3c
-    float m_fHighEaseSpinner;  // 0x40
+    NiTFlags<unsigned char, NiBlendInterpolator> m_uFlags;
+    unsigned char m_ucArraySize;
+    unsigned char m_ucInterpCount;
+    unsigned char m_ucSingleIdx;
+    char m_cHighPriority;
+    char m_cNextHighPriority;
+    InterpArrayItem *m_pkInterpArray;
+    NiInterpolator *m_pkSingleInterpolator;
+    float m_fWeightThreshold;
+    float m_fSingleTime;
+    float m_fHighSumOfWeights;
+    float m_fNextHighSumOfWeights;
+    float m_fHighEaseSpinner;
+
+protected:
+    enum {
+        MANAGER_CONTROLLED_MASK = 0x1,
+        ONLY_USE_HIGHEST_WEIGHT_MASK = 0x2,
+        COMPUTE_NORMALIZED_WEIGHTS_MASK = 0x4,
+    };
 };
+
+#include "gamebryo/corelibs/nianimation/niblendinterpolator.inl"

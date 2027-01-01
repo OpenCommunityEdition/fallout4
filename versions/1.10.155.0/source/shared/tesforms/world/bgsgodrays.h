@@ -10,28 +10,28 @@ public:
     struct GodRaysData {
         GodRaysData();
         void Clear();
-        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-        NiColor ColorAir;  // 0x0
-        NiColor ColorBack;  // 0xc
-        NiColor ColorFwd;  // 0x18
-        float Intensity;  // 0x24
-        float ScatterAir;  // 0x28
-        float ScatterBack;  // 0x2c
-        float ScatterFwd;  // 0x30
-        float PhaseBack;  // 0x34
-        float PhaseFwd;  // 0x38
+        void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+        NiColor ColorAir;
+        NiColor ColorBack;
+        NiColor ColorFwd;
+        float Intensity;
+        float ScatterAir;
+        float ScatterBack;
+        float ScatterFwd;
+        float PhaseBack;
+        float PhaseFwd;
     };
     BGSGodRays();
     virtual ~BGSGodRays();
-    const NiColor & QColorAir() const;
-    const NiColor & QColorBack() const;
-    const NiColor & QColorFwd() const;
-    float QIntensity() const;
-    float QPhaseBack() const;
-    float QPhaseFwd() const;
-    float QScatterAir() const;
-    float QScatterBack() const;
-    float QScatterFwd() const;
+    const NiColor &QColorAir() const;
+    const NiColor &QColorBack() const { return Data.ColorBack; }
+    const NiColor &QColorFwd() const { return Data.ColorFwd; }
+    float QIntensity() const { return Data.Intensity; }
+    float QPhaseBack() const { return Data.PhaseBack; }
+    float QPhaseFwd() const { return Data.PhaseFwd; }
+    float QScatterAir() const { return Data.ScatterAir; }
+    float QScatterBack() const { return Data.ScatterBack; }
+    float QScatterFwd() const { return Data.ScatterFwd; }
     void SetColorBack(const NiColor &);
     void SetColorFwd(const NiColor &);
     void SetColorAir(const NiColor &);
@@ -41,9 +41,9 @@ public:
     void SetScatterAir(float);
     void SetScatterBack(float);
     void SetScatterFwd(float);
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void ClearData();
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = GDRY_ID;
 private:
-    BGSGodRays::GodRaysData Data;  // 0x20
+    BGSGodRays::GodRaysData Data;
 };

@@ -16,17 +16,12 @@ struct hkInternalClassMember;
 
 class BSPassByTargetTriggerModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSPassByTargetTriggerModifier);
     static const hkClass & staticClass();
 protected:
     BSPassByTargetTriggerModifier(const BSPassByTargetTriggerModifier &);
 public:
-    BSPassByTargetTriggerModifier(hkFinishLoadedObjectFlag);
+    BSPassByTargetTriggerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_triggerEvent(flag) {}
     BSPassByTargetTriggerModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

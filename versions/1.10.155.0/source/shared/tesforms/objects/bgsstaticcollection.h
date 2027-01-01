@@ -36,54 +36,54 @@ public:
         public:
             HandleArray(unsigned int auiHandleCount);
             ~HandleArray();
-            void AddHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && aHandle);
+            void AddHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&aHandle);
         private:
-            BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> >, BSTArrayHeapAllocator> HandleA;  // 0x8
+            BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> >, BSTArrayHeapAllocator> HandleA;
         };
         typedef BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, BSTSmartPointerIntrusiveRefCount> HandleArraySmartPtr;
-        virtual const NiRTTI * GetRTTI() const;
+        virtual const NiRTTI *GetRTTI() const;
         RootFacade();
         RootFacade(unsigned int auiHandleCount);
         virtual ~RootFacade();
-        void AddHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && aHandle);
-        virtual NiObject * CreateClone(NiCloningProcess & arCloning);
-        void CopyMembers(BGSStaticCollection::RootFacade * apDest, NiCloningProcess & arCloning);
-        void SetRootHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && amHandle);
+        void AddHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&aHandle);
+        virtual NiObject *CreateClone(NiCloningProcess &arCloning);
+        void CopyMembers(BGSStaticCollection::RootFacade *apDest, NiCloningProcess &arCloning);
+        void SetRootHandle(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&amHandle);
         static const NiRTTI ms_RTTI;
     private:
-        BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, BSTSmartPointerIntrusiveRefCount> spHandleA;  // 0x1c0
-        BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > RootHandle;  // 0x1c8
+        BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, BSTSmartPointerIntrusiveRefCount> spHandleA;
+        BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > RootHandle;
     };
     struct REF_COL_DATA {
         REF_COL_DATA(int);
         REF_COL_DATA();
-        bool operator==(const BGSStaticCollection::REF_COL_DATA & data) const;
-        bool operator!=(const BGSStaticCollection::REF_COL_DATA & data) const;
-        NiPoint3 Location;  // 0x0
-        NiPoint3 Angle;  // 0xc
-        float fScale;  // 0x18
+        bool operator==(const BGSStaticCollection::REF_COL_DATA &data) const;
+        bool operator!=(const BGSStaticCollection::REF_COL_DATA &data) const;
+        NiPoint3 Location;
+        NiPoint3 Angle;
+        float fScale;
     };
     typedef BSSimpleList<BGSStaticCollection::REF_COL_DATA> CollectionDataList;
     typedef BSTHashMap<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, BSTDefaultScatterTable> CollectionDataMap;
     BGSStaticCollection();
     virtual ~BGSStaticCollection();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d, bool aDeepCopy);
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
     void ClearDataMap(bool abRemoveFormUsers);
-    void AddRefToDataMap(TESObjectREFR * apRef, const NiPoint3 & aPivot);
-    void RemoveObjectFromDataMap(TESBoundObject * apObject);
+    void AddRefToDataMap(TESObjectREFR *apRef, const NiPoint3 &aPivot);
+    void RemoveObjectFromDataMap(TESBoundObject *apObject);
     int CheckRefDataForLOD();
     void CreateModelFromData();
     void FragmentCollectionRef(TESObjectREFR *, BSTScrapSet<TESObjectREFR *> *);
     void ForEach(std::function<void __cdecl(TESBoundObject *,BGSStaticCollection::REF_COL_DATA const &)> aFunc);
-    void QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
-    void CreateClone(NiPointer<NiAVObject> & arOutObject, BSCloningProcess & aProcess, bool abMergeShapes, bool abLOD);
+    void QueueFiles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
+    void CreateClone(NiPointer<NiAVObject> &arOutObject, BSCloningProcess &aProcess, bool abMergeShapes, bool abLOD);
 protected:
-    void GenerateNIFID(BSResource::ID & arOutID, bool abMerged) const;
-    bool GetOrCreateBaseModel(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > & aHandle, bool abMergeShapes, bool abLOD) const;
-    BSFadeNode * Build3D(bool abLOD, bool abMergeShapes) const;
-    void BuildCreatedNIFName(char * apFilename, unsigned int aiMaxSize);
-    BSTHashMap<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, BSTDefaultScatterTable> * pDataMap;  // 0xa8
+    void GenerateNIFID(BSResource::ID &arOutID, bool abMerged) const;
+    bool GetOrCreateBaseModel(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &aHandle, bool abMergeShapes, bool abLOD) const;
+    BSFadeNode *Build3D(bool abLOD, bool abMergeShapes) const;
+    void BuildCreatedNIFName(char *apFilename, unsigned int aiMaxSize);
+    BSTHashMap<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, BSTDefaultScatterTable> *pDataMap;
 };

@@ -9,7 +9,7 @@ namespace BSResource { struct ID; }
 
 class IAnimationStreamRead {
 public:
-    virtual ~IAnimationStreamRead();
+    virtual ~IAnimationStreamRead() {}
 protected:
     virtual unsigned char DoGetVersion() const = 0;
     virtual bool ReadImpl(BSFixedString &) = 0;
@@ -27,13 +27,16 @@ protected:
     virtual bool ReadImpl(hkQsTransformf &) = 0;
     virtual bool ReadImpl(SubgraphIdentifier &) = 0;
 public:
-    IAnimationStreamRead();
-    unsigned char GetVersion() const;
+    IAnimationStreamRead() {}
+    unsigned char GetVersion() const { return DoGetVersion(); }
+
+    template <class T>
+    bool Read(T &arValue) { return ReadImpl(arValue); }
 };
 
 class IAnimationStreamWrite {
 public:
-    virtual ~IAnimationStreamWrite();
+    virtual ~IAnimationStreamWrite() {}
 protected:
     virtual bool WriteImpl(const char * const &) = 0;
     virtual bool WriteImpl(const unsigned __int64 &) = 0;
@@ -50,5 +53,8 @@ protected:
     virtual bool WriteImpl(const hkQsTransformf &) = 0;
     virtual bool WriteImpl(const SubgraphIdentifier &) = 0;
 public:
-    IAnimationStreamWrite();
+    IAnimationStreamWrite() {}
+
+    template <class T>
+    bool Write(const T &arValue) { return WriteImpl(arValue); }
 };

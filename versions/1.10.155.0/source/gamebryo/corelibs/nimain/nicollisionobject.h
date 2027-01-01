@@ -11,30 +11,30 @@ class NiUpdateData;
 class NiCollisionObject : public NiObject {
 public:
     struct OldNifInit {
-        NiAVObject * m_pkAVObject;  // 0x0
-        NiStream * m_pkStream;  // 0x8
-        bool m_bABV;  // 0x10
-        unsigned short m_usProgagationBits;  // 0x12
+        NiAVObject *m_pkAVObject;
+        NiStream *m_pkStream;
+        bool m_bABV;
+        unsigned short m_usProgagationBits;
     };
-    virtual void SetSceneGraphObject(NiAVObject * pkSceneObject);
+    virtual void SetSceneGraphObject(NiAVObject *pkSceneObject);
     virtual void UpdateWorldData(NiUpdateData &) = 0;
-    virtual void Initialize(void *);
-    virtual void Convert(unsigned int, void *);
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiCollisionObject * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual void Initialize(void *) {}
+    virtual void Convert(unsigned int, void *) {}
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiCollisionObject *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiCollisionObject();
 public:
-    NiCollisionObject(NiAVObject * pkSceneObject);
+    NiCollisionObject(NiAVObject *pkSceneObject);
     virtual ~NiCollisionObject() = 0;
-    NiAVObject * GetSceneGraphObject() const;
+    NiAVObject *GetSceneGraphObject() const { return m_pkSceneObject; }
     static const NiRTTI ms_RTTI;
 protected:
-    NiAVObject * m_pkSceneObject;  // 0x10
+    NiAVObject *m_pkSceneObject;
 };

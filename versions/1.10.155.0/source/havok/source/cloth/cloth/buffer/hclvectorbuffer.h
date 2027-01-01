@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 
@@ -6,13 +7,8 @@ struct hclVectorBuffer {
     enum Flags {
         HCL_VBUFFER_SIMD_SUPPORT = 1,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hclVectorBuffer();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclVectorBuffer);
+    hclVectorBuffer() : m_bufferStart(0), m_numElements(0), m_stride(0), m_flags(0) {}
     hkBool isSimdSupported() const;
     void * m_bufferStart;  // 0x0
     unsigned int m_numElements;  // 0x8

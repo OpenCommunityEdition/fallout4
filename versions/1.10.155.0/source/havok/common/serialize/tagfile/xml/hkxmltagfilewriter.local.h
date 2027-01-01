@@ -1,9 +1,9 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/serialize/tagfile/hktagfilewriter.h"
+#include "havok/common/serialize/tagfile/hktagfilewriter.h"
 
 class hkDataArray;
 class hkDataClass;
@@ -14,15 +14,15 @@ struct hkContainerDebugAllocator;
 struct hkContainerHeapAllocator;
 struct hkDataObject_Handle;
 
-namespace `anonymous-namespace' {
+namespace  {
 
 struct Indenter {
     Indenter();
-    const char * get() const;
+    const char *get() const;
     void left();
     void right();
     void clear();
-    hkArray<char, hkContainerDebugAllocator> m_array;  // 0x0
+    hkArray<char, hkContainerDebugAllocator> m_array;
 };
 
 struct HandleOps {
@@ -36,8 +36,8 @@ class SeenObjects {
 public:
     struct Details {
         Details();
-        hkDataObject_Handle m_handle;  // 0x0
-        int m_index;  // 0x10
+        hkDataObject_Handle m_handle;
+        int m_index;
     };
     typedef hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> ObjectMap;
     typedef hkStringMap<int, hkContainerHeapAllocator> ClassMap;
@@ -47,15 +47,15 @@ public:
     void scanObjectMembers(const hkDataObject &);
     hkDataObject callListenerAndCache(const hkDataObject &);
     void addClass(const hkDataClass &);
-    const hkArray<hkDataClass, hkContainerHeapAllocator> & getClasses() const;
-    const hkArray<hkDataObject_Handle, hkContainerHeapAllocator> & getObjects() const;
+    const hkArray<hkDataClass, hkContainerHeapAllocator> &getClasses() const;
+    const hkArray<hkDataObject_Handle, hkContainerHeapAllocator> &getObjects() const;
 private:
-    hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> m_objectIndexFromHandle;  // 0x0
-    hkArray<hkDataObject_Handle, hkContainerHeapAllocator> m_objects;  // 0x10
-    hkTagfileWriter::AddDataObjectListener * m_listener;  // 0x20
-    hkArray<hkDataObject, hkContainerHeapAllocator> m_cachedObjects;  // 0x28
-    hkArray<hkDataClass, hkContainerHeapAllocator> m_classes;  // 0x38
-    hkStringMap<int, hkContainerHeapAllocator> m_classIndexFromName;  // 0x48
+    hkMap<hkDataObject_Handle, int, HandleOps, hkContainerHeapAllocator> m_objectIndexFromHandle;
+    hkArray<hkDataObject_Handle, hkContainerHeapAllocator> m_objects;
+    hkTagfileWriter::AddDataObjectListener *m_listener;
+    hkArray<hkDataObject, hkContainerHeapAllocator> m_cachedObjects;
+    hkArray<hkDataClass, hkContainerHeapAllocator> m_classes;
+    hkStringMap<int, hkContainerHeapAllocator> m_classIndexFromName;
 };
 
 struct Context {
@@ -68,9 +68,9 @@ struct Context {
     void writeObjectMembers(const hkDataObject &, hkOstream &);
     void writeObject(const hkDataObject &, hkOstream &);
     void writeFile(const hkDataObject &, hkStreamWriter *);
-    `anonymous-namespace'::Indenter m_indenter;  // 0x0
-    `anonymous-namespace'::SeenObjects m_seenObjects;  // 0x18
-    const hkTagfileWriter::Options & m_options;  // 0x78
+    Indenter m_indenter;
+    SeenObjects m_seenObjects;
+    const hkTagfileWriter::Options &m_options;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

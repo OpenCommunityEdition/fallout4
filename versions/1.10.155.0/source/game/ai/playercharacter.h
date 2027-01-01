@@ -636,7 +636,7 @@ struct PlayerCoverData {
 
 struct PLAYER_TARGET_LOC {
     PLAYER_TARGET_LOC();
-    bool QIsValid() const;
+    bool QIsValid() const { return bIsValid; }
     void SaveData(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadData(BGSLoadFormBuffer * apLoadGameBuffer);
 private:
@@ -714,7 +714,7 @@ public:
     typedef BSTTuple<NiPoint3, AITimeStamp> VelocitySample;
     typedef BSTArray<BSTTuple<NiPoint3, AITimeStamp>, BSTArrayHeapAllocator> VelocitySampleArray;
     typedef BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float> TerminalLockoutData;
-    virtual void InitiateSpectator(Actor *);
+    virtual void InitiateSpectator(Actor *) {}
     virtual unsigned int GetViolentCrimeGoldValue(const TESFaction * apFaction) const;
     virtual unsigned int GetNonViolentCrimeGoldValue(const TESFaction * apFaction) const;
     virtual void ClearAllCrimeGold(TESFaction * apFaction);
@@ -739,9 +739,9 @@ public:
     bool QReportCrime() const;
     void CheckGetAwayFromGuards();
     virtual bool GetCannibal();
-    virtual void SetCannibal(bool);
+    virtual void SetCannibal(bool) {}
     virtual bool GetVampireFeed();
-    virtual void SetVampireFeed(bool);
+    virtual void SetVampireFeed(bool) {}
     void InitiateWalkThroughDoor(TESObjectREFR * apDoor);
     virtual void InitiateVampireFeedPackage(Actor * apTarget, TESObjectREFR * apFurniture);
     virtual void InitiateCannibalPackage(Actor * apTarget);
@@ -752,17 +752,19 @@ public:
     bool CenterOnCell(const char * apCellID, TESObjectCELL * apCellIn);
     bool HandlePositionPlayerRequest();
     BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon() const;
-    AlchemyItem * GetCurrentWeaponPoison() const;
-    TESAmmo * GetCurrentAmmo() const;
-    unsigned int GetCurrentAmmoCount() const;
+    AlchemyItem * GetCurrentWeaponPoison() const { return GetCurrentWeaponPoison(BGSEquipIndex::DEFAULT); }
+    TESAmmo * GetCurrentAmmo() const { return GetCurrentAmmo(BGSEquipIndex::DEFAULT); }
+    unsigned int GetCurrentAmmoCount() const { return GetCurrentAmmoCount(BGSEquipIndex::DEFAULT); }
     void SetCurrentAmmoCount(unsigned int auiCount, BGSEquipIndex aEquipIndex);
-    void SetEquippingAmmoCount(int aCount);
+    void SetEquippingAmmoCount(int aCount) { EquippingAmmoCount = aCount; }
     virtual bool ReloadWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
-    void AdjustArrowsInQuiver(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBiped);
-    AimModel * GetAimModel() const;
-    NiAVObject * GetFireNode() const;
-    ATTACK_STATE_ENUM GetAttackState() const;
-    void SetAttackState(ATTACK_STATE_ENUM aeAttackState);
+    void AdjustArrowsInQuiver(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBiped) {
+        AdjustArrowsInQuiver(aspBiped, BGSEquipIndex::DEFAULT, 0);
+    }
+    AimModel * GetAimModel() const { return GetAimModel(BGSEquipIndex::DEFAULT); }
+    NiAVObject * GetFireNode() const { return GetFireNode(BGSEquipIndex::DEFAULT); }
+    ATTACK_STATE_ENUM GetAttackState() const { return GetAttackState(BGSEquipIndex::DEFAULT); }
+    void SetAttackState(ATTACK_STATE_ENUM aeAttackState) { SetAttackState(BGSEquipIndex::DEFAULT, aeAttackState); }
     NiPoint3 UpdateMagnetism(const NiPoint3 &, const NiPoint3 &);
     void CopyToInventoryActor(Actor * apInvActor);
     virtual void CreateInventoryList(const TESContainer * apContainer);
@@ -783,13 +785,13 @@ public:
     void UpdateFreeCamera(float afDelta, bool abFreezeTime);
     virtual void ModifyMovementData(float afDelta, NiPoint3 & arMoveDelta, NiPoint3 & arAngleDelta);
     void UpdateISM(unsigned short aIndex, float afValue);
-    BGSLocation * QCurrentLocation() const;
-    void ForceCurrentLocation(BGSLocation * apLoc);
-    NiPoint3A & QFlightGridCenter();
+    BGSLocation * QCurrentLocation() const { return pCurrentLocation; }
+    void ForceCurrentLocation(BGSLocation * apLoc) { pCurrentLocation = apLoc; }
+    NiPoint3A & QFlightGridCenter() { return FlightGridCenter; }
     const BSPathingSolution * QFlightMountPathingSolution() const;
-    void SetFlightMountPathingSolution(BSPathingSolution * apSolution);
-    const TESObjectCELL * QFlightMountPreloadCell() const;
-    void SetFlightMountPreloadCell(const TESObjectCELL * apCell);
+    void SetFlightMountPathingSolution(BSPathingSolution * apSolution) { pFlightMountPathingSolution = apSolution; }
+    const TESObjectCELL * QFlightMountPreloadCell() const { return pFlightMountPreloadCell; }
+    void SetFlightMountPreloadCell(const TESObjectCELL * apCell) { pFlightMountPreloadCell = apCell; }
     void SelectPerk(unsigned int auiPerkID, unsigned int auiRank);
     virtual void UpdateAlpha();
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > DropObject(const BGSObjectInstance & arObject, BSTSmallArray<unsigned int, 4> * apStackDataA, int aiNumber, const NiPoint3 * apPoint, const NiPoint3 * apRotate);
@@ -814,7 +816,7 @@ public:
     virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & GetCurrentBiped() const;
     bool Is1stPersonBiped(const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & aspBiped);
     void Show1stPerson(bool abFirstPerson);
-    float GetEyeHeight();
+    float GetEyeHeight() { return fEyeHeight; }
     virtual float GetCurrentEyeLevel() const;
     virtual void RemoveWeapon(const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex, bool abQueue3DTasks);
     virtual void DrawWeaponMagicHands(bool abDraw);
@@ -823,7 +825,7 @@ public:
     static void PoisonWeapon(char acButtonPressed);
     bool QCurrentAlchemyIsPoison() const;
     void SetCurrentAlchemyIsPoison(bool);
-    EffectSetting * QCurrentAlchemyEffect() const;
+    EffectSetting * QCurrentAlchemyEffect() const { return pCurrentAlchemyEffect; }
     void SetCurrentAlchemyEffect(EffectSetting *);
     void PlayerSleep();
     void SetHoursToSleep(int);
@@ -846,12 +848,12 @@ public:
     virtual void ResetInventory(bool abLeveledOnly);
     bool IsActorFollowingEscortingPlayer(Actor * apActor);
     bool IsActorFollowingPlayer(Actor * apActor);
-    virtual void UpdateCombat();
-    virtual void StopCombat();
-    virtual bool InitiateDialogue(Actor *, PackageLocation *, PackageLocation *);
+    virtual void UpdateCombat() {}
+    virtual void StopCombat() { StopPlayerCombat(); }
+    virtual bool InitiateDialogue(Actor *, PackageLocation *, PackageLocation *) { return false; }
     void ModAwarePlayerTimer(float afValue);
     float GetPlayerAwareTimer() const;
-    virtual void EndDialogue();
+    virtual void EndDialogue() {}
     void StartDialogueRotation(TESObjectREFR * apRef, bool abForce);
     void UpdateDialogueRotation();
     float GetDialogueViewingOffsetAngle();
@@ -864,18 +866,18 @@ public:
     bool QUpdatingDialogueRotation() const;
     void StopRotation();
     bool CanSendFireWeaponEvent() const;
-    void SetFireWeaponEventTimer();
+    void SetFireWeaponEventTimer() { fFireWeaponEventTimer = 1e+01f; }
     virtual bool IsInCombat() const;
     void RemoveActorFromPlayercombatList(Actor * apActor);
     void AddActorToPlayerCombatList(Actor * apActor);
-    virtual CombatGroup * GetCombatGroup() const;
-    virtual void SetCombatGroup(CombatGroup * apGroup);
+    virtual CombatGroup * GetCombatGroup() const { return pCombatGroup; }
+    virtual void SetCombatGroup(CombatGroup * apGroup) { pCombatGroup = apGroup; }
     void UpdatePlayerCombat(float afDelta);
     void StopPlayerCombat();
     void FindActorsToDisplayOnTheHUD();
     virtual bool CheckValidTarget(TESObjectREFR &) const;
     bool CanUseCover() const;
-    bool IsPeekingFromCover() const;
+    bool IsPeekingFromCover() const { return CoverData.ePeekState != PlayerCoverData::NONE; }
     bool IsUsingCover() const;
     void UpdateCover(float afDelta);
     void UpdateGunBlocked(float afUpdateTime);
@@ -892,10 +894,10 @@ public:
     virtual void GetEyeAngles(float & arfEyeHeading, float & arfEyeLooking) const;
     virtual void GetEyeVector(NiPoint3 & aOrigin, NiPoint3 & aDirection, bool abIncludeCameraOffset) const;
     static bool AllowHitEffects(const ActiveEffect & arEffect);
-    BSSimpleList<TESQuestStageItem *> * GetQuestLog();
+    BSSimpleList<TESQuestStageItem *> * GetQuestLog() { return &listQuestLog; }
     bool AddQuestStageItem(TESQuestStageItem * apNewItem);
     void OnQuestCompleted(TESQuest & arQuest);
-    BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> & QObjectiveList();
+    BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator> & QObjectiveList() { return listObjectives; }
     void UpdateInstancedQuestObjective(BGSQuestObjective * apObj, unsigned int auiInstanceID);
     bool HasActiveQuests() const;
     void CheckForQuestTargetUpdate(TESObjectREFR * apMovingRef);
@@ -921,7 +923,7 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QHelloActor() const;
     void SetHelloActor(Actor * apActor);
     virtual float GetHeading() const;
-    void ClearSitHeadingDelta();
+    void ClearSitHeadingDelta() { fSitHeadingDelta = 0; }
     bool IsAMurderer() const;
     void SetIsAMurderer();
     virtual bool HasBeenAttacked();
@@ -929,21 +931,21 @@ public:
     virtual void PickUpObject(TESObjectREFR * apObjREFR, int aiCount, bool abPlayPickUpSounds);
     static void GetPickUpChoices();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QPlayerMapMarker();
-    TeleportPath * QPlayerMarkerPath();
+    TeleportPath * QPlayerMarkerPath() { return pPlayerMarkerPath; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QPlayerMarkerTrackingRef() const;
     void SetPlayerMapMarker(const NiPoint3 & aLocation, TESForm * apSpace);
     void RemovePlayerMapMarker();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLastUsedPowerArmor();
-    TeleportPath * QLastUsedPowerArmorMarkerPath();
+    TeleportPath * QLastUsedPowerArmorMarkerPath() { return pLastUsedPowerArmorMarkerPath; }
     void SetLastUsedPowerArmor(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & arLastPowerArmorRef);
     void RemoveLastUsedPowerArmor();
-    void SetLastUsedThrownWeapon(TESObjectWEAP * apThrownWeapon);
+    void SetLastUsedThrownWeapon(TESObjectWEAP * apThrownWeapon) { pLastUsedThrownWeapon = apThrownWeapon; }
     void EnablePowerArmorInteriorSounds();
     void DisablePowerArmorInteriorSounds();
     void SetActorInSneakRange(bool);
     bool GetActorInSneakRange();
-    int GetAmountStolenSold();
-    void ModAmountStolenSold(int aiAmount);
+    int GetAmountStolenSold() { return iAmountStolenSold; }
+    void ModAmountStolenSold(int aiAmount) { iAmountStolenSold += aiAmount; }
     void CheckOverEncumbered(bool abInventoryChange);
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -965,7 +967,7 @@ public:
     bool TryUnlockObject(TESObjectREFR * apLockedRef, bool abAutoAttempt);
     TESClass * CalculateClassCharGen();
     void SetInChargen(bool abDisableSaving, bool abDisableWaiting, bool abShowControlsDisabledMessage);
-    bool GetInChargen(PlayerCharacter::CHAR_GEN_DISABLE_FLAGS aeFlag);
+    bool GetInChargen(PlayerCharacter::CHAR_GEN_DISABLE_FLAGS aeFlag) { return (byCharGenFlag & aeFlag) != 0; }
     bool GetAllowEGMCacheClear() const;
     void SetAllowEGMCacheClear(bool);
     void ComputeSkillAdvancesInChargen();
@@ -973,7 +975,7 @@ public:
     bool GetUnderAIControl();
     static void ForceRestart();
     void SetTelekinesis(float afTelekinesisValue);
-    float QTelekinesisDistance() const;
+    float QTelekinesisDistance() const { return fTelekinesisDistance; }
     void StartGrabObject();
     void EndGrabObject();
     void ThrowGrabObject(const float aStrength);
@@ -983,11 +985,11 @@ public:
     void DestroyMouseSprings();
     bool HasMouseSprings() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetGrabObject();
-    float QGrabObjectWeight() const;
+    float QGrabObjectWeight() const { return fGrabObjectWeight; }
     void ClearGrabObject();
-    PlayerCharacter::GrabbingType QGrabType() const;
-    float QGrabDistance() const;
-    void SetGrabDistance(float afGrabDistance);
+    PlayerCharacter::GrabbingType QGrabType() const { return eGrabType; }
+    float QGrabDistance() const { return fGrabDistance; }
+    void SetGrabDistance(float afGrabDistance) { fGrabDistance = afGrabDistance; }
     void ModGrabUserRotation(const unsigned char ucAxis, const float aAngle);
     void SetPlayerStartSpells();
     static void DeathMenu(char acButtonPressed);
@@ -1038,7 +1040,7 @@ public:
     void HaveFollowersRecheckPackages();
     unsigned char GetLastSpaceForDoor(TESObjectDOOR * apDoor);
     void SetLastSpaceForDoor(TESObjectDOOR * apDoor, unsigned char acSpaceIndex);
-    int GetStealWarning();
+    int GetStealWarning() { return iNumberofStealWarnings; }
     int GetPickPocketWarning();
     void ModStealWarning();
     void ModPickPocketWarning();
@@ -1054,14 +1056,14 @@ public:
     void StartPivotToFaceCamera();
     virtual bool ShouldPivotToFaceCamera() const;
     unsigned int AttemptYield(bool abArrestYield);
-    Crime * QResistArrestCrime() const;
-    void SetResistArrestCrime(Crime * apCrime);
+    Crime * QResistArrestCrime() const { return pResistArrestCrime; }
+    void SetResistArrestCrime(Crime * apCrime) { pResistArrestCrime = apCrime; }
     bool QAttemptYield() const;
     void SetAttemptYield(bool abFlag);
     void YieldRequest(bool abYield);
-    DialoguePackage * GetImportantConversationRunning();
+    DialoguePackage * GetImportantConversationRunning() { return pAIConversationRunning; }
     bool IsImportantConversationRunning();
-    void SetImportantConversationRunning(DialoguePackage * appack);
+    void SetImportantConversationRunning(DialoguePackage * appack) { pAIConversationRunning = appack; }
     void SetHostileDetection(bool);
     bool GetHostileDetection();
     void ShowStealthMeter(float afDelta);
@@ -1085,7 +1087,7 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetAutoAimActorSimple() const;
     void ApplyAutoAimActor(Projectile * apProjectile, NiAVObject * apReleaseObj, float & apHeading, float & apLooking, NiPoint3 * apOrigin, float afStartHeading, float afStartLooking);
     void ClearAutoAim();
-    const NiPoint3 & QBulletAutoAim();
+    const NiPoint3 & QBulletAutoAim() { return BulletAutoAim; }
     float GetAutoAimDistance() const;
     void UpdateImageSpaceIronsights(float afPickDistance);
     void StopIronSightsImageSpace();
@@ -1099,9 +1101,9 @@ public:
     bool IsSpeaking();
     void SetSpeaking(bool abValue);
     static void SpeakDoneCallback(void *, bool);
-    void AddTeammate();
-    void RemoveTeammate();
-    unsigned int GetTeammateCount();
+    void AddTeammate() { ++iTeammateCount; }
+    void RemoveTeammate() { --iTeammateCount; }
+    unsigned int GetTeammateCount() { return iTeammateCount; }
     int GetRelationshipValue(Actor * apActor);
     bool CalculateRelationshipShouldIgnoreCrime(const Actor * apActor, unsigned int aiCrimeGold);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QLightTarget() const;
@@ -1128,9 +1130,9 @@ public:
     void SetEscaping(bool abFlag, bool abEscaped);
     const bool QEscaping() const;
     void GoToOutsidePrisonMarker();
-    unsigned int QDaysInJail() const;
+    unsigned int QDaysInJail() const { return iJailSentence; }
     unsigned int CalculateDaysInJail(TESFaction * apFaction);
-    TESFaction * QPrisonCrimeFaction() const;
+    TESFaction * QPrisonCrimeFaction() const { return pCurrentPrisonFaction; }
     virtual void WeaponSwingCallBack(BGSEquipIndex aEquipIndex);
     virtual bool SetWeaponState(WEAPON_STATE aeState);
     bool Q3rdPersonVisible() const;
@@ -1144,14 +1146,14 @@ public:
     Actor * GetActorDoingPlayerCommand();
     bool QPlayerHasActorDoingCommand() const;
     void SetActorDoingPlayerCommand(Actor * apActor);
-    TESObjectREFR * GetCurrentCommandTarget() const;
+    TESObjectREFR * GetCurrentCommandTarget() const { return pCommandTarget; }
     void SetCurrentCommandTarget(TESObjectREFR * apTarget);
-    COMMAND_TYPE QCurrentTargetCommandType() const;
+    COMMAND_TYPE QCurrentTargetCommandType() const { return eCurrentCommand; }
     void ClearCurrentTargetCommandType();
     COMMAND_TYPE QCommandType() const;
     void ClearCommandType();
     float QCommandTimer() const;
-    void SetCommandTimer(float afTimer);
+    void SetCommandTimer(float afTimer) { fCommandTimer = afTimer; }
     void UpdateCommandTimer();
     void SayCommand();
     void EvaluateAndSetCommandTypeForTarget(TESObjectREFR * apTarget);
@@ -1169,7 +1171,7 @@ public:
     void GetMapMarkerArray(BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & arMarkers) const;
     virtual void SetLastRiddenMount(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahMount);
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QLastRiddenMount() const;
-    unsigned int QActiveCombatantCount() const;
+    unsigned int QActiveCombatantCount() const { return uiActiveCombatantCount; }
     void TrackRune(GrenadeProjectile * apRune);
     void ClearLastOneHandItems();
     void AddLastOneHandItem(const EquippedItem & arEquippedItem);
@@ -1179,13 +1181,13 @@ public:
     bool ClearAssumedIdentity(Actor * apActorMatch);
     Actor * GetAssumedIdentity() const;
     virtual bool IsInFaction(const TESFaction * apFaction) const;
-    TESWorldSpace * QCachedWorldSpace() const;
-    const NiPoint3 & QExteriorPosition() const;
+    TESWorldSpace * QCachedWorldSpace() const { return pCachedWorldspace; }
+    const NiPoint3 & QExteriorPosition() const { return ExteriorPosition; }
     virtual float CheckClampDamageModifier(const ActorValueInfo & arInfo, float afDelta);
     void HandleAttributeDamaged(const ActorValueInfo & arInfo, float afPercentage);
     virtual bool DrinkPotion(AlchemyItem * apPotion, unsigned int auiStackID);
     unsigned int QSkillTrainings() const;
-    void SetSkillTrainings(unsigned int auiTrainings);
+    void SetSkillTrainings(unsigned int auiTrainings) { uiSkillTrainingsThisLevel = auiTrainings; }
     virtual bool GetIsPlayerOwner() const;
     void AddSayOnceTopicInfo(const TESTopicInfo * apTopicInfo);
     void RemoveSayOnceTopicInfo(const TESTopicInfo * apTopicInfo);
@@ -1198,22 +1200,22 @@ public:
     bool HasRumorInfo(TESTopicInfo * apInfo) const;
     unsigned int GetTintingMaskCount(BGSCharacterTint::EntrySlot) const;
     BGSCharacterTint::Entry * GetFirstEntryForSlot(BGSCharacterTint::EntrySlot, unsigned int) const;
-    BGSCharacterTint::Entries & QTintingData() const;
+    BGSCharacterTint::Entries & QTintingData() const { return *pTintingData; }
     void CopyTintingDataFrom(const BGSCharacterTint::Entries & arEntries);
     void FreeTintingData();
     void SetTintingData(unsigned short ausID, float afValue, unsigned int auiColor);
     void SetComplexionTextureSet(BGSTextureSet *);
     BGSTextureSet * QComplexionTextureSet() const;
-    void SetCharGenRace(TESRace * apRace);
-    TESRace * QCharGenRace() const;
+    void SetCharGenRace(TESRace * apRace) { pCharGenRace = apRace; }
+    TESRace * QCharGenRace() const { return pCharGenRace; }
     virtual bool QCanUpdateSync() const;
     void RefreshMagicForUI();
     bool IsPlayerMovingIntoNewSpace();
-    unsigned char QPerkCount() const;
+    unsigned char QPerkCount() const { return _PerkCount; }
     void SetPerkCount(unsigned char aCount);
     TESTopicInfo * GetChallengeTestInfo() const;
     void SetChallengeTestInfo(TESTopicInfo * apInfo);
-    SCENE_ACTION_PLAYER_RESPONSE_TYPE QLastDialogueInput() const;
+    SCENE_ACTION_PLAYER_RESPONSE_TYPE QLastDialogueInput() const { return ePlayerDialogueInput; }
     void SetLastDialogueInput(SCENE_ACTION_PLAYER_RESPONSE_TYPE aeInput);
     bool CanSaveOnPause();
     virtual void StartPowerAttackCoolDown();
@@ -1237,7 +1239,7 @@ public:
     void ShowPipboyLight(bool abShow, bool abSkipEffects);
     void UpdatePipboyRadNeedle();
     const BGSNote * QHolotape() const;
-    void SetHolotape(BGSNote * apHolotape);
+    void SetHolotape(BGSNote * apHolotape) { pCurrHolotape = apHolotape; }
     const BGSScene * QHoloTapeScene() const;
     bool IsHolotapePlaying(BGSNote * apHolotape) const;
     void PlayHolotape(BGSNote * apHolotape);
@@ -1247,9 +1249,9 @@ public:
     void EnableRadio(bool abEnable);
     void NotifyOnLoadItemsInInventory();
     void StartHolotapeSoundfile(BGSSoundDescriptorForm & apSound, const BGSSoundOutput * apOutputModel, const BGSSoundCategory * apCategory);
-    bool IsHolotapeSoundFilePlaying() const;
+    bool IsHolotapeSoundFilePlaying() const { return soundHand.IsValid(); }
     void SetStimpakTarget(const ActorValueInfo * apInfo);
-    void ClearStimpakTarget();
+    void ClearStimpakTarget() { SetStimpakTarget(0); }
     const ActorValueInfo * QStimpakTarget() const;
     void StartCommandHealTarget(Actor & arActor);
     bool FinishCommandHealTarget();
@@ -1257,10 +1259,10 @@ public:
     void SetUpdateAutoAimActor(bool abUpdate);
     void SetAutoReload(bool abAutoReload);
     void SetVATSCriticalCharge(float afCharge);
-    float QVATSCriticalCharge() const;
+    float QVATSCriticalCharge() const { return fVATSCriticalCharge; }
     void SetVATSCriticalCount(const unsigned int auiCriticalCount);
-    unsigned int QVATSCriticalCount() const;
-    unsigned int QMaxVATSCriticalCount() const;
+    unsigned int QVATSCriticalCount() const { return uiVATSCriticalCount; }
+    unsigned int QMaxVATSCriticalCount() const { return uiMaxVATSCriticalCount; }
     void SetUsingScopeWithOverlay(bool abValue);
     bool QUsingScopeWithOverlay() const;
     void SetSpeechChallengeReward(bool abValue);
@@ -1274,13 +1276,13 @@ public:
     virtual NiPoint3 CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const;
     bool CanActivateAtADistance(TESObjectREFR * apPickRef);
     BGSScene * QSceneAllowsDialogueCamera();
-    BGSScene * QOnlyGetAllowDialogueCameraScene() const;
-    void SetSceneAllowsDialogueCamera(BGSScene * apScene);
-    unsigned int QDialogueCameraLastSceneID() const;
-    void SetDialogueCameraLastSceneID(unsigned int auiSceneID);
+    BGSScene * QOnlyGetAllowDialogueCameraScene() const { return pAllowDialogueCameraScene; }
+    void SetSceneAllowsDialogueCamera(BGSScene * apScene) { pAllowDialogueCameraScene = apScene; }
+    unsigned int QDialogueCameraLastSceneID() const { return uiDialogueCameraLastSceneID; }
+    void SetDialogueCameraLastSceneID(unsigned int auiSceneID) { uiDialogueCameraLastSceneID = auiSceneID; }
     void SetOnElevator(bool abFlag);
     bool QOnElevator() const;
-    TESObjectREFR * QWeaponAmmoRef() const;
+    TESObjectREFR * QWeaponAmmoRef() const { return pWeaponAmmoRef; }
     void UpdateLoadedAmmoRefCount();
     bool GetCanTravelToDestByFlyingMount(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDest) const;
     void AddPlayerLight(const NiPointer<NiLight> & aspLight, bool abFirstPerson);
@@ -1292,8 +1294,8 @@ public:
     void SetIdleChatter(bool abChatter);
     bool QSwichingPerspectives();
     void UpdateLastKnownGoodNavmeshPosition();
-    const NiPoint3A & QLastKnownGoodNavmeshPosition() const;
-    const PlayerCoverData & QCoverData() const;
+    const NiPoint3A & QLastKnownGoodNavmeshPosition() const { return LastKnownGoodNavmeshPosition; }
+    const PlayerCoverData & QCoverData() const { return CoverData; }
     static void RequestSpellExpiredFeedback(MagicItem * apSpell);
     static void ProcessSpellExpiredFeedback();
 protected:
@@ -1312,7 +1314,9 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent & arEvtC, BSTEventSource<MenuModeChangeEvent> * apSrc);
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent & arEvtC, BSTEventSource<MenuOpenCloseEvent> * apSrc);
     virtual void DoGetEulerAngles(NiPoint3 & arRetAngles) const;
-    virtual bool ShouldRespondToActorCollision(const MovementMessageActorCollision &, const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > &) const;
+    virtual bool ShouldRespondToActorCollision(const MovementMessageActorCollision &, const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > &) const {
+        return false;
+    }
     void PositionPlayer(const NiPoint3 & aPos, const NiPoint3 & aAngle, TESObjectCELL * apCell, bool abResetWeather);
     void PositionPlayerExterior(const NiPoint3 & aPos, const NiPoint3 & aAngle, TESWorldSpace * apWorld, bool abResetWeather);
     void RemoveItemsInJail(bool abOnlyStolen);
@@ -1339,10 +1343,10 @@ protected:
     virtual bool GetBehaviorRootNameReplacement(BSFixedString & arRootNameReplacement) const;
     virtual bool GetBehaviorRootData(bool abOnlyCollectActiveRoots, BSScrapArray<BGSBehaviorRootData> & arBehaviorRootA) const;
     virtual const BSFixedString & GetResponseString() const;
-    virtual void UpdateCombatControllerSettings();
-    virtual void UpdateFadeSettings(bhkCharacterController *);
-    virtual void UpdateCharacterControllerSimulationSettings(bhkCharacterController &);
-    virtual void PotentiallyFixRagdollState();
+    virtual void UpdateCombatControllerSettings() {}
+    virtual void UpdateFadeSettings(bhkCharacterController *) {}
+    virtual void UpdateCharacterControllerSimulationSettings(bhkCharacterController &) {}
+    virtual void PotentiallyFixRagdollState() {}
     void UpdateControllerSprint();
     virtual bool ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData & arData, float afDelta, ActorMotionFeedbackOutput & arRetData);
     virtual void EffectAdded(ActiveEffect * apEffect);
@@ -1376,8 +1380,8 @@ public:
     bool QTravelUseDoor() const;
     bool QTransporting() const;
     bool QOverAutoAimTarget() const;
-    unsigned int QCharGenHUDMode() const;
-    void SetCharGenHUDMode(unsigned int aValue);
+    unsigned int QCharGenHUDMode() const { return CharGenHUDMode; }
+    void SetCharGenHUDMode(unsigned int aValue) { CharGenHUDMode = aValue; }
     bool QInsideMemoryHUDMode() const;
     void SetInsideMemoryHUDMode(bool aValue);
     bool QEverModded() const;

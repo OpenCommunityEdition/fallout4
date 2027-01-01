@@ -17,7 +17,7 @@ struct TESRegionSound {
     TESRegionSound();
     unsigned int QWeatherFlags() const;
     void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    static unsigned int GetSaveSize();
+    static unsigned int GetSaveSize() { return 12; }
     BGSSoundDescriptorForm * pSound;  // 0x0
     unsigned int uiFlags;  // 0x8
     float fChance;  // 0xc
@@ -32,8 +32,8 @@ public:
     virtual ~TESRegionDataSound();
     virtual void Initialize(TESRegion * apRegion);
     void ClearSoundList();
-    const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> & QSounds() const;
-    BGSMusicType * QMusicType() const;
+    const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> & QSounds() const { return SoundsA; }
+    BGSMusicType * QMusicType() const { return pMusicType; }
     bool SetMusicType(BGSMusicType * apType);
     virtual REGION_DATA_ID GetID() const;
     virtual TESRegionData * Copy() const;

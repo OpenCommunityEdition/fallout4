@@ -1,6 +1,8 @@
 #pragma once
 #include "bscore/bstevent.h"
+#include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboyobject.h"
 
 class BSFixedString;
 class PipboyArray;
@@ -14,6 +16,13 @@ class PipboyRadioData : public PipboyDataGroup, public BSTEventSink<RadioManager
     PipboyRadioData(const PipboyRadioData &);
 public:
     PipboyRadioData(PipboyThrottleManager & arThrottleManager, PipboyArray & arRadioStationArray);
+
+    template <class Functor>
+    void ForEachRadioStation(const Functor &arFunc) const {
+        for (unsigned int i = 0; i < rRadioStations.GetSize(); ++i)
+            arFunc(rRadioStations.GetElement<PipboyObject>(i));
+    }
+
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();

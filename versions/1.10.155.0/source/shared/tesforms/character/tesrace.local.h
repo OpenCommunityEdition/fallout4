@@ -6,22 +6,22 @@
 class BGSKeyword;
 struct BSTObjectArenaScrapAlloc;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AgeTextureSetLoadStruct {
     AgeTextureSetLoadStruct();
-    unsigned int uiAge;  // 0x0
-    unsigned int uiTextureSetID;  // 0x4
-    unsigned int uiSexIndex;  // 0x8
+    unsigned int uiAge;
+    unsigned int uiTextureSetID;
+    unsigned int uiSexIndex;
 };
 
 struct LoadedSubGraphData {
     LoadedSubGraphData();
     void Clear();
-    BSScrapArray<BGSKeyword *> ActorKeywordA;  // 0x0
-    BSScrapArray<BGSKeyword *> TargetKeywordsA;  // 0x20
-    BSFixedString cGraphName;  // 0x40
-    BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> AnimationPathsA;  // 0x48
+    BSScrapArray<BGSKeyword *> ActorKeywordA;
+    BSScrapArray<BGSKeyword *> TargetKeywordsA;
+    BSFixedString cGraphName;
+    BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32> AnimationPathsA;
 };
 
-}  // namespace `anonymous-namespace'
+}

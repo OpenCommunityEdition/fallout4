@@ -7,7 +7,7 @@ struct SpawnData;
 template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CheckHazardLimitVisitor {
 public:
@@ -31,7 +31,7 @@ private:
     bool bResult;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FindTargetsHighProcessVisitor {
 public:

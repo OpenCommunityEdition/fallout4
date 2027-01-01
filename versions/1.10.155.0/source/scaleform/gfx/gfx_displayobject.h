@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/gfx/gfx_asutils.h"
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_log.h"
 #include "scaleform/gfx/gfx_resource.h"
@@ -9,6 +10,7 @@
 #include "scaleform/render/render_matrix2x4.h"
 #include "scaleform/render/render_matrix3x4.h"
 #include "scaleform/render/render_states.h"
+#include "scaleform/render/render_treenode.h"
 #include "scaleform/render/render_types2d.h"
 
 namespace Scaleform { class Log; class MemoryHeap; class String; struct MemAddressStub; }
@@ -384,7 +386,7 @@ public:
     Scaleform::GFx::DisplayObject * ResolveCharacter(Scaleform::GFx::MovieImpl *) const;
     Scaleform::GFx::DisplayObject * ForceResolveCharacter(Scaleform::GFx::MovieImpl *) const;
     void AddRef();
-    void Release(unsigned int);
+    void Release(unsigned int refCount = 1);
     void ChangeName(const Scaleform::GFx::ASString &, Scaleform::GFx::DisplayObject *);
     void ResetName(Scaleform::GFx::ASStringManager *);
 private:

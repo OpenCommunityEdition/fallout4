@@ -47,13 +47,13 @@ public:
     virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const = 0;
     virtual Scaleform::Render::ShapeDataInterface * GetShape() = 0;
     virtual Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) const;
-    virtual bool NeedsResolving() const;
+    virtual bool NeedsResolving() const { return false; }
     ShapeBaseCharacterDef();
     virtual ~ShapeBaseCharacterDef();
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Shape; }
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const = 0;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const = 0;
-    virtual unsigned int GetResourceTypeCode() const;
+    virtual unsigned int GetResourceTypeCode() const { return 0x8500; }
     Scaleform::Ptr<Scaleform::Render::TreeNode> CreateTreeShape(Scaleform::Render::ContextImpl::Context &, Scaleform::GFx::MovieDefImpl *) const;
 protected:
     Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> pShapeMeshProvider;  // 0x20

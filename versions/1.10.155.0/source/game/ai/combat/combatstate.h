@@ -39,8 +39,8 @@ class CombatUnreachableTarget {
 public:
     CombatUnreachableTarget(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahTarget, const BGSWorldLocation & arTargetLocation, float afDistance);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const;
-    float QDistance() const;
-    const BGSWorldLocation & QTargetLocation() const;
+    float QDistance() const { return fDistance; }
+    const BGSWorldLocation & QTargetLocation() const { return TargetLocation; }
     AITimeStamp QTimeStamp() const;
     void SetLocation(const BGSWorldLocation & arTargetLocation, float afDistance);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
@@ -72,19 +72,19 @@ public:
     void Disarmed();
     void TargetChanged();
     void DisplayDebugText(const CombatDebugText & arDebugText) const;
-    bool QTargetDetected() const;
-    bool QTargetLost() const;
-    bool QTargetKnown() const;
-    bool QTargetSuspected() const;
-    bool QTargetInvestigated() const;
-    bool QTargetConfirmed() const;
+    bool QTargetDetected() const { return bTargetDetected; }
+    bool QTargetLost() const { return bTargetLost; }
+    bool QTargetKnown() const { return bTargetKnown; }
+    bool QTargetSuspected() const { return bTargetSuspected; }
+    bool QTargetInvestigated() const { return bTargetInvestigated; }
+    bool QTargetConfirmed() const { return bTargetConfirmed; }
     bool QTargetUnknown() const;
-    bool QTargetLOS() const;
-    bool QTarget360LOS() const;
-    bool QTargetObstructed() const;
-    ACTOR_LOS_LOCATION QTargetLOSLocation() const;
-    const NiPoint3 & QTargetLastSeenLocation() const;
-    const NiPoint3 & QTargetLastVisibleLocation() const;
+    bool QTargetLOS() const { return bTargetLOS; }
+    bool QTarget360LOS() const { return bTarget360LOS; }
+    bool QTargetObstructed() const { return bTargetObstructed; }
+    ACTOR_LOS_LOCATION QTargetLOSLocation() const { return eTargetLOSLocation; }
+    const NiPoint3 & QTargetLastSeenLocation() const { return TargetLastSeenLocation; }
+    const NiPoint3 & QTargetLastVisibleLocation() const { return TargetLastVisibleLocation; }
     AITimeStamp QTargetLastSeenTimeStamp() const;
     AITimeStamp QTargetLastDetectedTimeStamp() const;
     AITimeStamp QTargetLastObstructedTimeStamp() const;
@@ -96,14 +96,14 @@ public:
     const NiPoint3 & GetTargetLocation() const;
     bool CheckTargetEngaged() const;
     bool CheckTargetRecentlySeen() const;
-    float QTargetVisibility() const;
-    bool GetInitializing();
+    float QTargetVisibility() const { return fTargetVisibility; }
+    bool GetInitializing() { return bInitializing; }
     AITimeStamp GetLastAttackTimeStamp();
     AITimeStamp GetLastAttackedTimeStamp();
     AITimeStamp GetLastDamagedTimeStamp();
     AITimeStamp GetLastIncapacitatedTimeStamp();
-    float GetThreatScore();
-    const BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> * QAnticipatedThreatArray() const;
+    float GetThreatScore() { return fThreatScore; }
+    const BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator> * QAnticipatedThreatArray() const { return &AnticipatedThreatArray; }
     float GetThreatRatio();
     CombatThreat * GetAnticipatedThreat(unsigned int auiThreatType) const;
     void UpdateAnticipatedThreats();
@@ -118,11 +118,14 @@ public:
     unsigned char GetCurrentConfidence();
     float GetConfidenceModifier();
     bool BoostConfidence();
-    void SetConfidence(unsigned char aucConfidence);
+    void SetConfidence(unsigned char aucConfidence) {
+        cCurrentConfidence = aucConfidence;
+        cStartingConfidence = aucConfidence;
+    }
     void UpdateThreatRatio();
     float GetContinuousDamageTaken() const;
-    void SetFleeing(bool abFleeing);
-    bool QFleeing() const;
+    void SetFleeing(bool abFleeing) { bFleeing = abFleeing; }
+    bool QFleeing() const { return bFleeing; }
     bool CheckShouldFlee() const;
     bool IsHiding() const;
     bool CheckShouldHide() const;

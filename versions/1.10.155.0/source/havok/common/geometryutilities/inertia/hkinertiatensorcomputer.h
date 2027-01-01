@@ -1,17 +1,46 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
+class hkClass;
+class hkFinishLoadedObjectFlag;
 class hkMatrix3f;
 class hkRotationf;
 class hkSimdFloat32;
 class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkGeometry;
+struct hkInternalClassMember;
 struct hkMassElement;
 struct hkMassProperties;
 struct hkResult;
 struct hkStridedVertices;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
+
+struct hkMassProperties {
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMassProperties);
+    static const hkClass &staticClass();
+    hkMassProperties(hkFinishLoadedObjectFlag);
+    hkMassProperties();
+    void scaleToDensity(const hkSimdFloat32 &);
+    void scaleToMass(const hkSimdFloat32 &);
+    static const hkInternalClassMember Members[];
+    float m_volume;
+    float m_mass;
+    hkVector4f m_centerOfMass;
+    hkMatrix3f m_inertiaTensor;
+};
+
+struct hkMassElement {
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMassElement);
+    hkMassElement(const hkMassProperties &, const hkTransformf &);
+    hkMassElement();
+    hkMassProperties m_properties;
+    hkTransformf m_transform;
+};
 
 class hkInertiaTensorComputer {
 public:

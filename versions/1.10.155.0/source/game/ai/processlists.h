@@ -56,8 +56,8 @@ public:
     virtual ~MobIterOperator();
     virtual void Operate(Actor *) = 0;
     MobIterOperator();
-    void SetProcessType(PROCESS_TYPE aeType);
-    PROCESS_TYPE QProcessType();
+    void SetProcessType(PROCESS_TYPE aeType) { eType = aeType; }
+    PROCESS_TYPE QProcessType() { return eType; }
 protected:
     PROCESS_TYPE eType;  // 0x8
 };
@@ -98,8 +98,8 @@ public:
     void RemoveReference(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, PROCESS_TYPE aWhichList);
     void ChangeProcessLevel(TESObjectCELL * apCell, bool abChangeLevel, bool abForceLastSeenTime);
     void ProcessActorsAnimationPose(TESObjectCELL * apCell);
-    bool GetUpdateInPlayerCell();
-    void SetUpdateInPlayerCell(bool abUpdate);
+    bool GetUpdateInPlayerCell() { return bUpdateActorsInPlayerCell; }
+    void SetUpdateInPlayerCell(bool abUpdate) { bUpdateActorsInPlayerCell = abUpdate; }
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
     void ChangeProcessLevelTempList();
     void UpdateFollowerTempList();
@@ -108,8 +108,8 @@ public:
     void LowMovementMessages();
     void QueueLowMovementMessage(Actor & arActor);
     void ResetPlayerActionsCommentTimer();
-    void SetPlayerActionsCommentTimer(float afTime);
-    float QPlayerActionsCommentTimer() const;
+    void SetPlayerActionsCommentTimer(float afTime) { fPlayerActionCommentTimer = afTime; }
+    float QPlayerActionsCommentTimer() const { return fPlayerActionCommentTimer; }
     void UpdateNonHighActors(float afSecondsPassed, bool abSleeping, ProcessLists::LevelFlags aeFlags);
     static void ResetLowListUpdateHelper();
     void UpdateLowList();
@@ -150,9 +150,9 @@ public:
     void ToggleAI();
     void ToggleMovement();
     void ToggleAnimation();
-    bool QRunSchedules() const;
-    bool QRunMovement() const;
-    bool QRunAnimations() const;
+    bool QRunSchedules() const { return bRunSchedules; }
+    bool QRunMovement() const { return bRunMovement; }
+    bool QRunAnimations() const { return bRunAnimations; }
     void UpdateHighListTargets();
     void NullOutTargetRef(TESObjectREFR * apRef, bool abDeleted);
     void NullOutActorInCrimeList(TESObjectREFR * apRef);
@@ -163,8 +163,8 @@ public:
     float GetSystemTimeClock();
     void SetSystemTimeClock(float afvalue);
     void TurnOffMovementinHigh();
-    int GetNumberOfActorsInHigh();
-    int GetNumberOfFullyEnabledActorsInHigh();
+    int GetNumberOfActorsInHigh() { return iNumberHighActors; }
+    int GetNumberOfFullyEnabledActorsInHigh() { return iNumberFullyEnabledHighActors; }
     void StopCombatandAlarmonActor(Actor * apActor, bool bNotAlarm);
     void StopCombatandAlarmonPlayerTeammates();
     bool GetAlarmRunningOnPlayer() const;
@@ -188,7 +188,10 @@ public:
     unsigned short GetCrimeIndex(PackageNS::CRIME_TYPE aeType, Crime * apCrime);
     Crime * GetCrimeByIndex(PackageNS::CRIME_TYPE aeType, unsigned short aiCrimeIndex);
     void UpdateTheCrimeList();
-    int GetCrimeNumber();
+    int GetCrimeNumber() {
+        iCrimeNumber = iCrimeNumber + 1;
+        return iCrimeNumber;
+    }
     void RemoveCrimeFactionCrime(TESFaction * apFaction);
     void RemoveActorInCombatFollowerFleeTargetLists(Actor * apActor);
     void RemoveActorInFollowerLists(Actor *);
@@ -247,7 +250,9 @@ public:
     void FinishLoadTempEffects(BGSLoadGameBuffer * apLoadGameBuffer);
     void RevertTempEffects(BGSLoadGameBuffer *);
     const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * QAllProcessArrays() const;
-    const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * QHighProcessArray() const;
+    const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * QHighProcessArray() const {
+        return &HighActorHandleArray;
+    }
     const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * QMiddleHighProcessArray() const;
     const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * QMiddleLowProcessArray() const;
     const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * QLowProcessArray() const;

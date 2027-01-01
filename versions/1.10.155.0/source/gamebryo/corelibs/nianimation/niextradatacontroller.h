@@ -13,30 +13,30 @@ class NiStream;
 
 class NiExtraDataController : public NiSingleInterpController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiExtraDataController * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiExtraDataController *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiExtraDataController();
-    const BSFixedString & GetExtraDataName();
-    NiExtraData * GetExtraDataPointer();
-    virtual void SetTarget(NiObjectNET * pkTarget);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual void PostLinkObject(NiStream & kStream);
-    virtual const char * GetCtlrID();
+    const BSFixedString &GetExtraDataName() { return m_kExtraDataName; }
+    NiExtraData *GetExtraDataPointer();
+    virtual void SetTarget(NiObjectNET *pkTarget);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
+    virtual void PostLinkObject(NiStream &kStream);
+    virtual const char *GetCtlrID();
 protected:
     NiExtraDataController();
-    NiExtraDataController(const BSFixedString & kExtraDataName);
-    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
+    NiExtraDataController(const BSFixedString &kExtraDataName);
+    virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
 private:
     void GetExtraDataPointerFromName();
-    void SetExtraDataName(const BSFixedString & kName);
+    void SetExtraDataName(const BSFixedString &kName);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    BSFixedString m_kExtraDataName;  // 0x50
-    NiPointer<NiExtraData> m_spExtraData;  // 0x58
+    BSFixedString m_kExtraDataName;
+    NiPointer<NiExtraData> m_spExtraData;
 };

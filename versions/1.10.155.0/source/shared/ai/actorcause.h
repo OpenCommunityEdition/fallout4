@@ -18,11 +18,11 @@ public:
     void Invalidate();
     const NiPoint3 & GetOrigin();
     void SetOrigin(const NiPoint3 &);
-    int GetRefCount();
+    int GetRefCount() { return iRefCount; }
     void DecRefCount();
     void IncRefCount();
     void ModRefCount(short asVal);
-    int GetActorCauseID();
+    int GetActorCauseID() { return iActorCauseID; }
     static ActorCause * GetActorCauseByID(int aiActorCauseID);
     static void ClearActor(Actor * apActor);
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);

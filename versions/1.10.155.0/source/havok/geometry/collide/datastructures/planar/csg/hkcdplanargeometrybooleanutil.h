@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 
 class hkcdConvexCellsCollection;
@@ -8,7 +9,7 @@ struct hkContainerHeapAllocator;
 template <class T, class U> class hkArray;
 template <class T, int U, class V> struct hkHandle;
 template <class T> class hkRefPtr;
-namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; template <class T> class CollectionManager; }
+namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; template <class COLLECTION> class CollectionManager; }
 
 class hkcdPlanarGeometryBooleanUtil {
 public:
@@ -23,16 +24,11 @@ public:
     typedef hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> PolygonId;
     typedef hkcdPlanarGeometryPrimitives::CollectionManager<hkcdPlanarGeometryPolygonCollection> PolyCollManager;
     typedef hkcdPlanarGeometryPrimitives::CollectionManager<hkcdConvexCellsCollection> CellCollManager;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static hkcdPlanarGeometryBooleanUtil::BooleanState * setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand *, hkcdPlanarGeometry &);
-    static void mergeInPlace(hkcdPlanarGeometryBooleanUtil::BooleanState *, const hkcdPlanarCsgOperand *, hkcdPlanarGeometryBooleanUtil::Operation, bool);
-    static void finalizeInPlaceMerge(hkcdPlanarGeometryBooleanUtil::BooleanState *, hkcdPlanarCsgOperand *, bool);
-    static void compute(const hkcdPlanarCsgOperand *, hkcdPlanarGeometryBooleanUtil::Operation, const hkcdPlanarCsgOperand *, hkRefPtr<const hkcdPlanarCsgOperand> *, hkRefPtr<const hkcdPlanarCsgOperand> *, bool, bool, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdPlanarGeometryPolygonCollection> *, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdConvexCellsCollection> *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdPlanarGeometryBooleanUtil);
+    static BooleanState *setOperatorsForInPlaceMerge(hkcdPlanarCsgOperand *, hkcdPlanarGeometry &);
+    static void mergeInPlace(BooleanState *, const hkcdPlanarCsgOperand *, Operation, bool);
+    static void finalizeInPlaceMerge(BooleanState *, hkcdPlanarCsgOperand *, bool);
+    static void compute(const hkcdPlanarCsgOperand *, Operation, const hkcdPlanarCsgOperand *, hkRefPtr<const hkcdPlanarCsgOperand> *, hkRefPtr<const hkcdPlanarCsgOperand> *, bool, bool, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdPlanarGeometryPolygonCollection> *, hkcdPlanarGeometryPrimitives::CollectionManager<hkcdConvexCellsCollection> *);
     static void addCoplanarPolygonsToMesh(hkcdPlanarGeometry &, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &, int, hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
     static void addCoplanarPolygonsToMeshPairedIntersectionTest(hkcdPlanarGeometry &, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &, int, hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
 };

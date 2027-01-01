@@ -2,11 +2,11 @@
 
 class TESCombatStyle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CombatStyleMember {
-    const char * pName;  // 0x0
-    float (TESCombatStyle::*GetValue)() const;  // 0x8
+    const char *pName;
+    float (TESCombatStyle::*GetValue)() const;
 };
 
-}  // namespace `anonymous-namespace'
+}

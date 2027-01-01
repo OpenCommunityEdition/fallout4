@@ -11,7 +11,7 @@ class NiStream;
 
 class BSLeafAnimNode : public BSFadeNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSLeafAnimNode * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -24,17 +24,17 @@ public:
     BSLeafAnimNode();
     virtual ~BSLeafAnimNode();
     virtual void OnVisible(NiCullingProcess & arCuller);
-    virtual BSLeafAnimNode * IsLeafAnimNode();
-    virtual const BSLeafAnimNode * IsLeafAnimNode() const;
+    virtual BSLeafAnimNode * IsLeafAnimNode() { return this; }
+    virtual const BSLeafAnimNode * IsLeafAnimNode() const { return this; }
     float GetAdjustedAmplitude() const;
-    float QReferenceAmplitude() const;
-    void SetReferenceAmplitude(float afAmplitude);
-    void SetFrequency(float afFrequency);
-    float QFrequency() const;
-    float QRunningTime() const;
-    static void SetWindNoise(float afNoise);
-    float QPreviousTimer() const;
-    void SetPreviousTimer(float afPreviousTimer);
+    float QReferenceAmplitude() const { return fLeafAmplitudeRefr; }
+    void SetReferenceAmplitude(float afAmplitude) { fLeafAmplitudeRefr = afAmplitude; }
+    void SetFrequency(float afFrequency) { fLeafFrequency = afFrequency; }
+    float QFrequency() const { return fLeafFrequency; }
+    float QRunningTime() const { return fRunningTime; }
+    static void SetWindNoise(float afNoise) { fWindNoise = afNoise; }
+    float QPreviousTimer() const { return fPreviousTimer; }
+    void SetPreviousTimer(float afPreviousTimer) { fPreviousTimer = afPreviousTimer; }
     void Add(float afTime);
     static const NiRTTI ms_RTTI;
 protected:

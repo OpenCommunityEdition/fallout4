@@ -19,15 +19,15 @@ public:
     PathingRequestLOS & operator=(const PathingRequestLOS & aRequest);
     virtual void CopyTo(BSPathingRequest * apDest) const;
     void SetLOSGridMap(const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> &);
-    const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & GetLOSGridMap() const;
+    const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> &GetLOSGridMap() const { return spLOSGridMap; }
     void AddIgnoreLocation(const NiPoint3 &);
     void SetIgnoreLocations(const BSTArray<NiPoint3, BSTArrayHeapAllocator> &);
-    const BSTArray<NiPoint3, BSTArrayHeapAllocator> & GetIgnoreLocations() const;
+    const BSTArray<NiPoint3, BSTArrayHeapAllocator> &GetIgnoreLocations() const { return IgnoreLocations; }
     void SetIgnoreLocationRadius(float);
-    float GetIgnoreLocationRadius() const;
+    float GetIgnoreLocationRadius() const { return fIgnoreLocationRadius; }
     void SetSearchCenter(NiPoint3 aCenter, float afRadius);
     NiPoint3 GetSearchCenter() const;
-    float GetSearchCenterRadius() const;
+    float GetSearchCenterRadius() const { return fSearchCenterRadius; }
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;

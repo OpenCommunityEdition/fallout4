@@ -16,6 +16,6 @@ public:
     virtual float GetTweenerTimeRemaining() const = 0;
     IMovementQueryTweener();
     virtual ~IMovementQueryTweener();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

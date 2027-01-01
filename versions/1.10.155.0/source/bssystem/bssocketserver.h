@@ -13,5 +13,5 @@ private:
     void Bind(unsigned int auiPort);
     void Listen();
     void Accept();
-    unsigned __int64 ServerSocket;  // 0x10
+    unsigned __int64 ServerSocket;
 };

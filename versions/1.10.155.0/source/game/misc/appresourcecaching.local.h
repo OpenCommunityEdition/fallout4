@@ -40,7 +40,7 @@ private:
 
 }  // namespace Internal
 
-namespace `anonymous-namespace' {
+namespace {
 
 namespace NameSet {
 
@@ -66,7 +66,7 @@ class Manager : public BSTEventSink<BSResource::NameFoundEvent>, public BSTEvent
     void AddESMOp(const char *, BSResource::Location &, unsigned int);
     void RegisterForEvents();
     void UnregisterForEvents();
-    Manager(const AppResourceCaching::`anonymous-namespace'::Manager &);
+    Manager(const AppResourceCaching::Manager &);
 public:
     Manager();
     virtual ~Manager();
@@ -78,7 +78,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const BSResource::NameFoundEvent &, BSTEventSource<BSResource::NameFoundEvent> *);
     void AddPendingESM(const BSFixedString &, BSResource::LooseFileLocation *);
 private:
-    const AppResourceCaching::`anonymous-namespace'::Manager & operator=(const AppResourceCaching::`anonymous-namespace'::Manager &);
+    const AppResourceCaching::Manager & operator=(const AppResourceCaching::Manager &);
     BSTHashMap<unsigned int, unsigned int, NameSet::MPol> WildCardSet;  // 0x20
     BSTHashMap<BSResource::ID, unsigned int, NameSet::MPol> ArchiveSet;  // 0x50
     BSTSet<BSResource::ID, BSTScatterTableDefaultHashPolicy> RegisteredArchives;  // 0x80
@@ -95,6 +95,6 @@ private:
     bool bESMFound;  // 0x12e
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace AppResourceCaching

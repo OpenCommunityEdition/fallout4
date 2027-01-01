@@ -19,18 +19,18 @@ struct BSPathSmootherPOV {
         POV_TYPE_AVOIDNODE_GOAL_HELPER,
     };
     BSPathSmootherPOV();
-    bool QStart() const;
-    bool QGoal() const;
-    bool QLeftVert() const;
-    bool QRightVert() const;
+    bool QStart() const { return eType == POV_TYPE_START; }
+    bool QGoal() const { return eType == POV_TYPE_GOAL; }
+    bool QLeftVert() const { return eType == POV_TYPE_LEFT_VERTEX; }
+    bool QRightVert() const { return eType == POV_TYPE_RIGHT_VERTEX; }
     bool QVert() const;
     bool QAvoidNode() const;
-    bool QStartEdgeHelper() const;
-    bool QGoalEdgeHelper() const;
-    bool QAvoidActor() const;
+    bool QStartEdgeHelper() const { return eType == POV_TYPE_NAVMESH_START_EDGE_HELPER; }
+    bool QGoalEdgeHelper() const { return eType == POV_TYPE_NAVMESH_GOAL_EDGE_HELPER; }
+    bool QAvoidActor() const { return eType == POV_TYPE_AVOIDNODE_ACTOR; }
     bool QAvoidHelper() const;
-    bool QStartAvoidHelper() const;
-    bool QGoalAvoidHelper() const;
+    bool QStartAvoidHelper() const { return eType == POV_TYPE_AVOIDNODE_START_HELPER; }
+    bool QGoalAvoidHelper() const { return eType == POV_TYPE_AVOIDNODE_GOAL_HELPER; }
     static void * operator new(unsigned __int64 aiSize);
     static void operator delete(void * apPOV);
     BSPathSmootherPOV::POV_TYPE eType;  // 0x0

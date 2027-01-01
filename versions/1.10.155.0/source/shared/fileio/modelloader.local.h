@@ -26,24 +26,24 @@ namespace BSResource { template <class T, class U> class Entry; template <class 
 
 class QueuedHead : public BSFaceGenPendingHeadData {
 public:
-    QueuedHead(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
+    QueuedHead(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahActor, bool abChargen, bool abPrepareForShaders, bool abUpdateBodyTint, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
 private:
     virtual bool TryCompleteTask();
     virtual void DoOnTaskFinished();
-    bool bGeneticsApplied;  // 0x88
-    bool bCustomMorphsApplied;  // 0x89
+    bool bGeneticsApplied;
+    bool bCustomMorphsApplied;
 };
 
 class AttachDistant3DTask : public IOTask {
 public:
-    AttachDistant3DTask(TESObjectREFR * apRef, NiNode * apNode);
+    AttachDistant3DTask(TESObjectREFR *apRef, NiNode *apNode);
     virtual ~AttachDistant3DTask();
     virtual void Run();
     virtual void Finish();
     virtual void PostProcess();
 private:
-    TESObjectREFR * pRef;  // 0x40
-    NiPointer<NiNode> spNode;  // 0x48
+    TESObjectREFR *pRef;
+    NiPointer<NiNode> spNode;
 };
 
 class QueuedTree : public QueuedReference {
@@ -52,7 +52,7 @@ public:
     virtual void QueueModels();
     virtual bool BackgroundClone();
     virtual void DoAttach();
-    void AddTreeToManager(NiAVObject * ap3D);
+    void AddTreeToManager(NiAVObject *ap3D);
 };
 
 class QueuedActor : public QueuedReference {
@@ -71,7 +71,7 @@ public:
     void AttachHeadParts();
 protected:
     virtual void QueueModels();
-    NiPointer<QueuedHead> spQueuedHead;  // 0x328
+    NiPointer<QueuedHead> spQueuedHead;
 };
 
 class QueuedPlayer : public QueuedCharacter {
@@ -80,22 +80,22 @@ public:
 protected:
     virtual void QueueModels();
     virtual bool BackgroundClone();
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hFirstPersonSkeletonModel;  // 0x330
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hFirstPersonSkeletonModel;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CancelRefData {
     CancelRefData(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &, const NiPointer<QueuedReference> &);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x0
-    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRef;  // 0x8
-    NiPointer<QueuedReference> spTask;  // 0x10
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spRef;
+    NiPointer<QueuedReference> spTask;
 };
 
 struct PriorityUpdater {
     PriorityUpdater(TESObjectCELL *);
     BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const NiPointer<QueuedReference> &) const;
-    TESObjectCELL * pCritical;  // 0x0
+    TESObjectCELL *pCritical;
 };
 
-}  // namespace `anonymous-namespace'
+}

@@ -2,6 +2,7 @@
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstvalueevent.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 
 class Actor;

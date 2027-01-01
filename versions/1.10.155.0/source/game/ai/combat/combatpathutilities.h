@@ -95,8 +95,8 @@ public:
     };
     CombatPathingSolution(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath, float afPosition);
     CombatPathingSolution();
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
-    float QPosition() const;
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }
+    float QPosition() const { return fPosition; }
     bool QValid() const;
     void Clear();
     bool CalculateLocation(float afPosition, NiPoint3A & arLocation) const;

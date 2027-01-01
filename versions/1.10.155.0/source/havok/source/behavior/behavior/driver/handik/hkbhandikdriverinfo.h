@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -17,14 +18,9 @@ struct hkInternalClassMember;
 class hkbHandIkDriverInfo : public hkReferencedObject {
 public:
     struct Hand {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Hand);
         static const hkClass & staticClass();
-        Hand(hkFinishLoadedObjectFlag);
+        Hand(hkFinishLoadedObjectFlag flag) : m_localFrameName(flag) {}
         Hand();
         static const hkInternalClassMember Members[0];
         hkVector4f m_elbowAxisLS;  // 0x0
@@ -42,14 +38,9 @@ public:
         hkBool m_enforceEndRotation;  // 0x53
         hkStringPtr m_localFrameName;  // 0x58
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkDriverInfo);
     static const hkClass & staticClass();
-    hkbHandIkDriverInfo(hkFinishLoadedObjectFlag);
+    hkbHandIkDriverInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_hands(flag) {}
     hkbHandIkDriverInfo();
     bool isValid(const hkaSkeleton *, hkStringPtr &) const;
     static const hkInternalClassMember Members[0];

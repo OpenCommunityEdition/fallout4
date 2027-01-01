@@ -7,15 +7,15 @@ class NiPoint3;
 template <class T> class BSTArrayIterator;
 template <class T> class NiPointer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SubBound {
     SubBound(NiPoint3 &);
     SubBound();
     bool AddPoint(NiPoint3 &);
-    void Merge(`anonymous-namespace'::SubBound &);
+    void Merge(SubBound &);
     bool Contains(const NiPoint3 &) const;
-    bool Intersects(const `anonymous-namespace'::SubBound &) const;
+    bool Intersects(const SubBound &) const;
     BSMultiBoundAABB * CreateMultiBound(const float) const;
 private:
     float fXMin;  // 0x0
@@ -34,4 +34,4 @@ private:
     BSTArray<SubBound, BSTArrayHeapAllocator> rBoundsA;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

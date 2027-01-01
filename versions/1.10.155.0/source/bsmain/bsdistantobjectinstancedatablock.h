@@ -20,11 +20,11 @@ public:
     BSDistantObjectInstanceDataBlock(unsigned int auiObject, unsigned int auiInstanceCount);
     virtual ~BSDistantObjectInstanceDataBlock();
     void SetInstance(unsigned int auiIndex, const BSDistantObjectInstanceDataBlock::Instance & aData, unsigned int auiID);
-    unsigned int QObject() const;
-    unsigned int QInstanceCount() const;
+    unsigned int QObject() const { return uiObject; }
+    unsigned int QInstanceCount() const { return uiInstanceCount; }
     unsigned short * QInstanceData();
-    unsigned int * QIDs();
-    virtual const NiRTTI * GetRTTI() const;
+    unsigned int * QIDs() { return pIDs; }
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSDistantObjectInstanceDataBlock * pkDest, NiCloningProcess & kCloning);
     virtual void LoadBinary(NiStream & kStream);

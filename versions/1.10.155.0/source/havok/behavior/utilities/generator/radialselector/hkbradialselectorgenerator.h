@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -19,12 +20,7 @@ class hkbRadialSelectorGenerator : public hkbGenerator {
 public:
     class GeneratorInfo {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GeneratorInfo);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkbGenerator * m_generator;  // 0x0
@@ -33,30 +29,24 @@ public:
     };
     class GeneratorPair {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(GeneratorPair);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkbRadialSelectorGenerator::GeneratorInfo m_generators[2];  // 0x0
         float m_minAngle;  // 0x20
         float m_maxAngle;  // 0x24
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbRadialSelectorGenerator);
     static const hkClass & staticClass();
-    hkbRadialSelectorGenerator(hkFinishLoadedObjectFlag);
+    hkbRadialSelectorGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_generatorPairs(flag) {}
 protected:
     hkbRadialSelectorGenerator(const hkbRadialSelectorGenerator &);
 public:
-    hkbRadialSelectorGenerator();
+
+    hkbRadialSelectorGenerator()
+        : hkbGenerator(HKB_NODE_TYPE_OTHER_GENERATOR), m_angle(0.0f), m_radius(0.0f), m_currentGeneratorPairIndex(-1),
+          m_currentEndpointIndex(-1), m_currentFraction(0.0f), m_hasSetLocalTime(false) {}
+
     virtual ~hkbRadialSelectorGenerator();
     virtual void activate(const hkbContext &);
     virtual int getMaxNumChildren(int);

@@ -36,7 +36,7 @@ public:
     bool Compare(const EffectItem * apCompare) const;
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    EffectSetting * QEffectSetting() const;
+    EffectSetting * QEffectSetting() const { return pEffectSetting; }
     float GetMagnitude() const;
     bool SetMagnitude(float afMagnitude);
     int GetArea() const;
@@ -59,9 +59,9 @@ public:
     const ActorValueInfo * QAssociatedSkill() const;
     Script * GetScript();
     float GetCost(Actor * apActor) const;
-    float QRawCost() const;
-    TESCondition * GetConditions();
-    const TESCondition * GetConditions() const;
+    float QRawCost() const { return fRawCost; }
+    TESCondition * GetConditions() { return &Conditions; }
+    const TESCondition * GetConditions() const { return &Conditions; }
     void SetConditions(const TESCondition * apCondition);
     void SetEffect(EffectSetting * apEffectSetting);
     void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> & arBuffer, const char * apBeginTagFormat, const char * apEndTagFormat, float aCalcedMagnitude, float aCalcedDuration);

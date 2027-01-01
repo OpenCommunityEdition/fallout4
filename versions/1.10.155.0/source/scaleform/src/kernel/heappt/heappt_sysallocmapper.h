@@ -17,8 +17,8 @@ public:
     virtual void * Alloc(unsigned __int64, unsigned __int64);
     virtual bool ReallocInPlace(void *, unsigned __int64, unsigned __int64, unsigned __int64);
     virtual bool Free(void *, unsigned __int64, unsigned __int64);
-    virtual unsigned __int64 GetFootprint() const;
-    virtual unsigned __int64 GetUsedSpace() const;
+    virtual unsigned __int64 GetFootprint() const { return Footprint; }
+    virtual unsigned __int64 GetUsedSpace() const { return Footprint; }
     const unsigned long * GetBitSet(unsigned __int64) const;
     virtual unsigned __int64 GetBase() const;
 private:

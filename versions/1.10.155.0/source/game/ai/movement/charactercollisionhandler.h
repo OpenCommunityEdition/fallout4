@@ -10,8 +10,8 @@ class CharacterCollisionHandler : public bhkCharacterCollisionHandler, public BS
 public:
     CharacterCollisionHandler();
     virtual ~CharacterCollisionHandler();
-    void EnableCharacterCollisionMessages();
-    void DisableCharacterCollisionMessages();
+    void EnableCharacterCollisionMessages() { bSendMessages = true; }
+    void DisableCharacterCollisionMessages() { bSendMessages = false; }
     virtual void HandleCharacterCollision(bhkCharacterController & arFirstController, bhkCharacterController & arSecondController);
 private:
     bool bSendMessages;  // 0xa

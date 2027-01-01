@@ -43,7 +43,7 @@ protected:
 public:
     virtual ~GlobalObjectScript();
     virtual void Execute();
-    bool IsInitialized() const;
+    bool IsInitialized() const { return Initialized; }
     void InitUserDefinedClassTraits();
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
     const Scaleform::GFx::AS3::Abc::ScriptInfo & GetScript() const;
@@ -67,7 +67,7 @@ public:
 };
 
 template <class T>
-class ConstStringHash : public Scaleform::Hash<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, T, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn, Scaleform::AllocatorGH<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, DEPENDENT>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, T, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, T, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, const Scaleform::GFx::AS3::ClassInfo *, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, T, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, const Scaleform::GFx::AS3::ClassInfo *, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, const Scaleform::GFx::AS3::ClassInfo *, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, DEPENDENT>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, T, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::ConstStringKey, const Scaleform::GFx::AS3::ClassInfo *, Scaleform::GFx::AS3::Instances::fl::ConstStringHashFn>::NodeHashF> > > {
+class ConstStringHash : public Hash<ConstStringKey, T, ConstStringHashFn, AllocatorGH<ConstStringKey, 328> > {
 };
 
 class GlobalObjectCPP : public Scaleform::GFx::AS3::Instances::fl::GlobalObject {
@@ -191,7 +191,7 @@ public:
     Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> MakeInstance();
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
-    const Scaleform::GFx::AS3::Abc::ScriptInfo & GetScript() const;
+    const Scaleform::GFx::AS3::Abc::ScriptInfo & GetScript() const { return Script; }
 private:
     Scaleform::GFx::AS3::InstanceTraits::fl::GlobalObjectScript & operator=(const Scaleform::GFx::AS3::InstanceTraits::fl::GlobalObjectScript &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> File;  // 0xf0

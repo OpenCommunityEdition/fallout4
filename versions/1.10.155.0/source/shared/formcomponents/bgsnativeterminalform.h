@@ -7,14 +7,14 @@ class TESForm;
 class BGSNativeTerminalForm : public BaseFormComponent {
 public:
     BGSNativeTerminalForm();
-    virtual unsigned int GetFormComponentType() const;
+    virtual unsigned int GetFormComponentType() const { return 'RTNC'; }
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm * apForm);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC, TESForm * apOwner);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    const BGSTerminal * QTerminal() const;
-    static const unsigned int uiComponentType;
+    virtual void InitComponent(TESForm *apForm);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    const BGSTerminal *QTerminal() const;
+    static const unsigned int uiComponentType = 'RTNC';
 protected:
-    BGSTerminal * pTerminal;  // 0x8
+    BGSTerminal *pTerminal;
 };

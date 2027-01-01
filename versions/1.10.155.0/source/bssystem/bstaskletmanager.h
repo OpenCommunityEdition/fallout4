@@ -17,11 +17,11 @@ public:
     virtual ~BSTaskletManagerCallback();
 private:
     virtual void operator()() = 0;
-    BSTaskletManagerCallback(const BSTaskletManagerCallback & aePhase);
+    BSTaskletManagerCallback(const BSTaskletManagerCallback &aePhase);
 public:
-    BSTaskletManagerCallback(BSTaskletManagerCallback::Phase aePhase);
+    BSTaskletManagerCallback(Phase aePhase);
 private:
-    const BSTaskletManagerCallback & operator=(const BSTaskletManagerCallback &);
+    const BSTaskletManagerCallback &operator=(const BSTaskletManagerCallback &);
 };
 
 class BSTaskletManager {
@@ -38,15 +38,15 @@ private:
     virtual void DestroyTaskGroupData(BSTaskletGroupData *) = 0;
     virtual void InstanceAvailable();
 public:
-    static BSTaskletManager & QInstance();
-    bool QAvailable() const;
-    bool CreateTaskGroup(BSTaskletGroup & aResult);
-    bool OpenTaskGroup(BSTaskletGroup & aGroup);
-    bool AttachTask(BSTaskletGroup & aGroup, BSTasklet & aTask, bool abLastTask);
-    bool CloseTaskGroup(BSTaskletGroup & aGroup);
-    void DestroyTaskGroup(BSTaskletGroup & aGroup, bool abPoll);
-    static bool RegisterOnStartupCallback(BSTaskletManagerCallback * apCallback);
-    static bool RegisterOnExitCallback(BSTaskletManagerCallback * apCallback);
+    static BSTaskletManager &QInstance();
+    bool QAvailable() const { return bAvailable; }
+    bool CreateTaskGroup(BSTaskletGroup &aResult);
+    bool OpenTaskGroup(BSTaskletGroup &aGroup);
+    bool AttachTask(BSTaskletGroup &aGroup, BSTasklet &aTask, bool abLastTask);
+    bool CloseTaskGroup(BSTaskletGroup &aGroup);
+    void DestroyTaskGroup(BSTaskletGroup &aGroup, bool abPoll);
+    static bool RegisterOnStartupCallback(BSTaskletManagerCallback *apCallback);
+    static bool RegisterOnExitCallback(BSTaskletManagerCallback *apCallback);
     void SignalInstanceAvailable();
 protected:
     void OnStartup();
@@ -56,13 +56,13 @@ private:
 protected:
     BSTaskletManager();
 private:
-    const BSTaskletManager & operator=(const BSTaskletManager &);
+    const BSTaskletManager &operator=(const BSTaskletManager &);
     static int siNumStartup;
     static int siNumExit;
-    static BSTaskletManagerCallback * spOnStartup[16];
-    static BSTaskletManagerCallback * spOnExit[16];
+    static BSTaskletManagerCallback *spOnStartup[16];
+    static BSTaskletManagerCallback *spOnExit[16];
 protected:
-    bool bAvailable;  // 0x8
-    bool bSignaled;  // 0x9
-    BSCountedSemaphore InstanceSema;  // 0x10
+    bool bAvailable;
+    bool bSignaled;
+    BSCountedSemaphore InstanceSema;
 };

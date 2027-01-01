@@ -18,14 +18,9 @@ public:
         REFERENCE_POSE,
         CURRENT_POSE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaSkeletonMapper);
     static const hkClass & staticClass();
-    hkaSkeletonMapper(hkFinishLoadedObjectFlag);
+    hkaSkeletonMapper(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_mapping(flag) {}
     hkaSkeletonMapper(const hkaSkeletonMapperData &);
     virtual ~hkaSkeletonMapper();
     void mapPose(const hkaPose &, hkaPose &, hkaSkeletonMapper::ConstraintSource) const;

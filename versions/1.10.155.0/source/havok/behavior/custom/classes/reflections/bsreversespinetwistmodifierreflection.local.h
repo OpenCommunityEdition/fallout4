@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSReverseSpineTwistModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -42,4 +42,4 @@ struct BSSpringState_DefaultStruct {
     float m_SpringConstant;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

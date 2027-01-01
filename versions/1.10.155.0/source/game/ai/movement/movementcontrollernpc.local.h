@@ -9,53 +9,53 @@ class MovementAgent;
 class MovementArbiter;
 class MovementControllerAI;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct LoadAgent {
 private:
-    LoadAgent(const `anonymous-namespace'::LoadAgent &);
+    LoadAgent(const LoadAgent &);
 public:
     LoadAgent(MovementControllerAI &);
     BSContainer::ForEachResult operator()(BSPathingStreamRead &);
 private:
-    `anonymous-namespace'::LoadAgent & operator=(const `anonymous-namespace'::LoadAgent &);
+    LoadAgent & operator=(const LoadAgent &);
     MovementControllerAI & rController;  // 0x0
 };
 
 struct SaveAgent {
 private:
-    SaveAgent(const `anonymous-namespace'::SaveAgent &);
+    SaveAgent(const SaveAgent &);
 public:
     SaveAgent(BSPathingStreamWrite &);
     BSContainer::ForEachResult operator()(const MovementAgent *) const;
 private:
-    `anonymous-namespace'::SaveAgent & operator=(const `anonymous-namespace'::SaveAgent &);
+    SaveAgent & operator=(const SaveAgent &);
     BSPathingStreamWrite & rWriteBuffer;  // 0x0
 };
 
 struct LoadArbiter {
 private:
-    LoadArbiter(const `anonymous-namespace'::LoadArbiter &);
+    LoadArbiter(const LoadArbiter &);
 public:
     LoadArbiter(MovementControllerAI &);
     BSContainer::ForEachResult operator()(BSPathingStreamRead &);
 private:
-    `anonymous-namespace'::LoadArbiter & operator=(const `anonymous-namespace'::LoadArbiter &);
+    LoadArbiter & operator=(const LoadArbiter &);
     MovementControllerAI & rController;  // 0x0
 };
 
 struct SaveArbiter {
 private:
-    SaveArbiter(const `anonymous-namespace'::SaveArbiter &);
+    SaveArbiter(const SaveArbiter &);
 public:
     SaveArbiter(BSPathingStreamWrite &);
     BSContainer::ForEachResult operator()(const MovementArbiter *);
 private:
-    `anonymous-namespace'::SaveArbiter & operator=(const `anonymous-namespace'::SaveArbiter &);
+    SaveArbiter & operator=(const SaveArbiter &);
     BSPathingStreamWrite & rWriteBuffer;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct OptWarpToMessage {
     OptWarpToMessage(const BSPathingLocation & arLocation, const NiPoint3 & arAngle, unsigned int auiMessageCount);

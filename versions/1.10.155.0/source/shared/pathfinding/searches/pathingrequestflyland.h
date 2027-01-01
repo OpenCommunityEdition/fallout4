@@ -22,18 +22,25 @@ public:
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     void SetLandingRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahLandingRef);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLandingRef() const;
-    void SetGroundLocation(const NiPoint3 & arLocation);
-    const NiPoint3 & QGroundLocation() const;
-    void SetLandingType(LANDING_TYPE aeLandingType);
-    LANDING_TYPE QLandingType() const;
-    void SetSearchParams(float aSearchRadius, float aSphereRadius);
-    float QSearchRadius() const;
-    float QSphereRadius() const;
-    void SetSearchOverrideGoalAngle(bool abOverride);
-    bool QSearchOverrideGoalAngle();
-    void SetSearchMaxAttempts(unsigned short aMaxSearchAttempts);
-    unsigned short QSearchMaxAttempts() const;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLandingRef() const { return hLandingRef; }
+    void SetGroundLocation(const NiPoint3 & arLocation) {
+        GroundLocation.x = arLocation.x;
+        GroundLocation.y = arLocation.y;
+        GroundLocation.z = arLocation.z;
+    }
+    const NiPoint3 & QGroundLocation() const { return GroundLocation; }
+    void SetLandingType(LANDING_TYPE aeLandingType) { eLandingType = aeLandingType; }
+    LANDING_TYPE QLandingType() const { return eLandingType; }
+    void SetSearchParams(float aSearchRadius, float aSphereRadius) {
+        SearchRadius = aSearchRadius;
+        SphereRadius = aSphereRadius;
+    }
+    float QSearchRadius() const { return SearchRadius; }
+    float QSphereRadius() const { return SphereRadius; }
+    void SetSearchOverrideGoalAngle(bool abOverride) { bSearchOverrideGoalAngle = abOverride; }
+    bool QSearchOverrideGoalAngle() { return bSearchOverrideGoalAngle; }
+    void SetSearchMaxAttempts(unsigned short aMaxSearchAttempts) { MaxSearchAttempts = aMaxSearchAttempts; }
+    unsigned short QSearchMaxAttempts() const { return MaxSearchAttempts; }
 private:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLandingRef;  // 0x160
     NiPoint3 GroundLocation;  // 0x164

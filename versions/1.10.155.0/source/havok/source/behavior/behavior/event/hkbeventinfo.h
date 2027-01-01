@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 class hkClass;
@@ -10,14 +11,9 @@ public:
         FLAG_SILENT = 1,
         FLAG_SYNC_POINT,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEventInfo);
     static const hkClass & staticClass();
-    hkbEventInfo();
+    hkbEventInfo() : m_flags(static_cast<hkbEventInfo::Flags>(0)) {}
     bool isSyncPoint();
     bool isSilent();
     static const hkInternalClassMember Members[0];

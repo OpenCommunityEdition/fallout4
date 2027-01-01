@@ -15,126 +15,126 @@ class TESRace;
 template <class T> class BSScrapArray;
 namespace NPCAutoCalc { class ThreadLocalStorage; struct AVWeightPair; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindPackageFunctor {
     FindPackageFunctor(Actor *);
     BSContainer::ForEachResult operator()(TESForm *);
-    TESPackage * pFound;  // 0x0
-    Actor * pActor;  // 0x8
+    TESPackage *pFound;
+    Actor *pActor;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 struct NPC_DATA_PERSIST {
     NPC_DATA_PERSIST();
-    unsigned char cSkill[18];  // 0x0
-    unsigned char cSpecial[7];  // 0x12
-    short sAutoCalcHealth;  // 0x1a
-    short sAutoCalcActionPoints;  // 0x1c
-    short sAutoCalcStamina;  // 0x1e
-    float fFarDistance;  // 0x20
-    unsigned char cGearedUpWeapons;  // 0x24
+    unsigned char cSkill[18];
+    unsigned char cSpecial[7];
+    short sAutoCalcHealth;
+    short sAutoCalcActionPoints;
+    short sAutoCalcStamina;
+    float fFarDistance;
+    unsigned char cGearedUpWeapons;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AddNpcsToListFunctor {
 private:
-    AddNpcsToListFunctor(const `anonymous-namespace'::AddNpcsToListFunctor &);
+    AddNpcsToListFunctor(const AddNpcsToListFunctor &);
 public:
     AddNpcsToListFunctor(bool, SEX, BSScrapArray<TESNPC *> &, TESRace *);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddNpcsToListFunctor & operator=(const `anonymous-namespace'::AddNpcsToListFunctor &);
+    AddNpcsToListFunctor &operator=(const AddNpcsToListFunctor &);
 public:
-    TESRace * pRace;  // 0x0
-    SEX eSex;  // 0x8
-    bool bCheckFlag;  // 0xc
-    BSScrapArray<TESNPC *> & rOutA;  // 0x10
+    TESRace *pRace;
+    SEX eSex;
+    bool bCheckFlag;
+    BSScrapArray<TESNPC *> &rOutA;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 namespace NPCAutoCalc {
 
 struct AVWeightPair {
     AVWeightPair();
-    const ActorValueInfo * pInfo;  // 0x0
-    int iWeight;  // 0x8
-    NPCAutoCalc::AVWeightPair * pPrev;  // 0x10
-    NPCAutoCalc::AVWeightPair * pNext;  // 0x18
+    const ActorValueInfo *pInfo;
+    int iWeight;
+    NPCAutoCalc::AVWeightPair *pPrev;
+    NPCAutoCalc::AVWeightPair *pNext;
 };
 
 class AVWeightPairList {
 public:
     AVWeightPairList();
-    NPCAutoCalc::AVWeightPair * pHead;  // 0x0
+    NPCAutoCalc::AVWeightPair *pHead;
 };
 
 class AVWeightPairPool {
 public:
     AVWeightPairPool();
-    NPCAutoCalc::AVWeightPair healthPair;  // 0x0
-    NPCAutoCalc::AVWeightPair actionPointsPair;  // 0x20
-    NPCAutoCalc::AVWeightPair staminaPair;  // 0x40
+    NPCAutoCalc::AVWeightPair healthPair;
+    NPCAutoCalc::AVWeightPair actionPointsPair;
+    NPCAutoCalc::AVWeightPair staminaPair;
 };
 
 class ThreadLocalStorage {
 public:
     ThreadLocalStorage();
-    NPCAutoCalc::ThreadLocalStorage * pNext;  // 0x0
-    NPCAutoCalc::AVWeightPairPool Pool;  // 0x8
+    NPCAutoCalc::ThreadLocalStorage *pNext;
+    NPCAutoCalc::AVWeightPairPool Pool;
 };
 
 }  // namespace NPCAutoCalc
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RemovePartsFromList {
     RemovePartsFromList(BSScrapArray<BGSHeadPart *> *);
     BSContainer::ForEachResult operator()(BGSHeadPart *);
     bool QPartsChanged() const;
 private:
-    BSScrapArray<BGSHeadPart *> * pScrap;  // 0x0
-    bool bHeadPartsChanged;  // 0x8
+    BSScrapArray<BGSHeadPart *> *pScrap;
+    bool bHeadPartsChanged;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 struct FindAssociationType {
-    FindAssociationType(BGSAssociationType * apType);
-    BSContainer::ForEachResult operator()(const BGSRelationship * apRel);
-    BGSAssociationType * pSearchType;  // 0x0
-    bool bFound;  // 0x8
+    FindAssociationType(BGSAssociationType *apType);
+    BSContainer::ForEachResult operator()(const BGSRelationship *apRel);
+    BGSAssociationType *pSearchType;
+    bool bFound;
 };
 
 struct FindFamilyType {
     FindFamilyType();
-    BSContainer::ForEachResult operator()(const BGSRelationship * apRel);
-    bool bFound;  // 0x0
+    BSContainer::ForEachResult operator()(const BGSRelationship *apRel);
+    bool bFound;
 };
 
 struct FindMinMaxRelationships {
     FindMinMaxRelationships();
-    BSContainer::ForEachResult operator()(const BGSRelationship * apRel);
-    const BGSRelationship * pBest;  // 0x0
-    int iBest;  // 0x8
-    const BGSRelationship * pWorst;  // 0x10
-    int iWorst;  // 0x18
+    BSContainer::ForEachResult operator()(const BGSRelationship *apRel);
+    const BGSRelationship *pBest;
+    int iBest;
+    const BGSRelationship *pWorst;
+    int iWorst;
 };
 
 struct MakeFriendanEnemyofPlayerfunctor {
     MakeFriendanEnemyofPlayerfunctor();
-    BSContainer::ForEachResult operator()(const BGSRelationship * apRel);
+    BSContainer::ForEachResult operator()(const BGSRelationship *apRel);
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct WriteHeadPartsFunctor {
     WriteHeadPartsFunctor(BSFile &);
     BSContainer::ForEachResult operator()(BGSHeadPart *);
-    BSFile * pOut;  // 0x0
+    BSFile *pOut;
 };
 
-}  // namespace `anonymous-namespace'
+}

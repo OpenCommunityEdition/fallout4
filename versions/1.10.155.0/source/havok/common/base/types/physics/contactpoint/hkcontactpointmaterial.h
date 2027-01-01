@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkufloat8.h"
 
 class hkClass;
@@ -12,7 +13,7 @@ public:
         CONTACT_BREAKOFF_OBJECT_ID_SMALLER = 4,
         CONTACT_IS_DISABLED = 8,
     };
-    static const hkClass & staticClass();
+    static const hkClass &staticClass();
     float getFriction() const;
     void setFriction(float);
     float getRestitution() const;
@@ -24,19 +25,14 @@ public:
     float getMaxImpulsePerStep();
     void reset();
 protected:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkContactPointMaterial);
 public:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    unsigned __int64 m_userData;  // 0x0
-    hkUFloat8 m_friction;  // 0x8
-    unsigned char m_restitution;  // 0x9
+    unsigned __int64 m_userData;
+    hkUFloat8 m_friction;
+    unsigned char m_restitution;
 public:
-    hkUFloat8 m_maxImpulse;  // 0xa
-    unsigned char m_flags;  // 0xb
+    hkUFloat8 m_maxImpulse;
+    unsigned char m_flags;
 };

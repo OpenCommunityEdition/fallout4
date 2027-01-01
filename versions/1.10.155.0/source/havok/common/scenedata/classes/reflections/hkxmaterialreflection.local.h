@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace  {
 
 struct hkxMaterialTextureStage_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,8 +11,8 @@ struct hkxMaterialTextureStage_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[3];  // 0x0
-    int m_tcoordChannel;  // 0xc
+    int s_defaultOffsets[3];
+    int m_tcoordChannel;
 };
 
 struct hkxMaterial_DefaultStruct {
@@ -24,11 +24,11 @@ struct hkxMaterial_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[17];  // 0x0
-    float m_uvMapScale[2];  // 0x44
-    float m_uvMapOffset[2];  // 0x4c
-    float m_uvMapRotation;  // 0x54
-    unsigned int m_uvMapAlgorithm;  // 0x58
+    int s_defaultOffsets[17];
+    float m_uvMapScale[2];
+    float m_uvMapOffset[2];
+    float m_uvMapRotation;
+    unsigned int m_uvMapAlgorithm;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

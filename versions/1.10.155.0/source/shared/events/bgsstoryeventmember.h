@@ -15,10 +15,10 @@ public:
     };
     BGSStoryEventMember(BGSStoryEventMember::DATA_TYPE aeType, const char * apName, const char * apUniqueID);
     BGSStoryEventMember();
-    static unsigned int ConvertStringIDToUniqueID(const char * apUniqueID);
+    static unsigned int ConvertStringIDToUniqueID(const char *apUniqueID) { return apUniqueID[0] + (apUniqueID[1] << 8); }
     const char * QName() const;
-    unsigned int QUniqueID() const;
-    BGSStoryEventMember::DATA_TYPE QDataType() const;
+    unsigned int QUniqueID() const { return uiUniqueID; }
+    BGSStoryEventMember::DATA_TYPE QDataType() const { return eType; }
 protected:
     BGSStoryEventMember::DATA_TYPE eType;  // 0x0
     unsigned int uiUniqueID;  // 0x4

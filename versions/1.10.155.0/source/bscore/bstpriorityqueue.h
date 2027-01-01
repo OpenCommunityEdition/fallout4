@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
 template <class T, class U, template <class, class> class V>
 class BSTPriorityQueue : private V<T, U> {

@@ -7,14 +7,9 @@ struct hkInternalClassMember;
 
 class hkbCameraShakeEventPayload : public hkbEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCameraShakeEventPayload);
     static const hkClass & staticClass();
-    hkbCameraShakeEventPayload(hkFinishLoadedObjectFlag);
+    hkbCameraShakeEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag) {}
     hkbCameraShakeEventPayload();
     static const hkInternalClassMember Members[0];
     float m_amplitude;  // 0x10

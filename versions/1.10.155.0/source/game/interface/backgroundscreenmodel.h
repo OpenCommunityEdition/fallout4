@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 

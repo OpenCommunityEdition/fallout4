@@ -8,24 +8,24 @@ namespace BTar {
 
 class SourceFile {
 public:
-    SourceFile(const BSFixedString & aFileOnDisk, const BSFixedString & aTarName);
-    SourceFile(const BSFixedString & aFileOnDisk);
-    const BSFixedString & QFileOnDisk() const;
-    const BSFixedString & QTarName() const;
+    SourceFile(const BSFixedString &aFileOnDisk, const BSFixedString &aTarName);
+    SourceFile(const BSFixedString &aFileOnDisk);
+    const BSFixedString &QFileOnDisk() const { return FileOnDisk; }
+    const BSFixedString &QTarName() const { return TarName; }
 private:
-    BSFixedString FileOnDisk;  // 0x0
-    BSFixedString TarName;  // 0x8
+    BSFixedString FileOnDisk;
+    BSFixedString TarName;
 };
 
 struct ArchiveInfo {
     struct FileInfo {
-        FileInfo(const BSFixedString & aName, const unsigned __int64 aSize);
-        BSFixedString Name;  // 0x0
-        unsigned __int64 Size;  // 0x8
+        FileInfo(const BSFixedString &aName, const unsigned __int64 aSize);
+        BSFixedString Name;
+        unsigned __int64 Size;
     };
     ArchiveInfo();
-    BSTArray<BTar::ArchiveInfo::FileInfo, BSTArrayHeapAllocator> Files;  // 0x0
-    unsigned short Version;  // 0x18
+    BSTArray<FileInfo, BSTArrayHeapAllocator> Files;
+    unsigned short Version;
 };
 
 enum Result {
@@ -38,4 +38,4 @@ enum Result {
     FILE_WRITE_FAIL,
 };
 
-}  // namespace BTar
+}

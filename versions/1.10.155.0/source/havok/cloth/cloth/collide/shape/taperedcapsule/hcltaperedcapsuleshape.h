@@ -17,14 +17,9 @@ public:
         unsigned int containsPoint(const hkVector4f &) const;
         hkAabb m_aabb;  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclTaperedCapsuleShape);
     static const hkClass & staticClass();
-    hclTaperedCapsuleShape(hkFinishLoadedObjectFlag);
+    hclTaperedCapsuleShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
     hclTaperedCapsuleShape(const hkVector4f &, const hkVector4f &, float, float);
     const hkVector4f & getSmall() const;
     const hkVector4f & getBig() const;

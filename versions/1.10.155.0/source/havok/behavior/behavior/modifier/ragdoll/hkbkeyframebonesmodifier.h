@@ -1,7 +1,9 @@
 #pragma once
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -23,14 +25,9 @@ struct hkInternalClassMember;
 class hkbKeyframeBonesModifier : public hkbModifier {
 public:
     struct KeyframeInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(KeyframeInfo);
         static const hkClass & staticClass();
-        KeyframeInfo(hkFinishLoadedObjectFlag);
+        KeyframeInfo(hkFinishLoadedObjectFlag flag) {}
         KeyframeInfo();
         static const hkInternalClassMember Members[0];
         hkVector4f m_keyframedPosition;  // 0x0
@@ -38,14 +35,9 @@ public:
         short m_boneIndex;  // 0x20
         hkBool m_isValid;  // 0x22
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbKeyframeBonesModifier);
     static const hkClass & staticClass();
-    hkbKeyframeBonesModifier(hkFinishLoadedObjectFlag);
+    hkbKeyframeBonesModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_keyframeInfo(flag), m_keyframedBonesList(flag) {}
     hkbKeyframeBonesModifier(const hkbKeyframeBonesModifier &);
     hkbKeyframeBonesModifier();
     virtual ~hkbKeyframeBonesModifier();

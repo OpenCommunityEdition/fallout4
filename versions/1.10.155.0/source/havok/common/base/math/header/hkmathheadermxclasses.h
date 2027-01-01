@@ -5,22 +5,22 @@
 #include "havok/common/base/math/vector/mx/hkmxsinglef.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 
-template <int T>
-class hkMxVector : public hkMxVectorf<T> {
+template <int N>
+class hkMxVector : public hkMxVectorf<N> {
 };
 
-template <int T>
-class hkMxQuaternion : public hkMxQuaternionf<T> {
+template <int N>
+class hkMxQuaternion : public hkMxQuaternionf<N> {
 };
 
-template <int T>
-class hkMxReal : public hkMxRealf<T> {
+template <int N>
+class hkMxReal : public hkMxRealf<N> {
 };
 
-template <int T>
-class hkMxSingle : public hkMxSinglef<T> {
+template <int N>
+class hkMxSingle : public hkMxSinglef<N> {
 };
 
-template <int T>
-class hkMxMask : public hkMxMaskf<T> {
+template <int N>
+class hkMxMask : public hkMxMaskf<N> {
 };

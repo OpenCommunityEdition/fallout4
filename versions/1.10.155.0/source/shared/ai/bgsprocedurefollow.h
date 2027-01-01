@@ -24,10 +24,12 @@ template <class T, class U> class BSPointerHandle;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureFollow : public BGSProcedureTyped<BGSProcedureBase, &kProcedureFollowParamTypes> {
+extern const BGSProcedureParamInfo kProcedureFollowParamTypes[];
+
+class BGSProcedureFollow : public BGSProcedureTyped<BGSProcedureBase, kProcedureFollowParamTypes> {
 public:
-    BGSProcedureFollow();
-    virtual ~BGSProcedureFollow();
+    BGSProcedureFollow() {}
+    virtual ~BGSProcedureFollow() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual IProcedureTreeExecState * CreateExecState() const;
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
@@ -35,17 +37,19 @@ public:
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorAnimPose(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetCanSucceed() const;
-    virtual bool GetAllowPreferredSpeed() const;
+    virtual bool GetCanSucceed() const { return false; }
+    virtual bool GetAllowPreferredSpeed() const { return false; }
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFollowTarget(BGSProcessContext & arContext) const;
     virtual bool GetWarningToLeave(BGSProcessContext & arContext) const;
     static void InitSDM();
 };
 
-class BGSProcedureFollowTo : public BGSProcedureTyped<BGSProcedureBase, &kProcedureFollowToParamTypes> {
+extern const BGSProcedureParamInfo kProcedureFollowToParamTypes[];
+
+class BGSProcedureFollowTo : public BGSProcedureTyped<BGSProcedureBase, kProcedureFollowToParamTypes> {
 public:
     BGSProcedureFollowTo();
-    virtual ~BGSProcedureFollowTo();
+    virtual ~BGSProcedureFollowTo() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual IProcedureTreeExecState * CreateExecState() const;
     virtual bool ValidateExecState(const IProcedureTreeExecState & arState) const;
@@ -53,7 +57,7 @@ public:
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetFollowTarget(BGSProcessContext & arContext) const;
-    void SetProtectLeader(bool abProtectLeader);
+    void SetProtectLeader(bool abProtectLeader) { bProtectLeader = abProtectLeader; }
     static void InitSDM();
 private:
     bool bProtectLeader;  // 0x38

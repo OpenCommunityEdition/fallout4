@@ -169,32 +169,32 @@ public:
     };
     struct TwoValues {
         union {
-            float fValue1;  // 0x0
-            unsigned int uValue1;  // 0x0
+            float fValue1;
+            unsigned int uValue1;
         };
         union {
-            float fValue2;  // 0x4
-            unsigned int uValue2;  // 0x4
+            float fValue2;
+            unsigned int uValue2;
         };
     };
     struct EntryPointParameter {
-        const char * pParameterName;  // 0x0
-        bool bConditionExtraForm;  // 0x8
+        const char *pParameterName;
+        bool bConditionExtraForm;
     };
     struct EntryPointParameters {
-        unsigned char cCount;  // 0x0
-        BGSEntryPoint::EntryPointParameter * pParameters;  // 0x8
+        unsigned char cCount;
+        BGSEntryPoint::EntryPointParameter *pParameters;
     };
     struct EntryPoint {
-        const char * pEntryPointName;  // 0x0
-        BGSEntryPoint::EntryPointParameters FilterParameters;  // 0x8
-        unsigned char cFunctionType;  // 0x18
+        const char *pEntryPointName;
+        BGSEntryPoint::EntryPointParameters FilterParameters;
+        unsigned char cFunctionType;
     };
-    static bool HandleEntryPoint(BGSEntryPoint::ENTRY_POINT aeEntryPoint, Actor * apPerkOwner, ...);
-    static const char * GetEntryPointName(BGSEntryPoint::ENTRY_POINT aeEntryPoint);
-    static BGSEntryPoint::EntryPointParameters * GetEntryPointParameters(BGSEntryPoint::ENTRY_POINT);
+    static bool HandleEntryPoint(BGSEntryPoint::ENTRY_POINT aeEntryPoint, Actor *apPerkOwner, ...);
+    static const char *GetEntryPointName(BGSEntryPoint::ENTRY_POINT aeEntryPoint);
+    static BGSEntryPoint::EntryPointParameters *GetEntryPointParameters(BGSEntryPoint::ENTRY_POINT);
     static unsigned char GetEntryPointFunctionType(BGSEntryPoint::ENTRY_POINT);
-    static void SetConditionParams(BGSEntryPoint::ENTRY_POINT aeEntryPoint, ConditionCheckParams & arParams, BGSObjectInstance ** apFilterForms);
+    static void SetConditionParams(BGSEntryPoint::ENTRY_POINT aeEntryPoint, ConditionCheckParams &arParams, BGSObjectInstance **apFilterForms);
 protected:
     static BGSEntryPoint::EntryPoint EntryPoints[158];
 };

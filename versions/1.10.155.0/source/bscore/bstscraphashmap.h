@@ -1,50 +1,69 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
-
-class ScrapHeap;
-template <class T, class U, class V> struct BSTHashMapTraits;
-template <class T, class U, template <class, class> class V, class W, class X, int Y> struct BSTScatterTableTraits;
-template <class T, class U, template <class, class> class V> struct BSTScatterTableEntry;
-template <class T, class U> class BSTDefaultScrapScatterTable;
-template <class T, class U> class BSTScrapHashMap;
-template <class T, class U> struct BSTScatterTableDefaultKVStorage;
-template <class T> class BSTScatterTableScrapAllocator;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
+#include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
 
 template <class T>
 class BSTScatterTableScrapAllocator {
 public:
-    BSTScatterTableScrapAllocator();
-    ~BSTScatterTableScrapAllocator();
-    T * Allocate(unsigned int auiCount) const;
-    void Deallocate(T * apBlock) const;
-    static const bool bAllocatorFreeMemoryOnClearC;
+    BSTScatterTableScrapAllocator() : pThreadScrapHeap(MemoryManager::Instance().GetThreadScrapHeap()) {}
+    ~BSTScatterTableScrapAllocator() {}
+
+    T *Allocate(unsigned int auiCount) const { return static_cast<T *>(pThreadScrapHeap->Allocate(sizeof(T) * auiCount, 16)); }
+    void Deallocate(T *apBlock) const { pThreadScrapHeap->Deallocate(apBlock); }
+
+    static const bool bAllocatorFreeMemoryOnClearC = true;
+
 private:
-    ScrapHeap * pThreadScrapHeap;
+    ScrapHeap *pThreadScrapHeap;
 };
 
-template <class T, class U>
-class BSTDefaultScrapScatterTable : public BSTScatterTableBase<BSTScatterTableTraits<T, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<T>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<T, U, BSTScatterTableDefaultKVStorage> >, 8> > {
+template <class Key, class Value>
+class BSTDefaultScrapScatterTable
+    : public BSTScatterTableBase<
+          BSTScatterTableTraits<Key, Value, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<Key>,
+                                BSTScatterTableScrapAllocator<BSTScatterTableEntry<Key, Value, BSTScatterTableDefaultKVStorage> >, 8> > {
 public:
-    typedef BSTScatterTableBase<BSTScatterTableTraits<T, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<T>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<T, U, BSTScatterTableDefaultKVStorage> >, 8> > BaseType;
+    typedef BSTScatterTableBase<
+        BSTScatterTableTraits<Key, Value, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy<Key>,
+                              ::BSTScatterTableScrapAllocator<BSTScatterTableEntry<Key, Value, ::BSTScatterTableDefaultKVStorage> >, 8> >
+        BaseType;
+
 protected:
-    BSTDefaultScrapScatterTable(unsigned int auiSize);
-    BSTDefaultScrapScatterTable();
+    BSTDefaultScrapScatterTable() {}
+    BSTDefaultScrapScatterTable(unsigned int auiSize) : BaseType(auiSize) {}
 };
 
-template <class T, class U>
-class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<T, U, BSTDefaultScrapScatterTable<T, U> > > {
+// A map for the time of a function: its memory comes from the scrap heap of the thread.
+template <class Key, class Value>
+class BSTScrapHashMap : public BSTHashMapBase<BSTHashMapTraits<Key, Value, BSTDefaultScrapScatterTable<Key, Value> > > {
 public:
-    typedef BSTHashMapBase<BSTHashMapTraits<T, U, BSTDefaultScrapScatterTable<T, U> > > BaseType;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 auiBytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void * apMem);
-    BSTScrapHashMap(const BSTScrapHashMap<T, U> & auiBaseSize);
-    BSTScrapHashMap(unsigned int auiBaseSize);
-    BSTScrapHashMap();
-    ~BSTScrapHashMap();
+    typedef BSTHashMapBase<BSTHashMapTraits<Key, Value, ::BSTDefaultScrapScatterTable<Key, Value> > > BaseType;
+
+    static void *operator new(size_t, void *apMem) { return apMem; }
+    static void operator delete(void *, void *) {}
+
+    // The heap is kept before the object: another thread may delete it.
+    static void *operator new(size_t auiBytes) {
+        ScrapHeap *pHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        ScrapHeap **ppMem = static_cast<ScrapHeap **>(pHeap->Allocate(auiBytes + sizeof(ScrapHeap *), sizeof(ScrapHeap *)));
+        *ppMem = pHeap;
+        return ppMem + 1;
+    }
+    static void operator delete(void *apMem) {
+        if (apMem) {
+            ScrapHeap **ppMem = static_cast<ScrapHeap **>(apMem) - 1;
+            (*ppMem)->Deallocate(ppMem);
+        }
+    }
+
+    BSTScrapHashMap() {}
+    BSTScrapHashMap(unsigned int auiBaseSize) : BaseType(auiBaseSize) {}
+    BSTScrapHashMap(const BSTScrapHashMap &arSource) : BaseType(arSource) {}
+    ~BSTScrapHashMap() {}
+
 private:
-    const BSTScrapHashMap<T, U> & operator=(const BSTScrapHashMap<T, U> &);
+    const BSTScrapHashMap &operator=(const BSTScrapHashMap &);
 };

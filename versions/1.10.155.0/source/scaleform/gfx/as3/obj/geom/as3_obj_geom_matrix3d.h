@@ -19,6 +19,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_geom {
+
+extern const Scaleform::GFx::AS3::TypeInfo Matrix3DTI;
+
+}  // namespace fl_geom
+
 namespace Instances {
 
 namespace fl_geom {
@@ -55,13 +61,13 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Matrix3D SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Matrix3D ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix3D TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::Matrix3DTI; }
 protected:
     Matrix3D(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
 public:
     void SetMatrix3D(const Scaleform::Render::Matrix4x4<double> &);
-    Scaleform::Render::Matrix4x4<double> & GetMatrix3D();
+    Scaleform::Render::Matrix4x4<double> & GetMatrix3D() { return mat4; }
     const Scaleform::Render::Matrix4x4<double> & GetMatrix3D() const;
     Scaleform::Render::Matrix4x4<float> GetMatrix3DF() const;
     double determinantGet();

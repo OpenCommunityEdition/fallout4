@@ -26,7 +26,7 @@ public:
     virtual void Copy(TESPackageData *, TESForm *);
     virtual bool Compare(TESPackageData * apCompare);
     virtual void InitItem(TESForm *);
-    bool GetRepeatable() const;
+    bool GetRepeatable() const { return bRepeatable; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     bool bRepeatable;  // 0x8
@@ -43,7 +43,7 @@ public:
     void InitItem(TESForm * apOwner);
     void SetTimeAtRef(float afTime);
     void SetOnPatrolIdle(TESIdleForm *);
-    float GetTimeAtRef() const;
+    float GetTimeAtRef() const { return fTimeAtRef; }
     TESIdleForm * GetOnPatrolIdle();
     TESTopicInfo * GetOnPatrolTopicInfo(TESObjectREFR * apSpeaker) const;
 private:
@@ -53,6 +53,6 @@ private:
 
 struct REF_PATROL_DATA {
     REF_PATROL_DATA(PatrolRefData &);
-    REF_PATROL_DATA();
+    REF_PATROL_DATA() {}
     float fTimeAtRef;  // 0x0
 };

@@ -19,7 +19,7 @@ public:
     virtual bool read(void * data, unsigned int size, unsigned int num);
     virtual bool seek(long offsetFromBeginning);
     virtual void close();
-    virtual bool valid() const;
+    virtual bool valid() const { return fptr != 0; }
 protected:
     FutBinaryFileC(FutBinaryFileC & a_fileId);
 public:
@@ -27,7 +27,7 @@ public:
     void changeFileId(const std::basic_string<char, std::char_traits<char>, std::allocator<char> > & newFileId);
     bool isCorrectFileId(const std::basic_string<char, std::char_traits<char>, std::allocator<char> > & fname);
     bool operator!() const;
-    const std::basic_string<char, std::char_traits<char>, std::allocator<char> > & getFileName() const;
+    const std::basic_string<char, std::char_traits<char>, std::allocator<char> > & getFileName() const { return m_fname; }
 protected:
     FutBinaryFileC & operator=(FutBinaryFileC &);
     std::basic_string<char, std::char_traits<char>, std::allocator<char> > m_fname;  // 0x8

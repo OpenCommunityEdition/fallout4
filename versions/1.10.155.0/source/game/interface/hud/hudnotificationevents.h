@@ -13,36 +13,36 @@ struct XPChangeData;
 
 class HUDExperienceUpdateEvent : public BSTValueEvent<XPChangeData> {
 public:
-    HUDExperienceUpdateEvent(const XPChangeData & arValue);
-    HUDExperienceUpdateEvent(BSTValueEventFlag arValue);
+    HUDExperienceUpdateEvent(const XPChangeData &arValue) : BSTValueEvent(arValue) {}
+    HUDExperienceUpdateEvent(BSTValueEventFlag) {}
 };
 
 struct ExperienceMeterDisplayData {
     ExperienceMeterDisplayData(unsigned int aXPAmount, float aProgressPecent, bool aShowLevelUp, bool aSyncedXP);
     bool operator==(const ExperienceMeterDisplayData & arRHS) const;
-    unsigned int XPAmount;  // 0x0
-    float ProgressPercent;  // 0x4
-    bool ShowLevelUp;  // 0x8
-    bool SyncedXP;  // 0x9
+    unsigned int XPAmount;
+    float ProgressPercent;
+    bool ShowLevelUp;
+    bool SyncedXP;
 };
 
 struct ExperienceModelData {
     ExperienceModelData(const XPChangeData & arData);
     bool operator==(const ExperienceModelData & arRHS) const;
     float ConvertProgressToExperience(float aProgress) const;
-    XPChangeData ChangeData;  // 0x0
-    float FinalExperiencePoints;  // 0x10
-    float CurrentLevelThreshhold;  // 0x14
-    float NextLevelThresshold;  // 0x18
-    float PointsInThisLevel;  // 0x1c
-    float InitialLevelProgress;  // 0x20
-    float FinalLevelProgress;  // 0x24
+    XPChangeData ChangeData;
+    float FinalExperiencePoints;
+    float CurrentLevelThreshhold;
+    float NextLevelThresshold;
+    float PointsInThisLevel;
+    float InitialLevelProgress;
+    float FinalLevelProgress;
 };
 
 class ExperienceMeterDisplayEvent : public BSTValueEvent<ExperienceMeterDisplayData> {
 public:
-    ExperienceMeterDisplayEvent(const ExperienceMeterDisplayData & arValue);
-    ExperienceMeterDisplayEvent(BSTValueEventFlag arValue);
+    ExperienceMeterDisplayEvent(const ExperienceMeterDisplayData &arValue) : BSTValueEvent(arValue) {}
+    ExperienceMeterDisplayEvent(BSTValueEventFlag) {}
 };
 
 struct HUDNotificationEvent {
@@ -50,11 +50,11 @@ struct HUDNotificationEvent {
     HUDNotificationEvent(const BSFixedString & arMessageType, BGSQuestObjective & arQuest);
     HUDNotificationEvent(TESQuest & arMessageType, const XPChangeData & arQuest);
     HUDNotificationEvent(const BSFixedString & arMessageType, TESQuest & arQuest);
-    BSFixedString MessageType;  // 0x0
-    BSFixedStringCS MessageTitle;  // 0x8
-    TESQuest * pQuest;  // 0x10
-    BGSQuestObjective * pObjective;  // 0x18
-    const MapMarkerData * pMarkerData;  // 0x20
-    BSTOptional<XPChangeData> XPChange;  // 0x28
-    bool SuppressNotification;  // 0x3c
+    BSFixedString MessageType;
+    BSFixedStringCS MessageTitle;
+    TESQuest * pQuest;
+    BGSQuestObjective * pObjective;
+    const MapMarkerData * pMarkerData;
+    BSTOptional<XPChangeData> XPChange;
+    bool SuppressNotification;
 };

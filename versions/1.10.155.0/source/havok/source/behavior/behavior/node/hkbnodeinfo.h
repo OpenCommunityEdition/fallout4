@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -9,13 +10,8 @@ struct hkContainerHeapAllocator;
 struct hkbNodeChildInfo;
 
 struct hkbNodeChildInfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbNodeChildInfo();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbNodeChildInfo);
+    hkbNodeChildInfo() : m_node(0), m_nodeClone(0), m_ignoreEvents(false), m_reset(false), m_syncToParent(false), m_stopped(false) {}
     hkbNode * m_node;  // 0x0
     hkbNode * m_nodeClone;  // 0x8
     hkBool m_ignoreEvents;  // 0x10
@@ -35,13 +31,12 @@ struct hkbNodeInfo {
         FLAG_TOUCHED = 32,
         FLAG_IS_MODIFIER_ENABLED = 64,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbNodeInfo(hkbNode *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbNodeInfo);
+
+    hkbNodeInfo(hkbNode *nodeClone)
+        : m_nodeTemplate(0), m_nodeClone(nodeClone), m_behavior(0), m_rootwardmostParentClone(0), m_parentClone(0), m_index(-1),
+          m_numParents(0), m_countParents(0), m_flags(FLAG_NONE) {}
+
     bool ignoreEvents() const;
     void setIgnoreEvents();
     void clearIgnoreEvents();

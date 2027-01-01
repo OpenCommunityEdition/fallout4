@@ -1,8 +1,10 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
+#include "havok/source/behavior/behavior/utils/hkbcompiledexpressionset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -33,14 +35,9 @@ struct hkbExpressionData {
         EVENT_MODE_SEND_ON_FALSE_TO_TRUE,
         EVENT_MODE_SEND_EVERY_FRAME_ONCE_TRUE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbExpressionData);
     static const hkClass & staticClass();
-    hkbExpressionData(hkFinishLoadedObjectFlag);
+    hkbExpressionData(hkFinishLoadedObjectFlag flag) : m_expression(flag) {}
     hkbExpressionData();
     static const hkInternalClassMember Members[0];
     hkStringPtr m_expression;  // 0x0
@@ -53,16 +50,11 @@ struct hkbExpressionData {
 
 class hkbExpressionDataArray : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbExpressionDataArray);
     static const hkClass & staticClass();
-    hkbExpressionDataArray(hkFinishLoadedObjectFlag);
+    hkbExpressionDataArray(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_expressionsData(flag) {}
     hkbExpressionDataArray(const hkbExpressionDataArray &);
-    hkbExpressionDataArray();
+    hkbExpressionDataArray() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkbExpressionData, hkContainerHeapAllocator> m_expressionsData;  // 0x10
 };
@@ -71,26 +63,19 @@ class hkbEvaluateExpressionModifier : public hkbModifier {
 public:
     struct InternalExpressionData {
         static const hkClass & staticClass();
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        InternalExpressionData(hkFinishLoadedObjectFlag);
-        InternalExpressionData();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(InternalExpressionData);
+        InternalExpressionData(hkFinishLoadedObjectFlag flag) {}
+        InternalExpressionData() {}
         static const hkInternalClassMember Members[0];
         hkBool m_raisedEvent;  // 0x0
         hkBool m_wasTrueInPreviousFrame;  // 0x1
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEvaluateExpressionModifier);
     static const hkClass & staticClass();
-    hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag);
+
+    hkbEvaluateExpressionModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_expressions(flag), m_compiledExpressionSet(flag), m_internalExpressionsData(flag) {}
+
 private:
     hkbEvaluateExpressionModifier(const hkbEvaluateExpressionModifier &);
 public:

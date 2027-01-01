@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/physics/collide/filter/pair/hknppaircollisionfilter.h"
 
 class hkClass;
@@ -11,13 +12,8 @@ template <class T, int U, class V> struct hkHandle;
 
 class hknpConstraintCollisionFilter : public hknpPairCollisionFilter {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpConstraintCollisionFilter);
+    static const hkClass &staticClass();
     hknpConstraintCollisionFilter(hkFinishLoadedObjectFlag);
     hknpConstraintCollisionFilter(const hknpCollisionFilter *);
     virtual ~hknpConstraintCollisionFilter();
@@ -26,7 +22,7 @@ public:
     void unsubscribeFromWorld();
     void onConstraintEnabledSignal(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
     void onConstraintDisabledSignal(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hknpWorld * m_subscribedWorld;  // 0x30
+    hknpWorld *m_subscribedWorld;
 };

@@ -31,17 +31,16 @@ public:
         MODE_LOCKED,
         MODE_LOCKED_WAITINGFORBLENDING,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSCyclicBlendTransitionGenerator);
     static const hkClass & staticClass();
 private:
     BSCyclicBlendTransitionGenerator(const BSCyclicBlendTransitionGenerator &);
 public:
-    BSCyclicBlendTransitionGenerator(hkFinishLoadedObjectFlag);
+
+    BSCyclicBlendTransitionGenerator(hkFinishLoadedObjectFlag flag)
+        : hkbGenerator(flag), m_EventToFreezeBlendValue(flag), m_EventToCrossBlend(flag), m_TransitionOutEvent(flag),
+          m_TransitionInEvent(flag), m_pTransitionBlenderGeneratorsA(flag), m_sortedChildren(flag) {}
+
     BSCyclicBlendTransitionGenerator();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

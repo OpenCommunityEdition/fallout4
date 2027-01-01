@@ -1,19 +1,18 @@
 #pragma once
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 
 class hkClass;
-class hkFinishLoadedObjectFlag;
 struct hkInternalClassMember;
 
 class hkBaseObject {
 public:
-    virtual ~hkBaseObject();
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void operator delete(void *, void *);
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+    static const hkClass &staticClass();
+    HK_DECLARE_PLACEMENT_ALLOCATOR();
 protected:
-    hkBaseObject();
+    hkBaseObject() {}
 public:
-    hkBaseObject(hkFinishLoadedObjectFlag flag);
-    static const hkInternalClassMember Members[0];
+    hkBaseObject(hkFinishLoadedObjectFlag) {}
+    static const hkInternalClassMember Members[];
 };

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbJigglerModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbJigglerModifier_DefaultStruct {
     signed char m_jiggleCoordinates;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

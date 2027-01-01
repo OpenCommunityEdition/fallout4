@@ -4,7 +4,7 @@
 
 class TESBoundObject;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class HealthiestBatteryCollector {
 public:
@@ -19,4 +19,4 @@ private:
     unsigned int uiStackID;  // 0x1c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

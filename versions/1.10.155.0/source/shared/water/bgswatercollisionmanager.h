@@ -35,12 +35,12 @@ protected:
 public:
     BGSWaterUpdateI(bhkNPCollisionObject * apColObj);
     BGSWaterUpdateI();
-    BGSWaterCollisionManager::BGSWaterUpdateI * QNext() const;
+    BGSWaterCollisionManager::BGSWaterUpdateI *QNext() const { return pNext; }
     void SetCurrent(BSCurrent::ActionArray * apCurrents);
-    TESWaterForm * QWaterType() const;
-    void SetWaterType(TESWaterForm * apType);
+    TESWaterForm *QWaterType() const { return pWaterType; }
+    void SetWaterType(TESWaterForm *apType) { pWaterType = apType; }
     void SetDisabled(bool abDisabled);
-    bool QDisabled() const;
+    bool QDisabled() const { return uiFlags & 1; }
     void RemoveFromList();
     void onTriggerEvent(const hknpEventHandlerInput & arInput, const hknpEvent & arEvent);
     static void SetAllEnabled(bool abEnabled);
@@ -91,7 +91,7 @@ public:
     virtual ~AutoWater();
     virtual float GetWaterHeight() const;
     virtual bool IsEnabled() const;
-    const hkAabb & QAabb() const;
+    const hkAabb &QAabb() const { return Aabb; }
 private:
     hkAabb Aabb;  // 0x80
 };

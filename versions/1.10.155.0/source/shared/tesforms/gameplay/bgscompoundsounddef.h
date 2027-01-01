@@ -13,18 +13,18 @@ class BGSCompoundSoundDef : public BGSSoundDescriptor {
 public:
     BGSCompoundSoundDef();
     virtual ~BGSCompoundSoundDef();
-    virtual void InitItem(TESForm * apOwner);
-    virtual void Load(TESFile * apFile);
+    virtual void InitItem(TESForm *apOwner);
+    virtual void Load(TESFile *apFile);
     static unsigned int GetTypeS();
 protected:
     virtual float DoGetMaxAudibleDistance() const;
     virtual bool DoGetIsLoop() const;
     virtual unsigned int DoGetType() const;
     virtual bool DoAudibilityTest(float afDistance) const;
-    virtual bool DoResolve(BSISoundDescriptor::Resolution & arkResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData * apData) const;
-    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> & arResolutionA, BSISoundDescriptor::ExtraResolutionData * apData) const;
+    virtual bool DoResolve(BSISoundDescriptor::Resolution &arkResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
-    virtual bool DoHasChildForm(const TESForm * apFormToCheckFor, unsigned int auiRecurseLimit) const;
+    virtual bool DoHasChildForm(const TESForm *apFormToCheckFor, unsigned int auiRecurseLimit) const;
 private:
-    BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> kChildDescriptors;  // 0x18
+    BSTSet<BGSSoundDescriptorForm *, BSTScatterTableDefaultHashPolicy> kChildDescriptors;
 };

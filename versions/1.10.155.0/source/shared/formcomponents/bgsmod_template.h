@@ -34,69 +34,112 @@ public:
         bool CompareName(const BGSMod::Template::Item::Data &) const;
         void ClearName();
         void CloneNameKeywords();
-        void Load(BSStreamer::ScrapStreamer & arStream);
+        void Load(BSStreamer::ScrapStreamer &arStream);
         unsigned int GetSaveSize() const;
         void Save(BSStreamer::ScrapStreamer &) const;
     private:
-        BGSMod::Template::Item::Data & operator=(const BGSMod::Template::Item::Data &);
+        BGSMod::Template::Item::Data &operator=(const BGSMod::Template::Item::Data &);
     public:
-        BGSKeyword ** pNameKeywordA;  // 0x18
-        unsigned short usLevelMin;  // 0x20
-        unsigned short usLevelMax;  // 0x22
-        unsigned short usParent;  // 0x24
-        unsigned char cTierStartLevel;  // 0x26
-        unsigned char cAltLevelsPerTier;  // 0x27
-        unsigned char cKeywords;  // 0x28
-        bool bDefault;  // 0x29
-        bool bFullNameEditorOnly;  // 0x2a
+        BGSKeyword **pNameKeywordA;
+        unsigned short usLevelMin;
+        unsigned short usLevelMax;
+        unsigned short usParent;
+        unsigned char cTierStartLevel;
+        unsigned char cAltLevelsPerTier;
+        unsigned char cKeywords;
+        bool bDefault;
+        bool bFullNameEditorOnly;
     };
-    Item(const BGSMod::Template::Item & arItem, BGSMod::Template::Item::Data & arData);
-    Item(const BGSMod::Template::Item & arData);
-    Item(BGSMod::Template::Item::Data & arData);
+    Item(const BGSMod::Template::Item &arItem, BGSMod::Template::Item::Data &arData);
+    Item(const BGSMod::Template::Item &arData);
+    Item(BGSMod::Template::Item::Data &arData);
     Item();
     virtual ~Item();
-    BGSMod::Template::Item::Data & GetData(BGSMod::Template::Item::Data & arDest) const;
-    bool HasNameKeyword(const BGSKeyword * apKeyword) const;
+    BGSMod::Template::Item::Data &GetData(BGSMod::Template::Item::Data &arDest) const;
+    bool HasNameKeyword(const BGSKeyword *apKeyword) const;
     void SetFullNameEditorOnly(bool abTF);
     bool QFullNameEditorOnly() const;
-    bool PassesFilter(const INSTANCE_FILTER & arFilter) const;
-    void SetName(BGSMod::Template::Item::Data & arData);
+    bool PassesFilter(const INSTANCE_FILTER &arFilter) const;
+    void SetName(BGSMod::Template::Item::Data &arData);
     void ClearName();
-    void SetLevelMin(unsigned int auiLevelMin);
-    unsigned char QLevelMin() const;
-    void SetLevelMax(unsigned int auiLevelMax);
-    unsigned char QLevelMax() const;
+    void SetLevelMin(unsigned int auiLevelMin) { cLevelMin = auiLevelMin; }
+    unsigned char QLevelMin() const { return cLevelMin; }
+    void SetLevelMax(unsigned int auiLevelMax) { cLevelMax = auiLevelMax; }
+    unsigned char QLevelMax() const { return cLevelMax; }
     unsigned char GetCalcLevelMin() const;
     unsigned char GetCalcLevelMax() const;
     bool CheckLevel(unsigned char aucTestLevel) const;
-    void SetParent(unsigned short ausParent);
-    unsigned short QParent() const;
-    BGSMod::Template::Item * GetParentItem() const;
-    bool IsDescendantOf(const BGSMod::Template::Item & arAntecedant) const;
-    BGSMod::Template::Items * QParentTemplate() const;
-    unsigned char QTierStartLevel() const;
-    unsigned char QAltLevelsPerTier() const;
+    void SetParent(unsigned short ausParent) { usParent = ausParent; }
+    unsigned short QParent() const { return usParent; }
+    BGSMod::Template::Item *GetParentItem() const;
+    bool IsDescendantOf(const BGSMod::Template::Item &arAntecedant) const;
+    BGSMod::Template::Items *QParentTemplate() const { return pParentTemplate; }
+    unsigned char QTierStartLevel() const { return cTierStartLevel; }
+    unsigned char QAltLevelsPerTier() const { return cAltLevelsPerTier; }
     void SetDefault(bool abTF);
     bool QDefault() const;
-    unsigned char QKeywordCount() const;
-    void Set(BGSMod::Template::Item::Data & arData);
+    unsigned char QKeywordCount() const { return cKeywords; }
+    void Set(BGSMod::Template::Item::Data &arData);
     bool Compare(const BGSMod::Template::Item &) const;
 protected:
-    void Load(TESFile * apFile);
-    void Init(TESForm * apOwner);
-    void SetTemplate(BGSMod::Template::Items * apTemplate);
+    void Load(TESFile *apFile);
+    void Init(TESForm *apOwner);
+    void SetTemplate(BGSMod::Template::Items *apTemplate) { pParentTemplate = apTemplate; }
 private:
-    void CopyNameTo(BGSMod::Template::Item::Data & arDest) const;
-    BGSMod::Template::Items * pParentTemplate;  // 0x20
-    BGSKeyword ** pNameKeywordA;  // 0x28
-    unsigned short usParent;  // 0x30
-    unsigned char cLevelMin;  // 0x32
-    unsigned char cLevelMax;  // 0x33
-    unsigned char cKeywords;  // 0x34
-    unsigned char cTierStartLevel;  // 0x35
-    unsigned char cAltLevelsPerTier;  // 0x36
-    bool bDefault : 1;  // 0x37
-    bool bFullNameEditorOnly : 1;  // 0x37
+    void CopyNameTo(BGSMod::Template::Item::Data &arDest) const;
+public:
+    template <class Functor>
+    void ForNameKeyword(Functor aFunctor, bool abRecurse) const {
+        if (cKeywords) {
+            BSASSERT(179, pNameKeywordA, "pNameKeywordA");
+            for (unsigned int i = 0; i < cKeywords; ++i) {
+                if (aFunctor(pNameKeywordA[i]) == BSContainer::Stop)
+                    return;
+            }
+        }
+        if (abRecurse) {
+            BGSMod::Template::Item *pparent = GetParentItem();
+            if (pparent)
+                pparent->ForNameKeyword(aFunctor, abRecurse);
+        }
+    }
+
+    // The attachments of this item and then of its parents, without those whose attach point an item before has used.
+    template <class Functor>
+    void ForEachUniqueAttachmentInHierarchy(const Functor &arFunc) const {
+        BSTScrapHashMap<BGSKeyword *, unsigned int> usedattachpointmap;
+        unsigned int uiindex = 0;
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        const BGSMod::Template::Item *pitem = this;
+        while (pitem && eresult == BSContainer::Continue) {
+            pitem->ForEachAttachment([&](const BGSMod::Attachment::Instance &arInst) -> BSContainer::ForEachResult {
+                if (arInst.pMod) {
+                    BGSKeyword *pkeyword = arInst.pMod->QAttachPoint().GetKeyword();
+                    unsigned int uiusedindex = 0xFFFFFFFF;
+                    if (pkeyword && !usedattachpointmap.GetAt(pkeyword, uiusedindex))
+                        usedattachpointmap.SetAt(pkeyword, uiindex);
+                    if (uiusedindex == 0xFFFFFFFF || uiusedindex == uiindex)
+                        eresult = arFunc(arInst);
+                }
+                return eresult;
+            });
+            if (eresult == BSContainer::Continue) {
+                ++uiindex;
+                pitem = pitem->GetParentItem();
+            }
+        }
+    }
+private:
+    BGSMod::Template::Items *pParentTemplate;
+    BGSKeyword **pNameKeywordA;
+    unsigned short usParent;
+    unsigned char cLevelMin;
+    unsigned char cLevelMax;
+    unsigned char cKeywords;
+    unsigned char cTierStartLevel;
+    unsigned char cAltLevelsPerTier;
+    bool bDefault : 1;
+    bool bFullNameEditorOnly : 1;
 };
 
 class Items : public BaseFormComponent {
@@ -104,22 +147,26 @@ public:
     typedef BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator> ItemArray;
     Items();
     virtual ~Items();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
+    virtual unsigned int GetFormComponentType() const { return 'TJBO'; }
+    virtual void InitializeDataComponent() {}
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC, TESForm * apOwner);
-    virtual void CopyComponent(BaseFormComponent *);
-    virtual void InitComponent(TESForm * apOwner);
-    void Load(TESFile * apFile);
-    BGSMod::Template::Item * Add(BGSMod::Template::Item::Data & arData);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
+    virtual void CopyComponent(BaseFormComponent *) {}
+    virtual void InitComponent(TESForm *apOwner);
+    void Load(TESFile *apFile);
+    BGSMod::Template::Item *Add(BGSMod::Template::Item::Data &arData);
     unsigned int QCount() const;
-    BGSMod::Template::Item * GetItem(unsigned int auiIndex) const;
-    BGSMod::Template::Item * operator[](unsigned int) const;
-    static bool CreateInstanceDataForReference(TESObjectREFR * apRef, const INSTANCE_FILTER * apInstanceFilter, bool abUseDefault);
-    static bool CreateInstanceDataForObjectAndExtra(TESBoundObject & arObject, ExtraDataList & arExtra, const INSTANCE_FILTER * apInstanceFilter, bool abUseDefault);
-    static const unsigned int uiComponentType;
+    BGSMod::Template::Item *GetItem(unsigned int auiIndex) const;
+    BGSMod::Template::Item *operator[](unsigned int) const;
+    static bool CreateInstanceDataForReference(TESObjectREFR *apRef, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
+    static bool CreateInstanceDataForObjectAndExtra(TESBoundObject &arObject, ExtraDataList &arExtra, const INSTANCE_FILTER *apInstanceFilter, bool abUseDefault);
+
+    template <class Functor>
+    void ForEachItem(const Functor &arFunctor) const { ItemA.ForEach(arFunctor); }
+
+    static const unsigned int uiComponentType = 'TJBO';
 protected:
-    BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator> ItemA;  // 0x8
+    BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator> ItemA;
 };
 
 namespace Utility {
@@ -134,7 +181,7 @@ public:
     CollectItemFunctor(unsigned int);
     unsigned int GetLevel();
 private:
-    unsigned int uiLevel;  // 0x8
+    unsigned int uiLevel;
 };
 
 }  // namespace Utility

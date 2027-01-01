@@ -41,12 +41,7 @@ public:
     virtual int getCurrentTag();
     virtual void baseStep(float, hkDebugDisplayHandler *, int);
     virtual void baseInit();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimClothViewerBase);
     hclSimClothViewerBase(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimClothViewerBase();
     virtual void worldAddedCallback(hclWorld *);
@@ -62,12 +57,7 @@ public:
 
 class hclSimParticlePositionViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimParticlePositionViewer);
     hclSimParticlePositionViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimParticlePositionViewer();
     virtual int getProcessTag();
@@ -82,12 +72,7 @@ public:
 
 class hclSimNormalsViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimNormalsViewer);
     hclSimNormalsViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimNormalsViewer();
     virtual int getProcessTag();
@@ -102,12 +87,7 @@ public:
 
 class hclSimStandardLinksViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimStandardLinksViewer);
     hclSimStandardLinksViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimStandardLinksViewer();
     virtual int getProcessTag();
@@ -122,12 +102,7 @@ public:
 
 class hclSimStretchLinksViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimStretchLinksViewer);
     hclSimStretchLinksViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimStretchLinksViewer();
     virtual int getProcessTag();
@@ -142,12 +117,7 @@ public:
 
 class hclSimBendLinksViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimBendLinksViewer);
     hclSimBendLinksViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimBendLinksViewer();
     virtual int getProcessTag();
@@ -162,12 +132,7 @@ public:
 
 class hclSimBendStiffnessViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimBendStiffnessViewer);
     hclSimBendStiffnessViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimBendStiffnessViewer();
     virtual int getProcessTag();
@@ -182,12 +147,7 @@ public:
 
 class hclSimVolumeTransformsViewer : public hclSimClothViewerBase, public hkProcess {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimVolumeTransformsViewer);
     hclSimVolumeTransformsViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclSimVolumeTransformsViewer();
     virtual int getProcessTag();

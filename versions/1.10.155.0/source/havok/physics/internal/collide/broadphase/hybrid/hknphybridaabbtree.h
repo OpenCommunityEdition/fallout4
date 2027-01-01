@@ -1,123 +1,119 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
+class hknpCollisionFilter;
+class hknpSimulationThreadContext;
 struct hkAabb16;
 struct hkContainerHeapAllocator;
-template <class T, class U, class V> class hknpHybridAabbTree;
+struct hknpBodyIdPair;
+template <class KEY, class VALUE, class AABB> class hknpHybridAabbTree;
 
-template <class T, class U, class V>
+template <class KEY, class VALUE, class AABB>
 class hknpHybridAabbTree {
 public:
     struct Node {
         struct NodeDataType {
-            T m_childIdx[2];
+            KEY m_childIdx[2];
         };
         struct NodeLeafType {
-            T m_leafArrayIdx;
-            T m_leafFlg;
+            KEY m_leafArrayIdx;
+            KEY m_leafFlg;
         };
-        // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-        // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-        // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-        // TODO isLeaf: DEPENDENT isLeaf()
-        // TODO setLeafData: DEPENDENT setLeafData(T)
-        // TODO setChild: DEPENDENT setChild(DEPENDENT, T)
-        // TODO getChildIdx: T getChildIdx(DEPENDENT)
-        // TODO m_totalNumberOfLeafs: its type differs between instantiations, such as int
-        V m_volume;
+        HK_DECLARE_PLACEMENT_ALLOCATOR();
+        bool isLeaf() const;
+        void setLeafData(KEY idx);
+        void setChild(int i, KEY childIdx);
+        KEY getChildIdx(int i) const;
+        AABB m_volume;
         union {
-            hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node::NodeDataType m_nodeData;
-            hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node::NodeLeafType m_leafData;
+            NodeDataType m_nodeData;
+            NodeLeafType m_leafData;
         };
+        int m_totalNumberOfLeafs;
     };
     struct LeafData {
-        V & expandOne();
-        // TODO clear: DEPENDENT clear()
-        // TODO invalidate: DEPENDENT invalidate(DEPENDENT)
-        // TODO removeAtAndCopy: DEPENDENT removeAtAndCopy(DEPENDENT)
-        // TODO addFooter: DEPENDENT addFooter()
-        // TODO calcLeafAabb: DEPENDENT calcLeafAabb(V &)
-        // TODO quickSortAabbs: DEPENDENT quickSortAabbs()
-        // TODO incrementAge: DEPENDENT incrementAge()
-        // TODO m_numAabbs: its type differs between instantiations, such as int
-        T m_age;
-        V m_aabbs[31];
+        AABB &expandOne();
+        void clear();
+        void invalidate(int i);
+        void removeAtAndCopy(int index);
+        void addFooter();
+        void calcLeafAabb(AABB &aabbOut) const;
+        void quickSortAabbs();
+        void incrementAge();
+        int m_numAabbs;
+        KEY m_age;
+        AABB m_aabbs[31];
     };
     struct PtrPair {
-        // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-        // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-        // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-        // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-        // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-        // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
-        // TODO PtrPair: DEPENDENT PtrPair(DEPENDENT *, DEPENDENT *)
-        // TODO PtrPair: DEPENDENT PtrPair()
-        // TODO m_a: its type differs between instantiations, such as ?
-        // TODO m_b: its type differs between instantiations, such as ?
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PtrPair);
+        PtrPair(void *a, void *b);
+        PtrPair();
+        void *m_a;
+        void *m_b;
     };
     struct KeyPair {
-        // TODO KeyPair: DEPENDENT KeyPair(T, T)
-        // TODO KeyPair: DEPENDENT KeyPair()
-        // TODO operator==: DEPENDENT operator==(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair &)
-        T m_a;
-        T m_b;
+        KeyPair(KEY a, KEY b);
+        KeyPair();
+        bool operator==(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair &in) const;
+        KEY m_a;
+        KEY m_b;
     };
     class NodeManager {
-        // TODO NodeManager: DEPENDENT NodeManager()
     public:
-        T pushBack(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node & node);
-        hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * newNode(T & newNodeIdx);
-        // TODO deleteNode: DEPENDENT deleteNode(T)
-        const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * getNode(T idx) const;
-        hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * getNode(T idx);
-        // TODO removeAt: DEPENDENT removeAt(T)
-        // TODO reserve: DEPENDENT reserve(T)
-        // TODO reserveFreeListBy: DEPENDENT reserveFreeListBy(T)
-        // TODO clear: DEPENDENT clear()
-        // TODO getNodeBufferSize: DEPENDENT getNodeBufferSize()
+        NodeManager();
+        KEY pushBack(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node &node);
+        hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *newNode(KEY &newNodeIdx);
+        void deleteNode(KEY idx);
+        const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *getNode(KEY idx) const;
+        hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *getNode(KEY idx);
+        void removeAt(KEY nodeIdx);
+        void reserve(KEY size);
+        void reserveFreeListBy(KEY incSize);
+        void clear();
+        int getNodeBufferSize() const;
     private:
         hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node, hkContainerHeapAllocator> m_nodes;
-        hkArray<T, hkContainerHeapAllocator> m_freeList;
+        hkArray<KEY, hkContainerHeapAllocator> m_freeList;
     };
-    typedef V AabbT;
-    // TODO getChild: hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * getChild(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, DEPENDENT)
-    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * getNode(T nodeIdx) const;
-    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * getRootNode() const;
-    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * getRootNodeNonZero() const;
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-    // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-    // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
-    // TODO hknpHybridAabbTree: DEPENDENT hknpHybridAabbTree(DEPENDENT)
-    // TODO ~hknpHybridAabbTree: DEPENDENT ~hknpHybridAabbTree()
-    // TODO build: DEPENDENT build(V *, T *, DEPENDENT)
-    // TODO clear: DEPENDENT clear()
-    // TODO fixupVolume: DEPENDENT fixupVolume(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *)
-    T allocateLeafDataIdx();
-    // TODO deallocateLeafDataIdx: DEPENDENT deallocateLeafDataIdx(T)
-    // TODO getNumObjPerLeaf: DEPENDENT getNumObjPerLeaf()
-    // TODO queryAabb: DEPENDENT queryAabb(const hknpHybridAabbTree<T, T, V> *, T, const V &, hkArray<T, hkContainerHeapAllocator> &)
-    // TODO queryTreeCollision: DEPENDENT queryTreeCollision(const hknpSimulationThreadContext &, const hknpCollisionFilter *, const hknpHybridAabbTree<T, T, V> *, const hknpHybridAabbTree<T, T, V> *, hkBlockStream<hknpBodyIdPair>::Writer *, const V *)
-    // TODO queryTreeCollision: DEPENDENT queryTreeCollision(const hknpHybridAabbTree<T, T, V> *, const hknpHybridAabbTree<T, T, V> *, hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair, hkContainerHeapAllocator> *)
-    // TODO queryAabbBatch: DEPENDENT queryAabbBatch(const hknpHybridAabbTree<T, T, V> *, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, const V *, const T *, DEPENDENT, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair *, DEPENDENT)
-    // TODO queryLeafWithVolumeBatch: DEPENDENT queryLeafWithVolumeBatch(const hknpHybridAabbTree<T, T, V> *, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData *, const V *, const T *, const DEPENDENT *, DEPENDENT, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair *, DEPENDENT)
-    // TODO leafLeafCollision: DEPENDENT leafLeafCollision(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData &, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData &, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair *, DEPENDENT)
-    static T queryClosestLeaf(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * root, const hknpHybridAabbTree<T, T, V> * tree, T * point, T initialDistance2);
-    // TODO collectNodes: DEPENDENT collectNodes(T, const hknpHybridAabbTree<T, T, V> *, hkArray<T, hkContainerHeapAllocator> *, hkArray<T, hkContainerHeapAllocator> *)
-    // TODO collectNodes: DEPENDENT collectNodes(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, const hknpHybridAabbTree<T, T, V> *, hkArray<const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator> *, hkArray<const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator> *)
-    // TODO collectLeaves: DEPENDENT collectLeaves(T, const hknpHybridAabbTree<T, T, V> *, hkArray<T, hkContainerHeapAllocator> &)
-    // TODO collectLeaves: DEPENDENT collectLeaves(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, const hknpHybridAabbTree<T, T, V> *, hkArray<const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator> &)
-    // TODO quickSortAabbs: DEPENDENT quickSortAabbs(V *, DEPENDENT)
-    // TODO checkDuplicationOfStoredKeys: DEPENDENT checkDuplicationOfStoredKeys()
-    // TODO buildInternal: DEPENDENT buildInternal(T, V &, V *, T *, DEPENDENT *, DEPENDENT)
-    static const T s_invalidIdx;
-    // TODO m_numLeaves: its type differs between instantiations, such as int
-    // TODO m_numObjects: its type differs between instantiations, such as int
-    // TODO m_numObjPerLeaf: its type differs between instantiations, such as int
+    typedef AABB AabbT;
+    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *getChild(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *node, int i) const;
+    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *getNode(KEY nodeIdx) const;
+    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *getRootNode() const;
+    hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *getRootNodeNonZero() const;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpHybridAabbTree);
+    hknpHybridAabbTree(int numObjPerLeaf);
+    ~hknpHybridAabbTree();
+    void build(AABB *volumes, KEY *userDatas, int numObjects);
+    void clear();
+    int fixupVolume(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *node);
+    KEY allocateLeafDataIdx();
+    void deallocateLeafDataIdx(KEY idx);
+    int getNumObjPerLeaf() const;
+    static void queryAabb(const hknpHybridAabbTree<KEY, KEY, AABB> *tree, KEY rootNodeIdx, const AABB &queryVolume, hkArray<KEY, hkContainerHeapAllocator> &leafIdxOut);
+    static void queryTreeCollision(const hknpSimulationThreadContext &context, const hknpCollisionFilter *collisionFilter, const hknpHybridAabbTree<KEY, KEY, AABB> *treeA, const hknpHybridAabbTree<KEY, KEY, AABB> *treeB, hkBlockStream<hknpBodyIdPair>::Writer *pairWriter, const AABB *previousAabbs);
+    static void queryTreeCollision(const hknpHybridAabbTree<KEY, KEY, AABB> *treeA, const hknpHybridAabbTree<KEY, KEY, AABB> *treeB, hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::PtrPair, hkContainerHeapAllocator> *leafPairsOut);
+    static int queryAabbBatch(const hknpHybridAabbTree<KEY, KEY, AABB> *tree, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *root, const AABB *aabbs, const KEY *userDatas, int numAabbs, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair *hitArray, int hitCapacity);
+    static int queryLeafWithVolumeBatch(const hknpHybridAabbTree<KEY, KEY, AABB> *tree, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData *leafData, const AABB *volumeStart, const KEY *userDataStart, const int *idxArray, int numIdx, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair *hitArray, int hitCapacity);
+    static int leafLeafCollision(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData &leafDataA, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData &leafDataB, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *nodeA, const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *nodeB, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::KeyPair *currentPair, int capacity);
+    static KEY queryClosestLeaf(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *root, const hknpHybridAabbTree<KEY, KEY, AABB> *tree, KEY *point, KEY initialDistance2);
+    static void collectNodes(KEY rootIdx, const hknpHybridAabbTree<KEY, KEY, AABB> *tree, hkArray<KEY, hkContainerHeapAllocator> *internals, hkArray<KEY, hkContainerHeapAllocator> *leaves);
+    static void collectNodes(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *rootIdx, const hknpHybridAabbTree<KEY, KEY, AABB> *tree, hkArray<const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator> *internals, hkArray<const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator> *leaves);
+    static void collectLeaves(KEY rootIdx, const hknpHybridAabbTree<KEY, KEY, AABB> *tree, hkArray<KEY, hkContainerHeapAllocator> &leafIdxOut);
+    static void collectLeaves(const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *rootIdx, const hknpHybridAabbTree<KEY, KEY, AABB> *tree, hkArray<const hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator> &leafIdxOut);
+    static void quickSortAabbs(AABB *aabbs, int size);
+    void checkDuplicationOfStoredKeys();
+private:
+    int buildInternal(KEY rootIdx, AABB &rootSpace, AABB *volumes, KEY *userDatas, int *idxArray, int numObjects);
+public:
+    static const KEY s_invalidIdx;
     hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManager m_nodeManager;
-    T m_rootNodeIdx;
+    KEY m_rootNodeIdx;
+    int m_numLeaves;
+    int m_numObjects;
     hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData, hkContainerHeapAllocator> m_leafDatas;
-    hkArray<T, hkContainerHeapAllocator> m_freeLeafDataIdx;
+    hkArray<KEY, hkContainerHeapAllocator> m_freeLeafDataIdx;
+    int m_numObjPerLeaf;
 };

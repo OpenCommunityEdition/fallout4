@@ -4,7 +4,7 @@
 class BGSLoadGameSubBuffer;
 class TESForm;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct QueuedSubBufferClearFunctor {
     void operator()(TESForm *, BGSLoadGameSubBuffer);
@@ -12,13 +12,13 @@ struct QueuedSubBufferClearFunctor {
 
 struct QueuedSubBufferLoadFunctor {
 private:
-    QueuedSubBufferLoadFunctor(const `anonymous-namespace'::QueuedSubBufferLoadFunctor &);
+    QueuedSubBufferLoadFunctor(const QueuedSubBufferLoadFunctor &);
 public:
     QueuedSubBufferLoadFunctor(QUEUED_SUB_BUFFER_TYPE);
     void operator()(TESForm *, BGSLoadGameSubBuffer) const;
 private:
-    const `anonymous-namespace'::QueuedSubBufferLoadFunctor & operator=(const `anonymous-namespace'::QueuedSubBufferLoadFunctor &);
+    const QueuedSubBufferLoadFunctor & operator=(const QueuedSubBufferLoadFunctor &);
     QUEUED_SUB_BUFFER_TYPE eType;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

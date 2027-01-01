@@ -66,7 +66,7 @@ public:
         BSL_SHAPE_CONE,
     };
     virtual void SetLight(NiLight * apLight);
-    virtual bool GetIsShadowLight() const;
+    virtual bool GetIsShadowLight() const { return false; }
     virtual void GetProjection(unsigned int, DirectX::XMFLOAT4X4A &) const;
     static void * operator new(unsigned __int64, void *);
     static void * operator new(unsigned __int64 blocksize);
@@ -96,16 +96,16 @@ public:
     float GetLuminanceAtPoint(const NiPoint3 & apPoint, NiLight * apIgnore);
     float GetLuminanceToBound(NiBound * apBound);
     float CalculateLuminanceToBound(const NiBound * apBound) const;
-    bool GetPointLight() const;
-    void SetAmbientLight(bool abAmbient);
-    bool QAmbientLight() const;
-    void SetDynamic(bool abDynamic);
-    bool GetDynamic() const;
+    bool GetPointLight() const { return bPointLight; }
+    void SetAmbientLight(bool abAmbient) { bAmbientLight = abAmbient; }
+    bool QAmbientLight() const { return bAmbientLight; }
+    void SetDynamic(bool abDynamic) { bDynamicLight = abDynamic; }
+    bool GetDynamic() const { return bDynamicLight; }
     void SetDynamicPosition(NiPoint3 abDynamicPosition);
     NiPoint3A GetDynamicPosition() const;
-    float GetLODDimmer() const;
-    unsigned int GetFrustumCull();
-    void SetFrustumCull(unsigned int uiCull);
+    float GetLODDimmer() const { return fLODDimmer; }
+    unsigned int GetFrustumCull() { return usFrustumCull; }
+    void SetFrustumCull(unsigned int uiCull) { usFrustumCull = uiCull; }
     void ShowDebugTexture(bool abShow);
     bool QShowDebugTexture();
     void InsertUnusedFence();
@@ -113,59 +113,59 @@ public:
     void ClearRenderPasses();
     void SetFrustumFOV(float afXFOV, float afYFOV, NiCamera * apCamera, float afNearClip, float afFarClip);
     void ComputeProjection(DirectX::XMFLOAT4X4A & aOutProj, const NiCamera * apCamera, const NiFrustum & akFrustum, bool abParabolic) const;
-    BSTArray<BSMultiBoundNode *, BSTArrayHeapAllocator> & QRooms();
-    BSTArray<BSPortal *, BSTArrayHeapAllocator> & QPortals();
-    BSTArray<NiNode *, BSTArrayHeapAllocator> & QProcessedNodes();
-    void SetPortalGraph(BSPortalGraph * apPortalGraph);
-    BSPortalGraph * QPortalGraph();
+    BSTArray<BSMultiBoundNode *, BSTArrayHeapAllocator> & QRooms() { return kMultiboundRooms; }
+    BSTArray<BSPortal *, BSTArrayHeapAllocator> & QPortals() { return kPortals; }
+    BSTArray<NiNode *, BSTArrayHeapAllocator> & QProcessedNodes() { return kProcessedNodes; }
+    void SetPortalGraph(BSPortalGraph * apPortalGraph) { pPortalGraph = apPortalGraph; }
+    BSPortalGraph * QPortalGraph() { return pPortalGraph; }
     void RemoveFromPortalGraph();
-    void SetCullingProcess(BSCullingProcess * apCullingProcess);
-    BSCullingProcess * QCullingProcess();
-    bool QPortalStrict();
-    void SetPortalStrict(bool abPortalStrict);
-    bool QAffectLand();
-    void SetAffectLand(bool abAffectLand);
-    bool QAffectWater();
-    void SetAffectWater(bool abAffectWater);
-    bool QDoLODFade() const;
-    void SetLODFade(bool abLODFade);
-    bool QSpecular() const;
+    void SetCullingProcess(BSCullingProcess * apCullingProcess) { pCullingProcess = apCullingProcess; }
+    BSCullingProcess * QCullingProcess() { return pCullingProcess; }
+    bool QPortalStrict() { return bPortalStrict; }
+    void SetPortalStrict(bool abPortalStrict) { bPortalStrict = abPortalStrict; }
+    bool QAffectLand() { return bAffectLand; }
+    void SetAffectLand(bool abAffectLand) { bAffectLand = abAffectLand; }
+    bool QAffectWater() { return bAffectWater; }
+    void SetAffectWater(bool abAffectWater) { bAffectWater = abAffectWater; }
+    bool QDoLODFade() const { return bLODFade; }
+    void SetLODFade(bool abLODFade) { bLODFade = abLODFade; }
+    bool QSpecular() const { return bSpecular; }
     void SetSpecular(bool abSpecular);
-    bool QAttenuationOnly() const;
+    bool QAttenuationOnly() const { return bAttenuationOnly; }
     void SetAttenuationOnly(bool abAttenuationOnly);
-    bool QIgnoreRoughness() const;
-    void SetIgnoreRoughness(bool abIgnoreRoughness);
-    bool QIgnoreRim() const;
-    void SetIgnoreRim(bool abIgnoreRim);
-    bool QOccluded() const;
-    void SetOccluded(bool abOccluded);
+    bool QIgnoreRoughness() const { return bIgnoreRoughness; }
+    void SetIgnoreRoughness(bool abIgnoreRoughness) { bIgnoreRoughness = abIgnoreRoughness; }
+    bool QIgnoreRim() const { return bIgnoreRim; }
+    void SetIgnoreRim(bool abIgnoreRim) { bIgnoreRim = abIgnoreRim; }
+    bool QOccluded() const { return bOccluded; }
+    void SetOccluded(bool abOccluded) { bOccluded = abOccluded; }
     bool QTemporary() const;
-    void SetTemporary(bool abTemporary);
-    bool QStencilVolume() const;
-    void SetStencilVolume(bool abStencilVolume);
-    BSLensFlareRenderData * QLensFlare() const;
-    void SetLensFlare(BSLensFlareRenderData * apLensFlare);
-    BSLight::eShape QShape() const;
+    void SetTemporary(bool abTemporary) { bTemporary = abTemporary; }
+    bool QStencilVolume() const { return bStencilVolume; }
+    void SetStencilVolume(bool abStencilVolume) { bStencilVolume = abStencilVolume; }
+    BSLensFlareRenderData * QLensFlare() const { return pLensFlare; }
+    void SetLensFlare(BSLensFlareRenderData * apLensFlare) { pLensFlare = apLensFlare; }
+    BSLight::eShape QShape() const { return kShape; }
     void SetShape(BSLight::eShape aShape, float afParamX, float afParamY, float afParamZ, float afParamHX, float afParamHY, float afParamHZ);
     NiPointer<BSGeometry> QRenderGeometry() const;
     void SetFalloffPower(float afFalloffPower);
-    float QFalloffPower() const;
-    void SetCosSpotlightAngle(float afAngle);
-    float QCosSpotlightAngle() const;
+    float QFalloffPower() const { return fRadius; }
+    void SetCosSpotlightAngle(float afAngle) { fCenterAndHalfExtents[1] = afAngle; }
+    float QCosSpotlightAngle() const { return fCenterAndHalfExtents[1]; }
     void SetGoboTexture(NiTexture * apGoboTexture);
     NiTexture * QGoboTexture();
     void SetShapeCenterAndScale(float aCx, float aCy, float aCz, float aSx, float aSy, float aSz);
     const NiPoint3A QShapeCenter();
     const NiPoint3A QShapeScale();
-    const NiMatrix3 & QShapeRotation() const;
+    const NiMatrix3 & QShapeRotation() const { return kShapeRotation; }
     void SetShapeRotation(const NiMatrix3 & aRotation);
     void UpdateGoboProjection();
-    unsigned int QLensFlareFrameCount() const;
-    void SetLensFlareFrameCount(unsigned int aCount);
-    unsigned int QLensFlareIndex() const;
-    void SetLensFlareIndex(unsigned int aIndex);
-    unsigned int QLensFlareLastFrame() const;
-    void SetLensFlareLastFrame(unsigned int aVal);
+    unsigned int QLensFlareFrameCount() const { return LensFlareFrameCount; }
+    void SetLensFlareFrameCount(unsigned int aCount) { LensFlareFrameCount = aCount; }
+    unsigned int QLensFlareIndex() const { return LensFlareIndex; }
+    void SetLensFlareIndex(unsigned int aIndex) { LensFlareIndex = aIndex; }
+    unsigned int QLensFlareLastFrame() const { return LensFlareLastFrame; }
+    void SetLensFlareLastFrame(unsigned int aVal) { LensFlareLastFrame = aVal; }
     void CreateConeGeometry();
 protected:
     void ParseObjectAddRadiusRec(NiAVObject * apObject, BSCullingProcess * apCullingProcess, bool abActiveOnly);

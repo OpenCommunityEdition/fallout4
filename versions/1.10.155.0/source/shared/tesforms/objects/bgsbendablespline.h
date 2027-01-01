@@ -9,28 +9,28 @@ class BGSBendableSpline : public TESBoundObject {
 public:
     struct SplineData_Untilv130 {
         SplineData_Untilv130();
-        float fNumTiles;  // 0x0
-        unsigned short usNumSlices;  // 0x4
-        unsigned short usFlags;  // 0x6
-        NiColor Color;  // 0x8
+        float fNumTiles;
+        unsigned short usNumSlices;
+        unsigned short usFlags;
+        NiColor Color;
     };
     struct SplineData : public BGSBendableSpline::SplineData_Untilv130 {
         SplineData();
-        static const unsigned char FormVersionSC;
-        float WindSensibility;  // 0x14
-        float Flexibility;  // 0x18
+        static const unsigned char FormVersionSC = 131;
+        float WindSensibility;
+        float Flexibility;
     };
     BGSBendableSpline();
     virtual ~BGSBendableSpline();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     float GetNumTiles(float afSplineLength) const;
     bool QNumTilesRelativeToLength() const;
-    unsigned short QNumSlices() const;
-    const NiColor & QColor() const;
-    BGSTextureSet * QTextureSet() const;
-    float QWindSensibility() const;
-    float QFlexibility() const;
+    unsigned short QNumSlices() const { return Data.usNumSlices; }
+    const NiColor &QColor() const { return Data.Color; }
+    BGSTextureSet *QTextureSet() const { return pTextureSet; }
+    float QWindSensibility() const { return Data.WindSensibility; }
+    float QFlexibility() const { return Data.Flexibility; }
     void SetNumTiles(float, bool);
     void SetNumSlices(unsigned short);
     void SetColor(NiColor &);
@@ -38,6 +38,6 @@ public:
     void SetWindSensibility(float);
     void SetFlexibility(float);
 protected:
-    BGSBendableSpline::SplineData Data;  // 0x68
-    BGSTextureSet * pTextureSet;  // 0x88
+    BGSBendableSpline::SplineData Data;
+    BGSTextureSet *pTextureSet;
 };

@@ -30,18 +30,18 @@ struct PlayerRadiationDamageData {
 };
 
 struct CurrentRadsPercentOfLethal : public BSTValueEvent<float> {
-    CurrentRadsPercentOfLethal(float aValue);
-    CurrentRadsPercentOfLethal(BSTValueEventFlag aValue);
+    CurrentRadsPercentOfLethal(float aValue) : BSTValueEvent(aValue) {}
+    CurrentRadsPercentOfLethal(BSTValueEventFlag) {}
 };
 
 struct CurrentRadsDisplayMagnitude : public BSTValueEvent<float> {
-    CurrentRadsDisplayMagnitude(float aValue);
-    CurrentRadsDisplayMagnitude(BSTValueEventFlag aValue);
+    CurrentRadsDisplayMagnitude(float aValue) : BSTValueEvent(aValue) {}
+    CurrentRadsDisplayMagnitude(BSTValueEventFlag) {}
 };
 
 struct CurrentRadiationSourceCount : public BSTValueEvent<unsigned int> {
-    CurrentRadiationSourceCount(unsigned int aValue);
-    CurrentRadiationSourceCount(BSTValueEventFlag aValue);
+    CurrentRadiationSourceCount(unsigned int aValue) : BSTValueEvent(aValue) {}
+    CurrentRadiationSourceCount(BSTValueEventFlag) {}
 };
 
 class HUDRadiationModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>, public nsUIDebug::UIDebugLogger_NoOp {

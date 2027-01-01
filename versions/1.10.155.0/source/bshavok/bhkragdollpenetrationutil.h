@@ -1,4 +1,5 @@
 #pragma once
+#include "bshavok/bhkallocator.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bstarray.h"
 #include "bssystem/bstsmartpointer.h"
@@ -20,33 +21,30 @@ public:
         ConstrainedSystem();
         ~ConstrainedSystem();
         void ClearRagdollBodyCollideFlags();
-        NiAVObject * pRoot3d;  // 0x0
-        NiPointer<bhkRagdollSystem> spRagdollSystem;  // 0x8
-        hkaNpRagdollPenetrationDetector * pDetectionUtil;  // 0x10
-        hkaNpRagdollPenetrationDetector::Output PenetratedBones;  // 0x18
-        bool bPenetrating;  // 0x28
+        NiAVObject *pRoot3d;
+        NiPointer<bhkRagdollSystem> spRagdollSystem;
+        hkaNpRagdollPenetrationDetector *pDetectionUtil;
+        hkaNpRagdollPenetrationDetector::Output PenetratedBones;
+        bool bPenetrating;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 blocksize);
-    static void operator delete(void *, void *);
-    static void operator delete(void * ptr);
+    BHK_DECLARE_ALIGNED_ALLOCATOR();
     bhkRagdollPenetrationUtil();
     virtual ~bhkRagdollPenetrationUtil();
-    bool Initialize(NiAVObject * apRoot, int aiGroup);
+    bool Initialize(NiAVObject *apRoot, int aiGroup);
     void Update();
     void ResetSystems();
-    virtual hkBool castRay(const hkVector4f & arFromWS, const hkVector4f & arToWS, hkVector4f & arHitPointWS, hkVector4f & arHitNormalWS);
+    virtual hkBool castRay(const hkVector4f &arFromWS, const hkVector4f &arToWS, hkVector4f &arHitPointWS, hkVector4f &arHitNormalWS);
     void Clear();
-    bool QInitializeOnNextUpdate() const;
-    void RequestInitializeOnNextUpdate();
+    bool QInitializeOnNextUpdate() const { return bAttemptToInitializeNextUpdate; }
+    void RequestInitializeOnNextUpdate() { bAttemptToInitializeNextUpdate = true; }
 protected:
     static SettingT<INISettingCollection> fDesiredVel;
     static SettingT<INISettingCollection> fImpulseLimit;
     static SettingT<INISettingCollection> fDetectionUpdateTimeSec;
-    BSTArray<bhkRagdollPenetrationUtil::ConstrainedSystem *, BSTArrayHeapAllocator> ActiveSystems;  // 0x10
-    const hknpBSWorld * pWorld;  // 0x28
-    BSPrecisionTimer DetectionTimer;  // 0x30
-    int iGroup;  // 0x40
-    unsigned int uiInitAttempts;  // 0x44
-    bool bAttemptToInitializeNextUpdate;  // 0x48
+    BSTArray<ConstrainedSystem *, BSTArrayHeapAllocator> ActiveSystems;
+    const hknpBSWorld *pWorld;
+    BSPrecisionTimer DetectionTimer;
+    int iGroup;
+    unsigned int uiInitAttempts;
+    bool bAttemptToInitializeNextUpdate;
 };

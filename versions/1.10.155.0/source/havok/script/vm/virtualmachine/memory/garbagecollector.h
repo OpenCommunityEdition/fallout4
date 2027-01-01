@@ -1,7 +1,11 @@
 #pragma once
 #include <setjmp.h>
 #include "havok/havokenums.h"
+#include "havok/script/vm/virtualmachine/kernel/upvalue.h"
 #include "havok/script/vm/virtualmachine/memory/garbagecollectorweights.h"
+#include "havok/script/vm/virtualmachine/memory/memorychunk.h"
+#include "havok/script/vm/virtualmachine/string/internstring.h"
+#include "havok/script/vm/virtualmachine/userdata.h"
 #include "havok/script/vm/virtualmachine/vm-types.h"
 
 namespace hkbInternal { struct lua_State; }
@@ -130,6 +134,7 @@ enum GCPhase {
 };
 
 class GarbageCollector {
+    friend class MemoryAllocationsByType;
 public:
     struct WeakStack {
         hkbInternal::hks::WeakStack_Entry * m_storage;  // 0x0
@@ -211,27 +216,53 @@ public:
     void saveValue(const hkbInternal::hks::HashTable *);
     void clearValue();
     void checkStep(hkbInternal::lua_State *, unsigned __int64);
-    void writeBarrierNewObject(hkbInternal::hks::UpValue *);
-    void writeBarrierNewUserdata(hkbInternal::hks::ChunkHeader *);
+
+    void writeBarrierNewObject(hkbInternal::hks::UpValue * object) {
+        if (isMarking())
+            object->setBlack();
+    }
+
+    void writeBarrierNewUserdata(hkbInternal::hks::ChunkHeader * chunk) {
+        chunk->setWhite();
+        if (m_lastBlackUD->getNext() == chunk)
+            m_lastBlackUD = static_cast<hkbInternal::hks::UserData *>(chunk);
+    }
+
     void writeBarrier(const hkbInternal::hks::GenericChunkHeader *, const hkbInternal::HksObject *);
     void tableRehashBarrier(hkbInternal::hks::HashTable *);
-    void writeBarrierStringAccess(hkbInternal::hks::InternString *);
-    void stop();
-    void restart();
-    int setPause(int);
-    void setGCPolicy(int (*)(hkbInternal::lua_State *));
+
+    void writeBarrierStringAccess(hkbInternal::hks::InternString * string) {
+        if (m_phase >= GCCLEANING && m_phase <= GCCLEANSTRINGTABLE && !string->isStatic())
+            string->setBlack();
+    }
+
+    void stop() { m_stopped = true; }
+
+    void restart() {
+        m_stopped = false;
+        if (!m_finalizerState)
+            createFinalizerState();
+    }
+
+    int setPause(int pause) {
+        int previous = m_pauseMultiplier;
+        m_pauseMultiplier = pause;
+        return previous;
+    }
+
+    void setGCPolicy(int (*policy)(hkbInternal::lua_State *)) { m_gcPolicy = policy; }
     int setStepMul(int);
     int stepNonIncremental(hkbInternal::lua_State *, hkbInternal::hks::GC_Call_Type);
     int stepIncremental(hkbInternal::lua_State *, hkbInternal::hks::GC_Call_Type, int);
     void initialize(hkbInternal::lua_State *, int, int, int (*)(hkbInternal::lua_State *), int);
-    bool isMarking() const;
+    bool isMarking() const { return m_phase == GCMARKING; }
     int isInGcCycle() const;
     bool isSweeping() const;
     int isFinalizing() const;
     void checkDepth(unsigned __int64, hkbInternal::hks::VisitData_Header *);
     int isInGC() const;
     void setWeights(const hkbInternal::hks::HksGcWeights &);
-    const hkbInternal::hks::HksGcWeights & getWeights();
+    const hkbInternal::hks::HksGcWeights & getWeights() { return m_costs; }
 private:
     void yield(hkbInternal::hks::VisitData_Header *);
     int m_target;  // 0x0
@@ -270,6 +301,21 @@ private:
     hkbInternal::hks::UserData * m_lastBlackUD;  // 0x140
     hkbInternal::hks::UserData * m_activeUD;  // 0x148
 };
+
+inline void GC_WRITE_BARRIER(hkbInternal::hks::GarbageCollector & collector, const hkbInternal::hks::ChunkHeader * owner, const hkbInternal::HksObject * object) {
+    if (collector.isMarking())
+        collector.writeBarrier(owner, object);
+}
+
+inline void GC_WRITE_BARRIER_USERDATA(hkbInternal::hks::GarbageCollector & collector, const hkbInternal::hks::GenericChunkHeader * owner, const hkbInternal::HksObject * object) {
+    if (collector.isMarking())
+        collector.writeBarrier(owner, object);
+}
+
+inline void GC_TABLE_REHASH_BARRIER(hkbInternal::hks::GarbageCollector & collector, hkbInternal::hks::HashTable * table) {
+    if (collector.isMarking())
+        collector.tableRehashBarrier(table);
+}
 
 }  // namespace hks
 

@@ -1,36 +1,32 @@
 #pragma once
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 template <class T>
 class hkFixedArray {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    // TODO operator[]: const DEPENDENT & operator[](int)
-    // TODO operator[]: DEPENDENT & operator[](int)
-    // TODO begin: const DEPENDENT * begin()
-    // TODO begin: DEPENDENT * begin()
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkFixedArray);
+    hkFixedArray(T *buffer, int) : m_data(buffer) {}
+    T &operator[](int i) { return m_data.val()[i]; }
+    const T &operator[](int i) const { return m_data.val()[i]; }
+    T *begin() { return m_data; }
+    const T *begin() const { return m_data; }
+
 protected:
-    hkFixedArray();
-    // TODO hkFixedArray: void hkFixedArray(DEPENDENT *, int)
+    hkFixedArray() {}
     hkPadSpu<T *> m_data;
     hkPadSpu<int> m_size;
 };
 
+// A number of elements on the stack of the thread. Nothing constructs them.
 template <class T>
 class hkLocalBuffer : public hkFixedArray<T> {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkLocalBuffer(int capacity, const char * what);
-    ~hkLocalBuffer();
-    int getSize() const;
+    hkLocalBuffer(int capacity, const char *what = "Buffer") {
+        this->m_data = hkAllocateStack<T>(capacity, what);
+        this->m_size = capacity;
+    }
+
+    ~hkLocalBuffer() { hkDeallocateStack<T>(this->m_data, this->m_size); }
+    int getSize() const { return this->m_size; }
 };

@@ -10,7 +10,7 @@ struct PathEdgeVert {
     BSFastNavmeshEdgeHandle Edge;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSPathSmootherPOVTangent {
     AngleSinCos ExitAngle;  // 0x0
@@ -18,4 +18,4 @@ struct BSPathSmootherPOVTangent {
     ANGLE_DIRECTION eDir;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

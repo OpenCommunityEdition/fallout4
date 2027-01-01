@@ -79,7 +79,7 @@ protected:
     bool CanBeginInteraction(Actor * apInitiator) const;
     bool GetTargetHas3D() const;
     bool QSynced() const;
-    void SetSynced(bool abSynced);
+    void SetSynced(bool abSynced) { bSynced = abSynced; }
 private:
     void ClearHelper(bool abEventSent);
     void AssignHelper(bool abEventSent);

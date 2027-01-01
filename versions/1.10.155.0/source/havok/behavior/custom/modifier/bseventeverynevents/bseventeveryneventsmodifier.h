@@ -16,17 +16,12 @@ struct hkInternalClassMember;
 
 class BSEventEveryNEventsModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSEventEveryNEventsModifier);
     static const hkClass & staticClass();
 protected:
     BSEventEveryNEventsModifier(const BSEventEveryNEventsModifier &);
 public:
-    BSEventEveryNEventsModifier(hkFinishLoadedObjectFlag);
+    BSEventEveryNEventsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_eventToCheckFor(flag), m_eventToSend(flag) {}
     BSEventEveryNEventsModifier();
     virtual void activate(const hkbContext &);
     virtual void handleEvent(const hkbContext &, const hkbEvent);

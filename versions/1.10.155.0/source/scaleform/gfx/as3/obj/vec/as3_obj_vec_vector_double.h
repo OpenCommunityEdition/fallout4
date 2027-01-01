@@ -20,6 +20,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_vec {
+
+extern const Scaleform::GFx::AS3::TypeInfo Vector_doubleTI;
+
+}  // namespace fl_vec
+
 namespace Instances {
 
 namespace fl_vec {
@@ -55,7 +61,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_double ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_double TraitsType;
     typedef double ValueType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_doubleTI; }
 protected:
     Vector_double(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

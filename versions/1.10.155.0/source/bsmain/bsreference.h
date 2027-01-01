@@ -9,7 +9,7 @@ class NiStream;
 
 class BSReference : public NiObject {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream & arStream);
     virtual void LinkObject(NiStream &);
     virtual bool RegisterStreamables(NiStream &);
@@ -30,7 +30,7 @@ protected:
 
 class BSNodeReferences : public NiObject {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream & arStream);
     virtual void LinkObject(NiStream & arStream);
     virtual bool RegisterStreamables(NiStream & arStream);

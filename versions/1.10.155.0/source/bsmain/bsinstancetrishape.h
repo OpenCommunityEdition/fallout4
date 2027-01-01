@@ -13,7 +13,7 @@ public:
     virtual bool GetIsAddingInstances() const = 0;
     virtual unsigned int AddGroup(unsigned int, unsigned short *, unsigned int, float) = 0;
     virtual void RemoveGroup(unsigned int) = 0;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSInstanceTriShape();
     BSInstanceTriShape(void * apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount);
     static const NiRTTI ms_RTTI;

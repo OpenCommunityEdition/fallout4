@@ -1,20 +1,24 @@
 #pragma once
 
+// Nodes of one size from blocks of ms_uiBlockSize of them.
 template <class T>
 class NiTAbstractPoolAllocatorSingleThread {
 public:
     class AllocNode {
-        // TODO m_pkData: its type differs between instantiations, such as ?
+        void *m_pkData; // the block, in its first node
+
     public:
-        NiTAbstractPoolAllocatorSingleThread<unsigned __int64>::AllocNode * m_pkNext;
+        AllocNode *m_pkNext;
         T m_element;
     };
-    // TODO _SDMShutdown: DEPENDENT _SDMShutdown()
-    // TODO SetBlockSize: DEPENDENT SetBlockSize(DEPENDENT)
-    // TODO EnsureFreeMem: DEPENDENT EnsureFreeMem()
-    // TODO CreateFreeMem: DEPENDENT CreateFreeMem()
+
+    static void _SDMShutdown();
+    static void SetBlockSize(unsigned int uiBlockSize);
+    static void EnsureFreeMem();
+    static void CreateFreeMem();
+
 protected:
-    static NiTAbstractPoolAllocatorSingleThread<unsigned __int64>::AllocNode * ms_pkBlockHeader;
-    static NiTAbstractPoolAllocatorSingleThread<unsigned __int64>::AllocNode * ms_pkFreeMem;
-    static DEPENDENT ms_uiBlockSize;
+    static AllocNode *ms_pkBlockHeader;
+    static AllocNode *ms_pkFreeMem;
+    static unsigned int ms_uiBlockSize;
 };

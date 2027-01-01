@@ -20,19 +20,19 @@ public:
     TrespassPackage(Actor * apCriminal, TESForm * apOwner, int aiwarninglevel);
     TrespassPackage();
     virtual ~TrespassPackage();
-    float GetWarningTimer();
-    int GetWarning();
+    float GetWarningTimer() { return fwarningtimer; }
+    int GetWarning() { return iwarning; }
     void ModWarning(int ainumb);
     void ModWarningTimer(float aftime);
-    TESForm * GetTrespassOwner();
+    TESForm * GetTrespassOwner() { return pOwner; }
     void SetTrespassOwner(TESForm *);
-    void SetCrimeNumber(int ainumb);
-    int GetCrimeNumber();
-    int GetWarningMaxLevel();
+    void SetCrimeNumber(int ainumb) { iCrimeNumber = ainumb; }
+    int GetCrimeNumber() { return iCrimeNumber; }
+    int GetWarningMaxLevel() { return iwarninglevel; }
     void SetWarningMaxLevel(int);
-    int GetNumberActors();
-    void ModNumberActors(int aiNumber);
-    virtual bool IsPackageOwner(Actor *);
+    int GetNumberActors() { return iNumberActors; }
+    void ModNumberActors(int aiNumber) { iNumberActors += aiNumber; }
+    virtual bool IsPackageOwner(Actor *) { return false; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 private:

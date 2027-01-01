@@ -10,7 +10,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BGSLocalizedStrings { struct ScrapStringBuffer; }
 namespace BSResource { class Stream; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct StringBlockItem {
     StringBlockItem(unsigned char *);
@@ -27,7 +27,7 @@ public:
         unsigned int uiOffset;  // 0x4
     };
 private:
-    StringFileInfo(const `anonymous-namespace'::StringFileInfo &);
+    StringFileInfo(const StringFileInfo &);
 public:
     StringFileInfo(const char *, const char *, bool);
     ~StringFileInfo();
@@ -35,9 +35,9 @@ public:
     void ResolveID(unsigned int, BSFixedStringCS &);
     BGSLocalizedStrings::ScrapStringBuffer ResolveID(unsigned int);
 private:
-    `anonymous-namespace'::StringFileInfo & operator=(const `anonymous-namespace'::StringFileInfo &);
+    StringFileInfo & operator=(const StringFileInfo &);
     int GetIndexForID(unsigned int);
-    `anonymous-namespace'::StringFileInfo::Entry * pEntryArray;  // 0x0
+    StringFileInfo::Entry * pEntryArray;  // 0x0
     unsigned int uiNumEntries;  // 0x8
     unsigned char * pStringBlock;  // 0x10
     unsigned int uiStringBlockSize;  // 0x18
@@ -56,4 +56,4 @@ private:
     BSFixedString FilePath;  // 0x30
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

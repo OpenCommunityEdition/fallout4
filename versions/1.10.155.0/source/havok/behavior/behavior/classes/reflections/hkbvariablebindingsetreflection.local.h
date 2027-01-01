@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbVariableBindingSetBinding_DefaultStruct {
     typedef signed char _hkBool;
@@ -28,4 +28,4 @@ struct hkbVariableBindingSet_DefaultStruct {
     int m_indexOfBindingToEnable;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

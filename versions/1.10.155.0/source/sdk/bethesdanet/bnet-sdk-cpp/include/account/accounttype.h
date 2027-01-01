@@ -1,25 +1,24 @@
 #pragma once
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator; template <int T, int U, int V, class W> class FixedString; }}
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
 namespace bnet {
 
 struct AccountType {
-    typedef bnet::_impl::FixedString<40, 1, 1, bnet::_impl::StdAllocator<char> > IdStringT;
-    typedef bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > UsernameStringT;
-    typedef bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > PasswordStringT;
-    typedef bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > NameStringT;
-    typedef bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > ClientIdStringT;
-    typedef bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > PlatformStringT;
-    typedef bnet::_impl::FixedString<96, 1, 1, bnet::_impl::StdAllocator<char> > EmailStringT;
-    typedef bnet::_impl::FixedString<3, 1, 1, bnet::_impl::StdAllocator<char> > LanguageStringT;
-    typedef bnet::_impl::FixedString<3, 1, 1, bnet::_impl::StdAllocator<char> > CountryStringT;
-    typedef bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > LocationStringT;
-    typedef bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > MottoStringT;
-    typedef bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > UrlStringT;
-    typedef bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > SecretQuestionStringT;
-    typedef bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > SecretAnswerStringT;
-    typedef bnet::_impl::FixedString<1024, 1, 1, bnet::_impl::StdAllocator<char> > MessageStringT;
+    typedef _impl::FixedString<40> IdStringT;
+    typedef _impl::FixedString<64> UsernameStringT;
+    typedef _impl::FixedString<64> PasswordStringT;
+    typedef _impl::FixedString<64> NameStringT;
+    typedef _impl::FixedString<64> ClientIdStringT;
+    typedef _impl::FixedString<32> PlatformStringT;
+    typedef _impl::FixedString<96> EmailStringT;
+    typedef _impl::FixedString<3> LanguageStringT;
+    typedef _impl::FixedString<3> CountryStringT;
+    typedef _impl::FixedString<128> LocationStringT;
+    typedef _impl::FixedString<128> MottoStringT;
+    typedef _impl::FixedString<128> UrlStringT;
+    typedef _impl::FixedString<128> SecretQuestionStringT;
+    typedef _impl::FixedString<128> SecretAnswerStringT;
+    typedef _impl::FixedString<1024> MessageStringT;
 private:
     AccountType();
 public:

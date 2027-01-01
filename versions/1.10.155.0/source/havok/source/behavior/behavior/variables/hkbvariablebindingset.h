@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/reflection/hkclassmember.h"
@@ -26,13 +27,8 @@ public:
             FLAG_OUTPUT,
         };
         static const hkClass & staticClass();
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        Binding(hkFinishLoadedObjectFlag);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Binding);
+        Binding(hkFinishLoadedObjectFlag flag) : m_memberPath(flag) {}
         Binding(const char *, int, hkbVariableBindingSet::Binding::BindingType, signed char);
         Binding();
         static const hkInternalClassMember Members[0];
@@ -51,15 +47,10 @@ public:
         signed char m_variableType;  // 0x23
         hkFlags<hkbVariableBindingSet::Binding::InternalBindingFlags, signed char> m_flags;  // 0x24
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbVariableBindingSet);
     static const hkClass & staticClass();
-    hkbVariableBindingSet(hkFinishLoadedObjectFlag);
-    hkbVariableBindingSet();
+    hkbVariableBindingSet(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_bindings(flag) {}
+    hkbVariableBindingSet() : m_indexOfBindingToEnable(-1), m_hasOutputBinding(false), m_initializedOffsets(false) {}
     virtual ~hkbVariableBindingSet();
     void copyVariablesToMembers(hkbSyncVariableSetup &, bool, hkbBindable *, hkbBehaviorGraph *);
     void copyVariableToEnable(hkbSyncVariableSetup &, hkbBindable *, hkbBehaviorGraph *);
@@ -71,7 +62,7 @@ public:
     int numBindings();
     const hkbVariableBindingSet::Binding & getBinding(int index);
     const hkbVariableBindingSet::Binding * findBindingByMemberPath(const char *) const;
-    int getIndexOfBindingToEnable();
+    int getIndexOfBindingToEnable() { return m_indexOfBindingToEnable; }
     unsigned int hasOutputBinding();
     void initMemberOffsets(hkbBindable *);
 private:

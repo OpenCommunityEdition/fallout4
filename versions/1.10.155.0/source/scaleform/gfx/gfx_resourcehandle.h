@@ -23,8 +23,8 @@ public:
     Scaleform::GFx::ResourceHandle & operator=(const Scaleform::GFx::ResourceHandle &);
     bool Equals(const Scaleform::GFx::ResourceHandle &) const;
     bool IsNull() const;
-    bool IsIndex() const;
-    unsigned int GetBindIndex() const;
+    bool IsIndex() const { return HType == RH_Index; }
+    unsigned int GetBindIndex() const { return BindIndex; }
     Scaleform::GFx::Resource * GetResourcePtr() const;
     Scaleform::GFx::Resource * GetResource(const Scaleform::GFx::ResourceBinding *) const;
     Scaleform::GFx::Resource * GetResourceAndBinding(Scaleform::GFx::ResourceBinding *, Scaleform::GFx::ResourceBinding **) const;
@@ -70,7 +70,7 @@ public:
     Scaleform::GFx::ResourceBindData GetResourceData(const Scaleform::GFx::ResourceHandle &);
     void GetResourceData(Scaleform::GFx::ResourceBindData *, unsigned int) const;
     unsigned int GetResourceCount() const;
-    void Freeze();
+    void Freeze() { Frozen = true; }
 private:
     Scaleform::MemoryHeap * pHeap;  // 0x0
     volatile unsigned int ResourceCount;  // 0x8
@@ -98,7 +98,7 @@ public:
     ResourceData();
     ~ResourceData();
     Scaleform::GFx::ResourceData & operator=(const Scaleform::GFx::ResourceData &);
-    bool IsValid() const;
+    bool IsValid() const { return pInterface != 0; }
     Scaleform::GFx::ResourceData::DataInterface * GetDataInterface() const;
     void * GetData() const;
     bool CreateResource(Scaleform::GFx::ResourceBindData *, Scaleform::GFx::LoadStates *, Scaleform::MemoryHeap *) const;

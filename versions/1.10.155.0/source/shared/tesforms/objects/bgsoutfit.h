@@ -11,10 +11,14 @@ public:
     BGSOutfit();
     virtual ~BGSOutfit();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     static bool CanFormTypeBeInOutfit(ENUM_FORM_ID aeType);
-    static const unsigned int uiTypeID;
+
+    template <class Functor>
+    void ForEachItem(Functor &aFunc) { OutfitItemA.ForEach(aFunc); }
+
+    static const unsigned int uiTypeID = OTFT_ID;
 protected:
-    BSTArray<TESForm *, BSTArrayHeapAllocator> OutfitItemA;  // 0x20
+    BSTArray<TESForm *, BSTArrayHeapAllocator> OutfitItemA;
 };

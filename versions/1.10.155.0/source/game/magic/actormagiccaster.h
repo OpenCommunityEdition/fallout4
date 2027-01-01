@@ -44,7 +44,7 @@ public:
         CHECK_DEFERRED_INTERRUPT = 16,
         DEFER_INTERRUPT = 32,
     };
-    ActorMagicCaster(Actor * apCasterActor, MagicSystem::CastingSource aeCastingSource);
+    ActorMagicCaster(Actor *apCasterActor, MagicSystem::CastingSource aeCastingSource);
     virtual ~ActorMagicCaster();
     virtual void RequestCastImpl();
     virtual bool StartChargeImpl();
@@ -52,67 +52,74 @@ public:
     virtual void StartCastImpl();
     virtual void InterruptCastImpl(bool abRefund);
     virtual void FinishCastImpl();
-    virtual Actor * GetCasterAsActor() const;
-    virtual NiNode * GetMagicNode();
+    virtual Actor *GetCasterAsActor() const;
+    virtual NiNode *GetMagicNode();
     virtual void ClearMagicNode();
     virtual void Update(float afDelta);
-    virtual void SpellCast(bool abSuccess, unsigned int auiTargetCount, MagicItem * apSpell);
-    virtual bool CheckCast(MagicItem * apSpell, bool abDualCast, float * afEffectStrength, MagicSystem::CannotCastReason * apReason, bool abUseBaseMagicka);
+    virtual void SpellCast(bool abSuccess, unsigned int auiTargetCount, MagicItem *apSpell);
+    virtual bool CheckCast(MagicItem *apSpell, bool abDualCast, float *afEffectStrength, MagicSystem::CannotCastReason *apReason, bool abUseBaseMagicka);
     void FailCast(MagicSystem::CannotCastReason);
     virtual MagicSystem::CastingSource GetCastingSource() const;
     virtual bool GetIsDualCasting() const;
     virtual void SetDualCasting(bool abValue);
     void AttachCastingArt();
-    void AttachCastingArt(BGSArtObject * apCastingArt);
+    void AttachCastingArt(BGSArtObject *apCastingArt);
     void DetachCastingArt(bool abClearData);
-    void AdjustLight(const NiPoint3 & arAdjustPos);
+    void AdjustLight(const NiPoint3 &arAdjustPos);
     void AttachEnchantmentVisuals();
     void DetachEnchantmentVisuals();
     void SwitchCastingNode();
     virtual void SelectSpellImpl();
     virtual void DeselectSpellImpl();
-    virtual void SetCurrentSpellImpl(MagicItem * apSpell);
+    virtual void SetCurrentSpellImpl(MagicItem *apSpell);
     virtual void SetSkipCheckCast();
-    BGSAction * GetReleaseAction();
-    const BSFixedString & GetReleaseEvent();
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    static void SaveReticuleController(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadReticuleController(BGSLoadGameBuffer * apLoadGameBuffer);
+    BGSAction *GetReleaseAction();
+    const BSFixedString &GetReleaseEvent();
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    static void SaveReticuleController(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadReticuleController(BGSLoadGameBuffer *apLoadGameBuffer);
     void SetInterruptHandler(void (*)(Actor *));
-    void ReAddLight(ShadowSceneNode & arShadowSceneNode);
-    virtual void PrepareSound(MagicSystem::SoundID aeID, MagicItem * apSpell);
-    bool IsFlagSet(unsigned int auiFlag) const;
-    void SetFlag(ActorMagicCaster::Flags aiFlag, bool abOn);
+    void ReAddLight(ShadowSceneNode &arShadowSceneNode);
+    virtual void PrepareSound(MagicSystem::SoundID aeID, MagicItem *apSpell);
+    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags &auiFlag) != 0; }
+
+    void SetFlag(ActorMagicCaster::Flags aiFlag, bool abOn) {
+        if (abOn)
+            uiFlags |= aiFlag;
+        else
+            uiFlags &= ~aiFlag;
+    }
+
 protected:
     void InterruptCastingAnimation();
     bool StartCastingAnimations();
     void AttachLight();
     void UpdateLight();
     void DetachLight();
-    virtual void AdjustActiveEffect(ActiveEffect * apActiveEffect, float afEffectStrength, bool abAdjustOnlyHostileEffectiveness);
-    virtual TESObjectREFR * GetCasterStatsObject() const;
+    virtual void AdjustActiveEffect(ActiveEffect *apActiveEffect, float afEffectStrength, bool abAdjustOnlyHostileEffectiveness);
+    virtual TESObjectREFR *GetCasterStatsObject() const;
 private:
-    NiNode * GetThirdPersonMagicNode();
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & arspOldAnimGraphMgr);
-    virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspNewGraph) const;
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > & arChannelA);
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspNewGraph);
+    NiNode *GetThirdPersonMagicNode();
+    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
+    virtual bool InitializeAnimationGraphVariables(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph) const;
+    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > &arChannelA);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspNewGraph);
     virtual void ModifyInitialAnimationStateImpl(const bool);
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
-    bool GetCastingString(BSFixedString & arCastingString);
+    bool GetCastingString(BSFixedString &arCastingString);
     void CheckAttachCastingArt();
-    RefAttachTechniqueInput CastingArtData;  // 0x68
-    NiPointer<BGSArtObjectCloneTask> spCloneTask;  // 0xb0
-    Actor * pCasterActor;  // 0xb8
-    NiNode * pMagicNode;  // 0xc0
-    NiPointer<BSLight> spLight;  // 0xc8
-    void (*pfInterruptHandler)(Actor *);  // 0xd0
-    BGSLoadGameSubBuffer LoadGameSubBuffer;  // 0xd8
-    BGSArtObject * pWaitingForCastingArt;  // 0xe0
-    WeaponEnchantmentController * pWeaponEnchantmentController;  // 0xe8
-    float fCostCharged;  // 0xf0
-    MagicSystem::CastingSource eCastingSource;  // 0xf4
-    unsigned int uiFlags;  // 0xf8
+    RefAttachTechniqueInput CastingArtData;
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;
+    Actor *pCasterActor;
+    NiNode *pMagicNode;
+    NiPointer<BSLight> spLight;
+    void (*pfInterruptHandler)(Actor *);
+    BGSLoadGameSubBuffer LoadGameSubBuffer;
+    BGSArtObject *pWaitingForCastingArt;
+    WeaponEnchantmentController *pWeaponEnchantmentController;
+    float fCostCharged;
+    MagicSystem::CastingSource eCastingSource;
+    unsigned int uiFlags;
 };

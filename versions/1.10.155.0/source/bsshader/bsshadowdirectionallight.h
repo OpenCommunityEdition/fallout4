@@ -20,8 +20,8 @@ public:
     virtual void Accumulate(BSCullingGroup *);
     virtual void Render(unsigned int auiIndexFlags);
     virtual unsigned int GetPassExtraParam(unsigned int auiAccumFlag) const;
-    virtual bool GetIsDirectionalLight() const;
-    virtual bool GetNeedsClipPlanes() const;
+    virtual bool GetIsDirectionalLight() const { return true; }
+    virtual bool GetNeedsClipPlanes() const { return true; }
     float QSplit(unsigned int auisplit);
     void AccumulateFromLists(BSCullingGroup & aFullCuller);
 protected:

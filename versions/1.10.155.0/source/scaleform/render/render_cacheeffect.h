@@ -30,7 +30,7 @@ class CacheEffectChain {
 public:
     CacheEffectChain();
     ~CacheEffectChain();
-    bool IsEmpty() const;
+    bool IsEmpty() const { return pEffect == 0; }
     bool UpdateEffects(Scaleform::Render::TreeCacheNode *, unsigned int);
     void UpdateBundleChain(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     bool GetRange(Scaleform::Render::BundleEntryRange *);
@@ -52,8 +52,8 @@ public:
     Scaleform::Render::MatrixPoolImpl::HMatrix GetBoundsMatrix() const;
     Scaleform::Render::MaskEffectState GetEffectState() const;
     bool UpdateMatrix(const Scaleform::Render::MaskEffectState, const Scaleform::Render::Matrix2x4<float> &);
-    virtual Scaleform::Render::StateType GetType() const;
-    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const;
+    virtual Scaleform::Render::StateType GetType() const { return Scaleform::Render::State_MaskNode; }
+    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const { return StartEntry.pSourceNode; }
     virtual bool Update(const Scaleform::Render::State *);
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     virtual void GetRange(Scaleform::Render::BundleEntryRange *);
@@ -71,8 +71,8 @@ public:
     Scaleform::Render::MatrixPoolImpl::HMatrix GetBoundsMatrix() const;
     bool UpdateMatrix(const Scaleform::Render::Matrix2x4<float> &);
     void UpdateCxform(const Scaleform::Render::Cxform &);
-    virtual Scaleform::Render::StateType GetType() const;
-    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const;
+    virtual Scaleform::Render::StateType GetType() const { return Scaleform::Render::State_BlendMode; }
+    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const { return StartEntry.pSourceNode; }
     virtual bool Update(const Scaleform::Render::State *);
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     virtual void GetRange(Scaleform::Render::BundleEntryRange *);
@@ -88,8 +88,8 @@ public:
     Scaleform::Render::MatrixPoolImpl::HMatrix GetBoundsMatrix() const;
     bool UpdateMatrix(const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Matrix2x4<float> &, bool);
     void UpdateCxform(const Scaleform::Render::Cxform &);
-    virtual Scaleform::Render::StateType GetType() const;
-    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const;
+    virtual Scaleform::Render::StateType GetType() const { return Scaleform::Render::State_Filter; }
+    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const { return StartEntry.pSourceNode; }
     virtual bool Update(const Scaleform::Render::State *);
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     virtual void GetRange(Scaleform::Render::BundleEntryRange *);
@@ -103,8 +103,8 @@ public:
 class ViewMatrix3DEffect : public Scaleform::Render::CacheEffect {
 public:
     ViewMatrix3DEffect(Scaleform::Render::TreeCacheNode *, const Scaleform::Render::ViewMatrix3DState &, Scaleform::Render::CacheEffect *);
-    virtual Scaleform::Render::StateType GetType() const;
-    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const;
+    virtual Scaleform::Render::StateType GetType() const { return Scaleform::Render::State_ViewMatrix3D; }
+    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const { return StartEntry.pSourceNode; }
     virtual bool Update(const Scaleform::Render::State *);
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     virtual void GetRange(Scaleform::Render::BundleEntryRange *);
@@ -116,8 +116,8 @@ public:
 class ProjectionMatrix3DEffect : public Scaleform::Render::CacheEffect {
 public:
     ProjectionMatrix3DEffect(Scaleform::Render::TreeCacheNode *, const Scaleform::Render::ProjectionMatrix3DState &, Scaleform::Render::CacheEffect *);
-    virtual Scaleform::Render::StateType GetType() const;
-    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const;
+    virtual Scaleform::Render::StateType GetType() const { return Scaleform::Render::State_ProjectionMatrix3D; }
+    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const { return StartEntry.pSourceNode; }
     virtual bool Update(const Scaleform::Render::State *);
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     virtual void GetRange(Scaleform::Render::BundleEntryRange *);
@@ -129,8 +129,8 @@ public:
 class UserDataEffect : public Scaleform::Render::CacheEffect {
 public:
     UserDataEffect(Scaleform::Render::TreeCacheNode *, const Scaleform::Render::UserDataState &, Scaleform::Render::CacheEffect *);
-    virtual Scaleform::Render::StateType GetType() const;
-    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const;
+    virtual Scaleform::Render::StateType GetType() const { return Scaleform::Render::State_UserData; }
+    virtual Scaleform::Render::TreeCacheNode * GetSourceNode() const { return StartEntry.pSourceNode; }
     virtual bool Update(const Scaleform::Render::State *);
     virtual void ChainNext(Scaleform::Render::BundleEntryRange *, Scaleform::Render::BundleEntryRange *);
     virtual void GetRange(Scaleform::Render::BundleEntryRange *);

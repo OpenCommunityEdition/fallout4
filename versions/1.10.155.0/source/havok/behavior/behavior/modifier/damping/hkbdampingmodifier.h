@@ -15,14 +15,9 @@ struct hkInternalClassMember;
 
 class hkbDampingModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDampingModifier);
     static const hkClass & staticClass();
-    hkbDampingModifier(hkFinishLoadedObjectFlag);
+    hkbDampingModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     hkbDampingModifier(const hkbDampingModifier &);
     hkbDampingModifier();
     virtual void activate(const hkbContext &);

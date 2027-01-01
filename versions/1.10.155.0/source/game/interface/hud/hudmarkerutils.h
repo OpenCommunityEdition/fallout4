@@ -42,6 +42,12 @@ public:
     void UpdateLocationMarkers();
     void UpdateEnemyMarkers();
     void ClearParamList();
+
+    template <class MarkerArena>
+    void CopyOutHUDMarkerData(MarkerArena &arDestination) const {
+        HUDMarkerDataA.CopyTo(arDestination);
+    }
+
 private:
     CalculateCompassMarkersFunctor & operator=(const CalculateCompassMarkersFunctor &);
 protected:

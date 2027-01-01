@@ -75,7 +75,7 @@ public:
         float CubeMapIndex;  // 0x60
     };
     typedef BSTSmartPointer<BSCombinedTriShape::TextureFileNameArray, BSTSmartPointerIntrusiveRefCount> TextureFileNameArraySmartPtr;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSCombinedTriShape * pkDest, NiCloningProcess & kCloning);
     virtual void LoadBinary(NiStream & kStream);
@@ -87,17 +87,17 @@ public:
     BSCombinedTriShape(void * apRendererData, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount, unsigned int auiTriangleCount, unsigned int auiNumObjects, unsigned int auiMaterialSize, void * apMaterialData, BSGraphics::Texture ** apEnvMapTextures);
     BSCombinedTriShape();
     virtual ~BSCombinedTriShape();
-    BSGraphics::StructuredBuffer * QDynamicDataBuffer() const;
-    BSGraphics::StructuredBuffer * QMaterialDataBuffer() const;
+    BSGraphics::StructuredBuffer * QDynamicDataBuffer() const { return pDynamicData; }
+    BSGraphics::StructuredBuffer * QMaterialDataBuffer() const { return pMaterialData; }
     void SetTextureFileName(unsigned int aType, unsigned int aIndex, const BSFixedString & arFileName);
     const NiTexture * GetNiTexture(BSCombinedTriShape::TexTypes aTexType) const;
     NiTexture * GetNiTexture(BSCombinedTriShape::TexTypes aTexType);
     void SetParentNode(const NiNode * aNode, unsigned int i);
     void SetModelBound(const NiBound & aBound, unsigned int i);
     const BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator> & QWorldDatas() const;
-    BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator> & QWorldDatas();
-    virtual BSCombinedTriShape * IsBSCombinedTriShape();
-    const unsigned int QNumObjects() const;
+    BSTArray<BSCombinedTriShape::WorldData, BSTArrayHeapAllocator> & QWorldDatas() { return WorldDatas; }
+    virtual BSCombinedTriShape * IsBSCombinedTriShape() { return this; }
+    const unsigned int QNumObjects() const { return uiNumObjects; }
     BSGraphics::Texture * GetEnvMapTexture(unsigned int idx);
     void CheckModelBounds();
     void UpdateMaterialData(BSCombinedTriShape::TextureArrayInfo & arInfos);

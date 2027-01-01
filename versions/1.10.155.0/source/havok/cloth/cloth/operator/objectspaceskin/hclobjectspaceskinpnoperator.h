@@ -15,15 +15,13 @@ struct hkInternalClassMember;
 
 class hclObjectSpaceSkinPNOperator : public hclObjectSpaceSkinOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclObjectSpaceSkinPNOperator);
     static const hkClass & staticClass();
-    hclObjectSpaceSkinPNOperator(hkFinishLoadedObjectFlag);
-    hclObjectSpaceSkinPNOperator();
+
+    hclObjectSpaceSkinPNOperator(hkFinishLoadedObjectFlag flag)
+        : hclObjectSpaceSkinOperator(flag), m_localPNs(flag), m_localUnpackedPNs(flag) {}
+
+    hclObjectSpaceSkinPNOperator() : hclObjectSpaceSkinOperator(HCL_OPERATOR_OBJECTSPACE_SKIN_PN) {}
     virtual ~hclObjectSpaceSkinPNOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

@@ -1,7 +1,8 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/system/io/reader/hkstreamreader.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 
 class hkBool;
 class hkClass;
@@ -9,17 +10,12 @@ class hkMemoryAllocator;
 class hkMemoryTrack;
 struct hkContainerHeapAllocator;
 struct hkResult;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkArrayBase;
 
 class hkMemoryTrack {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMemoryTrack);
     hkMemoryTrack(int);
     ~hkMemoryTrack();
     void clear();
@@ -28,14 +24,14 @@ public:
     void appendByMove(hkMemoryTrack *);
     int getSize() const;
     int getAvailable() const;
-    int getNumBytesRead() const;
+    int getNumBytesRead() const { return m_numBytesRead; }
     bool hasReadAllData() const;
     void read(void *, int);
-    int m_numBytesPerSector;  // 0x0
-    int m_numBytesLastSector;  // 0x4
-    int m_numBytesRead;  // 0x8
-    int m_numSectorsUnloaded;  // 0xc
-    hkArray<unsigned char *, hkContainerHeapAllocator> m_sectors;  // 0x10
+    int m_numBytesPerSector;
+    int m_numBytesLastSector;
+    int m_numBytesRead;
+    int m_numSectorsUnloaded;
+    hkArray<unsigned char *, hkContainerHeapAllocator> m_sectors;
 };
 
 class hkMemoryTrackStreamWriter : public hkStreamWriter {
@@ -45,13 +41,8 @@ public:
         TRACK_BORROW,
     };
     virtual void clear();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMemoryTrackStreamWriter(hkMemoryTrack *, hkMemoryTrackStreamWriter::TrackOwnership);
+    HK_DECLARE_CLASS_ALLOCATOR(hkMemoryTrackStreamWriter);
+    hkMemoryTrackStreamWriter(hkMemoryTrack *, TrackOwnership);
     virtual ~hkMemoryTrackStreamWriter();
     virtual int write(const void *, int);
     virtual hkBool isOk() const;
@@ -59,8 +50,8 @@ public:
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const;
 protected:
-    hkMemoryTrack * m_track;  // 0x10
-    hkMemoryTrackStreamWriter::TrackOwnership m_ownerShip;  // 0x18
+    hkMemoryTrack *m_track;
+    TrackOwnership m_ownerShip;
 };
 
 class hkMemoryTrackStreamReader : public hkStreamReader {
@@ -70,22 +61,17 @@ public:
         MEMORY_TAKE,
         MEMORY_INPLACE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMemoryTrackStreamReader(const hkMemoryTrack *, hkMemoryTrackStreamReader::MemoryType, bool);
+    HK_DECLARE_CLASS_ALLOCATOR(hkMemoryTrackStreamReader);
+    hkMemoryTrackStreamReader(const hkMemoryTrack *, MemoryType, bool);
     virtual ~hkMemoryTrackStreamReader();
     virtual int read(void *, int);
     virtual int skip(int);
     virtual hkBool isOk() const;
 protected:
-    const hkMemoryTrack * m_track;  // 0x10
-    int m_overflowOffset;  // 0x18
-    hkMemoryTrackStreamReader::MemoryType m_memType;  // 0x1c
-    bool m_unloadSectorsAfterRead;  // 0x20
+    const hkMemoryTrack *m_track;
+    int m_overflowOffset;
+    MemoryType m_memType;
+    bool m_unloadSectorsAfterRead;
 };
 
 class hkArrayStreamWriter : public hkStreamWriter {
@@ -95,27 +81,22 @@ public:
         ARRAY_BORROW,
     };
     virtual void clear();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkArrayStreamWriter);
     void nullTerminate();
-    void * getData();
+    void *getData();
     int getDataSize();
-    hkArrayStreamWriter(hkArrayBase<char> *, hkMemoryAllocator &, hkArrayStreamWriter::ArrayOwnership);
-    hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator> *, hkArrayStreamWriter::ArrayOwnership);
+    hkArrayStreamWriter(hkArrayBase<char> *, hkMemoryAllocator &, ArrayOwnership);
+    hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator> *, ArrayOwnership);
     virtual ~hkArrayStreamWriter();
     virtual int write(const void *, int);
     virtual hkBool isOk() const;
     virtual hkBool seekTellSupported() const;
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
-    virtual int tell() const;
-    virtual const hkClass * getClassType() const;
+    virtual int tell() const { return m_offset; }
+    virtual const hkClass *getClassType() const;
 protected:
-    hkArrayBase<char> * m_arr;  // 0x10
-    hkMemoryAllocator & m_allocator;  // 0x18
-    int m_offset;  // 0x20
-    hkArrayStreamWriter::ArrayOwnership m_ownerShip;  // 0x24
+    hkArrayBase<char> *m_arr;
+    hkMemoryAllocator &m_allocator;
+    int m_offset;
+    ArrayOwnership m_ownerShip;
 };

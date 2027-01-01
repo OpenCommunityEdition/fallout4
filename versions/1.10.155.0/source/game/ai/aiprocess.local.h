@@ -17,7 +17,7 @@ template <class T> class BSSimpleList;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace AIProcessPriv { class AddIfHelper; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum BOOL_BITS {
     BOOL_ACTIVATED_PACK_TARGET = 1,
@@ -40,18 +40,18 @@ struct EvaluateGenericLocation_Results {
 };
 
 class EvaluateInventoryFunctor {
-    EvaluateInventoryFunctor(const `anonymous-namespace'::EvaluateInventoryFunctor &);
+    EvaluateInventoryFunctor(const EvaluateInventoryFunctor &);
 public:
-    EvaluateInventoryFunctor(`anonymous-namespace'::EvaluateGenericLocation_Results &);
+    EvaluateInventoryFunctor(EvaluateGenericLocation_Results &);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
     bool QShouldAdd() const;
 private:
-    `anonymous-namespace'::EvaluateInventoryFunctor & operator=(const `anonymous-namespace'::EvaluateInventoryFunctor &);
-    `anonymous-namespace'::EvaluateGenericLocation_Results & rResults;  // 0x0
+    EvaluateInventoryFunctor & operator=(const EvaluateInventoryFunctor &);
+    EvaluateGenericLocation_Results & rResults;  // 0x0
     bool bShouldAdd;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace AIProcessPriv {
 
@@ -68,14 +68,14 @@ private:
 
 }  // namespace AIProcessPriv
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SearchEquippedItemsFunctor {
     bool operator()(const EquippedItem &, const EquippedItem &) const;
     bool operator()(const EquippedItem &, const BGSEquipSlot *) const;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class BuildMultiTargetObjectListFunctor {
     BuildMultiTargetObjectListFunctor(const BuildMultiTargetObjectListFunctor &);

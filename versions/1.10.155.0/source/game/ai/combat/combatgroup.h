@@ -54,8 +54,8 @@ public:
     bool QFlags(int) const;
     void SetFlag(int aFlags, bool abValue);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
-    float QWeightedDPS() const;
-    float QCombatStrength() const;
+    float QWeightedDPS() const { return fWeightedDPS; }
+    float QCombatStrength() const { return fCombatStrength; }
     void ClearCombatStrength();
     void MergeData(const CombatActor & arCombatActor);
     void SaveGame(BGSSaveGameBuffer *, const CombatGroup *) const;
@@ -80,11 +80,11 @@ public:
     };
     CombatTarget(Actor * apActor);
     CombatTarget();
-    const BGSWorldLocation & QLastKnownLocation() const;
+    const BGSWorldLocation & QLastKnownLocation() const { return LastKnownLocation; }
     const BGSWorldLocation & QLastDetectedLocation() const;
     const BGSWorldLocation & QLastSeenLocation() const;
-    const BGSWorldLocation & QLastAttackLocation() const;
-    const BGSWorldLocation & QLastDetectedEventLocation() const;
+    const BGSWorldLocation & QLastAttackLocation() const { return LastAttackLocation; }
+    const BGSWorldLocation & QLastDetectedEventLocation() const { return LastDetectedEventLocation; }
     AITimeStamp QLastKnownTimeStamp() const;
     AITimeStamp QLastDetectedTimeStamp() const;
     AITimeStamp QLastSeenTimeStamp() const;
@@ -92,7 +92,7 @@ public:
     AITimeStamp QLastDetectedEventTimeStamp() const;
     AITimeStamp QLastSuspectedTimeStamp() const;
     AITimeStamp QLostTimeStamp() const;
-    unsigned short QAttackerCount() const;
+    unsigned short QAttackerCount() const { return usAttackerCount; }
     void SetLastKnownLocation(const BGSWorldLocation & arKnownLocation);
     void SetLastDetectedLocation(const BGSWorldLocation & arDetectedLocation);
     void SetLastSeenLocation(const BGSWorldLocation & arSeenLocation, const BGSWorldLocation & arVisibleLocation);
@@ -171,9 +171,9 @@ public:
     CombatSearchLocation(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, const BGSWorldLocation & arWorldLoc, CombatSearchLocation::TYPE aeType, float afRadius, AITimeStamp afTimeStamp);
     CombatSearchLocation();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
-    CombatSearchLocation::TYPE QType() const;
-    float QRadius() const;
-    const BGSWorldLocation & QLocation() const;
+    CombatSearchLocation::TYPE QType() const { return eType; }
+    float QRadius() const { return fRadius; }
+    const BGSWorldLocation & QLocation() const { return WorldLoc; }
     AITimeStamp QTimeStamp() const;
     float GetBaseScore() const;
     float GetScore() const;
@@ -224,7 +224,7 @@ public:
     CombatCluster * Clone() const;
     bool CheckStraightLine(const NiPoint3 & arStart, NiPoint3 & arEnd) const;
     NiPoint3 GetPosition(const NiPoint3 & arLocation) const;
-    const CombatMathUtilities::Box & QBox() const;
+    const CombatMathUtilities::Box & QBox() const { return Box; }
     const NiPoint3 & QCenter() const;
     float QHeading() const;
     unsigned int QMemberCount() const;
@@ -271,11 +271,11 @@ public:
     void RemoveAllMembers();
     bool IsEmpty() const;
     bool IsLoaded() const;
-    bool QInitialized() const;
+    bool QInitialized() const { return uiInitializedMemberCount > 0; }
     float QDuration() const;
     unsigned int GetMemberCount() const;
     unsigned int GetTargetCount() const;
-    CombatBlackboard * QCombatBlackboard() const;
+    CombatBlackboard * QCombatBlackboard() const { return pCombatBlackboard; }
     void IncrementAttackerCount(Actor * apTarget);
     void DecrementAttackerCount(Actor * apTarget);
     static bool MergeGroups(CombatGroup * apCombatGroup1, CombatGroup * apCombatGroup2);
@@ -286,10 +286,10 @@ public:
     void DisplayGroupDebugText(CombatDebugText & arDebugText) const;
     void DisplaySimpleSearchDebugText(const CombatDebugText & arDebugText) const;
     void CreateDebugGeometry(BSGeometryConstructor & arConstructor) const;
-    unsigned int GetCombatGroupNum() const;
-    void SetCombatGroupNum(unsigned int auiGroupNum);
-    unsigned int GetCombatGroupID() const;
-    void SetCombatGroupID(unsigned int auiGroupID);
+    unsigned int GetCombatGroupNum() const { return uiGroupNum; }
+    void SetCombatGroupNum(unsigned int auiGroupNum) { uiGroupNum = auiGroupNum; }
+    unsigned int GetCombatGroupID() const { return uiGroupID; }
+    void SetCombatGroupID(unsigned int auiGroupID) { uiGroupID = auiGroupID; }
     void GetGroupName(char * apName, unsigned int auiSize) const;
     const NiColorA & GetGroupColor() const;
     DETECTION_PRIORITY UpdateDetection(Actor * apMember, Actor * apTarget, const DetectionState * apDetectionState);
@@ -358,19 +358,21 @@ public:
     CombatTarget * GetCombatTargetForActor(Actor * apActor);
     const CombatTarget * GetCombatTarget(unsigned int auiIndex) const;
     CombatTarget * GetCombatTarget(unsigned int auiIndex);
-    const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & GetSearchLOSGridMap() const;
+    const BSTSmartPointer<BSPathingLOSGridMap, BSTSmartPointerIntrusiveRefCount> & GetSearchLOSGridMap() const {
+        return spPathingLOSGridMap;
+    }
     void UpdateSearch();
     void UpdateSearchLocations();
     void StartSearch();
     void ComputeSearchArea();
     bool UpdateSearchArea();
-    const BGSWorldLocation & GetSearchCenter() const;
+    const BGSWorldLocation & GetSearchCenter() const { return SearchCenter; }
     void BuildSearchTeleportDoorArray();
     void ClearSearch();
     void SetSearchingMember(Actor * apMember);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetSearchingMember() const;
     bool IsMemberSearching() const;
-    bool IsSearching() const;
+    bool IsSearching() const { return uiSearchCount > 0; }
     bool FindSearchLocation(Actor * apMember, unsigned int auiMinPriority, CombatSearchLocation & arSearchLocation, float afMinTime, float afMaxTime) const;
     void InvestigatedSearchLocation(const BGSWorldLocation & arLocation);
     void AddSearchLocation(Actor * apActor, const BGSWorldLocation & arLocation, CombatSearchLocation::TYPE aeType, float afRadius, float afTime);
@@ -390,12 +392,12 @@ public:
     float GetTargetTotalHealth();
     float GetTargetWeightedDPS();
     float GetTargetCombatStrength();
-    char GetCombatMusicState() const;
-    void SetCombatMusicState(char acCombatMusicState);
-    bool ShouldPlayCombatMusic() const;
+    char GetCombatMusicState() const { return cCombatMusicState; }
+    void SetCombatMusicState(char acCombatMusicState) { cCombatMusicState = acCombatMusicState; }
+    bool ShouldPlayCombatMusic() const { return cCombatMusicState == 1; }
     const AITimer * GetCombatMusicUpdateTimer() const;
     void ChangeMemberProcessLevel(Actor * apMember, PROCESS_TYPE aeOldLevel, PROCESS_TYPE aeNewLevel) const;
-    BSReadWriteLock & QLock() const;
+    BSReadWriteLock & QLock() const { return Lock; }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void FinishLoadGame(BGSLoadGameBuffer *);

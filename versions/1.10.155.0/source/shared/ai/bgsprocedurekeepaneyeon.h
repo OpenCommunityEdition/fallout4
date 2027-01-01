@@ -12,13 +12,15 @@ class CustomActorPackageData;
 class IAIWorldLocation;
 class IProcedureTreeExecState;
 
-class BGSProcedureKeepAnEyeOn : public BGSProcedureTyped<BGSProcedureBase, &kProcedureKeepAnEyeOnParamTypes> {
+extern const BGSProcedureParamInfo kProcedureKeepAnEyeOnParamTypes[];
+
+class BGSProcedureKeepAnEyeOn : public BGSProcedureTyped<BGSProcedureBase, kProcedureKeepAnEyeOnParamTypes> {
 public:
-    BGSProcedureKeepAnEyeOn();
-    virtual ~BGSProcedureKeepAnEyeOn();
+    BGSProcedureKeepAnEyeOn() {}
+    virtual ~BGSProcedureKeepAnEyeOn() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     static void InitSDM();
 private:
     void ProcessHigh(BGSProcessContext & arContext) const;
@@ -28,7 +30,7 @@ private:
 
 class BGSProcedureKeepAnEyeOnExecState : public BGSTypedItem<BGSProcedureKeepAnEyeOnExecState, IProcedureTreeExecState> {
 public:
-    BGSProcedureKeepAnEyeOnExecState();
+    BGSProcedureKeepAnEyeOnExecState() : pObservationLoc(0), pEndPursuitLoc(0) {}
     virtual ~BGSProcedureKeepAnEyeOnExecState();
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

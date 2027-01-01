@@ -14,7 +14,7 @@ namespace BSGraphics { class IndexBuffer; }
 
 class BSMultiIndexTriShape : public BSTriShape {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSMultiIndexTriShape * pkDest, NiCloningProcess & kCloning);
     BSMultiIndexTriShape();
@@ -24,20 +24,25 @@ public:
     void RemoveAdditionalTriList();
     void CloneAdditionalShaderProperty(BSShaderProperty * apSourceProperty);
     virtual BSMultiIndexTriShape * IsMultiIndexTriShape();
-    BSGraphics::IndexBuffer * GetAddIB() const;
-    int GetAddPrimitiveCount() const;
-    const NiPointer<BSShaderProperty> & QAdditionalShaderProperty() const;
+    BSGraphics::IndexBuffer * GetAddIB() const { return pAltIndexBuffer; }
+    int GetAddPrimitiveCount() const { return uiAltPrimCount; }
+    const NiPointer<BSShaderProperty> & QAdditionalShaderProperty() const { return spAdditionalShaderProperty; }
     void SetAdditionalShaderProperty(BSShaderProperty * apProperty);
     void SetUseAdditionalTriList(bool);
     bool QUseAdditionalTriList() const;
-    const DirectX::XMFLOAT4X4 & QMaterialProjection() const;
+    const DirectX::XMFLOAT4X4 & QMaterialProjection() const { return MaterialProjection; }
     void SetMaterialProjection(const DirectX::XMFLOAT4X4 & arProj);
-    const NiColorA & QMaterialParams() const;
-    void SetMaterialParams(const NiColorA & arParams);
-    float QMaterialScale() const;
+    const NiColorA & QMaterialParams() const { return fMaterialParams; }
+    void SetMaterialParams(const NiColorA & arParams) {
+        fMaterialParams.r = arParams.r;
+        fMaterialParams.g = arParams.g;
+        fMaterialParams.b = arParams.b;
+        fMaterialParams.a = arParams.a;
+    }
+    float QMaterialScale() const { return fMaterialScale; }
     void SetMaterialScale(float afScale);
-    float QNormalDampener() const;
-    void SetNormalDampener(float afDampen);
+    float QNormalDampener() const { return fNormalDampener; }
+    void SetNormalDampener(float afDampen) { fNormalDampener = afDampen; }
     void SetFadeNode(BSFadeNode * apFadeNode);
     static const NiRTTI ms_RTTI;
 protected:

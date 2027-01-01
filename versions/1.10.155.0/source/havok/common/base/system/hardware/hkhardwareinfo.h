@@ -1,6 +1,7 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/object/hksingleton.h"
+#include "havok/common/base/object/hksingleton.h"
 
 class hkHardwareInfo;
 
@@ -33,17 +34,12 @@ public:
         DUMMY,
         NUM_CPU_FEATURES,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkHardwareInfo);
     hkHardwareInfo();
-    static bool hasFeatureSet(hkHardwareInfo::CpuFeature f0, hkHardwareInfo::CpuFeature f1, hkHardwareInfo::CpuFeature f2, hkHardwareInfo::CpuFeature f3);
+    static bool hasFeatureSet(CpuFeature f0, CpuFeature f1, CpuFeature f2, CpuFeature f3);
     static int getNumHardwareThreads();
     static int calcNumHardwareThreads();
 protected:
-    int m_numHardwareThreads;  // 0x10
-    unsigned int m_cpuFeatures;  // 0x14
+    int m_numHardwareThreads;
+    unsigned int m_cpuFeatures;
 };

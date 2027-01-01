@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SamplerChunk {
     unsigned int uiManufacturer;  // 0x0
@@ -42,8 +42,8 @@ struct RiffChunkHeader {
 };
 
 struct BaseRiffChunkHeader {
-    `anonymous-namespace'::RiffChunkHeader Hdr;  // 0x0
+    RiffChunkHeader Hdr;  // 0x0
     unsigned int RiffType;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

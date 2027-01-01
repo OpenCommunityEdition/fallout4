@@ -1,5 +1,10 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_gc.h"
+#include "scaleform/gfx/gfx_asstring.h"
+#include "scaleform/gfx/gfx_asutils.h"
+#include "scaleform/kernel/sf_alg.h"
+#include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 namespace Scaleform { class StringBuffer; }
@@ -19,19 +24,22 @@ namespace AS3 {
 
 class CheckResult {
 public:
-    CheckResult(const Scaleform::GFx::AS3::CheckResult &);
-    CheckResult(bool);
-    ~CheckResult();
-    void DoNotCheck() const;
-    operator bool() const;
-    bool operator==(bool) const;
-    bool operator!() const;
+    CheckResult(const CheckResult &other) : Result(other.Result) { }
+    CheckResult(bool v) : Result(v) { }
+    ~CheckResult() { }
+    void DoNotCheck() const { }
+    operator bool() const { return Result; }
+    bool operator==(bool v) const { return Result == v; }
+    bool operator!() const { return Result == false; }
 private:
-    Scaleform::GFx::AS3::CheckResult & operator=(const Scaleform::GFx::AS3::CheckResult &);
+    CheckResult &operator=(const CheckResult &);
 public:
-    Scaleform::GFx::AS3::CheckResult & operator=(bool);
+    CheckResult &operator=(bool v) {
+        Result = v;
+        return *this;
+    }
 private:
-    bool Result;  // 0x0
+    bool Result;
 };
 
 enum TCodeType {
@@ -41,33 +49,37 @@ enum TCodeType {
 };
 
 struct ThunkInfo {
-    typedef void (*TThunkFunc)(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::AS3::Abc::NamespaceKind GetNsKind() const;
-    Scaleform::GFx::AS3::TCodeType GetCodeType() const;
-    unsigned __int64 GetMinArgNum() const;
-    unsigned __int64 GetMaxArgNum() const;
-    unsigned __int64 GetDefArgNum() const;
-    bool HasEllipsis() const;
-    const Scaleform::GFx::AS3::TypeInfo * GetResultType() const;
-    static void EmptyFunc(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
-    void (*Method)(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);  // 0x0
-    const Scaleform::GFx::AS3::TypeInfo ** ArgType;  // 0x8
-    const char * Name;  // 0x10
-    const char * NamespaceName;  // 0x18
-    unsigned __int64 NsKind : 4;  // 0x20
-    unsigned __int64 CodeType_ : 2;  // 0x20
-    unsigned __int64 MinArgNum_ : 3;  // 0x20
-    unsigned __int64 MaxArgNum_ : 12;  // 0x20
-    unsigned __int64 Ellipsis_ : 1;  // 0x20
-    unsigned __int64 DefArgNum_ : 10;  // 0x20
-    const Scaleform::GFx::AS3::Abc::ConstValue * DefArgValue;  // 0x28
+    typedef void (*TThunkFunc)(const ThunkInfo &, VM &, const Value &, Value &, unsigned, const Value *);
+    Abc::NamespaceKind GetNsKind() const { return Abc::NamespaceKind(NsKind); }
+    TCodeType GetCodeType() const { return TCodeType(CodeType_); }
+    UPInt GetMinArgNum() const { return MinArgNum_; }
+    UPInt GetMaxArgNum() const { return MaxArgNum_; }
+    UPInt GetDefArgNum() const { return DefArgNum_; }
+    bool HasEllipsis() const { return Ellipsis_ == 1; }
+    const TypeInfo *GetResultType() const { return *ArgType; }
+    static void EmptyFunc(const ThunkInfo &, VM &, const Value &, Value &, unsigned, const Value *);
+    void (*Method)(const ThunkInfo &, VM &, const Value &, Value &, unsigned, const Value *);
+    const TypeInfo **ArgType;
+    const char *Name;
+    const char *NamespaceName;
+    UPInt NsKind : 4;
+    UPInt CodeType_ : 2;
+    UPInt MinArgNum_ : 3;
+    UPInt MaxArgNum_ : 12;
+    UPInt Ellipsis_ : 1;
+    UPInt DefArgNum_ : 10;
+    const Abc::ConstValue *DefArgValue;
 };
 
 enum StrongRefType {
     StrongRefValue,
 };
 
+bool StrictEqual(const Value &l, const Value &r);
+
 class Value {
+    friend class STPtr;
+
 public:
     enum NotRefCountedType {
         NotRefCounted,
@@ -111,338 +123,585 @@ public:
         ObjectTagMask = 6,
     };
     struct HashFunctor {
-        static unsigned __int64 SDBM_Hash(const void *, unsigned __int64, unsigned __int64);
-        unsigned __int64 operator()(const Scaleform::GFx::AS3::Value &) const;
+        static UPInt SDBM_Hash(const void *, UPInt, UPInt);
+        UPInt operator()(const Value &) const;
     };
     union Extra {
-        Extra(Scaleform::GFx::AS3::WeakProxy *);
-        Extra();
-        Scaleform::GFx::AS3::WeakProxy * pWeakProxy;  // 0x0
+        Extra(WeakProxy *proxy) : pWeakProxy(proxy) { }
+        Extra() : pWeakProxy(0) { }
+        WeakProxy *pWeakProxy;
     };
     union V1U {
         union {
-            bool VBool;  // 0x0
-            long VInt;  // 0x0
-            unsigned long VUInt;  // 0x0
-            Scaleform::GFx::ASStringNode * VStr;  // 0x0
-            Scaleform::GFx::AS3::Object * VObj;  // 0x0
-            Scaleform::GFx::AS3::Class * VClass;  // 0x0
-            Scaleform::GFx::AS3::Instances::Function * VFunct;  // 0x0
-            const Scaleform::GFx::AS3::ThunkInfo * VThunk;  // 0x0
-            Scaleform::GFx::AS3::Instances::ThunkFunction * VThunkFunct;  // 0x0
-            Scaleform::GFx::AS3::Instances::fl::Namespace * VNs;  // 0x0
-            Scaleform::GFx::AS3::InstanceTraits::Traits * ITr;  // 0x0
-            Scaleform::GFx::AS3::ClassTraits::Traits * CTr;  // 0x0
+            bool VBool;
+            long VInt;
+            unsigned long VUInt;
+            ASStringNode *VStr;
+            Object *VObj;
+            Class *VClass;
+            Instances::Function *VFunct;
+            const ThunkInfo *VThunk;
+            Instances::ThunkFunction *VThunkFunct;
+            Instances::fl::Namespace *VNs;
+            InstanceTraits::Traits *ITr;
+            ClassTraits::Traits *CTr;
         };
     };
     union V2U {
         union {
-            Scaleform::GFx::AS3::Object * VObj;  // 0x0
-            const Scaleform::GFx::AS3::Traits * pTraits;  // 0x0
+            Object *VObj;
+            const Traits *pTraits;
         };
     };
     struct VStruct {
-        Scaleform::GFx::AS3::Value::V1U _1;  // 0x0
-        Scaleform::GFx::AS3::Value::V2U _2;  // 0x8
+        V1U _1;
+        V2U _2;
     };
     union VU {
-        VU(long, const Scaleform::GFx::AS3::Traits &);
-        VU(Scaleform::GFx::AS3::Object *, long);
-        VU(Scaleform::GFx::AS3::Object *, const Scaleform::GFx::AS3::ThunkInfo &);
-        VU(Scaleform::GFx::AS3::ClassTraits::Traits &);
-        VU(Scaleform::GFx::AS3::InstanceTraits::Traits &);
-        VU(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-        VU(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-        VU(const Scaleform::GFx::AS3::ThunkInfo &);
-        VU(Scaleform::GFx::AS3::Instances::Function *);
-        VU(Scaleform::GFx::AS3::Class *);
-        VU(Scaleform::GFx::AS3::Object *);
-        VU(Scaleform::GFx::ASStringNode *);
-        VU(double);
-        VU(float);
-        VU(unsigned long);
-        VU(long);
-        VU(bool);
-        VU();
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        // TODO operator <type>: its parameters differ between instantiations
-        Scaleform::GFx::AS3::Instances::Function * GetFunct() const;
-        const Scaleform::GFx::AS3::ThunkInfo & GetThunkFunct() const;
-        const Scaleform::GFx::AS3::Traits & GetTraits() const;
+        VU(long v, const Traits &tr) {
+            VS._2.pTraits = &tr;
+            VS._1.VInt = v;
+        }
+
+        VU(Object *_this, long v) {
+            VS._2.VObj = _this;
+            VS._1.VInt = v;
+        }
+
+        VU(Object *_this, const ThunkInfo &v) {
+            VS._2.VObj = _this;
+            VS._1.VThunk = &v;
+        }
+
+        VU(ClassTraits::Traits &v) { VS._1.CTr = &v; }
+        VU(InstanceTraits::Traits &v) { VS._1.ITr = &v; }
+        VU(Instances::fl::Namespace *v) { VS._1.VNs = v; }
+        VU(Instances::ThunkFunction *v) { VS._1.VThunkFunct = v; }
+        VU(const ThunkInfo &v) { VS._1.VThunk = &v; }
+        VU(Instances::Function *v) { VS._1.VFunct = v; }
+        VU(Class *v) { VS._1.VClass = v; }
+        VU(Object *v) { VS._1.VObj = v; }
+        VU(ASStringNode *v) { VS._1.VStr = v; }
+        VU(double v) { VNumber = v; }
+        VU(float v) { VNumber = v; }
+        VU(unsigned long v) { VS._1.VUInt = v; }
+        VU(long v) { VS._1.VInt = v; }
+        VU(bool v) { VS._1.VBool = v; }
+        VU() { }
+        operator bool &() { return VS._1.VBool; }
+        operator bool() const { return VS._1.VBool; }
+        operator long &() { return VS._1.VInt; }
+        operator long() const { return VS._1.VInt; }
+        operator unsigned long &() { return VS._1.VUInt; }
+        operator unsigned long() const { return VS._1.VUInt; }
+        operator UPInt() const { return VS._1.VUInt; }
+        operator double &() { return VNumber; }
+        operator double() const { return VNumber; }
+        operator ASStringNode *() const { return VS._1.VStr; }
+        operator Object *() const { return VS._1.VObj; }
+        operator Class *() const { return VS._1.VClass; }
+        operator Instances::Function *() const { return VS._1.VFunct; }
+        operator const ThunkInfo &() const { return *VS._1.VThunk; }
+        operator Instances::ThunkFunction *() const { return VS._1.VThunkFunct; }
+        operator Instances::fl::Namespace *() const { return VS._1.VNs; }
+        Instances::Function *GetFunct() const { return VS._1.VFunct; }
+        const ThunkInfo &GetThunkFunct() const { return *VS._1.VThunk; }
+        const Traits &GetTraits() const { return *VS._2.pTraits; }
         union {
-            double VNumber;  // 0x0
-            Scaleform::GFx::AS3::Value::VStruct VS;  // 0x0
+            double VNumber;
+            Value::VStruct VS;
         };
     };
     typedef double Number;
-    Value(Scaleform::GFx::AS3::Object *, const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::PickType);
-    Value(Scaleform::GFx::AS3::Value &, Scaleform::PickType);
-    Value(Scaleform::GFx::AS3::ClassTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
-    Value(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
-    Value(Scaleform::GFx::AS3::Object *, long, bool);
-    Value(Scaleform::GFx::AS3::Object *, const Scaleform::GFx::AS3::ThunkInfo &);
-    Value(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    Value(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    Value(Scaleform::GFx::AS3::Instances::Function *);
-    Value(Scaleform::GFx::AS3::Class *);
-    Value(Scaleform::GFx::AS3::Object *);
-    Value(Scaleform::GFx::ASStringNode *);
-    Value(const Scaleform::GFx::ASString &);
-    Value(const Scaleform::GFx::AS3::ThunkInfo &);
-    Value(double);
-    Value(float);
-    Value(unsigned long);
-    Value(unsigned __int64);
-    Value(long);
-    Value(bool);
-    Value(long, const Scaleform::GFx::AS3::Traits &, Scaleform::GFx::AS3::Value::KindType);
-    Value(Scaleform::GFx::AS3::Abc::MiInd, const Scaleform::GFx::AS3::Traits &);
-    Value();
-    Value(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::StrongRefType);
-    Value(Scaleform::GFx::AS3::VSBase &);
-    Value(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value::NotRefCountedType);
-    Value(const Scaleform::GFx::AS3::Value &);
-    ~Value();
-    void Assign(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    void Assign(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    void Assign(Scaleform::GFx::AS3::Instances::Function *);
-    void Assign(Scaleform::GFx::AS3::Class *);
-    void Assign(Scaleform::GFx::AS3::Object *);
-    void Assign(Scaleform::GFx::ASStringNode *);
-    void Assign(const Scaleform::GFx::ASString &);
-    void Assign(const Scaleform::GFx::AS3::ThunkInfo &);
-    void Assign(double);
-    void Assign(unsigned long);
-    void Assign(long);
-    void Assign(bool);
-    void Assign(const Scaleform::GFx::AS3::Value &);
-    void AssignUnsafe(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    void AssignUnsafe(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    void AssignUnsafe(Scaleform::GFx::AS3::Instances::Function *);
-    void AssignUnsafe(Scaleform::GFx::AS3::Class *);
-    void AssignUnsafe(Scaleform::GFx::AS3::Object *);
-    void AssignUnsafe(Scaleform::GFx::ASStringNode *);
-    void AssignUnsafe(const Scaleform::GFx::ASString &);
-    void AssignUnsafe(const Scaleform::GFx::AS3::ThunkInfo &);
-    void AssignUnsafe(double);
-    void AssignUnsafe(unsigned long);
-    void AssignUnsafe(long);
-    void AssignUnsafe(bool);
-    void AssignUnsafe(const Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::AS3::Value & operator=(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    Scaleform::GFx::AS3::Value & operator=(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    Scaleform::GFx::AS3::Value & operator=(Scaleform::GFx::AS3::Instances::Function *);
-    Scaleform::GFx::AS3::Value & operator=(Scaleform::GFx::AS3::Class *);
-    Scaleform::GFx::AS3::Value & operator=(Scaleform::GFx::AS3::Object *);
-    Scaleform::GFx::AS3::Value & operator=(Scaleform::GFx::ASStringNode *);
-    Scaleform::GFx::AS3::Value & operator=(const Scaleform::GFx::ASString &);
-    Scaleform::GFx::AS3::Value & operator=(const Scaleform::GFx::AS3::ThunkInfo &);
-    Scaleform::GFx::AS3::Value & operator=(double);
-    Scaleform::GFx::AS3::Value & operator=(unsigned long);
-    Scaleform::GFx::AS3::Value & operator=(long);
-    Scaleform::GFx::AS3::Value & operator=(bool);
-    Scaleform::GFx::AS3::Value & operator=(const Scaleform::GFx::AS3::Value &);
-    void Pick(Scaleform::GFx::AS3::VSBase &);
-    void Pick(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    void Pick(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    void Pick(Scaleform::GFx::AS3::Instances::FunctionBase *);
-    void Pick(Scaleform::GFx::AS3::Instances::Function *);
-    void Pick(Scaleform::GFx::AS3::Class *);
-    void Pick(Scaleform::GFx::AS3::Object *);
-    void Pick(Scaleform::GFx::AS3::Value &);
-    void PickUnsafe(Scaleform::GFx::AS3::VSBase &);
-    void PickUnsafe(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    void PickUnsafe(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    void PickUnsafe(Scaleform::GFx::AS3::Instances::FunctionBase *);
-    void PickUnsafe(Scaleform::GFx::AS3::Instances::Function *);
-    void PickUnsafe(Scaleform::GFx::AS3::Class *);
-    void PickUnsafe(Scaleform::GFx::AS3::Object *);
-    void PickUnsafe(Scaleform::GFx::AS3::Value &);
-    void SetUndefined();
-    void SetUndefinedUnsafe();
-    void SetNull();
-    void SetNullUnsafe();
-    void SetBool(bool);
-    void SetBoolUnsafe(bool);
-    void SetSInt32(long);
-    void SetSInt32Unsafe(long);
-    void SetUPInt(unsigned __int64);
-    void SetUPIntUnsafe(unsigned __int64);
-    void SetUInt32(unsigned long);
-    void SetUInt32Unsafe(unsigned long);
-    void SetNumber(double);
-    void SetNumberUnsafe(double);
-    void SetWith(bool);
-    void SetWeakRef(bool);
-    void SetArtificialClass(bool);
-    void SetSuperCall(bool);
-    void Swap(Scaleform::GFx::AS3::Value &);
-    void SetTraceNullType(Scaleform::GFx::AS3::Value::TraceNullType);
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    const Scaleform::GFx::AS3::ThunkInfo & GetThunkFunct() const;
-    bool AsBool() const;
-    bool & AsBool();
-    long AsInt() const;
-    long & AsInt();
-    unsigned long AsUInt() const;
-    unsigned long & AsUInt();
-    double AsNumber() const;
-    double & AsNumber();
-    Scaleform::GFx::ASStringNode * AsStringNode() const;
-    Scaleform::GFx::ASString AsString() const;
-    Scaleform::GFx::AS3::Object * GetObjectA() const;
-    Scaleform::GFx::AS3::GASRefCountBase * GetGASRefCountBase() const;
-    Scaleform::GFx::AS3::Instances::fl::Namespace * GetNamespace() const;
-    Scaleform::GFx::AS3::Object * GetClosure() const;
-    Scaleform::GFx::AS3::GASRefCountBase ** AsGASRefCountBasePtrPtr() const;
-    Scaleform::GFx::AS3::GASRefCountBase ** AsClosurePtrPtr() const;
-    const Scaleform::GFx::AS3::Class & AsClass() const;
-    Scaleform::GFx::AS3::Class & AsClass();
-    const Scaleform::GFx::AS3::Instances::Function & AsFunction() const;
-    Scaleform::GFx::AS3::Instances::Function & AsFunction();
-    const Scaleform::GFx::AS3::ThunkInfo & AsThunk() const;
-    const Scaleform::GFx::AS3::Instances::ThunkFunction & AsThunkFunction() const;
-    const Scaleform::GFx::AS3::Instances::fl::Namespace & AsNamespace() const;
-    const Scaleform::GFx::AS3::Traits & GetTraits() const;
-    static const Scaleform::GFx::AS3::Value & GetUndefined();
-    static const Scaleform::GFx::AS3::Value & GetNull();
-    bool IsWeakRef() const;
+
+private:
+    enum {
+        kindMask = 0x1F,
+        valueTypeMask = 0x60,
+        valueTypeOffset = 5,
+        withMask = 0x100,
+        weakRefMask = 0x200,
+        artClassMask = 0x400,
+        superCallMask = 0x800
+    };
+
+public:
+    Value(Object *_this, const ThunkInfo &v, PickType) : Flags(kThunkClosure), value(_this, v) { }
+    Value(Value &other, PickType) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) { other.SetFlags(kUndefined); }
+    Value(ClassTraits::Traits &v, TraceNullType type = NullOrNot) : Flags(kClassTraits), value(v) {
+        SetTraceNullType(type);
+        SetWith(false);
+    }
+    Value(InstanceTraits::Traits &v, TraceNullType type = NullOrNot) : Flags(kInstanceTraits), value(v) {
+        SetTraceNullType(type);
+        SetWith(false);
+    }
+    Value(Object *_this, long v, bool superCall = false) : Flags(kVTableIndClosure), value(_this, v) {
+        AddRefClosure();
+        SetSuperCall(superCall);
+    }
+    Value(Object *_this, const ThunkInfo &v) : Flags(kThunkClosure), value(_this, v) { AddRefClosure(); }
+    Value(Instances::fl::Namespace *);
+    Value(Instances::ThunkFunction *);
+    Value(Instances::Function *);
+    Value(Class *);
+    Value(Object *);
+    Value(ASStringNode *);
+    Value(const ASString &);
+    Value(const ThunkInfo &v) : Flags(kThunk), value(v) { }
+    Value(double v) : Flags(kNumber), value(v) { }
+    Value(float v) : Flags(kNumber), value(v) { }
+    Value(unsigned long v) : Flags(kUInt), value(v) { }
+    Value(UPInt v) : Flags(kUInt), value((unsigned long)v) { }
+    Value(long v) : Flags(kInt), value(v) { }
+    Value(bool v) : Flags(kBoolean), value(v) { }
+    Value(long v, const Traits &tr, KindType kind = kVTableInd) : Flags(kind), value(v, tr) { }
+    Value(Abc::MiInd v, const Traits &tr) : Flags(kMethodInd), value(v.Get(), tr) { }
+    Value() : Flags(kUndefined) { }
+    Value(const Value &, StrongRefType);
+    Value(VSBase &);
+    Value(const Value &other, NotRefCountedType) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) { }
+    Value(const Value &other) : Flags(other.Flags), Bonus(other.Bonus), value(other.value) { other.AddRef(); }
+    ~Value() { Release(); }
+    void Assign(Instances::fl::Namespace *);
+    void Assign(Instances::ThunkFunction *);
+    void Assign(Instances::Function *);
+    void Assign(Class *);
+    void Assign(Object *);
+    void Assign(ASStringNode *);
+    void Assign(const ASString &);
+    void Assign(const ThunkInfo &v) {
+        Release();
+        AssignUnsafe(v);
+    }
+    void Assign(double v) {
+        Release();
+        AssignUnsafe(v);
+    }
+    void Assign(unsigned long v) {
+        Release();
+        AssignUnsafe(v);
+    }
+    void Assign(long v) {
+        Release();
+        AssignUnsafe(v);
+    }
+    void Assign(bool v) {
+        Release();
+        AssignUnsafe(v);
+    }
+    void Assign(const Value &);
+    void AssignUnsafe(Instances::fl::Namespace *);
+    void AssignUnsafe(Instances::ThunkFunction *);
+    void AssignUnsafe(Instances::Function *);
+    void AssignUnsafe(Class *);
+    void AssignUnsafe(Object *);
+    void AssignUnsafe(ASStringNode *);
+    void AssignUnsafe(const ASString &);
+    void AssignUnsafe(const ThunkInfo &v) {
+        SetKind(kThunk);
+        value = v;
+    }
+    void AssignUnsafe(double v) {
+        SetKind(kNumber);
+        value = v;
+    }
+    void AssignUnsafe(unsigned long v) {
+        SetKind(kUInt);
+        value = v;
+    }
+    void AssignUnsafe(long v) {
+        SetKind(kInt);
+        value = v;
+    }
+    void AssignUnsafe(bool v) {
+        SetKind(kBoolean);
+        value = v;
+    }
+    void AssignUnsafe(const Value &);
+    Value &operator=(Instances::fl::Namespace *v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(Instances::ThunkFunction *v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(Instances::Function *v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(Class *v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(Object *v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(ASStringNode *v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(const ASString &v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(const ThunkInfo &v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(double v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(unsigned long v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(long v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(bool v) {
+        Assign(v);
+        return *this;
+    }
+    Value &operator=(const Value &v) {
+        Assign(v);
+        return *this;
+    }
+    void Pick(VSBase &);
+    void Pick(Instances::fl::Namespace *);
+    void Pick(Instances::ThunkFunction *);
+    void Pick(Instances::FunctionBase *);
+    void Pick(Instances::Function *);
+    void Pick(Class *);
+    void Pick(Object *);
+    void Pick(Value &);
+    void PickUnsafe(VSBase &);
+    void PickUnsafe(Instances::fl::Namespace *);
+    void PickUnsafe(Instances::ThunkFunction *);
+    void PickUnsafe(Instances::FunctionBase *);
+    void PickUnsafe(Instances::Function *);
+    void PickUnsafe(Class *);
+    void PickUnsafe(Object *);
+    void PickUnsafe(Value &);
+    template <class T> Value(const SPtr<T> &v) : Flags(kUndefined) { AssignUnsafe(v.GetPtr()); }
+    template <class T> Value(SPtr<T> &v, PickType) : Flags(kUndefined) { PickUnsafe(v); }
+    template <class T> Value(Pickable<T> v) : Flags(kUndefined) { PickUnsafe(v); }
+
+    template <class U, class HashF>
+    Value(const HashNode<Value, U, HashF> &node) : Flags(node.First.Flags), Bonus(node.First.Bonus), value(node.First.value) {
+        node.First.AddRef();
+    }
+
+    template <class T> void Assign(const SPtr<T> &v) { Assign(v.GetPtr()); }
+    template <class T> void AssignUnsafe(const SPtr<T> &v) { AssignUnsafe(v.GetPtr()); }
+
+    template <class T> Value &operator=(const SPtr<T> &v) {
+        Assign(v.GetPtr());
+        return *this;
+    }
+
+    template <class T> void PickUnsafe(SPtr<T> &v) {
+        PickUnsafe(v.GetPtr());
+        v.GetRawRef() = 0;
+    }
+
+    template <class T> void Pick(Pickable<T> v) { Pick(v.GetPtr()); }
+    template <class T> void PickUnsafe(Pickable<T> v) { PickUnsafe(v.GetPtr()); }
+
+    template <class T> Value &operator=(Pickable<T> v) {
+        Pick(v.GetPtr());
+        return *this;
+    }
+
+    void SetUndefined() {
+        Release();
+        SetUndefinedUnsafe();
+    }
+    void SetUndefinedUnsafe() { Flags &= ~0x1F; }
+    void SetNull() {
+        Release();
+        SetNullUnsafe();
+    }
+    void SetNullUnsafe() {
+        SetKind(kObject);
+        value = (Object *)0;
+    }
+    void SetBool(bool v) {
+        Release();
+        SetBoolUnsafe(v);
+    }
+    void SetBoolUnsafe(bool v) {
+        SetKind(kBoolean);
+        value = v;
+    }
+    void SetSInt32(long v) {
+        Release();
+        SetSInt32Unsafe(v);
+    }
+    void SetSInt32Unsafe(long v) {
+        SetKind(kInt);
+        value = v;
+    }
+    void SetUPInt(UPInt v) {
+        Release();
+        SetUPIntUnsafe(v);
+    }
+    void SetUPIntUnsafe(UPInt v) {
+        SetKind(kUInt);
+        value = (unsigned long)v;
+    }
+    void SetUInt32(unsigned long v) {
+        Release();
+        SetUInt32Unsafe(v);
+    }
+    void SetUInt32Unsafe(unsigned long v) {
+        SetKind(kUInt);
+        value = v;
+    }
+    void SetNumber(double v) {
+        Release();
+        SetNumberUnsafe(v);
+    }
+    void SetNumberUnsafe(double v) {
+        SetKind(kNumber);
+        value = v;
+    }
+    void SetWith(bool v) {
+        Flags &= ~withMask;
+        Flags |= -long(v) & withMask;
+    }
+    void SetWeakRef(bool v) {
+        Flags &= ~weakRefMask;
+        Flags |= -long(v) & weakRefMask;
+    }
+    void SetArtificialClass(bool v) {
+        Flags &= ~artClassMask;
+        Flags |= -long(v) & artClassMask;
+    }
+    void SetSuperCall(bool v) {
+        Flags &= ~superCallMask;
+        Flags |= -long(v) & superCallMask;
+    }
+    void Swap(Value &);
+    void SetTraceNullType(TraceNullType v) {
+        Flags &= ~valueTypeMask;
+        Flags |= v << valueTypeOffset;
+    }
+    operator ASStringNode *() const { return value.VS._1.VStr; }
+    operator ASString() const { return value.VS._1.VStr; }
+    operator bool &() { return value.VS._1.VBool; }
+    operator bool() const { return value.VS._1.VBool; }
+    operator long &() { return value.VS._1.VInt; }
+    operator long() const { return value.VS._1.VInt; }
+    operator unsigned long &() { return value.VS._1.VUInt; }
+    operator unsigned long() const { return value.VS._1.VUInt; }
+    operator double &() { return value.VNumber; }
+    operator double() const { return value.VNumber; }
+    operator SPtr<Object>() const;
+    operator Object &() const { return *value.VS._1.VObj; }
+    operator Class &() const { return *value.VS._1.VClass; }
+    operator Instances::Function &() const { return *value.VS._1.VFunct; }
+    operator const ThunkInfo &() const { return *value.VS._1.VThunk; }
+    operator Instances::ThunkFunction &() const { return *value.VS._1.VThunkFunct; }
+    operator Instances::fl::Namespace &() const { return *value.VS._1.VNs; }
+    const ThunkInfo &GetThunkFunct() const { return *value.VS._1.VThunk; }
+    bool AsBool() const { return value.VS._1.VBool; }
+    bool &AsBool() { return value.VS._1.VBool; }
+    long AsInt() const { return value.VS._1.VInt; }
+    long &AsInt() { return value.VS._1.VInt; }
+    unsigned long AsUInt() const { return value.VS._1.VInt; }
+    unsigned long &AsUInt() { return value.VS._1.VUInt; }
+    double AsNumber() const { return value.VNumber; }
+    double &AsNumber() { return value.VNumber; }
+    ASStringNode *AsStringNode() const { return value.VS._1.VStr; }
+    ASString AsString() const { return value.VS._1.VStr; }
+    Object *GetObjectA() const { return value.VS._1.VObj; }
+    GASRefCountBase *GetGASRefCountBase() const { return (GASRefCountBase *)value.VS._1.VObj; }
+    Instances::fl::Namespace *GetNamespace() const { return value.VS._1.VNs; }
+    Object *GetClosure() const { return value.VS._2.VObj; }
+    GASRefCountBase **AsGASRefCountBasePtrPtr() const;
+    GASRefCountBase **AsClosurePtrPtr() const;
+    const Class &AsClass() const { return *value.VS._1.VClass; }
+    Class &AsClass() { return *value.VS._1.VClass; }
+    const Instances::Function &AsFunction() const { return *value.VS._1.VFunct; }
+    Instances::Function &AsFunction() { return *value.VS._1.VFunct; }
+    const ThunkInfo &AsThunk() const { return *value.VS._1.VThunk; }
+    const Instances::ThunkFunction &AsThunkFunction() const { return *value.VS._1.VThunkFunct; }
+    const Instances::fl::Namespace &AsNamespace() const { return *value.VS._1.VNs; }
+    const Traits &GetTraits() const { return *value.VS._2.pTraits; }
+    static const Value &GetUndefined();
+    static const Value &GetNull();
+    bool IsWeakRef() const { return (Flags & weakRefMask) != 0; }
     bool IsValidWeakRef() const;
     bool MakeWeakRef();
     bool MakeStrongRef();
-    Scaleform::GFx::AS3::Value::KindType GetKind() const;
-    Scaleform::GFx::AS3::Value::ObjectTag GetObjectTag() const;
-    Scaleform::GFx::ASStringNode * GetStringNode() const;
-    Scaleform::GFx::AS3::Abc::MiInd GetMethodInfoInd() const;
-    long GetVTableInd() const;
-    Scaleform::GFx::AS3::Value::TraceNullType GetTraceNullType() const;
-    bool GetWith() const;
-    bool IsArtificialClass() const;
-    bool IsSuperCall() const;
-    bool IsTraceNull() const;
-    Scaleform::GFx::AS3::InstanceTraits::Traits & GetInstanceTraits() const;
-    Scaleform::GFx::AS3::ClassTraits::Traits & GetClassTraits() const;
-    bool IsTraceNullOrUndefined() const;
-    Scaleform::GFx::AS3::CheckResult Convert2PrimitiveValueUnsafe(Scaleform::GFx::ASStringManager &, Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value::Hint) const;
-    Scaleform::GFx::AS3::CheckResult Convert2PrimitiveValueUnsafeHintNumber(Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::CheckResult ToPrimitiveValue(Scaleform::GFx::ASStringManager &);
-    Scaleform::GFx::AS3::CheckResult ToPrimitiveValueHintNumber();
+    KindType GetKind() const { return KindType(Flags & kindMask); }
+    Value::ObjectTag GetObjectTag() const;
+    ASStringNode *GetStringNode() const { return value.VS._1.VStr; }
+    Abc::MiInd GetMethodInfoInd() const { return Abc::MiInd(value.VS._1.VInt); }
+    long GetVTableInd() const { return value.VS._1.VInt; }
+    TraceNullType GetTraceNullType() const { return TraceNullType((Flags & valueTypeMask) >> valueTypeOffset); }
+    bool GetWith() const { return (Flags >> 8) & 1; }
+    bool IsArtificialClass() const { return (Flags >> 10) & 1; }
+    bool IsSuperCall() const { return (Flags >> 11) & 1; }
+    bool IsTraceNull() const { return GetTraceNullType() == Null; }
+    InstanceTraits::Traits &GetInstanceTraits() const { return *value.VS._1.ITr; }
+    ClassTraits::Traits &GetClassTraits() const { return *value.VS._1.CTr; }
+    bool IsTraceNullOrUndefined() const { return IsNullOrUndefined() || IsTraceNull(); }
+    CheckResult Convert2PrimitiveValueUnsafe(ASStringManager &, Value &, Value::Hint) const;
+    CheckResult Convert2PrimitiveValueUnsafeHintNumber(Value &) const;
+    CheckResult ToPrimitiveValue(ASStringManager &sm) {
+        Value v;
+        if (!Convert2PrimitiveValueUnsafe(sm, v, hintNone))
+            return false;
+        Swap(v);
+        return true;
+    }
+    CheckResult ToPrimitiveValueHintNumber();
     bool Convert2Boolean() const;
-    void ToBooleanValue();
-    Scaleform::GFx::AS3::CheckResult Convert2NumberInline(double &) const;
-    Scaleform::GFx::AS3::CheckResult Convert2Number(double &) const;
-    Scaleform::GFx::AS3::CheckResult ToNumberValueInline();
-    Scaleform::GFx::AS3::CheckResult ToNumberValue();
-    Scaleform::GFx::AS3::CheckResult Convert2Int32(long &) const;
-    Scaleform::GFx::AS3::CheckResult ToInt32Value();
-    Scaleform::GFx::AS3::CheckResult Convert2UInt32(unsigned long &) const;
-    Scaleform::GFx::AS3::CheckResult ToUInt32Value();
-    Scaleform::GFx::AS3::CheckResult Convert2String(Scaleform::StringBuffer &) const;
-    Scaleform::GFx::AS3::CheckResult Convert2String(Scaleform::GFx::ASString &) const;
-    Scaleform::GFx::AS3::CheckResult ToStringValue(Scaleform::GFx::AS3::StringManager &);
-    void Clean();
-    bool IsNull() const;
-    bool IsInt() const;
-    static bool IsInt(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsIntStrict() const;
-    static bool IsIntStrict(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsBool() const;
-    static bool IsBool(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsUInt() const;
-    static bool IsUInt(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsUIntStrict() const;
-    static bool IsUIntStrict(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsNumber() const;
-    static bool IsNumber(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsString() const;
-    static bool IsString(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsUndefined() const;
-    static bool IsUndefined(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsNullOrUndefined() const;
-    bool IsFunction() const;
-    static bool IsFunction(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsObjectStrict() const;
-    static bool IsObjectStrict(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsClass() const;
-    static bool IsClass(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsObject() const;
-    static bool IsObject(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsThunk() const;
-    static bool IsThunk(const Scaleform::GFx::AS3::Value::KindType);
-    bool HasThunk() const;
-    static bool HasThunk(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsThunkFunction() const;
-    static bool IsThunkFunction(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsNamespace() const;
-    static bool IsNamespace(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsThunkClosure() const;
-    static bool IsThunkClosure(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsMethodInd() const;
-    static bool IsMethodInd(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsVTableInd() const;
-    static bool IsVTableInd(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsVTableIndClosure() const;
-    static bool IsVTableIndClosure(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsClosure() const;
-    static bool IsClosure(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsCallable() const;
-    static bool IsCallable(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsNumeric() const;
-    static bool IsNumeric(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsPrimitive() const;
-    static bool IsPrimitive(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsRefCounted() const;
-    static bool IsRefCounted(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsGarbageCollectable() const;
-    bool IsTraits() const;
-    static bool IsTraits(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsClassTraits() const;
-    static bool IsClassTraits(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsInstanceTraits() const;
-    static bool IsInstanceTraits(const Scaleform::GFx::AS3::Value::KindType);
-    bool IsNaN() const;
-    bool IsPOSITIVE_INFINITY() const;
-    bool IsNEGATIVE_INFINITY() const;
-    bool IsNaNOrInfinity() const;
-    bool IsPOSITIVE_ZERO() const;
-    bool IsNEGATIVE_ZERO() const;
-    bool IsNaN_OR_NP_ZERO() const;
-    bool operator==(const Scaleform::GFx::AS3::Value &) const;
-    bool operator!=(const Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::Value operator()(Scaleform::GFx::AS3::VM &) const;
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class> constructor(Scaleform::GFx::AS3::VM &) const;
+    void ToBooleanValue() { SetBool(Convert2Boolean()); }
+    CheckResult Convert2NumberInline(double &result) const {
+        const KindType kind = GetKind();
+        switch (kind) {
+        case kUndefined:
+            result = NumberUtil::NaN();
+            break;
+        case kBoolean:
+            result = AsBool() ? 1.0 : NumberUtil::POSITIVE_ZERO();
+            break;
+        case kInt:
+            result = AsInt();
+            break;
+        case kUInt:
+            result = AsUInt();
+            break;
+        case kNumber:
+            result = AsNumber();
+            break;
+        default:
+            return Convert2NumberInternal(result, kind);
+        }
+        return true;
+    }
+    CheckResult Convert2Number(double &) const;
+    CheckResult ToNumberValueInline() {
+        CheckResult result(true);
+        double v;
+        const KindType kind = GetKind();
+        switch (kind) {
+        case kUndefined:
+            v = NumberUtil::NaN();
+            break;
+        case kBoolean:
+            v = AsBool() ? 1.0 : NumberUtil::POSITIVE_ZERO();
+            break;
+        case kInt:
+            v = AsInt();
+            break;
+        case kUInt:
+            v = AsUInt();
+            break;
+        case kNumber:
+            v = AsNumber();
+            break;
+        default:
+            if (!Convert2NumberInternal(v, kind)) {
+                result = false;
+                return result;
+            }
+            break;
+        }
+        SetNumber(v);
+        return result;
+    }
+    CheckResult ToNumberValue();
+    CheckResult Convert2Int32(long &) const;
+    CheckResult ToInt32Value();
+    CheckResult Convert2UInt32(unsigned long &) const;
+    CheckResult ToUInt32Value();
+    CheckResult Convert2String(StringBuffer &) const;
+    CheckResult Convert2String(ASString &) const;
+    CheckResult ToStringValue(StringManager &);
+    void Clean() {
+        Release();
+        SetFlags(kUndefined);
+    }
+    bool IsNull() const { return (IsObject() || IsString()) && !value.VS._1.VObj; }
+    bool IsInt() const { return IsInt(GetKind()); }
+    static bool IsInt(const KindType kind) { return kind >= kInt && kind <= kUInt; }
+    bool IsIntStrict() const { return IsIntStrict(GetKind()); }
+    static bool IsIntStrict(const KindType kind) { return kind == kInt; }
+    bool IsBool() const { return IsBool(GetKind()); }
+    static bool IsBool(const KindType kind) { return kind == kBoolean; }
+    bool IsUInt() const { return IsUInt(GetKind()); }
+    static bool IsUInt(const KindType kind) { return kind >= kInt && kind <= kUInt; }
+    bool IsUIntStrict() const { return IsUIntStrict(GetKind()); }
+    static bool IsUIntStrict(const KindType kind) { return kind == kUInt; }
+    bool IsNumber() const { return IsNumber(GetKind()); }
+    static bool IsNumber(const KindType kind) { return kind == kNumber; }
+    bool IsString() const { return IsString(GetKind()); }
+    static bool IsString(const KindType kind) { return kind == kString; }
+    bool IsUndefined() const { return IsUndefined(GetKind()); }
+    static bool IsUndefined(const KindType kind) { return kind == kUndefined; }
+    bool IsNullOrUndefined() const { return IsUndefined() || IsNull(); }
+    bool IsFunction() const { return IsFunction(GetKind()); }
+    static bool IsFunction(const KindType kind) { return kind == kFunction; }
+    bool IsObjectStrict() const { return IsObjectStrict(GetKind()); }
+    static bool IsObjectStrict(const KindType kind) { return kind == kObject; }
+    bool IsClass() const { return IsClass(GetKind()); }
+    static bool IsClass(const KindType kind) { return kind == kClass; }
+    bool IsObject() const { return IsObject(GetKind()); }
+    static bool IsObject(const KindType kind) { return kind >= kObject && kind <= kThunkFunction; }
+    bool IsThunk() const { return IsThunk(GetKind()); }
+    static bool IsThunk(const KindType kind) { return kind == kThunk; }
+    bool HasThunk() const { return HasThunk(GetKind()); }
+    static bool HasThunk(const KindType kind) { return kind == kThunk || kind == kThunkClosure; }
+    bool IsThunkFunction() const { return IsThunkFunction(GetKind()); }
+    static bool IsThunkFunction(const KindType kind) { return kind == kThunkFunction; }
+    bool IsNamespace() const { return IsNamespace(GetKind()); }
+    static bool IsNamespace(const KindType kind) { return kind == kNamespace; }
+    bool IsThunkClosure() const { return IsThunkClosure(GetKind()); }
+    static bool IsThunkClosure(const KindType kind) { return kind == kThunkClosure; }
+    bool IsMethodInd() const { return IsMethodInd(GetKind()); }
+    static bool IsMethodInd(const KindType kind) { return kind == kMethodInd; }
+    bool IsVTableInd() const { return IsVTableInd(GetKind()); }
+    static bool IsVTableInd(const KindType kind) { return kind == kVTableInd; }
+    bool IsVTableIndClosure() const { return IsVTableIndClosure(GetKind()); }
+    static bool IsVTableIndClosure(const KindType kind) { return kind == kVTableIndClosure; }
+    bool IsClosure() const { return IsClosure(GetKind()); }
+    static bool IsClosure(const KindType kind) { return kind > kThunkFunction; }
+    bool IsCallable() const { return IsCallable(GetKind()); }
+    static bool IsCallable(const KindType kind) { return !(kind <= kNumber || (kind >= kInstanceTraits && kind <= kNamespace)); }
+    bool IsNumeric() const { return IsNumeric(GetKind()); }
+    static bool IsNumeric(const KindType kind) { return kind >= kInt && kind <= kNumber; }
+    bool IsPrimitive() const { return IsPrimitive(GetKind()); }
+    static bool IsPrimitive(const KindType kind) { return kind < kThunk || kind == kString; }
+    bool IsRefCounted() const { return IsRefCounted(GetKind()); }
+    static bool IsRefCounted(const KindType kind) { return kind > kClassTraits; }
+    bool IsGarbageCollectable() const { return GetKind() > kString; }
+    bool IsTraits() const { return IsTraits(GetKind()); }
+    static bool IsTraits(const KindType kind) { return kind >= kInstanceTraits && kind <= kClassTraits; }
+    bool IsClassTraits() const { return IsClassTraits(GetKind()); }
+    static bool IsClassTraits(const KindType kind) { return kind == kClassTraits; }
+    bool IsInstanceTraits() const { return IsInstanceTraits(GetKind()); }
+    static bool IsInstanceTraits(const KindType kind) { return kind == kInstanceTraits; }
+    bool IsNaN() const { return NumberUtil::IsNaN(value.VNumber); }
+    bool IsPOSITIVE_INFINITY() const { return NumberUtil::IsPOSITIVE_INFINITY(value.VNumber); }
+    bool IsNEGATIVE_INFINITY() const { return NumberUtil::IsNEGATIVE_INFINITY(value.VNumber); }
+    bool IsNaNOrInfinity() const { return NumberUtil::IsNaNOrInfinity(value.VNumber); }
+    bool IsPOSITIVE_ZERO() const { return NumberUtil::IsPOSITIVE_ZERO(value.VNumber); }
+    bool IsNEGATIVE_ZERO() const { return NumberUtil::IsNEGATIVE_ZERO(value.VNumber); }
+    bool IsNaN_OR_NP_ZERO() const { return IsNaN() || IsPOSITIVE_ZERO() || IsNEGATIVE_ZERO(); }
+    bool operator==(const Value &other) const { return StrictEqual(*this, other); }
+    bool operator!=(const Value &other) const { return !StrictEqual(*this, other); }
+    Value operator()(VM &) const;
+    SPtr<Class> constructor(VM &) const;
 private:
-    void AddRefString() const;
+    void AddRefString() const { value.VS._1.VStr->AddRef(); }
     void AddRefObject() const;
     void AddRefClosure() const;
     void AddRefMethodClosure() const;
@@ -450,67 +709,103 @@ private:
     void ReleaseInternal();
     void AddRefWeakRef() const;
     void ReleaseWeakRef();
-    void AddRef() const;
-    void Release();
-    Scaleform::GFx::AS3::GASRefCountBase * GetWeakBase() const;
-    static unsigned long GetFlags(Scaleform::GFx::AS3::Value::KindType);
-    void SetFlags(unsigned long);
-    void SetKind(Scaleform::GFx::AS3::Value::KindType);
-    Scaleform::GFx::AS3::CheckResult Convert2NumberInternal(double &, Scaleform::GFx::AS3::Value::KindType) const;
-    unsigned long Flags;  // 0x0
-    Scaleform::GFx::AS3::Value::Extra Bonus;  // 0x8
-    Scaleform::GFx::AS3::Value::VU value;  // 0x10
+    void AddRef() const {
+        if (IsRefCounted()) {
+            if (IsWeakRef())
+                AddRefWeakRef();
+            else
+                AddRefInternal();
+        }
+    }
+    void Release() {
+        if (IsRefCounted()) {
+            if (IsWeakRef())
+                ReleaseWeakRef();
+            else
+                ReleaseInternal();
+        }
+    }
+    GASRefCountBase *GetWeakBase() const;
+    static unsigned long GetFlags(KindType kind) { return kind; }
+    void SetFlags(unsigned long v) { Flags = v; }
+    void SetKind(KindType kind) {
+        Flags &= ~kindMask;
+        Flags |= kind;
+    }
+    CheckResult Convert2NumberInternal(double &, Value::KindType) const;
+    unsigned long Flags;
+    Value::Extra Bonus;
+    Value::VU value;
 };
 
-class VObject : public Scaleform::GFx::AS3::Value {
+class VObject : public Value {
 public:
-    VObject(Scaleform::GFx::AS3::Object *, long, bool);
-    VObject(Scaleform::GFx::AS3::Object *, const Scaleform::GFx::AS3::ThunkInfo &);
-    VObject(Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    VObject(Scaleform::GFx::AS3::Instances::ThunkFunction *);
-    VObject(Scaleform::GFx::AS3::Instances::Function *);
-    VObject(Scaleform::GFx::AS3::Class *);
-    VObject(Scaleform::GFx::AS3::Object *);
-    VObject(Scaleform::GFx::ASStringNode *);
-    VObject(const Scaleform::GFx::ASString &);
-    VObject(const Scaleform::GFx::AS3::ThunkInfo &);
-    VObject(double);
-    VObject(unsigned long);
-    VObject(unsigned __int64);
-    VObject(long);
-    VObject(bool);
-    VObject(long, const Scaleform::GFx::AS3::Traits &, Scaleform::GFx::AS3::Value::KindType);
-    VObject(Scaleform::GFx::AS3::Abc::MiInd, const Scaleform::GFx::AS3::Traits &);
-    VObject();
-    VObject(const Scaleform::GFx::AS3::VObject &, Scaleform::GFx::AS3::StrongRefType);
-    VObject(Scaleform::GFx::AS3::VSBase &);
-    VObject(const Scaleform::GFx::AS3::VObject &, Scaleform::GFx::AS3::Value::NotRefCountedType);
-    VObject(const Scaleform::GFx::AS3::VObject &);
+    VObject(Object *v1, long v2, bool v3) : Value(v1, v2, v3) { }
+    VObject(Object *v1, const ThunkInfo &v2) : Value(v1, v2) { }
+    VObject(Instances::fl::Namespace *v) : Value(v) { }
+    VObject(Instances::ThunkFunction *v) : Value(v) { }
+    VObject(Instances::Function *v) : Value(v) { }
+    VObject(Class *v) : Value(v) { }
+    VObject(Object *v) : Value(v) { }
+    VObject(ASStringNode *v) : Value(v) { }
+    VObject(const ASString &v) : Value(v) { }
+    VObject(const ThunkInfo &v) : Value(v) { }
+    VObject(double v) : Value(v) { }
+    VObject(unsigned long v) : Value(v) { }
+    VObject(UPInt v) : Value(v) { }
+    VObject(long v) : Value(v) { }
+    VObject(bool v) : Value(v) { }
+    VObject(long v1, const Traits &v2, Value::KindType v3) : Value(v1, v2, v3) { }
+    VObject(Abc::MiInd v1, const Traits &v2) : Value(v1, v2) { }
+    VObject() { }
+    VObject(const VObject &v1, StrongRefType v2) : Value(v1, v2) { }
+    VObject(VSBase &v) : Value(v) { }
+    VObject(const VObject &v1, Value::NotRefCountedType v2) : Value(v1, v2) { }
+    VObject(const VObject &v) : Value(v) { }
 };
 
+inline Value::ObjectTag GetObjectTag(UPInt v) {
+    return Value::ObjectTag(v & Value::ObjectTagMask);
+}
+
+// A pointer to an object or a class, a function, a namespace: which of them is in bits 1 and 2. Bit 0 has the meaning it has in SPtr.
 class STPtr {
 public:
-    typedef Scaleform::GFx::AS3::GASRefCountBase ObjType;
-    typedef Scaleform::GFx::AS3::STPtr SelfType;
-    STPtr(const Scaleform::GFx::AS3::STPtr &);
-    STPtr(const Scaleform::GFx::AS3::Value &);
-    STPtr();
-    ~STPtr();
-    Scaleform::GFx::AS3::STPtr & operator=(const Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::AS3::STPtr & operator=(const Scaleform::GFx::AS3::STPtr &);
-    Scaleform::GFx::AS3::STPtr & SetValue(const Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::AS3::STPtr & Set(const Scaleform::GFx::AS3::STPtr &);
-    void GetValue(Scaleform::GFx::AS3::Value &);
-    void GetValueUnsafe(Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::AS3::GASRefCountBase * GetPtr() const;
-    operator Scaleform::GFx::AS3::GASRefCountBase *() const;
+    typedef GASRefCountBase ObjType;
+    typedef STPtr SelfType;
+    STPtr(const STPtr &other) : pObject(other.pObject) { AddRef(); }
+    STPtr(const Value &v) : pObject(MakeAddr(v)) { AddRef(); }
+    STPtr() : pObject(0) { }
+    ~STPtr() { Release(); }
+    STPtr &operator=(const Value &v) { return SetValue(v); }
+    STPtr &operator=(const STPtr &other) { return Set(other); }
+    STPtr &SetValue(const Value &);
+    STPtr &Set(const STPtr &);
+    void GetValue(Value &);
+    void GetValueUnsafe(Value &);
+    GASRefCountBase *GetPtr() const { return GetRawAddr(); }
+    template <int StatType>
+    void ForEachChild_GC(RefCountCollector<StatType> *prcc, typename RefCountBaseGC<StatType>::GcOp op) const {
+        if (pObject) {
+            const Value::ObjectTag tag = GetObjectTag(UPInt(pObject));
+            const RefCountBaseGC<StatType> *ptr = GetAddrNoTag();
+            op(prcc, &ptr);
+            pObject = reinterpret_cast<GASRefCountBase *>(SPInt(ptr) | tag);
+        }
+    }
+
+    operator GASRefCountBase *() const { return GetRawAddr(); }
 private:
-    Scaleform::GFx::AS3::GASRefCountBase * GetAddrNoTag() const;
-    Scaleform::GFx::AS3::GASRefCountBase * GetRawAddr() const;
-    static Scaleform::GFx::AS3::GASRefCountBase * MakeAddr(const Scaleform::GFx::AS3::Value &);
+    GASRefCountBase *GetAddrNoTag() const {
+        return reinterpret_cast<GASRefCountBase *>(UPInt(pObject) & ~UPInt(Value::ObjectTagMask));
+    }
+    GASRefCountBase *GetRawAddr() const {
+        return reinterpret_cast<GASRefCountBase *>(UPInt(pObject) & ~UPInt(Value::ObjectTagMask | 1));
+    }
+    static GASRefCountBase *MakeAddr(const Value &);
     void AddRef() const;
     void Release() const;
-    Scaleform::GFx::AS3::GASRefCountBase * pObject;  // 0x0
+    mutable GASRefCountBase *pObject;
 };
 
 enum Boolean3 {
@@ -519,15 +814,89 @@ enum Boolean3 {
     false3,
 };
 
+inline double MakeValueNumber(double v) {
+    return v;
+}
+
+inline bool IsNamespaceObject(const Value &v) {
+    return v.IsNamespace();
+}
+
+bool IsQNameObject(const Value &v);
+bool IsXMLObject(const Value &v);
+bool IsXMLObject(Object *obj);
+bool IsXMLListObject(const Value &v);
+bool IsXMLListObject(Object *obj);
+
+CheckResult AbstractLessThan(Boolean3 &result, const Value &l, const Value &r);
+CheckResult AbstractEqual(bool &result, const Value &l, const Value &r);
+
+inline CheckResult LessThan(bool &result, const Value &l, const Value &r) {
+    Boolean3 tmp = undefined3;
+    const CheckResult ok = AbstractLessThan(tmp, l, r);
+    result = tmp == true3;
+    return ok;
+}
+
+inline CheckResult GreaterThan(bool &result, const Value &l, const Value &r) {
+    Boolean3 tmp = undefined3;
+    const CheckResult ok = AbstractLessThan(tmp, r, l);
+    result = tmp == true3;
+    return ok;
+}
+
+inline CheckResult LessThanOrEqual(bool &result, const Value &l, const Value &r) {
+    Boolean3 tmp = undefined3;
+    const CheckResult ok = AbstractLessThan(tmp, r, l);
+    result = tmp == false3;
+    return ok;
+}
+
+inline CheckResult GreaterThanOrEqual(bool &result, const Value &l, const Value &r) {
+    Boolean3 tmp = undefined3;
+    const CheckResult ok = AbstractLessThan(tmp, l, r);
+    result = tmp == false3;
+    return ok;
+}
+
+inline Value::TraceNullType CanBeNull(const Value &l, const Value &r) {
+    return l.GetTraceNullType() == r.GetTraceNullType() ? l.GetTraceNullType() : Value::NullOrNot;
+}
+
+void ForEachChild_GC_Internal(RefCountCollector<328> *prcc, const Value &v, RefCountBaseGC<328>::GcOp op);
+
+inline void ForEachChild_GC(RefCountCollector<328> *prcc, const Value &v, RefCountBaseGC<328>::GcOp op) {
+    if (v.IsGarbageCollectable() && !v.IsWeakRef())
+        ForEachChild_GC_Internal(prcc, v, op);
+}
+
 template <class T>
 struct BoxArgV1 {
-    // TODO BoxArgV1: void BoxArgV1(DEPENDENT, Scaleform::GFx::AS3::StringManager &)
-    Scaleform::GFx::AS3::BoxArgV1<T> & operator=(const Scaleform::GFx::AS3::BoxArgV1<T> &);
-    const Scaleform::GFx::AS3::Value V;
+    const Value V;
+
+    BoxArgV1(T v, StringManager &) : V(v) { }
+    BoxArgV1<T> &operator=(const BoxArgV1<T> &);
 };
 
 }  // namespace AS3
 
+template <>
+inline void ASString::operator=(const AS3::Value &v) {
+    if (v.IsNull())
+        SetNull();
+    else
+        v.Convert2String(*this).DoNotCheck();
+}
+
 }  // namespace GFx
+
+namespace Alg {
+
+template <>
+inline void Swap(GFx::AS3::Value &a, GFx::AS3::Value &b) {
+    a.Swap(b);
+}
+
+}  // namespace Alg
 
 }  // namespace Scaleform

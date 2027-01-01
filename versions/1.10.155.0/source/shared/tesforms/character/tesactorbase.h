@@ -24,25 +24,25 @@ class TESObjectREFR;
 
 class TESActorBase : public TESBoundAnimObject, public TESActorBaseData, public TESContainer, public TESSpellList, public TESAIForm, public TESFullName, public ActorValueOwner, public BGSDestructibleObjectForm, public BGSSkinForm, public BGSKeywordForm, public BGSAttackDataForm, public BGSPerkRankArray, public BGSPropertySheet {
 public:
-    virtual bool GetHasPLSpecTex() const;
-    virtual TESCombatStyle * GetCombatStyle();
-    virtual void SetCombatStyle(TESCombatStyle *);
-    virtual TESForm * GetAsForm();
+    virtual bool GetHasPLSpecTex() const { return false; }
+    virtual TESCombatStyle *GetCombatStyle() { return 0; }
+    virtual void SetCombatStyle(TESCombatStyle *) {}
+    virtual TESForm *GetAsForm();
     SEX GetSex() const;
     virtual bool IsAutoCalc() const;
     virtual void SetAutoCalc(bool abAC);
     unsigned short GetActorLevel();
-    virtual float GetActorValue(const ActorValueInfo & arInfo) const;
-    virtual float GetPermanentActorValue(const ActorValueInfo & arInfo) const;
-    virtual float GetBaseActorValue(const ActorValueInfo & arInfo) const;
-    virtual void SetBaseActorValue(const ActorValueInfo & arInfo, float afValue);
-    virtual void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo &, float);
+    virtual float GetActorValue(const ActorValueInfo &arInfo) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo &arInfo) const;
+    virtual float GetBaseActorValue(const ActorValueInfo &arInfo) const;
+    virtual void SetBaseActorValue(const ActorValueInfo &arInfo, float afValue);
+    virtual void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo &, float) {}
     virtual bool GetIsPlayerOwner() const;
-    bool ShouldRunInitDefaultWorn(TESObjectREFR * apRef);
+    bool ShouldRunInitDefaultWorn(TESObjectREFR *apRef);
     virtual bool AddChange(int aiChangeFlags);
     virtual void RemoveChange(int aiChangeFlags);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
     void Reset3DForLoadedActors(unsigned char acResetFlags);
 };

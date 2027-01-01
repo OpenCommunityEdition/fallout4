@@ -22,32 +22,40 @@ public:
         RIGID_FACE_CENTER,
         BSROTATE_ABOUT_UP,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBillboardNode * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBillboardNode *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     void SetField(unsigned short uVal, unsigned short uMask, unsigned short uPos);
-    unsigned short GetField(unsigned short uMask, unsigned short uPos) const;
+    unsigned short GetField(unsigned short uMask, unsigned short uPos) const { return m_uFlags.GetField(uMask, uPos); }
     void SetBit(bool, unsigned short);
     bool GetBit(unsigned short) const;
 public:
     NiBillboardNode();
-    void SetMode(NiBillboardNode::FaceMode eMode);
-    NiBillboardNode::FaceMode GetMode() const;
+    void SetMode(FaceMode eMode);
+    FaceMode GetMode() const;
     virtual void UpdateWorldBound();
-    virtual void UpdateWorldData(NiUpdateData * apData);
+    virtual void UpdateWorldData(NiUpdateData *apData);
 protected:
-    void RotateToCamera(const NiCamera * pkCamera);
-    bool RotateToCenter(const NiCamera * pkCamera, const NiPoint3 & kWorldTranslate, NiPoint3 & kCamD, NiPoint3 & kCamU, NiPoint3 & kCamR);
-    virtual void OnVisible(NiCullingProcess & kCuller);
+    void RotateToCamera(const NiCamera *pkCamera);
+    bool RotateToCenter(const NiCamera *pkCamera, const NiPoint3 &kWorldTranslate, NiPoint3 &kCamD, NiPoint3 &kCamU, NiPoint3 &kCamR);
+    virtual void OnVisible(NiCullingProcess &kCuller);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiTFlags<unsigned short, NiBillboardNode> m_uFlags;  // 0x140
+    NiTFlags<unsigned short, NiBillboardNode> m_uFlags;
+
+protected:
+    enum {
+        MODE_MASK = 0x7,
+        MODE_POS = 0,
+    };
 };
+
+#include "gamebryo/corelibs/nimain/nibillboardnode.inl"

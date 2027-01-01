@@ -14,17 +14,12 @@ struct hkInternalClassMember;
 
 class DynamicAnimationTaggingGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(DynamicAnimationTaggingGenerator);
     static const hkClass & staticClass();
 private:
     DynamicAnimationTaggingGenerator(const DynamicAnimationTaggingGenerator &);
 public:
-    DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag);
+    DynamicAnimationTaggingGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
     DynamicAnimationTaggingGenerator();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual int getMaxNumChildren(int);

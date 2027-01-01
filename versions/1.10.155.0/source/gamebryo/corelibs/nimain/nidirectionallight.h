@@ -12,24 +12,26 @@ class NiUpdateData;
 
 class NiDirectionalLight : public NiLight {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiDirectionalLight * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & stream);
-    virtual void LinkObject(NiStream & stream);
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & stream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiDirectionalLight *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &stream);
+    virtual void LinkObject(NiStream &stream);
+    virtual bool RegisterStreamables(NiStream &stream);
+    virtual void SaveBinary(NiStream &stream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
     NiDirectionalLight();
-    const NiPoint3 & GetWorldDirection() const;
-    const NiColor & GetEffectColor() const;
-    void SetEffectColor(const NiColor & aColor);
+    const NiPoint3 &GetWorldDirection() const;
+    const NiColor &GetEffectColor() const { return kEffectColor; }
+    void SetEffectColor(const NiColor &aColor);
 protected:
-    virtual void UpdateWorldData(NiUpdateData * apData);
+    virtual void UpdateWorldData(NiUpdateData *apData);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiPoint3 m_kWorldDir;  // 0x170
-    NiColor kEffectColor;  // 0x17c
+    NiPoint3 m_kWorldDir;
+    NiColor kEffectColor;
 };
+
+#include "gamebryo/corelibs/nimain/nidirectionallight.inl"

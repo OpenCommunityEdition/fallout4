@@ -27,7 +27,7 @@ public:
     ~SoundMessageStack();
     void Push(BSSoundMessage *& apMsg);
     BSSoundMessage * Pop();
-    void SetBottomless(bool abBtmless);
+    void SetBottomless(bool abBtmless) { bBottomless = abBtmless; }
     void Clear();
 protected:
     BSSoundMessage * pTop;  // 0x0

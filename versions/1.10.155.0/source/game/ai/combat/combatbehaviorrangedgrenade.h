@@ -29,8 +29,8 @@ public:
     float CalcThrowChance() const;
     AITimeStamp QLastThrowTimeStamp() const;
     BGSEquipIndex QEquipIndex() const;
-    const NiPointer<CombatProjectileAimController> & QAimController() const;
-    float QExplosionRadius() const;
+    const NiPointer<CombatProjectileAimController> & QAimController() const { return spAimController; }
+    float QExplosionRadius() const { return fExplosionRadius; }
     void ProcessEvent(CombatSuppressiveFireRequest & arRequest);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

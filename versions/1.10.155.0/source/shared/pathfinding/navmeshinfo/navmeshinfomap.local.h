@@ -4,10 +4,10 @@
 
 class BSNavmeshInfo;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ClearPrecomputedPathFlag : public BSNavmeshInfoMap::IVisitor {
     virtual BSContainer::ForEachResult Visit(const BSNavmeshInfo &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/behavior/behavior/modifier/footik/hkbfootikcontroldata.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -20,14 +21,9 @@ struct hkInternalClassMember;
 class hkbFootIkControlsModifier : public hkbModifier {
 public:
     struct Leg {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Leg);
         static const hkClass & staticClass();
-        Leg(hkFinishLoadedObjectFlag);
+        Leg(hkFinishLoadedObjectFlag flag) : m_ungroundedEvent(flag) {}
         Leg();
         static const hkInternalClassMember Members[0];
         hkVector4f m_groundPosition;  // 0x0
@@ -37,14 +33,9 @@ public:
         hkBool m_isPlantedMS;  // 0x25
         hkBool m_enabled;  // 0x26
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkControlsModifier);
     static const hkClass & staticClass();
-    hkbFootIkControlsModifier(hkFinishLoadedObjectFlag);
+    hkbFootIkControlsModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_controlData(flag), m_legs(flag) {}
 protected:
     hkbFootIkControlsModifier(const hkbFootIkControlsModifier &);
 public:

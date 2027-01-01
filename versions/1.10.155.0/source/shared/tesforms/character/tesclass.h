@@ -11,8 +11,8 @@ class TESFile;
 struct CLASS_DATA;
 
 struct CLASS_DATA {
-    int iServiceFlags;  // 0x0
-    float fBleedoutDefault;  // 0x4
+    int iServiceFlags;
+    float fBleedoutDefault;
 };
 
 class TESClass : public TESForm, public TESFullName, public TESDescription, public TESTexture, public BGSPropertySheet {
@@ -20,18 +20,18 @@ public:
     TESClass();
     virtual ~TESClass();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     int GetFlags();
     void SetFlags(int);
-    float QBleedoutDefault() const;
+    float QBleedoutDefault() const { return data.fBleedoutDefault; }
     void SetBleedoutDefault(float);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 private:
-    CLASS_DATA * GetData();
+    CLASS_DATA *GetData();
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = CLAS_ID;
 private:
-    CLASS_DATA data;  // 0x68
+    CLASS_DATA data;
 };

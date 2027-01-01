@@ -1,7 +1,8 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/serialize/data/hkdataobjectdeclarations.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkClass;
 class hkClassMember;
@@ -16,78 +17,48 @@ struct hkVariant;
 class hkDataObjectToNative {
 public:
     struct PointerInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkDataObject_Handle m_handle;  // 0x0
-        void * m_addr;  // 0x10
-        hkBool m_isVariant;  // 0x18
-        hkBool m_isOwning;  // 0x19
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PointerInfo);
+        hkDataObject_Handle m_handle;
+        void *m_addr;
+        hkBool m_isVariant;
+        hkBool m_isOwning;
     };
     struct Alloc {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Alloc);
         void set(void *, int);
-        void * m_addr;  // 0x0
-        int m_size;  // 0x8
+        void *m_addr;
+        int m_size;
     };
     struct DummyArray {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        void * data;  // 0x0
-        int size;  // 0x8
-        int capacity;  // 0xc
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DummyArray);
+        void *data;
+        int size;
+        int capacity;
     };
     struct DummyRelArray {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        unsigned short size;  // 0x0
-        unsigned short offset;  // 0x2
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DummyRelArray);
+        unsigned short size;
+        unsigned short offset;
     };
     struct CopyInfoOut {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CopyInfoOut);
         CopyInfoOut();
         void addPointer(const hkDataObject &, void *, unsigned int);
         void addVariant(const hkDataObject &, hkVariant *, unsigned int);
         void addAlloc(void *, int);
-        hkArray<hkDataObjectToNative::PointerInfo, hkContainerTempAllocator> pointersOut;  // 0x0
-        hkArray<hkDataObjectToNative::Alloc, hkContainerTempAllocator> allocs;  // 0x10
+        hkArray<PointerInfo, hkContainerTempAllocator> pointersOut;
+        hkArray<Alloc, hkContainerTempAllocator> allocs;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkDataObjectToNative);
     hkDataObjectToNative(const hkClassNameRegistry *, unsigned int);
-    hkVariant allocateObject(const hkDataObject &, hkDataObjectToNative::CopyInfoOut &);
-    hkResult fillNativeMembers(void *, const hkDataObject &, hkDataObjectToNative::CopyInfoOut &);
+    hkVariant allocateObject(const hkDataObject &, CopyInfoOut &);
+    hkResult fillNativeMembers(void *, const hkDataObject &, CopyInfoOut &);
 protected:
-    const hkClass * findClassOf(const hkDataObject &);
-    hkResult copyIntoNativeArray(void *, const hkClassMember &, const hkDataArray &, hkDataObjectToNative::CopyInfoOut &);
-    hkResult copyIntoRelArray(void *, const hkClassMember &, const hkDataArray &, hkDataObjectToNative::CopyInfoOut &, void *&, void *);
+    const hkClass *findClassOf(const hkDataObject &);
+    hkResult copyIntoNativeArray(void *, const hkClassMember &, const hkDataArray &, CopyInfoOut &);
+    hkResult copyIntoRelArray(void *, const hkClassMember &, const hkDataArray &, CopyInfoOut &, void *&, void *);
     hkResult fillNativeEnumMember(void *, const hkClassMember &, const hkDataObject_Value &, const hkClass &);
-    const hkClass * getMemberClassAndCheck(const hkClassMember &, const hkDataObject &);
-    const hkClassNameRegistry * m_classReg;  // 0x0
-    unsigned int m_allocatedOnHeap;  // 0x8
+    const hkClass *getMemberClassAndCheck(const hkClassMember &, const hkDataObject &);
+    const hkClassNameRegistry *m_classReg;
+    unsigned int m_allocatedOnHeap;
 };

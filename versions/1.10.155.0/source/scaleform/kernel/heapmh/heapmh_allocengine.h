@@ -31,8 +31,8 @@ public:
     void GetPageInfo(Scaleform::HeapMH::PageMH *, Scaleform::HeapMH::PageInfoMH *) const;
     void GetPageInfoWithSize(Scaleform::HeapMH::NodeMH *, const void *, Scaleform::HeapMH::PageInfoMH *) const;
     void GetPageInfoWithSize(Scaleform::HeapMH::PageMH *, const void *, Scaleform::HeapMH::PageInfoMH *) const;
-    unsigned __int64 GetFootprint() const;
-    unsigned __int64 GetUsedSpace() const;
+    unsigned __int64 GetFootprint() const { return Footprint; }
+    unsigned __int64 GetUsedSpace() const { return UsedSpace; }
     unsigned __int64 GetUsableSize(void *);
 private:
     Scaleform::HeapMH::PageMH * allocPageLocked(bool *);

@@ -28,11 +28,11 @@ public:
     void SetHandleStep();
     void SetHandleError();
     Scaleform::GFx::AS3::FlashUI::StateType GetState();
-    bool NeedToCheckOpCode() const;
+    bool NeedToCheckOpCode() const { return NeedToCheck; }
 protected:
-    void SetState(Scaleform::GFx::AS3::FlashUI::StateType);
+    void SetState(Scaleform::GFx::AS3::FlashUI::StateType state) { State = state; }
 public:
-    void SetNeedToCheckOpCode(bool);
+    void SetNeedToCheckOpCode(bool needToCheck) { NeedToCheck = needToCheck; }
 protected:
     Scaleform::GFx::AS3::FlashUI::StateType State;  // 0x8
     bool NeedToCheck;  // 0xc

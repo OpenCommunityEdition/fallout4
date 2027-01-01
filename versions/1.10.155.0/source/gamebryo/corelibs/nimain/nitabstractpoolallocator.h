@@ -1,25 +1,28 @@
 #pragma once
+#include "bscore/bsspinlock.h"
 
-class BSSpinLock;
-
+// Nodes of one size from blocks of ms_uiBlockSize of them.
 template <class T>
 class NiTAbstractPoolAllocator {
 public:
     class AllocNode {
-        // TODO m_pkData: its type differs between instantiations, such as ?
+        void *m_pkData; // the block, in its first node
+
     public:
-        NiTAbstractPoolAllocator<unsigned __int64>::AllocNode * m_pkNext;
+        AllocNode *m_pkNext;
         T m_element;
     };
+
     static void _SDMShutdown();
-    static void SetBlockSize(unsigned int);
+    static void SetBlockSize(unsigned int uiBlockSize);
     static void EnsureFreeMem();
     static void CreateFreeMem();
     static void Lock();
     static void Unlock();
+
 protected:
-    static typename NiTAbstractPoolAllocator<T>::AllocNode * ms_pkBlockHeader;
-    static typename NiTAbstractPoolAllocator<T>::AllocNode * ms_pkFreeMem;
+    static AllocNode *ms_pkBlockHeader;
+    static AllocNode *ms_pkFreeMem;
     static unsigned int ms_uiBlockSize;
     static BSSpinLock ms_kSpinLock;
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -30,19 +31,19 @@ public:
             BITS8,
             BITS16,
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackCompressionParams);
         static const hkClass & staticClass();
         static hkBool validQuantization(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization);
         static hkBool validQuantization(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization);
         hkBool isOk() const;
         static float approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization);
         static float approximateQuantizationAccuracy(hkaSplineCompressedAnimation::TrackCompressionParams::RotationQuantization);
-        TrackCompressionParams();
+
+        TrackCompressionParams()
+            : m_rotationTolerance(0.001f), m_translationTolerance(0.001f), m_scaleTolerance(0.001f), m_floatingTolerance(0.001f),
+              m_rotationDegree(3), m_translationDegree(3), m_scaleDegree(3), m_floatingDegree(3), m_rotationQuantizationType(THREECOMP40),
+              m_translationQuantizationType(BITS16), m_scaleQuantizationType(BITS16), m_floatQuantizationType(BITS16) {}
+
         static const hkInternalClassMember Members[0];
         float m_rotationTolerance;  // 0x0
         float m_translationTolerance;  // 0x4
@@ -58,38 +59,27 @@ public:
         hkEnum<hkaSplineCompressedAnimation::TrackCompressionParams::ScalarQuantization, unsigned char> m_floatQuantizationType;  // 0x1b
     };
     struct AnimationCompressionParams {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AnimationCompressionParams);
         static const hkClass & staticClass();
-        AnimationCompressionParams();
+        AnimationCompressionParams() : m_maxFramesPerBlock(256), m_enableSampleSingleTracks(false) {}
         static const hkInternalClassMember Members[0];
         unsigned short m_maxFramesPerBlock;  // 0x0
         hkBool m_enableSampleSingleTracks;  // 0x2
     };
     struct PerTrackCompressionParams {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PerTrackCompressionParams);
         hkBool isOk() const;
         hkArray<hkaSplineCompressedAnimation::TrackCompressionParams, hkContainerHeapAllocator> m_parameterPalette;  // 0x0
         hkArray<int, hkContainerHeapAllocator> m_trackIndexToPaletteIndex;  // 0x10
         hkArray<int, hkContainerHeapAllocator> m_floatTrackIndexToPaletteIndex;  // 0x20
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaSplineCompressedAnimation);
     static const hkClass & staticClass();
-    hkaSplineCompressedAnimation(hkFinishLoadedObjectFlag);
+
+    hkaSplineCompressedAnimation(hkFinishLoadedObjectFlag flag)
+        : hkaAnimation(flag), m_blockOffsets(flag), m_floatBlockOffsets(flag), m_transformOffsets(flag), m_floatOffsets(flag),
+          m_data(flag) {}
+
     hkaSplineCompressedAnimation(const hkaInterleavedUncompressedAnimation &, const hkaSplineCompressedAnimation::PerTrackCompressionParams &, const hkaSplineCompressedAnimation::AnimationCompressionParams &);
     hkaSplineCompressedAnimation(const hkaInterleavedUncompressedAnimation &, const hkaSplineCompressedAnimation::TrackCompressionParams &, const hkaSplineCompressedAnimation::AnimationCompressionParams &);
     hkaSplineCompressedAnimation(const hkaInterleavedUncompressedAnimation &);

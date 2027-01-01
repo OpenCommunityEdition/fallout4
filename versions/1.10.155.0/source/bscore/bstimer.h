@@ -6,19 +6,19 @@ public:
     BSTimer();
     void Update();
     void Update(unsigned int auiTime);
-    float QDeltaSeconds() const;
+    float QDeltaSeconds() const { return fDelta; }
     float GetTimeSeconds() const;
-    unsigned __int64 QTimeMS() const;
+    unsigned __int64 QTimeMS() const { return uiLastTime; }
     unsigned __int64 QStartTimeMS() const;
     void ClampAt(unsigned int aiClamp);
-    bool QEnabled() const;
+    bool QEnabled() const { return uiDisableCounter == 0; }
     void SetGlobalTimeMultiplier(float afMult, bool abNow);
-    static float QGlobalTimeMultiplier();
-    static float QGlobalTimeMultiplierTarget();
+    static float QGlobalTimeMultiplier() { return fGlobalTimeMultiplier; }
+    static float QGlobalTimeMultiplierTarget() { return fGlobalTimeMultiplierTarget; }
     static void UpdateGlobalTimeMultiplier();
-    void SetUseGlobalTimeMultiplierTarget(bool abValue);
-    bool QUseGlobalTimeMultiplierTarget() const;
-    float QRealTimeDeltaSeconds() const;
+    void SetUseGlobalTimeMultiplierTarget(bool abValue) { bUseGlobalTimeMultiplierTarget = abValue; }
+    bool QUseGlobalTimeMultiplierTarget() const { return bUseGlobalTimeMultiplierTarget; }
+    float QRealTimeDeltaSeconds() const { return fRealTimeDelta; }
     void Enable();
     void Disable();
     unsigned int GetHighPrecisionTickCount() const;

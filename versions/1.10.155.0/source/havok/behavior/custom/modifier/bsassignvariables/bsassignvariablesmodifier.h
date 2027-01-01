@@ -11,17 +11,12 @@ struct hkInternalClassMember;
 
 class BSAssignVariablesModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSAssignVariablesModifier);
     static const hkClass & staticClass();
 protected:
     BSAssignVariablesModifier(const BSAssignVariablesModifier &);
 public:
-    BSAssignVariablesModifier(hkFinishLoadedObjectFlag);
+    BSAssignVariablesModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     BSAssignVariablesModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

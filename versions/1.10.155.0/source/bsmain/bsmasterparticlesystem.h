@@ -28,7 +28,7 @@ public:
         unsigned int uiChildParticleCount[10];  // 0xb0
     };
     typedef BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> EmitterObjList;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSMasterParticleSystem * apDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -49,12 +49,12 @@ public:
     void ClearAllParticles();
     void UpdateParticleSystemList();
     void EmitParticles(NiPSysVolumeEmitter * apEmitter, float afTime, unsigned int auiNumParticlesPerEmitter, const float * apfAges, unsigned int auiNumEmitters);
-    unsigned short GetActiveEmitterObjCount() const;
-    bool QDestroyWhenNotInUse() const;
-    void SetDestroyWhenNotInUse(bool abVal);
-    void SetIndex(unsigned int auiIndex);
-    unsigned int GetIndex() const;
-    void SetMaxParticlesPerFrame(unsigned short ausMaxParticlesPerFrame);
+    unsigned short GetActiveEmitterObjCount() const { return usActiveEmitterObjCount; }
+    bool QDestroyWhenNotInUse() const { return bDestroyWhenNotInUse; }
+    void SetDestroyWhenNotInUse(bool abVal) { bDestroyWhenNotInUse = abVal; }
+    void SetIndex(unsigned int auiIndex) { uiIndex = auiIndex; }
+    unsigned int GetIndex() const { return uiIndex; }
+    void SetMaxParticlesPerFrame(unsigned short ausMaxParticlesPerFrame) { usMaxParticlesPerFrame = ausMaxParticlesPerFrame; }
     void GetDebugInfo(BSMasterParticleSystem::DebugInfo & apInfo) const;
     static bool IsMasterParticleSystem(NiParticles * apSystem);
     unsigned int GetChildParticleCount() const;

@@ -8,8 +8,8 @@ namespace Scaleform {
 class SysAllocBase {
 protected:
     virtual ~SysAllocBase();
-    virtual bool initHeapEngine(const void * heapDesc);
-    virtual bool shutdownHeapEngine();
+    virtual bool initHeapEngine(const void * heapDesc) { return false; }
+    virtual bool shutdownHeapEngine() { return true; }
 };
 
 class SysAlloc : public Scaleform::SysAllocBase {
@@ -37,15 +37,15 @@ public:
     virtual void GetInfo(Scaleform::SysAllocPaged::Info *) const = 0;
     virtual void * Alloc(unsigned __int64, unsigned __int64) = 0;
     virtual bool Free(void *, unsigned __int64, unsigned __int64) = 0;
-    virtual bool ReallocInPlace(void *, unsigned __int64, unsigned __int64, unsigned __int64);
-    virtual void * AllocSysDirect(unsigned __int64, unsigned __int64, unsigned __int64 *, unsigned __int64 *);
-    virtual bool FreeSysDirect(void *, unsigned __int64, unsigned __int64);
-    virtual unsigned __int64 GetBase() const;
-    virtual unsigned __int64 GetSize() const;
-    virtual unsigned __int64 GetFootprint() const;
-    virtual unsigned __int64 GetUsedSpace() const;
-    virtual void VisitMem(Scaleform::Heap::MemVisitor *) const;
-    virtual void VisitSegments(Scaleform::Heap::SegVisitor *, unsigned __int64, unsigned __int64) const;
+    virtual bool ReallocInPlace(void *, unsigned __int64, unsigned __int64, unsigned __int64) { return false; }
+    virtual void * AllocSysDirect(unsigned __int64, unsigned __int64, unsigned __int64 *, unsigned __int64 *) { return 0; }
+    virtual bool FreeSysDirect(void *, unsigned __int64, unsigned __int64) { return false; }
+    virtual unsigned __int64 GetBase() const { return 0; }
+    virtual unsigned __int64 GetSize() const { return 0; }
+    virtual unsigned __int64 GetFootprint() const { return 0; }
+    virtual unsigned __int64 GetUsedSpace() const { return 0; }
+    virtual void VisitMem(Scaleform::Heap::MemVisitor *) const {}
+    virtual void VisitSegments(Scaleform::Heap::SegVisitor *, unsigned __int64, unsigned __int64) const {}
     SysAllocPaged();
     virtual ~SysAllocPaged();
 protected:

@@ -15,44 +15,44 @@ class TESTopicInfo;
 class DialogueItem {
 public:
     DialogueItem(DialogueItem && aRhs);
-    DialogueItem(TESQuest * apQuest, TESTopic * apTopic, TESTopicInfo * apInfo, TESObjectREFR * apSpeaker);
+    DialogueItem(TESQuest *apQuest, TESTopic *apTopic, TESTopicInfo *apInfo, TESObjectREFR *apSpeaker);
     DialogueItem();
     ~DialogueItem();
-    const DialogueItem & operator=(DialogueItem && aRhs);
+    const DialogueItem &operator=(DialogueItem && aRhs);
     bool FirstResponse();
     bool NextResponse();
     bool HasNextResponse() const;
-    DialogueResponse * GetCurrentResponse() const;
-    TESObjectREFR * GetSpeaker() const;
-    TESTopicInfo * GetInfo() const;
-    TESTopic * GetTopic() const;
-    TESQuest * GetQuest() const;
-    bool QEndResponse() const;
-    void SetEndResponse(bool abStop);
+    DialogueResponse *GetCurrentResponse() const;
+    TESObjectREFR *GetSpeaker() const;
+    TESTopicInfo *GetInfo() const { return pInfo; }
+    TESTopic *GetTopic() const { return pTopic; }
+    TESQuest *GetQuest() const { return pQuest; }
+    bool QEndResponse() const { return bEndResponse; }
+    void SetEndResponse(bool abStop) { bEndResponse = abStop; }
     void RunResult(TOPIC_INFO_RESULT_SCRIPT aeScript, bool abMenuWaiting);
     void RunStartSceneOnEndResult();
-    void SetCurrentResponse(DialogueResponse * apDialogueResponse);
-    short GetDialogueResponseIndex(DialogueResponse * apDialogueResponse) const;
-    DialogueResponse * GetDialogueResponseByIndex(short aiIndex) const;
+    void SetCurrentResponse(DialogueResponse *apDialogueResponse);
+    short GetDialogueResponseIndex(DialogueResponse *apDialogueResponse) const;
+    DialogueResponse *GetDialogueResponseByIndex(short aiIndex) const;
     bool QOnLastResponse() const;
     bool QSpeakingFirstResponse() const;
-    void InsertResponse(DialogueResponse * apResponse);
-    void SetCanSkip();
-    bool QCanSkip() const;
-    void SetSubtitleShown(bool abShow);
-    bool QSubtitleShown() const;
+    void InsertResponse(DialogueResponse *apResponse) { lResponses.Insert(0, apResponse); }
+    void SetCanSkip() { bCanSkip = true; }
+    bool QCanSkip() const { return bCanSkip; }
+    void SetSubtitleShown(bool abShow) { bSubtitle = abShow; }
+    bool QSubtitleShown() const { return bSubtitle; }
     void LogDialogueItem();
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void InitLoadGame(BGSLoadGameBuffer *);
 private:
-    BSTArray<DialogueResponse *, BSTArrayHeapAllocator> lResponses;  // 0x0
-    TESTopicInfo * pInfo;  // 0x18
-    TESTopic * pTopic;  // 0x20
-    TESQuest * pQuest;  // 0x28
-    TESObjectREFR * pSpeaker;  // 0x30
-    unsigned int CurrentResponse;  // 0x38
-    bool bEndResponse;  // 0x3c
-    bool bCanSkip;  // 0x3d
-    bool bSubtitle;  // 0x3e
+    BSTArray<DialogueResponse *, BSTArrayHeapAllocator> lResponses;
+    TESTopicInfo *pInfo;
+    TESTopic *pTopic;
+    TESQuest *pQuest;
+    TESObjectREFR *pSpeaker;
+    unsigned int CurrentResponse;
+    bool bEndResponse;
+    bool bCanSkip;
+    bool bSubtitle;
 };

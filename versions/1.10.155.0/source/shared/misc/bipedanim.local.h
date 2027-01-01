@@ -17,17 +17,17 @@ struct BIPOBJECT;
 template <class T, class U> class BSTArray;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RemoveDecalsFunctor {
 public:
     RemoveDecalsFunctor();
     BSVisit::BSVisitControl operator()(BSGeometry *);
 private:
-    `anonymous-namespace'::RemoveDecalsFunctor & operator=(const `anonymous-namespace'::RemoveDecalsFunctor &);
+    RemoveDecalsFunctor & operator=(const RemoveDecalsFunctor &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FindEquippedExtraDataFunctor {
 public:
@@ -62,7 +62,7 @@ private:
     BSTArray<BGSObjectInstance, BSTArrayHeapAllocator> & rObjectA;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class Unculler {
 public:
@@ -72,4 +72,4 @@ private:
     NiAVObject * pSkeleton;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

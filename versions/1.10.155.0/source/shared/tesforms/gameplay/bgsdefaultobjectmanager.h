@@ -413,30 +413,30 @@ enum DEFAULT_OBJECT {
 };
 
 struct DEFAULT_OBJECT_DATA {
-    const char * pName;  // 0x0
-    unsigned char eType;  // 0x8
-    unsigned int uiUniqueID;  // 0xc
-    DEFAULT_OBJECT_TYPE eDOType;  // 0x10
-    const char * pNewObjectName;  // 0x18
+    const char *pName;
+    unsigned char eType;
+    unsigned int uiUniqueID;
+    DEFAULT_OBJECT_TYPE eDOType;
+    const char *pNewObjectName;
 };
 
 struct DO_FILE_DATA {
-    unsigned int uiUniqueID;  // 0x0
-    unsigned int uiFormID;  // 0x4
+    unsigned int uiUniqueID;
+    unsigned int uiFormID;
 };
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
 public:
     BGSDefaultObjectManager();
     virtual ~BGSDefaultObjectManager();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     void ClearAllData();
     virtual void InitItemImpl();
-    TESForm * QDefaultObject(DEFAULT_OBJECT aeObject);
-    static TESForm * GetDefaultObject(DEFAULT_OBJECT aeObject);
-    static const DEFAULT_OBJECT_DATA & GetDefaultObjectData(unsigned int auiObject);
+    TESForm *QDefaultObject(DEFAULT_OBJECT aeObject);
+    static TESForm *GetDefaultObject(DEFAULT_OBJECT aeObject);
+    static const DEFAULT_OBJECT_DATA &GetDefaultObjectData(unsigned int auiObject);
 protected:
     static DEFAULT_OBJECT GetDefaultObjectForUniqueID(unsigned int auiUniqueID);
-    TESForm * pObjectArray[394];  // 0x20
-    bool pObjectInitArray[394];  // 0xc70
+    TESForm *pObjectArray[394];
+    bool pObjectInitArray[394];
 };

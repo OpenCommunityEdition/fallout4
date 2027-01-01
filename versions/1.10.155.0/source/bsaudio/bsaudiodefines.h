@@ -5,7 +5,7 @@ class BSISoundDescriptor;
 namespace BSExternalAudioIO { class ExternalIOInterface; }
 
 struct BSAudioCallbacks {
-    static void DoNothingPostProcessFunc();
+    static void DoNothingPostProcessFunc() {}
     BSAudioCallbacks();
     bool (*pfnIDCallback)(unsigned int, const BSISoundDescriptor *&);  // 0x0
     bool (*pfnNameCallback)(const char *, const BSISoundDescriptor *&);  // 0x8

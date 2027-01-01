@@ -53,21 +53,21 @@ struct GlyphSlot : public Scaleform::ListNode<Scaleform::Render::GlyphSlot> {
 };
 
 struct GlyphSlot_Band {
-    static void SetPrev(Scaleform::Render::GlyphSlot *, Scaleform::Render::GlyphSlot *);
-    static void SetNext(Scaleform::Render::GlyphSlot *, Scaleform::Render::GlyphSlot *);
-    static Scaleform::Render::GlyphSlot * GetPrev(Scaleform::Render::GlyphSlot *);
-    static const Scaleform::Render::GlyphSlot * GetPrev(const Scaleform::Render::GlyphSlot *);
-    static Scaleform::Render::GlyphSlot * GetNext(Scaleform::Render::GlyphSlot *);
-    static const Scaleform::Render::GlyphSlot * GetNext(const Scaleform::Render::GlyphSlot *);
+    static void SetPrev(GlyphSlot *self, GlyphSlot *what) { self->pPrevInBand = what; }
+    static void SetNext(GlyphSlot *self, GlyphSlot *what) { self->pNextInBand = what; }
+    static const GlyphSlot *GetPrev(const GlyphSlot *self) { return self->pPrevInBand; }
+    static const GlyphSlot *GetNext(const GlyphSlot *self) { return self->pNextInBand; }
+    static GlyphSlot *GetPrev(GlyphSlot *self) { return self->pPrevInBand; }
+    static GlyphSlot *GetNext(GlyphSlot *self) { return self->pNextInBand; }
 };
 
 struct GlyphSlot_Active {
-    static void SetPrev(Scaleform::Render::GlyphSlot *, Scaleform::Render::GlyphSlot *);
-    static void SetNext(Scaleform::Render::GlyphSlot *, Scaleform::Render::GlyphSlot *);
-    static Scaleform::Render::GlyphSlot * GetPrev(Scaleform::Render::GlyphSlot *);
-    static const Scaleform::Render::GlyphSlot * GetPrev(const Scaleform::Render::GlyphSlot *);
-    static Scaleform::Render::GlyphSlot * GetNext(Scaleform::Render::GlyphSlot *);
-    static const Scaleform::Render::GlyphSlot * GetNext(const Scaleform::Render::GlyphSlot *);
+    static void SetPrev(GlyphSlot *self, GlyphSlot *what) { self->pPrevActive = what; }
+    static void SetNext(GlyphSlot *self, GlyphSlot *what) { self->pNextActive = what; }
+    static const GlyphSlot *GetPrev(const GlyphSlot *self) { return self->pPrevActive; }
+    static const GlyphSlot *GetNext(const GlyphSlot *self) { return self->pNextActive; }
+    static GlyphSlot *GetPrev(GlyphSlot *self) { return self->pPrevActive; }
+    static GlyphSlot *GetNext(GlyphSlot *self) { return self->pNextActive; }
 };
 
 struct GlyphNode {

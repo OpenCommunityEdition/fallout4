@@ -3,6 +3,7 @@
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 
 class PlayerCrosshairModeEvent;

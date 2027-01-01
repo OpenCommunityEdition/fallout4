@@ -59,7 +59,7 @@ public:
     virtual bool GetPathDestination(BSPathingLocation & arDestination) const;
     virtual bool GetPathDistance(float & arfPathDistance) const;
     virtual bool CheckFinalPathSegment() const;
-    const NiPointer<CombatPath> & QCoveredPath() const;
+    const NiPointer<CombatPath> & QCoveredPath() const { return spCoveredPath; }
     void ProcessEvent(CombatSuppressiveFireRequest & arRequest);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
@@ -79,7 +79,7 @@ protected:
     NiPoint3 CalculateAimLocation(const NiPoint3 & arLocation) const;
     bool RequestSuppressiveFire(NiPointer<CombatSuppressiveFireBehavior> & arspBehavior) const;
     void SetStates(CombatPath::STATE aeState, CombatPath::STATE aeInternalState);
-    CombatPath::STATE QInternalState() const;
+    CombatPath::STATE QInternalState() const { return eInternalState; }
     bool IsInCover() const;
     CombatPath::STATE eInternalState;  // 0x40
     NiPointer<CombatPath> spCoveredPath;  // 0x48
@@ -93,10 +93,10 @@ protected:
 class CombatCoveredPathParameters {
 public:
     CombatCoveredPathParameters(float afAdvanceDistance, float afStopDistance, float afActorHeading, unsigned int auiCoverKey);
-    float QAdvanceDistance() const;
-    float QStopDistance() const;
-    float QActorHeading() const;
-    unsigned int QCoverKey() const;
+    float QAdvanceDistance() const { return fAdvanceDistance; }
+    float QStopDistance() const { return fStopDistance; }
+    float QActorHeading() const { return fActorHeading; }
+    unsigned int QCoverKey() const { return uiCoverKey; }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
 protected:
@@ -131,11 +131,11 @@ public:
     virtual void FinishedSearch(CombatNavmeshSearch * apSearch);
     virtual void FinishedBuilding(CombatPathBuilder * apPathBuilder);
     void SetData(CombatCoverSearch * apCoverSearch, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & arspPath, const CombatCoveredPathParameters & arParameters);
-    const NiPointer<CombatCoverSearch> & QCoverSearch() const;
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
-    const CombatCoveredPathParameters & QParameters() const;
-    void SetPathNode(unsigned int auiPathNode);
-    unsigned int QPathNode() const;
+    const NiPointer<CombatCoverSearch> & QCoverSearch() const { return spCoverSearch; }
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }
+    const CombatCoveredPathParameters & QParameters() const { return Parameters; }
+    void SetPathNode(unsigned int auiPathNode) { uiPathNode = auiPathNode; }
+    unsigned int QPathNode() const { return uiPathNode; }
     virtual void CopyTo(BSPathingRequest * apRequest) const;
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

@@ -3,6 +3,7 @@
 #include "bscore/bstoptional.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/countdowntimer.h"
+#include "game/interface/hud/xpchangedata.h"
 
 class BSTArrayHeapAllocator;
 class TESQuest;
@@ -10,14 +11,14 @@ struct HUDNotificationEvent;
 struct XPChangeData;
 namespace nsHUDTypes { class ObjectiveData; }
 
-enum EnemyHealthTargetType {
+enum class EnemyHealthTargetType {
     VATS,
     AUTO_AIM,
     ACTIVATE,
     NO_TARGET,
 };
 
-enum CrosshairMode {
+enum class CrosshairMode {
     INVALID,
     HOLSTERED,
     MELEE,
@@ -29,12 +30,16 @@ enum CrosshairMode {
     ACTIVATE,
 };
 
-enum ExplosiveAmmoType {
+inline bool IsWeaponReticle(CrosshairMode aeMode) {
+    return aeMode >= CrosshairMode::HOLSTERED && aeMode <= CrosshairMode::ADS;
+}
+
+enum class ExplosiveAmmoType {
     GRENADE = 1,
     MINE,
 };
 
-enum ExplosiveIndicatorType {
+enum class ExplosiveIndicatorType {
     GRENADE,
     DESTRUCTIBLEOBJECT,
     MINE,
@@ -44,23 +49,23 @@ namespace nsHUDTypes {
 
 class ObjectiveData {
 public:
-    ObjectiveData(const HUDNotificationEvent & arEvent);
-    BSFixedStringCS strObjectiveName;  // 0x0
-    bool bCompleted;  // 0x8
-    bool OrWithPrevious;  // 0x9
+    ObjectiveData(const HUDNotificationEvent &arEvent);
+    BSFixedStringCS strObjectiveName;
+    bool bCompleted;
+    bool OrWithPrevious;
 };
 
 class NotificationInfo {
 public:
-    NotificationInfo(const HUDNotificationEvent & arEvent);
-    BSFixedStringCS Title;  // 0x0
-    BSFixedStringCS Prefix;  // 0x8
-    BSFixedString strSoundName;  // 0x10
-    BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator> ObjectivesA;  // 0x18
-    BSFixedString MessageType;  // 0x30
-    TESQuest * pQuest;  // 0x38
-    CountdownTimer WaitTime;  // 0x40
-    BSTOptional<XPChangeData> XPChange;  // 0x58
+    NotificationInfo(const HUDNotificationEvent &arEvent);
+    BSFixedStringCS Title;
+    BSFixedStringCS Prefix;
+    BSFixedString strSoundName;
+    BSTArray<nsHUDTypes::ObjectiveData, BSTArrayHeapAllocator> ObjectivesA;
+    BSFixedString MessageType;
+    TESQuest *pQuest;
+    CountdownTimer WaitTime;
+    BSTOptional<XPChangeData> XPChange;
 };
 
 }  // namespace nsHUDTypes

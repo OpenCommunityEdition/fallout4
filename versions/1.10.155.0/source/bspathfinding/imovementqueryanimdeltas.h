@@ -12,6 +12,6 @@ public:
     virtual bool GetGraphRotationDelta(NiPoint3 &) const = 0;
     IMovementQueryAnimDeltas();
     virtual ~IMovementQueryAnimDeltas();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

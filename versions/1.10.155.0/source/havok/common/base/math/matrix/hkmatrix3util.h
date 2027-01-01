@@ -1,42 +1,43 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
+class hkMatrix3f;
+class hkQuaternionf;
+class hkRotationf;
+class hkSimdFloat32;
+class hkVector4f;
 template <class T> class hkMatrix3UtilImpl;
 
 template <class T>
 class hkMatrix3UtilImpl {
 public:
     typedef hkMatrix3UtilImpl<T> ThisType;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    // TODO _computeReflectedDiagonal: void _computeReflectedDiagonal(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO computeReflectedDiagonal: void computeReflectedDiagonal(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _changeBasis: void _changeBasis(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _changeBasis: void _changeBasis(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO changeBasis: void changeBasis(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO changeBasis: void changeBasis(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _computeInertiaDisplacement: void _computeInertiaDisplacement(const DEPENDENT &, DEPENDENT &)
-    // TODO computeInertiaDisplacement: void computeInertiaDisplacement(const DEPENDENT &, DEPENDENT &)
-    // TODO _getDiagonal: void _getDiagonal(const DEPENDENT &, DEPENDENT &)
-    // TODO getDiagonal: void getDiagonal(const DEPENDENT &, DEPENDENT &)
-    // TODO _getSymmetricOffDiagonal: void _getSymmetricOffDiagonal(const DEPENDENT &, DEPENDENT &)
-    // TODO getSymmetricOffDiagonal: void getSymmetricOffDiagonal(const DEPENDENT &, DEPENDENT &)
-    // TODO _computeMaxAbsElement: const DEPENDENT _computeMaxAbsElement(const DEPENDENT &)
-    // TODO computeMaxAbsElement: const DEPENDENT computeMaxAbsElement(const DEPENDENT &)
-    // TODO _computeCrossProduct: void _computeCrossProduct(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _computeTransposeMul: void _computeTransposeMul(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _computeCrossMul: void _computeCrossMul(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _isApproximatelyIdentity: unsigned int _isApproximatelyIdentity(const DEPENDENT &, const DEPENDENT &)
-    // TODO _setDiagonal: void _setDiagonal(const DEPENDENT &, DEPENDENT &)
-    // TODO _setDiagonal: void _setDiagonal(const DEPENDENT &, DEPENDENT &)
-    // TODO _setDiagonal: void _setDiagonal(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _setDiagonal: void _setDiagonal(T, T, T, DEPENDENT &)
-    // TODO _setDiagonalOnly: void _setDiagonalOnly(const DEPENDENT &, DEPENDENT &)
-    // TODO _setDiagonalOnly: void _setDiagonalOnly(const DEPENDENT &, DEPENDENT &)
-    // TODO _computeMulInverse: void _computeMulInverse(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _computeOuterProduct: void _computeOuterProduct(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _computeDisplacement: void _computeDisplacement(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMatrix3UtilImpl);
+    static void _computeReflectedDiagonal(const hkMatrix3f &, const hkVector4f &, hkMatrix3f &);
+    static void computeReflectedDiagonal(const hkMatrix3f &, const hkVector4f &, hkMatrix3f &);
+    static void _changeBasis(const hkRotationf &, const hkVector4f &, hkMatrix3f &);
+    static void _changeBasis(const hkQuaternionf &, const hkVector4f &, hkMatrix3f &);
+    static void changeBasis(const hkRotationf &, const hkVector4f &, hkMatrix3f &);
+    static void changeBasis(const hkQuaternionf &, const hkVector4f &, hkMatrix3f &);
+    static void _computeInertiaDisplacement(const hkVector4f &, hkMatrix3f &);
+    static void computeInertiaDisplacement(const hkVector4f &, hkMatrix3f &);
+    static void _getDiagonal(const hkMatrix3f &, hkVector4f &);
+    static void getDiagonal(const hkMatrix3f &, hkVector4f &);
+    static void _getSymmetricOffDiagonal(const hkMatrix3f &, hkVector4f &);
+    static void getSymmetricOffDiagonal(const hkMatrix3f &, hkVector4f &);
+    static const hkSimdFloat32 _computeMaxAbsElement(const hkMatrix3f &);
+    static const hkSimdFloat32 computeMaxAbsElement(const hkMatrix3f &);
+    static void _computeCrossProduct(const hkMatrix3f &matrixIn, const hkVector4f &v, hkMatrix3f &matrixOut);
+    static void _computeTransposeMul(const hkMatrix3f &a, const hkMatrix3f &b, hkMatrix3f &aTb);
+    static void _computeCrossMul(const hkVector4f &v, const hkMatrix3f &src, hkMatrix3f &mtxOut);
+    static unsigned int _isApproximatelyIdentity(const hkMatrix3f &, const hkSimdFloat32 &);
+    static void _setDiagonal(const hkSimdFloat32 &, hkMatrix3f &);
+    static void _setDiagonal(const hkVector4f &, hkMatrix3f &);
+    static void _setDiagonal(const hkSimdFloat32 &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkMatrix3f &);
+    static void _setDiagonal(T, T, T, hkMatrix3f &);
+    static void _setDiagonalOnly(const hkSimdFloat32 &, hkMatrix3f &);
+    static void _setDiagonalOnly(const hkVector4f &, hkMatrix3f &);
+    static void _computeMulInverse(const hkMatrix3f &, const hkRotationf &, hkMatrix3f &);
+    static void _computeOuterProduct(const hkVector4f &, const hkVector4f &, hkMatrix3f &);
+    static void _computeDisplacement(const hkVector4f &, const hkVector4f &, hkMatrix3f &);
 };

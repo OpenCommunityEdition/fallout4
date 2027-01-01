@@ -111,7 +111,7 @@ private:
     bool _constructInstance(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Object> &, Scaleform::GFx::AS3::Object *, unsigned int, const Scaleform::GFx::AS3::Value *);
 public:
     ASVM(Scaleform::GFx::AS3::MovieRoot *, Scaleform::GFx::AS3::FlashUI &, Scaleform::GFx::AS3::StringManager &, Scaleform::GFx::AS3::ASRefCountCollector &);
-    Scaleform::GFx::AS3::MovieRoot * GetMovieRoot() const;
+    Scaleform::GFx::AS3::MovieRoot * GetMovieRoot() const { return pMovieRoot; }
     Scaleform::GFx::MovieImpl * GetMovieImpl() const;
     Scaleform::MemoryHeap * GetHeap() const;
     Scaleform::Log * GetLog() const;
@@ -292,16 +292,16 @@ public:
     void SetMovieDefImpl(Scaleform::GFx::MovieDefImpl *) const;
     Scaleform::MemoryHeap * GetMovieHeap() const;
     virtual Scaleform::GFx::ASStringManager * GetStringManager() const;
-    Scaleform::GFx::AS3::StringManager * GetStringManager();
+    Scaleform::GFx::AS3::StringManager * GetStringManager() { return &BuiltinsMgr; }
     Scaleform::Log * GetLog() const;
     Scaleform::GFx::LogState * GetLogState() const;
-    const Scaleform::GFx::AS3::StringManager & GetBuiltinsMgr() const;
+    const Scaleform::GFx::AS3::StringManager & GetBuiltinsMgr() const { return BuiltinsMgr; }
     const Scaleform::GFx::AS3::MovieRoot::MouseState * GetAS3MouseState(unsigned int) const;
     void SetInsideGotoFrameFlag(bool);
-    void ClearInsideGotoFrameFlag();
-    bool IsInsideGotoFrameFlagSet() const;
+    void ClearInsideGotoFrameFlag() { Flags &= ~0x1; }
+    bool IsInsideGotoFrameFlagSet() const { return Flags & 1; }
     bool GetRootFilePath(Scaleform::String *) const;
-    void AddLoadQueueEntry(Scaleform::GFx::AS3::LoadQueueEntry *);
+    void AddLoadQueueEntry(Scaleform::GFx::AS3::LoadQueueEntry * ploadQueueEntry) { pMovieImpl->AddLoadQueueEntry(ploadQueueEntry); }
     void AddLoadQueueEntryMT(Scaleform::GFx::AS3::LoadQueueEntry *);
     void AddNewLoadQueueEntry(Scaleform::GFx::AS3::Instances::fl_net::URLRequest *, Scaleform::GFx::AS3::Instances::fl_net::URLLoader *, Scaleform::GFx::LoadQueueEntry::LoadMethod);
     void AddNewLoadQueueEntry(Scaleform::GFx::AS3::Instances::fl_utils::ByteArray *, Scaleform::GFx::AS3::Instances::fl_display::Loader *, Scaleform::GFx::LoadQueueEntry::LoadMethod);
@@ -325,7 +325,7 @@ public:
     virtual void ClearDisplayList();
     virtual Scaleform::GFx::AS3::MovieDefRootNode * CreateMovieDefRootNode(Scaleform::MemoryHeap *, Scaleform::GFx::MovieDefImpl *, bool);
     virtual void DoActions();
-    virtual Scaleform::GFx::InteractiveObject * FindTarget(const Scaleform::GFx::ASString &) const;
+    virtual Scaleform::GFx::InteractiveObject * FindTarget(const Scaleform::GFx::ASString &) const { return 0; }
     virtual void ForceCollect(unsigned int);
     virtual void ForceEmergencyCollect();
     virtual void SuspendGC(bool);
@@ -333,7 +333,7 @@ public:
     virtual void GenerateMouseEvents(unsigned int);
     virtual Scaleform::GFx::DisplayObjContainer * GetRootMovie(Scaleform::GFx::DisplayObject *) const;
     virtual bool Init(Scaleform::GFx::MovieDefImpl *);
-    virtual void NotifyMouseEvent(const Scaleform::GFx::InputEventsQueueEntry *, const Scaleform::GFx::MouseState &, int);
+    virtual void NotifyMouseEvent(const Scaleform::GFx::InputEventsQueueEntry *, const Scaleform::GFx::MouseState &, int) { }
     virtual void NotifyOnResize();
     virtual void NotifyQueueSetFocus(Scaleform::GFx::InteractiveObject *, unsigned int, Scaleform::GFx::FocusMovedType);
     virtual void NotifyTransferFocus(Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, unsigned int);
@@ -352,10 +352,10 @@ public:
     virtual void ProcessLoadQueueEntry(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *);
     virtual void ProcessLoadVarsMT(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *, const Scaleform::String &, unsigned __int64, bool);
     virtual void ProcessLoadBinaryMT(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::LoadStates *, const Scaleform::ArrayPOD<unsigned char, 2, Scaleform::ArrayDefaultPolicy> &, unsigned __int64, bool);
-    virtual void RegisterAuxASClasses();
+    virtual void RegisterAuxASClasses() { }
     virtual void ResolveStickyVariables(Scaleform::GFx::InteractiveObject *);
     virtual void SetExternalInterfaceRetVal(const Scaleform::GFx::Value &);
-    virtual void SetMemoryParams(unsigned int, unsigned int);
+    virtual void SetMemoryParams(unsigned int, unsigned int) { }
     virtual void Shutdown();
     void GFxValue2ASValue(const Scaleform::GFx::Value &, Scaleform::GFx::AS3::Value *);
     void ASValue2GFxValue(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::Value *) const;
@@ -388,10 +388,14 @@ public:
     Scaleform::GFx::AS3::ASVM * GetAVM() const;
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> CreateEventObject(const Scaleform::GFx::ASString &, bool, bool);
     Scaleform::GFx::AS3::Stage * GetStage() const;
-    void IncASFramesCnt(unsigned int);
-    void AddToEventChain(Scaleform::GFx::EventId::IdCode, Scaleform::GFx::DisplayObject *);
-    void RemoveFromEventChain(Scaleform::GFx::EventId::IdCode, Scaleform::GFx::DisplayObject *);
-    void QueueEventChain(Scaleform::GFx::EventId::IdCode);
+    void IncASFramesCnt(unsigned int value) { ASFramesToExecute += value; }
+    void AddToEventChain(Scaleform::GFx::EventId::IdCode idCode, Scaleform::GFx::DisplayObject * pdisplayObject) {
+        mEventChains.AddToChain(idCode, pdisplayObject);
+    }
+    void RemoveFromEventChain(Scaleform::GFx::EventId::IdCode idCode, Scaleform::GFx::DisplayObject * pdisplayObject) {
+        mEventChains.RemoveFromChain(idCode, pdisplayObject);
+    }
+    void QueueEventChain(Scaleform::GFx::EventId::IdCode idCode) { mEventChains.QueueEvents(idCode); }
     void AddToAccelerometers(Scaleform::GFx::AS3::Instances::fl_sensors::Accelerometer *);
     unsigned __int64 FindAccelerometer(Scaleform::GFx::AS3::Instances::fl_sensors::Accelerometer *);
     void RemoveFromAccelerometers(Scaleform::GFx::AS3::Instances::fl_sensors::Accelerometer *);
@@ -402,9 +406,9 @@ public:
     unsigned __int64 FindExtensionContexts(const Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &);
     unsigned __int64 FindExtensionContexts(Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext *);
     void RemoveFromExtensionContexts(Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext *);
-    void InvalidateStage();
-    void ValidateStage();
-    bool IsStageInvalidated() const;
+    void InvalidateStage() { StageInvalidated = true; }
+    void ValidateStage() { StageInvalidated = false; }
+    bool IsStageInvalidated() const { return StageInvalidated; }
     void AddInvokeAlias(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &);
     Scaleform::GFx::AS3::Value * ResolveInvokeAlias(const char *);
     void AddScriptableMovieClip(Scaleform::GFx::DisplayObjContainer *);

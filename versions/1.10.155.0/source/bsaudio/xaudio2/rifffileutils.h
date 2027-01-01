@@ -28,15 +28,15 @@ private:
 public:
     RiffMetaData(RiffFile::XAudio2CompatibleFormat & arFormatData);
     void SetValid(bool abValid);
-    bool QValid() const;
-    void SetBaseRiffRead();
-    bool QBaseRiffRead() const;
-    void SetFormatRead();
-    bool QFormatRead() const;
-    void SetFoundPCMLoop();
-    bool QFoundPCMLoop() const;
+    bool QValid() const { return uiFlags & 1; }
+    void SetBaseRiffRead() { uiFlags |= 2; }
+    bool QBaseRiffRead() const { return (uiFlags >> 1) & 1; }
+    void SetFormatRead() { uiFlags |= 4; }
+    bool QFormatRead() const { return (uiFlags >> 2) & 1; }
+    void SetFoundPCMLoop() { uiFlags |= 8; }
+    bool QFoundPCMLoop() const { return (uiFlags >> 3) & 1; }
     bool QIsXMA2() const;
-    bool QIsxWMA() const;
+    bool QIsxWMA() const { return 353 == rFormatData.WavFmt.Format.wFormatTag; }
     void SetNeedsEndian(bool);
     bool QNeedsEndian() const;
     bool QAudioDataNeedsEndian() const;

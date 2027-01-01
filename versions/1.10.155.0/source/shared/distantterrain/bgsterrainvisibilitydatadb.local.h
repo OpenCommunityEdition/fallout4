@@ -4,18 +4,18 @@
 
 namespace BGSTerrainVisibilityDataDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const BGSTerrainVisibilityDataDB::`anonymous-namespace'::NameContext &);
+    NameContext(const NameContext &);
     NameContext();
 public:
     NameContext(const char *);
     ~NameContext();
 private:
-    BGSTerrainVisibilityDataDB::`anonymous-namespace'::NameContext & operator=(const BGSTerrainVisibilityDataDB::`anonymous-namespace'::NameContext &);
+    NameContext & operator=(const NameContext &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BGSTerrainVisibilityDataDB

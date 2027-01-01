@@ -1,11 +1,12 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
 class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkGeometry;
 struct hkgpCgo;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 
 struct hkgpCgo {
     struct Tracker {
@@ -13,12 +14,7 @@ struct hkgpCgo {
         virtual void edgeFlip(int, int) = 0;
         virtual void edgeCollapse(int, int, const hkVector4f &, float) = 0;
         virtual void setClusterId(const int *, int, int);
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Tracker);
     };
     struct Config {
         enum VertexSemantic {
@@ -39,68 +35,48 @@ struct hkgpCgo {
             SA_ACCURATE = 16,
             SA_HIGH = 64,
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Config);
         Config();
-        hkgpCgo::Config::VertexSemantic m_semantic;  // 0x0
-        hkgpCgo::Config::VertexCombinator m_combinator;  // 0x4
-        float m_maxDistance;  // 0x8
-        float m_maxShrink;  // 0xc
-        float m_maxAngle;  // 0x10
-        float m_minEdgeRatio;  // 0x14
-        float m_maxAngleDrift;  // 0x18
-        float m_weldDistance;  // 0x1c
-        float m_updateThreshold;  // 0x20
-        float m_degenerateTolerance;  // 0x24
-        int m_maxVertices;  // 0x28
-        hkBool m_inverseOrientation;  // 0x2c
-        hkBool m_proportionalShrinking;  // 0x2d
-        hkBool m_multiPass;  // 0x2e
-        hkBool m_multiThreaded;  // 0x2f
-        hkBool m_protectNakedBoundaries;  // 0x30
-        hkBool m_protectMaterialBoundaries;  // 0x31
-        hkBool m_decimateComponents;  // 0x32
-        hkgpCgo::Tracker * m_tracker;  // 0x38
-        hkgpCgo::Config::SolverAccuracy m_solverAccuracy;  // 0x40
-        float m_minDistance;  // 0x44
-        float m_minConvergence;  // 0x48
-        hkBool m_project;  // 0x4c
-        hkBool m_buildClusters;  // 0x4d
-        hkBool m_useAccumulatedError;  // 0x4e
-        hkBool m_useLegacySolver;  // 0x4f
+        Config::VertexSemantic m_semantic;
+        Config::VertexCombinator m_combinator;
+        float m_maxDistance;
+        float m_maxShrink;
+        float m_maxAngle;
+        float m_minEdgeRatio;
+        float m_maxAngleDrift;
+        float m_weldDistance;
+        float m_updateThreshold;
+        float m_degenerateTolerance;
+        int m_maxVertices;
+        hkBool m_inverseOrientation;
+        hkBool m_proportionalShrinking;
+        hkBool m_multiPass;
+        hkBool m_multiThreaded;
+        hkBool m_protectNakedBoundaries;
+        hkBool m_protectMaterialBoundaries;
+        hkBool m_decimateComponents;
+        Tracker *m_tracker;
+        Config::SolverAccuracy m_solverAccuracy;
+        float m_minDistance;
+        float m_minConvergence;
+        hkBool m_project;
+        hkBool m_buildClusters;
+        hkBool m_useAccumulatedError;
+        hkBool m_useLegacySolver;
     };
     struct IProgress {
         virtual ~IProgress();
-        virtual bool step(const hkgpCgo::Config &, float, int, int) = 0;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        virtual bool step(const Config &, float, int, int) = 0;
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IProgress);
     };
     struct ClusterData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        bool operator<(const hkgpCgo::ClusterData &) const;
-        float m_errorRange[2];  // 0x0
-        int m_numVertices;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ClusterData);
+        bool operator<(const ClusterData &) const;
+        float m_errorRange[2];
+        int m_numVertices;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static void optimize(const hkgpCgo::Config &, hkGeometry &, hkgpCgo::IProgress *, hkArray<hkgpCgo::ClusterData, hkContainerHeapAllocator> *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpCgo);
+    static void optimize(const Config &, hkGeometry &, IProgress *, hkArray<ClusterData, hkContainerHeapAllocator> *);
 protected:
     hkgpCgo(const hkgpCgo &);
     hkgpCgo();

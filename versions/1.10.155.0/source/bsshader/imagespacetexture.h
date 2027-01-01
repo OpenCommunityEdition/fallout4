@@ -25,10 +25,10 @@ public:
     void SetCSTextureToDevice(unsigned int auiStage);
     void SetVSTextureToDevice(unsigned int auiStage);
     void ClearFromDevice(unsigned int auiStage);
-    bool QIsTexture() const;
-    bool QIsRenderTarget() const;
-    bool QIsDepthBuffer() const;
-    bool QIsStencilBuffer() const;
+    bool QIsTexture() const { return pTexture != 0; }
+    bool QIsRenderTarget() const { return iRenderTarget >= 0; }
+    bool QIsDepthBuffer() const { return iDepthBuffer >= 0; }
+    bool QIsStencilBuffer() const { return iStencilBuffer >= 0; }
     ImageSpaceTexture & operator=(ImageSpaceTexture & aTex);
     void AcquireTarget();
     void ReleaseTarget();

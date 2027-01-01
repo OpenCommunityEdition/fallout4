@@ -14,17 +14,12 @@ struct hkInternalClassMember;
 
 class BSRetargetBodyBlend : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSRetargetBodyBlend);
     static const hkClass & staticClass();
 private:
     BSRetargetBodyBlend(const BSRetargetBodyBlend &);
 public:
-    BSRetargetBodyBlend(hkFinishLoadedObjectFlag);
+    BSRetargetBodyBlend(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
     BSRetargetBodyBlend();
     virtual ~BSRetargetBodyBlend();
     virtual void getChildren(int, hkbNode::ChildrenInfo &);

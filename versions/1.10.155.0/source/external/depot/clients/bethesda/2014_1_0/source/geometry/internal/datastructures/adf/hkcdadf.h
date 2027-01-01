@@ -48,7 +48,7 @@ struct hkcdAdf {
         hkVector4f m_distanceZ0;  // 0x30
         hkVector4f m_distanceZ1;  // 0x40
     };
-    static void * operator new(unsigned __int64 n, void * p);
+    static void * operator new(unsigned __int64 n, void * p) { return p; }
     static void * operator new(unsigned __int64);
     static void operator delete(void * p, void * nbytes);
     static void operator delete(void * p, unsigned __int64 nbytes);

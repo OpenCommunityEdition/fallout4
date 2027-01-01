@@ -27,8 +27,8 @@ class CombatPosition {
 public:
     CombatPosition(const NiPoint3 & arLocation, float afRadius);
     CombatPosition();
-    const NiPoint3 & QLocation() const;
-    float QRadius() const;
+    const NiPoint3 & QLocation() const { return Location; }
+    float QRadius() const { return fRadius; }
     bool CheckOverlap(const CombatPosition & arPosition) const;
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

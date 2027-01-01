@@ -12,43 +12,43 @@ class NiStream;
 
 class NiPSysRotationModifier : public NiPSysModifier {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysRotationModifier * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysRotationModifier *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysRotationModifier();
 public:
-    NiPSysRotationModifier(const char * pcName, float fInitialRotSpeed, float fInitialRotSpeedVar, bool bRandomRotSpeedSign, float fInitialRotAngle, float fInitialRotAngleVar, bool bRandomInitialAxis, NiPoint3 kInitialAxis);
+    NiPSysRotationModifier(const char *pcName, float fInitialRotSpeed, float fInitialRotSpeedVar, bool bRandomRotSpeedSign, float fInitialRotAngle, float fInitialRotAngleVar, bool bRandomInitialAxis, NiPoint3 kInitialAxis);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
     virtual void Initialize(NiPSysData *, unsigned short, NiPoint3 *);
-    float GetInitialRotSpeed() const;
-    void SetInitialRotSpeed(float fInitialRotSpeed);
-    float GetInitialRotSpeedVar() const;
-    void SetInitialRotSpeedVar(float fInitialRotSpeedVar);
+    float GetInitialRotSpeed() const { return m_fInitialRotSpeed; }
+    void SetInitialRotSpeed(float fInitialRotSpeed) { m_fInitialRotSpeed = fInitialRotSpeed; }
+    float GetInitialRotSpeedVar() const { return m_fInitialRotSpeedVar; }
+    void SetInitialRotSpeedVar(float fInitialRotSpeedVar) { m_fInitialRotSpeedVar = fInitialRotSpeedVar; }
     bool GetRandomRotSpeedSign() const;
     void SetRandomRotSpeedSign(bool);
-    float GetInitialRotAngle() const;
-    void SetInitialRotAngle(float fInitialRotAngle);
-    float GetInitialRotAngleVar() const;
-    void SetInitialRotAngleVar(float fInitialRotAngleVar);
+    float GetInitialRotAngle() const { return m_fInitialRotAngle; }
+    void SetInitialRotAngle(float fInitialRotAngle) { m_fInitialRotAngle = fInitialRotAngle; }
+    float GetInitialRotAngleVar() const { return m_fInitialRotAngleVar; }
+    void SetInitialRotAngleVar(float fInitialRotAngleVar) { m_fInitialRotAngleVar = fInitialRotAngleVar; }
     bool GetRandomInitialAxis() const;
     void SetRandomInitialAxis(bool);
-    const NiPoint3 & GetInitialAxis() const;
+    const NiPoint3 &GetInitialAxis() const;
     void SetInitialAxis(const NiPoint3 &);
-    virtual void PostLinkObject(NiStream & kStream);
+    virtual void PostLinkObject(NiStream &kStream);
     static const NiRTTI ms_RTTI;
 protected:
-    float m_fInitialRotSpeed;  // 0x30
-    float m_fInitialRotSpeedVar;  // 0x34
-    float m_fInitialRotAngle;  // 0x38
-    float m_fInitialRotAngleVar;  // 0x3c
-    NiPoint3 m_kInitialAxis;  // 0x40
-    bool m_bRandomInitialAxis;  // 0x4c
-    bool m_bRandomRotSpeedSign;  // 0x4d
+    float m_fInitialRotSpeed;
+    float m_fInitialRotSpeedVar;
+    float m_fInitialRotAngle;
+    float m_fInitialRotAngleVar;
+    NiPoint3 m_kInitialAxis;
+    bool m_bRandomInitialAxis;
+    bool m_bRandomRotSpeedSign;
 };

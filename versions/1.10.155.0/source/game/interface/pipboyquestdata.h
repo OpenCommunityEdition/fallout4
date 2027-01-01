@@ -1,7 +1,9 @@
 #pragma once
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
+#include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboyobject.h"
 
 class BGSInstancedQuestObjective;
 class BSFixedString;
@@ -25,10 +27,30 @@ private:
     PipboyQuestData(const PipboyQuestData &);
 public:
     PipboyQuestData(PipboyThrottleManager & arThrottleManager, PipboyArray & arQuestArray);
+
+    template <class Functor>
+    void ForEachQuest(const Functor &arFunc) const {
+        for (unsigned int i = 0; i < rQuestArray.GetSize(); ++i)
+            arFunc(rQuestArray.GetElement<PipboyObject>(i));
+    }
+
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();
-    static TESQuest * GetQuestFromInfo(const unsigned int auiFormID);
+
+    template <class Functor>
+    void ForEachObjective(unsigned int auiQuestFormID, unsigned int auiInstanceID, const Functor &arFunc) const {
+        ForEachQuest([&auiQuestFormID, &auiInstanceID, &arFunc](const PipboyObject *apQuest) {
+            if (*apQuest->GetPrimitiveMember<unsigned int>(FormIDKeySC) == auiQuestFormID &&
+                *apQuest->GetPrimitiveMember<unsigned int>(InstanceKeySC) == auiInstanceID) {
+                const PipboyArray *pObjectives = apQuest->GetMember<PipboyArray>(ObjectiveArrayKeySC);
+                for (int i = pObjectives->GetSize() - 1; i >= 0; --i)
+                    arFunc(pObjectives->GetElement<PipboyObject>(i));
+            }
+        });
+    }
+
+    static TESQuest *GetQuestFromInfo(const unsigned int auiFormID);
 protected:
     virtual BSEventNotifyControl ProcessEvent(const TESQuestEvent::Event &, BSTEventSource<TESQuestEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerCharacterQuestEvent::Event &, BSTEventSource<PlayerCharacterQuestEvent::Event> *);

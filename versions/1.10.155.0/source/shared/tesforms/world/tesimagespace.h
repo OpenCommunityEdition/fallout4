@@ -13,14 +13,14 @@ class TESImageSpace : public TESForm {
 public:
     TESImageSpace();
     virtual ~TESImageSpace();
-    const ImageSpaceBaseData & GetData() const;
-    virtual bool Load(TESFile * apFile);
+    const ImageSpaceBaseData &GetData() const { return Data; }
+    virtual bool Load(TESFile *apFile);
     virtual void InitializeData();
     void MakeDefaultInterior();
     void MakeDefaultExterior();
     BSFixedString GetImagespaceLUTTexture() const;
-    ImageSpaceLUTData * GetImageSpaceLUTData(ImageSpaceLUTData * apData);
-    ImageSpaceBaseData Data;  // 0x20
-    TESTexture LutTexture;  // 0x78
-    NiPointer<NiTexture> spLutTexture;  // 0x88
+    ImageSpaceLUTData *GetImageSpaceLUTData(ImageSpaceLUTData *apData);
+    ImageSpaceBaseData Data;
+    TESTexture LutTexture;
+    NiPointer<NiTexture> spLutTexture;
 };

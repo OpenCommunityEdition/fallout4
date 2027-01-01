@@ -1,23 +1,27 @@
 #pragma once
+#include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
+// What an iterator points to: its value is the index of the element.
 class Dummy;
-class hkBool;
-class hkMemoryAllocator;
-struct hkContainerDebugAllocator;
-struct hkContainerHeapAllocator;
-struct hkContainerTempAllocator;
-struct hkResult;
-template <class T, class U, class V, class W> class hkMap;
 
-template <class T>
+// How keys are spread and compared. The key with all bits set marks an empty place.
+template <class KEY>
 struct hkMapOperations {
-    // TODO hash: unsigned int hash(DEPENDENT, unsigned int)
-    static void invalidate(T &);
-    // TODO isValid: unsigned int isValid(DEPENDENT)
-    // TODO equal: unsigned int equal(DEPENDENT, DEPENDENT)
+    static unsigned int hash(KEY key, unsigned int mod) {
+        // the lowest bits of an address are always 0
+        return (static_cast<unsigned int>(static_cast<unsigned __int64>(key) >> 4) * 2654435761U) & mod;
+    }
+
+    static void invalidate(KEY &key) { key = KEY(-1); }
+    static unsigned int isValid(KEY key) { return key != KEY(-1); }
+    static unsigned int equal(KEY key0, KEY key1) { return key0 == key1; }
 };
 
-template <class T, class U, class V>
+// An open hash table whose size is a power of two. The functions that are not here are in hkmap.inl: only the files that
+// instantiate a map include it.
+template <class KEY, class VAL = KEY, class OPS = hkMapOperations<KEY> >
 class hkMapBase {
 public:
     class MustEndWithSemiColon {
@@ -26,81 +30,103 @@ public:
         UNINITIALIZED,
     };
     struct Pair {
-        T key;
-        U val;
+        KEY key;
+        VAL val;
     };
-    typedef Dummy * Iterator;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    typedef Dummy *Iterator;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMapBase);
 protected:
-    hkMapBase(typename hkMapBase<T, U, V>::InternalInitializer);
+    hkMapBase(InternalInitializer) {}
 public:
-    hkMapBase(void *, int);
-    hkMapBase();
+    hkMapBase() : m_elem(0), m_numElems(0), m_hashMod(-1) {}
+    hkMapBase(void *ptr, int sizeInBytes);
     ~hkMapBase();
-    Dummy * getIterator() const;
-    T getKey(Dummy * it) const;
-    U getValue(Dummy * it) const;
-    void setValue(Dummy *, U);
-    Dummy * getNext(Dummy * it) const;
-    hkBool isValid(Dummy * it) const;
-    unsigned int insert(hkMemoryAllocator &, T, U);
-    unsigned int tryInsert(hkMemoryAllocator &, T, U, hkResult &);
-    Dummy * findKey(T) const;
-    Dummy * findOrInsertKey(hkMemoryAllocator &, T, U);
-    hkBool hasKey(T key) const;
-    U getWithDefault(T, U) const;
-    hkResult get(T, U *) const;
-    hkResult remove(T);
-    void remove(Dummy *);
-    int getSize() const;
-    int getCapacity() const;
+
+    Dummy *getIterator() const {
+        int i;
+        for (i = 0; i <= m_hashMod; ++i) {
+            if (OPS::isValid(m_elem[i].key)) {
+                break;
+            }
+        }
+        return reinterpret_cast<Dummy *>(static_cast<__int64>(i));
+    }
+
+    KEY getKey(Dummy *it) const { return m_elem[static_cast<int>(reinterpret_cast<__int64>(it))].key; }
+    VAL getValue(Dummy *it) const { return m_elem[static_cast<int>(reinterpret_cast<__int64>(it))].val; }
+    void setValue(Dummy *it, VAL val) { m_elem[static_cast<int>(reinterpret_cast<__int64>(it))].val = val; }
+
+    Dummy *getNext(Dummy *it) const {
+        int i;
+        for (i = static_cast<int>(reinterpret_cast<__int64>(it)) + 1; i <= m_hashMod; ++i) {
+            if (OPS::isValid(m_elem[i].key)) {
+                break;
+            }
+        }
+        return reinterpret_cast<Dummy *>(static_cast<__int64>(i));
+    }
+
+    hkBool isValid(Dummy *it) const { return static_cast<int>(reinterpret_cast<__int64>(it)) <= m_hashMod; }
+    unsigned int insert(hkMemoryAllocator &alloc, KEY key, VAL val);
+    unsigned int tryInsert(hkMemoryAllocator &alloc, KEY key, VAL val, hkResult &res);
+    Dummy *findKey(KEY key) const;
+    Dummy *findOrInsertKey(hkMemoryAllocator &alloc, KEY key, VAL val);
+    hkBool hasKey(KEY key) const { return isValid(findKey(key)); }
+    VAL getWithDefault(KEY key, VAL def) const;
+    hkResult get(KEY key, VAL *out) const;
+    hkResult remove(KEY key);
+    void remove(Dummy *it);
+    int getSize() const { return m_numElems & ~DONT_DEALLOCATE_FLAG; }
+    int getCapacity() const { return (m_hashMod + 1) & ~DONT_DEALLOCATE_FLAG; }
     int getMemSize() const;
-    void * getMemStart() const;
+    void *getMemStart() const { return m_elem; }
     hkBool isOk() const;
     void clear();
-    void clearAndDeallocate(hkMemoryAllocator &);
-    void reserve(hkMemoryAllocator &, int);
-    hkBool wasReallocated() const;
-    void setOwnedData(void *, int, int);
-    static int getSizeInBytesFor(int);
-    void init(void *, int);
+    void clearAndDeallocate(hkMemoryAllocator &alloc);
+    void reserve(hkMemoryAllocator &alloc, int numElements);
+    hkBool wasReallocated() const { return (m_numElems & DONT_DEALLOCATE_FLAG) == 0; }
+    void setOwnedData(void *ptr, int size, int capacity);
+    static int getSizeInBytesFor(int numOfKeys);
+    void init(void *ptr, int sizeInBytes);
 protected:
-    hkResult resizeTable(hkMemoryAllocator &, int);
-    static unsigned int isPower2(unsigned int);
-    typename hkMapBase<T, U, V>::Pair * m_elem;
+    hkResult resizeTable(hkMemoryAllocator &alloc, int newcap);
+    static unsigned int isPower2(unsigned int u) { return (u & (u - 1)) == 0; }
+    // the highest bit of m_numElems
+    enum {
+        DONT_DEALLOCATE_FLAG = 0x80000000,
+    };
+    Pair *m_elem;
     int m_numElems;
     int m_hashMod;
 };
 
-template <class T, class U, class V, class W>
-class hkMap : public hkMapBase<T, U, V> {
+template <class KEY, class VAL = KEY, class OPS = hkMapOperations<KEY>, class Allocator = hkContainerHeapAllocator>
+class hkMap : public hkMapBase<KEY, VAL, OPS> {
 public:
     enum InternalInitializer {
         UNINITIALIZED,
     };
     class MustEndWithSemiColon {
     };
-    typedef hkMap<T, U, V, hkContainerTempAllocator> Temp;
-    typedef hkMap<T, U, V, hkContainerDebugAllocator> Debug;
-    typedef hkMap<T, U, V, hkContainerHeapAllocator> Heap;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMap(typename hkMap<T, U, V, W>::InternalInitializer nelem);
-    hkMap(void *, int);
-    hkMap(int nelem);
-    ~hkMap();
-    unsigned int insert(T key, U val);
-    unsigned int tryInsert(T, U, hkResult &);
-    Dummy * findOrInsertKey(T, U);
-    void swap(hkMap<T, U, V, W> &);
-    void reserve(int numElements);
+    typedef hkMap<KEY, VAL, OPS, hkContainerTempAllocator> Temp;
+    typedef hkMap<KEY, VAL, OPS, hkContainerDebugAllocator> Debug;
+    typedef hkMap<KEY, VAL, OPS, hkContainerHeapAllocator> Heap;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMap);
+    hkMap(int nelem = 0) {
+        if (nelem) {
+            reserve(nelem);
+        }
+    }
+
+    hkMap(void *ptr, int sizeInBytes) : hkMapBase<KEY, VAL, OPS>(ptr, sizeInBytes) {}
+    hkMap(InternalInitializer) : hkMapBase<KEY, VAL, OPS>(hkMapBase<KEY, VAL, OPS>::UNINITIALIZED) {}
+    ~hkMap() { this->clearAndDeallocate(Allocator().get(this)); }
+    unsigned int insert(KEY key, VAL val) { return hkMapBase<KEY, VAL, OPS>::insert(Allocator().get(this), key, val); }
+    unsigned int tryInsert(KEY key, VAL val, hkResult &res) {
+        return hkMapBase<KEY, VAL, OPS>::tryInsert(Allocator().get(this), key, val, res);
+    }
+
+    Dummy *findOrInsertKey(KEY key, VAL val) { return hkMapBase<KEY, VAL, OPS>::findOrInsertKey(Allocator().get(this), key, val); }
+    void swap(hkMap<KEY, VAL, OPS, Allocator> &other);
+    void reserve(int numElements) { hkMapBase<KEY, VAL, OPS>::reserve(Allocator().get(this), numElements); }
 };

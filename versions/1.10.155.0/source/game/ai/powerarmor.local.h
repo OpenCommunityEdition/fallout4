@@ -21,7 +21,7 @@ template <class T> class BSTEventSource;
 namespace MainStatus { struct StageEvent; }
 namespace TESModelDB { class TESQueuedHandles; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LoadWatcher : public BSTEventSink<MainStatus::StageEvent> {
 public:
@@ -30,7 +30,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const MainStatus::StageEvent &, BSTEventSource<MainStatus::StageEvent> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace PowerArmor {
 
@@ -60,30 +60,30 @@ private:
 
 }  // namespace PowerArmor
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct QueueAddonsFunctor {
 private:
-    QueueAddonsFunctor(const `anonymous-namespace'::QueueAddonsFunctor &);
+    QueueAddonsFunctor(const QueueAddonsFunctor &);
 public:
     QueueAddonsFunctor(BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> &, SEX, bool);
     BSContainer::ForEachResult operator()(const TESObjectARMO::ArmorAddon &);
 private:
-    `anonymous-namespace'::QueueAddonsFunctor & operator=(const `anonymous-namespace'::QueueAddonsFunctor &);
+    QueueAddonsFunctor & operator=(const QueueAddonsFunctor &);
     BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> & rQueuedModel;  // 0x0
     SEX eSex;  // 0x8
     bool bPlayer;  // 0xc
 };
 
 class FindPowerArmorUnwearablesConditionFunctor {
-    FindPowerArmorUnwearablesConditionFunctor(const `anonymous-namespace'::FindPowerArmorUnwearablesConditionFunctor &);
+    FindPowerArmorUnwearablesConditionFunctor(const FindPowerArmorUnwearablesConditionFunctor &);
 public:
     FindPowerArmorUnwearablesConditionFunctor(const ActorValueInfo *, Actor *, bool);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
     void UnequipAllFound();
-    void QueueAllFound(`anonymous-namespace'::QueueAddonsFunctor &);
+    void QueueAllFound(QueueAddonsFunctor &);
 private:
-    `anonymous-namespace'::FindPowerArmorUnwearablesConditionFunctor & operator=(const `anonymous-namespace'::FindPowerArmorUnwearablesConditionFunctor &);
+    FindPowerArmorUnwearablesConditionFunctor & operator=(const FindPowerArmorUnwearablesConditionFunctor &);
     const ActorValueInfo * pCondition;  // 0x0
     Actor * pActor;  // 0x8
     BSScrapArray<TESBoundObject *> FoundDataA;  // 0x10
@@ -92,36 +92,36 @@ private:
 
 struct SetAddonTextureDegradeFunctor {
 private:
-    SetAddonTextureDegradeFunctor(const `anonymous-namespace'::SetAddonTextureDegradeFunctor &);
+    SetAddonTextureDegradeFunctor(const SetAddonTextureDegradeFunctor &);
 public:
     SetAddonTextureDegradeFunctor(SEX);
     BSContainer::ForEachResult operator()(const TESObjectARMO::ArmorAddon &);
     bool QAllResourcesAvailable();
 private:
-    `anonymous-namespace'::SetAddonTextureDegradeFunctor & operator=(const `anonymous-namespace'::SetAddonTextureDegradeFunctor &);
+    SetAddonTextureDegradeFunctor & operator=(const SetAddonTextureDegradeFunctor &);
     SEX eSex;  // 0x0
     bool bAllResourcesAvailable;  // 0x4
 };
 
 class RecreateInstanceDataFunctor : public BGSInventoryItem::StackDataWriteFunctor {
-    RecreateInstanceDataFunctor(const `anonymous-namespace'::RecreateInstanceDataFunctor &);
+    RecreateInstanceDataFunctor(const RecreateInstanceDataFunctor &);
 public:
     RecreateInstanceDataFunctor(TESBoundObject *);
 protected:
     virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
 private:
-    `anonymous-namespace'::RecreateInstanceDataFunctor & operator=(const `anonymous-namespace'::RecreateInstanceDataFunctor &);
+    RecreateInstanceDataFunctor & operator=(const RecreateInstanceDataFunctor &);
     TESBoundObject * pObject;  // 0x10
 };
 
 class RemoveLeveledExtraFunctor : public BGSInventoryItem::StackDataWriteFunctor {
-    RemoveLeveledExtraFunctor(const `anonymous-namespace'::RemoveLeveledExtraFunctor &);
+    RemoveLeveledExtraFunctor(const RemoveLeveledExtraFunctor &);
 public:
     RemoveLeveledExtraFunctor();
 protected:
     virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
 private:
-    `anonymous-namespace'::RemoveLeveledExtraFunctor & operator=(const `anonymous-namespace'::RemoveLeveledExtraFunctor &);
+    RemoveLeveledExtraFunctor & operator=(const RemoveLeveledExtraFunctor &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

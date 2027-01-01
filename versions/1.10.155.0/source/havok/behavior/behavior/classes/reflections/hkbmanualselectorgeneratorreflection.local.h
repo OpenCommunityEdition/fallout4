@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbManualSelectorGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbManualSelectorGenerator_DefaultStruct {
     signed char m_selectedIndexCanChangeAfterActivate;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

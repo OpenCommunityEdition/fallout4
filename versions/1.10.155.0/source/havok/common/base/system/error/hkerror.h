@@ -1,8 +1,9 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/object/hksingleton.h"
 #include "havok/common/base/system/io/ostream/hkostream.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/object/hksingleton.h"
 
 class hkBool;
 class hkError;
@@ -17,20 +18,15 @@ public:
         MESSAGE_ERROR,
         MESSAGE_NONE,
     };
-    virtual int message(hkError::Message, int, const char *, const char *, int) = 0;
+    virtual int message(Message, int, const char *, const char *, int) = 0;
     virtual void setEnabled(int, hkBool) = 0;
     virtual hkBool isEnabled(int) = 0;
-    virtual void setMinimumMessageLevel(hkError::Message msg);
-    virtual hkError::Message getMinimumMessageLevel();
+    virtual void setMinimumMessageLevel(Message msg);
+    virtual Message getMinimumMessageLevel();
     virtual void enableAll() = 0;
-    virtual void sectionBegin(int id, const char * sectionName);
-    virtual void sectionEnd();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    virtual void sectionBegin(int id, const char *sectionName);
+    virtual void sectionEnd() {}
+    HK_DECLARE_CLASS_ALLOCATOR(hkError);
     static int messageReport(int, const char *, const char *, int);
     static int messageWarning(int, const char *, const char *, int);
     static int messageAssert(int, const char *, const char *, int);
@@ -41,29 +37,24 @@ class hkDisableError {
 public:
     hkDisableError(int);
     ~hkDisableError();
-    int m_id;  // 0x0
-    hkBool m_wasEnabled;  // 0x4
+    int m_id;
+    hkBool m_wasEnabled;
 };
 
 class hkErrStream : public hkOstream {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkErrStream);
     hkErrStream(void *, int);
     virtual ~hkErrStream();
 };
 
 namespace hkCompileError {
 
-template <int T>
+template <int N>
 struct COMPILE_ASSERTION_FAILURE {
 };
 
-template <int T>
+template <int N>
 struct REFLECTION_PARSER_VTABLE_DETECTION_FAILED {
 };
 

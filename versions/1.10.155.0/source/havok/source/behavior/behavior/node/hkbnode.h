@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -103,23 +104,13 @@ public:
         FLAG_IGNORE_REFERENCED_BEHAVIORS = 8,
     };
     struct ChildrenInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        ChildrenInfo(hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> & childInfos);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ChildrenInfo);
+        ChildrenInfo(hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> &childInfos) : m_childInfos(childInfos) {}
         hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> & m_childInfos;  // 0x0
     };
     class BoundVariablesCollector : public hkbBindableCollector {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BoundVariablesCollector);
         virtual void collectBindable(hkbBindable *);
         hkPointerMap<int, bool, hkContainerHeapAllocator> * m_variablesMap;  // 0x8
     };
@@ -133,36 +124,32 @@ public:
         NODE_IS_CLONE,
     };
     typedef int GetChildrenFlags;
-    virtual void activate(const hkbContext &);
-    virtual void update(const hkbContext &, float);
+    virtual void activate(const hkbContext &) {}
+    virtual void update(const hkbContext &, float) {}
     virtual void handleEvent(const hkbContext &, const hkbEvent);
-    virtual void deactivate(const hkbContext &);
-    virtual int getMaxNumChildren(int);
-    virtual void getChildren(int, hkbNode::ChildrenInfo &);
+    virtual void deactivate(const hkbContext &) {}
+    virtual int getMaxNumChildren(int) { return 2; }
+    virtual void getChildren(int, hkbNode::ChildrenInfo &) {}
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
-    virtual void precompute(const hkbContext &);
+    virtual void precompute(const hkbContext &) {}
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual hkReferencedObject * createInternalState();
-    virtual void getInternalState(hkReferencedObject &) const;
-    virtual void getInternalStateUser(const hkbBehaviorGraph &, hkReferencedObject &) const;
-    virtual void setInternalState(const hkReferencedObject &);
-    virtual void setInternalStateUser(const hkbContext &, const hkReferencedObject &, hkPointerMap<short, const hkbNodeInternalStateInfo *, hkContainerHeapAllocator> &);
-    virtual void getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
+    virtual void getInternalState(hkReferencedObject &) const {}
+    virtual void getInternalStateUser(const hkbBehaviorGraph &, hkReferencedObject &) const {}
+    virtual void setInternalState(const hkReferencedObject &) {}
+    virtual void setInternalStateUser(const hkbContext &, const hkReferencedObject &, hkPointerMap<short, const hkbNodeInternalStateInfo *, hkContainerHeapAllocator> &) {
+    }
+    virtual void getActiveEvents(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const {}
 protected:
-    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
+    virtual void getActiveVariablesSpecial(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const {}
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNode);
     static const hkClass & staticClass();
-    hkbNode(hkFinishLoadedObjectFlag);
+    hkbNode(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_name(flag) {}
 protected:
     hkbNode(const hkbNode &);
 public:
-    hkbNode(hkbNodeType);
+    hkbNode(hkbNodeType type) : m_userData(0), m_id(0), m_cloneState(CLONE_STATE_DEFAULT), m_type(type), m_nodeInfo(0) {}
     void getActiveVariables(hkPointerMap<int, bool, hkContainerHeapAllocator> &) const;
     bool canBeTemplate() const;
     bool canBeClone() const;
@@ -170,10 +157,10 @@ public:
     bool isGenerator() const;
     bool isModifier() const;
     bool isTransitionEffect() const;
-    hkbNodeInfo & accessNodeInfo();
+    hkbNodeInfo & accessNodeInfo() { return *m_nodeInfo; }
     hkbNodeInfo & createAndAccessNodeInfo();
-    const hkbNodeInfo & getNodeInfo() const;
-    bool hasNodeInfo() const;
+    const hkbNodeInfo & getNodeInfo() const { return *m_nodeInfo; }
+    bool hasNodeInfo() const { return m_nodeInfo != 0; }
     void discardNodeInfo();
 protected:
     static void insertSymbolId(int, hkPointerMap<int, bool, hkContainerHeapAllocator> &);

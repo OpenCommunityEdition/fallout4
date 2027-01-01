@@ -6,6 +6,6 @@ public:
     virtual bool Access(char *);
     BSSearchPath();
     virtual bool GetNextSearchPath(char *, unsigned int);
-    static NiSearchPath * GetBSSearchPath();
+    static NiSearchPath *GetBSSearchPath();
     static void InitCallback();
 };

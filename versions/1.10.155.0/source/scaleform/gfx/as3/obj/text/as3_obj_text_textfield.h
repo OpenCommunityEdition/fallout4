@@ -19,6 +19,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo TextFieldTI;
+
+}  // namespace fl_text
+
 namespace Instances {
 
 namespace fl_text {
@@ -114,7 +120,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::TextField SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::TextField ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::TextField TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::TextFieldTI; }
 protected:
     TextField(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void InitInstance(bool);

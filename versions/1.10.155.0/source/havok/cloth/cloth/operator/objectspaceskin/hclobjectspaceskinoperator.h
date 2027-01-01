@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/cloth/cloth/operator/deformer/objectspacedeformer/hclobjectspacedeformer.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/cloth/cloth/operator/hcloperatortype.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -13,15 +14,13 @@ struct hkInternalClassMember;
 
 class hclObjectSpaceSkinOperator : public hclOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclObjectSpaceSkinOperator);
     static const hkClass & staticClass();
-    hclObjectSpaceSkinOperator(hkFinishLoadedObjectFlag);
-    hclObjectSpaceSkinOperator(hclOperatorType);
+
+    hclObjectSpaceSkinOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_boneFromSkinMeshTransforms(flag), m_transformSubset(flag), m_objectSpaceDeformer(flag) {}
+
+    hclObjectSpaceSkinOperator(hclOperatorType type) : hclOperator(type), m_outputBufferIndex(0), m_transformSetIndex(0) {}
     virtual ~hclObjectSpaceSkinOperator();
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;
     static const hkInternalClassMember Members[0];

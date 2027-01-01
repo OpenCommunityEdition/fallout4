@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/mapper/hkaskeletonmapperdata.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -14,22 +15,12 @@ struct hkResult;
 class hkaSkeletonMapperUtils {
 public:
     struct UserChain {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(UserChain);
         const char * m_start;  // 0x0
         const char * m_end;  // 0x8
     };
     struct UserMapping {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(UserMapping);
         const char * m_boneIn;  // 0x0
         const char * m_boneOut;  // 0x8
     };
@@ -40,12 +31,7 @@ public:
             HK_USE_BONE_LENGTHS,
             HK_USE_FACTORS_DIRECTLY,
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExtractedMotionParams);
         ExtractedMotionParams();
         void computeExtractedMotionTransforms(hkaSkeletonMapperData::MappingType, const hkQsTransformf *, int, const hkQsTransformf *, int, hkQsTransformf &, hkQsTransformf &);
         static void getPoseMinMax(const hkQsTransformf *, int, hkVector4f &, hkVector4f &);
@@ -56,12 +42,7 @@ public:
         float m_extractedMotionFactorB;  // 0x10
     };
     struct Params {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Params);
         Params();
         Params(const hkaSkeletonMapperUtils::Params &);
         const hkaSkeleton * m_skeletonA;  // 0x0
@@ -79,12 +60,7 @@ public:
         hkEnum<hkaSkeletonMapperData::MappingType, int> m_mappingType;  // 0x64
         hkaSkeletonMapperUtils::ExtractedMotionParams m_motionParams;  // 0x68
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaSkeletonMapperUtils);
     static bool createPartitionMapping(const hkaSkeletonMapperUtils::Params &, hkaSkeletonMapperData &, hkaSkeletonMapperData &);
     static void createMapping(const hkaSkeletonMapperUtils::Params &, hkaSkeletonMapperData &, hkaSkeletonMapperData &);
     static const hkaSkeletonMapperData::SimpleMapping * findSimpleMapping(short, const hkaSkeletonMapperData &);

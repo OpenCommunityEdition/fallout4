@@ -7,29 +7,29 @@ namespace hkMxVectorUtil {
 
 namespace hkMxVectorfUtil_Implementation {
 
-template <int T>
+template <int N>
 struct loadUnpack2H {
-    // TODO apply: DEPENDENT apply(const hkHalf *, hkVector4f *)
+    static void apply(const hkHalf *base, hkVector4f *vOut0);
 };
 
-template <int T, int U>
+template <int N, int M>
 struct gatherUnpackFirstH {
-    static void apply(const hkHalf * base, hkVector4f * vOut);
+    static void apply(const hkHalf *base, hkVector4f *vOut);
 };
 
-template <int T, int U>
+template <int N, int M>
 struct gatherUnpackSecondH {
-    static void apply(const hkHalf * base, hkVector4f * vOut);
+    static void apply(const hkHalf *base, hkVector4f *vOut);
 };
 
-template <int T, int U>
+template <int N, int M>
 struct gather3WComponentsH {
-    static void apply(hkVector4f * v, const void ** base);
+    static void apply(hkVector4f *v, const void **base);
 };
 
-template <int T, int U>
+template <int N, int M>
 struct gatherUnpackPackedUnitVectorWithOffsetH {
-    // TODO apply: DEPENDENT apply(hkVector4f *, const DEPENDENT **)
+    static void apply(hkVector4f *v, const void **base);
 };
 
 }  // namespace hkMxVectorfUtil_Implementation

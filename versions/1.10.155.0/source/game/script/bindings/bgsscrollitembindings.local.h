@@ -12,30 +12,30 @@ namespace BSScript { class IVirtualMachine; class Variable; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
-class ScrollCastFunctor : public GameScript::DelayFunctor {
-    ScrollCastFunctor(const GameScript::`anonymous-namespace'::ScrollCastFunctor &);
+class ScrollCastFunctor : public DelayFunctor {
+    ScrollCastFunctor(const ScrollCastFunctor &);
 public:
     ScrollCastFunctor(ScrollItem *, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
     ScrollCastFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::ScrollCastFunctor & operator=(const GameScript::`anonymous-namespace'::ScrollCastFunctor &);
+    ScrollCastFunctor &operator=(const ScrollCastFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    ScrollItem * pScroll;  // 0x10
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCaster;  // 0x18
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x1c
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x20
+    ScrollItem *pScroll;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCaster;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

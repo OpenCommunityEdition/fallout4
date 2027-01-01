@@ -16,14 +16,9 @@ public:
         SMOKE,
         SPARKS,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbParticleSystemEventPayload);
     static const hkClass & staticClass();
-    hkbParticleSystemEventPayload(hkFinishLoadedObjectFlag);
+    hkbParticleSystemEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag) {}
     hkbParticleSystemEventPayload();
     static const hkInternalClassMember Members[0];
     hkEnum<hkbParticleSystemEventPayload::SystemType, unsigned char> m_type;  // 0x10

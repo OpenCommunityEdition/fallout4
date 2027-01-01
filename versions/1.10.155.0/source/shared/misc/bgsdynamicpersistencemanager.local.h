@@ -5,7 +5,7 @@ class Actor;
 class TESForm;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct QueuedDemote {
     QueuedDemote();
@@ -14,4 +14,4 @@ struct QueuedDemote {
     TESForm * pOwner;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

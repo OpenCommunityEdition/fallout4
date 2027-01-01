@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbBlenderGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbBlenderGenerator_DefaultStruct {
     short m_indexOfSyncMasterChild;  // 0x44
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -9,36 +9,36 @@ class hkbNode;
 struct BIPOBJECT;
 struct SaveBipedObjectsFunctor;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class InactiveGraphCheckVisitor : public BSAnimGraphVisit::BShkbVisitor {
 public:
     InactiveGraphCheckVisitor(int);
     virtual BSAnimGraphVisit::BSVisitControl Visit(hkbNode *);
-    bool bIsInactive;  // 0x18
+    bool bIsInactive;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 struct SaveBipedObjectsFunctor {
-    SaveBipedObjectsFunctor(const SaveBipedObjectsFunctor & arSaveGameStream);
-    SaveBipedObjectsFunctor(AnimationStreamSaveGame & arSaveGameStream);
+    SaveBipedObjectsFunctor(const SaveBipedObjectsFunctor &arSaveGameStream);
+    SaveBipedObjectsFunctor(AnimationStreamSaveGame &arSaveGameStream);
     bool operator()(const BIPED_OBJECT &, const BIPOBJECT &) const;
-    SaveBipedObjectsFunctor & operator=(const SaveBipedObjectsFunctor &);
-    AnimationStreamSaveGame & rSaveGameStream;  // 0x0
+    SaveBipedObjectsFunctor &operator=(const SaveBipedObjectsFunctor &);
+    AnimationStreamSaveGame &rSaveGameStream;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct LoadBipedObjectsFunctor {
 private:
-    LoadBipedObjectsFunctor(const `anonymous-namespace'::LoadBipedObjectsFunctor &);
+    LoadBipedObjectsFunctor(const LoadBipedObjectsFunctor &);
 public:
     LoadBipedObjectsFunctor(AnimationStreamLoadGame &);
     bool operator()(const BIPED_OBJECT &, const BIPOBJECT &) const;
 private:
-    `anonymous-namespace'::LoadBipedObjectsFunctor & operator=(const `anonymous-namespace'::LoadBipedObjectsFunctor &);
-    AnimationStreamLoadGame & rLoadGameStream;  // 0x0
+    LoadBipedObjectsFunctor &operator=(const LoadBipedObjectsFunctor &);
+    AnimationStreamLoadGame &rLoadGameStream;
 };
 
-}  // namespace `anonymous-namespace'
+}

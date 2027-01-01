@@ -16,9 +16,9 @@ class NiStream;
 class BSGrassShaderProperty : public BSLightingShaderProperty {
 public:
     typedef BSLightingShaderProperty BaseClass;
-    virtual BSGraphics::TextureAddressMode QClampMode() const;
-    virtual void SetClampMode(BSGraphics::TextureAddressMode aClampMode);
-    virtual const NiRTTI * GetRTTI() const;
+    virtual BSGraphics::TextureAddressMode QClampMode() const { return TextureClampMode; }
+    virtual void SetClampMode(BSGraphics::TextureAddressMode aClampMode) { TextureClampMode = aClampMode; }
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSGrassShaderProperty * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -31,13 +31,13 @@ public:
     BSGrassShaderProperty();
     virtual ~BSGrassShaderProperty();
     virtual int QShader() const;
-    virtual bool SetupGeometry(BSGeometry *);
+    virtual bool SetupGeometry(BSGeometry *) { return true; }
     void LoadTexture(unsigned int, const char *);
-    float QWavePeriod() const;
-    void SetWavePeriod(float afWavePeriod);
-    float QPreviousTimer() const;
-    void SetPreviousTimer(float afPreviousTimer);
-    static float * GetAlphaData();
+    float QWavePeriod() const { return fWavePeriod; }
+    void SetWavePeriod(float afWavePeriod) { fWavePeriod = afWavePeriod; }
+    float QPreviousTimer() const { return fPreviousTimer; }
+    void SetPreviousTimer(float afPreviousTimer) { fPreviousTimer = afPreviousTimer; }
+    static float * GetAlphaData() { return &*BSGrassShaderProperty::fGrassFadeParameters; }
     static void SetFadeParameters(float afLowMinFade, float afLowMin, float afLowMax, float afLowMaxFade);
     void SetTextureFile(const BSFixedString & aFilename);
     static const NiRTTI ms_RTTI;

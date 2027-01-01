@@ -55,7 +55,7 @@ struct MovieHeaderData {
 struct SWFProcessInfo {
     SWFProcessInfo(Scaleform::MemoryHeap *);
     bool Initialize(Scaleform::File *, Scaleform::GFx::LogState *, Scaleform::GFx::ZlibSupportBase *, Scaleform::GFx::ParseControl *, bool);
-    void ShutDown();
+    void ShutDown() { Stream.ShutDown(); }
     Scaleform::GFx::Stream Stream;  // 0x0
     unsigned long FileStartPos;  // 0x270
     unsigned long FileEndPos;  // 0x274

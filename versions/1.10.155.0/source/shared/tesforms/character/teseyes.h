@@ -10,7 +10,7 @@ public:
     TESEyes();
     virtual ~TESEyes();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     bool IsPlayable();
     void SetPlayable(bool abVal);
     bool CanBeMale();
@@ -18,9 +18,9 @@ public:
     bool CanBeFemale();
     void SetCanBeFemale(bool abVal);
 private:
-    static const unsigned int EYEFLAG_PLAYABLE;
-    static const unsigned int EYEFLAG_NO_MALE;
-    static const unsigned int EYEFLAG_NO_FEMALE;
+    static const unsigned int EYEFLAG_PLAYABLE = 1;
+    static const unsigned int EYEFLAG_NO_MALE = 2;
+    static const unsigned int EYEFLAG_NO_FEMALE = 4;
 protected:
-    char cFlags;  // 0x40
+    char cFlags;
 };

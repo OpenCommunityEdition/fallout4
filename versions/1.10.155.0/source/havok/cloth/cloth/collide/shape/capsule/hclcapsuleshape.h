@@ -11,14 +11,9 @@ struct hkInternalClassMember;
 
 class hclCapsuleShape : public hclShape {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclCapsuleShape);
     static const hkClass & staticClass();
-    hclCapsuleShape(hkFinishLoadedObjectFlag);
+    hclCapsuleShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
     hclCapsuleShape(const hkVector4f &, const hkVector4f &, float);
     const hkVector4f & getStart() const;
     const hkVector4f & getEnd() const;

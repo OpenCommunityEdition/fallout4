@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -11,54 +12,61 @@ class NiRTTI;
 class NiStream;
 class NiSwitchNode;
 class NiUpdateData;
-template <class T> class NiPointer;
 
 class NiSwitchNode : public NiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiSwitchNode * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiSwitchNode *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     void SetField(unsigned short, unsigned short, unsigned short);
     unsigned short GetField(unsigned short, unsigned short) const;
-    void SetBit(bool bVal, unsigned short uMask);
-    bool GetBit(unsigned short uMask) const;
+    void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned short uMask) const { return m_uFlags.GetBit(uMask); }
 public:
     NiSwitchNode();
-    virtual void AttachChild(NiAVObject * pkChild, bool bFirstAvail);
-    virtual void DetachChild(NiAVObject * pkChild, NiPointer<NiAVObject> & aspAVObject);
-    virtual void DetachChild(NiAVObject * pkChild);
-    virtual void DetachChildAt(unsigned int i, NiPointer<NiAVObject> & aspAVObject);
+    virtual void AttachChild(NiAVObject *pkChild, bool bFirstAvail);
+    virtual void DetachChild(NiAVObject *pkChild, NiPointer<NiAVObject> &aspAVObject);
+    virtual void DetachChild(NiAVObject *pkChild);
+    virtual void DetachChildAt(unsigned int i, NiPointer<NiAVObject> &aspAVObject);
     virtual void DetachChildAt(unsigned int i);
-    virtual void SetAt(unsigned int i, NiAVObject * pkChild, NiPointer<NiAVObject> & aspAVObject);
-    virtual void SetAt(unsigned int i, NiAVObject * pkChild);
-    virtual NiSwitchNode * IsSwitchNode();
-    NiAVObject * GetActiveChild() const;
+    virtual void SetAt(unsigned int i, NiAVObject *pkChild, NiPointer<NiAVObject> &aspAVObject);
+    virtual void SetAt(unsigned int i, NiAVObject *pkChild);
+    virtual NiSwitchNode *IsSwitchNode() { return this; }
+    NiAVObject *GetActiveChild() const;
     void SetIndex(int aIndex);
-    int GetIndex() const;
+    int GetIndex() const { return m_iIndex; }
     void UpdateOnlyActiveChild(bool bUpdateOnlyActive);
     bool GetUpdateOnlyActiveChild() const;
-    virtual void UpdateControllers(NiUpdateData & UpdateData);
-    virtual void UpdateDownwardPass(NiUpdateData & UpdateData, unsigned int uFlags);
-    virtual void UpdateSelectedDownwardPass(NiUpdateData & UpdateData, unsigned int uFlags);
-    virtual void UpdateRigidDownwardPass(NiUpdateData & UpdateData, unsigned int uFlags);
+    virtual void UpdateControllers(NiUpdateData &UpdateData);
+    virtual void UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
+    virtual void UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
+    virtual void UpdateRigidDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags);
     virtual void UpdateWorldBound();
-    virtual void OnVisible(NiCullingProcess & kCuller);
+    virtual void OnVisible(NiCullingProcess &kCuller);
 protected:
     void SetUpdateControllers(bool bUpdateControllers);
     bool GetUpdateControllers() const;
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiTFlags<unsigned short, NiSwitchNode> m_uFlags;  // 0x140
-    int m_iIndex;  // 0x144
-    float m_fSavedTime;  // 0x148
-    unsigned int m_uiRevID;  // 0x14c
-    NiTPrimitiveArray<unsigned int> m_kChildRevID;  // 0x150
+    NiTFlags<unsigned short, NiSwitchNode> m_uFlags;
+    int m_iIndex;
+    float m_fSavedTime;
+    unsigned int m_uiRevID;
+    NiTPrimitiveArray<unsigned int> m_kChildRevID;
+
+protected:
+    enum {
+        UPDATE_ONLY_ACTIVE_CHILD_MASK = 0x1,
+        UPDATE_CONTROLLERS_MASK = 0x2,
+    };
 };
+
+#include "gamebryo/corelibs/nimain/niswitchnode.inl"

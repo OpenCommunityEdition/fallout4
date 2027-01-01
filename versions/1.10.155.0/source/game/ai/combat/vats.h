@@ -98,10 +98,10 @@ public:
     static void SetupReloadCommand(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspReloadCommand, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, const NiPointer<NiAVObject> & aspAimObj);
     void InitVATSActor(Actor * apActor);
     void ClearVATSActors();
-    VATS::VATS_MODE_ENUM GetMode() const;
+    VATS::VATS_MODE_ENUM GetMode() const { return eMode; }
     void SetMode(VATS::VATS_MODE_ENUM aeMode);
-    bool IsInVats() const;
-    float QPlaybackTimer() const;
+    bool IsInVats() const { return eMode != VATS_MODE_NONE; }
+    float QPlaybackTimer() const { return fVATSPlaybackTimer; }
     int QCameraAction() const;
     BGSCameraPath * QCameraPath() const;
     float GetPlayerDamageTakenMult() const;
@@ -126,8 +126,8 @@ public:
     void UpdateFollowCameraLocation(Projectile * apProjectile);
     void SetForceCameraPath(BGSCameraPath * apPath);
     void SetMagicTimeSlowdown(float afTimeMult, float afPlayerMult);
-    float QMagicTimeSlowdown() const;
-    float QPlayerMagicTimeSlowdown() const;
+    float QMagicTimeSlowdown() const { return fMagicTimeSlowdown; }
+    float QPlayerMagicTimeSlowdown() const { return fPlayerMagicTimeSlowdown; }
     float GetPlayerUpdateMult() const;
     void SetDebugPlayerTimeMultiplier(float afMultiplier) const;
     float GetTargetUpdateMult(const TESObjectREFR * apUpdatingRef) const;
@@ -138,11 +138,11 @@ public:
     BGSCameraShot * GetCurrentCamera() const;
     float GetCurrentCameraTimer() const;
     float GetCurrentCameraMinTimer() const;
-    const NiPointer<Actor> & QAttacker() const;
-    const NiPointer<Actor> & QStranger() const;
-    const NiPointer<TESObjectREFR> & QTarget() const;
+    const NiPointer<Actor> & QAttacker() const { return spVATSAttacker; }
+    const NiPointer<Actor> & QStranger() const { return spStranger; }
+    const NiPointer<TESObjectREFR> & QTarget() const { return spVATSTarget; }
     bool CanActivateCriticals() const;
-    void IncrementKillCount();
+    void IncrementKillCount() { ++iKillCount; }
     int QKillCount() const;
     bool ApplyCritical();
     void SetProjectileLaunchData(ProjectileLaunchData & arLaunchData, NiAVObject * apFireObject);

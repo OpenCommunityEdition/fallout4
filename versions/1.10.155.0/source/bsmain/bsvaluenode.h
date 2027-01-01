@@ -14,7 +14,7 @@ class NiUpdateData;
 class BSValueNode : public BSNiNode {
 public:
     virtual bool ParseNameForValue();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSValueNode * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -31,8 +31,8 @@ protected:
 public:
     BSValueNode(NiNode * apNode);
     BSValueNode();
-    int QValue();
-    void SetValue(int aiVal);
+    int QValue() { return iValue; }
+    void SetValue(int aiVal) { iValue = aiVal; }
     virtual void SetAppCulled(bool bAppCulled);
     void ReserveAssociatedObject(NiObject * apObject);
     void SetBillboardWorldZ(bool abBillboard);

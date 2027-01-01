@@ -21,15 +21,10 @@ public:
         COLLISION_PARTICLES_AABB,
         LANDSCAPE_COLLISION_PARTICLES_AABB,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclClothInstance);
     hclClothInstance(const hclClothData *, unsigned int, const hkTransformf &);
     virtual ~hclClothInstance();
-    unsigned int getCurrentState() const;
+    unsigned int getCurrentState() const { return m_currentState; }
     void setCurrentState(unsigned int);
     void setBuffer(unsigned int, hclBuffer *);
     void setTransformSet(unsigned int, hclTransformSet *);

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/playback/multithreaded/hkajobdonenotifier.h"
@@ -19,12 +20,7 @@ public:
         ANIMATION_SAMPLE_AND_COMBINE_JOB_QUANTIZED_SAMPLE_AND_COMBINE,
         ANIMATION_SAMPLE_AND_COMBINE_JOB_END,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaAnimationSampleAndCombineJobBase);
 protected:
     hkaAnimationSampleAndCombineJobBase(hkaAnimationSampleAndCombineJobBase::JobSubType, unsigned short);
 public:
@@ -35,12 +31,7 @@ public:
 class hkaAnimationSampleOnlyJob : public hkaAnimationSampleAndCombineJobBase {
 public:
     struct AnimationData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AnimationData);
         AnimationData();
         ~AnimationData();
         void init();
@@ -56,12 +47,7 @@ public:
         hkQsTransformf * m_poseOut;  // 0xd8
         float * m_floatSlotsOut;  // 0xe0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaAnimationSampleOnlyJob);
     hkaAnimationSampleOnlyJob();
     ~hkaAnimationSampleOnlyJob();
     hkBool isValid() const;
@@ -72,12 +58,7 @@ public:
 class hkaAnimationSampleAndCombineJob : public hkaAnimationSampleAndCombineJobBase {
 public:
     struct ControlData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ControlData);
         ControlData();
         ~ControlData();
         void init();
@@ -94,12 +75,7 @@ public:
         const unsigned char * m_floatTrackWeights;  // 0x138
         int m_numFloatTrackWeights;  // 0x140
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaAnimationSampleAndCombineJob);
     hkaAnimationSampleAndCombineJob();
     ~hkaAnimationSampleAndCombineJob();
     hkBool isValid() const;
@@ -133,12 +109,7 @@ public:
             MIRRORED = 4,
             PARTITIONS = 8,
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(QuantizedAnimationEntry);
         void setAnimData(const hkaQuantizedAnimation *);
         const unsigned char * m_animData;  // 0x0
         unsigned int m_numAnimData;  // 0x8
@@ -150,12 +121,7 @@ public:
         short m_numPartitionIndices;  // 0x30
         unsigned int m_flags;  // 0x34
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaQuantizedSampleAndCombineJob);
     hkaQuantizedSampleAndCombineJob();
     ~hkaQuantizedSampleAndCombineJob();
     unsigned int m_numAnimations;  // 0x30

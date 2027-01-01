@@ -728,14 +728,14 @@ enum HUDMeterType {
     RADIATION,
 };
 
-enum RelativeMarkerHeight {
+enum class RelativeMarkerHeight {
     ENUM_INVALID,
     BELOW_PLAYER,
     LEVEL_WITH_PLAYER,
     ABOVE_PLAYER,
 };
 
-enum MapMarkerSubCategories {
+enum class MapMarkerSubCategories {
     ENUM_INVALID,
     UNDISCOVERED,
     DISCOVERED,

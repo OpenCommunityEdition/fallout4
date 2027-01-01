@@ -39,16 +39,16 @@ class ValueDetail {
 public:
     ValueDetail(long, Scaleform::GFx::AS3::Abc::ValueKind);
     ValueDetail();
-    long GetIndex() const;
-    Scaleform::GFx::AS3::Abc::ValueKind GetKind() const;
+    long GetIndex() const { return ValueIndex; }
+    Scaleform::GFx::AS3::Abc::ValueKind GetKind() const { return static_cast<Scaleform::GFx::AS3::Abc::ValueKind>(Kind); }
 private:
     unsigned char Kind;  // 0x0
     long ValueIndex;  // 0x4
 };
 
 struct ConstValue {
-    unsigned short GetIndex() const;
-    Scaleform::GFx::AS3::Abc::ValueKind GetKind() const;
+    unsigned short GetIndex() const { return ValueIndex; }
+    Scaleform::GFx::AS3::Abc::ValueKind GetKind() const { return static_cast<Scaleform::GFx::AS3::Abc::ValueKind>(Kind); }
     unsigned short Kind;  // 0x0
     unsigned short ValueIndex;  // 0x2
 };
@@ -64,16 +64,16 @@ public:
         fHAS_PARAM_NAMES = 128,
     };
     MethodInfo();
-    bool NeedArguments() const;
-    static bool NeedArguments(unsigned char);
+    bool NeedArguments() const { return Flags & 1; }
+    static bool NeedArguments(unsigned char ch) { return ch & 1; }
     bool NeedActivation() const;
     static bool NeedActivation(unsigned char);
-    bool NeedRest() const;
-    static bool NeedRest(unsigned char);
-    bool HasOptionalParams() const;
-    static bool HasOptionalParams(unsigned char);
-    bool NeedToSetDXNS() const;
-    static bool NeedToSetDXNS(unsigned char);
+    bool NeedRest() const { return (Flags >> 2) & 1; }
+    static bool NeedRest(unsigned char ch) { return (ch >> 2) & 1; }
+    bool HasOptionalParams() const { return (Flags >> 3) & 1; }
+    static bool HasOptionalParams(unsigned char ch) { return (ch >> 3) & 1; }
+    bool NeedToSetDXNS() const { return (Flags >> 6) & 1; }
+    static bool NeedToSetDXNS(unsigned char ch) { return (ch >> 6) & 1; }
     bool HasParamNames() const;
     static bool HasParamNames(unsigned char);
     const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
@@ -118,7 +118,9 @@ public:
     };
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy> ItemsT;
     Scaleform::StringDataPtr GetName() const;
-    const Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy> & GetItems() const;
+    const Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy> & GetItems() const {
+        return Items;
+    }
 private:
     Scaleform::StringDataPtr Name;  // 0x0
     Scaleform::ArrayLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338, Scaleform::ArrayDefaultPolicy> Items;  // 0x10
@@ -159,23 +161,23 @@ public:
         Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> info;  // 0x0
     };
     TraitInfo();
-    Scaleform::GFx::AS3::Abc::TraitInfo::Type GetType() const;
+    Scaleform::GFx::AS3::Abc::TraitInfo::Type GetType() const { return Scaleform::GFx::AS3::Abc::TraitInfo::Type(kind & 0xF); }
     bool IsData() const;
     bool IsCode() const;
     bool IsSlotOrConst() const;
     bool HasMethodInd() const;
     bool HasSlotID() const;
-    long GetSlotID() const;
+    long GetSlotID() const { return SlotId; }
     Scaleform::GFx::AS3::Abc::MiInd GetMethodInd() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetTypeName(const Scaleform::GFx::AS3::Abc::File &) const;
     bool HasDefaultValue() const;
-    const Scaleform::GFx::AS3::Abc::ValueDetail & GetDefaultValue() const;
+    const Scaleform::GFx::AS3::Abc::ValueDetail & GetDefaultValue() const { return default_value; }
 private:
-    static bool HasMetaData(unsigned char);
+    static bool HasMetaData(unsigned char ch) { return (ch >> 2) & 1; }
 public:
-    bool HasMetaData() const;
-    const Scaleform::GFx::AS3::Abc::TraitInfo::MetaInfo & GetMetaInfo() const;
-    unsigned char GetKind() const;
+    bool HasMetaData() const { return (kind >> 6) & 1; }
+    const Scaleform::GFx::AS3::Abc::TraitInfo::MetaInfo & GetMetaInfo() const { return meta_info; }
+    unsigned char GetKind() const { return kind >> 4; }
     const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
 private:
     static bool IsFinal(unsigned char);
@@ -207,7 +209,7 @@ public:
     const Scaleform::GFx::AS3::Abc::TraitInfo & GetTraitInfo(const Scaleform::GFx::AS3::Abc::TraitTable &, Scaleform::GFx::AS3::AbsoluteIndex) const;
     int GetObjectTraitsInd(Scaleform::GFx::AS3::AbsoluteIndex) const;
 private:
-    Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> & GetObjectTraits();
+    Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> & GetObjectTraits() { return obj_traits; }
     Scaleform::ArrayLH_POD<long, 338, Scaleform::ArrayDefaultPolicy> obj_traits;  // 0x0
 };
 
@@ -236,16 +238,16 @@ public:
         Scaleform::ArrayLH_POD<int, 338, Scaleform::ArrayDefaultPolicy> info;  // 0x0
     };
     Instance();
-    bool HasSuperClass() const;
-    long GetNameInd() const;
+    bool HasSuperClass() const { return super_name_ind != 0; }
+    long GetNameInd() const { return name_ind; }
     const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetSuperClassName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetProtectedNamespace(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
-    const Scaleform::GFx::AS3::Abc::Instance::Interfaces & GetInterfaces() const;
-    bool IsSealed() const;
-    bool IsFinal() const;
-    bool IsInterface() const;
-    bool HasProtectedNamespace() const;
+    const Scaleform::GFx::AS3::Abc::Instance::Interfaces & GetInterfaces() const { return implemented_interfaces; }
+    bool IsSealed() const { return flags & 1; }
+    bool IsFinal() const { return (flags >> 1) & 1; }
+    bool IsInterface() const { return (flags >> 2) & 1; }
+    bool HasProtectedNamespace() const { return (flags >> 3) & 1; }
 private:
     unsigned char flags;  // 0x20
     long name_ind;  // 0x24
@@ -264,13 +266,13 @@ public:
     const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetSuperClassName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
 private:
-    Scaleform::GFx::AS3::Abc::Instance & GetInstanceInfo();
+    Scaleform::GFx::AS3::Abc::Instance & GetInstanceInfo() { return inst_info; }
 public:
-    const Scaleform::GFx::AS3::Abc::Instance & GetInstanceInfo() const;
+    const Scaleform::GFx::AS3::Abc::Instance & GetInstanceInfo() const { return inst_info; }
 private:
-    Scaleform::GFx::AS3::Abc::StaticInfo & GetStaticInfo();
+    Scaleform::GFx::AS3::Abc::StaticInfo & GetStaticInfo() { return stat_info; }
 public:
-    const Scaleform::GFx::AS3::Abc::StaticInfo & GetStaticInfo() const;
+    const Scaleform::GFx::AS3::Abc::StaticInfo & GetStaticInfo() const { return stat_info; }
 private:
     Scaleform::GFx::AS3::Abc::Instance inst_info;  // 0x0
     Scaleform::GFx::AS3::Abc::StaticInfo stat_info;  // 0x48
@@ -521,7 +523,7 @@ public:
     Code();
     Scaleform::GFx::AS3::Abc::StringView GetCode() const;
     static const Scaleform::GFx::AS3::Abc::Code::OpCodeInfo & GetOpCodeInfo(const Scaleform::GFx::AS3::Abc::Code::OpCode);
-    void Clear();
+    void Clear() {}
 private:
     static const Scaleform::GFx::AS3::Abc::Code::OpCodeInfo opcode_info[256];
     Scaleform::GFx::AS3::Abc::StringView code;  // 0x8
@@ -557,14 +559,14 @@ public:
     ~MethodBodyInfo();
     Scaleform::GFx::AS3::Abc::MiInd GetMethodInfoInd() const;
     const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(const Scaleform::GFx::AS3::Abc::MethodTable &) const;
-    const Scaleform::GFx::AS3::Abc::Code & GetCode() const;
+    const Scaleform::GFx::AS3::Abc::Code & GetCode() const { return code; }
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;
-    long GetMaxStackSize() const;
-    long GetMaxLocalRegisterIndex() const;
+    long GetMaxStackSize() const { return max_stack; }
+    long GetMaxLocalRegisterIndex() const { return local_reg_count; }
     long GetMinScopeDepth() const;
     long GetMaxScopeDepth() const;
 private:
-    void ClearCode();
+    void ClearCode() {}
     long method_info_ind;  // 0x18
     long max_stack;  // 0x1c
     long local_reg_count;  // 0x20
@@ -590,19 +592,19 @@ public:
     File();
     virtual ~File();
     unsigned long GetDataSize() const;
-    void SetDataSize(unsigned long);
+    void SetDataSize(unsigned long dataSize) { DataSize = dataSize; }
     unsigned short GetMinorVersion() const;
     unsigned short GetMajorVersion() const;
-    const Scaleform::GFx::AS3::Abc::ConstPool & GetConstPool() const;
-    const Scaleform::GFx::AS3::Abc::MethodTable & GetMethods() const;
-    const Scaleform::GFx::AS3::Abc::MetadataTable & GetMetadata() const;
-    const Scaleform::GFx::AS3::Abc::TraitTable & GetTraits() const;
-    const Scaleform::GFx::AS3::Abc::ClassTable & GetClasses() const;
-    const Scaleform::GFx::AS3::Abc::ScriptTable & GetScripts() const;
-    const Scaleform::GFx::AS3::Abc::MethodBodyTable & GetMethodBodyTable() const;
+    const Scaleform::GFx::AS3::Abc::ConstPool & GetConstPool() const { return Const_Pool; }
+    const Scaleform::GFx::AS3::Abc::MethodTable & GetMethods() const { return Methods; }
+    const Scaleform::GFx::AS3::Abc::MetadataTable & GetMetadata() const { return Metadata; }
+    const Scaleform::GFx::AS3::Abc::TraitTable & GetTraits() const { return Traits; }
+    const Scaleform::GFx::AS3::Abc::ClassTable & GetClasses() const { return AS3_Classes; }
+    const Scaleform::GFx::AS3::Abc::ScriptTable & GetScripts() const { return Scripts; }
+    const Scaleform::GFx::AS3::Abc::MethodBodyTable & GetMethodBodyTable() const { return MethodBodies; }
     void Clear();
-    const Scaleform::String & GetSource() const;
-    const Scaleform::String & GetName() const;
+    const Scaleform::String & GetSource() const { return Source; }
+    const Scaleform::String & GetName() const { return Source; }
     void SetSource(const Scaleform::String &);
 private:
     Scaleform::GFx::AS3::Abc::File & operator=(const Scaleform::GFx::AS3::Abc::File &);

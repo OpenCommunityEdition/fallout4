@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -29,18 +30,20 @@ public:
         JIGGLE_IN_WORLD_COORDINATES,
         JIGGLE_IN_MODEL_COORDINATES,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbJigglerModifier);
     static const hkClass & staticClass();
-    hkbJigglerModifier(hkFinishLoadedObjectFlag);
+
+    hkbJigglerModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_jigglerGroups(flag), m_currentVelocitiesWS(flag), m_currentPositions(flag) {}
+
 protected:
     hkbJigglerModifier(const hkbJigglerModifier &);
 public:
-    hkbJigglerModifier();
+
+    hkbJigglerModifier()
+        : hkbModifier(HKB_NODE_TYPE_JIGGLER_MODIFIER), m_jiggleCoordinates(JIGGLE_IN_WORLD_COORDINATES), m_timeStep(0.0f),
+          m_initNextModify(false) {}
+
     virtual ~hkbJigglerModifier();
     virtual void collectBindables(hkbBindableCollector &);
     virtual void activate(const hkbContext &);

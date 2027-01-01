@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkIntVector;
 struct hkContainerHeapAllocator;
@@ -8,12 +9,7 @@ namespace hkcdPlanarGeometryPrimitives { struct Plane; }
 
 class hkcdPlanarGeometryWeldUtil {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdPlanarGeometryWeldUtil);
     static void weldPlanes(const hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator> &, hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator> &, hkArray<int, hkContainerHeapAllocator> &);
     static void computeMappingBetweenPlaneSets(const hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator> &, const hkArray<hkcdPlanarGeometryPrimitives::Plane, hkContainerHeapAllocator> &, hkArray<int, hkContainerHeapAllocator> &, int);
     static void getPotentiallyCollidingPoints(hkArray<hkIntVector, hkContainerHeapAllocator> &, unsigned int, hkArray<hkKeyPair, hkContainerHeapAllocator> &);

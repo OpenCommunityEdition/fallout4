@@ -5,24 +5,25 @@ class TESForm;
 
 class BGSChangeFlags {
 public:
-    BGSChangeFlags(int aiFlags);
-    BGSChangeFlags();
-    bool CheckFlags(int aiFlags) const;
+    BGSChangeFlags(int aiFlags) : iFlags(aiFlags) {}
+    BGSChangeFlags() : iFlags(0) {}
+
+    bool CheckFlags(int aiFlags) const { return (iFlags &aiFlags) != 0; }
     bool CheckFlagsExact(int) const;
-    bool CheckFlagsExclusive(int aiFlags) const;
+    bool CheckFlagsExclusive(int aiFlags) const { return iFlags == aiFlags; }
     int QFlags() const;
-    void SetFlags(int aiFlags);
-    void AddFlags(int aiFlags);
-    void RemoveFlags(int aiFlags);
-    BGSChangeFlags GetDifference(int aiFlags) const;
-    operator int() const;
-    static const char * GetFlagName(int aiFlag, unsigned int aiFormType, bool abShortName);
-    static const char * GetShortFlagName(int aiFlag, unsigned int aiFormType);
+    void SetFlags(int aiFlags) { iFlags = aiFlags; }
+    void AddFlags(int aiFlags) { iFlags |= aiFlags; }
+    void RemoveFlags(int aiFlags) { iFlags &= ~aiFlags; }
+    BGSChangeFlags GetDifference(int aiFlags) const { return BGSChangeFlags(iFlags & ~aiFlags); }
+    operator int() const { return iFlags; }
+    static const char *GetFlagName(int aiFlag, unsigned int aiFormType, bool abShortName);
+    static const char *GetShortFlagName(int aiFlag, unsigned int aiFormType);
     static bool IsForcedChange(int, unsigned int, unsigned int);
-    bool ReduceToForcedChanges(TESForm * apForm);
+    bool ReduceToForcedChanges(TESForm *apForm);
     static BGSChangeFlags GetUnrevertibleChanges(BGSChangeFlags aiOldChangeFlags, BGSChangeFlags aiNewChangeFlags, unsigned int aiFormType, bool abWillLoad);
 protected:
-    int iFlags;  // 0x0
+    int iFlags;
 };
 
 enum CHANGE_TYPE {

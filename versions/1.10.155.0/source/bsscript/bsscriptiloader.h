@@ -9,9 +9,9 @@ namespace BSScript {
 
 struct ILoader {
     virtual ~ILoader();
-    virtual BSScript::ILoader * Clone() const = 0;
-    virtual void SetScriptStore(const BSTSmartPointer<BSScript::IStore, BSTSmartPointerIntrusiveRefCount> &) = 0;
-    virtual bool GetClass(const char *, BSScript::UnlinkedTypes::Object &) = 0;
+    virtual ILoader *Clone() const = 0;
+    virtual void SetScriptStore(const BSTSmartPointer<IStore, BSTSmartPointerIntrusiveRefCount> &) = 0;
+    virtual bool GetClass(const char *, UnlinkedTypes::Object &) = 0;
 };
 
 }  // namespace BSScript

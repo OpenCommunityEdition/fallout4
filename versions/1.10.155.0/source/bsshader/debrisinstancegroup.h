@@ -20,7 +20,7 @@ namespace NVFlex {
 class DebrisInstanceGroup : public NVFlex::DebrisInstanceDataOwner {
 public:
     typedef BSTArray<NiPointer<NVFlex::DebrisInstanceNode>, BSTArrayHeapAllocator> GeometryArray;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     DebrisInstanceGroup(BSGeometry * geom);
     virtual ~DebrisInstanceGroup();
 private:

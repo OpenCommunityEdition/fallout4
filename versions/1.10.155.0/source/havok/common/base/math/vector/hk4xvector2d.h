@@ -20,6 +20,6 @@ public:
     static hk4xVector2d getFromArray2D(const hk4xVector2d *, unsigned int);
     void setSub(const hk4xVector2d &, const hk4xVector2d &);
     void setDiv(const hk4xVector2d &, const hk4xVector2d &);
-    hkVector4d m_x;  // 0x0
-    hkVector4d m_y;  // 0x20
+    hkVector4d m_x;
+    hkVector4d m_y;
 };

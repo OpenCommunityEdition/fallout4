@@ -12,8 +12,8 @@ public:
     PathingRequestSafeStraightLine(const PathingRequestSafeStraightLine & aRequest);
     PathingRequestSafeStraightLine();
     PathingRequestSafeStraightLine & operator=(const PathingRequestSafeStraightLine & aRequest);
-    void SetTarget(TESObjectREFR * apTarget);
-    TESObjectREFR * GetTarget() const;
+    void SetTarget(TESObjectREFR * apTarget) { pTarget = apTarget; }
+    TESObjectREFR * GetTarget() const { return pTarget; }
     virtual void CopyTo(BSPathingRequest * apDest) const;
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

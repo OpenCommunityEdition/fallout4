@@ -9,7 +9,7 @@ template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace BSResource { namespace Archive2 { class RegisteredEvent; }}
 
-namespace `anonymous-namespace' {
+namespace {
 
 class AnimationFileListener : public BSTSingletonSDM<AnimationFileListener, BSTSingletonSDMOpStaticBuffer>, protected BSTEventSink<BSResource::Archive2::RegisteredEvent> {
 public:
@@ -25,4 +25,4 @@ private:
     BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32> StanceSubgraphsWithFileA;  // 0x80
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

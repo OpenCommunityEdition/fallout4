@@ -39,9 +39,9 @@ public:
     Scaleform::GFx::AS3::Instances::fl::Namespace & operator=(const Scaleform::GFx::AS3::Instances::fl::Namespace &);
     bool operator==(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
     bool operator!=(const Scaleform::GFx::AS3::Instances::fl::Namespace &) const;
-    const Scaleform::GFx::AS3::Value & GetPrefix() const;
-    void SetPrefix(const Scaleform::GFx::AS3::Value &);
-    const Scaleform::GFx::ASString & GetUri() const;
+    const Scaleform::GFx::AS3::Value & GetPrefix() const { return Prefix; }
+    void SetPrefix(const Scaleform::GFx::AS3::Value & value) { Prefix.Assign(value); }
+    const Scaleform::GFx::ASString & GetUri() const { return Uri; }
     void SetUri(const Scaleform::GFx::AS3::Value &);
     void SetUri(const Scaleform::GFx::ASString &);
     Scaleform::GFx::AS3::Abc::NamespaceKind GetKind() const;
@@ -49,7 +49,7 @@ public:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     static unsigned int CalcHash(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &);
     unsigned int GetHash() const;
-    Scaleform::GFx::AS3::VM & GetVM() const;
+    Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
     bool GetIsInterface() const;
     void SetIsInterface(bool);
     void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;

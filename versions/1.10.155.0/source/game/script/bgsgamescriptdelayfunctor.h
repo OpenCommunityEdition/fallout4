@@ -50,44 +50,44 @@ public:
     virtual bool IsLatent() const = 0;
     virtual bool WantsRequeue() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const = 0;
+    virtual FunctorType GetType() const = 0;
     virtual bool SaveImpl(BSStorage &) const = 0;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &) = 0;
 private:
-    DelayFunctor(const GameScript::DelayFunctor & auiStackID);
+    DelayFunctor(const DelayFunctor &auiStackID);
 public:
     DelayFunctor(unsigned int auiStackID);
-    unsigned int QStackID() const;
-    bool Save(BSStorage & arStorage) const;
-    static bool LoadAndCreate(const BSStorage & aStorage, unsigned int aScriptSaveVersion, BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> & arspNewFunctor, bool & arDataValid);
+    unsigned int QStackID() const { return uiStackID; }
+    bool Save(BSStorage &arStorage) const;
+    static bool LoadAndCreate(const BSStorage &aStorage, unsigned int aScriptSaveVersion, BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> &arspNewFunctor, bool &arDataValid);
 private:
-    bool Load(const BSStorage & aStorage, unsigned int aScriptSaveVersion, bool & arDataValid);
-    GameScript::DelayFunctor & operator=(const GameScript::DelayFunctor &);
-    unsigned int uiStackID;  // 0xc
+    bool Load(const BSStorage &aStorage, unsigned int aScriptSaveVersion, bool &arDataValid);
+    DelayFunctor &operator=(const DelayFunctor &);
+    unsigned int uiStackID;
 };
 
 class DelayFunctorFactory {
 public:
     virtual ~DelayFunctorFactory();
-    virtual void Create(BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> &) const = 0;
-    virtual GameScript::DelayFunctor::FunctorType GetFunctorType() const = 0;
+    virtual void Create(BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> &) const = 0;
+    virtual DelayFunctor::FunctorType GetFunctorType() const = 0;
     DelayFunctorFactory();
-    static GameScript::DelayFunctorFactory * GetFactory(GameScript::DelayFunctor::FunctorType aeType);
+    static DelayFunctorFactory *GetFactory(DelayFunctor::FunctorType aeType);
 protected:
-    static void RegisterFactory(GameScript::DelayFunctor::FunctorType aeType, GameScript::DelayFunctorFactory * apFactory);
-    static void UnregisterFactory(GameScript::DelayFunctor::FunctorType aeType);
+    static void RegisterFactory(DelayFunctor::FunctorType aeType, DelayFunctorFactory *apFactory);
+    static void UnregisterFactory(DelayFunctor::FunctorType aeType);
 };
 
 template <class T, int U>
-class ConcreteDelayFunctorFactory : public GameScript::DelayFunctorFactory {
-    ConcreteDelayFunctorFactory(const GameScript::ConcreteDelayFunctorFactory<T, U> &);
+class ConcreteDelayFunctorFactory : public DelayFunctorFactory {
+    ConcreteDelayFunctorFactory(const ConcreteDelayFunctorFactory<T, U> &);
 public:
     ConcreteDelayFunctorFactory();
     virtual ~ConcreteDelayFunctorFactory();
-    virtual void Create(BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount> & apNewObj) const;
-    virtual GameScript::DelayFunctor::FunctorType GetFunctorType() const;
+    virtual void Create(BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount> &apNewObj) const;
+    virtual DelayFunctor::FunctorType GetFunctorType() const;
 private:
-    GameScript::ConcreteDelayFunctorFactory<T, U> & operator=(const GameScript::ConcreteDelayFunctorFactory<T, U> &);
+    ConcreteDelayFunctorFactory<T, U> &operator=(const ConcreteDelayFunctorFactory<T, U> &);
 };
 
 }  // namespace GameScript

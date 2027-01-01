@@ -15,17 +15,17 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void InitComponent(TESForm * apForm);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    BGSImpactDataSet * QBlockBashImpactDataSet() const;
-    BGSMaterialType * QBlockMaterial() const;
-    void SetImpactDataSet(BGSImpactDataSet * apSet);
-    void SetBlockMaterial(BGSMaterialType * apMat);
-    static const BGSBlockBashData * GetBlockBashDataForForm(TESForm * apForm, const TBO_InstanceData * apData);
-    static void ModBlockBashImpactData(TBO_InstanceData & arData, const BGSMod::Property::Mod & arMod, const TESBoundObject * apObj, unsigned char acRank);
-    static void ModBlockBashMaterial(TBO_InstanceData & arData, const BGSMod::Property::Mod & arMod, const TESBoundObject * apObj, unsigned char acRank);
-    static const unsigned int uiComponentType;
+    virtual void InitComponent(TESForm *apForm);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    BGSImpactDataSet *QBlockBashImpactDataSet() const { return pBlockBashImpactDataSet; }
+    BGSMaterialType *QBlockMaterial() const { return pAltBlockMaterialType; }
+    void SetImpactDataSet(BGSImpactDataSet *apSet) { pBlockBashImpactDataSet = apSet; }
+    void SetBlockMaterial(BGSMaterialType *apMat) { pAltBlockMaterialType = apMat; }
+    static const BGSBlockBashData *GetBlockBashDataForForm(TESForm *apForm, const TBO_InstanceData *apData);
+    static void ModBlockBashImpactData(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
+    static void ModBlockBashMaterial(TBO_InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, unsigned char acRank);
+    static const unsigned int uiComponentType = 'DBBC';
 protected:
-    BGSImpactDataSet * pBlockBashImpactDataSet;  // 0x8
-    BGSMaterialType * pAltBlockMaterialType;  // 0x10
+    BGSImpactDataSet *pBlockBashImpactDataSet;
+    BGSMaterialType *pAltBlockMaterialType;
 };

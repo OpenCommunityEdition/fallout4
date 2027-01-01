@@ -10,9 +10,9 @@ public:
     BSTasklet(BSTaskletData *);
     BSTasklet(BSTaskletData &);
     BSTasklet();
-    const BSTaskletData * QTaskData() const;
-    BSTaskletData * QTaskData();
+    const BSTaskletData *QTaskData() const;
+    BSTaskletData *QTaskData() { return pData; }
     void SetTaskData(BSTaskletData *);
 private:
-    BSTaskletData * pData;  // 0x8
+    BSTaskletData *pData;
 };

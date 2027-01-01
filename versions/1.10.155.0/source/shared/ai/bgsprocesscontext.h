@@ -23,39 +23,40 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class IVisitProcedures {
 public:
-    virtual ~IVisitProcedures();
+    virtual ~IVisitProcedures() {}
     virtual void Visit(IProcedure *, BGSProcessContext &) const = 0;
 };
 
 class BGSVisitProceduresProcess : public IVisitProcedures {
 public:
-    BGSVisitProceduresProcess();
+    BGSVisitProceduresProcess() : bMaintainSpeedThroughGoal(false) {}
     virtual void Visit(IProcedure * apProcedure, BGSProcessContext & arContext) const;
-    bool QMaintainSpeedThroughGoal();
+    bool QMaintainSpeedThroughGoal() { return bMaintainSpeedThroughGoal; }
 private:
     bool bMaintainSpeedThroughGoal;  // 0x8
 };
 
 class BGSVisitProceduresInitActorLocation : public IVisitProcedures {
 public:
-    BGSVisitProceduresInitActorLocation(bool abLookingForSafePos);
+    BGSVisitProceduresInitActorLocation(bool abLookingForSafePos)
+        : pInitialLocation(0), pInitialTarget(0), bRandomizeLocationInInterior(false), bRandomizeLocationAtPerimeter(false), bPreferredTrisOnly(false), bLookingForSafePos(abLookingForSafePos), bAllowMovingToSafePos(true), bLocationFound(false) {}
     virtual ~BGSVisitProceduresInitActorLocation();
     virtual void Visit(IProcedure * apProcedure, BGSProcessContext & arContext) const;
-    const IAIWorldLocation * QInitialLocation() const;
-    const IAITarget * QInitialTarget() const;
+    const IAIWorldLocation * QInitialLocation() const { return pInitialLocation; }
+    const IAITarget * QInitialTarget() const { return pInitialTarget; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QInitialRef() const;
-    const bool QRandomizeLocation() const;
-    const bool QRandomizeLocationAtPerimeter() const;
-    const bool QPreferredTrisOnly() const;
-    const bool QLookingForSafePos() const;
-    const bool QAllowMovingToSafePos() const;
+    const bool QRandomizeLocation() const { return bRandomizeLocationInInterior; }
+    const bool QRandomizeLocationAtPerimeter() const { return bRandomizeLocationAtPerimeter; }
+    const bool QPreferredTrisOnly() const { return bPreferredTrisOnly; }
+    const bool QLookingForSafePos() const { return bLookingForSafePos; }
+    const bool QAllowMovingToSafePos() const { return bAllowMovingToSafePos; }
     void SetInitialLocation(const IAIWorldLocation * apLoc);
     void SetInitialTarget(const IAITarget * apTarg);
     void SetInitialRef(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
-    void SetRandomizeLocation(bool abRandomize);
-    void SetRandomizeLocationAtPerimeter(bool abRandomize);
-    void SetPreferredTrisOnly(bool abPreferredTrisOnly);
-    void SetAllowMovingToSafePos(bool abAllowMovingToSafePos);
+    void SetRandomizeLocation(bool abRandomize) { bRandomizeLocationInInterior = abRandomize; }
+    void SetRandomizeLocationAtPerimeter(bool abRandomize) { bRandomizeLocationAtPerimeter = abRandomize; }
+    void SetPreferredTrisOnly(bool abPreferredTrisOnly) { bPreferredTrisOnly = abPreferredTrisOnly; }
+    void SetAllowMovingToSafePos(bool abAllowMovingToSafePos) { bAllowMovingToSafePos = abAllowMovingToSafePos; }
 private:
     const IAIWorldLocation * pInitialLocation;  // 0x8
     const IAITarget * pInitialTarget;  // 0x10
@@ -78,7 +79,7 @@ class BGSVisitProceduresCheckGuardWarnTarget : public IVisitProcedures {
 public:
     BGSVisitProceduresCheckGuardWarnTarget(BGSListForm & arList);
     virtual void Visit(IProcedure * apProcedure, BGSProcessContext & arContext) const;
-    const bool QResult() const;
+    const bool QResult() const { return bResult; }
 private:
     BGSVisitProceduresCheckGuardWarnTarget & operator=(const BGSVisitProceduresCheckGuardWarnTarget &);
     BGSListForm & rFormList;  // 0x8
@@ -88,23 +89,23 @@ private:
 class BGSProcessParams {
 public:
     BGSProcessParams(Actor & arProcessingActor, ActorPackage & arActorPackage, TESQuest * apQuest, BGSPackageDataList & aPackageData, bool abEvaluateConditions, IVisitProcedures & arVisitor, float afSeconds, bool abPackageDone, bool abLoadIntoFurniture);
-    bool QEvaluateConditions() const;
-    Actor & QActor() const;
-    TESQuest * QQuest() const;
-    BGSPackageDataList & QPackageData();
-    const BGSPackageDataList & QPackageData() const;
-    ActorPackage & QActorPackage();
-    const ActorPackage & QActorPackage() const;
-    IVisitProcedures & QVisitor() const;
-    float QSeconds() const;
-    PROCESS_TYPE QProcessLevel() const;
-    bool QProcedureControlsSpeedAtPathEnd() const;
-    bool QLoadIntoFurniture() const;
-    bool QIsPackageDone() const;
-    bool QContinueProcessing() const;
-    void SetPackageDone(bool abDone);
-    void SetContinueProcessing(bool abContinue);
-    void SetProcedureControlsSpeedAtPathEnd();
+    bool QEvaluateConditions() const { return bEvaluateConditions; }
+    Actor & QActor() const { return rProcessingActor; }
+    TESQuest * QQuest() const { return pQuest; }
+    BGSPackageDataList & QPackageData() { return PackageData; }
+    const BGSPackageDataList &QPackageData() const { return PackageData; }
+    ActorPackage & QActorPackage() { return rActorPackage; }
+    const ActorPackage &QActorPackage() const { return rActorPackage; }
+    IVisitProcedures & QVisitor() const { return rVisitor; }
+    float QSeconds() const { return fSeconds; }
+    PROCESS_TYPE QProcessLevel() const { return eProcessLevel; }
+    bool QProcedureControlsSpeedAtPathEnd() const { return bProcedureControlsSpeedAtPathEnd; }
+    bool QLoadIntoFurniture() const { return bLoadIntoFurniture; }
+    bool QIsPackageDone() const { return bPackageDone; }
+    bool QContinueProcessing() const { return bContinueProcessing; }
+    void SetPackageDone(bool abDone) { bPackageDone = abDone; }
+    void SetContinueProcessing(bool abContinue) { bContinueProcessing = abContinue; }
+    void SetProcedureControlsSpeedAtPathEnd() { bProcedureControlsSpeedAtPathEnd = true; }
 private:
     BGSProcessParams & operator=(const BGSProcessParams &);
     Actor & rProcessingActor;  // 0x0
@@ -123,33 +124,35 @@ private:
 
 class BGSProcessContext {
 public:
-    BGSProcessContext(BGSProcessContext & arParams, IProcedureTreeExecState & arExecState, bool abSuccessCompletesPackage);
-    BGSProcessContext(BGSProcessParams & arParams, IProcedureTreeExecState & arExecState, bool abSuccessCompletesPackage);
-    ~BGSProcessContext();
-    bool QIsNodeDone() const;
-    bool QNodeSucceeded() const;
-    bool QNodeFailed() const;
-    bool GetSuccessCompletesPackage() const;
-    IProcedureTreeExecState & QExecState() const;
-    bool QEvaluateConditions() const;
-    bool QIsPackageDone() const;
-    Actor & QActor() const;
-    TESQuest * QQuest() const;
-    BGSPackageDataList & QPackageData();
-    const BGSPackageDataList & QPackageData() const;
-    ActorPackage & QActorPackage();
-    const ActorPackage & QActorPackage() const;
-    IVisitProcedures & QVisitor() const;
-    float QSeconds() const;
-    PROCESS_TYPE QProcessLevel() const;
+    BGSProcessContext(BGSProcessContext &arParams, IProcedureTreeExecState &arExecState, bool abSuccessCompletesPackage)
+        : rParams(arParams.rParams), rExecState(arExecState), bNodeDone(false), bNodeSucceeded(false), bSuccessCompletesPackage(abSuccessCompletesPackage) {}
+    BGSProcessContext(BGSProcessParams &arParams, IProcedureTreeExecState &arExecState, bool abSuccessCompletesPackage)
+        : rParams(arParams), rExecState(arExecState), bNodeDone(false), bNodeSucceeded(false), bSuccessCompletesPackage(abSuccessCompletesPackage) {}
+    ~BGSProcessContext() {}
+    bool QIsNodeDone() const { return bNodeDone; }
+    bool QNodeSucceeded() const { return bNodeSucceeded; }
+    bool QNodeFailed() const { return bNodeDone && !bNodeSucceeded; }
+    bool GetSuccessCompletesPackage() const { return bSuccessCompletesPackage; }
+    IProcedureTreeExecState & QExecState() const { return rExecState; }
+    bool QEvaluateConditions() const { return rParams.QEvaluateConditions(); }
+    bool QIsPackageDone() const { return rParams.QIsPackageDone(); }
+    Actor &QActor() const { return rParams.QActor(); }
+    TESQuest *QQuest() const { return rParams.QQuest(); }
+    BGSPackageDataList &QPackageData() { return rParams.QPackageData(); }
+    const BGSPackageDataList &QPackageData() const { return rParams.QPackageData(); }
+    ActorPackage &QActorPackage() { return rParams.QActorPackage(); }
+    const ActorPackage &QActorPackage() const { return rParams.QActorPackage(); }
+    IVisitProcedures &QVisitor() const { return rParams.QVisitor(); }
+    float QSeconds() const { return rParams.QSeconds(); }
+    PROCESS_TYPE QProcessLevel() const { return rParams.QProcessLevel(); }
     bool QContinueProcessing() const;
-    bool QProcedureControlsSpeedAtPathEnd() const;
-    bool QLoadIntoFurniture() const;
+    bool QProcedureControlsSpeedAtPathEnd() const { return rParams.QProcedureControlsSpeedAtPathEnd(); }
+    bool QLoadIntoFurniture() const { return rParams.QLoadIntoFurniture(); }
     void SetNodeSucceeded();
     void SetNodeFailed();
-    void SetPackageDone(bool abDone);
-    void SetContinueProcessing(bool abContinue);
-    void SetProcedureControlsSpeedAtPathEnd();
+    void SetPackageDone(bool abDone) { rParams.SetPackageDone(abDone); }
+    void SetContinueProcessing(bool abContinue) { rParams.SetContinueProcessing(abContinue); }
+    void SetProcedureControlsSpeedAtPathEnd() { rParams.SetProcedureControlsSpeedAtPathEnd(); }
 private:
     BGSProcessContext & operator=(const BGSProcessContext &);
     BGSProcessParams & rParams;  // 0x0
@@ -181,11 +184,12 @@ private:
 class BGSProcedureCleanUpContext {
     BGSProcedureCleanUpContext(const BGSProcedureCleanUpContext & arProcessContext);
 public:
-    BGSProcedureCleanUpContext(BGSProcessContext & arProcessContext);
-    BGSProcedureCleanUpContext(Actor & arActor, ActorPackage & arPackage);
-    ~BGSProcedureCleanUpContext();
-    Actor & QActor() const;
-    ActorPackage & QActorPackage();
+    BGSProcedureCleanUpContext(BGSProcessContext &arProcessContext)
+        : rActor(arProcessContext.QActor()), rActorPackage(arProcessContext.QActorPackage()) {}
+    BGSProcedureCleanUpContext(Actor &arActor, ActorPackage &arPackage) : rActor(arActor), rActorPackage(arPackage) {}
+    ~BGSProcedureCleanUpContext() {}
+    Actor & QActor() const { return rActor; }
+    ActorPackage & QActorPackage() { return rActorPackage; }
 private:
     BGSProcedureCleanUpContext & operator=(const BGSProcedureCleanUpContext &);
     Actor & rActor;  // 0x0

@@ -13,12 +13,7 @@ template <class T, class U> class hkArray;
 
 class hclParticleRadiusViewer : public hkReferencedObject, public hclWorldListener, public hkProcess, public hclClothContextWorldListener {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclParticleRadiusViewer);
     hclParticleRadiusViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hclParticleRadiusViewer();
     virtual void worldAddedCallback(hclWorld *);

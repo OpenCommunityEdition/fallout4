@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -30,15 +31,17 @@ public:
         unsigned char m_boneIndex;  // 0x0
         unsigned char m_weight;  // 0x1
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSkinOperator);
     static const hkClass & staticClass();
-    hclSkinOperator(hkFinishLoadedObjectFlag);
-    hclSkinOperator();
+
+    hclSkinOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_boneInfluences(flag), m_boneInfluenceStartPerVertex(flag), m_boneFromSkinMeshTransforms(flag),
+          m_usedBoneGroupIds(flag) {}
+
+    hclSkinOperator()
+        : hclOperator(HCL_OPERATOR_SKIN), m_skinPositions(true), m_skinNormals(true), m_skinTangents(true), m_skinBiTangents(true),
+          m_inputBufferIndex(0), m_outputBufferIndex(0), m_transformSetIndex(0) {}
+
     virtual ~hclSkinOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

@@ -7,6 +7,6 @@ class BGSPackIn : public TESForm {
 public:
     BGSPackIn();
     virtual ~BGSPackIn();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
 };

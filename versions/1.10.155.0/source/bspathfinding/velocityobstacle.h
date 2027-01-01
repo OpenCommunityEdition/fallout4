@@ -16,7 +16,16 @@ struct MovingSphere : public Sphere {
     MovingSphere(const VelocityObstacle::MovingSphere & arSphere);
     MovingSphere(const NiPoint3 & arCenter, float afRadius, const NiPoint3 & arVelocity);
     MovingSphere();
-    const VelocityObstacle::MovingSphere & operator=(const VelocityObstacle::MovingSphere & arSphere);
+    const VelocityObstacle::MovingSphere & operator=(const VelocityObstacle::MovingSphere & arSphere) {
+        Center.x = arSphere.Center.x;
+        Center.y = arSphere.Center.y;
+        Center.z = arSphere.Center.z;
+        fRadius = arSphere.fRadius;
+        Velocity.x = arSphere.Velocity.x;
+        Velocity.y = arSphere.Velocity.y;
+        Velocity.z = arSphere.Velocity.z;
+        return *this;
+    }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     NiPoint3 Velocity;  // 0x10
@@ -39,8 +48,8 @@ public:
     void AddVertex(const NiPoint3 & arVertex);
     unsigned int QCount() const;
     const NiPoint3 & QVert(unsigned int aiIndex) const;
-    const NiPoint3 & QBoundsMax() const;
-    const NiPoint3 & QBoundsMin() const;
+    const NiPoint3 & QBoundsMax() const { return BoundsMax; }
+    const NiPoint3 & QBoundsMin() const { return BoundsMin; }
     bool GetSide(const NiPoint3 & arPointToTest) const;
     unsigned int CheckRay(const NiPoint3 & arRayStart, const NiPoint3 & arRayEnd, bool abPositiveOnly, VelocityObstacle::Polygon::CheckRayResult & arResult) const;
     unsigned int CheckRay(const NiPoint3 & arRayStart, const NiPoint3 & arRayEnd) const;
@@ -61,7 +70,7 @@ public:
     bool CheckVelocity(const NiPoint3 & arActorPos, const NiPoint3 & arVector, float & arfRetFirstIntersection, float & arfRetLastIntersection) const;
     void CreateDebugGeometry(BSGeometryConstructor & arConstructor, const NiColorA & arColor) const;
     void SetMovingSphere(const VelocityObstacle::MovingSphere & arSphereData);
-    const VelocityObstacle::MovingSphere & QSphereData() const;
+    const VelocityObstacle::MovingSphere & QSphereData() const { return SphereData; }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
 private:
@@ -85,7 +94,7 @@ public:
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     void Invariant() const;
-    const VelocityObstacle::Polygon & QPolygon() const;
+    const VelocityObstacle::Polygon & QPolygon() const { return PolygonData; }
     VelocityObstacle::ObstaclePolygon::VO_TYPE QPolygonType() const;
 private:
     VelocityObstacle::Polygon PolygonData;  // 0x0

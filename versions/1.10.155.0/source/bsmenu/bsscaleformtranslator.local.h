@@ -4,7 +4,7 @@
 class BSFile;
 class BSFixedStringWCS;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct WriteMapEntry {
     WriteMapEntry(BSFile *);
@@ -13,4 +13,4 @@ protected:
     BSFile * pFile;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

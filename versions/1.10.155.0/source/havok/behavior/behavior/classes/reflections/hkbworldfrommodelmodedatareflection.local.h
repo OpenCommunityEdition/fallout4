@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbWorldFromModelModeData_DefaultStruct {
     typedef signed char _hkBool;
@@ -18,4 +18,4 @@ struct hkbWorldFromModelModeData_DefaultStruct {
     signed char m_mode;  // 0x16
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -24,7 +24,7 @@ public:
     void GetMethod(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Object &, bool) const;
     const Scaleform::GFx::AS3::Value & GetRaw(Scaleform::GFx::AS3::AbsoluteIndex) const;
     Scaleform::GFx::AS3::Value GetValue(Scaleform::GFx::AS3::AbsoluteIndex) const;
-    Scaleform::GFx::AS3::Traits & GetTraits() const;
+    Scaleform::GFx::AS3::Traits & GetTraits() const { return *pTraits; }
     Scaleform::GFx::AS3::VMAbcFile * GetFilePtr() const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 private:

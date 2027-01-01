@@ -79,7 +79,7 @@ public:
     const Scaleform::GFx::AS3::ClassTraits::Traits * GetDataType(Scaleform::GFx::AS3::VM &) const;
     bool IsAnyType() const;
     bool IsClassType() const;
-    const Scaleform::GFx::AS3::Abc::TraitInfo * GetTraitInfoPtr() const;
+    const Scaleform::GFx::AS3::Abc::TraitInfo * GetTraitInfoPtr() const { return TI; }
     const Scaleform::GFx::AS3::VMAbcFile * GetFilePtr() const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::Object &, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;

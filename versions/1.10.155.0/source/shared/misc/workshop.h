@@ -52,7 +52,7 @@ struct AutoItemRecipeMaps {
 };
 
 struct DeletedItemInfo {
-    DeletedItemInfo(unsigned int auiFormID, unsigned int auiCount);
+    DeletedItemInfo(unsigned int auiFormID, unsigned int auiCount) : uiFormID(auiFormID), uiCount(auiCount) {}
     DeletedItemInfo(unsigned int);
     DeletedItemInfo();
     unsigned int uiFormID;  // 0x0
@@ -78,9 +78,9 @@ public:
     unsigned int FindDeletedItem(const TESObjectREFR & auiFormID) const;
     unsigned int FindDeletedItem(unsigned int auiFormID) const;
     bool UseDeletedItem(const TESObjectREFR & arRefr);
-    int QPowerRating() const;
-    void SetPowerRating(int aPowerRating);
-    void SetOffGridItems(bool aValue);
+    int QPowerRating() const { return PowerRating; }
+    void SetPowerRating(int aPowerRating) { PowerRating = aPowerRating; }
+    void SetOffGridItems(bool aValue) { OffGridItems = aValue; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void FinishLoadGame(TESObjectREFR &);
@@ -196,7 +196,7 @@ struct ItemScrappedEvent {
 private:
     ItemScrappedEvent(const Workshop::ItemScrappedEvent &);
 public:
-    ItemScrappedEvent();
+    ItemScrappedEvent() {}
 private:
     Workshop::ItemScrappedEvent & operator=(const Workshop::ItemScrappedEvent &);
 };
@@ -205,7 +205,7 @@ struct WorkshopModeEvent {
 private:
     WorkshopModeEvent(const Workshop::WorkshopModeEvent &);
 public:
-    WorkshopModeEvent(TESObjectREFR * apWorkshop, bool aStart);
+    WorkshopModeEvent(TESObjectREFR *apWorkshop, bool aStart) : spWorkshop(apWorkshop), Start(aStart) {}
 private:
     Workshop::WorkshopModeEvent & operator=(const Workshop::WorkshopModeEvent &);
 public:

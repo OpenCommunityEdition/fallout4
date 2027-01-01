@@ -12,14 +12,12 @@ struct hkInternalClassMember;
 class hkbBlenderGeneratorInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbBlenderGeneratorInternalState(hkFinishLoadedObjectFlag);
-    hkbBlenderGeneratorInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBlenderGeneratorInternalState);
+
+    hkbBlenderGeneratorInternalState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_childrenInternalStates(flag), m_sortedChildren(flag) {}
+
+    hkbBlenderGeneratorInternalState() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkbBlenderGenerator::ChildInternalState, hkContainerHeapAllocator> m_childrenInternalStates;  // 0x10
     hkArray<short, hkContainerHeapAllocator> m_sortedChildren;  // 0x20

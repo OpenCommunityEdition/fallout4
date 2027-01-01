@@ -7,22 +7,33 @@
 class NiAVObject;
 class NiNode;
 template <class T, class U> struct BSTDefaultScatterTable;
-template <class T> class NiPointer;
 namespace NVFlex { class DebrisInstanceGroup; class DebrisInstanceManager; template <class T> struct SingletonSDMOpShared; }
 
 namespace NVFlex {
 
+// Creates a singleton that others may keep alive by its reference count.
 template <class T>
 struct SingletonSDMOpShared {
-    // TODO SingletonSDMOpShared: DEPENDENT SingletonSDMOpShared(const NVFlex::SingletonSDMOpShared<T> &)
-    // TODO SingletonSDMOpShared: DEPENDENT SingletonSDMOpShared()
-    // TODO ~SingletonSDMOpShared: DEPENDENT ~SingletonSDMOpShared()
-    static T * Create();
-    // TODO Destroy: DEPENDENT Destroy(T *)
+    SingletonSDMOpShared() {}
+    ~SingletonSDMOpShared() {}
+
+    static T *Create() {
+        s_instance = new T;
+        return s_instance;
+    }
+
+    static void Destroy(T *p) {
+        if (s_instance == p)
+            s_instance = 0;
+    }
 private:
-    const NVFlex::SingletonSDMOpShared<T> & operator=(const NVFlex::SingletonSDMOpShared<T> &);
+    SingletonSDMOpShared(const SingletonSDMOpShared<T> &);
+    const SingletonSDMOpShared<T> &operator=(const SingletonSDMOpShared<T> &);
     static NiPointer<T> s_instance;
 };
+
+template <class T>
+NiPointer<T> SingletonSDMOpShared<T>::s_instance;
 
 class DebrisInstanceManager : public BSTSingletonSDM<NVFlex::DebrisInstanceManager, NVFlex::SingletonSDMOpShared>, public NiRefObject {
 public:

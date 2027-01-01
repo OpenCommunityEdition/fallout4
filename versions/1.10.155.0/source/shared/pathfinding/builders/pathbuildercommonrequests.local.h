@@ -7,7 +7,7 @@ class PathingRequestStopMoving;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class PathBuilderPathingRequest {
 public:
@@ -24,4 +24,4 @@ public:
     bool BuildPath(const BSTSmartPointer<PathingRequestRotate, BSTSmartPointerIntrusiveRefCount> &, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &) const;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

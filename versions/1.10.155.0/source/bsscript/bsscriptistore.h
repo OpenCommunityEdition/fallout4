@@ -9,7 +9,7 @@ class IStore : public BSStorage {
 public:
     virtual bool Open(const char *) = 0;
     virtual void Close() = 0;
-    virtual const BSFixedString & StoreName() const = 0;
+    virtual const BSFixedString &StoreName() const = 0;
     virtual bool GetIsOpen() const = 0;
     virtual bool GetIsGood() const = 0;
     virtual bool GetIsEOS() const = 0;

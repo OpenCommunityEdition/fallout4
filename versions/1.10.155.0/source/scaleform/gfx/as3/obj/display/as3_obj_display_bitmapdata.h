@@ -24,6 +24,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo BitmapDataTI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -70,7 +76,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::BitmapData SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::BitmapData ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::BitmapDataTI; }
 protected:
     BitmapData(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~BitmapData();

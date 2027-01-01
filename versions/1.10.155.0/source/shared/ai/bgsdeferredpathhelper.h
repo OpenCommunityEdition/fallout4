@@ -13,7 +13,7 @@ public:
     bool BuildDeferredPath(Actor & arActor, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & arspRequest, float afPredictionLookAheadTime, bool abForceBuild);
     bool CheckAndSetDeferredPath(Actor & arActor);
     bool CheckAndReturnDeferredPath(BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & aspSolution);
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest();
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &QRequest() { return spRequest; }
 private:
     BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spMessageQueue;  // 0x0
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x8

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -34,12 +35,7 @@ struct hclRuntimeConversionInfo {
         unsigned char m_offset;  // 0x1
         hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char> m_conversion;  // 0x2
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclRuntimeConversionInfo);
     static const hkClass & staticClass();
     void clear();
     bool needsElement(unsigned char);

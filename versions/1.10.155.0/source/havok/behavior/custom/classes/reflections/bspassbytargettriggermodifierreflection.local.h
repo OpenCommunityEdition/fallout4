@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSPassByTargetTriggerModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct BSPassByTargetTriggerModifier_DefaultStruct {
     float m_movementDirection[4];  // 0x24
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

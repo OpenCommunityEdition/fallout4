@@ -33,7 +33,7 @@ public:
     FindActorToWarn(Actor & arActor, TESQuest * apQuest, TESObjectREFR * apGuardedRef, PackageTarget * apSuspiciousOf, Actor * apActorAlreadyBeingWarned, const IAIWorldLocation * apWarnLocation, const IAIWorldLocation * apWarnAttackLocation, const IAIWorldLocation * apAttackLocation);
     BSContainer::ForEachResult operator()(unsigned int, const NiPointer<ActorKnowledge> &);
     bool CheckSuspicions(Actor * apSuspect);
-    Actor * QActorToWarn() const;
+    Actor * QActorToWarn() const { return pActorToWarn; }
 private:
     GuardUtils::FindActorToWarn & operator=(const GuardUtils::FindActorToWarn &);
     TESObjectREFR * pGuardedRef;  // 0x0

@@ -1,7 +1,11 @@
 #pragma once
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bspointerhandle.h"
+#include "bssystem/bstsmartpointer.h"
 #include "bssystem/ideferreddeleter.h"
+#include "game/misc/bgsmovieplayer.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSAnimationGraphManager;
 class BSCloneReserver;
@@ -22,124 +26,168 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace DeferredDeleter { class QueueStatusEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
-template <class T>
+// The items that a policy has processed wait in its own queue until the frame after.
+template <class QueuePolicy>
 class ProcessQueuePolicyBase {
-    // TODO ProcessItemImpl: bool ProcessItemImpl(const DEPENDENT &, DEPENDENT &)
-    // TODO Push: bool Push(const DEPENDENT &)
-    // TODO ProcessNow: ProcessResult ProcessNow(const DEPENDENT &, DEPENDENT &)
-    // TODO PopProcessedItem: ProcessResult PopProcessedItem(DEPENDENT &)
+    typedef typename QueuePolicy::ItemType ItemType;
+
+    virtual bool ProcessItemImpl(const ItemType &aItem, ItemType &arProcessedItem) = 0;
+
 public:
+    bool Push(const ItemType &aItem);
+    ProcessResult ProcessNow(const ItemType &aItem, ItemType &arProcessedItem);
+    ProcessResult PopProcessedItem(ItemType &arItem);
     bool HasItems() const;
     unsigned int ItemCount() const;
     unsigned int QueueSize() const;
+
 private:
-    ProcessQueuePolicyBase(const `anonymous-namespace'::ProcessQueuePolicyBase<T> &);
+    ProcessQueuePolicyBase(const ProcessQueuePolicyBase<QueuePolicy> &);
+
 protected:
     ProcessQueuePolicyBase();
     ~ProcessQueuePolicyBase();
+
 private:
-    `anonymous-namespace'::ProcessQueuePolicyBase<T> & operator=(const `anonymous-namespace'::ProcessQueuePolicyBase<T> &);
-    // TODO ItemQueue: its type differs between instantiations, such as ?
+    ProcessQueuePolicyBase<QueuePolicy> &operator=(const ProcessQueuePolicyBase<QueuePolicy> &);
+
+    QueueWithOverflow<ItemType, QueuePolicy::iQueueSize> ItemQueue;
 };
 
 struct AnimationQueuePolicy {
     typedef BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> ItemType;
-    static const char * QName();
+    static const int iQueueSize = 64;
+
+    static const char *QName();
 };
 
 struct BaseObjectQueuePolicy {
     typedef TESBoundObject * ItemType;
-    static const char * QName();
+    static const int iQueueSize = 64;
+
+    static const char *QName();
 };
 
 struct ReferenceQueuePolicy {
     typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ItemType;
-    static const char * QName();
+    static const int iQueueSize = 2048;
+
+    static const char *QName();
 };
 
 struct Actor3DQueuePolicy {
     typedef NiPointer<NiAVObject> ItemType;
-    static const char * QName();
+    static const int iQueueSize = 64;
+
+    static const char *QName();
 };
 
 struct BipedAnimQueuePolicy {
     typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> ItemType;
-    static const char * QName();
+    static const int iQueueSize = 64;
+
+    static const char *QName();
 };
 
 struct TempEffectQueuePolicy {
     typedef NiPointer<BSTempEffect> ItemType;
-    static const char * QName();
+    static const int iQueueSize = 2048;
+
+    static const char *QName();
 };
 
 struct QueuedFileQueuePolicy {
     typedef NiPointer<QueuedFile> ItemType;
-    static const char * QName();
+    static const int iQueueSize = 64;
+
+    static const char *QName();
 };
 
 struct CloneReserverQueuePolicy {
     typedef NiPointer<BSCloneReserver> ItemType;
-    static const char * QName();
+    static const int iQueueSize = 64;
+
+    static const char *QName();
 };
 
 struct MuzzleFlashQueuePolicy {
     typedef const MuzzleFlash * ItemType;
-    static const char * QName();
+    static const int iQueueSize = 32;
+
+    static const char *QName();
 };
 
 struct MovieResourceQueuePolicy {
     typedef MovieResource ItemType;
-    static const char * QName();
+    static const int iQueueSize = 4;
+
+    static const char *QName();
 };
 
-template <class T>
+template <class QueuePolicy>
 class PointerCleanupPolicy {
-    // TODO CleanupItem: DEPENDENT CleanupItem(const MuzzleFlash * const &)
+public:
+    bool CleanupItem(const typename QueuePolicy::ItemType &aItem);
 };
 
-template <class T>
+template <class QueuePolicy>
 class FormPointerCleanupPolicy {
-    // TODO CleanupItem: DEPENDENT CleanupItem(TESBoundObject * const &)
+public:
+    bool CleanupItem(const typename QueuePolicy::ItemType &aItem);
 };
 
-template <class T>
+template <class QueuePolicy>
 class ReferenceHandleCleanupPolicy {
-    // TODO CleanupItem: DEPENDENT CleanupItem(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<DEPENDENT, DEPENDENT> > &)
+public:
+    bool CleanupItem(const typename QueuePolicy::ItemType &aItem);
 };
 
-template <class T>
+template <class QueuePolicy>
 class MovieResourceCleanupPolicy {
-    // TODO CleanupItem: DEPENDENT CleanupItem(const MovieResource &)
+public:
+    bool CleanupItem(const typename QueuePolicy::ItemType &aItem);
 };
 
-template <class T>
-class ReferenceHandleProcessPolicy : public `anonymous-namespace'::ProcessQueuePolicyBase<T> {
-    // TODO ReferenceHandleProcessPolicy: DEPENDENT ReferenceHandleProcessPolicy(const `anonymous-namespace'::ReferenceHandleProcessPolicy<T> &)
-    // TODO ReferenceHandleProcessPolicy: DEPENDENT ReferenceHandleProcessPolicy()
-    // TODO ProcessItemImpl: DEPENDENT ProcessItemImpl(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<DEPENDENT, DEPENDENT> > &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<DEPENDENT, DEPENDENT> > &)
-    `anonymous-namespace'::ReferenceHandleProcessPolicy<T> & operator=(const `anonymous-namespace'::ReferenceHandleProcessPolicy<T> &);
+template <class QueuePolicy>
+class ReferenceHandleProcessPolicy : public ProcessQueuePolicyBase<QueuePolicy> {
+    ReferenceHandleProcessPolicy(const ReferenceHandleProcessPolicy<QueuePolicy> &);
+
+public:
+    ReferenceHandleProcessPolicy();
+
+private:
+    virtual bool ProcessItemImpl(const typename QueuePolicy::ItemType &aItem, typename QueuePolicy::ItemType &arProcessedItem);
+    ReferenceHandleProcessPolicy<QueuePolicy> &operator=(const ReferenceHandleProcessPolicy<QueuePolicy> &);
 };
 
-template <class T>
-class TempEffectProcessPolicy : public `anonymous-namespace'::ProcessQueuePolicyBase<T> {
-    // TODO TempEffectProcessPolicy: DEPENDENT TempEffectProcessPolicy(const `anonymous-namespace'::TempEffectProcessPolicy<T> &)
-    // TODO TempEffectProcessPolicy: DEPENDENT TempEffectProcessPolicy()
-    // TODO ProcessItemImpl: DEPENDENT ProcessItemImpl(const NiPointer<BSTempEffect> &, NiPointer<BSTempEffect> &)
-    `anonymous-namespace'::TempEffectProcessPolicy<T> & operator=(const `anonymous-namespace'::TempEffectProcessPolicy<T> &);
+template <class QueuePolicy>
+class TempEffectProcessPolicy : public ProcessQueuePolicyBase<QueuePolicy> {
+    TempEffectProcessPolicy(const TempEffectProcessPolicy<QueuePolicy> &);
+
+public:
+    TempEffectProcessPolicy();
+
+private:
+    virtual bool ProcessItemImpl(const typename QueuePolicy::ItemType &aItem, typename QueuePolicy::ItemType &arProcessedItem);
+    TempEffectProcessPolicy<QueuePolicy> &operator=(const TempEffectProcessPolicy<QueuePolicy> &);
 };
 
-template <class T>
+template <class QueuePolicy>
 class QueuePostCleanupPolicy {
-    QueuePostCleanupPolicy(const `anonymous-namespace'::QueuePostCleanupPolicy<T> &);
+    QueuePostCleanupPolicy(const QueuePostCleanupPolicy<QueuePolicy> &);
+
 public:
     QueuePostCleanupPolicy();
-    // TODO Push: bool Push(const DEPENDENT &)
-    // TODO Pop: bool Pop(DEPENDENT &)
+
+    bool Push(const typename QueuePolicy::ItemType &aItem);
+    bool Pop(typename QueuePolicy::ItemType &arItem);
+
 private:
-    `anonymous-namespace'::QueuePostCleanupPolicy<T> & operator=(const `anonymous-namespace'::QueuePostCleanupPolicy<T> &);
-    // TODO ItemQueue: its type differs between instantiations, such as ?
+    QueuePostCleanupPolicy<QueuePolicy> &operator=(const QueuePostCleanupPolicy<QueuePolicy> &);
+
+    QueueWithOverflow<typename QueuePolicy::ItemType, QueuePolicy::iQueueSize> ItemQueue;
 };
 
 class DDQueueCollection : public BSTSingletonSDM<DDQueueCollection, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<PositionPlayerEvent>, public BSTEventSource<DeferredDeleter::QueueStatusEvent>, private IDDQueueCollection {
@@ -165,7 +213,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *);
 private:
     virtual bool IsDeletingDefferred() const;
-    bool bDefferedDeleteEnabled;  // 0x88
+    bool bDefferedDeleteEnabled;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

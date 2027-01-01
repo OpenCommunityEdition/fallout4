@@ -7,7 +7,7 @@
 
 class TESObjectREFR;
 class TESWaterForm;
-template <class T, class U> class BSTSet;
+template <class T, template <class> class HashPolicy> class BSTSet;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BGSWaterCollisionManager { class RefInWater; }
@@ -33,7 +33,7 @@ protected:
     hknpBodyId CameraBodyId;  // 0x1c
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CollidableCollector {
     CollidableCollector(unsigned int, bool);
@@ -44,6 +44,6 @@ struct CollidableCollector {
     hknpBodyId PlayerCameraBodyId;  // 0x24
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BGSWaterCollisionManager

@@ -11,6 +11,6 @@ private:
 public:
     BSTaskletGroupData();
 protected:
-    bool QComplete() const;
-    bool bComplete;  // 0x8
+    bool QComplete() const { return bComplete; }
+    bool bComplete;
 };

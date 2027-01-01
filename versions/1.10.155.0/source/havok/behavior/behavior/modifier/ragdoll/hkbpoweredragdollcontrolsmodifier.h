@@ -1,4 +1,6 @@
 #pragma once
+#include "havok/behavior/behavior/character/hkbboneweightarray.h"
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/modifier/ragdoll/hkbpoweredragdollcontroldata.h"
 #include "havok/source/behavior/behavior/modifier/ragdoll/hkbworldfrommodelmodedata.h"
@@ -20,14 +22,12 @@ struct hkInternalClassMember;
 
 class hkbPoweredRagdollControlsModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbPoweredRagdollControlsModifier);
     static const hkClass & staticClass();
-    hkbPoweredRagdollControlsModifier(hkFinishLoadedObjectFlag);
+
+    hkbPoweredRagdollControlsModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_controlData(flag), m_bones(flag), m_boneWeights(flag) {}
+
 protected:
     hkbPoweredRagdollControlsModifier(const hkbPoweredRagdollControlsModifier &);
 public:

@@ -6,7 +6,7 @@ struct FlexExtAsset;
 namespace NVFlex {
 
 struct DebrisTemplate {
-    DebrisTemplate();
+    DebrisTemplate() : path(0), asset(0) {}
     char * path;  // 0x0
     FlexExtAsset * asset;  // 0x8
     float scale;  // 0x10
@@ -17,7 +17,7 @@ struct DebrisTemplate {
 };
 
 struct ExplosionTemplate {
-    ExplosionTemplate();
+    ExplosionTemplate() : weapon(0) {}
     float strengthMinScale;  // 0x0
     float strengthMaxScale;  // 0x4
     float biasScale;  // 0x8
@@ -29,7 +29,7 @@ struct ExplosionTemplate {
 };
 
 struct CreatureTemplate {
-    CreatureTemplate();
+    CreatureTemplate() : creature(0) {}
     float strengthMinScale;  // 0x0
     float strengthMaxScale;  // 0x4
     char * creature;  // 0x8

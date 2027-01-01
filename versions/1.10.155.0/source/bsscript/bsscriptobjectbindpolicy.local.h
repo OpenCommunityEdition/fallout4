@@ -16,140 +16,140 @@ namespace BSScript { namespace ObjBindPolicyInternal { class CalculateAttachment
 
 namespace BSScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ClearDiskLoadedBoundInfoFunctor {
-    ClearDiskLoadedBoundInfoFunctor(const BSScript::`anonymous-namespace'::ClearDiskLoadedBoundInfoFunctor &);
+    ClearDiskLoadedBoundInfoFunctor(const ClearDiskLoadedBoundInfoFunctor &);
 public:
-    ClearDiskLoadedBoundInfoFunctor(BSScript::ObjectBindPolicy &);
+    ClearDiskLoadedBoundInfoFunctor(ObjectBindPolicy &);
     BSContainer::ForEachResult operator()(unsigned __int64);
 private:
-    BSScript::`anonymous-namespace'::ClearDiskLoadedBoundInfoFunctor & operator=(const BSScript::`anonymous-namespace'::ClearDiskLoadedBoundInfoFunctor &);
-    BSScript::ObjectBindPolicy & rkPolicy;  // 0x0
+    ClearDiskLoadedBoundInfoFunctor &operator=(const ClearDiskLoadedBoundInfoFunctor &);
+    ObjectBindPolicy &rkPolicy;
 };
 
 class ConvertScriptMapToList {
-    ConvertScriptMapToList(const BSScript::`anonymous-namespace'::ConvertScriptMapToList &);
+    ConvertScriptMapToList(const ConvertScriptMapToList &);
 public:
-    ConvertScriptMapToList(BSScrapArray<BSScript::MergedBoundScript> &, bool);
-    BSContainer::ForEachResult operator()(const BSFixedString &, const BSScript::MergedBoundScript &);
+    ConvertScriptMapToList(BSScrapArray<MergedBoundScript> &, bool);
+    BSContainer::ForEachResult operator()(const BSFixedString &, const MergedBoundScript &);
 private:
-    BSScript::`anonymous-namespace'::ConvertScriptMapToList & operator=(const BSScript::`anonymous-namespace'::ConvertScriptMapToList &);
-    BSScrapArray<BSScript::MergedBoundScript> & rkTargetList;  // 0x0
-    bool bIncludeDeleted;  // 0x8
+    ConvertScriptMapToList &operator=(const ConvertScriptMapToList &);
+    BSScrapArray<MergedBoundScript> &rkTargetList;
+    bool bIncludeDeleted;
 };
 
 class ScriptIsDeletedFunctor {
 public:
     ScriptIsDeletedFunctor(const BSFixedString &);
     bool QDeleted() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    BSFixedString sScriptName;  // 0x0
-    bool bDeleted;  // 0x8
+    BSFixedString sScriptName;
+    bool bDeleted;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace ObjBindPolicyInternal {
 
 class CopyHandlesFunctor {
-    CopyHandlesFunctor(const BSScript::ObjBindPolicyInternal::CopyHandlesFunctor & arkTarget);
+    CopyHandlesFunctor(const CopyHandlesFunctor &arkTarget);
 public:
-    CopyHandlesFunctor(BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32> & arkTarget);
-    BSContainer::ForEachResult operator()(unsigned __int64, const BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> > &);
+    CopyHandlesFunctor(BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32> &arkTarget);
+    BSContainer::ForEachResult operator()(unsigned __int64, const BSTSmallSharedArray<BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> > &);
 private:
-    BSScript::ObjBindPolicyInternal::CopyHandlesFunctor & operator=(const BSScript::ObjBindPolicyInternal::CopyHandlesFunctor &);
-    BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32> & rkTarget;  // 0x0
+    CopyHandlesFunctor &operator=(const CopyHandlesFunctor &);
+    BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32> &rkTarget;
 };
 
 class CalculatePropertySizeFunctor {
-    CalculatePropertySizeFunctor(const BSScript::ObjBindPolicyInternal::CalculatePropertySizeFunctor &);
+    CalculatePropertySizeFunctor(const CalculatePropertySizeFunctor &);
 public:
     CalculatePropertySizeFunctor();
-    BSContainer::ForEachResult operator()(const BSFixedString & asKey, const BSScript::BoundScript::SimpleValue & akValue);
+    BSContainer::ForEachResult operator()(const BSFixedString &asKey, const BoundScript::SimpleValue &akValue);
     unsigned int QSize() const;
 private:
-    BSScript::ObjBindPolicyInternal::CalculatePropertySizeFunctor & operator=(const BSScript::ObjBindPolicyInternal::CalculatePropertySizeFunctor &);
-    unsigned int CalculatePropertySize(const BSFixedString & asKey, const BSScript::BoundScript::SimpleValue & akValue) const;
-    unsigned int CalculateSingleValueSize(const BSScript::BoundScript::SimpleValue & akValue) const;
-    unsigned int uiSize;  // 0x0
+    CalculatePropertySizeFunctor &operator=(const CalculatePropertySizeFunctor &);
+    unsigned int CalculatePropertySize(const BSFixedString &asKey, const BoundScript::SimpleValue &akValue) const;
+    unsigned int CalculateSingleValueSize(const BoundScript::SimpleValue &akValue) const;
+    unsigned int uiSize;
 };
 
 class CalculateAttachmentSizeFunctor {
-    CalculateAttachmentSizeFunctor(const BSScript::ObjBindPolicyInternal::CalculateAttachmentSizeFunctor &);
+    CalculateAttachmentSizeFunctor(const CalculateAttachmentSizeFunctor &);
 public:
     CalculateAttachmentSizeFunctor();
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> & akObj);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &akObj);
     unsigned int QSize() const;
 private:
-    BSScript::ObjBindPolicyInternal::CalculateAttachmentSizeFunctor & operator=(const BSScript::ObjBindPolicyInternal::CalculateAttachmentSizeFunctor &);
-    unsigned int uiSize;  // 0x0
+    CalculateAttachmentSizeFunctor &operator=(const CalculateAttachmentSizeFunctor &);
+    unsigned int uiSize;
 };
 
 class WritePropertyFunctor {
-    WritePropertyFunctor(const BSScript::ObjBindPolicyInternal::WritePropertyFunctor &);
+    WritePropertyFunctor(const WritePropertyFunctor &);
 public:
-    WritePropertyFunctor(BSStorage & arStorage, const BSScript::IHandleReaderWriter & aHandleReaderWriter);
+    WritePropertyFunctor(BSStorage &arStorage, const IHandleReaderWriter &aHandleReaderWriter);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const BSFixedString & asKey, const BSScript::BoundScript::SimpleValue & aValue);
+    BSContainer::ForEachResult operator()(const BSFixedString &asKey, const BoundScript::SimpleValue &aValue);
 private:
-    BSScript::ObjBindPolicyInternal::WritePropertyFunctor & operator=(const BSScript::ObjBindPolicyInternal::WritePropertyFunctor &);
-    BSStorage & rStorage;  // 0x0
-    const BSScript::IHandleReaderWriter & HandleReaderWriter;  // 0x8
-    bool bSuccess;  // 0x10
+    WritePropertyFunctor &operator=(const WritePropertyFunctor &);
+    BSStorage &rStorage;
+    const IHandleReaderWriter &HandleReaderWriter;
+    bool bSuccess;
 };
 
 class WriteAttachmentFunctor {
-    WriteAttachmentFunctor(const BSScript::ObjBindPolicyInternal::WriteAttachmentFunctor &);
+    WriteAttachmentFunctor(const WriteAttachmentFunctor &);
 public:
-    WriteAttachmentFunctor(BSStorage & arStorage, const BSScript::IHandleReaderWriter & aHandleReaderWriter);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> & apObj);
+    WriteAttachmentFunctor(BSStorage &arStorage, const IHandleReaderWriter &aHandleReaderWriter);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &apObj);
 private:
-    BSScript::ObjBindPolicyInternal::WriteAttachmentFunctor & operator=(const BSScript::ObjBindPolicyInternal::WriteAttachmentFunctor &);
-    BSStorage & rStorage;  // 0x0
-    const BSScript::IHandleReaderWriter & HandleReaderWriter;  // 0x8
+    WriteAttachmentFunctor &operator=(const WriteAttachmentFunctor &);
+    BSStorage &rStorage;
+    const IHandleReaderWriter &HandleReaderWriter;
 };
 
 class ClearBoundInfoFunctor {
-    ClearBoundInfoFunctor(const BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor &);
+    ClearBoundInfoFunctor(const ClearBoundInfoFunctor &);
 public:
-    ClearBoundInfoFunctor(BSScript::IVMObjectBindInterface * apBindInterface, unsigned __int64 akEmptyHandle);
-    BSContainer::ForEachResult operator()(unsigned __int64, const BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> > &);
+    ClearBoundInfoFunctor(IVMObjectBindInterface *apBindInterface, unsigned __int64 akEmptyHandle);
+    BSContainer::ForEachResult operator()(unsigned __int64, const BSTSmallSharedArray<BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> > &);
 private:
-    BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor & operator=(const BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor &);
-    BSScript::IVMObjectBindInterface * pBindInterface;  // 0x0
-    unsigned __int64 kEmptyHandle;  // 0x8
+    ClearBoundInfoFunctor &operator=(const ClearBoundInfoFunctor &);
+    IVMObjectBindInterface *pBindInterface;
+    unsigned __int64 kEmptyHandle;
 };
 
 class FindBoundObjectOnParentFunctor {
-    FindBoundObjectOnParentFunctor(const BSScript::ObjBindPolicyInternal::FindBoundObjectOnParentFunctor &);
+    FindBoundObjectOnParentFunctor(const FindBoundObjectOnParentFunctor &);
 public:
-    FindBoundObjectOnParentFunctor(const BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> > & arChildScripts, const BSScript::IFindBoundObjectFunctor & akFunctor);
+    FindBoundObjectOnParentFunctor(const BSTSmallSharedArray<BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> > &arChildScripts, const IFindBoundObjectFunctor &akFunctor);
     bool QFound() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> & akObj);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &akObj);
 private:
-    BSScript::ObjBindPolicyInternal::FindBoundObjectOnParentFunctor & operator=(const BSScript::ObjBindPolicyInternal::FindBoundObjectOnParentFunctor &);
-    const BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> > & rChildScripts;  // 0x0
-    const BSScript::IFindBoundObjectFunctor & kFunctor;  // 0x8
-    bool bFound;  // 0x10
+    FindBoundObjectOnParentFunctor &operator=(const FindBoundObjectOnParentFunctor &);
+    const BSTSmallSharedArray<BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> > &rChildScripts;
+    const IFindBoundObjectFunctor &kFunctor;
+    bool bFound;
 };
 
 class FindBoundObjectOnChildFunctor {
-    FindBoundObjectOnChildFunctor(const BSScript::ObjBindPolicyInternal::FindBoundObjectOnChildFunctor & akFunctor);
+    FindBoundObjectOnChildFunctor(const FindBoundObjectOnChildFunctor &akFunctor);
 public:
-    FindBoundObjectOnChildFunctor(const BSScript::IFindBoundObjectFunctor & akFunctor);
+    FindBoundObjectOnChildFunctor(const IFindBoundObjectFunctor &akFunctor);
     bool QFound() const;
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> & akObj);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> &akObj);
 private:
-    BSScript::ObjBindPolicyInternal::FindBoundObjectOnChildFunctor & operator=(const BSScript::ObjBindPolicyInternal::FindBoundObjectOnChildFunctor &);
-    const BSScript::IFindBoundObjectFunctor & kFunctor;  // 0x0
-    bool bFound;  // 0x8
+    FindBoundObjectOnChildFunctor &operator=(const FindBoundObjectOnChildFunctor &);
+    const IFindBoundObjectFunctor &kFunctor;
+    bool bFound;
 };
 
 class ClearAttachedScriptsFunctor {
 public:
-    BSContainer::ForEachResult operator()(const unsigned __int64 &, const BSTSmallSharedArray<BSTSmartPointer<BSScript::BoundScript, BSTSmartPointerIntrusiveRefCount> > &) const;
+    BSContainer::ForEachResult operator()(const unsigned __int64 &, const BSTSmallSharedArray<BSTSmartPointer<BoundScript, BSTSmartPointerIntrusiveRefCount> > &) const;
 };
 
 }  // namespace ObjBindPolicyInternal

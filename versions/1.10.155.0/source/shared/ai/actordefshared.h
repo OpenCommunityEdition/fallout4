@@ -34,9 +34,9 @@ public:
     ActorStance(unsigned int auiStanceKey);
     ActorStance(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeStanceModifier, bool abMirrored);
     unsigned int QStanceKey() const;
-    ACTOR_STANCE QStance() const;
-    ACTOR_STANCE_MODIFIER QStanceModifier() const;
-    bool QMirrored() const;
+    ACTOR_STANCE QStance() const { return static_cast<ACTOR_STANCE>(ucStance); }
+    ACTOR_STANCE_MODIFIER QStanceModifier() const { return static_cast<ACTOR_STANCE_MODIFIER>(ucStanceModifier); }
+    bool QMirrored() const { return bMirrored; }
 protected:
     unsigned char ucStance;  // 0x0
     unsigned char ucStanceModifier;  // 0x1

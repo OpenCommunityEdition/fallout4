@@ -1,9 +1,9 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/gridarray.h"
 
-class BSTArrayHeapAllocator;
 class GridCellArray;
 class NiNode;
 class TESObjectCELL;
@@ -28,9 +28,9 @@ public:
             PROGRESSIVE_ATTACH_REGISTER_COMBINED_OBJECT_VISIBILITY,
             PROGRESSIVE_ATTACH_DONE,
         };
-        QueuedAttach(TESObjectCELL * apCell);
+        QueuedAttach(TESObjectCELL *apCell) : pCell(apCell), AttachState(PROGRESSIVE_ATTACH_TO_WORLD) {}
         QueuedAttach();
-        bool operator==(const GridCellArray::QueuedAttach & arRhs) const;
+        bool operator==(const GridCellArray::QueuedAttach &arRhs) const { return pCell == arRhs.pCell; }
         TESObjectCELL * pCell;  // 0x0
         GridCellArray::QueuedAttach::ProgressiveAttachState AttachState;  // 0x8
     };
@@ -42,9 +42,9 @@ public:
             PROGRESSIVE_DETACH_COMBINED_ART_NEXT,
             PROGRESSIVE_DETACH_DONE,
         };
-        QueuedDetach(TESObjectCELL * apCell);
+        QueuedDetach(TESObjectCELL *apCell) : pCell(apCell), DetachState(PROGRESSIVE_DETACH_ACTORS_NEXT) {}
         QueuedDetach();
-        bool operator==(const GridCellArray::QueuedDetach & arRhs) const;
+        bool operator==(const GridCellArray::QueuedDetach &arRhs) const { return pCell == arRhs.pCell; }
         TESObjectCELL * pCell;  // 0x0
         GridCellArray::QueuedDetach::ProgressiveDetachState DetachState;  // 0x8
     };
@@ -53,8 +53,8 @@ public:
         AutoDisableQueuedCellAttachDetach(const GridCellArray::AutoDisableQueuedCellAttachDetach & arGrid);
         AutoDisableQueuedCellAttachDetach();
     public:
-        AutoDisableQueuedCellAttachDetach(GridCellArray & arGrid);
-        ~AutoDisableQueuedCellAttachDetach();
+        AutoDisableQueuedCellAttachDetach(GridCellArray &arGrid) : rGrid(arGrid) { rGrid.EnableQueuedCellAttachDetach(false); }
+        ~AutoDisableQueuedCellAttachDetach() { rGrid.EnableQueuedCellAttachDetach(true); }
     private:
         GridCellArray::AutoDisableQueuedCellAttachDetach & operator=(const GridCellArray::AutoDisableQueuedCellAttachDetach &);
         GridCellArray & rGrid;  // 0x0
@@ -87,6 +87,56 @@ public:
     void ShowWaterCurrentGeometry(bool abShow);
     void ClearItemForCell(TESObjectCELL * apCell);
     static void FixGridsToLoadINISetting();
+
+    // Calls a functor for the attached cells, from the given cell on.
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAttachedCell(Functor &arFunctor, TESObjectCELL *apStartCell = 0) {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int x = 0; x < iDimension && eresult == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < iDimension && eresult == BSContainer::Continue; ++y) {
+                TESObjectCELL *pcell = Get(x, y)->pCell;
+                if (pcell && pcell->GetAttached() && (!apStartCell || apStartCell == pcell)) {
+                    apStartCell = 0;
+                    eresult = arFunctor(*pcell);
+                }
+            }
+        }
+        return eresult;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachAttachedCell(const Functor &arFunctor, TESObjectCELL *apStartCell = 0) {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int x = 0; x < iDimension && eresult == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < iDimension && eresult == BSContainer::Continue; ++y) {
+                TESObjectCELL *pcell = Get(x, y)->pCell;
+                if (pcell && pcell->GetAttached() && (!apStartCell || apStartCell == pcell)) {
+                    apStartCell = 0;
+                    eresult = arFunctor(*pcell);
+                }
+            }
+        }
+        return eresult;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachCell(const Functor &arFunctor) {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (unsigned int x = 0; x < iDimension && eresult == BSContainer::Continue; ++x) {
+            for (unsigned int y = 0; y < iDimension && eresult == BSContainer::Continue; ++y) {
+                TESObjectCELL *pcell = Get(x, y)->pCell;
+                if (pcell)
+                    eresult = arFunctor(*pcell);
+            }
+        }
+        return eresult;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachQueuedDetachCell(const Functor &arFunctor) {
+        return QueuedDetachA.ForEach(arFunctor);
+    }
+
     void EnableQueuedCellAttachDetach(bool abEnable);
     void PerformQueuedCellAttachDetach(bool abAll);
     void ReleaseCell(TESObjectCELL * apCell);

@@ -1,4 +1,6 @@
 #pragma once
+#include <memory>
+#include "bscore/bsstring.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bssystem/bsfixedstring.h"
 #include "scaleform/gfx/gfx_player.h"
@@ -14,10 +16,10 @@ public:
         Scaleform::GFx::Value * pConstructorParamsA;  // 0x8
         unsigned int ConstructorParamsCount;  // 0x10
     };
-    static Scaleform::GFx::Value ToGFxValue(float aValue);
-    static Scaleform::GFx::Value ToGFxValue(bool aValue);
-    static Scaleform::GFx::Value ToGFxValue(int aValue);
-    static Scaleform::GFx::Value ToGFxValue(unsigned int aValue);
+    static Scaleform::GFx::Value ToGFxValue(float aValue) { return Scaleform::GFx::Value(static_cast<double>(aValue)); }
+    static Scaleform::GFx::Value ToGFxValue(bool aValue) { return Scaleform::GFx::Value(aValue); }
+    static Scaleform::GFx::Value ToGFxValue(int aValue) { return Scaleform::GFx::Value(static_cast<long>(aValue)); }
+    static Scaleform::GFx::Value ToGFxValue(unsigned int aValue) { return Scaleform::GFx::Value(static_cast<unsigned long>(aValue)); }
     static Scaleform::GFx::Value ToGFxValue(const char * aValue);
     static Scaleform::GFx::Value ToGFxValue(const Scaleform::GFx::Value & aValue);
     BSGFxObject(const BSGFxObject & arValue);
@@ -32,9 +34,68 @@ public:
     BSGFxObject(unsigned int arValue);
     BSGFxObject(const char * arValue);
     BSGFxObject();
+
+    // Puts a new T into the pointer. T takes its parent and maybe a path to its Flash object.
+    template <class T, class Base, class P1>
+    static void make_unique_ptr(std::unique_ptr<Base> &arPointer, P1 &arParam1) {
+        arPointer = std::unique_ptr<Base>(new T(arParam1));
+    }
+
+    template <class T, class P1>
+    static void make_unique_ptr(std::unique_ptr<T> &arPointer, P1 &arParam1) {
+        arPointer = std::unique_ptr<T>(new T(arParam1));
+    }
+
+    template <class T, class P1, class P2>
+    static void make_unique_ptr(std::unique_ptr<T> &arPointer, P1 &arParam1, P2 &arParam2) {
+        arPointer = std::unique_ptr<T>(new T(arParam1, arParam2));
+    }
+
+    // Makes the T for a part of this object.
+    template <class T, class P1>
+    std::unique_ptr<T> AcquireMember(P1 &arParam1) {
+        return std::unique_ptr<T>(new T(AsGFxValue(), arParam1));
+    }
+
+    // The same for a part that the Flash object may not have: then the pointer is empty.
+    template <class T>
+    std::unique_ptr<T> AcquireOptionalMember(const char *apMemberName) {
+        std::unique_ptr<T> spMember;
+        if (!BSstrempty(apMemberName) && HasMember(apMemberName))
+            spMember = std::unique_ptr<T>(new T(GetMember(apMemberName)));
+        return spMember;
+    }
+
+    template <class A0>
+    void InvokeT(const char *apMemberName, A0 aArg0) {
+        Scaleform::GFx::Value argsA[] = {ToGFxValue(aArg0)};
+        Invoke(apMemberName, nullptr, argsA, 1);
+    }
+
+    template <class A0, class A1>
+    void InvokeT(const char *apMemberName, A0 aArg0, A1 aArg1) {
+        Scaleform::GFx::Value argsA[] = {ToGFxValue(aArg0), ToGFxValue(aArg1)};
+        Invoke(apMemberName, nullptr, argsA, 2);
+    }
+
+    template <class R>
+    R InvokeAndReturnT(const char *apMemberName) {
+        BSGFxObject gfxReturn;
+        Invoke(apMemberName, &gfxReturn);
+        return static_cast<R>(gfxReturn);
+    }
+
+    template <class R, class A0>
+    R InvokeAndReturnT(const char *apMemberName, A0 aArg0) {
+        Scaleform::GFx::Value argsA[] = {ToGFxValue(aArg0)};
+        BSGFxObject gfxReturn;
+        Invoke(apMemberName, &gfxReturn, argsA, 1);
+        return static_cast<R>(gfxReturn);
+    }
+
     Scaleform::GFx::Value CreateManagedString(const char * apInputString);
-    const Scaleform::GFx::Value & AsGFxValue() const;
-    Scaleform::GFx::Value & AsGFxValue();
+    const Scaleform::GFx::Value & AsGFxValue() const { return *this; }
+    Scaleform::GFx::Value & AsGFxValue() { return *this; }
     bool Invoke(const char * name, Scaleform::GFx::Value * presult);
     bool Invoke(const char * name, Scaleform::GFx::Value * presult, const Scaleform::GFx::Value * pargs, unsigned int nargs);
     bool HasMember(const char * name) const;
@@ -57,11 +118,11 @@ public:
     void SetMemberInt(const char * apMemberName, int aValue);
     void SetMemberUInt(const char * apMemberName, unsigned int aValue);
     void SetMemberFloat(const char * apMemberName, float aValue);
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
-    // TODO operator <type>: its parameters differ between instantiations
+    operator float() const { return static_cast<float>(GetNumber()); }
+    operator bool() const { return GetBool(); }
+    operator int() const { return GetInt(); }
+    operator unsigned int() const { return GetUInt(); }
+    operator const char *() const { return GetString(); }
     Scaleform::GFx::Value GetElement(unsigned int aIndex) const;
     Scaleform::GFx::Movie & GetParentMovie();
     BSGFxObject & operator=(const BSGFxObject &);

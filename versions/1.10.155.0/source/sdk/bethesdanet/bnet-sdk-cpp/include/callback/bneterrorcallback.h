@@ -1,27 +1,37 @@
 #pragma once
+#include <utility>
 #include "bsplatform/bsplatformenums.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/callback/callback.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
-
-namespace bnet { class BNetErrorResult; }
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
 
 namespace bnet {
 
 class BNetErrorResult {
 public:
-    typedef bnet::_impl::FixedString<256, 0, 0, bnet::_impl::StdAllocator<char> > MessageStringT;
-    BNetErrorResult(bnet::BNetErrorResult && other);
-    BNetErrorResult(const bnet::BNetErrorResult & other);
-    BNetErrorResult(bnet::BNetError, const char *);
-    BNetErrorResult();
-    bnet::BNetErrorResult & operator=(bnet::BNetErrorResult && other);
-    bnet::BNetErrorResult & operator=(const bnet::BNetErrorResult & other);
-    bnet::BNetError GetError() const;
-    const char * GetMessageA() const;
-    void Set(bnet::BNetError, const char *);
+    typedef _impl::FixedString<256, false, false> MessageStringT;
+
+    BNetErrorResult() : m_error(BNetError::Success) {}
+
+    BNetErrorResult(BNetError error, const char *message);
+    BNetErrorResult(const BNetErrorResult &other);
+
+    BNetErrorResult(BNetErrorResult &&other) : m_error(other.m_error), m_message(std::move(other.m_message)) {}
+
+    BNetErrorResult &operator=(const BNetErrorResult &other);
+
+    BNetErrorResult &operator=(BNetErrorResult &&other) {
+        m_error = other.m_error;
+        m_message = std::move(other.m_message);
+        return *this;
+    }
+
+    BNetError GetError() const;
+    const char *GetMessageA() const;
+    void Set(BNetError error, const char *message);
+
 private:
-    bnet::BNetError m_error;  // 0x0
-    bnet::_impl::FixedString<256, 0, 0, bnet::_impl::StdAllocator<char> > m_message;  // 0x8
+    BNetError m_error;
+    MessageStringT m_message;
 };
 
 }  // namespace bnet

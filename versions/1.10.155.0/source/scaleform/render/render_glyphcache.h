@@ -54,8 +54,11 @@ public:
     Scaleform::Render::ImagePlane * Map();
     bool Unmap();
     bool Update(const Scaleform::Render::Texture::UpdateDesc *, unsigned int);
-    void Invalidate();
-    bool IsValid() const;
+    void Invalidate() {
+        Valid = false;
+        NumGlyphsToUpdate = 0;
+    }
+    bool IsValid() const { return Valid; }
     Scaleform::Render::PrimitiveFill * GetFill();
     const Scaleform::Render::PrimitiveFill * GetFill() const;
     Scaleform::Render::Image * GetImage();
@@ -141,12 +144,12 @@ public:
     virtual void ClearCache();
     virtual bool SetParams(const Scaleform::Render::GlyphCacheParams &);
     virtual const Scaleform::Render::GlyphCacheParams & GetParams() const;
-    Scaleform::MemoryHeap * GetHeap();
-    Scaleform::Render::TextureManager * GetTextureManager();
-    Scaleform::Render::PrimitiveFillManager * GetPrimitiveFillManager();
-    float GetMaxRasterScale() const;
-    float GetScaleU() const;
-    float GetScaleV() const;
+    Scaleform::MemoryHeap * GetHeap() { return pHeap; }
+    Scaleform::Render::TextureManager * GetTextureManager() { return pTexMan; }
+    Scaleform::Render::PrimitiveFillManager * GetPrimitiveFillManager() { return pFillMan; }
+    float GetMaxRasterScale() const { return Param.MaxRasterScale; }
+    float GetScaleU() const { return ScaleU; }
+    float GetScaleV() const { return ScaleV; }
     virtual void UnlockBuffers();
     void TextureLost(unsigned int, unsigned int);
     void CleanUpFont(Scaleform::Render::FontCacheHandle *);
@@ -168,7 +171,7 @@ public:
     Scaleform::Render::GlyphNode * FindGlyph(Scaleform::Render::TextMeshProvider *, const Scaleform::Render::GlyphParam &);
     Scaleform::Render::GlyphNode * RasterizeGlyph(Scaleform::Render::GlyphRunData &, Scaleform::Render::TextMeshProvider *, const Scaleform::Render::GlyphParam &);
     Scaleform::Render::GlyphNode * RasterizeShadow(Scaleform::Render::GlyphRunData &, Scaleform::Render::TextMeshProvider *, const Scaleform::Render::GlyphParam &, float, const Scaleform::Render::GlyphRaster *);
-    Scaleform::Render::GlyphCache::RasResult GetRasResult() const;
+    Scaleform::Render::GlyphCache::RasResult GetRasResult() const { return Result; }
     unsigned short GetTextureId(const Scaleform::Render::GlyphNode *) const;
     unsigned int GetMaxGlyphHeight() const;
     void LogWarning(const char *, ...);

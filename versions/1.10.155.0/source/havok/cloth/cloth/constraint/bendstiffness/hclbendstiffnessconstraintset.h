@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -13,14 +14,13 @@ struct hkInternalClassMember;
 class hclBendStiffnessConstraintSet : public hclConstraintSet {
 public:
     struct Link {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Link);
         static const hkClass & staticClass();
-        Link();
+
+        Link()
+            : m_weightA(0.0f), m_weightB(0.0f), m_weightC(0.0f), m_weightD(0.0f), m_bendStiffness(1.0f), m_restCurvature(0.0f),
+              m_particleA(0), m_particleB(0), m_particleC(0), m_particleD(0) {}
+
         static const hkInternalClassMember Members[0];
         float m_weightA;  // 0x0
         float m_weightB;  // 0x4
@@ -33,15 +33,10 @@ public:
         unsigned short m_particleC;  // 0x1c
         unsigned short m_particleD;  // 0x1e
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBendStiffnessConstraintSet);
     static const hkClass & staticClass();
-    hclBendStiffnessConstraintSet(hkFinishLoadedObjectFlag);
-    hclBendStiffnessConstraintSet();
+    hclBendStiffnessConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_links(flag) {}
+    hclBendStiffnessConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_BEND_STIFFNESS), m_useRestPoseConfig(false) {}
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

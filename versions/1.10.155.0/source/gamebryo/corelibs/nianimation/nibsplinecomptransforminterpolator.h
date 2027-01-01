@@ -16,23 +16,23 @@ class NiStream;
 
 class NiBSplineCompTransformInterpolator : public NiBSplineTransformInterpolator {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBSplineCompTransformInterpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBSplineCompTransformInterpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     NiBSplineCompTransformInterpolator(NiQuatTransform kPoseValue);
-    NiBSplineCompTransformInterpolator(NiBSplineData * pkData, unsigned int kTransCPHandle, unsigned int kRotCPHandle, unsigned int kScaleCPHandle, NiBSplineBasisData * pkBasisData);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
+    NiBSplineCompTransformInterpolator(NiBSplineData *pkData, unsigned int kTransCPHandle, unsigned int kRotCPHandle, unsigned int kScaleCPHandle, NiBSplineBasisData *pkBasisData);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
     void SetOffset(float fOffset, unsigned short usChannel);
     void SetHalfRange(float fHalfRange, unsigned short usChannel);
     float GetOffset(unsigned short usChannel) const;
@@ -40,5 +40,5 @@ public:
     virtual bool UsesCompressedControlPoints() const;
     static const NiRTTI ms_RTTI;
 protected:
-    float m_afCompScalars[6];  // 0x60
+    float m_afCompScalars[6];
 };

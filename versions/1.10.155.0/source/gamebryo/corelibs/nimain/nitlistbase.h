@@ -1,43 +1,49 @@
 #pragma once
 
-template <class T, class U> class NiTListBase;
-template <class T> class NiTListItem;
-
 template <class T>
 class NiTListItem {
 public:
-    NiTListItem<T> * m_pkNext;
-    NiTListItem<T> * m_pkPrev;
+    NiTListItem<T> *m_pkNext;
+    NiTListItem<T> *m_pkPrev;
     T m_element;
 };
 
-template <class T, class U>
+// A doubly linked list. Positions are nodes as void *; 0 is the end.
+template <class TAlloc, class T>
 class NiTListBase {
 public:
-    struct AntiBloatAllocator : public T {
+    // Derived from the allocator, which mostly has no members, so that it takes no space.
+    struct AntiBloatAllocator : public TAlloc {
         unsigned int m_uiCount;
     };
+
     unsigned int GetSize() const;
     bool IsEmpty() const;
-    void * GetHeadPos() const;
-    void * GetTailPos() const;
-    void * GetNextPos(void * kPos) const;
-    void * GetPrevPos(void *) const;
-    void MoveToBefore(void * kObjectToMove, void * kDestination);
-    void MoveToAfter(void *, void *);
-private:
-    NiTListBase(const NiTListBase<T, U> &);
+
+    void *GetHeadPos() const;
+    void *GetTailPos() const;
+    void *GetNextPos(void *kPos) const;
+    void *GetPrevPos(void *kPos) const;
+
+    void MoveToBefore(void *kObjectToMove, void *kDestination);
+    void MoveToAfter(void *kObjectToMove, void *kDestination);
+
 protected:
     NiTListBase();
     ~NiTListBase();
-    void AddNodeHead(NiTListItem<U> * pkNode);
-    void AddNodeTail(NiTListItem<U> * pkNode);
-    void * AddNodeAfter(void *, NiTListItem<U> *);
-    void * AddNodeBefore(void * kPos, NiTListItem<U> * pkNode);
+
+    void AddNodeHead(NiTListItem<T> *pkNode);
+    void AddNodeTail(NiTListItem<T> *pkNode);
+    void *AddNodeAfter(void *kPos, NiTListItem<T> *pkNode);
+    void *AddNodeBefore(void *kPos, NiTListItem<T> *pkNode);
+
+    NiTListItem<T> *m_pkHead;
+    NiTListItem<T> *m_pkTail;
+    AntiBloatAllocator m_kAllocator;
+
 private:
-    NiTListBase<T, U> & operator=(const NiTListBase<T, U> &);
-protected:
-    NiTListItem<U> * m_pkHead;
-    NiTListItem<U> * m_pkTail;
-    typename NiTListBase<T, U>::AntiBloatAllocator m_kAllocator;
+    NiTListBase(const NiTListBase<TAlloc, T> &);
+    NiTListBase<TAlloc, T> &operator=(const NiTListBase<TAlloc, T> &);
 };
+
+#include "gamebryo/corelibs/nimain/nitlistbase.inl"

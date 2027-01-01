@@ -33,8 +33,8 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QCurrentTarget() const;
-    void SetEffectiveness(float afEffectiveness);
-    float QEffectiveness() const;
+    void SetEffectiveness(float afEffectiveness) { fEffectiveness = afEffectiveness; }
+    float QEffectiveness() const { return fEffectiveness; }
     float QProjectilePower() const;
     virtual BSEventNotifyControl ProcessEvent(const BeamProjectileImpactEvent & arEvt, BSTEventSource<BeamProjectileImpactEvent> * apSrc);
     virtual void FindTargets();

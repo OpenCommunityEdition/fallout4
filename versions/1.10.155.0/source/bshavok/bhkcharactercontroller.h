@@ -1,4 +1,5 @@
 #pragma once
+#include "bshavok/bhkallocator.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstsingleton.h"
@@ -9,15 +10,16 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
-#include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/common/base/types/physics/hkstepinfo.h"
-#include "havok/source/physics/physics/collide/hknpcollisionflags.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
-#include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
-#include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
-#include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharactercontext.h"
-#include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/common/base/types/physics/hkstepinfo.h"
+#include "havok/physics/physics/collide/hknpcollisionflags.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "havok/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
+#include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
+#include "havok/physics/physics/extensions/charactercontrol/statemachine/hknpcharactercontext.h"
+#include "havok/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
 
 class BSTArrayHeapAllocator;
 class INISettingCollection;
@@ -69,27 +71,19 @@ enum SHAPE_TYPES {
 };
 
 struct DamageImpactData {
-    DamageImpactData(const DamageImpactData & arSource);
+    DamageImpactData(const DamageImpactData &arSource);
     DamageImpactData();
-    DamageImpactData & operator=(const DamageImpactData & arSource);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 blocksize);
-    static void operator delete(void *, void *);
-    static void operator delete(void * ptr);
-    NiPoint3A kLocation;  // 0x0
-    NiPoint3A kNormal;  // 0x10
-    NiPoint3A kVelocity;  // 0x20
-    NiPointer<bhkNPCollisionObject> spColObj;  // 0x30
+    DamageImpactData &operator=(const DamageImpactData &arSource);
+    BHK_DECLARE_ALIGNED_ALLOCATOR();
+    NiPoint3A kLocation;
+    NiPoint3A kNormal;
+    NiPoint3A kVelocity;
+    NiPointer<bhkNPCollisionObject> spColObj;
 };
 
 class hknpBSMoveLimitModifier : public hknpModifier, public BSTSingletonSDM<hknpBSMoveLimitModifier, BSTSingletonSDMOpStaticBuffer> {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 p);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpBSMoveLimitModifier);
     hknpCollisionFlags::Enum QCollisionFlag() const;
     virtual int getEnabledFunctions();
     virtual void manifoldProcessCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBody &, const hknpCdBody &, hknpManifold *);
@@ -106,16 +100,13 @@ private:
     virtual void SetContactAngleSensitivityImpl(float) = 0;
     virtual float GetStepHeightMultiplier() const = 0;
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void * ptr);
+    BHK_DECLARE_ALIGNED_ALLOCATOR();
     bhkCharacterControllerCinfo(bool abDefaultStates, bool abShrinkConvex);
     void Init();
-    void SetPosition(const NiPoint3 & arPos);
-    void SetPosition(const NiPoint3A & arPos);
-    void SetOrientation(const NiQuaternion & arOrientation);
-    void SetObject(NiAVObject * apObject);
+    void SetPosition(const NiPoint3 &arPos);
+    void SetPosition(const NiPoint3A &arPos);
+    void SetOrientation(const NiQuaternion &arOrientation);
+    void SetObject(NiAVObject *apObject);
     void SetCollisionBox(bool);
     bool QCollisionBox() const;
     void SetAcrobatics(float afValue);
@@ -126,11 +117,11 @@ public:
     hknpCharacterState::hknpCharacterStateType GetStartState() const;
     void SetColFilter(COL_LAYER, int);
     void SetNiShape(NiAVObject *);
-    NiAVObject * QNiShape() const;
+    NiAVObject *QNiShape() const;
     void SetShapeType(SHAPE_TYPES aeType);
     SHAPE_TYPES QShapeType() const;
-    hknpCharacterStateManager * QManager() const;
-    void SetManager(hknpCharacterStateManager * apManager);
+    hknpCharacterStateManager *QManager() const;
+    void SetManager(hknpCharacterStateManager *apManager);
     void SetStepHeight(float afHeight);
     float QStepHeight() const;
     float QScaledStepHeight() const;
@@ -140,9 +131,9 @@ public:
     void SetPriority(unsigned int aiVal);
     static void ReleaseDefaultManager();
     CFilter QColFilter() const;
-    bhkWorld * QWorld() const;
+    bhkWorld *QWorld() const;
     bool QHasBumper() const;
-    void SetWorld(bhkWorld * apWorld);
+    void SetWorld(bhkWorld *apWorld);
     void SetAllowCustomShapes(bool abAllow);
     void SetPitch(bool abValue);
     bool QPitch() const;
@@ -154,7 +145,7 @@ public:
     bool QKeepScaledCharacterStep() const;
     void SetScaleCustomCharacterShape(bool aScaleCustomShape);
     bool QShrinkConvex() const;
-    const NiAVObject * QAVObject() const;
+    const NiAVObject *QAVObject() const;
     float GetKeepDistance() const;
     float GetContactAngleSensitivity() const;
     void SetContactAngleSensitivity(float afAngleSensitivity);
@@ -168,46 +159,46 @@ public:
     float QRadius() const;
     float QDestRadius() const;
     float QActorHeight() const;
-    const hkVector4f & QRotCenter() const;
-    hknpShape * QShapes(SHAPE_TYPES aeType) const;
+    const hkVector4f &QRotCenter() const;
+    hknpShape *QShapes(SHAPE_TYPES aeType) const;
     void SetCalculateRotationCenter(bool abTF);
     bool QCalculateRotationCenter() const;
     bool QImmobile() const;
     void SetImmobile(bool abValue);
     static void ReleaseDefaultShape();
 private:
-    static hknpCharacterStateManager * pDefaultManager;
+    static hknpCharacterStateManager *pDefaultManager;
     static hkRefPtr<hknpShape> spDefaultConvexShape;
-    NiAVObject * pObject;  // 0x8
-    CFilter iColFilter;  // 0x10
-    bhkWorld * pWorld;  // 0x18
-    float fAcrobatics;  // 0x20
-    float fGravity;  // 0x24
-    hknpCharacterState::hknpCharacterStateType eStartState;  // 0x28
-    NiPointer<NiAVObject> spNiShape;  // 0x30
-    hkRefPtr<hknpCharacterStateManager> spManager;  // 0x38
-    float fStepHeight;  // 0x40
-    float fScale;  // 0x44
-    SHAPE_TYPES eShapeType;  // 0x48
-    unsigned int iPriority;  // 0x4c
-    float fCenter;  // 0x50
-    float fHeight;  // 0x54
-    float fRadius;  // 0x58
-    float fDestRadius;  // 0x5c
-    float fActorHeight;  // 0x60
-    unsigned int uiFlags;  // 0x64
-    hkVector4f RotCenter;  // 0x70
-    hkRefPtr<hknpShape> spShapes[2];  // 0x80
-    bool bInit;  // 0x90
-    bool bCollisionBox;  // 0x91
-    bool bUseDefaultShape;  // 0x92
-    bool bHasBumper;  // 0x93
-    bool bKeepScaledCharacterStep;  // 0x94
-    bool bAllowCustomControllerShapes;  // 0x95
-    bool bShrinkConvex;  // 0x96
-    bool bCalculateRotationCenter;  // 0x97
-    bool bImmobile;  // 0x98
-    bool ScaleCustomShape;  // 0x99
+    NiAVObject *pObject;
+    CFilter iColFilter;
+    bhkWorld *pWorld;
+    float fAcrobatics;
+    float fGravity;
+    hknpCharacterState::hknpCharacterStateType eStartState;
+    NiPointer<NiAVObject> spNiShape;
+    hkRefPtr<hknpCharacterStateManager> spManager;
+    float fStepHeight;
+    float fScale;
+    SHAPE_TYPES eShapeType;
+    unsigned int iPriority;
+    float fCenter;
+    float fHeight;
+    float fRadius;
+    float fDestRadius;
+    float fActorHeight;
+    unsigned int uiFlags;
+    hkVector4f RotCenter;
+    hkRefPtr<hknpShape> spShapes[2];
+    bool bInit;
+    bool bCollisionBox;
+    bool bUseDefaultShape;
+    bool bHasBumper;
+    bool bKeepScaledCharacterStep;
+    bool bAllowCustomControllerShapes;
+    bool bShrinkConvex;
+    bool bCalculateRotationCenter;
+    bool bImmobile;
+    bool ScaleCustomShape;
 };
 
 enum MOVE_RESULTS {
@@ -218,38 +209,38 @@ enum MOVE_RESULTS {
 
 struct MoveData {
     MoveData();
-    MoveData(float afTime, const NiPoint3 & arAngle, const NiPoint3 & arDisplacement, float afCurrMoveSpeed, bool abVisible, bool abDeferMove);
-    NiPoint3A Angle;  // 0x0
-    NiPoint3A Displacement;  // 0x10
-    float fTime;  // 0x20
-    float fCurrMoveSpeed;  // 0x24
-    bool bVisible;  // 0x28
-    bool bDeferMove;  // 0x29
-    bool ForceAllowZTranslation;  // 0x2a
+    MoveData(float afTime, const NiPoint3 &arAngle, const NiPoint3 &arDisplacement, float afCurrMoveSpeed, bool abVisible, bool abDeferMove);
+    NiPoint3A Angle;
+    NiPoint3A Displacement;
+    float fTime;
+    float fCurrMoveSpeed;
+    bool bVisible;
+    bool bDeferMove;
+    bool ForceAllowZTranslation;
 };
 
 class bhkCharacterMoveFinishEvent {
-    bhkCharacterMoveFinishEvent(const bhkCharacterMoveFinishEvent & arPosNiC);
+    bhkCharacterMoveFinishEvent(const bhkCharacterMoveFinishEvent &arPosNiC);
 public:
-    bhkCharacterMoveFinishEvent(const NiPoint3 & arPosNiC);
-    const NiPoint3 & QPos() const;
+    bhkCharacterMoveFinishEvent(const NiPoint3 &arPosNiC);
+    const NiPoint3 &QPos() const;
 private:
-    bhkCharacterMoveFinishEvent & operator=(const bhkCharacterMoveFinishEvent &);
-    const NiPoint3 PosNiC;  // 0x0
+    bhkCharacterMoveFinishEvent &operator=(const bhkCharacterMoveFinishEvent &);
+    const NiPoint3 PosNiC;
 };
 
 class bhkNonSupportContactEvent {
     bhkNonSupportContactEvent(const bhkNonSupportContactEvent &);
 public:
-    bhkNonSupportContactEvent(const hkVector4f & arContactPoint, const hknpBodyId & arOtherBodyId, const hknpBSWorld * apWorld);
-    const hkVector4f & QContactPoint() const;
-    const hknpBodyId & QObstacleId() const;
-    const hknpBSWorld * QWorld() const;
+    bhkNonSupportContactEvent(const hkVector4f &arContactPoint, const hknpBodyId &arOtherBodyId, const hknpBSWorld *apWorld);
+    const hkVector4f &QContactPoint() const;
+    const hknpBodyId &QObstacleId() const;
+    const hknpBSWorld *QWorld() const;
 private:
-    bhkNonSupportContactEvent & operator=(const bhkNonSupportContactEvent &);
-    hkVector4f m_contactPoint;  // 0x0
-    hknpBodyId m_obstacleId;  // 0x10
-    const hknpBSWorld * m_pWorld;  // 0x18
+    bhkNonSupportContactEvent &operator=(const bhkNonSupportContactEvent &);
+    hkVector4f m_contactPoint;
+    hknpBodyId m_obstacleId;
+    const hknpBSWorld *m_pWorld;
 };
 
 class bhkCharacterStateChangeEvent {
@@ -259,9 +250,9 @@ public:
     hknpCharacterState::hknpCharacterStateType QTo() const;
     hknpCharacterState::hknpCharacterStateType QFrom() const;
 private:
-    bhkCharacterStateChangeEvent & operator=(const bhkCharacterStateChangeEvent &);
-    hknpCharacterState::hknpCharacterStateType eFromState;  // 0x0
-    hknpCharacterState::hknpCharacterStateType eToState;  // 0x4
+    bhkCharacterStateChangeEvent &operator=(const bhkCharacterStateChangeEvent &);
+    hknpCharacterState::hknpCharacterStateType eFromState;
+    hknpCharacterState::hknpCharacterStateType eToState;
 };
 
 class bhkCharacterController : public bhkNPCollisionObjectUnlinked, public BSTEventSource<bhkCharacterMoveFinishEvent>, public BSTEventSource<bhkNonSupportContactEvent>, public BSTEventSource<bhkCharacterStateChangeEvent> {
@@ -276,11 +267,11 @@ public:
     };
     struct CheckGoodType {
         CheckGoodType();
-        bool bCheckDangerous;  // 0x0
-        bool bCheckActors;  // 0x1
-        bool bCheckGround;  // 0x2
-        bool bCheckEnvironment;  // 0x3
-        bool bUseHitToleranceCheck;  // 0x4
+        bool bCheckDangerous;
+        bool bCheckActors;
+        bool bCheckGround;
+        bool bCheckEnvironment;
+        bool bUseHitToleranceCheck;
     };
     typedef BSTHashMap<bhkNPCollisionObject *, DamageImpactData *, BSTDefaultScatterTable> DamageImpactMapType;
 private:
@@ -299,9 +290,9 @@ private:
     virtual void FinishMoveImpl(const MoveData &) = 0;
     virtual void CheckSupportImpl() = 0;
     virtual void SetWorldImpl(bhkWorld *) = 0;
-    virtual bhkWorld * GetWorldImpl() const = 0;
+    virtual bhkWorld *GetWorldImpl() const = 0;
     virtual hknpBodyId GetBodyIdImpl() const = 0;
-    virtual const hknpBody * GetBodyImpl() const = 0;
+    virtual const hknpBody *GetBodyImpl() const = 0;
     virtual bool SetShapeImpl(hknpShape *, const hkVector4f &) = 0;
     virtual float GetVDBAlpha() const = 0;
     virtual bool GetCurrentCollisionsImpl(BSScrapArray<const hknpBody *> &) = 0;
@@ -313,62 +304,59 @@ private:
     virtual void ApplyMoveImmediately() = 0;
     virtual void ClearCollectorDataImpl() = 0;
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void * ptr);
+    BHK_DECLARE_ALIGNED_ALLOCATOR();
 private:
-    bhkCharacterController(const bhkCharacterController & arInfo);
+    bhkCharacterController(const bhkCharacterController &arInfo);
 public:
-    bhkCharacterController(const bhkCharacterControllerCinfo & arInfo);
+    bhkCharacterController(const bhkCharacterControllerCinfo &arInfo);
     virtual ~bhkCharacterController();
     static void InitSDM();
     static void KillSDM();
     float GetKeepDistance() const;
-    void GetPosition(NiPoint3A & arPos) const;
-    void GetPosition(NiPoint3 & arPos) const;
-    void GetPosition(hkVector4f & arPos, bool abApplyCenterOffset) const;
-    void SetPosition(const NiPoint3A & arPos);
-    void SetPosition(const NiPoint3 & arPos);
-    void SetPosition(const hkVector4f & arPosC, bool abApplyCenterOffset, bool abForceWarp);
-    void GetPredictedPosition(NiPoint3 & arPos) const;
-    void GetPredictedPosition(hkVector4f & arPos, bool abApplyCenterOffset) const;
-    void GetTransform(hkTransformf & arTransform) const;
-    void SetTransform(const hkTransformf & arTransformC);
-    void GetLinearVelocity(NiPoint3 & arLinVel) const;
-    void GetLinearVelocity(NiPoint3A & arLinVel) const;
-    void GetLinearVelocity(hkVector4f & arLinVel) const;
-    void SetLinearVelocity(const NiPoint3 & arLinVel);
-    void SetLinearVelocity(const NiPoint3A & arLinVel);
-    void SetLinearVelocity(const hkVector4f & arLinVel);
+    void GetPosition(NiPoint3A &arPos) const;
+    void GetPosition(NiPoint3 &arPos) const;
+    void GetPosition(hkVector4f &arPos, bool abApplyCenterOffset) const;
+    void SetPosition(const NiPoint3A &arPos);
+    void SetPosition(const NiPoint3 &arPos);
+    void SetPosition(const hkVector4f &arPosC, bool abApplyCenterOffset, bool abForceWarp);
+    void GetPredictedPosition(NiPoint3 &arPos) const;
+    void GetPredictedPosition(hkVector4f &arPos, bool abApplyCenterOffset) const;
+    void GetTransform(hkTransformf &arTransform) const;
+    void SetTransform(const hkTransformf &arTransformC);
+    void GetLinearVelocity(NiPoint3 &arLinVel) const;
+    void GetLinearVelocity(NiPoint3A &arLinVel) const;
+    void GetLinearVelocity(hkVector4f &arLinVel) const;
+    void SetLinearVelocity(const NiPoint3 &arLinVel);
+    void SetLinearVelocity(const NiPoint3A &arLinVel);
+    void SetLinearVelocity(const hkVector4f &arLinVel);
     void ClearPreviousStepCachedData();
-    const NiPoint3 & QCachedLinearVelocity() const;
-    void SetCachedLinearVelocity(const NiPoint3 & arLinearVelocity);
+    const NiPoint3 &QCachedLinearVelocity() const;
+    void SetCachedLinearVelocity(const NiPoint3 &arLinearVelocity);
     bool CheckPenetration();
-    void SendEventOnNonSupportContacts(BSTEventSink<bhkNonSupportContactEvent> & arSink, bool abReceiveEvent);
-    bool CheckGoodPos(const NiPoint3 & arPosition, const bhkCharacterController::CheckGoodType & arCheckType, bool abCastToPoint);
-    void Rotate(const hkTransformf & arTransf, bool abForceWarp);
+    void SendEventOnNonSupportContacts(BSTEventSink<bhkNonSupportContactEvent> &arSink, bool abReceiveEvent);
+    bool CheckGoodPos(const NiPoint3 &arPosition, const CheckGoodType &arCheckType, bool abCastToPoint);
+    void Rotate(const hkTransformf &arTransf, bool abForceWarp);
     hknpBodyId GetBodyId() const;
-    const hknpBody * GetBody() const;
-    void SetWorld(bhkWorld * apWorld);
-    bhkWorld * GetWorld() const;
-    bhkCharacterController::CHARACTER_SIZE QSizeFlag();
+    const hknpBody *GetBody() const;
+    void SetWorld(bhkWorld *apWorld);
+    bhkWorld *GetWorld() const;
+    CHARACTER_SIZE QSizeFlag();
     void Jump(float afHeight);
     void Swim(bool);
     void SetCollisionGroup(unsigned int aiGroup);
     unsigned int GetCollisionGroup() const;
-    void SetOrientationController(bhkICharOrientationController & arNewController);
+    void SetOrientationController(bhkICharOrientationController &arNewController);
     void ReleaseCachedCollisionObjects();
     void ClearCollectorData();
-    const hkVector4f & QSupportNormal();
-    const hkVector4f & QSupportNormal() const;
-    void SetSupportNormal(const hkVector4f & arNormal);
-    const hkVector4f & GetSurfaceVelocity() const;
+    const hkVector4f &QSupportNormal();
+    const hkVector4f &QSupportNormal() const;
+    void SetSupportNormal(const hkVector4f &arNormal);
+    const hkVector4f &GetSurfaceVelocity() const;
     void GetSurfaceVelocity(NiPoint3 &) const;
-    void GetOutVelocity(NiPoint3 & arVel) const;
-    const hkVector4f & QOutVelocity() const;
-    const hkVector4f & QInitialVelocity() const;
-    void SetOutVelocity(const NiPoint3 & arVel);
+    void GetOutVelocity(NiPoint3 &arVel) const;
+    const hkVector4f &QOutVelocity() const;
+    const hkVector4f &QInitialVelocity() const;
+    void SetOutVelocity(const NiPoint3 &arVel);
     void SetTrueState(hknpCharacterState::hknpCharacterStateType aeType);
     void SetSize(float afNewSize);
     hknpCharacterState::hknpCharacterStateType GetState() const;
@@ -386,52 +374,52 @@ public:
     float GetRadius() const;
     void SetRadius(float);
     void SetShapeType(SHAPE_TYPES aeType);
-    hknpShape * GetShape() const;
+    hknpShape *GetShape() const;
     void SetBumperEnabled(bool abEnable);
     bool QBumperEnabled() const;
     float GetFallDistance() const;
     void SetSwimFloatHeight(float afHeight);
-    void SetMOBObject(void * apObject);
-    void * GetMOBObject() const;
-    void SetNiObject(NiAVObject * apObject);
-    NiAVObject * GetNiObject() const;
+    void SetMOBObject(void *apObject);
+    void *GetMOBObject() const;
+    void SetNiObject(NiAVObject *apObject);
+    NiAVObject *GetNiObject() const;
     bool IsRBController() const;
     void SetImmobile(bool abImmobile);
 protected:
     void SetBSReference();
 public:
-    void SetBSReference(unsigned int aiKey, void * apObject);
-    void * GetBSReference(unsigned int aiKey) const;
-    void UpdateLODDistance(const NiPoint3 & aReferencePoint, NiAVObject * pobject);
+    void SetBSReference(unsigned int aiKey, void *apObject);
+    void *GetBSReference(unsigned int aiKey) const;
+    void UpdateLODDistance(const NiPoint3 &aReferencePoint, NiAVObject *pobject);
     void DisableLODDistanceCheck();
     float QLODDistance() const;
-    MOVE_RESULTS Move(MoveData & arData);
-    MOVE_RESULTS MoveImmobile(MoveData & arData, bool abAllowFalling);
+    MOVE_RESULTS Move(MoveData &arData);
+    MOVE_RESULTS MoveImmobile(MoveData &arData, bool abAllowFalling);
     void UpdateCollisionBox();
     void ChangeSize(float);
-    const hkVector4f & QRotCenter() const;
+    const hkVector4f &QRotCenter() const;
     void SetWaterHeight(float afHeight);
     void SetStepHeight(float);
     void EnableStepHeightMod();
     float QStepHeight();
     float QBSStepHeight();
     bool QAllSurfacesStopped();
-    const hkVector4f & QSurfaceNormal() const;
+    const hkVector4f &QSurfaceNormal() const;
     unsigned int QSupportMaterial() const;
     COL_LAYER QSupportLayer() const;
     void ClearSupportMaterial();
     void SetUp(hkVector4f &);
-    const hkVector4f & GetUp() const;
+    const hkVector4f &GetUp() const;
     void Reset();
     bool StuckToSomeone();
     void SetStickyCollisions(bool abSticky, unsigned int auiGroup);
-    bool GetCurrentCollisions(BSScrapArray<const hknpBody *> & arColA);
+    bool GetCurrentCollisions(BSScrapArray<const hknpBody *> &arColA);
     bool HasPhysicsStepSubscriptions() const;
     bool AddPhysicsStepSubscriptions();
     bool RemovePhysicsStepSubscriptions();
     void UpdateState();
     void UpdateFalling();
-    bhkCharacterState * GetCurrentState();
+    bhkCharacterState *GetCurrentState();
     float GetJumpMoveGain() const;
     float QAcrobatics() const;
     float QGravity() const;
@@ -453,7 +441,7 @@ public:
     float QBumpedForce() const;
     unsigned int QPushCount() const;
     hknpCharacterState::hknpCharacterStateType QWantState() const;
-    const hkVector4f & QPushDelta() const;
+    const hkVector4f &QPushDelta() const;
     float QHeight() const;
     void SetAcrobatics(float);
     void SetGravity(float afValue);
@@ -467,40 +455,40 @@ public:
     void SetFallStartHeight(float afStartHeight);
     void SetBumpedForce(float afValue);
     void SetWantState(hknpCharacterState::hknpCharacterStateType aeType);
-    void SetVelocityModifier(const NiPoint3A & arVelocity, float afTime);
+    void SetVelocityModifier(const NiPoint3A &arVelocity, float afTime);
     void ApplyVelocityMod();
     void SetRotationModifier(float afRotationMod, float afTime);
     float ApplyRotationModifier(float afOldRotation, float afDeltaTime);
     void ClearPush();
-    void AddPushDelta(const hkVector4f & arDelta);
-    void SetSupportBody(bhkNPCollisionObject * apSupportBody);
-    bhkNPCollisionObject * GetSupportBody() const;
-    void SetBumpedBody(bhkNPCollisionObject * apBumpedBody);
-    bhkNPCollisionObject * GetBumpedBody() const;
-    void SetBumpedCharacterController(bhkNPCollisionObject * apCollisionObj);
-    bhkCharacterController * GetBumpedCharacterController() const;
+    void AddPushDelta(const hkVector4f &arDelta);
+    void SetSupportBody(bhkNPCollisionObject *apSupportBody);
+    bhkNPCollisionObject *GetSupportBody() const;
+    void SetBumpedBody(bhkNPCollisionObject *apBumpedBody);
+    bhkNPCollisionObject *GetBumpedBody() const;
+    void SetBumpedCharacterController(bhkNPCollisionObject *apCollisionObj);
+    bhkCharacterController *GetBumpedCharacterController() const;
     void SetCalculatePitch(bool abCalculatePitch);
     void ResetCalculatePitchTimer();
     bool QShouldCalulatePitch() const;
     bool CalculatePitchAndRoll();
-    void ApplyRotation(const hkQuaternionf & arRotZ, bool abForceWarp);
+    void ApplyRotation(const hkQuaternionf &arRotZ, bool abForceWarp);
     void SetFakeSupport(bool abSupported);
     bool QFakeSupport() const;
-    void SetFakeSupportStart(const hkVector4f & arStartPos);
-    void GetFakeSupportStart(hkVector4f & arFakeSupportStart) const;
+    void SetFakeSupportStart(const hkVector4f &arStartPos);
+    void GetFakeSupportStart(hkVector4f &arFakeSupportStart) const;
     bool CheckInsideOfObject();
-    const BSBound & QCollisionBound() const;
-    const BSBound & QBumperCollisionBound() const;
-    const BSBound & QCurrentCollisionBound() const;
+    const BSBound &QCollisionBound() const;
+    const BSBound &QBumperCollisionBound() const;
+    const BSBound &QCurrentCollisionBound() const;
     void SetSupportSurface(const hknpCharacterSurfaceInfo &);
     void ClearHurtfulHits();
-    void SetSizeFlag(bhkCharacterController::CHARACTER_SIZE aeSize);
+    void SetSizeFlag(CHARACTER_SIZE aeSize);
     float QRadius() const;
     float QDestRadius() const;
     void SetDestRadius(float afDestRadius);
     SHAPE_TYPES QSizedShapeType() const;
     void SetSizedShapeType(SHAPE_TYPES aeType);
-    const hknpCharacterSurfaceInfo & QSurfaceInfo() const;
+    const hknpCharacterSurfaceInfo &QSurfaceInfo() const;
     void SetNoSim(bool abNoSim);
     static float QJumpMoveBase();
     static float QJumpMoveMult();
@@ -513,38 +501,38 @@ public:
     static void SetJumpMoveMult(float afValue);
     static void SetJumpFallVelocityMin(float afValue);
     static void SetMultipleStepSpeed(float afValue);
-    static void * FindBSReference(unsigned int aiKey, const hknpBSWorld * apWorld, const hknpBodyId & arBodyId);
-    static bool IsHurtfulBody(const hknpBody & arBody, const hknpMotion & arBodyMotion);
+    static void *FindBSReference(unsigned int aiKey, const hknpBSWorld *apWorld, const hknpBodyId &arBodyId);
+    static bool IsHurtfulBody(const hknpBody &arBody, const hknpMotion &arBodyMotion);
     static float GetMinHurtfulMass();
     static void SetMinHurtfulMass(float afValue);
     static void SetGravFrictDampSpeed(float afSpeed);
     static float QCharControllerWarpDistSqr();
-    static bool CheckLayerForGoodPos(COL_LAYER aeLayer, const bhkCharacterController::CheckGoodType & arCheckType);
+    static bool CheckLayerForGoodPos(COL_LAYER aeLayer, const CheckGoodType &arCheckType);
     static bool GetUseCharRB();
-    static void RemoveCharConWorldObjFrom3D(NiAVObject & ar3d);
-    void ProcessHurtfulBody(const hknpBodyId & arBodyId, const hkContactPoint & arContactPointC);
-    void HandleBumpedCharacter(bhkCharacterController & arCharCon, const hkContactPoint & arContact);
-    void HandleBumpedObject(const hknpCharacterObjectInteractionEvent & arInput, hknpCharacterObjectInteractionResult & arOutput);
+    static void RemoveCharConWorldObjFrom3D(NiAVObject &ar3d);
+    void ProcessHurtfulBody(const hknpBodyId &arBodyId, const hkContactPoint &arContactPointC);
+    void HandleBumpedCharacter(bhkCharacterController &arCharCon, const hkContactPoint &arContact);
+    void HandleBumpedObject(const hknpCharacterObjectInteractionEvent &arInput, hknpCharacterObjectInteractionResult &arOutput);
     static unsigned int QBumperMaterial();
 protected:
-    static bhkCharacterController * GetCharController(const hknpBSWorld * apWorld, const hknpBodyId & arBodyId);
-    void HoldCollisionObjectResources(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> * apDeferredReleaseColObjs);
-    void Init(const bhkCharacterControllerCinfo & arInfo);
+    static bhkCharacterController *GetCharController(const hknpBSWorld *apWorld, const hknpBodyId &arBodyId);
+    void HoldCollisionObjectResources(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> *apDeferredReleaseColObjs);
+    void Init(const bhkCharacterControllerCinfo &arInfo);
     void InitContext(bhkCharacterControllerCinfo *);
     void InitShapes(NiPoint3 &, float, float);
-    void InitShapes(const bhkCharacterControllerCinfo & arInfo);
-    void InitPhysicsSystem(const bhkCharacterControllerCinfo & arInfo);
-    void CreateBoundFromAABB(const hkAabb & arAABB, BSBound & arBound);
-    bool SetShape(hknpShape * apShape, const hkVector4f & arPos);
-    void SetSupportMaterial(const hknpCharacterProxy::Contact & arResultC);
-    bool IsStep(const hknpCharacterProxy::Contact & arResult);
-    static bool IsShapeConsideredPenetrating(const hknpBSWorld * apWorld, const hknpShape * apShape, bool abPenetrating, bool abStairsMaterialOnly, unsigned int auiShapeKey);
+    void InitShapes(const bhkCharacterControllerCinfo &arInfo);
+    void InitPhysicsSystem(const bhkCharacterControllerCinfo &arInfo);
+    void CreateBoundFromAABB(const hkAabb &arAABB, BSBound &arBound);
+    bool SetShape(hknpShape *apShape, const hkVector4f &arPos);
+    void SetSupportMaterial(const hknpCharacterProxy::Contact &arResultC);
+    bool IsStep(const hknpCharacterProxy::Contact &arResult);
+    static bool IsShapeConsideredPenetrating(const hknpBSWorld *apWorld, const hknpShape *apShape, bool abPenetrating, bool abStairsMaterialOnly, unsigned int auiShapeKey);
     static bool CheckLayerPenetration(COL_LAYER aeLayer);
-    bool IntegrateStep(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> * apDeferredReleaseColObjs);
+    bool IntegrateStep(BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator> *apDeferredReleaseColObjs);
 private:
-    void FinishMove(const MoveData & arMoveData);
+    void FinishMove(const MoveData &arMoveData);
     void CheckSupport();
-    bhkCharacterController & operator=(const bhkCharacterController &);
+    bhkCharacterController &operator=(const bhkCharacterController &);
 public:
     static const hkVector4f UpVecSC;
     static const hkVector4f DownVecSC;
@@ -562,79 +550,79 @@ protected:
     static float fMinHurtfulMass;
     static float fGravFrictionDampSpeed;
 public:
-    hkVector4f ForwardVec;  // 0x140
-    hkStepInfo StepInfo;  // 0x150
-    hkVector4f OutVelocity;  // 0x160
-    hkVector4f InitialVelocity;  // 0x170
-    hkVector4f VelocityMod;  // 0x180
-    hkVector4f Direction;  // 0x190
+    hkVector4f ForwardVec;
+    hkStepInfo StepInfo;
+    hkVector4f OutVelocity;
+    hkVector4f InitialVelocity;
+    hkVector4f VelocityMod;
+    hkVector4f Direction;
 protected:
-    hkVector4f RotCenter;  // 0x1a0
-    hkVector4f PushDelta;  // 0x1b0
-    hkVector4f FakeSupportStart;  // 0x1c0
-    hkVector4f hkUp;  // 0x1d0
-    hkVector4f hkSupportNorm;  // 0x1e0
-    BSBound CollisionBound;  // 0x1f0
-    BSBound BumperCollisionBound;  // 0x220
+    hkVector4f RotCenter;
+    hkVector4f PushDelta;
+    hkVector4f FakeSupportStart;
+    hkVector4f hkUp;
+    hkVector4f hkSupportNorm;
+    BSBound CollisionBound;
+    BSBound BumperCollisionBound;
 public:
-    NiPoint3 CachedLinearVelocity;  // 0x250
-    NiPoint3 RemainderDeltaWS;  // 0x25c
+    NiPoint3 CachedLinearVelocity;
+    NiPoint3 RemainderDeltaWS;
 protected:
-    bhkICharOrientationController * pOrientationCtrl;  // 0x268
-    hknpCharacterSurfaceInfo SurfaceInfo;  // 0x270
-    hknpCharacterContext Context;  // 0x2a0
-    unsigned int iFlags;  // 0x300
-    hknpCharacterState::hknpCharacterStateType eWantState;  // 0x304
-    float fVelocityTime;  // 0x308
-    float fRotMod;  // 0x30c
-    float fRotModTime;  // 0x310
-    float fCalculatePitchTimer;  // 0x314
-    float fAcrobatics;  // 0x318
-    float fCenter;  // 0x31c
-    float fWaterHeight;  // 0x320
-    float fJumpHeight;  // 0x324
-    float fFallStartHeight;  // 0x328
-    float fFallTime;  // 0x32c
-    float fGravity;  // 0x330
-    float fPitchAngle;  // 0x334
-    float fRollAngle;  // 0x338
-    float fPitchMult;  // 0x33c
-    float fScale;  // 0x340
-    float fSwimFloatHeight;  // 0x344
-    float fActorHeight;  // 0x348
-    float fSpeedPct;  // 0x34c
-    unsigned int iPushCount;  // 0x350
-    SHAPE_TYPES eShapeType;  // 0x354
-    SHAPE_TYPES eSizedShapeType;  // 0x358
-    hkRefPtr<hknpShape> spShapes[2];  // 0x360
-    float fRadius;  // 0x370
-    float fHeight;  // 0x374
-    float fDestRadius;  // 0x378
-    float fLODDistance;  // 0x37c
-    bhkCharacterController::CHARACTER_SIZE eSize;  // 0x380
-    unsigned int iPriority;  // 0x384
-    int iSupportCount;  // 0x388
-    NiPointer<bhkNPCollisionObject> spSupportBody;  // 0x390
-    float fBumpedForce;  // 0x398
-    NiPointer<bhkNPCollisionObject> spBumpedBody;  // 0x3a0
-    NiPointer<bhkNPCollisionObject> spBumpedCharCollisionObject;  // 0x3a8
-    BSTHashMap<unsigned int, float, BSTDefaultScatterTable> BumpedBodyIdExpirationM;  // 0x3b0
-    void * pUserData;  // 0x3e0
-    BSTHashMap<bhkNPCollisionObject *, DamageImpactData *, BSTDefaultScatterTable> DamageImpacts;  // 0x3e8
-    float fMaxSlope;  // 0x418
-    unsigned int eSupportMaterial;  // 0x41c
-    COL_LAYER eSupportLayer;  // 0x420
-    float fStepHeight;  // 0x424
-    float StepHeightMod;  // 0x428
-    float StepHeightModTimer;  // 0x42c
-    const float fCastDepthC;  // 0x430
-    unsigned int iNumCollisions;  // 0x434
-    unsigned int uiStickyCollisionGroup;  // 0x438
-    bool bAllSurfacesStopped;  // 0x43c
-    bool bStickyCollisions;  // 0x43d
-    bool bFakeSupport;  // 0x43e
-    bool bCalculatePitch;  // 0x43f
-    bool bUseBumper;  // 0x440
-    bool bHasBumper;  // 0x441
-    bool bInAirPreMove;  // 0x442
+    bhkICharOrientationController *pOrientationCtrl;
+    hknpCharacterSurfaceInfo SurfaceInfo;
+    hknpCharacterContext Context;
+    unsigned int iFlags;
+    hknpCharacterState::hknpCharacterStateType eWantState;
+    float fVelocityTime;
+    float fRotMod;
+    float fRotModTime;
+    float fCalculatePitchTimer;
+    float fAcrobatics;
+    float fCenter;
+    float fWaterHeight;
+    float fJumpHeight;
+    float fFallStartHeight;
+    float fFallTime;
+    float fGravity;
+    float fPitchAngle;
+    float fRollAngle;
+    float fPitchMult;
+    float fScale;
+    float fSwimFloatHeight;
+    float fActorHeight;
+    float fSpeedPct;
+    unsigned int iPushCount;
+    SHAPE_TYPES eShapeType;
+    SHAPE_TYPES eSizedShapeType;
+    hkRefPtr<hknpShape> spShapes[2];
+    float fRadius;
+    float fHeight;
+    float fDestRadius;
+    float fLODDistance;
+    CHARACTER_SIZE eSize;
+    unsigned int iPriority;
+    int iSupportCount;
+    NiPointer<bhkNPCollisionObject> spSupportBody;
+    float fBumpedForce;
+    NiPointer<bhkNPCollisionObject> spBumpedBody;
+    NiPointer<bhkNPCollisionObject> spBumpedCharCollisionObject;
+    BSTHashMap<unsigned int, float, BSTDefaultScatterTable> BumpedBodyIdExpirationM;
+    void *pUserData;
+    BSTHashMap<bhkNPCollisionObject *, DamageImpactData *, BSTDefaultScatterTable> DamageImpacts;
+    float fMaxSlope;
+    unsigned int eSupportMaterial;
+    COL_LAYER eSupportLayer;
+    float fStepHeight;
+    float StepHeightMod;
+    float StepHeightModTimer;
+    const float fCastDepthC;
+    unsigned int iNumCollisions;
+    unsigned int uiStickyCollisionGroup;
+    bool bAllSurfacesStopped;
+    bool bStickyCollisions;
+    bool bFakeSupport;
+    bool bCalculatePitch;
+    bool bUseBumper;
+    bool bHasBumper;
+    bool bInAirPreMove;
 };

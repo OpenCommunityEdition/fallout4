@@ -240,7 +240,7 @@ public:
         unsigned int Count;  // 0x648
     };
     KeyboardState();
-    void SetKeyboardIndex(unsigned char);
+    void SetKeyboardIndex(unsigned char keyboardIndex) { KeyboardIndex = keyboardIndex; }
     unsigned char GetKeyboardIndex() const;
     bool IsKeyDown(int) const;
     bool IsKeyToggled(int) const;

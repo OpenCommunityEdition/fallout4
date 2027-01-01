@@ -53,10 +53,10 @@ public:
     void Clear();
     unsigned int QItemCount() const;
     float CalculateScore(unsigned short ausSlots, CombatInventoryItem::CATEGORY aeCategory);
-    float QEquipmentScore() const;
-    float QEquipmentMaxRange() const;
-    float QEquipmentOptimalRange() const;
-    void SetEquipmentMinimumRange(float afMinimumRange);
+    float QEquipmentScore() const { return fEquipmentScore; }
+    float QEquipmentMaxRange() const { return fEquipmentMaxRange; }
+    float QEquipmentOptimalRange() const { return fEquipmentOptimalRange; }
+    void SetEquipmentMinimumRange(float afMinimumRange) { fEquipmentMinimumRange = afMinimumRange; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void DisplayDebugText(const CombatDebugText & arDebugText, const char * apName) const;
@@ -73,7 +73,7 @@ class CombatEquippedItem {
 public:
     CombatEquippedItem(CombatInventoryItem * apItem);
     CombatEquippedItem();
-    const NiPointer<CombatInventoryItem> & QItem() const;
+    const NiPointer<CombatInventoryItem> & QItem() const { return spItem; }
     float QEquipTime() const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -109,25 +109,25 @@ public:
     void Init();
     void Update();
     void ForceUpdate();
-    CombatController * QCombatController() const;
-    const CombatEquipment & QCurrentEquipment() const;
-    float QMaxRange() const;
+    CombatController * QCombatController() const { return pCombatController; }
+    const CombatEquipment & QCurrentEquipment() const { return CurrentEquipment; }
+    float QMaxRange() const { return fMaxRange; }
     float QRawMaxRange() const;
-    float QOptimalMinRange() const;
-    float QOptimalMaxRange() const;
+    float QOptimalMinRange() const { return fOptimalMinRange; }
+    float QOptimalMaxRange() const { return fOptimalMaxRange; }
     float QAdjustedMaxRange() const;
     float QAdjustedOptimalMinRange() const;
     float QAdjustedOptimalMaxRange() const;
-    float QDetectionRange() const;
-    float QActorExtents() const;
-    float QActorCollisionExtents() const;
-    float QMaximumOffensiveRange() const;
-    float QMaximumOptimalOffensiveRange() const;
+    float QDetectionRange() const { return fDetectionRange; }
+    float QActorExtents() const { return fActorExtents; }
+    float QActorCollisionExtents() const { return fActorCollisionExtents; }
+    float QMaximumOffensiveRange() const { return fMaximumOffensiveRange; }
+    float QMaximumOptimalOffensiveRange() const { return fMaximumOptimalOffensiveRange; }
     float QAdjustedMaximumOffensiveRange() const;
     float QAdjustedMaximumOptimalOffensiveRange() const;
-    float QMinimumRange() const;
-    float QEffectiveDistanceMin() const;
-    float QEffectiveDistanceMax() const;
+    float QMinimumRange() const { return fMinimumRange; }
+    float QEffectiveDistanceMin() const { return fEffectiveDistanceMin; }
+    float QEffectiveDistanceMax() const { return fEffectiveDistanceMax; }
     bool IsInDetectionRange() const;
 protected:
     bool CheckMinimumRange(const CombatInventoryItem * afRange) const;
@@ -164,7 +164,7 @@ public:
     bool CreateSlot(const BGSEquipSlot * apSlot, CombatInventoryItemSlot & arSlot) const;
     CombatInventoryItemSlot::Slots GetSlots(const BGSEquipSlot * apSlot) const;
     bool CanChangeEquipment() const;
-    const CombatInventoryItemDataMap & QItemDataMap() const;
+    const CombatInventoryItemDataMap & QItemDataMap() const { return ItemDataMap; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void DisplaySimpleDebugText(const CombatDebugText & arDebugText) const;

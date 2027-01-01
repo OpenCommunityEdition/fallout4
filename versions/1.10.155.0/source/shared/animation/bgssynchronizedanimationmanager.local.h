@@ -103,19 +103,19 @@ private:
     bool bRegisterScene;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindUniqueRefFunctor {
     bool operator()(const CharacterData &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &) const;
 };
 
 class ClipTimeVisitor : public BSAnimGraphVisit::BShkbVisitor {
-    ClipTimeVisitor(const `anonymous-namespace'::ClipTimeVisitor &);
+    ClipTimeVisitor(const ClipTimeVisitor &);
 public:
     ClipTimeVisitor(const BSFixedString &, hkbContext &, BSScrapArray<AnimationSystemUtils::UtilsClipData> &, int);
 private:
     virtual BSAnimGraphVisit::BSVisitControl Visit(hkbNode *);
-    `anonymous-namespace'::ClipTimeVisitor & operator=(const `anonymous-namespace'::ClipTimeVisitor &);
+    ClipTimeVisitor & operator=(const ClipTimeVisitor &);
     const BSFixedString & AnimationName;  // 0x18
     hkbContext & Context;  // 0x20
     BSScrapArray<AnimationSystemUtils::UtilsClipData> & ClipData;  // 0x28
@@ -123,12 +123,12 @@ private:
 
 struct GetAnimTimeFunctor {
 private:
-    GetAnimTimeFunctor(const `anonymous-namespace'::GetAnimTimeFunctor &);
+    GetAnimTimeFunctor(const GetAnimTimeFunctor &);
 public:
     GetAnimTimeFunctor(const BSFixedString &, BSScrapArray<AnimationSystemUtils::UtilsClipData> &);
     BSContainer::ForEachResult operator()(const BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::GetAnimTimeFunctor & operator=(const `anonymous-namespace'::GetAnimTimeFunctor &);
+    GetAnimTimeFunctor & operator=(const GetAnimTimeFunctor &);
 public:
     const BSFixedString & AnimationName;  // 0x0
     BSScrapArray<AnimationSystemUtils::UtilsClipData> & ClipData;  // 0x8
@@ -136,15 +136,15 @@ public:
 
 struct IsSynchronizedEventHelperFunctor {
 private:
-    IsSynchronizedEventHelperFunctor(const `anonymous-namespace'::IsSynchronizedEventHelperFunctor &);
+    IsSynchronizedEventHelperFunctor(const IsSynchronizedEventHelperFunctor &);
 public:
     IsSynchronizedEventHelperFunctor(const BSFixedString &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::IsSynchronizedEventHelperFunctor & operator=(const `anonymous-namespace'::IsSynchronizedEventHelperFunctor &);
+    IsSynchronizedEventHelperFunctor & operator=(const IsSynchronizedEventHelperFunctor &);
 public:
     const BSFixedString & rEventName;  // 0x0
     bool bSuccessful;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

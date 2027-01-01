@@ -1,7 +1,7 @@
 #pragma once
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bshavok/bhkcharproxymanager.h"
-#include "havok/source/common/base/thread/task/hktask.h"
+#include "havok/common/base/thread/task/hktask.h"
 
 class BSTArrayHeapAllocator;
 class bhkCharProxyController;
@@ -10,7 +10,7 @@ class hkStringBuf;
 template <class T, class U> class BSTArray;
 template <class T> class NiPointer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CharProxyBeforeWholePhysicsUpdateTask : public hkTask {
 public:
@@ -18,9 +18,9 @@ public:
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;
 private:
-    bhkCharProxyController * pCharProxyController;  // 0x10
-    BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> * pDeferredCommandsA;  // 0x18
-    BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> * pDeferredReleaseColObjs;  // 0x20
+    bhkCharProxyController *pCharProxyController;
+    BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> *pDeferredCommandsA;
+    BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> *pDeferredReleaseColObjs;
 };
 
 class CharProxyBeforeWholePhysicsUpdateTriggerSeenTask : public hkTask {
@@ -29,8 +29,8 @@ public:
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;
 private:
-    bhkCharProxyController * pCharProxyController;  // 0x10
-    BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> * pDeferredCommandsA;  // 0x18
+    bhkCharProxyController *pCharProxyController;
+    BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> *pDeferredCommandsA;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

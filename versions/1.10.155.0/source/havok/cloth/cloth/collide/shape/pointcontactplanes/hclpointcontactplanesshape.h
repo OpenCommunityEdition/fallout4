@@ -9,14 +9,9 @@ class hkVector4f;
 
 class hclPointContactPlanesShape : public hclShape {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hclPointContactPlanesShape(hkFinishLoadedObjectFlag);
-    hclPointContactPlanesShape();
+    HK_DECLARE_CLASS_ALLOCATOR(hclPointContactPlanesShape);
+    hclPointContactPlanesShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
+    hclPointContactPlanesShape() : hclShape(HCL_SHAPE_TYPE_POINT_CONTACT_PLANES) {}
     hclPointContactPlanesShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;
     void getClosestPoint(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const;
     void getClosestPoint4(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const;

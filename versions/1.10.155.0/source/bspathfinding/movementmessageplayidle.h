@@ -18,10 +18,10 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    const unsigned int & QIdleFormID() const;
-    const MovementCorrection & QCorrection() const;
-    const BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> & QRequester() const;
-    const BSFixedString & QDynamicAnimationFilename() const;
+    const unsigned int & QIdleFormID() const { return IdleFormID; }
+    const MovementCorrection & QCorrection() const { return Correction; }
+    const BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> & QRequester() const { return spRequester; }
+    const BSFixedString & QDynamicAnimationFilename() const { return DynamicAnimationFilename; }
 private:
     MovementCorrection Correction;  // 0x10
     BSFixedString DynamicAnimationFilename;  // 0xa0

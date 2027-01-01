@@ -1,7 +1,7 @@
 #pragma once
 #include "bscore/scrapheap.h"
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FreeTreeNodeAccess {
     static bool IsBlack(const ScrapHeap::FreeTreeNode *);
@@ -21,4 +21,4 @@ struct FreeTreeNodeAccess {
     static const unsigned __int64 BlackBitMaskC;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

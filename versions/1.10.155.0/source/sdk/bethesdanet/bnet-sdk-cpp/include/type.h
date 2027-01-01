@@ -1,11 +1,10 @@
 #pragma once
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator; template <int T, int U, int V, class W> class FixedString; }}
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
 namespace bnet {
 
 struct Type {
-    typedef bnet::_impl::FixedString<33, 1, 1, bnet::_impl::StdAllocator<char> > DateStringT;
+    typedef _impl::FixedString<33> DateStringT;
 private:
     Type();
 public:

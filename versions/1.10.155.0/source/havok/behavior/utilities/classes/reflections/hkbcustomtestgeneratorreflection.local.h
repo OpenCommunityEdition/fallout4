@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbCustomTestGeneratorSimpleTypes_DefaultStruct {
     typedef signed char _hkBool;
@@ -21,4 +21,4 @@ struct hkbCustomTestGeneratorSimpleTypes_DefaultStruct {
     float m_simpleTypeHkRealDefault;  // 0x84
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -20,7 +20,7 @@ private:
 public:
     IMovementDirectControl();
     virtual ~IMovementDirectControl();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
 private:
     const IMovementDirectControl & operator=(const IMovementDirectControl &);
 public:

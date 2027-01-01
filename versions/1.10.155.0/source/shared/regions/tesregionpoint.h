@@ -11,8 +11,8 @@ public:
     TESRegionPoint(const NiPoint2 & aRP);
     TESRegionPoint(const TESRegionPoint & aRP);
     TESRegionPoint();
-    float GetX() const;
-    float GetY() const;
+    float GetX() const { return Point.x; }
+    float GetY() const { return Point.y; }
     void SetX(const float afX);
     void SetY(const float afY);
     const NiPoint2 & GetAsNiPoint2() const;

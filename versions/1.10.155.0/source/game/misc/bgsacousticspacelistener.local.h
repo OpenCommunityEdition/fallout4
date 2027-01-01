@@ -4,7 +4,7 @@
 class TESObjectREFR;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ASpaceRefData {
 public:
@@ -22,4 +22,4 @@ private:
     unsigned char CountdownFrames;  // 0x4
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -44,29 +44,29 @@ public:
     Reader();
     bool HasData() const;
 protected:
-    void Init(const BGSMod::Filter::Data * apData);
-    void Pop(BGSMod::Filter::OP & arDest);
-    void Pop(int & arDest);
-    void Pop(float & arDest);
-    const char * PopString();
+    void Init(const BGSMod::Filter::Data *apData);
+    void Pop(BGSMod::Filter::OP &arDest);
+    void Pop(int &arDest);
+    void Pop(float &arDest);
+    const char *PopString();
     unsigned int PopPropertyI();
 private:
-    const char * _Get(unsigned int auiSize);
+    const char *_Get(unsigned int auiSize);
     short _Pop();
-    const BGSMod::Filter::Data * pData;  // 0x0
-    unsigned int uiDataPos;  // 0x8
+    const BGSMod::Filter::Data *pData;
+    unsigned int uiDataPos;
 };
 
 class Tester : public BGSMod::Filter::Reader {
-    Tester(const BGSMod::Filter::Tester & arInput);
+    Tester(const BGSMod::Filter::Tester &arInput);
 public:
-    Tester(const BGSMod::Filter::TestInput & arInput);
+    Tester(const BGSMod::Filter::TestInput &arInput);
     bool Run();
 private:
     bool Get(BGSMod::Filter::Value &);
     unsigned int PopProperty();
-    BGSMod::Filter::Tester & operator=(const BGSMod::Filter::Tester &);
-    const BGSMod::Filter::TestInput & rInput;  // 0x10
+    BGSMod::Filter::Tester &operator=(const BGSMod::Filter::Tester &);
+    const BGSMod::Filter::TestInput &rInput;
 };
 
 }  // namespace Filter

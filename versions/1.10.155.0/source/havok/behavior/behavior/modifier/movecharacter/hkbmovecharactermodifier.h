@@ -14,16 +14,11 @@ struct hkInternalClassMember;
 
 class hkbMoveCharacterModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbMoveCharacterModifier);
     static const hkClass & staticClass();
-    hkbMoveCharacterModifier(hkFinishLoadedObjectFlag);
+    hkbMoveCharacterModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     hkbMoveCharacterModifier(const hkbMoveCharacterModifier &);
-    hkbMoveCharacterModifier();
+    hkbMoveCharacterModifier() : hkbModifier(HKB_NODE_TYPE_MOVE_CHARACTER_MODIFIER), m_timeSinceLastModify(0.0f) {}
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

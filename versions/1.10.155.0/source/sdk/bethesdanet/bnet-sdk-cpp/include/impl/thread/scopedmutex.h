@@ -4,12 +4,25 @@ namespace bnet {
 
 namespace _impl {
 
-template <class T>
+template <class MutexT>
 class ScopedMutex {
-    // TODO ScopedMutex: DEPENDENT ScopedMutex(bnet::_impl::ScopedMutex<T> &&)
-    // TODO ScopedMutex: DEPENDENT ScopedMutex(T *)
-    // TODO ~ScopedMutex: DEPENDENT ~ScopedMutex()
-    T * m_mutex;
+public:
+    ScopedMutex(MutexT *mutex) : m_mutex(mutex) {
+        if (m_mutex)
+            m_mutex->lock();
+    }
+
+    ScopedMutex(ScopedMutex &&other) : m_mutex(other.m_mutex) {
+        other.m_mutex = nullptr;
+    }
+
+    ~ScopedMutex() {
+        if (m_mutex)
+            m_mutex->unlock();
+    }
+
+private:
+    MutexT *m_mutex;
 };
 
 }  // namespace _impl

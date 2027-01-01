@@ -5,7 +5,7 @@
 
 namespace MiscStatManager { struct IMiscStatVisitor; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct MiscStat {
     BSFixedString strID;  // 0x0
@@ -15,24 +15,24 @@ struct MiscStat {
     bool bShowIfZero;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace MiscStatManager {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct IMiscStatVisitorWrapper {
 private:
-    IMiscStatVisitorWrapper(const MiscStatManager::`anonymous-namespace'::IMiscStatVisitorWrapper &);
+    IMiscStatVisitorWrapper(const IMiscStatVisitorWrapper &);
 public:
     IMiscStatVisitorWrapper(MiscStatManager::IMiscStatVisitor &);
-    BSContainer::ForEachResult operator()(const `anonymous-namespace'::MiscStat &) const;
+    BSContainer::ForEachResult operator()(const MiscStat &) const;
 private:
-    MiscStatManager::`anonymous-namespace'::IMiscStatVisitorWrapper & operator=(const MiscStatManager::`anonymous-namespace'::IMiscStatVisitorWrapper &);
+    IMiscStatVisitorWrapper & operator=(const IMiscStatVisitorWrapper &);
 public:
     MiscStatManager::IMiscStatVisitor & rVisitor;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace MiscStatManager

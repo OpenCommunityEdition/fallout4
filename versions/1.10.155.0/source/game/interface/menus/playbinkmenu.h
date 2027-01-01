@@ -21,26 +21,33 @@ enum BinkPlayFlags : unsigned int {
 };
 
 struct InitData {
-    InitData();
-    bool CheckFlag(unsigned int aFlag) const;
-    void SetFlag(unsigned int aFlag, bool aFlagOn);
-    BSFixedString Filename;  // 0x0
-    unsigned int DataFlags;  // 0x8
+    InitData() : DataFlags(0) {}
+    bool CheckFlag(unsigned int aFlag) const { return (DataFlags &aFlag) != 0; }
+
+    void SetFlag(unsigned int aFlag, bool aFlagOn) {
+        if (aFlagOn)
+            DataFlags |= aFlag;
+        else
+            DataFlags &= ~aFlag;
+    }
+
+    BSFixedString Filename;
+    unsigned int DataFlags;
 };
 
 }  // namespace nsPlayBinkMenu
 
 class PlayBinkMenu : public GameMenuBase, public BSTEventSink<BinkMovieStoppedPlayingEvent> {
 public:
-    PlayBinkMenu(const UIMessage & arMessage);
+    PlayBinkMenu(const UIMessage &arMessage);
     virtual ~PlayBinkMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void AdvanceMovie(float aTimeDelta, unsigned __int64 aTime);
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
 private:
     virtual BSEventNotifyControl ProcessEvent(const BinkMovieStoppedPlayingEvent &, BSTEventSource<BinkMovieStoppedPlayingEvent> *);
-    unsigned __int64 LastAdvanceMovieTime;  // 0xe8
-    unsigned __int64 TimeButtonWasPressed;  // 0xf0
-    const nsPlayBinkMenu::InitData MenuInitData;  // 0xf8
+    unsigned __int64 LastAdvanceMovieTime;
+    unsigned __int64 TimeButtonWasPressed;
+    const nsPlayBinkMenu::InitData MenuInitData;
 };

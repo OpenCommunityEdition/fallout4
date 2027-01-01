@@ -19,7 +19,7 @@ public:
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     virtual void FixupNumericID(BSPathingNumericIDVisitor & arVisitor);
-    const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & QDoor() const;
+    const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & QDoor() const { return spDoor; }
 protected:
     MovementMessageDoor(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> & aspDoor);
     MovementMessageDoor();

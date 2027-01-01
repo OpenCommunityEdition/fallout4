@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
@@ -20,14 +21,12 @@ class hkaQuantizedAnimation : public hkaAnimation {
 public:
     class TrackCompressionParams {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackCompressionParams);
         static const hkClass & staticClass();
-        TrackCompressionParams();
+
+        TrackCompressionParams()
+            : m_rotationTolerance(0.0001f), m_translationTolerance(0.0001f), m_scaleTolerance(0.0001f), m_floatingTolerance(0.0001f) {}
+
         static const hkInternalClassMember Members[0];
         float m_rotationTolerance;  // 0x0
         float m_translationTolerance;  // 0x4
@@ -35,12 +34,7 @@ public:
         float m_floatingTolerance;  // 0xc
     };
     struct PerTrackCompressionParams {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PerTrackCompressionParams);
         hkArray<hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator> m_parameterPalette;  // 0x0
         hkArray<unsigned int, hkContainerHeapAllocator> m_trackIndexToPaletteIndex;  // 0x10
         hkArray<unsigned int, hkContainerHeapAllocator> m_floatTrackIndexToPaletteIndex;  // 0x20
@@ -67,14 +61,9 @@ public:
         unsigned short m_dynamicRangeMinimumsOffset;  // 0x24
         unsigned short m_dynamicRangeSpansOffset;  // 0x26
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaQuantizedAnimation);
     static const hkClass & staticClass();
-    hkaQuantizedAnimation(hkFinishLoadedObjectFlag);
+    hkaQuantizedAnimation(hkFinishLoadedObjectFlag flag) : hkaAnimation(flag), m_data(flag) {}
     hkaQuantizedAnimation(const hkaAnimationBinding &, const hkaSkeleton &, const hkArray<hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator>, const hkArray<hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator>);
     hkaQuantizedAnimation(const hkaAnimationBinding &, const hkaSkeleton &, const hkaQuantizedAnimation::PerTrackCompressionParams &);
     hkaQuantizedAnimation(const hkaAnimationBinding &, const hkaSkeleton &, const hkaQuantizedAnimation::TrackCompressionParams &);
@@ -125,62 +114,32 @@ private:
 class hkaQuantizedAnimationBuilder {
 public:
     struct Range {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Range);
         hkSimdFloat32 m_minimum;  // 0x0
         hkSimdFloat32 m_span;  // 0x10
     };
     struct StaticScalar {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(StaticScalar);
         hkSimdFloat32 m_value;  // 0x0
         unsigned short m_boneElement;  // 0x10
     };
     struct DynamicScalar {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DynamicScalar);
         hkaQuantizedAnimationBuilder::Range m_range;  // 0x0
         unsigned short m_trackElement;  // 0x20
         unsigned short m_boneElement;  // 0x22
     };
     struct StaticRotation {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(StaticRotation);
         hkQuaternionf m_value;  // 0x0
         unsigned short m_boneElement;  // 0x10
     };
     struct DynamicRotation {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DynamicRotation);
         unsigned short m_trackElement;  // 0x0
         unsigned short m_boneElement;  // 0x2
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaQuantizedAnimationBuilder);
     hkaQuantizedAnimationBuilder(hkaQuantizedAnimation &);
     void initialize(const hkaAnimationBinding &, const hkaSkeleton &, const hkArray<hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator> &, const hkArray<hkaQuantizedAnimation::TrackCompressionParams, hkContainerHeapAllocator> &);
     static bool isBindingMonotonic(const hkaAnimationBinding &);

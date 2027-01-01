@@ -4,15 +4,17 @@
 
 class NiTextKeyMatch : public NiRefObject {
 public:
-    virtual bool IsKeyMatch(const BSFixedString & kTextKey);
-    NiTextKeyMatch(const BSFixedString & kMatchKey);
+    virtual bool IsKeyMatch(const BSFixedString &kTextKey);
+    NiTextKeyMatch(const BSFixedString &kMatchKey);
     virtual ~NiTextKeyMatch();
     operator const char *();
-    const BSFixedString & GetLastMatchedKey() const;
+    const BSFixedString &GetLastMatchedKey() const;
 protected:
-    void SetLastMatchedKey(const BSFixedString & kTextKey);
+    void SetLastMatchedKey(const BSFixedString &kTextKey);
 private:
-    BSFixedString m_kLastKeyMatched;  // 0x10
+    BSFixedString m_kLastKeyMatched;
 protected:
-    BSFixedString m_kMatchKey;  // 0x18
+    BSFixedString m_kMatchKey;
 };
+
+#include "gamebryo/corelibs/nianimation/nitextkeymatch.inl"

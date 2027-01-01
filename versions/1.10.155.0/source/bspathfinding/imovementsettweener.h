@@ -14,14 +14,14 @@ protected:
     IMovementSetTweener();
 public:
     virtual ~IMovementSetTweener();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 
 struct IMovementSetCorrectionData : public IMovementInterface {
     virtual void SetCorrectionData(const MovementCorrectionData &) = 0;
     virtual ~IMovementSetCorrectionData();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 
@@ -29,6 +29,6 @@ struct IMovementQueryTweenerState : public IMovementInterface {
     virtual bool GetTweenerActive() const = 0;
     virtual float GetTweenerTimeRemaining() const = 0;
     virtual ~IMovementQueryTweenerState();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

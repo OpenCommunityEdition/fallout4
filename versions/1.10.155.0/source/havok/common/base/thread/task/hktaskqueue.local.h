@@ -1,7 +1,7 @@
 #pragma once
-#include "havok/source/common/base/thread/task/hktaskqueue.h"
+#include "havok/common/base/thread/task/hktaskqueue.h"
 
-template <class T, int U, class V> struct hkHandle;
+template <class TYPE, int INVALID_VALUE, class DISCRIMINANT> struct hkHandle;
 
 class hkTaskQueueEx : public hkTaskQueue {
 public:

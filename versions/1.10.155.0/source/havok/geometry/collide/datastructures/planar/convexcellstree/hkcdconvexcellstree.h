@@ -1,32 +1,28 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/geometry/collide/datastructures/planar/solid/hkcdplanarsolid.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
 class hkcdPlanarGeometry;
-template <class T, class U, class V> class hkcdConvexCellsTree;
+template <class CELL, class CELL_ID, class CELL_COLLECTION> class hkcdConvexCellsTree;
 template <class T, int U, class V> struct hkHandle;
 
-template <class T, class U, class V>
+template <class CELL, class CELL_ID, class CELL_COLLECTION>
 class hkcdConvexCellsTree : public hkcdPlanarEntity {
 public:
-    typedef T Cell;
-    typedef U CellId;
+    typedef CELL Cell;
+    typedef CELL_ID CellId;
     typedef hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant> NodeId;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkcdConvexCellsTree(const hkcdConvexCellsTree<T, U, V> &);
-    hkcdConvexCellsTree(V *, hkcdPlanarGeometry *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdConvexCellsTree);
+    hkcdConvexCellsTree(const hkcdConvexCellsTree<CELL, CELL_ID, CELL_COLLECTION> &);
+    hkcdConvexCellsTree(CELL_COLLECTION *, hkcdPlanarGeometry *);
     hkcdConvexCellsTree(hkcdPlanarGeometry *);
-    const V * getCells() const;
-    V * accessCells();
-    const hkcdPlanarGeometry * getGeometry() const;
-    hkcdPlanarGeometry * accessGeometry();
+    const CELL_COLLECTION *getCells() const;
+    CELL_COLLECTION *accessCells();
+    const hkcdPlanarGeometry *getGeometry() const;
+    hkcdPlanarGeometry *accessGeometry();
 protected:
-    hkRefPtr<V> m_cells;
+    hkRefPtr<CELL_COLLECTION> m_cells;
     hkRefPtr<hkcdPlanarGeometry> m_mesh;
 };

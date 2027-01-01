@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -16,12 +17,7 @@ struct hkbFootIkGains;
 class hkbFootIkDriver : public hkReferencedObject {
 public:
     struct InternalLegData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(InternalLegData);
         InternalLegData();
         hkVector4f m_groundPosition;  // 0x0
         hkVector4f m_groundNormal;  // 0x10
@@ -30,12 +26,7 @@ public:
         hkBool m_hitSomething;  // 0x2c
         hkBool m_isPlantedMS;  // 0x2d
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkDriver);
     hkbFootIkDriver();
     virtual ~hkbFootIkDriver();
     void doFootIk(hkbContext &, float, float, hkbGeneratorOutput &);

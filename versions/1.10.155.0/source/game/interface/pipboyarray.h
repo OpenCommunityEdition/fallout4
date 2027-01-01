@@ -1,7 +1,9 @@
 #pragma once
+#include <limits.h>
 #include "bscore/bstarray.h"
 #include "bscore/bstset.h"
-#include "game/interface/pipboyvalue.h"
+#include "bscore/bscoreutils.h"
+#include "game/interface/pipboyprimitivevalue.h"
 
 class BSBinarySerializer;
 class BSTArrayHeapAllocator;
@@ -10,23 +12,99 @@ namespace Json { class Value; }
 
 class PipboyArray : public PipboyValue {
 public:
-    PipboyArray(PipboyValue * apParent);
+    PipboyArray(PipboyValue *apParent);
     virtual ~PipboyArray();
     unsigned int GetSize() const;
+
+    template <class T> T *GetElement(unsigned int auiIndex);
+    template <class T> const T *GetElement(unsigned int auiIndex) const;
+    template <class T> T &CreateElement();
+    template <class T> T &CreateElementAt(unsigned int auiIndex, bool abReplace);
+    template <class T> PipboyPrimitiveValue<T> &CreateElement(T aValue);
+    template <class T> PipboyPrimitiveValue<T> &CreateElementAt(unsigned int auiIndex, T aValue, bool abReplace);
+    template <class T> unsigned int FindElement(const T &arElement) const;
+    template <class T> void CopyPrimitivesTo(BSTArray<T, BSTArrayHeapAllocator> &arDestination) const;
+
     void RemoveElement(unsigned int aiIndex);
     void Clear();
     virtual void ClearDirtyToGame();
-    virtual void Serialize(Json::Value & arJson) const;
-    virtual void SerializeChanges(BSBinarySerializer & arSerializer, bool abFullSerialize);
+    virtual void Serialize(Json::Value &arJson) const;
+    virtual void SerializeChanges(BSBinarySerializer &arSerializer, bool abFullSerialize);
 protected:
-    virtual PipboyValue::SERIALIZATION_DATA_TYPE GetType() const;
+    virtual PipboyValue::SERIALIZATION_DATA_TYPE GetType() const { return SDT_ARRAY; }
 private:
-    void AddElement(PipboyValue * apElement);
-    void InsertElement(PipboyValue * apElement, int aiIndex);
-    void SetElement(unsigned int aiIndex, PipboyValue * apElement);
+    void AddElement(PipboyValue *apElement);
+    void InsertElement(PipboyValue *apElement, int aiIndex);
+    void SetElement(unsigned int aiIndex, PipboyValue *apElement);
     void RecordRemovedElement(unsigned int auiRemovedElementId);
-    BSTArray<PipboyValue *, BSTArrayHeapAllocator> Elements;  // 0x18
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> AddedElementsIds;  // 0x30
-    BSTArray<unsigned int, BSTArrayHeapAllocator> RemovedElementIds;  // 0x60
-    bool bNewlyCreated;  // 0x78
+    BSTArray<PipboyValue *, BSTArrayHeapAllocator> Elements;
+    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> AddedElementsIds;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> RemovedElementIds;
+    bool bNewlyCreated;
 };
+
+template <class T>
+T *PipboyArray::GetElement(unsigned int auiIndex) {
+    return BSBetaDyncast<T *>(Elements[auiIndex]);
+}
+
+template <class T>
+const T *PipboyArray::GetElement(unsigned int auiIndex) const {
+    return BSBetaDyncast<const T *>(Elements[auiIndex]);
+}
+
+template <class T>
+T &PipboyArray::CreateElement() {
+    T *pElement = new T(this);
+    AddElement(pElement);
+    return *pElement;
+}
+
+template <class T>
+T &PipboyArray::CreateElementAt(unsigned int auiIndex, bool abReplace) {
+    T *pElement = new T(this);
+    if (abReplace)
+        SetElement(auiIndex, pElement);
+    else
+        InsertElement(pElement, auiIndex);
+    return *pElement;
+}
+
+template <class T>
+PipboyPrimitiveValue<T> &PipboyArray::CreateElement(T aValue) {
+    PipboyPrimitiveValue<T> *pElement = new PipboyPrimitiveValue<T>(aValue, this);
+    AddElement(pElement);
+    return *pElement;
+}
+
+template <class T>
+PipboyPrimitiveValue<T> &PipboyArray::CreateElementAt(unsigned int auiIndex, T aValue, bool abReplace) {
+    PipboyPrimitiveValue<T> *pElement = new PipboyPrimitiveValue<T>(aValue, this);
+    if (abReplace)
+        SetElement(auiIndex, pElement);
+    else
+        InsertElement(pElement, auiIndex);
+    return *pElement;
+}
+
+template <class T>
+unsigned int PipboyArray::FindElement(const T &arElement) const {
+    for (unsigned int i = 0; i < Elements.QSize(); ++i) {
+        if (Elements[i]->GetId() == arElement.GetId())
+            return i;
+    }
+
+    return UINT_MAX;
+}
+
+template <class T>
+void PipboyArray::CopyPrimitivesTo(BSTArray<T, BSTArrayHeapAllocator> &arDestination) const {
+    arDestination.Clear(true);
+    arDestination.SetSize(GetSize());
+
+    for (unsigned int i = 0; i < GetSize(); ++i) {
+        const PipboyPrimitiveValue<T> *pElement = GetElement<PipboyPrimitiveValue<T> >(i);
+        if (pElement)
+            arDestination[i] = *pElement;
+    }
+}

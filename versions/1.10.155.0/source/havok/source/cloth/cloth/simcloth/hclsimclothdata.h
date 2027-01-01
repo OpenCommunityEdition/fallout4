@@ -1,6 +1,8 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -21,15 +23,14 @@ struct hkInternalClassMember;
 class hclSimClothData : public hkReferencedObject {
 public:
     struct LandscapeCollisionData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LandscapeCollisionData);
         static const hkClass & staticClass();
-        LandscapeCollisionData(hkFinishLoadedObjectFlag);
-        LandscapeCollisionData();
+        LandscapeCollisionData(hkFinishLoadedObjectFlag flag) {}
+
+        LandscapeCollisionData()
+            : m_landscapeRadius(0.05f), m_enableStuckParticleDetection(false), m_stuckParticlesStretchFactorSq(9.0f),
+              m_pinchDetectionEnabled(false), m_pinchDetectionPriority(0), m_pinchDetectionRadius(0.0f) {}
+
         static const hkInternalClassMember Members[0];
         float m_landscapeRadius;  // 0x0
         hkBool m_enableStuckParticleDetection;  // 0x4
@@ -39,14 +40,9 @@ public:
         float m_pinchDetectionRadius;  // 0x10
     };
     struct OverridableSimulationInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(OverridableSimulationInfo);
         static const hkClass & staticClass();
-        OverridableSimulationInfo(hkFinishLoadedObjectFlag);
+        OverridableSimulationInfo(hkFinishLoadedObjectFlag flag) {}
         OverridableSimulationInfo();
         static const hkInternalClassMember Members[0];
         hkVector4f m_gravity;  // 0x0
@@ -58,15 +54,10 @@ public:
         hkBool m_transferMotionEnabled;  // 0x1e
     };
     struct ParticleData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ParticleData);
         static const hkClass & staticClass();
-        ParticleData(hkFinishLoadedObjectFlag);
-        ParticleData();
+        ParticleData(hkFinishLoadedObjectFlag flag) {}
+        ParticleData() : m_mass(1.0f), m_invMass(1.0f), m_radius(0.0f), m_friction(0.5f) {}
         void setMass(float);
         static const hkInternalClassMember Members[0];
         float m_mass;  // 0x0
@@ -75,27 +66,17 @@ public:
         float m_friction;  // 0xc
     };
     struct CollidableTransformMap {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollidableTransformMap);
         static const hkClass & staticClass();
-        CollidableTransformMap(hkFinishLoadedObjectFlag);
-        CollidableTransformMap();
+        CollidableTransformMap(hkFinishLoadedObjectFlag flag) : m_transformIndices(flag), m_offsets(flag) {}
+        CollidableTransformMap() : m_transformSetIndex(-1) {}
         static const hkInternalClassMember Members[0];
         int m_transformSetIndex;  // 0x0
         hkArray<unsigned int, hkContainerHeapAllocator> m_transformIndices;  // 0x8
         hkArray<hkMatrix4f, hkContainerHeapAllocator> m_offsets;  // 0x18
     };
     struct CollidablePinchingData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollidablePinchingData);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkBool m_pinchDetectionEnabled;  // 0x0
@@ -103,15 +84,15 @@ public:
         float m_pinchDetectionRadius;  // 0x4
     };
     struct TransferMotionData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TransferMotionData);
         static const hkClass & staticClass();
-        TransferMotionData(hkFinishLoadedObjectFlag);
-        TransferMotionData();
+        TransferMotionData(hkFinishLoadedObjectFlag flag) {}
+
+        TransferMotionData()
+            : m_transformSetIndex(0), m_transformIndex(0), m_transferTranslationMotion(false), m_minTranslationSpeed(0.0f),
+              m_maxTranslationSpeed(0.0f), m_minTranslationBlend(0.0f), m_maxTranslationBlend(1.0f), m_transferRotationMotion(false),
+              m_minRotationSpeed(0.0f), m_maxRotationSpeed(0.0f), m_minRotationBlend(0.0f), m_maxRotationBlend(1.0f) {}
+
         static const hkInternalClassMember Members[0];
         unsigned int m_transformSetIndex;  // 0x0
         unsigned int m_transformIndex;  // 0x4
@@ -126,14 +107,16 @@ public:
         float m_minRotationBlend;  // 0x28
         float m_maxRotationBlend;  // 0x2c
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimClothData);
     static const hkClass & staticClass();
-    hclSimClothData(hkFinishLoadedObjectFlag);
+
+    hclSimClothData(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_simulationInfo(flag), m_name(flag), m_particleDatas(flag), m_fixedParticles(flag),
+          m_triangleIndices(flag), m_triangleFlips(flag), m_collidableTransformMap(flag), m_perInstanceCollidables(flag),
+          m_staticConstraintSets(flag), m_antiPinchConstraintSets(flag), m_simClothPoses(flag), m_actions(flag),
+          m_staticCollisionMasks(flag), m_perParticlePinchDetectionEnabledFlags(flag), m_collidablePinchingDatas(flag),
+          m_landscapeCollisionData(flag), m_transferMotionData(flag) {}
+
     hclSimClothData(const char *, int);
     virtual ~hclSimClothData();
     void addConstraintSet(const hclConstraintSet *);

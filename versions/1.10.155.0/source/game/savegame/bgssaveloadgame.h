@@ -47,102 +47,185 @@ public:
     ~BGSSaveLoadGame();
     static void Create();
     static void Destroy();
-    void RevertCurrentChanges(BGSSaveLoadChangesMap * apNewChangesMap, BGSSaveLoadFormIDMap * apOldFormIDMap);
+    void RevertCurrentChanges(BGSSaveLoadChangesMap *apNewChangesMap, BGSSaveLoadFormIDMap *apOldFormIDMap);
     void InitForms(bool abLoadModels);
-    bool LoadForm(TESForm * apForm, BGSLoadFormBuffer & arBuffer);
-    bool LoadForm(TESForm * apForm);
+    bool LoadForm(TESForm *apForm, BGSLoadFormBuffer &arBuffer);
+    bool LoadForm(TESForm *apForm);
     void LoadCreatedReference(unsigned int auiRefID);
-    void UnloadForm(TESForm * apForm, bool abUnloadWhileLoadingSaveGame);
-    bool ShouldUnloadForm(TESForm * apForm);
-    void LoadCell(TESObjectCELL * apCell, BGSLoadFormBuffer & arBuffer);
+    void UnloadForm(TESForm *apForm, bool abUnloadWhileLoadingSaveGame);
+    bool ShouldUnloadForm(TESForm *apForm);
+    void LoadCell(TESObjectCELL *apCell, BGSLoadFormBuffer &arBuffer);
     bool HasReferenceChangedCells(unsigned int aiFormID);
-    bool ShouldAddChanges(TESForm * apForm, bool abForceAdd);
-    bool AddChange(TESForm * apForm, BGSChangeFlags aiChanges, bool abForceAdd);
-    bool GetChange(TESForm * apForm, BGSChangeFlags aiChanges) const;
-    bool GetOldChange(TESForm * apForm, BGSChangeFlags aiChanges) const;
-    BGSChangeFlags GetChangeFlags(TESForm * apForm) const;
-    bool ShouldRemoveChanges(TESForm * apForm) const;
-    void RemoveChange(TESForm * apForm, BGSChangeFlags aiChanges);
-    void RemoveChanges(TESForm * apForm);
+    bool ShouldAddChanges(TESForm *apForm, bool abForceAdd);
+    bool AddChange(TESForm *apForm, BGSChangeFlags aiChanges, bool abForceAdd);
+    bool GetChange(TESForm *apForm, BGSChangeFlags aiChanges) const;
+    bool GetOldChange(TESForm *apForm, BGSChangeFlags aiChanges) const;
+    BGSChangeFlags GetChangeFlags(TESForm *apForm) const;
+    bool ShouldRemoveChanges(TESForm *apForm) const;
+    void RemoveChange(TESForm *apForm, BGSChangeFlags aiChanges);
+    void RemoveChanges(TESForm *apForm);
     void ClearChanges(unsigned int aiFormID);
     bool HasChanges(unsigned int aiFormID) const;
     void RevertAllChanges();
     void CleanupExpiredData();
-    void QueueSubBuffer(QUEUED_SUB_BUFFER_TYPE aeType, BGSLoadFormBuffer * apLoadFormBuffer, TESForm * apParentForm);
-    void ClearForm(TESForm * apForm);
+    void QueueSubBuffer(QUEUED_SUB_BUFFER_TYPE aeType, BGSLoadFormBuffer *apLoadFormBuffer, TESForm *apParentForm);
+    void ClearForm(TESForm *apForm);
     void ClearFormID(unsigned int aiFormID);
-    void DeleteForm(TESForm * apForm);
+    void DeleteForm(TESForm *apForm);
     void AddChangedFormID(unsigned int aiOldFormID, unsigned int aiNewFormID);
     unsigned int GetChangedFormID(unsigned int aiOldFormID) const;
     bool HasLoadFormBuffer(unsigned int aiFormID) const;
     bool IsFormIDInUse(unsigned int aiFormID) const;
     bool IsFormUnloaded(unsigned int aiFormID) const;
-    void SaveGameWarningFunction(const char * apText, char * aList);
-    void DisplayReferenceDebugText(TESObjectREFR * apSelectedReference, IDebugText * apDebugText);
-    void DisplayCellDebugText(TESObjectREFR * apSelectedReference, IDebugText * apDebugText);
-    BGSSaveLoadFormIDMap * GetFormIDMap();
-    const BGSSaveLoadFormIDMap * GetFormIDMap() const;
-    BGSSaveLoadFormIDMap * GetWorldspaceFormIDMap();
-    const BGSSaveLoadFormIDMap * GetWorldspaceFormIDMap() const;
-    BGSSaveLoadHistory * GetHistory();
-    const BGSSaveLoadHistory * GetHistory() const;
-    BGSReconstructFormsInAllFilesMap * GetReconstructFormsMap();
-    const BGSReconstructFormsInAllFilesMap * GetReconstructFormsMap() const;
+    void SaveGameWarningFunction(const char *apText, char *aList);
+    void DisplayReferenceDebugText(TESObjectREFR *apSelectedReference, IDebugText *apDebugText);
+    void DisplayCellDebugText(TESObjectREFR *apSelectedReference, IDebugText *apDebugText);
+    BGSSaveLoadFormIDMap *GetFormIDMap() { return &FormIDMap; }
+    const BGSSaveLoadFormIDMap *GetFormIDMap() const { return &FormIDMap; }
+    BGSSaveLoadFormIDMap *GetWorldspaceFormIDMap() { return &WorldspaceFormIDMap; }
+    const BGSSaveLoadFormIDMap *GetWorldspaceFormIDMap() const { return &WorldspaceFormIDMap; }
+    BGSSaveLoadHistory *GetHistory() { return &History; }
+    const BGSSaveLoadHistory *GetHistory() const { return &History; }
+    BGSReconstructFormsInAllFilesMap *GetReconstructFormsMap() { return &ReconstructForms; }
+    const BGSReconstructFormsInAllFilesMap *GetReconstructFormsMap() const { return &ReconstructForms; }
     unsigned int GetConvertedFormID(unsigned int aFormID) const;
     unsigned char GetCurrentMinorVersion();
-    bool SetGlobalAllowChanges(bool abValue);
-    bool GetGlobalAllowChanges() const;
-    void SetDeferInitForms(bool abValue);
-    bool GetDeferInitForms() const;
-    void SetSaveGameLoading(bool abValue);
-    bool GetSaveGameLoading() const;
-    void SetSaveGameSaving(bool abValue);
-    bool GetSaveGameSaving() const;
-    void SetInitingForms(bool abValue);
-    bool GetInitingForms() const;
-    void SetPositioningPlayerCharacter(bool abValue);
-    bool GetPositioningPlayerCharacter() const;
-    void SetPlayerLocationInvalid(bool abValue);
-    bool GetPlayerLocationInvalid() const;
-    bool SetThreadAllowChanges(bool abValue);
-    bool GetThreadAllowChanges() const;
-    void SetLoadingMovedRefs(bool abValue);
-    bool GetLoadingMovedRefs() const;
-    void SetReconstructingForms(bool abValue);
-    bool GetReconstructingForms() const;
-    bool SetLoadingSaveData(bool abValue);
-    bool GetLoadingSaveData() const;
-    bool GetAllowChanges() const;
-    void ClearSubBuffersForForm(TESForm * apForm);
-    void QueueMoveToEditorLocation(TESObjectREFR & arRef);
+
+    bool SetGlobalAllowChanges(bool abValue) {
+        bool bPrevious = (iGlobalFlags & GLOBAL_DISALLOW_CHANGES) == 0;
+        if (abValue)
+            iGlobalFlags &= ~GLOBAL_DISALLOW_CHANGES;
+        else
+            iGlobalFlags |= GLOBAL_DISALLOW_CHANGES;
+        return bPrevious;
+    }
+
+    bool GetGlobalAllowChanges() const { return (iGlobalFlags & GLOBAL_DISALLOW_CHANGES) == 0; }
+
+    void SetDeferInitForms(bool abValue) {
+        if (abValue)
+            iGlobalFlags |= GLOBAL_DEFER_INIT_FORMS;
+        else
+            iGlobalFlags &= ~GLOBAL_DEFER_INIT_FORMS;
+    }
+
+    bool GetDeferInitForms() const { return (iGlobalFlags & GLOBAL_DEFER_INIT_FORMS) != 0; }
+
+    void SetSaveGameLoading(bool abValue) {
+        if (abValue)
+            iGlobalFlags |= GLOBAL_SAVEGAME_LOADING;
+        else
+            iGlobalFlags &= ~GLOBAL_SAVEGAME_LOADING;
+    }
+
+    bool GetSaveGameLoading() const { return (iGlobalFlags & GLOBAL_SAVEGAME_LOADING) != 0; }
+
+    void SetSaveGameSaving(bool abValue) {
+        if (abValue)
+            iGlobalFlags |= GLOBAL_SAVEGAME_SAVING;
+        else
+            iGlobalFlags &= ~GLOBAL_SAVEGAME_SAVING;
+    }
+
+    bool GetSaveGameSaving() const { return (iGlobalFlags & GLOBAL_SAVEGAME_SAVING) != 0; }
+
+    void SetInitingForms(bool abValue) {
+        if (abValue)
+            iGlobalFlags |= GLOBAL_INITING_FORMS;
+        else
+            iGlobalFlags &= ~GLOBAL_INITING_FORMS;
+    }
+
+    bool GetInitingForms() const { return (iGlobalFlags & GLOBAL_INITING_FORMS) != 0; }
+
+    void SetPositioningPlayerCharacter(bool abValue) {
+        if (abValue)
+            iGlobalFlags |= GLOBAL_POSITIONING_PLAYER;
+        else
+            iGlobalFlags &= ~GLOBAL_POSITIONING_PLAYER;
+    }
+
+    bool GetPositioningPlayerCharacter() const { return (iGlobalFlags & GLOBAL_POSITIONING_PLAYER) != 0; }
+
+    void SetPlayerLocationInvalid(bool abValue) {
+        if (abValue)
+            iGlobalFlags |= GLOBAL_PLAYER_LOCATION_INVALID;
+        else
+            iGlobalFlags &= ~GLOBAL_PLAYER_LOCATION_INVALID;
+    }
+
+    bool GetPlayerLocationInvalid() const { return (iGlobalFlags & GLOBAL_PLAYER_LOCATION_INVALID) != 0; }
+
+    bool SetThreadAllowChanges(bool abValue) {
+        bool bPrevious = (iThreadSpecificFlags & THREAD_SPECIFIC_DISALLOW_CHANGES) == 0;
+        if (abValue)
+            iThreadSpecificFlags &= ~THREAD_SPECIFIC_DISALLOW_CHANGES;
+        else
+            iThreadSpecificFlags |= THREAD_SPECIFIC_DISALLOW_CHANGES;
+        return bPrevious;
+    }
+
+    bool GetThreadAllowChanges() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_DISALLOW_CHANGES) == 0; }
+
+    void SetLoadingMovedRefs(bool abValue) {
+        if (abValue)
+            iThreadSpecificFlags |= THREAD_SPECIFIC_LOADING_MOVED_REFS;
+        else
+            iThreadSpecificFlags &= ~THREAD_SPECIFIC_LOADING_MOVED_REFS;
+    }
+
+    bool GetLoadingMovedRefs() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_MOVED_REFS) != 0; }
+
+    void SetReconstructingForms(bool abValue) {
+        if (abValue)
+            iThreadSpecificFlags |= THREAD_SPECIFIC_RECONSTRUCTING_FORMS;
+        else
+            iThreadSpecificFlags &= ~THREAD_SPECIFIC_RECONSTRUCTING_FORMS;
+    }
+
+    bool GetReconstructingForms() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_RECONSTRUCTING_FORMS) != 0; }
+
+    bool SetLoadingSaveData(bool abValue) {
+        bool bPrevious = (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_SAVE_DATA) != 0;
+        if (abValue)
+            iThreadSpecificFlags |= THREAD_SPECIFIC_LOADING_SAVE_DATA;
+        else
+            iThreadSpecificFlags &= ~THREAD_SPECIFIC_LOADING_SAVE_DATA;
+        return bPrevious;
+    }
+
+    bool GetLoadingSaveData() const { return (iThreadSpecificFlags & THREAD_SPECIFIC_LOADING_SAVE_DATA) != 0; }
+    bool GetAllowChanges() const { return GetThreadAllowChanges() && GetGlobalAllowChanges(); }
+    void ClearSubBuffersForForm(TESForm *apForm);
+    void QueueMoveToEditorLocation(TESObjectREFR &arRef);
 protected:
-    void SaveGame(BGSSaveLoadFile * apFile, bool aCompress);
-    bool LoadGame(BGSSaveLoadFile * apFile, bool abIgnoreMissingContent, BSScrapArray<BSFixedString> & arMissingFilesA);
-    void SavePluginList(BGSSaveLoadFile * apFile);
-    bool LoadPluginList(BGSSaveLoadFile * apFile, BSScrapArray<BSFixedString> & arMissingFilesA);
-    unsigned int CheckInitialData(BGSSaveLoadFile * apFile, BGSLoadFormData * apLoadFormData, BGSSaveLoadFormIDMap * apOldFormIDMap);
+    void SaveGame(BGSSaveLoadFile *apFile, bool aCompress);
+    bool LoadGame(BGSSaveLoadFile *apFile, bool abIgnoreMissingContent, BSScrapArray<BSFixedString> &arMissingFilesA);
+    void SavePluginList(BGSSaveLoadFile *apFile);
+    bool LoadPluginList(BGSSaveLoadFile *apFile, BSScrapArray<BSFixedString> &arMissingFilesA);
+    unsigned int CheckInitialData(BGSSaveLoadFile *apFile, BGSLoadFormData *apLoadFormData, BGSSaveLoadFormIDMap *apOldFormIDMap);
     bool HandleUnrevertibleChanges(TESForm *& arpForm, BGSChangeFlags aiUnrevertibleChanges, bool abRevertOnly);
-    void QueueInitPackageLocations(Actor * apActor);
-    void CancelInitPackageLocations(Actor * apActor);
+    void QueueInitPackageLocations(Actor *apActor);
+    void CancelInitPackageLocations(Actor *apActor);
     void PerformQueuedInitPackageLocations();
     void PerformQueuedMoveToEditorLocations();
     void PageUnloadedFormBuffers() const;
-    BGSSaveLoadChangesMap * GetChangesMap() const;
-    static unsigned int iThreadSpecificFlags;
-    TESFileCollection SavedFiles;  // 0x0
-    BGSSaveLoadFormIDMap WorldspaceFormIDMap;  // 0x30
-    BSTHashMap<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> QueuedInitPackageLocationsActorMap;  // 0x98
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> QueuedMoveToEditorLocationArray;  // 0xc8
-    BGSSaveLoadReferencesMap ReferencesMap;  // 0xe0
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ChangedFormIDMap;  // 0x178
-    BGSReconstructFormsInAllFilesMap ReconstructForms;  // 0x1a8
-    BGSSaveLoadQueuedSubBufferMap QueuedSubBuffersMap;  // 0x228
-    BGSSaveLoadFormIDMap FormIDMap;  // 0x2b8
-    BGSSaveLoadHistory History;  // 0x320
-    BSTArray<BGSLoadFormData *, BSTArrayHeapAllocator> FormDataArray;  // 0x338
-    BGSSaveLoadChangesMap * pChangesMap;  // 0x350
-    BGSSaveLoadChangesMap * pOldChangesMap;  // 0x358
-    unsigned int iGlobalFlags;  // 0x360
-    unsigned char cCurrentMinorVersion;  // 0x364
-    BSFixedString SavedGameVersion;  // 0x368
+    BGSSaveLoadChangesMap *GetChangesMap() const { return pChangesMap; }
+    static __declspec(thread) unsigned int iThreadSpecificFlags;
+    TESFileCollection SavedFiles;
+    BGSSaveLoadFormIDMap WorldspaceFormIDMap;
+    BSTHashMap<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTDefaultScatterTable> QueuedInitPackageLocationsActorMap;
+    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> QueuedMoveToEditorLocationArray;
+    BGSSaveLoadReferencesMap ReferencesMap;
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> ChangedFormIDMap;
+    BGSReconstructFormsInAllFilesMap ReconstructForms;
+    BGSSaveLoadQueuedSubBufferMap QueuedSubBuffersMap;
+    BGSSaveLoadFormIDMap FormIDMap;
+    BGSSaveLoadHistory History;
+    BSTArray<BGSLoadFormData *, BSTArrayHeapAllocator> FormDataArray;
+    BGSSaveLoadChangesMap *pChangesMap;
+    BGSSaveLoadChangesMap *pOldChangesMap;
+    unsigned int iGlobalFlags;
+    unsigned char cCurrentMinorVersion;
+    BSFixedString SavedGameVersion;
 };

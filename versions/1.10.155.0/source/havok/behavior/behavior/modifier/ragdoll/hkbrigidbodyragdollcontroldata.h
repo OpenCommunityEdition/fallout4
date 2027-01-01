@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -6,14 +7,14 @@ struct hkInternalClassMember;
 
 struct hkbKeyFrameControlData {
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbKeyFrameControlData(hkFinishLoadedObjectFlag);
-    hkbKeyFrameControlData();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbKeyFrameControlData);
+    hkbKeyFrameControlData(hkFinishLoadedObjectFlag flag) {}
+
+    hkbKeyFrameControlData()
+        : m_hierarchyGain(0.17f), m_velocityDamping(0.0f), m_accelerationGain(1.0f), m_velocityGain(0.6f), m_positionGain(0.05f),
+          m_positionMaxLinearVelocity(1.4f), m_positionMaxAngularVelocity(1.8f), m_snapGain(0.1f), m_snapMaxLinearVelocity(0.3f),
+          m_snapMaxAngularVelocity(0.3f), m_snapMaxLinearDistance(0.03f), m_snapMaxAngularDistance(0.1f) {}
+
     static const hkInternalClassMember Members[0];
     float m_hierarchyGain;  // 0x0
     float m_velocityDamping;  // 0x4
@@ -30,15 +31,10 @@ struct hkbKeyFrameControlData {
 };
 
 struct hkbRigidBodyRagdollControlData {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbRigidBodyRagdollControlData);
     static const hkClass & staticClass();
-    hkbRigidBodyRagdollControlData(hkFinishLoadedObjectFlag);
-    hkbRigidBodyRagdollControlData();
+    hkbRigidBodyRagdollControlData(hkFinishLoadedObjectFlag flag) : m_keyFrameControlData(flag) {}
+    hkbRigidBodyRagdollControlData() : m_durationToBlend(0.0f) {}
     static const hkInternalClassMember Members[0];
     hkbKeyFrameControlData m_keyFrameControlData;  // 0x0
     float m_durationToBlend;  // 0x30

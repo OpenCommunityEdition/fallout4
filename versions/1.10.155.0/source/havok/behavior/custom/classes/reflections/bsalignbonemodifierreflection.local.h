@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSAlignBoneModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -21,4 +21,4 @@ struct BSAlignBoneModifier_DefaultStruct {
     float m_debugTargetRotation[4];  // 0x50
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

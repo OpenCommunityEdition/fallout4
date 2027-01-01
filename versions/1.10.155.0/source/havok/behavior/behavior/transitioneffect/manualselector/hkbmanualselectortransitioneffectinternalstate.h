@@ -8,14 +8,9 @@ struct hkInternalClassMember;
 class hkbManualSelectorTransitionEffectInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbManualSelectorTransitionEffectInternalState(hkFinishLoadedObjectFlag);
-    hkbManualSelectorTransitionEffectInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbManualSelectorTransitionEffectInternalState);
+    hkbManualSelectorTransitionEffectInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbManualSelectorTransitionEffectInternalState() {}
     static const hkInternalClassMember Members[0];
     unsigned char m_currentTransitionEffectIndex;  // 0x10
 };

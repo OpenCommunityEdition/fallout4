@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/cloth/cloth/collide/shape/hclshape.h"
@@ -17,14 +18,12 @@ struct hkStridedVertices;
 
 class hclConvexGeometryShape : public hclShape {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclConvexGeometryShape);
     static const hkClass & staticClass();
-    hclConvexGeometryShape(hkFinishLoadedObjectFlag);
+
+    hclConvexGeometryShape(hkFinishLoadedObjectFlag flag)
+        : hclShape(flag), m_tetrahedraGrid(flag), m_gridCells(flag), m_tetrahedraEquations(flag) {}
+
     hclConvexGeometryShape(const hkGeometry &, unsigned short);
     virtual ~hclConvexGeometryShape();
     static void createConvexGeometry(const hkStridedVertices &, hkGeometry &, hkArray<hkVector4f, hkContainerHeapAllocator> &, bool);

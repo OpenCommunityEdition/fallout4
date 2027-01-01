@@ -13,21 +13,21 @@ namespace BSResource { struct ID; template <class T, class U> class Entry; templ
 
 namespace BSFaceGenDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const BSFaceGenDB::`anonymous-namespace'::NameContext &);
+    NameContext(const NameContext &);
     NameContext();
 public:
     NameContext(const char *);
     ~NameContext();
 private:
-    BSFaceGenDB::`anonymous-namespace'::NameContext & operator=(const BSFaceGenDB::`anonymous-namespace'::NameContext &);
+    NameContext & operator=(const NameContext &);
 };
 
 struct OutputDataInfoFunctor {
 private:
-    OutputDataInfoFunctor(const BSFaceGenDB::`anonymous-namespace'::OutputDataInfoFunctor &);
+    OutputDataInfoFunctor(const OutputDataInfoFunctor &);
     OutputDataInfoFunctor();
 public:
     OutputDataInfoFunctor(NiBinaryStream *);
@@ -36,11 +36,11 @@ public:
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::FG::DBTraits, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits> >::CArgs>, BSResource::EntryDB<BSFaceGenDB::FG::DBTraits> > &);
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData, BSTSmartPointerIntrusiveRefCount>, BSResource::EntryDBTraits<BSFaceGenDB::TRI::DBTraits, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits> >::CArgs>, BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits> > &);
 private:
-    const BSFaceGenDB::`anonymous-namespace'::OutputDataInfoFunctor & operator=(const BSFaceGenDB::`anonymous-namespace'::OutputDataInfoFunctor &);
+    const OutputDataInfoFunctor & operator=(const OutputDataInfoFunctor &);
     char cOutputBuffer[520];  // 0x0
     NiBinaryStream * pStream;  // 0x208
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSFaceGenDB

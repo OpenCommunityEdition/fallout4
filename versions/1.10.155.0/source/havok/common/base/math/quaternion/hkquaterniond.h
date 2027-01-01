@@ -1,25 +1,21 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkQuaterniond;
 class hkRotationd;
 class hkSimdDouble64;
-namespace hkTrait { template <int T> struct TraitBool; }
 
 class hkQuaterniond {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    char operator==(const hkTrait::TraitBool<1> &) const;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkQuaterniond);
+    HK_DECLARE_POD_TYPE();
     void operator=(const hkQuaterniond &);
     void set(const hkRotationd &);
     void set(const hkSimdDouble64 &, const hkSimdDouble64 &, const hkSimdDouble64 &, const hkSimdDouble64 &);
     void set(double, double, double, double);
-    static const hkQuaterniond & getIdentity();
+    static const hkQuaterniond &getIdentity();
     void setIdentity();
     void setInverse(const hkQuaterniond &);
     void setMul(const hkQuaterniond &, const hkQuaterniond &);
@@ -46,16 +42,16 @@ public:
     const hkSimdDouble64 getRealPart() const;
     void setRealPart(const hkSimdDouble64 &);
     void setImag(const hkVector4d &);
-    const hkVector4d & getImag() const;
+    const hkVector4d &getImag() const;
     double getAngle() const;
     hkSimdDouble64 getAngleSr() const;
     void getAxis(hkVector4d &) const;
     unsigned int hasValidAxis() const;
-    const double & operator()(int) const;
+    const double &operator()(int) const;
     unsigned int isOk(const double) const;
     void setClosest(const hkQuaterniond &, const hkQuaterniond &);
     void setFlippedRotation(const hkVector4d &);
     void normalize();
     void setAndNormalize(const hkRotationd &);
-    hkVector4d m_vec;  // 0x0
+    hkVector4d m_vec;
 };

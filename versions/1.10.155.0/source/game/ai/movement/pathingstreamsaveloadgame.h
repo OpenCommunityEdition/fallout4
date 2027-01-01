@@ -1,5 +1,8 @@
 #pragma once
 #include "bspathfinding/bspathingstream.h"
+#include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/bstpathingfactory.h"
+#include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/bstpathingsmartpointermap.h"
 
 class BGSLoadGameBuffer;
@@ -19,8 +22,10 @@ template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 struct IMovementPlayIdleResultDummyFactory {
-    static bool Read(BSPathingStreamRead &, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &);
-    static bool Write(BSPathingStreamWrite &, const BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &);
+    static bool Read(BSPathingStreamRead &, BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &) { return true; }
+    static bool Write(BSPathingStreamWrite &, const BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &) {
+        return true;
+    }
 };
 
 struct PathingStreamScrapMaps {
@@ -49,7 +54,7 @@ public:
     virtual ~PathingStreamLoadGame();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
-    BGSLoadGameBuffer * QBuffer() const;
+    BGSLoadGameBuffer * QBuffer() const { return apLoadGameBuffer; }
     virtual unsigned int GetStaticDataVersionNumber() const;
     virtual unsigned int GetDynamicDataVersionNumber() const;
 private:
@@ -80,7 +85,7 @@ public:
     virtual ~PathingStreamSaveGame();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
-    BGSSaveGameBuffer * QBuffer() const;
+    BGSSaveGameBuffer * QBuffer() const { return apSaveGameBuffer; }
 private:
     virtual bool DoWrite(const BSFixedString & aInt);
     virtual bool DoWrite(float aInt);

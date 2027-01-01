@@ -9,7 +9,7 @@ struct InstanceData {
     InstanceData();
     ~InstanceData();
     NonMorphFaceManagement::InstanceData & operator=(NonMorphFaceManagement::InstanceData & arData);
-    bool IsValid() const;
+    bool IsValid() const { return pInstanceData != 0; }
 private:
     void * pInstanceData;  // 0x0
 };

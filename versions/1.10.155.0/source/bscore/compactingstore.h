@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bscore/bstobjectarena.h"
+#include "bscore/compactingstorecommon.h"
 #include "bscore/imemorystore.h"
 
 class IMemoryTracker;

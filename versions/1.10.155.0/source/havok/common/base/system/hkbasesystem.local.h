@@ -1,6 +1,6 @@
 #pragma once
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/object/hksingleton.h"
+#include "havok/common/base/object/hksingleton.h"
 
 class hkDummySingleton;
 

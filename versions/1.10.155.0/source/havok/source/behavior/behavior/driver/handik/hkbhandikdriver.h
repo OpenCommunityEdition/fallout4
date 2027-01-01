@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -20,12 +21,7 @@ template <class T, class U, class V> class hkPointerMap;
 class hkbHandIkDriver : public hkReferencedObject {
 public:
     struct InternalHandData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(InternalHandData);
         hkbHandle m_localFrameHandle;  // 0x0
         hkbHandle m_targetHandle;  // 0x30
         hkTransformf m_handleTransformWS;  // 0x60
@@ -39,13 +35,8 @@ public:
         float m_previousTrackOnFraction;  // 0xe0
         hkBool m_smoothlyChangingHandles;  // 0xe4
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbHandIkDriver();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkDriver);
+    hkbHandIkDriver() : m_isSetUp(false) {}
     void doHandIk(const hkbContext &, hkbGeneratorOutput &, const hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> &, float, bool);
     void reset();
 private:

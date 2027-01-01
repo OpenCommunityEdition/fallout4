@@ -36,7 +36,7 @@ public:
     void RemoveCombatant(Actor * apActor);
     void StopCombatWithActor(Actor * apActor);
     bool AddMemberToGroup(Actor & arActor, CombatGroup * apGroup);
-    unsigned int GetCombatantCount() const;
+    unsigned int GetCombatantCount() const { return uiCombatantCount; }
     unsigned int CountCombatants(Actor * apTarget) const;
     float GetTargetLostPercentage(Actor * apTarget) const;
     float GetStealthPoints(Actor * apTarget) const;
@@ -61,7 +61,7 @@ public:
     void TargetLocalActor(Actor * apActor, CombatGroup * apGroup);
     void UntargetLocalActor(Actor * apActor, CombatGroup * apGroup);
     unsigned int FindLocalActorsInRadius(NiPoint3 aLocation, float afRadius, float afTime, Actor * apAttackingActor, unsigned int * apOutNumSelf, unsigned int * apOutNumGroupMembers, unsigned int * apOutNumTargets, unsigned int * apOutNumNonTargets);
-    CombatBlackboard & QCombatBlackboard() const;
+    CombatBlackboard & QCombatBlackboard() const { return *pCombatBlackboard; }
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     void FinishLoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

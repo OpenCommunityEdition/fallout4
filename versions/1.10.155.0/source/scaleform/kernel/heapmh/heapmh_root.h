@@ -25,8 +25,8 @@ struct PageTableMH {
 };
 
 struct MagicHeader {
-    unsigned long GetIndex0() const;
-    unsigned long GetIndex1() const;
+    unsigned long GetIndex0() const { return Index & 0x7F; }
+    unsigned long GetIndex1() const { return Index >> 7; }
     unsigned short Magic;  // 0x0
     unsigned short UseCount;  // 0x2
     unsigned long Index;  // 0x4
@@ -78,10 +78,10 @@ public:
     RootMH(Scaleform::SysAlloc *);
     ~RootMH();
     void FreeTables();
-    Scaleform::SysAlloc * GetSysAlloc();
+    Scaleform::SysAlloc * GetSysAlloc() { return pSysAlloc; }
     Scaleform::MemoryHeapMH * CreateHeap(const char *, Scaleform::MemoryHeapMH *, const Scaleform::MemoryHeap::HeapDesc &);
     void DestroyHeap(Scaleform::MemoryHeapMH *);
-    Scaleform::LockSafe * GetLock();
+    Scaleform::LockSafe * GetLock() { return &RootLock; }
     Scaleform::HeapMH::PageMH * AllocPage(Scaleform::MemoryHeapMH *);
     void FreePage(Scaleform::HeapMH::PageMH *);
     unsigned long GetPageIndex(const Scaleform::HeapMH::PageMH *) const;

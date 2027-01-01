@@ -1,4 +1,8 @@
 #pragma once
+#include "havok/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
+#include "havok/common/base/thread/pool/hkthreadpool.h"
+#include "havok/common/base/thread/task/hktaskqueue.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -45,13 +49,13 @@ public:
     virtual void removeEntity(hkReferencedObject *);
     virtual void destroyEntity(hkReferencedObject *);
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbnpPhysicsInterface(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbnpPhysicsInterface);
+
+    hkbnpPhysicsInterface(hkFinishLoadedObjectFlag flag)
+        : hkbPhysicsInterface(flag), m_world(flag), m_taskQueue(flag), m_threadPool(flag), m_stepLocalAllocator(flag),
+          m_newRbHandles(flag), m_newConstraintHandles(flag), m_referencedRbHandles(flag), m_referencedConstraintHandles(flag),
+          m_referencedBodiesLocalFrames(flag) {}
+
     hkbnpPhysicsInterface(hknpWorldCinfo &, hkTaskQueue *, hkThreadPool *, hkBlockStreamAllocator *);
     hkbnpPhysicsInterface(hknpWorld *, hkTaskQueue *, hkThreadPool *, hkBlockStreamAllocator *);
     virtual ~hkbnpPhysicsInterface();

@@ -1,246 +1,336 @@
 #pragma once
+#include <type_traits>
+#include <utility>
 #include "bsplatform/bsplatformenums.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/customdata/customdatatype.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/customdata/impl/customdatavalue.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/uniqueptrfactory.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/uniqueptr.h"
 #include "sdk/sdkenums.h"
 
-namespace bnet { template <class T> class UniquePtr; }
-namespace bnet { namespace CustomData { class ArrayValue; class BinaryValue; class DeterminedArrayValue; class ObjectValue; class StringValue; class UndeterminedArrayValue; class Value; template <class T> struct ValueTypeFromType; template <int T> class ElementalValue; }}
-namespace bnet { namespace _impl { template <class T> class StdAllocator; template <int T, int U, int V, class W> class FixedString; }}
+#undef BNET_FILE
+#define BNET_FILE "g:\\_f4\\code\\gamesln\\sdk\\bethesdanet\\bnet-sdk-cpp\\include\\CustomData/CustomDataValue.h"
 
 namespace bnet {
 
 namespace CustomData {
 
+namespace Constant {
+
+extern const char *const DEFAULT_VALUE_STRING;
+
+}  // namespace Constant
+
 class Value {
 public:
-    typedef bnet::_impl::FixedString<16, 1, 0, bnet::_impl::StdAllocator<char> > StringT;
-    virtual ~Value();
-    virtual bnet::UniquePtr<bnet::CustomData::Value> Clone() const = 0;
+    typedef bnet::_impl::FixedString<16, true, false> StringT;
+    virtual ~Value() {}
+    virtual UniquePtr<Value> Clone() const = 0;
 protected:
-    virtual bnet::CustomData::Value * Clone(unsigned char *, unsigned __int64) const = 0;
+    virtual Value *Clone(unsigned char *, unsigned __int64) const = 0;
 public:
-    virtual bnet::UniquePtr<bnet::CustomData::Value> MakePtr() = 0;
-    virtual bnet::_impl::FixedString<16, 1, 0, bnet::_impl::StdAllocator<char> > ToString() const = 0;
+    virtual UniquePtr<Value> MakePtr() = 0;
+    virtual bnet::_impl::FixedString<16, true, false> ToString() const = 0;
 protected:
     virtual unsigned __int64 GetRequiredPlacementBufferSize() const = 0;
-    Value(bnet::CustomData::Value && other);
-    Value(const bnet::CustomData::Value & other);
+    Value(Value &&other) : m_type(other.m_type) {}
+    Value(const Value &other) : m_type(other.m_type) {}
 public:
-    Value(bnet::CustomData::ValueType other);
+    Value(ValueType type);
 protected:
-    bnet::CustomData::Value & operator=(bnet::CustomData::Value &&);
-    bnet::CustomData::Value & operator=(const bnet::CustomData::Value &);
+    Value &operator=(Value &&);
+    Value &operator=(const Value &);
 public:
-    bnet::CustomData::ValueType GetType() const;
+    ValueType GetType() const { return m_type; }
 protected:
-    static unsigned __int64 GetValueRequiredPlacementBufferSize(const bnet::CustomData::Value &);
-    static bnet::CustomData::Value * CloneValue(const bnet::CustomData::Value &, unsigned char *, unsigned __int64);
+    static unsigned __int64 GetValueRequiredPlacementBufferSize(const Value &);
+    static Value *CloneValue(const Value &, unsigned char *, unsigned __int64);
 private:
-    bnet::CustomData::ValueType m_type;  // 0x8
+    ValueType m_type;
 };
 
-template <int T>
-class ElementalValue : public bnet::CustomData::Value {
+template <int Type>
+class ElementalValue : public Value {
 public:
-    typedef bnet::CustomData::Value Base;
-    // TODO typedef DEPENDENT ValueTypeT
-    // TODO ElementalValue: DEPENDENT ElementalValue(const bnet::CustomData::ElementalValue<T> &)
-    // TODO ElementalValue: DEPENDENT ElementalValue(DEPENDENT)
-    // TODO ElementalValue: DEPENDENT ElementalValue()
-    // TODO GetValue: DEPENDENT GetValue()
-    // TODO SetValue: DEPENDENT SetValue(DEPENDENT)
-    // TODO Clone: bnet::CustomData::Value * Clone(DEPENDENT *, DEPENDENT)
-    virtual bnet::UniquePtr<bnet::CustomData::Value> Clone() const;
-    virtual bnet::UniquePtr<bnet::CustomData::Value> MakePtr();
-    // TODO ToString: bnet::_impl::FixedString<DEPENDENT, DEPENDENT, DEPENDENT, bnet::_impl::StdAllocator<DEPENDENT> > ToString()
-    // TODO GetRequiredPlacementBufferSize: DEPENDENT GetRequiredPlacementBufferSize()
-    static const bnet::CustomData::ValueType VALUE_TYPE;
-    // TODO m_value: its type differs between instantiations, such as int
+    typedef Value Base;
+    typedef typename _impl::TypeFromValueType<Type>::type ValueTypeT;
+
+    static const ValueType VALUE_TYPE = static_cast<ValueType>(Type);
+
+    ElementalValue() : Base(VALUE_TYPE), m_value() {}
+    ElementalValue(ValueTypeT value) : Base(VALUE_TYPE), m_value(value) {}
+    ElementalValue(const ElementalValue &other) : Base(other), m_value(other.m_value) {}
+
+    ValueTypeT GetValue() const { return m_value; }
+    void SetValue(ValueTypeT value) { m_value = value; }
+
+    virtual UniquePtr<Value> Clone() const {
+        return bnet::_impl::UniquePtrFactory::Create(bnet::_impl::Memory::New<ElementalValue>(*this));
+    }
+
+    virtual UniquePtr<Value> MakePtr() {
+        return bnet::_impl::UniquePtrFactory::Create(bnet::_impl::Memory::New<ElementalValue>(std::move(*this)));
+    }
+
+    virtual StringT ToString() const { return Base::ToString(); }
+
+protected:
+    virtual unsigned __int64 GetRequiredPlacementBufferSize() const { return sizeof(ElementalValue); }
+
+    virtual Value *Clone(unsigned char *buffer, unsigned __int64 bufferSize) const {
+        BNET_ASSERT(131, bufferSize >= GetRequiredPlacementBufferSize(), "Buffer too small for placement");
+        return bnet::_impl::Memory::PlacementNew<ElementalValue>(buffer, *this);
+    }
+
+private:
+    ValueTypeT m_value;
 };
 
-template <int T>
-class NumericValue : public bnet::CustomData::ElementalValue<T> {
+template <int Type>
+class NumericValue : public ElementalValue<Type> {
 public:
-    typedef bnet::CustomData::ElementalValue<T> Base;
-    // TODO NumericValue: DEPENDENT NumericValue(const bnet::CustomData::NumericValue<T> &)
-    // TODO NumericValue: DEPENDENT NumericValue(DEPENDENT)
-    // TODO NumericValue: DEPENDENT NumericValue()
-    // TODO Clone: bnet::CustomData::Value * Clone(DEPENDENT *, DEPENDENT)
-    virtual bnet::UniquePtr<bnet::CustomData::Value> Clone() const;
-    virtual bnet::UniquePtr<bnet::CustomData::Value> MakePtr();
-    // TODO GetRequiredPlacementBufferSize: DEPENDENT GetRequiredPlacementBufferSize()
+    typedef ElementalValue<Type> Base;
+
+    NumericValue() {}
+    NumericValue(typename Base::ValueTypeT value) : Base(value) {}
+    NumericValue(const NumericValue &other) : Base(other) {}
+
+    virtual UniquePtr<Value> Clone() const {
+        return bnet::_impl::UniquePtrFactory::Create(bnet::_impl::Memory::New<NumericValue>(*this));
+    }
+
+    virtual UniquePtr<Value> MakePtr() {
+        return bnet::_impl::UniquePtrFactory::Create(bnet::_impl::Memory::New<NumericValue>(std::move(*this)));
+    }
+
+protected:
+    virtual unsigned __int64 GetRequiredPlacementBufferSize() const { return sizeof(NumericValue); }
+
+    virtual Value *Clone(unsigned char *buffer, unsigned __int64 bufferSize) const {
+        BNET_ASSERT(180, bufferSize >= GetRequiredPlacementBufferSize(), "Buffer too small for placement");
+        return bnet::_impl::Memory::PlacementNew<NumericValue>(buffer, *this);
+    }
 };
 
-class StringValue : public bnet::CustomData::Value {
+class StringValue : public Value {
 public:
-    typedef bnet::CustomData::Value Base;
-    virtual const char * GetValue() const = 0;
+    typedef Value Base;
+    virtual const char *GetValue() const = 0;
     virtual void SetValue(const char *, unsigned __int64) = 0;
     StringValue();
-    virtual bnet::_impl::FixedString<16, 1, 0, bnet::_impl::StdAllocator<char> > ToString() const;
-    static const bnet::CustomData::ValueType VALUE_TYPE;
+
+    virtual StringT ToString() const { return StringT(GetValue()); }
+
+    static const ValueType VALUE_TYPE;
 };
 
-template <int T>
-class FixedStringValue : public bnet::CustomData::StringValue {
+template <int Size>
+class FixedStringValue : public StringValue {
 public:
-    typedef bnet::CustomData::StringValue Base;
-    // TODO FixedStringValue: DEPENDENT FixedStringValue(bnet::CustomData::FixedStringValue<T> &&)
-    // TODO FixedStringValue: DEPENDENT FixedStringValue(const bnet::CustomData::FixedStringValue<T> &)
-    // TODO FixedStringValue: DEPENDENT FixedStringValue(const DEPENDENT *)
-    // TODO GetValue: const DEPENDENT * GetValue()
-    // TODO SetValue: DEPENDENT SetValue(const DEPENDENT *, DEPENDENT)
-    // TODO Clone: bnet::CustomData::Value * Clone(DEPENDENT *, DEPENDENT)
-    virtual bnet::UniquePtr<bnet::CustomData::Value> Clone() const;
-    virtual bnet::UniquePtr<bnet::CustomData::Value> MakePtr();
-    // TODO GetRequiredPlacementBufferSize: DEPENDENT GetRequiredPlacementBufferSize()
-    // TODO m_value: its type differs between instantiations, such as ?
-};
+    typedef StringValue Base;
 
-class BinaryValue : public bnet::CustomData::Value {
-public:
-    typedef bnet::CustomData::Value Base;
-    typedef bnet::_impl::FixedVector<unsigned char, 128, 1, bnet::_impl::StdAllocator<unsigned char> > BufferT;
-    BinaryValue(bnet::CustomData::BinaryValue &&);
-    BinaryValue(const bnet::CustomData::BinaryValue &);
-    BinaryValue();
-    const bnet::_impl::FixedVector<unsigned char, 128, 1, bnet::_impl::StdAllocator<unsigned char> > & GetBuffer() const;
-    bnet::_impl::FixedVector<unsigned char, 128, 1, bnet::_impl::StdAllocator<unsigned char> > & GetBuffer();
+    FixedStringValue(const char *value = Constant::DEFAULT_VALUE_STRING) : m_value(value) {}
+    FixedStringValue(const FixedStringValue &other) : Base(other), m_value(other.m_value) {}
+    FixedStringValue(FixedStringValue &&other) : Base(std::move(other)), m_value(std::move(other.m_value)) {}
+
+    virtual const char *GetValue() const { return m_value.c_str(); }
+    virtual void SetValue(const char *value, unsigned __int64 count) { m_value.Set(value, count); }
+
+    virtual UniquePtr<Value> Clone() const {
+        return bnet::_impl::UniquePtrFactory::Create(bnet::_impl::Memory::New<FixedStringValue>(*this));
+    }
+
+    virtual UniquePtr<Value> MakePtr() {
+        return bnet::_impl::UniquePtrFactory::Create(bnet::_impl::Memory::New<FixedStringValue>(std::move(*this)));
+    }
+
 protected:
-    virtual bnet::CustomData::Value * Clone(unsigned char *, unsigned __int64) const;
+    virtual unsigned __int64 GetRequiredPlacementBufferSize() const { return sizeof(FixedStringValue); }
+
+    virtual Value *Clone(unsigned char *buffer, unsigned __int64 bufferSize) const {
+        BNET_ASSERT(257, bufferSize >= GetRequiredPlacementBufferSize(), "Buffer too small for placement");
+        return bnet::_impl::Memory::PlacementNew<FixedStringValue>(buffer, *this);
+    }
+
+private:
+    bnet::_impl::FixedString<Size> m_value;
+};
+
+class BinaryValue : public Value {
 public:
-    virtual bnet::UniquePtr<bnet::CustomData::Value> Clone() const;
-    virtual bnet::UniquePtr<bnet::CustomData::Value> MakePtr();
-    virtual bnet::_impl::FixedString<16, 1, 0, bnet::_impl::StdAllocator<char> > ToString() const;
+    typedef Value Base;
+    typedef bnet::_impl::FixedVector<unsigned char, 128> BufferT;
+    BinaryValue(BinaryValue &&);
+    BinaryValue(const BinaryValue &);
+    BinaryValue();
+    const bnet::_impl::FixedVector<unsigned char, 128> &GetBuffer() const;
+    bnet::_impl::FixedVector<unsigned char, 128> &GetBuffer();
+protected:
+    virtual Value *Clone(unsigned char *, unsigned __int64) const;
+public:
+    virtual UniquePtr<Value> Clone() const;
+    virtual UniquePtr<Value> MakePtr();
+    virtual bnet::_impl::FixedString<16, true, false> ToString() const;
 protected:
     virtual unsigned __int64 GetRequiredPlacementBufferSize() const;
 public:
-    static const bnet::CustomData::ValueType VALUE_TYPE;
+    static const ValueType VALUE_TYPE;
 private:
-    bnet::_impl::FixedVector<unsigned char, 128, 1, bnet::_impl::StdAllocator<unsigned char> > m_buffer;  // 0x10
+    bnet::_impl::FixedVector<unsigned char, 128> m_buffer;
 };
 
+// The class that holds a value of the type T.
 template <class T>
 struct ValueTypeFromType {
-    // TODO typedef DEPENDENT type
+    typedef NumericValue<_impl::ValueTypeEnumFromType<T>::VALUE_TYPE> type;
 };
 
-class ObjectValue : public bnet::CustomData::Value {
+template <>
+struct ValueTypeFromType<bool> {
+    typedef ElementalValue<Boolean> type;
+};
+
+template <>
+struct ValueTypeFromType<const char *> {
+    typedef FixedStringValue<128> type;
+};
+
+class ObjectValue : public Value {
 public:
     class Member {
     public:
-        Member(bnet::CustomData::ObjectValue::Member &&);
-        Member(const bnet::CustomData::ObjectValue::Member &);
-        Member(const char *, const bnet::CustomData::Value &);
-        Member(const char *, bnet::UniquePtr<bnet::CustomData::Value> &&);
-        bnet::CustomData::ObjectValue::Member & operator=(bnet::CustomData::ObjectValue::Member &&);
-        bnet::CustomData::ObjectValue::Member & operator=(const bnet::CustomData::ObjectValue::Member &);
-        const char * GetKey() const;
-        const bnet::CustomData::Value & GetValue() const;
-        bnet::CustomData::Value & GetValue();
+        Member(ObjectValue::Member &&);
+        Member(const ObjectValue::Member &);
+        Member(const char *, const Value &);
+        Member(const char *, UniquePtr<Value> &&);
+        ObjectValue::Member &operator=(ObjectValue::Member &&);
+        ObjectValue::Member &operator=(const ObjectValue::Member &);
+        const char *GetKey() const;
+        const Value &GetValue() const;
+        Value &GetValue();
     private:
-        bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > m_key;  // 0x0
-        bnet::UniquePtr<bnet::CustomData::Value> m_value;  // 0x40
+        bnet::_impl::FixedString<32> m_key;
+        UniquePtr<Value> m_value;
     };
-    typedef bnet::CustomData::Value Base;
-    typedef bnet::_impl::FixedVector<bnet::CustomData::ObjectValue::Member, 128, 1, bnet::_impl::StdAllocator<bnet::CustomData::ObjectValue::Member> > MemberArrayT;
-    ObjectValue(bnet::CustomData::ObjectValue &&);
-    ObjectValue(const bnet::CustomData::ObjectValue &);
+    typedef Value Base;
+    typedef bnet::_impl::FixedVector<ObjectValue::Member, 128> MemberArrayT;
+    ObjectValue(ObjectValue &&);
+    ObjectValue(const ObjectValue &);
     ObjectValue();
-    bnet::CustomData::ObjectValue & operator=(bnet::CustomData::ObjectValue &&);
-    bnet::CustomData::ObjectValue & operator=(const bnet::CustomData::ObjectValue &);
-    const bnet::CustomData::Value * operator[](const char *) const;
-    bnet::CustomData::Value * operator[](const char *);
+    ObjectValue &operator=(ObjectValue &&);
+    ObjectValue &operator=(const ObjectValue &);
+    const Value *operator[](const char *) const;
+    Value *operator[](const char *);
     unsigned __int64 GetMemberCount() const;
-    const bnet::CustomData::ObjectValue::Member & GetMember(unsigned __int64) const;
-    bnet::CustomData::ObjectValue::Member & GetMember(unsigned __int64);
-    bnet::CustomData::Value * Find(const char *);
-    const bnet::CustomData::Value * Find(const char *) const;
+    const ObjectValue::Member &GetMember(unsigned __int64) const;
+    ObjectValue::Member &GetMember(unsigned __int64);
+    Value *Find(const char *);
+    const Value *Find(const char *) const;
 protected:
-    virtual bnet::CustomData::Value * Clone(unsigned char *, unsigned __int64) const;
+    virtual Value *Clone(unsigned char *, unsigned __int64) const;
 public:
-    virtual bnet::UniquePtr<bnet::CustomData::Value> Clone() const;
-    bnet::UniquePtr<bnet::CustomData::ObjectValue> CloneConcrete() const;
-    virtual bnet::UniquePtr<bnet::CustomData::Value> MakePtr();
-    bnet::UniquePtr<bnet::CustomData::ObjectValue> MakeConcretePtr();
-    virtual bnet::_impl::FixedString<16, 1, 0, bnet::_impl::StdAllocator<char> > ToString() const;
-    bnet::CustomData::ObjectValue & AddMember(const char * key, bnet::UniquePtr<bnet::CustomData::Value> && value);
-    bnet::CustomData::ObjectValue & AddMember(const char * key, bnet::CustomData::Value && value);
-    bnet::CustomData::ObjectValue & AddMember(const char * key, int value);
-    bnet::CustomData::ObjectValue & AddMember(const char * key, const char * value);
+    virtual UniquePtr<Value> Clone() const;
+    UniquePtr<ObjectValue> CloneConcrete() const;
+    virtual UniquePtr<Value> MakePtr();
+    UniquePtr<ObjectValue> MakeConcretePtr();
+    virtual bnet::_impl::FixedString<16, true, false> ToString() const;
+    ObjectValue &AddMember(const char *key, UniquePtr<Value> &&value);
+    ObjectValue &AddMember(const char *key, Value &&value) { return AddMemberInternal(key, value.MakePtr()); }
+
+    template <class T>
+    ObjectValue &AddMember(const char *key);
+
+    ObjectValue &AddMember(const char *key, int value);
+    ObjectValue &AddMember(const char *key, const char *value);
 protected:
     virtual unsigned __int64 GetRequiredPlacementBufferSize() const;
-    static const char * GetNextKeyFromPath(const char *, bnet::_impl::FixedString<32, 1, 1, bnet::_impl::StdAllocator<char> > &);
+    static const char *GetNextKeyFromPath(const char *, bnet::_impl::FixedString<32> &);
     static bool CompareKey(const char *, const char *);
 private:
-    bnet::CustomData::ObjectValue & AddMemberInternal(const char *, const bnet::CustomData::Value &);
-    bnet::CustomData::ObjectValue & AddMemberInternal(const char *, bnet::UniquePtr<bnet::CustomData::Value> &&);
+    ObjectValue &AddMemberInternal(const char *, const Value &);
+    ObjectValue &AddMemberInternal(const char *, UniquePtr<Value> &&);
 public:
-    static const bnet::CustomData::ValueType VALUE_TYPE;
+    static const ValueType VALUE_TYPE;
 protected:
-    bnet::_impl::FixedVector<bnet::CustomData::ObjectValue::Member, 128, 1, bnet::_impl::StdAllocator<bnet::CustomData::ObjectValue::Member> > m_members;  // 0x10
+    bnet::_impl::FixedVector<ObjectValue::Member, 128> m_members;
 };
 
-class ArrayValue : public bnet::CustomData::Value {
+class ArrayValue : public Value {
 public:
-    typedef bnet::CustomData::Value Base;
-    virtual bnet::CustomData::Value & operator[](unsigned __int64) = 0;
-    virtual const bnet::CustomData::Value & operator[](unsigned __int64) const = 0;
+    typedef Value Base;
+    virtual Value &operator[](unsigned __int64) = 0;
+    virtual const Value &operator[](unsigned __int64) const = 0;
     virtual unsigned __int64 size() const = 0;
-    ArrayValue(bnet::CustomData::ArrayType);
+    ArrayValue(ArrayType);
     virtual ~ArrayValue();
-    bnet::CustomData::ArrayType GetArrayType() const;
-    virtual bnet::_impl::FixedString<16, 1, 0, bnet::_impl::StdAllocator<char> > ToString() const;
-    static const bnet::CustomData::ValueType VALUE_TYPE;
+    ArrayType GetArrayType() const;
+    virtual bnet::_impl::FixedString<16, true, false> ToString() const;
+    static const ValueType VALUE_TYPE;
 private:
-    bnet::CustomData::ArrayType m_arrayType;  // 0x10
+    ArrayType m_arrayType;
 };
 
-class DeterminedArrayValue : public bnet::CustomData::ArrayValue {
+class DeterminedArrayValue : public ArrayValue {
 public:
-    typedef bnet::CustomData::ArrayValue Base;
+    typedef ArrayValue Base;
 protected:
-    virtual void DoPush(bnet::UniquePtr<bnet::CustomData::Value> &&) = 0;
-    virtual void DoPush(const bnet::CustomData::Value &) = 0;
+    virtual void DoPush(UniquePtr<Value> &&) = 0;
+    virtual void DoPush(const Value &) = 0;
 public:
     DeterminedArrayValue();
-    bnet::CustomData::DeterminedArrayValue & Push(bnet::UniquePtr<bnet::CustomData::Value> &&);
-    bnet::CustomData::DeterminedArrayValue & Push(bnet::CustomData::Value &&);
+    DeterminedArrayValue &Push(UniquePtr<Value> &&);
+    DeterminedArrayValue &Push(Value &&);
 private:
-    bnet::CustomData::DeterminedArrayValue & PushInternal(bnet::UniquePtr<bnet::CustomData::Value> &&);
-    bnet::CustomData::DeterminedArrayValue & PushInternal(const bnet::CustomData::Value &);
+    DeterminedArrayValue &PushInternal(UniquePtr<Value> &&);
+    DeterminedArrayValue &PushInternal(const Value &);
 };
 
-class UndeterminedArrayValue : public bnet::CustomData::ArrayValue {
+class UndeterminedArrayValue : public ArrayValue {
 public:
-    typedef bnet::CustomData::ArrayValue Base;
-    virtual bnet::CustomData::ValueType GetNodeType() const = 0;
+    typedef ArrayValue Base;
+    virtual ValueType GetNodeType() const = 0;
 protected:
-    virtual void DoPush(bnet::UniquePtr<bnet::CustomData::Value> &&) = 0;
-    virtual void DoPush(const bnet::CustomData::Value &) = 0;
+    virtual void DoPush(UniquePtr<Value> &&) = 0;
+    virtual void DoPush(const Value &) = 0;
 public:
     UndeterminedArrayValue();
-    bnet::CustomData::UndeterminedArrayValue & Push(bnet::UniquePtr<bnet::CustomData::Value> &&);
-    bnet::CustomData::UndeterminedArrayValue & Push(bnet::CustomData::Value &&);
-    bnet::BNetError GetError() const;
+    UndeterminedArrayValue &Push(UniquePtr<Value> &&);
+    UndeterminedArrayValue &Push(Value &&);
+    BNetError GetError() const;
 private:
-    bnet::CustomData::UndeterminedArrayValue & PushInternal(const bnet::CustomData::Value &);
-    bnet::CustomData::UndeterminedArrayValue & PushInternal(bnet::UniquePtr<bnet::CustomData::Value> &&);
-    bnet::BNetError m_error;  // 0x18
+    UndeterminedArrayValue &PushInternal(const Value &);
+    UndeterminedArrayValue &PushInternal(UniquePtr<Value> &&);
+    BNetError m_error;
 };
 
 namespace detail {
 
 template <class T>
 struct ValueHelper {
-    typedef bnet::CustomData::ValueTypeFromType<T> impl;
-    // TODO typedef DEPENDENT type
+    typedef ValueTypeFromType<T> impl;
+    typedef typename impl::type type;
 };
 
+template <class T>
+bool ValueTypeCheck(const Value *value) {
+    return value && std::remove_pointer<T>::type::VALUE_TYPE == value->GetType();
+}
+
 }  // namespace detail
+
+template <class T>
+T ValueCast(Value *value) {
+    if (!detail::ValueTypeCheck<T>(value))
+        return nullptr;
+    return static_cast<T>(value);
+}
+
+template <class T>
+ObjectValue &ObjectValue::AddMember(const char *key) {
+    return AddMemberInternal(key, typename detail::ValueHelper<T>::type());
+}
 
 }  // namespace CustomData
 

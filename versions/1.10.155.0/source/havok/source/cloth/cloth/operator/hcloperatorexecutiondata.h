@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
 class hclClothInstance;
@@ -6,13 +7,8 @@ class hclWorld;
 
 class hclOperatorExecutionData {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hclOperatorExecutionData();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclOperatorExecutionData);
+    hclOperatorExecutionData() : m_stateTiming(0.0f) {}
     float m_timeStep;  // 0x0
     hclWorld * m_world;  // 0x8
     hclClothInstance * m_clothInstance;  // 0x10

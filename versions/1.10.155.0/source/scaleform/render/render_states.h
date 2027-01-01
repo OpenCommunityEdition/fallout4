@@ -37,7 +37,7 @@ enum BlendMode {
 class BlendState : public Scaleform::Render::State {
 public:
     typedef Scaleform::Render::StateData::Interface_Value Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_BlendMode; }
     BlendState(Scaleform::Render::BlendMode);
     Scaleform::Render::BlendMode GetBlendMode() const;
     static bool IsTargetAllocationNeededForBlendMode(Scaleform::Render::BlendMode);
@@ -47,7 +47,7 @@ public:
 class Scale9State : public Scaleform::Render::State {
 public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_Scale9; }
     Scale9State(Scaleform::Render::Scale9GridRect *);
     Scaleform::Render::Rect<float> GetRect() const;
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
@@ -61,7 +61,7 @@ public:
         virtual void AddRef(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
         virtual void Release(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
     };
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_MaskNode; }
     MaskNodeState(Scaleform::Render::TreeNode *);
     Scaleform::Render::TreeNode * GetNode() const;
     static Scaleform::Render::MaskNodeState::Interface InterfaceImpl;
@@ -70,7 +70,7 @@ public:
 class ViewMatrix3DState : public Scaleform::Render::State {
 public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_ViewMatrix3D; }
     ViewMatrix3DState(const Scaleform::Render::Matrix3x4Ref<float> *);
     const Scaleform::Render::Matrix3x4Ref<float> * GetViewMatrix3D() const;
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
@@ -79,7 +79,7 @@ public:
 class ProjectionMatrix3DState : public Scaleform::Render::State {
 public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_ProjectionMatrix3D; }
     ProjectionMatrix3DState(const Scaleform::Render::Matrix4x4Ref<float> *);
     const Scaleform::Render::Matrix4x4Ref<float> * GetProjectionMatrix3D() const;
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
@@ -100,7 +100,7 @@ public:
         unsigned int Flags;  // 0x20
     };
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_UserData; }
     UserDataState(const Scaleform::Render::UserDataState::Data *);
     Scaleform::Render::UserDataState::Data * GetUserData() const;
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;
@@ -114,7 +114,7 @@ public:
         virtual void AddRef(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
         virtual void Release(void *, Scaleform::Render::StateData::Interface::RefBehaviour);
     };
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_OrigScale9Parent; }
     OrigScale9ParentState(const Scaleform::Render::TreeNode *);
     Scaleform::Render::TreeNode * GetNode() const;
     static Scaleform::Render::OrigScale9ParentState::Interface InterfaceImpl;
@@ -132,7 +132,7 @@ public:
 class FilterState : public Scaleform::Render::State {
 public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_Filter; }
     FilterState(Scaleform::Render::FilterSet *);
     const Scaleform::Render::FilterSet * GetFilters() const;
     unsigned __int64 GetFilterCount() const;
@@ -143,7 +143,7 @@ public:
 class OrigNodeBoundsState : public Scaleform::Render::State {
 public:
     typedef Scaleform::Render::StateData::Interface_RefCountImpl Interface;
-    static Scaleform::Render::StateType GetType_Static();
+    static Scaleform::Render::StateType GetType_Static() { return Scaleform::Render::State_OrigNodeBounds; }
     OrigNodeBoundsState(const Scaleform::Render::RectRef<float> *);
     const Scaleform::Render::RectRef<float> * GetBounds() const;
     static Scaleform::Render::StateData::Interface_RefCountImpl InterfaceImpl;

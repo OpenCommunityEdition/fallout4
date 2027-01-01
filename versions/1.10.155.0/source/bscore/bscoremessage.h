@@ -69,8 +69,8 @@ public:
     Event(BSCoreMessage::MessageEventType aeType, const char * apMessage);
     void SetParam(unsigned int auiIndex, const void * apValue);
     void SetParam(unsigned int auiIndex, unsigned __int64 apValue);
-    BSCoreMessage::MessageEventType QType() const;
-    const char * QMessage() const;
+    BSCoreMessage::MessageEventType QType() const { return eType; }
+    const char * QMessage() const { return pMessage; }
     void SetMessage(const char * apMessage);
     unsigned __int64 QParam(unsigned int auiIndex) const;
     const void * QParamAsVP(unsigned int auiIndex) const;

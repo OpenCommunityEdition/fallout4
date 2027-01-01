@@ -1,7 +1,7 @@
 #pragma once
 #include "bsdevices/bsrumble.h"
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct Discrete {
     Discrete();
@@ -24,4 +24,4 @@ struct Pattern {
     unsigned int uiRumbleCounter;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

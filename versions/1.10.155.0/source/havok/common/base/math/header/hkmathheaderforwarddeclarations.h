@@ -1,23 +1,33 @@
 #pragma once
 
+class hkMatrix3f;
+class hkMatrix4f;
+class hkQTransformf;
+class hkQsTransformf;
+class hkQuaternionf;
+class hkRotationf;
+class hkSimdFloat32;
+class hkTransformf;
+class hkVector4f;
+class hkVector4fComparison;
 template <class T> class hkSymmetricMatrix3Impl;
 
 template <class T>
 struct hkRealTypes {
-    // TODO typedef DEPENDENT Vector
-    // TODO typedef const DEPENDENT & VectorParameter
-    // TODO typedef DEPENDENT Quaternion
-    // TODO typedef const DEPENDENT & QuaternionParameter
-    // TODO typedef DEPENDENT Scalar
-    // TODO typedef const DEPENDENT & ScalarParameter
-    // TODO typedef DEPENDENT Comparison
-    // TODO typedef const DEPENDENT & ComparisonParameter
+    typedef hkVector4f Vector;
+    typedef const hkVector4f &VectorParameter;
+    typedef hkQuaternionf Quaternion;
+    typedef const hkQuaternionf &QuaternionParameter;
+    typedef hkSimdFloat32 Scalar;
+    typedef const hkSimdFloat32 &ScalarParameter;
+    typedef hkVector4fComparison Comparison;
+    typedef const hkVector4fComparison &ComparisonParameter;
     typedef T Pod;
-    // TODO typedef DEPENDENT Matrix3
+    typedef hkMatrix3f Matrix3;
     typedef hkSymmetricMatrix3Impl<T> SymmetricMatrix3;
-    // TODO typedef DEPENDENT Matrix4
-    // TODO typedef DEPENDENT Rotation
-    // TODO typedef DEPENDENT Transform
-    // TODO typedef DEPENDENT QTransform
-    // TODO typedef DEPENDENT QsTransform
+    typedef hkMatrix4f Matrix4;
+    typedef hkRotationf Rotation;
+    typedef hkTransformf Transform;
+    typedef hkQTransformf QTransform;
+    typedef hkQsTransformf QsTransform;
 };

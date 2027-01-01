@@ -18,7 +18,7 @@ private:
 public:
     BShkbVisitor(int aFlags);
     BSAnimGraphVisit::BSVisitControl operator()(hkbNode * apNode);
-    int QChildFlags() const;
+    int QChildFlags() const { return ChildFlags; }
     const hkbBehaviorGraph * GetRootBehaviorGraph() const;
     void SetCharacter(hkbCharacter * apCharacter);
 private:

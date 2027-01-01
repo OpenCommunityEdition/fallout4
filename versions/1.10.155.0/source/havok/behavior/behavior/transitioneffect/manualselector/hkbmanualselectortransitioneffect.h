@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/behavior/behavior/utils/hkbcustomidselector.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -20,18 +21,20 @@ struct hkInternalClassMember;
 
 class hkbManualSelectorTransitionEffect : public hkbTransitionEffect {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbManualSelectorTransitionEffect);
     static const hkClass & staticClass();
-    hkbManualSelectorTransitionEffect(hkFinishLoadedObjectFlag);
+
+    hkbManualSelectorTransitionEffect(hkFinishLoadedObjectFlag flag)
+        : hkbTransitionEffect(flag), m_transitionEffects(flag), m_indexSelector(flag) {}
+
 protected:
     hkbManualSelectorTransitionEffect(const hkbManualSelectorTransitionEffect &);
 public:
-    hkbManualSelectorTransitionEffect();
+
+    hkbManualSelectorTransitionEffect()
+        : hkbTransitionEffect(HKB_NODE_TYPE_END_OF_SPU_TRANSITION_EFFECTS), m_selectedIndex(0), m_currentTransitionEffect(0),
+          m_parentStateMachine(0), m_referenceBehavior(0) {}
+
     virtual ~hkbManualSelectorTransitionEffect();
     const hkbStateMachine * getCurrentStateMachine() const;
     virtual void activate(const hkbContext &);
@@ -41,7 +44,7 @@ public:
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
-    virtual bool canRecycleOutput() const;
+    virtual bool canRecycleOutput() const { return true; }
     virtual void updateSync(const hkbContext &);
     virtual bool isDone();
     virtual void setParentStateMachine(const hkbContext &, const hkbStateMachine &);

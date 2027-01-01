@@ -1,5 +1,6 @@
 #pragma once
 #include "bsplatform/bsplatformenums.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/asyncoperation.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/pattern/observer.h"
 
 namespace bnet { class AsyncOperationProxy; }
@@ -9,26 +10,26 @@ namespace bnet {
 
 class AsyncOperationProxy {
 public:
-    typedef bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> > OpObserverT;
+    typedef _impl::Observer<_impl::Observable<_impl::AsyncOperation, BNetError> > OpObserverT;
 private:
-    AsyncOperationProxy(const bnet::AsyncOperationProxy &);
+    AsyncOperationProxy(const AsyncOperationProxy &);
 public:
-    AsyncOperationProxy(bnet::BNetError &&);
-    AsyncOperationProxy(bnet::AsyncOperationProxy &&);
-    AsyncOperationProxy(bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> *);
+    AsyncOperationProxy(BNetError &&);
+    AsyncOperationProxy(AsyncOperationProxy &&);
+    AsyncOperationProxy(_impl::Observable<_impl::AsyncOperation, BNetError> *);
     AsyncOperationProxy();
 private:
-    bnet::AsyncOperationProxy & operator=(const bnet::AsyncOperationProxy &);
+    AsyncOperationProxy &operator=(const AsyncOperationProxy &);
 public:
-    bnet::AsyncOperationProxy & operator=(bnet::AsyncOperationProxy &&);
-    unsigned __int64 GetOperationId() const;
+    AsyncOperationProxy &operator=(AsyncOperationProxy &&);
+    unsigned __int64 GetOperationId() const { return m_operationId; }
     void Cancel();
-    bnet::BNetError GetTerminationState() const;
+    BNetError GetTerminationState() const;
     float GetProgress() const;
     bool IsValid() const;
 private:
-    bnet::_impl::Observer<bnet::_impl::Observable<bnet::_impl::AsyncOperation, bnet::BNetError> > m_observer;  // 0x0
-    unsigned __int64 m_operationId;  // 0x18
+    _impl::Observer<_impl::Observable<_impl::AsyncOperation, BNetError> > m_observer;
+    unsigned __int64 m_operationId;
 };
 
 }  // namespace bnet

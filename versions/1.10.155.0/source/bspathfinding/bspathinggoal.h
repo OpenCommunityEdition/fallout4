@@ -36,7 +36,7 @@ public:
     void SetRadiusType(BSPathingGoal::GOAL_RADIUS_TYPE aeType);
     void SetGoalRadius(float afRadius, BSPathingGoal::GOAL_RADIUS_TYPE aeType);
     void SetGoalRadius(float afRadius);
-    float QGoalRadius() const;
+    float QGoalRadius() const { return fGoalRadius; }
     BSPathingGoal::GOAL_HEIGHT_TYPE QHeightType() const;
     void SetHeightType(BSPathingGoal::GOAL_HEIGHT_TYPE aeType);
     BSPathingGoal::FACE_TARGET_TYPE QTargetType() const;
@@ -52,19 +52,21 @@ public:
     void ExtractFaceTarget(BSPathingFaceTarget & arOutFaceTarget) const;
     void SetLocation(const BSPathingLocation & aDestination);
     void SetLocationUnused();
-    BSPathingLocation & QLocation();
-    const BSPathingLocation & QLocation() const;
-    void ClearLocationTriangleData();
+    BSPathingLocation & QLocation() { return Location; }
+    const BSPathingLocation & QLocation() const { return Location; }
+    void ClearLocationTriangleData() { Location.ClearTriangleData(); }
     bool ResolveNavMeshInfo();
-    bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter);
+    bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter) { return Location.ResolveNavMeshInfo(arFilter); }
     bool ResolveToClosestNavmeshAndTriangle();
-    bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
-    float QZDelta() const;
-    void SetZDelta(float azDelta);
+    bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter) {
+        return Location.ResolveToClosestNavmeshAndTriangle(arFilter);
+    }
+    float QZDelta() const { return fZDelta; }
+    void SetZDelta(float azDelta) { fZDelta = azDelta; }
     void SetAngleToFace(float afTargetAngle, float afTolerance);
     void SetPointToFace(const NiPoint3 & arPoint, float afTolerance);
-    float QNormalizedSpeedAtGoal() const;
-    void SetNormalizedSpeedAtGoal(float afSpeed);
+    float QNormalizedSpeedAtGoal() const { return fNormalizedSpeedAtGoal; }
+    void SetNormalizedSpeedAtGoal(float afSpeed) { fNormalizedSpeedAtGoal = afSpeed; }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     NiPoint3 TargetPoint;  // 0x0

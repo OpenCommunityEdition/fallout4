@@ -10,24 +10,24 @@ class NiVectorExtraData;
 
 class NiVectorExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiVectorExtraData * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiVectorExtraData *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
 protected:
     NiVectorExtraData();
 public:
     NiVectorExtraData(const NiPoint3 pfVector4);
-    NiVectorExtraData(const float * pfVector4);
+    NiVectorExtraData(const float *pfVector4);
     virtual ~NiVectorExtraData();
     void SetValue(const NiPoint3 pfVector4);
-    void SetValue(const float * pfVector4);
-    const float * GetValue() const;
+    void SetValue(const float *pfVector4);
+    const float *GetValue() const;
     const NiPoint3 GetValueVector3() const;
     void SetX(const float);
     void SetY(const float);
@@ -39,5 +39,7 @@ public:
     float GetW() const;
     static const NiRTTI ms_RTTI;
 protected:
-    float m_afVector[4];  // 0x18
+    float m_afVector[4];
 };
+
+#include "gamebryo/corelibs/nimain/nivectorextradata.inl"

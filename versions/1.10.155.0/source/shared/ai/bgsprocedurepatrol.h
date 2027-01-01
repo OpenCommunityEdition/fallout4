@@ -24,7 +24,9 @@ class TESObjectREFR;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSProcedurePatrol : public BGSProcedureTyped<BGSProcedureBase, &kProcedurePatrolParamTypes> {
+extern const BGSProcedureParamInfo kProcedurePatrolParamTypes[];
+
+class BGSProcedurePatrol : public BGSProcedureTyped<BGSProcedureBase, kProcedurePatrolParamTypes> {
 public:
     BGSProcedurePatrol();
     virtual ~BGSProcedurePatrol();

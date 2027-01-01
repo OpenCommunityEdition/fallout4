@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 
 class hkQsTransformf;
@@ -6,24 +7,14 @@ class hkQsTransformf;
 class hkaAdditiveAnimationUtility {
 public:
     struct Input {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Input);
         int m_numberOfTransformTracks;  // 0x0
         int m_numberOfPoses;  // 0x4
         const hkQsTransformf * m_baseData;  // 0x8
         const hkQsTransformf * m_originalData;  // 0x10
     };
     struct ReferencePoseInput {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ReferencePoseInput);
         int m_numberOfTransformTracks;  // 0x0
         int m_numberOfPoses;  // 0x4
         const hkQsTransformf * m_originalData;  // 0x8
@@ -32,12 +23,7 @@ public:
         short * m_transformTrackToBoneIndices;  // 0x20
         int m_numTransformTrackToBoneIndices;  // 0x28
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaAdditiveAnimationUtility);
     static void createAdditiveFromPose(const hkaAdditiveAnimationUtility::Input &, hkQsTransformf *);
     static void createAdditiveFromAnimation(const hkaAdditiveAnimationUtility::Input &, hkQsTransformf *);
     static void createAdditiveFromReferencePose(const hkaAdditiveAnimationUtility::ReferencePoseInput &, hkQsTransformf *);

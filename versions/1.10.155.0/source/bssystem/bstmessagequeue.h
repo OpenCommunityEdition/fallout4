@@ -1,127 +1,338 @@
 #pragma once
+#include "bscore/bstfreelist.h"
+#include "bscore/bstlocklessqueue.h"
+#include "bscore/scrapheap.h"
+#include <intrin.h>
+#include <new>
 
-class ScrapHeap;
-template <class T, int U> class BSTCommonStaticMessageQueue;
-template <class T> class BSTCommonLLMessageQueue;
-template <class T> class BSTCommonMessageQueue;
-template <class T> class BSTCommonScrapHeapMessageQueue;
-template <class T> class BSTFreeList;
-template <class T> class BSTMessageQueue;
-template <class T> struct BSScrapHeapQueueElem;
-template <class T> struct BSTFreeListElem;
-namespace BSTLocklessQueue { template <class T, int U, int V> class ObjMultiProdCons; }
-
+// Queues that threads hand messages to each other with. The Try functions do not wait for another thread.
 template <class T>
 class BSTMessageQueue {
 public:
     typedef T MessageType;
-    virtual ~BSTMessageQueue();
-    virtual bool Push(const T &) = 0;
-    virtual bool TryPush(const T &) = 0;
-    virtual bool Pop(T &) = 0;
-    virtual bool TryPop(T &) = 0;
+
+    BSTMessageQueue() {}
+    virtual ~BSTMessageQueue() {}
+
+    virtual bool Push(const T &aMessage) = 0;
+    virtual bool TryPush(const T &aMessage) = 0;
+    virtual bool Pop(T &aMessage) = 0;
+    virtual bool TryPop(T &aMessage) = 0;
+
 private:
     BSTMessageQueue(const BSTMessageQueue<T> &);
-public:
-    BSTMessageQueue();
-private:
-    const BSTMessageQueue<T> & operator=(const BSTMessageQueue<T> &);
+    const BSTMessageQueue<T> &operator=(const BSTMessageQueue<T> &);
 };
 
+// A queue with a lock. Derived classes say how the messages are kept.
 template <class T>
 class BSTCommonMessageQueue : public BSTMessageQueue<T> {
 public:
     typedef T MessageType;
-private:
-    virtual bool DoTryPush(const T &);
-    virtual bool DoTryPop(T &);
-    BSTCommonMessageQueue(const BSTCommonMessageQueue<T> &);
-public:
-    BSTCommonMessageQueue();
-    virtual ~BSTCommonMessageQueue();
-    virtual bool Push(const T & aMessage);
-    virtual bool TryPush(const T & aMessage);
-    virtual bool Pop(T & aMessage);
-    virtual bool TryPop(T & aMessage);
+
+    BSTCommonMessageQueue() : uiLock(0) {}
+    virtual ~BSTCommonMessageQueue() {}
+
+    virtual bool Push(const T &aMessage);
+    virtual bool TryPush(const T &aMessage);
+    virtual bool Pop(T &aMessage);
+    virtual bool TryPop(T &aMessage);
+
 protected:
     bool TryLock() const;
     void Unlock() const;
+
 private:
-    const BSTCommonMessageQueue<T> & operator=(const BSTCommonMessageQueue<T> &);
-    unsigned int uiLock;
+    virtual bool DoTryPush(const T &aMessage) { return false; }
+    virtual bool DoTryPop(T &aMessage) { return false; }
+
+    BSTCommonMessageQueue(const BSTCommonMessageQueue<T> &);
+    const BSTCommonMessageQueue<T> &operator=(const BSTCommonMessageQueue<T> &);
+
+    mutable unsigned int uiLock;
 };
 
-template <class T, int U>
+template <class T>
+bool BSTCommonMessageQueue<T>::Push(const T &aMessage) {
+    while (!TryLock())
+        ;
+    bool bPushed = DoTryPush(aMessage);
+    Unlock();
+    return bPushed;
+}
+
+template <class T>
+bool BSTCommonMessageQueue<T>::Pop(T &aMessage) {
+    while (!TryLock())
+        ;
+    bool bPopped = DoTryPop(aMessage);
+    Unlock();
+    return bPopped;
+}
+
+template <class T>
+bool BSTCommonMessageQueue<T>::TryPush(const T &aMessage) {
+    if (!TryLock())
+        return false;
+    bool bPushed = DoTryPush(aMessage);
+    Unlock();
+    return bPushed;
+}
+
+template <class T>
+bool BSTCommonMessageQueue<T>::TryPop(T &aMessage) {
+    if (!TryLock())
+        return false;
+    bool bPopped = DoTryPop(aMessage);
+    Unlock();
+    return bPopped;
+}
+
+template <class T>
+bool BSTCommonMessageQueue<T>::TryLock() const {
+    bool bLocked = _InterlockedCompareExchange((volatile long *)&uiLock, 1, 0) == 0;
+    if (bLocked)
+        _mm_mfence();
+    return bLocked;
+}
+
+template <class T>
+void BSTCommonMessageQueue<T>::Unlock() const {
+    _mm_mfence();
+    _InterlockedCompareExchange((volatile long *)&uiLock, 0, 1);
+}
+
+// A queue of at most Size messages, without locks.
+template <class T, int Size>
 class BSTCommonStaticMessageQueue : public BSTMessageQueue<T> {
 public:
     typedef T MessageType;
-    typedef BSTLocklessQueue::ObjMultiProdCons<T, U, 0> LLQueueType;
-private:
-    BSTCommonStaticMessageQueue(const BSTCommonStaticMessageQueue<T, U> &);
-public:
+    typedef BSTLocklessQueue::ObjMultiProdCons<T, Size, 0> LLQueueType;
+
     BSTCommonStaticMessageQueue();
     virtual ~BSTCommonStaticMessageQueue();
-    virtual bool Push(const T & aMessage);
-    virtual bool TryPush(const T & aMessage);
-    virtual bool Pop(T & aMessage);
-    virtual bool TryPop(T & aMessage);
-    unsigned int QCount() const;
+
+    virtual bool Push(const T &aMessage);
+    virtual bool TryPush(const T &aMessage);
+    virtual bool Pop(T &aMessage);
+    virtual bool TryPop(T &aMessage);
+
+    unsigned int QCount() const { return pLLQueue->GetNumQueuedElements(); }
+
+    template <class Functor>
+    void ForEach(Functor &aFunctor) const;
+
 private:
-    BSTCommonStaticMessageQueue<T, U> & operator=(const BSTCommonStaticMessageQueue<T, U> &);
-    // TODO QueueBuffer: its type differs between instantiations, such as char[7168]
-    BSTLocklessQueue::ObjMultiProdCons<T, U, 0> * pLLQueue;
+    BSTCommonStaticMessageQueue(const BSTCommonStaticMessageQueue<T, Size> &);
+    BSTCommonStaticMessageQueue<T, Size> &operator=(const BSTCommonStaticMessageQueue<T, Size> &);
+
+    __declspec(align(128)) char QueueBuffer[sizeof(LLQueueType)];
+    LLQueueType *pLLQueue;
 };
 
+template <class T, int Size>
+BSTCommonStaticMessageQueue<T, Size>::BSTCommonStaticMessageQueue() {
+    pLLQueue = new (QueueBuffer) LLQueueType;
+}
+
+template <class T, int Size>
+BSTCommonStaticMessageQueue<T, Size>::~BSTCommonStaticMessageQueue() {
+    pLLQueue = nullptr;
+}
+
+template <class T, int Size>
+bool BSTCommonStaticMessageQueue<T, Size>::TryPush(const T &aMessage) {
+    T *pMessage = pLLQueue->AllocObject();
+    bool bPushed = pMessage != nullptr;
+    if (bPushed)
+        pLLQueue->Produce(new (pMessage) T(aMessage));
+    return bPushed;
+}
+
+template <class T, int Size>
+bool BSTCommonStaticMessageQueue<T, Size>::Push(const T &aMessage) {
+    return TryPush(aMessage);
+}
+
+template <class T, int Size>
+bool BSTCommonStaticMessageQueue<T, Size>::TryPop(T &aMessage) {
+    T *pMessage = pLLQueue ? pLLQueue->Consume() : nullptr;
+    bool bPopped = pMessage != nullptr;
+    if (bPopped) {
+        aMessage = *pMessage;
+        pMessage->~T();
+        pLLQueue->FreeObject(pMessage);
+    }
+    return bPopped;
+}
+
+template <class T, int Size>
+bool BSTCommonStaticMessageQueue<T, Size>::Pop(T &aMessage) {
+    return TryPop(aMessage);
+}
+
+// Takes each message out and puts it back at the end: the order is the same again after all of them.
+template <class T, int Size>
+template <class Functor>
+void BSTCommonStaticMessageQueue<T, Size>::ForEach(Functor &aFunctor) const {
+    int iCount = QCount();
+    bool bContinue = true;
+    for (; iCount && bContinue; --iCount) {
+        T *pMessage = pLLQueue->Consume();
+        bContinue = false;
+        if (pMessage) {
+            bContinue = aFunctor(*pMessage);
+            pLLQueue->Produce(pMessage);
+        }
+    }
+
+    bool bMore = true;
+    while (iCount-- && bMore) {
+        T *pMessage = pLLQueue->Consume();
+        bMore = pMessage != nullptr;
+        if (bMore)
+            pLLQueue->Produce(pMessage);
+    }
+}
+
+// A linked list, whose elements come from a free list.
 template <class T>
 class BSTCommonLLMessageQueue : public BSTCommonMessageQueue<T> {
 public:
     typedef T MessageType;
     typedef BSTFreeListElem<T> ElemType;
-private:
-    BSTCommonLLMessageQueue(const BSTCommonLLMessageQueue<T> & apFreeList);
-public:
-    BSTCommonLLMessageQueue(BSTFreeList<T> * apFreeList);
-    BSTCommonLLMessageQueue();
+
+    BSTCommonLLMessageQueue() : pFreeList(nullptr), pHead(nullptr), ppTail(&pHead) {}
+    BSTCommonLLMessageQueue(BSTFreeList<T> *apFreeList) : pFreeList(apFreeList), pHead(nullptr), ppTail(&pHead) {}
     virtual ~BSTCommonLLMessageQueue();
-    void SetFreeList(BSTFreeList<T> *);
+
+    void SetFreeList(BSTFreeList<T> *apFreeList) { pFreeList = apFreeList; }
+
+    template <class Functor>
+    void ForEach(Functor &aFunctor) const;
+
 private:
-    const BSTCommonLLMessageQueue<T> & operator=(const BSTCommonLLMessageQueue<T> &);
-    virtual bool DoTryPush(const T & aMessage);
-    virtual bool DoTryPop(T & aMessage);
-    BSTFreeList<T> * pFreeList;
-    BSTFreeListElem<T> * pHead;
-    BSTFreeListElem<T> ** ppTail;
+    BSTCommonLLMessageQueue(const BSTCommonLLMessageQueue<T> &);
+    const BSTCommonLLMessageQueue<T> &operator=(const BSTCommonLLMessageQueue<T> &);
+
+    virtual bool DoTryPush(const T &aMessage);
+    virtual bool DoTryPop(T &aMessage);
+
+    BSTFreeList<T> *pFreeList;
+    ElemType *pHead;
+    ElemType **ppTail;
 };
+
+template <class T>
+BSTCommonLLMessageQueue<T>::~BSTCommonLLMessageQueue() {
+    T message;
+    while (this->Pop(message))
+        ;
+}
+
+template <class T>
+template <class Functor>
+void BSTCommonLLMessageQueue<T>::ForEach(Functor &aFunctor) const {
+    while (!this->TryLock())
+        ;
+    for (ElemType *pElem = pHead; pElem; pElem = pElem->pNext)
+        aFunctor(pElem->Elem());
+    this->Unlock();
+}
+
+template <class T>
+bool BSTCommonLLMessageQueue<T>::DoTryPush(const T &aMessage) {
+    ElemType *pElem = nullptr;
+    if (!pFreeList || !pFreeList->Allocate(pElem, aMessage))
+        return false;
+    if (!pHead)
+        ppTail = &pHead;
+    *ppTail = pElem;
+    pElem->pNext = nullptr;
+    ppTail = &pElem->pNext;
+    return true;
+}
+
+template <class T>
+bool BSTCommonLLMessageQueue<T>::DoTryPop(T &aMessage) {
+    ElemType *pElem = pHead;
+    if (!pElem)
+        return false;
+    aMessage = pElem->Elem();
+    pHead = pElem->pNext;
+    pFreeList->Free(pElem);
+    return true;
+}
 
 template <class T>
 struct BSScrapHeapQueueElem {
     typedef BSScrapHeapQueueElem<T> ElemType;
-    // TODO BSScrapHeapQueueElem: DEPENDENT BSScrapHeapQueueElem(const BSScrapHeapQueueElem<T> &)
-    // TODO BSScrapHeapQueueElem: DEPENDENT BSScrapHeapQueueElem()
-    // TODO ~BSScrapHeapQueueElem: DEPENDENT ~BSScrapHeapQueueElem()
+
+    BSScrapHeapQueueElem() : pNext(nullptr) {}
+    ~BSScrapHeapQueueElem() {}
+
 private:
-    const BSScrapHeapQueueElem<T> & operator=(const BSScrapHeapQueueElem<T> &);
+    BSScrapHeapQueueElem(const BSScrapHeapQueueElem<T> &);
+    const BSScrapHeapQueueElem<T> &operator=(const BSScrapHeapQueueElem<T> &);
+
 public:
-    BSScrapHeapQueueElem<T> * pNext;
+    BSScrapHeapQueueElem<T> *pNext;
     T Elem;
 };
 
+// A linked list, whose elements come from a scrap heap.
 template <class T>
 class BSTCommonScrapHeapMessageQueue : public BSTCommonMessageQueue<T> {
 public:
     typedef T MessageType;
     typedef BSScrapHeapQueueElem<T> ElemType;
-    // TODO BSTCommonScrapHeapMessageQueue: DEPENDENT BSTCommonScrapHeapMessageQueue(const BSTCommonScrapHeapMessageQueue<T> &)
-    // TODO BSTCommonScrapHeapMessageQueue: DEPENDENT BSTCommonScrapHeapMessageQueue(ScrapHeap *)
-    // TODO BSTCommonScrapHeapMessageQueue: DEPENDENT BSTCommonScrapHeapMessageQueue()
-    // TODO ~BSTCommonScrapHeapMessageQueue: DEPENDENT ~BSTCommonScrapHeapMessageQueue()
-    // TODO SetScrapHeap: DEPENDENT SetScrapHeap(ScrapHeap *)
-    // TODO QEmpty: DEPENDENT QEmpty()
+
+    BSTCommonScrapHeapMessageQueue() : pScrapHeap(nullptr), pHead(nullptr), ppTail(&pHead) {}
+    BSTCommonScrapHeapMessageQueue(ScrapHeap *apScrapHeap) : pScrapHeap(apScrapHeap), pHead(nullptr), ppTail(&pHead) {}
+    virtual ~BSTCommonScrapHeapMessageQueue();
+
+    void SetScrapHeap(ScrapHeap *apScrapHeap) { pScrapHeap = apScrapHeap; }
+    bool QEmpty() const { return pHead == nullptr; }
+
 private:
-    const BSTCommonScrapHeapMessageQueue<T> & operator=(const BSTCommonScrapHeapMessageQueue<T> &);
-    // TODO DoTryPush: DEPENDENT DoTryPush(const T &)
-    // TODO DoTryPop: DEPENDENT DoTryPop(T &)
-    ScrapHeap * pScrapHeap;
-    BSScrapHeapQueueElem<T> * pHead;
-    BSScrapHeapQueueElem<T> ** ppTail;
+    BSTCommonScrapHeapMessageQueue(const BSTCommonScrapHeapMessageQueue<T> &);
+    const BSTCommonScrapHeapMessageQueue<T> &operator=(const BSTCommonScrapHeapMessageQueue<T> &);
+
+    virtual bool DoTryPush(const T &aMessage);
+    virtual bool DoTryPop(T &aMessage);
+
+    ScrapHeap *pScrapHeap;
+    ElemType *pHead;
+    ElemType **ppTail;
 };
+
+template <class T>
+BSTCommonScrapHeapMessageQueue<T>::~BSTCommonScrapHeapMessageQueue() {
+    T message;
+    while (this->Pop(message))
+        ;
+}
+
+template <class T>
+bool BSTCommonScrapHeapMessageQueue<T>::DoTryPush(const T &aMessage) {
+    ElemType *pElem = new (pScrapHeap->Allocate(sizeof(ElemType), 8)) ElemType;
+    pElem->Elem = aMessage;
+    if (!pHead)
+        ppTail = &pHead;
+    *ppTail = pElem;
+    pElem->pNext = nullptr;
+    ppTail = &pElem->pNext;
+    return true;
+}
+
+template <class T>
+bool BSTCommonScrapHeapMessageQueue<T>::DoTryPop(T &aMessage) {
+    ElemType *pElem = pHead;
+    if (!pElem)
+        return false;
+    aMessage = pElem->Elem;
+    pHead = pElem->pNext;
+    pElem->~ElemType();
+    pScrapHeap->Deallocate(pElem);
+    return true;
+}

@@ -3,27 +3,27 @@
 class hkClass;
 class hkClassMember;
 
-namespace `anonymous-namespace' {
+namespace  {
 
 template <class T>
 struct ObjectCopier_DummyArray {
-    T * data;
+    T *data;
     int size;
     int capAndFlags;
 };
 
 struct ObjectCopier_DummyHomogeneousArray {
-    hkClass * klass;  // 0x0
-    void * data;  // 0x8
-    int size;  // 0x10
+    hkClass *klass;
+    void *data;
+    int size;
 };
 
 struct RelArrayFixup {
-    const hkClassMember * memberIn;  // 0x0
-    const hkClassMember * memberOut;  // 0x8
-    int position;  // 0x10
-    const void * pointer;  // 0x18
-    unsigned short size;  // 0x20
+    const hkClassMember *memberIn;
+    const hkClassMember *memberOut;
+    int position;
+    const void *pointer;
+    unsigned short size;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

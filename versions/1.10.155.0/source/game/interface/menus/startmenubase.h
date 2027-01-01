@@ -89,37 +89,37 @@ public:
     virtual ~StartMenuBase();
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     virtual void MapCodeObjectFunctions();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void PreDisplay();
     static bool QQuittingToMainMenu();
-    static void InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> & arBlacklist);
+    static void InitialGetBlacklistCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID, const BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &arBlacklist);
 protected:
     bool GetHasSavedGames() const;
-    void OnSaveLoadPress(Scaleform::GFx::Value & arSaveList, unsigned char auiBatchSize, bool aSetContinueCharacter);
+    void OnSaveLoadPress(Scaleform::GFx::Value &arSaveList, unsigned char auiBatchSize, bool aSetContinueCharacter);
     static void PopulateSaveLoadList();
     static void PopulateSaveLoadListForContinueCharacter();
-    void PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::Value & arSaveEntry);
-    void CheckForValidSavedGame(Scaleform::GFx::Value & arSavePanel, int aiSaveIndex);
+    void PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::Value &arSaveEntry);
+    void CheckForValidSavedGame(Scaleform::GFx::Value &arSavePanel, int aiSaveIndex);
     void OnDisabledLoadPress();
-    bool QGameDataReady() const;
-    void SendGameplayOptions(Scaleform::GFx::Value & arOptionArray);
-    void SendDisplayOptions(Scaleform::GFx::Value & arOptionArray);
-    void SendAudioOptions(Scaleform::GFx::Value & arOptionArray);
+    bool QGameDataReady() const { return GameDataReady; }
+    void SendGameplayOptions(Scaleform::GFx::Value &arOptionArray);
+    void SendDisplayOptions(Scaleform::GFx::Value &arOptionArray);
+    void SendAudioOptions(Scaleform::GFx::Value &arOptionArray);
     void OnSettingsValueChange(unsigned int auiSettingID, double adNewValue);
-    void SendInputMappings(Scaleform::GFx::Value & arEntryList);
-    void StartRemapMode(const char * astrRemapEventName, Scaleform::GFx::Value & arEntryList);
+    void SendInputMappings(Scaleform::GFx::Value &arEntryList);
+    void StartRemapMode(const char *astrRemapEventName, Scaleform::GFx::Value &arEntryList);
     void StopRemapMode();
     void UpdateRemapMode();
     void CleanUpInputMapping();
     void SaveControls();
     void ResetControlsToDefaults();
     static bool QIsInRemapMode();
-    virtual void HandleEvent(const ThumbstickEvent * apEvent);
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
+    virtual void HandleEvent(const ThumbstickEvent *apEvent);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
     void OnRightStickInput(float afXDelta, float afYDelta);
     void ModManager_MapCodeObjectFunctions();
-    void ModManager_Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    void ModManager_Call(const Scaleform::GFx::FunctionHandler::Params &params);
     void UpdateModManager();
     void UpdateModManager_RenderLock();
     bool ShouldUpdateModManager();
@@ -129,52 +129,52 @@ protected:
     void SaveSettings();
     DifficultyLevel GetMenuDifficultyLevel();
     void InitializeMovie();
-    void SetUpPanelBackground(BSGFxShaderFXTarget & arPanel);
-    HUDColorTypes GetColorType() const;
-    BackgroundColorTypes GetBackgroundColorType() const;
-    static StartMenuBase * pMenu_S;
+    void SetUpPanelBackground(BSGFxShaderFXTarget &arPanel);
+    HUDColorTypes GetColorType() const { return HUDColorTypes::PLAYER_SET_COLOR; }
+    BackgroundColorTypes GetBackgroundColorType() const { return BackgroundColorTypes::PLAYER_SET_COLOR; }
+    static StartMenuBase *pMenu_S;
 private:
     static bool QuittingToMainMenu;
     static unsigned int DLC_DataVersion;
 protected:
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMainPanel;  // 0xe0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pVersionText;  // 0xe8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMainPanelBackground;  // 0xf0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelBackground;  // 0xf8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelBrackets;  // 0x100
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelList;  // 0x108
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelPlayerInfo;  // 0x110
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pConfirmText;  // 0x118
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLevelText;  // 0x120
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pPlaytimeText;  // 0x128
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLocationText;  // 0x130
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLevelMeter;  // 0x138
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pModsLoadedText;  // 0x140
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingsCategoryList;  // 0x148
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingsList;  // 0x150
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCList;  // 0x158
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadingIcon;  // 0x160
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pColorReference;  // 0x168
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSplashScreenText;  // 0x170
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pControlsPanel;  // 0x178
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpPanelBackground;  // 0x180
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpListBackground;  // 0x188
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagPanel;  // 0x190
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagText;  // 0x198
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagIcon;  // 0x1a0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBethesdaLogo;  // 0x1a8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCharacterSelectList;  // 0x1b0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pRemapPrompt;  // 0x1b8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingGuideText;  // 0x1c0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBlackBackground;  // 0x1c8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pModManager;  // 0x1d0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCImageSizer;  // 0x1d8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCPanelBrackets;  // 0x1e0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoginObj;  // 0x1e8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMotD;  // 0x1f0
-    BSTOptional<DifficultyLevel> CurrentDisplayDifficultyLevel;  // 0x1f8
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMainPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pVersionText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMainPanelBackground;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelBackground;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelBrackets;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelList;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadPanelPlayerInfo;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pConfirmText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLevelText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pPlaytimeText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLocationText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLevelMeter;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pModsLoadedText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingsCategoryList;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingsList;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCList;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoadingIcon;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pColorReference;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSplashScreenText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pControlsPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpPanelBackground;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHelpListBackground;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pGamerTagIcon;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBethesdaLogo;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCharacterSelectList;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pRemapPrompt;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pSettingGuideText;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pBlackBackground;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pModManager;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCImageSizer;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDLCPanelBrackets;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pLoginObj;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pMotD;
+    BSTOptional<DifficultyLevel> CurrentDisplayDifficultyLevel;
 private:
-    Scaleform::GFx::Value SaveLoadPanelObj;  // 0x200
-    bool GameDataReady;  // 0x220
-    bool bControlsChanged;  // 0x221
+    Scaleform::GFx::Value SaveLoadPanelObj;
+    bool GameDataReady;
+    bool bControlsChanged;
 };

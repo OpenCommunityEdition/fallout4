@@ -6,21 +6,21 @@ class hknpMotion;
 class hknpMotionProperties;
 class hknpSolverSumVelocity;
 
-template <int T>
+template <int N>
 struct MaxAccelerationCalculator {
-    const hknpSolverSumVelocity * m_sumVels;
-    const hknpMotion ** m_motions;
+    const hknpSolverSumVelocity *m_sumVels;
+    const hknpMotion **m_motions;
     hkSimdFloat32 m_frameInvDeltaTime;
-    hkMxVector<T> m_maxDeltaVel;
-    hkMxVector<T> m_linearVelocityCage;
+    hkMxVector<N> m_maxDeltaVel;
+    hkMxVector<N> m_linearVelocityCage;
 };
 
-template <int T>
+template <int N>
 struct GatherMotionIdsAndProperties {
-    // TODO m_motionIds: its type differs between instantiations, such as ?
-    // TODO m_motionIdsIn: its type differs between instantiations, such as ?
-    hknpMotion * m_motions[4];
-    const hknpMotionProperties * m_motionProperties[4];
-    hknpMotion * m_allMotions;
-    const hknpMotionProperties * m_allMotionProperties;
+    int m_motionIds[4];
+    hknpMotion *m_motions[4];
+    const hknpMotionProperties *m_motionProperties[4];
+    const int *m_motionIdsIn;
+    hknpMotion *m_allMotions;
+    const hknpMotionProperties *m_allMotionProperties;
 };

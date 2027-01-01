@@ -8,7 +8,7 @@ enum SeekMode {
     END,
 };
 
-}  // namespace BSStorageDefs
+}
 
 enum ARCHIVE_TYPE {
     ARCHIVE_TYPE_ALL = 0xffff,

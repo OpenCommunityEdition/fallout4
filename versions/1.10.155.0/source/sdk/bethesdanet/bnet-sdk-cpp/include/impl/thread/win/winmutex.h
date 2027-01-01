@@ -12,7 +12,7 @@ public:
     void lock();
     void unlock();
 private:
-    _RTL_CRITICAL_SECTION m_criticalSection;  // 0x0
+    _RTL_CRITICAL_SECTION m_criticalSection;
 };
 
 }  // namespace _impl

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -17,7 +18,7 @@ class hkbContext;
 class hkbGeneratorOutput;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 class hkbBlenderGenerator : public hkbGenerator {
 public:
@@ -33,31 +34,30 @@ public:
     };
     struct ChildInternalState {
         static const hkClass & staticClass();
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ChildInternalState);
         char operator==(const hkTrait::TraitBool<1> &) const;
-        ChildInternalState(hkFinishLoadedObjectFlag);
+        ChildInternalState(hkFinishLoadedObjectFlag flag) {}
         ChildInternalState();
         static const hkInternalClassMember Members[0];
         hkBool m_isActive;  // 0x0
         hkBool m_syncNextFrame;  // 0x1
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBlenderGenerator);
     static const hkClass & staticClass();
-    hkbBlenderGenerator(hkFinishLoadedObjectFlag);
+
+    hkbBlenderGenerator(hkFinishLoadedObjectFlag flag)
+        : hkbGenerator(flag), m_children(flag), m_childrenInternalStates(flag), m_sortedChildren(flag) {}
+
 protected:
     hkbBlenderGenerator(const hkbBlenderGenerator &);
 public:
-    hkbBlenderGenerator();
+
+    hkbBlenderGenerator()
+        : hkbGenerator(HKB_NODE_TYPE_BLENDER_GENERATOR), m_referencePoseWeightThreshold(0.0f), m_blendParameter(0.0f),
+          m_minCyclicBlendParameter(0.0f), m_maxCyclicBlendParameter(1.0f), m_indexOfSyncMasterChild(-1), m_flags(0),
+          m_subtractLastChild(false), m_endIntervalWeight(0.0f), m_numActiveChildren(0), m_beginIntervalIndex(0), m_endIntervalIndex(0),
+          m_initSync(false), m_doSubtractiveBlend(false) {}
+
     virtual ~hkbBlenderGenerator();
     virtual void collectBindables(hkbBindableCollector &);
     virtual void activate(const hkbContext &);
@@ -85,7 +85,7 @@ public:
     virtual void getInternalState(hkReferencedObject &) const;
     virtual void setInternalState(const hkReferencedObject &);
     hkbBlenderGeneratorChild * getChild(int) const;
-    void publicComputeEndInterval();
+    void publicComputeEndInterval() { computeEndInterval(); }
 private:
     bool updateChildrenActiveFlags();
     void computeEndInterval();

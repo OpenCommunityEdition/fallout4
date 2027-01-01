@@ -9,7 +9,10 @@ struct BSExternalServerStatusInfo {
         Unknown,
     };
     BSExternalServerStatusInfo();
-    void Reset();
+    void Reset() {
+        eCreationClubStatus = Unknown;
+        eModsStatus = Unknown;
+    }
     BSPlatform::BSExternalServerStatusInfo::Status eCreationClubStatus;  // 0x0
     BSPlatform::BSExternalServerStatusInfo::Status eModsStatus;  // 0x4
 };

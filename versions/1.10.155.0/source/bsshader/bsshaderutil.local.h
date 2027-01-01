@@ -16,7 +16,7 @@ public:
     BSOStream * pout;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RetrieveShadowFlagFunctor {
 public:
@@ -29,7 +29,7 @@ private:
     bool bShadowCasterFound;  // 0x1
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class DoEnableWeaponBlood {
 public:

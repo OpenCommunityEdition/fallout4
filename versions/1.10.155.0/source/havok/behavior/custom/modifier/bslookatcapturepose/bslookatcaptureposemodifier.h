@@ -16,17 +16,12 @@ template <class T, class U, class V> class hkPointerMap;
 
 class BSLookAtCapturePoseModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSLookAtCapturePoseModifier);
     static const hkClass & staticClass();
 protected:
     BSLookAtCapturePoseModifier(const BSLookAtCapturePoseModifier &);
 public:
-    BSLookAtCapturePoseModifier(hkFinishLoadedObjectFlag);
+    BSLookAtCapturePoseModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     BSLookAtCapturePoseModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include <objidl.h>
 
 struct D3DXMATRIX;
 struct D3DXVECTOR4;

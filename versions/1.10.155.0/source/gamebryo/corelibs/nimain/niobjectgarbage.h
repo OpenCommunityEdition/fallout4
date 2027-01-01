@@ -1,15 +1,15 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 class BSSpinLock;
 class NiRefObject;
 struct BSTObjectArenaHeapAlloc;
 template <class T, class U, int V> class BSTObjectArena;
-template <class T> class NiPointer;
 
 class NiObjectGarbage {
 public:
     static void Init(float afTime);
-    static bool Add(const NiPointer<NiRefObject> & apObject);
+    static bool Add(const NiPointer<NiRefObject> &apObject);
     static void Update();
     static void ClearAll(bool abTryLock);
     static bool IsEmpty();

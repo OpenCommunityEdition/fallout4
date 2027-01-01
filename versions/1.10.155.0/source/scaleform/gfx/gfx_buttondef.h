@@ -37,7 +37,7 @@ public:
     bool IsDown() const;
     bool IsOver() const;
     bool IsUp() const;
-    unsigned char GetFlags() const;
+    unsigned char GetFlags() const { return Flags; }
     Scaleform::Render::Matrix2x4<float> ButtonMatrix;  // 0x0
     Scaleform::Render::Cxform ButtonCxform;  // 0x20
     Scaleform::Ptr<Scaleform::Render::FilterSet> pFilters;  // 0x40
@@ -58,14 +58,14 @@ class ButtonDef : public Scaleform::GFx::CharacterDef {
 public:
     ButtonDef();
     virtual ~ButtonDef();
-    void InitEmptyButtonDef();
+    void InitEmptyButtonDef() { }
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Button; }
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     void SetScale9Grid(const Scaleform::Render::Rect<float> &);
     Scaleform::Render::Rect<float> GetScale9Grid() const;
     bool HasScale9Grid() const;
-    virtual unsigned int GetResourceTypeCode() const;
+    virtual unsigned int GetResourceTypeCode() const { return 0x8100; }
     const Scaleform::GFx::ButtonRecord & GetRecordAt(unsigned __int64) const;
     unsigned __int64 GetRecordsCount() const;
     const Scaleform::GFx::ButtonActionBase * GetButtonAction(unsigned __int64) const;

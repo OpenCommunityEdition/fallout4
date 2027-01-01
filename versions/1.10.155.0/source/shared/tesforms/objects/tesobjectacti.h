@@ -33,16 +33,16 @@ namespace TESObjectACTIDefs { struct RadioReceiverData; }
 namespace TESObjectACTIDefs {
 
 struct RadioReceiverData {
-    RadioReceiverData(float afFreq, float afVolume, BGSSoundOutput * apOutputOverride, bool abActive, bool aNoStatic);
+    RadioReceiverData(float afFreq, float afVolume, BGSSoundOutput *apOutputOverride, bool abActive, bool aNoStatic);
     RadioReceiverData();
-    bool operator==(const TESObjectACTIDefs::RadioReceiverData & arOther) const;
-    bool operator!=(const TESObjectACTIDefs::RadioReceiverData & arOther) const;
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    BGSSoundOutput * pOutputOverride;  // 0x0
-    float fFrequency;  // 0x8
-    float fVolume;  // 0xc
-    bool bActive;  // 0x10
-    bool NoStatic;  // 0x11
+    bool operator==(const TESObjectACTIDefs::RadioReceiverData &arOther) const;
+    bool operator!=(const TESObjectACTIDefs::RadioReceiverData &arOther) const;
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    BGSSoundOutput *pOutputOverride;
+    float fFrequency;
+    float fVolume;
+    bool bActive;
+    bool NoStatic;
 };
 
 }  // namespace TESObjectACTIDefs
@@ -60,8 +60,8 @@ public:
     virtual ~TESObjectACTI();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
-    void LoadActivatorData(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
+    void LoadActivatorData(TESFile *apFile);
     virtual void InitItemImpl();
     void InitActivatorData();
     void SetDangerous(bool abVal);
@@ -72,50 +72,50 @@ public:
     bool GetNonPipboyRadio();
     void SetNoVoiceFilter(bool);
     bool GetNoVoiceFilter();
-    static bool IsSwitch(const TESForm * apForm);
-    const TESCondition * GetConditions() const;
-    TESCondition * GetConditions();
-    virtual TESWaterForm * GetWaterType() const;
-    void SetWaterType(TESWaterForm * pWat);
-    static bool GetCanInteract(TESObjectREFR & arActorRef, TESObjectREFR & arActivatorRef);
+    static bool IsSwitch(const TESForm *apForm);
+    const TESCondition *GetConditions() const;
+    TESCondition *GetConditions();
+    virtual TESWaterForm *GetWaterType() const { return pWaterForm; }
+    void SetWaterType(TESWaterForm *pWat) { pWaterForm = pWat; }
+    static bool GetCanInteract(TESObjectREFR &arActorRef, TESObjectREFR &arActivatorRef);
     virtual unsigned int GetFullNameLength() const;
-    virtual const char * GetFullName() const;
+    virtual const char *GetFullName() const;
     virtual bool IsHeadingMarker() const;
-    virtual bool GetPlayable(const TBO_InstanceData *) const;
+    virtual bool GetPlayable(const TBO_InstanceData *) const { return true; }
     virtual bool IsHeadtrackMarker() const;
-    virtual bool Activate(TESObjectREFR * apItemActivated, TESObjectREFR * apActionRef, TESBoundObject * apObjecttoGet, int aicount);
-    bool GetActivateOverrideText(BGSLocalizedString & arOutString) const;
-    virtual bool GetActivateText(TESObjectREFR * apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> & arstrResultString);
-    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor * apActor, bool abOwned, TESObjectREFR * apItemActivated, float afMoralityMult) const;
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    BGSSoundDescriptorForm * GetLoopingSound();
-    void SetLoopingSound(BGSSoundDescriptorForm * apSound);
-    BGSSoundDescriptorForm * GetActivateSound();
-    void SetActivateSound(BGSSoundDescriptorForm * apSound);
-    bool CheckFlag(TESObjectACTI::ActiFlags aeFlag) const;
+    virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjecttoGet, int aicount);
+    bool GetActivateOverrideText(BGSLocalizedString &arOutString) const;
+    virtual bool GetActivateText(TESObjectREFR *apItemActivated, BSStringT<char, -1, DynamicMemoryManagementPol> &arstrResultString);
+    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *apActor, bool abOwned, TESObjectREFR *apItemActivated, float afMoralityMult) const;
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    BGSSoundDescriptorForm *GetLoopingSound() { return pSoundLoop; }
+    void SetLoopingSound(BGSSoundDescriptorForm *apSound) { pSoundLoop = apSound; }
+    BGSSoundDescriptorForm *GetActivateSound() { return pSoundActivate; }
+    void SetActivateSound(BGSSoundDescriptorForm *apSound) { pSoundActivate = apSound; }
+    bool CheckFlag(TESObjectACTI::ActiFlags aeFlag) const { return (aeFlag & uiFlags) != 0; }
     void SetFlag(TESObjectACTI::ActiFlags aeFlag, bool abVal);
     virtual bool IsWater() const;
-    bool QIsProceduralWater() const;
+    bool QIsProceduralWater() const { return (uiFlags >> 2) & 1; }
     void SetIsProceduralWater(bool abSet);
-    bool QIsLODWater() const;
+    bool QIsLODWater() const { return (uiFlags >> 3) & 1; }
     void SetIsLODWater(bool abSet);
-    bool QNoDisplacement() const;
+    bool QNoDisplacement() const { return uiFlags & 1; }
     void SetNoDisplacement(bool);
-    virtual bool GetIgnoredBySandbox() const;
-    bool QIsRadio() const;
+    virtual bool GetIgnoredBySandbox() const { return (uiFlags >> 1) & 1; }
+    bool QIsRadio() const { return (uiFlags >> 4) & 1; }
     void SetIsRadio(bool);
-    void QReceiverData(TESObjectACTIDefs::RadioReceiverData & arOutData) const;
+    void QReceiverData(TESObjectACTIDefs::RadioReceiverData &arOutData) const;
     float QRadioFrequency() const;
     float QRadioVolume() const;
     bool QRadioStartsActive() const;
     bool GetRadioDoesntPlayStatic() const;
-    BGSSoundOutput * QRadioOutputOverride() const;
+    BGSSoundOutput *QRadioOutputOverride() const;
     static void ClearStaticData();
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = ACTI_ID;
 protected:
-    BGSSoundDescriptorForm * pSoundLoop;  // 0x128
-    BGSSoundDescriptorForm * pSoundActivate;  // 0x130
-    TESWaterForm * pWaterForm;  // 0x138
-    unsigned short uiFlags;  // 0x140
+    BGSSoundDescriptorForm *pSoundLoop;
+    BGSSoundDescriptorForm *pSoundActivate;
+    TESWaterForm *pWaterForm;
+    unsigned short uiFlags;
 };

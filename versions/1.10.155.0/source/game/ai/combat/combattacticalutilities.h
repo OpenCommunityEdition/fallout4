@@ -53,13 +53,13 @@ public:
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QSuppressor() const;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QRequester() const;
     unsigned int QRequesterCount() const;
-    const NiPoint3 & QThreatLocation() const;
+    const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     void ClearSuppressor();
     bool CheckReady() const;
     void StartedSuppression();
     bool QUseDialogue() const;
     bool QSelfSuppression() const;
-    CombatSuppressiveFireBehavior::TYPE QType() const;
+    CombatSuppressiveFireBehavior::TYPE QType() const { return eType; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;
@@ -79,19 +79,19 @@ public:
     };
     typedef BSTTuple<float, CombatController *> SuppressorData;
     CombatSuppressiveFireRequest(Actor & arActor, const NiPoint3 & arThreatLocation, const NiPoint3 & arDestination, CombatFlagsT<int> aFlags);
-    Actor * QRequester() const;
-    const NiPoint3 & QRequesterLocation() const;
-    const NiPoint3 & QThreatLocation() const;
+    Actor * QRequester() const { return pActor; }
+    const NiPoint3 & QRequesterLocation() const { return ActorLocation; }
+    const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     float CalculateSuppressorScore(Actor * apSuppressor, const NiPoint3 & arTargetLocation) const;
     void AddSuppressor(float afScore, CombatController * apSuppressorCombatController);
-    const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const;
+    const NiPointer<CombatSuppressiveFireBehavior> & QSuppressiveFireBehavior() const { return spBehavior; }
     const NiPointer<CombatSuppressiveFireBehavior> & CreateSuppressiveFireBehavior(Actor * apSuppressor);
     void SetSuppressiveFireBehavior(CombatSuppressiveFireBehavior * apBehavior);
     bool QFlag(int aFlags) const;
     bool QFlags(int) const;
     void SetFlag(int aFlags, bool abValue);
 protected:
-    BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator> & QSuppressorArray();
+    BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator> & QSuppressorArray() { return SuppressorArray; }
     BSTArray<BSTTuple<float, CombatController *>, BSTArrayHeapAllocator> SuppressorArray;  // 0x0
     Actor * pActor;  // 0x18
     NiPoint3 ActorLocation;  // 0x20

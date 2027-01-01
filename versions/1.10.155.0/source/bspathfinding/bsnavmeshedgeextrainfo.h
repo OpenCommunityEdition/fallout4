@@ -10,7 +10,13 @@ struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshEdgeExtraInfo {
     BSNavmeshEdgeExtraInfo(const BSNavmeshEdgeExtraInfo & aInfo);
     BSNavmeshEdgeExtraInfo();
-    BSNavmeshEdgeExtraInfo & operator=(const BSNavmeshEdgeExtraInfo & aInfo);
+    BSNavmeshEdgeExtraInfo & operator=(const BSNavmeshEdgeExtraInfo & aInfo) {
+        eType = aInfo.eType;
+        Portal.OtherMeshID = aInfo.Portal.OtherMeshID;
+        Portal.sTriangle = aInfo.Portal.sTriangle;
+        Portal.EdgeIndex = aInfo.Portal.EdgeIndex;
+        return *this;
+    }
     void Clear();
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);

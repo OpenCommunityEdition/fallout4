@@ -24,11 +24,11 @@ public:
     Renderer2DImpl(Scaleform::Render::HAL *);
     virtual ~Renderer2DImpl();
     Scaleform::Render::HAL * GetHAL() const;
-    Scaleform::Render::MeshGenerator * GetMeshGen();
+    Scaleform::Render::MeshGenerator * GetMeshGen() { return &MeshGen; }
     Scaleform::Render::MeshKeyManager * GetMeshKeyManager() const;
     Scaleform::Render::GlyphCache * GetGlyphCache() const;
     Scaleform::Render::StrokeGenerator * GetStrokeGen();
-    const Scaleform::Render::ToleranceParams & GetToleranceParams() const;
+    const Scaleform::Render::ToleranceParams & GetToleranceParams() const { return Tolerances; }
     void SetToleranceParams(const Scaleform::Render::ToleranceParams &);
     Scaleform::Render::MeshCacheConfig * GetMeshCacheConfig() const;
     void SetGlyphCacheParam(const Scaleform::Render::GlyphCacheParams &);
@@ -40,8 +40,8 @@ public:
     void BeginDisplay(Scaleform::Render::Color, const Scaleform::Render::Viewport &);
     void EndDisplay();
     void Draw(Scaleform::Render::TreeRoot *);
-    Scaleform::Render::PrimitiveFillManager & GetPrimitiveFillManager();
-    Scaleform::Render::MatrixPoolImpl::MatrixPool & GetMatrixPool();
+    Scaleform::Render::PrimitiveFillManager & GetPrimitiveFillManager() { return FillManager; }
+    Scaleform::Render::MatrixPoolImpl::MatrixPool & GetMatrixPool() { return MPool; }
     void ForceUpdateImages(Scaleform::Render::ContextImpl::Context *);
 protected:
     virtual void EntryDestroy(Scaleform::Render::ContextImpl::Entry *);

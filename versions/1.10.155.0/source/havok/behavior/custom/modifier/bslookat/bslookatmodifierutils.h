@@ -13,7 +13,7 @@ struct BSLookAtModifierBoneData;
 class BSLookAtModifierUtils {
 public:
     struct LimitAngles {
-        LimitAngles();
+        LimitAngles() : Total(0.0f), FwdNeg(0.0f), FwdPos(0.0f), VertNeg(0.0f), VertPos(0.0f) {}
         void Reset();
         float Total;  // 0x0
         float FwdNeg;  // 0x4
@@ -22,7 +22,7 @@ public:
         float VertPos;  // 0x10
     };
     struct TargetAngles {
-        TargetAngles();
+        TargetAngles() : ForwardPlane(0.0f), VerticalPlane(0.0f) {}
         void Reset();
         float ForwardPlane;  // 0x0
         float VerticalPlane;  // 0x4

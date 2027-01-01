@@ -16,7 +16,9 @@ class IProcedureTreeExecState;
 class PathingRequest;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSProcedureHover : public BGSProcedureTyped<BGSProcedureBase, &kProcedureHoverParamTypes> {
+extern const BGSProcedureParamInfo kProcedureHoverParamTypes[];
+
+class BGSProcedureHover : public BGSProcedureTyped<BGSProcedureBase, kProcedureHoverParamTypes> {
 public:
     BGSProcedureHover();
     virtual ~BGSProcedureHover();

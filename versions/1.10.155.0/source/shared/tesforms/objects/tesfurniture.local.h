@@ -5,16 +5,16 @@
 struct OLD_WorkbenchData {
     OLD_WorkbenchData();
     void Endian();
-    char cType;  // 0x0
-    char cSkill;  // 0x1
+    char cType;
+    char cSkill;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSFurnitureMarkerSaveStruct_BeforeVersion125 {
-    NiPoint3 Position;  // 0x0
-    float Heading;  // 0xc
-    unsigned int ActorMustHaveKeywordID;  // 0x10
+    NiPoint3 Position;
+    float Heading;
+    unsigned int ActorMustHaveKeywordID;
 };
 
 class ServeJailTimeCallback : public IMessageBoxCallback {
@@ -27,4 +27,4 @@ public:
     virtual void operator()(char);
 };
 
-}  // namespace `anonymous-namespace'
+}

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsthashmap.h"
@@ -62,59 +63,59 @@ template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class TESObjectREFRFactory : public IFormFactory {
 public:
     TESObjectREFRFactory();
     virtual ~TESObjectREFRFactory();
-    virtual TESForm * Create();
-    virtual const char * GetFormName() const;
+    virtual TESForm *Create();
+    virtual const char *GetFormName() const;
     virtual ENUM_FORM_ID GetFormID() const;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class FindTextDataFunctor {
-    FindTextDataFunctor(const FindTextDataFunctor & arExtraRef);
+    FindTextDataFunctor(const FindTextDataFunctor &arExtraRef);
 public:
-    FindTextDataFunctor(TESObjectREFR & arExtraRef);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
-    ExtraTextDisplayData * QExtra() const;
+    FindTextDataFunctor(TESObjectREFR &arExtraRef);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
+    ExtraTextDisplayData *QExtra() const;
 private:
-    FindTextDataFunctor & operator=(const FindTextDataFunctor &);
-    TESObjectREFR & rExtraRef;  // 0x0
-    ExtraTextDisplayData * pExtraTextDisplayData;  // 0x8
-    BSContainer::ForEachResult eResult;  // 0x10
+    FindTextDataFunctor &operator=(const FindTextDataFunctor &);
+    TESObjectREFR &rExtraRef;
+    ExtraTextDisplayData *pExtraTextDisplayData;
+    BSContainer::ForEachResult eResult;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BGSHavokSaveData {
     BGSHavokSaveData();
-    BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> TraversedCollisionObjectsA;  // 0x0
-    const TESObjectREFR * pRef;  // 0x40
-    NiAVObject * pObj3D;  // 0x48
-    bhkNPCollisionObject * pCollisionRoot;  // 0x50
-    void * pSaveLoadBuffer;  // 0x58
-    unsigned int ActiveBodyCount;  // 0x60
-    unsigned int InactiveBodyCount;  // 0x64
-    unsigned int KeyframedBodyCount;  // 0x68
-    unsigned int DismemberedBodyCount;  // 0x6c
-    unsigned char Flags;  // 0x70
+    BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> TraversedCollisionObjectsA;
+    const TESObjectREFR *pRef;
+    NiAVObject *pObj3D;
+    bhkNPCollisionObject *pCollisionRoot;
+    void *pSaveLoadBuffer;
+    unsigned int ActiveBodyCount;
+    unsigned int InactiveBodyCount;
+    unsigned int KeyframedBodyCount;
+    unsigned int DismemberedBodyCount;
+    unsigned char Flags;
 };
 
 struct ColObjSaveLoad {
     ColObjSaveLoad(bhkNPCollisionObject &);
     ColObjSaveLoad();
-    NiPoint3 LinVel;  // 0x0
-    NiPoint3 AngVel;  // 0xc
-    bhkNPCollisionObject * pColObj;  // 0x18
-    bool ActiveBody;  // 0x20
-    bool RestoreSetLocal;  // 0x21
-    bool PrevSetLocal;  // 0x22
-    bool ForceNoSync;  // 0x23
+    NiPoint3 LinVel;
+    NiPoint3 AngVel;
+    bhkNPCollisionObject *pColObj;
+    bool ActiveBody;
+    bool RestoreSetLocal;
+    bool PrevSetLocal;
+    bool ForceNoSync;
 };
 
 enum HAVOK_DATA_FLAGS {
@@ -145,7 +146,7 @@ public:
     virtual bool IsStreamable() const;
     virtual bool IsCloneable() const;
 protected:
-    NiPointer<NiTexture> spTexture;  // 0x18
+    NiPointer<NiTexture> spTexture;
 };
 
 class CurrentPlaneCollector {
@@ -156,93 +157,93 @@ public:
 protected:
     static BSFixedString cCurrentPlaneID;
 public:
-    BSScrapArray<NiAVObject *> PlanesA;  // 0x0
-    NiPointer<NiAVObject> spRoot;  // 0x20
+    BSScrapArray<NiAVObject *> PlanesA;
+    NiPointer<NiAVObject> spRoot;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class CullAddonsFunctor {
 public:
     CullAddonsFunctor(bool abCull);
-    BSVisit::BSVisitControl operator()(NiNode * apNode);
+    BSVisit::BSVisitControl operator()(NiNode *apNode);
 private:
-    bool bCull;  // 0x0
+    bool bCull;
 };
 
 namespace RefrAudioUtils {
 
 class RefrLoopingSoundEntry : public BSIntrusiveRefCounted {
 public:
-    RefrLoopingSoundEntry(const BGSSoundDescriptorForm * apSound, float aMaxDistSq, bool aActive);
-    const BGSSoundDescriptorForm * pSound;  // 0x8
-    float MaxDistSq;  // 0x10
-    bool Active;  // 0x14
+    RefrLoopingSoundEntry(const BGSSoundDescriptorForm *apSound, float aMaxDistSq, bool aActive);
+    const BGSSoundDescriptorForm *pSound;
+    float MaxDistSq;
+    bool Active;
 };
 
 }  // namespace RefrAudioUtils
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SAttach {
-    static NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & QAttachMap();
+    static NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &QAttachMap();
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class RemoveOutfitItemsFunctor : public TESObjectREFR::HandleOutfitItemsFunctor {
 public:
-    RemoveOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR & arInventoryOwner);
-    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem & arTuple);
-    virtual BSContainer::ForEachResult operator()(const BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> & arTuple);
+    RemoveOutfitItemsFunctor(unsigned int auiOutfitID, TESObjectREFR &arInventoryOwner);
+    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem &arTuple);
+    virtual BSContainer::ForEachResult operator()(const BSTTuple<TESBoundObject *, TESObjectREFR::HandleOutfitItemsFunctor::SecondData> &arTuple);
 };
 
 class AddCalcedObjectToInventoryFunctor {
     AddCalcedObjectToInventoryFunctor(const AddCalcedObjectToInventoryFunctor &);
 public:
-    AddCalcedObjectToInventoryFunctor(TESObjectREFR & arRef, bool abSilent, TESForm * apLevItemSource);
-    BSContainer::ForEachResult operator()(const CALCED_OBJECT & arObject);
+    AddCalcedObjectToInventoryFunctor(TESObjectREFR &arRef, bool abSilent, TESForm *apLevItemSource);
+    BSContainer::ForEachResult operator()(const CALCED_OBJECT &arObject);
 private:
-    AddCalcedObjectToInventoryFunctor & operator=(const AddCalcedObjectToInventoryFunctor &);
-    TESObjectREFR & rRef;  // 0x0
-    TESForm * pLevItemSource;  // 0x8
-    bool bSilent;  // 0x10
+    AddCalcedObjectToInventoryFunctor &operator=(const AddCalcedObjectToInventoryFunctor &);
+    TESObjectREFR &rRef;
+    TESForm *pLevItemSource;
+    bool bSilent;
 };
 
 class FindOutfitFunctor {
     FindOutfitFunctor(const FindOutfitFunctor &);
 public:
-    FindOutfitFunctor(const BGSOutfit & arOutfit, TESBoundObject * apTargetObj);
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    FindOutfitFunctor(const BGSOutfit &arOutfit, TESBoundObject *apTargetObj);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     bool QFound() const;
 private:
-    FindOutfitFunctor & operator=(const FindOutfitFunctor &);
-    const BGSOutfit & rOutfit;  // 0x0
-    TESBoundObject * pTargetObj;  // 0x8
-    bool bFound;  // 0x10
+    FindOutfitFunctor &operator=(const FindOutfitFunctor &);
+    const BGSOutfit &rOutfit;
+    TESBoundObject *pTargetObj;
+    bool bFound;
 };
 
 class FindEquippedObjectFunctor {
 public:
-    FindEquippedObjectFunctor(TESBoundObject * apObject, BIPED_OBJECT aeBodyPart, ENUM_FORM_ID aeFormType);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    const BGSObjectInstance & QObject() const;
+    FindEquippedObjectFunctor(TESBoundObject *apObject, BIPED_OBJECT aeBodyPart, ENUM_FORM_ID aeFormType);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    const BGSObjectInstance &QObject() const;
 private:
-    TESBoundObject * pObject;  // 0x0
-    BIPED_OBJECT eBodyPart;  // 0x8
-    ENUM_FORM_ID eFormType;  // 0xc
-    BGSObjectInstance Object;  // 0x10
+    TESBoundObject *pObject;
+    BIPED_OBJECT eBodyPart;
+    ENUM_FORM_ID eFormType;
+    BGSObjectInstance Object;
 };
 
 class CompletelyRemoveWornFunctor {
-    CompletelyRemoveWornFunctor(const CompletelyRemoveWornFunctor & arRef);
+    CompletelyRemoveWornFunctor(const CompletelyRemoveWornFunctor &arRef);
 public:
-    CompletelyRemoveWornFunctor(TESObjectREFR & arRef);
-    void operator()(TESBoundObject * apPreviouslyWornObject, const BGSEquipSlot * apEquipSlot);
+    CompletelyRemoveWornFunctor(TESObjectREFR &arRef);
+    void operator()(TESBoundObject *apPreviouslyWornObject, const BGSEquipSlot *apEquipSlot);
 private:
-    CompletelyRemoveWornFunctor & operator=(const CompletelyRemoveWornFunctor &);
-    TESObjectREFR & rRef;  // 0x0
+    CompletelyRemoveWornFunctor &operator=(const CompletelyRemoveWornFunctor &);
+    TESObjectREFR &rRef;
 };
 
 class GetWornMaskVisitor {
@@ -250,52 +251,52 @@ class GetWornMaskVisitor {
 public:
     GetWornMaskVisitor();
     unsigned int QMask() const;
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
 private:
-    GetWornMaskVisitor & operator=(const GetWornMaskVisitor &);
-    unsigned int uiMask;  // 0x0
+    GetWornMaskVisitor &operator=(const GetWornMaskVisitor &);
+    unsigned int uiMask;
 };
 
 class InitWornFunctor {
     InitWornFunctor(const InitWornFunctor &);
 public:
-    InitWornFunctor(TESObjectREFR & arRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & arspBipedAnim, ENUM_FORM_ID aeFormType);
-    InitWornFunctor(TESObjectREFR & arRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & arspBipedAnim);
-    bool ItemQualifies(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arItem);
-    bool GetShouldAttemptVisitFavorite(TESBoundObject * apObj) const;
+    InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &arspBipedAnim, ENUM_FORM_ID aeFormType);
+    InitWornFunctor(TESObjectREFR &arRef, const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &arspBipedAnim);
+    bool ItemQualifies(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arItem);
+    bool GetShouldAttemptVisitFavorite(TESBoundObject *apObj) const;
 private:
-    InitWornFunctor & operator=(const InitWornFunctor &);
-    TESObjectREFR & rRef;  // 0x0
-    const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> & rspBipedAnim;  // 0x8
-    ENUM_FORM_ID eTargetFormType;  // 0x10
-    ENUM_FORM_ID eCurrentFormType;  // 0x14
-    TESBoundObject * pCurrentObj;  // 0x18
-    bool bFavorites;  // 0x20
-    bool bOK;  // 0x21
+    InitWornFunctor &operator=(const InitWornFunctor &);
+    TESObjectREFR &rRef;
+    const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount> &rspBipedAnim;
+    ENUM_FORM_ID eTargetFormType;
+    ENUM_FORM_ID eCurrentFormType;
+    TESBoundObject *pCurrentObj;
+    bool bFavorites;
+    bool bOK;
 };
 
 class CopyToListFunctor {
-    CopyToListFunctor(const CopyToListFunctor & arTargetCopy);
+    CopyToListFunctor(const CopyToListFunctor &arTargetCopy);
 public:
-    CopyToListFunctor(BGSInventoryList & arTargetCopy);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    CopyToListFunctor(BGSInventoryList &arTargetCopy);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
 private:
-    CopyToListFunctor & operator=(const CopyToListFunctor &);
+    CopyToListFunctor &operator=(const CopyToListFunctor &);
 public:
-    bool bWornItems;  // 0x0
+    bool bWornItems;
 private:
-    BGSInventoryList & rTargetCopy;  // 0x8
+    BGSInventoryList &rTargetCopy;
 };
 
 class CollectUsedUniqueIDsVisitor {
 public:
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
     unsigned short FindUnusedID() const;
 private:
-    BSTHashMap<unsigned short, bool, BSTDefaultScatterTable> UsedIDMap;  // 0x0
+    BSTHashMap<unsigned short, bool, BSTDefaultScatterTable> UsedIDMap;
 };
 
 class AddWornItemFunctor : public TESObjectREFR::HandleOutfitItemsFunctor {
@@ -307,144 +308,144 @@ public:
 
 class FindEquippedObjFunctor {
 public:
-    FindEquippedObjFunctor(TESBoundObject * apObj);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arItem);
+    FindEquippedObjFunctor(TESBoundObject *apObj);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arItem);
     bool QFound() const;
     unsigned int QFoundStack() const;
     static unsigned int NoStack();
 private:
-    TESBoundObject * pObj;  // 0x0
-    unsigned int uiFoundStack;  // 0x8
-    unsigned int uiCurrentStack;  // 0xc
+    TESBoundObject *pObj;
+    unsigned int uiFoundStack;
+    unsigned int uiCurrentStack;
 };
 
 class FindFormIDFunctor {
 public:
     FindFormIDFunctor(unsigned int auiID, bool abSkipRefHandleCheck);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
     bool QFound() const;
 private:
-    unsigned int uiSearchForID;  // 0x0
-    bool bSkipRefHandleCheck;  // 0x4
-    bool bFound;  // 0x5
+    unsigned int uiSearchForID;
+    bool bSkipRefHandleCheck;
+    bool bFound;
 };
 
 class CountInventoryFunctor {
 public:
     CountInventoryFunctor(bool abOnlyCountPlayable, bool abOnlyCountEquipped);
-    bool IsPlayable(TESBoundObject * apObj, const TBO_InstanceData * apData);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arItem);
+    bool IsPlayable(TESBoundObject *apObj, const TBO_InstanceData *apData);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arItem);
     unsigned int QCount() const;
 private:
-    TESBoundObject * pObject;  // 0x0
-    unsigned int uiCount;  // 0x8
-    bool bOnlyCountPlayable;  // 0xc
-    bool bOnlyCountEquipped;  // 0xd
+    TESBoundObject *pObject;
+    unsigned int uiCount;
+    bool bOnlyCountPlayable;
+    bool bOnlyCountEquipped;
 };
 
 class CalcContainerWeight : public BGSInventoryList::InventoryWeightFunctor {
-    CalcContainerWeight(const CalcContainerWeight & arRef);
+    CalcContainerWeight(const CalcContainerWeight &arRef);
 public:
-    CalcContainerWeight(TESObjectREFR & arRef);
-    virtual float CalcItemWeight(const BGSInventoryItem & arItem);
-    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem & arStack);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arStack);
+    CalcContainerWeight(TESObjectREFR &arRef);
+    virtual float CalcItemWeight(const BGSInventoryItem &arItem);
+    virtual BSContainer::ForEachResult operator()(const BGSInventoryItem &arStack);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &arStack);
 private:
-    CalcContainerWeight & operator=(const CalcContainerWeight &);
-    TESObjectREFR & rRef;  // 0x10
-    TESBoundObject * pCurrObj;  // 0x18
-    float fItemWeight;  // 0x20
+    CalcContainerWeight &operator=(const CalcContainerWeight &);
+    TESObjectREFR &rRef;
+    TESBoundObject *pCurrObj;
+    float fItemWeight;
 };
 
 class HasQuestObjectFunctor {
 public:
     HasQuestObjectFunctor();
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     bool QFound() const;
 private:
-    bool bFound;  // 0x0
+    bool bFound;
 };
 
 class HasAliasedObjectFunctor {
 public:
     HasAliasedObjectFunctor();
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     bool QFound() const;
 private:
-    bool bFound;  // 0x0
+    bool bFound;
 };
 
 class AddAliasContainerListFunctor {
     AddAliasContainerListFunctor(const AddAliasContainerListFunctor &);
 public:
-    AddAliasContainerListFunctor(TESObjectREFR & arRef, TESQuest * apQuest, unsigned int auiAliasID);
-    void AddAliasContainerObject(TESBoundObject * apObject, int aiCount, ContainerItemExtra * apItemExtra, TESQuest * apQuest, unsigned int auiAliasID, const INSTANCE_FILTER * apInstanceFilter);
-    BSContainer::ForEachResult operator()(ContainerObject * apContainerObj);
+    AddAliasContainerListFunctor(TESObjectREFR &arRef, TESQuest *apQuest, unsigned int auiAliasID);
+    void AddAliasContainerObject(TESBoundObject *apObject, int aiCount, ContainerItemExtra *apItemExtra, TESQuest *apQuest, unsigned int auiAliasID, const INSTANCE_FILTER *apInstanceFilter);
+    BSContainer::ForEachResult operator()(ContainerObject *apContainerObj);
 private:
-    AddAliasContainerListFunctor & operator=(const AddAliasContainerListFunctor &);
-    TESObjectREFR & rRef;  // 0x0
-    TESQuest * pQuest;  // 0x8
-    unsigned int uiAliasID;  // 0x10
+    AddAliasContainerListFunctor &operator=(const AddAliasContainerListFunctor &);
+    TESObjectREFR &rRef;
+    TESQuest *pQuest;
+    unsigned int uiAliasID;
 };
 
 class InventoryScoringFunctor {
 public:
-    virtual BSContainer::ForEachResult EvaluateObject(const BGSInventoryItem & arItem, const BGSObjectInstance & arObject);
+    virtual BSContainer::ForEachResult EvaluateObject(const BGSInventoryItem &arItem, const BGSObjectInstance &arObject);
     virtual bool ItemQualifies(const BGSObjectInstance &) const = 0;
 protected:
-    InventoryScoringFunctor(const InventoryScoringFunctor & apUser);
+    InventoryScoringFunctor(const InventoryScoringFunctor &apUser);
 public:
-    InventoryScoringFunctor(const TESForm * apUser);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    InventoryScoringFunctor(const TESForm *apUser);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     BGSObjectInstance QBestCandidate() const;
     unsigned int QBestCandidateCount() const;
     float QBestScore() const;
 protected:
-    InventoryScoringFunctor & operator=(const InventoryScoringFunctor &);
-    const TESForm * pUser;  // 0x8
-    BGSObjectInstance BestCandidate;  // 0x10
-    unsigned int uiBestCandidateCount;  // 0x20
-    float fBestScore;  // 0x24
+    InventoryScoringFunctor &operator=(const InventoryScoringFunctor &);
+    const TESForm *pUser;
+    BGSObjectInstance BestCandidate;
+    unsigned int uiBestCandidateCount;
+    float fBestScore;
 };
 
 class GetBestWeaponFunctor : public InventoryScoringFunctor {
 public:
-    GetBestWeaponFunctor(const TESForm * apUser, COMBAT_WEAPON_TYPE aeCWType, WEAPON_TYPE aeWType, bool abUseCannotWear);
-    virtual BSContainer::ForEachResult EvaluateObject(const BGSInventoryItem & arItem, const BGSObjectInstance & arObject);
-    virtual bool ItemQualifies(const BGSObjectInstance & arObject) const;
+    GetBestWeaponFunctor(const TESForm *apUser, COMBAT_WEAPON_TYPE aeCWType, WEAPON_TYPE aeWType, bool abUseCannotWear);
+    virtual BSContainer::ForEachResult EvaluateObject(const BGSInventoryItem &arItem, const BGSObjectInstance &arObject);
+    virtual bool ItemQualifies(const BGSObjectInstance &arObject) const;
 private:
-    COMBAT_WEAPON_TYPE eCombatWeaponType;  // 0x28
-    WEAPON_TYPE eWeaponType;  // 0x2c
-    BIPED_OBJECT eBipedObject;  // 0x30
+    COMBAT_WEAPON_TYPE eCombatWeaponType;
+    WEAPON_TYPE eWeaponType;
+    BIPED_OBJECT eBipedObject;
 };
 
 class GetBestAmmoFunctor : public InventoryScoringFunctor {
 public:
-    GetBestAmmoFunctor(const TESForm * apUser);
-    virtual bool ItemQualifies(const BGSObjectInstance & arObject) const;
+    GetBestAmmoFunctor(const TESForm *apUser);
+    virtual bool ItemQualifies(const BGSObjectInstance &arObject) const;
 };
 
 class GetBestArmorFunctor : public InventoryScoringFunctor {
 public:
-    GetBestArmorFunctor(const TESForm * apUser, BIPED_OBJECT aeBipedObject, bool abUseCannotWear);
-    virtual BSContainer::ForEachResult EvaluateObject(const BGSInventoryItem & arItem, const BGSObjectInstance & arObject);
-    virtual bool ItemQualifies(const BGSObjectInstance & arObject) const;
+    GetBestArmorFunctor(const TESForm *apUser, BIPED_OBJECT aeBipedObject, bool abUseCannotWear);
+    virtual BSContainer::ForEachResult EvaluateObject(const BGSInventoryItem &arItem, const BGSObjectInstance &arObject);
+    virtual bool ItemQualifies(const BGSObjectInstance &arObject) const;
 private:
-    BIPED_OBJECT eBipedObject;  // 0x28
-    bool bUseCannotWear;  // 0x2c
+    BIPED_OBJECT eBipedObject;
+    bool bUseCannotWear;
 };
 
 class GetBestLightFunctor : public InventoryScoringFunctor {
 public:
-    GetBestLightFunctor(const TESForm * apUser);
-    virtual bool ItemQualifies(const BGSObjectInstance & arObject) const;
+    GetBestLightFunctor(const TESForm *apUser);
+    virtual bool ItemQualifies(const BGSObjectInstance &arObject) const;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class GetKeywordItemCountFunctor {
 public:
@@ -453,13 +454,13 @@ public:
     BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack &);
     unsigned int QCount() const;
 private:
-    BSScrapArray<TESForm *> * pOutObjectsA;  // 0x0
-    const BGSKeywordForm * pBaseKeywords;  // 0x8
-    const BGSKeyword * pKeyword;  // 0x10
-    TESForm * pCurrObject;  // 0x18
-    unsigned int uiCount;  // 0x20
-    ENUM_FORM_ID eFormType;  // 0x24
-    bool bEquippedOnly;  // 0x28
+    BSScrapArray<TESForm *> *pOutObjectsA;
+    const BGSKeywordForm *pBaseKeywords;
+    const BGSKeyword *pKeyword;
+    TESForm *pCurrObject;
+    unsigned int uiCount;
+    ENUM_FORM_ID eFormType;
+    bool bEquippedOnly;
 };
 
-}  // namespace `anonymous-namespace'
+}

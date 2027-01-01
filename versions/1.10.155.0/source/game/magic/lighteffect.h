@@ -17,13 +17,13 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 class LightEffect : public ActiveEffect {
 public:
     struct AttachBestLightVisitor {
-        AttachBestLightVisitor(MagicTarget * apTarget);
-        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
-        MagicTarget * pTarget;  // 0x0
-        LightEffect * pBestThusFar;  // 0x8
+        AttachBestLightVisitor(MagicTarget *apTarget) : pTarget(apTarget), pBestThusFar(nullptr) {}
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+        MagicTarget *pTarget;
+        LightEffect *pBestThusFar;
     };
-    LightEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
-    static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    LightEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
+    static ActiveEffect *Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     virtual void SwitchAttachedRoot(NiNode *, NiNode *);
 protected:
     virtual void Update(float);
@@ -31,10 +31,10 @@ protected:
     virtual void Finish();
     void AttachLight();
     void DetachLight();
-    static void AttachBestLightEffect(MagicTarget * apTarget);
-    virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    static void AttachBestLightEffect(MagicTarget *apTarget);
+    virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
 private:
     static int iLightCount;
-    NiPointer<NiLight> spPointLight;  // 0x98
+    NiPointer<NiLight> spPointLight;
 };

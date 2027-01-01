@@ -3,12 +3,12 @@
 
 class TESObjectREFR;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct HappinessBarData {
     HappinessBarData(TESObjectREFR &);
     HappinessBarData();
-    void Set(const `anonymous-namespace'::HappinessBarData &);
+    void Set(const HappinessBarData &);
     void Reset();
     unsigned int generatedPower;  // 0x0
     unsigned int food;  // 0x4
@@ -25,7 +25,7 @@ struct HappinessBarData {
     bool firstTime;  // 0x30
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace nsWorkshopMenu {
 
@@ -38,7 +38,7 @@ public:
 
 }  // namespace nsWorkshopMenu
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum ItemCardType {
     ICT_BUILD,
@@ -49,4 +49,4 @@ enum ItemCardType {
     ICT_COUNT,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

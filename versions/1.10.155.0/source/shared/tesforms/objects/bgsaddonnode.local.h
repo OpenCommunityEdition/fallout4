@@ -9,7 +9,7 @@ class BGSSoundDescriptorForm;
 class NiAVObject;
 class TESForm;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct MPSNodeFindFunc {
 private:
@@ -17,20 +17,20 @@ private:
 public:
     MPSNodeFindFunc(unsigned int);
     BSContainer::ForEachResult operator()(TESForm *);
-    BGSAddonNode * QFound() const;
+    BGSAddonNode *QFound() const;
 private:
-    BGSAddonNode * pFound;  // 0x0
-    unsigned int uiSearchIndex;  // 0x8
+    BGSAddonNode *pFound;
+    unsigned int uiSearchIndex;
 };
 
 class AddonLoopingSoundEntry : public BSIntrusiveRefCounted {
 public:
     AddonLoopingSoundEntry(BGSAddonNodeSoundHandleExtra &, NiAVObject &, const BGSSoundDescriptorForm *, float, bool);
-    NiPointer<NiAVObject> spRoot;  // 0x8
-    BGSAddonNodeSoundHandleExtra * pOwningExtra;  // 0x10
-    const BGSSoundDescriptorForm * pSound;  // 0x18
-    float MaxDistSq;  // 0x20
-    bool Active;  // 0x24
+    NiPointer<NiAVObject> spRoot;
+    BGSAddonNodeSoundHandleExtra *pOwningExtra;
+    const BGSSoundDescriptorForm *pSound;
+    float MaxDistSq;
+    bool Active;
 };
 
-}  // namespace `anonymous-namespace'
+}

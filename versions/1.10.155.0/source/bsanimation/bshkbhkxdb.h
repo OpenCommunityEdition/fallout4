@@ -1,5 +1,6 @@
 #pragma once
 #include "bsanimation/bsanimationdbdata.h"
+#include "bsanimation/bsloadedbehavior.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
@@ -36,6 +37,8 @@ template <class T> struct BSTSmartPointerHavokRefCount;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSResource { class Stream; struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
 namespace BShkbHkxDB { class NameContext; class ProjectDBData; class QueuedHandles; class hkxDBData; struct DBTraits; }
+
+class BShkbAnimationGraph;
 
 namespace BShkbHkxDB {
 
@@ -95,6 +98,7 @@ struct AnimFileInfo {
 };
 
 class ProjectDBData : public BShkbHkxDB::hkxDBData {
+    friend class ::BShkbAnimationGraph;
 public:
     struct InitData {
         BSTHashMap<unsigned short, hkbStateMachine *, BSTDefaultScatterTable> * pStateMachineTemplateMap;  // 0x0

@@ -8,29 +8,29 @@ namespace BSScript {
 
 struct LogEvent {
 private:
-    LogEvent(const BSScript::LogEvent &);
+    LogEvent(const LogEvent &);
 public:
-    LogEvent(const BSScript::ICachedErrorMessage & aErrorMsg, BSScript::ErrorLogger::Severity aeSeverity, const BSFixedString & asLogName);
+    LogEvent(const ICachedErrorMessage &aErrorMsg, ErrorLogger::Severity aeSeverity, const BSFixedString &asLogName);
 private:
-    BSScript::LogEvent & operator=(const BSScript::LogEvent &);
+    LogEvent &operator=(const LogEvent &);
 public:
-    const BSScript::ICachedErrorMessage & ErrorMsg;  // 0x0
-    const BSScript::ErrorLogger::Severity eSeverity;  // 0x8
-    const BSFixedString sLogName;  // 0x10
+    const ICachedErrorMessage &ErrorMsg;
+    const ErrorLogger::Severity eSeverity;
+    const BSFixedString sLogName;
 };
 
 struct StatsEvent {
 private:
-    StatsEvent(BSScript::StatsEvent &);
+    StatsEvent(StatsEvent &);
 public:
     StatsEvent(unsigned int auiRunningStacksCount, unsigned int auiSuspendedStacksCount, unsigned int auiFunctionMsgCount, unsigned int auiDetachedObjectCount);
 private:
-    BSScript::StatsEvent & operator=(BSScript::StatsEvent &);
+    StatsEvent &operator=(StatsEvent &);
 public:
-    unsigned int uiRunningStacksCount;  // 0x0
-    unsigned int uiSuspendedStacksCount;  // 0x4
-    unsigned int uiFunctionMsgCount;  // 0x8
-    unsigned int uiDetachedObjectCount;  // 0xc
+    unsigned int uiRunningStacksCount;
+    unsigned int uiSuspendedStacksCount;
+    unsigned int uiFunctionMsgCount;
+    unsigned int uiDetachedObjectCount;
 };
 
 }  // namespace BSScript

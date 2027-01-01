@@ -1,4 +1,6 @@
 #pragma once
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -20,12 +22,7 @@ public:
         PROPAGATE,
     };
     typedef unsigned int hkaPoseFlag;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaPose);
     hkaPose(hkaPose::PoseSpace, const hkaSkeleton *, const hkQsTransformf *, int);
     hkaPose(hkaPose::PoseSpace, const hkaSkeleton *, const hkArrayBase<hkQsTransformf> &);
     hkaPose(const hkaSkeleton * skeleton, void * preallocatedMemory);

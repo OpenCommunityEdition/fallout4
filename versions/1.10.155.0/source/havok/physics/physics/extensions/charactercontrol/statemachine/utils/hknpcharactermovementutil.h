@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/math/vector/hkvector4f.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 class hknpCharacterMovementUtil {
 public:
@@ -10,28 +11,18 @@ public:
             WORLD_SPACE,
             DEFAULT_SPACE = 0,
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMovementUtilInput);
         hknpMovementUtilInput();
-        hkVector4f m_forward;  // 0x0
-        hkVector4f m_up;  // 0x10
-        hkVector4f m_surfaceNormal;  // 0x20
-        hkVector4f m_currentVelocity;  // 0x30
-        hkVector4f m_desiredVelocity;  // 0x40
-        hkVector4f m_surfaceVelocity;  // 0x50
-        float m_gain;  // 0x60
-        float m_maxVelocityDelta;  // 0x64
-        hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char> m_desiredVelocitySpace;  // 0x68
+        hkVector4f m_forward;
+        hkVector4f m_up;
+        hkVector4f m_surfaceNormal;
+        hkVector4f m_currentVelocity;
+        hkVector4f m_desiredVelocity;
+        hkVector4f m_surfaceVelocity;
+        float m_gain;
+        float m_maxVelocityDelta;
+        hkEnum<hknpMovementUtilInput::DesiredVelocitySpace, unsigned char> m_desiredVelocitySpace;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static void calculateMovement(const hknpCharacterMovementUtil::hknpMovementUtilInput &, hkVector4f &);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpCharacterMovementUtil);
+    static void calculateMovement(const hknpMovementUtilInput &, hkVector4f &);
 };

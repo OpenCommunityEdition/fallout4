@@ -91,16 +91,16 @@ private:
 
 }  // namespace VATSUtils
 
-namespace `anonymous-namespace' {
+namespace {
 
 class VATSCalculator {
-    VATSCalculator(const `anonymous-namespace'::VATSCalculator &);
+    VATSCalculator(const VATSCalculator &);
 public:
     VATSCalculator(Actor &);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> &);
     float QEnemyDamage() const;
 private:
-    `anonymous-namespace'::VATSCalculator & operator=(const `anonymous-namespace'::VATSCalculator &);
+    VATSCalculator & operator=(const VATSCalculator &);
     Actor & rTarget;  // 0x0
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x8
     float fEnemyDamage;  // 0xc
@@ -131,4 +131,4 @@ struct IdentifyNearestCombatantFunctor {
     float fNearestDistSq;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

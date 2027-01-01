@@ -21,10 +21,12 @@ class IProcedureTreeExecState;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureDialogueActivate : public BGSProcedureTyped<BGSProcedureBase, &kProcedureDialogueActivateParamTypes> {
+extern const BGSProcedureParamInfo kProcedureDialogueActivateParamTypes[];
+
+class BGSProcedureDialogueActivate : public BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueActivateParamTypes> {
 public:
-    BGSProcedureDialogueActivate();
-    virtual ~BGSProcedureDialogueActivate();
+    BGSProcedureDialogueActivate() {}
+    virtual ~BGSProcedureDialogueActivate() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
@@ -40,7 +42,7 @@ public:
     virtual void RecycleChildren();
     virtual void CleanUp(BGSProcedureCleanUpContext & arContext);
     void Process(BGSProcessContext & arContext);
-    virtual const BGSTopicSubtypeUnion * GetDialogueTopicSelection() const;
+    virtual const BGSTopicSubtypeUnion *GetDialogueTopicSelection() const { return &TopicSelection; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer, CustomActorPackageData * apCustomData);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer, CustomActorPackageData * apCustomData);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

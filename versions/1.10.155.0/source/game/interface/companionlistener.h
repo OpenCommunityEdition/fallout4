@@ -10,16 +10,21 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class CompanionListener : public IMultiActivateUser {
 public:
-    CompanionListener();
-    virtual ~CompanionListener();
+    CompanionListener() : pCommandText(nullptr), _IsEnabled(false) {}
+    virtual ~CompanionListener() {}
     virtual void UpdatePickRef(const PickRefUpdateEvent &);
-    virtual void PopulateData(MultiActivateManager::BUTTON_INDEX aIndex, MultiActivateManager::ButtonInfo & aData);
+    virtual void PopulateData(MultiActivateManager::BUTTON_INDEX aIndex, MultiActivateManager::ButtonInfo &aData);
     virtual void OnButtonRelease(MultiActivateManager::BUTTON_INDEX aIndex);
-    static void EnableCompanionMultiActivate(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & aCompanion);
+
+    static void EnableCompanionMultiActivate(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &aCompanion) {
+        CurrCompanion = aCompanion;
+        CompanionModeActiveS = true;
+    }
+
     static void EndCompanionCommandState();
 protected:
     static BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CurrCompanion;
     static bool CompanionModeActiveS;
-    const char * pCommandText;  // 0x10
-    BSTValueEventSource<CompanionMenuEnabled> _IsEnabled;  // 0x18
+    const char *pCommandText;
+    BSTValueEventSource<CompanionMenuEnabled> _IsEnabled;
 };

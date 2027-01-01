@@ -11,7 +11,7 @@ class LinearInterpolator {
 public:
     LinearInterpolator(int, int, int);
     void operator++();
-    int y() const;
+    int y() const { return m_y; }
 private:
     int Cnt;  // 0x0
     int Lft;  // 0x4
@@ -38,8 +38,8 @@ class ImageFilterLut {
 public:
     ImageFilterLut();
     float GetRadius() const;
-    unsigned int GetDiameter() const;
-    int GetStart() const;
+    unsigned int GetDiameter() const { return Diameter; }
+    int GetStart() const { return Start; }
     const short * GetWeightArray() const;
     void Normalize();
 private:

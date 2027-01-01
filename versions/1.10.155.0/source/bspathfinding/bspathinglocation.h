@@ -34,11 +34,15 @@ public:
     BSPathingLocation & operator=(const BSPathingLocation & arLoc);
     void SetNavMeshInfo(const BSNavmeshInfo * apNavMeshInfo);
     void SetLocation(const NiPoint3 & arLocation);
-    void SetLocationSimple(const NiPoint3 & arLocation);
+    void SetLocationSimple(const NiPoint3 & arLocation) {
+        Location.x = arLocation.x;
+        Location.y = arLocation.y;
+        Location.z = arLocation.z;
+    }
     void SetTriangleIndex(unsigned short aiTriIndex);
     void SetLocationAndCell(const NiPoint3 & arLocation, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & aspCell);
     bool GetNavMeshZRange(NiPoint2 & arOutTriangleRange) const;
-    const NiPoint3 & GetLocation() const;
+    const NiPoint3 & GetLocation() const { return Location; }
     const BSNavmeshInfo * GetBestNavMeshInfo() const;
     bool GetNavMeshInfos(BSScrapArray<const BSNavmeshInfo *> & arRetInfos) const;
     BSNavmesh * GetNavMesh() const;
@@ -47,11 +51,11 @@ public:
     bool GetNavMeshAndTriangle(BSNavmesh *& arpRetNavMesh, unsigned short & arRetTriangle) const;
     bool GetNavMeshTriLocation(BSNavmeshTriLocation & arRetLocation) const;
     bool GetFastNavMeshTriLocation(BSFastNavmeshTriLocation & arRetLocation) const;
-    unsigned short GetTriangle() const;
+    unsigned short GetTriangle() const { return usTriangle; }
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & GetCell() const;
     bool HasNavMeshData() const;
     bool HasNavMesh();
-    const BSNavmeshInfo * QNavmeshInfo() const;
+    const BSNavmeshInfo * QNavmeshInfo() const { return pNavMesh; }
     bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter);
     bool ResolveNavMeshInfo();
     bool ForceResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter);
@@ -61,8 +65,8 @@ public:
     bool ResolveNavMeshInfoOnly();
     bool ResolveNavMeshLocation(FindTriangleForLocationFilter & arFilter);
     bool ResolveNavMeshLocation();
-    bool QUnused() const;
-    void SetUnused();
+    bool QUnused() const { return (uiFlags & 0x2) > 0; }
+    void SetUnused() { uiFlags |= 2; }
     void ClearUnused();
     bool QValid() const;
     bool GetIsValid() const;
@@ -75,17 +79,20 @@ public:
     bool IsCloseTo(const BSPathingLocation & aOtherLoc, float afTolerance) const;
     bool IsWaterLocation(bool aResolveIfNoTriangleInfo);
     bool IsTraversable(const unsigned char aActorTraversalFlagsC);
-    unsigned char QClientByte() const;
+    unsigned char QClientByte() const { return uiClientData; }
     unsigned char QClientByteMasked(unsigned char aucMask) const;
-    void SetClientByte(unsigned char aiB);
+    void SetClientByte(unsigned char aiB) { uiClientData = aiB; }
     void SetClientByteMasked(unsigned char aiB, unsigned char aucMask);
     void Read(BSPathingStreamRead & aStream);
     void Write(BSPathingStreamWrite & aStream) const;
 private:
     void SetupData(const BSPathingLocation & arLocation, FindTriangleForLocationFilter & aspCell);
     void SetupData(const NiPoint3 & arLocation, const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & aspCell);
-    bool QAllMeshesReachable() const;
-    void SetAllMeshesReachable(int aiVal);
+    bool QAllMeshesReachable() const { return uiFlags & 1; }
+    void SetAllMeshesReachable(int aiVal) {
+        uiFlags &= ~0x1;
+        uiFlags |= aiVal;
+    }
     bool AreAllMeshesReachable() const;
     NiPoint3 Location;  // 0x0
     const BSNavmeshInfo * pNavMesh;  // 0x10

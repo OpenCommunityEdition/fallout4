@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbFootIkGains_DefaultStruct {
     typedef signed char _hkBool;
@@ -22,4 +22,4 @@ struct hkbFootIkGains_DefaultStruct {
     float m_ankleOrientationGain;  // 0x4c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

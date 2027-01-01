@@ -36,7 +36,7 @@ public:
     static void InitSDM();
     static void KillSDM();
     static void Update();
-    void EndOfFrame();
+    void EndOfFrame() { UpdateSentThisFrame = 0; }
     PipboyCompanionService();
     virtual ~PipboyCompanionService();
     void SendDataUpdate();
@@ -45,10 +45,10 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const LocalMapPostRendered::Event &, BSTEventSource<LocalMapPostRendered::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const LocalMapRendered::Event &, BSTEventSource<LocalMapRendered::Event> *);
     virtual void OnClientStarted();
-    void WriteInt(int value, int index, unsigned char * buffer);
-    void WriteFloat(float value, int index, unsigned char * buffer);
+    void WriteInt(int value, int index, unsigned char *buffer);
+    void WriteFloat(float value, int index, unsigned char *buffer);
 private:
-    static PipboyCommand * CreateCommand(Json::Value & arCommandData);
+    static PipboyCommand *CreateCommand(Json::Value &arCommandData);
     void InitializeSettings();
     void SendCachedMapData();
     static const BSFixedStringCS CommandIdKeySC;
@@ -58,10 +58,10 @@ private:
     static const BSFixedStringCS SettingsLangKeySC;
     static const unsigned int SerializationBufferSize;
     static const float SerializationBufferExpansionFactor;
-    volatile bool bFullSyncDone;  // 0x1a8
-    volatile int UpdateSentThisFrame;  // 0x1ac
-    unsigned char * pCachedMapData;  // 0x1b0
-    unsigned int pCachedMapMemorySize;  // 0x1b8
-    NiPointer<NiTexture> spLocalMapTexture;  // 0x1c0
-    BSByteBuffer SerializationBuffer;  // 0x1c8
+    volatile bool bFullSyncDone;
+    volatile int UpdateSentThisFrame;
+    unsigned char *pCachedMapData;
+    unsigned int pCachedMapMemorySize;
+    NiPointer<NiTexture> spLocalMapTexture;
+    BSByteBuffer SerializationBuffer;
 };

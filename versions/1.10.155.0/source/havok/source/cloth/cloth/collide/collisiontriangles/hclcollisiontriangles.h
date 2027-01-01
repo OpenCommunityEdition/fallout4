@@ -11,12 +11,7 @@ public:
     struct Triangle {
         hkVector4f m_vertices[3];  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclCollisionTriangles);
     hclCollisionTriangles();
     void updateAabb();
     void clear();

@@ -14,10 +14,12 @@ class CustomActorPackageData;
 class IProcedureTreeExecState;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureDialogue : public BGSProcedureTyped<BGSProcedureBase, &kProcedureDialogueParamTypes> {
+extern const BGSProcedureParamInfo kProcedureDialogueParamTypes[];
+
+class BGSProcedureDialogue : public BGSProcedureTyped<BGSProcedureBase, kProcedureDialogueParamTypes> {
 public:
-    BGSProcedureDialogue();
-    virtual ~BGSProcedureDialogue();
+    BGSProcedureDialogue() {}
+    virtual ~BGSProcedureDialogue() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
     static void InitSDM();
@@ -29,7 +31,7 @@ public:
     virtual ~BGSProcedureDialogueExecState();
     virtual void RecycleChildren();
     void Process(BGSProcessContext & arContext);
-    virtual const BGSTopicSubtypeUnion * GetDialogueTopicSelection() const;
+    virtual const BGSTopicSubtypeUnion *GetDialogueTopicSelection() const { return &TopicSelection; }
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);
     virtual void LoadGame(BGSLoadFormBuffer *, CustomActorPackageData *);
     virtual void InitLoadGame(BGSLoadFormBuffer *);

@@ -14,7 +14,7 @@ public:
     virtual ~TESRegionDataMap();
     bool LoadRegionDataMap(TESFile * apFile);
     virtual REGION_DATA_ID GetID() const;
-    const BGSLocalizedString & QMapName() const;
+    const BGSLocalizedString & QMapName() const { return MapName; }
     void SetMapName(const BGSLocalizedString & arName);
     virtual TESRegionData * Copy() const;
     virtual TESRegionData * Blend(const TESRegionData * apRegionData) const;

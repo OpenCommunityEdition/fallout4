@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -11,14 +12,9 @@ struct hkInternalClassMember;
 
 class hkaInterleavedUncompressedAnimation : public hkaAnimation {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaInterleavedUncompressedAnimation);
     static const hkClass & staticClass();
-    hkaInterleavedUncompressedAnimation(hkFinishLoadedObjectFlag);
+    hkaInterleavedUncompressedAnimation(hkFinishLoadedObjectFlag flag) : hkaAnimation(flag), m_transforms(flag), m_floats(flag) {}
     hkaInterleavedUncompressedAnimation(const hkaInterleavedUncompressedAnimation &);
     hkaInterleavedUncompressedAnimation(const hkaAnimation &);
     hkaInterleavedUncompressedAnimation();

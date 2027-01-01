@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -9,12 +10,7 @@ struct hkVariant;
 
 class hkRefVariant : public hkRefPtr<hkReferencedObject> {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkRefVariant);
     hkRefVariant(hkFinishLoadedObjectFlag);
     hkRefVariant(void *, const hkClass *);
     hkRefVariant(const hkVariant &);
@@ -25,5 +21,5 @@ public:
     void operator=(const hkRefVariant &);
     void set(void *, const hkClass *);
     operator hkVariant() const;
-    const hkClass * getClass() const;
+    const hkClass *getClass() const;
 };

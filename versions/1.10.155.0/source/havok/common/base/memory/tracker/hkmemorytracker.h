@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 
 class hkBool;
 class hkClass;
@@ -9,11 +10,11 @@ struct hkSubString;
 class hkMemoryTracker {
 public:
     struct Member {
-        unsigned short m_offset;  // 0x0
-        unsigned short m_memberSize;  // 0x2
-        const char * m_typeName;  // 0x8
-        const char * m_name;  // 0x10
-        unsigned int m_flags;  // 0x18
+        unsigned short m_offset;
+        unsigned short m_memberSize;
+        const char *m_typeName;
+        const char *m_name;
+        unsigned int m_flags;
     };
     struct TypeDefinition {
         enum Type {
@@ -21,30 +22,30 @@ public:
             TYPE_CLASS,
             TYPE_SCAN,
         };
-        const char * m_typeName;  // 0x0
-        const char * m_library;  // 0x8
-        unsigned short m_size;  // 0x10
-        unsigned char m_alignment;  // 0x12
-        unsigned char m_type;  // 0x13
+        const char *m_typeName;
+        const char *m_library;
+        unsigned short m_size;
+        unsigned char m_alignment;
+        unsigned char m_type;
     };
-    struct ClassDefinition : public hkMemoryTracker::TypeDefinition {
-        const hkMemoryTracker::Member * m_members;  // 0x18
-        const char * m_parentTypeName;  // 0x20
-        unsigned short m_numMembers;  // 0x28
-        unsigned char m_isVirtual;  // 0x2a
-        signed char m_parentOffset;  // 0x2b
+    struct ClassDefinition : public TypeDefinition {
+        const Member *m_members;
+        const char *m_parentTypeName;
+        unsigned short m_numMembers;
+        unsigned char m_isVirtual;
+        signed char m_parentOffset;
     };
     struct InitClassDefinition {
-        const char * m_typeName;  // 0x0
-        const char * m_library;  // 0x8
-        unsigned short m_size;  // 0x10
-        unsigned char m_alignment;  // 0x12
-        unsigned char m_type;  // 0x13
-        const hkMemoryTracker::Member * m_members;  // 0x18
-        const char * m_parentTypeName;  // 0x20
-        unsigned short m_numMembers;  // 0x28
-        unsigned char m_isVirtual;  // 0x2a
-        signed char m_parentOffset;  // 0x2b
+        const char *m_typeName;
+        const char *m_library;
+        unsigned short m_size;
+        unsigned char m_alignment;
+        unsigned char m_type;
+        const Member *m_members;
+        const char *m_parentTypeName;
+        unsigned short m_numMembers;
+        unsigned char m_isVirtual;
+        signed char m_parentOffset;
     };
     typedef hkMemoryAllocator Allocator;
     virtual void onNewReferencedObject(const char *, unsigned __int64, void *) = 0;
@@ -53,22 +54,20 @@ public:
     virtual void onDeleteObject(void *) = 0;
     virtual void onNewRaw(const char *, unsigned __int64, void *) = 0;
     virtual void onDeleteRaw(void *) = 0;
-    virtual void addTypeDefinition(const hkMemoryTracker::TypeDefinition &) = 0;
+    virtual void addTypeDefinition(const TypeDefinition &) = 0;
     virtual void clearTypeDefinitions() = 0;
-    virtual const hkMemoryTracker::TypeDefinition * findTypeDefinition(const char *) = 0;
-    virtual const hkClass * getClassType() const;
-    virtual unsigned __int64 getTypeDefinitions(const hkMemoryTracker::TypeDefinition **) = 0;
+    virtual const TypeDefinition *findTypeDefinition(const char *) = 0;
+    virtual const hkClass *getClassType() const;
+    virtual unsigned __int64 getTypeDefinitions(const TypeDefinition **) = 0;
     virtual ~hkMemoryTracker();
-    static void * operator new(unsigned __int64, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void operator delete(void *, void *);
-    const hkMemoryTracker::TypeDefinition * findTypeDefinition(const hkSubString &);
+    HK_DECLARE_PLACEMENT_ALLOCATOR();
+    const TypeDefinition *findTypeDefinition(const hkSubString &);
     hkBool isBasicType(const hkSubString &);
-    const hkMemoryTracker::ClassDefinition * findClassDefinition(const char *);
-    const hkMemoryTracker::ClassDefinition * findClassDefinition(const hkSubString &);
-    static hkMemoryTracker * getInstancePtr();
-    static hkMemoryTracker & getInstance();
+    const ClassDefinition *findClassDefinition(const char *);
+    const ClassDefinition *findClassDefinition(const hkSubString &);
+    static hkMemoryTracker *getInstancePtr();
+    static hkMemoryTracker &getInstance();
     static void setInstance(hkMemoryTracker *);
 protected:
-    static hkMemoryTracker * s_singleton;
+    static hkMemoryTracker *s_singleton;
 };

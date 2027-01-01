@@ -7,7 +7,7 @@ class TESForm;
 class TESGlobal;
 template <class T, class U> class BSTScrapHashMap;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SaveGlobalsFunctor {
     SaveGlobalsFunctor(BGSSaveGameBuffer *);
@@ -18,26 +18,26 @@ struct SaveGlobalsFunctor {
 
 struct AddToGlobalsMapFunctor {
 private:
-    AddToGlobalsMapFunctor(const `anonymous-namespace'::AddToGlobalsMapFunctor &);
+    AddToGlobalsMapFunctor(const AddToGlobalsMapFunctor &);
 public:
     AddToGlobalsMapFunctor(BSTScrapHashMap<TESGlobal *, bool> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddToGlobalsMapFunctor & operator=(const `anonymous-namespace'::AddToGlobalsMapFunctor &);
+    AddToGlobalsMapFunctor & operator=(const AddToGlobalsMapFunctor &);
 public:
     BSTScrapHashMap<TESGlobal *, bool> & rGlobalsMap;  // 0x0
 };
 
 struct RevertGlobalsFunctor {
 private:
-    RevertGlobalsFunctor(const `anonymous-namespace'::RevertGlobalsFunctor &);
+    RevertGlobalsFunctor(const RevertGlobalsFunctor &);
 public:
     RevertGlobalsFunctor(BGSReconstructFormsInAllFilesMap &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::RevertGlobalsFunctor & operator=(const `anonymous-namespace'::RevertGlobalsFunctor &);
+    RevertGlobalsFunctor & operator=(const RevertGlobalsFunctor &);
 public:
     BGSReconstructFormsInAllFilesMap & rReconstructForms;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

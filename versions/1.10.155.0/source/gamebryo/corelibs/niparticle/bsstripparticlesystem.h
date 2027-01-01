@@ -10,19 +10,19 @@ class NiStream;
 
 class BSStripParticleSystem : public NiParticleSystem {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(BSStripParticleSystem * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(BSStripParticleSystem *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     BSStripParticleSystem();
 public:
     BSStripParticleSystem(unsigned short usMaxNumParticles, bool bHasColors, unsigned short usMaxNumSegments, float afStartCapSize, float afEndCapSize, bool abDoZPrePass, bool bWorldSpace);
-    virtual void OnVisible(NiCullingProcess & kCuller);
+    virtual void OnVisible(NiCullingProcess &kCuller);
     static const NiRTTI ms_RTTI;
 };

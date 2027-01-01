@@ -14,14 +14,13 @@ struct hkInternalClassMember;
 class hkbExtrapolatingTransitionEffectInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbExtrapolatingTransitionEffectInternalState(hkFinishLoadedObjectFlag);
-    hkbExtrapolatingTransitionEffectInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbExtrapolatingTransitionEffectInternalState);
+
+    hkbExtrapolatingTransitionEffectInternalState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_fromGeneratorSyncInfo(flag), m_fromGeneratorPartitionInfo(flag), m_pose(flag), m_additivePose(flag),
+          m_boneWeights(flag) {}
+
+    hkbExtrapolatingTransitionEffectInternalState() {}
     static const hkInternalClassMember Members[0];
     hkbGeneratorSyncInfo m_fromGeneratorSyncInfo;  // 0x10
     hkbGeneratorPartitionInfo m_fromGeneratorPartitionInfo;  // 0xb8

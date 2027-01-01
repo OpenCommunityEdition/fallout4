@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/behavior/behavior/character/hkbboneweightarray.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -12,18 +13,17 @@ struct hkInternalClassMember;
 
 class hkbLayer : public hkbBindable {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbLayer);
     static const hkClass & staticClass();
-    hkbLayer(hkFinishLoadedObjectFlag);
+    hkbLayer(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_boneWeights(flag) {}
 private:
     hkbLayer(const hkbLayer &);
 public:
-    hkbLayer();
+
+    hkbLayer()
+        : m_generator(0), m_weight(1.0f), m_fadeInDuration(0.0f), m_fadeOutDuration(0.0f), m_onEventId(-1), m_offEventId(-1),
+          m_onByDefault(false), m_useMotion(true), m_forceFullFadeDurations(false) {}
+
     virtual ~hkbLayer();
     float getBoneWeight(int) const;
     static const hkInternalClassMember Members[0];

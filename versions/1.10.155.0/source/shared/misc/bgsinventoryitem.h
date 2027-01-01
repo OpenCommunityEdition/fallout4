@@ -49,31 +49,42 @@ public:
         void MakeDeepCopy(BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> & arspOutCopy) const;
         bool operator==(const BGSInventoryItem::Stack & arCompStack) const;
         bool IsUIEqual(const BGSInventoryItem::Stack & arCompStack) const;
-        const ExtraDataList & QExtra() const;
-        ExtraDataList & QExtra();
-        void SetExtra(ExtraDataList * apExtra);
-        unsigned int QCount() const;
-        void SetCount(unsigned int auiCount);
-        const BGSInventoryItem::Stack * QNext() const;
-        static unsigned short QExcludedFlags();
-        void SetFlag(BGSInventoryItem::Stack::Flag aeFlag, bool abOn);
-        void SetFlags(unsigned short ausFlags, bool abOn);
-        bool IsFlagSet(BGSInventoryItem::Stack::Flag aeFlag) const;
-        unsigned short GetFlags(unsigned short ausFlags) const;
-        bool IsEquipped(BGSInventoryEquipSlotIndex aSlotIndex) const;
-        bool IsEquipped() const;
-        BGSInventoryEquipSlots GetEquipSlots() const;
-        bool IsEquipStateLocked() const;
+        const ExtraDataList &QExtra() const { return *spExtra; }
+        ExtraDataList &QExtra() { return *spExtra; }
+        void SetExtra(ExtraDataList *apExtra) { spExtra = apExtra; }
+        unsigned int QCount() const { return uiCount; }
+        void SetCount(unsigned int auiCount) { uiCount = auiCount; }
+        const BGSInventoryItem::Stack *QNext() const { return spNextStack.GetPtr(); }
+        static unsigned short QExcludedFlags() { return INV_SLOT_MASK | (1 << INV_SHOULD_EQUIP); }
+        void SetFlag(BGSInventoryItem::Stack::Flag aeFlag, bool abOn) { SetFlags(1 << aeFlag, abOn); }
+        void SetFlags(unsigned short ausFlags, bool abOn) {
+            if (abOn)
+                usFlags |= ausFlags;
+            else
+                usFlags &= ~ausFlags;
+        }
+        bool IsFlagSet(BGSInventoryItem::Stack::Flag aeFlag) const { return (usFlags & (1 << aeFlag)) != 0; }
+        unsigned short GetFlags(unsigned short ausFlags) const { return usFlags & ausFlags; }
+        bool IsEquipped(BGSInventoryEquipSlotIndex aSlotIndex) const { return (usFlags & (1 << aSlotIndex.QIndex())) != 0; }
+        bool IsEquipped() const { return (usFlags & INV_SLOT_MASK) != 0; }
+        BGSInventoryEquipSlots GetEquipSlots() const { return BGSInventoryEquipSlots(usFlags & INV_SLOT_MASK); }
+        bool IsEquipStateLocked() const { return (usFlags >> INV_EQUIP_STATE_LOCKED) & 1; }
         bool HasKeyword(const BGSKeyword * apKeyword, const BGSKeywordForm * apBaseKeywords) const;
         void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
         void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
         void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     protected:
         BGSInventoryItem::Stack & operator=(const BGSInventoryItem::Stack & arSourceStack);
-        void InsertStack(BGSInventoryItem::Stack * apNewStack);
+        void InsertStack(BGSInventoryItem::Stack *apNewStack) {
+            if (apNewStack) {
+                apNewStack->spNextStack = spNextStack;
+                spNextStack = apNewStack;
+            }
+        }
     public:
         static const unsigned int ALL_STACKS;
     private:
+        friend class BGSInventoryItem;
         BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> spNextStack;  // 0x10
         BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtra;  // 0x18
         unsigned int uiCount;  // 0x20
@@ -82,18 +93,18 @@ public:
     class StackDataCompareFunctor {
     public:
         virtual bool CompareData(const BGSInventoryItem::Stack &) = 0;
-        virtual bool UseDefaultStackIfNoMatch() const;
+        virtual bool UseDefaultStackIfNoMatch() const { return false; }
     };
     class CheckStackIDFunctor : public BGSInventoryItem::StackDataCompareFunctor {
     public:
-        CheckStackIDFunctor(unsigned int auiTargetIndex);
+        CheckStackIDFunctor(unsigned int auiTargetIndex) : uiTargetIndex(auiTargetIndex) {}
         virtual bool CompareData(const BGSInventoryItem::Stack &);
     private:
         unsigned int uiTargetIndex;  // 0x8
     };
     class CheckExtraDataFunctor : public BGSInventoryItem::StackDataCompareFunctor {
     public:
-        CheckExtraDataFunctor(const ExtraDataList * apExtra);
+        CheckExtraDataFunctor(const ExtraDataList *apExtra) : pExtra(apExtra) {}
         virtual bool CompareData(const BGSInventoryItem::Stack & arStack);
     private:
         const ExtraDataList * pExtra;  // 0x8
@@ -107,7 +118,7 @@ public:
     };
     class HasExtraDataFunctor : public BGSInventoryItem::StackDataCompareFunctor {
     public:
-        HasExtraDataFunctor(unsigned char acExtraType);
+        HasExtraDataFunctor(unsigned char acExtraType) : cExtraType(acExtraType) {}
         virtual bool CompareData(const BGSInventoryItem::Stack & arStack);
     private:
         unsigned char cExtraType;  // 0x8
@@ -118,7 +129,7 @@ public:
     };
     class IsUIEquivalentStackFunctor : public BGSInventoryItem::StackDataCompareFunctor {
     public:
-        IsUIEquivalentStackFunctor(BGSInventoryItem::Stack * apModelStack);
+        IsUIEquivalentStackFunctor(BGSInventoryItem::Stack *apModelStack) : spModelStack(apModelStack) {}
         virtual bool CompareData(const BGSInventoryItem::Stack & arStack);
     private:
         BSTSmartPointer<BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount> spModelStack;  // 0x8
@@ -127,10 +138,10 @@ public:
     protected:
         virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &) = 0;
     public:
-        StackDataWriteFunctor();
+        StackDataWriteFunctor() : bShouldSplitStacks(true), bTransferEquippedToSplitStack(false) {}
         void WriteData(TESBoundObject & arBaseObj, BGSInventoryItem::Stack & arStack);
-        bool QShouldSplitStacks() const;
-        bool QTransferEquippedToSplitStack() const;
+        bool QShouldSplitStacks() const { return bShouldSplitStacks; }
+        bool QTransferEquippedToSplitStack() const { return bTransferEquippedToSplitStack; }
     protected:
         bool bShouldSplitStacks;  // 0x8
         bool bTransferEquippedToSplitStack;  // 0x9
@@ -141,7 +152,7 @@ public:
     };
     class SetFlagFunctor : public BGSInventoryItem::StackDataWriteFunctor {
     public:
-        SetFlagFunctor(BGSInventoryItem::Stack::Flag aeFlag, bool abSetting);
+        SetFlagFunctor(BGSInventoryItem::Stack::Flag aeFlag, bool abSetting) : eFlag(aeFlag), bSetting(abSetting) {}
     protected:
         virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
     private:
@@ -150,7 +161,7 @@ public:
     };
     class SetHealthFunctor : public BGSInventoryItem::StackDataWriteFunctor {
     public:
-        SetHealthFunctor(float afHealth);
+        SetHealthFunctor(float afHealth) : fHealth(afHealth) { bTransferEquippedToSplitStack = true; }
     protected:
         virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
     private:
@@ -158,8 +169,8 @@ public:
     };
     class ModCountFunctor : public BGSInventoryItem::StackDataWriteFunctor {
     public:
-        ModCountFunctor(int aiDelta);
-        int QDelta() const;
+        ModCountFunctor(int aiDelta) : iDelta(aiDelta) { bShouldSplitStacks = false; }
+        int QDelta() const { return iDelta; }
     protected:
         virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
     private:
@@ -168,7 +179,7 @@ public:
     class WriteTextExtra : public BGSInventoryItem::StackDataWriteFunctor {
         WriteTextExtra(const BGSInventoryItem::WriteTextExtra & apName);
     public:
-        WriteTextExtra(const char * apName);
+        WriteTextExtra(const char *apName) : pName(apName) {}
         virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
         bool QShouldSplitStacks() const;
     private:
@@ -178,9 +189,12 @@ public:
     class ModifyModDataFunctor : public BGSInventoryItem::StackDataWriteFunctor {
         ModifyModDataFunctor(const BGSInventoryItem::ModifyModDataFunctor &);
     public:
-        ModifyModDataFunctor(BGSMod::Attachment::Mod * apMod, const unsigned char aucSlotIndex, const bool abAttach, bool * apSuccess);
-        bool QEquipLocked() const;
-        TESBoundObject * QFoundObject() const;
+        ModifyModDataFunctor(BGSMod::Attachment::Mod *apMod, const unsigned char aucSlotIndex, const bool abAttach, bool *apSuccess) : pMod(apMod), pFoundObj(0), pSuccess(apSuccess), ucSlotIndex(aucSlotIndex), bAttach(abAttach), bEquipLocked(false) {
+            if (pSuccess)
+                *pSuccess = true;
+        }
+        bool QEquipLocked() const { return bEquipLocked; }
+        TESBoundObject *QFoundObject() const { return pFoundObj; }
     protected:
         virtual void WriteDataImpl(TESBoundObject & arBaseObj, BGSInventoryItem::Stack & arStack);
     private:
@@ -194,10 +208,11 @@ public:
     };
     class GetEquippedStackFunctor {
     public:
-        GetEquippedStackFunctor(TESBoundObject * apObject, const BGSEquipSlot * apEquipSlot);
+        GetEquippedStackFunctor(TESBoundObject *apObject, const BGSEquipSlot *apEquipSlot)
+            : pFoundStack(0), usFoundStackID(0), pObject(apObject), pEquipSlot(apEquipSlot) {}
         BSContainer::ForEachResult operator()(const BGSInventoryItem::Stack & arStack);
-        const BGSInventoryItem::Stack * QFoundStack() const;
-        unsigned int QStackID() const;
+        const BGSInventoryItem::Stack *QFoundStack() const { return pFoundStack; }
+        unsigned int QStackID() const { return usFoundStackID; }
     private:
         const BGSInventoryItem::Stack * pFoundStack;  // 0x0
         unsigned short usFoundStackID;  // 0x8
@@ -209,15 +224,23 @@ public:
     BGSInventoryItem(const BGSInventoryItem & arItem);
     BGSInventoryItem(TESBoundObject * apObject, const BGSInventoryItem::Stack & arStack);
     BGSInventoryItem(TESBoundObject * apObject, ExtraDataList * apExtra, unsigned int auiCount);
-    BGSInventoryItem();
+    BGSInventoryItem() : pObject(0) {}
     ~BGSInventoryItem();
     static BGSInventoryItem & GetScratchItem();
-    void SetBaseObject(TESBoundObject * apObject, unsigned int auiCount);
-    void SetData(TESBoundObject * apObject, ExtraDataList * apExtra, unsigned int auiCount);
+    void SetBaseObject(TESBoundObject *apObject, unsigned int auiCount) {
+        pObject = apObject;
+        if (spStackData)
+            spStackData->SetCount(auiCount);
+    }
+    void SetData(TESBoundObject *apObject, ExtraDataList *apExtra, unsigned int auiCount) {
+        SetBaseObject(apObject, auiCount);
+        if (spStackData)
+            spStackData->SetExtra(apExtra);
+    }
     const BGSInventoryItem & operator=(BGSInventoryItem && arRhs);
     const BGSInventoryItem & operator=(const BGSInventoryItem & arRhs);
     void ShareWith(BGSInventoryItem & arRhs) const;
-    TESBoundObject * QObject() const;
+    TESBoundObject *QObject() const { return pObject; }
     unsigned int SumStackCounts() const;
     TBO_InstanceData * GetInstanceData(unsigned int auiStackID) const;
     unsigned int GetInstanceDataStack(const TBO_InstanceData * apInstanceData) const;
@@ -246,19 +269,71 @@ public:
     char GetQuickkeyIndex(unsigned int auiStackID) const;
     void SetQuickkeyIndex(unsigned int auiStackID, char acQuickkeyIndex);
     void ToggleFavorite(unsigned int auiStackID);
-    int GetInventoryValue(unsigned short ausStackID, bool abScale) const;
+    int GetInventoryValue(unsigned short ausStackID, bool abScale) const {
+        return GetInventoryValue(static_cast<unsigned int>(ausStackID), abScale);
+    }
     int GetInventoryValue(unsigned int ausStackID, bool abScale) const;
     int GetInventoryValue(bool abScale) const;
     TESForm * GetOwnerForm() const;
     unsigned int GetStealValue(TESForm * apOwner, unsigned int auiStackID, int aiAmountToTake, bool abDefaultStolen) const;
     void Poison(AlchemyItem * apPoison, unsigned int auiUses);
     void Enchant(EnchantmentItem * apEnch);
-    bool IsEmpty() const;
+    bool IsEmpty() const { return !spStackData->QNext() && spStackData->QCount() == 0; }
     bool RemoveStack(BGSInventoryItem::Stack * apStackToRemove);
     unsigned int RemoveFromStack(unsigned int auiStackID, unsigned int auiNumberToRemove, bool abManualMerge, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahListOwner);
-    bool HasMultipleStacks() const;
-    bool IsTopStack(const BGSInventoryItem::Stack * apStack) const;
-    const BGSInventoryItem::Stack & QTopStack() const;
+    bool HasMultipleStacks() const { return spStackData->QNext() != 0; }
+    bool IsTopStack(const BGSInventoryItem::Stack *apStack) const { return spStackData.GetPtr() == apStack; }
+    const BGSInventoryItem::Stack &QTopStack() const { return *spStackData; }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachStack(Functor &arFunctor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+            eresult = arFunctor(*pstack);
+        return eresult;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachStack(const Functor &arFunctor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+            eresult = arFunctor(*pstack);
+        return eresult;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachExtraList(Functor &arFunctor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+            eresult = arFunctor(pstack->QExtra());
+        return eresult;
+    }
+
+    template <class Functor>
+    BSContainer::ForEachResult ForEachExtraList(const Functor &arFunctor) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        for (Stack *pstack = spStackData.GetPtr(); pstack && eresult == BSContainer::Continue; pstack = pstack->spNextStack.GetPtr())
+            eresult = arFunctor(pstack->QExtra());
+        return eresult;
+    }
+
+    // Takes the item off in all slots. The functor is called for each of them.
+    template <class Functor>
+    void Unequip(Functor &arPostProcessFunc) {
+        for (Stack *pstack = spStackData.GetPtr(); pstack; pstack = pstack->spNextStack.GetPtr()) {
+            if (pstack->IsEquipped()) {
+                BGSObjectInstance object(QObject(), pstack->QExtra().GetInstanceData());
+                pstack->GetEquipSlots().ForEachEquipSlotIndex([&](unsigned int auiIndex) -> BSContainer::ForEachResult {
+                    arPostProcessFunc(object, BGSEquipType::GetEquipSlot(object, auiIndex));
+                    return BSContainer::Continue;
+                });
+                ClearEquipFlagsFunctor clearFlags;
+                clearFlags.WriteData(*pObject, *pstack);
+            }
+        }
+        MergeStacks();
+    }
+
     bool IsAnyStackFlagged(BGSInventoryItem::Stack::Flag aeFlag) const;
     unsigned int GetStackCount() const;
     const BGSInventoryItem::Stack * GetStackAt(unsigned int auiIndex) const;

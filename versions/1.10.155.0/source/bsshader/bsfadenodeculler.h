@@ -8,7 +8,7 @@ class NiVisibleArray;
 
 class BSFadeNodeCuller : public NiCullingProcess {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSFadeNodeCuller(NiVisibleArray * apVisSet);
     virtual void Process(NiAVObject * apCamera);
     virtual void Process(const NiCamera *, NiAVObject *, NiVisibleArray *);

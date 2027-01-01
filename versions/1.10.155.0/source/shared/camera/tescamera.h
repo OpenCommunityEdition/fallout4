@@ -23,11 +23,11 @@ public:
     void AddRotationInput(float afPitch, float afYaw);
     const BSTPoint2<float, BSTPointDefaultOps<float> > & QRotationInput();
     void AddTranslationInput(float afX, float afY, float afZ);
-    const BSTPoint3<float, BSTPointDefaultOps<float> > & QTranslationInput();
+    const BSTPoint3<float, BSTPointDefaultOps<float> > & QTranslationInput() { return TranslationInput; }
     void AddZoomInput(float afZoom);
-    const float QZoomInput();
+    const float QZoomInput() { return fZoomInput; }
     bool GetCameraRoot(NiPointer<NiNode> & aspRoot);
-    bool QEnabled() const;
+    bool QEnabled() const { return bEnabled; }
 protected:
     TESCamera & operator=(const TESCamera &);
     void SetState(const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & apState);

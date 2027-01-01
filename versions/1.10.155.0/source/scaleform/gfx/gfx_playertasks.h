@@ -41,7 +41,7 @@ public:
     virtual ~LoadQueueEntry();
     void PConstruct(Scaleform::GFx::LoadQueueEntry::LoadType, const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool);
     LoadQueueEntry(const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool, bool);
-    Scaleform::GFx::LoadQueueEntry * GetNext() const;
+    Scaleform::GFx::LoadQueueEntry * GetNext() const { return pNext; }
 private:
     Scaleform::GFx::LoadQueueEntry * pNext;  // 0x8
 public:
@@ -57,11 +57,11 @@ class LoadQueueEntryMT : public Scaleform::NewOverrideBase<327> {
 public:
     virtual ~LoadQueueEntryMT();
     virtual bool LoadFinished() = 0;
-    virtual bool IsPreloadingFinished();
+    virtual bool IsPreloadingFinished() { return true; }
     LoadQueueEntryMT(Scaleform::GFx::LoadQueueEntry *, Scaleform::GFx::MovieImpl *);
     void Cancel();
-    Scaleform::GFx::LoadQueueEntry * GetQueueEntry() const;
-    Scaleform::GFx::LoadQueueEntryMT * GetNext() const;
+    Scaleform::GFx::LoadQueueEntry * GetQueueEntry() const { return pQueueEntry; }
+    Scaleform::GFx::LoadQueueEntryMT * GetNext() const { return pNext; }
     Scaleform::GFx::LoadQueueEntryMT * GetPrev() const;
 protected:
     Scaleform::GFx::LoadQueueEntryMT * pNext;  // 0x8

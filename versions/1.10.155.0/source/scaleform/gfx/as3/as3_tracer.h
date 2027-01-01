@@ -55,23 +55,26 @@ public:
     Block(Scaleform::GFx::AS3::TR::State &, unsigned __int64, Scaleform::GFx::AS3::TR::Block::EType);
     Block(unsigned __int64);
     ~Block();
-    void SetType(Scaleform::GFx::AS3::TR::Block::EType);
+    void SetType(Scaleform::GFx::AS3::TR::Block::EType type) { Type |= type; }
     bool IsInitializedBlock() const;
-    bool IsCatchBlock() const;
-    void SetCatchBlock();
+    bool IsCatchBlock() const { return (Type >> 2) & 1; }
+    void SetCatchBlock() {
+        Type |= 4;
+        CurOpStackSize = 1;
+    }
     bool IsTryBlock() const;
-    void SetTryBlock();
+    void SetTryBlock() { Type |= 2; }
     bool IsExcTryBlock() const;
     bool IsExcCatchBlock() const;
     bool IsExcFinallyBlock() const;
     bool IsSwitchCaseBlock() const;
     bool IsLoopBodyBlock() const;
     bool IsLoopConditionBlock() const;
-    bool IsDeadBlock() const;
+    bool IsDeadBlock() const { return Type & 1; }
     void SetDeadBlock(bool);
-    unsigned __int64 GetFrom() const;
-    Scaleform::GFx::AS3::TR::State & GetState() const;
-    Scaleform::GFx::AS3::TR::State * GetStatePtr() const;
+    unsigned __int64 GetFrom() const { return From; }
+    Scaleform::GFx::AS3::TR::State & GetState() const { return *State; }
+    Scaleform::GFx::AS3::TR::State * GetStatePtr() const { return State; }
 private:
     void SetInitialized(bool);
     Scaleform::GFx::AS3::TR::Block * GetThis();
@@ -92,9 +95,9 @@ public:
     State(Scaleform::GFx::AS3::Tracer &, unsigned __int64);
     Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetRegisters();
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetRegisters() const;
-    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack();
+    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack() { return OpStack; }
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetOpStack() const;
-    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack();
+    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() { return ScopeStack; }
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() const;
     const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetValueArray(Scaleform::GFx::AS3::TR::MergeSet) const;
     Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetValueArray(Scaleform::GFx::AS3::TR::MergeSet);
@@ -123,7 +126,7 @@ public:
     Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex);
     void ConvertRegisterTo(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
     const Scaleform::GFx::AS3::Value & GetThis() const;
-    Scaleform::GFx::AS3::Tracer & GetTracer() const;
+    Scaleform::GFx::AS3::Tracer & GetTracer() const { return *pTracer; }
     unsigned __int64 GetCP() const;
     bool NeedToDiscardResult() const;
     void exec_throw(unsigned __int64);
@@ -281,7 +284,7 @@ public:
     typedef Scaleform::GFx::AS3::TR::StackReader SelfType;
     StackReader(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &);
 protected:
-    void HaveRead(int);
+    void HaveRead(int value) { Num += value; }
     int GetRead() const;
 public:
     Scaleform::GFx::AS3::VM & GetVM() const;
@@ -301,7 +304,7 @@ private:
 class MnReader {
 public:
     MnReader(Scaleform::GFx::AS3::VMAbcFile &);
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
+    Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return File; }
     const Scaleform::GFx::AS3::Abc::Multiname & GetMultiname(unsigned __int64) const;
 private:
     Scaleform::GFx::AS3::TR::MnReader & operator=(const Scaleform::GFx::AS3::TR::MnReader &);
@@ -312,7 +315,7 @@ struct ReadArgs : public Scaleform::GFx::AS3::TR::StackReader {
     typedef Scaleform::GFx::AS3::TR::ReadArgs SelfType;
     ReadArgs(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::TR::State &, unsigned long);
     const Scaleform::GFx::AS3::Value * GetCallArgs() const;
-    unsigned int GetCallArgsNum() const;
+    unsigned int GetCallArgsNum() const { return ArgNum; }
 private:
     Scaleform::GFx::AS3::TR::ReadArgs & operator=(const Scaleform::GFx::AS3::TR::ReadArgs &);
     const unsigned int ArgNum;  // 0x18
@@ -446,7 +449,7 @@ public:
     Tracer(Scaleform::MemoryHeap *, const Scaleform::GFx::AS3::CallFrame &, Scaleform::GFx::AS3::MethodInfo &);
     virtual ~Tracer();
     void EmitCode();
-    Scaleform::MemoryHeap * GetHeap() const;
+    Scaleform::MemoryHeap * GetHeap() const { return Heap; }
     const Scaleform::GFx::AS3::TR::Block & GetFirstBlock() const;
     const Scaleform::GFx::AS3::TR::Block & GetCurrBlock() const;
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;

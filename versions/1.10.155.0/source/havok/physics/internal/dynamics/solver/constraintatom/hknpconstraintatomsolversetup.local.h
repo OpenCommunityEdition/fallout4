@@ -9,11 +9,11 @@ struct SortConstraintState {
 };
 
 struct SortReactivatedConstraintState {
-    bool operator()(const hknpConstraintAtomSolverSetup::ConstraintState & a, const hknpConstraintAtomSolverSetup::ConstraintState & b);
+    bool operator()(const hknpConstraintAtomSolverSetup::ConstraintState &a, const hknpConstraintAtomSolverSetup::ConstraintState &b);
 };
 
 struct SortConstraintGroup {
-    bool operator()(const hknpConstraintAtomSolverSetup::ConstraintGroup & a, const hknpConstraintAtomSolverSetup::ConstraintGroup & b);
+    bool operator()(const hknpConstraintAtomSolverSetup::ConstraintGroup &a, const hknpConstraintAtomSolverSetup::ConstraintGroup &b);
 };
 
 }  // namespace hknpConstraintAtomSolverSetup

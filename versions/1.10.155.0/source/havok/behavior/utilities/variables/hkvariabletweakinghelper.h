@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -12,60 +13,40 @@ struct hkInternalClassMember;
 class hkVariableTweakingHelper {
 public:
     struct BoolVariableInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BoolVariableInfo);
         static const hkClass & staticClass();
-        BoolVariableInfo(hkFinishLoadedObjectFlag);
-        BoolVariableInfo();
+        BoolVariableInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+        BoolVariableInfo() {}
         static const hkInternalClassMember Members[0];
         hkStringPtr m_name;  // 0x0
         hkBool m_value;  // 0x8
         hkBool m_tweakOn;  // 0x9
     };
     struct IntVariableInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IntVariableInfo);
         static const hkClass & staticClass();
-        IntVariableInfo(hkFinishLoadedObjectFlag);
-        IntVariableInfo();
+        IntVariableInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+        IntVariableInfo() {}
         static const hkInternalClassMember Members[0];
         hkStringPtr m_name;  // 0x0
         int m_value;  // 0x8
         hkBool m_tweakOn;  // 0xc
     };
     struct RealVariableInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(RealVariableInfo);
         static const hkClass & staticClass();
-        RealVariableInfo(hkFinishLoadedObjectFlag);
-        RealVariableInfo();
+        RealVariableInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+        RealVariableInfo() {}
         static const hkInternalClassMember Members[0];
         hkStringPtr m_name;  // 0x0
         float m_value;  // 0x8
         hkBool m_tweakOn;  // 0xc
     };
     struct Vector4VariableInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vector4VariableInfo);
         static const hkClass & staticClass();
-        Vector4VariableInfo(hkFinishLoadedObjectFlag);
-        Vector4VariableInfo();
+        Vector4VariableInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+        Vector4VariableInfo() {}
         static const hkInternalClassMember Members[0];
         hkStringPtr m_name;  // 0x0
         float m_x;  // 0x8
@@ -74,16 +55,15 @@ public:
         float m_w;  // 0x14
         hkBool m_tweakOn;  // 0x18
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVariableTweakingHelper);
     static const hkClass & staticClass();
-    hkVariableTweakingHelper(hkFinishLoadedObjectFlag);
+
+    hkVariableTweakingHelper(hkFinishLoadedObjectFlag flag)
+        : m_boolVariableInfo(flag), m_intVariableInfo(flag), m_realVariableInfo(flag), m_vector4VariableInfo(flag), m_boolIndices(flag),
+          m_intIndices(flag), m_realIndices(flag), m_vector4Indices(flag) {}
+
     hkVariableTweakingHelper(hkbBehaviorGraph *);
-    hkVariableTweakingHelper();
+    hkVariableTweakingHelper() {}
     ~hkVariableTweakingHelper();
     void updateVariables();
     int getBoolVariableIndex(const char *);

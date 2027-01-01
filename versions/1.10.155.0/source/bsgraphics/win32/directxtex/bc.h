@@ -76,9 +76,24 @@ public:
     INTColor(int nr, int ng, int nb);
     INTColor();
     DirectX::INTColor operator-(const DirectX::INTColor &) const;
-    DirectX::INTColor & operator+=(const DirectX::INTColor & c);
-    DirectX::INTColor & operator-=(const DirectX::INTColor & c);
-    DirectX::INTColor & operator&=(const DirectX::INTColor & c);
+    DirectX::INTColor & operator+=(const DirectX::INTColor & c) {
+        r += c.r;
+        g += c.g;
+        b += c.b;
+        return *this;
+    }
+    DirectX::INTColor & operator-=(const DirectX::INTColor & c) {
+        r -= c.r;
+        g -= c.g;
+        b -= c.b;
+        return *this;
+    }
+    DirectX::INTColor & operator&=(const DirectX::INTColor & c) {
+        r &= c.r;
+        g &= c.g;
+        b &= c.b;
+        return *this;
+    }
     int & operator[](unsigned char i);
     void Set(const DirectX::HDRColorA & c, bool bSigned);
     DirectX::INTColor & Clamp(int iMin, int iMax);

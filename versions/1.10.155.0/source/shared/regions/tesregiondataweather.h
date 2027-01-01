@@ -14,12 +14,12 @@ public:
     TESRegionDataWeather(const TESRegionData & aData);
     TESRegionDataWeather(const TESRegionDataWeather & aData);
     TESRegionDataWeather();
-    virtual ~TESRegionDataWeather();
+    virtual ~TESRegionDataWeather() {}
     virtual REGION_DATA_ID GetID() const;
-    TESWeather * GetRandomWeather();
-    bool UsesWeather(TESWeather * apWeather) const;
+    TESWeather * GetRandomWeather() { return weatherList.GetRandomWeather(); }
+    bool UsesWeather(TESWeather * apWeather) const { return weatherList.UsesWeather(apWeather); }
     unsigned int ListSize();
-    TESWeather * GetWeatherOfType(unsigned int auiFlagNum) const;
+    TESWeather * GetWeatherOfType(unsigned int auiFlagNum) const { return weatherList.GetWeatherOfType(auiFlagNum); }
     virtual TESRegionData * Copy() const;
     virtual TESRegionData * Blend(const TESRegionData * apRegionData) const;
     virtual void BlendInto(const TESRegionData * apRegionData, unsigned int aiTotalBlending);

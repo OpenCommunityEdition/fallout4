@@ -14,7 +14,7 @@ class NiTexture;
 class BSDistantTreeShaderProperty : public BSShaderProperty {
 public:
     typedef BSShaderProperty BaseClass;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSDistantTreeShaderProperty * pDest, NiCloningProcess & arCloneData);
     BSDistantTreeShaderProperty();

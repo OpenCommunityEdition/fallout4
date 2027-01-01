@@ -6,13 +6,13 @@ namespace BGSBodyPartDefs { struct HitReactionData; }
 namespace BGSBodyPartDefs {
 
 struct HitReactionData {
-    bool operator==(const BGSBodyPartDefs::HitReactionData & arData) const;
-    bool operator!=(const BGSBodyPartDefs::HitReactionData & arData) const;
-    BSFixedString ChainStart;  // 0x0
-    BSFixedString ChainEnd;  // 0x8
-    BSFixedString VariableX;  // 0x10
-    BSFixedString VariableY;  // 0x18
-    BSFixedString VariableZ;  // 0x20
+    bool operator==(const BGSBodyPartDefs::HitReactionData &arData) const;
+    bool operator!=(const BGSBodyPartDefs::HitReactionData &arData) const;
+    BSFixedString ChainStart;
+    BSFixedString ChainEnd;
+    BSFixedString VariableX;
+    BSFixedString VariableY;
+    BSFixedString VariableZ;
 };
 
 enum LIMB_ENUM {

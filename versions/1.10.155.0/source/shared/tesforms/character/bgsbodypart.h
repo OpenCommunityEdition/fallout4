@@ -25,38 +25,38 @@ namespace BSStreamer { class ScrapStreamer; }
 
 struct PART_DATA {
     void Initialize();
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    float fDamageMult;  // 0x0
-    BGSDebris * pExplosionGenericDebris;  // 0x8
-    BGSExplosion * pExplosion;  // 0x10
-    float fExplosionGenericDebrisScale;  // 0x18
-    BGSDebris * pDismemberGenericDebris;  // 0x20
-    BGSExplosion * pDismemberExplosion;  // 0x28
-    float fDismemberGenericDebrisScale;  // 0x30
-    BGSDebris * pOnCrippleGenericDebris;  // 0x38
-    BGSExplosion * pOnCrippleExplosion;  // 0x40
-    float fOnCrippleGenericDebrisScale;  // 0x48
-    NiPoint3 kGoreTranslate;  // 0x4c
-    NiPoint3 kGoreRotate;  // 0x58
-    BGSImpactDataSet * pDismemberImpactDataSet;  // 0x68
-    BGSImpactDataSet * pExplosionImpactDataSet;  // 0x70
-    BGSImpactDataSet * pOnCrippleImpactDataSet;  // 0x78
-    ActorValueInfo * pActorValue;  // 0x80
-    BGSArtObject * pArtObject;  // 0x88
-    float fExplosionSpecialDebrisScale;  // 0x90
-    unsigned char cFlags;  // 0x94
-    unsigned char cType;  // 0x95
-    unsigned char cHealthPercent;  // 0x96
-    unsigned char cToHitChance;  // 0x97
-    unsigned char cExplosionChance;  // 0x98
-    unsigned char ucNonLethalDismembermentChance;  // 0x99
-    unsigned char cDismemberGenericDebrisCount;  // 0x9a
-    unsigned char cOnCrippleGenericDebrisCount;  // 0x9b
-    unsigned char cExplosionGenericDebrisCount;  // 0x9c
-    unsigned char cDismemberDecalCount;  // 0x9d
-    unsigned char cOnCrippleDecalCount;  // 0x9e
-    unsigned char cExplosionDecalCount;  // 0x9f
-    unsigned char cGeometrySegmentIndex;  // 0xa0
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    float fDamageMult;
+    BGSDebris *pExplosionGenericDebris;
+    BGSExplosion *pExplosion;
+    float fExplosionGenericDebrisScale;
+    BGSDebris *pDismemberGenericDebris;
+    BGSExplosion *pDismemberExplosion;
+    float fDismemberGenericDebrisScale;
+    BGSDebris *pOnCrippleGenericDebris;
+    BGSExplosion *pOnCrippleExplosion;
+    float fOnCrippleGenericDebrisScale;
+    NiPoint3 kGoreTranslate;
+    NiPoint3 kGoreRotate;
+    BGSImpactDataSet *pDismemberImpactDataSet;
+    BGSImpactDataSet *pExplosionImpactDataSet;
+    BGSImpactDataSet *pOnCrippleImpactDataSet;
+    ActorValueInfo *pActorValue;
+    BGSArtObject *pArtObject;
+    float fExplosionSpecialDebrisScale;
+    unsigned char cFlags;
+    unsigned char cType;
+    unsigned char cHealthPercent;
+    unsigned char cToHitChance;
+    unsigned char cExplosionChance;
+    unsigned char ucNonLethalDismembermentChance;
+    unsigned char cDismemberGenericDebrisCount;
+    unsigned char cOnCrippleGenericDebrisCount;
+    unsigned char cExplosionGenericDebrisCount;
+    unsigned char cDismemberDecalCount;
+    unsigned char cOnCrippleDecalCount;
+    unsigned char cExplosionDecalCount;
+    unsigned char cGeometrySegmentIndex;
 };
 
 class BGSBodyPart {
@@ -65,102 +65,102 @@ public:
     ~BGSBodyPart();
     void InitializeData();
     void ClearData();
-    bool Load(TESFile * apFile);
-    void InitItem(TESForm * apParentForm);
-    bool IsSeverablePart() const;
-    bool IsExplodablePart() const;
-    bool IsOnCripplePart() const;
-    bool IsShowCrippleGeometryPart() const;
-    bool IsExplodeChanceAbsolute() const;
-    bool IsHitReactionEnabled() const;
-    bool IsHitReactionDefault() const;
-    bool IsMeatCapSeverPart() const;
+    bool Load(TESFile *apFile);
+    void InitItem(TESForm *apParentForm);
+    bool IsSeverablePart() const { return Data.cFlags & 1; }
+    bool IsExplodablePart() const { return (Data.cFlags >> 3) & 1; }
+    bool IsOnCripplePart() const { return (Data.cFlags >> 5) & 1; }
+    bool IsShowCrippleGeometryPart() const { return Data.cFlags >> 7; }
+    bool IsExplodeChanceAbsolute() const { return (Data.cFlags >> 6) & 1; }
+    bool IsHitReactionEnabled() const { return (Data.cFlags >> 1) & 1; }
+    bool IsHitReactionDefault() const { return (Data.cFlags >> 2) & 1; }
+    bool IsMeatCapSeverPart() const { return (Data.cFlags >> 4) & 1; }
     bool IsDamageable() const;
-    BGSBodyPartDefs::LIMB_ENUM GetPartType() const;
-    float GetDamageMult() const;
-    unsigned char GetHealthPercent() const;
-    unsigned char GetToHitChance() const;
-    const ActorValueInfo * QActorValue() const;
-    const char * GetNodeName() const;
-    const BSFixedString & QNodeName() const;
-    const char * GetTargetName() const;
-    const BSFixedString & QTargetName() const;
-    const BGSLocalizedString & QPartString() const;
-    const char * GetPartName() const;
+    BGSBodyPartDefs::LIMB_ENUM GetPartType() const { return static_cast<BGSBodyPartDefs::LIMB_ENUM>(Data.cType); }
+    float GetDamageMult() const { return Data.fDamageMult; }
+    unsigned char GetHealthPercent() const { return Data.cHealthPercent; }
+    unsigned char GetToHitChance() const { return Data.cToHitChance; }
+    const ActorValueInfo *QActorValue() const;
+    const char *GetNodeName() const { return NodeName.QString(); }
+    const BSFixedString &QNodeName() const { return NodeName; }
+    const char *GetTargetName() const;
+    const BSFixedString &QTargetName() const { return TargetName; }
+    const BGSLocalizedString &QPartString() const { return PartName; }
+    const char *GetPartName() const { return PartName.QString(); }
     void SetPartName(char *);
-    const BGSBodyPartDefs::HitReactionData & QHitReactionData() const;
-    const char * GetGoreObjectName() const;
-    const BSFixedString & QGoreObjectName() const;
-    unsigned char GetExplosionChance() const;
-    BGSExplosion * GetExplosion() const;
-    TESModel * GetExplosionSpecialDebris();
-    const BGSDebris * GetExplosionGenericDebris();
-    unsigned char GetExplosionGenericDebrisCount() const;
-    float GetExplosionGenericDebrisScale() const;
-    float GetExplosionSpecialDebrisScale() const;
-    BGSImpactDataSet * GetExplosionImpactDataSet();
-    unsigned char GetExplosionDecalCount() const;
-    unsigned char GetNonLethalDismembermentChance() const;
-    BGSExplosion * GetDismemberExplosion();
-    const BGSDebris * GetDismemberGenericDebris();
-    unsigned char GetDismemberGenericDebrisCount() const;
-    float GetDismemberGenericDebrisScale() const;
-    BGSImpactDataSet * GetDismemberImpactDataSet();
-    unsigned char GetDismemberDecalCount() const;
-    unsigned char GetGeometrySegmentIndex() const;
-    BGSExplosion * GetOnCrippleExplosion();
-    const BGSDebris * GetOnCrippleGenericDebris();
-    unsigned char GetOnCrippleGenericDebrisCount() const;
-    float GetOnCrippleGenericDebrisScale() const;
-    BGSImpactDataSet * GetOnCrippleImpactDataSet();
-    unsigned char GetOnCrippleDecalCount() const;
-    BGSArtObject * GetArtObject() const;
+    const BGSBodyPartDefs::HitReactionData &QHitReactionData() const { return RuntimeHitReactionData; }
+    const char *GetGoreObjectName() const;
+    const BSFixedString &QGoreObjectName() const { return GoreObjectName; }
+    unsigned char GetExplosionChance() const { return Data.cExplosionChance; }
+    BGSExplosion *GetExplosion() const { return Data.pExplosion; }
+    TESModel *GetExplosionSpecialDebris() { return &ExplosionSpecialDebris; }
+    const BGSDebris *GetExplosionGenericDebris();
+    unsigned char GetExplosionGenericDebrisCount() const { return Data.cExplosionGenericDebrisCount; }
+    float GetExplosionGenericDebrisScale() const { return Data.fExplosionGenericDebrisScale; }
+    float GetExplosionSpecialDebrisScale() const { return Data.fExplosionSpecialDebrisScale; }
+    BGSImpactDataSet *GetExplosionImpactDataSet() { return Data.pExplosionImpactDataSet; }
+    unsigned char GetExplosionDecalCount() const { return Data.cExplosionDecalCount; }
+    unsigned char GetNonLethalDismembermentChance() const { return Data.ucNonLethalDismembermentChance; }
+    BGSExplosion *GetDismemberExplosion() { return Data.pDismemberExplosion; }
+    const BGSDebris *GetDismemberGenericDebris();
+    unsigned char GetDismemberGenericDebrisCount() const { return Data.cDismemberGenericDebrisCount; }
+    float GetDismemberGenericDebrisScale() const { return Data.fDismemberGenericDebrisScale; }
+    BGSImpactDataSet *GetDismemberImpactDataSet() { return Data.pDismemberImpactDataSet; }
+    unsigned char GetDismemberDecalCount() const { return Data.cDismemberDecalCount; }
+    unsigned char GetGeometrySegmentIndex() const { return Data.cGeometrySegmentIndex; }
+    BGSExplosion *GetOnCrippleExplosion() { return Data.pOnCrippleExplosion; }
+    const BGSDebris *GetOnCrippleGenericDebris();
+    unsigned char GetOnCrippleGenericDebrisCount() const { return Data.cOnCrippleGenericDebrisCount; }
+    float GetOnCrippleGenericDebrisScale() const { return Data.fOnCrippleGenericDebrisScale; }
+    BGSImpactDataSet *GetOnCrippleImpactDataSet() { return Data.pOnCrippleImpactDataSet; }
+    unsigned char GetOnCrippleDecalCount() const { return Data.cOnCrippleDecalCount; }
+    BGSArtObject *GetArtObject() const { return Data.pArtObject; }
     void SetExplosion(BGSExplosion *);
     void SetExplosionGenericDebris(BGSDebris *);
-    void SetExplosionImpactDataSet(BGSImpactDataSet * apObject);
+    void SetExplosionImpactDataSet(BGSImpactDataSet *apObject) { Data.pExplosionImpactDataSet = apObject; }
     void SetDismemberExplosion(BGSExplosion *);
     void SetDismemberGenericDebris(BGSDebris *);
-    void SetDismemberImpactDataSet(BGSImpactDataSet * apObject);
+    void SetDismemberImpactDataSet(BGSImpactDataSet *apObject) { Data.pDismemberImpactDataSet = apObject; }
     void SetOnCrippleGenericDebris(BGSDebris *);
-    void SetOnCrippleImpactDataSet(BGSImpactDataSet * apObject);
+    void SetOnCrippleImpactDataSet(BGSImpactDataSet *apObject) { Data.pOnCrippleImpactDataSet = apObject; }
     void SetArtObject(BGSArtObject *);
     void SetGoreTranslate(NiPoint3);
     NiPoint3 GetGoreTranslate() const;
-    float QMinCutOffset() const;
-    float QMaxCutOffset() const;
-    float QCutRadius() const;
+    float QMinCutOffset() const { return Data.kGoreTranslate.x; }
+    float QMaxCutOffset() const { return Data.kGoreTranslate.y; }
+    float QCutRadius() const { return Data.kGoreTranslate.z; }
     void SetGoreRotate(NiPoint3);
     NiPoint3 GetGoreRotate() const;
-    float QTessellationFactor() const;
-    BGSArtObject * QDismemberBloodArt() const;
+    float QTessellationFactor() const { return Data.kGoreRotate.z; }
+    BGSArtObject *QDismemberBloodArt() const { return pDismemberBlood; }
     void SetDismemberBloodArt(BGSArtObject *);
-    BGSMaterialType * QBloodImpactMaterial() const;
+    BGSMaterialType *QBloodImpactMaterial() const { return pBloodImpactMaterial; }
     void SetBloodImpactMaterial(BGSMaterialType *);
-    BGSMaterialType * QOnCrippleBloodImpactMaterial() const;
+    BGSMaterialType *QOnCrippleBloodImpactMaterial() const { return pOnCrippleBloodImpactMaterial; }
     void SetOnCrippleBloodImpactMaterial(BGSMaterialType *);
-    const BGSTextureSet * QMeatCapTextureSet() const;
+    const BGSTextureSet *QMeatCapTextureSet() const;
     void SetMeatCapTextureSet(BGSTextureSet *);
-    const BGSTextureSet * QMeatCollarTextureSet() const;
+    const BGSTextureSet *QMeatCollarTextureSet() const;
     void SetMeatCollarTextureSet(BGSTextureSet *);
-    static void HideLimb(unsigned char auIndex, NiAVObject * apObj);
-    static void HideOnCrippleGeometry(unsigned int auIndex, NiAVObject * apObj);
-    static void ShowLimb(unsigned char auIndex, NiAVObject * apObj);
-    static void HideShowMeatcap(NiAVObject * apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex, bool abDisableOthers, bool abRecurse);
-    void RemoveOnCrippleArtObject(Actor * apActor);
-    void QueueModels(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> & arQueued, IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
+    static void HideLimb(unsigned char auIndex, NiAVObject *apObj);
+    static void HideOnCrippleGeometry(unsigned int auIndex, NiAVObject *apObj);
+    static void ShowLimb(unsigned char auIndex, NiAVObject *apObj);
+    static void HideShowMeatcap(NiAVObject *apObj, unsigned int aiShowIndex, unsigned int aiShowSubindex, bool abDisableOthers, bool abRecurse);
+    void RemoveOnCrippleArtObject(Actor *apActor);
+    void QueueModels(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &arQueued, IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
     void TestHavokLayer();
 protected:
-    BSFixedString NodeName;  // 0x0
-    BSFixedString TargetName;  // 0x8
-    BSFixedString HitReactionVariablePrefix;  // 0x10
-    BGSBodyPartDefs::HitReactionData RuntimeHitReactionData;  // 0x18
-    BGSLocalizedString PartName;  // 0x40
-    BSFixedString GoreObjectName;  // 0x48
-    TESModel ExplosionSpecialDebris;  // 0x50
-    PART_DATA Data;  // 0x80
-    BGSArtObject * pDismemberBlood;  // 0x128
-    BGSMaterialType * pBloodImpactMaterial;  // 0x130
-    BGSMaterialType * pOnCrippleBloodImpactMaterial;  // 0x138
-    BGSTextureSet * pMeatCapTextureSet;  // 0x140
-    BGSTextureSet * pMeatCollarTextureSet;  // 0x148
+    BSFixedString NodeName;
+    BSFixedString TargetName;
+    BSFixedString HitReactionVariablePrefix;
+    BGSBodyPartDefs::HitReactionData RuntimeHitReactionData;
+    BGSLocalizedString PartName;
+    BSFixedString GoreObjectName;
+    TESModel ExplosionSpecialDebris;
+    PART_DATA Data;
+    BGSArtObject *pDismemberBlood;
+    BGSMaterialType *pBloodImpactMaterial;
+    BGSMaterialType *pOnCrippleBloodImpactMaterial;
+    BGSTextureSet *pMeatCapTextureSet;
+    BGSTextureSet *pMeatCollarTextureSet;
 };

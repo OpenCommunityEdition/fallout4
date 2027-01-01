@@ -39,7 +39,7 @@ class CombatBehaviorTrackTarget : public CombatBehaviorAction {
 public:
     CombatBehaviorTrackTarget(float afMaxDistance, bool abTrackLastSeen);
     ~CombatBehaviorTrackTarget();
-    void Update();
+    void Update() {}
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

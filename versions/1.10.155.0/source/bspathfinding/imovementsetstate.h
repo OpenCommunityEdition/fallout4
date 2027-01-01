@@ -10,6 +10,6 @@ public:
     virtual void SetFaceTarget(const BSPathingFaceTarget &, const float, const float) = 0;
     IMovementSetState();
     virtual ~IMovementSetState();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

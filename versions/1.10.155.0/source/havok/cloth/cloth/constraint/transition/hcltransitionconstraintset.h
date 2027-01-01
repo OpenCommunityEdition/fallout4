@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -22,12 +23,7 @@ public:
         STATE_TO_ANIMATION,
         STATE_TO_SIMULATION,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclTransitionConstraintInstanceData);
     hclTransitionConstraintInstanceData(const hclSimClothInstance *, const hclTransitionConstraintSet *);
     void transitionToAnimation();
     void transitionToSimulation();
@@ -43,12 +39,7 @@ public:
 class hclTransitionConstraintSet : public hclConstraintSet {
 public:
     struct PerParticle {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PerParticle);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         unsigned short m_particleIndex;  // 0x0
@@ -57,15 +48,10 @@ public:
         float m_toSimDelay;  // 0x8
         float m_toSimMaxDistance;  // 0xc
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclTransitionConstraintSet);
     static const hkClass & staticClass();
-    hclTransitionConstraintSet(hkFinishLoadedObjectFlag);
-    hclTransitionConstraintSet();
+    hclTransitionConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_perParticleData(flag) {}
+    hclTransitionConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_TRANSITION) {}
     virtual ~hclTransitionConstraintSet();
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;

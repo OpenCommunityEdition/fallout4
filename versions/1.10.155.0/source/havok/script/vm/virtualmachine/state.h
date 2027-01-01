@@ -24,8 +24,15 @@ struct CallSite {
 };
 
 struct ApiStack {
-    unsigned int size() const;
-    unsigned int allocatedSize() const;
+    unsigned int size() const { return static_cast<unsigned int>(alloc_top - bottom); }
+
+    // Five objects more than size() are allocated, so that a few can be pushed without a check.
+    unsigned int allocatedSize() const {
+        if (!bottom)
+            return 0;
+        return (size() + 5) * static_cast<unsigned int>(sizeof(hkbInternal::HksObject));
+    }
+
     hkbInternal::HksObject * top;  // 0x0
     hkbInternal::HksObject * base;  // 0x8
     hkbInternal::HksObject * alloc_top;  // 0x10
@@ -128,5 +135,72 @@ struct lua_State : public hkbInternal::hks::ChunkHeader {
     hkbInternal::HksError m_error;  // 0xc4
     hkbInternal::hks::DebugHook m_debugHook;  // 0xc8
 };
+
+namespace hks {
+
+inline bool stateIsMain(const hkbInternal::lua_State * state) { return state->m_global->m_root == state; }
+inline hkbInternal::HksObject *& S_API_STACK_TOP(hkbInternal::lua_State * state) { return state->m_apistack.top; }
+inline hkbInternal::HksObject *& S_API_STACK_BASE(hkbInternal::lua_State * state) { return state->m_apistack.base; }
+inline int S_API_STACK_FRAMESIZE(hkbInternal::lua_State * state) { return static_cast<int>(S_API_STACK_TOP(state) - S_API_STACK_BASE(state)); }
+inline hkbInternal::HksObject S_API_STACK_POP(hkbInternal::lua_State * state) {
+    hkbInternal::HksObject object = S_API_STACK_TOP(state)[-1];
+    --S_API_STACK_TOP(state);
+    return object;
+}
+
+inline bool stateCheckStack(hkbInternal::lua_State * state, int count) { return S_API_STACK_TOP(state) + count > state->m_apistack.alloc_top; }
+inline bool stateCheckStackPtr(hkbInternal::lua_State * state, hkbInternal::HksObject * top) { return top > state->m_apistack.alloc_top; }
+
+inline hkbInternal::hks::InternString * intern_string(hkbInternal::lua_State * state, const char * string, unsigned __int64 length) {
+    return state->m_global->m_stringTable.intern(state, string, length);
+}
+
+inline hkbInternal::hks::InternString * intern_stringPinned(hkbInternal::lua_State * state, const char * string, unsigned __int64 length) {
+    return state->m_global->m_stringTable.internPinned(state, string, length);
+}
+
+inline void S_API_STACK_PUSH(hkbInternal::lua_State * state, const hkbInternal::HksObject & object) {
+    hkbInternal::HksObject * top = S_API_STACK_TOP(state);
+    *top = object;
+    S_API_STACK_TOP(state) = top + 1;
+}
+
+inline void S_API_STACK_PUSH3(hkbInternal::lua_State * state, hkbInternal::HksObject a, const hkbInternal::HksObject & b, const hkbInternal::HksObject & c) {
+    hkbInternal::HksObject * top = S_API_STACK_TOP(state);
+    const hkbInternal::HksObject first = a;
+    const hkbInternal::HksObject second = b;
+    const hkbInternal::HksObject third = c;
+    top[0] = first;
+    top[1] = second;
+    top[2] = third;
+    S_API_STACK_TOP(state) = top + 3;
+}
+
+inline void S_API_STACK_PUSH(hkbInternal::lua_State * state, const hkbInternal::HksObject & a, const hkbInternal::HksObject & b, const hkbInternal::HksObject & c) {
+    S_API_STACK_PUSH3(state, a, b, c);
+}
+
+inline void S_API_STACK_PUSH_KR(hkbInternal::lua_State * state, hkbInternal::HksObject object) {
+    S_API_STACK_PUSH(state, MakeObject(object));
+}
+
+inline void S_API_STACK_PUSH_KR(hkbInternal::lua_State * state, hkbInternal::HksObject a, hkbInternal::HksObject b, hkbInternal::HksObject c) {
+    hkbInternal::HksObject * top = S_API_STACK_TOP(state);
+    top[0] = MakeObject(a);
+    top[1] = MakeObject(b);
+    top[2] = MakeObject(c);
+    S_API_STACK_TOP(state) = top + 3;
+}
+
+inline void S_API_STACK_PUSH_KR(hkbInternal::lua_State * state, hkbInternal::HksObject a, hkbInternal::HksObject b, hkbInternal::HksObject c, hkbInternal::HksObject d) {
+    hkbInternal::HksObject * top = S_API_STACK_TOP(state);
+    top[0] = MakeObject(a);
+    top[1] = MakeObject(b);
+    top[2] = MakeObject(c);
+    top[3] = MakeObject(d);
+    S_API_STACK_TOP(state) = top + 4;
+}
+
+}  // namespace hks
 
 }  // namespace hkbInternal

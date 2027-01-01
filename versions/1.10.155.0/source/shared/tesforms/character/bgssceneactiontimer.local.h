@@ -4,25 +4,25 @@
 class BSFixedString;
 class BSStorage;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class SceneActionResultsCallBack : public REFREventCallbacks::IEventCallback {
-    SceneActionResultsCallBack(const `anonymous-namespace'::SceneActionResultsCallBack &);
+    SceneActionResultsCallBack(const SceneActionResultsCallBack &);
 public:
     SceneActionResultsCallBack(unsigned int, unsigned int);
     SceneActionResultsCallBack();
     virtual void operator()();
     virtual bool Save(BSStorage &) const;
 protected:
-    virtual const BSFixedString & GetType() const;
+    virtual const BSFixedString &GetType() const;
     virtual bool Load(const BSStorage &);
 private:
-    `anonymous-namespace'::SceneActionResultsCallBack & operator=(const `anonymous-namespace'::SceneActionResultsCallBack &);
+    SceneActionResultsCallBack &operator=(const SceneActionResultsCallBack &);
 public:
     static const BSFixedString sCallbackTypeC;
 private:
-    unsigned int uiSceneFormID;  // 0x10
-    unsigned int uiActionId;  // 0x14
+    unsigned int uiSceneFormID;
+    unsigned int uiActionId;
 };
 
-}  // namespace `anonymous-namespace'
+}

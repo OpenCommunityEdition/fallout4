@@ -17,7 +17,7 @@ public:
     GuardPackageData();
     virtual ~GuardPackageData();
     void SetWarningMaxCount(int);
-    int GetWarningMaxCount() const;
+    int GetWarningMaxCount() const { return iWarningMaxCount; }
     void SetTimeBetweenWarnings(float);
     float GetTimeBetweenWarnings() const;
     bool SetGuardLinkedRef() const;
@@ -38,32 +38,32 @@ public:
     };
     GuardActorPackageData();
     virtual ~GuardActorPackageData();
-    virtual PTYPE GetPackageType();
+    virtual PTYPE GetPackageType() { return PTYPE_GUARD; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     virtual void InitLoadGame(ActorPackageLoadFormBuffer * apLoadGameBuffer);
-    GuardActorPackageData::GUARD_STATE GetState() const;
+    GuardActorPackageData::GUARD_STATE GetState() const { return eState; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetWarnedActor() const;
-    int GetWarningCount() const;
-    float GetWarningTimer() const;
-    bool QInterruptMode() const;
-    const IAIWorldLocation * QWarnOnlyArea() const;
-    const IAIWorldLocation * QWarnAndAttackArea() const;
-    const IAIWorldLocation * QAttackImmediatelyArea() const;
-    PackageTarget * QSuspiciousOf() const;
-    const IAIWorldLocation * QWarnFromLoc() const;
-    bool QWaitingForIdleToFinish() const;
-    void SetState(GuardActorPackageData::GUARD_STATE aeState);
+    int GetWarningCount() const { return iWarningCount; }
+    float GetWarningTimer() const { return fGuardTimer; }
+    bool QInterruptMode() const { return bInterruptMode; }
+    const IAIWorldLocation * QWarnOnlyArea() const { return pWarnOnlyArea; }
+    const IAIWorldLocation * QWarnAndAttackArea() const { return pWarnAndAttackArea; }
+    const IAIWorldLocation * QAttackImmediatelyArea() const { return pAttackImmediatelyArea; }
+    PackageTarget * QSuspiciousOf() const { return pSuspiciousOf; }
+    const IAIWorldLocation * QWarnFromLoc() const { return pWarnFromLoc; }
+    bool QWaitingForIdleToFinish() const { return bWaitingForWarnAnimToFinish; }
+    void SetState(GuardActorPackageData::GUARD_STATE aeState) { eState = aeState; }
     void SetWarnedActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
-    void IncWarningCount();
+    void IncWarningCount() { ++iWarningCount; }
     void IncWarningTimer(float afTime);
-    void ResetWarningTimer();
-    void ResetWarningCount();
-    void SetInterruptMode(bool abmode);
+    void ResetWarningTimer() { fGuardTimer = 0; }
+    void ResetWarningCount() { iWarningCount = 0; }
+    void SetInterruptMode(bool abmode) { bInterruptMode = abmode; }
     void SetAreas(const IAIWorldLocation * apWarnOnlyArea, const IAIWorldLocation * apWarnAndAttackArea, const IAIWorldLocation * apAttackImmediatelyArea);
     void SetSuspiciousOf(PackageTarget * apSuspiciousOf);
     void SetWarnFromLoc(const IAIWorldLocation * apWarnFromLoc);
-    void SetWaitingForWarnAnimToFinish(bool abVal);
+    void SetWaitingForWarnAnimToFinish(bool abVal) { bWaitingForWarnAnimToFinish = abVal; }
 private:
     GuardActorPackageData::GUARD_STATE eState;  // 0x8
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hGuardWarnedActor;  // 0xc

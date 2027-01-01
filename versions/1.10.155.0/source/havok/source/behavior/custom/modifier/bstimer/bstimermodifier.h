@@ -13,17 +13,12 @@ struct hkInternalClassMember;
 
 class BSTimerModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSTimerModifier);
     static const hkClass & staticClass();
 protected:
     BSTimerModifier(const BSTimerModifier &);
 public:
-    BSTimerModifier(hkFinishLoadedObjectFlag);
+    BSTimerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_alarmEvent(flag) {}
     BSTimerModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

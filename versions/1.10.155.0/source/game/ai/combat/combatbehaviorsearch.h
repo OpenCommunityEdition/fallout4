@@ -30,11 +30,11 @@ public:
     void Exit();
     bool FindSearchLocation(CombatSearchLocation & arSearchLocation);
     bool CheckForNewSearchLocation();
-    unsigned int QCurrentSearchPriority() const;
+    unsigned int QCurrentSearchPriority() const { return uiCurrentSearchPriority; }
     void SetCurrentSearchPriority(unsigned int auiPriority);
     void SetCoverLocation(CombatCoverLocation * apCoverLocation);
     void SetInvestigateLocation(const BGSWorldLocation & arInvestigateLocation);
-    const BGSWorldLocation & QInvestigateLocation() const;
+    const BGSWorldLocation & QInvestigateLocation() const { return InvestigateLocation; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

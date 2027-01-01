@@ -16,7 +16,7 @@ namespace BSScript { class IVirtualMachine; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LatentPlayerMover : public BSTSingletonImplicit<LatentPlayerMover>, public BSTEventSink<BGSActorCellEvent> {
 public:
@@ -26,27 +26,27 @@ public:
     };
     LatentPlayerMover();
     virtual ~LatentPlayerMover();
-    bool TryMovePlayer(const BSFixedString &, GameScript::`anonymous-namespace'::LatentPlayerMover::MOVE_TYPE, unsigned int, BSScript::IVirtualMachine *);
+    bool TryMovePlayer(const BSFixedString &, MOVE_TYPE, unsigned int, BSScript::IVirtualMachine *);
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent &, BSTEventSource<BGSActorCellEvent> *);
 private:
-    void MovePlayer(const BSFixedString &, GameScript::`anonymous-namespace'::LatentPlayerMover::MOVE_TYPE, unsigned int, BSScript::IVirtualMachine *);
-    BSPrecisionTimer Timer;  // 0x8
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x18
-    unsigned int uiStackID;  // 0x20
-    bool bMoving;  // 0x24
+    void MovePlayer(const BSFixedString &, MOVE_TYPE, unsigned int, BSScript::IVirtualMachine *);
+    BSPrecisionTimer Timer;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    unsigned int uiStackID;
+    bool bMoving;
 };
 
 class AliasDumpFunctor {
-    AliasDumpFunctor(const GameScript::`anonymous-namespace'::AliasDumpFunctor &);
+    AliasDumpFunctor(const AliasDumpFunctor &);
 public:
     AliasDumpFunctor(const TESQuest &, BSLog &);
     BSContainer::ForEachResult operator()(const BGSBaseAlias *);
 private:
-    GameScript::`anonymous-namespace'::AliasDumpFunctor & operator=(const GameScript::`anonymous-namespace'::AliasDumpFunctor &);
-    const TESQuest & rkParent;  // 0x0
-    BSLog & rkLog;  // 0x8
+    AliasDumpFunctor &operator=(const AliasDumpFunctor &);
+    const TESQuest &rkParent;
+    BSLog &rkLog;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

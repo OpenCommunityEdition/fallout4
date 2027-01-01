@@ -10,22 +10,22 @@ class NiStream;
 
 class NiPSysEmitterDeclinationVarCtlr : public NiPSysModifierFloatCtlr {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysEmitterDeclinationVarCtlr * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysEmitterDeclinationVarCtlr *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysEmitterDeclinationVarCtlr();
 public:
-    NiPSysEmitterDeclinationVarCtlr(const char * pcModifierName);
+    NiPSysEmitterDeclinationVarCtlr(const char *pcModifierName);
 protected:
-    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
-    virtual void GetTargetFloatValue(float & fValue);
+    virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
+    virtual void GetTargetFloatValue(float &fValue);
     virtual void SetTargetFloatValue(float fValue);
 public:
     static const NiRTTI ms_RTTI;

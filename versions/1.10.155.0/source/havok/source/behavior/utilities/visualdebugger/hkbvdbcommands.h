@@ -1,9 +1,12 @@
 #pragma once
+#include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
@@ -36,14 +39,9 @@ public:
         COMMAND_DO_NOT_ACCUMULATE_MOTION,
     };
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSimulationControlCommand(hkFinishLoadedObjectFlag);
-    hkbSimulationControlCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSimulationControlCommand);
+    hkbSimulationControlCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbSimulationControlCommand() {}
     static const hkInternalClassMember Members[0];
     hkEnum<hkbSimulationControlCommand::SimulationControlCommand, unsigned char> m_command;  // 0x10
 };
@@ -55,14 +53,9 @@ public:
         COMMAND_SHOW,
     };
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterControlCommand(hkFinishLoadedObjectFlag);
-    hkbCharacterControlCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterControlCommand);
+    hkbCharacterControlCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbCharacterControlCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkEnum<hkbCharacterControlCommand::CharacterControlCommand, unsigned char> m_command;  // 0x18
@@ -72,14 +65,9 @@ public:
 class hkbRaiseEventCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbRaiseEventCommand(hkFinishLoadedObjectFlag);
-    hkbRaiseEventCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbRaiseEventCommand);
+    hkbRaiseEventCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbRaiseEventCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkBool m_global;  // 0x18
@@ -89,14 +77,9 @@ public:
 class hkbSetSelectedCharacterCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSetSelectedCharacterCommand(hkFinishLoadedObjectFlag);
-    hkbSetSelectedCharacterCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSetSelectedCharacterCommand);
+    hkbSetSelectedCharacterCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbSetSelectedCharacterCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
 };
@@ -104,14 +87,9 @@ public:
 class hkbSetWordVariableCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSetWordVariableCommand(hkFinishLoadedObjectFlag);
-    hkbSetWordVariableCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSetWordVariableCommand);
+    hkbSetWordVariableCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_variableName(flag) {}
+    hkbSetWordVariableCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkStringPtr m_variableName;  // 0x18
@@ -124,14 +102,9 @@ public:
 class hkbSetLocalTimeOfClipGeneratorCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSetLocalTimeOfClipGeneratorCommand(hkFinishLoadedObjectFlag);
-    hkbSetLocalTimeOfClipGeneratorCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSetLocalTimeOfClipGeneratorCommand);
+    hkbSetLocalTimeOfClipGeneratorCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbSetLocalTimeOfClipGeneratorCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     float m_localTime;  // 0x18
@@ -141,14 +114,12 @@ public:
 class hkbSetBehaviorCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSetBehaviorCommand(hkFinishLoadedObjectFlag);
-    hkbSetBehaviorCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSetBehaviorCommand);
+
+    hkbSetBehaviorCommand(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_behavior(flag), m_rootGenerator(flag), m_referencedBehaviors(flag) {}
+
+    hkbSetBehaviorCommand() : m_startStateIndex(-1) {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkRefPtr<hkbBehaviorGraph> m_behavior;  // 0x18
@@ -162,14 +133,9 @@ public:
 class hkbSetNodePropertyCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSetNodePropertyCommand(hkFinishLoadedObjectFlag);
-    hkbSetNodePropertyCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSetNodePropertyCommand);
+    hkbSetNodePropertyCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_nodeName(flag), m_propertyName(flag) {}
+    hkbSetNodePropertyCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkStringPtr m_nodeName;  // 0x18
@@ -181,14 +147,9 @@ public:
 class hkbRebuildScriptsCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbRebuildScriptsCommand(hkFinishLoadedObjectFlag);
-    hkbRebuildScriptsCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbRebuildScriptsCommand);
+    hkbRebuildScriptsCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbRebuildScriptsCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
 };
@@ -196,14 +157,13 @@ public:
 class hkbCameraVariablesChangedCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCameraVariablesChangedCommand(hkFinishLoadedObjectFlag);
-    hkbCameraVariablesChangedCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCameraVariablesChangedCommand);
+
+    hkbCameraVariablesChangedCommand(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_cameraVariableFloatNames(flag), m_cameraFloatValues(flag), m_cameraVariableVectorNames(flag),
+          m_cameraVectorValues(flag) {}
+
+    hkbCameraVariablesChangedCommand() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_cameraVariableFloatNames;  // 0x10
     hkArray<float, hkContainerHeapAllocator> m_cameraFloatValues;  // 0x20
@@ -214,14 +174,9 @@ public:
 class hkbAiControlPathToCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbAiControlPathToCommand(hkFinishLoadedObjectFlag);
-    hkbAiControlPathToCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAiControlPathToCommand);
+    hkbAiControlPathToCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbAiControlPathToCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkVector4f m_goalPoint;  // 0x20
@@ -230,14 +185,9 @@ public:
 class hkbAiControlCancelPathCommand : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbAiControlCancelPathCommand(hkFinishLoadedObjectFlag);
-    hkbAiControlCancelPathCommand();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAiControlCancelPathCommand);
+    hkbAiControlCancelPathCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbAiControlCancelPathCommand() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
 };
@@ -256,12 +206,7 @@ public:
         NODE_TYPE_BEHAVIOR_FILE_REFERENCE = 128,
     };
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbToolNodeType);
     static hkbToolNodeType::NodeType getNodeType(const hkbNode &);
     static const hkInternalClassMember Members[0];
 };
@@ -269,13 +214,12 @@ public:
 class hkbCharacterAddedInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterAddedInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterAddedInfo);
+
+    hkbCharacterAddedInfo(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_instanceName(flag), m_templateName(flag), m_fullPathToProject(flag), m_localScriptsPath(flag),
+          m_remoteScriptsPath(flag), m_skeleton(flag), m_poseModelSpace(flag) {}
+
     hkbCharacterAddedInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -299,13 +243,8 @@ public:
         DEACTIVATED,
     };
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterInfo);
+    hkbCharacterInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkbCharacterInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -316,13 +255,11 @@ public:
 class hkbCharacterSteppedInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterSteppedInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSteppedInfo);
+
+    hkbCharacterSteppedInfo(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_poseModelSpace(flag), m_rigidAttachmentTransforms(flag) {}
+
     hkbCharacterSteppedInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -335,13 +272,8 @@ public:
 class hkbCharacterSkinInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterSkinInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSkinInfo);
+    hkbCharacterSkinInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_deformableSkins(flag), m_rigidSkins(flag) {}
     hkbCharacterSkinInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -353,13 +285,8 @@ class hkbBehaviorInfo : public hkReferencedObject {
 public:
     struct IdToNamePair {
         static const hkClass & staticClass();
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        IdToNamePair(hkFinishLoadedObjectFlag);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IdToNamePair);
+        IdToNamePair(hkFinishLoadedObjectFlag flag) : m_behaviorName(flag), m_nodeName(flag) {}
         IdToNamePair();
         void initFromNode(const hkbBehaviorGraph &, const hkbNode &);
         static const hkInternalClassMember Members[0];
@@ -369,13 +296,8 @@ public:
         unsigned short m_id;  // 0x12
     };
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbBehaviorInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorInfo);
+    hkbBehaviorInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_data(flag), m_idToNamePairs(flag) {}
     hkbBehaviorInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -386,13 +308,8 @@ public:
 class hkbBehaviorEventsInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbBehaviorEventsInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorEventsInfo);
+    hkbBehaviorEventsInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_externalEventIds(flag) {}
     hkbBehaviorEventsInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -403,13 +320,8 @@ public:
 class hkbEventRaisedInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbEventRaisedInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEventRaisedInfo);
+    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_eventName(flag) {}
     hkbEventRaisedInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -422,13 +334,8 @@ public:
 class hkbSimulationStateInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSimulationStateInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSimulationStateInfo);
+    hkbSimulationStateInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkbSimulationStateInfo();
     static const hkInternalClassMember Members[0];
     hkEnum<hkbWorldEnums::SimulationState, unsigned char> m_simulationState;  // 0x10
@@ -437,13 +344,8 @@ public:
 class hkbLinkedSymbolInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbLinkedSymbolInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbLinkedSymbolInfo);
+    hkbLinkedSymbolInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_eventNames(flag), m_variableNames(flag) {}
     hkbLinkedSymbolInfo();
     static const hkInternalClassMember Members[0];
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_eventNames;  // 0x10
@@ -453,13 +355,11 @@ public:
 class hkbAuxiliaryNodeInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAuxiliaryNodeInfo);
+
+    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_referenceBehaviorName(flag), m_selfTransitionNames(flag) {}
+
     hkbAuxiliaryNodeInfo();
     static const hkInternalClassMember Members[0];
     hkEnum<hkbToolNodeType::NodeType, unsigned short> m_type;  // 0x10
@@ -471,13 +371,11 @@ public:
 class hkbBehaviorGraphInternalStateInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbBehaviorGraphInternalStateInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorGraphInternalStateInfo);
+
+    hkbBehaviorGraphInternalStateInfo(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_internalState(flag), m_auxiliaryNodeInfo(flag), m_activeEventIds(flag), m_activeVariableIds(flag) {}
+
     hkbBehaviorGraphInternalStateInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
@@ -490,13 +388,8 @@ public:
 class hkbCharacterSelectedInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterSelectedInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSelectedInfo);
+    hkbCharacterSelectedInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkbCharacterSelectedInfo();
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10

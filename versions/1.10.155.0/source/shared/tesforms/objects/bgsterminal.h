@@ -20,20 +20,20 @@ class TESTexture;
 
 struct TERMINAL_DATA {
     void Endian();
-    unsigned char cFlags;  // 0x0
+    unsigned char cFlags;
 };
 
 class BGSTerminal : public TESFurniture {
 public:
     class BodyTextItem {
     public:
-        BodyTextItem(const BGSTerminal::BodyTextItem & arSourceItem);
+        BodyTextItem(const BGSTerminal::BodyTextItem &arSourceItem);
         BodyTextItem();
-        const BGSLocalizedString & QItemText() const;
-        const TESCondition & QConditions() const;
+        const BGSLocalizedString &QItemText() const { return ItemText; }
+        const TESCondition &QConditions() const { return Conditions; }
     private:
-        BGSLocalizedString ItemText;  // 0x0
-        TESCondition Conditions;  // 0x8
+        BGSLocalizedString ItemText;
+        TESCondition Conditions;
     };
     class MenuItem {
     public:
@@ -47,77 +47,86 @@ public:
         };
         union USelectionResult {
             union {
-                BGSTerminal * pSubMenu;  // 0x0
-                BGSLocalizedString * pDisplayText;  // 0x0
-                TESTexture * pDisplayImage;  // 0x0
-                BGSNote * pHolotape;  // 0x0
+                BGSTerminal *pSubMenu;
+                BGSLocalizedString *pDisplayText;
+                TESTexture *pDisplayImage;
+                BGSNote *pHolotape;
             };
         };
-        MenuItem(const BGSTerminal::MenuItem & arSourceItem);
+        MenuItem(const BGSTerminal::MenuItem &arSourceItem);
         MenuItem();
         ~MenuItem();
         bool IsFlagSet(BGSTerminal::MenuItem::Flag aeFlag) const;
-        bool ReturnsToTopLevel() const;
+        bool ReturnsToTopLevel() const { return ucFlags & 1; }
         void SetReturnsToTopLevel(bool);
-        bool ForcesRedraw() const;
+        bool ForcesRedraw() const { return (ucFlags >> 1) & 1; }
         void SetForceRedraw(bool);
-        bool QResultIsSubmenu() const;
-        bool QResultIsText() const;
-        bool QResultIsImage() const;
-        bool QResultIsHolotape() const;
-        BGSTerminal * GetSubMenu() const;
-        const char * GetDisplayText() const;
-        BGSLocalizedString * GetDisplayText_BGSLS() const;
-        TESTexture * GetDisplayImage() const;
-        BGSNote * GetHolotape() const;
+        bool QResultIsSubmenu() const { return (ucFlags >> 2) & 1; }
+        bool QResultIsText() const { return (ucFlags >> 3) & 1; }
+        bool QResultIsImage() const { return (ucFlags >> 4) & 1; }
+        bool QResultIsHolotape() const { return (ucFlags >> 5) & 1; }
+        BGSTerminal *GetSubMenu() const;
+        const char *GetDisplayText() const;
+        BGSLocalizedString *GetDisplayText_BGSLS() const;
+        TESTexture *GetDisplayImage() const;
+        BGSNote *GetHolotape() const;
         BGSTerminal::MenuItem::Flag GetResultType(bool abSilent) const;
         void ClearExistingResult();
-        void SetDisplayResult(BGSNote * apTerminal);
-        void SetDisplayResult(const TESTexture * apTerminal);
-        void SetDisplayResult(BGSTerminal * apTerminal);
-        const BGSLocalizedString & QItemText() const;
-        const BGSLocalizedString & QResponseText() const;
-        const TESCondition & QConditions() const;
-        unsigned short QPapyrusID() const;
+        void SetDisplayResult(BGSNote *apTerminal);
+        void SetDisplayResult(const TESTexture *apTerminal);
+        void SetDisplayResult(BGSTerminal *apTerminal);
+        const BGSLocalizedString &QItemText() const { return ItemText; }
+        const BGSLocalizedString &QResponseText() const { return ResponseText; }
+        const TESCondition &QConditions() const { return Conditions; }
+        unsigned short QPapyrusID() const { return usID; }
     protected:
         void SetFlag(BGSTerminal::MenuItem::Flag aeFlag, bool abSetting);
     private:
-        void LoadDisplayResultString(TESFile & arFile);
+        void LoadDisplayResultString(TESFile &arFile);
     public:
-        static const unsigned short usInvalidIDC;
-        static const CHUNK_ID eDisplayTextChunkID;
+        static const unsigned short usInvalidIDC = 0xFFFF;
+        static const CHUNK_ID eDisplayTextChunkID = UNAM_ID;
     private:
-        BGSLocalizedString ItemText;  // 0x0
-        BGSLocalizedString ResponseText;  // 0x8
-        BGSTerminal::MenuItem::USelectionResult unSelectionResult;  // 0x10
-        TESCondition Conditions;  // 0x18
-        unsigned short usID;  // 0x20
-        unsigned char ucFlags;  // 0x22
+        BGSLocalizedString ItemText;
+        BGSLocalizedString ResponseText;
+        BGSTerminal::MenuItem::USelectionResult unSelectionResult;
+        TESCondition Conditions;
+        unsigned short usID;
+        unsigned char ucFlags;
     };
     BGSTerminal();
     virtual ~BGSTerminal();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor * apActor, bool abOwned, TESObjectREFR * apItemActivated, float afMoralityMult) const;
-    void Show(TESObjectREFR * apTerminalRef);
-    LOCK_LEVEL GetHackDifficultyLockLevel(TESObjectREFR * apRef);
-    virtual bool Activate(TESObjectREFR * apItemActivated, TESObjectREFR * apActionRef, TESBoundObject * apObjectToGet, int aiCount);
-    static bool IsTerminalRefInUse(TESObjectREFR * apRef);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual COMMAND_REFUSAL_TYPE CalculateDoFavor(Actor *apActor, bool abOwned, TESObjectREFR *apItemActivated, float afMoralityMult) const;
+    void Show(TESObjectREFR *apTerminalRef);
+    LOCK_LEVEL GetHackDifficultyLockLevel(TESObjectREFR *apRef);
+    virtual bool Activate(TESObjectREFR *apItemActivated, TESObjectREFR *apActionRef, TESBoundObject *apObjectToGet, int aiCount);
+    static bool IsTerminalRefInUse(TESObjectREFR *apRef);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
     unsigned int QNumBodyTextItems() const;
-    const BGSTerminal::BodyTextItem & GetBodyTextItemAt(unsigned int) const;
+    const BGSTerminal::BodyTextItem &GetBodyTextItemAt(unsigned int) const;
     unsigned int QNumMenuItems() const;
-    const BGSTerminal::MenuItem & GetMenuItemAt(unsigned int) const;
-    const char * QHeaderTextOverride() const;
-    const char * QWelcomeText() const;
-    static const unsigned int uiTypeID;
+    const BGSTerminal::MenuItem &GetMenuItemAt(unsigned int) const;
+    const char *QHeaderTextOverride() const { return HeaderTextOverride.QString(); }
+    const char *QWelcomeText() const { return WelcomeText.QString(); }
 protected:
-    BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator> BodyTextItemA;  // 0x1a0
-    BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator> MenuItemA;  // 0x1b8
-    BGSLocalizedString HeaderTextOverride;  // 0x1d0
-    BGSLocalizedString WelcomeText;  // 0x1d8
+    template <class Functor>
+    void ForEachMenuItem(const Functor &arFunc) { MenuItemA.ForEach(arFunc); }
+public:
+    template <class Functor>
+    void ForEachBodyTextItem(const Functor &arFunc) { BodyTextItemA.ForEach(arFunc); }
+    template <class Functor>
+    void ForEachMenuItem(const Functor &arFunc) const { MenuItemA.ForEach(arFunc); }
+public:
+    static const unsigned int uiTypeID = TERM_ID;
+protected:
+    BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator> BodyTextItemA;
+    BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator> MenuItemA;
+    BGSLocalizedString HeaderTextOverride;
+    BGSLocalizedString WelcomeText;
 };

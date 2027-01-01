@@ -12,7 +12,7 @@ public:
     virtual ~BSXAudio2AudioListener();
     virtual void SetPosition(const NiPoint3 & arNewPosition);
     virtual void SetOrientation(const NiPoint3 & arFront, const NiPoint3 & arTop);
-    X3DAUDIO_LISTENER * GetX3DHandle();
+    X3DAUDIO_LISTENER * GetX3DHandle() { return &X3DListener; }
 protected:
     X3DAUDIO_LISTENER X3DListener;  // 0x48
 };

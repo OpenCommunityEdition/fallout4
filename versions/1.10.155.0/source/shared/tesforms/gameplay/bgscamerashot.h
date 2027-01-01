@@ -39,93 +39,93 @@ public:
         CA_COUNT,
     };
     struct CAMERA_SHOT_DATA {
-        BGSCameraShot::CAM_ACTION eCameraAction;  // 0x0
-        BGSCameraShot::CAM_OBJECT eLocation;  // 0x4
-        BGSCameraShot::CAM_OBJECT eTarget;  // 0x8
-        unsigned int iFlags;  // 0xc
-        float fPlayerTimeMult;  // 0x10
-        float fTargetTimeMult;  // 0x14
-        float fGlobalTimeMult;  // 0x18
-        float fMaxTime;  // 0x1c
-        float fMinTime;  // 0x20
-        float fTargetPercentBetweenActors;  // 0x24
-        float fNearTargetDistance;  // 0x28
-        float fLocationSpring;  // 0x2c
-        float fTargetSpring;  // 0x30
-        float fRotationOffsetX;  // 0x34
-        float fRotationOffsetY;  // 0x38
-        float fRotationOffsetZ;  // 0x3c
+        BGSCameraShot::CAM_ACTION eCameraAction;
+        BGSCameraShot::CAM_OBJECT eLocation;
+        BGSCameraShot::CAM_OBJECT eTarget;
+        unsigned int iFlags;
+        float fPlayerTimeMult;
+        float fTargetTimeMult;
+        float fGlobalTimeMult;
+        float fMaxTime;
+        float fMinTime;
+        float fTargetPercentBetweenActors;
+        float fNearTargetDistance;
+        float fLocationSpring;
+        float fTargetSpring;
+        float fRotationOffsetX;
+        float fRotationOffsetY;
+        float fRotationOffsetZ;
     };
     BGSCameraShot();
     virtual ~BGSCameraShot();
     virtual void InitializeData();
     virtual void ClearData();
     virtual void InitItemImpl();
-    virtual bool Load(TESFile * apFile);
-    TESCondition * GetConditions();
-    float GetGlobalTimeMult() const;
+    virtual bool Load(TESFile *apFile);
+    TESCondition *GetConditions() { return &Conditions; }
+    float GetGlobalTimeMult() const { return Data.fGlobalTimeMult; }
     void SetGlobalTimeMult(float afVal);
-    float GetPlayerTimeMult() const;
+    float GetPlayerTimeMult() const { return Data.fPlayerTimeMult; }
     void SetPlayerTimeMult(float afVal);
-    float GetTargetTimeMult() const;
+    float GetTargetTimeMult() const { return Data.fTargetTimeMult; }
     void SetTargetTimeMult(float afVal);
-    BGSCameraShot::CAM_OBJECT GetLocationObject() const;
+    BGSCameraShot::CAM_OBJECT GetLocationObject() const { return Data.eLocation; }
     void SetLocationObject(BGSCameraShot::CAM_OBJECT aeVal);
-    BGSCameraShot::CAM_OBJECT GetTargetObject() const;
+    BGSCameraShot::CAM_OBJECT GetTargetObject() const { return Data.eTarget; }
     void SetTargetObject(BGSCameraShot::CAM_OBJECT aeVal);
-    BGSCameraShot::CAM_ACTION GetCameraAction() const;
+    BGSCameraShot::CAM_ACTION GetCameraAction() const { return Data.eCameraAction; }
     void SetCameraAction(BGSCameraShot::CAM_ACTION aeVal);
     bool GetPosFollowsTarget() const;
     void SetPosFollowsTarget(bool);
-    bool GetRotFollowsTarget() const;
+    bool GetRotFollowsTarget() const { return (Data.iFlags >> 1) & 1; }
     void SetRotFollowsTarget(bool);
     bool GetFollowsBone() const;
     void SetFollowsBone(bool);
-    bool GetIsFirstPersonCamera() const;
+    bool GetIsFirstPersonCamera() const { return (Data.iFlags >> 3) & 1; }
     void SetIsFirstPersonCamera(bool);
-    bool GetNoTracer() const;
+    bool GetNoTracer() const { return (Data.iFlags >> 4) & 1; }
     void SetNoTracer(bool);
-    bool GetStartAtTimeZero() const;
+    bool GetStartAtTimeZero() const { return (Data.iFlags >> 5) & 1; }
     void SetStartAtTimeZero(bool);
-    bool GetKeepLocationSpring() const;
+    bool GetKeepLocationSpring() const { return (Data.iFlags >> 6) & 1; }
     void SetKeepLocationSpring(bool);
-    bool GetKeepTargetSpring() const;
+    bool GetKeepTargetSpring() const { return (Data.iFlags >> 7) & 1; }
     void SetKeepTargetSpring(bool);
-    float GetMaxTime() const;
+    float GetMaxTime() const { return Data.fMaxTime; }
     void SetMaxTime(float afNewMax);
-    float GetMinTime() const;
+    float GetMinTime() const { return Data.fMinTime; }
     void SetMinTime(float afNewMin);
-    float GetTargetPercentBetweenActors() const;
+    float GetTargetPercentBetweenActors() const { return Data.fTargetPercentBetweenActors; }
     void SetTargetPercentBetweenActors(float afVal);
-    float QNearTargetDistance() const;
+    float QNearTargetDistance() const { return Data.fNearTargetDistance; }
     void SetNearTargetDistance(float afVal);
     unsigned int QFlags() const;
     void SetFlags(unsigned int auiNewFlags);
-    void InitCamera(TESObjectREFR * apAttackerRef, TESObjectREFR * apTargetRef, float afPlaybackTimer, BGSCameraShot::CAM_USER aeCamUser, float afTargetOffscreenBorder, float afTargetOffscreenSpring);
+    void InitCamera(TESObjectREFR *apAttackerRef, TESObjectREFR *apTargetRef, float afPlaybackTimer, BGSCameraShot::CAM_USER aeCamUser, float afTargetOffscreenBorder, float afTargetOffscreenSpring);
     bool IsInitialized() const;
     void FreeCamera();
-    void SetCameraLocation(NiAVObject * apLocation);
-    void SetCameraTarget(NiAVObject * apTarget);
-    void SetCameraLocationRef(TESObjectREFR * apRef);
-    void SetCameraTargetRef(TESObjectREFR * apRef);
+    void SetCameraLocation(NiAVObject *apLocation);
+    void SetCameraTarget(NiAVObject *apTarget);
+    void SetCameraLocationRef(TESObjectREFR *apRef);
+    void SetCameraTargetRef(TESObjectREFR *apRef);
     void Update(float afTime, NiPoint3 amidGroundPoint);
     NiPoint3 GetTargetPos();
-    NiAVObject * GetLocationNode() const;
-    NiAVObject * GetTargetNode() const;
+    NiAVObject *GetLocationNode() const;
+    NiAVObject *GetTargetNode() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAttackerRef() const;
-    NiAVObject * GetImagespaceTarget() const;
-    static const NiPoint3 & QCurrentCameraPos();
+    NiAVObject *GetImagespaceTarget() const;
+    static const NiPoint3 &QCurrentCameraPos();
     static float QCurrentLocationSpring();
     static float QCurrentLocationPitchSpring();
     static float QCurrentTargetSpring();
-    static const NiPoint3 & QLocationRadiusAdjustment();
-    static const NiPoint3 & QRotationOffset();
+    static const NiPoint3 &QLocationRadiusAdjustment();
+    static const NiPoint3 &QRotationOffset();
     static void ResetContext();
     static void ResetPath();
     static void SetEnableFOVChange(bool abEnable);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = CAMS_ID;
 protected:
-    static BGSCameraShotContext & rContext;
-    BGSCameraShot::CAMERA_SHOT_DATA Data;  // 0x60
-    TESCondition Conditions;  // 0xa0
+    static BGSCameraShotContext &rContext;
+    BGSCameraShot::CAMERA_SHOT_DATA Data;
+    TESCondition Conditions;
 };

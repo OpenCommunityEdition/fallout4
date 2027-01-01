@@ -14,15 +14,10 @@ struct hkContainerHeapAllocator;
 class hclWorld : public hkReferencedObject {
 public:
     struct Options {
-        Options();
+        Options() : m_onTheFlyNotifications(true) {}
         hkBool m_onTheFlyNotifications;  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclWorld);
     hclWorld(const hclWorld::Options &);
     virtual ~hclWorld();
     static void registerWithJobQueue(hkJobQueue *);

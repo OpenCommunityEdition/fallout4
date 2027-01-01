@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include <objidl.h>
 
 struct ID3DXFile;
 struct ID3DXFileData;

@@ -44,17 +44,17 @@ struct FindInfosForSceneFunctor {
     FindInfosForSceneFunctor(const FindInfosForSceneFunctor &);
     FindInfosForSceneFunctor(BSScrapArray<TESTopicInfo *> &, unsigned int, DIALOGUE_SUBTYPE, BGSKeyword *);
     BSContainer::ForEachResult operator()(TESTopic *);
-    FindInfosForSceneFunctor & operator=(const FindInfosForSceneFunctor &);
-    BSScrapArray<TESTopicInfo *> & rInfosA;  // 0x0
-    unsigned int uiSceneID;  // 0x8
-    DIALOGUE_SUBTYPE eSubtype;  // 0xc
-    BGSKeyword * pKeyword;  // 0x10
+    FindInfosForSceneFunctor &operator=(const FindInfosForSceneFunctor &);
+    BSScrapArray<TESTopicInfo *> &rInfosA;
+    unsigned int uiSceneID;
+    DIALOGUE_SUBTYPE eSubtype;
+    BGSKeyword *pKeyword;
 };
 
 struct SCENE_QUESTSTAGEDATA {
     SCENE_QUESTSTAGEDATA();
-    unsigned short usBeginStageID;  // 0x0
-    unsigned short usEndStageID;  // 0x2
+    unsigned short usBeginStageID;
+    unsigned short usEndStageID;
 };
 
 class BGSScene : public TESForm, public IKeywordFormBase {
@@ -77,147 +77,147 @@ public:
     class ResetSpeechChallengeInfosFunctor {
     public:
         ResetSpeechChallengeInfosFunctor();
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
     };
     class SetCurrentActionCompleteFunctor {
     public:
-        SetCurrentActionCompleteFunctor(BGSScene * apParent);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        TESObjectREFR * pRef;  // 0x8
-        SCENE_ACTION_TYPE eType;  // 0x10
+        SetCurrentActionCompleteFunctor(BGSScene *apParent);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        TESObjectREFR *pRef;
+        SCENE_ACTION_TYPE eType;
     };
     class RestartAllCurrentPhaseActionsFunctor {
     public:
-        RestartAllCurrentPhaseActionsFunctor(BGSScene * apScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
+        RestartAllCurrentPhaseActionsFunctor(BGSScene *apScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
     };
     class ResetAllSceneActionsFunctor {
     public:
-        ResetAllSceneActionsFunctor(BGSScene * apScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
+        ResetAllSceneActionsFunctor(BGSScene *apScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
     };
     class CompleteAllActionsFunctor {
     public:
-        CompleteAllActionsFunctor(BGSScene * apScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        unsigned int iPhase;  // 0x8
+        CompleteAllActionsFunctor(BGSScene *apScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        unsigned int iPhase;
     };
     class AddorRemoveSceneOnActorsFunctor {
     public:
         AddorRemoveSceneOnActorsFunctor();
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
-        BGSScene * pScene;  // 0x0
-        bool bAdd;  // 0x8
+        BGSScene *pScene;
+        bool bAdd;
     };
     class UpdateCurrentPhaseActionsFunctor {
     public:
-        UpdateCurrentPhaseActionsFunctor(BGSScene * apParentScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        unsigned int iphase;  // 0x8
-        bool bActionsDone;  // 0xc
+        UpdateCurrentPhaseActionsFunctor(BGSScene *apParentScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        unsigned int iphase;
+        bool bActionsDone;
     };
     class StopAllActionsFunctor {
     public:
-        StopAllActionsFunctor(BGSScene * apParentScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
+        StopAllActionsFunctor(BGSScene *apParentScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
     };
     class SetInputActionsFunctor {
     public:
-        SetInputActionsFunctor(BGSScene * apParentScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        BGSSceneActionPlayerDialogue * pCurrent;  // 0x8
-        BGSSceneActionPlayerDialogue * pNext;  // 0x10
+        SetInputActionsFunctor(BGSScene *apParentScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        BGSSceneActionPlayerDialogue *pCurrent;
+        BGSSceneActionPlayerDialogue *pNext;
     };
     class CanActorsRunSceneFunctor {
     public:
         CanActorsRunSceneFunctor();
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
-        BGSScene * pScene;  // 0x0
-        bool bCanRun;  // 0x8
-        bool bInHigh;  // 0x9
-        bool bEndInterrupt;  // 0xa
+        BGSScene *pScene;
+        bool bCanRun;
+        bool bInHigh;
+        bool bEndInterrupt;
     };
     class RestartActionFunctor {
     public:
-        RestartActionFunctor(BGSScene * apParentScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        unsigned int iAliasID;  // 0x8
-        int iCurrentPhase;  // 0xc
+        RestartActionFunctor(BGSScene *apParentScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        unsigned int iAliasID;
+        int iCurrentPhase;
     };
     class AllowFaceTargetFunctor {
     public:
-        AllowFaceTargetFunctor(BGSScene * apParent);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        TESObjectREFR * pRef;  // 0x8
-        bool bFace;  // 0x10
+        AllowFaceTargetFunctor(BGSScene *apParent);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        TESObjectREFR *pRef;
+        bool bFace;
     };
     class IsScenePackageActionActiveFunctor {
     public:
-        IsScenePackageActionActiveFunctor(BGSScene * apParent);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        TESPackage * pPackage;  // 0x8
-        bool bActive;  // 0x10
-        Actor * pActor;  // 0x18
+        IsScenePackageActionActiveFunctor(BGSScene *apParent);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        TESPackage *pPackage;
+        bool bActive;
+        Actor *pActor;
     };
     class IsDialogueWaitFunctor {
     public:
         IsDialogueWaitFunctor();
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
-        BGSScene * pScene;  // 0x0
-        Actor * pSpeaker;  // 0x8
-        Actor * pTarget;  // 0x10
-        bool bResult;  // 0x18
+        BGSScene *pScene;
+        Actor *pSpeaker;
+        Actor *pTarget;
+        bool bResult;
     };
     class DisplaySpeechChallengeFunctor {
     public:
         DisplaySpeechChallengeFunctor(unsigned int auiPhase);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pScene;  // 0x0
-        bool bFoundtext;  // 0x8
-        unsigned int uiPhase;  // 0xc
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pScene;
+        bool bFoundtext;
+        unsigned int uiPhase;
     };
     class StartSceneActionsOnEarlyExit {
     public:
-        StartSceneActionsOnEarlyExit(BGSScene * apParentScene);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
+        StartSceneActionsOnEarlyExit(BGSScene *apParentScene);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
     };
     class SetSoundForRadioActionFunctor {
     public:
-        SetSoundForRadioActionFunctor(BGSScene * apParentScene, TESObjectREFR * apRef);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        TESObjectREFR * pRef;  // 0x0
-        BGSScene * pParentScene;  // 0x8
-        BGSSoundDescriptorForm * pSound;  // 0x10
-        unsigned int iID;  // 0x18
+        SetSoundForRadioActionFunctor(BGSScene *apParentScene, TESObjectREFR *apRef);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        TESObjectREFR *pRef;
+        BGSScene *pParentScene;
+        BGSSoundDescriptorForm *pSound;
+        unsigned int iID;
     };
     class FindCenterPointFunctor {
     public:
-        FindCenterPointFunctor(BGSScene * apParentScene);
+        FindCenterPointFunctor(BGSScene *apParentScene);
         BSContainer::ForEachResult operator()(unsigned int auiAliasID);
-        BGSScene * pParentScene;  // 0x0
-        NiPoint3 MinLocation;  // 0x8
-        NiPoint3 MaxLocation;  // 0x14
-        unsigned short usCount;  // 0x20
-        bool bIgnoreParentScene;  // 0x22
+        BGSScene *pParentScene;
+        NiPoint3 MinLocation;
+        NiPoint3 MaxLocation;
+        unsigned short usCount;
+        bool bIgnoreParentScene;
     };
     class GetOnlyStartSceneActionActiveInPhaseFunctor {
     public:
-        GetOnlyStartSceneActionActiveInPhaseFunctor(BGSScene * apParentScene, BGSSceneActionStartScene * apAction);
-        BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-        BGSScene * pParentScene;  // 0x0
-        BGSSceneActionStartScene * pAction;  // 0x8
-        bool bOnlyAction;  // 0x10
+        GetOnlyStartSceneActionActiveInPhaseFunctor(BGSScene *apParentScene, BGSSceneActionStartScene *apAction);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        BGSSceneActionStartScene *pAction;
+        bool bOnlyAction;
     };
     enum BOOL_BITS {
         BOOL_ACTIVE = 1,
@@ -247,52 +247,52 @@ public:
     static void KillSDM();
     void AddActorAlias(unsigned int aiAliasID);
     void RemoveActorAlias(unsigned int aiAliasID);
-    void AddPhase(BGSScenePhase * apPhase, unsigned int auiBeforePosition);
-    void RemovePhase(BGSScenePhase * apPhase);
-    void AddAction(BGSSceneAction * apAction);
-    void RemoveAction(BGSSceneAction * apAction, bool abMarkAllChildrenDeleted);
-    virtual bool HasKeyword(const BGSKeyword * apKeyword, const TBO_InstanceData * apData) const;
-    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword *> & arOutKeywordA, const TBO_InstanceData * apData) const;
-    virtual bool Load(TESFile * apFile);
+    void AddPhase(BGSScenePhase *apPhase, unsigned int auiBeforePosition);
+    void RemovePhase(BGSScenePhase *apPhase);
+    void AddAction(BGSSceneAction *apAction);
+    void RemoveAction(BGSSceneAction *apAction, bool abMarkAllChildrenDeleted);
+    virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
+    virtual void CollectAllKeywords(BSScrapArray<const BGSKeyword *> &arOutKeywordA, const TBO_InstanceData *apData) const;
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
     virtual void SetAltered(bool abVal);
-    virtual bool BelongsInGroup(FORM * apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
-    virtual void CreateGroupData(FORM * apOutGroupFORM, FORM_GROUP * apParentGroup);
+    virtual bool BelongsInGroup(FORM *apGroupFORM, bool abAllowParentGroups, bool abCurrentOnly);
+    virtual void CreateGroupData(FORM *apOutGroupFORM, FORM_GROUP *apParentGroup);
     void SetSceneProgressionType(unsigned int aiAliasID, ACTOR_ACTION_TYPE aeAction, SCENE_PROGRESSION_TYPE aeProgression);
     SCENE_PROGRESSION_TYPE GetSceneProgressionType(unsigned int aiAliasID, ACTOR_ACTION_TYPE aeAction) const;
     bool GetSceneActorFlagValue(unsigned int aiAliasID, SCENE_ACTOR_FLAG aeFlag) const;
     void SetSceneActorFlagValue(unsigned int aiAliasID, SCENE_ACTOR_FLAG aeFlag, bool abValue);
     bool GetUsesAlias(unsigned int aiID) const;
-    BGSSceneAction * GetActionFromID(unsigned int aiUniqueID) const;
-    bool ComputeSceneActorFlagValue(const TESObjectREFR * apRef, SCENE_ACTOR_FLAG aeFlag) const;
-    const BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> & QPhases() const;
-    BGSScenePhase * QPhase(unsigned int auiIndex) const;
-    const BSTArray<BGSSceneAction *, BSTArrayHeapAllocator> & QActions() const;
-    TESQuest * QParentQuest() const;
-    void SetParentQuest(TESQuest * apQuest);
-    BGSScene * QTemplateScene() const;
+    BGSSceneAction *GetActionFromID(unsigned int aiUniqueID) const;
+    bool ComputeSceneActorFlagValue(const TESObjectREFR *apRef, SCENE_ACTOR_FLAG aeFlag) const;
+    const BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> &QPhases() const { return PhasesA; }
+    BGSScenePhase *QPhase(unsigned int auiIndex) const;
+    const BSTArray<BGSSceneAction *, BSTArrayHeapAllocator> &QActions() const { return ActionsA; }
+    TESQuest *QParentQuest() const { return pParentQuest; }
+    void SetParentQuest(TESQuest *apQuest) { pParentQuest = apQuest; }
+    BGSScene *QTemplateScene() const { return pTemplateScene; }
     void SetTemplateScene(BGSScene *);
     void CopyInheritedPhasesAndActions();
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> & GetActors() const;
+    const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActors() const;
     unsigned int GetActorCount() const;
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> & GetActorFlags() const;
-    const BSTArray<unsigned int, BSTArrayHeapAllocator> & GetActorProgressionFlags() const;
+    const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActorFlags() const;
+    const BSTArray<unsigned int, BSTArrayHeapAllocator> &GetActorProgressionFlags() const;
     bool QFlagIsSet(BGSScene::Flag aeFlag) const;
     void SetFlag(BGSScene::Flag aeFlag, bool abValue);
     bool QStartsEnabled() const;
-    bool QStopsQuest() const;
+    bool QStopsQuest() const { return (uiFlags >> 1) & 1; }
     bool QShowAllTextInEditor() const;
-    bool QSceneRepeats() const;
-    bool QSceneInterruptible() const;
+    bool QSceneRepeats() const { return (uiFlags >> 3) & 1; }
+    bool QSceneInterruptible() const { return (uiFlags >> 4) & 1; }
     bool QPlayerDialogueScene() const;
     bool QNoPlayerDialogueExit() const;
-    bool QRadioStationActive() const;
-    bool QBroadCastScene() const;
+    bool QRadioStationActive() const { return (uiFlags >> 7) & 1; }
+    bool QBroadCastScene() const { return (uiFlags >> 8) & 1; }
     bool QPauseActorsCurrentSceneinDialogue() const;
     bool QAllowDialogueCamera() const;
-    bool QNoFollowerIdleChatter() const;
-    bool QLookAhead() const;
+    bool QNoFollowerIdleChatter() const { return (uiFlags >> 12) & 1; }
+    bool QLookAhead() const { return (uiFlags >> 10) & 1; }
     void SetLookAhead(bool abFlag);
     void SetSceneInterruptible(bool abFlag);
     void SetRadioStationActive(bool abFlag);
@@ -305,20 +305,20 @@ public:
     float GetMaxDialogueDistanceRaw();
     float GetMaxDialogueDistance();
     void SetMaxDialogueDistance(float afDistance);
-    float GetMaxDialogueFOV(float & afChangeRate);
+    float GetMaxDialogueFOV(float &afChangeRate);
     void SetMaxDialogueFOV(float afFOV);
-    void GetQuestStages(unsigned short & arusBeginStage, unsigned short & arusEndStage) const;
+    void GetQuestStages(unsigned short &arusBeginStage, unsigned short &arusEndStage) const;
     void SetQuestStages(unsigned short ausBeginStage, unsigned short ausEndStage);
-    void ValidateQuestStage(unsigned short ausStageIndex, const char * asStageErrorName) const;
+    void ValidateQuestStage(unsigned short ausStageIndex, const char *asStageErrorName) const;
     void StartOrEndScene();
     void RunScene();
     void InterruptScene();
     bool CanActorsRunScene();
-    bool AllowFaceTarget(TESObjectREFR * apRef);
-    void CheckforScenePackage(Actor * apActor);
-    float GetDialogueActionPlayerFOV(float & afChange);
-    void CompleteActionforRef(TESObjectREFR * apRef);
-    void EvaluateOutsideActorAction(const TESObjectREFR * apRef, ACTOR_ACTION_TYPE aeAction, bool abActionDone);
+    bool AllowFaceTarget(TESObjectREFR *apRef);
+    void CheckforScenePackage(Actor *apActor);
+    float GetDialogueActionPlayerFOV(float &afChange);
+    void CompleteActionforRef(TESObjectREFR *apRef);
+    void EvaluateOutsideActorAction(const TESObjectREFR *apRef, ACTOR_ACTION_TYPE aeAction, bool abActionDone);
     void EvaluateProgressionFlag(SCENE_PROGRESSION_TYPE aeType, bool abActionDone, ACTOR_ACTION_TYPE aeAction);
     void SetSceneActive(bool abFlag);
     bool QSceneActive() const;
@@ -337,7 +337,7 @@ public:
     bool QScenePaused() const;
     void SetSceneRandomDialoguePack();
     void RestartActiveActionForAlias(unsigned int auiID);
-    void SetCurrentActionComplete(TESObjectREFR * apRef, SCENE_ACTION_TYPE aeType);
+    void SetCurrentActionComplete(TESObjectREFR *apRef, SCENE_ACTION_TYPE aeType);
     bool GetSceneActionComplete(unsigned int auiID) const;
     float GetSceneActionPercent(unsigned int auiID) const;
     bool QNeedsToEnd() const;
@@ -349,16 +349,16 @@ public:
     void SetSceneJumpActive(bool);
     bool QSceneJumpActive() const;
     static void ScriptCallback(unsigned int auiSceneId);
-    unsigned int QCurrentPhase() const;
+    unsigned int QCurrentPhase() const { return iCurrentActivePhase; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLastSpeaker();
     void SetLastSpeakerID(unsigned int aiValue);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetLastTarget();
-    void SetLastTarget(TESObjectREFR * apRef);
-    bool IsScenePackageActionActive(TESPackage * apPackage, Actor * apActor);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    void SetLastTarget(TESObjectREFR *apRef);
+    bool IsScenePackageActionActive(TESPackage *apPackage, Actor *apActor);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     bool QSceneRandom() const;
     void SetSceneRandom(bool abFlag);
     bool QPlayerWalkedAway() const;
@@ -366,24 +366,24 @@ public:
     bool QNoUpdate() const;
     void SetNoUpdate(bool abFlag);
     bool ShouldNotRotateToTrack();
-    void SetNotShouldRotateToTrack(bool abRotate);
+    void SetNotShouldRotateToTrack(bool abRotate) { bShouldNotRotateToTrack = abRotate; }
     void StartWalkAway();
     void ResetSpeechChallengeInfos();
     void ResetAllSceneActions();
     void CompleteAllActions(unsigned int auiPhase);
     void EndAllSceneDialogue();
-    void SetSoundForRadioAction(TESObjectREFR * apRef, BGSSoundDescriptorForm * apSound, unsigned int aiID);
-    bool GetOnlyStartSceneActionActiveInPhase(BGSSceneActionStartScene * apAction);
+    void SetSoundForRadioAction(TESObjectREFR *apRef, BGSSoundDescriptorForm *apSound, unsigned int aiID);
+    bool GetOnlyStartSceneActionActiveInPhase(BGSSceneActionStartScene *apAction);
     NiPoint3 FindSceneCenterPoint(bool abIgnoreParentScene);
     float CalcClosestActorDistSq() const;
-    unsigned int GetReferencesSceneID(const TESObjectREFR * apRef) const;
+    unsigned int GetReferencesSceneID(const TESObjectREFR *apRef) const;
     bool DisplayPlayerSpeechChallenge();
-    float QMaxRefCenterDistance();
-    static void SaveGameStaticData(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadGameStaticData(BGSLoadGameBuffer * apLoadGameBuffer);
+    float QMaxRefCenterDistance() { return fMaxREFDistanceCenter; }
+    static void SaveGameStaticData(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadGameStaticData(BGSLoadGameBuffer *apLoadGameBuffer);
     static void RevertStaticData(BGSLoadGameBuffer *);
     void SetInputActionsScene();
-    void SetStartPhase(unsigned int aiStart);
+    void SetStartPhase(unsigned int aiStart) { iStartPhase = aiStart; }
     void RestartAllCurrentPhaseActions();
 protected:
     void UpdateCurrentPhaseActions();
@@ -391,28 +391,28 @@ protected:
     void AddorRemoveSceneOnActors(bool abAdd);
     void SetPausedAction(ACTOR_ACTION_TYPE aeAction, bool abValue);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = SCEN_ID;
 protected:
     static BSTHashMap<BGSScene *, float, BSTDefaultScatterTable> DialogueCameraDistanceOverrideMap;
     static BSTHashMap<BGSScene *, float, BSTDefaultScatterTable> PlayerDialogueDistanceOverrideMap;
     static BSTHashMap<BGSScene *, float, BSTDefaultScatterTable> PlayerDialogueFOVOverrideMap;
     static BSTHashMap<const BGSScene *, BGSKeywordForm *, BSTDefaultScatterTable> AllKeywordDataMap;
     static BSTHashMap<const BGSScene *, SCENE_QUESTSTAGEDATA, BSTDefaultScatterTable> AllQuestStageDataMap;
-    NiTFlags<unsigned int, BGSScene> m_uFlags;  // 0x28
-    BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> PhasesA;  // 0x30
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorsA;  // 0x48
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorFlagsA;  // 0x60
-    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorProgressionFlagsA;  // 0x78
-    BSTArray<BGSSceneAction *, BSTArrayHeapAllocator> ActionsA;  // 0x90
-    TESQuest * pParentQuest;  // 0xa8
-    BGSScene * pTemplateScene;  // 0xb0
-    unsigned int uiFlags;  // 0xb8
-    TESCondition RepeatConditions;  // 0xc0
-    unsigned int iSpeakerID;  // 0xc8
-    unsigned int iCurrentActivePhase;  // 0xcc
-    unsigned int iStartPhase;  // 0xd0
-    float fRandomSceneTimer;  // 0xd4
-    float fMaxREFDistanceCenter;  // 0xd8
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;  // 0xdc
-    bool bShouldNotRotateToTrack;  // 0xe0
+    NiTFlags<unsigned int, BGSScene> m_uFlags;
+    BSTArray<BGSScenePhase *, BSTArrayHeapAllocator> PhasesA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorsA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorFlagsA;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> ActorProgressionFlagsA;
+    BSTArray<BGSSceneAction *, BSTArrayHeapAllocator> ActionsA;
+    TESQuest *pParentQuest;
+    BGSScene *pTemplateScene;
+    unsigned int uiFlags;
+    TESCondition RepeatConditions;
+    unsigned int iSpeakerID;
+    unsigned int iCurrentActivePhase;
+    unsigned int iStartPhase;
+    float fRandomSceneTimer;
+    float fMaxREFDistanceCenter;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTargetRef;
+    bool bShouldNotRotateToTrack;
 };

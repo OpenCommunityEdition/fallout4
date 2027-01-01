@@ -14,41 +14,41 @@ class ScriptRunner {
 public:
     ScriptRunner();
     void StopObjectScriptExecution();
-    bool Run(Script * apScript, TESObjectREFR * apOwnerObject, ScriptLocals * apOwnerVars, TESObjectREFR * apOwnerContainer, bool abIsPartialScript, bool abScriptEffectStart, bool abScriptEffectFinish, float afSecondsElapsed);
-    bool InitActionList(Script * apScript, TESObjectREFR * apOwnerObject, ScriptLocals * apOwnerVars);
-    void Endian(Script * apScript);
-    bool IsRunning();
+    bool Run(Script *apScript, TESObjectREFR *apOwnerObject, ScriptLocals *apOwnerVars, TESObjectREFR *apOwnerContainer, bool abIsPartialScript, bool abScriptEffectStart, bool abScriptEffectFinish, float afSecondsElapsed);
+    bool InitActionList(Script *apScript, TESObjectREFR *apOwnerObject, ScriptLocals *apOwnerVars);
+    void Endian(Script *apScript);
+    bool IsRunning() { return m_scriptRunning != 0; }
 protected:
-    bool EvaluateLine(Script * apScript, const SCRIPT_OUTPUT aeExp, TESObjectREFR * apFunctionOwner, int & aiLineSize, const unsigned int auiDataOffset, unsigned int & aiSkipLines, const unsigned int auiCurrentLine, bool abEndian, bool abActionInit);
-    bool GetNextLine(Script * apScript, SCRIPT_OUTPUT & aeNextExp, unsigned int & auiDataOffset, int & aiLineSize, TESObjectREFR ** appRefObject, bool abSkip);
-    bool EndianNextLine(Script * apScript, SCRIPT_OUTPUT & aeNextExp, unsigned int & auiDataOffset, int & aiLineSize, TESObjectREFR ** appRefObject);
+    bool EvaluateLine(Script *apScript, const SCRIPT_OUTPUT aeExp, TESObjectREFR *apFunctionOwner, int &aiLineSize, const unsigned int auiDataOffset, unsigned int &aiSkipLines, const unsigned int auiCurrentLine, bool abEndian, bool abActionInit);
+    bool GetNextLine(Script *apScript, SCRIPT_OUTPUT &aeNextExp, unsigned int &auiDataOffset, int &aiLineSize, TESObjectREFR **appRefObject, bool abSkip);
+    bool EndianNextLine(Script *apScript, SCRIPT_OUTPUT &aeNextExp, unsigned int &auiDataOffset, int &aiLineSize, TESObjectREFR **appRefObject);
     void SetError(Script *, SCRIPT_ERROR);
-    void ScriptError(Script * apScript, const char * text, ...);
+    void ScriptError(Script *apScript, const char *text, ...);
 private:
-    TESObjectREFR * m_currentContainer;  // 0x0
-    TESObject * m_currentObject;  // 0x8
-    ScriptLocals * m_currentVars;  // 0x10
-    TESGlobal * m_global;  // 0x18
-    Script * m_scriptRunning;  // 0x20
-    SCRIPT_ERROR m_error;  // 0x28
-    EXPRESSION_ERROR m_expError;  // 0x2c
-    int m_ifNested;  // 0x30
-    int m_ifFlags[10];  // 0x34
-    bool m_bScriptErrorFound;  // 0x5c
-    bool m_bStopObjectScriptExecution;  // 0x5d
+    TESObjectREFR *m_currentContainer;
+    TESObject *m_currentObject;
+    ScriptLocals *m_currentVars;
+    TESGlobal *m_global;
+    Script *m_scriptRunning;
+    SCRIPT_ERROR m_error;
+    EXPRESSION_ERROR m_expError;
+    int m_ifNested;
+    int m_ifFlags[10];
+    bool m_bScriptErrorFound;
+    bool m_bStopObjectScriptExecution;
 };
 
 class ScriptRunManager {
 public:
     ~ScriptRunManager();
-    static ScriptRunManager * Instance();
-    bool Run(Script * apScript, TESObjectREFR * apOwnerObject, ScriptLocals * apOwnerVars, TESObjectREFR * apOwnerContainer, bool abIsPartialScript, bool abScriptEffectStart, bool abScriptEffectFinish, float afSecondsElapsed);
-    bool InitActionList(Script * apScript, TESObjectREFR * apOwnerObject, ScriptLocals * apOwnerVars);
-    void Endian(Script * apScript);
-    ScriptRunner * QCurrentScriptRunner();
+    static ScriptRunManager *Instance();
+    bool Run(Script *apScript, TESObjectREFR *apOwnerObject, ScriptLocals *apOwnerVars, TESObjectREFR *apOwnerContainer, bool abIsPartialScript, bool abScriptEffectStart, bool abScriptEffectFinish, float afSecondsElapsed);
+    bool InitActionList(Script *apScript, TESObjectREFR *apOwnerObject, ScriptLocals *apOwnerVars);
+    void Endian(Script *apScript);
+    ScriptRunner *QCurrentScriptRunner();
 protected:
     ScriptRunManager();
 private:
-    ScriptRunner * m_pScriptRunner;  // 0x0
-    ScriptRunner * pCurrentRunner;  // 0x8
+    ScriptRunner *m_pScriptRunner;
+    ScriptRunner *pCurrentRunner;
 };

@@ -10,14 +10,9 @@ struct hkInternalClassMember;
 class hkbGeneratorOutputListener : public hkReferencedObject {
 public:
     virtual void handleOutput(const hkbNode &, const hkbGeneratorOutput &) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbGeneratorOutputListener);
     static const hkClass & staticClass();
-    hkbGeneratorOutputListener(hkFinishLoadedObjectFlag);
-    hkbGeneratorOutputListener();
+    hkbGeneratorOutputListener(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbGeneratorOutputListener() {}
     static const hkInternalClassMember Members[0];
 };

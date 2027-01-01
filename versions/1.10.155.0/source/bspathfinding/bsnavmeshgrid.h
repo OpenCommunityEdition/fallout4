@@ -25,8 +25,15 @@ public:
     const BSTArray<unsigned short, BSTArrayHeapAllocator> * GetTriangleArray(unsigned int aiColumn, unsigned int aiRow) const;
     bool IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiIndex) const;
     bool IsTriangleInGridCell(unsigned short aiTriangle, unsigned int aiColumn, unsigned int aiRow) const;
-    void GetMeshBounds(NiPoint3 & aMin, NiPoint3 & aMax) const;
-    unsigned int GetGridSize() const;
+    void GetMeshBounds(NiPoint3 & aMin, NiPoint3 & aMax) const {
+        aMin.x = GridBoundsMin.x;
+        aMin.y = GridBoundsMin.y;
+        aMin.z = GridBoundsMin.z;
+        aMax.x = GridBoundsMax.x;
+        aMax.y = GridBoundsMax.y;
+        aMax.z = GridBoundsMax.z;
+    }
+    unsigned int GetGridSize() const { return iGridSize; }
     NiPoint3 GetGridPosition(unsigned int aiColumn, unsigned int aiRow);
     void SetTriangleData(unsigned short aiTriangle, unsigned int aiColumn, unsigned int aiRow);
     void SetBoundingExtents(const NiPoint3 & aMin, const NiPoint3 & aMax, unsigned int aiNumTriangles);

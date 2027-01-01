@@ -25,36 +25,36 @@ public:
     DoorTeleportData();
     ~DoorTeleportData();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QLinkedDoor() const;
-    void GetLinkedDoorPtr(NiPointer<TESObjectREFR> & arDoor) const;
-    const NiPoint3 & GetTeleportPosition();
-    const NiPoint3 & GetTeleportRotation();
-    TESObjectCELL * GetTeleportCell();
-    const BGSLocalizedString & GetTeleportCellMapName() const;
-    TESWorldSpace * GetTeleportWorldSpace();
-    void GetTeleportWorldLocation(BGSWorldLocation & arOutTeleportWorld);
-    TESForm * GetTeleportSpace();
-    TESObjectCELL * QTransitionCell() const;
+    void GetLinkedDoorPtr(NiPointer<TESObjectREFR> &arDoor) const;
+    const NiPoint3 &GetTeleportPosition();
+    const NiPoint3 &GetTeleportRotation();
+    TESObjectCELL *GetTeleportCell();
+    const BGSLocalizedString &GetTeleportCellMapName() const;
+    TESWorldSpace *GetTeleportWorldSpace();
+    void GetTeleportWorldLocation(BGSWorldLocation &arOutTeleportWorld);
+    TESForm *GetTeleportSpace();
+    TESObjectCELL *QTransitionCell() const { return pTransitionCell; }
     bool GetNoAlarm();
     void SetNoAlarm(bool abVal);
-    bool GetInstant();
+    bool GetInstant() { return (cFlags >> 1) & 1; }
     void SetInstant(bool);
-    bool GetRelativePosition();
+    bool GetRelativePosition() { return (cFlags >> 2) & 1; }
     void SetRelativePosition(bool);
-    void SetTeleportPosition(const NiPoint3 & aTeleportPos);
-    void SetTeleportRotation(const NiPoint3 & aTeleportRot);
-    void SetConnectedCellsPublic(TESObjectREFR * apDoorRef, bool abIsPublic);
-    void Load(TESFile * apFile);
-    bool InitItem(TESForm * apOwner);
-    void Copy(DoorTeleportData * apCopy);
-    bool Compare(DoorTeleportData * apCompare);
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    void SetTeleportPosition(const NiPoint3 &aTeleportPos);
+    void SetTeleportRotation(const NiPoint3 &aTeleportRot);
+    void SetConnectedCellsPublic(TESObjectREFR *apDoorRef, bool abIsPublic);
+    void Load(TESFile *apFile);
+    bool InitItem(TESForm *apOwner);
+    void Copy(DoorTeleportData *apCopy);
+    bool Compare(DoorTeleportData *apCompare);
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     void InitLoadGame(BGSLoadGameBuffer *);
     void SetLinkedDoor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahDoor);
 private:
-    TESObjectCELL * pTransitionCell;  // 0x0
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedDoor;  // 0x8
-    NiPoint3 position;  // 0xc
-    NiPoint3 rotation;  // 0x18
-    unsigned char cFlags;  // 0x24
+    TESObjectCELL *pTransitionCell;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLinkedDoor;
+    NiPoint3 position;
+    NiPoint3 rotation;
+    unsigned char cFlags;
 };

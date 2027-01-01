@@ -1,30 +1,57 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 
-template <class T, class U, template <class, class> class V> class BSTHashMap;
-template <class T, class U> struct BSTScatterTableDefaultKVStorage;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
+#ifdef F4_BETA
+namespace BSCoreMessage {
+void Error(const char *pFormat, ...);
+}
+#endif
 
-template <class T, int U>
+// The memory of one table, in the map itself.
+template <class T, int uiSize>
 struct StaticAllocator {
-    T * Allocate(unsigned int auiCount) const;
-    void Deallocate(T * apBlock) const;
-    static const bool bAllocatorFreeMemoryOnClearC;
-    // TODO Buffer: its type differs between instantiations, such as char[384]
+    T *Allocate(unsigned int auiCount) const {
+#ifdef F4_BETA
+        if (auiCount > uiSize)
+            BSCoreMessage::Error("FixedSizeScatterTableAllocator: Not enough static memory for map");
+#endif
+        return reinterpret_cast<T *>(const_cast<char *>(Buffer));
+    }
+
+    void Deallocate(T *) const {}
+
+    static const bool bAllocatorFreeMemoryOnClearC = true;
+
+private:
+    char Buffer[sizeof(T) * uiSize];
 };
 
-template <class T, class U, int V, template <class> class W>
+// The smallest size of a scatter table, a power of 2 from 8 on, with place for uiCount entries.
+template <int uiCount, int uiSize = 8, bool bEnough = (uiSize >= uiCount)>
+struct BSTStaticHashMapSize {
+    enum { Size = BSTStaticHashMapSize<uiCount, uiSize * 2>::Size };
+};
+
+template <int uiCount, int uiSize>
+struct BSTStaticHashMapSize<uiCount, uiSize, true> {
+    enum { Size = uiSize };
+};
+
+template <class Key, class Value, int uiMaxEntries, template <class> class HashPolicy>
 struct BSTStaticHashMapBase {
-    template <class X>
-    struct Allocator : public StaticAllocator<X, DEPENDENT> {
-    };
-    template <class X, class Y>
-    struct ScatterTableType : public BSTScatterTable<T, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, typename BSTStaticHashMapBase<T, U, V, BSTScatterTableDefaultHashPolicy>::Allocator, DEPENDENT> {
-    };
-    typedef BSTHashMap<T, U, typename BSTStaticHashMapBase<T, U, V, BSTScatterTableDefaultHashPolicy>::ScatterTableType> HashMapType;
+    enum { eEffectiveSize = BSTStaticHashMapSize<uiMaxEntries>::Size };
+
+    template <class T>
+    struct Allocator : public StaticAllocator<T, eEffectiveSize> {};
+
+    template <class T, class U>
+    struct ScatterTableType : public BSTScatterTable<T, U, BSTScatterTableDefaultKVStorage, HashPolicy, Allocator, eEffectiveSize> {};
+
+    typedef BSTHashMap<Key, Value, ScatterTableType> HashMapType;
 };
 
-template <class T, class U, int V, template <class> class W>
-class BSTStaticHashMap : public BSTHashMap<T, U, typename BSTStaticHashMapBase<T, U, V, BSTScatterTableDefaultHashPolicy>::ScatterTableType> {
-};
+// A map that never allocates, for up to uiMaxEntries entries.
+template <class Key, class Value, int uiMaxEntries, template <class> class HashPolicy = BSTScatterTableDefaultHashPolicy>
+class BSTStaticHashMap : public BSTStaticHashMapBase<Key, Value, uiMaxEntries, HashPolicy>::HashMapType {};

@@ -11,7 +11,7 @@ enum ErrorCode {
     EC_MEMORY_ERROR,
     EC_BUSY,
     EC_INVALID_PARAM,
-    EC_UNSUPPORTED,
+    EC_UNSUPPORTED
 };
 
 enum StreamFlags {
@@ -21,10 +21,10 @@ enum StreamFlags {
     SF_FULL_READ_HINT = 4,
     SF_OPENED = 8,
     SF_MASK = 15,
-    SF_REFCOUNT_MASK = -4096,
+    SF_REFCOUNT_MASK = 0xfffff000,
     SF_REFCOUNT_INCR = 0x1000,
-    SF_NON_USER_FLAGS_MASK = -4081,
-    SF_USER_FLAGS_MASK = 0xff0,
+    SF_NON_USER_FLAGS_MASK = 0xfffff00f,
+    SF_USER_FLAGS_MASK = 0xff0
 };
 
 enum ResourceState {
@@ -37,19 +37,19 @@ enum ResourceState {
     RS_NOT_SEEN = 0x60000000,
     RS_DESTROYING = 0x70000000,
     RS_MASK = 0x70000000,
-    RS_DATA_LOCKED = -2147483648,
-    RS_REQUEST_COUNT_MASK = 0x7ffffff,
+    RS_DATA_LOCKED = 0x80000000,
+    RS_REQUEST_COUNT_MASK = 0x7ffffff
 };
 
 enum SeekMode {
     SM_SET,
     SM_CUR,
-    SM_END,
+    SM_END
 };
 
 enum CreateResult {
     CR_NO_FIXUP,
-    CR_DO_FIXUP,
+    CR_DO_FIXUP
 };
 
 }  // namespace BSResource

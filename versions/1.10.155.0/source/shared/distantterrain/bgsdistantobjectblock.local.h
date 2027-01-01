@@ -12,56 +12,56 @@ namespace BSResource { struct ID; template <class T, class U> class Entry; templ
 
 namespace BGSBtoDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct UpdateMultiBoundVisibilityFunctor {
 private:
-    UpdateMultiBoundVisibilityFunctor(const BGSBtoDB::`anonymous-namespace'::UpdateMultiBoundVisibilityFunctor &);
+    UpdateMultiBoundVisibilityFunctor(const UpdateMultiBoundVisibilityFunctor &);
 public:
     UpdateMultiBoundVisibilityFunctor(const NiCamera *, BSCullingProcess &);
     ~UpdateMultiBoundVisibilityFunctor();
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > &);
 private:
-    const BGSBtoDB::`anonymous-namespace'::UpdateMultiBoundVisibilityFunctor & operator=(const BGSBtoDB::`anonymous-namespace'::UpdateMultiBoundVisibilityFunctor &);
+    const UpdateMultiBoundVisibilityFunctor & operator=(const UpdateMultiBoundVisibilityFunctor &);
     BSCullingProcess & kCullProc;  // 0x0
     NiPoint3 kViewPoint;  // 0x8
 };
 
 struct DisableBlockVisibilityFunctor {
 private:
-    DisableBlockVisibilityFunctor(const BGSBtoDB::`anonymous-namespace'::DisableBlockVisibilityFunctor &);
+    DisableBlockVisibilityFunctor(const DisableBlockVisibilityFunctor &);
 public:
     DisableBlockVisibilityFunctor();
     ~DisableBlockVisibilityFunctor();
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > &) const;
 private:
-    const BGSBtoDB::`anonymous-namespace'::DisableBlockVisibilityFunctor & operator=(const BGSBtoDB::`anonymous-namespace'::DisableBlockVisibilityFunctor &);
+    const DisableBlockVisibilityFunctor & operator=(const DisableBlockVisibilityFunctor &);
 };
 
 struct EnableBlockVisibilityFunctor {
 private:
-    EnableBlockVisibilityFunctor(const BGSBtoDB::`anonymous-namespace'::EnableBlockVisibilityFunctor &);
+    EnableBlockVisibilityFunctor(const EnableBlockVisibilityFunctor &);
 public:
     EnableBlockVisibilityFunctor();
     ~EnableBlockVisibilityFunctor();
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > &) const;
 private:
-    const BGSBtoDB::`anonymous-namespace'::EnableBlockVisibilityFunctor & operator=(const BGSBtoDB::`anonymous-namespace'::EnableBlockVisibilityFunctor &);
+    const EnableBlockVisibilityFunctor & operator=(const EnableBlockVisibilityFunctor &);
 };
 
 struct SetMapModeFunctor {
 private:
-    SetMapModeFunctor(const BGSBtoDB::`anonymous-namespace'::SetMapModeFunctor &);
+    SetMapModeFunctor(const SetMapModeFunctor &);
 public:
     SetMapModeFunctor(const bool);
     ~SetMapModeFunctor();
     BSContainer::ForEachResult operator()(const BSResource::ID &, const BSResource::RHandleType<BSResource::Entry<BGSDistantObjectBlock *, BSResource::EntryDBTraits<BGSBtoDB::DBTraits, BSResource::EntryDB<BGSBtoDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSBtoDB::DBTraits> > &) const;
 private:
-    const BGSBtoDB::`anonymous-namespace'::SetMapModeFunctor & operator=(const BGSBtoDB::`anonymous-namespace'::SetMapModeFunctor &);
+    const SetMapModeFunctor & operator=(const SetMapModeFunctor &);
     bool bSet;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct OutputModelInfoFunctor {
 private:

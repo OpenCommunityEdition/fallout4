@@ -45,7 +45,7 @@ private:
 class DebrisInstanceDataOwner : public BSGeometry {
 public:
     typedef BSTArray<NiPointer<NVFlex::DebrisInstanceData>, BSTArrayHeapAllocator> DebrisInstanceDataArray;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     DebrisInstanceDataOwner();
     virtual ~DebrisInstanceDataOwner();
 protected:

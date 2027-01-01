@@ -18,17 +18,12 @@ public:
         ANGLE_DEGREES,
         DIRECTION,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSRootTwistModifier);
     static const hkClass & staticClass();
 protected:
     BSRootTwistModifier(const BSRootTwistModifier &);
 public:
-    BSRootTwistModifier(hkFinishLoadedObjectFlag);
+    BSRootTwistModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     BSRootTwistModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void update(const hkbContext &, float);

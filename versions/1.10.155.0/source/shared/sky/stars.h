@@ -13,7 +13,7 @@ public:
     virtual void Update(Sky * apSky, float afSecondsPassed);
     void LoadGeometry(const char * apFilename);
     void UnloadGeometry();
-    float GetVisibility();
+    float GetVisibility() { return fAlpha; }
 protected:
     NiPointer<NiNode> spStars;  // 0x10
     float fAlpha;  // 0x18

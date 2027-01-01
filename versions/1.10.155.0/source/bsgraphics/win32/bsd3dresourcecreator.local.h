@@ -6,7 +6,7 @@
 class BSNonReentrantSpinLock;
 namespace BSGraphics { struct ResourceCacheAllocator; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class DeviceProxy {
 public:
@@ -23,63 +23,63 @@ struct RBTNode {
     bool IsRed() const;
     void SetBlack(bool);
     void SetRed(bool);
-    `anonymous-namespace'::StoreBlock * QParent() const;
-    void SetParent(`anonymous-namespace'::StoreBlock *);
-    `anonymous-namespace'::StoreBlock * QLeftChild() const;
-    `anonymous-namespace'::StoreBlock * QRightChild() const;
-    void SetLeftChild(`anonymous-namespace'::StoreBlock *);
-    void SetRightChild(`anonymous-namespace'::StoreBlock *);
-    `anonymous-namespace'::StoreBlock ** QRootPtr() const;
-    void SetRootPtr(`anonymous-namespace'::StoreBlock **);
+    StoreBlock * QParent() const;
+    void SetParent(StoreBlock *);
+    StoreBlock * QLeftChild() const;
+    StoreBlock * QRightChild() const;
+    void SetLeftChild(StoreBlock *);
+    void SetRightChild(StoreBlock *);
+    StoreBlock ** QRootPtr() const;
+    void SetRootPtr(StoreBlock **);
     static const unsigned __int64 uiBlackBitMaskC;
-    `anonymous-namespace'::StoreBlock * pLeft;  // 0x0
-    `anonymous-namespace'::StoreBlock * pRight;  // 0x8
-    `anonymous-namespace'::StoreBlock ** ppRoot;  // 0x10
+    StoreBlock * pLeft;  // 0x0
+    StoreBlock * pRight;  // 0x8
+    StoreBlock ** ppRoot;  // 0x10
     unsigned __int64 uiParentAndBlack;  // 0x18
 };
 
 struct StoreBlock {
-    `anonymous-namespace'::RBTNode Addr;  // 0x0
-    `anonymous-namespace'::RBTNode Free;  // 0x20
-    `anonymous-namespace'::StoreBlock * pLeft;  // 0x40
-    `anonymous-namespace'::StoreBlock * pRight;  // 0x48
+    RBTNode Addr;  // 0x0
+    RBTNode Free;  // 0x20
+    StoreBlock * pLeft;  // 0x40
+    StoreBlock * pRight;  // 0x48
     unsigned int Address;  // 0x50
     unsigned int Size;  // 0x54
 };
 
 template <class T>
 struct TAccess {
-    static bool IsBlack(const `anonymous-namespace'::StoreBlock *);
-    static bool IsRed(const `anonymous-namespace'::StoreBlock *);
-    static void SetBlack(`anonymous-namespace'::StoreBlock *, bool);
-    static void SetRed(`anonymous-namespace'::StoreBlock *, bool);
-    static `anonymous-namespace'::StoreBlock * QParent(const `anonymous-namespace'::StoreBlock *);
-    static void SetParent(`anonymous-namespace'::StoreBlock *, `anonymous-namespace'::StoreBlock *);
-    static `anonymous-namespace'::StoreBlock * QLeftChild(const `anonymous-namespace'::StoreBlock *);
-    static void SetLeftChild(`anonymous-namespace'::StoreBlock *, `anonymous-namespace'::StoreBlock *);
-    static `anonymous-namespace'::StoreBlock * QRightChild(const `anonymous-namespace'::StoreBlock *);
-    static void SetRightChild(`anonymous-namespace'::StoreBlock *, `anonymous-namespace'::StoreBlock *);
-    static `anonymous-namespace'::StoreBlock ** QRootPtr(const `anonymous-namespace'::StoreBlock *);
-    static void SetRootPtr(`anonymous-namespace'::StoreBlock *, `anonymous-namespace'::StoreBlock **);
+    static bool IsBlack(const StoreBlock *);
+    static bool IsRed(const StoreBlock *);
+    static void SetBlack(StoreBlock *, bool);
+    static void SetRed(StoreBlock *, bool);
+    static StoreBlock * QParent(const StoreBlock *);
+    static void SetParent(StoreBlock *, StoreBlock *);
+    static StoreBlock * QLeftChild(const StoreBlock *);
+    static void SetLeftChild(StoreBlock *, StoreBlock *);
+    static StoreBlock * QRightChild(const StoreBlock *);
+    static void SetRightChild(StoreBlock *, StoreBlock *);
+    static StoreBlock ** QRootPtr(const StoreBlock *);
+    static void SetRootPtr(StoreBlock *, StoreBlock **);
 };
 
 struct AddrAccessNode {
-    static `anonymous-namespace'::RBTNode & QNode(`anonymous-namespace'::StoreBlock *);
-    static const `anonymous-namespace'::RBTNode & QNode(const `anonymous-namespace'::StoreBlock *);
+    static RBTNode & QNode(StoreBlock *);
+    static const RBTNode & QNode(const StoreBlock *);
 };
 
-struct AddrAccess : public `anonymous-namespace'::TAccess<AddrAccessNode> {
-    static unsigned int QKey(const `anonymous-namespace'::StoreBlock *);
+struct AddrAccess : public TAccess<AddrAccessNode> {
+    static unsigned int QKey(const StoreBlock *);
     static unsigned int QMaxKeyValue();
 };
 
 struct FreeAccessNode {
-    static `anonymous-namespace'::RBTNode & QNode(`anonymous-namespace'::StoreBlock *);
-    static const `anonymous-namespace'::RBTNode & QNode(const `anonymous-namespace'::StoreBlock *);
+    static RBTNode & QNode(StoreBlock *);
+    static const RBTNode & QNode(const StoreBlock *);
 };
 
-struct FreeAccess : public `anonymous-namespace'::TAccess<FreeAccessNode> {
-    static unsigned int QKey(const `anonymous-namespace'::StoreBlock *);
+struct FreeAccess : public TAccess<FreeAccessNode> {
+    static unsigned int QKey(const StoreBlock *);
     static unsigned int QMaxKeyValue();
 };
 
@@ -87,13 +87,13 @@ class StoreBlockAlloc {
 public:
     typedef BSSmallBlockAllocatorUtil::TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> StoreBlockAllocType;
     StoreBlockAlloc();
-    `anonymous-namespace'::StoreBlock * Allocate();
-    void Deallocate(`anonymous-namespace'::StoreBlock *);
+    StoreBlock * Allocate();
+    void Deallocate(StoreBlock *);
 private:
     BSSmallBlockAllocatorUtil::TLockingUserPool<88, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock> Alloc;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct DeferredRequestQueue {
     BSD3DResourceCreator::Request * pdeferredRequestHead;  // 0x0

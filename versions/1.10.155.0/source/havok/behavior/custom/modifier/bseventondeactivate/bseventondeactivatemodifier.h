@@ -14,17 +14,12 @@ struct hkInternalClassMember;
 
 class BSEventOnDeactivateModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSEventOnDeactivateModifier);
     static const hkClass & staticClass();
 protected:
     BSEventOnDeactivateModifier(const BSEventOnDeactivateModifier &);
 public:
-    BSEventOnDeactivateModifier(hkFinishLoadedObjectFlag);
+    BSEventOnDeactivateModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_event(flag) {}
     BSEventOnDeactivateModifier();
     virtual void deactivate(const hkbContext &);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

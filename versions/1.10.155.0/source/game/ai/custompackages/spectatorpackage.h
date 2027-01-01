@@ -36,7 +36,7 @@ public:
     SpectatorThreatInfo::THREAT_LEVEL GetThreatLevel() const;
     NiPoint3 GetLastKnownPosSource() const;
     NiPoint3 GetLastKnownPosTarget() const;
-    unsigned __int64 GetLastPerceivedTime() const;
+    unsigned __int64 GetLastPerceivedTime() const { return iLastPerceivedTime; }
     void UpdateDebugGeometry();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -73,9 +73,9 @@ public:
     void CreateThreatArray(BSScrapArray<Actor *> & aArray);
     NiPoint3 GetEventCenter() const;
     float GetEventRadius() const;
-    void UpdateDebugGeometry(Actor * pOwner);
-    unsigned __int64 GetLastPathRequestTime() const;
-    void SetLastPathRequestTime(unsigned __int64 aiTime);
+    void UpdateDebugGeometry(Actor * pOwner) {}
+    unsigned __int64 GetLastPathRequestTime() const { return iLastPathRequestTime; }
+    void SetLastPathRequestTime(unsigned __int64 aiTime) { iLastPathRequestTime = aiTime; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 private:

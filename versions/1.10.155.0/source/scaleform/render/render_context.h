@@ -61,6 +61,8 @@ public:
 };
 
 class Entry {
+    friend struct EntryListAccessor;
+
 public:
     struct PropagateNode : public Scaleform::ListNode<Scaleform::Render::ContextImpl::Entry::PropagateNode> {
         Scaleform::Render::ContextImpl::Entry * GetEntry();
@@ -113,12 +115,12 @@ protected:
 };
 
 struct EntryListAccessor {
-    static void SetPrev(Scaleform::Render::ContextImpl::Entry *, Scaleform::Render::ContextImpl::Entry *);
-    static void SetNext(Scaleform::Render::ContextImpl::Entry *, Scaleform::Render::ContextImpl::Entry *);
-    static Scaleform::Render::ContextImpl::Entry * GetPrev(Scaleform::Render::ContextImpl::Entry *);
-    static const Scaleform::Render::ContextImpl::Entry * GetPrev(const Scaleform::Render::ContextImpl::Entry *);
-    static Scaleform::Render::ContextImpl::Entry * GetNext(Scaleform::Render::ContextImpl::Entry *);
-    static const Scaleform::Render::ContextImpl::Entry * GetNext(const Scaleform::Render::ContextImpl::Entry *);
+    static void SetPrev(Entry *self, Entry *what) { self->pPrev = what; }
+    static void SetNext(Entry *self, Entry *what) { self->pNext = what; }
+    static const Entry *GetPrev(const Entry *self) { return self->pPrev; }
+    static const Entry *GetNext(const Entry *self) { return self->pNext; }
+    static Entry *GetPrev(Entry *self) { return self->pPrev; }
+    static Entry *GetNext(Entry *self) { return self->pNext; }
 };
 
 template <class T>
@@ -142,13 +144,15 @@ public:
     virtual ~EntryData();
     virtual Scaleform::Render::ContextImpl::EntryData * ConstructCopy(Scaleform::Render::LinearHeap &) const = 0;
     virtual void CopyTo(void *) const = 0;
-    virtual void ReleaseNodes() const;
+    virtual void ReleaseNodes() const {}
     virtual void Destroy() = 0;
-    virtual bool PropagateUp(Scaleform::Render::ContextImpl::Entry *) const;
+    virtual bool PropagateUp(Scaleform::Render::ContextImpl::Entry *) const { return false; }
     EntryData(Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::ContextImpl::EntryData>);
     EntryData(const Scaleform::Render::ContextImpl::EntryData &);
     EntryData(Scaleform::Render::ContextImpl::EntryData::EntryType, unsigned short);
-    Scaleform::Render::ContextImpl::EntryData::EntryType GetType() const;
+    Scaleform::Render::ContextImpl::EntryData::EntryType GetType() const {
+        return static_cast<Scaleform::Render::ContextImpl::EntryData::EntryType>(Type);
+    }
 protected:
     unsigned short Type;  // 0x8
 public:
@@ -182,11 +186,12 @@ public:
     virtual void NewCapture(Scaleform::Render::ContextImpl::Context *, bool);
     virtual void ContextReleased(Scaleform::Render::ContextImpl::Context *);
     virtual void ServiceQueues();
-    virtual void EntryChanges(Scaleform::Render::ContextImpl::Context &, Scaleform::Render::PagedItemBuffer<Scaleform::Render::ContextImpl::EntryChange, 63> &, bool);
-    virtual void EntryDestroy(Scaleform::Render::ContextImpl::Entry *);
-    virtual void EntryFlush(Scaleform::Render::ContextImpl::Entry *);
+    virtual void EntryChanges(Scaleform::Render::ContextImpl::Context &, Scaleform::Render::PagedItemBuffer<Scaleform::Render::ContextImpl::EntryChange, 63> &, bool) {
+    }
+    virtual void EntryDestroy(Scaleform::Render::ContextImpl::Entry *) {}
+    virtual void EntryFlush(Scaleform::Render::ContextImpl::Entry *) {}
     RenderNotify(Scaleform::Render::ThreadCommandQueue *);
-    Scaleform::Render::ContextImpl::RenderNotify * getThis();
+    Scaleform::Render::ContextImpl::RenderNotify * getThis() { return this; }
     void ReleaseAllContextData();
     void EndFrameContextNotify();
     void PushRTServiceQueuesCommand();
@@ -198,9 +203,9 @@ public:
 class ContextCaptureNotify : public Scaleform::ListNode<Scaleform::Render::ContextImpl::ContextCaptureNotify> {
 public:
     virtual ~ContextCaptureNotify();
-    virtual void OnCapture();
-    virtual void OnNextCapture(Scaleform::Render::ContextImpl::RenderNotify *);
-    virtual void OnShutdown(bool);
+    virtual void OnCapture() {}
+    virtual void OnNextCapture(Scaleform::Render::ContextImpl::RenderNotify *) {}
+    virtual void OnShutdown(bool) {}
     ContextCaptureNotify();
 private:
     Scaleform::Render::ContextImpl::Context * pOwnedContext;  // 0x18
@@ -209,8 +214,8 @@ private:
 class EntryRef {
 public:
     EntryRef(const Scaleform::Render::ContextImpl::Entry *);
-    Scaleform::Render::ContextImpl::EntryPage * GetEntryPage() const;
-    unsigned int GetIndex() const;
+    Scaleform::Render::ContextImpl::EntryPage * GetEntryPage() const { return pPage; }
+    unsigned int GetIndex() const { return Index; }
     Scaleform::Render::ContextImpl::Snapshot * GetSnapshot() const;
     Scaleform::Render::ContextImpl::SnapshotPage * GetSnapshotPage() const;
     Scaleform::Render::ContextImpl::SnapshotPage * GetDisplaySnapshotPage() const;
@@ -291,25 +296,25 @@ public:
     ~Context();
     bool HasCapture() const;
     bool HasChanges() const;
-    void SetDIChangesRequired();
+    void SetDIChangesRequired() { DIChangesRequired = true; }
     bool Capture();
     void Shutdown(bool);
     bool IsShutdownComplete() const;
     void PropagateChangesUp();
-    unsigned __int64 GetFrameId() const;
-    unsigned __int64 GetFinalizedFrameId() const;
+    unsigned __int64 GetFrameId() const { return SnapshotFrameIds[0]; }
+    unsigned __int64 GetFinalizedFrameId() const { return FinalizedFrameId; }
     void ForceUpdateImages();
     void SetCaptureThreadId(void *);
     void AddCaptureNotify(Scaleform::Render::ContextImpl::ContextCaptureNotify *);
     void RemoveCaptureNotify(Scaleform::Render::ContextImpl::ContextCaptureNotify *);
-    Scaleform::MemoryHeap * GetHeap() const;
+    Scaleform::MemoryHeap * GetHeap() const { return pHeap; }
     bool NextCapture(Scaleform::Render::ContextImpl::RenderNotify *, Scaleform::Render::ContextImpl::Context::CaptureMode);
     void ShutdownRendering(Scaleform::Render::ContextImpl::RenderNotify *);
 private:
-    Scaleform::Render::ContextImpl::Context * getThis();
+    Scaleform::Render::ContextImpl::Context * getThis() { return this; }
     Scaleform::Lock * getLock() const;
-    void endFrame();
-    bool needRenderShutdown() const;
+    void endFrame() { NextCaptureCalledInFrame = false; }
+    bool needRenderShutdown() const { return pShutdownEvent != 0; }
     Scaleform::Render::ContextImpl::Entry * createEntryHelper(Scaleform::Render::ContextImpl::EntryData *);
     bool nextCapture_LockScope(Scaleform::Render::ContextImpl::Snapshot **, Scaleform::Render::ContextImpl::RenderNotify *, Scaleform::Render::ContextImpl::Context::CaptureMode);
     void nextCapture_NotifyChanges(Scaleform::Render::ContextImpl::Snapshot *, Scaleform::Render::ContextImpl::RenderNotify *);

@@ -266,7 +266,7 @@ public:
     virtual ~CodeGenerator();
     void markMethods(void (*)(hkbInternal::lua_State *, hkbInternal::hks::Method *));
     virtual hkbInternal::hks::CompilerStateInterface * setStateInterface(hkbInternal::hks::CompilerStateInterface *);
-    virtual hkbInternal::hks::Method * getCompiledFunction();
+    virtual hkbInternal::hks::Method * getCompiledFunction() { return m_parseResult; }
     virtual void onParseStart();
     virtual void onParseEnd();
     virtual void onEnterBlock(const int);

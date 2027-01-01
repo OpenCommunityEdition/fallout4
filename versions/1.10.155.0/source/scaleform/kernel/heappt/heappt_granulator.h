@@ -43,12 +43,12 @@ public:
     typedef Scaleform::List2<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegListAccessor> SegListType;
     typedef Scaleform::RadixTree<Scaleform::HeapPT::TreeSeg, Scaleform::HeapPT::Granulator::SegTreeAccessor> SegTreeType;
     Granulator(Scaleform::SysAllocPaged *, unsigned __int64, unsigned __int64, unsigned __int64);
-    Scaleform::SysAllocPaged * GetSysAlloc();
+    Scaleform::SysAllocPaged * GetSysAlloc() { return pSysAlloc; }
     unsigned __int64 GetGranularity();
     void * Alloc(unsigned __int64, unsigned __int64);
     bool ReallocInPlace(void *, unsigned __int64, unsigned __int64, unsigned __int64);
     bool Free(void *, unsigned __int64, unsigned __int64);
-    unsigned __int64 GetFootprint() const;
+    unsigned __int64 GetFootprint() const { return Footprint; }
     unsigned __int64 GetUsedSpace() const;
     unsigned __int64 GetBase() const;
     unsigned __int64 GetSize() const;

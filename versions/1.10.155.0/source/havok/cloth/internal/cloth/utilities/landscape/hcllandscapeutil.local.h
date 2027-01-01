@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 
@@ -6,7 +7,7 @@ struct hkAabb16;
 struct hkKeyPair;
 
 struct _TriangleCache {
-    _TriangleCache();
+    _TriangleCache() {}
     hkVector4f m_e01;  // 0x0
     hkVector4f m_e02;  // 0x10
     hkVector4f m_e12;  // 0x20
@@ -30,12 +31,7 @@ private:
 };
 
 struct IteratorAB {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IteratorAB);
     IteratorAB(const hkAabb16 *, int, const hkAabb16 *, int);
     unsigned int isValid() const;
     void next();

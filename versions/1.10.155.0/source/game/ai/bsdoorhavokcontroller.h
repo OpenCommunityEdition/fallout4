@@ -11,7 +11,7 @@ class TESObjectREFR;
 
 class BSDoorHavokController : public NiTimeController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSDoorHavokController * pkDest, NiCloningProcess & kCloning);
     BSDoorHavokController();

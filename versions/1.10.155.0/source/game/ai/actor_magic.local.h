@@ -59,7 +59,7 @@ private:
     MagicSystem::CannotCastReason * pReason;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CanCastWornEnchantmentVisitor {
     CanCastWornEnchantmentVisitor(EffectItem *);
@@ -81,7 +81,7 @@ private:
     MagicItem * (*CheckFn)(const BGSObjectInstance &, const BGSInventoryItem::Stack &);  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FindEquippedExtraFunctor {
 public:
@@ -95,70 +95,70 @@ private:
     const ExtraDataList * pExtra;  // 0x18
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CastWornEnchantmentsVisitor {
-    CastWornEnchantmentsVisitor(const `anonymous-namespace'::CastWornEnchantmentsVisitor &);
+    CastWornEnchantmentsVisitor(const CastWornEnchantmentsVisitor &);
 public:
     CastWornEnchantmentsVisitor(Actor *, MagicCaster *);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
-    `anonymous-namespace'::CastWornEnchantmentsVisitor & operator=(const `anonymous-namespace'::CastWornEnchantmentsVisitor &);
+    CastWornEnchantmentsVisitor & operator=(const CastWornEnchantmentsVisitor &);
     Actor * pActor;  // 0x0
     MagicCaster * pCaster;  // 0x8
     BSScrapArray<TESBoundObject *> UsedSourcesA;  // 0x10
 };
 
 class CastAliasSpellVisitor : public TESObjectREFRDef::IAliasFunctor {
-    CastAliasSpellVisitor(const `anonymous-namespace'::CastAliasSpellVisitor &);
+    CastAliasSpellVisitor(const CastAliasSpellVisitor &);
 public:
     CastAliasSpellVisitor(CastPermanentMagicFunctor &);
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
-    `anonymous-namespace'::CastAliasSpellVisitor & operator=(const `anonymous-namespace'::CastAliasSpellVisitor &);
+    CastAliasSpellVisitor & operator=(const CastAliasSpellVisitor &);
     CastPermanentMagicFunctor & SpellFunc;  // 0x8
 };
 
 class DispelAliasSpellVisitor : public TESObjectREFRDef::IAliasFunctor {
-    DispelAliasSpellVisitor(const `anonymous-namespace'::DispelAliasSpellVisitor &);
+    DispelAliasSpellVisitor(const DispelAliasSpellVisitor &);
 public:
     DispelAliasSpellVisitor(Actor *);
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
-    `anonymous-namespace'::DispelAliasSpellVisitor & operator=(const `anonymous-namespace'::DispelAliasSpellVisitor &);
+    DispelAliasSpellVisitor & operator=(const DispelAliasSpellVisitor &);
     Actor * pActor;  // 0x8
 };
 
 class DispelWornItemEnchantsVisitor {
-    DispelWornItemEnchantsVisitor(const `anonymous-namespace'::DispelWornItemEnchantsVisitor &);
+    DispelWornItemEnchantsVisitor(const DispelWornItemEnchantsVisitor &);
 public:
     DispelWornItemEnchantsVisitor(MagicTarget &, bool);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
-    `anonymous-namespace'::DispelWornItemEnchantsVisitor & operator=(const `anonymous-namespace'::DispelWornItemEnchantsVisitor &);
+    DispelWornItemEnchantsVisitor & operator=(const DispelWornItemEnchantsVisitor &);
     MagicTarget & rDispeller;  // 0x0
     bool bNow;  // 0x8
 };
 
 class PreloadWornItemEnchantsVisitor {
-    PreloadWornItemEnchantsVisitor(const `anonymous-namespace'::PreloadWornItemEnchantsVisitor &);
+    PreloadWornItemEnchantsVisitor(const PreloadWornItemEnchantsVisitor &);
 public:
     PreloadWornItemEnchantsVisitor();
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
-    `anonymous-namespace'::PreloadWornItemEnchantsVisitor & operator=(const `anonymous-namespace'::PreloadWornItemEnchantsVisitor &);
+    PreloadWornItemEnchantsVisitor & operator=(const PreloadWornItemEnchantsVisitor &);
 };
 
 class UnloadWornItemEnchantsVisitor {
-    UnloadWornItemEnchantsVisitor(const `anonymous-namespace'::UnloadWornItemEnchantsVisitor &);
+    UnloadWornItemEnchantsVisitor(const UnloadWornItemEnchantsVisitor &);
 public:
     UnloadWornItemEnchantsVisitor();
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
 private:
-    `anonymous-namespace'::UnloadWornItemEnchantsVisitor & operator=(const `anonymous-namespace'::UnloadWornItemEnchantsVisitor &);
+    UnloadWornItemEnchantsVisitor & operator=(const UnloadWornItemEnchantsVisitor &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class HasSpellVisitor : public Actor::ForEachSpellVisitor {
 public:
@@ -188,7 +188,7 @@ private:
     TESObjectREFR * pCaster;  // 0x18
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CheckSummonedActorEffect {
     CheckSummonedActorEffect(Actor *, bool);
@@ -198,7 +198,7 @@ struct CheckSummonedActorEffect {
     bool bDispel;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class IsCastingMagicCasterVisitor {
 public:
@@ -216,31 +216,31 @@ private:
     unsigned char ucCastersCasting;  // 0xa
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class DispelFirstOnlyFunctor : public MagicItemTraversalFunctor {
-    DispelFirstOnlyFunctor(const `anonymous-namespace'::DispelFirstOnlyFunctor &);
+    DispelFirstOnlyFunctor(const DispelFirstOnlyFunctor &);
 public:
     DispelFirstOnlyFunctor(Actor &, MagicItem *);
     virtual BSContainer::ForEachResult operator()(EffectItem *);
 private:
-    `anonymous-namespace'::DispelFirstOnlyFunctor & operator=(const `anonymous-namespace'::DispelFirstOnlyFunctor &);
+    DispelFirstOnlyFunctor & operator=(const DispelFirstOnlyFunctor &);
     Actor & rTarget;  // 0x10
     MagicItem * pSpell;  // 0x18
 };
 
 class StopStartEquipabilityFunctor : public MagicItemTraversalFunctor {
-    StopStartEquipabilityFunctor(const `anonymous-namespace'::StopStartEquipabilityFunctor &);
+    StopStartEquipabilityFunctor(const StopStartEquipabilityFunctor &);
 public:
     StopStartEquipabilityFunctor(Actor &, bool);
     virtual BSContainer::ForEachResult operator()(EffectItem *);
 private:
-    `anonymous-namespace'::StopStartEquipabilityFunctor & operator=(const `anonymous-namespace'::StopStartEquipabilityFunctor &);
+    StopStartEquipabilityFunctor & operator=(const StopStartEquipabilityFunctor &);
     Actor & rTarget;  // 0x10
     bool bStart;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct FindCasterBySpellFunctor {
     FindCasterBySpellFunctor(MagicItem * apSpell);

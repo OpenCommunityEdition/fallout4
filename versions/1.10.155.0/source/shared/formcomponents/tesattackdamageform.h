@@ -8,10 +8,10 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    unsigned short QAttackDamage() const;
-    void SetAttackDamage(unsigned short ausDamage);
-    static const unsigned int uiComponentType;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    unsigned short QAttackDamage() const { return usAttackDamage; }
+    void SetAttackDamage(unsigned short ausDamage) { usAttackDamage = ausDamage; }
+    static const unsigned int uiComponentType = 'FDAC';
 private:
-    unsigned short usAttackDamage;  // 0x8
+    unsigned short usAttackDamage;
 };

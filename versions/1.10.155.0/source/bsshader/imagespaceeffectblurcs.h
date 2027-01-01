@@ -18,11 +18,11 @@ public:
         TEXTURE_LIGHT_ADAPT,
         TEXTURE_COUNT,
     };
-    virtual void SetRadius(int aiRadius);
-    virtual void SetBrightPass(bool abBrightPass);
-    virtual void SetHDRPass(bool abHDRPass);
-    virtual void SetBlurWidth(int aiWidth);
-    virtual void SetBlurHeight(int aiHeight);
+    virtual void SetRadius(int aiRadius) { iRadius = aiRadius; }
+    virtual void SetBrightPass(bool abBrightPass) { bBrightPass = abBrightPass; }
+    virtual void SetHDRPass(bool abHDRPass) { bHDRPass = abHDRPass; }
+    virtual void SetBlurWidth(int aiWidth) { iBlurWidth = aiWidth; }
+    virtual void SetBlurHeight(int aiHeight) { iBlurHeight = aiHeight; }
     ImageSpaceEffectBlurCS();
     virtual ~ImageSpaceEffectBlurCS();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);

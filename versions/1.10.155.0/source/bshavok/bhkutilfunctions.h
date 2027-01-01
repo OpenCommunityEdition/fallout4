@@ -26,8 +26,8 @@ enum Enum {
 
 struct SystemIndexData {
     SystemIndexData();
-    bhkPhysicsSystem * pOldSystem;  // 0x0
-    BSScrapArray<unsigned int> BodyIdxA;  // 0x8
+    bhkPhysicsSystem *pOldSystem;
+    BSScrapArray<unsigned int> BodyIdxA;
 };
 
 }  // namespace bhkUtilFunctions

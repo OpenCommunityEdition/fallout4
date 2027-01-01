@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bssimplelist.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bsmain/bspointerhandle.h"
@@ -35,15 +36,21 @@ struct CheckTargetArgs {
         CTFR_UNKNOWN,
         CTFR_TARGET_LEVEL_TOO_HIGH,
     };
-    CheckTargetArgs(MagicTarget * apTarget, Actor * apCaster, float afMagnitude, EffectSetting * apEffect, MagicItem * apSpell);
-    CheckTargetArgs();
-    MagicTarget * pTarget;  // 0x0
-    Actor * pCaster;  // 0x8
-    float fMagnitude;  // 0x10
-    EffectSetting * pEffectSetting;  // 0x18
-    MagicItem * pSpell;  // 0x20
-    bool bDualCast;  // 0x28
-    ActiveEffectFactory::CheckTargetArgs::FailReason eFailReason;  // 0x2c
+
+    CheckTargetArgs(MagicTarget *apTarget, Actor *apCaster, float afMagnitude, EffectSetting *apEffect, MagicItem *apSpell)
+        : pTarget(apTarget), pCaster(apCaster), fMagnitude(afMagnitude), pEffectSetting(apEffect), pSpell(apSpell), eFailReason(CTFR_OK) {}
+
+    CheckTargetArgs()
+        : pTarget(nullptr), pCaster(nullptr), fMagnitude(1.0f), pEffectSetting(nullptr), pSpell(nullptr), bDualCast(false),
+          eFailReason(CTFR_OK) {}
+
+    MagicTarget *pTarget;
+    Actor *pCaster;
+    float fMagnitude;
+    EffectSetting *pEffectSetting;
+    MagicItem *pSpell;
+    bool bDualCast;
+    ActiveEffectFactory::CheckTargetArgs::FailReason eFailReason;
 };
 
 }  // namespace ActiveEffectFactory
@@ -81,126 +88,138 @@ public:
     };
     class ForEachHitEffectVisitor {
     public:
-        virtual ~ForEachHitEffectVisitor();
+        virtual ~ForEachHitEffectVisitor() {}
         virtual BSContainer::ForEachResult operator()(ReferenceEffect &) = 0;
     };
     virtual ~ActiveEffect();
-    virtual void AdjustForPerks(Actor * apCaster, MagicTarget * apTarget);
+    virtual void AdjustForPerks(Actor *apCaster, MagicTarget *apTarget);
     virtual void OnAdd(MagicTarget *);
-    virtual void OnRemove();
-    virtual TESObjectREFR * GetVisualsTarget() const;
-    virtual void Update(float);
+    virtual void OnRemove() {}
+    virtual TESObjectREFR *GetVisualsTarget() const;
+    virtual void Update(float) {}
     virtual void EvaluateConditions(float afTimeDelta, bool abForceUpdate);
     virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate);
     virtual bool IsCausingHealthDamage();
     virtual bool IsCausingRadDamage();
-    virtual void SetLocation(const NiPoint3 &);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    virtual void SetLocation(const NiPoint3 &) {}
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *);
-    virtual int Compare(ActiveEffect * apCompare);
-    virtual void HandleEvent(const BSFixedString &);
-    virtual void SwitchAttachedRoot(NiNode *, NiNode *);
-    virtual void HandleQueuedStart();
+    virtual int Compare(ActiveEffect *apCompare);
+    virtual void HandleEvent(const BSFixedString &) {}
+    virtual void SwitchAttachedRoot(NiNode *, NiNode *) {}
+    virtual void HandleQueuedStart() {}
     virtual bool ShouldDispelOnDeath() const;
     virtual bool GetAllowMultipleCastingSourceStacking() const;
     virtual void ClearTargetImpl();
 protected:
-    virtual void Start();
-    virtual void Finish();
+    virtual void Start() {}
+    virtual void Finish() {}
     virtual bool CanFinish() const;
     virtual bool CheckCustomSkillUseConditions() const;
     virtual float GetCustomSkillUseMagnitudeMultiplier(float) const;
 public:
-    ActiveEffect(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
+    ActiveEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect);
     void StopHitEffects();
-    static bool CheckTargetActorsOnly(ActiveEffectFactory::CheckTargetArgs & arArgs);
+    static bool CheckTargetActorsOnly(ActiveEffectFactory::CheckTargetArgs &arArgs);
     void Adjust(float afMultiplier, bool abOnlyHostile);
-    void SetTarget(MagicTarget * apTarget);
-    MagicTarget * QTarget() const;
+    void SetTarget(MagicTarget *apTarget) { pTarget = apTarget; }
+    MagicTarget *QTarget() const { return pTarget; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QCaster() const;
-    void SetSourceNode(NiNode * apSourceNode);
-    NiNode * QSourceNode() const;
-    MagicItem * QSpell() const;
-    EffectItem * QEffectItem() const;
-    EffectSetting * QEffectSetting() const;
+    void SetSourceNode(NiNode *apSourceNode) { spSourceNode = apSourceNode; }
+    NiNode *QSourceNode() const { return spSourceNode; }
+    MagicItem *QSpell() const { return pSpell; }
+    EffectItem *QEffectItem() const { return pEffect; }
+    EffectSetting *QEffectSetting() const;
     float GetMagnitude() const;
-    void SetMagnitude(float afMagnitude);
-    float QDuration() const;
-    void SetDuration(float afDuration);
-    void SetElapsedTime(float afValue);
-    float QElapsedTime() const;
-    bool QQueuedForRemoval() const;
-    void SetQueuedForRemoval(bool abValue);
+    void SetMagnitude(float afMagnitude) { fMagnitude = afMagnitude; }
+    float QDuration() const { return fDuration; }
+    void SetDuration(float afDuration) { fDuration = afDuration; }
+    void SetElapsedTime(float afValue) { fElapsedSeconds = afValue; }
+    float QElapsedTime() const { return fElapsedSeconds; }
+    bool QQueuedForRemoval() const { return (uiFlags >> 30) & 1; }
+    void SetQueuedForRemoval(bool abValue) { SetFlag(QUEUED_FOR_REMOVAL, abValue); }
     void Restart();
-    void SetEnchantmentSource(TESBoundObject * apSource, bool abWornEnchantment);
-    TESBoundObject * QEnchantmentSource() const;
-    void SetDisplacementSpell(MagicItem * apObject);
-    MagicItem * QDisplacementSpell() const;
+    void SetEnchantmentSource(TESBoundObject *apSource, bool abWornEnchantment);
+    TESBoundObject *QEnchantmentSource() const { return pSource; }
+    void SetDisplacementSpell(MagicItem *apObject) { pDisplacementSpell = apObject; }
+    MagicItem *QDisplacementSpell() const { return pDisplacementSpell; }
     bool CheckDisplacementSpellOnTarget();
     void Dispel(bool abForceNow);
-    bool QConditionsOK() const;
+    bool QConditionsOK() const { return eConditionStatus != COND_FALSE; }
     bool ShouldUpdate() const;
-    void RemoveHitEffect(ReferenceEffect * apHitEffect);
+
+    void RemoveHitEffect(ReferenceEffect *apHitEffect) {
+        if (pHitEffects)
+            pHitEffects->Remove(apHitEffect, nullptr, nullptr);
+    }
+
     void InstantiateHitEffects();
     void ForceNoHitEffect();
-    bool IsFlagSet(unsigned int aiFlag) const;
-    bool IsFlagSet(ActiveEffect::ActiveEffectFlags aiFlag) const;
-    bool IsDead() const;
-    bool IsDone() const;
-    bool IsFinished() const;
-    bool IsStarted() const;
-    bool IsActive() const;
-    bool FromWornEnchantment() const;
-    bool HasConditions() const;
+    bool IsFlagSet(unsigned int aiFlag) const { return (uiFlags &aiFlag) != 0; }
+    bool IsFlagSet(ActiveEffect::ActiveEffectFlags aiFlag) const { return (uiFlags &aiFlag) != 0; }
+    bool IsDead() const { return (uiFlags & EFFECT_DEAD) != 0; }
+    bool IsDone() const { return (uiFlags >> 18) & 1; }
+    bool IsFinished() const { return (uiFlags >> 17) & 1; }
+    bool IsStarted() const { return (uiFlags & STARTED) != 0; }
+    bool IsActive() const { return (uiFlags & INACTIVE) == 0; }
+    bool FromWornEnchantment() const { return (uiFlags >> 8) & 1; }
+    bool HasConditions() const { return (uiFlags >> 7) & 1; }
     bool IsExpired() const;
-    void SetDead(bool abDead);
+    void SetDead(bool abDead) { SetFlag(EFFECT_DEAD, abDead); }
     void EnableAudioVisuals(bool abOn);
-    void SetDualCasting(bool abDual);
+    void SetDualCasting(bool abDual) { SetFlag(DUAL_CAST, abDual); }
     void SetLoadCasting(bool abLoadCast);
-    void SetCustomSkillUseFlag(bool abVal);
-    void SaveActiveEffect(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    static ActiveEffect * LoadActiveEffect(BGSLoadFormBuffer * apLoadGameBuffer);
-    bool IsCaster(const Actor * apActor) const;
-    void SetCastingSource(MagicSystem::CastingSource aeSource);
-    MagicSystem::CastingSource QCastingSource() const;
-    void ForEachHitEffect(ActiveEffect::ForEachHitEffectVisitor & arVisitor);
-    bool InRange(Actor * apCasterOverride) const;
-    unsigned short QUniqueID() const;
-    void SetExplosionLocation(const NiPoint3 & arExplosionLocation);
+    void SetCustomSkillUseFlag(bool abVal) { SetFlag(CUSTOM_SKILL_USE_FLAG, abVal); }
+    void SaveActiveEffect(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    static ActiveEffect *LoadActiveEffect(BGSLoadFormBuffer *apLoadGameBuffer);
+    bool IsCaster(const Actor *apActor) const;
+    void SetCastingSource(MagicSystem::CastingSource aeSource) { eCastingSource = aeSource; }
+    MagicSystem::CastingSource QCastingSource() const { return eCastingSource; }
+    void ForEachHitEffect(ActiveEffect::ForEachHitEffectVisitor &arVisitor);
+    bool InRange(Actor *apCasterOverride) const;
+    unsigned short QUniqueID() const { return usUniqueID; }
+    void SetExplosionLocation(const NiPoint3 &arExplosionLocation);
     void ClearTarget();
-    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> & arBuffer, const char * apBeginTagFormat, const char * apEndTagFormat);
+    void GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arBuffer, const char *apBeginTagFormat, const char *apEndTagFormat);
 protected:
     void UpdateEffect(float afSecondsElapsed);
     void StartSound();
     void StartHitEffects();
-    ActiveEffectReferenceEffectController & QHitEffectController();
-    void SetFlag(ActiveEffect::ActiveEffectFlags aiFlag, bool abOn);
-    void SetConditionStatus(ActiveEffect::ConditionStatus aeConditionStatus);
+    ActiveEffectReferenceEffectController &QHitEffectController() { return HitEffectController; }
+
+    void SetFlag(ActiveEffect::ActiveEffectFlags aiFlag, bool abOn) {
+        if (abOn)
+            uiFlags |= aiFlag;
+        else
+            uiFlags &= ~aiFlag;
+    }
+
+    void SetConditionStatus(ActiveEffect::ConditionStatus aeConditionStatus) { eConditionStatus = aeConditionStatus; }
     void DoStandardCustomSkillUsage(float afSecondsElapsed);
     bool CheckSkillUseConditions() const;
-    float QMagnitudeRaw() const;
+    float QMagnitudeRaw() const { return fMagnitude; }
 private:
     unsigned short FindNextUniqueID() const;
 public:
     static const unsigned int uiTypeID;
 private:
-    ActiveEffectReferenceEffectController HitEffectController;  // 0x10
-    BSSoundHandle PersistentSound;  // 0x30
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;  // 0x38
-    NiPointer<NiNode> spSourceNode;  // 0x40
-    MagicItem * pSpell;  // 0x48
-    EffectItem * pEffect;  // 0x50
-    MagicTarget * pTarget;  // 0x58
-    TESBoundObject * pSource;  // 0x60
-    BSSimpleList<ReferenceEffect *> * pHitEffects;  // 0x68
-    MagicItem * pDisplacementSpell;  // 0x70
-    float fElapsedSeconds;  // 0x78
-    float fDuration;  // 0x7c
-    float fMagnitude;  // 0x80
-    unsigned int uiFlags;  // 0x84
-    ActiveEffect::ConditionStatus eConditionStatus;  // 0x88
-    unsigned short usUniqueID;  // 0x8c
-    MagicSystem::CastingSource eCastingSource;  // 0x90
+    ActiveEffectReferenceEffectController HitEffectController;
+    BSSoundHandle PersistentSound;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;
+    NiPointer<NiNode> spSourceNode;
+    MagicItem *pSpell;
+    EffectItem *pEffect;
+    MagicTarget *pTarget;
+    TESBoundObject *pSource;
+    BSSimpleList<ReferenceEffect *> *pHitEffects;
+    MagicItem *pDisplacementSpell;
+    float fElapsedSeconds;
+    float fDuration;
+    float fMagnitude;
+    unsigned int uiFlags;
+    ActiveEffect::ConditionStatus eConditionStatus;
+    unsigned short usUniqueID;
+    MagicSystem::CastingSource eCastingSource;
 };

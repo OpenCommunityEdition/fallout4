@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -16,23 +17,13 @@ public:
     virtual ~hkaRaycastInterface();
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, float &, hkVector4f &);
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, unsigned int, float &, hkVector4f &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaRaycastInterface);
 };
 
 class hkaFootPlacementIkSolver : public hkReferencedObject {
 public:
     struct Setup {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Setup);
         Setup();
         const hkaSkeleton * m_skeleton;  // 0x0
         short m_hipIndex;  // 0x8
@@ -54,13 +45,14 @@ public:
         bool m_useFootLocking;  // 0x74
     };
     struct Input {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        Input();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Input);
+
+        Input()
+            : m_footPlacementOn(true), m_raycastInterface(0), m_onOffGain(0.2f), m_groundAscendingGain(1.0f),
+              m_groundDescendingGain(1.0f), m_footPlantedGain(1.0f), m_footRaisedGain(1.0f), m_footLockingGain(1.0f),
+              m_maxKneeAngleDifference(0.0f), m_collisionFilterInfo(0), m_useCollisionFilterInfo(false),
+              m_keepSourceFootEndAboveGround(true) {}
+
         hkQsTransformf m_originalAnkleTransformMS;  // 0x0
         hkQsTransformf m_worldFromModel;  // 0x30
         bool m_footPlacementOn;  // 0x60
@@ -77,23 +69,13 @@ public:
         hkBool m_keepSourceFootEndAboveGround;  // 0x91
     };
     struct Output {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Output);
         hkVector4f m_groundNormal;  // 0x0
         float m_verticalError;  // 0x10
         hkVector4f m_targetProjectedPositionWS;  // 0x20
         bool m_hitSomething;  // 0x30
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaFootPlacementIkSolver);
     hkaFootPlacementIkSolver(const hkaFootPlacementIkSolver::Setup &);
     void doFootPlacement(const hkaFootPlacementIkSolver::Input &, hkaFootPlacementIkSolver::Output &, hkaPose &);
 private:

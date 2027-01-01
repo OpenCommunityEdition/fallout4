@@ -1,10 +1,10 @@
 #pragma once
-#include "havok/source/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshape.h"
+#include "havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshape.h"
 
 class hkVector4f;
 class hknpHeightFieldShapeCinfo;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class hknpBSHeightFieldShape : public hknpHeightFieldShape {
 public:
@@ -15,11 +15,11 @@ public:
 private:
     float getHeight(int, int) const;
     unsigned short getShapeTag(int, int) const;
-    const float * pfHeightData;  // 0xf0
-    const unsigned short * pShapeTags;  // 0xf8
-    int invZRes;  // 0x100
-    float fOffset;  // 0x104
-    int m_xRes;  // 0x108
+    const float *pfHeightData;
+    const unsigned short *pShapeTags;
+    int invZRes;
+    float fOffset;
+    int m_xRes;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

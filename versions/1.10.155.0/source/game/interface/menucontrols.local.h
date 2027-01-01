@@ -3,6 +3,7 @@
 #include "bsdevices/bsinputdefines.h"
 #include "bsdevices/bsinputevent.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/interface/hud/hudevents.h"
 
 class BSFixedString;
 class BSInputEnableLayer;

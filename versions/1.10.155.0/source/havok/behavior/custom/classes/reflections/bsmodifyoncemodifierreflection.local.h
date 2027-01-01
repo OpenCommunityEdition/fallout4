@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSModifyOnceModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -14,4 +14,4 @@ struct BSModifyOnceModifier_DefaultStruct {
     int s_defaultOffsets[2];  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

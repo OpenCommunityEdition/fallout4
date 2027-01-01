@@ -61,7 +61,7 @@ public:
     virtual ~ShapeMeshProvider();
     void AttachShape(Scaleform::Render::ShapeDataInterface *, Scaleform::Render::ShapeDataInterface *);
     virtual bool GetData(Scaleform::Render::MeshBase *, Scaleform::Render::VertexOutput *, unsigned int);
-    virtual void OnEvict(Scaleform::Render::MeshBase *);
+    virtual void OnEvict(Scaleform::Render::MeshBase *) {}
     virtual Scaleform::Render::Rect<float> GetIdentityBounds() const;
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     virtual Scaleform::Render::Rect<float> GetCorrectBounds(const Scaleform::Render::Matrix2x4<float> &, float, Scaleform::Render::StrokeGenerator *, const Scaleform::Render::ToleranceParams *) const;

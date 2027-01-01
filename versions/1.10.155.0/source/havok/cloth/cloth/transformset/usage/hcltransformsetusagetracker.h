@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/cloth/cloth/transformset/usage/hcltransformsetusage.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -9,20 +10,10 @@ struct hkContainerHeapAllocator;
 class hclTransformSetUsageTracker {
 public:
     struct ComponentTransformTrackers {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ComponentTransformTrackers);
         hclTransformSetUsage::TransformTracker m_componentTrackers[2];  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclTransformSetUsageTracker);
     static void trackClothDataTransformSetUsage(hclClothData *);
     void flagAllTransformsRead(unsigned int, hclTransformSetUsage::Component);
     void flagAllTransformsWritten(unsigned int, hclTransformSetUsage::Component);

@@ -19,6 +19,6 @@ public:
     virtual float GetTimeSinceLastUnblockedTranslation() const = 0;
     IMovementPlannerSetArbitration();
     virtual ~IMovementPlannerSetArbitration();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

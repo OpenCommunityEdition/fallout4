@@ -24,52 +24,52 @@ enum TES_MODEL_FLAGS {
 
 class TESModel : public BaseFormComponent {
 public:
-    virtual const char * GetModel() const;
-    virtual void SetModel(const char * apModel);
-    virtual BGSModelMaterialSwap * GetAsModelMaterialSwap();
+    virtual const char *GetModel() const { return cModel.QString(); }
+    virtual void SetModel(const char *apModel);
+    virtual BGSModelMaterialSwap *GetAsModelMaterialSwap() { return 0; }
     TESModel();
     virtual ~TESModel();
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    static void LoadFlags(TESModel * apModel, TESFile * apFile);
-    static unsigned int GetModelLength(TESForm * apObj);
-    unsigned int GetModelLength() const;
-    static const char * GetModel(TESForm * apObj);
-    const BSFixedString & QModelAsFixedString() const;
-    static void GetDistantModelName(char * apModelName, TESForm * apForm);
-    void GetDistantModelName(char * apModelName);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    static void LoadFlags(TESModel *apModel, TESFile *apFile);
+    static unsigned int GetModelLength(TESForm *apObj);
+    unsigned int GetModelLength() const { return cModel.QLength(); }
+    static const char *GetModel(TESForm *apObj);
+    const BSFixedString &QModelAsFixedString() const { return cModel; }
+    static void GetDistantModelName(char *apModelName, TESForm *apForm);
+    void GetDistantModelName(char *apModelName);
     static bool IsModelChunk(CHUNK_ID aChunk);
-    static void LoadModelChunk(TESModel * apModel, TESFile * apFile);
-    static void LoadModelChildDataChunk(TESModel * apModel, TESFile * apFile);
-    static void LoadModelChildDataChunkIntoArrays(BSResource::ID *& arpTexturesA, unsigned char & aruiTexturesCount, unsigned char & aruiNumTexturesSRGB, unsigned int *& arpAddOnsA, unsigned char & aruiAddonsCount, BSResource::ID *& arpMaterialsA, unsigned char & arMaterialsCount, TESFile * apFile);
-    static void LoadModelChildDataChunkIntoArrays(BSTArray<BSResource::ID, BSTArrayHeapAllocator> & arTextureA, unsigned char & aruiNumTexturesSRGB, BSTArray<unsigned int, BSTArrayHeapAllocator> & arAddOnsA, BSTArray<BSResource::ID, BSTArrayHeapAllocator> & arMaterialsA, TESFile * apFile);
+    static void LoadModelChunk(TESModel *apModel, TESFile *apFile);
+    static void LoadModelChildDataChunk(TESModel *apModel, TESFile *apFile);
+    static void LoadModelChildDataChunkIntoArrays(BSResource::ID *&arpTexturesA, unsigned char &aruiTexturesCount, unsigned char &aruiNumTexturesSRGB, unsigned int *&arpAddOnsA, unsigned char &aruiAddonsCount, BSResource::ID *&arpMaterialsA, unsigned char &arMaterialsCount, TESFile *apFile);
+    static void LoadModelChildDataChunkIntoArrays(BSTArray<BSResource::ID, BSTArrayHeapAllocator> &arTextureA, unsigned char &aruiNumTexturesSRGB, BSTArray<unsigned int, BSTArrayHeapAllocator> &arAddOnsA, BSTArray<BSResource::ID, BSTArrayHeapAllocator> &arMaterialsA, TESFile *apFile);
     bool GetFacebonesModelAvailability();
     char QFlags();
-    void SetFlags(char acFlags);
-    bool QHasFacebonesData();
+    void SetFlags(char acFlags) { cFlags = acFlags; }
+    bool QHasFacebonesData() { return cFlags & 1; }
     void SetHasFacebonesData(bool abValue);
-    unsigned char GetSkinFlags();
+    unsigned char GetSkinFlags() { return cFlags & 0xE; }
     void SetSkinFlags(unsigned char);
     void ClearTextureArray();
     unsigned int GetTextureCount() const;
-    void QueueAddons(QueuedFile * apParent, unsigned int auiLoadLevel) const;
-    void QueueChildData(QueuedFile * apParent, unsigned int auiLoadLevel) const;
-    void QueueMaterials(BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles> & arQueuedTask) const;
-    void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> & arQueuedTask, unsigned int auiLoadLevel) const;
+    void QueueAddons(QueuedFile *apParent, unsigned int auiLoadLevel) const;
+    void QueueChildData(QueuedFile *apParent, unsigned int auiLoadLevel) const;
+    void QueueMaterials(BSAutoQueuedResourceCollection<BSMaterialDB::QueuedHandles> &arQueuedTask) const;
+    void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> &arQueuedTask, unsigned int auiLoadLevel) const;
 protected:
-    void SetModelFixedString(const char * apModel);
+    void SetModelFixedString(const char *apModel);
 public:
-    static const unsigned int uiComponentType;
+    static const unsigned int uiComponentType = 'LDMC';
 private:
-    BSFixedString cModel;  // 0x8
-    BSResource::ID * pTexturesA;  // 0x10
-    BSResource::ID * pMaterialsA;  // 0x18
-    unsigned int * pAddonsA;  // 0x20
-    unsigned char uiNumTextures;  // 0x28
-    unsigned char uiNumTexturesSRGB;  // 0x29
-    unsigned char uiNumAddons;  // 0x2a
-    unsigned char NumMaterials;  // 0x2b
-    unsigned char cFlags;  // 0x2c
+    BSFixedString cModel;
+    BSResource::ID *pTexturesA;
+    BSResource::ID *pMaterialsA;
+    unsigned int *pAddonsA;
+    unsigned char uiNumTextures;
+    unsigned char uiNumTexturesSRGB;
+    unsigned char uiNumAddons;
+    unsigned char NumMaterials;
+    unsigned char cFlags;
 };

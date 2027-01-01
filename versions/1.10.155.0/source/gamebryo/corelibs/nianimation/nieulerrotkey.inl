@@ -1,0 +1,1 @@
+inline NiEulerRotKey::~NiEulerRotKey() {}

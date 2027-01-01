@@ -1,4 +1,8 @@
 #pragma once
+#include "scaleform/gfx/as3/as3_traits.h"
+#include "scaleform/gfx/as3/as3_value.h"
+#include "scaleform/gfx/as3/as3_vm.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_array.h"
 
 namespace Scaleform { class MemoryHeap; struct ArrayDefaultPolicy; template <class T, class U> struct Pair; }
@@ -16,159 +20,379 @@ namespace AS3 {
 
 namespace Impl {
 
+// Calls the function of a sort: less than 0 when a comes before b.
+int CompareFunct(VM &vm, const Value &func, const Value &a, const Value &b);
+
 class CompareAsNumberInd {
 public:
-    typedef Scaleform::Pair<double, unsigned long> DataType;
+    typedef Pair<double, unsigned long> DataType;
     typedef double KeyType;
-    CompareAsNumberInd(bool);
-    bool operator()(const Scaleform::Pair<double, unsigned long> &, const Scaleform::Pair<double, unsigned long> &) const;
-    bool Equal(const Scaleform::Pair<double, unsigned long> &, const Scaleform::Pair<double, unsigned long> &) const;
+    CompareAsNumberInd(bool desc) : Desc(desc) { }
+    bool operator()(const DataType &a, const DataType &b) const { return Desc ? a.First > b.First : a.First < b.First; }
+    bool Equal(const DataType &a, const DataType &b) const { return a.First == b.First; }
 private:
-    Scaleform::GFx::AS3::Impl::CompareAsNumberInd & operator=(const Scaleform::GFx::AS3::Impl::CompareAsNumberInd &);
-    const bool Desc;  // 0x0
+    CompareAsNumberInd &operator=(const CompareAsNumberInd &);
+    const bool Desc;
 };
 
 class CompareAsStringInd {
 public:
-    typedef Scaleform::Pair<Scaleform::GFx::ASString, unsigned long> DataType;
-    typedef Scaleform::GFx::ASString KeyType;
-    CompareAsStringInd(bool, bool, bool);
-    bool operator()(const Scaleform::Pair<Scaleform::GFx::ASString, unsigned long> &, const Scaleform::Pair<Scaleform::GFx::ASString, unsigned long> &) const;
-    bool Equal(const Scaleform::Pair<Scaleform::GFx::ASString, unsigned long> &, const Scaleform::Pair<Scaleform::GFx::ASString, unsigned long> &) const;
+    typedef Pair<ASString, unsigned long> DataType;
+    typedef ASString KeyType;
+    CompareAsStringInd(bool desc, bool caseInsensitive, bool useLocale)
+        : Desc(desc), CaseInsensitive(caseInsensitive), UseLocale(useLocale) {
+
+    }
+    bool operator()(const DataType &a, const DataType &b) const { return Compare(a.First, b.First) < 0; }
+    bool Equal(const DataType &a, const DataType &b) const { return Compare(a.First, b.First) == 0; }
 private:
-    Scaleform::GFx::AS3::Impl::CompareAsStringInd & operator=(const Scaleform::GFx::AS3::Impl::CompareAsStringInd &);
-    int Compare(const Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &) const;
-    const bool Desc;  // 0x0
-    const bool CaseInsensitive;  // 0x1
-    const bool UseLocale;  // 0x2
+    CompareAsStringInd &operator=(const CompareAsStringInd &);
+    int Compare(const ASString &, const ASString &) const;
+    const bool Desc;
+    const bool CaseInsensitive;
+    const bool UseLocale;
 };
 
 }  // namespace Impl
 
 class ArrayBase {
 public:
-    virtual ~ArrayBase();
+    virtual ~ArrayBase() { }
     virtual unsigned long GetArraySize() const = 0;
-    virtual void GetValue(unsigned long, Scaleform::GFx::AS3::Value &) const = 0;
-    virtual void GetValueUnsafe(unsigned long, Scaleform::GFx::AS3::Value &) const = 0;
+    virtual void GetValue(unsigned long, Value &) const = 0;
+    virtual void GetValueUnsafe(unsigned long, Value &) const = 0;
 protected:
-    virtual void PushBackValueUnsafe(const Scaleform::GFx::AS3::Value &) = 0;
+    virtual void PushBackValueUnsafe(const Value &) = 0;
 public:
-    ArrayBase(Scaleform::GFx::AS3::VM &);
-    Scaleform::GFx::AS3::VM & GetVM() const;
-    Scaleform::GFx::AS3::StringManager & GetStringManager() const;
-    bool GetFixed() const;
-    void SetFixed(bool);
-    Scaleform::GFx::AS3::CheckResult OfCorrectType(const Scaleform::GFx::AS3::Instances::fl::Array &, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    Scaleform::GFx::AS3::CheckResult OfCorrectType(unsigned int, const Scaleform::GFx::AS3::Value * const, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    Scaleform::GFx::AS3::CheckResult OfCorrectType(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    Scaleform::GFx::AS3::CheckResult CheckFixed() const;
-    Scaleform::GFx::AS3::CheckResult CheckCorrectType(const Scaleform::GFx::AS3::Instances::fl::Array &, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    Scaleform::GFx::AS3::CheckResult CheckCorrectType(unsigned int, const Scaleform::GFx::AS3::Value * const, const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
-    Scaleform::GFx::AS3::CheckResult CheckCallable(const Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::CheckResult CheckCoerce(const Scaleform::GFx::AS3::ClassTraits::Traits &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::ASString ToString(const Scaleform::GFx::ASString &) const;
-    Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
-    void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
-    void Append(const Scaleform::GFx::AS3::Instances::fl::Array &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Append(unsigned int, const Scaleform::GFx::AS3::Value * const, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    bool AppendCoerce(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void AppendCoerce(const Scaleform::GFx::AS3::ArrayBase &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    bool Every(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object &);
-    void ForEach(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object &);
-    bool Some(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object &);
+    ArrayBase(VM &vm) : Fixed(false), VMRef(vm) { }
+    VM &GetVM() const { return VMRef; }
+    StringManager &GetStringManager() const { return VMRef.GetStringManager(); }
+    bool GetFixed() const { return Fixed; }
+    void SetFixed(bool f) { Fixed = f; }
+    CheckResult OfCorrectType(const Instances::fl::Array &, const ClassTraits::Traits &) const;
+    CheckResult OfCorrectType(unsigned, const Value *const, const ClassTraits::Traits &) const;
+    CheckResult OfCorrectType(const Value &v, const ClassTraits::Traits &tr) const {
+        return tr.IsParentTypeOf(GetVM().GetClassTraits(v));
+    }
+    CheckResult CheckFixed() const;
+    CheckResult CheckCorrectType(const Instances::fl::Array &, const ClassTraits::Traits &) const;
+    CheckResult CheckCorrectType(unsigned, const Value *const, const ClassTraits::Traits &) const;
+    CheckResult CheckCallable(const Value &) const;
+    CheckResult CheckCoerce(const ClassTraits::Traits &, const Value &, Value &) const;
+    ASString ToString(const ASString &) const;
+    AbsoluteIndex GetNextArrayIndex(AbsoluteIndex) const;
+    void GetNextValue(Value &, GlobalSlotIndex) const;
+    void Append(const Instances::fl::Array &, const ClassTraits::Traits &);
+    void Append(unsigned, const Value *const, const ClassTraits::Traits &);
+    bool AppendCoerce(const Value &, const ClassTraits::Traits &);
+    void AppendCoerce(const ArrayBase &, const ClassTraits::Traits &);
+    void AppendCoerce(const Instances::fl::Array &, const ClassTraits::Traits &);
+    bool Every(const Value &, const Value &, Object &);
+    void ForEach(const Value &, const Value &, Object &);
+    bool Some(const Value &, const Value &, Object &);
 private:
-    Scaleform::GFx::AS3::ArrayBase & operator=(const Scaleform::GFx::AS3::ArrayBase &);
-    bool Fixed;  // 0x8
-    Scaleform::GFx::AS3::VM & VMRef;  // 0x10
+    ArrayBase &operator=(const ArrayBase &);
+    bool Fixed;
+    VM &VMRef;
 };
 
+// The elements of a Vector of ActionScript. The methods with an argument Arr are for the class of the Vector itself, which takes the result.
 template <class T>
-class VectorBase : public Scaleform::GFx::AS3::ArrayBase {
+class VectorBase : public ArrayBase {
 public:
+    typedef ArrayBase ParentType;
+    typedef VectorBase<T> SelfType;
+    typedef ArrayDH<const T *> ValuePtrArray;
+
     class ArrayFunc {
     public:
-        virtual ~ArrayFunc();
-        virtual void operator()(unsigned long, const T &) = 0;
+        virtual ~ArrayFunc() { }
+        virtual void operator()(unsigned long ind, const T &v) = 0;
     };
+
+    void ForEach(ArrayFunc &f) const {
+        const UPInt size = ValueA.GetSize();
+        for (unsigned long i = 0; i < size; ++i)
+            f(i, ValueA[i]);
+    }
+
+    void ForEach(const Value &callback, const Value &thisObject, Object &_this) { ArrayBase::ForEach(callback, thisObject, _this); }
+
     class CompareValuePtr {
     public:
-        typedef Scaleform::GFx::AS3::Value * DataType;
-        typedef Scaleform::GFx::AS3::Value * KeyType;
-        CompareValuePtr(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &);
-        bool operator()(const T *, const T *) const;
-        bool Equal(const T *, const T *) const;
-        Scaleform::GFx::AS3::VM & GetVM() const;
+        typedef Value *DataType;
+        typedef Value *KeyType;
+
+        CompareValuePtr(VM &vm, const Value &func) : Vm(vm), Func(func) { }
+
+        bool operator()(const T *a, const T *b) const { return Impl::CompareFunct(GetVM(), Func, Value(*a), Value(*b)) < 0; }
+        bool Equal(const T *a, const T *b) const { return Impl::CompareFunct(GetVM(), Func, Value(*a), Value(*b)) == 0; }
+
+        VM &GetVM() const { return Vm; }
+
     private:
-        typename Scaleform::GFx::AS3::VectorBase<T>::CompareValuePtr & operator=(const typename Scaleform::GFx::AS3::VectorBase<T>::CompareValuePtr &);
-        Scaleform::GFx::AS3::VM & Vm;
-        const Scaleform::GFx::AS3::Value & Func;
+        CompareValuePtr &operator=(const CompareValuePtr &);
+
+        VM &Vm;
+        const Value &Func;
     };
-    class Value2NumberCollector : public Scaleform::GFx::AS3::VectorBase<T>::ArrayFunc {
+
+    class Value2NumberCollector : public ArrayFunc {
     public:
-        Value2NumberCollector(Scaleform::ArrayDH<Scaleform::Pair<double, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> &);
-        virtual void operator()(unsigned long, const T &);
+        Value2NumberCollector(ArrayDH<Pair<double, unsigned long> > &pairs) : Pairs(pairs) { }
+        virtual void operator()(unsigned long ind, const T &v);
+
     private:
-        typename Scaleform::GFx::AS3::VectorBase<T>::Value2NumberCollector & operator=(const typename Scaleform::GFx::AS3::VectorBase<T>::Value2NumberCollector &);
-        Scaleform::ArrayDH<Scaleform::Pair<double, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> & Pairs;
+        Value2NumberCollector &operator=(const Value2NumberCollector &);
+
+        ArrayDH<Pair<double, unsigned long> > &Pairs;
     };
-    class Value2StrCollector : public Scaleform::GFx::AS3::VectorBase<T>::ArrayFunc {
+
+    class Value2StrCollector : public ArrayFunc {
     public:
-        Value2StrCollector(Scaleform::GFx::AS3::VM &, Scaleform::ArrayDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> &);
-        virtual void operator()(unsigned long, const T &);
+        Value2StrCollector(VM &vm, ArrayDH<Pair<ASString, unsigned long> > &pairs) : Vm(vm), Pairs(pairs) { }
+        virtual void operator()(unsigned long ind, const T &v);
+
     private:
-        typename Scaleform::GFx::AS3::VectorBase<T>::Value2StrCollector & operator=(const typename Scaleform::GFx::AS3::VectorBase<T>::Value2StrCollector &);
-        Scaleform::GFx::AS3::VM & GetVM();
-        Scaleform::GFx::AS3::VM & Vm;
-        Scaleform::ArrayDH<Scaleform::Pair<Scaleform::GFx::ASString, unsigned long>, 2, Scaleform::ArrayDefaultPolicy> & Pairs;
+        Value2StrCollector &operator=(const Value2StrCollector &);
+
+        VM &GetVM() { return Vm; }
+
+        VM &Vm;
+        ArrayDH<Pair<ASString, unsigned long> > &Pairs;
     };
-    class ValuePtrCollector : public Scaleform::GFx::AS3::VectorBase<T>::ArrayFunc {
+
+    class ValuePtrCollector : public ArrayFunc {
     public:
-        ValuePtrCollector(Scaleform::ArrayDH<const T *, 2, Scaleform::ArrayDefaultPolicy> &);
-        virtual void operator()(unsigned long, const T &);
+        ValuePtrCollector(ValuePtrArray &ptrs) : Ptrs(ptrs) { }
+        virtual void operator()(unsigned long, const T &v) { Ptrs.PushBack(&v); }
+
     private:
-        typename Scaleform::GFx::AS3::VectorBase<T>::ValuePtrCollector & operator=(const typename Scaleform::GFx::AS3::VectorBase<T>::ValuePtrCollector &);
-        Scaleform::ArrayDH<const T *, 2, Scaleform::ArrayDefaultPolicy> & Ptrs;
+        ValuePtrCollector &operator=(const ValuePtrCollector &);
+
+        ValuePtrArray &Ptrs;
     };
-    typedef Scaleform::GFx::AS3::ArrayBase ParentType;
-    typedef Scaleform::GFx::AS3::VectorBase<T> SelfType;
-    typedef Scaleform::ArrayDH<const T *, 2, Scaleform::ArrayDefaultPolicy> ValuePtrArray;
-    void ForEach(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Object &);
-    void ForEach(typename Scaleform::GFx::AS3::VectorBase<T>::ArrayFunc &) const;
-    VectorBase(Scaleform::MemoryHeap *, Scaleform::GFx::AS3::VM &);
-    unsigned long GetSize() const;
-    virtual unsigned long GetArraySize() const;
-    virtual void GetValue(unsigned long, Scaleform::GFx::AS3::Value &) const;
-    virtual void GetValueUnsafe(unsigned long, Scaleform::GFx::AS3::Value &) const;
-    T GetDefaultValue() const;
-    void Append(const Scaleform::GFx::AS3::Instances::fl::Array &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Append(unsigned int, const Scaleform::GFx::AS3::Value * const, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Append(const Scaleform::ArrayDH<T, 2, Scaleform::ArrayDefaultPolicy> &);
-    void Append(const Scaleform::GFx::AS3::VectorBase<T> &);
-    bool AppendCoerce(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void AppendCoerce(const Scaleform::GFx::AS3::ArrayBase &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    Scaleform::GFx::AS3::CheckResult Resize(unsigned __int64);
-    Scaleform::GFx::AS3::CheckResult Set(unsigned long, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Get(unsigned long, Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::CheckResult RemoveAt(unsigned long);
-    void PushBack(unsigned int, const Scaleform::GFx::AS3::Value * const, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void PushBack(const T &);
-    void Unshift(unsigned int, const Scaleform::GFx::AS3::Value * const, const Scaleform::GFx::AS3::ClassTraits::Traits &);
-    void Reverse();
-    void IndexOf(long &, const T &, long);
-    void LastIndexOf(long &, const T &, long);
-    void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
+
+    VectorBase(MemoryHeap *heap, VM &vm) : ArrayBase(vm), ValueA(heap) { }
+
+    unsigned long GetSize() const { return static_cast<unsigned long>(ValueA.GetSize()); }
+    virtual unsigned long GetArraySize() const { return static_cast<unsigned long>(ValueA.GetSize()); }
+    virtual void GetValue(unsigned long ind, Value &v) const { v.Assign(ValueA[ind]); }
+    virtual void GetValueUnsafe(unsigned long ind, Value &v) const { v.AssignUnsafe(ValueA[ind]); }
+
+    T GetDefaultValue() const { return 0; }
+
+    void Append(const VectorBase<T> &other) {
+        if (CheckFixed()) {
+            for (UPInt i = 0; i < other.GetSize(); ++i)
+                ValueA.PushBack(other.ValueA[i]);
+        }
+    }
+
+    void Append(const ArrayDH<T> &other) {
+        if (CheckFixed()) {
+            for (UPInt i = 0; i < other.GetSize(); ++i)
+                ValueA.PushBack(other[i]);
+        }
+    }
+
+    void Append(const Instances::fl::Array &other, const ClassTraits::Traits &tr) { ArrayBase::Append(other, tr); }
+    void Append(unsigned argc, const Value *const argv, const ClassTraits::Traits &tr) { ArrayBase::Append(argc, argv, tr); }
+    bool AppendCoerce(const Value &v, const ClassTraits::Traits &tr) { return ArrayBase::AppendCoerce(v, tr); }
+    void AppendCoerce(const ArrayBase &other, const ClassTraits::Traits &tr) { ArrayBase::AppendCoerce(other, tr); }
+    void AppendCoerce(const Instances::fl::Array &other, const ClassTraits::Traits &tr) { ArrayBase::AppendCoerce(other, tr); }
+
+    CheckResult Resize(UPInt newSize) {
+        if (!CheckFixed())
+            return false;
+
+        const UPInt oldSize = ValueA.GetSize();
+        ValueA.Resize(newSize);
+        for (UPInt i = oldSize; i < newSize; ++i)
+            ValueA[i] = GetDefaultValue();
+        return true;
+    }
+
+    CheckResult Set(unsigned long ind, const Value &v, const ClassTraits::Traits &tr) {
+        if ((GetFixed() && ind >= GetSize()) || ind > GetSize()) {
+            GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return false;
+        }
+        if (ind == GetSize() && !Resize(ind + 1))
+            return false;
+
+        Value r;
+        if (!CheckCoerce(tr, v, r))
+            return false;
+        SetUnsafe(ind, r);
+        return true;
+    }
+
+    void Get(unsigned long ind, Value &v) const {
+        if (ind < GetSize())
+            v.Assign(ValueA[ind]);
+    }
+
+    CheckResult RemoveAt(unsigned long ind) {
+        if (ind >= GetSize())
+            return false;
+        ValueA.RemoveAt(ind);
+        return true;
+    }
+
+    template <class Arr> void Map(SPtr<Arr> &result, const Value &callback, const Value &thisObject, Arr *_this);
+    template <class Arr> void Concat(Value &result, unsigned argc, const Value *const argv, Arr &_this);
+    template <class Arr> void Filter(SPtr<Arr> &result, const Value &callback, const Value &thisObject, Arr &_this);
+
+    template <class R>
+    void Pop(R &result) {
+        if (CheckFixed() && GetSize() > 0)
+            result = ValueA.Pop();
+    }
+
+    void PushBack(const T &v) {
+        if (CheckFixed())
+            ValueA.PushBack(v);
+    }
+
+    void PushBack(unsigned argc, const Value *const argv, const ClassTraits::Traits &tr) {
+        if (CheckFixed()) {
+            for (unsigned i = 0; i < argc; ++i) {
+                Value v;
+                if (!tr.Coerce(argv[i], v)) {
+                    GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+                    return;
+                }
+                PushBackUnsafe(v);
+            }
+        }
+    }
+
+    void Unshift(unsigned argc, const Value *const argv, const ClassTraits::Traits &tr) {
+        const T defaultValue = GetDefaultValue();
+        if (CheckFixed() && CheckCorrectType(argc, argv, tr)) {
+            ValueA.InsertMultipleAt(0, argc, defaultValue);
+            for (unsigned i = 0; i < argc; ++i)
+                SetUnsafe(i, argv[i]);
+        }
+    }
+
+    void Reverse() { Alg::ReverseArray(ValueA); }
+
+    template <class R>
+    void Shift(R &result) {
+        if (CheckFixed() && ValueA.GetSize() != 0) {
+            result = ValueA[0];
+            ValueA.RemoveAt(0);
+        }
+    }
+
+    template <class Arr> void Sort(SPtr<Arr> &result, const Value &compare, Arr &_this);
+    template <class Arr> void Slice(Value &result, unsigned argc, const Value *const argv, Arr &_this);
+    template <class Arr> void Splice(Value &result, unsigned argc, const Value *const argv, Arr &_this);
+
+    void IndexOf(long &result, const T &v, long from) {
+        if (from < 0)
+            from += GetSize();
+        for (UPInt i = from; i < GetSize(); ++i) {
+            if (ValueA[i] == v) {
+                result = static_cast<long>(i);
+                return;
+            }
+        }
+        result = -1;
+    }
+
+    void LastIndexOf(long &result, const T &v, long from) {
+        if (from < 0)
+            from += GetSize();
+        for (SPInt i = Alg::Min<SPInt>(SPInt(GetSize()) - 1, from); i >= 0; --i) {
+            if (ValueA[i] == v) {
+                result = static_cast<long>(i);
+                return;
+            }
+        }
+        result = -1;
+    }
+
+    void ForEachChild_GC(RefCountCollector<328> *prcc, RefCountBaseGC<328>::GcOp op) const {
+        const UPInt size = ValueA.GetSize();
+        for (UPInt i = 0; i < size; ++i)
+            AS3::ForEachChild_GC(prcc, ValueA[i], op);
+    }
+
 protected:
-    void Insert(unsigned __int64, unsigned int, const Scaleform::GFx::AS3::Value *);
-    void SetUnsafe(unsigned long, const Scaleform::GFx::AS3::Value &);
-    void PushBackUnsafe(const Scaleform::GFx::AS3::Value &);
-    virtual void PushBackValueUnsafe(const Scaleform::GFx::AS3::Value &);
+    template <class Arr>
+    void DeleteMultipleAt(UPInt start, UPInt count, Arr &removed) {
+        for (UPInt i = 0; i < count && i + start < ValueA.GetSize(); ++i)
+            removed.PushBack(ValueA[start + i]);
+        ValueA.RemoveMultipleAt(start, count);
+    }
+
+    void Insert(UPInt pos, unsigned argc, const Value *argv) {
+        for (unsigned i = 0; i < argc; ++i)
+            ValueA.InsertAt(pos + i, T(argv[i]));
+    }
+
+    void SetUnsafe(unsigned long ind, const Value &v) { ValueA[ind] = T(v); }
+    void PushBackUnsafe(const Value &v) { ValueA.PushBack(T(v)); }
+    virtual void PushBackValueUnsafe(const Value &v) { PushBackUnsafe(v); }
+
 private:
-    Scaleform::GFx::AS3::VectorBase<T> & operator=(const Scaleform::GFx::AS3::VectorBase<T> &);
-    Scaleform::ArrayDH<T, 2, Scaleform::ArrayDefaultPolicy> ValueA;
+    ArrayDH<T> ValueA;
 };
+
+template <>
+inline void VectorBase<Value>::IndexOf(long &result, const Value &v, long from) {
+    for (UPInt i = from; i < GetSize(); ++i) {
+        if (StrictEqual(ValueA[i], v)) {
+            result = static_cast<long>(i);
+            return;
+        }
+    }
+    result = -1;
+}
+
+template <>
+inline void VectorBase<Value>::LastIndexOf(long &result, const Value &v, long from) {
+    for (SPInt i = Alg::Min<SPInt>(SPInt(GetSize()) - 1, from); i >= 0; --i) {
+        if (StrictEqual(ValueA[i], v)) {
+            result = static_cast<long>(i);
+            return;
+        }
+    }
+    result = -1;
+}
+
+template <>
+inline void VectorBase<Ptr<ASStringNode> >::SetUnsafe(unsigned long ind, const Value &v) {
+    ValueA[ind] = v.AsStringNode();
+}
+
+template <>
+inline void VectorBase<Ptr<ASStringNode> >::PushBackUnsafe(const Value &v) {
+    ValueA.PushBack(v.AsStringNode());
+}
+
+template <>
+inline Ptr<ASStringNode> VectorBase<Ptr<ASStringNode> >::GetDefaultValue() const {
+    return GetStringManager().GetNullStringNode();
+}
+
+template <>
+inline Value VectorBase<Value>::GetDefaultValue() const {
+    return Value::GetNull();
+}
+
+template <>
+inline bool VectorBase<Value>::CompareValuePtr::operator()(const Value *a, const Value *b) const {
+    return Impl::CompareFunct(GetVM(), Func, *a, *b) < 0;
+}
+
+template <>
+inline bool VectorBase<Value>::CompareValuePtr::Equal(const Value *a, const Value *b) const {
+    return Impl::CompareFunct(GetVM(), Func, *a, *b) == 0;
+}
 
 }  // namespace AS3
 

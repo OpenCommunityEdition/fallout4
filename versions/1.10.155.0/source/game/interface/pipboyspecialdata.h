@@ -1,6 +1,8 @@
 #pragma once
 #include "bscore/bstevent.h"
+#include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboyobject.h"
 
 class ActorValueInfo;
 class BSFixedString;
@@ -15,6 +17,13 @@ class PipboySpecialData : public PipboyDataGroup, private BSTEventSink<ActorValu
     PipboySpecialData(const PipboySpecialData &);
 public:
     PipboySpecialData(PipboyThrottleManager & arThrottleManager, PipboyArray & arSpecialsArray);
+
+    template <class Functor>
+    void ForEachSpecial(const Functor &arFunc) const {
+        for (unsigned int i = 0; i < rSpecialsArray.GetSize(); ++i)
+            arFunc(rSpecialsArray.GetElement<PipboyObject>(i));
+    }
+
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();

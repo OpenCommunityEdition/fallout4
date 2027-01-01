@@ -16,14 +16,12 @@ public:
         LINEAR_DIRECTION,
         TURN_SPEED,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaParameterizedAnimationReferenceFrame);
     static const hkClass & staticClass();
-    hkaParameterizedAnimationReferenceFrame(hkFinishLoadedObjectFlag);
+
+    hkaParameterizedAnimationReferenceFrame(hkFinishLoadedObjectFlag flag)
+        : hkaDefaultAnimatedReferenceFrame(flag), m_parameterValues(flag), m_parameterTypes(flag) {}
+
     hkaParameterizedAnimationReferenceFrame(const hkaDefaultAnimatedReferenceFrame &);
     void addParameter(hkaParameterizedAnimationReferenceFrame::ParameterType, float);
     void removeParameter(hkaParameterizedAnimationReferenceFrame::ParameterType, float);

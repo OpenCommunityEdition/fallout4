@@ -19,7 +19,7 @@ template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
 template <class T> class hkRefPtr;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct GlobalTransitionDataQueuePolicy {
     typedef hkRefPtr<hkbBehaviorGraph::GlobalTransitionData> ItemType;
@@ -27,13 +27,13 @@ struct GlobalTransitionDataQueuePolicy {
 };
 
 class SubGraphEventSymbolMap : public hkbSymbolIdMap {
-    SubGraphEventSymbolMap(const `anonymous-namespace'::SubGraphEventSymbolMap &);
+    SubGraphEventSymbolMap(const SubGraphEventSymbolMap &);
 public:
     SubGraphEventSymbolMap(const BShkbAnimationGraph &, const hkbBehaviorGraph &, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &, const hkbBehaviorGraph &);
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
 private:
-    `anonymous-namespace'::SubGraphEventSymbolMap & operator=(const `anonymous-namespace'::SubGraphEventSymbolMap &);
+    SubGraphEventSymbolMap & operator=(const SubGraphEventSymbolMap &);
     const BShkbAnimationGraph & rAnimationGraph;  // 0x30
     const hkbBehaviorGraph & rTemplateSubGraphRoot;  // 0x38
     const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> & rmSubGraphNameToEventID;  // 0x40
@@ -41,13 +41,13 @@ private:
 };
 
 class SubGraphVariableSymbolMap : public hkbSymbolIdMap {
-    SubGraphVariableSymbolMap(const `anonymous-namespace'::SubGraphVariableSymbolMap &);
+    SubGraphVariableSymbolMap(const SubGraphVariableSymbolMap &);
 public:
     SubGraphVariableSymbolMap(const BShkbAnimationGraph &, const hkbBehaviorGraph &, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &, const hkbBehaviorGraph &);
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
 private:
-    `anonymous-namespace'::SubGraphVariableSymbolMap & operator=(const `anonymous-namespace'::SubGraphVariableSymbolMap &);
+    SubGraphVariableSymbolMap & operator=(const SubGraphVariableSymbolMap &);
     const BShkbAnimationGraph & rAnimationGraph;  // 0x30
     const hkbBehaviorGraph & rTemplateSubGraphRoot;  // 0x38
     const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> & rmSubGraphNameToVariableID;  // 0x40
@@ -55,13 +55,13 @@ private:
 };
 
 class SubGraphCharacterPropertySymbolMap : public hkbSymbolIdMap {
-    SubGraphCharacterPropertySymbolMap(const `anonymous-namespace'::SubGraphCharacterPropertySymbolMap &);
+    SubGraphCharacterPropertySymbolMap(const SubGraphCharacterPropertySymbolMap &);
 public:
     SubGraphCharacterPropertySymbolMap(const BShkbAnimationGraph &, const hkbBehaviorGraph &, const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> &, const hkbBehaviorGraph &);
     virtual int getExternal(int) const;
     virtual int getInternal(int) const;
 private:
-    `anonymous-namespace'::SubGraphCharacterPropertySymbolMap & operator=(const `anonymous-namespace'::SubGraphCharacterPropertySymbolMap &);
+    SubGraphCharacterPropertySymbolMap & operator=(const SubGraphCharacterPropertySymbolMap &);
     const BShkbAnimationGraph & rAnimationGraph;  // 0x30
     const hkbBehaviorGraph & rTemplateSubGraphRoot;  // 0x38
     const BSTHashMap<BSFixedString, int, BSTDefaultScatterTable> & rmSubGraphNameToCharacterPropertyID;  // 0x40
@@ -92,7 +92,7 @@ enum RemoveReturnValueFlags {
     FLAG_SWAP_DATA_ARRAY_CHANGED,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct BShkbAnimationGraphSwapData {
     BShkbAnimationGraphSwapData(const BShkbAnimationGraphSwapData & arInstanceDataLock);

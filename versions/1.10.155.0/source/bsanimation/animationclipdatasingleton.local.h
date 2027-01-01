@@ -20,7 +20,7 @@ template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSResource { class Stream; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AnimBoundDataTemp {
     AnimBoundDataTemp(const char *, float, BSScrapArray<BSTTuple<float, NiPoint3> > &, BSScrapArray<BSTTuple<float, NiQuaternion> > &, BSScrapArray<BSTTuple<float, BSFixedString> > &);
@@ -33,16 +33,16 @@ struct AnimBoundDataTemp {
 
 struct SlerpCalculationPolicy {
 private:
-    SlerpCalculationPolicy(const `anonymous-namespace'::SlerpCalculationPolicy &);
+    SlerpCalculationPolicy(const SlerpCalculationPolicy &);
 public:
     SlerpCalculationPolicy();
     ~SlerpCalculationPolicy();
     void operator()(const NiQuaternion &, const NiQuaternion &, float, NiQuaternion &) const;
 private:
-    `anonymous-namespace'::SlerpCalculationPolicy & operator=(const `anonymous-namespace'::SlerpCalculationPolicy &);
+    SlerpCalculationPolicy & operator=(const SlerpCalculationPolicy &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct LoadedGraphData {
 private:

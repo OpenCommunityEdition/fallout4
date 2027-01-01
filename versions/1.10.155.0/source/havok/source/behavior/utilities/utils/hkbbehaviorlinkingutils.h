@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/behavior/behavior/utils/hkbutils.h"
@@ -26,21 +27,11 @@ template <class T> class hkArrayBase;
 class hkbBehaviorLinkingUtils {
 public:
     struct BundleBindingInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BundleBindingInfo);
         int m_startingIndex;  // 0x0
         hkStringMap<int, hkContainerHeapAllocator> m_animationNameToIndex;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorLinkingUtils);
     static void linkCharacterAndBehaviors(hkbCharacter &, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *);
     static void linkCharacterAndBehaviors(hkbCharacter &, hkbBehaviorGraph *, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *);
     static void unlinkCharacterAndBehaviors(hkbCharacter &);
@@ -70,7 +61,9 @@ public:
     static void compileExpressions(hkbBehaviorGraph *, bool);
     static void precomputeNodeTemplates(hkbContext &, hkbBehaviorGraph *);
     static void publicLinkSubBehavior(hkbBehaviorGraph & rootBehavior, hkbBehaviorGraph & subBehavior, hkbSymbolLinker * attributeLinker, hkbSymbolLinker * variableLinker, hkbSymbolLinker * eventLinker, hkbSymbolLinker * characterPropertyLinker);
-    static void publicCompileExpressionConditions(const hkbContext & arContext, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> & arTransitions);
+    static void publicCompileExpressionConditions(const hkbContext & arContext, hkArray<hkbStateMachine::TransitionInfo, hkContainerHeapAllocator> & arTransitions) {
+        compileExpressionConditions(arContext, arTransitions);
+    }
 private:
     static void linkSubBehavior(hkbBehaviorGraph &, hkbBehaviorGraph &, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *, hkbSymbolLinker *);
     static void copyIdMappersAndAnimationBindingsInternal(hkbBehaviorGraph *, hkbBehaviorGraph *, hkPointerMap<hkbBehaviorGraph *, int, hkContainerHeapAllocator> &);

@@ -25,18 +25,13 @@ public:
     virtual hclShape * createTransformedShapeVirtual(const hkTransformf &, hclShape::hclShapeBufferStorage &) const = 0;
     virtual void getClosestPointVirtual(const hkVector4f &, const hkSimdFloat32 &, const unsigned short, hkVector4f &, hkVector4f &, hkSimdFloat32 &) const = 0;
     virtual void getClosestPoint4Virtual(const hkVector4f *, const hkVector4f &, const unsigned short *, hkVector4f *, hkVector4f *, hkVector4f &) const = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclShape);
     static const hkClass & staticClass();
-    hclShape(hkFinishLoadedObjectFlag);
-    hclShape(hclShapeType);
+    hclShape(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hclShape(hclShapeType type) : m_type(type) {}
     virtual ~hclShape();
-    void * fixUpSpu();
-    void resetSpu(void *);
+    void * fixUpSpu() { return 0; }
+    void resetSpu(void *) {}
 protected:
     static void _batchNormalizeWithLength3(hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &);
 public:

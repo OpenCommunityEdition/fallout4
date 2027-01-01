@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSDecomposeVectorModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct BSDecomposeVectorModifier_DefaultStruct {
     float m_vector[4];  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

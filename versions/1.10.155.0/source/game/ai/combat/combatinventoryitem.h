@@ -40,9 +40,9 @@ public:
     };
     CombatInventoryItemSlot(const BGSEquipSlot * apEquipSlot, const CombatInventoryItemSlot::Slots & arSlots);
     CombatInventoryItemSlot();
-    const BGSEquipSlot * QEquipSlot() const;
-    unsigned short QUsedSlots() const;
-    bool CheckConflict(unsigned short ausSlots) const;
+    const BGSEquipSlot * QEquipSlot() const { return pEquipSlot; }
+    unsigned short QUsedSlots() const { return Slot.usUsedSlots; }
+    bool CheckConflict(unsigned short ausSlots) const { return (Slot.usUsedSlots & ausSlots) != 0; }
     bool CheckConflict(const CombatInventoryItemSlot & ausSlots) const;
     bool CheckRequiredSlots(unsigned short ausAvailableSlots) const;
     unsigned int GetSlotCount() const;
@@ -58,8 +58,8 @@ class CombatInventoryItemResource {
 public:
     CombatInventoryItemResource(const ActorValueInfo * apInfo, float afValue);
     CombatInventoryItemResource();
-    const ActorValueInfo * QActorValue() const;
-    float QValue() const;
+    const ActorValueInfo * QActorValue() const { return pActorValue; }
+    float QValue() const { return fValue; }
 protected:
     const ActorValueInfo * pActorValue;  // 0x0
     float fValue;  // 0x8
@@ -122,9 +122,9 @@ public:
     void SetEquipType2(CombatInventoryItem::TYPE aValue);
     unsigned __int64 QID() const;
     BGSObjectInstance QItem() const;
-    float QScore() const;
-    void SetScore(float afScore);
-    const CombatInventoryItemSlot & QSlot() const;
+    float QScore() const { return fScore; }
+    void SetScore(float afScore) { fScore = afScore; }
+    const CombatInventoryItemSlot & QSlot() const { return Slot; }
     void Initialize(const CombatInventoryItemSlot & arSlot);
     CombatInventoryItem::TYPE QEquipType(unsigned int auiSlotIndex) const;
     float GetMinEquipTime() const;
@@ -142,7 +142,7 @@ class CombatInventoryItemComposite : public CombatInventoryItem {
 public:
     CombatInventoryItemComposite(const BGSObjectInstance & arPrimaryItem, TESForm * apSecondaryItem, float afScore);
     CombatInventoryItemComposite();
-    TESForm * QSecondaryItem() const;
+    TESForm * QSecondaryItem() const { return pSecondaryItem; }
     virtual bool IsValid() const;
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -296,14 +296,14 @@ public:
     static float CalculateScore(CombatController * apCombatController, MagicItem * apMagic, CombatInventoryItem::TYPE aeType);
     virtual float CalculateScore(CombatController * apCombatController) const;
     static float CalculateScoreMult(CombatController *, MagicItem *, CombatInventoryItem::TYPE, float);
-    void SetEffect(EffectItem * apEffect);
-    EffectItem * QEffect() const;
-    void SetDuration(float afDuration);
-    float QDuration() const;
-    void SetMagnitude(float afMagnitude);
-    float QMagnitude() const;
-    void SetCost(float afCost);
-    float QCost() const;
+    void SetEffect(EffectItem * apEffect) { pEffect = apEffect; }
+    EffectItem * QEffect() const { return pEffect; }
+    void SetDuration(float afDuration) { fDuration = afDuration; }
+    float QDuration() const { return fDuration; }
+    void SetMagnitude(float afMagnitude) { fMagnitude = afMagnitude; }
+    float QMagnitude() const { return fMagnitude; }
+    void SetCost(float afCost) { fCost = afCost; }
+    float QCost() const { return fCost; }
     virtual bool CheckBusy(CombatController * apCombatController) const;
     virtual bool IsValid() const;
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

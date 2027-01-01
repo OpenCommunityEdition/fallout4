@@ -1,132 +1,128 @@
 #pragma once
 #include "havok/common/base/math/types/mx/hkmxmathtypes.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkMatrix4f;
 class hkPackedRealf;
 class hkSimdFloat32;
 class hkVector4f;
-template <int T> class hkMxMaskf;
-template <int T> class hkMxQuaternionf;
-template <int T> class hkMxRealf;
-template <int T> class hkMxSinglef;
-template <int T> class hkMxVectorf;
+template <int N> class hkMxMaskf;
+template <int N> class hkMxQuaternionf;
+template <int N> class hkMxRealf;
+template <int N> class hkMxSinglef;
+template <int N> class hkMxVectorf;
 
 class hkPackedRealf : public hkVector4f {
 };
 
 namespace hkCompileError {
 
-template <int T>
+template <int N>
 struct MX_SUBVECTORf_INDEX_OUT_OF_RANGE {
 };
 
-template <int T>
+template <int N>
 struct MX_VECTOR4f_SUBVECTOR_INDEX_OUT_OF_RANGE {
 };
 
-template <int T>
+template <int N>
 struct MX_UNKNOWNf_PERMUTATION {
 };
 
-template <int T>
+template <int N>
 struct MX_NOT_IMPLEMENTEDf_FOR_THIS_VECTOR_LENGTH {
 };
 
-template <int T>
+template <int N>
 struct MX_VECTOR4f_UNSUPPORTED_VECTOR_LENGTH {
 };
 
 }  // namespace hkCompileError
 
-template <int T>
+template <int N>
 class hkMxVectorf {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    void operator=(const hkMxVectorf<T> & v);
-    void setBroadcast(const hkMxRealf<T> & r);
-    void setAll(const hkPackedRealf & r);
-    void setAll(const hkSimdFloat32 & r);
-    void moveLoad(const hkVector4f * v);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMxVectorf);
+    void operator=(const hkMxVectorf<N> &v);
+    void setBroadcast(const hkMxRealf<N> &r);
+    void setAll(const hkPackedRealf &r);
+    void setAll(const hkSimdFloat32 &r);
+    void moveLoad(const hkVector4f *v);
     void loadNotAligned(const float *);
     void loadNotCached(const float *);
     void moveStore(hkVector4f *) const;
-    void store(float * r) const;
+    void store(float *r) const;
     void storeNotAligned(float *) const;
     void storeNotCached(float *) const;
     void setZero();
-    void add(const hkMxSinglef<T> & m);
-    void add(const hkMxVectorf<T> & m);
-    void sub(const hkMxSinglef<T> &);
-    void sub(const hkMxVectorf<T> &);
-    void mul(const hkMxRealf<T> & s);
-    void mul(const hkMxSinglef<T> & s);
-    void mul(const hkMxVectorf<T> & s);
-    void setXYZ(const hkMxVectorf<T> &);
-    void setW(const hkMxSinglef<T> & s);
-    void setW(const hkMxRealf<T> & s);
-    void setW(const hkMxVectorf<T> & s);
-    void setAbs(const hkMxVectorf<T> & m);
-    void setSqrtInverse(const hkMxVectorf<T> &);
-    void setAdd(const hkMxVectorf<T> & v0, const hkMxSinglef<T> & v1);
-    void setAdd(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void setSub(const hkMxSinglef<T> & v0, const hkMxVectorf<T> & v1);
-    void setSub(const hkMxVectorf<T> & v0, const hkMxSinglef<T> & v1);
-    void setSub(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void setMul(const hkMxRealf<T> & v0, const hkMxVectorf<T> & v1);
-    void setMul(const hkMxRealf<T> & v0, const hkMxSinglef<T> & v1);
-    void setMul(const hkMxVectorf<T> & v0, const hkMxSinglef<T> & v1);
-    void setMul(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void setDiv(const hkMxVectorf<T> &, const hkMxVectorf<T> &);
-    void setRotatedDir(const hkMxQuaternionf<T> &, const hkMxVectorf<T> &);
-    void setRotatedInverseDir(const hkMxQuaternionf<T> &, const hkMxVectorf<T> &);
-    void setCross(const hkMxSinglef<T> & v0, const hkMxVectorf<T> & v1);
-    void setCross(const hkMxVectorf<T> & v0, const hkMxSinglef<T> & v1);
-    void setCross(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void setXYZ_W(const hkMxVectorf<T> &, const hkMxRealf<T> &);
-    void setXYZ_W(const hkMxVectorf<T> &, const hkMxVectorf<T> &);
-    void setMax(const hkMxVectorf<T> & v, const hkMxSinglef<T> & s);
-    void setMax(const hkMxVectorf<T> & v, const hkMxVectorf<T> & s);
-    void setMin(const hkMxVectorf<T> & v0, const hkMxSinglef<T> & v1);
-    void setMin(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void addMul(const hkMxRealf<T> & v0, const hkMxVectorf<T> & v1);
-    void addMul(const hkMxSinglef<T> & v0, const hkMxSinglef<T> & v1);
-    void addMul(const hkMxVectorf<T> & v0, const hkMxSinglef<T> & v1);
-    void addMul(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void subMul(const hkMxRealf<T> &, const hkMxVectorf<T> &);
-    void subMul(const hkMxSinglef<T> &, const hkMxSinglef<T> &);
-    void subMul(const hkMxVectorf<T> &, const hkMxSinglef<T> &);
-    void subMul(const hkMxVectorf<T> &, const hkMxVectorf<T> &);
-    void setAddMul(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1, const hkVector4f & v2);
-    void setAddMul(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1, const hkMxSinglef<T> & v2);
-    void setAddMul(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1, const hkMxVectorf<T> & v2);
-    void setSubMul(const hkMxVectorf<T> &, const hkMxSinglef<T> &, const hkMxRealf<T> &);
-    void setSubMul(const hkMxVectorf<T> &, const hkMxVectorf<T> &, const hkMxRealf<T> &);
-    void setSubMul(const hkMxVectorf<T> &, const hkMxVectorf<T> &, const hkMxSinglef<T> &);
-    void setSubMul(const hkMxVectorf<T> &, const hkMxVectorf<T> &, const hkMxVectorf<T> &);
-    void setInterpolate(const hkMxVectorf<T> &, const hkMxVectorf<T> &, const hkMxRealf<T> &);
-    void greater(const hkMxSinglef<T> &, hkMxMaskf<T> &) const;
-    void greater(const hkMxVectorf<T> &, hkMxMaskf<T> &) const;
-    void less(const hkMxSinglef<T> &, hkMxMaskf<T> &) const;
-    void less(const hkMxVectorf<T> &, hkMxMaskf<T> &) const;
-    void lessEqual(const hkMxSinglef<T> &, hkMxMaskf<T> &) const;
-    void lessEqual(const hkMxVectorf<T> &, hkMxMaskf<T> &) const;
-    void greaterEqual(const hkMxSinglef<T> &, hkMxMaskf<T> &) const;
-    void greaterEqual(const hkMxVectorf<T> &, hkMxMaskf<T> &) const;
-    void equal(const hkMxSinglef<T> &, hkMxMaskf<T> &) const;
-    void equal(const hkMxVectorf<T> &, hkMxMaskf<T> &) const;
-    void notEqual(const hkMxSinglef<T> & v1, hkMxMaskf<T> & mask) const;
-    void notEqual(const hkMxVectorf<T> & v1, hkMxMaskf<T> & mask) const;
-    void setSelect(const hkMxMaskf<T> & mask, const hkMxVectorf<T> & trueValue, const hkMxSinglef<T> & falseValue);
-    void setSelect(const hkMxMaskf<T> & mask, const hkMxSinglef<T> & trueValue, const hkMxVectorf<T> & falseValue);
-    void setSelect(const hkMxMaskf<T> & mask, const hkMxVectorf<T> & trueValue, const hkMxVectorf<T> & falseValue);
-    void reduceAdd(hkVector4f & addOut) const;
-    void storeTransposed4(hkMatrix4f & matrix4) const;
+    void add(const hkMxSinglef<N> &m);
+    void add(const hkMxVectorf<N> &m);
+    void sub(const hkMxSinglef<N> &);
+    void sub(const hkMxVectorf<N> &);
+    void mul(const hkMxRealf<N> &s);
+    void mul(const hkMxSinglef<N> &s);
+    void mul(const hkMxVectorf<N> &s);
+    void setXYZ(const hkMxVectorf<N> &);
+    void setW(const hkMxSinglef<N> &s);
+    void setW(const hkMxRealf<N> &s);
+    void setW(const hkMxVectorf<N> &s);
+    void setAbs(const hkMxVectorf<N> &m);
+    void setSqrtInverse(const hkMxVectorf<N> &);
+    void setAdd(const hkMxVectorf<N> &v0, const hkMxSinglef<N> &v1);
+    void setAdd(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void setSub(const hkMxSinglef<N> &v0, const hkMxVectorf<N> &v1);
+    void setSub(const hkMxVectorf<N> &v0, const hkMxSinglef<N> &v1);
+    void setSub(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void setMul(const hkMxRealf<N> &v0, const hkMxVectorf<N> &v1);
+    void setMul(const hkMxRealf<N> &v0, const hkMxSinglef<N> &v1);
+    void setMul(const hkMxVectorf<N> &v0, const hkMxSinglef<N> &v1);
+    void setMul(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void setDiv(const hkMxVectorf<N> &, const hkMxVectorf<N> &);
+    void setRotatedDir(const hkMxQuaternionf<N> &, const hkMxVectorf<N> &);
+    void setRotatedInverseDir(const hkMxQuaternionf<N> &, const hkMxVectorf<N> &);
+    void setCross(const hkMxSinglef<N> &v0, const hkMxVectorf<N> &v1);
+    void setCross(const hkMxVectorf<N> &v0, const hkMxSinglef<N> &v1);
+    void setCross(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void setXYZ_W(const hkMxVectorf<N> &, const hkMxRealf<N> &);
+    void setXYZ_W(const hkMxVectorf<N> &, const hkMxVectorf<N> &);
+    void setMax(const hkMxVectorf<N> &v, const hkMxSinglef<N> &s);
+    void setMax(const hkMxVectorf<N> &v, const hkMxVectorf<N> &s);
+    void setMin(const hkMxVectorf<N> &v0, const hkMxSinglef<N> &v1);
+    void setMin(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void addMul(const hkMxRealf<N> &v0, const hkMxVectorf<N> &v1);
+    void addMul(const hkMxSinglef<N> &v0, const hkMxSinglef<N> &v1);
+    void addMul(const hkMxVectorf<N> &v0, const hkMxSinglef<N> &v1);
+    void addMul(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void subMul(const hkMxRealf<N> &, const hkMxVectorf<N> &);
+    void subMul(const hkMxSinglef<N> &, const hkMxSinglef<N> &);
+    void subMul(const hkMxVectorf<N> &, const hkMxSinglef<N> &);
+    void subMul(const hkMxVectorf<N> &, const hkMxVectorf<N> &);
+    void setAddMul(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1, const hkVector4f &v2);
+    void setAddMul(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1, const hkMxSinglef<N> &v2);
+    void setAddMul(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1, const hkMxVectorf<N> &v2);
+    void setSubMul(const hkMxVectorf<N> &, const hkMxSinglef<N> &, const hkMxRealf<N> &);
+    void setSubMul(const hkMxVectorf<N> &, const hkMxVectorf<N> &, const hkMxRealf<N> &);
+    void setSubMul(const hkMxVectorf<N> &, const hkMxVectorf<N> &, const hkMxSinglef<N> &);
+    void setSubMul(const hkMxVectorf<N> &, const hkMxVectorf<N> &, const hkMxVectorf<N> &);
+    void setInterpolate(const hkMxVectorf<N> &, const hkMxVectorf<N> &, const hkMxRealf<N> &);
+    void greater(const hkMxSinglef<N> &, hkMxMaskf<N> &) const;
+    void greater(const hkMxVectorf<N> &, hkMxMaskf<N> &) const;
+    void less(const hkMxSinglef<N> &, hkMxMaskf<N> &) const;
+    void less(const hkMxVectorf<N> &, hkMxMaskf<N> &) const;
+    void lessEqual(const hkMxSinglef<N> &, hkMxMaskf<N> &) const;
+    void lessEqual(const hkMxVectorf<N> &, hkMxMaskf<N> &) const;
+    void greaterEqual(const hkMxSinglef<N> &, hkMxMaskf<N> &) const;
+    void greaterEqual(const hkMxVectorf<N> &, hkMxMaskf<N> &) const;
+    void equal(const hkMxSinglef<N> &, hkMxMaskf<N> &) const;
+    void equal(const hkMxVectorf<N> &, hkMxMaskf<N> &) const;
+    void notEqual(const hkMxSinglef<N> &v1, hkMxMaskf<N> &mask) const;
+    void notEqual(const hkMxVectorf<N> &v1, hkMxMaskf<N> &mask) const;
+    void setSelect(const hkMxMaskf<N> &mask, const hkMxVectorf<N> &trueValue, const hkMxSinglef<N> &falseValue);
+    void setSelect(const hkMxMaskf<N> &mask, const hkMxSinglef<N> &trueValue, const hkMxVectorf<N> &falseValue);
+    void setSelect(const hkMxMaskf<N> &mask, const hkMxVectorf<N> &trueValue, const hkMxVectorf<N> &falseValue);
+    void reduceAdd(hkVector4f &addOut) const;
+    void storeTransposed4(hkMatrix4f &matrix4) const;
     void setAsBroadcast(const hkVector4f &);
-    hkMxVectorfStorage<T> m_vec;
+    hkMxVectorfStorage<N> m_vec;
 };

@@ -29,52 +29,58 @@ public:
     };
     class ICallback {
     public:
-        virtual ~ICallback();
+        virtual ~ICallback() {}
         virtual void OnAccept() = 0;
-        ICallback(ExamineMenu * apThisMenu);
+        ICallback(ExamineMenu *apThisMenu) : pThisMenu(apThisMenu) {}
     protected:
-        ExamineMenu * pThisMenu;  // 0x8
+        ExamineMenu *pThisMenu;
     };
     struct InitData {
-        virtual ~InitData();
-        InitData(const char * apConfirmQuestion, const char * apButtonLabel, bool aHasCancelButton);
-        BSFixedString ConfirmQuestion;  // 0x8
-        BSFixedStringCS ButtonLabel;  // 0x10
-        ExamineConfirmMenu::CONFIRM_TYPE ConfirmType;  // 0x18
-        bool HasCancelButton;  // 0x1c
+        virtual ~InitData() {}
+        InitData(const char *apConfirmQuestion, const char *apButtonLabel, bool aHasCancelButton);
+        BSFixedString ConfirmQuestion;
+        BSFixedStringCS ButtonLabel;
+        ExamineConfirmMenu::CONFIRM_TYPE ConfirmType;
+        bool HasCancelButton;
     };
     struct InitDataBuild : public ExamineConfirmMenu::InitData {
-        InitDataBuild(const char * apConfirmQuestion, const char * apButtonLabel, const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> & arRequiredItemsA, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > & arConsumedItemsA);
-        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> & rRequiredItemsA;  // 0x20
-        BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ConsumedItemsA;  // 0x28
+        InitDataBuild(const char *apConfirmQuestion, const char *apButtonLabel, const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &arRequiredItemsA, const BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > &arConsumedItemsA);
+        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &rRequiredItemsA;
+        BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ConsumedItemsA;
     };
     struct InitDataScrap : public ExamineConfirmMenu::InitData {
-        InitDataScrap(const char * apConfirmQuestion, const char * apButtonLabel, const char * apScrapSourceName, const BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> & arScrapResultsA);
-        BSFixedStringCS ScrapSourceName;  // 0x20
-        BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ScrapResultsA;  // 0x28
+        InitDataScrap(const char *apConfirmQuestion, const char *apButtonLabel, const char *apScrapSourceName, const BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> &arScrapResultsA);
+        BSFixedStringCS ScrapSourceName;
+        BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> ScrapResultsA;
     };
     struct InitDataRepairFailure : public ExamineConfirmMenu::InitData {
-        InitDataRepairFailure(const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> & arRequiredItemsA);
-        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> & rRequiredItemsA;  // 0x20
-        BSTHashMap<TESBoundObject *, unsigned int, BSTDefaultScatterTable> AvailableComponents;  // 0x28
+        InitDataRepairFailure(const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &arRequiredItemsA);
+        const BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> &rRequiredItemsA;
+        BSTHashMap<TESBoundObject *, unsigned int, BSTDefaultScatterTable> AvailableComponents;
     };
     ExamineConfirmMenu(const UIMessage &);
     virtual ~ExamineConfirmMenu();
     static bool QIsOpen();
     static bool QLastResult();
-    static ExamineConfirmMenu::ICallback * QConfirmCallback();
-    static void SetConfirmCallback(ExamineConfirmMenu::ICallback * apCallback);
-    static bool GetAndClearConfirmDebounce();
+    static ExamineConfirmMenu::ICallback *QConfirmCallback() { return pConfirmCallback; }
+    static void SetConfirmCallback(ExamineConfirmMenu::ICallback *apCallback);
+
+    static bool GetAndClearConfirmDebounce() {
+        bool bDebounce = ConfirmDebounce;
+        ConfirmDebounce = false;
+        return bDebounce;
+    }
+
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void MapCodeObjectFunctions();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
-    virtual void HandleEvent(const ThumbstickEvent * apEvent);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
+    virtual void HandleEvent(const ThumbstickEvent *apEvent);
 private:
-    void Initialize(ExamineConfirmMenu::InitData * apData);
-    static ExamineConfirmMenu::ICallback * pConfirmCallback;
+    void Initialize(ExamineConfirmMenu::InitData *apData);
+    static ExamineConfirmMenu::ICallback *pConfirmCallback;
     static bool ConfirmDebounce;
-    Scaleform::GFx::Value ConfirmObj;  // 0xe0
+    Scaleform::GFx::Value ConfirmObj;
 };

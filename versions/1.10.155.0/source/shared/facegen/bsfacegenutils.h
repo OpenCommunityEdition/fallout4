@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"

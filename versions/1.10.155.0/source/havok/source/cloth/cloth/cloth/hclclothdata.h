@@ -46,14 +46,13 @@ public:
         unsigned int m_poseIndex;  // 0x8
         hkTransformf m_transform;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclClothData);
     static const hkClass & staticClass();
-    hclClothData(hkFinishLoadedObjectFlag);
+
+    hclClothData(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_name(flag), m_simClothDatas(flag), m_bufferDefinitions(flag), m_transformSetDefinitions(flag),
+          m_operators(flag), m_clothStateDatas(flag), m_actions(flag) {}
+
     hclClothData(const char *);
     virtual ~hclClothData();
     const char * getName() const;

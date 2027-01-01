@@ -1,16 +1,45 @@
 #pragma once
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
-template <class T>
-class hknpGridEntries {
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT, DEPENDENT *)
-    // TODO operator new: DEPENDENT * operator new(DEPENDENT)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT *)
-    // TODO operator delete: DEPENDENT operator delete(DEPENDENT *, DEPENDENT)
-    // TODO operator new[]: DEPENDENT * operator new[](DEPENDENT, DEPENDENT *)
-    // TODO operator delete[]: DEPENDENT operator delete[](DEPENDENT *, DEPENDENT *)
-    // TODO hknpGridEntries: DEPENDENT hknpGridEntries()
-    // TODO set: DEPENDENT set(hknpGrid<T> *)
+struct hkContainerHeapAllocator;
+template <class TYPE> class hknpGrid;
+
+template <class TYPE>
+class hknpGrid {
 public:
-    hkPadSpu<T *> m_entries;
+    typedef TYPE Type;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpGrid);
+    hknpGrid();
+    void setSize(int);
+    int getSize();
+    void clearGrid();
+    void setInvalid();
+    bool isEmpty() const;
+    TYPE &operator[](int);
+    const TYPE &operator[](int) const;
+    hkArray<TYPE, hkContainerHeapAllocator> m_entries;
+};
+
+template <class TYPE>
+class hknpGridEntries {
+public:
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpGridEntries);
+    hknpGridEntries();
+    void set(hknpGrid<TYPE> *);
+    hkPadSpu<TYPE *> m_entries;
+};
+
+struct hknpIdxRange {
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpIdxRange);
+    hknpIdxRange(int, int);
+    hknpIdxRange();
+    void clearRange() {
+        m_start = -1;
+        m_numElements = 0;
+    }
+    bool isEmpty() const;
+    int m_start;
+    int m_numElements;
 };

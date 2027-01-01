@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 
 class hkMatrix4f;
@@ -15,25 +16,20 @@ struct hkVertexFormat;
 
 class hkMeshSystem : public hkReferencedObject {
 public:
-    virtual hkMeshMaterialRegistry * getMaterialRegistry() const = 0;
-    virtual hkMeshShape * createShape(const hkMeshSectionCinfo *, int) = 0;
-    virtual hkMeshShape * createCompoundShape(const hkMeshShape * const *, const hkMatrix4f *, int) = 0;
-    virtual hkMeshShape * createCompoundShape(const hkMeshShape * const *, const hkQTransform *, int);
-    virtual hkMeshBody * createBody(const hkMeshShape *, const hkMatrix4f &, hkIndexedTransformSetCinfo *) = 0;
-    virtual hkMeshVertexBuffer * createVertexBuffer(const hkVertexFormat &, int) = 0;
-    virtual hkMeshVertexBuffer * createVertexBuffer(const hkMeshVertexBuffer *, int);
+    virtual hkMeshMaterialRegistry *getMaterialRegistry() const = 0;
+    virtual hkMeshShape *createShape(const hkMeshSectionCinfo *, int) = 0;
+    virtual hkMeshShape *createCompoundShape(const hkMeshShape *const *, const hkMatrix4f *, int) = 0;
+    virtual hkMeshShape *createCompoundShape(const hkMeshShape *const *, const hkQTransform *, int);
+    virtual hkMeshBody *createBody(const hkMeshShape *, const hkMatrix4f &, hkIndexedTransformSetCinfo *) = 0;
+    virtual hkMeshVertexBuffer *createVertexBuffer(const hkVertexFormat &, int) = 0;
+    virtual hkMeshVertexBuffer *createVertexBuffer(const hkMeshVertexBuffer *, int);
     virtual void findSuitableVertexFormat(const hkVertexFormat &, hkVertexFormat &) = 0;
-    virtual hkMeshMaterial * createMaterial() = 0;
-    virtual hkMeshMaterial * cloneMaterial(const hkMeshMaterial *) = 0;
-    virtual hkMeshTexture * createTexture() = 0;
+    virtual hkMeshMaterial *createMaterial() = 0;
+    virtual hkMeshMaterial *cloneMaterial(const hkMeshMaterial *) = 0;
+    virtual hkMeshTexture *createTexture() = 0;
     virtual void addBody(hkMeshBody *) = 0;
     virtual void removeBody(hkMeshBody *) = 0;
     virtual void update() = 0;
     virtual void freeResources() = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkMeshSystem);
 };

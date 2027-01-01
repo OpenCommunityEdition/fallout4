@@ -35,12 +35,18 @@ public:
     };
     class Data {
     public:
-        Data();
+        Data() : iCostOverride(-1), iFlags(0) {}
         void Initialize();
-        bool operator==(const MagicItem::Data & aCompare) const;
+        bool operator==(const MagicItem::Data &aCompare) const {
+            return iCostOverride == aCompare.iCostOverride && iFlags == aCompare.iFlags;
+        }
         bool operator!=(const MagicItem::Data &) const;
-        MagicItem::Data & operator=(const MagicItem::Data & aCopy);
-        bool IsFlagSet(unsigned int aiFlag) const;
+        MagicItem::Data &operator=(const MagicItem::Data &aCopy) {
+            iCostOverride = aCopy.iCostOverride;
+            iFlags = aCopy.iFlags;
+            return *this;
+        }
+        bool IsFlagSet(unsigned int aiFlag) const { return aiFlag < 32 && (iFlags & (1 << aiFlag)); }
         void SetFlag(unsigned int, bool);
         void SetFlags(unsigned int auiFlags);
         unsigned __int64 NumFlagsAvailable() const;
@@ -57,7 +63,7 @@ public:
         virtual void VisitWeapon(TESObjectWEAP *) = 0;
     };
     struct SkillUsageData {
-        SkillUsageData(EffectItem * apEffect);
+        SkillUsageData(EffectItem *apEffect) : pEffect(apEffect), pSkill(0), fMagnitude(0.0f), bCustom(false) {}
         EffectItem * pEffect;  // 0x0
         const ActorValueInfo * pSkill;  // 0x8
         float fMagnitude;  // 0x10
@@ -97,10 +103,10 @@ public:
     MagicItem();
     virtual void InitializeData();
     virtual ~MagicItem();
-    bool IsFlagSet(unsigned int aiFlag) const;
+    bool IsFlagSet(unsigned int aiFlag) const { return GetData()->IsFlagSet(aiFlag); }
     void SetFlag(unsigned int, bool);
     void SetCostOverride(int);
-    int GetCostOverride() const;
+    int GetCostOverride() const { return GetData()->iCostOverride; }
     virtual bool IsAutoCalc() const;
     bool UsesFixedCastDuration(float * apfCastDurationOut) const;
     bool CanBeTrap();
@@ -146,11 +152,11 @@ public:
     int GetLongestDuration() const;
     int GetLargestArea() const;
     unsigned int GetEffectItemIndex(EffectItem * apEffect) const;
-    unsigned int QNumEffects() const;
-    bool QEmpty() const;
-    EffectItem * GetEffect(int ai) const;
-    EffectItem * GetEffect(unsigned int ai) const;
-    EffectItem * QEffect(unsigned int ai) const;
+    unsigned int QNumEffects() const { return listOfEffects.QSize(); }
+    bool QEmpty() const { return listOfEffects.QEmpty(); }
+    EffectItem *GetEffect(int ai) const { return GetEffect(static_cast<unsigned int>(ai)); }
+    EffectItem *GetEffect(unsigned int ai) const { return ai < listOfEffects.QSize() ? listOfEffects[ai] : 0; }
+    EffectItem *QEffect(unsigned int ai) const { return listOfEffects[ai]; }
     void Traverse(MagicItemTraversalFunctor & arFunctor) const;
     static void CheckItemCost(EffectItem * apItem, MagicSystem::Delivery aeDelivery, bool abAreaOnly, EffectItem *& arpCostliestItem, int & ariMaxCost);
     bool UsesProjectile() const;

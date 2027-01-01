@@ -15,18 +15,13 @@ struct hkInternalClassMember;
 
 class hkbMirrorModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbMirrorModifier);
     static const hkClass & staticClass();
-    hkbMirrorModifier(hkFinishLoadedObjectFlag);
+    hkbMirrorModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
 protected:
     hkbMirrorModifier(const hkbMirrorModifier &);
 public:
-    hkbMirrorModifier();
+    hkbMirrorModifier() : hkbModifier(HKB_NODE_TYPE_MIRROR_MODIFIER), m_isAdditive(false) {}
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);
     virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);

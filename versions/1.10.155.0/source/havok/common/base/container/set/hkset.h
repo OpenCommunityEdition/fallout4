@@ -1,5 +1,7 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class Dummy;
 class hkClass;
@@ -10,40 +12,34 @@ struct hkContainerTempAllocator;
 struct hkIntRealPair;
 struct hkInternalClassMember;
 struct hkResult;
-template <class T, class U, class V> class hkSet;
-template <class T> struct hkMapOperations;
-namespace hkTrait { template <int T> struct TraitBool; }
+template <class KEY, class Allocator, class OPS> class hkSet;
+template <class KEY> struct hkMapOperations;
 
-template <class T, class U, class V>
+template <class KEY, class Allocator, class OPS>
 class hkSet {
 public:
-    typedef hkSet<T, hkContainerTempAllocator, V> Temp;
-    typedef hkSet<T, hkContainerDebugAllocator, V> Debug;
-    typedef hkSet<T, hkContainerHeapAllocator, V> Heap;
-    typedef Dummy * Iterator;
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    typedef hkSet<KEY, hkContainerTempAllocator, OPS> Temp;
+    typedef hkSet<KEY, hkContainerDebugAllocator, OPS> Debug;
+    typedef hkSet<KEY, hkContainerHeapAllocator, OPS> Heap;
+    typedef Dummy *Iterator;
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSet);
     hkSet(void *, int);
     hkSet(hkFinishLoadedObjectFlag);
     hkSet();
-    unsigned int contains(T) const;
-    unsigned int insert(T);
-    unsigned int tryInsert(T, hkResult &);
-    hkResult remove(T);
+    unsigned int contains(KEY) const;
+    unsigned int insert(KEY);
+    unsigned int tryInsert(KEY, hkResult &);
+    hkResult remove(KEY);
     void remove(Dummy *);
     int getSize() const;
     int getCapacity() const;
     bool shouldResize() const;
-    Dummy * getIterator() const;
-    Dummy * findElement(T) const;
-    T getElement(Dummy *) const;
-    void updateElement(Dummy *, const T &);
-    Dummy * getNext(Dummy *) const;
+    Dummy *getIterator() const;
+    Dummy *findElement(KEY) const;
+    KEY getElement(Dummy *) const;
+    void updateElement(Dummy *, const KEY &);
+    Dummy *getNext(Dummy *) const;
     unsigned int isValid(Dummy *) const;
     void clear();
     hkResult reserve(int);
@@ -54,67 +50,47 @@ public:
 protected:
     hkResult resizeTable(int);
 public:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hkArray<T, hkContainerHeapAllocator> m_elem;
+    hkArray<KEY, hkContainerHeapAllocator> m_elem;
     int m_numElems;
 };
 
 class hkSetUint32 : public hkSet<unsigned int, hkContainerHeapAllocator, hkMapOperations<unsigned int> > {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSetUint32);
     hkSetUint32(hkFinishLoadedObjectFlag);
     hkSetUint32();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };
 
 class hkSetUint64 : public hkSet<unsigned __int64, hkContainerHeapAllocator, hkMapOperations<unsigned __int64> > {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSetUint64);
     hkSetUint64(hkFinishLoadedObjectFlag);
     hkSetUint64();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };
 
 struct hkIntRealPair {
-    char operator==(const hkTrait::TraitBool<1> &) const;
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_POD_TYPE();
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkIntRealPair);
     hkIntRealPair(hkFinishLoadedObjectFlag);
     hkIntRealPair(int, float);
     hkIntRealPair();
-    static const hkInternalClassMember Members[0];
-    int m_key;  // 0x0
-    float m_value;  // 0x4
+    static const hkInternalClassMember Members[];
+    int m_key;
+    float m_value;
 };
 
 class hkSetIntFloatPair : public hkSet<hkIntRealPair, hkContainerHeapAllocator, hkMapOperations<hkIntRealPair> > {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    static const hkClass &staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSetIntFloatPair);
     hkSetIntFloatPair(hkFinishLoadedObjectFlag);
     hkSetIntFloatPair();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };

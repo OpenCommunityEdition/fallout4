@@ -11,17 +11,12 @@ struct hkInternalClassMember;
 
 class BSGetTimeStepModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSGetTimeStepModifier);
     static const hkClass & staticClass();
 protected:
     BSGetTimeStepModifier(const BSGetTimeStepModifier &);
 public:
-    BSGetTimeStepModifier(hkFinishLoadedObjectFlag);
+    BSGetTimeStepModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     BSGetTimeStepModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void update(const hkbContext &, float);

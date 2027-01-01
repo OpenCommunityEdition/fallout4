@@ -1,25 +1,25 @@
 #pragma once
 #include "havok/geometry/internal/datastructures/staticmeshtree/hkcdstaticmeshtree.h"
-#include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/physics/physics/collide/shape/hknpshape.h"
 
 struct hkGeometry;
 struct hknpCompressedMeshShapeTreeDataRun;
-template <class T, class U, int V, int W> struct hkcdStaticMeshTreeCommonConfig;
+template <class LOCAL_TYPE, class SHARED_TYPE, int LOCAL_BITS, int SHARED_BITS> struct hkcdStaticMeshTreeCommonConfig;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct InternalEdgeSortingStruct {
-    bool operator<(const `anonymous-namespace'::InternalEdgeSortingStruct &) const;
-    unsigned int m_key;  // 0x0
-    float m_cost;  // 0x4
+    bool operator<(const InternalEdgeSortingStruct &) const;
+    unsigned int m_key;
+    float m_cost;
 };
 
 struct CustomGeometryConverter : public hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::CustomGeometryConverter {
     CustomGeometryConverter(hknpShape::ConvexRadiusDisplayMode, float);
     virtual void appendCustomPrimitiveToGeometry(const hkcdStaticMeshTree<hkcdStaticMeshTreeCommonConfig<unsigned int, unsigned __int64, 11, 21>, hknpCompressedMeshShapeTreeDataRun>::Decoder &, int, hkGeometry &) const;
 protected:
-    hknpShape::ConvexRadiusDisplayMode m_radiusMode;  // 0x8
-    float m_defaultConvexRadius;  // 0xc
+    hknpShape::ConvexRadiusDisplayMode m_radiusMode;
+    float m_defaultConvexRadius;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

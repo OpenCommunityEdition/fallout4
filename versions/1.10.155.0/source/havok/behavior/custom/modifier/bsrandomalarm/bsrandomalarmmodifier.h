@@ -15,17 +15,12 @@ struct hkInternalClassMember;
 
 class BSRandomAlarmModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSRandomAlarmModifier);
     static const hkClass & staticClass();
 protected:
     BSRandomAlarmModifier(const BSRandomAlarmModifier &);
 public:
-    BSRandomAlarmModifier(hkFinishLoadedObjectFlag);
+    BSRandomAlarmModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_alarmEvent(flag) {}
     BSRandomAlarmModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void activate(const hkbContext &);

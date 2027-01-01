@@ -9,11 +9,11 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class BGSNavmeshableObject {
 public:
-    static BGSNavmeshableObject * GetAsNavmeshableObject(TESBoundObject * apBoundObject);
-    void SetEmbeddedNavmesh(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspNavmesh);
-    void GetEmbeddedNavmesh(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & arspOutNavmesh) const;
+    static BGSNavmeshableObject *GetAsNavmeshableObject(TESBoundObject *apBoundObject);
+    void SetEmbeddedNavmesh(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspNavmesh);
+    void GetEmbeddedNavmesh(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspOutNavmesh) const;
     bool HasEmbeddedNavmesh() const;
-    void LoadEmbeddedNavmesh(TESFile * apFile);
+    void LoadEmbeddedNavmesh(TESFile *apFile);
 private:
-    BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spEmbeddedNavmesh;  // 0x0
+    BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> spEmbeddedNavmesh;
 };

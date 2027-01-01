@@ -46,7 +46,7 @@ public:
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spManager;  // 0x20
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LoadingHandleQueue {
 public:
@@ -62,4 +62,4 @@ private:
     BSTArray<LoadingIdleAnimData, BSTArrayHeapAllocator> LoadingHandleAndBindingQueue;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -16,25 +16,25 @@ namespace GameScript { class WaitEventHandler; }
 
 namespace GameScript {
 
-class WaitEventHandler : public BSTSingletonSDM<GameScript::WaitEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESWaitStartEvent>, private BSTEventSink<TESWaitStopEvent> {
-    WaitEventHandler(const GameScript::WaitEventHandler &);
+class WaitEventHandler : public BSTSingletonSDM<WaitEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TESWaitStartEvent>, private BSTEventSink<TESWaitStopEvent> {
+    WaitEventHandler(const WaitEventHandler &);
 public:
     WaitEventHandler();
     virtual ~WaitEventHandler();
     void RegisterForAllGameEvents();
     void UnregisterForAllGameEvents();
     void DropAllRunningData();
-    bool SaveGame(const BSScript::IVMSaveLoadInterface & aSaveLoadInterface, BSStorage & arStorage) const;
-    bool LoadGame(const BSScript::IVMSaveLoadInterface & aSaveLoadInterface, const BSStorage & aStorage, bool & arDataValid);
-    void RegisterObjForEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & aspObject);
-    void UnregisterObjForEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & aspObject);
+    bool SaveGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, BSStorage &arStorage) const;
+    bool LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSStorage &aStorage, bool &arDataValid);
+    void RegisterObjForEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &aspObject);
+    void UnregisterObjForEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &aspObject);
     virtual BSEventNotifyControl ProcessEvent(const TESWaitStopEvent &, BSTEventSource<TESWaitStopEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESWaitStartEvent &, BSTEventSource<TESWaitStartEvent> *);
-    void DumpEventInformationToLog(const char * apLinePrefix, unsigned __int64 aObject, const BSFixedString & aScriptName, BSScript::ErrorLogger & arLogger) const;
+    void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
 private:
-    GameScript::WaitEventHandler & operator=(const GameScript::WaitEventHandler &);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;  // 0x18
-    GameScript::Internal::BroadcastEventManager EventManager;  // 0x20
+    WaitEventHandler &operator=(const WaitEventHandler &);
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    Internal::BroadcastEventManager EventManager;
 };
 
 }  // namespace GameScript

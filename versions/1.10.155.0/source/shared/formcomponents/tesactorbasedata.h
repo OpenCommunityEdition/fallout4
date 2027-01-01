@@ -19,14 +19,14 @@ struct FACTION_RANK;
 template <class T> class SettingT;
 
 struct ACTOR_BASE_DATA {
-    int iActorBaseFlags;  // 0x0
-    short sXPValueOffset;  // 0x4
-    unsigned short sLevel;  // 0x6
-    unsigned short usCalcLevelMin;  // 0x8
-    unsigned short usCalcLevelMax;  // 0xa
-    unsigned short usBaseDisposition;  // 0xc
-    unsigned short sTemplateUseFlags;  // 0xe
-    short sBleedoutOverride;  // 0x10
+    int iActorBaseFlags;
+    short sXPValueOffset;
+    unsigned short sLevel;
+    unsigned short usCalcLevelMin;
+    unsigned short usCalcLevelMax;
+    unsigned short usBaseDisposition;
+    unsigned short sTemplateUseFlags;
+    short sBleedoutOverride;
 };
 
 class TESActorBaseData : public BaseFormComponent {
@@ -56,102 +56,109 @@ public:
         ALIGNMENT_VERY_EVIL,
         ALIGNMENT_COUNT,
     };
-    virtual void CopyFromTemplateForms(TESActorBase ** appForceTemplateA);
-    virtual bool GetIsGhost() const;
-    virtual bool GetInvulnerable() const;
+    virtual void CopyFromTemplateForms(TESActorBase **appForceTemplateA) {}
+    virtual bool GetIsGhost() const { return (actorData.iActorBaseFlags >> 29) & 1; }
+    virtual bool GetInvulnerable() const { return (actorData.iActorBaseFlags & 0x80000000) != 0; }
     TESActorBaseData();
     virtual ~TESActorBaseData();
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    virtual void InitComponent(TESForm * apOwner);
-    bool QCalcForAllTemplates() const;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    virtual void InitComponent(TESForm *apOwner);
+    bool QCalcForAllTemplates() const { return (actorData.iActorBaseFlags >> 9) & 1; }
     bool QCopiedTemplate();
     void SetCopiedTemplate(bool abVal);
     void SetTemplateUseFlag(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag, bool abVal);
     bool GetTemplateUseFlag(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag) const;
-    TESForm * QBaseTemplateForm() const;
-    TESForm * GetTemplateForm(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag) const;
-    void SetBaseTemplateForm(TESForm * apTemplate);
-    void SetTemplateForm(TESForm * apTemplate, TESActorBaseData::TEMPLATE_USE_FLAG aeFlag);
+    TESForm *QBaseTemplateForm() const;
+    TESForm *GetTemplateForm(TESActorBaseData::TEMPLATE_USE_FLAG aeFlag) const;
+    void SetBaseTemplateForm(TESForm *apTemplate);
+    void SetTemplateForm(TESForm *apTemplate, TESActorBaseData::TEMPLATE_USE_FLAG aeFlag);
     unsigned short QTemplateUseFlags();
     void SetTemplateUseFlags(unsigned short asVal);
     bool GetUsesLeveledTemplate(unsigned int aCheckFlags) const;
     bool GetUsesTemplate() const;
     bool IsTemplateLeveled(unsigned int aCheckFlags) const;
     bool ShouldCalcLegendary() const;
-    void CalcTemplateForRef(TESObjectREFR * apRef, bool abSkipInit);
-    static TESActorBase * CreateTemplateActorBase(TESActorBase * apOriginalBase, TESActorBase ** appTemplateBaseA);
-    static bool HasCircularTemplateHierarchy(TESActorBase * apBase);
-    static bool IsActorBaseInTemplateHierarchy(TESActorBase * apCheckBase, TESActorBase * apBase);
-    static TESForm * GetLeveledTemplateForFlagInHierarchy(TESActorBase * apBase, TESActorBaseData::TEMPLATE_USE_FLAG aeFlag);
-    int * GetFlags();
+    void CalcTemplateForRef(TESObjectREFR *apRef, bool abSkipInit);
+    static TESActorBase *CreateTemplateActorBase(TESActorBase *apOriginalBase, TESActorBase **appTemplateBaseA);
+    static bool HasCircularTemplateHierarchy(TESActorBase *apBase);
+    static bool IsActorBaseInTemplateHierarchy(TESActorBase *apCheckBase, TESActorBase *apBase);
+    static TESForm *GetLeveledTemplateForFlagInHierarchy(TESActorBase *apBase, TESActorBaseData::TEMPLATE_USE_FLAG aeFlag);
+    int *GetFlags();
     void SetFlags(int aiNewFlags);
-    bool GetFlagBit(int aiFlag) const;
+    bool GetFlagBit(int aiFlag) const { return (actorData.iActorBaseFlags & aiFlag) != 0; }
     void SetFlagBit(int aiFlag, bool abVal, bool abAddChange);
-    bool GetEssential();
-    void SetEssential(bool abVal);
-    bool GetNotEffectStealthMeter();
+    bool GetEssential() { return (actorData.iActorBaseFlags >> 1) & 1; }
+    void SetEssential(bool abVal) {
+        if (abVal) {
+            SetFlagBit(2048, false, true);
+            SetFlagBit(2, abVal, true);
+        } else {
+            SetFlagBit(2, false, true);
+        }
+    }
+    bool GetNotEffectStealthMeter() { return (actorData.iActorBaseFlags >> 6) & 1; }
     void SetNotEffectStealthMeter(bool);
-    bool GetNoActivation() const;
+    bool GetNoActivation() const { return (actorData.iActorBaseFlags >> 23) & 1; }
     void SetNoActivation(bool);
-    bool GetProtected();
+    bool GetProtected() { return (actorData.iActorBaseFlags >> 11) & 1; }
     void SetProtected(bool abVal);
-    bool GetSimple() const;
+    bool GetSimple() const { return (actorData.iActorBaseFlags >> 20) & 1; }
     void SetSimple(bool);
-    bool QUnique() const;
+    bool QUnique() const { return (actorData.iActorBaseFlags >> 5) & 1; }
     void SetUnique(bool);
-    bool GetRespawn() const;
+    bool GetRespawn() const { return (actorData.iActorBaseFlags >> 3) & 1; }
     void SetRespawn(bool);
-    bool GetMatchesPCLevel() const;
-    void SetMatchesPCLevel(bool abVal);
+    bool GetMatchesPCLevel() const { return (actorData.iActorBaseFlags >> 7) & 1; }
+    void SetMatchesPCLevel(bool abVal) { SetFlagBit(128, abVal, true); }
     bool GetSummonable() const;
     void SetSummonable(bool);
-    bool GetNoRumors() const;
+    bool GetNoRumors() const { return (actorData.iActorBaseFlags >> 13) & 1; }
     void SetNoRumors(bool);
     void SetIsGhost(bool);
-    void SetInvulnerable(bool abVal);
-    bool GetIsBleedoutOverridden() const;
-    void SetBleedoutOverridden(bool abVal);
-    short QBleedoutOverride() const;
-    void SetBleedoutOverride(short asBleedoutOverride);
-    unsigned short GetLevelExact() const;
+    void SetInvulnerable(bool abVal) { SetFlagBit(-2147483648, abVal, true); }
+    bool GetIsBleedoutOverridden() const { return (actorData.iActorBaseFlags >> 18) & 1; }
+    void SetBleedoutOverridden(bool abVal) { SetFlagBit(0x40000, abVal, true); }
+    short QBleedoutOverride() const { return actorData.sBleedoutOverride; }
+    void SetBleedoutOverride(short asBleedoutOverride) { actorData.sBleedoutOverride = asBleedoutOverride; }
+    unsigned short GetLevelExact() const { return actorData.sLevel; }
     unsigned short GetLevel() const;
     void SetLevel(unsigned short asValue);
-    unsigned short GetCalcLevelMin() const;
+    unsigned short GetCalcLevelMin() const { return actorData.usCalcLevelMin; }
     void SetCalcLevelMin(unsigned short asVal);
-    unsigned short GetCalcLevelMax() const;
+    unsigned short GetCalcLevelMax() const { return actorData.usCalcLevelMax; }
     void SetCalcLevelMax(unsigned short asVal);
-    unsigned short GetBaseDisposition();
+    unsigned short GetBaseDisposition() { return actorData.usBaseDisposition; }
     void SetBaseDisposition(unsigned short asVal);
-    TESLevItem * GetDeathItem();
-    void SetDeathItem(TESLevItem * apItem);
-    short QXPValueOffset() const;
+    TESLevItem *GetDeathItem() { return pDeathItem; }
+    void SetDeathItem(TESLevItem *apItem) { pDeathItem = apItem; }
+    short QXPValueOffset() const { return actorData.sXPValueOffset; }
     void SetXPValueOffset(short asXPValue);
-    int GetFactionReaction(TESActorBase * apActorBase, int & airank);
-    char GetFactionRank(const TESFaction * apFactionC, bool abPC) const;
-    void SetFactionRank(TESFaction * apFaction, char acRank);
+    int GetFactionReaction(TESActorBase *apActorBase, int &airank);
+    char GetFactionRank(const TESFaction *apFactionC, bool abPC) const;
+    void SetFactionRank(TESFaction *apFaction, char acRank);
     bool IsInCombatantFaction() const;
-    const BSTArray<FACTION_RANK, BSTArrayHeapAllocator> & GetFactionRanks() const;
-    void SetVoiceType(BGSVoiceType * apVoiceType);
-    BGSVoiceType * GetVoiceType() const;
+    const BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &GetFactionRanks() const { return FactionsA; }
+    void SetVoiceType(BGSVoiceType *apVoiceType);
+    BGSVoiceType *GetVoiceType() const { return pVoiceType; }
     void AddFormChange(int aiChangeFlags);
     void RemoveFormChange(int aiChangeFlags);
     void AddChangeFlags(int aiChangeFlags);
     void RemoveChangeFlags(int aiChangeFlags);
-    int GetChangeFlags();
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
+    int GetChangeFlags() { return iChangeFlags; }
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
     void SetPCFactionFlags(PC_FACTION_FLAG aeflag);
-    bool IsInFaction(const TESFaction * apFaction) const;
+    bool IsInFaction(const TESFaction *apFaction) const;
 protected:
     void ClearFactions();
-    void CopyFactions(const TESActorBaseData & arCopyFrom);
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> & GetFactionRanksP();
+    void CopyFactions(const TESActorBaseData &arCopyFrom);
+    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> &GetFactionRanksP();
 public:
-    static const unsigned int uiComponentType;
-    static const char * pAlignmentNames[5];
+    static const unsigned int uiComponentType = 'DBAC';
+    static const char *pAlignmentNames[5];
     static float pfDefaultAlignmentValues[5];
     static SettingT<GameSettingCollection> fAlignVeryEvilMaxKarma;
     static SettingT<GameSettingCollection> fAlignEvilMaxKarma;
@@ -159,14 +166,14 @@ public:
     static SettingT<GameSettingCollection> fAlignVeryGoodMinKarma;
     static SettingT<GameSettingCollection> iBaseDisposition;
 protected:
-    ACTOR_BASE_DATA actorData;  // 0x8
-    int iChangeFlags;  // 0x1c
-    TESLevItem * pDeathItem;  // 0x20
-    BGSVoiceType * pVoiceType;  // 0x28
-    TESForm * pBaseTemplateForm;  // 0x30
-    TESForm ** ppTemplateFormA;  // 0x38
-    TESGlobal * pLegendChance;  // 0x40
-    TESForm * pLegendTemplate;  // 0x48
+    ACTOR_BASE_DATA actorData;
+    int iChangeFlags;
+    TESLevItem *pDeathItem;
+    BGSVoiceType *pVoiceType;
+    TESForm *pBaseTemplateForm;
+    TESForm **ppTemplateFormA;
+    TESGlobal *pLegendChance;
+    TESForm *pLegendTemplate;
 private:
-    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionsA;  // 0x50
+    BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionsA;
 };

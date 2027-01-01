@@ -15,18 +15,17 @@ struct hkInternalClassMember;
 
 class hkbDelayedModifier : public hkbModifierWrapper {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDelayedModifier);
     static const hkClass & staticClass();
-    hkbDelayedModifier(hkFinishLoadedObjectFlag);
+    hkbDelayedModifier(hkFinishLoadedObjectFlag flag) : hkbModifierWrapper(flag) {}
 protected:
     hkbDelayedModifier(const hkbDelayedModifier &);
 public:
-    hkbDelayedModifier();
+
+    hkbDelayedModifier()
+        : hkbModifierWrapper(HKB_NODE_TYPE_DELAYED_MODIFIER), m_delaySeconds(0.0f), m_durationSeconds(0.0f), m_secondsElapsed(0.0f),
+          m_isActive(false) {}
+
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual void getChildren(int, hkbNode::ChildrenInfo &);

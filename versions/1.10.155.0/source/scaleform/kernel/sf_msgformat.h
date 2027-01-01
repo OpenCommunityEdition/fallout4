@@ -53,7 +53,7 @@ public:
     Formatter(Scaleform::MsgFormat &);
     Formatter();
     virtual ~Formatter();
-    bool Converted() const;
+    bool Converted() const { return IsConverted; }
 protected:
     bool HasParent() const;
     const Scaleform::MsgFormat & GetParent() const;
@@ -99,7 +99,7 @@ private:
 class NumericBase {
 public:
     NumericBase();
-    char * ToCStr() const;
+    char * ToCStr() const { return ValueStr; }
     void SetPrecision(unsigned int);
     void SetWidth(unsigned int);
     void SetShowSign(bool);
@@ -270,6 +270,48 @@ public:
     virtual ~LocaleProvider();
 };
 
+// The formatter for arguments of a type.
+template <typename T>
+struct FormatterType {
+    typedef LongFormatter Result;
+};
+template <>
+struct FormatterType<bool> {
+    typedef BoolFormatter Result;
+};
+template <>
+struct FormatterType<float> {
+    typedef DoubleFormatter Result;
+};
+template <>
+struct FormatterType<double> {
+    typedef DoubleFormatter Result;
+};
+template <>
+struct FormatterType<const char *> {
+    typedef StrFormatter Result;
+};
+template <>
+struct FormatterType<char *> {
+    typedef StrFormatter Result;
+};
+template <>
+struct FormatterType<StringDataPtr> {
+    typedef StrFormatter Result;
+};
+template <>
+struct FormatterType<String> {
+    typedef StrFormatter Result;
+};
+template <>
+struct FormatterType<StringLH> {
+    typedef StrFormatter Result;
+};
+template <>
+struct FormatterType<StringDH> {
+    typedef StrFormatter Result;
+};
+
 class MsgFormat : private Scaleform::String::InitStruct {
 public:
     enum ERecType {
@@ -329,23 +371,43 @@ public:
         Scaleform::MsgFormat::ERecType RecType;  // 0x0
         Scaleform::MsgFormat::fmt_value RecValue;  // 0x8
     };
-    template <class T, int U, class V>
+    // An array whose first SS elements are in the object.
+    template <class T, int SS, class D = ArrayPOD<T> >
     class StackArray {
     public:
         typedef T ValueType;
-        // TODO StackArray: DEPENDENT StackArray()
-        // TODO GetSize: DEPENDENT GetSize()
-        // TODO PushBack: DEPENDENT PushBack(const T &)
-        // TODO operator[]: const T & operator[](DEPENDENT)
-        // TODO operator[]: T & operator[](DEPENDENT)
-        // TODO Size: its type differs between instantiations, such as unsigned __int64
-        // TODO StaticArray: its type differs between instantiations, such as ?
+
+        StackArray() : Size(0) { }
+
+        UPInt GetSize() const { return Size; }
+
+        void PushBack(const ValueType &val) {
+            if (Size < SS)
+                reinterpret_cast<ValueType *>(StaticArray)[Size] = val;
+            else
+                DynamicArray.PushBack(val);
+            ++Size;
+        }
+
+        ValueType &operator[](UPInt index) {
+            if (index < SS)
+                return reinterpret_cast<ValueType *>(StaticArray)[index];
+            return DynamicArray[index - SS];
+        }
+        const ValueType &operator[](UPInt index) const {
+            if (index < SS)
+                return reinterpret_cast<const ValueType *>(StaticArray)[index];
+            return DynamicArray[index - SS];
+        }
+
     private:
-        V DynamicArray;
+        UPInt Size;
+        D DynamicArray;
+        char StaticArray[sizeof(ValueType) * SS];
     };
+
     typedef unsigned char ArgNumType;
     typedef Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> MemoryPoolType;
-    typedef Scaleform::MsgFormat::StackArray<Scaleform::MsgFormat::fmt_record, 16, Scaleform::ArrayPOD<Scaleform::MsgFormat::fmt_record, 2, Scaleform::ArrayDefaultPolicy> > ?$StackArray@Vfmt_record@MsgFormat@Scaleform@@$0BA@V?$ArrayPOD@Vfmt_record@MsgFormat@Scaleform@@$01UArrayDefaultPolicy@3@@3@;
     typedef Scaleform::MsgFormat::StackArray<Scaleform::MsgFormat::fmt_record, 16, Scaleform::ArrayPOD<Scaleform::MsgFormat::fmt_record, 2, Scaleform::ArrayDefaultPolicy> > DataType;
     MsgFormat(const Scaleform::MsgFormat::Sink &, const Scaleform::LocaleProvider &);
     MsgFormat(const Scaleform::MsgFormat::Sink &);
@@ -355,12 +417,20 @@ public:
     bool ReplaceFormatter(Scaleform::Formatter *, Scaleform::Formatter *, bool);
     unsigned char GetFirstArgNum() const;
     void SetFirstArgNum(unsigned char);
-    const Scaleform::LocaleProvider * GetLocaleProvider() const;
-    Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> & GetMemoryPool();
-    unsigned __int64 GetStrSize() const;
-    unsigned char GetEscapeChar() const;
+    const Scaleform::LocaleProvider * GetLocaleProvider() const { return pLocaleProvider; }
+    Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> & GetMemoryPool() { return MemPool; }
+    unsigned __int64 GetStrSize() const { return StrSize; }
+    unsigned char GetEscapeChar() const { return EscapeChar; }
     void SetEscapeChar(unsigned char);
     void FinishFormatD();
+
+    // Gives the next argument to all formatters of the string that refer to it.
+    template <typename T>
+    void FormatD1(const T &v) {
+        while (NextFormatter())
+            Bind(new (GetMemoryPool()) typename FormatterType<T>::Result(*this, v), true);
+        ++FirstArgNum;
+    }
 private:
     bool NextFormatter();
     void Bind(Scaleform::Formatter *, const bool);
@@ -382,5 +452,132 @@ private:
     Scaleform::MsgFormat::StackArray<Scaleform::MsgFormat::fmt_record, 16, Scaleform::ArrayPOD<Scaleform::MsgFormat::fmt_record, 2, Scaleform::ArrayDefaultPolicy> > Data;  // 0x40
     Scaleform::StackMemPool<512, 8, Scaleform::MemPoolImmediateFree> MemPool;  // 0x1e0
 };
+
+// Formats a message: {0}, {1} and so on in fmt stand for the arguments. Returns the size of the result.
+template <typename T1>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2, typename T3>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2, const T3 &v3) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FormatD1(v3);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2, typename T3, typename T4>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2, const T3 &v3, const T4 &v4) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FormatD1(v3);
+    parsed_format.FormatD1(v4);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2, typename T3, typename T4, typename T5>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2, const T3 &v3, const T4 &v4, const T5 &v5) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FormatD1(v3);
+    parsed_format.FormatD1(v4);
+    parsed_format.FormatD1(v5);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2, typename T3, typename T4, typename T5, typename T6>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2, const T3 &v3, const T4 &v4, const T5 &v5,
+             const T6 &v6) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FormatD1(v3);
+    parsed_format.FormatD1(v4);
+    parsed_format.FormatD1(v5);
+    parsed_format.FormatD1(v6);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2, typename T3, typename T4, typename T5, typename T6, typename T7>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2, const T3 &v3, const T4 &v4, const T5 &v5,
+             const T6 &v6, const T7 &v7) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FormatD1(v3);
+    parsed_format.FormatD1(v4);
+    parsed_format.FormatD1(v5);
+    parsed_format.FormatD1(v6);
+    parsed_format.FormatD1(v7);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T1, typename T2, typename T3, typename T4, typename T5, typename T6, typename T7, typename T8>
+UPInt Format(const MsgFormat::Sink &result, const char *fmt, const T1 &v1, const T2 &v2, const T3 &v3, const T4 &v4, const T5 &v5,
+             const T6 &v6, const T7 &v7, const T8 &v8) {
+    MsgFormat parsed_format(result);
+
+    parsed_format.Parse(fmt);
+    parsed_format.FormatD1(v1);
+    parsed_format.FormatD1(v2);
+    parsed_format.FormatD1(v3);
+    parsed_format.FormatD1(v4);
+    parsed_format.FormatD1(v5);
+    parsed_format.FormatD1(v6);
+    parsed_format.FormatD1(v7);
+    parsed_format.FormatD1(v8);
+    parsed_format.FinishFormatD();
+
+    return parsed_format.GetStrSize();
+}
+
+template <typename T>
+String AsString(const T &v) {
+    String str;
+    Format(MsgFormat::Sink(str), "{0}", v);
+    return str;
+}
 
 }  // namespace Scaleform

@@ -1,4 +1,6 @@
 #pragma once
+#include "bsscript/bsscriptobjecttypeinfo.h"
+#include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
@@ -11,70 +13,86 @@ namespace BSScript { class ErrorLogger; class IVMSaveLoadInterface; class IVirtu
 namespace BSScript {
 
 class Object {
+    template <class T> friend struct TypeTraits;
+
 public:
     typedef unsigned __int64 HandleType;
     ~Object();
 private:
     static void operator delete(void *, unsigned int);
 public:
-    static void operator delete(void * apMem);
-    bool QConstructed() const;
-    bool QInitialized() const;
-    bool QValid() const;
-    const BSFixedString & QState() const;
-    void QObjectType(BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> & arType) const;
+    static void operator delete(void *apMem) {
+        if (apMem)
+            ourFree(apMem);
+    }
+
+    bool QConstructed() const { return bConstructed; }
+    bool QInitialized() const { return bInitialized; }
+    bool QValid() const { return bValid; }
+    const BSFixedString &QState() const { return sCurrentState; }
+    void QObjectType(BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arType) const { arType = pType; }
     bool GetBoundToCObject() const;
-    bool GetBoundToSameCObject(const BSScript::Object & akOther) const;
-    void BoundCObjectToString(BSFixedString & arsString) const;
-    void CastToString(char * asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
+    bool GetBoundToSameCObject(const Object &akOther) const;
+    void BoundCObjectToString(BSFixedString &arsString) const;
+    void CastToString(char *asBuffer, unsigned int auiBufferSize, bool abObjectHandleOnly) const;
     unsigned __int64 GetHandle() const;
-    void PreSave(BSScript::IVMSaveLoadInterface & akSaveLoadInterface) const;
-    bool SaveObject(BSStorage & arkStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface, const BSScript::IVirtualMachine & akVM) const;
-    static bool SaveEmptyObject(BSStorage & arkStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface);
-    static bool LoadObject(BSScript::Object * apObjectToLoad, const BSStorage & arkStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface, BSScript::IVirtualMachine & arkVM, bool & arbDataValid, unsigned int & aruiLockedToStackID);
+    void PreSave(IVMSaveLoadInterface &akSaveLoadInterface) const;
+    bool SaveObject(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, const IVirtualMachine &akVM) const;
+    static bool SaveEmptyObject(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface);
+    static bool LoadObject(Object *apObjectToLoad, const BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid, unsigned int &aruiLockedToStackID);
     void IncRef();
     unsigned int DecRef();
     bool GetInUse(unsigned int aExtraRefs) const;
 private:
-    Object(const BSScript::Object &);
-    Object(const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> & apType, BSScript::IObjectHandlePolicy & arHandlePolicy, unsigned int auiRemainingPropsToInit);
-    BSScript::Object & operator=(const BSScript::Object &);
-    static void * operator new(unsigned __int64 auiObjectSize, unsigned int auiVarCount);
-    bool TryLockForRunning(BSScript::Stack * apStack);
-    void UnlockForRunning(BSScript::Stack * apStack);
+    Object(const Object &);
+    Object(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apType, IObjectHandlePolicy &arHandlePolicy, unsigned int auiRemainingPropsToInit);
+    Object &operator=(const Object &);
+    static void *operator new(unsigned __int64 auiObjectSize, unsigned int auiVarCount) {
+        return ourMalloc(auiObjectSize + auiVarCount * sizeof(Variable));
+    }
+    bool TryLockForRunning(Stack *apStack);
+    void UnlockForRunning(Stack *apStack);
     void LockForReset();
     void UnlockForReset();
-    bool QLockedForRunning() const;
-    bool QLockedForReset() const;
-    BSScript::Stack * QOwningStack();
-    const BSScript::Stack * QOwningStack() const;
+    bool QLockedForRunning() const { return QOwningStack() != 0; }
+    bool QLockedForReset() const { return (reinterpret_cast<unsigned __int64>(pLockStructure) & uiLockFlagC) != 0; }
+    Stack *QOwningStack() {
+        return reinterpret_cast<Stack *>(reinterpret_cast<unsigned __int64>(pLockStructure) & ~static_cast<unsigned __int64>(uiLockFlagC));
+    }
+    const Stack *QOwningStack() const {
+        return reinterpret_cast<const Stack *>(reinterpret_cast<unsigned __int64>(pLockStructure) & ~static_cast<unsigned __int64>(uiLockFlagC));
+    }
     void Construct();
     void Reset(unsigned int auiRemainingPropsToInit);
-    void FlagAsInitialized();
+    void FlagAsInitialized() { bInitialized = true; }
     void SetInvalid();
-    bool QHasPropInitsRemaining() const;
-    unsigned int DecrementPropInitCounter();
+    bool QHasPropInitsRemaining() const { return uiRemainingPropsToInit > 0; }
+    unsigned int DecrementPropInitCounter() {
+        if (uiRemainingPropsToInit > 0)
+            uiRemainingPropsToInit--;
+        return uiRemainingPropsToInit;
+    }
     void DestructVariables();
-    unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> & arCountedRefs, unsigned int auiRecursionLeft) const;
+    unsigned int CountRefsToRef(unsigned __int64 auiRef, BSTScrapSet<unsigned __int64> &arCountedRefs, unsigned int auiRecursionLeft) const;
     void ClearCircularRefsToSelf();
     void ClearRefVariables();
-    void DumpVarsPointingAtObjToLog(const char * apLinePrefix, unsigned __int64 aObject, BSScript::ErrorLogger & arLogger) const;
-    const BSScript::Variable * QVariables() const;
-    BSScript::Variable * QVariables();
-    const BSScript::Variable & GetVariableViaIndex(unsigned int auiIndex) const;
-    BSScript::Variable & GetVariableViaIndex(unsigned int auiIndex);
+    void DumpVarsPointingAtObjToLog(const char *apLinePrefix, unsigned __int64 aObject, ErrorLogger &arLogger) const;
+    const Variable *QVariables() const { return reinterpret_cast<const Variable *>(this + 1); }
+    Variable *QVariables() { return reinterpret_cast<Variable *>(this + 1); }
+    const Variable &GetVariableViaIndex(unsigned int auiIndex) const { return QVariables()[auiIndex]; }
+    Variable &GetVariableViaIndex(unsigned int auiIndex) { return QVariables()[auiIndex]; }
     void SetHandle(unsigned __int64 ahNewHandle);
-    static BSScript::IObjectHandlePolicy * pHandlePolicy;
-    static const unsigned int uiLockFlagC;
-    unsigned int bConstructed : 1;  // 0x0
-    unsigned int bInitialized : 1;  // 0x0
-    unsigned int bValid : 1;  // 0x0
-    unsigned int uiRemainingPropsToInit : 29;  // 0x0
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;  // 0x8
-    BSFixedString sCurrentState;  // 0x10
-    void * pLockStructure;  // 0x18
-    unsigned __int64 hHandle;  // 0x20
-    unsigned int uiRefCountAndHandleLock;  // 0x28
+    static IObjectHandlePolicy *pHandlePolicy;
+    static const unsigned int uiLockFlagC = 1;
+    unsigned int bConstructed : 1;
+    unsigned int bInitialized : 1;
+    unsigned int bValid : 1;
+    unsigned int uiRemainingPropsToInit : 29;
+    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pType;
+    BSFixedString sCurrentState;
+    void *pLockStructure;
+    unsigned __int64 hHandle;
+    unsigned int uiRefCountAndHandleLock;
 };
 
 struct IObjectHandlePolicy {
@@ -90,7 +108,7 @@ struct IObjectHandlePolicy {
     virtual unsigned __int64 GetParentHandle(unsigned __int64) const = 0;
     virtual unsigned __int64 GetHandleScriptsMovedFrom(unsigned __int64) const = 0;
     virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64) const = 0;
-    virtual void * GetObjectForHandle(unsigned int, unsigned __int64) const = 0;
+    virtual void *GetObjectForHandle(unsigned int, unsigned __int64) const = 0;
     virtual void PersistHandle(unsigned __int64) = 0;
     virtual void ReleaseHandle(unsigned __int64) = 0;
     virtual void ConvertHandleToString(unsigned __int64, BSFixedString &) const = 0;
@@ -103,5 +121,18 @@ struct IHandleReaderWriter {
     virtual bool ReadHandle(const BSStorage &, unsigned __int64 &) const = 0;
     virtual bool ReadHandleNoRemap(const BSStorage &, unsigned __int64 &) const = 0;
 };
+
+inline bool Object::GetBoundToCObject() const {
+    return GetHandle() != pHandlePolicy->EmptyHandle();
+}
+
+inline void Object::BoundCObjectToString(BSFixedString &arsString) const {
+    pHandlePolicy->ConvertHandleToString(GetHandle(), arsString);
+}
+
+inline bool Object::GetBoundToSameCObject(const Object &akOther) const {
+    unsigned __int64 hThis = GetHandle();
+    return hThis != pHandlePolicy->EmptyHandle() && hThis == akOther.GetHandle();
+}
 
 }  // namespace BSScript

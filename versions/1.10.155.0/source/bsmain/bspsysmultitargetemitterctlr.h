@@ -11,7 +11,7 @@ class NiUpdateData;
 
 class BSPSysMultiTargetEmitterCtlr : public NiPSysEmitterCtlr {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSPSysMultiTargetEmitterCtlr * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);
@@ -27,11 +27,11 @@ public:
     virtual ~BSPSysMultiTargetEmitterCtlr();
     virtual void ProcessClone(NiCloningProcess & kCloning);
     virtual void Update(NiUpdateData & UpdateData);
-    void SetMasterParticleSystem(BSMasterParticleSystem * apMasterParticleSystem);
-    BSMasterParticleSystem * GetMasterParticleSystem();
-    static void SetMaxParticlesPerEmitter(unsigned short asValue);
+    void SetMasterParticleSystem(BSMasterParticleSystem * apMasterParticleSystem) { pMasterParticleSystem = apMasterParticleSystem; }
+    BSMasterParticleSystem * GetMasterParticleSystem() { return pMasterParticleSystem; }
+    static void SetMaxParticlesPerEmitter(unsigned short asValue) { usMaxParticlesPerEmitterS = asValue; }
     static unsigned short QMaxParticlesPerEmitterS();
-    unsigned int QMaxEmitters() const;
+    unsigned int QMaxEmitters() const { return usMaxFullEmitters; }
 protected:
     void EmitParticles(float afTime, float afCurTime, float afLastTime, float afEmitStart, float afEmitStop, float afBirthRate);
 public:

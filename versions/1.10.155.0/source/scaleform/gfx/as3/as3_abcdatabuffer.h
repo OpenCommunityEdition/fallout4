@@ -24,7 +24,7 @@ public:
     static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
     static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
     static void * operator new(unsigned __int64);
-    static void * operator new(unsigned __int64, void *);
+    static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
     static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
     static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
     static void operator delete(void *, Scaleform::MemAddressStub *, int);

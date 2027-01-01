@@ -4,11 +4,11 @@
 
 class bhkNPCollisionObject;
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 struct NiNodeSetHashPolicy {
-    // TODO Hash: DEPENDENT Hash(const T &)
+    static unsigned int Hash(const T &aKey);
 };
 
 struct FilterBipedPartOnAdd : public bhkIAddToWorld {
@@ -17,4 +17,4 @@ struct FilterBipedPartOnAdd : public bhkIAddToWorld {
     BIPED_PART FilteredBipedPart;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

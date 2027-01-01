@@ -183,8 +183,8 @@ class EquippedItem {
 public:
     EquippedItem(const BGSObjectInstance & arObject, const BGSEquipSlot * apEquipSlot, BGSEquipIndex aEquipIndex, EquippedItemData * apData);
     EquippedItem();
-    const BGSObjectInstance & QItem() const;
-    const BGSEquipSlot * QEquipSlot() const;
+    const BGSObjectInstance & QItem() const { return Item; }
+    const BGSEquipSlot * QEquipSlot() const { return pEquipSlot; }
     BGSEquipIndex QEquipIndex() const;
     EquippedItemData * QData() const;
     bool QValid() const;
@@ -203,15 +203,15 @@ public:
     EquippedWeaponData(Actor * apActor, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
     EquippedWeaponData();
     virtual ~EquippedWeaponData();
-    TESAmmo * QAmmo() const;
-    unsigned int QAmmoCount() const;
-    AimModel * QAimModel() const;
-    MuzzleFlash * QMuzzleFlash() const;
-    NiAVObject * QFireNode() const;
-    ATTACK_STATE_ENUM QAttackState() const;
-    void SetAmmoCount(unsigned int auiCount);
-    void SetFireNode(NiAVObject * apFireNode);
-    void SetAttackState(ATTACK_STATE_ENUM aeAttackState);
+    TESAmmo * QAmmo() const { return pAmmo; }
+    unsigned int QAmmoCount() const { return uiAmmoCount; }
+    AimModel * QAimModel() const { return pAimModel; }
+    MuzzleFlash * QMuzzleFlash() const { return pMuzzleFlash; }
+    NiAVObject * QFireNode() const { return pFireNode; }
+    ATTACK_STATE_ENUM QAttackState() const { return eAttackState; }
+    void SetAmmoCount(unsigned int auiCount) { uiAmmoCount = auiCount; }
+    void SetFireNode(NiAVObject * apFireNode) { pFireNode = apFireNode; }
+    void SetAttackState(ATTACK_STATE_ENUM aeAttackState) { eAttackState = aeAttackState; }
     const AnimationStanceFireLocationData<NiPoint3> * GetFireLocationData(unsigned int auiStanceKey) const;
     const BSTArray<BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPoint3> >, BSTArrayHeapAllocator> & QFireLocationDataArray() const;
     void GenerateFireLocationData(const Actor & arActor, const BGSObjectInstanceT<TESObjectWEAP> & arWeapon, BGSEquipIndex aEquipIndex);
@@ -332,8 +332,8 @@ public:
     bool IsWandering() const;
     void SetLastTimeProcessed(float afTime, bool aAffectMovement);
     float GetLastTimeProcessed(bool aNegateTimeAdjustments) const;
-    unsigned int GetLastDateProcessed() const;
-    void SetLastDateProcessed(unsigned int aiDate);
+    unsigned int GetLastDateProcessed() const { return iDateLastProcessed; }
+    void SetLastDateProcessed(unsigned int aiDate) { iDateLastProcessed = aiDate; }
     int GetProcessedDay() const;
     int GetProcessedMonth() const;
     int GetProcessedYear() const;
@@ -553,7 +553,7 @@ public:
     void AddToRunOnceProcedureIndex(int aiOffset);
     void ClearGreetingInfoData();
     bool IsPackageDone(Actor *) const;
-    ActorPackage & GetActorPackage();
+    ActorPackage & GetActorPackage() { return CurrentPackage; }
     const ActorPackage & GetActorPackage() const;
     const TESPackage * GetCurrentPackage() const;
     TESPackage * GetCurrentPackage();
@@ -574,7 +574,7 @@ public:
     void SetHeadTrackChangeTimer(float afTimer);
     float GetActivationHeight() const;
     void SetActivationHeight(float afHeight);
-    TESBoundObject * GetItemBeingUsed();
+    TESBoundObject * GetItemBeingUsed() { return pItemBeingUsed; }
     void ClearLastHeadTrackTarget();
     ActorPackage * GetEditorActorPackage();
     ActorPackageData * GetCurrentPackageInstanceData();
@@ -591,7 +591,7 @@ public:
     void SetCharController(NiPointer<bhkCharacterController> apControl);
     void SetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount> & arRagdollPen);
     bool GetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil, BSTSmartPointerIntrusiveRefCount> & arRagdollPen) const;
-    void EndMoveMessage(Actor *);
+    void EndMoveMessage(Actor *) {}
     void ProcessFollow(Actor * apActor, bool abFlag, int aeMovemode, bool abPursuit);
     void ProcessPursue(Actor * apActor, int aeMoveMode);
     void ProcessFlee(Actor * apActor);
@@ -627,7 +627,7 @@ public:
     void ProcessTravel(Actor * apActor, bool abNewpackage, bool abIterateindex, int aeMoveMode, bool abSecondLoc);
     bool QTalkingtoPC() const;
     void SetTalkingtoPC(bool abTalking);
-    int GetEmotionsDisposition(Actor *, TESObjectREFR *) const;
+    int GetEmotionsDisposition(Actor *, TESObjectREFR *) const { return 0; }
     void SetBreathTimer(float afTimer);
     float GetBreathTimer() const;
     bool GetGreetingFlag() const;
@@ -942,7 +942,7 @@ public:
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetCurrentProcessIdleTarget() const;
     void SetCurrentProcessIdleTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     void ModTrackedDamage(Actor * apAggressor, float afAmount);
-    float QTrackedDamage() const;
+    float QTrackedDamage() const { return fTrackedDamage; }
     float GetActorLightLevel() const;
     void SetActorLightLevel(float aflight);
     void DeferHideDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aeLimbIndex, NiNode * apDismemberedLimbRoot, NiNode * apReplacementLimb, bool abExplosion);
@@ -984,8 +984,8 @@ public:
     void RefreshClothExtraDataCache(const Actor & arActor);
     void ClearClothExtraDataCache(const Actor & arActor);
     const BSTArray<BSClothExtraData *, BSTArrayHeapAllocator> * GetClothExtraDataCache(const Actor & arActor) const;
-    CachedValues * QCachedValues() const;
-    bool HasCachedValues() const;
+    CachedValues * QCachedValues() const { return pCachedValues; }
+    bool HasCachedValues() const { return pCachedValues != 0; }
     void ClearCachedActorValues();
     void SetCachedValueDirty(CachedValues::Flags aeWhich);
     bool IsCachedValueFlagSet(CachedValues::Flags aeWhich) const;
@@ -1065,7 +1065,7 @@ public:
     bool ComputeMotionFeedbackSpeedAndDirection(const ActorMotionFeedbackData & arData, float afDelta, ActorMotionFeedbackOutput & arRetData);
     void SetLastBumpDirection(float afDirection);
     float GetLastBumpDirection() const;
-    static unsigned __int64 QExtraArrow3DUpdateInterval();
+    static unsigned __int64 QExtraArrow3DUpdateInterval() { return 1000; }
     unsigned __int64 GetNextExtraArrow3DUpdate() const;
     void SetNextExtraArrow3DUpdate(unsigned __int64 auiNext);
     void HandleExtraArrow3DUpdate(Actor * apActor, bool abFade);
@@ -1121,15 +1121,15 @@ public:
     void SetReanimateData(Actor * apCaster, MagicItem * apSpell);
     void ProcessGuard(Actor * apActor);
     bool CanProcessPackage(Actor * apActor, TESPackage * apPackage) const;
-    static float QCurrentGameHour();
-    static CALENDAR_MONTH QCurrentGameMonth();
-    static char QCurrentGameDay();
-    static unsigned int QCurrentGameYear();
+    static float QCurrentGameHour() { return fCurrentGameHour; }
+    static CALENDAR_MONTH QCurrentGameMonth() { return eCurrentGameMonth; }
+    static char QCurrentGameDay() { return cCurrentGameDay; }
+    static unsigned int QCurrentGameYear() { return iCurrentGameYear; }
     static unsigned int GetPackedDate();
-    static void SetCurrentGameHour(float afHour);
-    static void SetCurrentGameMonth(CALENDAR_MONTH aeMonth);
-    static void SetCurrentGameDay(char acDay);
-    static void SetCurrentGameYear(unsigned int auiYear);
+    static void SetCurrentGameHour(float afHour) { fCurrentGameHour = afHour; }
+    static void SetCurrentGameMonth(CALENDAR_MONTH aeMonth) { eCurrentGameMonth = aeMonth; }
+    static void SetCurrentGameDay(char acDay) { cCurrentGameDay = acDay; }
+    static void SetCurrentGameYear(unsigned int auiYear) { iCurrentGameYear = auiYear; }
     void ClearNodes();
     void SaveCharController(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadCharController(BGSLoadFormBuffer * apLoadGameBuffer);
@@ -1179,7 +1179,7 @@ public:
     bool GetPathingRequestedQuickTurn() const;
     bool GetCachedPathingLocation(const Actor & arActor, BSPathingLocation & arPathingLocation);
     void ClearCachedPathingLocation();
-    PROCESS_TYPE GetProcessLevelType() const;
+    PROCESS_TYPE GetProcessLevelType() const { return static_cast<PROCESS_TYPE>(ucProcessLevel); }
     void UpdateTimers(Actor & arActor, float afDelta);
     bool GetApproachingAutoTeleportDoor() const;
     void SetApproachingAutoTeleportDoor(bool abApproachingAutoTeleportDoor);
@@ -1206,8 +1206,8 @@ public:
     void ResetTarget(Actor * apActor);
     void SetIdleChatterTimer(float afTimer);
     float GetIdleChatterTimer() const;
-    void SetInitializingPosition(bool aInitializingPosition);
-    bool QInitializingPosition() const;
+    void SetInitializingPosition(bool aInitializingPosition) { InitializingPosition = aInitializingPosition; }
+    bool QInitializingPosition() const { return InitializingPosition; }
     void SetupAnimationForSitSleep(Actor & arActor, TESObjectREFR * apFurniture);
 private:
     BSSpinLock * GetEquippedItemArrayLock() const;

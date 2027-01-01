@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/rig/hkaskeleton.h"
 
@@ -8,12 +9,7 @@ class hkQsTransformf;
 class hkaSampleAndCombineUtils {
 public:
     struct TransformBlendParameters {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TransformBlendParameters);
         TransformBlendParameters();
         const hkQsTransformf * m_animationTransformsIn;  // 0x0
         int m_maxTransformTrackIndex;  // 0x8
@@ -26,12 +22,7 @@ public:
         const hkaSkeleton::Partition * m_skeletonPartitions;  // 0x30
     };
     struct FloatBlendParameters {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FloatBlendParameters);
         FloatBlendParameters();
         const float * m_floatTracksIn;  // 0x0
         int m_maxFloatTrackIndex;  // 0x8
@@ -40,12 +31,7 @@ public:
         const unsigned char * m_perFloatTrackWeights;  // 0x18
         const short * m_floatTrackToFloatSlotMapping;  // 0x20
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaSampleAndCombineUtils);
     static void blendNormal(hkaSampleAndCombineUtils::TransformBlendParameters &, hkQsTransformf *, float *);
     static void blendAdditive(hkaSampleAndCombineUtils::TransformBlendParameters &, hkQsTransformf *, hkaAnimationBinding::BlendHint);
     static void blendNormalFloat(hkaSampleAndCombineUtils::FloatBlendParameters &, float *, float *);

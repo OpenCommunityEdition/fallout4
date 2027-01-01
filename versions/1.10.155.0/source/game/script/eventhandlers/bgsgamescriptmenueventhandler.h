@@ -12,7 +12,6 @@ class BSTArrayHeapAllocator;
 class LooksMenuEvent;
 class MenuOpenCloseEvent;
 class TutorialEvent;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSTEventSource;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -22,38 +21,38 @@ namespace GameScript { namespace Internal { class EventRegistrationObjectList; }
 
 namespace GameScript {
 
-class MenuEventHandler : public BSTSingletonSDM<GameScript::MenuEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<LooksMenuEvent>, public BSTEventSink<TutorialEvent> {
-    MenuEventHandler(const GameScript::MenuEventHandler &);
+class MenuEventHandler : public BSTSingletonSDM<MenuEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<LooksMenuEvent>, public BSTEventSink<TutorialEvent> {
+    MenuEventHandler(const MenuEventHandler &);
 public:
     MenuEventHandler();
     virtual ~MenuEventHandler();
     void RegisterForAllGameEvents();
     void UnregisterForAllGameEvents();
     void DropAllRunningData();
-    bool SaveGame(const BSScript::IVMSaveLoadInterface & aSaveLoadInterface, const BSScript::IHandleReaderWriter & aHandleReaderWriter, BSStorage & arStorage) const;
-    bool LoadGame(const BSScript::IVMSaveLoadInterface & aSaveLoadInterface, const BSScript::IHandleReaderWriter & aHandleReaderWriter, const BSStorage & aStorage, unsigned short aLoadedVersion, bool & arDataValid);
-    void RegisterForMenuOpenCloseEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject, const BSFixedString & arMenuName);
-    void UnregisterForMenuOpenCloseEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject, const BSFixedString & arMenuName);
-    void UnregisterForAllMenuOpenCloseEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject);
-    void RegisterForLooksMenuEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject);
-    void UnregisterForLooksMenuEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject);
-    void RegisterForTutorialEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject, const BSFixedString & arEventName);
-    void UnregisterForTutorialEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject, const BSFixedString & arEventName);
-    void UnregisterForAllTutorialEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject);
-    bool ValidMenuName(const BSFixedString & arMenuName);
+    bool SaveGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter, BSStorage &arStorage) const;
+    bool LoadGame(const BSScript::IVMSaveLoadInterface &aSaveLoadInterface, const BSScript::IHandleReaderWriter &aHandleReaderWriter, const BSStorage &aStorage, unsigned short aLoadedVersion, bool &arDataValid);
+    void RegisterForMenuOpenCloseEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, const BSFixedString &arMenuName);
+    void UnregisterForMenuOpenCloseEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, const BSFixedString &arMenuName);
+    void UnregisterForAllMenuOpenCloseEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
+    void RegisterForLooksMenuEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
+    void UnregisterForLooksMenuEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
+    void RegisterForTutorialEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, const BSFixedString &arEventName);
+    void UnregisterForTutorialEvent(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject, const BSFixedString &arEventName);
+    void UnregisterForAllTutorialEvents(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
+    bool ValidMenuName(const BSFixedString &arMenuName);
     virtual BSEventNotifyControl ProcessEvent(const TutorialEvent &, BSTEventSource<TutorialEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const LooksMenuEvent &, BSTEventSource<LooksMenuEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
-    void DumpEventInformationToLog(const char * apLinePrefix, unsigned __int64 aObject, const BSFixedString & aScriptName, BSScript::ErrorLogger & arLogger) const;
+    void DumpEventInformationToLog(const char *apLinePrefix, unsigned __int64 aObject, const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
 private:
-    GameScript::MenuEventHandler & operator=(const GameScript::MenuEventHandler &);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x20
-    BSSpinLock MenuOpenCloseLock;  // 0x28
-    BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> MenuOpenCloseEvents;  // 0x30
-    BSSpinLock LooksMenuEventLock;  // 0x60
-    BSTArray<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> LooksMenuEventListeners;  // 0x68
-    BSSpinLock TutorialEventLock;  // 0x80
-    BSTHashMap<BSFixedString, BSTSmartPointer<GameScript::Internal::EventRegistrationObjectList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> TutorialEventListeners;  // 0x88
+    MenuEventHandler &operator=(const MenuEventHandler &);
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
+    BSSpinLock MenuOpenCloseLock;
+    BSTHashMap<BSFixedString, BSTSmartPointer<Internal::EventRegistrationObjectList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> MenuOpenCloseEvents;
+    BSSpinLock LooksMenuEventLock;
+    BSTArray<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> LooksMenuEventListeners;
+    BSSpinLock TutorialEventLock;
+    BSTHashMap<BSFixedString, BSTSmartPointer<Internal::EventRegistrationObjectList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> TutorialEventListeners;
 };
 
 }  // namespace GameScript

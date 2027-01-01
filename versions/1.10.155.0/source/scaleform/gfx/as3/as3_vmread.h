@@ -19,9 +19,9 @@ public:
     StackReader(Scaleform::GFx::AS3::VM &);
     void CheckObject(const Scaleform::GFx::AS3::Value &) const;
 protected:
-    Scaleform::GFx::AS3::VM & GetVM() const;
+    Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
     const Scaleform::GFx::AS3::ValueStack & GetOpStack() const;
-    Scaleform::GFx::AS3::ValueStack & GetOpStack();
+    Scaleform::GFx::AS3::ValueStack & GetOpStack() { return OpStack; }
     void PopBack(unsigned __int64);
     void PopBack();
     void PopBack2();
@@ -42,7 +42,7 @@ struct ReadArgs : public Scaleform::GFx::AS3::StackReader {
     typedef Scaleform::GFx::AS3::ReadArgs SelfType;
     ReadArgs(Scaleform::GFx::AS3::VM &, unsigned long);
     const Scaleform::GFx::AS3::Value * GetCallArgs() const;
-    unsigned int GetCallArgsNum() const;
+    unsigned int GetCallArgsNum() const { return ArgNum; }
 private:
     Scaleform::GFx::AS3::ReadArgs & operator=(const Scaleform::GFx::AS3::ReadArgs &);
     const unsigned int ArgNum;  // 0x10

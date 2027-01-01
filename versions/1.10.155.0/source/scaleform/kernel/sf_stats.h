@@ -192,7 +192,7 @@ public:
     Scaleform::StatBag & operator=(const Scaleform::StatBag &);
     void UpdateGroups();
     bool GetStat(Scaleform::StatInfo *, unsigned int) const;
-    bool AddStat(unsigned int, const Scaleform::Stat &);
+    bool AddStat(unsigned int, const Scaleform::Stat &) { return false; }
     void SetMin(const Scaleform::StatBag &);
     bool SetMin(unsigned int, Scaleform::Stat *);
     void SetMax(const Scaleform::StatBag &);

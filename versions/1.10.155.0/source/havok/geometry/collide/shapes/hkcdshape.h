@@ -1,6 +1,7 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -48,14 +49,9 @@ struct hkcdShapeType {
         MAX_PPU_SHAPE_TYPE = 35,
         ALL_SHAPE_TYPES = -1,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdShapeType);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
 };
 
 struct hkcdShapeDispatchType {
@@ -67,14 +63,9 @@ struct hkcdShapeDispatchType {
         USER,
         NUM_DISPATCH_TYPES,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdShapeDispatchType);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
 };
 
 struct hkcdShapeInfoCodecType {
@@ -83,14 +74,9 @@ struct hkcdShapeInfoCodecType {
         UFM358,
         MAX_NUM_CODECS = 16,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
-    static const hkInternalClassMember Members[0];
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdShapeInfoCodecType);
+    static const hkClass &staticClass();
+    static const hkInternalClassMember Members[];
 };
 
 class hkcdShape : public hkReferencedObject {
@@ -98,21 +84,16 @@ public:
     typedef hkcdShapeType::ShapeTypeEnum ShapeType;
     typedef hkcdShapeDispatchType::ShapeDispatchTypeEnum DispatchType;
     typedef hkcdShapeInfoCodecType::ShapeInfoCodecTypeEnum ShapeInfoCodecType;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdShape);
+    static const hkClass &staticClass();
     hkcdShape(hkFinishLoadedObjectFlag);
     hkcdShape();
     hkcdShape(hkcdShapeType::ShapeTypeEnum);
     hkcdShapeType::ShapeTypeEnum getType() const;
     void setType(hkcdShapeType::ShapeTypeEnum);
-    static const hkInternalClassMember Members[0];
-    hkEnum<hkcdShapeType::ShapeTypeEnum, unsigned char> m_type;  // 0x10
-    hkEnum<hkcdShapeDispatchType::ShapeDispatchTypeEnum, unsigned char> m_dispatchType;  // 0x11
-    unsigned char m_bitsPerKey;  // 0x12
-    hkEnum<hkcdShapeInfoCodecType::ShapeInfoCodecTypeEnum, unsigned char> m_shapeInfoCodecType;  // 0x13
+    static const hkInternalClassMember Members[];
+    hkEnum<hkcdShapeType::ShapeTypeEnum, unsigned char> m_type;
+    hkEnum<hkcdShapeDispatchType::ShapeDispatchTypeEnum, unsigned char> m_dispatchType;
+    unsigned char m_bitsPerKey;
+    hkEnum<hkcdShapeInfoCodecType::ShapeInfoCodecTypeEnum, unsigned char> m_shapeInfoCodecType;
 };

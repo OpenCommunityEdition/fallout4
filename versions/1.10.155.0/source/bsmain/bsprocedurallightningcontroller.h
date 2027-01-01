@@ -41,7 +41,7 @@ public:
         INTERP_ARCOFFSET,
         INTERPOLATOR_COUNT,
     };
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSProceduralLightningController * apDest, NiCloningProcess & arCloning);
     virtual void LoadBinary(NiStream & arStream);

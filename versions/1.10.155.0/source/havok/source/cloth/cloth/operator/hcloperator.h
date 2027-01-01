@@ -25,15 +25,10 @@ public:
     virtual unsigned int _prepareStepTempMemory(const hclWorld *, const hclClothInstance *, void *) const;
     virtual unsigned int _getOperatorTempMemorySize(const hclClothInstance *) const;
     virtual unsigned int _prepareOperatorTempMemory(const hclClothInstance *, void *) const;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclOperator);
     static const hkClass & staticClass();
-    hclOperator(hkFinishLoadedObjectFlag);
-    hclOperator(hclOperatorType);
+    hclOperator(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
+    hclOperator(hclOperatorType type) : m_type(type) {}
     virtual ~hclOperator();
     hclOperatorType getType() const;
     static const hkInternalClassMember Members[0];

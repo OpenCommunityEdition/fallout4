@@ -16,7 +16,9 @@ class IProcedureTreeExecState;
 class PathingRequest;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSProcedureOrbit : public BGSProcedureTyped<BGSProcedureBase, &kProcedureOrbitParamTypes> {
+extern const BGSProcedureParamInfo kProcedureOrbitParamTypes[];
+
+class BGSProcedureOrbit : public BGSProcedureTyped<BGSProcedureBase, kProcedureOrbitParamTypes> {
 public:
     BGSProcedureOrbit();
     virtual ~BGSProcedureOrbit();

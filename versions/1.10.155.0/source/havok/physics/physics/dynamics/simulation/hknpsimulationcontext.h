@@ -1,6 +1,7 @@
 #pragma once
-#include "havok/source/common/base/container/blockstream/hkblockstream.h"
-#include "havok/source/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 
 class hkBlockStreamAllocator;
 class hkCommand;
@@ -14,27 +15,22 @@ struct hknpStepInput;
 class hknpSimulationContext {
 public:
     static int getCurrentThreadNumber();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSimulationContext);
     void init(hknpWorld *, const hknpStepInput &, hkBlockStreamAllocator *);
     void clear();
-    int getNumCpuThreads() const;
+    int getNumCpuThreads() const { return m_numCpuThreads; }
     int getNumSpuThreads() const;
     int getNumThreads() const;
-    hknpSimulationThreadContext * getThreadContext(int);
-    hknpSimulationThreadContext * getThreadContext();
+    hknpSimulationThreadContext *getThreadContext(int);
+    hknpSimulationThreadContext *getThreadContext();
     void dispatchCommands(hkPrimaryCommandDispatcher *);
     void dispatchPostCollideCommands(hkPrimaryCommandDispatcher *, hknpEventDispatcher *);
-    hkTaskGraph * m_taskGraph;  // 0x0
+    hkTaskGraph *m_taskGraph;
 private:
-    int m_numCpuThreads;  // 0x8
-    int m_numSpuThreads;  // 0xc
-    hknpSimulationThreadContext m_threadContexts[12];  // 0x10
-    hknpCommandGrid m_commandGrid;  // 0x2e90
-    hkBlockStream<hkCommand> m_deferredCommandStream;  // 0x2ea0
-    hkThreadLocalBlockStreamAllocator * m_deferredCommandStreamAllocator;  // 0x2fa0
+    int m_numCpuThreads;
+    int m_numSpuThreads;
+    hknpSimulationThreadContext m_threadContexts[12];
+    hknpCommandGrid m_commandGrid;
+    hkBlockStream<hkCommand> m_deferredCommandStream;
+    hkThreadLocalBlockStreamAllocator *m_deferredCommandStreamAllocator;
 };

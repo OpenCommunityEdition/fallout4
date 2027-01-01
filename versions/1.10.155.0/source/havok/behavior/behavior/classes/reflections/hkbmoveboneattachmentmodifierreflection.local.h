@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbMoveBoneAttachmentModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbMoveBoneAttachmentModifier_DefaultStruct {
     int m_activateEventId;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

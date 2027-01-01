@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
 template <class T, template <class> class U> class BSTList;
 template <class T> class BSTListConstIterator;

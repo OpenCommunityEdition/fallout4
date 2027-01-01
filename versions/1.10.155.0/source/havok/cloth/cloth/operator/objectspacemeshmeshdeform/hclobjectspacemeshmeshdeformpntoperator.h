@@ -14,15 +14,13 @@ struct hkInternalClassMember;
 
 class hclObjectSpaceMeshMeshDeformPNTOperator : public hclObjectSpaceMeshMeshDeformOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclObjectSpaceMeshMeshDeformPNTOperator);
     static const hkClass & staticClass();
-    hclObjectSpaceMeshMeshDeformPNTOperator(hkFinishLoadedObjectFlag);
-    hclObjectSpaceMeshMeshDeformPNTOperator();
+
+    hclObjectSpaceMeshMeshDeformPNTOperator(hkFinishLoadedObjectFlag flag)
+        : hclObjectSpaceMeshMeshDeformOperator(flag), m_localPNTs(flag), m_localUnpackedPNTs(flag) {}
+
+    hclObjectSpaceMeshMeshDeformPNTOperator() : hclObjectSpaceMeshMeshDeformOperator(HCL_OPERATOR_OBJECTSPACE_MESH_MESH_DEFORM_PNT) {}
     virtual ~hclObjectSpaceMeshMeshDeformPNTOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

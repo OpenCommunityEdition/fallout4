@@ -1,6 +1,7 @@
 #pragma once
 #include <emmintrin.h>
 #include "havok/common/base/math/header/hkmathheaderconstantdefinitions.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkHalf;
 class hkSimdDouble64;
@@ -8,15 +9,15 @@ class hkVector4dComparison;
 
 namespace hkCompileError {
 
-template <int T>
+template <int N>
 struct HK_SIMDDOUBLE_TEMPLATE_CONFIGURATION_NOT_IMPLEMENTED {
 };
 
-template <int T>
+template <int N>
 struct HK_SIMDDOUBLE_ILLEGAL_DIMENSION_USED {
 };
 
-template <int T>
+template <int N>
 struct HK_SIMDDOUBLE_ILLEGAL_CONSTANT_REQUEST {
 };
 
@@ -24,12 +25,7 @@ struct HK_SIMDDOUBLE_ILLEGAL_CONSTANT_REQUEST {
 
 class hkSimdDouble64 {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSimdDouble64);
     static const hkSimdDouble64 convert(const __m128d &);
     static hkSimdDouble64 fromFloat(const double &);
     static hkSimdDouble64 fromHalf(const hkHalf &);
@@ -44,7 +40,7 @@ public:
     void setFromUint8(const unsigned char &);
     void setFromInt32(const int &);
     void setZero();
-    double getReal() const;
+    double getReal() const { return m_real.m128d_f64[0]; }
     void storeSaturateInt32(int *) const;
     void storeSaturateUint16(unsigned short *) const;
     static const hkSimdDouble64 getConstant(hkVectorConstant);
@@ -118,5 +114,5 @@ public:
     const hkSimdDouble64 sqrtInverse() const;
     void setReciprocal(const hkSimdDouble64 &);
     const hkSimdDouble64 reciprocal() const;
-    __m128d m_real;  // 0x0
+    __m128d m_real;
 };

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbGeneratorTransitionEffect_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbGeneratorTransitionEffect_DefaultStruct {
     signed char m_syncToGeneratorStartTime;  // 0x3c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

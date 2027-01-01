@@ -3,16 +3,16 @@
 namespace hkTgaDecoderImpl {
 
 struct TargaHeader {
-    unsigned char IDLength;  // 0x0
-    unsigned char ColormapType;  // 0x1
-    unsigned char ImageType;  // 0x2
-    unsigned char ColormapSpecification[5];  // 0x3
-    unsigned short XOrigin;  // 0x8
-    unsigned short YOrigin;  // 0xa
-    unsigned short ImageWidth;  // 0xc
-    unsigned short ImageHeight;  // 0xe
-    unsigned char PixelDepth;  // 0x10
-    unsigned char ImageDescriptor;  // 0x11
+    unsigned char IDLength;
+    unsigned char ColormapType;
+    unsigned char ImageType;
+    unsigned char ColormapSpecification[5];
+    unsigned short XOrigin;
+    unsigned short YOrigin;
+    unsigned short ImageWidth;
+    unsigned short ImageHeight;
+    unsigned char PixelDepth;
+    unsigned char ImageDescriptor;
 };
 
 }  // namespace hkTgaDecoderImpl

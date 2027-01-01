@@ -1,48 +1,34 @@
 #pragma once
 #include "havok/common/base/math/vector/hksimddouble64.h"
 #include "havok/common/base/math/vector/hkvector4d.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkVector4dComparison;
 
 struct hkcdMathErrorBoundsCalculator {
     struct Scalar {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        void setAdd(const hkcdMathErrorBoundsCalculator::Scalar &, const hkcdMathErrorBoundsCalculator::Scalar &);
-        void setMul(const hkcdMathErrorBoundsCalculator::Scalar &, const hkcdMathErrorBoundsCalculator::Scalar &);
-        void setReciprocal(const hkcdMathErrorBoundsCalculator::Scalar &);
-        void setDiv(const hkcdMathErrorBoundsCalculator::Scalar &, const hkcdMathErrorBoundsCalculator::Scalar &);
-        hkSimdDouble64 m_val;  // 0x0
-        hkSimdDouble64 m_err;  // 0x10
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Scalar);
+        void setAdd(const Scalar &, const Scalar &);
+        void setMul(const Scalar &, const Scalar &);
+        void setReciprocal(const Scalar &);
+        void setDiv(const Scalar &, const Scalar &);
+        hkSimdDouble64 m_val;
+        hkSimdDouble64 m_err;
     };
     struct Vector {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        void set(const hkcdMathErrorBoundsCalculator::Scalar &, const hkcdMathErrorBoundsCalculator::Scalar &, const hkcdMathErrorBoundsCalculator::Scalar &, const hkcdMathErrorBoundsCalculator::Scalar &);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vector);
+        void set(const Scalar &, const Scalar &, const Scalar &, const Scalar &);
         void set(const hkVector4d &);
-        void setAdd(const hkcdMathErrorBoundsCalculator::Vector &, const hkcdMathErrorBoundsCalculator::Vector &);
-        void setMul(const hkcdMathErrorBoundsCalculator::Vector &, const hkcdMathErrorBoundsCalculator::Vector &);
-        void setNeg(const hkcdMathErrorBoundsCalculator::Vector &);
-        void setSub(const hkcdMathErrorBoundsCalculator::Vector &, const hkcdMathErrorBoundsCalculator::Vector &);
-        void setCross(const hkcdMathErrorBoundsCalculator::Vector &, const hkcdMathErrorBoundsCalculator::Vector &);
-        void setFlipSign(const hkcdMathErrorBoundsCalculator::Vector &, const hkVector4dComparison &);
-        hkVector4d m_val;  // 0x0
-        hkVector4d m_err;  // 0x20
+        void setAdd(const Vector &, const Vector &);
+        void setMul(const Vector &, const Vector &);
+        void setNeg(const Vector &);
+        void setSub(const Vector &, const Vector &);
+        void setCross(const Vector &, const Vector &);
+        void setFlipSign(const Vector &, const hkVector4dComparison &);
+        hkVector4d m_val;
+        hkVector4d m_err;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdMathErrorBoundsCalculator);
     static void ulp(const hkSimdDouble64 &, hkSimdDouble64 &);
     static void ulp(const hkVector4d &, hkVector4d &);
 };

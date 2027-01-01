@@ -25,7 +25,7 @@ public:
     LipSynchAnim(unsigned int aiNumFrames, int aiStartingFrame, unsigned int auiNumPhonemeTargets, float * apPhonemeStream, bool abHasGestures);
     LipSynchAnim(unsigned int aiNumFrames, int aiStartingFrame, unsigned int auiNumPhonemeTargets, bool abHasGestures);
     ~LipSynchAnim();
-    unsigned int QNumPhonemeTargets() const;
+    unsigned int QNumPhonemeTargets() const { return uiNumPhonemeTargets; }
     bool QHasGestures() const;
     static LipSynchAnim * LoadFromFile(const char * apFilename);
     static LipSynchAnim * LoadFromStream(BSIStream & arStream);
@@ -33,11 +33,11 @@ private:
     bool SaveToFile(BSOStream * apFilename, bool auiNumTargets, unsigned int abCompress, bool abFacegenDefault) const;
 public:
     bool SaveToFile(const char * apFilename, unsigned int auiNumTargets, bool abCompress, bool abFacegenDefault) const;
-    unsigned int GetNumFrames() const;
+    unsigned int GetNumFrames() const { return iNumFrames; }
     float GetLength() const;
     bool IsOldVersion() const;
     bool GetPhonemesForTime(float afTime, float * apDest, unsigned int auiNumChannels, SEX aeSex);
-    BSExternalAudioIO::ExternalLoad * QVoiceData();
+    BSExternalAudioIO::ExternalLoad * QVoiceData() { return &VoiceData; }
     const float * GetPhonemeFrame(int aiFrame) const;
     float * GetPhonemeFrame(int aiFrame);
     const float * GetModifierFrame(int aiFrame) const;

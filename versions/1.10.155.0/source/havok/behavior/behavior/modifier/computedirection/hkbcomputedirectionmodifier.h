@@ -15,14 +15,9 @@ struct hkInternalClassMember;
 
 class hkbComputeDirectionModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbComputeDirectionModifier);
     static const hkClass & staticClass();
-    hkbComputeDirectionModifier(hkFinishLoadedObjectFlag);
+    hkbComputeDirectionModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     hkbComputeDirectionModifier(const hkbComputeDirectionModifier &);
     hkbComputeDirectionModifier();
     virtual void activate(const hkbContext &);

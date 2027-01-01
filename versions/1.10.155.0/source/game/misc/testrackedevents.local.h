@@ -35,16 +35,16 @@ namespace TravelMarkerStateChange { struct Event; }
 namespace Trespass { struct Event; }
 namespace Workshop { struct ItemPlacedEvent; struct ItemScrappedEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 class MiscStatIncrementer : public BSTEventSink<T> {
-    MiscStatIncrementer(const `anonymous-namespace'::MiscStatIncrementer<T> &);
+    MiscStatIncrementer(const MiscStatIncrementer<T> &);
 public:
     MiscStatIncrementer(const BSFixedString &, bool);
     virtual BSEventNotifyControl ProcessEvent(const T &, BSTEventSource<T> *);
 private:
-    `anonymous-namespace'::MiscStatIncrementer<T> & operator=(const `anonymous-namespace'::MiscStatIncrementer<T> &);
+    MiscStatIncrementer<T> & operator=(const MiscStatIncrementer<T> &);
     const BSFixedString & rStatID;
     bool bShouldSendUpdateEvent;
 };
@@ -173,4 +173,4 @@ struct LocationDiscoveryMiscStatHandler : public BSTEventSink<TravelMarkerStateC
     virtual BSEventNotifyControl ProcessEvent(const TravelMarkerStateChange::Event &, BSTEventSource<TravelMarkerStateChange::Event> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

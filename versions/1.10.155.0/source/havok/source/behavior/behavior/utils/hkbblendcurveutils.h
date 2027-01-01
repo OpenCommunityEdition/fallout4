@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 struct hkInternalClassMember;
@@ -11,12 +12,7 @@ public:
         BLEND_CURVE_LINEAR_TO_SMOOTH,
         BLEND_CURVE_SMOOTH_TO_LINEAR,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBlendCurveUtils);
     static const hkClass & staticClass();
     static float evaluateBlendCurve(int, float);
     static float computeFractionOfRemaining(int, float, float);

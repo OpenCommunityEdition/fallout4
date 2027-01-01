@@ -13,10 +13,10 @@ template <class T, class U> struct BSTDefaultScatterTable;
 
 class BSTempEffectSPG : public BSTempEffect {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSTempEffectSPG();
     virtual ~BSTempEffectSPG();
-    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_SPG; }
     virtual void Detach();
     virtual bool Update(float afTimeDelta);
     static void FadeInSPG(BGSShaderParticleGeometryData * apData, float afFadeInTime);
@@ -25,8 +25,16 @@ public:
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
 protected:
-    void StartFadeIn(float afTime);
-    void StartFadeOut(float afTime);
+    void StartFadeIn(float afTime) {
+        fTotalFadeTime = afTime;
+        fFadeTime = 0;
+        bFadeIn = true;
+    }
+    void StartFadeOut(float afTime) {
+        fTotalFadeTime = afTime;
+        fFadeTime = 0;
+        bFadeIn = false;
+    }
     void CreateGeometry();
     void KeepVisible();
 public:

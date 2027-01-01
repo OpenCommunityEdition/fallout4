@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AttenIndexPair {
     AttenIndexPair();
@@ -8,4 +8,4 @@ struct AttenIndexPair {
     float fVolume;  // 0x4
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

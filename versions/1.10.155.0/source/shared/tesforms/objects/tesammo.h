@@ -27,19 +27,19 @@ struct AMMO_DATA;
 template <class T> class NiPointer;
 
 struct AMMO_DATA {
-    BGSProjectile * pProjectile;  // 0x0
-    unsigned int uiHealth;  // 0x8
-    unsigned char cFlags;  // 0xc
-    float fDamage;  // 0x10
+    BGSProjectile *pProjectile;
+    unsigned int uiHealth;
+    unsigned char cFlags;
+    float fDamage;
 };
 
 struct AMMO_SAVE_DATA {
-    AMMO_SAVE_DATA(const AMMO_DATA & arData);
+    AMMO_SAVE_DATA(const AMMO_DATA &arData);
     AMMO_SAVE_DATA();
-    unsigned int uiProjectile;  // 0x0
-    unsigned char cFlags;  // 0x4
-    float fDamage;  // 0x8
-    unsigned int uiHealth;  // 0xc
+    unsigned int uiProjectile;
+    unsigned char cFlags;
+    float fDamage;
+    unsigned int uiHealth;
 };
 
 class TESAmmo : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon, public BGSMessageIcon, public TESValueForm, public BGSDestructibleObjectForm, public BGSPickupPutdownSounds, public TESDescription, public BGSKeywordForm, public TESWeightForm {
@@ -47,41 +47,41 @@ public:
     TESAmmo();
     virtual ~TESAmmo();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d, bool aDeepCopy);
-    virtual BGSKeyword * GetDefaultKeyword() const;
-    BGSProjectile * GetProjectile() const;
-    void SetProjectile(BGSProjectile * apProjectile);
-    float QDamage() const;
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d, bool aDeepCopy);
+    virtual BGSKeyword *GetDefaultKeyword() const;
+    BGSProjectile *GetProjectile() const { return data.pProjectile; }
+    void SetProjectile(BGSProjectile *apProjectile) { data.pProjectile = apProjectile; }
+    float QDamage() const { return data.fDamage; }
     void SetDamage(float);
     bool GetIgnoreResist();
     void SetIgnoreResist(bool);
     virtual bool GetPlayable(const TBO_InstanceData *) const;
     bool GetIsPlayable() const;
     void SetIsPlayable(bool);
-    bool HasCountBased3D() const;
+    bool HasCountBased3D() const { return (data.cFlags >> 2) & 1; }
     void SetHasCountBased3D(bool);
-    virtual bool QSupportsCountPerInstance() const;
-    unsigned int QHealth() const;
+    virtual bool QSupportsCountPerInstance() const { return true; }
+    unsigned int QHealth() const { return data.uiHealth; }
     void SetHealth(unsigned int);
-    const char * GetShortDesc();
+    const char *GetShortDesc() { return ShortDesc.QString(); }
     void SetShortDesc(const char *);
-    TESModel & QShellCasing();
-    static unsigned int GetInventoryAmmoTotal(TESObjectREFR & arRef, TESAmmo * apAmmo);
-    static bool GetReloadsWithAmmoRef(const TESAmmo * apAmmo);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void HandleRemoveItemFromContainer(TESObjectREFR * apOwnerRef);
+    TESModel &QShellCasing() { return ShellCasing; }
+    static unsigned int GetInventoryAmmoTotal(TESObjectREFR &arRef, TESAmmo *apAmmo);
+    static bool GetReloadsWithAmmoRef(const TESAmmo *apAmmo);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void HandleRemoveItemFromContainer(TESObjectREFR *apOwnerRef);
     virtual unsigned int GetFilledSlotsImpl() const;
     virtual float GetDesirability(TBO_InstanceData *, const TESForm *) const;
 protected:
-    AMMO_DATA * GetData();
+    AMMO_DATA *GetData();
     virtual void ClearData();
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = AMMO_ID;
 private:
-    AMMO_DATA data;  // 0x160
-    BGSLocalizedString ShortDesc;  // 0x178
-    TESModel ShellCasing;  // 0x180
+    AMMO_DATA data;
+    BGSLocalizedString ShortDesc;
+    TESModel ShellCasing;
 };

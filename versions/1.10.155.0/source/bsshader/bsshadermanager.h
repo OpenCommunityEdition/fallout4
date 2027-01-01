@@ -211,7 +211,7 @@ public:
     static void CreateTangentSpaceSimple(BSGeometry *, bool);
     static void (*GetShaderErrorCallback())(const char *, const NiAVObject *);
     static void SetShaderErrorCallback(void (*apErrorFunc)(const char *, const NiAVObject *));
-    static void ReportError(const char * apErrorString, const NiAVObject * apObject);
+    static void ReportError(const char * apErrorString, const NiAVObject * apObject) {}
     static void GarbageCollectorAdd(NiAVObject * apObject);
     static void SetGarbageCollectorAddCallback(void (*apGarbageFunc)(NiAVObject *));
     static bool QGarbageCollectorCallbackSet();
@@ -222,20 +222,20 @@ public:
     static unsigned int GetFrameCount();
     static void SetStencilRenderTarget(unsigned int);
     static unsigned int QStencilRenderTarget();
-    static BSShaderManager::State & QState();
+    static BSShaderManager::State & QState() { return St; }
     static bool GetInterior();
     static void SetInterior(bool abIsInterior);
     static float GetWindMagnitude();
-    static void SetWindMagnitude(float afMagnitude);
-    static float GetWindAngle();
-    static void SetWindAngle(float afAngleInRad);
-    static float GetWindMinSpeed();
-    static void SetWindMinSpeed(float afMinSpeed);
-    static float GetWindMaxSpeed();
-    static void SetWindMaxSpeed(float afMaxSpeed);
-    static float GetWindFrequency();
-    static void SetWindFrequency(float afFrequency);
-    static float GetWindShaderMultiplier();
+    static void SetWindMagnitude(float afMagnitude) { fWindMagnitude = afMagnitude; }
+    static float GetWindAngle() { return fWindAngle; }
+    static void SetWindAngle(float afAngleInRad) { fWindAngle = afAngleInRad; }
+    static float GetWindMinSpeed() { return fWindMinSpeed; }
+    static void SetWindMinSpeed(float afMinSpeed) { fWindMinSpeed = afMinSpeed; }
+    static float GetWindMaxSpeed() { return fWindMaxSpeed; }
+    static void SetWindMaxSpeed(float afMaxSpeed) { fWindMaxSpeed = afMaxSpeed; }
+    static float GetWindFrequency() { return fWindFrequency; }
+    static void SetWindFrequency(float afFrequency) { fWindFrequency = afFrequency; }
+    static float GetWindShaderMultiplier() { return 3e+02f; }
     static unsigned int QPipboyScreenTarget();
     static void SetPipboyScreenTarget(unsigned int auiTarget);
     static NiTexture * QPipboyFXTexture();
@@ -256,9 +256,9 @@ public:
     static void GetTexture(const char * apFilename, bool abCheckHardDrive, NiPointer<NiTexture> & aspTexture, bool abCubeMap, bool abSRGB, bool abAllowDegrade);
     static bool ReloadTexture(const char * apFilename);
     static void SetRenderMode(unsigned int auiRenderMode);
-    static bool IsDepthRenderMode(unsigned int auiMode);
-    static bool IsSilhouetteRenderMode(unsigned int auiRenderMode);
-    static unsigned int GetRenderMode();
+    static bool IsDepthRenderMode(unsigned int auiMode) { return auiMode + 4294967283 <= 4; }
+    static bool IsSilhouetteRenderMode(unsigned int auiRenderMode) { return auiRenderMode + 4294967274 <= 1; }
+    static unsigned int GetRenderMode() { return usRenderMode; }
     static void SetDebugMode(BSShaderManager::etRenderMode aeDebugMode);
     static void SetDebugChannels(unsigned int auiWriteMask);
     static BSShaderManager::etRenderMode GetDebugMode();
@@ -280,7 +280,7 @@ public:
     static void SetTintMipMaps(bool);
     static bool GetTintMipMaps();
     static void SetUseDirectionalMaterials(bool);
-    static bool QUseDirectionalMaterials();
+    static bool QUseDirectionalMaterials() { return bDirectionalMaterial; }
     static void UpdateSLIMode();
     static int GetSelfIllumCount();
     static void SetSelfIllumCount(int);
@@ -291,18 +291,18 @@ public:
     static void SetLoadedRange(tagRECT * apLoadedRect);
     static NiColorA * GetLoadedRange();
     static void ClearAllRenderPasses();
-    static bool GetFullScreenMotionBlur();
+    static bool GetFullScreenMotionBlur() { return true; }
     static void SetFullScreenMotionBlurVATS(bool);
     static void AddMotionBluredObject();
     static void RemoveMotionBluredObject();
-    static void ResetMotionBluredObject();
+    static void ResetMotionBluredObject() { iObjectMotionBlurCount = 0; }
     static bool AreThereMotionBlurredObjects();
     static BSShaderAccumulator * GetCurrentAccumulator();
     static void SetCurrentAccumulator(BSShaderAccumulator * apAccum);
     static void RecursiveSetForcedDarkness(NiAVObject * apObj, float afForcedDarkness);
     static void ClearAllShaderPassStages();
     static void SetFOV(float afFOV);
-    static void SetUseHardDriveCache(bool abUseCache);
+    static void SetUseHardDriveCache(bool abUseCache) { bUseHardDriveCache = abUseCache; }
     static bool GetUseHardDriveCache();
     static void ForceDisableSSRGodraysDirLight(bool abDisableSSR, bool abDisableGodrays, bool abDisableDirLight);
     static void ResetForceDisable();

@@ -21,7 +21,9 @@ template <class T> class BSTPointDefaultOps;
 class BSUtilities {
 public:
     static void SetAlwaysDraw(NiAVObject * apObject);
-    static NiAVObject * GetObjectByName(NiAVObject * apScene, const BSFixedString & aName);
+    static NiAVObject * GetObjectByName(NiAVObject * apScene, const BSFixedString & aName) {
+        return GetObjectByName(apScene, aName, true, true);
+    }
     static NiAVObject * GetObjectByName(NiAVObject * apScene, const BSFixedString & aName, bool bTestScenegraph, bool abDefer);
     static void ProcessSelectiveUpdate(NiAVObject * apObject);
     static void GetRotationZToVector(const NiPoint3A & apVector, NiMatrix3 & arResult);
@@ -42,8 +44,8 @@ public:
     static BSFlattenedBoneTree * GetFlattenedBoneTree(NiAVObject * apObj);
     static void NonUniformScaleAVObject(NiMatrix3 & arRot, float afXMult, float afYMult, float afZMult);
     static void ApplyTransformToVerticesAndNormals(const NiTransform & aTrans, unsigned int aiVertCount, NiPoint3 * apInVerts, NiPoint3 * apOutVerts, NiPoint3 * apInNorms, NiPoint3 * apOutNorms);
-    static const char * GetLocalAppDataPath();
-    static const char * GetPersonalPath();
+    static const char * GetLocalAppDataPath() { return &*BSUtilities::pLocalAppDataPath; }
+    static const char * GetPersonalPath() { return &*BSUtilities::pPersonalPath; }
     static void SetLocalAppDataPath(const char * apPath);
     static void SetPersonalPath(const char * apPath);
 protected:

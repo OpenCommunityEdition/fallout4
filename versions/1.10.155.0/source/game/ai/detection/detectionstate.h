@@ -22,10 +22,10 @@ public:
     bool Q360LOS() const;
     ACTOR_LOS_LOCATION QLOSLocation() const;
     AITimeStamp QLast360LOSTimeStamp() const;
-    const NiPoint3 & QLast360LOSLocation() const;
-    const NiPoint3 & QLastVisibleLocation() const;
+    const NiPoint3 & QLast360LOSLocation() const { return Last360LOSLocation; }
+    const NiPoint3 & QLastVisibleLocation() const { return LastVisibleLocation; }
     AITimeStamp QLastDetectedTimeStamp() const;
-    const NiPoint3 & QLastDetectedLocation() const;
+    const NiPoint3 & QLastDetectedLocation() const { return LastDetectedLocation; }
     AITimeStamp QDetectionRunTimeStamp() const;
     NiPoint3 QDetectedEventLocation() const;
     void SetDetectionData(DetectionLevels aDetectionLevel, DETECTION_TYPE aeDetectionType, bool abLOS, bool ab360LOS, ACTOR_LOS_LOCATION aeLOSLocation, const NiPoint3 & arTargetLocation, const NiPoint3 & arDetectedLocation, const NiPoint3 & arVisibleLocation);

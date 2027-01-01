@@ -15,20 +15,20 @@ public:
     bhkMultithreadedSystem();
     ~bhkMultithreadedSystem();
     void AcquireMTResources(bool abLargerSPUBufferSize);
-    hkJobQueue * QJobQueue() const;
-    hkThreadPool * QThreadPool() const;
+    hkJobQueue *QJobQueue() const;
+    hkThreadPool *QThreadPool() const { return pJobThreadPool; }
     bool IsInitialized() const;
     int QNumThreads() const;
-    BSJobs::JobList * QJobList();
+    BSJobs::JobList *QJobList() { return pJobList; }
     void WaitJobsComplete();
     unsigned int QMaxNumHavokJobThreads() const;
 private:
-    void InitMTSystem(const unsigned int & arIdToAcquireFor, bool abLargerSPUBufferSize);
+    void InitMTSystem(const unsigned int &arIdToAcquireFor, bool abLargerSPUBufferSize);
     void QuitMTSystem();
-    SettingT<INISettingCollection> iNumThreads;  // 0x8
-    unsigned int uiMTResourceOwner;  // 0x20
-    hkJobQueue * pJobQueue;  // 0x28
-    hkThreadPool * pJobThreadPool;  // 0x30
-    BSEventFlag JobsComplete;  // 0x38
-    BSJobs::JobList * pJobList;  // 0x40
+    SettingT<INISettingCollection> iNumThreads;
+    unsigned int uiMTResourceOwner;
+    hkJobQueue *pJobQueue;
+    hkThreadPool *pJobThreadPool;
+    BSEventFlag JobsComplete;
+    BSJobs::JobList *pJobList;
 };

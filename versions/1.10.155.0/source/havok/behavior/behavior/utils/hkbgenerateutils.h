@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
@@ -13,23 +14,13 @@ struct hkbSceneCharacters;
 
 struct hkbSceneCharacters {
     struct SceneCharacterInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SceneCharacterInfo);
         hkbCharacter * m_character;  // 0x0
         hkbGeneratorOutput * m_generatorOutput;  // 0x8
         hkbContext * m_context;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbSceneCharacters();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbSceneCharacters);
+    hkbSceneCharacters() : m_isPhysicsUpdated(false) {}
     hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> m_characterOutputs;  // 0x0
     hkArray<hkbSceneCharacters::SceneCharacterInfo *, hkContainerHeapAllocator> m_characterInfos;  // 0x10
     bool m_isPhysicsUpdated;  // 0x20

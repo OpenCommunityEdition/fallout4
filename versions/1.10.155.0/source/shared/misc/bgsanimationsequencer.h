@@ -18,7 +18,7 @@ public:
     ~BGSAnimationSequencer();
     static bool EvaluateSequence(BGSActionData & arData);
     static BGSActionData * TriggerNextAnim(const BSAnimationGraphEvent & arEventC, BSTEventSource<BSAnimationGraphEvent> * apSource);
-    unsigned int QNumSequences();
+    unsigned int QNumSequences() { return uiNumSequences; }
 private:
     BGSActionData * Do_TriggerNextAnim(const BSFixedString & arEvent);
     static bool AnimNameFromEndEvent(const BSFixedString & arEvent, BSFixedString & arAnimEvent);

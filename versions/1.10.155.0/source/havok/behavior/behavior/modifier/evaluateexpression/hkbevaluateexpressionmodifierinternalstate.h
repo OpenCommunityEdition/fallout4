@@ -11,14 +11,9 @@ struct hkInternalClassMember;
 class hkbEvaluateExpressionModifierInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbEvaluateExpressionModifierInternalState(hkFinishLoadedObjectFlag);
-    hkbEvaluateExpressionModifierInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEvaluateExpressionModifierInternalState);
+    hkbEvaluateExpressionModifierInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_internalExpressionsData(flag) {}
+    hkbEvaluateExpressionModifierInternalState() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator> m_internalExpressionsData;  // 0x10
 };

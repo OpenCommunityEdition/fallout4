@@ -26,18 +26,22 @@ public:
     void Clear3D();
     virtual bool ShouldHandleEvent(const InputEvent * apEvent);
     virtual void HandleEvent(const ButtonEvent * apEvent);
-    bool QCameraOverride() const;
-    void SetCameraOverride(bool abEnable);
-    void SetCameraPitchOverride(bool abEnable);
+    bool QCameraOverride() const { return bCameraOverride; }
+    void SetCameraOverride(bool abEnable) { bCameraOverride = abEnable; }
+    void SetCameraPitchOverride(bool abEnable) { bCameraPitchOverride = abEnable; }
     float GetCameraPitchFromNode() const;
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual void Revert(BGSLoadFormBuffer *);
-    float QSittingRotation();
-    void SetSittingRotation(float afNewRotation);
+    float QSittingRotation() { return fSittingRotation; }
+    void SetSittingRotation(float afNewRotation) { fSittingRotation = afNewRotation; }
     float QSittingPitch();
-    void SetSittingPitch(float afValue);
-    void GetDampeningOffset(NiPoint3 & arOffset) const;
+    void SetSittingPitch(float afValue) { fSittingPitch = afValue; }
+    void GetDampeningOffset(NiPoint3 & arOffset) const {
+        arOffset.x = DampeningOffset.x;
+        arOffset.y = DampeningOffset.y;
+        arOffset.z = DampeningOffset.z;
+    }
     void GetGeometryOffset(NiPoint3 & arOffset) const;
 protected:
     void UpdateSittingRotation();

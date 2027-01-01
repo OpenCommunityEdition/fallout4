@@ -28,7 +28,7 @@ public:
         PaddingByte,
         COUNT,
     };
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSMergeInstancedTriShape * pkDest, NiCloningProcess & kCloning);
     virtual void LoadBinary(NiStream & kStream);
@@ -40,12 +40,12 @@ public:
     BSMergeInstancedTriShape(BSTriShape * apTriShapeToCopy);
     BSMergeInstancedTriShape();
     virtual ~BSMergeInstancedTriShape();
-    virtual BSMergeInstancedTriShape * IsBSMergeInstancedTriShape();
-    BSGraphics::StructuredBuffer * QShapeDataBuffer() const;
-    BSGraphics::ByteBuffer * QLookupTableBuffer() const;
-    const unsigned int * QVertexShaderConstants() const;
-    void SetGeometryType(unsigned char aType);
-    virtual unsigned int GetRenderableTris(unsigned int auiLODMode);
+    virtual BSMergeInstancedTriShape * IsBSMergeInstancedTriShape() { return this; }
+    BSGraphics::StructuredBuffer * QShapeDataBuffer() const { return pShapeDataBuffer; }
+    BSGraphics::ByteBuffer * QLookupTableBuffer() const { return pLookupTableBuffer; }
+    const unsigned int * QVertexShaderConstants() const { return pVertexShaderConstants; }
+    void SetGeometryType(unsigned char aType) { ucType = aType; }
+    virtual unsigned int GetRenderableTris(unsigned int auiLODMode) { return GetNumPrimitivesAtLodMode(auiLODMode); }
     const unsigned int QNumPrimitivesAtLevel(unsigned int) const;
     void SetNumPrimitivesAtLevel(unsigned int auiNumPrimitives, unsigned int auiLevel);
     unsigned int GetStartIndex(unsigned int aLodLevel) const;

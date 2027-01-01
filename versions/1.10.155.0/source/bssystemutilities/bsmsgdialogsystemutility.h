@@ -21,14 +21,16 @@ public:
     };
     typedef BSMsgDialogSystemUtility::USER_RESPONSE (*IdleCallback)();
     virtual ~BSMsgDialogSystemUtility();
-    virtual BSMsgDialogSystemUtility::USER_RESPONSE RunDialog(const char *, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int);
-    virtual void DisplayMessage(const char *, unsigned int);
-    virtual void SetProgressBarText(unsigned int, const char *);
-    virtual void ResetProgressBar(unsigned int);
-    virtual void IncrementProgressBar(unsigned int, unsigned int);
+    virtual BSMsgDialogSystemUtility::USER_RESPONSE RunDialog(const char *, BSMsgDialogSystemUtility::INPUT_STYLE, BSMsgDialogSystemUtility::USER_RESPONSE, unsigned int) {
+        return USER_RESPONSE_NONE;
+    }
+    virtual void DisplayMessage(const char *, unsigned int) {}
+    virtual void SetProgressBarText(unsigned int, const char *) {}
+    virtual void ResetProgressBar(unsigned int) {}
+    virtual void IncrementProgressBar(unsigned int, unsigned int) {}
     static BSMsgDialogSystemUtility & QInstance();
     void SetForceClose(bool);
-    void SetIdleCallback(BSMsgDialogSystemUtility::USER_RESPONSE (*apCallback)());
+    void SetIdleCallback(BSMsgDialogSystemUtility::USER_RESPONSE (*apCallback)()) { pIdleCallback = apCallback; }
     BSMsgDialogSystemUtility::USER_RESPONSE (*QIdleCallback())();
 protected:
     BSMsgDialogSystemUtility();

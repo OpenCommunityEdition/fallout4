@@ -1,7 +1,2 @@
 #pragma once
-
-struct hknpConstraintIdDiscriminant {
-};
-
-struct hknpImmediateConstraintIdDiscriminant {
-};
+#include "havok/physics/physics/dynamics/constraint/hknpconstraintid.h"

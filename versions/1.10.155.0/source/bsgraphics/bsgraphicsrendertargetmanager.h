@@ -67,28 +67,28 @@ public:
     void SetCurrentViewportDefault();
     void SetCurrentViewportForceToRenderTargetDimensions();
     void SetUseDynamicResolutionViewportAsDefaultViewport(bool aUseDynamicResolutionViewport);
-    bool GetUseDynamicResolutionViewportAsDefaultViewport() const;
+    bool GetUseDynamicResolutionViewportAsDefaultViewport() const { return bUseDynamicResolutionViewportAsDefaultViewport; }
     void UpdateDynamicResolution(NiPoint3 aCurrentWorldPos, NiPoint3 aPreviousWorldPos, NiPoint3 aCurrentWorldDir, NiPoint3 aPreviousWorldDir);
-    float QGetDynamicWidthRatio();
+    float QGetDynamicWidthRatio() { return fDynamicWidthRatio; }
     void SetDynamicWidthRatio(float afDynamicWidthRatio);
-    float QGetDynamicHeightRatio();
+    float QGetDynamicHeightRatio() { return fDynamicHeightRatio; }
     void SetDynamicHeightRatio(float afDynamicHeightRatio);
-    bool QIsDynamicResolutionCurrentlyActivated();
-    void SetLowestWidthRatio(float afLowestWidthRatio);
-    void SetLowestHeightRatio(float afLowestHeightRatio);
-    void SetFreezeDynamicResolution(bool abFreezeDynamicResolution);
-    bool QGetFreezeDynamicResolution();
+    bool QIsDynamicResolutionCurrentlyActivated() { return bIsDynamicResolutionCurrentlyActivated; }
+    void SetLowestWidthRatio(float afLowestWidthRatio) { fLowestWidthRatio = afLowestWidthRatio; }
+    void SetLowestHeightRatio(float afLowestHeightRatio) { fLowestHeightRatio = afLowestHeightRatio; }
+    void SetFreezeDynamicResolution(bool abFreezeDynamicResolution) { bFreezeResolution = abFreezeDynamicResolution; }
+    bool QGetFreezeDynamicResolution() { return bFreezeResolution; }
     bool QGetEnableDynamicResolution();
     void SetEnableDynamicResolution(bool abEnableDynamicResolution);
-    float QIncreaseSpeed();
-    float QDecreaseSpeed();
-    void SetIncreaseSpeedRatio(float afRatioIncreasePerSeconds);
-    void SetDecreaseSpeedRatio(float afRatioDecreasePerSeconds);
-    void SetIncreaseResolution(bool abIncreaseResolution);
-    void SetMovementDelta(float afMovementDelta);
-    void SetOnlyIncreaseWhenMoving(bool abOnlyIncreaeWhenMoving);
-    bool QOnlyIncreaseWhenMoving();
-    void SetNbFramePause(int aiNbFramesPause);
+    float QIncreaseSpeed() { return fRatioIncreasePerSeconds; }
+    float QDecreaseSpeed() { return fRatioDecreasePerSeconds; }
+    void SetIncreaseSpeedRatio(float afRatioIncreasePerSeconds) { fRatioIncreasePerSeconds = afRatioIncreasePerSeconds; }
+    void SetDecreaseSpeedRatio(float afRatioDecreasePerSeconds) { fRatioDecreasePerSeconds = afRatioDecreasePerSeconds; }
+    void SetIncreaseResolution(bool abIncreaseResolution) { bIncreaseResolution = abIncreaseResolution; }
+    void SetMovementDelta(float afMovementDelta) { fMovementDelta = afMovementDelta; }
+    void SetOnlyIncreaseWhenMoving(bool abOnlyIncreaeWhenMoving) { bUpdateResolutionOnlyWhenMoving = abOnlyIncreaeWhenMoving; }
+    bool QOnlyIncreaseWhenMoving() { return bUpdateResolutionOnlyWhenMoving; }
+    void SetNbFramePause(int aiNbFramesPause) { iNbFramePause = aiNbFramesPause; }
     void SetTextureRenderTarget(unsigned int aStage, int aRenderTarget, BSGraphics::TextureAddressMode aMode, bool aCopy);
     void SetTextureRenderTarget(unsigned int aStage, int aRenderTarget, bool aCopy);
     void SetTextureDepth(unsigned int aStage, int aDepthTarget, BSGraphics::TextureAddressMode aMode);
@@ -127,7 +127,7 @@ public:
     void DestroyRenderTargets();
     unsigned int GetPlatformTargetFromRenderTarget(int aTarget);
     unsigned int GetPlatformTargetFromDepthStencilTarget(int aTarget);
-    void SetRecreateRenderTargetsCallback(void (*apFunc)());
+    void SetRecreateRenderTargetsCallback(void (*apFunc)()) { Create = apFunc; }
     void RecreateRenderTargets();
 private:
     bool MustBeKept(BSGraphics::RenderTargetManager::Persistency aPersistency);

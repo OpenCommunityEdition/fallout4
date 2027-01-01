@@ -6,10 +6,11 @@
 
 namespace bnet {
 
-class UgcBrowseInfo : public bnet::_detail::UgcFilterInfo, public bnet::_detail::UgcAuthorFilterInfo, public bnet::_detail::UgcPageFilterInfo {
+class UgcBrowseInfo : public _detail::UgcFilterInfo, public _detail::UgcAuthorFilterInfo, public _detail::UgcPageFilterInfo {
 public:
-    UgcBrowseInfo(bnet::UgcType::Sort sort, bnet::UgcType::Order order, int page, int resultCount);
-    UgcBrowseInfo(bnet::UgcType::Sort, int, int);
+    UgcBrowseInfo(UgcType::Sort sort, UgcType::Order order, int page, int resultCount)
+        : _detail::UgcPageFilterInfo(sort, order, page, resultCount) {}
+    UgcBrowseInfo(UgcType::Sort, int, int);
 };
 
 }  // namespace bnet

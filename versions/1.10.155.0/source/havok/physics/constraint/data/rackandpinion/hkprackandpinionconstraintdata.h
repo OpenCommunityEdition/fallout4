@@ -1,7 +1,8 @@
 #pragma once
-#include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
-#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
-#include "havok/source/physics/constraintsolver/solve/hkpsolverresults.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraint/atom/hkpconstraintatom.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/physics/constraintsolver/solve/hkpsolverresults.h"
 
 class hkBool;
 class hkClass;
@@ -19,49 +20,34 @@ public:
         TYPE_SCREW,
     };
     struct Runtime {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkpSolverResults m_solverResults[1];  // 0x0
-        float m_initialAngleOffset;  // 0x8
-        float m_prevAngle;  // 0xc
-        int m_revolutionCounter;  // 0x10
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Runtime);
+        hkpSolverResults m_solverResults[1];
+        float m_initialAngleOffset;
+        float m_prevAngle;
+        int m_revolutionCounter;
     };
     struct Atoms {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Atoms);
+        static const hkClass &staticClass();
         Atoms(hkFinishLoadedObjectFlag);
         Atoms();
-        const hkpConstraintAtom * getAtoms() const;
+        const hkpConstraintAtom *getAtoms() const;
         int getSizeOfAllAtoms() const;
-        static const hkInternalClassMember Members[0];
-        hkpSetLocalTransformsConstraintAtom m_transforms;  // 0x0
-        hkpRackAndPinionConstraintAtom m_rackAndPinion;  // 0x90
+        static const hkInternalClassMember Members[];
+        hkpSetLocalTransformsConstraintAtom m_transforms;
+        hkpRackAndPinionConstraintAtom m_rackAndPinion;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkpRackAndPinionConstraintData);
+    static const hkClass &staticClass();
     hkpRackAndPinionConstraintData(hkFinishLoadedObjectFlag);
     hkpRackAndPinionConstraintData();
-    void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &, float, hkpRackAndPinionConstraintData::Type);
-    void setInBodySpace(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, float, hkpRackAndPinionConstraintData::Type);
-    hkpRackAndPinionConstraintData::Runtime * getRuntime(hkpConstraintRuntime *);
+    void setInWorldSpace(const hkTransformf &, const hkTransformf &, const hkVector4f &, const hkVector4f &, const hkVector4f &, float, Type);
+    void setInBodySpace(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, float, Type);
+    Runtime *getRuntime(hkpConstraintRuntime *);
     virtual int getType() const;
     virtual hkBool isValid() const;
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;
     virtual void getRuntimeInfo(hkBool, hkpConstraintData::RuntimeInfo &) const;
-    static const hkInternalClassMember Members[0];
-    hkpRackAndPinionConstraintData::Atoms m_atoms;  // 0x20
+    static const hkInternalClassMember Members[];
+    Atoms m_atoms;
 };

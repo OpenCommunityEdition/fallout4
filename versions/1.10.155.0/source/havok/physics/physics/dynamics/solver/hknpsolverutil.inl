@@ -2,12 +2,12 @@
 
 class hknpCsJacGridSchedulerInfo;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct JacGridPrioritySorter {
     JacGridPrioritySorter(const hknpCsJacGridSchedulerInfo *);
     bool operator()(int, int) const;
-    const hknpCsJacGridSchedulerInfo * m_gridInfos;  // 0x0
+    const hknpCsJacGridSchedulerInfo *m_gridInfos;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

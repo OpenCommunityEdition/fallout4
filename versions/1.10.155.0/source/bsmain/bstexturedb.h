@@ -77,14 +77,6 @@ private:
 
 }  // namespace BSTextureDB
 
-namespace BSResource {
-
-template <class T>
-struct FactoryHasUserWaitFor {
-};
-
-}  // namespace BSResource
-
 template <class T>
 struct BSResourceDBToIOFileIndex {
     static const IO_FILE_INDEX Result;

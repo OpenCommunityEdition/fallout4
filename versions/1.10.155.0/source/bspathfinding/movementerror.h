@@ -17,12 +17,12 @@ public:
     void Reset(const NiPoint3 & arCurrentLocation, float afTimeWindow);
     void AddFrame(const NiPoint3 & arPredictedLocation, const NiPoint3 & arActualLocation, float afFrameDelta);
     bool IsActorStuck() const;
-    float QError() const;
-    float QErrorXY() const;
-    float QTime() const;
-    float QPredictedDisplacement() const;
+    float QError() const { return fTotalError; }
+    float QErrorXY() const { return fTotalErrorXY; }
+    float QTime() const { return fTotalTime; }
+    float QPredictedDisplacement() const { return fTotalPredictedDisplacement; }
     float QActualDisplacement() const;
-    bool QBuffering() const;
+    bool QBuffering() const { return Buffering; }
     unsigned int QNumFrames() const;
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
@@ -48,7 +48,22 @@ struct MovementErrorFrame {
     MovementErrorFrame(const MovementErrorFrame & arError);
     MovementErrorFrame(const NiPoint3 & arPredictedLocation, const NiPoint3 & arActualLocation, const NiPoint3 & arLastLocation, float afFrameDelta);
     MovementErrorFrame();
-    const MovementErrorFrame & operator=(const MovementErrorFrame & arError);
+    const MovementErrorFrame & operator=(const MovementErrorFrame & arError) {
+        PredictedLocation.x = arError.PredictedLocation.x;
+        PredictedLocation.y = arError.PredictedLocation.y;
+        PredictedLocation.z = arError.PredictedLocation.z;
+        ActualLocation.x = arError.ActualLocation.x;
+        ActualLocation.y = arError.ActualLocation.y;
+        ActualLocation.z = arError.ActualLocation.z;
+        PredictedDisplacement.x = arError.PredictedDisplacement.x;
+        PredictedDisplacement.y = arError.PredictedDisplacement.y;
+        PredictedDisplacement.z = arError.PredictedDisplacement.z;
+        ActualDisplacement.x = arError.ActualDisplacement.x;
+        ActualDisplacement.y = arError.ActualDisplacement.y;
+        ActualDisplacement.z = arError.ActualDisplacement.z;
+        fFrameDelta = arError.fFrameDelta;
+        return *this;
+    }
     void GetErrorDelta(NiPoint3 & arRetDelta) const;
     float GetErrorAmount() const;
     float GetErrorAmountXY() const;

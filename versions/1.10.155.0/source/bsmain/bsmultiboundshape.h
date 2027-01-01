@@ -44,7 +44,7 @@ public:
     virtual bool GetPointWithin(const NiPoint3 &) const;
     virtual void SetCenter(const NiPoint3 &);
     virtual bool MoveToWorld(const NiTransform & akWorld);
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream & arStream);
     virtual void LinkObject(NiStream & arStream);
     virtual bool RegisterStreamables(NiStream & arStream);
@@ -53,9 +53,9 @@ public:
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BSMultiBoundShape * pDest, NiCloningProcess & arCloneData);
     BSMultiBoundShape();
-    BSMultiBoundShape::BSMBCullResult QCullResult() const;
-    void SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres);
-    void ResetCullResult();
+    BSMultiBoundShape::BSMBCullResult QCullResult() const { return kCullResult; }
+    void SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres) { kCullResult = kcullres; }
+    void ResetCullResult() { kCullResult = BS_CULL_UNTESTED; }
     bool VisibleAgainstActiveOccluders(const NiPoint3 & akViewPoint, NiCullingProcess & akCuller, BSOcclusionShape * apOccluder);
     static const NiRTTI ms_RTTI;
     static NiColorA DebugVisColors[4];

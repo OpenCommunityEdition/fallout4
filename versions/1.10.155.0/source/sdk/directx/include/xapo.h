@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include <objidl.h>
 
 struct XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS;
 struct XAPO_PROCESS_BUFFER_PARAMETERS;

@@ -32,8 +32,8 @@ protected:
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> Clone() const;
 public:
-    void SetControllerIdx(unsigned int);
-    void SetButtonIdx(unsigned int);
+    void SetControllerIdx(unsigned int value) { controllerIdx = value; }
+    void SetButtonIdx(unsigned int value) { buttonIdx = value; }
     unsigned long controllerIdx;  // 0x68
     unsigned long buttonIdx;  // 0x6c
 };

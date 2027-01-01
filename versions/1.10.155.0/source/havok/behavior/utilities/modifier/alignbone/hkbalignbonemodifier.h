@@ -23,14 +23,9 @@ public:
         ALIGN_TARGET_MODE_ANIMATION_SKELETON_BONE,
         ALIGN_TARGET_MODE_USER_SPECIFIED_FRAME_OF_REFERENCE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAlignBoneModifier);
     static const hkClass & staticClass();
-    hkbAlignBoneModifier(hkFinishLoadedObjectFlag);
+    hkbAlignBoneModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     hkbAlignBoneModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

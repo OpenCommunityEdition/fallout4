@@ -18,14 +18,9 @@ template <class T, class U, class V> class hkPointerMap;
 
 class hkbEventDrivenModifier : public hkbModifierWrapper {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEventDrivenModifier);
     static const hkClass & staticClass();
-    hkbEventDrivenModifier(hkFinishLoadedObjectFlag);
+    hkbEventDrivenModifier(hkFinishLoadedObjectFlag flag) : hkbModifierWrapper(flag) {}
 protected:
     hkbEventDrivenModifier(const hkbEventDrivenModifier &);
 public:

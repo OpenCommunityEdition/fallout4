@@ -1,6 +1,7 @@
 #pragma once
-#include "havok/source/common/base/types/hkrefptr.h"
-#include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
 
 class hkBool;
 class hkClass;
@@ -12,23 +13,18 @@ struct hkpConstraintRuntime;
 
 class hkpWrappedConstraintData : public hkpConstraintData {
 public:
-    virtual const hkpConstraintData * getWrappedConstraintData() const;
-    virtual hkpConstraintData * accessWrappedConstraintData();
-    virtual hkpWrappedConstraintData * deepClone() const = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    virtual const hkpConstraintData *getWrappedConstraintData() const;
+    virtual hkpConstraintData *accessWrappedConstraintData();
+    virtual hkpWrappedConstraintData *deepClone() const = 0;
+    HK_DECLARE_CLASS_ALLOCATOR(hkpWrappedConstraintData);
+    static const hkClass &staticClass();
     hkpWrappedConstraintData(hkFinishLoadedObjectFlag);
     hkpWrappedConstraintData(hkpConstraintData *);
     virtual void getConstraintInfo(hkpConstraintData::ConstraintInfo &) const;
     virtual hkBool isValid() const;
     virtual void getRuntimeInfo(hkBool, hkpConstraintData::RuntimeInfo &) const;
-    virtual hkpSolverResults * getSolverResults(hkpConstraintRuntime *) const;
-    static const hkInternalClassMember Members[0];
+    virtual hkpSolverResults *getSolverResults(hkpConstraintRuntime *) const;
+    static const hkInternalClassMember Members[];
 protected:
-    hkRefPtr<hkpConstraintData> m_constraintData;  // 0x18
+    hkRefPtr<hkpConstraintData> m_constraintData;
 };

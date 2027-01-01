@@ -20,7 +20,7 @@ struct ActionCollection {
 
 }  // namespace SourceActionMap
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ClearControllerEnchantmentEffectsVisitor {
 public:
@@ -43,4 +43,4 @@ private:
     unsigned __int64 uiNextUpdate;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

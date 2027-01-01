@@ -8,31 +8,31 @@ namespace BSScript { class IVirtualMachine; class Variable; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
-class SendPlayerToJailFunctor : public GameScript::DelayFunctor {
-    SendPlayerToJailFunctor(const GameScript::`anonymous-namespace'::SendPlayerToJailFunctor &);
+class SendPlayerToJailFunctor : public DelayFunctor {
+    SendPlayerToJailFunctor(const SendPlayerToJailFunctor &);
 public:
     SendPlayerToJailFunctor(unsigned int, bool, bool, BSScript::IVirtualMachine *, unsigned int);
     SendPlayerToJailFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::SendPlayerToJailFunctor & operator=(const GameScript::`anonymous-namespace'::SendPlayerToJailFunctor &);
+    SendPlayerToJailFunctor &operator=(const SendPlayerToJailFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
     static const unsigned char bRemoveItemsFlag;
     static const unsigned char bRealJailFlag;
-    unsigned int uiFactionFormID;  // 0x10
-    unsigned char bFlags;  // 0x14
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x18
+    unsigned int uiFactionFormID;
+    unsigned char bFlags;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

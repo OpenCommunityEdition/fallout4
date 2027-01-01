@@ -40,17 +40,17 @@ struct CollectQualifyingIdlesHelperData {
     const TESIdleForm & rIdleFormC;  // 0x18
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CollectQualifyingSubgraphsFunctor : public IRaceSubGraphDataFunctor {
-    CollectQualifyingSubgraphsFunctor(const `anonymous-namespace'::CollectQualifyingSubgraphsFunctor &);
+    CollectQualifyingSubgraphsFunctor(const CollectQualifyingSubgraphsFunctor &);
 public:
     CollectQualifyingSubgraphsFunctor(const IKeywordFormBase *, const BSScrapArray<const IKeywordFormBase *> &, BSScrapArray<SubgraphIdentifier> &);
     bool QSuccess() const;
     void CollateData();
 private:
     virtual BSContainer::ForEachResult ForEachOperator(const SubGraphData &);
-    `anonymous-namespace'::CollectQualifyingSubgraphsFunctor & operator=(const `anonymous-namespace'::CollectQualifyingSubgraphsFunctor &);
+    CollectQualifyingSubgraphsFunctor & operator=(const CollectQualifyingSubgraphsFunctor &);
     const IKeywordFormBase * pActor;  // 0x8
     BSScrapArray<const BGSKeyword *> ActorKeywordA;  // 0x10
     const BSScrapArray<const IKeywordFormBase *> & rTargetA;  // 0x30
@@ -60,7 +60,7 @@ private:
     bool bSuccess;  // 0x64
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class InteractionCombatDataCollectFunctor : public IAnimationEventDataForEachFunctor {
     InteractionCombatDataCollectFunctor(const InteractionCombatDataCollectFunctor &);
@@ -75,13 +75,13 @@ private:
     bool bSuccess;  // 0x18
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CollectMarkerDataFunctor {
-    CollectMarkerDataFunctor(const `anonymous-namespace'::CollectMarkerDataFunctor &);
+    CollectMarkerDataFunctor(const CollectMarkerDataFunctor &);
     CollectMarkerDataFunctor(const TESObjectREFR &, const TESRace &, SEX, bool, bool, bool, TESObjectREFR &, BSScrapArray<InteractionUtils::MarkerData> &);
     BSContainer::ForEachResult operator()(unsigned int, const BSFurnitureMarker &);
-    `anonymous-namespace'::CollectMarkerDataFunctor & operator=(const `anonymous-namespace'::CollectMarkerDataFunctor &);
+    CollectMarkerDataFunctor & operator=(const CollectMarkerDataFunctor &);
     const TESObjectREFR & rInteractingRef;  // 0x0
     TESObjectREFR & rInteractionRef;  // 0x8
     const TESRace & rInteractingRace;  // 0x10
@@ -92,4 +92,4 @@ struct CollectMarkerDataFunctor {
     bool bEntering;  // 0x2a
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

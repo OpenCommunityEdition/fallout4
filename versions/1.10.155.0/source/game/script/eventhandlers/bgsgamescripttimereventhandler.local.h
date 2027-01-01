@@ -13,56 +13,56 @@ namespace GameScript {
 namespace Internal {
 
 class ScriptTimer : public BSIntrusiveRefCounted {
-    ScriptTimer(const GameScript::Internal::ScriptTimer &);
+    ScriptTimer(const ScriptTimer &);
 public:
-    ScriptTimer(unsigned int auiTargetTime, unsigned int uiTimerID, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apObject);
+    ScriptTimer(unsigned int auiTargetTime, unsigned int uiTimerID, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &apObject);
 private:
-    GameScript::Internal::ScriptTimer & operator=(const GameScript::Internal::ScriptTimer &);
+    ScriptTimer &operator=(const ScriptTimer &);
 public:
-    unsigned int uiTargetTime;  // 0x4
-    unsigned int uiTimerID;  // 0x8
-    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pObject;  // 0x10
+    unsigned int uiTargetTime;
+    unsigned int uiTimerID;
+    BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pObject;
 };
 
 }  // namespace Internal
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FindTimerItemWithObjectAndIDFunctor {
-    FindTimerItemWithObjectAndIDFunctor(const GameScript::`anonymous-namespace'::FindTimerItemWithObjectAndIDFunctor &);
+    FindTimerItemWithObjectAndIDFunctor(const FindTimerItemWithObjectAndIDFunctor &);
 public:
     FindTimerItemWithObjectAndIDFunctor(unsigned int, const BSScript::Object &);
-    bool operator()(const BSTSmartPointer<GameScript::Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> &) const;
+    bool operator()(const BSTSmartPointer<Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> &) const;
     bool QFound() const;
 private:
-    GameScript::`anonymous-namespace'::FindTimerItemWithObjectAndIDFunctor & operator=(const GameScript::`anonymous-namespace'::FindTimerItemWithObjectAndIDFunctor &);
-    const BSScript::Object & TargetObj;  // 0x0
-    const unsigned int uiTimerID;  // 0x8
-    bool bFound;  // 0xc
+    FindTimerItemWithObjectAndIDFunctor &operator=(const FindTimerItemWithObjectAndIDFunctor &);
+    const BSScript::Object &TargetObj;
+    const unsigned int uiTimerID;
+    bool bFound;
 };
 
 class RemoveTimerItemWithObjectFunctor {
-    RemoveTimerItemWithObjectFunctor(const GameScript::`anonymous-namespace'::RemoveTimerItemWithObjectFunctor &);
+    RemoveTimerItemWithObjectFunctor(const RemoveTimerItemWithObjectFunctor &);
 public:
     RemoveTimerItemWithObjectFunctor(const BSScript::Object &);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> &, bool &) const;
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> &, bool &) const;
 private:
-    GameScript::`anonymous-namespace'::RemoveTimerItemWithObjectFunctor & operator=(const GameScript::`anonymous-namespace'::RemoveTimerItemWithObjectFunctor &);
-    const BSScript::Object & TargetObj;  // 0x0
+    RemoveTimerItemWithObjectFunctor &operator=(const RemoveTimerItemWithObjectFunctor &);
+    const BSScript::Object &TargetObj;
 };
 
 class ScriptTimerRelayFunctor {
-    ScriptTimerRelayFunctor(const GameScript::`anonymous-namespace'::ScriptTimerRelayFunctor &);
+    ScriptTimerRelayFunctor(const ScriptTimerRelayFunctor &);
 public:
     ScriptTimerRelayFunctor(const BSScript::Object &, const BSTThreadScrapFunction<BSContainer::ForEachResult __cdecl(unsigned int,float)> &, bool);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<GameScript::Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> &);
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<Internal::ScriptTimer, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    GameScript::`anonymous-namespace'::ScriptTimerRelayFunctor & operator=(const GameScript::`anonymous-namespace'::ScriptTimerRelayFunctor &);
-    const BSScript::Object & TargetObject;  // 0x0
-    const BSTThreadScrapFunction<BSContainer::ForEachResult __cdecl(unsigned int,float)> & RelayFunctor;  // 0x8
-    bool IsGameTime;  // 0x10
+    ScriptTimerRelayFunctor &operator=(const ScriptTimerRelayFunctor &);
+    const BSScript::Object &TargetObject;
+    const BSTThreadScrapFunction<BSContainer::ForEachResult __cdecl(unsigned int,float)> &RelayFunctor;
+    bool IsGameTime;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

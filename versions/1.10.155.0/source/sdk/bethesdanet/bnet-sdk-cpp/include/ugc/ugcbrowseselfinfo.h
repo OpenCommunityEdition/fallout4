@@ -5,10 +5,11 @@
 
 namespace bnet {
 
-class UgcBrowseSelfInfo : public bnet::_detail::UgcFilterInfo, public bnet::_detail::UgcPageFilterInfo {
+class UgcBrowseSelfInfo : public _detail::UgcFilterInfo, public _detail::UgcPageFilterInfo {
 public:
-    UgcBrowseSelfInfo(bnet::UgcType::Sort sort, bnet::UgcType::Order order, int page, int resultCount);
-    UgcBrowseSelfInfo(bnet::UgcType::Sort, int, int);
+    UgcBrowseSelfInfo(UgcType::Sort sort, UgcType::Order order, int page, int resultCount)
+        : _detail::UgcPageFilterInfo(sort, order, page, resultCount) {}
+    UgcBrowseSelfInfo(UgcType::Sort, int, int);
 };
 
 }  // namespace bnet

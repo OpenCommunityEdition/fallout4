@@ -31,7 +31,7 @@ template <int T, int U> class BSUntypedPointerHandle;
 template <int T> class BSStaticStringT;
 namespace BSScript { class IVirtualMachine; class Object; class ObjectTypeInfo; class PropertyGroupInfo; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class PrintPapyrusObjectsToConsole {
 public:
@@ -41,37 +41,37 @@ public:
 private:
     bool PrintPapyrusPropertyGroupToConsole(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> &, BSScrapArray<BSFixedString> &) const;
     bool PrintPapyrusVariableToConsole(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, unsigned int, const BSFixedString &) const;
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;  // 0x0
-    bool bPrintedObj;  // 0x8
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    bool bPrintedObj;
 };
 
 class PrintPapyrusObjectsOnAliasToConsole : public TESObjectREFRDef::IAliasFunctor {
-    PrintPapyrusObjectsOnAliasToConsole(const `anonymous-namespace'::PrintPapyrusObjectsOnAliasToConsole &);
+    PrintPapyrusObjectsOnAliasToConsole(const PrintPapyrusObjectsOnAliasToConsole &);
 public:
     PrintPapyrusObjectsOnAliasToConsole(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, const char *);
     virtual BSContainer::ForEachResult operator()(const BGSRefAlias &);
 private:
-    `anonymous-namespace'::PrintPapyrusObjectsOnAliasToConsole & operator=(const `anonymous-namespace'::PrintPapyrusObjectsOnAliasToConsole &);
-    BSTThreadScrapFunction<void __cdecl(void)> CallerHeader;  // 0x8
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;  // 0x28
-    const char * PapyrusVarAndScriptName;  // 0x30
+    PrintPapyrusObjectsOnAliasToConsole &operator=(const PrintPapyrusObjectsOnAliasToConsole &);
+    BSTThreadScrapFunction<void __cdecl(void)> CallerHeader;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    const char *PapyrusVarAndScriptName;
 };
 
 class PrintPapyrusObjectsOnMagicEffectToConsole {
-    PrintPapyrusObjectsOnMagicEffectToConsole(const `anonymous-namespace'::PrintPapyrusObjectsOnMagicEffectToConsole &);
+    PrintPapyrusObjectsOnMagicEffectToConsole(const PrintPapyrusObjectsOnMagicEffectToConsole &);
 public:
     PrintPapyrusObjectsOnMagicEffectToConsole(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, const char *);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    `anonymous-namespace'::PrintPapyrusObjectsOnMagicEffectToConsole & operator=(const `anonymous-namespace'::PrintPapyrusObjectsOnMagicEffectToConsole &);
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;  // 0x0
-    const char * sPapyrusVarAndScriptName;  // 0x8
+    PrintPapyrusObjectsOnMagicEffectToConsole &operator=(const PrintPapyrusObjectsOnMagicEffectToConsole &);
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    const char *sPapyrusVarAndScriptName;
 };
 
 class OutputInfoStream : public NiBinaryStream {
     virtual unsigned __int64 DoRead(void *, unsigned __int64);
 public:
-    const char * PrefixName(const char *);
+    const char *PrefixName(const char *);
     OutputInfoStream(const char *);
     virtual ~OutputInfoStream();
     virtual operator bool() const;
@@ -79,9 +79,9 @@ public:
 private:
     virtual unsigned __int64 DoWrite(const void *, unsigned __int64);
     void FlushBuffer();
-    char cBuffer[512];  // 0x10
-    BSSystemFile File;  // 0x210
-    unsigned int uiPos;  // 0x220
+    char cBuffer[512];
+    BSSystemFile File;
+    unsigned int uiPos;
 };
 
 class SetPapyrusVarFunctor {
@@ -89,12 +89,12 @@ public:
     SetPapyrusVarFunctor(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &, char *, const char *);
     BSContainer::ForEachResult operator()(BSScript::Object *) const;
 private:
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;  // 0x0
-    BSFixedString strVar;  // 0x8
-    const char * pValue;  // 0x10
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pvm;
+    BSFixedString strVar;
+    const char *pValue;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 struct ClearDetectionStateFunctor {
     BSContainer::ForEachResult operator()(unsigned int, const NiPointer<ActorKnowledge> &);
@@ -104,69 +104,69 @@ struct ClearDetectionStatesFunctor {
     bool operator()(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ShowGlobalHelp {
     ShowGlobalHelp(char *);
     BSContainer::ForEachResult operator()(TESForm *);
-    char * pHelpSearchString;  // 0x0
+    char *pHelpSearchString;
 };
 
 struct OutputFaceGenModelsToFile {
 private:
-    OutputFaceGenModelsToFile(const `anonymous-namespace'::OutputFaceGenModelsToFile &);
+    OutputFaceGenModelsToFile(const OutputFaceGenModelsToFile &);
     OutputFaceGenModelsToFile();
 public:
     OutputFaceGenModelsToFile(NiBinaryStream *);
     BSContainer::ForEachResult operator()(const BSFixedString &, const NiPointer<BSFaceGenModelMap::Entry> &);
 private:
-    `anonymous-namespace'::OutputFaceGenModelsToFile & operator=(const `anonymous-namespace'::OutputFaceGenModelsToFile &);
+    OutputFaceGenModelsToFile &operator=(const OutputFaceGenModelsToFile &);
 public:
-    char cOutputBuffer[520];  // 0x0
-    NiBinaryStream * pFile;  // 0x208
+    char cOutputBuffer[520];
+    NiBinaryStream *pFile;
 };
 
 class ShowQuestTargetsFunctor {
 public:
-    BSContainer::ForEachResult operator()(TESQuest * const &, QuestTargetArray *);
+    BSContainer::ForEachResult operator()(TESQuest *const &, QuestTargetArray *);
 };
 
 struct AddSpellFunctor {
     AddSpellFunctor();
     BSContainer::ForEachResult operator()(TESForm *);
-    unsigned int uiCount;  // 0x0
+    unsigned int uiCount;
 };
 
 struct OverlayDisplayFunctor {
     BSContainer::ForEachResult operator()(const BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount> &);
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class FadeNodeIntegrityChecker {
 public:
-    FadeNodeIntegrityChecker(BSFadeNode * apFadeNode);
-    BSFadeNode * QFadeNode();
+    FadeNodeIntegrityChecker(BSFadeNode *apFadeNode);
+    BSFadeNode *QFadeNode();
     unsigned int QCount();
-    bool FadeNodeEQ(const BSFadeNode * apFadeNode);
-    void ClearFadeNode(BSFadeNode * apFadeNode);
-    bool SetFadeNode(BSFadeNode * apFadeNode);
-    void Recurse(NiAVObject * apObject);
+    bool FadeNodeEQ(const BSFadeNode *apFadeNode);
+    void ClearFadeNode(BSFadeNode *apFadeNode);
+    bool SetFadeNode(BSFadeNode *apFadeNode);
+    void Recurse(NiAVObject *apObject);
 protected:
-    BSFadeNode * pFadeNode;  // 0x0
-    unsigned int uiCount;  // 0x8
+    BSFadeNode *pFadeNode;
+    unsigned int uiCount;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ForceReloadLoadingTask : public IAnimationGraphManagerLoadingTask {
 public:
     ForceReloadLoadingTask(const BSScrapArray<BSStaticStringT<260> > &, Actor &);
-    Actor & QHeldActor() const;
+    Actor &QHeldActor() const;
 private:
-    virtual IAnimationGraphManagerHolder & GetGraphManagerToLoad();
+    virtual IAnimationGraphManagerHolder &GetGraphManagerToLoad();
     virtual void ReportTaskFinished();
-    Actor & rActor;  // 0x318
+    Actor &rActor;
 };
 
-}  // namespace `anonymous-namespace'
+}

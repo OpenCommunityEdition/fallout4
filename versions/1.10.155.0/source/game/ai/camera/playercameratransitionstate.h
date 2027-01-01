@@ -15,7 +15,10 @@ public:
     };
     PlayerCameraTransitionState(TESCamera & arCamera, unsigned int auiID);
     void SetTargets(const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & arStartState, const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & arEndState, unsigned int auiDuration, PlayerCameraTransitionState::InterpolationType aeInterpType);
-    void SetStateUpdate(bool abUpdateStart, bool abUpdateEnd);
+    void SetStateUpdate(bool abUpdateStart, bool abUpdateEnd) {
+        bUpdateStartState = abUpdateStart;
+        bUpdateEndState = abUpdateEnd;
+    }
     const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & QStartState();
     const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & QEndState();
     virtual void GetRotation(NiQuaternion & arRotation) const;

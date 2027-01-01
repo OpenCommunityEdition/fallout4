@@ -10,7 +10,6 @@ class BSGFxFunctionBase;
 class BSGFxFunctionHandler;
 class BSTArrayHeapAllocator;
 class UsesBSGFXFunctionHandler;
-template <class T> class BSTFunction;
 namespace Scaleform { namespace GFx { class Value; }}
 
 class BSGFxFunctionHandler : public Scaleform::GFx::FunctionHandler {
@@ -44,25 +43,46 @@ protected:
     UsesBSGFXFunctionHandler & rOwner;  // 0x18
 };
 
+// Calls a member function of an object when Flash calls a function.
 template <class T>
 class BSTFunction : public BSGFxFunctionBase {
 public:
     typedef void (T::*MemberFunc)(const Scaleform::GFx::FunctionHandler::Params &);
+
 private:
     BSTFunction(const BSTFunction<T> &);
+
 public:
-    BSTFunction(T & arParentObject, void (T::*apMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &), const BSFixedStringCS & arFuncName, const Scaleform::GFx::Value & arFlashTarget);
-    virtual ~BSTFunction();
-    virtual void CallFlashFunction(const Scaleform::GFx::FunctionHandler::Params & arParams);
+    BSTFunction(T &arParentObject, MemberFunc apMemberFunc, const BSFixedStringCS &arFuncName, const Scaleform::GFx::Value &arFlashTarget)
+        : BSGFxFunctionBase(arParentObject, arFuncName, arFlashTarget), pMemberFunc(apMemberFunc), rTypedOwner(arParentObject) {}
+    virtual ~BSTFunction() {}
+
+    virtual void CallFlashFunction(const Scaleform::GFx::FunctionHandler::Params &arParams) { (rTypedOwner.*pMemberFunc)(arParams); }
+
 private:
-    BSTFunction<T> & operator=(const BSTFunction<T> &);
-    void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &);
-    T & rTypedOwner;
+    BSTFunction<T> &operator=(const BSTFunction<T> &);
+
+    MemberFunc pMemberFunc;
+    T &rTypedOwner;
 };
 
 class UsesBSGFXFunctionHandler {
 public:
     void ReleaseFunctions();
+
+protected:
+    // The target of the function is the object itself.
+    template <class T>
+    void AddFunction(T &arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &), const BSFixedStringCS &arFuncName) {
+        pFunctionsA.Add(new BSTFunction<T>(arOwner, pMemberFunc, arFuncName, arOwner.AsGFxValue()));
+    }
+
+    template <class T>
+    void AddFunction(T &arOwner, void (T::*pMemberFunc)(const Scaleform::GFx::FunctionHandler::Params &), const BSFixedStringCS &arFuncName,
+                     const Scaleform::GFx::Value &arFlashTarget) {
+        pFunctionsA.Add(new BSTFunction<T>(arOwner, pMemberFunc, arFuncName, arFlashTarget));
+    }
+
 private:
-    BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase> >, BSTArrayHeapAllocator> pFunctionsA;  // 0x0
+    BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase> >, BSTArrayHeapAllocator> pFunctionsA;
 };

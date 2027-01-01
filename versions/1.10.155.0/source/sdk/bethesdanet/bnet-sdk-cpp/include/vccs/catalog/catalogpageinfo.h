@@ -15,8 +15,8 @@ public:
     unsigned __int64 GetEndRow() const;
     unsigned __int64 GetPageSize() const;
 private:
-    unsigned __int64 m_startRow;  // 0x0
-    unsigned __int64 m_pageSize;  // 0x8
+    unsigned __int64 m_startRow;
+    unsigned __int64 m_pageSize;
 };
 
 }  // namespace Catalog

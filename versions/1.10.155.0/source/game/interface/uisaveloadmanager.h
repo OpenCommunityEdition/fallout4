@@ -18,19 +18,23 @@ public:
         UISD_CANT_ACCESS,
         UISD_DEVICE_FULL,
     };
-    virtual ~UISaveLoadManager();
-    UISaveLoadManager();
+    virtual ~UISaveLoadManager() {}
+
+    UISaveLoadManager()
+        : uiCurrIndex(0), uiLastBatchUpdateTime(0), byBatchSize(0), bLoadingSaves(false), bPlayWithoutSaving(false),
+          bSaveLoadEntryListInitialized(false) {}
+
     void Initialize();
     void Shutdown();
     void ResetSaveList();
     bool PerformSaveValidityChecks(void (*apWinCallback)(), void (*apFailCallback)());
     bool IsSaveValid(int aiSaveIndex);
     UISaveLoadManager::UI_SAVE_DEVICE_ERROR CanSaveOnCurrentDevice();
-    void SetSaveLoadListParams(const Scaleform::GFx::Value & arEntryList, unsigned char abyBatchSize);
-    void StartSaveLoadListLoading(Scaleform::GFx::Movie * apMovie, Scaleform::GFx::Value & arPanelObj, bool aSetRecentCharacter);
+    void SetSaveLoadListParams(const Scaleform::GFx::Value &arEntryList, unsigned char abyBatchSize);
+    void StartSaveLoadListLoading(Scaleform::GFx::Movie *apMovie, Scaleform::GFx::Value &arPanelObj, bool aSetRecentCharacter);
     void UpdateSaveLoadListLoading(Scaleform::GFx::Movie &, Scaleform::GFx::Value &, bool);
-    bool QLoadingSaveList() const;
-    void FillCharacterList(Scaleform::GFx::Movie & arMovie, Scaleform::GFx::Value & arEntryList);
+    bool QLoadingSaveList() const { return bLoadingSaves; }
+    void FillCharacterList(Scaleform::GFx::Movie &arMovie, Scaleform::GFx::Value &arEntryList);
     void RemoveCharacterID(unsigned __int64 aID);
     void SetCurrentCharacter(unsigned __int64 aCurrentID);
     unsigned __int64 GetContinueCharacter() const;
@@ -39,17 +43,17 @@ public:
     void LoadSavedGame(unsigned int auiSaveIndex);
     bool ContinueLastSavedGame();
     void DeleteSave(int aiSaveIndex);
-    bool PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::Value & arSaveEntry, UI_SCREENSHOT_TYPE aShotType);
-    void SetPlayWithoutSaving(bool val);
+    bool PrepSaveGameScreenshot(int aiSaveIndex, Scaleform::GFx::Value &arSaveEntry, UI_SCREENSHOT_TYPE aShotType);
+    void SetPlayWithoutSaving(bool val) { bPlayWithoutSaving = val; }
 protected:
-    bool ParseDateString(BGSSaveLoadFileEntry * apSaveEntry, BSStringT<char, -1, DynamicMemoryManagementPol> & arOutString) const;
-    void QueueLoadGame(BGSSaveLoadFileEntry * apSaveEntry);
-    BSScaleformExternalTexture ScreenshotTexture[1];  // 0x10
-    Scaleform::GFx::Value SaveLoadEntryList;  // 0x28
-    unsigned int uiCurrIndex;  // 0x48
-    unsigned __int64 uiLastBatchUpdateTime;  // 0x50
-    unsigned char byBatchSize;  // 0x58
-    bool bLoadingSaves;  // 0x59
-    bool bPlayWithoutSaving;  // 0x5a
-    bool bSaveLoadEntryListInitialized;  // 0x5b
+    bool ParseDateString(BGSSaveLoadFileEntry *apSaveEntry, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const;
+    void QueueLoadGame(BGSSaveLoadFileEntry *apSaveEntry);
+    BSScaleformExternalTexture ScreenshotTexture[1];
+    Scaleform::GFx::Value SaveLoadEntryList;
+    unsigned int uiCurrIndex;
+    unsigned __int64 uiLastBatchUpdateTime;
+    unsigned char byBatchSize;
+    bool bLoadingSaves;
+    bool bPlayWithoutSaving;
+    bool bSaveLoadEntryListInitialized;
 };

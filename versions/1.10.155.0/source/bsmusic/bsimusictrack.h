@@ -17,10 +17,10 @@ protected:
     virtual void DoFinish(bool, float) = 0;
     virtual float GetDurationImpl() const = 0;
     virtual unsigned int GetType() const = 0;
-    virtual bool TestCanPlay() const;
-    virtual BSIMusicTrack::MUSIC_STATUS GetMusicStatus() const;
-    virtual void DoSetDuckingAttenuation(unsigned short ausDucking);
-    virtual void DoClearDucking();
+    virtual bool TestCanPlay() const { return true; }
+    virtual BSIMusicTrack::MUSIC_STATUS GetMusicStatus() const { return eTrackStatus; }
+    virtual void DoSetDuckingAttenuation(unsigned short ausDucking) {}
+    virtual void DoClearDucking() {}
 public:
     BSIMusicTrack();
     void Update();
@@ -39,7 +39,7 @@ public:
     bool IsFinishing() const;
     bool IsFinished() const;
 protected:
-    void SetTrackStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus);
+    void SetTrackStatus(BSIMusicTrack::MUSIC_STATUS aeNewStatus) { eTrackStatus = aeNewStatus; }
 private:
     BSIMusicTrack::MUSIC_STATUS eTrackStatus;  // 0x8
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/system/io/oarchive/hkoarchive.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 
@@ -8,17 +9,12 @@ class hkStreamWriter;
 class hkTransformf;
 class hkVector4f;
 struct hkContainerHeapAllocator;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkArrayBase;
 
 class hkDisplaySerializeOStream : public hkOArchive {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkDisplaySerializeOStream);
     hkDisplaySerializeOStream(hkArray<char, hkContainerHeapAllocator> &);
     hkDisplaySerializeOStream(hkStreamWriter *);
     void writeQuadVector4(const hkVector4f &);

@@ -16,7 +16,9 @@ class IAITarget;
 class IProcedureTreeExecState;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSProcedureSit : public BGSProcedureTyped<BGSProcedureBase, &kProcedureSitParamTypes> {
+extern const BGSProcedureParamInfo kProcedureSitParamTypes[];
+
+class BGSProcedureSit : public BGSProcedureTyped<BGSProcedureBase, kProcedureSitParamTypes> {
 public:
     BGSProcedureSit();
     virtual ~BGSProcedureSit();
@@ -32,7 +34,9 @@ public:
     static void InitSDM();
 };
 
-class BGSProcedureSleep : public BGSProcedureTyped<BGSProcedureBase, &kProcedureSleepParamTypes> {
+extern const BGSProcedureParamInfo kProcedureSleepParamTypes[];
+
+class BGSProcedureSleep : public BGSProcedureTyped<BGSProcedureBase, kProcedureSleepParamTypes> {
 public:
     BGSProcedureSleep();
     virtual ~BGSProcedureSleep();

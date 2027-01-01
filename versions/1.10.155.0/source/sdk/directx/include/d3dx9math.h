@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include <objidl.h>
 #include "sdk/directx/include/d3d9types.h"
 
 struct D3DXCOLOR;

@@ -8,7 +8,7 @@ struct BSTSmallIndexScatterTableUtil {
     static void DeleteTable(unsigned int * apTable);
     static bool QValidIndex(unsigned int auiChain);
     static bool QValidNext(unsigned int auiChain);
-    static unsigned int QIndex(unsigned int auiChain);
+    static unsigned int QIndex(unsigned int auiChain) { return auiChain >> 16; }
     static unsigned int CalcSize(unsigned int auiSize);
     static const unsigned int uiTableIndexMaskC;
     static const unsigned int uiExternalIndexMaskC;

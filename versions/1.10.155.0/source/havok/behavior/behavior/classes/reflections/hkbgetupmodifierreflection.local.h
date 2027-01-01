@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbGetUpModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -19,4 +19,4 @@ struct hkbGetUpModifier_DefaultStruct {
     short m_anotherBoneIndex;  // 0x3c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

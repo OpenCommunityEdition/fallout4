@@ -11,25 +11,29 @@ namespace hks {
 
 class CompilerTokens {
 public:
-    static const int c_firstTokenId;
+    static const int c_firstTokenId = 0x400000;  // the characters are tokens too
 };
 
 class CompilerToken {
 public:
-    CompilerToken(int, unsigned __int64);
-    CompilerToken(int, float);
-    CompilerToken(int);
-    CompilerToken(hkbInternal::lua_State *, int, const hkbInternal::hks::HksCharacterBuffer &);
-    CompilerToken(char);
-    CompilerToken();
-    int getId() const;
-    bool operator==(int) const;
-    bool operator!=(int) const;
-    hkbInternal::hks::InternString * getStr() const;
-    float getNumber() const;
-    unsigned __int64 getIntLiteral() const;
-    int isBOM() const;
-    int isValidBOM() const;
+    CompilerToken() : m_id(CompilerTokens::c_firstTokenId + 0x24) {}
+    CompilerToken(char character) : m_id(character) {}
+
+    CompilerToken(hkbInternal::lua_State * state, int id, const hkbInternal::hks::HksCharacterBuffer & buffer) : m_id(id) {
+        m_string = intern_stringPinned(state, buffer.getBuffer(), buffer.getDataLen());
+    }
+
+    CompilerToken(int id) : m_id(id) {}
+    CompilerToken(int id, float number) : m_id(id), m_number(number) {}
+    CompilerToken(int id, unsigned __int64 literal) : m_id(id), m_literalInt(literal) {}
+    int getId() const { return m_id; }
+    bool operator==(int id) const { return m_id == id; }
+    bool operator!=(int id) const { return m_id != id; }
+    hkbInternal::hks::InternString * getStr() const { return m_string; }
+    float getNumber() const { return m_number; }
+    unsigned __int64 getIntLiteral() const { return m_literalInt; }
+    int isBOM() const { return m_id >= CompilerTokens::c_firstTokenId + 0x25 && m_id <= CompilerTokens::c_firstTokenId + 0x2a; }
+    int isValidBOM() const { return m_id >= CompilerTokens::c_firstTokenId + 0x26 && m_id <= CompilerTokens::c_firstTokenId + 0x2a; }
     void toString(char *, const unsigned __int64) const;
 protected:
     int m_id;  // 0x0
@@ -51,9 +55,9 @@ public:
     static unsigned int hashString(const char *, const unsigned __int64);
     static int tokenHashmapInit(unsigned int);
     static const unsigned __int64 m_tokensSize;
-    static const hkbInternal::hks::TrivialHash::TokenData m_tokens[0];
+    static const hkbInternal::hks::TrivialHash::TokenData m_tokens[];
     static const unsigned int m_hashSeed;
-    static const int m_hashedTokens[0];
+    static const int m_hashedTokens[];
 };
 
 class CompilerLexer : public hkbInternal::hks::CompilerTokens {
@@ -67,7 +71,7 @@ public:
     const hkbInternal::hks::CompilerToken & getCurrentToken() const;
     const char * getSourceName() const;
     unsigned int getLineNumber() const;
-    unsigned int getLastLineNumber() const;
+    unsigned int getLastLineNumber() const { return m_lastLineNumber; }
     const hkbInternal::hks::HksCharacterBuffer & getCurrentTokBuffer() const;
     void signalError(const char *);
     const hkbInternal::hks::CompilerToken & peekNextToken();
@@ -87,7 +91,7 @@ protected:
     hkbInternal::hks::CompilerToken readBOM();
 public:
     static const unsigned __int64 c_maxKeywordLen;
-    static const char * const c_tokenNames[0];
+    static const char * const c_tokenNames[];
     static const unsigned __int64 c_numKeywordTokens;
 protected:
     hkbInternal::lua_State * const m_state;  // 0x0

@@ -35,7 +35,7 @@ public:
     float GetNumber() const;
     const char * GetString() const;
     unsigned __int64 StrLen() const;
-    int (*GetCFunction())(hkbInternal::lua_State *) const;
+    int (*GetCFunction() const)(hkbInternal::lua_State *);
     void * GetUserData() const;
     void * GetLightUserData() const;
     bool GetBoolean() const;

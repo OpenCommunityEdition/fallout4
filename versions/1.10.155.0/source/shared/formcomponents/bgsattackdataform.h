@@ -13,13 +13,13 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    void Load(TESForm * apOwner, TESFile * apFile);
-    virtual void InitComponent(TESForm * apOwner);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    void Load(TESForm *apOwner, TESFile *apFile);
+    virtual void InitComponent(TESForm *apOwner);
     void AllocateData();
-    const NiPointer<BGSAttackDataMap> & QAttackDataMap() const;
-    void SetAttackDataMap(BGSAttackDataMap * apAttackDataMap);
-    static const unsigned int uiComponentType;
+    const NiPointer<BGSAttackDataMap> &QAttackDataMap() const { return spAttackDataMap; }
+    void SetAttackDataMap(BGSAttackDataMap *apAttackDataMap);
+    static const unsigned int uiComponentType = 'FDAC';
 protected:
-    NiPointer<BGSAttackDataMap> spAttackDataMap;  // 0x8
+    NiPointer<BGSAttackDataMap> spAttackDataMap;
 };

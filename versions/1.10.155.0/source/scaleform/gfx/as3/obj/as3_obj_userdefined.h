@@ -79,7 +79,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::UserDefined Self;
     UserDefined(Scaleform::GFx::AS3::ClassTraits::UserDefined &);
     virtual ~UserDefined();
-    static void * operator new(unsigned __int64, void *);
+    static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
     static void operator delete(void *);
     static void operator delete(void *, void *);
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;

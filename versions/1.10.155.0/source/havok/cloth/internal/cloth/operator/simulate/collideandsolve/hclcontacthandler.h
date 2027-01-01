@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/cloth/cloth/constraint/collision/hclcontactpointset.h"
 
 class hclCollidable;
@@ -10,26 +11,16 @@ class hkVector4fComparison;
 
 class hclRegularContactHandler {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclRegularContactHandler);
     static void _solveContact(const hclCollidable *, const hkSimdFloat32 &, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f *, hkVector4f *);
     void handle1Contact(unsigned short, float, const hclCollidable *, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkSimdFloat32 &, hkVector4f *, hkVector4f *, const hkSimdFloat32 &);
-    void modifySignedDistanceForPinchDetection(hkVector4f &, const hkVector4f &);
-    void modifySignedDistanceForPinchDetection(hkSimdFloat32 &, const hkSimdFloat32 &);
+    void modifySignedDistanceForPinchDetection(hkVector4f &, const hkVector4f &) {}
+    void modifySignedDistanceForPinchDetection(hkSimdFloat32 &, const hkSimdFloat32 &) {}
 };
 
 class hclPinchedContactHandlerCPU {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclPinchedContactHandlerCPU);
     hclPinchedContactHandlerCPU(hclSimClothInstance *, unsigned short);
     void modifySignedDistanceForPinchDetection(hkVector4f &, const hkVector4f &);
     void modifySignedDistanceForPinchDetection(hkSimdFloat32 &, const hkSimdFloat32 &);

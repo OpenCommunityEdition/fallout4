@@ -15,70 +15,72 @@ namespace BSScript {
 
 namespace Internal {
 
-class ScriptFunction : public BSScript::IFunction {
+class ScriptFunction : public IFunction {
 public:
     struct CreationParameters {
         CreationParameters();
     private:
-        BSScript::Internal::ScriptFunction::CreationParameters & operator=(const BSScript::Internal::ScriptFunction::CreationParameters &);
+        CreationParameters &operator=(const CreationParameters &);
     public:
-        BSFixedString sName;  // 0x0
-        BSFixedString sObjName;  // 0x8
-        BSFixedString sStateName;  // 0x10
-        BSScript::TypeInfo kRetType;  // 0x18
-        BSScript::Internal::VDescTable kDescTable;  // 0x20
-        bool bStatic;  // 0x30
-        BSScript::IFunction::FunctionType eFunctionType;  // 0x34
-        unsigned int uiUserFlags;  // 0x38
-        BSFixedString sDocString;  // 0x40
-        BSScript::ByteCode::PackedInstructionStream kInstructions;  // 0x48
-        BSFixedString sSourceFilename;  // 0x58
-        BSScrapArray<unsigned int> kLineNumbers;  // 0x60
+        BSFixedString sName;
+        BSFixedString sObjName;
+        BSFixedString sStateName;
+        TypeInfo kRetType;
+        VDescTable kDescTable;
+        bool bStatic;
+        IFunction::FunctionType eFunctionType;
+        unsigned int uiUserFlags;
+        BSFixedString sDocString;
+        ByteCode::PackedInstructionStream kInstructions;
+        BSFixedString sSourceFilename;
+        BSScrapArray<unsigned int> kLineNumbers;
     };
 protected:
-    ScriptFunction(const BSScript::Internal::ScriptFunction & akParams);
+    ScriptFunction(const ScriptFunction &akParams);
 public:
-    ScriptFunction(BSScript::Internal::ScriptFunction::CreationParameters & akParams);
+    ScriptFunction(CreationParameters &akParams);
     virtual ~ScriptFunction();
     unsigned int QLocalCount() const;
-    void GetLocal(unsigned int auiLocal, BSFixedString & arsLocalName, BSScript::TypeInfo & arkLocalType) const;
-    const BSScript::Internal::VDescTable & QVDescTable() const;
-    const BSScript::ByteCode::PackedInstructionStream & QInstructions() const;
-    virtual const BSFixedString & GetName() const;
-    virtual const BSFixedString & GetObjectTypeName() const;
-    virtual const BSFixedString & GetStateName() const;
-    virtual BSScript::TypeInfo GetReturnType() const;
+    void GetLocal(unsigned int auiLocal, BSFixedString &arsLocalName, TypeInfo &arkLocalType) const {
+        kDescTable.GetLocal(auiLocal, arsLocalName, arkLocalType);
+    }
+    const VDescTable &QVDescTable() const { return kDescTable; }
+    const ByteCode::PackedInstructionStream &QInstructions() const { return kInstructions; }
+    virtual const BSFixedString &GetName() const;
+    virtual const BSFixedString &GetObjectTypeName() const;
+    virtual const BSFixedString &GetStateName() const;
+    virtual TypeInfo GetReturnType() const;
     virtual unsigned int GetParamCount() const;
-    virtual void GetParam(unsigned int auiParam, BSFixedString & arsParamName, BSScript::TypeInfo & arkParamType) const;
+    virtual void GetParam(unsigned int auiParam, BSFixedString &arsParamName, TypeInfo &arkParamType) const;
     virtual unsigned int GetStackFrameSize() const;
     virtual bool GetIsNative() const;
     virtual bool GetIsStatic() const;
     virtual bool GetIsEmpty() const;
-    virtual BSScript::IFunction::FunctionType GetFunctionType() const;
+    virtual IFunction::FunctionType GetFunctionType() const;
     virtual unsigned int GetUserFlags() const;
-    virtual const BSFixedString & GetDocString() const;
-    virtual void InsertLocals(BSScript::StackFrame & arFrame) const;
-    virtual BSScript::IFunction::CallResult Call(const BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> &, BSScript::ErrorLogger &, BSScript::Internal::VirtualMachine &, bool) const;
-    virtual const BSFixedString & GetSourceFilename() const;
-    virtual bool TranslateIPToLineNumber(unsigned int auiIP, unsigned int & aruiLineNumber) const;
-    virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString & arsVariableName) const;
+    virtual const BSFixedString &GetDocString() const;
+    virtual void InsertLocals(StackFrame &arFrame) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &, ErrorLogger &, VirtualMachine &, bool) const;
+    virtual const BSFixedString &GetSourceFilename() const;
+    virtual bool TranslateIPToLineNumber(unsigned int auiIP, unsigned int &aruiLineNumber) const;
+    virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString &arsVariableName) const;
     virtual bool CanBeCalledFromTasklets() const;
     virtual void SetCallableFromTasklets(bool abTaskletCallable);
 protected:
-    BSScript::Internal::ScriptFunction & operator=(const BSScript::Internal::ScriptFunction &);
-    BSFixedString sName;  // 0x10
-    BSFixedString sObjName;  // 0x18
-    BSFixedString sStateName;  // 0x20
-    BSScript::TypeInfo kRetType;  // 0x28
-    BSScript::Internal::VDescTable kDescTable;  // 0x30
-    unsigned int uiUserFlags;  // 0x40
-    BSScript::ByteCode::PackedInstructionStream kInstructions;  // 0x48
-    unsigned short uiFunctionType;  // 0x58
-    bool bStatic;  // 0x5a
-    BSFixedString sDocString;  // 0x60
-    BSFixedString sSourceFilename;  // 0x68
-    unsigned int uiLineNumberCount;  // 0x70
-    unsigned short * pLineNumbersA;  // 0x78
+    ScriptFunction &operator=(const ScriptFunction &);
+    BSFixedString sName;
+    BSFixedString sObjName;
+    BSFixedString sStateName;
+    TypeInfo kRetType;
+    VDescTable kDescTable;
+    unsigned int uiUserFlags;
+    ByteCode::PackedInstructionStream kInstructions;
+    unsigned short uiFunctionType;
+    bool bStatic;
+    BSFixedString sDocString;
+    BSFixedString sSourceFilename;
+    unsigned int uiLineNumberCount;
+    unsigned short *pLineNumbersA;
 };
 
 }  // namespace Internal

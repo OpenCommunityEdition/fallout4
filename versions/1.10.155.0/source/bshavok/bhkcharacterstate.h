@@ -1,5 +1,5 @@
 #pragma once
-#include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
+#include "havok/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
 
 class bhkCharacterController;
 class hknpCharacterContext;

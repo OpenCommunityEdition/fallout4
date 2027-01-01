@@ -89,15 +89,15 @@ public:
     virtual void FinishLoadGame(BGSLoadFormBuffer *);
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
-    BGSHazard * QHazardBase() const;
-    float QAge() const;
-    void SetAge(float afVal);
-    float QLifetime() const;
-    void SetLifetime(float afVal);
-    float QRadius() const;
-    void SetRadius(float afVal);
-    float QMagnitude() const;
-    void SetMagnitude(float afVal);
+    BGSHazard * QHazardBase() const { return pHazard; }
+    float QAge() const { return fAge; }
+    void SetAge(float afVal) { fAge = afVal; }
+    float QLifetime() const { return fLifetime; }
+    void SetLifetime(float afVal) { fLifetime = afVal; }
+    float QRadius() const { return fRadius; }
+    void SetRadius(float afVal) { fRadius = afVal; }
+    float QMagnitude() const { return fMagnitude; }
+    void SetMagnitude(float afVal) { fMagnitude = afVal; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwnerActor() const;
     virtual void SetActorCause(ActorCause * apActorCause);
     void AttachLight();
@@ -107,7 +107,7 @@ public:
     bool IsPermanent();
     void HandleExpiredReference();
     void HandleInitializeHazard3D();
-    bool IsFlagSet(Hazard::Flags aeFlag) const;
+    bool IsFlagSet(Hazard::Flags aeFlag) const { return (uiFlags & aeFlag) != 0; }
     void SetFlag(Hazard::Flags aeFlag, bool abValue);
     static void QueuedClear(const BSPackedTask & arTask);
     virtual bool OnAddCellPerformQueueReference(TESObjectCELL &) const;

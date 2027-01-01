@@ -15,93 +15,93 @@ namespace BSScript {
 
 namespace UnlinkedTypes {
 
-namespace `anonymous-namespace' {
+namespace {
 
-class CountInstructionInfo : public BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor {
-    CountInstructionInfo(const BSScript::UnlinkedTypes::`anonymous-namespace'::CountInstructionInfo &);
+class CountInstructionInfo : public InstructionStream::InstructionFunctor {
+    CountInstructionInfo(const CountInstructionInfo &);
 public:
     CountInstructionInfo(unsigned int, unsigned int);
     virtual ~CountInstructionInfo();
-    virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &);
-    virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int);
+    virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &);
+    virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int);
     unsigned int GetNumJumpBits() const;
     unsigned int GetNumInstructionBits() const;
     unsigned int QNumJumps() const;
 private:
-    BSScript::UnlinkedTypes::`anonymous-namespace'::CountInstructionInfo & operator=(const BSScript::UnlinkedTypes::`anonymous-namespace'::CountInstructionInfo &);
-    unsigned int uiNumInstructionBits;  // 0x8
-    unsigned int uiNumJumps;  // 0xc
-    unsigned int uiNumOutputArgs;  // 0x10
-    unsigned int uiCurArg;  // 0x14
-    const unsigned int uiLocalVarBitCount;  // 0x18
-    const unsigned int uiMemberVarBitCount;  // 0x1c
+    CountInstructionInfo &operator=(const CountInstructionInfo &);
+    unsigned int uiNumInstructionBits;
+    unsigned int uiNumJumps;
+    unsigned int uiNumOutputArgs;
+    unsigned int uiCurArg;
+    const unsigned int uiLocalVarBitCount;
+    const unsigned int uiMemberVarBitCount;
 };
 
-class WriteInstructionsFunctor : public BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor {
-    WriteInstructionsFunctor(const BSScript::UnlinkedTypes::`anonymous-namespace'::WriteInstructionsFunctor &);
+class WriteInstructionsFunctor : public InstructionStream::InstructionFunctor {
+    WriteInstructionsFunctor(const WriteInstructionsFunctor &);
 public:
-    WriteInstructionsFunctor(const BSScript::Internal::WritableStringTable &, BSStorage &);
+    WriteInstructionsFunctor(const Internal::WritableStringTable &, BSStorage &);
     virtual ~WriteInstructionsFunctor();
-    virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &);
-    virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int);
+    virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &);
+    virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int);
     bool QSuccess() const;
 private:
-    BSScript::UnlinkedTypes::`anonymous-namespace'::WriteInstructionsFunctor & operator=(const BSScript::UnlinkedTypes::`anonymous-namespace'::WriteInstructionsFunctor &);
-    const BSScript::Internal::WritableStringTable & StringTable;  // 0x8
-    BSStorage & rOutput;  // 0x10
-    BSScript::ByteCode::Opcode eOpcode;  // 0x18
-    unsigned int uiCurArgument;  // 0x1c
-    unsigned int uiNumArguments;  // 0x20
-    bool bValid;  // 0x24
+    WriteInstructionsFunctor &operator=(const WriteInstructionsFunctor &);
+    const Internal::WritableStringTable &StringTable;
+    BSStorage &rOutput;
+    ByteCode::Opcode eOpcode;
+    unsigned int uiCurArgument;
+    unsigned int uiNumArguments;
+    bool bValid;
 };
 
-class BuildInstructionOffsetMapFunctor : public BSScript::ByteCode::PackedInstructionStream::InstructionFunctor {
-    BuildInstructionOffsetMapFunctor(const BSScript::UnlinkedTypes::`anonymous-namespace'::BuildInstructionOffsetMapFunctor &);
+class BuildInstructionOffsetMapFunctor : public ByteCode::PackedInstructionStream::InstructionFunctor {
+    BuildInstructionOffsetMapFunctor(const BuildInstructionOffsetMapFunctor &);
 public:
     BuildInstructionOffsetMapFunctor();
-    virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &);
-    virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int, unsigned int);
+    virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &);
+    virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int, unsigned int);
     void SwapOutput(BSTScrapHashMap<unsigned int, unsigned int> &);
 private:
-    BSScript::UnlinkedTypes::`anonymous-namespace'::BuildInstructionOffsetMapFunctor & operator=(const BSScript::UnlinkedTypes::`anonymous-namespace'::BuildInstructionOffsetMapFunctor &);
-    unsigned int uiCurrentInstruction;  // 0x8
-    BSTScrapHashMap<unsigned int, unsigned int> InstructionMap;  // 0x10
+    BuildInstructionOffsetMapFunctor &operator=(const BuildInstructionOffsetMapFunctor &);
+    unsigned int uiCurrentInstruction;
+    BSTScrapHashMap<unsigned int, unsigned int> InstructionMap;
 };
 
-class UnpackInstructionsFunctor : public BSScript::ByteCode::PackedInstructionStream::InstructionFunctor {
-    UnpackInstructionsFunctor(const BSScript::UnlinkedTypes::`anonymous-namespace'::UnpackInstructionsFunctor &);
+class UnpackInstructionsFunctor : public ByteCode::PackedInstructionStream::InstructionFunctor {
+    UnpackInstructionsFunctor(const UnpackInstructionsFunctor &);
 public:
-    UnpackInstructionsFunctor(BSScript::UnlinkedTypes::InstructionStream &, const BSTScrapHashMap<unsigned int, unsigned int> &, unsigned int);
+    UnpackInstructionsFunctor(InstructionStream &, const BSTScrapHashMap<unsigned int, unsigned int> &, unsigned int);
     virtual ~UnpackInstructionsFunctor();
-    virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &);
-    virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int, unsigned int);
+    virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &);
+    virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int, unsigned int);
 private:
-    BSScript::UnlinkedTypes::`anonymous-namespace'::UnpackInstructionsFunctor & operator=(const BSScript::UnlinkedTypes::`anonymous-namespace'::UnpackInstructionsFunctor &);
+    UnpackInstructionsFunctor &operator=(const UnpackInstructionsFunctor &);
     unsigned int QCurrentInstruction() const;
-    BSScript::UnlinkedTypes::InstructionStream & rOutputStream;  // 0x8
-    const BSTScrapHashMap<unsigned int, unsigned int> & InstructionOffsetMap;  // 0x10
-    const unsigned int uiNumInstructionsC;  // 0x18
-    ScrapHeap * pScrapHeap;  // 0x20
-    BSScript::UnlinkedTypes::InstructionBuilder * pCurrentBuilder;  // 0x28
-    unsigned int uiNextInstruction;  // 0x30
-    BSScript::ByteCode::Opcode eCurOpcode;  // 0x34
-    unsigned int uiCurArgument;  // 0x38
-    unsigned int uiNumArguments;  // 0x3c
+    InstructionStream &rOutputStream;
+    const BSTScrapHashMap<unsigned int, unsigned int> &InstructionOffsetMap;
+    const unsigned int uiNumInstructionsC;
+    ScrapHeap *pScrapHeap;
+    InstructionBuilder *pCurrentBuilder;
+    unsigned int uiNextInstruction;
+    ByteCode::Opcode eCurOpcode;
+    unsigned int uiCurArgument;
+    unsigned int uiNumArguments;
 };
 
-class CollectStringsFunctor : public BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor {
-    CollectStringsFunctor(const BSScript::UnlinkedTypes::`anonymous-namespace'::CollectStringsFunctor &);
+class CollectStringsFunctor : public InstructionStream::InstructionFunctor {
+    CollectStringsFunctor(const CollectStringsFunctor &);
 public:
-    CollectStringsFunctor(BSScript::Internal::WritableStringTable &);
+    CollectStringsFunctor(Internal::WritableStringTable &);
     virtual ~CollectStringsFunctor();
-    virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &);
-    virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int);
+    virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &);
+    virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int);
 private:
-    BSScript::UnlinkedTypes::`anonymous-namespace'::CollectStringsFunctor & operator=(const BSScript::UnlinkedTypes::`anonymous-namespace'::CollectStringsFunctor &);
-    BSScript::Internal::WritableStringTable & rStringTable;  // 0x8
+    CollectStringsFunctor &operator=(const CollectStringsFunctor &);
+    Internal::WritableStringTable &rStringTable;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace UnlinkedTypes
 

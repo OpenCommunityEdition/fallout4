@@ -1,17 +1,13 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
-#include "havok/source/physics/constraint/data/hkpconstraintinfo.h"
 
 class hkpJacobian1dFrictionSchema : public hkpJacobianSchemaInfo::Friction1D {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobian1dFrictionSchema);
     void init1dFriction(float maxImpulse);
-    hkp1Lin2AngJacobian m_jac;  // 0x0
-    float m_maxImpulse;  // 0x30
-    float m_padding[3];  // 0x34
+    hkp1Lin2AngJacobian m_jac;
+    float m_maxImpulse;
+    float m_padding[3];
 };

@@ -9,18 +9,13 @@ struct hkResult;
 
 class hclBuffer : public hkReferencedObject {
 public:
-    virtual unsigned int _getRuntimeBufferSize();
-    virtual void * _prepareRuntimeBuffers(void * buffer);
+    virtual unsigned int _getRuntimeBufferSize() { return 0; }
+    virtual void * _prepareRuntimeBuffers(void * buffer) { return buffer; }
     virtual hkResult notifyBeginAccess(const hclBufferUsage &);
     virtual hkResult notifyEndAccess();
     virtual hkResult notifyActive();
     virtual hkResult notifyInactive();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBuffer);
     hclBuffer();
     virtual ~hclBuffer();
     hclVectorBuffer m_positions;  // 0x10

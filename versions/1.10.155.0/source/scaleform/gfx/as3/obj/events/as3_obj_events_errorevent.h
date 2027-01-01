@@ -11,6 +11,9 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits {
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { namespace fl_events { class ErrorEvent; }}}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class ErrorEvent; class Event; }}}}}
 
+// windows.h
+#undef ERROR
+
 namespace Scaleform {
 
 namespace GFx {

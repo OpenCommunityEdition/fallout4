@@ -28,7 +28,11 @@ protected:
 public:
     virtual void GetTranslation(NiPoint3 & arTranslation) const;
     void SetRotation(const NiQuaternion & arRotation);
-    void SetTranslation(const NiPoint3 & arTranslation);
+    void SetTranslation(const NiPoint3 & arTranslation) {
+        Translation.x = arTranslation.x;
+        Translation.y = arTranslation.y;
+        Translation.z = arTranslation.z;
+    }
     virtual bool ShouldHandleEvent(const InputEvent * apEvent);
     virtual void HandleEvent(const ThumbstickEvent * apEvent);
     virtual void HandleEvent(const ButtonEvent * apEvent);

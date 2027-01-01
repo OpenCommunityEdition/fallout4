@@ -38,8 +38,8 @@ public:
 protected:
     ProgressEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void SetBytesTotal(unsigned __int64);
-    void SetBytesLoaded(unsigned __int64);
+    void SetBytesTotal(unsigned __int64 bytesTotal) { BytesTotal = bytesTotal; }
+    void SetBytesLoaded(unsigned __int64 bytesLoaded) { BytesLoaded = bytesLoaded; }
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> Clone() const;
     double bytesLoadedGet();

@@ -1,0 +1,61 @@
+#pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/memory/memoryclasses/hkmemoryclasses.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
+#include "havok/common/serialize/resource/hkresource.h"
+
+class hkClassNameRegistry;
+class hkTypeInfo;
+class hkTypeInfoRegistry;
+struct hkContainerHeapAllocator;
+struct hkVariant;
+
+class hkPackfileData : public hkResource {
+public:
+    struct Chunk {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Chunk);
+        Chunk();
+        Chunk(void *, int, HK_MEMORY_CLASS);
+        void *pointer;
+        int numBytes;
+        HK_MEMORY_CLASS memClass;
+    };
+    typedef hkPointerMap<void *, const char *, hkContainerHeapAllocator> TrackedObjectMap;
+    typedef hkStringMap<const hkTypeInfo *, hkContainerHeapAllocator> TrackedTypeMap;
+    HK_DECLARE_CLASS_ALLOCATOR(hkPackfileData);
+    hkPackfileData(const hkClassNameRegistry *);
+    virtual ~hkPackfileData();
+    virtual void callDestructors();
+    virtual void getImportsExports(hkArray<hkResource::Import, hkContainerHeapAllocator> &, hkArray<hkResource::Export, hkContainerHeapAllocator> &) const;
+    virtual const char *getName() const;
+    void setName(const char *);
+    void disableDestructors();
+    virtual void *getContentsPointer(const char *, const hkTypeInfoRegistry *) const;
+    virtual const char *getContentsTypeName() const;
+    void addAllocation(void *);
+    bool isDirty() const;
+    void addChunk(void *, int, HK_MEMORY_CLASS);
+    void trackObject(void *, const char *);
+    void addExport(const char *, void *);
+    void removeExport(void *);
+    void addImport(const char *, void **);
+    void removeImport(void **);
+    void setContentsWithName(void *, const char *);
+    void setPackfileClassNameRegistry(const hkClassNameRegistry *);
+    unsigned int finishedObjects() const;
+protected:
+    void *m_topLevelObject;
+    char *m_name;
+    hkPointerMap<void *, const char *, hkContainerHeapAllocator> m_trackedObjects;
+    hkStringMap<const hkTypeInfo *, hkContainerHeapAllocator> m_trackedTypes;
+    hkRefPtr<const hkClassNameRegistry> m_packfileClassRegistry;
+    unsigned int m_destructorsEnabled;
+    hkArray<void *, hkContainerHeapAllocator> m_memory;
+    hkArray<Chunk, hkContainerHeapAllocator> m_chunks;
+    hkArray<hkResource::Export, hkContainerHeapAllocator> m_exports;
+    hkArray<hkResource::Import, hkContainerHeapAllocator> m_imports;
+    hkArray<hkVariant, hkContainerHeapAllocator> m_postFinishObjects;
+};

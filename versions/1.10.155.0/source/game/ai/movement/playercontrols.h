@@ -75,14 +75,14 @@ struct PlayerControlsData {
 
 class PlayerInputHandler : public BSInputEventUser {
 public:
-    virtual void PerFrameUpdate();
+    virtual void PerFrameUpdate() {}
 private:
     PlayerInputHandler(const PlayerInputHandler & arData);
 public:
     PlayerInputHandler(PlayerControlsData & arData);
     virtual ~PlayerInputHandler();
-    void SetInQuickContainer(bool aInQuickContainer);
-    bool QInQuickContainer() const;
+    void SetInQuickContainer(bool aInQuickContainer) { InQuickContainer = aInQuickContainer; }
+    bool QInQuickContainer() const { return InQuickContainer; }
 private:
     PlayerInputHandler & operator=(const PlayerInputHandler &);
 protected:
@@ -94,14 +94,14 @@ private:
 class HeldStateHandler : public PlayerInputHandler {
 public:
     virtual void UpdateHeldStateActive(const ButtonEvent * apEvent);
-    virtual void SetHeldStateActive(bool abFlag);
+    virtual void SetHeldStateActive(bool abFlag) { bHeldStateActive = abFlag; }
 protected:
     HeldStateHandler(const HeldStateHandler & arData);
 public:
     HeldStateHandler(PlayerControlsData & arData);
-    bool QHeldStateActive() const;
-    bool QTriggerForceRelease() const;
-    void SetTriggerForceRelease(bool abProcRelease);
+    bool QHeldStateActive() const { return bHeldStateActive; }
+    bool QTriggerForceRelease() const { return bTriggerReleaseEvent; }
+    void SetTriggerForceRelease(bool abProcRelease) { bTriggerReleaseEvent = abProcRelease; }
 protected:
     HeldStateHandler & operator=(const HeldStateHandler &);
     bool bHeldStateActive;  // 0x20
@@ -124,14 +124,14 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent &, BSTEventSource<MenuModeChangeEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
     const NiPoint2 & QMoveInputVec() const;
-    const NiPoint2 & QLookInputVec() const;
-    const NiPoint2 & QLookInputVecNormalized() const;
-    bool QTogglePOV() const;
-    bool QVanityModeDisabled() const;
+    const NiPoint2 & QLookInputVec() const { return Data.LookInputVec; }
+    const NiPoint2 & QLookInputVecNormalized() const { return Data.LookInputVecNormalized; }
+    bool QTogglePOV() const { return Data.bTogglePOV; }
+    bool QVanityModeDisabled() const { return Data.bVanityModeEnabled == false; }
     bool QAllowChangePOV() const;
     bool QIsRunning() const;
-    void SetBlockPlayerInput(bool abFlag);
-    bool QBlockPlayerInput() const;
+    void SetBlockPlayerInput(bool abFlag) { bBlockPlayerInput = abFlag; }
+    bool QBlockPlayerInput() const { return bBlockPlayerInput; }
     void ClearLerpGraph(PlayerControls::LERP_GRAPH aeGraphID);
     bool AddLerpGraphPoint(PlayerControls::LERP_GRAPH aeGraphID, float afInputVal, float afGraphVal);
     float GetLerpGraphValue(PlayerControls::LERP_GRAPH aeGraphID, float afInputVal) const;
@@ -140,10 +140,13 @@ public:
     void SetupHeldStatesForForceRelease();
     void ForceReleaseHeldStateHandlers();
     void ClearMovement();
-    void ClearAutoMove();
+    void ClearAutoMove() { Data.bAutoMove = false; }
     void ClearTogglePOV();
     void SetCameraAutoRotation(float aDirectionX, float aDirectionY);
-    void GetCameraAutoRotation(float & arDirectionX, float & arDirectionY);
+    void GetCameraAutoRotation(float & arDirectionX, float & arDirectionY) {
+        arDirectionX = CameraAutoRotationX;
+        arDirectionY = CameraAutoRotationY;
+    }
     void ProcessLookInput(NiPoint2 & arInput, NiPoint2 * apLookNormalized);
     void ResetRightAttackHeldSeconds();
     float GetRightAttackHeldSeconds() const;

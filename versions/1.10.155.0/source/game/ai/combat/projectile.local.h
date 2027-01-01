@@ -8,7 +8,7 @@ class TESObjectREFR;
 template <class T, class U> class BSPointerHandle;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct DestroyHandle {
     BSContainer::ForEachResult operator()(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5> >);
@@ -22,4 +22,4 @@ protected:
     TESObjectREFR * pTarget;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

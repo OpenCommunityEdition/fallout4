@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstarray.h"
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 

@@ -66,17 +66,17 @@ public:
         MLOD_FADING_IN,
         MLOD_FADING_IN_FIRST,
     };
-    virtual BSTreeNode * IsTreeNode();
-    virtual const BSLeafAnimNode * IsLeafAnimNode() const;
-    virtual BSLeafAnimNode * IsLeafAnimNode();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual BSTreeNode * IsTreeNode() { return 0; }
+    virtual const BSLeafAnimNode * IsLeafAnimNode() const { return 0; }
+    virtual BSLeafAnimNode * IsLeafAnimNode() { return 0; }
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSFadeNode * pDest, NiCloningProcess & arCloneData);
     BSFadeNode(NiNode * apNode);
     BSFadeNode();
     virtual ~BSFadeNode();
     void Init();
-    virtual BSFadeNode * IsFadeNode();
+    virtual BSFadeNode * IsFadeNode() { return this; }
     void OnVisible(const NiCamera & aCamera, bool abLockLightAdd);
     virtual void OnVisible(NiCullingProcess & arCuller);
     void OnVisibleFrameOnly();
@@ -91,25 +91,29 @@ public:
     bool ShouldUpdate(NiCamera * apCamera, float afDistMult);
     void SetRange(float afNearDist, float afFarDist);
     void SetLODMultType(ENUM_LOD_MULT aeMultType);
-    void ForceLODMultType(ENUM_LOD_MULT aeMultType);
+    void ForceLODMultType(ENUM_LOD_MULT aeMultType) { eMultType = aeMultType; }
     void SetIgnoreFade(bool abIgnoreFade);
     void SetGeomArrayDirty();
     bool IsVisible() const;
     bool IsFullyVisible() const;
-    static void SetDrawFadingEnabled(bool abVal);
-    static void SetFadeEnabled(bool abVal);
-    static bool GetFadeEnabled();
+    static void SetDrawFadingEnabled(bool abVal) { bDrawFadingEnabled = abVal; }
+    static void SetFadeEnabled(bool abVal) {
+        bFadeEnabled = abVal;
+        bDrawFadingEnabled = abVal;
+        iFadeEnableCounter = 0;
+    }
+    static bool GetFadeEnabled() { return bFadeEnabled; }
     static void ProcessFadeEnable();
-    static bool GetDrawFadeEnabled();
+    static bool GetDrawFadeEnabled() { return bDrawFadingEnabled; }
     bool CheckFadeRadius(NiCamera * apCamera);
     static void SetMinNearDistance(int);
     static int QMinNearDistance();
     static float QFadeOutMultiplier(ENUM_LOD_MULT aeType);
     static void SetFadeOutMultiplier(ENUM_LOD_MULT aeType, float afValue);
-    static const float * QFadeOutMultiplierAddr();
-    static const float * QMeshLODLevel1FadeAddr();
-    static const float * QMeshLODLevel2FadeAddr();
-    static float QMaxFadeIncrement();
+    static const float * QFadeOutMultiplierAddr() { return &*BSFadeNode::pfFadeOutMultiplierA; }
+    static const float * QMeshLODLevel1FadeAddr() { return &*BSFadeNode::fMeshLODLevel1Fade; }
+    static const float * QMeshLODLevel2FadeAddr() { return &*BSFadeNode::fMeshLODLevel2Fade; }
+    static float QMaxFadeIncrement() { return maxFadeIncrement; }
     void SetHasMovingSound(bool abVal);
     bool QHasMovingSound();
     static void AddMovingSoundCallback(NiAVObject * apObj);
@@ -117,39 +121,39 @@ public:
     static void KillSDM();
     static void SetupSettings();
     static void SetApplicationDefinedFrustrumTestFunc(BSFadeNode::AppFrustrumResult (*apFn)(BSFadeNode *));
-    static void SetFadeInTime(float afFadeTime);
-    static void SetFadeOutTime(float afFadeTime);
-    static void SetFadeInThreshold(float afFadeIn);
-    static void SetFadeOutThreshold(float afFadeOut);
-    static float QFadeOutThreshold();
-    static float QFadeInThreshold();
-    static void SetDistanceMultiplier(float afDistanceMultiplier);
-    static float QFadeInTime();
-    static float QFadeOutTime();
-    static float QDistanceMultiplier();
-    static void SetMeshLODEnabled(bool aEnabeld);
+    static void SetFadeInTime(float afFadeTime) { fFadeInTime = afFadeTime; }
+    static void SetFadeOutTime(float afFadeTime) { fFadeOutTime = afFadeTime; }
+    static void SetFadeInThreshold(float afFadeIn) { fFadeInAlphaThreshold = afFadeIn; }
+    static void SetFadeOutThreshold(float afFadeOut) { fFadeOutAlphaThreshold = afFadeOut; }
+    static float QFadeOutThreshold() { return fFadeOutAlphaThreshold; }
+    static float QFadeInThreshold() { return fFadeInAlphaThreshold; }
+    static void SetDistanceMultiplier(float afDistanceMultiplier) { fDistanceMultiplier = afDistanceMultiplier; }
+    static float QFadeInTime() { return fFadeInTime; }
+    static float QFadeOutTime() { return fFadeOutTime; }
+    static float QDistanceMultiplier() { return fDistanceMultiplier; }
+    static void SetMeshLODEnabled(bool aEnabeld) { bMeshLODEnabled = aEnabeld; }
     void TurnFadeNodeOn();
     void TurnFadeNodeOff();
     bool QFadingFlag();
     static void IncFadeCounter();
     static void SetFadeCounter(int);
-    static int GetFadeCounter();
-    ENUM_LOD_MULT GetMultType();
+    static int GetFadeCounter() { return iFadeCounter; }
+    ENUM_LOD_MULT GetMultType() { return static_cast<ENUM_LOD_MULT>(eMultType); }
     void SetLODFadingOut(bool);
     bool QLODFadingOut();
-    void SetCurrentFade(float afFade);
-    void SetPreviousMaxAlpha(float afMaxA);
+    void SetCurrentFade(float afFade) { fCurrentFade = afFade; }
+    void SetPreviousMaxAlpha(float afMaxA) { fPreviousMaxA = afMaxA; }
     static void SetMeshLODLevel1Fade(float afFade, ENUM_LOD_MULT aeType);
     static void SetMeshLODLevel2Fade(float afFade, ENUM_LOD_MULT aeType);
     static float QMeshLODLevel1Fade(ENUM_LOD_MULT aeType);
     static float QMeshLODLevel2Fade(ENUM_LOD_MULT aeType);
     static void SetMeshLODFadeTime(float afTime);
-    static float QMeshLODFadeBound();
-    static float QMeshLODFadePercent();
+    static float QMeshLODFadeBound() { return fMeshLODFadeBound; }
+    static float QMeshLODFadePercent() { return fMeshLODFadePercent; }
     static BSFadeNode * FindParentFadeNode(NiAVObject * apObject);
     static void SetFadeDistanceOverride(float afDistance);
-    static float QMeshLODFadeTime();
-    void SetFadeAmount(float afLevel);
+    static float QMeshLODFadeTime() { return fMeshLODFadeTime; }
+    void SetFadeAmount(float afLevel) { fCurrentShaderLODLevel = afLevel; }
     bool QForceFadeOut() const;
     void ForceFadeOut();
     void SetNeedsLightingUpdate(bool abTF);
@@ -166,25 +170,25 @@ public:
     void SetFirstPersonHiRes(bool abVal);
     float GetFarDistanceSqr() const;
     float GetBoundRadius() const;
-    float QCurrentFade() const;
-    float QCurrentDecalFade() const;
+    float QCurrentFade() const { return fCurrentFade; }
+    float QCurrentDecalFade() const { return fCurrentDecalFade; }
     bool QFading() const;
-    float QCurrentShaderLODLevel() const;
-    float QPreviousShaderLODLevel() const;
-    unsigned int QCurrentMeshLODLevel() const;
+    float QCurrentShaderLODLevel() const { return fCurrentShaderLODLevel; }
+    float QPreviousShaderLODLevel() const { return fPreviousShaderLODLevel; }
+    unsigned int QCurrentMeshLODLevel() const { return ucCurrentMeshLODLevel; }
     bool IsMeshLODLevelChanged() const;
     unsigned int QCurrentMeshLODFadingLevel() const;
-    bool IsMeshLODFading() const;
-    float QMeshLODFadeAmount() const;
-    int QFrameCounter() const;
-    static float QFadeDistanceOverride();
+    bool IsMeshLODFading() const { return cMeshLODFadingLevel != 2; }
+    float QMeshLODFadeAmount() const { return fMeshLODFadeAmount; }
+    int QFrameCounter() const { return iFrameCounter; }
+    static float QFadeDistanceOverride() { return fFadeDistanceOverride; }
     const BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator> & QGeomArray();
-    const BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator> & QMergedGeomBounds();
+    const BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::Allocator> & QMergedGeomBounds() { return MergedGeomBounds; }
     bool AtomicUpdateGeomArray(bool abBreak);
     bool UpdateGeomArray(unsigned int aRenderObjects);
-    BSShaderPropertyLightData * QLightData();
+    BSShaderPropertyLightData * QLightData() { return &kLightData; }
     void SetMergedGeomBoundArrayAllocSize(unsigned int aSize);
-    void AddMergedGeomBound(const NiBound & aBound);
+    void AddMergedGeomBound(const NiBound & aBound) { MergedGeomBounds.Add(aBound); }
 protected:
     float ComputeFadeAmount(const BSFadeNode::FadeUpdateData & arData, float & afDist);
     void ComputeGeomArray();

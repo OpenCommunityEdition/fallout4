@@ -65,11 +65,11 @@ enum Opcode {
 };
 
 struct InstructionDefinition {
-    BSScript::ByteCode::Opcode eOpcode;  // 0x0
-    const char * sInstruction;  // 0x8
-    const char * sArgs;  // 0x10
-    unsigned char ucEarliestMajorVersion;  // 0x18
-    unsigned char ucEarliestMinorVersion;  // 0x19
+    Opcode eOpcode;
+    const char *sInstruction;
+    const char *sArgs;
+    unsigned char ucEarliestMajorVersion;
+    unsigned char ucEarliestMinorVersion;
 };
 
 enum FunctionFlags {
@@ -92,8 +92,8 @@ public:
     };
     union LiteralNumber {
         union {
-            int iVal;  // 0x0
-            float fVal;  // 0x0
+            int iVal;
+            float fVal;
         };
     };
     enum Type {
@@ -110,105 +110,105 @@ public:
         TYPE_BITS = 4,
     };
 private:
-    BSScript::ByteCode::Argument::LiteralNumber & QLitNum();
-    const BSScript::ByteCode::Argument::LiteralNumber & QLitNum() const;
-    BSFixedString & QStr();
-    const BSFixedString & QStr() const;
-    void ConstructSVal(const BSFixedString & arString);
+    LiteralNumber &QLitNum();
+    const LiteralNumber &QLitNum() const;
+    BSFixedString &QStr();
+    const BSFixedString &QStr() const;
+    void ConstructSVal(const BSFixedString &arString);
     void DestructSVal();
 public:
-    Argument(BSScript::ByteCode::Argument && arOther);
-    Argument(const BSScript::ByteCode::Argument & arOther);
+    Argument(Argument &&arOther);
+    Argument(const Argument &arOther);
     Argument();
     ~Argument();
-    BSScript::ByteCode::Argument & operator=(BSScript::ByteCode::Argument && arOther);
-    BSScript::ByteCode::Argument & operator=(const BSScript::ByteCode::Argument & arOther);
-    void Swap(BSScript::ByteCode::Argument & arOther);
-    BSScript::ByteCode::Argument::Type QType() const;
-    void GetVarName(BSFixedString & arsVar) const;
-    void GetStringLiteral(BSFixedString & arsString) const;
-    void GetTypeName(BSFixedString & arsTypeName) const;
-    void GetIntLiteral(int & aiVal) const;
-    void GetFloatLiteral(float & afVal) const;
-    void GetBoolLiteral(bool & abVal) const;
-    void GetLocalVarIndex(unsigned int & auiIndex) const;
-    void GetMemberVarIndex(unsigned int & auiIndex) const;
-    static BSScript::ByteCode::Argument CreateVariable(const BSFixedString & asVar);
-    static BSScript::ByteCode::Argument CreateStringLiteral(const BSFixedString & asString);
-    static BSScript::ByteCode::Argument CreateTypeName(const BSFixedString & asTypeName);
-    static BSScript::ByteCode::Argument CreateIntLiteral(int aiValue);
-    static BSScript::ByteCode::Argument CreateFloatLiteral(float afValue);
-    static BSScript::ByteCode::Argument CreateBoolLiteral(bool abValue);
-    static BSScript::ByteCode::Argument CreateLocalVariable(unsigned int auiIndex);
-    static BSScript::ByteCode::Argument CreateMemberVariable(unsigned int auiIndex);
-    static bool ReadBitStream(BSScript::ByteCode::Argument & arOutArgument, BSBitReader & arSource, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
-    static void WriteBitStream(BSBitWriter & arDest, const BSScript::ByteCode::Argument & arArgument, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
-    static void ReleaseBitStream(BSBitReader & arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
-    static void SkipBitStream(BSBitReader & arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
+    Argument &operator=(Argument &&arOther);
+    Argument &operator=(const Argument &arOther);
+    void Swap(Argument &arOther);
+    Type QType() const { return kType; }
+    void GetVarName(BSFixedString &arsVar) const;
+    void GetStringLiteral(BSFixedString &arsString) const;
+    void GetTypeName(BSFixedString &arsTypeName) const;
+    void GetIntLiteral(int &aiVal) const;
+    void GetFloatLiteral(float &afVal) const;
+    void GetBoolLiteral(bool &abVal) const;
+    void GetLocalVarIndex(unsigned int &auiIndex) const;
+    void GetMemberVarIndex(unsigned int &auiIndex) const;
+    static Argument CreateVariable(const BSFixedString &asVar);
+    static Argument CreateStringLiteral(const BSFixedString &asString);
+    static Argument CreateTypeName(const BSFixedString &asTypeName);
+    static Argument CreateIntLiteral(int aiValue);
+    static Argument CreateFloatLiteral(float afValue);
+    static Argument CreateBoolLiteral(bool abValue);
+    static Argument CreateLocalVariable(unsigned int auiIndex);
+    static Argument CreateMemberVariable(unsigned int auiIndex);
+    static bool ReadBitStream(Argument &arOutArgument, BSBitReader &arSource, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
+    static void WriteBitStream(BSBitWriter &arDest, const Argument &arArgument, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
+    static void ReleaseBitStream(BSBitReader &arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
+    static void SkipBitStream(BSBitReader &arStream, unsigned int auiLocalVarBits, unsigned int auiMemberVarBits);
     unsigned int GetBitStreamSize(unsigned int auiLocalVarBits, unsigned int auiMemberVarBits) const;
-    bool operator==(const BSScript::ByteCode::Argument & arOther) const;
-    bool operator!=(const BSScript::ByteCode::Argument &);
-    bool WriteToStorage(const BSScript::Internal::WritableStringTable & akStringTable, BSStorage & arkOutput) const;
-    bool ReadFromStorage(const BSScript::Internal::ReadableStringTable & akStringTable, const BSStorage & akInput);
-    static const BSScript::ByteCode::Argument NoneArgument;
+    bool operator==(const Argument &arOther) const;
+    bool operator!=(const Argument &);
+    bool WriteToStorage(const Internal::WritableStringTable &akStringTable, BSStorage &arkOutput) const;
+    bool ReadFromStorage(const Internal::ReadableStringTable &akStringTable, const BSStorage &akInput);
+    static const Argument NoneArgument;
 private:
-    BSScript::ByteCode::Argument::Type kType;  // 0x0
-    char cValBuffer[8];  // 0x4
+    Type kType;
+    char cValBuffer[8];
 };
 
 class PackedInstructionStream {
 public:
     struct InstructionInfo {
-        InstructionInfo(BSScript::ByteCode::Opcode, unsigned short);
-        InstructionInfo(const BSScript::ByteCode::PackedInstructionStream::InstructionInfo &);
+        InstructionInfo(Opcode, unsigned short);
+        InstructionInfo(const InstructionInfo &);
         InstructionInfo();
         ~InstructionInfo();
-        const BSScript::ByteCode::PackedInstructionStream::InstructionInfo & operator=(const BSScript::ByteCode::PackedInstructionStream::InstructionInfo & aRhs);
+        const InstructionInfo &operator=(const InstructionInfo &aRhs);
         void MakeNoop();
-        BSScript::ByteCode::Opcode eOpcode;  // 0x0
-        unsigned short uiNumArguments;  // 0x4
-        unsigned int uiBitStart;  // 0x8
+        Opcode eOpcode;
+        unsigned short uiNumArguments;
+        unsigned int uiBitStart;
     };
     class InstructionFunctor {
     public:
         virtual ~InstructionFunctor();
-        virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int, unsigned int) = 0;
-        virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &) = 0;
+        virtual BSContainer::ForEachResult operator()(Opcode, unsigned int, unsigned int) = 0;
+        virtual BSContainer::ForEachResult operator()(const Argument &) = 0;
     private:
-        InstructionFunctor(const BSScript::ByteCode::PackedInstructionStream::InstructionFunctor &);
+        InstructionFunctor(const InstructionFunctor &);
     public:
         InstructionFunctor();
     private:
-        BSScript::ByteCode::PackedInstructionStream::InstructionFunctor & operator=(const BSScript::ByteCode::PackedInstructionStream::InstructionFunctor &);
+        InstructionFunctor &operator=(const InstructionFunctor &);
     };
     typedef void (*ArgumentScanFunc)(BSBitReader &, unsigned int, unsigned int);
 private:
-    PackedInstructionStream(const BSScript::ByteCode::PackedInstructionStream &);
-    PackedInstructionStream(void * apInstructionData, unsigned int auiNumInstructionBits, unsigned int auiJumpTargetBitCount, unsigned int auiLocalVariableBitCount, unsigned int auiMemberVariableBitCount);
+    PackedInstructionStream(const PackedInstructionStream &);
+    PackedInstructionStream(void *apInstructionData, unsigned int auiNumInstructionBits, unsigned int auiJumpTargetBitCount, unsigned int auiLocalVariableBitCount, unsigned int auiMemberVariableBitCount);
 public:
     PackedInstructionStream();
     ~PackedInstructionStream();
-    void Adopt(BSScript::ByteCode::PackedInstructionStream & arSource);
+    void Adopt(PackedInstructionStream &arSource);
     void Clear();
     unsigned int GetInstructionCount() const;
     unsigned int GetOffsetForInstructionNumber(unsigned int auiInstructionNumber) const;
     unsigned int GetInstructionNumberForOffset(unsigned int auiInstructionOffset) const;
-    unsigned int QInstructionDataBitCount() const;
-    unsigned int QJumpTargetBitCount() const;
-    unsigned int QLocalVariableBitCount() const;
-    unsigned int QMemberVariableBitCount() const;
-    const void * QInstructionData() const;
-    void ForEachInstruction(BSScript::ByteCode::PackedInstructionStream::InstructionFunctor & apFunctor) const;
+    unsigned int QInstructionDataBitCount() const { return uiNumInstructionBits; }
+    unsigned int QJumpTargetBitCount() const { return usJumpTargetBitCount; }
+    unsigned int QLocalVariableBitCount() const { return ubLocalVariableBitCount; }
+    unsigned int QMemberVariableBitCount() const { return ubMemberVariableBitCount; }
+    const void *QInstructionData() const;
+    void ForEachInstruction(InstructionFunctor &apFunctor) const;
     unsigned int GetChecksum() const;
 private:
-    const BSScript::ByteCode::PackedInstructionStream & operator=(const BSScript::ByteCode::PackedInstructionStream &);
-    bool ScanInstruction(BSBitReader & arStream, void (*apFunc)(BSBitReader &, unsigned int, unsigned int)) const;
+    const PackedInstructionStream &operator=(const PackedInstructionStream &);
+    bool ScanInstruction(BSBitReader &arStream, void (*apFunc)(BSBitReader &, unsigned int, unsigned int)) const;
     void RemoveInstructions();
-    unsigned int uiNumInstructionBits;  // 0x0
-    unsigned short usJumpTargetBitCount;  // 0x4
-    unsigned char ubLocalVariableBitCount;  // 0x6
-    unsigned char ubMemberVariableBitCount;  // 0x7
-    void * pkInstructions;  // 0x8
+    unsigned int uiNumInstructionBits;
+    unsigned short usJumpTargetBitCount;
+    unsigned char ubLocalVariableBitCount;
+    unsigned char ubMemberVariableBitCount;
+    void *pkInstructions;
 };
 
 }  // namespace ByteCode

@@ -12,13 +12,13 @@ class ActorPackageData {
 public:
     virtual ~ActorPackageData();
     virtual PTYPE GetPackageType() = 0;
-    virtual IProcedureTreeExecState * GetProcedureExecState();
-    virtual void SetProcedureExecState(IProcedureTreeExecState &);
-    virtual void ClearProcedureExecState();
+    virtual IProcedureTreeExecState * GetProcedureExecState() { return 0; }
+    virtual void SetProcedureExecState(IProcedureTreeExecState &) {}
+    virtual void ClearProcedureExecState() {}
     virtual void SaveGame(BGSSaveFormBuffer *) = 0;
     virtual void LoadGame(ActorPackageLoadFormBuffer *) = 0;
-    virtual void InitLoadGame(ActorPackageLoadFormBuffer *);
-    virtual void ResetPackData(TESPackage *);
+    virtual void InitLoadGame(ActorPackageLoadFormBuffer *) {}
+    virtual void ResetPackData(TESPackage *) {}
 protected:
     ActorPackageData();
 public:

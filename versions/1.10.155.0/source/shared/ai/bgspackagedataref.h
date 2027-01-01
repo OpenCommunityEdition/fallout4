@@ -14,11 +14,12 @@ class TESBoundObject;
 class TESFile;
 class TESForm;
 class TESObjectREFR;
-class kPackageDataRef2TypeName;
 template <class T, class U> class BSPointerHandle;
 template <class T, int U, template <class, int> class V> class BSStringT;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <int T, int U> class BSUntypedPointerHandle;
+
+extern const BSFixedString kPackageDataRef2TypeName;
 
 class BGSPackageDataRef : public BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageDataRef2TypeName> {
 public:

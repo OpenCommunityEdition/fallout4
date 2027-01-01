@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -15,12 +16,7 @@ public:
         hkFlags<hkbGeneratorOutput::TrackFlags, signed char> m_flags;  // 0x4
         hkEnum<hkbGeneratorOutput::TrackTypes, signed char> m_type;  // 0x5
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGeneratorOutputUtils);
     static void replicateTrackStructure(const hkbGeneratorOutput &, hkbGeneratorOutput &);
     static void copyTrackData(const hkbGeneratorOutput &, hkbGeneratorOutput &, bool);
     static void zeroTracks(hkbGeneratorOutput &);

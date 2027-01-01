@@ -7,6 +7,7 @@
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 
 class Actor;
 class BGSAttackData;
@@ -75,52 +76,64 @@ public:
     static bool IsPredictingBaseDamage();
     STAGGER_MAGNITUDE CalculateStagger(Actor * apAggressor, Actor * apTarget);
     void ApplyTypedDamageToDestructibleRef(TESObjectREFR * apTarget, float afDamageMultiplier);
-    bool IsFlagSet(HitData::Flag aeFlag) const;
+    bool IsFlagSet(HitData::Flag aeFlag) const { return (uiFlags & aeFlag) != 0; }
     void SetFlag(HitData::Flag aeFlag, bool abValue);
-    BGSBodyPartDefs::LIMB_ENUM QDamageLimb() const;
-    void SetDamageLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb);
-    float QHealthDamage() const;
-    void SetHealthDamage(float afVal);
-    float QTotalDamage() const;
-    void SetTotalDamage(float afVal);
-    float QTargetedLimbDamage() const;
-    void SetTargetedLimbDamage(float afVal);
+    BGSBodyPartDefs::LIMB_ENUM QDamageLimb() const { return eDamageLimb; }
+    void SetDamageLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb) { eDamageLimb = aeLimb; }
+    float QHealthDamage() const { return fHealthDamage; }
+    void SetHealthDamage(float afVal) { fHealthDamage = afVal; }
+    float QTotalDamage() const { return fTotalDamage; }
+    void SetTotalDamage(float afVal) { fTotalDamage = afVal; }
+    float QTargetedLimbDamage() const { return fTargetedLimbDamage; }
+    void SetTargetedLimbDamage(float afVal) { fTargetedLimbDamage = afVal; }
     void MultLimbDamage();
-    float QPercentBlocked() const;
+    float QPercentBlocked() const { return fPercentBlocked; }
     void SetPercentBlocked(float);
     float QResistedPhysicalDamage() const;
     float QResistedTypedDamage() const;
     float GetAllResistedDamage() const;
-    STAGGER_MAGNITUDE QStagger() const;
-    void SetStagger(STAGGER_MAGNITUDE aeValue);
-    const BGSObjectInstanceT<TESObjectWEAP> & QWeapon() const;
+    STAGGER_MAGNITUDE QStagger() const { return eStagger; }
+    void SetStagger(STAGGER_MAGNITUDE aeValue) { eStagger = aeValue; }
+    const BGSObjectInstanceT<TESObjectWEAP> & QWeapon() const { return Weapon; }
     void SetWeapon(const BGSObjectInstanceT<TESObjectWEAP> &);
     const NiPoint3A & QHitLocation() const;
-    void SetHitLocation(const NiPoint3 & arVal);
-    const NiPoint3A & QHitDirection() const;
-    void SetHitDirection(const NiPoint3 & arVal);
-    const NiPoint3A & QHitVelocity() const;
-    void SetHitVelocity(const NiPoint3 & arVal);
-    const NiPointer<bhkNPCollisionObject> & QHitBody() const;
+    void SetHitLocation(const NiPoint3 & arVal) {
+        ImpactData.kLocation.x = arVal.x;
+        ImpactData.kLocation.y = arVal.y;
+        ImpactData.kLocation.z = arVal.z;
+    }
+    const NiPoint3A & QHitDirection() const { return ImpactData.kNormal; }
+    void SetHitDirection(const NiPoint3 & arVal) {
+        ImpactData.kNormal.x = arVal.x;
+        ImpactData.kNormal.y = arVal.y;
+        ImpactData.kNormal.z = arVal.z;
+    }
+    const NiPoint3A & QHitVelocity() const { return ImpactData.kVelocity; }
+    void SetHitVelocity(const NiPoint3 & arVal) {
+        ImpactData.kVelocity.x = arVal.x;
+        ImpactData.kVelocity.y = arVal.y;
+        ImpactData.kVelocity.z = arVal.z;
+    }
+    const NiPointer<bhkNPCollisionObject> & QHitBody() const { return ImpactData.spColObj; }
     void SetHitBody(bhkNPCollisionObject * apColObj);
-    SpellItem * QCriticalEffect() const;
+    SpellItem * QCriticalEffect() const { return pCriticalEffect; }
     void SetCriticalEffect(SpellItem *);
     SpellItem * QHitEffect() const;
     void SetHitEffect(SpellItem *);
-    const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & QVATSCommand() const;
+    const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & QVATSCommand() const { return spVATSCommand; }
     void ClearVATSCommand();
-    unsigned int QMaterialType() const;
+    unsigned int QMaterialType() const { return uiMaterial; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QAggressor() const;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QTarget() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSourceRef() const;
-    float QSneakAttackBonus() const;
-    const NiPointer<BGSAttackData> & QAttackData() const;
+    float QSneakAttackBonus() const { return fSneakAttackBonus; }
+    const NiPointer<BGSAttackData> & QAttackData() const { return spAttackData; }
     void SetAttackData(const NiPointer<BGSAttackData> & arspAttackData);
-    float QPushBack() const;
+    float QPushBack() const { return fPushBack; }
     void SetPushBack(float);
-    float QReflectedDamage() const;
-    const TESAmmo * QAmmo() const;
-    void SetAmmo(const TESAmmo * apAmmo);
+    float QReflectedDamage() const { return fReflectedDamage; }
+    const TESAmmo * QAmmo() const { return pAmmo; }
+    void SetAmmo(const TESAmmo * apAmmo) { pAmmo = apAmmo; }
     BGSEquipIndex QEquipIndex() const;
 protected:
     void SetAggressor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);

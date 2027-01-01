@@ -81,17 +81,17 @@ private:
 class SandboxFurnitureInfo {
 public:
     SandboxFurnitureInfo();
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & GetPathRequest();
-    unsigned int GetCurrentEntryIndex();
-    unsigned int GetCurrentMarkerIndex() const;
-    unsigned int GetCurrentProcedureTargetIndex();
+    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &GetPathRequest() { return spPathToRequest; }
+    unsigned int GetCurrentEntryIndex() { return uiCurrentPathToEntryIndex; }
+    unsigned int GetCurrentMarkerIndex() const { return uiCurrentPathToMarkerID; }
+    unsigned int GetCurrentProcedureTargetIndex() { return uiCurrentProcedureTargetIndex; }
     void GetPathToData(InteractionUtils::EntryPoint & arEntryPoint, unsigned int & auiMarkerID);
-    bool HasWalkingEnter();
+    bool HasWalkingEnter() { return bHasWalkingEnter; }
     void SetPathToData(InteractionUtils::EntryPoint & arEntryPoint, unsigned int & auiMarkerID);
     void SetPathRequest(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspNewPathRequest);
-    void SetCurrentEntryIndex(unsigned int aiNewEntryIndex);
-    void SetCurrentProcedureTargetIndex(unsigned int auiNewTargetIndex);
-    void SetHasWalkingEnter(bool bNew);
+    void SetCurrentEntryIndex(unsigned int aiNewEntryIndex) { uiCurrentPathToEntryIndex = aiNewEntryIndex; }
+    void SetCurrentProcedureTargetIndex(unsigned int auiNewTargetIndex) { uiCurrentProcedureTargetIndex = auiNewTargetIndex; }
+    void SetHasWalkingEnter(bool bNew) { bHasWalkingEnter = bNew; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 private:
@@ -103,16 +103,18 @@ private:
     bool bHasWalkingEnter;  // 0x48
 };
 
-class BGSProcedureSandbox : public BGSProcedureTyped<BGSProcedureBase, &kProcedureSandboxParamTypes> {
+extern const BGSProcedureParamInfo kProcedureSandboxParamTypes[];
+
+class BGSProcedureSandbox : public BGSProcedureTyped<BGSProcedureBase, kProcedureSandboxParamTypes> {
 public:
-    BGSProcedureSandbox();
-    virtual ~BGSProcedureSandbox();
+    BGSProcedureSandbox() {}
+    virtual ~BGSProcedureSandbox() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void InitActorAnimPose(BGSProcessContext & arContext) const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetSandbox() const;
+    virtual bool GetSandbox() const { return true; }
     static void InitSDM();
 };
 
@@ -127,12 +129,12 @@ public:
 protected:
     void ProcessHigh(BGSProcessContext & arContext);
     void ProcessLow(BGSProcessContext & arContext);
-    bool QAllowEating() const;
-    bool QAllowSitting() const;
-    bool QAllowSleeping() const;
-    bool QAllowIdleMarkers() const;
-    bool QAllowOtherFurniture() const;
-    bool QAllowWandering() const;
+    bool QAllowEating() const { return uiBitFlag & 1; }
+    bool QAllowSitting() const { return (uiBitFlag >> 4) & 1; }
+    bool QAllowSleeping() const { return (uiBitFlag >> 1) & 1; }
+    bool QAllowIdleMarkers() const { return (uiBitFlag >> 3) & 1; }
+    bool QAllowOtherFurniture() const { return (uiBitFlag >> 6) & 1; }
+    bool QAllowWandering() const { return (uiBitFlag >> 5) & 1; }
     bool QAllowConversation() const;
     void SetAllowEating(bool abVal);
     void SetAllowSleeping(bool abVal);
@@ -152,11 +154,11 @@ protected:
     unsigned int SelectNextProcedure(Actor & arActor) const;
     void PickIdleMarker();
     bool ShouldPickNewProcedure(Actor * apActor);
-    BGSSandbox::PROCEDURE GetSandboxProcedure() const;
+    BGSSandbox::PROCEDURE GetSandboxProcedure() const { return eProcedure; }
     BGSSandbox::ACTIVITY GetSandboxActivity() const;
     float GetSandboxActivityStartTime() const;
     float GetSandboxActivityDuration() const;
-    bool QUseOwnedOnly() const;
+    bool QUseOwnedOnly() const { return bUseOwnedOnly; }
     bool IsSceneFiller() const;
     bool CanPerformActivity() const;
     void SetCannotPerformActivity();

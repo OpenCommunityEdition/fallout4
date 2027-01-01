@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/gfx_loader.h"
+#include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/kernel/sf_string.h"
 
 namespace Scaleform { class String; template <class T, class U, class V, class W, class X> class HashSet; template <class T, class U> class HashsetCachedEntry; template <class T, class U> class StringHash; template <class T, int U> struct AllocatorGH; template <class T> class FixedSizeHash; template <class T> class Ptr; }
@@ -39,7 +40,7 @@ public:
     DefaultFontLibNameState();
     virtual ~DefaultFontLibNameState();
     void SetName(const char *);
-    const Scaleform::StringLH & GetName() const;
+    const Scaleform::StringLH & GetName() const { return Name; }
 private:
     Scaleform::StringLH Name;  // 0x18
 };

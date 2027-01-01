@@ -17,15 +17,10 @@ public:
     virtual void getReferenceFrame(float, hkQsTransformf &) const = 0;
     virtual void getDeltaReferenceFrame(float, float, int, hkQsTransformf &, float, float) const = 0;
     virtual float getDuration() const = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaAnimatedReferenceFrame);
     static const hkClass & staticClass();
     hkaAnimatedReferenceFrame(hkFinishLoadedObjectFlag, hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum);
-    hkaAnimatedReferenceFrame(hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum);
+    hkaAnimatedReferenceFrame(hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum frameType) : m_frameType(frameType) {}
     static const hkInternalClassMember Members[0];
     hkEnum<hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum, signed char> m_frameType;  // 0x10
 };

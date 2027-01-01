@@ -11,14 +11,9 @@ struct hkInternalClassMember;
 class hkbManualSelectorGeneratorInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbManualSelectorGeneratorInternalState(hkFinishLoadedObjectFlag);
-    hkbManualSelectorGeneratorInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbManualSelectorGeneratorInternalState);
+    hkbManualSelectorGeneratorInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_activeTransitions(flag) {}
+    hkbManualSelectorGeneratorInternalState() {}
     static const hkInternalClassMember Members[0];
     short m_currentGeneratorIndex;  // 0x10
     short m_generatorIndexAtActivate;  // 0x12

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/behavior/behavior/modifier/footik/hkbfootikgains.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -26,14 +27,9 @@ struct hkInternalClassMember;
 class hkbFootIkModifier : public hkbModifier {
 public:
     struct Leg {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Leg);
         static const hkClass & staticClass();
-        Leg(hkFinishLoadedObjectFlag);
+        Leg(hkFinishLoadedObjectFlag flag) : m_ungroundedEvent(flag) {}
         Leg();
         static const hkInternalClassMember Members[0];
         hkQsTransformf m_originalAnkleTransformMS;  // 0x0
@@ -62,29 +58,26 @@ public:
         static const hkClass & staticClass();
         InternalLegData();
     protected:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(InternalLegData);
     public:
         static const hkInternalClassMember Members[0];
         hkVector4f m_groundPosition;  // 0x0
         hkaFootPlacementIkSolver * m_footIkSolver;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkModifier);
     static const hkClass & staticClass();
-    hkbFootIkModifier(hkFinishLoadedObjectFlag);
+    hkbFootIkModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_gains(flag), m_legs(flag), m_internalLegData(flag) {}
 protected:
     hkbFootIkModifier(const hkbFootIkModifier &);
 public:
-    hkbFootIkModifier();
+
+    hkbFootIkModifier()
+        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_raycastDistanceUp(0.5f), m_raycastDistanceDown(0.8f),
+          m_originalGroundHeightMS(0.0f), m_errorOut(0.0f), m_verticalOffset(0.0f), m_collisionFilterInfo(3),
+          m_forwardAlignFraction(1.0f), m_sidewaysAlignFraction(0.0f), m_sidewaysSampleWidth(0.2f), m_useTrackData(false),
+          m_lockFeetWhenPlanted(false), m_useCharacterUpVector(false), m_keepSourceFootEndAboveGround(true),
+          m_alignMode(ALIGN_MODE_FORWARD_RIGHT), m_prevIsFootIkEnabled(0.0f), m_isSetUp(false), m_isGroundPositionValid(false) {}
+
     virtual ~hkbFootIkModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

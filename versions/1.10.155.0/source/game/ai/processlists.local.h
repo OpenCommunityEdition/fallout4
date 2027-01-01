@@ -29,7 +29,7 @@ template <class T> class NiPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct PushMatchingEffectsFunctor {
     PushMatchingEffectsFunctor(BSTempEffect *);
@@ -85,13 +85,13 @@ private:
 };
 
 struct PackageLocationsAwaitingPaths {
-    `anonymous-namespace'::PackageLocationsAwaitingPaths & operator=(const `anonymous-namespace'::PackageLocationsAwaitingPaths &);
+    PackageLocationsAwaitingPaths & operator=(const PackageLocationsAwaitingPaths &);
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;  // 0x0
     BSTSmartPointer<PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x8
     BSTSmartPointer<BSActorPathingMessageQueue, BSTSmartPointerIntrusiveRefCount> spMessageQueue;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace ActorRelativeToPlayer {
 
@@ -161,7 +161,7 @@ struct MFJobData {
 
 }  // namespace ProcessListJobs
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ProcessActorsAnimationPoseFunctor {
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
@@ -178,7 +178,7 @@ private:
     bool bChangeLevel;  // 0x22
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct EffectTaskData {
     EffectTaskData(BSTempEffect *, float, bool, bool);
@@ -189,7 +189,7 @@ struct EffectTaskData {
     bool bRemove;  // 0xd
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CountSavedTempEffectsVisitor {
 public:
@@ -216,7 +216,7 @@ private:
     BGSLoadGameBuffer * pLoadGameBuffer;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class ProcessListMovementInterface : public IMovementFormIDManager {
     virtual IMovementState * GetMovementState(unsigned int aID) const;
@@ -225,16 +225,16 @@ class ProcessListMovementInterface : public IMovementFormIDManager {
     virtual bool IsPlayerWaiting() const;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct GetActorsbyNumericIDFunctor {
 private:
-    GetActorsbyNumericIDFunctor(const `anonymous-namespace'::GetActorsbyNumericIDFunctor &);
+    GetActorsbyNumericIDFunctor(const GetActorsbyNumericIDFunctor &);
 public:
     GetActorsbyNumericIDFunctor(unsigned int *, unsigned int);
     void operator()(const NiPointer<Actor> &, float);
 private:
-    `anonymous-namespace'::GetActorsbyNumericIDFunctor & operator=(const `anonymous-namespace'::GetActorsbyNumericIDFunctor &);
+    GetActorsbyNumericIDFunctor & operator=(const GetActorsbyNumericIDFunctor &);
     unsigned int * pRetArray;  // 0x0
     unsigned int uiCurr;  // 0x8
     unsigned int uiMax;  // 0xc
@@ -246,7 +246,7 @@ struct GetActorsbyPtrFunctor {
     // TODO GetActorsbyPtrFunctor: DEPENDENT GetActorsbyPtrFunctor(BSTArray<NiPointer<Actor>, T> &)
     // TODO operator(): DEPENDENT operator()(const NiPointer<Actor> &, DEPENDENT)
 private:
-    `anonymous-namespace'::GetActorsbyPtrFunctor<T> & operator=(const `anonymous-namespace'::GetActorsbyPtrFunctor<T> &);
+    GetActorsbyPtrFunctor<T> & operator=(const GetActorsbyPtrFunctor<T> &);
 public:
     BSTArray<NiPointer<Actor>, T> & rRetArray;
 };
@@ -256,7 +256,7 @@ struct GetActorsbyPtrFunctorFilter {
     // TODO GetActorsbyPtrFunctorFilter: DEPENDENT GetActorsbyPtrFunctorFilter(BSTArray<NiPointer<Actor>, T> &, ProcessLists::GetActorsFilter &)
     // TODO operator(): DEPENDENT operator()(const NiPointer<Actor> &, DEPENDENT)
 private:
-    `anonymous-namespace'::GetActorsbyPtrFunctorFilter<T> & operator=(const `anonymous-namespace'::GetActorsbyPtrFunctorFilter<T> &);
+    GetActorsbyPtrFunctorFilter<T> & operator=(const GetActorsbyPtrFunctorFilter<T> &);
 public:
     BSTArray<NiPointer<Actor>, T> & rRetArray;
     ProcessLists::GetActorsFilter & rFilter;
@@ -267,7 +267,7 @@ struct GetActorsAsREFRsbyPtrFunctorFilter {
     // TODO GetActorsAsREFRsbyPtrFunctorFilter: DEPENDENT GetActorsAsREFRsbyPtrFunctorFilter(BSTArray<NiPointer<TESObjectREFR>, T> &, ProcessLists::GetActorsFilter &)
     // TODO operator(): DEPENDENT operator()(const NiPointer<Actor> &, DEPENDENT)
 private:
-    `anonymous-namespace'::GetActorsAsREFRsbyPtrFunctorFilter<T> & operator=(const `anonymous-namespace'::GetActorsAsREFRsbyPtrFunctorFilter<T> &);
+    GetActorsAsREFRsbyPtrFunctorFilter<T> & operator=(const GetActorsAsREFRsbyPtrFunctorFilter<T> &);
 public:
     BSTArray<NiPointer<TESObjectREFR>, T> & rRetArray;
     ProcessLists::GetActorsFilter & rFilter;
@@ -277,20 +277,20 @@ struct GetClosestActorPtrFunctor {
     GetClosestActorPtrFunctor(NiPointer<Actor> &);
     void operator()(const NiPointer<Actor> &, float);
 private:
-    `anonymous-namespace'::GetClosestActorPtrFunctor & operator=(const `anonymous-namespace'::GetClosestActorPtrFunctor &);
+    GetClosestActorPtrFunctor & operator=(const GetClosestActorPtrFunctor &);
     NiPointer<Actor> & rOutPtr;  // 0x0
     float fClosestActorDistSqr;  // 0x8
 };
 
 struct MovementControllerAIAdapter : public IMovementControllerNPCFunctor {
 private:
-    MovementControllerAIAdapter(const `anonymous-namespace'::MovementControllerAIAdapter &);
+    MovementControllerAIAdapter(const MovementControllerAIAdapter &);
 public:
     MovementControllerAIAdapter(IMovementControllerFunctor &);
     virtual BSContainer::ForEachResult operator()(MovementControllerNPC &);
 private:
-    const `anonymous-namespace'::MovementControllerAIAdapter & operator=(const `anonymous-namespace'::MovementControllerAIAdapter &);
+    const MovementControllerAIAdapter & operator=(const MovementControllerAIAdapter &);
     IMovementControllerFunctor & rFunctor;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

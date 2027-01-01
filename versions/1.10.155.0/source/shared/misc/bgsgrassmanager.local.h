@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceutil.h"
 #include "shared/tesforms/objects/tesgrass.h"
@@ -12,19 +13,19 @@ template <class T> class NiPointer;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const `anonymous-namespace'::NameContext &);
+    NameContext(const NameContext &);
     NameContext();
 public:
     NameContext(const char *);
     ~NameContext();
 private:
-    `anonymous-namespace'::NameContext & operator=(const `anonymous-namespace'::NameContext &);
+    NameContext & operator=(const NameContext &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct GrassType {
     BSInstanceTriShape * pTriShape;  // 0x0

@@ -1,6 +1,8 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 class hkClass;
@@ -12,28 +14,25 @@ struct hkbAssetBundleStringData;
 class hkbCharacterStringData : public hkReferencedObject {
 public:
     struct FileNameMeshNamePair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FileNameMeshNamePair);
         static const hkClass & staticClass();
-        FileNameMeshNamePair(hkFinishLoadedObjectFlag);
+        FileNameMeshNamePair(hkFinishLoadedObjectFlag flag) : m_fileName(flag), m_meshName(flag) {}
         FileNameMeshNamePair(hkStringPtr);
         FileNameMeshNamePair();
         static const hkInternalClassMember Members[0];
         hkStringPtr m_fileName;  // 0x0
         hkStringPtr m_meshName;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterStringData);
     static const hkClass & staticClass();
-    hkbCharacterStringData(hkFinishLoadedObjectFlag);
+
+    hkbCharacterStringData(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_skinNames(flag), m_boneAttachmentNames(flag), m_animationBundleNameData(flag),
+          m_animationBundleFilenameData(flag), m_characterPropertyNames(flag), m_retargetingSkeletonMapperFilenames(flag),
+          m_lodNames(flag), m_mirroredSyncPointSubstringsA(flag), m_mirroredSyncPointSubstringsB(flag), m_name(flag), m_rigName(flag),
+          m_ragdollName(flag), m_behaviorFilename(flag), m_luaScriptOnCharacterActivated(flag), m_luaScriptOnCharacterDeactivated(flag),
+          m_luaFiles(flag) {}
+
     hkbCharacterStringData();
     static const hkInternalClassMember Members[0];
     hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerHeapAllocator> m_skinNames;  // 0x10

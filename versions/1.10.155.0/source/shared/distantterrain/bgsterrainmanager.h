@@ -47,31 +47,31 @@ public:
     static void SetTreeNode(NiNode * apTreeNode);
     static void SetWaterNode(NiNode * apWaterNode);
     static void DeallocateStaticNodes();
-    static bool QEnabled();
+    static bool QEnabled() { return bEnabled; }
     void Update(const NiPoint3 & aViewPos, const BGSTerrainManager::UPDATE_TYPE & aeUpdateType, bool abExteriorPreload);
-    TESWorldSpace * GetWorld();
+    TESWorldSpace * GetWorld() { return pWorld; }
     unsigned int GetRootLevel();
-    unsigned int GetMaximumLevelWithGeometry();
-    unsigned int GetMinimumLevel();
-    unsigned int QSegmentedBlockLevel();
-    unsigned int GetTreeLevel();
-    static NiNode * GetLODRoot();
-    static NiNode * GetLODLandRoot();
+    unsigned int GetMaximumLevelWithGeometry() { return iMaxLevel; }
+    unsigned int GetMinimumLevel() { return iMinLevel; }
+    unsigned int QSegmentedBlockLevel() { return iSegmentedBlockLevel; }
+    unsigned int GetTreeLevel() { return iTreeLevel; }
+    static NiNode * GetLODRoot() { return spLODRoot; }
+    static NiNode * GetLODLandRoot() { return spLODLandRoot; }
     static NiNode * GetLODLandRootForLevel(const unsigned int auiLevel);
-    static NiNode * GetLODObjectRoot();
+    static NiNode * GetLODObjectRoot() { return spLODObjectRoot; }
     static NiNode * GetLODObjectRootForLevel(const unsigned int auiLevel);
-    static NiNode * GetTreeNode();
-    static NiNode * GetWaterNode();
-    bool GetHasLOD();
-    BGSTerrainNode * GetRootTerrainNode();
+    static NiNode * GetTreeNode() { return spTreeNode; }
+    static NiNode * GetWaterNode() { return spWaterNode; }
+    bool GetHasLOD() { return pRootNode != 0; }
+    BGSTerrainNode * GetRootTerrainNode() { return pRootNode; }
     void SetNeedsImmediateUpdate(const int & asCellX, const int & asCellY);
-    void SetLoadedRectUpdateDelay(unsigned int aDelay);
+    void SetLoadedRectUpdateDelay(unsigned int aDelay) { LoadedRectUpdateDelay = aDelay; }
     NiTexture * GetDiffuseTextureForPoint(const NiPoint3 & aPoint);
     NiTexture * GetNormalTextureForPoint(const NiPoint3 & aPoint);
     BGSTerrainChunk * GetChunkForPoint(const NiPoint3 & aPoint, const bool abMapChunk);
     BGSTerrainNode * GetNodeForPoint(const NiPoint3 & aPoint, const unsigned int & auiLevel);
-    static void SetLoadScreenUp(bool abValue);
-    static bool QLoadScreenUp();
+    static void SetLoadScreenUp(bool abValue) { bLoadScreen = abValue; }
+    static bool QLoadScreenUp() { return bLoadScreen; }
     BGSDistantTreeBlock * GetTreeBlockForPoint(const NiPoint3 & aPoint);
     void UpdateTreeLOD(TESObjectCELL * apTreeRef);
     void UpdateTreeLOD(TESObjectREFR * apTreeRef);
@@ -88,7 +88,7 @@ public:
     static void KillSDM();
     static BGSTerrainUpdateManager * QUpdateManager();
     void SetMapMode(bool abValue);
-    bool QMapMode();
+    bool QMapMode() { return bMapMode; }
     void LoadMap();
     void FinishAllLoads();
     void AddUpdateNode(BGSTerrainNode * apNode);
@@ -98,22 +98,22 @@ public:
     unsigned int GetNextNodeNumber() const;
     void LockLOD(const unsigned int &, const unsigned int &);
     void UnlockLOD();
-    bool QLockedLOD();
-    unsigned int QLockedTerrainLOD();
+    bool QLockedLOD() { return bLockedLOD; }
+    unsigned int QLockedTerrainLOD() { return uiLockedTerrainLOD; }
     unsigned int QLockedObjectLOD();
     static void LockUpdates(const bool abLock);
     static bool QLockedUpdates();
     static void EnablePrecomputedVis(const bool abEnable);
-    static bool QPrecomputedVisEnabled();
-    static bool QCameraAboveMaxHeight();
-    const BGSTerrainManager::QuickCullData & QQuickCullData();
+    static bool QPrecomputedVisEnabled() { return bEnablePrecompVis; }
+    static bool QCameraAboveMaxHeight() { return bCameraAboveMaxHeight; }
+    const BGSTerrainManager::QuickCullData & QQuickCullData() { return CullData; }
     void RecomputeQuickCullData(const NiCamera * apCamera);
     void SetCullState(const BGSTerrainManager::CullState & arCullState);
     BGSTerrainManager::CullState * QActiveCullState();
     void RestoreCullState();
     unsigned char * AllotChildNodes();
     bool QNodeIsFromBuffer(const BGSTerrainNode * apNode);
-    bool QInitialUpdateDone();
+    bool QInitialUpdateDone() { return bInitialUpdateDone; }
     static TESWorldSpace * GetLODWorld(const TESObjectCELL * apCurrentCell);
     void SetClipVolume(BGSPrimitive * apVolume, const NiPoint3 & aCenter);
     static void UpdateLODLighting();

@@ -15,7 +15,7 @@ public:
     virtual ~ZLibFile();
     virtual const char * GetFilePath();
     virtual bool IsValid();
-    virtual bool IsWritable();
+    virtual bool IsWritable() { return false; }
     virtual int Tell();
     virtual __int64 LTell();
     virtual int GetLength();

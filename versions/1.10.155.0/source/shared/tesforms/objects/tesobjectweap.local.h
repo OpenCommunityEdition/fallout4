@@ -10,19 +10,19 @@ template <class T> class BSTScrapSet;
 
 namespace WeaponUtils {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CollectCalculationIdentifiers : public IRaceSubGraphDataFunctor {
-    CollectCalculationIdentifiers(const WeaponUtils::`anonymous-namespace'::CollectCalculationIdentifiers &);
+    CollectCalculationIdentifiers(const WeaponUtils::CollectCalculationIdentifiers &);
 public:
     CollectCalculationIdentifiers(BSTScrapSet<SubgraphIdentifier> &, const BSScrapArray<const IKeywordFormBase *> &);
 private:
     virtual BSContainer::ForEachResult ForEachOperator(const SubGraphData &);
-    WeaponUtils::`anonymous-namespace'::CollectCalculationIdentifiers & operator=(const WeaponUtils::`anonymous-namespace'::CollectCalculationIdentifiers &);
-    BSTScrapSet<SubgraphIdentifier> & rImportantIdentifiersA;  // 0x8
-    const BSScrapArray<const IKeywordFormBase *> & rRaceKeywordBaseA;  // 0x10
+    WeaponUtils::CollectCalculationIdentifiers &operator=(const WeaponUtils::CollectCalculationIdentifiers &);
+    BSTScrapSet<SubgraphIdentifier> &rImportantIdentifiersA;
+    const BSScrapArray<const IKeywordFormBase *> &rRaceKeywordBaseA;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 }  // namespace WeaponUtils

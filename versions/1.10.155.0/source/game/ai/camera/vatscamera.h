@@ -28,8 +28,8 @@ public:
     void Update(float afTimeDelta);
     void InitCameraRoot(const NiPointer<NiNode> & aspRoot, const NiPoint3 & arInitialPosition, const NiMatrix3 & arInitialRotation, float afInitialFOV);
     void SetCurrentState(VATSCamera::BaseState * apState, float afTransitionSec);
-    const VATSCamera::StateOutput & QCurrentStateData() const;
-    void SetApplyTransform(bool abApplyTransform);
+    const VATSCamera::StateOutput & QCurrentStateData() const { return CurrentStateData; }
+    void SetApplyTransform(bool abApplyTransform) { bApplyTransform = abApplyTransform; }
     void SetStateTransitionCallback(VATSCamera::IStateTransitionCallback *);
 protected:
     BaseCamera();

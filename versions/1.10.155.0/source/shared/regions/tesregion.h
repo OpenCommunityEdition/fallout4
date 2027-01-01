@@ -17,12 +17,12 @@ public:
     virtual bool Load(TESFile * apFile);
     virtual void ClearData();
     virtual void InitItemImpl();
-    TESRegionDataList * GetRegionDataList();
-    BSSimpleList<TESRegionPointList *> * GetRegionPointLists() const;
-    TESWorldSpace * GetWorldSpace() const;
+    TESRegionDataList *GetRegionDataList() { return pDataList; }
+    BSSimpleList<TESRegionPointList *> *GetRegionPointLists() const { return pPointLists; }
+    TESWorldSpace *GetWorldSpace() const { return pWorldSpace; }
     void SetWorldSpace(TESWorldSpace * apWorldSpace);
     TESWeather * GetWeatherOfType(unsigned int auiFlagNum) const;
-    TESWeather * GetCurrentWeather() const;
+    TESWeather *GetCurrentWeather() const { return pCurrentWeather; }
     void SetCurrentWeather(TESWeather * apWeather);
     TESWeather * SelectWeather() const;
     bool UsesWeather(TESWeather * apWeather) const;
@@ -30,10 +30,10 @@ public:
     float GetRegionMaxX();
     float GetRegionMinY();
     float GetRegionMaxY();
-    NiColor * GetEmittanceColor();
-    float QLODDistanceModifier() const;
+    NiColor *GetEmittanceColor() { return &EmittanceColor; }
+    float QLODDistanceModifier() const { return LODDistanceModifier; }
     void SetLODDistanceModifier(float);
-    float QOcclusionAccuracy() const;
+    float QOcclusionAccuracy() const { return OcclusionAccuracy; }
     void SetOcclusionAccuracy(float);
 protected:
     TESRegionDataList * pDataList;  // 0x20

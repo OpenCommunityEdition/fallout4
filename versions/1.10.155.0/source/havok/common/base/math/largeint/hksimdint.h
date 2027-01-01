@@ -1,44 +1,38 @@
 #pragma once
+#include <emmintrin.h>
 
 class hkVector4fComparison;
-template <int T> class hkSimdInt;
+template <int N> class hkSimdInt;
 
-template <int T>
+template <int N>
 class hkSimdInt {
-    // TODO typedef hkSimdInt<DEPENDENT> HalfInt
-    // TODO typedef const hkSimdInt<DEPENDENT> & HalfIntParameter
 public:
     void setFromInt32(int);
-    void setAnd(const hkSimdInt<T> &, const hkSimdInt<T> &);
-    void setOr(const hkSimdInt<T> &, const hkSimdInt<T> &);
-    void setNot(const hkSimdInt<T> &);
-    void setAbs(const hkSimdInt<T> &);
-    void setNeg(const hkSimdInt<T> &);
-    void increment();
-    void setSelect(const hkVector4fComparison &, const hkSimdInt<T> &, const hkSimdInt<T> &);
-    const hkVector4fComparison equalZero() const;
-    const hkVector4fComparison lessZero() const;
-    const hkVector4fComparison equal(const hkSimdInt<T> &);
-    const hkVector4fComparison greaterZero() const;
+    void setFromInt64(__int64);
+    void setFromUint64(unsigned __int64);
     void setZero();
-    void setShiftLeft(const hkSimdInt<T> &, int);
-    void setShiftRight(const hkSimdInt<T> &, int);
-    void setFlipSign(const hkSimdInt<T> &, const hkVector4fComparison &);
-    void setAdd(const hkSimdInt<T> &, const hkSimdInt<T> &);
-    // TODO setUnsignedAdd: void setUnsignedAdd(const hkSimdInt<DEPENDENT> &, const hkSimdInt<DEPENDENT> &)
-    void setSub(const hkSimdInt<T> &, const hkSimdInt<T> &);
-    // TODO addMul: void addMul(const hkSimdInt<DEPENDENT> &, const hkSimdInt<DEPENDENT> &)
-    // TODO subMul: void subMul(const hkSimdInt<DEPENDENT> &, const hkSimdInt<DEPENDENT> &)
-    // TODO setMul: void setMul(const hkSimdInt<DEPENDENT> &, __int64)
-    // TODO setMul: void setMul(const hkSimdInt<DEPENDENT> &, const hkSimdInt<DEPENDENT> &)
-    void setUnsignedMul(const hkSimdInt<T> &, const hkSimdInt<T> &);
-    void setUnsignedMul(const hkSimdInt<T> &, int);
-    // TODO setUnsignedMul: void setUnsignedMul(const hkSimdInt<DEPENDENT> &, __int64)
-    // TODO setUnsignedMul: void setUnsignedMul(const hkSimdInt<DEPENDENT> &, const hkSimdInt<DEPENDENT> &)
+    void setNeg(const hkSimdInt<N> &);
+    void setAbs(const hkSimdInt<N> &);
+    void setAdd(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    void setSub(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    void setFlipSign(const hkSimdInt<N> &, const hkVector4fComparison &);
+    void increment();
+    void setSelect(const hkVector4fComparison &, const hkSimdInt<N> &, const hkSimdInt<N> &);
+    const hkVector4fComparison lessZero() const;
+    const hkVector4fComparison equalZero() const;
+    const hkVector4fComparison equal(const hkSimdInt<N> &) const;
+    void setAnd(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    void setNot(const hkSimdInt<N> &);
+    void setOr(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    void setXor(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    void setShiftLeft(const hkSimdInt<N> &, int);
+    void setShiftRight(const hkSimdInt<N> &, int);
+    void setMul(const hkSimdInt<N> &, __int64);
+    void setUnsignedMul(__int64, __int64);
     int countLeadingZeros() const;
-    static void computeUnsignedDivMod(const hkSimdInt<T> &, const hkSimdInt<T> &, hkSimdInt<T> &, hkSimdInt<T> &);
-    static int computeDiv32(const hkSimdInt<T> &, const hkSimdInt<T> &);
-    static int compareFractions(const hkSimdInt<T> &, const hkSimdInt<T> &, const hkSimdInt<T> &, const hkSimdInt<T> &);
-    // TODO m_hi: its type differs between instantiations, such as ?
-    // TODO m_lo: its type differs between instantiations, such as ?
+    int countTrailingZeros() const;
+    void setGreatestCommonDivisor(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    void setUnsignedDiv(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    static int computeDiv32(const hkSimdInt<N> &, const hkSimdInt<N> &);
+    __m128i m_quad;
 };

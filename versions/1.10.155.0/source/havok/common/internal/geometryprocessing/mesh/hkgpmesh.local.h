@@ -1,11 +1,12 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/internal/geometryprocessing/mesh/hkgpmesh.h"
 #include "havok/common/internal/geometryprocessing/triangulator/hkgptriangulator.h"
 #include "havok/geometry/internal/algorithms/gsk/hkcdgskimpl.h"
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/geometry/internal/algorithms/gsk/hkcdgskdata.h"
 
 class hkAabb;
@@ -14,45 +15,35 @@ class hkTransformf;
 class hkVector4f;
 class hkcdVertex;
 struct hkContainerHeapAllocator;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkPadSpu;
 namespace hkcdDynamicTree { struct DynamicStoragePtr; }
 
 struct TrianglePairCollector {
     TrianglePairCollector(hkArray<hkgpMesh::TrianglePair, hkContainerHeapAllocator> &);
     unsigned int processLeaves(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &, const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &);
-    hkArray<hkgpMesh::TrianglePair, hkContainerHeapAllocator> & m_pairs;  // 0x0
+    hkArray<hkgpMesh::TrianglePair, hkContainerHeapAllocator> &m_pairs;
 };
 
 struct CollideShapeTriangle {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollideShapeTriangle);
     CollideShapeTriangle();
     unsigned int processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &);
-    hkSimdFloat32 m_minDist;  // 0x0
-    const hkgpMesh::IConvexOverlap * m_ioverlap;  // 0x10
-    hkgpMesh::IConvexOverlap::IConvexShape * m_shape;  // 0x18
-    hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> * m_triangles;  // 0x20
-    bool m_overlapping;  // 0x28
-    bool m_allowPenetration;  // 0x29
+    hkSimdFloat32 m_minDist;
+    const hkgpMesh::IConvexOverlap *m_ioverlap;
+    hkgpMesh::IConvexOverlap::IConvexShape *m_shape;
+    hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> *m_triangles;
+    bool m_overlapping;
+    bool m_allowPenetration;
 };
 
 struct NearestFeaturePolicy {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(NearestFeaturePolicy);
     unsigned int processLeaf(hkgpMeshBase::Triangle *, const hkVector4f &, hkSimdFloat32 &);
     unsigned int processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &, const hkVector4f &, hkSimdFloat32 &);
-    hkVector4f m_normal;  // 0x0
-    hkVector4f m_coordinates;  // 0x10
-    hkgpMeshBase::Triangle * m_nearestTriangle;  // 0x20
+    hkVector4f m_normal;
+    hkVector4f m_coordinates;
+    hkgpMeshBase::Triangle *m_nearestTriangle;
 };
 
 struct hkgpMeshInternals : public hkgpMesh {
@@ -60,76 +51,66 @@ struct hkgpMeshInternals : public hkgpMesh {
         VertexPointer(const hkVector4f *, void *);
         VertexPointer();
         unsigned int getHash() const;
-        unsigned int operator==(const hkgpMeshInternals::VertexPointer &);
-        const hkVector4f * m_vertex;  // 0x0
-        void * m_data;  // 0x8
+        unsigned int operator==(const VertexPointer &);
+        const hkVector4f *m_vertex;
+        void *m_data;
     };
     struct Segment {
         Segment(const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, const hkVector4f &, const hkVector4f &, const hkSimdFloat32 &, int);
         Segment(const hkVector4f &, const hkVector4f &, int);
         Segment();
-        hkVector4f m_vertices[2];  // 0x0
-        hkVector4f m_normals[2];  // 0x20
-        hkVector4f m_offsets[2];  // 0x40
-        hkSimdFloat32 m_offsetsValues[2];  // 0x60
-        bool m_valid[2];  // 0x80
-        bool m_planar;  // 0x82
-        int m_depth;  // 0x84
+        hkVector4f m_vertices[2];
+        hkVector4f m_normals[2];
+        hkVector4f m_offsets[2];
+        hkSimdFloat32 m_offsetsValues[2];
+        bool m_valid[2];
+        bool m_planar;
+        int m_depth;
     };
     struct RawTriangle {
         RawTriangle(const hkVector4f &, const hkVector4f &, const hkVector4f &);
         RawTriangle();
         void getAabb(const hkSimdFloat32 &, hkAabb &) const;
-        hkVector4f & operator[](int);
-        const hkVector4f & operator[](int) const;
-        hkVector4f m_vertices[3];  // 0x0
+        hkVector4f &operator[](int);
+        const hkVector4f &operator[](int) const;
+        hkVector4f m_vertices[3];
     };
     struct Ring {
         struct Segment {
-            hkgpMeshBase::Edge m_edge;  // 0x0
-            hkVector4f m_tranformed;  // 0x10
-            hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex m_projection;  // 0x20
+            hkgpMeshBase::Edge m_edge;
+            hkVector4f m_tranformed;
+            hkgpTriangulatorType<hkContainerHeapAllocator, hkgpTriangulatorBase::VertexBase, hkgpTriangulatorBase::TriangleBase, hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkgpTriangulatorBase::SparseEdgeDataPolicy<hkgpTriangulatorBase::DefaultEdgeData<hkContainerHeapAllocator>, hkContainerHeapAllocator>, -1, 4, 15, 0>::Vertex m_projection;
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkArray<hkgpMeshInternals::Ring::Segment, hkContainerHeapAllocator> m_segments;  // 0x0
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Ring);
+        hkArray<Ring::Segment, hkContainerHeapAllocator> m_segments;
     };
     struct SimpleCollector {
         unsigned int processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &);
-        hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> m_triangles;  // 0x0
+        hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> m_triangles;
     };
     struct TriangleOverlap {
         TriangleOverlap();
         unsigned int processLeaf(const hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStoragePtr>::NodeContext &);
-        unsigned int m_found;  // 0x0
-        hkVector4f m_vertices[3];  // 0x10
+        unsigned int m_found;
+        hkVector4f m_vertices[3];
     };
     struct CompareSetSize {
         unsigned int operator()(const hkgpMesh *, const hkgpMesh *) const;
     };
     struct ConcaveEdgeJob {
         struct Handle {
-            Handle(hkgpMeshInternals::ConcaveEdgeJob *);
+            Handle(ConcaveEdgeJob *);
             void run() const;
-            hkgpMeshInternals::ConcaveEdgeJob * m_job;  // 0x0
+            ConcaveEdgeJob *m_job;
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ConcaveEdgeJob);
         ConcaveEdgeJob(const hkgpMesh *);
         void run();
-        const hkgpMesh * m_mesh;  // 0x0
-        hkArray<hkgpMeshInternals::Segment, hkContainerHeapAllocator> m_segments;  // 0x8
-        hkArray<hkVector4f, hkContainerHeapAllocator> m_edges;  // 0x18
+        const hkgpMesh *m_mesh;
+        hkArray<Segment, hkContainerHeapAllocator> m_segments;
+        hkArray<hkVector4f, hkContainerHeapAllocator> m_edges;
     };
-    static hkgpMeshInternals::Ring * createRing(hkgpMeshBase::Edge);
+    static Ring *createRing(hkgpMeshBase::Edge);
     static hkSimdFloat32 squaredLength(const hkgpMeshBase::Edge &);
     static hkgpMeshBase::Edge longestEdge(hkgpMeshBase::Triangle *);
 };

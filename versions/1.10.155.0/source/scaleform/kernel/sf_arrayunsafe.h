@@ -1,82 +1,162 @@
 #pragma once
-
-namespace Scaleform { template <class T, class U> class ArrayUnsafeBase; template <class T, int U> class ArrayUnsafe; template <class T, int U> class ArrayUnsafeLH_POD; template <class T, int U> class ArrayUnsafePOD; template <class T, int U> struct AllocatorGH; template <class T, int U> struct AllocatorGH_POD; template <class T, int U> struct AllocatorLH_POD; }
+#include <string.h>
+#include "scaleform/kernel/sf_types.h"
+#include "scaleform/kernel/sf_allocator.h"
 
 namespace Scaleform {
 
-template <class T, class U>
+// An array for speed: PushBack does not check the capacity, Reserve loses the elements, and nothing is constructed.
+template <class T, class Allocator>
 class ArrayUnsafeBase {
 public:
-    typedef Scaleform::ArrayUnsafeBase<T, U> SelfType;
+    typedef ArrayUnsafeBase<T, Allocator> SelfType;
     typedef T ValueType;
-    typedef U AllocatorType;
-    ~ArrayUnsafeBase();
-    ArrayUnsafeBase(const Scaleform::ArrayUnsafeBase<T, U> &);
-    ArrayUnsafeBase(unsigned __int64);
-    ArrayUnsafeBase();
-    void Clear();
-    void ClearAndRelease();
-    void CutAt(unsigned __int64);
-    void Reserve(unsigned __int64, unsigned __int64);
-    unsigned __int64 GetCapacity() const;
-    unsigned __int64 GetNumBytes() const;
-    void Resize(unsigned __int64, unsigned __int64);
-    void Zero();
-    void PushBack(const T &);
-    void InsertAt(unsigned __int64, const T &);
-    void RemoveAt(unsigned __int64);
-    unsigned __int64 GetSize() const;
-    const Scaleform::ArrayUnsafeBase<T, U> & operator=(const Scaleform::ArrayUnsafeBase<T, U> &);
-    T & operator[](unsigned __int64);
-    const T & operator[](unsigned __int64) const;
-    T & At(unsigned __int64);
-    const T & At(unsigned __int64) const;
-    T ValueAt(unsigned __int64) const;
-    T * GetDataPtr();
-    const T * GetDataPtr() const;
+    typedef Allocator AllocatorType;
+
+    ~ArrayUnsafeBase() {
+        if (Data)
+            Allocator::Free(Data);
+    }
+
+    ArrayUnsafeBase() : Data(0), Size(0), Capacity(0) { }
+    ArrayUnsafeBase(UPInt capacity)
+        : Data(capacity ? (T *)Allocator::Alloc(this, capacity * sizeof(T), __FILE__, __LINE__) : 0), Size(0), Capacity(capacity) { }
+    ArrayUnsafeBase(const SelfType &a)
+        : Data(a.Capacity ? (T *)Allocator::Alloc(this, a.Capacity * sizeof(T), __FILE__, __LINE__) : 0), Size(a.Size),
+          Capacity(a.Capacity) {
+        memcpy(Data, a.Data, a.Size * sizeof(T));
+    }
+
+    void Clear() { Size = 0; }
+
+    void ClearAndRelease() {
+        if (Data)
+            Allocator::Free(Data);
+        Data = 0;
+        Size = 0;
+        Capacity = 0;
+    }
+
+    void CutAt(UPInt newSize) {
+        if (newSize < Size)
+            Size = newSize;
+    }
+
+    void Reserve(UPInt newCapacity, UPInt extraTail = 0) {
+        if (newCapacity > Capacity) {
+            if (Data)
+                Allocator::Free(Data);
+            Capacity = newCapacity + extraTail;
+            Data = Capacity ? (T *)Allocator::Alloc(this, Capacity * sizeof(T), __FILE__, __LINE__) : 0;
+        }
+        Size = 0;
+    }
+
+    UPInt GetCapacity() const { return Capacity; }
+    UPInt GetNumBytes() const { return Capacity * sizeof(T); }
+
+    void Resize(UPInt newSize, UPInt extraTail = 0) {
+        Reserve(newSize, extraTail);
+        Size = newSize;
+    }
+
+    void Zero() { memset(Data, 0, sizeof(T) * Size); }
+
+    void PushBack(const ValueType &v) { Data[Size++] = v; }
+
+    void InsertAt(UPInt pos, const ValueType &val) {
+        if (pos >= Size) {
+            Data[Size] = val;
+        } else {
+            memmove(Data + pos + 1, Data + pos, (Size - pos) * sizeof(T));
+            Data[pos] = val;
+        }
+        ++Size;
+    }
+
+    void RemoveAt(UPInt pos) {
+        memmove(Data + pos, Data + pos + 1, (Size - pos - 1) * sizeof(T));
+        --Size;
+    }
+
+    UPInt GetSize() const { return Size; }
+
+    const SelfType &operator=(const SelfType &v) {
+        if (&v != this) {
+            Resize(v.Size);
+            if (v.Size)
+                memcpy(Data, v.Data, sizeof(T) * v.Size);
+        }
+        return *this;
+    }
+
+    const ValueType &operator[](UPInt i) const { return Data[i]; }
+    ValueType &operator[](UPInt i) { return Data[i]; }
+    const ValueType &At(UPInt i) const { return Data[i]; }
+    ValueType &At(UPInt i) { return Data[i]; }
+    ValueType ValueAt(UPInt i) const { return Data[i]; }
+
+    const ValueType *GetDataPtr() const { return Data; }
+    ValueType *GetDataPtr() { return Data; }
+
 private:
-    T * Data;
-    unsigned __int64 Size;
-    unsigned __int64 Capacity;
+    T *Data;
+    UPInt Size;
+    UPInt Capacity;
 };
 
-template <class T, int U>
-class ArrayUnsafePOD : public Scaleform::ArrayUnsafeBase<T, Scaleform::AllocatorGH_POD<T, 2> > {
+template <class T, int SID = 2>
+class ArrayUnsafePOD : public ArrayUnsafeBase<T, AllocatorGH_POD<T, SID> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorGH_POD<T, 2> AllocatorType;
-    typedef Scaleform::ArrayUnsafeBase<T, Scaleform::AllocatorGH_POD<T, 2> > BaseType;
-    typedef Scaleform::ArrayUnsafePOD<T, 2> SelfType;
-    ArrayUnsafePOD(const Scaleform::ArrayUnsafePOD<T, 2> &);
-    ArrayUnsafePOD(unsigned __int64);
-    ArrayUnsafePOD();
-    const Scaleform::ArrayUnsafePOD<T, 2> & operator=(const Scaleform::ArrayUnsafePOD<T, 2> &);
+    typedef AllocatorGH_POD<T, SID> AllocatorType;
+    typedef ArrayUnsafeBase<T, AllocatorGH_POD<T, SID> > BaseType;
+    typedef ArrayUnsafePOD<T, SID> SelfType;
+
+    ArrayUnsafePOD() : BaseType() { }
+    ArrayUnsafePOD(UPInt capacity) : BaseType(capacity) { }
+    ArrayUnsafePOD(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U>
-class ArrayUnsafe : public Scaleform::ArrayUnsafeBase<T, Scaleform::AllocatorGH<T, 2> > {
+template <class T, int SID = 2>
+class ArrayUnsafe : public ArrayUnsafeBase<T, AllocatorGH<T, SID> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorGH<T, 2> AllocatorType;
-    typedef Scaleform::ArrayUnsafeBase<T, Scaleform::AllocatorGH<T, 2> > BaseType;
-    typedef Scaleform::ArrayUnsafe<T, 2> SelfType;
-    ArrayUnsafe(const Scaleform::ArrayUnsafe<T, 2> &);
-    ArrayUnsafe(unsigned __int64);
-    ArrayUnsafe();
-    const Scaleform::ArrayUnsafe<T, 2> & operator=(const Scaleform::ArrayUnsafe<T, 2> &);
+    typedef AllocatorGH<T, SID> AllocatorType;
+    typedef ArrayUnsafeBase<T, AllocatorGH<T, SID> > BaseType;
+    typedef ArrayUnsafe<T, SID> SelfType;
+
+    ArrayUnsafe() : BaseType() { }
+    ArrayUnsafe(UPInt capacity) : BaseType(capacity) { }
+    ArrayUnsafe(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
-template <class T, int U>
-class ArrayUnsafeLH_POD : public Scaleform::ArrayUnsafeBase<T, Scaleform::AllocatorLH_POD<T, U> > {
+template <class T, int SID = 2>
+class ArrayUnsafeLH_POD : public ArrayUnsafeBase<T, AllocatorLH_POD<T, SID> > {
 public:
     typedef T ValueType;
-    typedef Scaleform::AllocatorLH_POD<T, U> AllocatorType;
-    typedef Scaleform::ArrayUnsafeBase<T, Scaleform::AllocatorLH_POD<T, U> > BaseType;
-    typedef Scaleform::ArrayUnsafeLH_POD<T, U> SelfType;
-    ArrayUnsafeLH_POD(const Scaleform::ArrayUnsafeLH_POD<T, U> &);
-    ArrayUnsafeLH_POD(unsigned __int64);
-    ArrayUnsafeLH_POD();
-    const Scaleform::ArrayUnsafeLH_POD<T, U> & operator=(const Scaleform::ArrayUnsafeLH_POD<T, U> &);
+    typedef AllocatorLH_POD<T, SID> AllocatorType;
+    typedef ArrayUnsafeBase<T, AllocatorLH_POD<T, SID> > BaseType;
+    typedef ArrayUnsafeLH_POD<T, SID> SelfType;
+
+    ArrayUnsafeLH_POD() : BaseType() { }
+    ArrayUnsafeLH_POD(UPInt capacity) : BaseType(capacity) { }
+    ArrayUnsafeLH_POD(const SelfType &a) : BaseType(a) { }
+
+    const SelfType &operator=(const SelfType &a) {
+        BaseType::operator=(a);
+        return *this;
+    }
 };
 
 }  // namespace Scaleform

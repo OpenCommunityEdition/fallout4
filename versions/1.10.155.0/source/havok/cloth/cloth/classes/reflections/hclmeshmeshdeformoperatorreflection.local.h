@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hclMeshMeshDeformOperatorTriangleVertexPair_DefaultStruct {
     typedef signed char _hkBool;
@@ -27,4 +27,4 @@ struct hclMeshMeshDeformOperator_DefaultStruct {
     int s_defaultOffsets[10];  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

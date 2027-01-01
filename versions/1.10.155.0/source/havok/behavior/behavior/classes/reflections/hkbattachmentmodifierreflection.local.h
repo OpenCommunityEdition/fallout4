@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbAttachmentModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbAttachmentModifier_DefaultStruct {
     int m_attacheeLayer;  // 0x30
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

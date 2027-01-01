@@ -12,41 +12,41 @@ namespace BSScript { namespace UnlinkedTypes { class Function; struct ObjStruct;
 
 namespace BSScript {
 
-class CompiledScriptLoader : public BSScript::ILoader {
+class CompiledScriptLoader : public ILoader {
 protected:
-    CompiledScriptLoader(const BSScript::CompiledScriptLoader &);
+    CompiledScriptLoader(const CompiledScriptLoader &);
 public:
-    CompiledScriptLoader(BSScript::ErrorLogger & arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings);
-    virtual BSScript::ILoader * Clone() const;
-    virtual void SetScriptStore(const BSTSmartPointer<BSScript::IStore, BSTSmartPointerIntrusiveRefCount> & apNewStore);
-    virtual bool GetClass(const char * asName, BSScript::UnlinkedTypes::Object & arUnlinkedClass);
+    CompiledScriptLoader(ErrorLogger &arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings);
+    virtual ILoader *Clone() const;
+    virtual void SetScriptStore(const BSTSmartPointer<IStore, BSTSmartPointerIntrusiveRefCount> &apNewStore);
+    virtual bool GetClass(const char *asName, UnlinkedTypes::Object &arUnlinkedClass);
 protected:
-    BSScript::CompiledScriptLoader & operator=(const BSScript::CompiledScriptLoader &);
+    CompiledScriptLoader &operator=(const CompiledScriptLoader &);
     bool VersionOlderThan(unsigned char ucTargetMajor, unsigned char ucTargetMinor);
     bool QLoadDebugInfo() const;
     bool QLoadDocStrings() const;
-    bool ReadDocString(BSFixedString & arsString);
-    bool ReadHeader(BSScript::UnlinkedTypes::Object & arUnlinkedClass);
+    bool ReadDocString(BSFixedString &arsString);
+    bool ReadHeader(UnlinkedTypes::Object &arUnlinkedClass);
     bool ReadStringTable();
-    bool ReadDebuggingInfo(BSScript::UnlinkedTypes::Object & arUnlinkedClass, const BSFixedString & asObjectName);
-    bool ReadUserFlagInfo(BSScript::UnlinkedTypes::Object & arUnlinkedClass);
-    bool FindObject(BSScript::UnlinkedTypes::Object & arUnlinkedClass, const BSFixedString & asObjectName);
-    bool ReadObject(BSScript::UnlinkedTypes::Object & arUnlinkedClass);
-    bool ReadStruct(const BSFixedString & asObjName, BSFixedString & arsName, BSScript::UnlinkedTypes::ObjStruct *& arpStruct);
-    bool ReadVariable(BSFixedString & arsName, BSScript::UnlinkedTypes::ObjVariable & arVar, BSScript::ByteCode::Argument & arInitialValue, bool abHasDocString, BSFixedString & arsDocString);
-    bool ReadProperty(BSFixedString & arsName, BSScript::UnlinkedTypes::Property *& arpProperty);
-    bool ReadState(BSFixedString & arsName, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function *> & arState, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function *> & arStaticFunctions);
-    bool ReadFunction(BSFixedString & arsName, BSScript::UnlinkedTypes::Function *& arpResult);
-    bool ReadFunctionData(const BSFixedString & asName, BSScript::UnlinkedTypes::Function *& arpResult);
-    void VerifyFunctionSignatures(BSScript::UnlinkedTypes::Object & arUnlinkedClass);
+    bool ReadDebuggingInfo(UnlinkedTypes::Object &arUnlinkedClass, const BSFixedString &asObjectName);
+    bool ReadUserFlagInfo(UnlinkedTypes::Object &arUnlinkedClass);
+    bool FindObject(UnlinkedTypes::Object &arUnlinkedClass, const BSFixedString &asObjectName);
+    bool ReadObject(UnlinkedTypes::Object &arUnlinkedClass);
+    bool ReadStruct(const BSFixedString &asObjName, BSFixedString &arsName, UnlinkedTypes::ObjStruct *& arpStruct);
+    bool ReadVariable(BSFixedString &arsName, UnlinkedTypes::ObjVariable &arVar, ByteCode::Argument &arInitialValue, bool abHasDocString, BSFixedString &arsDocString);
+    bool ReadProperty(BSFixedString &arsName, UnlinkedTypes::Property *& arpProperty);
+    bool ReadState(BSFixedString &arsName, BSTScrapHashMap<BSFixedString, UnlinkedTypes::Function *> &arState, BSTScrapHashMap<BSFixedString, UnlinkedTypes::Function *> &arStaticFunctions);
+    bool ReadFunction(BSFixedString &arsName, UnlinkedTypes::Function *& arpResult);
+    bool ReadFunctionData(const BSFixedString &asName, UnlinkedTypes::Function *& arpResult);
+    void VerifyFunctionSignatures(UnlinkedTypes::Object &arUnlinkedClass);
     static const unsigned char ucLoadDebugInfoFlagC;
     static const unsigned char ucLoadDocStringsFlagC;
-    BSScript::ErrorLogger & rErrorHandler;  // 0x8
-    BSTSmartPointer<BSScript::IStore, BSTSmartPointerIntrusiveRefCount> pScriptStore;  // 0x10
-    BSScript::Internal::ReadableStringTable StringTable;  // 0x18
-    unsigned char ucFileMajorVersion;  // 0x30
-    unsigned char ucFileMinorVersion;  // 0x31
-    unsigned char ucLoadFlags;  // 0x32
+    ErrorLogger &rErrorHandler;
+    BSTSmartPointer<IStore, BSTSmartPointerIntrusiveRefCount> pScriptStore;
+    Internal::ReadableStringTable StringTable;
+    unsigned char ucFileMajorVersion;
+    unsigned char ucFileMinorVersion;
+    unsigned char ucLoadFlags;
 };
 
 }  // namespace BSScript

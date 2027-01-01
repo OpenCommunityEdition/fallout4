@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -9,12 +10,7 @@ struct hkContainerHeapAllocator;
 class hkbScriptAssetLoader : public hkReferencedObject {
 public:
     struct ScriptEntry {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ScriptEntry);
         ScriptEntry(const hkStringPtr &, int);
         bool m_precompiled;  // 0x0
         hkArray<char, hkContainerHeapAllocator> m_content;  // 0x8
@@ -22,13 +18,8 @@ public:
     };
     virtual void loadScript(const char *, bool);
     virtual void clearEntries();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbScriptAssetLoader();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbScriptAssetLoader);
+    hkbScriptAssetLoader() : m_precompileScripts(true) {}
     virtual ~hkbScriptAssetLoader();
     hkStorageStringMap<hkbScriptAssetLoader::ScriptEntry *, hkContainerHeapAllocator> & accessScriptEntries();
     bool m_precompileScripts;  // 0x10

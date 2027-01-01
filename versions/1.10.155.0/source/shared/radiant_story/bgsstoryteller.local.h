@@ -8,7 +8,7 @@ class BSTArrayHeapAllocator;
 class TESForm;
 class TESTopicInfo;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class GetRunningQuestTopicInfoFunctor {
 public:
@@ -31,4 +31,4 @@ public:
     BSContainer::ForEachResult operator()(TESForm *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

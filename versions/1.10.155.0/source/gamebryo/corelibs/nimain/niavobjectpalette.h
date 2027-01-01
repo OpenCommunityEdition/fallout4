@@ -10,17 +10,17 @@ class NiStream;
 
 class NiAVObjectPalette : public NiObject {
 public:
-    virtual NiAVObject * GetAVObject(const BSFixedString &) = 0;
+    virtual NiAVObject *GetAVObject(const BSFixedString &) = 0;
     virtual void SetAVObject(const BSFixedString &, NiAVObject *) = 0;
-    virtual void ResetAndFillFromScenegraph();
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiAVObjectPalette * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual void ResetAndFillFromScenegraph() {}
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiAVObjectPalette *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     NiAVObjectPalette();
-    virtual ~NiAVObjectPalette();
+    virtual ~NiAVObjectPalette() {}
     static const NiRTTI ms_RTTI;
 };

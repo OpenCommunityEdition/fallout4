@@ -15,31 +15,31 @@ class NiStream;
 
 class NiPSysSphericalCollider : public NiPSysCollider {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysSphericalCollider * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
-    NiPSysSphericalCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier * pkSpawnModifier, NiAVObject * pkColliderObj, float fRadius);
-    virtual NiPSysCollider * Resolve(float fInitialTime, float & fCollisionTime, NiPSysData * pkData, unsigned short usCurParticle, const NiPoint3 & arPosition);
-    virtual void Update(float fTime, NiPSysData * pkData, unsigned short usCurParticle, NiPoint3 * apVerts, NiPoint3 * apNormals, NiColorA * apColors);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysSphericalCollider *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
+    NiPSysSphericalCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier *pkSpawnModifier, NiAVObject *pkColliderObj, float fRadius);
+    virtual NiPSysCollider *Resolve(float fInitialTime, float &fCollisionTime, NiPSysData *pkData, unsigned short usCurParticle, const NiPoint3 &arPosition);
+    virtual void Update(float fTime, NiPSysData *pkData, unsigned short usCurParticle, NiPoint3 *apVerts, NiPoint3 *apNormals, NiColorA *apColors);
     virtual void SetResolveConstants();
-    NiAVObject * GetColliderObj() const;
+    NiAVObject *GetColliderObj() const;
     void SetColliderObj(NiAVObject *);
     float GetRadius() const;
     void SetRadius(float fRadius);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
     static const NiRTTI ms_RTTI;
 protected:
-    NiAVObject * m_pkColliderObj;  // 0x40
-    float m_fRadius;  // 0x48
-    float m_fScaledRadius;  // 0x4c
-    float m_fRadiusSq;  // 0x50
-    NiPoint3 m_kPosition;  // 0x54
-    NiTransform m_kLastColliderTransform;  // 0x60
-    NiTransform m_kLastPSysTransform;  // 0xa0
+    NiAVObject *m_pkColliderObj;
+    float m_fRadius;
+    float m_fScaledRadius;
+    float m_fRadiusSq;
+    NiPoint3 m_kPosition;
+    NiTransform m_kLastColliderTransform;
+    NiTransform m_kLastPSysTransform;
 };

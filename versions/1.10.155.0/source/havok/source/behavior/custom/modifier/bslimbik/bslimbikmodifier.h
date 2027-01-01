@@ -14,17 +14,12 @@ struct hkInternalClassMember;
 
 class BSLimbIKModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSLimbIKModifier);
     static const hkClass & staticClass();
 protected:
     BSLimbIKModifier(const BSLimbIKModifier &);
 public:
-    BSLimbIKModifier(hkFinishLoadedObjectFlag);
+    BSLimbIKModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     BSLimbIKModifier();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

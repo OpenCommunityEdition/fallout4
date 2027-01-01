@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum SWF_PIPBOY_CODE_FUNCS {
     SCF_PLAY_SOUND,
@@ -55,4 +55,4 @@ enum PIPBOY_PAGES {
     PC_COUNT,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

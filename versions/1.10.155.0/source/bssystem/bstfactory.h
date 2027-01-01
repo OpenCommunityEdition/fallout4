@@ -1,28 +1,49 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
 
-template <class T, class U, int V, template <class> class W> class BSTFactoryManager;
-template <class T> class BSTSingletonImplicit;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bssystem\\BSTFactory.h"
 
-template <class T, class U, int V, template <class> class W>
-class BSTFactoryManager : public W<BSTFactoryManager<T, U, V, BSTSingletonImplicit>> {
+// The factories of a kind, by name. Each registers itself with an AutoRegisterFactory.
+template <class T, class U, int V, template <class> class SingletonPolicy = BSTSingletonImplicit>
+class BSTFactoryManager : public SingletonPolicy<BSTFactoryManager<T, U, V, SingletonPolicy> > {
 public:
     typedef T IdentifierT;
     typedef U FactoryT;
-    typedef BSTStaticHashMap<T, const U *, V, BSTScatterTableDefaultHashPolicy> FactoryMap;
-    bool RegisterFactory(const T & arName, const U * apFactory);
-    bool UnregisterFactory(const T &);
-    const U * GetFactory(const T & arName);
-    // TODO Begin: typename BSTScatterTableBase<BSTScatterTableTraits<T, const U *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<T>, typename BSTStaticHashMapBase<T, const U *, V, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<T, const U *, BSTScatterTableDefaultKVStorage> >, DEPENDENT> >::ConstIterator Begin()
-    // TODO End: typename BSTScatterTableBase<BSTScatterTableTraits<T, const U *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<T>, typename BSTStaticHashMapBase<T, const U *, V, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<T, const U *, BSTScatterTableDefaultKVStorage> >, DEPENDENT> >::ConstIterator End()
-    // TODO GetAt: void GetAt(const typename BSTScatterTableBase<BSTScatterTableTraits<T, const U *, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<T>, typename BSTStaticHashMapBase<T, const U *, V, BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<T, const U *, BSTScatterTableDefaultKVStorage> >, DEPENDENT> >::ConstIterator &, T &, const U *&)
+    typedef BSTStaticHashMap<T, const U *, V> FactoryMap;
+    typedef typename FactoryMap::ConstIterator ConstIterator;
+
+    bool RegisterFactory(const T &arName, const U *apFactory) {
+        BSASSERT(101, apFactory, "nullptr pointer passed in to RegisterFactory()");
+        BSASSERT(105, !GetFactory(arName),
+                 "Registering a factory multiple times is not supported; have you accidentally placed an AutoCreateFactory in a header?");
+        Factories.SetAt(arName, apFactory);
+        return true;
+    }
+
+    bool UnregisterFactory(const T &arName) { return Factories.Remove(arName); }
+
+    const U *GetFactory(const T &arName) {
+        const U *pFactory = nullptr;
+        Factories.GetAt(arName, pFactory);
+        return pFactory;
+    }
+
+    ConstIterator Begin() const { return Factories.Begin(); }
+    ConstIterator End() const { return Factories.End(); }
+    void GetAt(const ConstIterator &arIter, T &arName, const U *&arpFactory) const { Factories.GetAt(arIter, arName, arpFactory); }
+
 private:
-    BSTStaticHashMap<T, const U *, V, BSTScatterTableDefaultHashPolicy> Factories;
+    FactoryMap Factories;
 };
 
-template <class T, class U>
+// A static object of this class makes a factory known to its manager when the program starts.
+template <class T, class FactoryManager>
 class AutoRegisterFactory : public T {
 public:
-    AutoRegisterFactory(const unsigned int & aIdentifier);
+    AutoRegisterFactory(const typename FactoryManager::IdentifierT &aIdentifier) {
+        FactoryManager::QInstance().RegisterFactory(aIdentifier, this);
+    }
 };

@@ -29,7 +29,7 @@ public:
     };
     virtual void Update();
     virtual BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > SelectTarget() = 0;
-    virtual void ClearCombatController();
+    virtual void ClearCombatController() { pCombatController = 0; }
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     bool QFlag(int aFlags) const;
     bool QFlags(int) const;
@@ -38,12 +38,12 @@ public:
     CombatTargetSelector();
     virtual ~CombatTargetSelector();
     void Start();
-    unsigned int QPriority() const;
+    unsigned int QPriority() const { return ePriority; }
     bool QActive() const;
     void Enable();
     void Disable();
     bool QEnabled() const;
-    void SetCombatController(CombatController * apCombatController);
+    void SetCombatController(CombatController * apCombatController) { pCombatController = apCombatController; }
     static bool IsValidTarget(Actor * apAttacker, Actor * apTarget);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

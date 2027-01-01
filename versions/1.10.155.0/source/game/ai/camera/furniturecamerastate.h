@@ -27,8 +27,8 @@ protected:
     void GetTranslation(NiPoint3 & arTranslation, const NiMatrix3 & arRotation) const;
 public:
     virtual void GetTranslation(NiPoint3 & arTranslation) const;
-    bool QIgnoreFurnitureEnter() const;
-    void SetIgnoreFurnitureEnter(bool abFlag);
+    bool QIgnoreFurnitureEnter() const { return bIgnoreFurnitureEnterStop; }
+    void SetIgnoreFurnitureEnter(bool abFlag) { bIgnoreFurnitureEnterStop = abFlag; }
     void SetFurniture(const TESObjectREFR * apFurniture);
 protected:
     float fOrigSittingHeading;  // 0x138

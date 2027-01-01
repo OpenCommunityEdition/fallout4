@@ -16,24 +16,24 @@ public:
     void SetMessage(SOUND_MSG aeNewMsg);
     bool QForwarded() const;
     void SetForwarded(bool abIn);
-    unsigned int QID() const;
-    void SetSID(unsigned int auiID);
-    __int64 QIData() const;
-    void SetIData(__int64 aiIn);
-    void * QPData() const;
-    void SetPData(void * apIn);
+    unsigned int QID() const { return uiID; }
+    void SetSID(unsigned int auiID) { uiID = auiID; }
+    __int64 QIData() const { return iData; }
+    void SetIData(__int64 aiIn) { iData = aiIn; }
+    void * QPData() const { return pData; }
+    void SetPData(void * apIn) { pData = apIn; }
     void QSPData(NiPointer<NiAVObject> & arspObjOut) const;
-    const NiPointer<NiAVObject> & QSPData() const;
+    const NiPointer<NiAVObject> & QSPData() const { return spData; }
     void SetSPData(const NiPointer<NiAVObject> & arspIn);
     NiPoint3 GetVector3() const;
     void SetVector3(const NiPoint3 &);
     unsigned short GetCurveValue(unsigned int auiIndex) const;
     void SetCurveValue(unsigned int auiIndex, unsigned short ausValue);
     const BSSoundMessage & operator=(const BSSoundMessage & arCopy);
-    void SetNext(BSSoundMessage * apNextMsg);
-    void SetPrev(BSSoundMessage * apPrevMsg);
-    BSSoundMessage * GetNext() const;
-    BSSoundMessage * GetPrev() const;
+    void SetNext(BSSoundMessage * apNextMsg) { pNext = apNextMsg; }
+    void SetPrev(BSSoundMessage * apPrevMsg) { pPrev = apPrevMsg; }
+    BSSoundMessage * GetNext() const { return pNext; }
+    BSSoundMessage * GetPrev() const { return pPrev; }
 private:
     union {
         float vector3[3];  // 0x0

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -12,15 +13,14 @@ struct hkInternalClassMember;
 
 class hclStaticShadowBufferDefinition : public hclBufferDefinition {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclStaticShadowBufferDefinition);
     static const hkClass & staticClass();
-    hclStaticShadowBufferDefinition(hkFinishLoadedObjectFlag);
-    hclStaticShadowBufferDefinition();
+
+    hclStaticShadowBufferDefinition(hkFinishLoadedObjectFlag flag)
+        : hclBufferDefinition(flag), m_staticPositions(flag), m_staticNormals(flag), m_staticTangents(flag), m_staticBiTangents(flag),
+          m_triangleIndices(flag) {}
+
+    hclStaticShadowBufferDefinition() {}
     virtual hkBool checkBufferValidity(const hclBuffer *) const;
     void _initBufferLayout();
     static const hkInternalClassMember Members[0];

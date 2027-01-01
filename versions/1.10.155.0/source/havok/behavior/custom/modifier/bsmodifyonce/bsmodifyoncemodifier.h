@@ -13,17 +13,12 @@ struct hkInternalClassMember;
 
 class BSModifyOnceModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSModifyOnceModifier);
     static const hkClass & staticClass();
 protected:
     BSModifyOnceModifier(const BSModifyOnceModifier &, hkbBehaviorGraph &);
 public:
-    BSModifyOnceModifier(hkFinishLoadedObjectFlag);
+    BSModifyOnceModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     BSModifyOnceModifier();
     virtual ~BSModifyOnceModifier();
     virtual void activate(const hkbContext &);

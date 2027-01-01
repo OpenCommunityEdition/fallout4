@@ -15,8 +15,8 @@ public:
     BSLimbIKModifierUtilityCastInfo();
     virtual ~BSLimbIKModifierUtilityCastInfo();
     bool SetCastInfo(const hkbContext & arContext);
-    unsigned int QGroup() const;
-    bhkWorld * QWorld() const;
+    unsigned int QGroup() const { return uiGroup; }
+    bhkWorld * QWorld() const { return pWorld; }
 private:
     unsigned int uiGroup;  // 0x8
     bhkWorld * pWorld;  // 0x10

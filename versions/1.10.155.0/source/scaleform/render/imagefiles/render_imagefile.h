@@ -33,9 +33,9 @@ struct ImageWriteArgs {
 class ImageFileHandler {
 public:
     virtual ~ImageFileHandler();
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;
-    virtual bool IsReader() const;
-    virtual bool IsWriter() const;
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const { return Scaleform::Render::ImageFile_Unknown; }
+    virtual bool IsReader() const { return false; }
+    virtual bool IsWriter() const { return false; }
 };
 
 class ImageFileReader : public Scaleform::Render::ImageFileHandler {
@@ -43,7 +43,7 @@ public:
     virtual bool MatchFormat(Scaleform::File *, unsigned char *, unsigned __int64) const = 0;
     virtual Scaleform::Render::ImageSource * ReadImageSource(Scaleform::File *, const Scaleform::Render::ImageCreateArgs &) const = 0;
     virtual Scaleform::Render::Image * Read(Scaleform::File *, const Scaleform::Render::ImageCreateArgs &) const;
-    virtual bool IsReader() const;
+    virtual bool IsReader() const { return true; }
 };
 
 class ImageFileWriter : public Scaleform::Render::ImageFileHandler {
@@ -52,7 +52,7 @@ public:
 protected:
     static bool writeImage(Scaleform::File *, const Scaleform::Render::ImageFileWriter *, Scaleform::Render::Image *, const Scaleform::Render::ImageWriteArgs *);
 public:
-    virtual bool IsWriter() const;
+    virtual bool IsWriter() const { return true; }
 };
 
 template <class T, class U>

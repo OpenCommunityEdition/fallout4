@@ -17,7 +17,9 @@ class PathingRequest;
 class TESObjectREFR;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-class BGSProcedureWander : public BGSProcedureTyped<BGSProcedureBase, &kProcedureWanderParamTypes> {
+extern const BGSProcedureParamInfo kProcedureWanderParamTypes[];
+
+class BGSProcedureWander : public BGSProcedureTyped<BGSProcedureBase, kProcedureWanderParamTypes> {
 public:
     BGSProcedureWander();
     virtual ~BGSProcedureWander();

@@ -15,7 +15,7 @@ private:
 public:
     IMovementSetStaticAvoider();
     virtual ~IMovementSetStaticAvoider();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
 private:
     IMovementSetStaticAvoider & operator=(const IMovementSetStaticAvoider &);
 public:
@@ -32,7 +32,7 @@ private:
 public:
     IMovementQueryStaticAvoider();
     virtual ~IMovementQueryStaticAvoider();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
 private:
     IMovementQueryStaticAvoider & operator=(const IMovementQueryStaticAvoider &);
 public:

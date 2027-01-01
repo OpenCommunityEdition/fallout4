@@ -37,12 +37,18 @@ class AnimationClipDataSingleton : public BSTSingletonSDM<AnimationClipDataSingl
 public:
     class AnimationClipData {
     public:
-        AnimationClipData(const AnimationClipDataSingleton::AnimationClipData & arCopy);
-        AnimationClipData(const ClipGeneratorData & arClipData, const BoundAnimationData & arAnimData);
-        AnimationClipData();
-        AnimationClipDataSingleton::AnimationClipData & operator=(const AnimationClipDataSingleton::AnimationClipData & arCopy);
-        const ClipGeneratorData * QClipData() const;
-        const BoundAnimationData * QAnimData() const;
+        AnimationClipData() : pClipData(nullptr), pAnimData(nullptr) {}
+        AnimationClipData(const ClipGeneratorData &arClipData, const BoundAnimationData &arAnimData) : pClipData(&arClipData), pAnimData(&arAnimData) {}
+        AnimationClipData(const AnimationClipData &arCopy) : pClipData(arCopy.pClipData), pAnimData(arCopy.pAnimData) {}
+
+        AnimationClipData &operator=(const AnimationClipData &arCopy) {
+            pClipData = arCopy.pClipData;
+            pAnimData = arCopy.pAnimData;
+            return *this;
+        }
+
+        const ClipGeneratorData * QClipData() const { return pClipData; }
+        const BoundAnimationData * QAnimData() const { return pAnimData; }
         bool GetEventTime(const BSFixedString & arEventC, float & aTime) const;
     private:
         const ClipGeneratorData * pClipData;  // 0x0
@@ -80,8 +86,8 @@ private:
 namespace AnimationClipDataTypes {
 
 struct Event {
-    Event(const BSFixedString & aNameC, const float aTimeC, const bool abRelativeToEnd);
-    Event();
+    Event() {}
+    Event(const BSFixedString &aNameC, const float aTimeC, const bool abRelativeToEnd) : Name(aNameC), Time(aTimeC), bRelativeToEnd(abRelativeToEnd) {}
     BSFixedString Name;  // 0x0
     float Time;  // 0x8
     bool bRelativeToEnd;  // 0xc
@@ -92,21 +98,37 @@ struct Event {
 class ClipGeneratorData {
 public:
     static ClipGeneratorData * Create(const BSFixedString & arBoundAnimationName, const BSTScrapHashMap<BSFixedString, BSTTuple<float, bool> > & arEvents, float aSpeed, float aCropStart, bool aMirrored, bool aDynamic);
-    static void operator delete(void *, void *);
-    static void operator delete(void * apMem);
-    const BSFixedString & QBoundAnimation() const;
-    float QSpeed() const;
-    float QCropStartTime() const;
+    static void operator delete(void *, void *) {}
+    static void operator delete(void *apMem) { ::operator delete(apMem); }
+    const BSFixedString & QBoundAnimation() const { return BoundAnimationName; }
+    float QSpeed() const { return Speed; }
+    float QCropStartTime() const { return CropStartTime; }
     float QCropEndTime() const;
-    bool QMirrored() const;
-    bool QDynamicallyLoadedClip() const;
-    unsigned int QNumEvents() const;
+    bool QMirrored() const { return Mirrored; }
+    bool QDynamicallyLoadedClip() const { return Dynamic; }
+    unsigned int QNumEvents() const { return EventCount; }
+
+    template <class Functor>
+    void ForEachEvent(const Functor &arFunctor) const {
+        for (unsigned int i = 0; i < EventCount; ++i)
+            arFunctor(QEvents()[i]);
+    }
+
+
+    template <class Functor>
+    void ForEachEvent(const Functor &arFunctor) const {
+        for (unsigned int i = 0; i < EventCount; ++i)
+            arFunctor(QEvents()[i]);
+    }
+
     bool GetClipGeneratorEvent(const BSFixedString & arEventNameC, const float aDurationC, float & arOutTime) const;
 private:
     ClipGeneratorData(const ClipGeneratorData &);
     ClipGeneratorData();
-    const AnimationClipDataTypes::Event * QEvents() const;
-    AnimationClipDataTypes::Event * QEvents();
+
+    // The events are in the same block of memory, behind the object.
+    const AnimationClipDataTypes::Event * QEvents() const { return reinterpret_cast<const AnimationClipDataTypes::Event *>(this + 1); }
+    AnimationClipDataTypes::Event * QEvents() { return reinterpret_cast<AnimationClipDataTypes::Event *>(this + 1); }
     ClipGeneratorData & operator=(const ClipGeneratorData &);
     BSFixedString BoundAnimationName;  // 0x0
     float Speed;  // 0x8
@@ -120,21 +142,37 @@ class BoundAnimationData : public BSIntrusiveRefCounted {
 public:
     static BoundAnimationData * Create(const BSFixedString & arAnimationFilepathC, const float aDurationC, const BSScrapArray<BSTTuple<float, NiPoint3> > & arTranslationDataAC, const BSScrapArray<BSTTuple<float, NiQuaternion> > & arRotationDataAC, const BSScrapArray<BSTTuple<float, BSFixedString> > & arEventAC, const bool abShouldBoundAnimationsAddToSingletonC);
     ~BoundAnimationData();
-    static void operator delete(void *, void *);
-    static void operator delete(void * apMem);
-    float QDuration() const;
-    unsigned int QNumEvents() const;
-    const BSFixedString & QAnimationFilepath() const;
+    static void operator delete(void *, void *) {}
+    static void operator delete(void *apMem) { ::operator delete(apMem); }
+    float QDuration() const { return Duration; }
+    unsigned int QNumEvents() const { return EventCount; }
+    const BSFixedString & QAnimationFilepath() const { return AnimationFilepath; }
     void GetTranslationAtTime(float afDelta, NiPoint3 & arOut) const;
     void GetRotationAtTime(float afDelta, NiQuaternion & arOut) const;
-    const BSTInterpolatorData<NiPoint3> & QTranslation() const;
-    const BSTInterpolatorData<NiQuaternion> & QRotation() const;
+    const BSTInterpolatorData<NiPoint3> & QTranslation() const { return Translation; }
+    const BSTInterpolatorData<NiQuaternion> & QRotation() const { return Rotation; }
+
+    template <class Functor>
+    void ForEachEvent(const Functor &arFunctor) const {
+        for (unsigned int i = 0; i < EventCount; ++i)
+            arFunctor(QEvents()[i]);
+    }
+
+
+    template <class Functor>
+    void ForEachEvent(const Functor &arFunctor) const {
+        for (unsigned int i = 0; i < EventCount; ++i)
+            arFunctor(QEvents()[i]);
+    }
+
     bool GetBoundAnimationEvent(const BSFixedString & arEventNameC, float & arOutTime) const;
     void AttachToSingleton();
-    bool QAttachedToSingleton() const;
+    bool QAttachedToSingleton() const { return bBindingsAddedToSingleton; }
 private:
-    const AnimationClipDataTypes::Event * QEvents() const;
-    AnimationClipDataTypes::Event * QEvents();
+
+    // The events are in the same block of memory, behind the object.
+    const AnimationClipDataTypes::Event * QEvents() const { return reinterpret_cast<const AnimationClipDataTypes::Event *>(this + 1); }
+    AnimationClipDataTypes::Event * QEvents() { return reinterpret_cast<AnimationClipDataTypes::Event *>(this + 1); }
     BoundAnimationData(const BoundAnimationData &);
     BoundAnimationData(const BSFixedString & arAnimationFilepathC, const float aDurationC, const BSScrapArray<BSTTuple<float, NiPoint3> > & arTranslationDataAC, const BSScrapArray<BSTTuple<float, NiQuaternion> > & arRotationDataAC, const unsigned char aEventCount, const bool abShouldBoundAnimationsAddToSingletonC);
     BoundAnimationData & operator=(const BoundAnimationData &);

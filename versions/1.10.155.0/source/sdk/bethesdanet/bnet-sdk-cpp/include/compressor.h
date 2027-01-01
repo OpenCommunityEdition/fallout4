@@ -28,29 +28,31 @@ struct CompressionLevel {
         BestSpeed = 1,
         BestCompression = 9,
     };
-    CompressionLevel(bnet::Compressor::CompressionLevel::Level);
-    bnet::Compressor::CompressionLevel::Level WantedLevel;  // 0x0
+    CompressionLevel(Level);
+    Level WantedLevel;
 };
 
 struct ConstRawBuffer {
     ConstRawBuffer(const void *, unsigned __int64);
-    const void * Buffer;  // 0x0
-    unsigned __int64 BufferSize;  // 0x8
+    const void *Buffer;
+    unsigned __int64 BufferSize;
 };
 
 class CompressResult {
-    CompressResult(const bnet::Compressor::CompressResult &);
-    CompressResult(bnet::UniquePtr<bnet::Compressor::CompressResult::pImpl>);
+    class pImpl;
+
+    CompressResult(const CompressResult &);
+    CompressResult(UniquePtr<pImpl>);
 public:
-    CompressResult(bnet::Compressor::CompressResult &&);
+    CompressResult(CompressResult &&);
 private:
-    bnet::Compressor::CompressResult & operator=(const bnet::Compressor::CompressResult &);
+    CompressResult &operator=(const CompressResult &);
 public:
-    bnet::Compressor::CompressResult & operator=(bnet::Compressor::CompressResult &&);
-    bnet::Compressor::Error GetError() const;
-    bnet::Compressor::ConstRawBuffer GetOutData() const;
+    CompressResult &operator=(CompressResult &&);
+    Error GetError() const;
+    ConstRawBuffer GetOutData() const;
 private:
-    bnet::UniquePtr<bnet::Compressor::CompressResult::pImpl> m_pImpl;  // 0x0
+    UniquePtr<pImpl> m_pImpl;
 };
 
 }  // namespace Compressor

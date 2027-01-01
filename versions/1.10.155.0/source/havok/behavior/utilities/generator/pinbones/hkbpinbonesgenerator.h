@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -20,18 +21,16 @@ template <class T, class U> class hkArray;
 
 class hkbPinBonesGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbPinBonesGenerator);
     static const hkClass & staticClass();
-    hkbPinBonesGenerator(hkFinishLoadedObjectFlag);
+
+    hkbPinBonesGenerator(hkFinishLoadedObjectFlag flag)
+        : hkbGenerator(flag), m_referenceFrameGenerator(flag), m_pinnedGenerator(flag), m_boneIndices(flag) {}
+
 protected:
     hkbPinBonesGenerator(const hkbPinBonesGenerator &);
 public:
-    hkbPinBonesGenerator();
+    hkbPinBonesGenerator() : hkbGenerator(HKB_NODE_TYPE_PIN_BONE_GENERATOR), m_fraction(1.0f) {}
     virtual ~hkbPinBonesGenerator();
     virtual void collectBindables(hkbBindableCollector &);
     virtual void getChildren(int, hkbNode::ChildrenInfo &);

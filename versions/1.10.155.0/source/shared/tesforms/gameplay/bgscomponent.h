@@ -12,12 +12,12 @@ class BGSComponent : public TESBoundObject, public TESFullName, public TESValueF
 public:
     BGSComponent();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    TESObjectMISC * QScrapItem() const;
+    TESObjectMISC *QScrapItem() const { return pScrapItem; }
     float GetModScrapItemScalar() const;
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = CMPO_ID;
 protected:
-    TESObjectMISC * pScrapItem;  // 0x98
-    TESGlobal * pModScrapScalar;  // 0xa0
+    TESObjectMISC *pScrapItem;
+    TESGlobal *pModScrapScalar;
 };

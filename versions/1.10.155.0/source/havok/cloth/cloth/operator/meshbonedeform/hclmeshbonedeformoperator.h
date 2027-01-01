@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -18,27 +19,20 @@ struct hkInternalClassMember;
 class hclMeshBoneDeformOperator : public hclOperator {
 public:
     struct TriangleBonePair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TriangleBonePair);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkMatrix4f m_localBoneTransform;  // 0x0
         float m_weight;  // 0x40
         unsigned short m_triangleIndex;  // 0x44
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclMeshBoneDeformOperator);
     static const hkClass & staticClass();
-    hclMeshBoneDeformOperator(hkFinishLoadedObjectFlag);
-    hclMeshBoneDeformOperator();
+
+    hclMeshBoneDeformOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_triangleBonePairs(flag), m_triangleBoneStartForBone(flag) {}
+
+    hclMeshBoneDeformOperator() : hclOperator(HCL_OPERATOR_MESH_BONE_DEFORM) {}
     virtual ~hclMeshBoneDeformOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

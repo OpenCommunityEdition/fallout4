@@ -12,16 +12,16 @@ template <class T, int U> class DynamicMemoryManagementPol;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CollectUsedUniqueIDsFunctor {
-    CollectUsedUniqueIDsFunctor(const `anonymous-namespace'::CollectUsedUniqueIDsFunctor &);
+    CollectUsedUniqueIDsFunctor(const CollectUsedUniqueIDsFunctor &);
 public:
     CollectUsedUniqueIDsFunctor();
     unsigned short GetUnusedID();
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    `anonymous-namespace'::CollectUsedUniqueIDsFunctor & operator=(const `anonymous-namespace'::CollectUsedUniqueIDsFunctor &);
+    CollectUsedUniqueIDsFunctor & operator=(const CollectUsedUniqueIDsFunctor &);
     BSScrapArray<unsigned short> kUsedIDs;  // 0x0
 };
 
@@ -38,7 +38,7 @@ public:
     virtual BSContainer::ForEachResult operator()(ReferenceEffect &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class ActiveEffectReplaceTagsFunc {
 public:

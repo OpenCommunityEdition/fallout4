@@ -23,6 +23,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl {
+
+extern const Scaleform::GFx::AS3::TypeInfo ClassTI;
+
+}  // namespace fl
+
 class NamespaceSet : public Scaleform::GFx::AS3::GASRefCountBase {
 public:
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> TContainer;

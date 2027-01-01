@@ -8,7 +8,7 @@ class hkColor {
 public:
     typedef unsigned int Argb;
 private:
-    static const hkClass & staticClass();
+    static const hkClass &staticClass();
 public:
     static unsigned int rgbFromChars(unsigned char, unsigned char, unsigned char, unsigned char);
     static unsigned int rgbFromFloats(const float, const float, const float, const float);
@@ -32,7 +32,7 @@ public:
     static unsigned int fromArgb(unsigned char, unsigned char, unsigned char, unsigned char);
     static unsigned int replaceAlpha(unsigned char, unsigned int);
 private:
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 public:
     static const unsigned int MAROON;
     static const unsigned int DARKRED;

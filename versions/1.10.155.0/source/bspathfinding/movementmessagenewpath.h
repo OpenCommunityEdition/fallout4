@@ -16,7 +16,7 @@ public:
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     virtual void FixupNumericID(BSPathingNumericIDVisitor &);
-    const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const;
+    const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const { return spRequest; }
 protected:
     MovementMessagePathEvent(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest);
     MovementMessagePathEvent();
@@ -30,7 +30,7 @@ public:
     virtual ~MovementMessageNewPath();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
 protected:
@@ -65,7 +65,7 @@ public:
     virtual ~MovementMessagePathFailed();
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
-    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const;
+    const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> & QPath() const { return spPath; }
 protected:
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x18
 };

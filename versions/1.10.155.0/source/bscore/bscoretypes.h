@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/memorymanager.h"
 
 template <int T>
 struct BSIntToType {

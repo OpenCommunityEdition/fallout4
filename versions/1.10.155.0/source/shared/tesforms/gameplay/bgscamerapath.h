@@ -12,12 +12,12 @@ template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> struct BSTDefaultScatterTable;
 
 struct PATH_PARENT_IDS {
-    unsigned int iparentID;  // 0x0
-    unsigned int iprevID;  // 0x4
+    unsigned int iparentID;
+    unsigned int iprevID;
 };
 
 struct PATH_DATA {
-    unsigned char cFlags;  // 0x0
+    unsigned char cFlags;
 };
 
 class BGSCameraPath : public TESForm {
@@ -33,20 +33,20 @@ public:
     virtual ~BGSCameraPath();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual TESForm * CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> * apCopyMap);
-    virtual bool Load(TESFile * apFile);
+    virtual TESForm *CreateDuplicateForm(bool abCreateEditorID, BSTHashMap<TESForm *, TESForm *, BSTDefaultScatterTable> *apCopyMap);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     bool InitParents(bool abForcePrevOnNext);
-    void FixNextPaths(NiFormArray * apArray);
-    bool CheckParents(NiFormArray * apParentArray);
-    TESCondition * GetConditions();
-    BGSCameraPath * GetParentPath();
-    void SetParentPath(BGSCameraPath * apPath);
-    BGSCameraPath * GetPrevPath();
-    void SetPrevPath(BGSCameraPath * apPath);
-    NiFormArray * GetChildArray();
-    NiFormArray * CreateChildArray();
-    BSSimpleList<BGSCameraShot *> * GetShotList();
+    void FixNextPaths(NiFormArray *apArray);
+    bool CheckParents(NiFormArray *apParentArray);
+    TESCondition *GetConditions() { return &Conditions; }
+    BGSCameraPath *GetParentPath() { return pParentPath; }
+    void SetParentPath(BGSCameraPath *apPath) { pParentPath = apPath; }
+    BGSCameraPath *GetPrevPath() { return pPrevPath; }
+    void SetPrevPath(BGSCameraPath *apPath) { pPrevPath = apPath; }
+    NiFormArray *GetChildArray() { return pChildPaths; }
+    NiFormArray *CreateChildArray();
+    BSSimpleList<BGSCameraShot *> *GetShotList() { return &ShotList; }
     bool GetAllowNoShots();
     void SetAllowNoShots(bool abVal);
     bool GetRandomPaths();
@@ -57,27 +57,27 @@ public:
     void SetZoomDisable();
     bool GetZoomShotList();
     void SetZoomShotList();
-    bool QFlagSet(BGSCameraPath::PathFlags aeFlag) const;
+    bool QFlagSet(BGSCameraPath::PathFlags aeFlag) const { return (data.cFlags & aeFlag) != 0; }
     void SetFlag(BGSCameraPath::PathFlags, bool);
-    BGSCameraPath * GetCameraPathToPlay(TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef);
+    BGSCameraPath *GetCameraPathToPlay(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef);
     unsigned int GetChildCount();
-    BGSCameraPath * GetChildByIndex(unsigned int aiIndex);
-    unsigned int GetIndexForChild(BGSCameraPath * apChild);
-    void InsertChildAtIndex(unsigned int aiIndex, BGSCameraPath * apNewChild);
-    void InsertChildAfterPath(BGSCameraPath * apPrevPath, BGSCameraPath * apNewChild);
+    BGSCameraPath *GetChildByIndex(unsigned int aiIndex);
+    unsigned int GetIndexForChild(BGSCameraPath *apChild);
+    void InsertChildAtIndex(unsigned int aiIndex, BGSCameraPath *apNewChild);
+    void InsertChildAfterPath(BGSCameraPath *apPrevPath, BGSCameraPath *apNewChild);
     void RemoveChildAtIndex(unsigned int aiIndex);
-    void RemoveChild(BGSCameraPath * apChild);
-    bool ContainsChild(BGSCameraPath * apChild);
+    void RemoveChild(BGSCameraPath *apChild);
+    bool ContainsChild(BGSCameraPath *apChild);
     void DetachFromParent();
-    void InsertShotAfter(BGSCameraShot * apShot, BGSCameraShot * apAfterShot);
-    void MoveShot(BGSCameraShot * apShot, bool abUp);
-    bool CheckShotConditions(TESObjectREFR * apActionRef, TESObjectREFR * apTargetRef, BSSimpleList<BGSCameraShot *> * apShotList);
+    void InsertShotAfter(BGSCameraShot *apShot, BGSCameraShot *apAfterShot);
+    void MoveShot(BGSCameraShot *apShot, bool abUp);
+    bool CheckShotConditions(TESObjectREFR *apActionRef, TESObjectREFR *apTargetRef, BSSimpleList<BGSCameraShot *> *apShotList);
 protected:
-    NiFormArray * GetPathArray();
-    TESCondition Conditions;  // 0x20
-    BSSimpleList<BGSCameraShot *> ShotList;  // 0x28
-    PATH_DATA data;  // 0x38
-    NiFormArray * pChildPaths;  // 0x40
-    BGSCameraPath * pParentPath;  // 0x48
-    BGSCameraPath * pPrevPath;  // 0x50
+    NiFormArray *GetPathArray();
+    TESCondition Conditions;
+    BSSimpleList<BGSCameraShot *> ShotList;
+    PATH_DATA data;
+    NiFormArray *pChildPaths;
+    BGSCameraPath *pParentPath;
+    BGSCameraPath *pPrevPath;
 };

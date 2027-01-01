@@ -3,7 +3,7 @@
 
 class IMemoryManagerFile;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class MemoryManagerFileFactory : public IMemoryManagerFileFactory {
 public:
@@ -19,4 +19,4 @@ public:
     unsigned int uiLock;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

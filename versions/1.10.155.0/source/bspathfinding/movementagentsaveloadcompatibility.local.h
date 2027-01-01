@@ -5,7 +5,7 @@ class BSFixedString;
 class BSPathingStreamRead;
 struct IPipelineStageInterface;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class MovementHandlerAgentAngleControllerLoadScrapper : public MovementAgent {
 public:
@@ -49,4 +49,4 @@ public:
     virtual void LoadGame(BSPathingStreamRead &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

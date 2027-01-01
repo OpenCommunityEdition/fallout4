@@ -12,13 +12,13 @@ struct StageEvent {
         ShuttingDown,
     };
 private:
-    StageEvent(const MainStatus::StageEvent & aeStage);
+    StageEvent(const MainStatus::StageEvent &aeStage);
 public:
-    StageEvent(MainStatus::StageEvent::AppStage aeStage);
-    MainStatus::StageEvent::AppStage QStage() const;
+    StageEvent(MainStatus::StageEvent::AppStage aeStage) : eStage(aeStage) {}
+    MainStatus::StageEvent::AppStage QStage() const { return eStage; }
 private:
-    MainStatus::StageEvent & operator=(const MainStatus::StageEvent &);
-    MainStatus::StageEvent::AppStage eStage;  // 0x0
+    MainStatus::StageEvent &operator=(const MainStatus::StageEvent &);
+    MainStatus::StageEvent::AppStage eStage;
 };
 
 }  // namespace MainStatus

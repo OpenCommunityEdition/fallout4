@@ -1,145 +1,87 @@
-#pragma once
+// The native functions that return later, by IVirtualMachine::ReturnFromLatent, as class templates: NativeLatentFunction0 for no parameters up to
+// NativeLatentFunction10. What the function itself returns says if it has started. This file includes itself once for each number of parameters.
+
+#ifndef NF_NUM_PARAMS
+
+#ifndef BSSCRIPTNATIVELATENTFUNCTIONIMPL_INL
+#define BSSCRIPTNATIVELATENTFUNCTIONIMPL_INL
+
 #include "bsscript/bsscriptnativefunctionimpl.inl"
 
-class TESObjectREFR;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IVirtualMachine; template <class T, class U, class V, class W, class X, class Y, class Z, class A, class B, class C, class D, class E> class NativeLatentFunction10; template <class T, class U, class V, class W, class X, class Y, class Z, class A, class B, class C, class D> class NativeLatentFunction9; template <class T, class U, class V, class W, class X, class Y, class Z, class A> class NativeLatentFunction6; template <class T, class U, class V, class W, class X, class Y, class Z> class NativeLatentFunction5; template <class T, class U, class V, class W, class X, class Y> class NativeLatentFunction4; template <class T, class U, class V, class W, class X> class NativeLatentFunction3; template <class T, class U, class V, class W> class NativeLatentFunction2; template <class T, class U, class V> class NativeLatentFunction1; template <class T, class U> class NativeLatentFunction0; }
+#define NF_NUM_PARAMS 0
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 1
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 2
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 3
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 4
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 5
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 6
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 7
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 8
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 9
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 10
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+#define NF_NUM_PARAMS 11
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
+#undef NF_NUM_PARAMS
+
+#endif
+
+#else
+
+#define NF_CLASS NF_CONCAT(NativeFunction, NF_NUM_PARAMS)
+#define NF_LATENT_CLASS NF_CONCAT(NativeLatentFunction, NF_NUM_PARAMS)
 
 namespace BSScript {
 
-template <class T, class U, class V, class W, class X>
-class NativeLatentFunction3 : public BSScript::NativeFunction3<T, bool, V, W, X> {
+template <class T, class R NF_EACH(NF_TEMPLATE_PARAM)>
+class NF_LATENT_CLASS : public NF_CLASS<T, bool NF_EACH(NF_TYPE)> {
 public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction3<T, U, V, W, X> thisClass;
-    typedef BSScript::NativeFunction3<T, bool, V, W, X> parentClass;
-    // TODO typedef bool (*stubType)(BSScript::IVirtualMachine *, unsigned int, DEPENDENT *, V, W, X)
-private:
-    NativeLatentFunction3(const BSScript::NativeLatentFunction3<T, U, V, W, X> &);
-    // TODO NativeLatentFunction3: void NativeLatentFunction3(const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, DEPENDENT *, V, W, X), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    // TODO NativeLatentFunction3: void NativeLatentFunction3(const char *, const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, DEPENDENT *, V, W, X), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    BSScript::NativeLatentFunction3<T, U, V, W, X> & operator=(const BSScript::NativeLatentFunction3<T, U, V, W, X> &);
-};
+    typedef R returnType;
+    typedef NF_LATENT_CLASS<T, R NF_EACH(NF_TYPE)> thisClass;
+    typedef NF_CLASS<T, bool NF_EACH(NF_TYPE)> parentClass;
+    typedef bool (*stubType)(IVirtualMachine *, unsigned int, typename NF_util::StubSelf<T>::PointerType NF_EACH(NF_TYPE));
 
-template <class T, class U, class V>
-class NativeLatentFunction1 : public BSScript::NativeFunction1<T, bool, V> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction1<T, U, V> thisClass;
-    typedef BSScript::NativeFunction1<T, bool, V> parentClass;
-    // TODO typedef bool (*stubType)(BSScript::IVirtualMachine *, unsigned int, DEPENDENT *, V)
-private:
-    NativeLatentFunction1(const BSScript::NativeLatentFunction1<T, U, V> &);
-    // TODO NativeLatentFunction1: void NativeLatentFunction1(const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, DEPENDENT *, V), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    // TODO NativeLatentFunction1: void NativeLatentFunction1(const char *, const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, DEPENDENT *, V), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    BSScript::NativeLatentFunction1<T, U, V> & operator=(const BSScript::NativeLatentFunction1<T, U, V> &);
-};
+    NF_LATENT_CLASS(const char *asName, const char *asObjName, stubType apStub, const BSTSmartPointer<IVirtualMachine> &apVM)
+        : parentClass(asName, asObjName, apStub, apVM) {
+        this->kRetType = TypeTraits<R>::QTypeInfo(*apVM);
+        this->bLatent = true;
+    }
 
-template <class T, class U>
-class NativeLatentFunction0 : public BSScript::NativeFunction0<T, bool> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction0<T, U> thisClass;
-    typedef BSScript::NativeFunction0<T, bool> parentClass;
-    typedef bool (*stubType)(BSScript::IVirtualMachine *, unsigned int, T *);
-private:
-    NativeLatentFunction0(const BSScript::NativeLatentFunction0<T, U> &);
-public:
-    NativeLatentFunction0(const char * asName, const char * asObjName, bool (*apStub)(BSScript::IVirtualMachine *, unsigned int, T *), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> & apVM);
-    NativeLatentFunction0(const char *, const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, T *), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &);
-private:
-    BSScript::NativeLatentFunction0<T, U> & operator=(const BSScript::NativeLatentFunction0<T, U> &);
-};
+    NF_LATENT_CLASS(const char *asName, const char *asObjName, const char *asStateName, stubType apStub, const BSTSmartPointer<IVirtualMachine> &apVM)
+        : parentClass(asName, asObjName, asStateName, apStub, apVM) {
+        this->kRetType = TypeTraits<R>::QTypeInfo(*apVM);
+        this->bLatent = true;
+    }
 
-template <class T, class U, class V, class W, class X, class Y>
-class NativeLatentFunction4 : public BSScript::NativeFunction4<TESObjectREFR, bool, V, W, X, Y> {
-public:
-    typedef void returnType;
-    typedef BSScript::NativeLatentFunction4<TESObjectREFR, void, V, W, X, Y> thisClass;
-    typedef BSScript::NativeFunction4<TESObjectREFR, bool, V, W, X, Y> parentClass;
-    typedef bool (*stubType)(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, V, W, X, Y);
 private:
-    NativeLatentFunction4(const BSScript::NativeLatentFunction4<TESObjectREFR, void, V, W, X, Y> &);
-public:
-    NativeLatentFunction4(const char * asName, const char * asObjName, bool (*apStub)(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, V, W, X, Y), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> & apVM);
-    NativeLatentFunction4(const char *, const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, TESObjectREFR *, V, W, X, Y), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &);
-private:
-    BSScript::NativeLatentFunction4<TESObjectREFR, void, V, W, X, Y> & operator=(const BSScript::NativeLatentFunction4<TESObjectREFR, void, V, W, X, Y> &);
-};
-
-template <class T, class U, class V, class W>
-class NativeLatentFunction2 : public BSScript::NativeFunction2<T, bool, V, W> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction2<T, U, V, W> thisClass;
-    typedef BSScript::NativeFunction2<T, bool, V, W> parentClass;
-    typedef bool (*stubType)(BSScript::IVirtualMachine *, unsigned int, T *, V, W);
-private:
-    NativeLatentFunction2(const BSScript::NativeLatentFunction2<T, U, V, W> &);
-public:
-    NativeLatentFunction2(const char * asName, const char * asObjName, bool (*apStub)(BSScript::IVirtualMachine *, unsigned int, T *, V, W), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> & apVM);
-    NativeLatentFunction2(const char *, const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, T *, V, W), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &);
-private:
-    BSScript::NativeLatentFunction2<T, U, V, W> & operator=(const BSScript::NativeLatentFunction2<T, U, V, W> &);
-};
-
-template <class T, class U, class V, class W, class X, class Y, class Z>
-class NativeLatentFunction5 : public BSScript::NativeFunction5<T, bool, V, W, X, Y, Z> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction5<T, U, V, W, X, Y, Z> thisClass;
-    typedef BSScript::NativeFunction5<T, bool, V, W, X, Y, Z> parentClass;
-    typedef bool (*stubType)(BSScript::IVirtualMachine *, unsigned int, T *, V, W, X, Y, Z);
-private:
-    NativeLatentFunction5(const BSScript::NativeLatentFunction5<T, U, V, W, X, Y, Z> &);
-public:
-    NativeLatentFunction5(const char * asName, const char * asObjName, bool (*apStub)(BSScript::IVirtualMachine *, unsigned int, T *, V, W, X, Y, Z), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> & apVM);
-    NativeLatentFunction5(const char *, const char *, const char *, bool (*)(BSScript::IVirtualMachine *, unsigned int, T *, V, W, X, Y, Z), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &);
-private:
-    BSScript::NativeLatentFunction5<T, U, V, W, X, Y, Z> & operator=(const BSScript::NativeLatentFunction5<T, U, V, W, X, Y, Z> &);
-};
-
-template <class T, class U, class V, class W, class X, class Y, class Z, class A, class B, class C, class D, class E>
-class NativeLatentFunction10 : public BSScript::NativeFunction10<T, A, V, W, U, Y, Y, A, A, A, A, A> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction10<T, U, V, W, U, Y, Y, A, A, A, A, A> thisClass;
-    typedef BSScript::NativeFunction10<T, A, V, W, U, Y, Y, A, A, A, A, A> parentClass;
-    // TODO typedef A (*stubType)(BSScript::IVirtualMachine *, DEPENDENT, T *, V, W, U, Y, Y, A, A, A, A, A)
-    // TODO NativeLatentFunction10: DEPENDENT NativeLatentFunction10(const BSScript::NativeLatentFunction10<T, U, V, W, U, Y, Y, A, A, A, A, A> &)
-    // TODO NativeLatentFunction10: DEPENDENT NativeLatentFunction10(const DEPENDENT *, const DEPENDENT *, A (*)(BSScript::IVirtualMachine *, DEPENDENT, T *, V, W, U, Y, Y, A, A, A, A, A), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    // TODO NativeLatentFunction10: DEPENDENT NativeLatentFunction10(const DEPENDENT *, const DEPENDENT *, const DEPENDENT *, A (*)(BSScript::IVirtualMachine *, DEPENDENT, T *, V, W, U, Y, Y, A, A, A, A, A), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-private:
-    BSScript::NativeLatentFunction10<T, U, V, W, U, Y, Y, A, A, A, A, A> & operator=(const BSScript::NativeLatentFunction10<T, U, V, W, U, Y, Y, A, A, A, A, A> &);
-};
-
-template <class T, class U, class V, class W, class X, class Y, class Z, class A>
-class NativeLatentFunction6 : public BSScript::NativeFunction6<T, W, V, W, W, W, W, W> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction6<T, U, V, W, W, W, W, W> thisClass;
-    typedef BSScript::NativeFunction6<T, W, V, W, W, W, W, W> parentClass;
-    // TODO typedef W (*stubType)(BSScript::IVirtualMachine *, DEPENDENT, U *, V, W, W, W, W, W)
-private:
-    NativeLatentFunction6(const BSScript::NativeLatentFunction6<T, U, V, W, W, W, W, W> &);
-    // TODO NativeLatentFunction6: U NativeLatentFunction6(const DEPENDENT *, const DEPENDENT *, W (*)(BSScript::IVirtualMachine *, DEPENDENT, U *, V, W, W, W, W, W), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    // TODO NativeLatentFunction6: U NativeLatentFunction6(const DEPENDENT *, const DEPENDENT *, const DEPENDENT *, W (*)(BSScript::IVirtualMachine *, DEPENDENT, U *, V, W, W, W, W, W), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    BSScript::NativeLatentFunction6<T, U, V, W, W, W, W, W> & operator=(const BSScript::NativeLatentFunction6<T, U, V, W, W, W, W, W> &);
-};
-
-template <class T, class U, class V, class W, class X, class Y, class Z, class A, class B, class C, class D>
-class NativeLatentFunction9 : public BSScript::NativeFunction9<T, DEPENDENT, V, V, V, V, V, V, V, V, V> {
-public:
-    typedef U returnType;
-    typedef BSScript::NativeLatentFunction9<T, U, V, V, V, V, V, V, V, V, V> thisClass;
-    // TODO typedef BSScript::NativeFunction9<T, DEPENDENT, V, V, V, V, V, V, V, V, V> parentClass
-    // TODO typedef DEPENDENT (*stubType)(BSScript::IVirtualMachine *, DEPENDENT, T *, V, V, V, V, V, V, V, V, V)
-    // TODO NativeLatentFunction9: DEPENDENT NativeLatentFunction9(const BSScript::NativeLatentFunction9<T, U, V, V, V, V, V, V, V, V, V> &)
-    // TODO NativeLatentFunction9: DEPENDENT NativeLatentFunction9(const DEPENDENT *, const DEPENDENT *, DEPENDENT (*)(BSScript::IVirtualMachine *, DEPENDENT, T *, V, V, V, V, V, V, V, V, V), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-    // TODO NativeLatentFunction9: DEPENDENT NativeLatentFunction9(const DEPENDENT *, const DEPENDENT *, const DEPENDENT *, DEPENDENT (*)(BSScript::IVirtualMachine *, DEPENDENT, T *, V, V, V, V, V, V, V, V, V), const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &)
-private:
-    BSScript::NativeLatentFunction9<T, U, V, V, V, V, V, V, V, V, V> & operator=(const BSScript::NativeLatentFunction9<T, U, V, V, V, V, V, V, V, V, V> &);
+    NF_LATENT_CLASS(const NF_LATENT_CLASS &);
+    NF_LATENT_CLASS &operator=(const NF_LATENT_CLASS &);
 };
 
 }  // namespace BSScript
+
+#undef NF_LATENT_CLASS
+#undef NF_CLASS
+
+#endif

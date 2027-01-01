@@ -11,7 +11,10 @@ public:
     MovementAvoidancePriority();
     ~MovementAvoidancePriority();
     const MovementAvoidancePriority & operator=(const MovementAvoidancePriority & arPriority);
-    void Set(unsigned int aiPriority, unsigned int aiTieBreaker);
+    void Set(unsigned int aiPriority, unsigned int aiTieBreaker) {
+        iPriority = aiPriority;
+        iTieBreaker = aiTieBreaker;
+    }
     bool operator==(const MovementAvoidancePriority &) const;
     bool operator!=(const MovementAvoidancePriority &) const;
     bool operator>(const MovementAvoidancePriority & arPriority) const;

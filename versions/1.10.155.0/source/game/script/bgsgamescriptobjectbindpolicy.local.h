@@ -13,7 +13,7 @@ namespace BSScript { class IVirtualMachine; class ObjectBindPolicy; class Object
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum eBeginEndFragmentFlags {
     BEGIN_FRAGMENT_EXISTS = 1,
@@ -33,44 +33,44 @@ enum eSceneFragmentType {
 };
 
 class ConvertPropertyFunctor {
-    ConvertPropertyFunctor(const GameScript::`anonymous-namespace'::ConvertPropertyFunctor &);
+    ConvertPropertyFunctor(const ConvertPropertyFunctor &);
 public:
     ConvertPropertyFunctor(unsigned __int64, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, BSScript::IVirtualMachine &, BSScript::IVMObjectBindInterface *, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &);
     unsigned int QNonConvertedProperties() const;
     BSContainer::ForEachResult operator()(const BSFixedString &, const BSScript::BoundScript::SimpleValue &);
 private:
-    GameScript::`anonymous-namespace'::ConvertPropertyFunctor & operator=(const GameScript::`anonymous-namespace'::ConvertPropertyFunctor &);
+    ConvertPropertyFunctor &operator=(const ConvertPropertyFunctor &);
     bool ConvertSimpleValueToVar(const BSScript::BoundScript::SimpleValue &, const BSScript::TypeInfo &, const BSFixedString &, const char *, BSScript::Variable &);
-    unsigned __int64 hCObjHandle;  // 0x0
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;  // 0x8
-    BSScript::IVirtualMachine & rVM;  // 0x10
-    BSScript::IVMObjectBindInterface * pBindInterface;  // 0x18
-    BSTScrapHashMap<BSFixedString, BSScript::Variable> & rTargetMap;  // 0x20
-    unsigned int uiNonConvertedProperties;  // 0x28
-    const bool bConstOnly;  // 0x2c
+    unsigned __int64 hCObjHandle;
+    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;
+    BSScript::IVirtualMachine &rVM;
+    BSScript::IVMObjectBindInterface *pBindInterface;
+    BSTScrapHashMap<BSFixedString, BSScript::Variable> &rTargetMap;
+    unsigned int uiNonConvertedProperties;
+    const bool bConstOnly;
 };
 
 class RemoveDiskLoadedAliasFunctor {
-    RemoveDiskLoadedAliasFunctor(const GameScript::`anonymous-namespace'::RemoveDiskLoadedAliasFunctor &);
+    RemoveDiskLoadedAliasFunctor(const RemoveDiskLoadedAliasFunctor &);
 public:
     RemoveDiskLoadedAliasFunctor(BSScript::ObjectBindPolicy &, const BSScript::IObjectHandlePolicy &);
     BSContainer::ForEachResult operator()(const BGSBaseAlias *);
 private:
-    GameScript::`anonymous-namespace'::RemoveDiskLoadedAliasFunctor & operator=(const GameScript::`anonymous-namespace'::RemoveDiskLoadedAliasFunctor &);
-    BSScript::ObjectBindPolicy & rkBindPolicy;  // 0x0
-    const BSScript::IObjectHandlePolicy & rkHandlePolicy;  // 0x8
+    RemoveDiskLoadedAliasFunctor &operator=(const RemoveDiskLoadedAliasFunctor &);
+    BSScript::ObjectBindPolicy &rkBindPolicy;
+    const BSScript::IObjectHandlePolicy &rkHandlePolicy;
 };
 
 class RemoveUniqueIDAndRefrFunctor : public BGSInventoryItem::StackDataWriteFunctor {
-    RemoveUniqueIDAndRefrFunctor(const GameScript::`anonymous-namespace'::RemoveUniqueIDAndRefrFunctor &);
+    RemoveUniqueIDAndRefrFunctor(const RemoveUniqueIDAndRefrFunctor &);
 public:
     RemoveUniqueIDAndRefrFunctor();
 protected:
     virtual void WriteDataImpl(TESBoundObject &, BGSInventoryItem::Stack &);
 private:
-    GameScript::`anonymous-namespace'::RemoveUniqueIDAndRefrFunctor & operator=(const GameScript::`anonymous-namespace'::RemoveUniqueIDAndRefrFunctor &);
+    RemoveUniqueIDAndRefrFunctor &operator=(const RemoveUniqueIDAndRefrFunctor &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

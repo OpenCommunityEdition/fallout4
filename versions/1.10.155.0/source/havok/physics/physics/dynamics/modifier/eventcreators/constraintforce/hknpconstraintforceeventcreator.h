@@ -1,17 +1,13 @@
 #pragma once
-#include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/dynamics/modifier/hknpmodifier.h"
 
 class hknpSimulationThreadContext;
 class hkpSolverResults;
 
 class hknpConstraintForceEventCreator : public hknpModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    virtual int getEnabledFunctions();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConstraintForceEventCreator);
+    virtual int getEnabledFunctions() { return 64; }
     virtual void postConstraintExport(const hknpSimulationThreadContext &, const hknpModifier::ConstraintSolverCallbackInput &, hkpSolverResults *);
 };

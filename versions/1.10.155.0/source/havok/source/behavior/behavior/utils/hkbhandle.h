@@ -17,14 +17,9 @@ template <class T, class U, class V> class hkPointerMap;
 class hkbHandle : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbHandle(hkFinishLoadedObjectFlag);
-    hkbHandle();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHandle);
+    hkbHandle(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_rigidBody(flag) {}
+    hkbHandle() {}
     void clear();
     bool isValid() const;
     void getWorldFromHandleTransform(hkbPhysicsInterface *, hkTransformf &, const hkPointerMap<hkbCharacter *, hkbGeneratorOutput *, hkContainerHeapAllocator> *) const;

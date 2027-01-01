@@ -6,17 +6,17 @@ class hkbGenerator;
 class hkbStateMachine;
 namespace BShkbUtils { struct RecursionParameters; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class iStateTaggingFunctor : public BShkbUtils::SearchAllStateMachineChildrenFunctor {
-    iStateTaggingFunctor(const `anonymous-namespace'::iStateTaggingFunctor &);
+    iStateTaggingFunctor(const iStateTaggingFunctor &);
 public:
     iStateTaggingFunctor();
 protected:
     virtual hkbGenerator * CheckStateInfo(hkbStateMachine &, const int);
     virtual void operator()(const hkbContext &, hkbGenerator &, BShkbUtils::RecursionParameters &);
 private:
-    `anonymous-namespace'::iStateTaggingFunctor & operator=(const `anonymous-namespace'::iStateTaggingFunctor &);
+    iStateTaggingFunctor & operator=(const iStateTaggingFunctor &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

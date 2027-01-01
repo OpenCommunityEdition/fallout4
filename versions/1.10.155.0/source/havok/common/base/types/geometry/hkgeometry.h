@@ -1,6 +1,8 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkBool;
 class hkClass;
@@ -12,7 +14,6 @@ struct hkContainerHeapAllocator;
 struct hkGeometry;
 struct hkInternalClassMember;
 struct hkResult;
-namespace hkTrait { template <int T> struct TraitBool; }
 
 struct hkGeometry : public hkReferencedObject {
     enum GeometryType {
@@ -20,40 +21,30 @@ struct hkGeometry : public hkReferencedObject {
         GEOMETRY_DYNAMIC_VERTICES,
     };
     struct Triangle {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        static const hkClass & staticClass();
-        char operator==(const hkTrait::TraitBool<1> &) const;
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
+        static const hkClass &staticClass();
+        HK_DECLARE_POD_TYPE();
         void set(int a, int b, int c, int material);
         int getVertex(int) const;
-        static const hkInternalClassMember Members[0];
-        int m_a;  // 0x0
-        int m_b;  // 0x4
-        int m_c;  // 0x8
-        int m_material;  // 0xc
+        static const hkInternalClassMember Members[];
+        int m_a;
+        int m_b;
+        int m_c;
+        int m_material;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkGeometry);
+    static const hkClass &staticClass();
     hkGeometry(hkFinishLoadedObjectFlag);
     hkGeometry(const hkGeometry &);
     hkGeometry();
     void clear();
     hkBool isValid() const;
-    hkVector4f & getVertex(int triangleIndex, int vertexIndex);
-    const hkVector4f & getVertex(int triangleIndex, int vertexIndex) const;
+    hkVector4f &getVertex(int triangleIndex, int vertexIndex);
+    const hkVector4f &getVertex(int triangleIndex, int vertexIndex) const;
     void getTriangle(int, hkVector4f *) const;
     hkResult appendGeometry(const hkGeometry &, const hkMatrix4f *);
     hkResult appendGeometry(const hkGeometry &, const hkTransformf &);
-    static const hkInternalClassMember Members[0];
-    hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;  // 0x10
-    hkArray<hkGeometry::Triangle, hkContainerHeapAllocator> m_triangles;  // 0x20
+    static const hkInternalClassMember Members[];
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_vertices;
+    hkArray<Triangle, hkContainerHeapAllocator> m_triangles;
 };

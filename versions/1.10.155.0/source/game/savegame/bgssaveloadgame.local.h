@@ -12,7 +12,7 @@ template <class T, class U> struct BSTTuple;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BGSSaveLoadGameUtil { struct InitPackageLocationsFunctor; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SaveForm {
     SaveForm(unsigned int, const BGSFormChanges &);
@@ -29,12 +29,12 @@ struct GatherSaveFormsFunctor {
 struct LoadReconstructedFormFunctor {
     LoadReconstructedFormFunctor(TESObjectCELL *, BGSLoadFormBuffer &);
     BSContainer::ForEachResult operator()(const ConstructFormData &) const;
-    `anonymous-namespace'::LoadReconstructedFormFunctor & operator=(const `anonymous-namespace'::LoadReconstructedFormFunctor &);
+    LoadReconstructedFormFunctor & operator=(const LoadReconstructedFormFunctor &);
     TESObjectCELL * pCell;  // 0x0
     BGSLoadFormBuffer & rBuffer;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace BGSSaveLoadGameUtil {
 
@@ -50,18 +50,18 @@ private:
 
 }  // namespace BGSSaveLoadGameUtil
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ShouldRemoveFormFunctor {
     bool operator()(unsigned int, const BGSFormChanges &);
 };
 
 struct ExpiredCellMapEntry {
-    ExpiredCellMapEntry(const `anonymous-namespace'::ExpiredCellMapEntry &);
+    ExpiredCellMapEntry(const ExpiredCellMapEntry &);
     ExpiredCellMapEntry(__int64, int);
     ExpiredCellMapEntry();
     ~ExpiredCellMapEntry();
-    const `anonymous-namespace'::ExpiredCellMapEntry & operator=(const `anonymous-namespace'::ExpiredCellMapEntry &);
+    const ExpiredCellMapEntry & operator=(const ExpiredCellMapEntry &);
     __int64 QKey() const;
     int QValue() const;
     void Set(__int64, int);
@@ -72,7 +72,7 @@ struct ExpiredCellMapEntry {
     int pad;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct GatherChangedFormsFunctor {
     GatherChangedFormsFunctor(unsigned int auiSize);

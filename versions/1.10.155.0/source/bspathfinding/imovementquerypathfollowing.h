@@ -53,10 +53,10 @@ public:
     virtual bool IterateOverNextNodes(IMovementQueryPathFollowing::INodeVisitor &) const;
     virtual bool GetCurrentPathDirection(NiPoint3A &) const;
     virtual IMovementQueryPathFollowing::PATH_FOLLOWER_TURN_IN_PLACE_RESULT IsPathFollowerTurningInPlace() const;
-    virtual void RecalculateNextActionNode(float aParameter);
+    virtual void RecalculateNextActionNode(float aParameter) {}
     IMovementQueryPathFollowing();
     virtual ~IMovementQueryPathFollowing();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     bool FindPointOnPath(float afDistance, NiPoint3A & arRetPoint, NiPoint3A & arRetTangent) const;
     bool FindClosestPointOnPath(const NiPoint3A & arLocation, NiPoint3A & arRetPointOnPath, NiPoint3A & arRetTangent) const;
     static const BSFixedString TypeString;

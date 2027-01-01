@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/animation/animation/playback/control/hkaanimationcontrollistener.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/animation/animation/animation/hkaannotationtrack.h"
@@ -12,12 +13,7 @@ struct hkContainerHeapAllocator;
 class hkaAnimatedSkeleton : public hkReferencedObject, protected hkaAnimationControlListener {
 public:
     struct BoneAnnotation {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BoneAnnotation);
         unsigned short m_boneID;  // 0x0
         hkaAnnotationTrack::Annotation m_annotation;  // 0x8
     };
@@ -28,12 +24,7 @@ public:
     virtual void sampleAndCombineSingleSlot(float *, short) const;
     virtual void sampleAndCombineIndividualBones(hkQsTransformf *, short *, unsigned int) const;
     virtual void sampleAndCombineIndividualSlots(float *, short *, unsigned int) const;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaAnimatedSkeleton);
     hkaAnimatedSkeleton(const hkaSkeleton *);
     virtual ~hkaAnimatedSkeleton();
     const hkaSkeleton * getSkeleton() const;

@@ -46,24 +46,36 @@ public:
     void Populate(bool abNewGame);
     bool IsDataAvailable() const;
     bool IsReadOnly() const;
-    void RegisterSink(BSTEventSink<PipboyValueChangedEvent> & rSink, PipboyDataManager::DATA_GROUP aeGroup);
-    void UnregisterSink(BSTEventSink<PipboyValueChangedEvent> & rSink, PipboyDataManager::DATA_GROUP aeGroup);
-    void SerializeChanges(BSBinarySerializer & arSerializer, bool aFullSerialize);
+    void RegisterSink(BSTEventSink<PipboyValueChangedEvent> &rSink, PipboyDataManager::DATA_GROUP aeGroup);
+    void UnregisterSink(BSTEventSink<PipboyValueChangedEvent> &rSink, PipboyDataManager::DATA_GROUP aeGroup);
+    void SerializeChanges(BSBinarySerializer &arSerializer, bool aFullSerialize);
     bool QIsDirtyToGame() const;
-    bool QIsDirtyToCompanion() const;
-    const PipboyStatsData & QStatsData() const;
-    const PipboySpecialData & QSpecialData() const;
-    const PipboyPerksData & QPerksData() const;
-    const PipboyInventoryData & QInventoryData();
-    const PipboyQuestData & QQuestData() const;
-    const PipboyWorkshopData & QWorkshopData() const;
-    const PipboyLogData & QLogData() const;
-    const PipboyMapData & QMapData() const;
-    const PipboyRadioData & QRadioData() const;
-    const PipboyPlayerInfoData & QPlayerInfoData() const;
-    void SetInventoryItemSorting(PipboyInventoryData::SORT_ON_FIELD aSortType);
-    void RepopulateItemCards();
+    bool QIsDirtyToCompanion() const { return RootObject.QIsDirtyToCompanion(); }
+    const PipboyStatsData &QStatsData() const { return StatsData; }
+    const PipboySpecialData &QSpecialData() const { return SpecialData; }
+    const PipboyPerksData &QPerksData() const { return PerksData; }
+    const PipboyInventoryData &QInventoryData() { return InventoryData; }
+    const PipboyQuestData &QQuestData() const { return QuestData; }
+    const PipboyWorkshopData &QWorkshopData() const { return WorkshopData; }
+    const PipboyLogData &QLogData() const { return LogData; }
+    const PipboyMapData &QMapData() const { return MapData; }
+    const PipboyRadioData &QRadioData() const { return RadioData; }
+    const PipboyPlayerInfoData &QPlayerInfoData() const { return PlayerInfoData; }
+    void SetInventoryItemSorting(PipboyInventoryData::SORT_ON_FIELD aSortType) { InventoryData.SortItems(aSortType); }
+    void RepopulateItemCards() { InventoryData.RepopulateItemCards(true); }
 private:
+    template <class Functor>
+    void ForEachDataGroup(const Functor &arFunc) {
+        for (unsigned int i = 0; i < DATA_GROUP_COUNT; ++i)
+            arFunc(DataGroups[i]);
+    }
+
+    template <class Functor>
+    void ForEachDataGroupReverse(const Functor &arFunc) {
+        for (int i = DATA_GROUP_COUNT - 1; i >= 0; --i)
+            arFunc(DataGroups[i]);
+    }
+
     void LockData();
     void UnlockData();
     static const BSFixedString StatsObjectKeySC;
@@ -77,18 +89,18 @@ private:
     static const BSFixedString RadioObjectKeySC;
     static const BSFixedString PlayerInfoObjectKeySC;
     static const BSFixedString StatusObjectKeySC;
-    PipboyObject RootObject;  // 0x8
-    PipboyStatsData StatsData;  // 0xa0
-    PipboySpecialData SpecialData;  // 0x1d8
-    PipboyPerksData PerksData;  // 0x280
-    PipboyInventoryData InventoryData;  // 0x358
-    PipboyQuestData QuestData;  // 0x4f0
-    PipboyWorkshopData WorkshopData;  // 0x5d8
-    PipboyLogData LogData;  // 0x718
-    PipboyMapData MapData;  // 0x7f0
-    PipboyRadioData RadioData;  // 0xa28
-    PipboyPlayerInfoData PlayerInfoData;  // 0xad8
-    PipboyStatusData StatusData;  // 0xbe0
-    PipboyDataGroup * DataGroups[11];  // 0xcc0
-    PipboyThrottleManager ThrottleManager;  // 0xd18
+    PipboyObject RootObject;
+    PipboyStatsData StatsData;
+    PipboySpecialData SpecialData;
+    PipboyPerksData PerksData;
+    PipboyInventoryData InventoryData;
+    PipboyQuestData QuestData;
+    PipboyWorkshopData WorkshopData;
+    PipboyLogData LogData;
+    PipboyMapData MapData;
+    PipboyRadioData RadioData;
+    PipboyPlayerInfoData PlayerInfoData;
+    PipboyStatusData StatusData;
+    PipboyDataGroup *DataGroups[11];
+    PipboyThrottleManager ThrottleManager;
 };

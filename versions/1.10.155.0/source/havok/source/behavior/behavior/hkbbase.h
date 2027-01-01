@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkFinishLoadedObjectFlag;
 
@@ -8,14 +9,9 @@ struct hkBinaryReal {
         CEILING,
         FLOOR,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkBinaryReal(hkFinishLoadedObjectFlag);
-    hkBinaryReal(float);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkBinaryReal);
+    hkBinaryReal(hkFinishLoadedObjectFlag flag) {}
+    hkBinaryReal(float storage) : m_storage(storage) {}
     hkBinaryReal(bool);
     hkBinaryReal();
     // TODO operator <type>: its parameters differ between instantiations

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSRandomAlarmModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct BSRandomAlarmModifier_DefaultStruct {
     float m_alarmTimeSecondsMax;  // 0x14
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

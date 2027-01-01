@@ -11,15 +11,15 @@ class NiStream;
 
 class NiColorExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiColorExtraData * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiColorExtraData *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
 protected:
     NiColorExtraData();
 public:
@@ -40,5 +40,7 @@ public:
     float GetAlpha() const;
     static const NiRTTI ms_RTTI;
 protected:
-    NiColorA m_kColorA;  // 0x18
+    NiColorA m_kColorA;
 };
+
+#include "gamebryo/corelibs/nimain/nicolorextradata.inl"

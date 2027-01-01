@@ -12,7 +12,7 @@ public:
     virtual void GetPredictedLocation(NiPoint3 &) const = 0;
     IMovementQueryDeltas();
     virtual ~IMovementQueryDeltas();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };
 
@@ -21,6 +21,6 @@ public:
     virtual void StoreLastRequestedDelta(const NiPoint3 &) = 0;
     IMovementDeltaStore();
     virtual ~IMovementDeltaStore();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

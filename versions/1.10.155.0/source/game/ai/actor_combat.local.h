@@ -38,7 +38,7 @@ private:
     BSContainer::ForEachResult eResult;  // 0x14
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class hknpBSIgnorePoseBoundForActorsInFurnitureCollector : public hknpClosestHitCollector {
 public:
@@ -49,14 +49,14 @@ public:
     static void * operator new[](unsigned __int64, void *);
     static void operator delete[](void *, void *);
 private:
-    hknpBSIgnorePoseBoundForActorsInFurnitureCollector(const `anonymous-namespace'::hknpBSIgnorePoseBoundForActorsInFurnitureCollector &);
+    hknpBSIgnorePoseBoundForActorsInFurnitureCollector(const hknpBSIgnorePoseBoundForActorsInFurnitureCollector &);
 public:
     hknpBSIgnorePoseBoundForActorsInFurnitureCollector(const hknpBSWorld &);
     virtual ~hknpBSIgnorePoseBoundForActorsInFurnitureCollector();
     virtual void addHit(const hknpCollisionResult &);
 private:
-    `anonymous-namespace'::hknpBSIgnorePoseBoundForActorsInFurnitureCollector & operator=(const `anonymous-namespace'::hknpBSIgnorePoseBoundForActorsInFurnitureCollector &);
+    hknpBSIgnorePoseBoundForActorsInFurnitureCollector & operator=(const hknpBSIgnorePoseBoundForActorsInFurnitureCollector &);
     const hknpBSWorld & rWorld;  // 0x90
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

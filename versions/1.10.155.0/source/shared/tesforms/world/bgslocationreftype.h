@@ -5,5 +5,5 @@ class BGSLocationRefType : public BGSKeyword {
 public:
     BGSLocationRefType();
     virtual ~BGSLocationRefType();
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = LCRT_ID;
 };

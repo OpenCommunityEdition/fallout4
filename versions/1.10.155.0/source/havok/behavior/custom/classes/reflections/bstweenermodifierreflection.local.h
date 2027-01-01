@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSTweenerModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -18,4 +18,4 @@ struct BSTweenerModifier_DefaultStruct {
     float m_targetRotation[4];  // 0x38
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

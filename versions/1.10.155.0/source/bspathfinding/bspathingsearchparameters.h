@@ -24,8 +24,8 @@ public:
     ~BSPathingSearchParameters();
     const BSPathingSearchParameters & operator=(const BSPathingSearchParameters & arParameters);
     unsigned short QFlags() const;
-    bool QFlag(BSPathingSearchParameters::FLAGS aeFlag) const;
-    void SetFlag(BSPathingSearchParameters::FLAGS aeFlag);
+    bool QFlag(BSPathingSearchParameters::FLAGS aeFlag) const { return (aeFlag & uiFlags) != 0; }
+    void SetFlag(BSPathingSearchParameters::FLAGS aeFlag) { uiFlags |= aeFlag; }
     void ClearFlag(BSPathingSearchParameters::FLAGS aeFlag);
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);

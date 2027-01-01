@@ -1,4 +1,5 @@
 #pragma once
+#include <string.h>
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -22,21 +23,26 @@ template <int T, int U> class BSUntypedPointerHandle;
 namespace MainStatus { struct StageEvent; }
 namespace Workshop { struct ItemDestroyedEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
-template <class T, int U>
+// Objects from an array, and from the heap when all of those are in use.
+template <class T, int Size>
 class StaticObjectCache {
     unsigned int FindFirstFree();
-    void SetStatus(unsigned int, bool);
+    void SetStatus(unsigned int auiIndex, bool abInUse);
+
 public:
-    StaticObjectCache();
+    StaticObjectCache() : iOverflowCount(0) { memset(ObjectStatus, 0, sizeof(ObjectStatus)); }
     ~StaticObjectCache();
-    // TODO Acquire: DEPENDENT * Acquire()
-    // TODO Release: void Release(DEPENDENT *)
+
+    T *Acquire();
+    void Release(T *apObject);
+
 private:
-    static const unsigned int uiStatusBytesC;
-    // TODO ObjectCache: its type differs between instantiations, such as ?
-    // TODO ObjectStatus: its type differs between instantiations, such as unsigned char[8]
+    static const unsigned int uiStatusBytesC = Size / 8;
+
+    T ObjectCache[Size];
+    unsigned char ObjectStatus[uiStatusBytesC];
     int iOverflowCount;
 };
 
@@ -49,7 +55,7 @@ struct SceneChannel {
     SceneChannel();
     ~SceneChannel();
     void UpdateMusicState(BSSoundHandle &);
-    void GetBestHandles(`anonymous-namespace'::SceneChannel::Handles &);
+    void GetBestHandles(SceneChannel::Handles &);
     BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, SceneChannel::Handles, BSTDefaultScatterTable> ReceiverMap;  // 0x0
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PrimaryReceiver;  // 0x30
     unsigned int uiSoundID;  // 0x34
@@ -90,7 +96,7 @@ struct RangeInfo {
 
 struct ReceiverData {
 private:
-    ReceiverData(const `anonymous-namespace'::ReceiverData &);
+    ReceiverData(const ReceiverData &);
 public:
     ReceiverData();
     ~ReceiverData();
@@ -98,13 +104,13 @@ public:
     void SetTunedFreq(float);
     void SetCurrFreq(float);
     float RecalcTunedFreq();
-    bool ActivelyReceives(`anonymous-namespace'::TransmitterData &);
+    bool ActivelyReceives(TransmitterData &);
     void StopStatic();
-    const `anonymous-namespace'::RangeInfo & UpdateRangeInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, const RADIO_DATA &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, `anonymous-namespace'::RangeInfo *);
+    const RangeInfo & UpdateRangeInfo(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, const RADIO_DATA &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, RangeInfo *);
     void UpdateStaticHandle(float);
 private:
     void ClearRangeMap();
-    `anonymous-namespace'::ReceiverData & operator=(const `anonymous-namespace'::ReceiverData &);
+    ReceiverData & operator=(const ReceiverData &);
 public:
     BSTHashMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, RangeInfo *, BSTDefaultScatterTable> RangeMap;  // 0x0
     BSSoundHandle hStatic;  // 0x30
@@ -121,11 +127,11 @@ public:
 
 struct RepeaterData {
 private:
-    RepeaterData(const `anonymous-namespace'::RepeaterData &);
+    RepeaterData(const RepeaterData &);
 public:
     RepeaterData();
 private:
-    `anonymous-namespace'::RepeaterData & operator=(const `anonymous-namespace'::RepeaterData &);
+    RepeaterData & operator=(const RepeaterData &);
 public:
     BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> RepeaterRefs;  // 0x0
 };
@@ -146,4 +152,4 @@ class InitialLoadListener : public BSTEventSink<MainStatus::StageEvent> {
     virtual BSEventNotifyControl ProcessEvent(const MainStatus::StageEvent &, BSTEventSource<MainStatus::StageEvent> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

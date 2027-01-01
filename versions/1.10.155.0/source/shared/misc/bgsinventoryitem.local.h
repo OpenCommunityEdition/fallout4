@@ -20,7 +20,7 @@ private:
     unsigned int uiCount;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class GetWeightFunctor {
 public:
@@ -42,7 +42,7 @@ private:
     int iValue;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class IsFlagSetFunctor {
 public:

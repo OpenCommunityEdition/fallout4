@@ -55,38 +55,63 @@ public:
         GLOBAL_DATA_FINAL_END,
         GLOBAL_DATA_FINAL_COUNT = 8,
     };
-    static unsigned int SaveInitialGlobalData(BGSSaveLoadFile * apFile);
-    static unsigned int SaveStandardGlobalData(BGSSaveLoadFile * apFile);
-    static unsigned int SaveFinalGlobalData(BGSSaveLoadFile * apFile);
-    static unsigned int SaveGlobalDataRange(BGSSaveLoadFile * apFile, unsigned int auiStart, unsigned int auiEnd);
-    static bool SaveGlobalData(unsigned int auiGlobalDataType, BGSSaveLoadFile * apSaveGameBuffer);
-    static bool SaveGlobalData(unsigned int auiGlobalDataType, BGSSaveGameBuffer * apSaveGameBuffer);
-    static bool LoadGlobalData(unsigned int apFile, BGSSaveLoadFile * auiCount);
-    static bool LoadGlobalData(unsigned int apFile, BGSLoadGameBuffer * auiCount);
-    static void LoadGlobalData(BGSSaveLoadFile * apFile, unsigned int auiCount);
-    static void InitInitialGlobalData();
-    static void InitStandardGlobalData();
+
+    static unsigned int SaveInitialGlobalData(BGSSaveLoadFile *apFile) {
+        return SaveGlobalDataRange(apFile, GLOBAL_DATA_INITIAL_START, GLOBAL_DATA_INITIAL_END);
+    }
+
+    static unsigned int SaveStandardGlobalData(BGSSaveLoadFile *apFile) {
+        return SaveGlobalDataRange(apFile, GLOBAL_DATA_STANDARD_START, GLOBAL_DATA_STANDARD_END);
+    }
+
+    static unsigned int SaveFinalGlobalData(BGSSaveLoadFile *apFile) {
+        return SaveGlobalDataRange(apFile, GLOBAL_DATA_FINAL_START, GLOBAL_DATA_FINAL_END);
+    }
+
+    static unsigned int SaveGlobalDataRange(BGSSaveLoadFile *apFile, unsigned int auiStart, unsigned int auiEnd);
+    static bool SaveGlobalData(unsigned int auiGlobalDataType, BGSSaveLoadFile *apSaveGameBuffer);
+    static bool SaveGlobalData(unsigned int auiGlobalDataType, BGSSaveGameBuffer *apSaveGameBuffer);
+    static bool LoadGlobalData(unsigned int apFile, BGSSaveLoadFile *auiCount);
+    static bool LoadGlobalData(unsigned int apFile, BGSLoadGameBuffer *auiCount);
+    static void LoadGlobalData(BGSSaveLoadFile *apFile, unsigned int auiCount);
+    static void InitInitialGlobalData() { InitGlobalDataRange(0, 12); }
+    static void InitStandardGlobalData() { InitGlobalDataRange(GLOBAL_DATA_STANDARD_START, GLOBAL_DATA_STANDARD_END); }
     static void InitGlobalDataRange(unsigned int auiStart, unsigned int auiEnd);
-    static bool InitGlobalData(unsigned int auiGlobalDataType, BGSLoadGameBuffer * apLoadGameBuffer);
-    static void FinishLoadInitialGlobalData();
-    static void FinishLoadStandardGlobalData();
-    static void FinishLoadFinalGlobalData();
+    static bool InitGlobalData(unsigned int auiGlobalDataType, BGSLoadGameBuffer *apLoadGameBuffer);
+    static void FinishLoadInitialGlobalData() { FinishLoadGlobalDataRange(0, 12); }
+
+    static void FinishLoadStandardGlobalData() {
+        FinishLoadGlobalDataRange(GLOBAL_DATA_STANDARD_START, GLOBAL_DATA_STANDARD_END);
+    }
+
+    static void FinishLoadFinalGlobalData() {
+        FinishLoadGlobalDataRange(GLOBAL_DATA_FINAL_START, GLOBAL_DATA_FINAL_END);
+    }
+
     static void FinishLoadGlobalDataRange(unsigned int auiStart, unsigned int auiEnd);
-    static bool FinishLoadGlobalData(unsigned int auiGlobalDataType, BGSLoadGameBuffer * apLoadGameBuffer);
-    static bool RevertGlobalData(unsigned int auiGlobalDataType, BGSLoadGameBuffer * apLoadGameBuffer, bool abFullRevert);
+    static bool FinishLoadGlobalData(unsigned int auiGlobalDataType, BGSLoadGameBuffer *apLoadGameBuffer);
+    static bool RevertGlobalData(unsigned int auiGlobalDataType, BGSLoadGameBuffer *apLoadGameBuffer, bool abFullRevert);
     static void RevertGlobalData(bool abFullRevert);
     static void RevertGlobalDataRange(unsigned int auiStart, unsigned int auiEnd, bool abFullRevert);
-    static const char * GetGlobalDataName(unsigned int auiType);
+
+    static const char *GetGlobalDataName(unsigned int auiType) {
+        if (auiType >= GLOBAL_DATA_FINAL_START)
+            return pGlobalDataFinalNames[auiType - GLOBAL_DATA_FINAL_START];
+        if (auiType >= GLOBAL_DATA_STANDARD_START)
+            return pGlobalDataStandardNames[auiType - GLOBAL_DATA_STANDARD_START];
+        return pGlobalDataInitialNames[auiType];
+    }
+
 protected:
-    static void SaveLocationData(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadLocationData(BGSLoadGameBuffer * apLoadGameBuffer);
-    static void SaveGlobals(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadGlobals(BGSLoadGameBuffer * apLoadGameBuffer);
+    static void SaveLocationData(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadLocationData(BGSLoadGameBuffer *apLoadGameBuffer);
+    static void SaveGlobals(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadGlobals(BGSLoadGameBuffer *apLoadGameBuffer);
     static void RevertGlobals();
-    static void SaveEffects(BGSSaveGameBuffer * apSaveGameBuffer);
-    static void LoadEffects(BGSLoadGameBuffer * apLoadGameBuffer);
+    static void SaveEffects(BGSSaveGameBuffer *apSaveGameBuffer);
+    static void LoadEffects(BGSLoadGameBuffer *apLoadGameBuffer);
     static void RevertEffects();
-    static const char * pGlobalDataInitialNames[12];
-    static const char * pGlobalDataStandardNames[18];
-    static const char * pGlobalDataFinalNames[8];
+    static const char *pGlobalDataInitialNames[12];
+    static const char *pGlobalDataStandardNames[18];
+    static const char *pGlobalDataFinalNames[8];
 };

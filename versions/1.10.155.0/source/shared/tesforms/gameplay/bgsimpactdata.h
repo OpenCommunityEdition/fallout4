@@ -21,37 +21,37 @@ public:
         ORIENT_COUNT,
     };
     struct OLD_IMPACT_DATA_DATA {
-        float fDecalMinWidth;  // 0x0
-        float fEffectDuration;  // 0x4
-        float fParallaxScale;  // 0x8
-        BGSImpactData::ORIENTATION eOrient;  // 0xc
-        unsigned char cFlags;  // 0x10
-        unsigned char cParallaxPasses;  // 0x11
-        float fDecalMaxWidth;  // 0x14
-        float fDepth;  // 0x18
-        float fDecalMinHeight;  // 0x1c
-        float fDecalMaxHeight;  // 0x20
-        float fShininess;  // 0x24
-        float fAngleThreshold;  // 0x28
-        float fPlacementRadius;  // 0x2c
-        unsigned int iColor;  // 0x30
-        SOUND_LEVEL eSoundLevel;  // 0x34
+        float fDecalMinWidth;
+        float fEffectDuration;
+        float fParallaxScale;
+        BGSImpactData::ORIENTATION eOrient;
+        unsigned char cFlags;
+        unsigned char cParallaxPasses;
+        float fDecalMaxWidth;
+        float fDepth;
+        float fDecalMinHeight;
+        float fDecalMaxHeight;
+        float fShininess;
+        float fAngleThreshold;
+        float fPlacementRadius;
+        unsigned int iColor;
+        SOUND_LEVEL eSoundLevel;
     };
     struct IMPACT_DATA_DATA {
-        float fEffectDuration;  // 0x0
-        BGSImpactData::ORIENTATION eOrient;  // 0x4
-        float fAngleThreshold;  // 0x8
-        float fPlacementRadius;  // 0xc
-        SOUND_LEVEL eSoundLevel;  // 0x10
-        unsigned char cFlags;  // 0x14
-        unsigned char cResultOverride;  // 0x15
+        float fEffectDuration;
+        BGSImpactData::ORIENTATION eOrient;
+        float fAngleThreshold;
+        float fPlacementRadius;
+        SOUND_LEVEL eSoundLevel;
+        unsigned char cFlags;
+        unsigned char cResultOverride;
     };
     BGSImpactData();
     virtual ~BGSImpactData();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    bool GetUseTextureSetDecalData() const;
+    bool GetUseTextureSetDecalData() const { return Data.cFlags & 1; }
     void SetUseTextureSetDecalData(bool);
     void CopyDecalDataFromTextureSet();
     float GetDecalMinWidth() const;
@@ -66,9 +66,9 @@ public:
     void SetDecalDepth(float);
     float GetDecalShininess() const;
     void SetDecalShininess(float);
-    float GetDecalAngleThreshold() const;
+    float GetDecalAngleThreshold() const { return Data.fAngleThreshold; }
     void SetDecalAngleThreshold(float);
-    float GetPlacementRadius() const;
+    float GetPlacementRadius() const { return Data.fPlacementRadius; }
     void SetPlacementRadius(float);
     bool HasParallaxShadows() const;
     void SetParallaxShadows(bool);
@@ -82,42 +82,42 @@ public:
     void SetDecalParallaxScale(float);
     unsigned char GetDecalParallaxPasses() const;
     void SetDecalParallaxPasses(unsigned char);
-    float GetEffectDuration() const;
+    float GetEffectDuration() const { return Data.fEffectDuration; }
     void SetEffectDuration(float);
-    BGSImpactData::ORIENTATION GetImpactOrientation() const;
+    BGSImpactData::ORIENTATION GetImpactOrientation() const { return Data.eOrient; }
     void SetImpactOrientation(BGSImpactData::ORIENTATION);
     unsigned int GetDecalColor() const;
     void SetDecalColor(unsigned int);
     bool QDecalDoNotSubdivide() const;
     void SetDecalDoNotSubdivide(bool);
-    BGSTextureSet * GetDecalTextureSet() const;
-    void SetDecalTextureSet(BGSTextureSet * apSet);
-    BGSTextureSet * GetSecondaryDecalTextureSet() const;
-    void SetSecondaryDecalTextureSet(BGSTextureSet * apSet);
-    BGSSoundDescriptorForm * GetSound1() const;
-    void SetSound1(BGSSoundDescriptorForm * apSound);
-    BGSSoundDescriptorForm * GetSound2() const;
-    void SetSound2(BGSSoundDescriptorForm * apSound);
+    BGSTextureSet *GetDecalTextureSet() const { return pDecalTextureSet; }
+    void SetDecalTextureSet(BGSTextureSet *apSet) { pDecalTextureSet = apSet; }
+    BGSTextureSet *GetSecondaryDecalTextureSet() const { return pDecalTextureSet2; }
+    void SetSecondaryDecalTextureSet(BGSTextureSet *apSet) { pDecalTextureSet2 = apSet; }
+    BGSSoundDescriptorForm *GetSound1() const { return pSound1; }
+    void SetSound1(BGSSoundDescriptorForm *apSound) { pSound1 = apSound; }
+    BGSSoundDescriptorForm *GetSound2() const { return pSound2; }
+    void SetSound2(BGSSoundDescriptorForm *apSound) { pSound2 = apSound; }
     SOUND_LEVEL GetSoundLevel() const;
     void SetSoundLevel(int);
     int GetSoundLevelValue() const;
-    BGSExplosion * QExplosion() const;
-    void SetExplosion(BGSExplosion * apExplosion);
-    BGSHazard * QHazard() const;
-    void SetHazard(BGSHazard * apHazard);
-    ImpactResult QResultOverride() const;
+    BGSExplosion *QExplosion() const { return pExplosion; }
+    void SetExplosion(BGSExplosion *apExplosion) { pExplosion = apExplosion; }
+    BGSHazard *QHazard() const { return pHazard; }
+    void SetHazard(BGSHazard *apHazard) { pHazard = apHazard; }
+    ImpactResult QResultOverride() const { return static_cast<ImpactResult>(Data.cResultOverride); }
     void SetResultOverride(ImpactResult);
     float GetMaxFootstepParticleDist() const;
     bool HasMaxFootstepParticleDist() const;
-    static void CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrientation, const NiPoint3A & arProjectileMovement, const NiPoint3A & arSurfaceNormal, bool abBackface, NiPoint3A & arOrientationVec);
+    static void CalculateOrientationVector(BGSImpactData::ORIENTATION aeOrientation, const NiPoint3A &arProjectileMovement, const NiPoint3A &arSurfaceNormal, bool abBackface, NiPoint3A &arOrientationVec);
 protected:
-    BGSImpactData::IMPACT_DATA_DATA Data;  // 0x50
-    BGSTextureSet * pDecalTextureSet;  // 0x68
-    BGSTextureSet * pDecalTextureSet2;  // 0x70
-    BGSSoundDescriptorForm * pSound1;  // 0x78
-    BGSSoundDescriptorForm * pSound2;  // 0x80
-    BGSExplosion * pExplosion;  // 0x88
-    BGSHazard * pHazard;  // 0x90
-    DecalData DData;  // 0x98
-    float MaxFootstepParticleDist;  // 0xbc
+    BGSImpactData::IMPACT_DATA_DATA Data;
+    BGSTextureSet *pDecalTextureSet;
+    BGSTextureSet *pDecalTextureSet2;
+    BGSSoundDescriptorForm *pSound1;
+    BGSSoundDescriptorForm *pSound2;
+    BGSExplosion *pExplosion;
+    BGSHazard *pHazard;
+    DecalData DData;
+    float MaxFootstepParticleDist;
 };

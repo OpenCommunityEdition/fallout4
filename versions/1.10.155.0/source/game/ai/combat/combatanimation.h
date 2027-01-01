@@ -103,8 +103,8 @@ public:
     CombatMovementAnimation(Actor * apActor, CombatAnimation::ANIM aeAnim, const NiPoint3 & arMovementVector);
     bool FindAnimation(float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold);
     bool Execute();
-    float QMovementDistance() const;
-    const NiPoint3 & QEndLocation() const;
+    float QMovementDistance() const { return fMovementDistance; }
+    const NiPoint3 & QEndLocation() const { return EndLocation; }
 protected:
     NiPoint3 MovementVector;  // 0x88
     NiPoint3 EndLocation;  // 0x94

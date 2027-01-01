@@ -28,7 +28,7 @@ public:
     };
     class IQueryCullingCamera {
     public:
-        virtual ~IQueryCullingCamera();
+        virtual ~IQueryCullingCamera() {}
         virtual NiCamera * GetCamera() const = 0;
     };
     BSTreeManager();
@@ -42,7 +42,7 @@ public:
     void Update(BSCullingProcess * apCullingProcess, bool abMenuMode);
     void UpdateTreeVisibility(BSCullingProcess * apCullingProcess);
     void UpdateTreeAnimations(float afTime);
-    bool QTreesEnabled();
+    bool QTreesEnabled() { return bTreesEnabled; }
     void SetTreesEnabled(bool abEnableTrees);
     bool QTreeAnimationsEnabled();
     void SetTreeAnimationsEnabled(bool);

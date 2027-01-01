@@ -19,6 +19,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo SpriteTI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -44,10 +50,10 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::Sprite SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::Sprite ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite TraitsType;
-    virtual bool HasFrameScript() const;
-    virtual bool GetFrameScript(unsigned int, Scaleform::GFx::AS3::Value *);
-    virtual bool IsMovieClip() const;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    virtual bool HasFrameScript() const { return false; }
+    virtual bool GetFrameScript(unsigned int, Scaleform::GFx::AS3::Value *) { return false; }
+    virtual bool IsMovieClip() const { return false; }
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::SpriteTI; }
 protected:
     Sprite(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~Sprite();

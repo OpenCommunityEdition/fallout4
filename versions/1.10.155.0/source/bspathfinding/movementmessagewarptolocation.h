@@ -17,8 +17,8 @@ public:
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
     virtual void FixupNumericID(BSPathingNumericIDVisitor &);
-    const BSPathingLocation & QLocation() const;
-    const NiPoint3 & QEulerAngles() const;
+    const BSPathingLocation & QLocation() const { return Location; }
+    const NiPoint3 & QEulerAngles() const { return EulerAngles; }
 private:
     BSPathingLocation Location;  // 0x10
     NiPoint3 EulerAngles;  // 0x40

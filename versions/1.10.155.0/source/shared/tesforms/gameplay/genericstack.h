@@ -3,12 +3,12 @@
 template <class T, int U>
 class Stack {
 public:
-    Stack();
-    void push(T c);
-    T pop();
-    int empty();
-    int full();
-    void reset();
+    Stack() { top = -1; }
+    void push(T c) { items[++top] = c; }
+    T pop() { return items[top--]; }
+    int empty() { return top == -1; }
+    int full() { return top == U; }
+    void reset() { top = -1; }
 private:
     T items[U];
     int top;

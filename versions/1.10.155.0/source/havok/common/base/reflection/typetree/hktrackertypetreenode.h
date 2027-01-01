@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/container/substring/hksubstring.h"
+#include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 
 class hkBool;
 class hkOstream;
@@ -31,18 +32,16 @@ public:
         TYPE_INT_VALUE,
         TYPE_END,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void operator delete(void *, void *);
+    HK_DECLARE_PLACEMENT_ALLOCATOR();
     hkBool isNamedType(const char *) const;
     hkBool isNamedType() const;
-    static hkBool isBuiltInType(hkTrackerTypeTreeNode::Type);
+    static hkBool isBuiltInType(Type);
     static void dumpType(const hkTrackerTypeTreeNode *, hkOstream &);
     void dumpType(hkOstream &) const;
-    hkTrackerTypeTreeNode(hkTrackerTypeTreeNode::Type);
-    hkTrackerTypeTreeNode::Type m_type;  // 0x0
-    hkSubString m_name;  // 0x8
-    int m_dimension;  // 0x18
-    const hkTrackerTypeTreeNode * m_contains;  // 0x20
-    const hkTrackerTypeTreeNode * m_next;  // 0x28
+    hkTrackerTypeTreeNode(Type);
+    Type m_type;
+    hkSubString m_name;
+    int m_dimension;
+    const hkTrackerTypeTreeNode *m_contains;
+    const hkTrackerTypeTreeNode *m_next;
 };

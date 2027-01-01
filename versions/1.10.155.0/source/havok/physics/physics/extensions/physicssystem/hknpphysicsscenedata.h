@@ -1,7 +1,8 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/physics/physics/dynamics/world/hknpworldcinfo.h"
+#include "havok/physics/physics/dynamics/world/hknpworldcinfo.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -19,43 +20,33 @@ template <class T> class hkRefPtr;
 
 class hknpRefWorldCinfo : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpRefWorldCinfo);
+    static const hkClass &staticClass();
     hknpRefWorldCinfo(hkFinishLoadedObjectFlag);
     hknpRefWorldCinfo();
-    static const hkInternalClassMember Members[0];
-    hknpWorldCinfo m_info;  // 0x10
+    static const hkInternalClassMember Members[];
+    hknpWorldCinfo m_info;
 };
 
 class hknpPhysicsSceneData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpPhysicsSceneData);
+    static const hkClass &staticClass();
     hknpPhysicsSceneData(hkFinishLoadedObjectFlag);
     hknpPhysicsSceneData();
     virtual ~hknpPhysicsSceneData();
     void addWorld(const hknpWorld *);
-    const hknpWorldCinfo * getWorldCinfo() const;
+    const hknpWorldCinfo *getWorldCinfo() const;
     void setWorldCinfo(const hknpWorldCinfo *);
-    hknpPhysicsSystemData * getSystemByName(const char *);
+    hknpPhysicsSystemData *getSystemByName(const char *);
     hknpBodyId getBodyByName(hkStringPtr) const;
-    const hknpBodyCinfo * getBodyCinfo(hknpBodyId) const;
-    hknpBodyCinfo * accessBodyCinfo(hknpBodyId);
+    const hknpBodyCinfo *getBodyCinfo(hknpBodyId) const;
+    hknpBodyCinfo *accessBodyCinfo(hknpBodyId);
     void tryRemoveShape(const hknpShape *);
-    const hknpPhysicsSystemData * getBodySystem(hknpBodyId &) const;
-    hknpPhysicsSystemData * accessBodySystem(hknpBodyId &);
-    static const hkInternalClassMember Members[0];
-    hkArray<hkRefPtr<hknpPhysicsSystemData>, hkContainerHeapAllocator> m_systemDatas;  // 0x10
+    const hknpPhysicsSystemData *getBodySystem(hknpBodyId &) const;
+    hknpPhysicsSystemData *accessBodySystem(hknpBodyId &);
+    static const hkInternalClassMember Members[];
+    hkArray<hkRefPtr<hknpPhysicsSystemData>, hkContainerHeapAllocator> m_systemDatas;
 protected:
-    hknpRefWorldCinfo * m_worldCinfo;  // 0x20
+    hknpRefWorldCinfo *m_worldCinfo;
 };

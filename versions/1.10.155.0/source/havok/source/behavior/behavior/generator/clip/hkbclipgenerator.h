@@ -1,8 +1,10 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
 #include "havok/source/animation/animation/playback/multithreaded/sampleandcombine/hkaanimationsampleandcombinejobs.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
@@ -32,21 +34,16 @@ class hkbNode;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 struct hkbNodeChildInfo;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 class hkbClipTrigger {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbClipTrigger);
     static const hkClass & staticClass();
-    hkbClipTrigger(hkFinishLoadedObjectFlag);
+    hkbClipTrigger(hkFinishLoadedObjectFlag flag) : m_event(flag) {}
     hkbClipTrigger(const hkbClipTrigger &);
     hkbClipTrigger(float, const hkbEventBase &, bool, bool, bool);
-    hkbClipTrigger();
+    hkbClipTrigger() : m_localTime(0.0f), m_relativeToEndOfClip(false), m_acyclic(false), m_isAnnotation(false) {}
     float getTriggerTime(float duration) const;
     static const hkInternalClassMember Members[0];
     float m_localTime;  // 0x0
@@ -58,16 +55,11 @@ public:
 
 class hkbClipTriggerArray : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbClipTriggerArray);
     static const hkClass & staticClass();
-    hkbClipTriggerArray(hkFinishLoadedObjectFlag);
+    hkbClipTriggerArray(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_triggers(flag) {}
     hkbClipTriggerArray(const hkbClipTriggerArray &);
-    hkbClipTriggerArray();
+    hkbClipTriggerArray() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkbClipTrigger, hkContainerHeapAllocator> m_triggers;  // 0x10
 };
@@ -75,15 +67,10 @@ public:
 class hkbClipGenerator : public hkbGenerator {
 public:
     struct Echo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Echo);
         static const hkClass & staticClass();
         char operator==(const hkTrait::TraitBool<1> &) const;
-        Echo(hkFinishLoadedObjectFlag);
+        Echo(hkFinishLoadedObjectFlag flag) {}
         Echo();
         static const hkInternalClassMember Members[0];
         float m_offsetLocalTime;  // 0x0
@@ -105,14 +92,13 @@ public:
         FLAG_DONT_CONVERT_ANNOTATIONS_TO_TRIGGERS = 16,
         FLAG_IGNORE_MOTION = 32,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbClipGenerator);
     static const hkClass & staticClass();
-    hkbClipGenerator(hkFinishLoadedObjectFlag);
+
+    hkbClipGenerator(hkFinishLoadedObjectFlag flag)
+        : hkbGenerator(flag), m_animationBundleName(flag), m_animationName(flag), m_triggers(flag), m_animDatas(flag),
+          m_animationControl(flag), m_originalTriggers(flag), m_echos(flag) {}
+
 protected:
     hkbClipGenerator(const hkbClipGenerator &);
 public:
@@ -134,10 +120,10 @@ public:
     void addTrigger(float, const hkbEventBase &, bool, bool, bool);
     bool isPingPongBackwards() const;
     const hkArray<hkbClipGenerator::Echo, hkContainerHeapAllocator> & getEchos() const;
-    const hkQsTransformf & getExtractedMotion() const;
+    const hkQsTransformf & getExtractedMotion() const { return m_extractedMotion; }
     float offsetLocalTime(float) const;
-    bool hasMapper() const;
-    hkaDefaultAnimationControlMapperData * getMapperData() const;
+    bool hasMapper() const { return m_mapperData != 0; }
+    hkaDefaultAnimationControlMapperData * getMapperData() const { return m_mapperData; }
     void removeAnnotationTriggers();
     void computeAnimationData(const hkbContext &, int);
     void resetBindingPointers(const hkbContext &);
@@ -145,8 +131,8 @@ public:
     void setLocalLocalTime(float);
     float getLocalLocalTime() const;
     hkBool isActive() const;
-    void setAnimationBindingIndex(short bindingIndex);
-    short getAnimationBindingIndex() const;
+    void setAnimationBindingIndex(short bindingIndex) { m_animationBindingIndex = bindingIndex; }
+    short getAnimationBindingIndex() const { return m_animationBindingIndex; }
 private:
     void processCyclicTriggers(float, float, int, hkbEventQueue &, const hkbContext &);
     void processAcyclicTriggers(float, float, hkbEventQueue &, const hkbContext &);

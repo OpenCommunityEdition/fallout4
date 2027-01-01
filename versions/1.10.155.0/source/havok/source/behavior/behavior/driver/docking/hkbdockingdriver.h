@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/driver/docking/target/hkbdockingtarget.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class hkbContext;
@@ -9,18 +10,13 @@ class hkbGeneratorOutput;
 
 class hkbDockingDriver : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDockingDriver);
     hkbDockingDriver();
     void dock(const hkbContext &, hkbGeneratorOutput &);
     void clearWorldFromReference();
     void setWorldFromReference(const hkQsTransformf &);
     void updateWorldFromReference(const hkQsTransformf &);
-    const hkQsTransformf & getWorldFromReference() const;
+    const hkQsTransformf & getWorldFromReference() const { return m_worldFromNewReference; }
     const hkQsTransformf & getLastTarget() const;
     const hkQsTransformf & getFirstTarget() const;
     const hkQsTransformf & getLastDesiredTarget() const;

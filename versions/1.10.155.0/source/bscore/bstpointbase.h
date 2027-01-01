@@ -1,7 +1,9 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
 template <class T> class BSTPoint2Base;
 template <class T> class BSTPoint3Base;
+template <class T> class BSTPoint4Base;
 
 template <class T>
 class BSTPoint2Base {

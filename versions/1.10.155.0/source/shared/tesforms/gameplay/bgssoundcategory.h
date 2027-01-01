@@ -10,10 +10,10 @@ class BGSSoundCategory : public TESForm, public TESFullName, public BSISoundCate
 public:
     BGSSoundCategory();
     virtual ~BGSSoundCategory();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void InitializeData();
-    virtual bool Matches(const BSISoundCategory * apToCheck, bool abExclusive) const;
+    virtual bool Matches(const BSISoundCategory *apToCheck, bool abExclusive) const;
     virtual float GetCategoryVolume() const;
     virtual void SetCategoryVolume(float afNewVolume);
     virtual float GetCategoryFrequency() const;
@@ -27,78 +27,78 @@ public:
     virtual float GetMinFrequencyMult() const;
     virtual bool GetBlockSpeedChange() const;
     virtual bool GetSkipOPMOverrides() const;
-    virtual const char * GetDebugID() const;
-    BGSSoundCategory * QParentCategory() const;
+    virtual const char *GetDebugID() const;
+    BGSSoundCategory *QParentCategory() const { return pParentCategory; }
     void SetParentCategory(BGSSoundCategory *);
-    bool QMuteWhenSubmerged() const;
+    bool QMuteWhenSubmerged() const { return uiAppFlags & 1; }
     void SetMuteWhenSubmerged(bool abMuteSubmerged);
-    bool QMenuCategory() const;
+    bool QMenuCategory() const { return (uiAppFlags >> 1) & 1; }
     void SetMenuCategory(bool);
-    bool QBlockSpeedChange() const;
+    bool QBlockSpeedChange() const { return (uiAppFlags >> 2) & 1; }
     void SetBlockSpeedChange(bool);
-    bool QPauseDuringMenuImmed() const;
+    bool QPauseDuringMenuImmed() const { return (uiAppFlags >> 3) & 1; }
     void SetPauseDuringMenuImmed(bool);
-    bool QPauseDuringMenuFade() const;
+    bool QPauseDuringMenuFade() const { return (uiAppFlags >> 4) & 1; }
     void SetPauseDuringMenuFade(bool);
-    bool QSkipOPMOverrides() const;
+    bool QSkipOPMOverrides() const { return (uiAppFlags >> 5) & 1; }
     void SetSkipOPMOverrides(bool);
-    bool QPauseDuringStartMenu() const;
+    bool QPauseDuringStartMenu() const { return (uiAppFlags >> 6) & 1; }
     void SetPauseDuringStartMenu(bool);
     void LoadVolumeFromSettings(float aSettingValue);
     void SetMinFrequencyMult(float afMultiplier);
-    float QRawCategoryVolume() const;
+    float QRawCategoryVolume() const { return fVolumeMult; }
     void SetStaticMultiplier(float afNewMult);
     void SetDefaultMenuValue(float);
     float QStaticMultiplier() const;
     float QDefaultMenuValue() const;
-    float QSnapshotMultiplier() const;
-    void SetSnapshotMultiplier(float afNewMult);
+    float QSnapshotMultiplier() const { return fSnapshotMult; }
+    void SetSnapshotMultiplier(float afNewMult) { fSnapshotMult = afNewMult; }
     float QCurrCompressionMult() const;
-    void SetCurrCompressionMult(float afNewMult);
-    float QFullyCompressedMult() const;
+    void SetCurrCompressionMult(float afNewMult) { fCurrCompressionMult = afNewMult; }
+    float QFullyCompressedMult() const { return fFullyCompressedMult; }
     void SetFullyCompressedMult(float);
-    bool QBranchMuted() const;
-    bool QExclusiveMuted() const;
-    bool QBranchPaused() const;
-    bool QExclusivePaused() const;
+    bool QBranchMuted() const { return usStateFlags & 1; }
+    bool QExclusiveMuted() const { return (usStateFlags >> 1) & 1; }
+    bool QBranchPaused() const { return (usStateFlags >> 2) & 1; }
+    bool QExclusivePaused() const { return (usStateFlags >> 3) & 1; }
 protected:
     float CalcCategoryVolume() const;
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = SNCT_ID;
 protected:
-    static const unsigned int uiAttenuationChannelsC;
-    static const unsigned int SCFLAG_MUTE_WHEN_SUBMERGED;
-    static const unsigned int SCFLAG_MENU_CATEGORY;
-    static const unsigned int SCFLAG_BLOCK_SPEED_CHANGE;
-    static const unsigned int SCFLAG_PAUSE_DURING_MENUS;
-    static const unsigned int SCFLAG_PAUSE_DURING_MENUS_FADE;
-    static const unsigned int SCFLAG_SKIP_OPM_OVERRIDES;
-    static const unsigned int SCFLAG_PAUSE_DURING_START_MENU;
-    static const unsigned short SCSTATEFLAG_BRANCHMUTED;
-    static const unsigned short SCSTATEFLAG_EXCLMUTED;
-    static const unsigned short SCSTATEFLAG_BRANCHPAUSED;
-    static const unsigned short SCSTATEFLAG_EXCLPAUSED;
-    BGSSoundCategory * pParentCategory;  // 0x38
-    BGSSoundCategory * pSliderCategory;  // 0x40
-    float fVolumeMult;  // 0x48
-    float fSnapshotMult;  // 0x4c
-    float fCurrCompressionMult;  // 0x50
-    float fFullyCompressedMult;  // 0x54
-    float fFrequencyMult;  // 0x58
-    float fMinFrequencyMult;  // 0x5c
-    unsigned int uiAppFlags;  // 0x60
-    unsigned short usAttenuation[6];  // 0x64
-    unsigned short usStateFlags;  // 0x70
-    unsigned short usStaticMult;  // 0x72
-    unsigned short usDefaultMenuValue;  // 0x74
+    static const unsigned int uiAttenuationChannelsC = 6;
+    static const unsigned int SCFLAG_MUTE_WHEN_SUBMERGED = 1;
+    static const unsigned int SCFLAG_MENU_CATEGORY = 2;
+    static const unsigned int SCFLAG_BLOCK_SPEED_CHANGE = 4;
+    static const unsigned int SCFLAG_PAUSE_DURING_MENUS = 8;
+    static const unsigned int SCFLAG_PAUSE_DURING_MENUS_FADE = 16;
+    static const unsigned int SCFLAG_SKIP_OPM_OVERRIDES = 32;
+    static const unsigned int SCFLAG_PAUSE_DURING_START_MENU = 64;
+    static const unsigned short SCSTATEFLAG_BRANCHMUTED = 1;
+    static const unsigned short SCSTATEFLAG_EXCLMUTED = 2;
+    static const unsigned short SCSTATEFLAG_BRANCHPAUSED = 4;
+    static const unsigned short SCSTATEFLAG_EXCLPAUSED = 8;
+    BGSSoundCategory *pParentCategory;
+    BGSSoundCategory *pSliderCategory;
+    float fVolumeMult;
+    float fSnapshotMult;
+    float fCurrCompressionMult;
+    float fFullyCompressedMult;
+    float fFrequencyMult;
+    float fMinFrequencyMult;
+    unsigned int uiAppFlags;
+    unsigned short usAttenuation[6];
+    unsigned short usStateFlags;
+    unsigned short usStaticMult;
+    unsigned short usDefaultMenuValue;
 };
 
 namespace BGSSoundCategoryUtils {
 
 struct MenuCategoryVolumeChangedEvent {
-    MenuCategoryVolumeChangedEvent(BGSSoundCategory * apCategory, float aVolume);
-    BGSSoundCategory * pCategory;  // 0x0
-    float Volume;  // 0x8
+    MenuCategoryVolumeChangedEvent(BGSSoundCategory *apCategory, float aVolume);
+    BGSSoundCategory *pCategory;
+    float Volume;
 };
 
 }  // namespace BGSSoundCategoryUtils

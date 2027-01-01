@@ -13,12 +13,12 @@ namespace BSResource { template <class T, class U> class Entry; template <class 
 namespace LipSynchAnimDB { struct DBTraits; }
 namespace NonMorphFaceManagement { struct InstanceData; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct NMFM_InternalInstanceData {
     NMFM_InternalInstanceData(unsigned int);
     ~NMFM_InternalInstanceData();
-    `anonymous-namespace'::NMFM_InternalInstanceData * pNext;  // 0x0
+    NMFM_InternalInstanceData * pNext;  // 0x0
     BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spGraphManager;  // 0x8
     float * pChannelData;  // 0x10
     BSFixedString * pChannelNames;  // 0x18
@@ -29,20 +29,20 @@ struct NMFM_InternalInstanceData {
 };
 
 struct EachGraphMgrFunctor {
-    EachGraphMgrFunctor(const `anonymous-namespace'::EachGraphMgrFunctor &);
+    EachGraphMgrFunctor(const EachGraphMgrFunctor &);
     EachGraphMgrFunctor(AnimationSystemUtils::SetGraphVariableFunctor<float> &);
     BSContainer::ForEachResult operator()(BSAnimationGraphManager &);
-    `anonymous-namespace'::EachGraphMgrFunctor & operator=(const `anonymous-namespace'::EachGraphMgrFunctor &);
+    EachGraphMgrFunctor & operator=(const EachGraphMgrFunctor &);
     AnimationSystemUtils::SetGraphVariableFunctor<float> & rFunctor;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace NonMorphFaceManagement {
 
 struct InternalManagement {
-    static `anonymous-namespace'::NMFM_InternalInstanceData * GetRawData(const NonMorphFaceManagement::InstanceData & arData);
-    static void SetRawData(NonMorphFaceManagement::InstanceData & arData, `anonymous-namespace'::NMFM_InternalInstanceData * apData);
+    static NMFM_InternalInstanceData * GetRawData(const NonMorphFaceManagement::InstanceData & arData);
+    static void SetRawData(NonMorphFaceManagement::InstanceData & arData, NMFM_InternalInstanceData * apData);
 };
 
 }  // namespace NonMorphFaceManagement

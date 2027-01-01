@@ -1,5 +1,5 @@
 #pragma once
-#include "havok/source/common/scenedata/material/hkxmaterial.h"
+#include "havok/common/scenedata/material/hkxmaterial.h"
 
 class hkBool;
 

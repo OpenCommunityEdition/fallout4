@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstoptional.h"
@@ -80,6 +81,13 @@ class HUDDataModel : public BSTSingletonSDM<HUDDataModel, BSTSingletonSDMOpStati
 public:
     virtual ~HUDDataModel();
     HUDDataModel();
+
+    template <class MarkerArena>
+    void CopyOutHUDMarkerData(MarkerArena &arDestination) const {
+        BSAutoLock<BSSpinLock> lock(CompassMarkerArrayLock);
+        CompassMarkerFunctor.CopyOutHUDMarkerData(arDestination);
+    }
+
     void UpdateHUDModels();
 private:
     virtual void PerformInputProcessing(const InputEvent * apQueueHead);
@@ -97,5 +105,5 @@ private:
     HUDActiveEffectsModel ActiveEffectsModel;  // 0xec0
     BSTValueEventSource<ConditionBoyEvent> ConditionBoy;  // 0x1320
     CalculateCompassMarkersFunctor CompassMarkerFunctor;  // 0x1340
-    BSSpinLock CompassMarkerArrayLock;  // 0x1398
+    mutable BSSpinLock CompassMarkerArrayLock;  // 0x1398
 };

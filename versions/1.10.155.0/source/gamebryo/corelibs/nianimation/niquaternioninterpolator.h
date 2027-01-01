@@ -19,43 +19,43 @@ class NiStream;
 
 class NiQuaternionInterpolator : public NiKeyBasedInterpolator {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiQuaternionInterpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiQuaternionInterpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     NiQuaternionInterpolator(NiQuaternion pkQuaternionData);
-    NiQuaternionInterpolator(NiRotData * pkQuaternionData);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
+    NiQuaternionInterpolator(NiRotData *pkQuaternionData);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue);
     virtual bool IsQuaternionValueSupported() const;
-    NiRotData * GetQuaternionData() const;
-    void SetQuaternionData(NiRotData * pkQuaternionData);
+    NiRotData *GetQuaternionData() const;
+    void SetQuaternionData(NiRotData *pkQuaternionData);
     void SetPoseValue(NiQuaternion kPoseValue);
-    NiRotKey * GetKeys(unsigned int & uiNumKeys, NiAnimationKey::KeyType & eType, unsigned char & ucSize) const;
+    NiRotKey *GetKeys(unsigned int &uiNumKeys, NiAnimationKey::KeyType &eType, unsigned char &ucSize) const;
     void ReplaceKeys(NiRotKey *, unsigned int, NiAnimationKey::KeyType);
     void SetKeys(NiRotKey *, unsigned int, NiAnimationKey::KeyType);
     virtual unsigned short GetKeyChannelCount() const;
     virtual unsigned int GetKeyCount(unsigned short usChannel) const;
     virtual NiAnimationKey::KeyType GetKeyType(unsigned short usChannel) const;
     virtual NiAnimationKey::KeyContent GetKeyContent(unsigned short usChannel) const;
-    virtual NiAnimationKey * GetKeyArray(unsigned short usChannel) const;
+    virtual NiAnimationKey *GetKeyArray(unsigned short usChannel) const;
     virtual unsigned char GetKeyStride(unsigned short usChannel) const;
     virtual bool GetChannelPosed(unsigned short usChannel) const;
     virtual void Collapse();
     virtual void GuaranteeTimeRange(float fStartTime, float fEndTime);
-    virtual NiInterpolator * GetSequenceInterpolator(float aStartTime, float aEndTime);
+    virtual NiInterpolator *GetSequenceInterpolator(float aStartTime, float aEndTime);
     static const NiRTTI ms_RTTI;
 private:
-    NiQuaternion m_kQuaternionValue;  // 0x18
-    NiPointer<NiRotData> m_spQuaternionData;  // 0x28
-    unsigned int m_uiLastIdx;  // 0x30
+    NiQuaternion m_kQuaternionValue;
+    NiPointer<NiRotData> m_spQuaternionData;
+    unsigned int m_uiLastIdx;
 };

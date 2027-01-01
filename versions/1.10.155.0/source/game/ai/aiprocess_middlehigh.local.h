@@ -50,7 +50,7 @@ struct DeferredHideLimb {
     bool bExplosion;  // 0x20
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class SearchCommandedActorsFunctor {
 public:
@@ -65,7 +65,7 @@ private:
     bool bExists;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class QueuedItem {
 public:
@@ -91,7 +91,7 @@ private:
     TESBoundObject * pAmmoObj;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class InvalidateActiveEffectFunctor {
 public:
@@ -102,12 +102,12 @@ private:
 };
 
 class DamageRootNodeSetter {
-    DamageRootNodeSetter(const `anonymous-namespace'::DamageRootNodeSetter &);
+    DamageRootNodeSetter(const DamageRootNodeSetter &);
 public:
     DamageRootNodeSetter(MiddleHighProcessData &, NiNode *);
     bool operator()(const BGSBodyPart &) const;
 private:
-    `anonymous-namespace'::DamageRootNodeSetter & operator=(const `anonymous-namespace'::DamageRootNodeSetter &);
+    DamageRootNodeSetter & operator=(const DamageRootNodeSetter &);
     MiddleHighProcessData & rMiddleHighData;  // 0x0
     NiNode * pRootNode;  // 0x8
 };
@@ -128,4 +128,4 @@ private:
     BSTArray<BSClothExtraData *, BSTArrayHeapAllocator> ClothCache;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

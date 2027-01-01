@@ -12,13 +12,15 @@ class BGSSaveFormBuffer;
 class CustomActorPackageData;
 class IProcedureTreeExecState;
 
-class BGSProcedureHeadtrack : public BGSProcedureTyped<BGSProcedureBase, &kProcedureHeadtrackParamTypes> {
+extern const BGSProcedureParamInfo kProcedureHeadtrackParamTypes[];
+
+class BGSProcedureHeadtrack : public BGSProcedureTyped<BGSProcedureBase, kProcedureHeadtrackParamTypes> {
 public:
-    BGSProcedureHeadtrack();
-    virtual ~BGSProcedureHeadtrack();
+    BGSProcedureHeadtrack() {}
+    virtual ~BGSProcedureHeadtrack() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     static void InitSDM();
 };
 

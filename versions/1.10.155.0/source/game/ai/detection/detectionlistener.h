@@ -10,8 +10,8 @@ template <class T> class NiPointer;
 class DetectionListener : public NiRefObject {
 public:
     virtual DETECTION_PRIORITY DetectionUpdated(ActorKnowledge *) = 0;
-    virtual void DetectionListenerAdded(ActorKnowledge *);
-    virtual void DetectionListenerRemoved(ActorKnowledge *);
+    virtual void DetectionListenerAdded(ActorKnowledge *) {}
+    virtual void DetectionListenerRemoved(ActorKnowledge *) {}
     virtual ~DetectionListener();
 };
 
@@ -30,7 +30,7 @@ public:
     virtual ~DetectionCollector();
     void Start();
     BSTArray<NiPointer<ActorKnowledge>, BSTArrayHeapAllocator> * QActorKnowledgeArray();
-    bool QFlag(int auiFlag) const;
+    bool QFlag(int auiFlag) const { return (uiFlags & auiFlag) != 0; }
     void SetFlag(int auiFlag, bool abValue);
 protected:
     bool CheckFinished();

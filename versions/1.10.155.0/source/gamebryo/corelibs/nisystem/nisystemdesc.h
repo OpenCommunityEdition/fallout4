@@ -12,17 +12,17 @@ public:
         NI_ORBIS,
         NI_NUM_PLATFORM_IDS,
     };
-    static const NiSystemDesc & GetSystemDesc();
-    bool IsLittleEndian() const;
+    static const NiSystemDesc &GetSystemDesc() { return *ms_pkSystemDesc; }
+    bool IsLittleEndian() const { return true; }
     unsigned int GetLogicalProcessorCount() const;
-    NiSystemDesc::PlatformID GetPlatformID() const;
+    PlatformID GetPlatformID() const;
     float GetPerformanceCounterHz() const;
     static void InitSystemDesc();
     static void ShutdownSystemDesc();
 protected:
     NiSystemDesc(const NiSystemDesc &);
     NiSystemDesc();
-    static NiSystemDesc * ms_pkSystemDesc;
-    unsigned int m_uiNumLogicalProcessors;  // 0x0
-    float m_fPCCyclesPerSecond;  // 0x4
+    static NiSystemDesc *ms_pkSystemDesc;
+    unsigned int m_uiNumLogicalProcessors;
+    float m_fPCCyclesPerSecond;
 };

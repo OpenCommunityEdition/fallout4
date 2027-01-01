@@ -40,8 +40,8 @@ enum MORPH_TYPE {
 struct FffTriMorphS {
     FffTriMorphS(const FffTriMorphS &);
     FffTriMorphS();
-    const BSFixedString & QName() const;
-    unsigned int QType() const;
+    const BSFixedString & QName() const { return label; }
+    unsigned int QType() const { return cType; }
     BSFixedString label;  // 0x0
 protected:
     unsigned char cType;  // 0x8
@@ -50,12 +50,12 @@ protected:
 struct FffTriDiffMorphS : public FffTriMorphS {
     FffTriDiffMorphS(const FffTriDiffMorphS &);
     FffTriDiffMorphS();
-    float QScale() const;
-    unsigned int QVertexCount() const;
-    unsigned int QDestVertexCount() const;
+    float QScale() const { return fScale; }
+    unsigned int QVertexCount() const { return uiVertCount; }
+    unsigned int QDestVertexCount() const { return uiDestVertCount; }
     const short * AccessVertexBuffer(CompactingStore::Accessor & arAccessor) const;
     const char * AccessRunBuffer(CompactingStore::Accessor & arAccessor) const;
-    unsigned int QRunCount() const;
+    unsigned int QRunCount() const { return uiRunCount; }
     CSArray<short> vtxDelta;  // 0x10
     float fScale;  // 0x28
     unsigned int uiVertCount;  // 0x2c
@@ -68,7 +68,7 @@ struct FffTriStatMorphS : public FffTriMorphS {
     FffTriStatMorphS();
     unsigned int QVertexCount() const;
     const unsigned int * AccessVertexBuffer(CompactingStore::Accessor & arAccessor) const;
-    unsigned int QFirstVertex() const;
+    unsigned int QFirstVertex() const { return firstVtxOffset; }
     unsigned int firstVtxOffset;  // 0x10
     CSArray<unsigned int> vtxIdxList;  // 0x18
 };

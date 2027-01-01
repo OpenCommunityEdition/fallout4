@@ -24,13 +24,13 @@ public:
     void NullOut();
     void InitFromPackage(TESPackage * apPackage, TESObjectREFR * apTarget, Actor & arActor);
     const TESPackage * GetTESPackage() const;
-    TESPackage * GetTESPackage();
-    ActorPackageData * GetInstanceData();
+    TESPackage * GetTESPackage() { return pPackage; }
+    ActorPackageData * GetInstanceData() { return pData; }
     const ActorPackageData * GetInstanceData() const;
-    float GetPackageStartTime() const;
-    int GetCurrentProcedureIndex() const;
-    void SetCurrentProcedureIndex(int aiNewIndex);
-    void AddToCurrentProcedureIndex(int aiOffset);
+    float GetPackageStartTime() const { return fPackageStartTime; }
+    int GetCurrentProcedureIndex() const { return iCurrentProcedureIndex; }
+    void SetCurrentProcedureIndex(int aiNewIndex) { iCurrentProcedureIndex = aiNewIndex; }
+    void AddToCurrentProcedureIndex(int aiOffset) { iCurrentProcedureIndex += aiOffset; }
     void ReplaceInstanceData(ActorPackageData * apData);
     void StealInstanceData();
     IProcedureTreeExecState * GetProcedureExecState() const;
@@ -43,20 +43,20 @@ public:
     void Revert(BGSLoadFormBuffer *);
     void SetTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTarget() const;
-    unsigned char QPreferredSpeed() const;
-    bool GetPCContinue() const;
-    bool GetUsePrefSpeed() const;
-    bool GetAlwaysSneak() const;
-    bool GetAllowsSwim() const;
+    unsigned char QPreferredSpeed() const { return ucPreferredSpeed; }
+    bool GetPCContinue() const { return (iModifiedPackageFlag >> 9) & 1; }
+    bool GetUsePrefSpeed() const { return (iModifiedPackageFlag >> 13) & 1; }
+    bool GetAlwaysSneak() const { return (iModifiedPackageFlag >> 17) & 1; }
+    bool GetAllowsSwim() const { return (iModifiedPackageFlag >> 18) & 1; }
     bool GetServicesEnabled() const;
     bool GetCombatAlert() const;
-    bool GetDrawWeaponFlag() const;
-    bool GetForceUnequipWeapon() const;
+    bool GetDrawWeaponFlag() const { return (iModifiedPackageFlag >> 23) & 1; }
+    bool GetForceUnequipWeapon() const { return (iModifiedPackageFlag >> 21) & 1; }
     bool GetWearSleepOutfit() const;
-    bool QIgnoreCombat() const;
-    bool QMaintainSpeedThroughGoal() const;
-    bool QTreatAsPlayerFollower() const;
-    bool GetRequestBlockIdles() const;
+    bool QIgnoreCombat() const { return (iModifiedPackageFlag >> 20) & 1; }
+    bool QMaintainSpeedThroughGoal() const { return (iModifiedPackageFlag >> 3) & 1; }
+    bool QTreatAsPlayerFollower() const { return (iModifiedPackageFlag >> 4) & 1; }
+    bool GetRequestBlockIdles() const { return (iModifiedPackageFlag >> 8) & 1; }
     bool GetLoadIntoFurniture() const;
     bool GetFOEnableHellosToPlayer() const;
     bool GetFOEnableRandomConversations() const;
@@ -67,8 +67,8 @@ public:
     bool GetFOEnableAggroRadiusBehavior() const;
     bool GetFOEnableIdleChatterBehavior() const;
     bool GetFOEnableAvoidRadiationBehavior() const;
-    bool GetFOEnableWorldInteractions() const;
-    bool GetFOEnableIdleChatterOffforScene() const;
+    bool GetFOEnableWorldInteractions() const { return (iModifiedInterruptFlag >> 9) & 1; }
+    bool GetFOEnableIdleChatterOffforScene() const { return (iModifiedInterruptFlag >> 10) & 1; }
     void SetPCContinue(bool);
     void SetUseMaxSpeed(bool abVal);
     void SetAlwaysSneak(bool);
@@ -96,7 +96,7 @@ public:
     void SetFOEnableIdleChatterOffforScene(bool);
     void ResetFlagsFromBasePackage();
     void ApplyFlagOverrides(const BGSPackageFlagOverrides * apOverrides);
-    BSSpinLock & QLock();
+    BSSpinLock & QLock() { return PackageLock; }
 private:
     void SetPackage(IProcedureTreeExecState * apOldExecState, BGSProcedureCleanUpContext & arContext, TESPackage & arNewPackage);
     void ClearPackage(IProcedureTreeExecState * apOldExecState, BGSProcedureCleanUpContext & arOldContext);

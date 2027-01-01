@@ -4,7 +4,7 @@
 
 template <class T, class U> struct BSTTuple;
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum DIRECTION {
     LEFT,
@@ -61,4 +61,4 @@ struct BetweenFunctor {
     T MaxValue;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

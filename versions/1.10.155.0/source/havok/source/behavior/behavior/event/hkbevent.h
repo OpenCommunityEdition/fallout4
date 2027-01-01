@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -15,21 +16,16 @@ public:
         EVENT_ID_NULL = -1,
     };
     typedef int Id;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEventBase);
     static const hkClass & staticClass();
-    hkbEventBase(hkFinishLoadedObjectFlag e);
-    hkbEventBase(const hkbEventBase & e);
-    hkbEventBase(int, hkbEventPayload *);
-    hkbEventBase(int e);
-    hkbEventBase();
+    hkbEventBase(hkFinishLoadedObjectFlag flag) {}
+    hkbEventBase(const hkbEventBase & e) : m_id(e.m_id), m_payload(e.m_payload) {}
+    hkbEventBase(int id, hkbEventPayload *payload) : m_id(id), m_payload(payload) {}
+    hkbEventBase(int id) : m_id(id), m_payload(0) {}
+    hkbEventBase() : m_id(-1), m_payload(0) {}
     int getId() const;
-    void setId(int);
-    int operator==(const hkbEventBase) const;
+    void setId(int id);
+    int operator==(const hkbEventBase e) const;
     bool isValid() const;
     hkbEventPayload * getPayload() const;
     static const hkInternalClassMember Members[0];
@@ -39,19 +35,14 @@ public:
 
 class hkbEvent : public hkbEventBase {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEvent);
     static const hkClass & staticClass();
-    hkbEvent(hkFinishLoadedObjectFlag e);
-    hkbEvent(const hkbEvent & e);
-    hkbEvent(int, hkbEventPayload *, hkbNode *);
-    hkbEvent(int, hkbEventPayload *);
-    hkbEvent(int e);
-    hkbEvent();
+    hkbEvent(hkFinishLoadedObjectFlag flag) : hkbEventBase(flag) {}
+    hkbEvent(const hkbEvent & e) : hkbEventBase(e), m_sender(e.m_sender) {}
+    hkbEvent(int id, hkbEventPayload *payload, hkbNode *sender) : hkbEventBase(id, payload), m_sender(sender) {}
+    hkbEvent(int id, hkbEventPayload *payload) : hkbEventBase(id, payload), m_sender(0) {}
+    hkbEvent(int id) : hkbEventBase(id), m_sender(0) {}
+    hkbEvent() : m_sender(0) {}
     void setPayload(hkbEventPayload * payload);
     hkbNode * getSender() const;
     static const hkInternalClassMember Members[0];
@@ -61,21 +52,18 @@ private:
 
 class hkbEventProperty : public hkbEventBase {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEventProperty);
     static const hkClass & staticClass();
-    hkbEventProperty(hkFinishLoadedObjectFlag id);
+    hkbEventProperty(hkFinishLoadedObjectFlag flag) : hkbEventBase(flag) {}
     hkbEventProperty(const hkbEventProperty & id);
     hkbEventProperty(const hkbEventBase & id);
-    hkbEventProperty(int, hkbEventPayload *);
-    hkbEventProperty(int id);
-    hkbEventProperty();
+    hkbEventProperty(int id, hkbEventPayload * payload);
+    hkbEventProperty(int id) : hkbEventBase(id) {}
+    hkbEventProperty() {}
     ~hkbEventProperty();
     void setPayload(hkbEventPayload * payload);
     void operator=(const hkbEventProperty & e);
     static const hkInternalClassMember Members[0];
 };
+
+#include "havok/source/behavior/behavior/event/hkbevent.inl"

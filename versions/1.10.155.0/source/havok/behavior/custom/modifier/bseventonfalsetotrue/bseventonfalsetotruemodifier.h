@@ -15,17 +15,15 @@ struct hkInternalClassMember;
 
 class BSEventOnFalseToTrueModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSEventOnFalseToTrueModifier);
     static const hkClass & staticClass();
 private:
     BSEventOnFalseToTrueModifier(const BSEventOnFalseToTrueModifier &);
 public:
-    BSEventOnFalseToTrueModifier(hkFinishLoadedObjectFlag);
+
+    BSEventOnFalseToTrueModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_EventToSend1(flag), m_EventToSend2(flag), m_EventToSend3(flag) {}
+
     BSEventOnFalseToTrueModifier();
     virtual void update(const hkbContext &, float);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

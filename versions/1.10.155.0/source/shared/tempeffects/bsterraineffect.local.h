@@ -12,7 +12,7 @@ class bhkWorld;
 struct EffectBoneFunctor;
 template <class T, class U> class BSTArray;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class PhysicsWorldHandler : public BSPSysHavokUpdateModifier::ICollisionObjectHandler {
 public:
@@ -32,7 +32,7 @@ private:
     unsigned int uiPhysWorldCollisionGroup;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct EffectBoneFunctor {
     EffectBoneFunctor(BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator> & arTerrainAdjustmentsA, BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator> & arDynamicAdjustmentsA);

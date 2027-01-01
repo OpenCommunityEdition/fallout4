@@ -22,118 +22,118 @@ namespace CellAttachDetachEventSource { struct CellAttachDetachEventSourceSingle
 namespace CellAttachDetachEventSource {
 
 struct CellAttachDetachEventSourceSingleton : public BSTSingletonImplicit<CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton> {
-    BSTEventSource<CellAttachDetachEvent> Source;  // 0x0
+    BSTEventSource<CellAttachDetachEvent> Source;
 };
 
 }  // namespace CellAttachDetachEventSource
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct OptimizationData {
     OptimizationData();
     void Reset();
-    `anonymous-namespace'::OptimizationData * pNext;  // 0x0
-    TESLandTexture * pGetLandTexLastTex;  // 0x8
-    int iGetLandTexLastX;  // 0x10
-    int iGetLandTexLastY;  // 0x14
+    OptimizationData *pNext;
+    TESLandTexture *pGetLandTexLastTex;
+    int iGetLandTexLastX;
+    int iGetLandTexLastY;
 };
 
 struct SetCullMarkersFunctor {
 private:
-    SetCullMarkersFunctor(const `anonymous-namespace'::SetCullMarkersFunctor &);
+    SetCullMarkersFunctor(const SetCullMarkersFunctor &);
 public:
     SetCullMarkersFunctor(bool);
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
 private:
-    `anonymous-namespace'::SetCullMarkersFunctor & operator=(const `anonymous-namespace'::SetCullMarkersFunctor &);
-    bool bCull;  // 0x0
+    SetCullMarkersFunctor &operator=(const SetCullMarkersFunctor &);
+    bool bCull;
 };
 
 struct SetCullMarkersMultiBoundFunctor {
 private:
-    SetCullMarkersMultiBoundFunctor(const `anonymous-namespace'::SetCullMarkersFunctor &);
+    SetCullMarkersMultiBoundFunctor(const SetCullMarkersFunctor &);
 public:
     SetCullMarkersMultiBoundFunctor(bool, const TESObjectSTAT *);
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
 private:
-    const TESObjectSTAT * pBoundMarker;  // 0x0
-    bool bCull;  // 0x8
+    const TESObjectSTAT *pBoundMarker;
+    bool bCull;
 };
 
 struct GatherQueuedRefFunctor {
     BSContainer::ForEachResult operator()(TESObjectREFR *) const;
-    BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> Array;  // 0x0
+    BSTArray<TESObjectREFR *, BSTArrayHeapAllocator> Array;
 };
 
 struct RunCellTestFunctor {
     RunCellTestFunctor(unsigned __int64, unsigned int);
     BSContainer::ForEachResult operator()(TESForm *);
-    unsigned __int64 uiCellTestStartTime;  // 0x0
-    unsigned int uiOptions;  // 0x8
+    unsigned __int64 uiCellTestStartTime;
+    unsigned int uiOptions;
 };
 
 template <class T>
 struct FilterReferencesOfBaseObject {
 private:
-    FilterReferencesOfBaseObject(const `anonymous-namespace'::FilterReferencesOfBaseObject<T> &);
+    FilterReferencesOfBaseObject(const FilterReferencesOfBaseObject<T> &);
     // TODO FilterReferencesOfBaseObject: void FilterReferencesOfBaseObject(const TESBoundObject &, DEPENDENT &)
 public:
     BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >) const;
     BSContainer::ForEachResult operator()(TESObjectREFR *) const;
 private:
-    const `anonymous-namespace'::FilterReferencesOfBaseObject<T> & operator=(const `anonymous-namespace'::FilterReferencesOfBaseObject<T> &);
+    const FilterReferencesOfBaseObject<T> &operator=(const FilterReferencesOfBaseObject<T> &);
     // TODO rFunc: its type differs between instantiations, such as ?
-    const TESBoundObject & rBaseObject;
+    const TESBoundObject &rBaseObject;
 };
 
 template <class T>
 struct FilterReferencesOfAnyBaseObjectOfSet {
 private:
-    FilterReferencesOfAnyBaseObjectOfSet(const `anonymous-namespace'::FilterReferencesOfAnyBaseObjectOfSet<T> &);
+    FilterReferencesOfAnyBaseObjectOfSet(const FilterReferencesOfAnyBaseObjectOfSet<T> &);
     // TODO FilterReferencesOfAnyBaseObjectOfSet: void FilterReferencesOfAnyBaseObjectOfSet(const BSScrapArray<TESBoundObject *> &, DEPENDENT &)
 public:
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
 private:
-    const `anonymous-namespace'::FilterReferencesOfAnyBaseObjectOfSet<T> & operator=(const `anonymous-namespace'::FilterReferencesOfAnyBaseObjectOfSet<T> &);
+    const FilterReferencesOfAnyBaseObjectOfSet<T> &operator=(const FilterReferencesOfAnyBaseObjectOfSet<T> &);
     // TODO rFunc: its type differs between instantiations, such as ?
-    const BSScrapArray<TESBoundObject *> & rBaseObjectsA;
+    const BSScrapArray<TESBoundObject *> &rBaseObjectsA;
 };
 
 template <class T>
 struct FilterReferencesForAllKeywordsOfSet {
 private:
-    FilterReferencesForAllKeywordsOfSet(const `anonymous-namespace'::FilterReferencesForAllKeywordsOfSet<T> &);
+    FilterReferencesForAllKeywordsOfSet(const FilterReferencesForAllKeywordsOfSet<T> &);
     // TODO FilterReferencesForAllKeywordsOfSet: void FilterReferencesForAllKeywordsOfSet(const BSScrapArray<BGSKeyword *> &, DEPENDENT &)
 public:
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
 private:
-    const `anonymous-namespace'::FilterReferencesForAllKeywordsOfSet<T> & operator=(const `anonymous-namespace'::FilterReferencesForAllKeywordsOfSet<T> &);
+    const FilterReferencesForAllKeywordsOfSet<T> &operator=(const FilterReferencesForAllKeywordsOfSet<T> &);
     // TODO rFunc: its type differs between instantiations, such as ?
-    const BSScrapArray<BGSKeyword *> & rKeywordsA;
+    const BSScrapArray<BGSKeyword *> &rKeywordsA;
 };
 
 struct CollectReferences {
 private:
-    CollectReferences(const `anonymous-namespace'::CollectReferences &);
+    CollectReferences(const CollectReferences &);
 public:
     CollectReferences(BSScrapArray<NiPointer<TESObjectREFR> > &);
     BSContainer::ForEachResult operator()(const NiPointer<TESObjectREFR> &) const;
 private:
-    const `anonymous-namespace'::CollectReferences & operator=(const `anonymous-namespace'::CollectReferences &);
-    BSScrapArray<NiPointer<TESObjectREFR> > & rOutArray;  // 0x0
+    const CollectReferences &operator=(const CollectReferences &);
+    BSScrapArray<NiPointer<TESObjectREFR> > &rOutArray;
 };
 
 struct FindClosestReference {
 private:
-    FindClosestReference(const `anonymous-namespace'::FindClosestReference &);
+    FindClosestReference(const FindClosestReference &);
 public:
     FindClosestReference(const NiPoint3 &, NiPointer<TESObjectREFR> &);
     BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR> &) const;
 private:
-    `anonymous-namespace'::FindClosestReference & operator=(const `anonymous-namespace'::FindClosestReference &);
-    NiPoint3 Center;  // 0x0
-    float fClosestDistSqr;  // 0xc
-    NiPointer<TESObjectREFR> & rspClosestRef;  // 0x10
+    FindClosestReference &operator=(const FindClosestReference &);
+    NiPoint3 Center;
+    float fClosestDistSqr;
+    NiPointer<TESObjectREFR> &rspClosestRef;
 };
 
-}  // namespace `anonymous-namespace'
+}

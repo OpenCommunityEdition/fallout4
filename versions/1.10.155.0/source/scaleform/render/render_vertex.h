@@ -57,8 +57,8 @@ enum VertexElementType {
 struct VertexElement {
     unsigned int CompSize() const;
     unsigned int Size() const;
-    bool operator==(const Scaleform::Render::VertexElement &) const;
-    bool operator!=(const Scaleform::Render::VertexElement &) const;
+    bool operator==(const VertexElement &other) const { return Offset == other.Offset && Attribute == other.Attribute; }
+    bool operator!=(const VertexElement &other) const { return !(*this == other); }
     unsigned int Offset;  // 0x0
     union {
         unsigned int Attribute;  // 0x4
@@ -72,7 +72,23 @@ public:
 };
 
 struct VertexFormat {
-    bool operator==(const Scaleform::Render::VertexFormat &) const;
+    // Instance data of integer type does not count.
+    bool operator==(const VertexFormat &other) const {
+        const VertexElement *pe1 = pElements;
+        const VertexElement *pe2 = other.pElements;
+        for (;;) {
+            if ((pe1->Attribute & VET_CompType_Mask) == VET_I8 || (pe1->Attribute & VET_CompType_Mask) == VET_I16)
+                pe1++;
+            if ((pe2->Attribute & VET_CompType_Mask) == VET_I8 || (pe2->Attribute & VET_CompType_Mask) == VET_I16)
+                pe2++;
+            if (pe1->Attribute == VET_None || pe2->Attribute == VET_None)
+                return *pe1 == *pe2;
+            if (*pe1 != *pe2)
+                return false;
+            pe1++;
+            pe2++;
+        }
+    }
     const Scaleform::Render::VertexElement * GetElement(unsigned int, unsigned int) const;
     bool HasUsage(Scaleform::Render::VertexElementType) const;
     unsigned int Size;  // 0x0

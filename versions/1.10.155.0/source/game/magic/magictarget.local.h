@@ -55,7 +55,7 @@ private:
     MagicItem * pSpell;  // 0x20
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct HasSameUsageEffect {
     HasSameUsageEffect(const EffectItem *);
@@ -66,19 +66,19 @@ struct HasSameUsageEffect {
 
 struct ResetElapsedTimeMatchingEffects {
 private:
-    ResetElapsedTimeMatchingEffects(const `anonymous-namespace'::ResetElapsedTimeMatchingEffects &);
+    ResetElapsedTimeMatchingEffects(const ResetElapsedTimeMatchingEffects &);
 public:
     ResetElapsedTimeMatchingEffects(const MagicTarget::AddTargetData &, float);
     BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &);
 private:
-    `anonymous-namespace'::ResetElapsedTimeMatchingEffects & operator=(const `anonymous-namespace'::ResetElapsedTimeMatchingEffects &);
+    ResetElapsedTimeMatchingEffects & operator=(const ResetElapsedTimeMatchingEffects &);
 public:
     const MagicTarget::AddTargetData & rData;  // 0x0
     float fResistance;  // 0x8
     bool bResetOne;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace StartSpellHelpers {
 
@@ -104,7 +104,7 @@ public:
 
 }  // namespace StartSpellHelpers
 
-namespace `anonymous-namespace' {
+namespace {
 
 class DispelEffectFunctor {
 public:
@@ -114,7 +114,7 @@ private:
     bool bDispelImmediately;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class FindActiveEffectByIDFunctor {
 public:

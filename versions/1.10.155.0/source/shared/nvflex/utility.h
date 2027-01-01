@@ -19,11 +19,11 @@ struct CollisionObjectInfo {
 };
 
 struct Triangle {
-    Triangle(int _a, int _b, int _c);
+    Triangle(int _a, int _b, int _c) : a(_a), b(_b), c(_c) {}
     Triangle(int, const NVFlex::Triangle &);
-    Triangle(const NVFlex::Triangle & t);
+    Triangle(const NVFlex::Triangle &t) : a(t.a), b(t.b), c(t.c) {}
     Triangle(int, const hkGeometry::Triangle &);
-    Triangle();
+    Triangle() : a(-1), b(-1), c(-1) {}
     void sub(unsigned int);
     static const NVFlex::Triangle DUD;
     int a;  // 0x0
@@ -33,9 +33,9 @@ struct Triangle {
 
 struct Quaternion {
     Quaternion(const NiQuaternion & q);
-    Quaternion(const NVFlex::Quaternion & q);
-    Quaternion(float _x, float _y, float _z, float _w);
-    Quaternion();
+    Quaternion(const NVFlex::Quaternion &q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
+    Quaternion(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
+    Quaternion() : x(0.0f), y(0.0f), z(0.0f), w(0.0f) {}
     float x;  // 0x0
     float y;  // 0x4
     float z;  // 0x8

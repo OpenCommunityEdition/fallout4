@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/behavior/utilities/physics/interface/hkbcharactercontroller.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -12,12 +13,7 @@ class hkbPhysicsInterface;
 
 class hkbCharacterControllerDriver : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterControllerDriver);
     hkbCharacterControllerDriver();
     virtual ~hkbCharacterControllerDriver();
     bool isEnabled() const;

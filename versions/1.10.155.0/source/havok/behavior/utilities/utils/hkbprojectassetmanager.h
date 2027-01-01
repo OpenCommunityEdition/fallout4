@@ -1,7 +1,13 @@
 #pragma once
+#include "havok/behavior/utilities/utils/hkbscriptassetloader.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
+#include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -34,42 +40,22 @@ public:
         ASSET_MANAGEMENT_DEFAULT = 0,
     };
     struct CharacterInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        CharacterInfo();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CharacterInfo);
+        CharacterInfo() {}
         hkRefPtr<hkbCharacterSetup> m_characterSetup;  // 0x0
         hkRefPtr<hkbRagdollInterface> m_ragdollInterface;  // 0x8
         hkStringPtr m_projectName;  // 0x10
     };
     struct AnimationBindingSetInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AnimationBindingSetInfo);
         hkArray<hkbCharacter *, hkContainerHeapAllocator> m_characters;  // 0x0
         hkbProjectAssetManager::CharacterInfo * m_characterInfo;  // 0x10
     };
     struct ProjectDependencies {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ProjectDependencies);
         hkArray<hkStringPtr, hkContainerHeapAllocator> m_dependentFiles;  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbProjectAssetManager);
     hkbProjectAssetManager(hkbAssetLoader *, hkpWorld *, hkbProjectAssetManager::AssetManagementMode);
     hkbProjectAssetManager(hkbAssetLoader *, hkbPhysicsInterface *, hkbProjectAssetManager::AssetManagementMode);
     virtual ~hkbProjectAssetManager();

@@ -4,18 +4,18 @@
 
 namespace LipSynchAnimDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const LipSynchAnimDB::`anonymous-namespace'::NameContext &);
+    NameContext(const NameContext &);
     NameContext();
 public:
     NameContext(const char *);
     ~NameContext();
 private:
-    LipSynchAnimDB::`anonymous-namespace'::NameContext & operator=(const LipSynchAnimDB::`anonymous-namespace'::NameContext &);
+    NameContext & operator=(const NameContext &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace LipSynchAnimDB

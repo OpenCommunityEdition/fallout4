@@ -1,21 +1,22 @@
 #pragma once
+#include <utility>
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/uniqueptr.h"
 
 namespace bnet { class LegalDocument; class User; }
-namespace bnet { namespace _impl { template <class T, int U, int V, class W> class FixedVector; template <class T> class StdAllocator; }}
 
 namespace bnet {
 
 class AccountResult {
 public:
-    bnet::User * GetUser();
-    const bnet::User * GetUser() const;
-    const bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument> > * GetUnacceptedDocs() const;
-    bnet::UniquePtr<bnet::User> && MoveUser();
-    bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument> > > && MoveUnacceptedDocs();
+    User *GetUser();
+    const User *GetUser() const { return m_user.get(); }
+    const _impl::FixedVector<LegalDocument, 5> *GetUnacceptedDocs() const;
+    UniquePtr<User> &&MoveUser() { return std::move(m_user); }
+    UniquePtr<_impl::FixedVector<LegalDocument, 5> > &&MoveUnacceptedDocs();
 private:
-    bnet::UniquePtr<bnet::User> m_user;  // 0x0
-    bnet::UniquePtr<bnet::_impl::FixedVector<bnet::LegalDocument, 5, 1, bnet::_impl::StdAllocator<bnet::LegalDocument> > > m_unacceptedDocs;  // 0x10
+    UniquePtr<User> m_user;
+    UniquePtr<_impl::FixedVector<LegalDocument, 5> > m_unacceptedDocs;
 };
 
 }  // namespace bnet

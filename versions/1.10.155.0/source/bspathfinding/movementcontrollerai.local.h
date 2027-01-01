@@ -10,40 +10,40 @@ template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 struct RegisterWithController {
 private:
-    RegisterWithController(const `anonymous-namespace'::RegisterWithController<T> &);
+    RegisterWithController(const RegisterWithController<T> &);
 public:
     RegisterWithController(IMovementControllerRegisterInterface &);
     BSContainer::ForEachResult operator()(T *);
 private:
-    const `anonymous-namespace'::RegisterWithController<T> & operator=(const `anonymous-namespace'::RegisterWithController<T> &);
+    const RegisterWithController<T> & operator=(const RegisterWithController<T> &);
     IMovementControllerRegisterInterface & rInterface;
 };
 
 struct AddAgentToArbiters {
     struct AddAgentToArbiter {
     private:
-        AddAgentToArbiter(const `anonymous-namespace'::AddAgentToArbiters::AddAgentToArbiter &);
+        AddAgentToArbiter(const AddAgentToArbiters::AddAgentToArbiter &);
     public:
         AddAgentToArbiter(MovementAgent *);
         BSContainer::ForEachResult operator()(MovementArbiter *);
     private:
-        const `anonymous-namespace'::AddAgentToArbiters::AddAgentToArbiter & operator=(const `anonymous-namespace'::AddAgentToArbiters::AddAgentToArbiter &);
+        const AddAgentToArbiters::AddAgentToArbiter & operator=(const AddAgentToArbiters::AddAgentToArbiter &);
         BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount> spAgent;  // 0x0
     };
 private:
-    AddAgentToArbiters(const `anonymous-namespace'::AddAgentToArbiters &);
+    AddAgentToArbiters(const AddAgentToArbiters &);
 public:
     AddAgentToArbiters(MovementControllerAI &, const BSScrapArray<BSTTuple<unsigned int, unsigned int> > &);
     BSContainer::ForEachResult operator()(MovementAgent *);
 private:
-    const `anonymous-namespace'::AddAgentToArbiters & operator=(const `anonymous-namespace'::AddAgentToArbiters &);
+    const AddAgentToArbiters & operator=(const AddAgentToArbiters &);
     MovementControllerAI & rMovementController;  // 0x0
     const BSScrapArray<BSTTuple<unsigned int, unsigned int> > & rArbitersA;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

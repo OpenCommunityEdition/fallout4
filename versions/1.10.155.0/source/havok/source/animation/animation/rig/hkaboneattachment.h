@@ -10,15 +10,13 @@ struct hkInternalClassMember;
 
 class hkaBoneAttachment : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaBoneAttachment);
     static const hkClass & staticClass();
-    hkaBoneAttachment(hkFinishLoadedObjectFlag);
-    hkaBoneAttachment();
+
+    hkaBoneAttachment(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_originalSkeletonName(flag), m_attachment(flag), m_name(flag) {}
+
+    hkaBoneAttachment() : m_boneIndex(-1) {}
     static const hkInternalClassMember Members[0];
     hkStringPtr m_originalSkeletonName;  // 0x10
     hkMatrix4f m_boneFromAttachment;  // 0x20

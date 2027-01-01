@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 
@@ -6,16 +7,11 @@ class hkTypeInfo {
 public:
     typedef void (*FinishLoadedObjectFunction)(void *, int);
     typedef void (*CleanupLoadedObjectFunction)(void *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTypeInfo);
     hkTypeInfo(const char *, const char *, void (*)(void *, int), void (*)(void *), const void *, unsigned __int64);
-    const char * getTypeName() const;
-    const char * getScopedName() const;
-    const void * getVtable() const;
+    const char *getTypeName() const;
+    const char *getScopedName() const;
+    const void *getVtable() const;
     void cleanupLoadedObject(void *) const;
     void finishLoadedObject(void *, int) const;
     void finishLoadedObjectWithoutTracker(void *, int) const;
@@ -24,10 +20,10 @@ public:
     unsigned __int64 getSize() const;
     hkBool isVirtual() const;
 private:
-    const char * m_typeName;  // 0x0
-    const char * m_scopedName;  // 0x8
-    void (*m_finishLoadedObjectFunction)(void *, int);  // 0x10
-    void (*m_cleanupLoadedObjectFunction)(void *);  // 0x18
-    const void * m_vtable;  // 0x20
-    unsigned __int64 m_size;  // 0x28
+    const char *m_typeName;
+    const char *m_scopedName;
+    void (*m_finishLoadedObjectFunction)(void *, int);
+    void (*m_cleanupLoadedObjectFunction)(void *);
+    const void *m_vtable;
+    unsigned __int64 m_size;
 };

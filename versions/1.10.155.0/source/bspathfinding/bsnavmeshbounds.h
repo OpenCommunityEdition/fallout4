@@ -28,8 +28,8 @@ public:
     void Write(BSPathingStreamWrite & aStream);
     void Clear();
     void SetBoundingBox(const NiPoint3 & aBoxMin, const NiPoint3 & aboxMax);
-    const NiPoint3 & GetBoundingBoxMin() const;
-    const NiPoint3 & GetBoundingBoxMax() const;
+    const NiPoint3 & GetBoundingBoxMin() const { return BoundingBoxMin; }
+    const NiPoint3 & GetBoundingBoxMax() const { return BoundingBoxMax; }
     bool IsPointInBounds(const NiPoint3 & aPoint) const;
     NiPoint3 DistanceFromPointToBounds(const NiPoint3 & aPoint) const;
     void CopyTo(BSNavmeshBounds * apDestBounds) const;

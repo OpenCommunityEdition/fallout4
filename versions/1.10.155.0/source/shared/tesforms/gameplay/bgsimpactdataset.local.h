@@ -7,18 +7,18 @@ class TESForm;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> struct BSTDefaultScatterTable;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ImpactDataSetUtilFunctor {
 private:
-    ImpactDataSetUtilFunctor(const `anonymous-namespace'::ImpactDataSetUtilFunctor &);
+    ImpactDataSetUtilFunctor(const ImpactDataSetUtilFunctor &);
 public:
     ImpactDataSetUtilFunctor(BSTHashMap<const BGSMaterialType *, BGSImpactData *, BSTDefaultScatterTable> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::ImpactDataSetUtilFunctor & operator=(const `anonymous-namespace'::ImpactDataSetUtilFunctor &);
+    ImpactDataSetUtilFunctor &operator=(const ImpactDataSetUtilFunctor &);
 public:
-    BSTHashMap<const BGSMaterialType *, BGSImpactData *, BSTDefaultScatterTable> & rImpactMap;  // 0x0
+    BSTHashMap<const BGSMaterialType *, BGSImpactData *, BSTDefaultScatterTable> &rImpactMap;
 };
 
-}  // namespace `anonymous-namespace'
+}

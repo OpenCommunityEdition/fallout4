@@ -75,14 +75,14 @@ namespace BSResource { template <class T, class U> class Entry; template <class 
 namespace FirstThirdPersonSwitch { struct Event; }
 namespace LipSynchAnimDB { struct DBTraits; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AvoidAreaStruct {
     AvoidAreaStruct();
     BSPathingAvoidNode AvoidNode;  // 0x0
     float fTimeExpire;  // 0x24
     TESObjectREFR * pRefObj;  // 0x28
-    `anonymous-namespace'::AvoidAreaStruct * pNext;  // 0x30
+    AvoidAreaStruct * pNext;  // 0x30
 };
 
 struct RandomDialogueFunctor {
@@ -111,7 +111,7 @@ struct GunStateData {
     AITimeStamp fGunStateChangedTimeStamp;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct QueuedDialogueType {
     QueuedDialogueType();
@@ -127,7 +127,7 @@ struct HighProcessData {
     ~HighProcessData();
     static const unsigned int CRCHISTORYSTORAGESIZE;
     NonMorphFaceManagement::InstanceData NonMorphChannelsInstance;  // 0x0
-    `anonymous-namespace'::GunStateData GunState;  // 0x8
+    GunStateData GunState;  // 0x8
     BSTSmallArray<IDLE_REPLAY_DELAY, 1> replayDelayA;  // 0x20
     VOICE_STATE eVoiceState;  // 0x40
     TESShout * pCurrentShout;  // 0x48
@@ -154,7 +154,7 @@ struct HighProcessData {
     float fLastBumpDirection;  // 0x174
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hLastExtDoorActivated;  // 0x178
     float fActivationHeight;  // 0x17c
-    `anonymous-namespace'::ReanimateData MyReanimateData;  // 0x180
+    ReanimateData MyReanimateData;  // 0x180
     unsigned int uiCRCA[3];  // 0x190
     Movement::TypeData CurrentMovementType;  // 0x1a0
     AIProcess::FADE_STATE eFadeState;  // 0x220
@@ -179,7 +179,7 @@ struct HighProcessData {
     AITimeStamp fBumpReactionTimer;  // 0x2c4
     BUMP_TYPE eBumped;  // 0x2c8
     float fTakeBackTimer;  // 0x2cc
-    `anonymous-namespace'::AvoidAreaStruct * pAvoidAreas;  // 0x2d0
+    AvoidAreaStruct * pAvoidAreas;  // 0x2d0
     float fAvoidWaitTimer;  // 0x2d8
     PLAYER_ACTION ePlayerActionReactionType;  // 0x2dc
     BSFixedStringCS strVoiceSubtitle;  // 0x2e0
@@ -331,7 +331,7 @@ struct HighProcessData {
     bool bPathingRequestQuickTurn;  // 0x59f
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct HandlePlayerPerspectiveSwitchForEyeTracking : public BSTEventSink<FirstThirdPersonSwitch::Event> {
     HandlePlayerPerspectiveSwitchForEyeTracking();
@@ -351,12 +351,12 @@ struct RandomDialogueStoryEventProcessor : public BSTEventSink<BGSEventProcessed
 };
 
 class FindActorsToRespondCrimeAlarmVisitor {
-    FindActorsToRespondCrimeAlarmVisitor(const `anonymous-namespace'::FindActorsToRespondCrimeAlarmVisitor &);
+    FindActorsToRespondCrimeAlarmVisitor(const FindActorsToRespondCrimeAlarmVisitor &);
 public:
     FindActorsToRespondCrimeAlarmVisitor(Actor &, Crime &, BSScrapArray<TESObjectREFR *> &);
     bool operator()(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &);
 private:
-    `anonymous-namespace'::FindActorsToRespondCrimeAlarmVisitor & operator=(const `anonymous-namespace'::FindActorsToRespondCrimeAlarmVisitor &);
+    FindActorsToRespondCrimeAlarmVisitor & operator=(const FindActorsToRespondCrimeAlarmVisitor &);
     Actor & rActor;  // 0x0
     Crime & rCrime;  // 0x8
     BSScrapArray<TESObjectREFR *> & rDoorsA;  // 0x10
@@ -380,4 +380,4 @@ struct AttractData {
     const BGSKeyword * pKeyword;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -18,17 +18,12 @@ struct hkInternalClassMember;
 
 class BSBoneSwitchGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSBoneSwitchGenerator);
     static const hkClass & staticClass();
 private:
     BSBoneSwitchGenerator(const BSBoneSwitchGenerator &);
 public:
-    BSBoneSwitchGenerator(hkFinishLoadedObjectFlag);
+    BSBoneSwitchGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_ChildrenA(flag) {}
     BSBoneSwitchGenerator();
     virtual ~BSBoneSwitchGenerator();
     virtual void collectBindables(hkbBindableCollector &);

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/physics/extensions/vehicle/velocitydamper/hknpvehiclevelocitydamper.h"
 
 class hkClass;
@@ -8,18 +9,13 @@ struct hkInternalClassMember;
 
 class hknpVehicleDefaultVelocityDamper : public hknpVehicleVelocityDamper {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDefaultVelocityDamper);
+    static const hkClass &staticClass();
     hknpVehicleDefaultVelocityDamper(hkFinishLoadedObjectFlag);
     hknpVehicleDefaultVelocityDamper();
     virtual void applyVelocityDamping(const float, hknpVehicleInstance &);
-    static const hkInternalClassMember Members[0];
-    float m_normalSpinDamping;  // 0x10
-    float m_collisionSpinDamping;  // 0x14
-    float m_collisionThreshold;  // 0x18
+    static const hkInternalClassMember Members[];
+    float m_normalSpinDamping;
+    float m_collisionSpinDamping;
+    float m_collisionThreshold;
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
@@ -21,17 +22,12 @@ template <class T> class hkArrayBase;
 
 class hknpRagdollData : public hknpPhysicsSystemData {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hknpRagdollData);
     static const hkClass & staticClass();
     hknpRagdollData(const hknpPhysicsSystemData *, const hkaSkeleton *, const hkArrayBase<int> &);
     hknpRagdollData(const hknpPhysicsSystemData *, const hkaSkeleton *);
-    hknpRagdollData(hkFinishLoadedObjectFlag);
-    hknpRagdollData();
+    hknpRagdollData(hkFinishLoadedObjectFlag flag) : hknpPhysicsSystemData(flag), m_skeleton(flag), m_boneToBodyMap(flag) {}
+    hknpRagdollData() {}
     void getReferencePose(hkQsTransformf *) const;
     void copyPhysicsSystemData(const hknpPhysicsSystemData *);
     virtual void checkConsistency() const;
@@ -42,12 +38,7 @@ public:
 
 class hknpRagdoll : public hknpPhysicsSystem {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hknpRagdoll);
     hknpRagdoll(const hknpRagdollData *, hknpWorld *, const hkTransformf &, hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>, hknpPhysicsSystem::Flags);
     virtual ~hknpRagdoll();
     const hknpRagdollData * getData() const;

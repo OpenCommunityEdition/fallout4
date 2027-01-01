@@ -24,140 +24,140 @@ template <class T> struct BSTScatterTableDefaultHashPolicy;
 
 class ExtraCell3D : public BSExtraData {
 public:
-    ExtraCell3D(NiNode * apRoot);
+    ExtraCell3D(NiNode *apRoot);
     virtual ~ExtraCell3D();
-    NiPointer<NiNode> spCellNode;  // 0x18
+    NiPointer<NiNode> spCellNode;
 };
 
 class ExtraHavok : public BSExtraData {
 public:
-    ExtraHavok(CellHfCollision * apWorld);
-    ExtraHavok(bhkWorld * apWorld);
+    ExtraHavok(CellHfCollision *apWorld);
+    ExtraHavok(bhkWorld *apWorld);
     virtual ~ExtraHavok();
-    NiPointer<bhkWorld> spWorld;  // 0x18
-    NiPointer<CellHfCollision> spCellHfCollision;  // 0x20
+    NiPointer<bhkWorld> spWorld;
+    NiPointer<CellHfCollision> spCellHfCollision;
 };
 
 class ExtraCombinedRefs : public BSExtraData {
 public:
     ExtraCombinedRefs(unsigned int auiInitialRefCount, unsigned int auiInitialKeyCount);
     void Clear();
-    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> CombinedRefIDMap;  // 0x18
-    BSTArray<unsigned int, BSTArrayHeapAllocator> KeyA;  // 0x48
-    BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> CombinedRefSet;  // 0x60
+    BSTHashMap<unsigned int, unsigned int, BSTDefaultScatterTable> CombinedRefIDMap;
+    BSTArray<unsigned int, BSTArrayHeapAllocator> KeyA;
+    BSTSet<TESObjectREFR *, BSTScatterTableDefaultHashPolicy> CombinedRefSet;
 };
 
 class ExtraPreVisRefs : public BSExtraData {
 public:
     ExtraPreVisRefs(unsigned int auiInitialRefCount);
     void Clear();
-    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> PreVisRefIDSet;  // 0x18
+    BSTSet<unsigned int, BSTScatterTableDefaultHashPolicy> PreVisRefIDSet;
 };
 
 class ExtraRegionList : public BSExtraData {
 public:
-    ExtraRegionList(TESRegionList * apList);
-    TESRegionList * pList;  // 0x18
+    ExtraRegionList(TESRegionList *apList);
+    TESRegionList *pList;
 };
 
 class ExtraEditorID : public BSExtraData {
 public:
-    ExtraEditorID(const char * apEditorID);
-    void Set(const char * apEditorID);
-    const char * Get();
+    ExtraEditorID(const char *apEditorID);
+    void Set(const char *apEditorID);
+    const char *Get() { return cEditorID.QString(); }
 private:
-    BSFixedString cEditorID;  // 0x18
+    BSFixedString cEditorID;
 };
 
 class ExtraProcessMiddleLow : public BSExtraData {
 public:
     ExtraProcessMiddleLow();
-    unsigned int iRefCount;  // 0x18
+    unsigned int iRefCount;
 };
 
 class ExtraTransitionCellCount : public BSExtraData {
 public:
     ExtraTransitionCellCount();
-    unsigned int uiCount;  // 0x18
+    unsigned int uiCount;
 };
 
 class ExtraCellMusicType : public BSExtraData {
 public:
-    ExtraCellMusicType(BGSMusicType * apType);
+    ExtraCellMusicType(BGSMusicType *apType);
 private:
-    virtual bool CompareImpl(const BSExtraData & arCompare) const;
+    virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BGSMusicType * pType;  // 0x18
+    BGSMusicType *pType;
 };
 
 class ExtraCellAcousticSpace : public BSExtraData {
 public:
-    ExtraCellAcousticSpace(BGSAcousticSpace * apSpace);
+    ExtraCellAcousticSpace(BGSAcousticSpace *apSpace);
 private:
-    virtual bool CompareImpl(const BSExtraData & arCompare) const;
+    virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BGSAcousticSpace * pSpace;  // 0x18
+    BGSAcousticSpace *pSpace;
 };
 
 class ExtraCellSkyRegion : public BSExtraData {
 public:
-    ExtraCellSkyRegion(TESRegion * apRegion);
+    ExtraCellSkyRegion(TESRegion *apRegion);
 private:
-    virtual bool CompareImpl(const BSExtraData & arCompare) const;
+    virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    TESRegion * pSkyRegion;  // 0x18
+    TESRegion *pSkyRegion;
 };
 
 class ExtraCellImageSpace : public BSExtraData {
 public:
-    ExtraCellImageSpace(TESImageSpace * apImageSpace);
+    ExtraCellImageSpace(TESImageSpace *apImageSpace);
 private:
-    virtual bool CompareImpl(const BSExtraData & arCompare) const;
+    virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    TESImageSpace * pImageSpace;  // 0x18
+    TESImageSpace *pImageSpace;
 };
 
 class ExtraCellWaterType : public BSExtraData {
 public:
     ExtraCellWaterType();
 private:
-    virtual bool CompareImpl(const BSExtraData & arCompare) const;
+    virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    TESWaterForm * pWater;  // 0x18
+    TESWaterForm *pWater;
 };
 
 class ExtraSeenData : public BSExtraData {
 public:
     ExtraSeenData();
     virtual ~ExtraSeenData();
-    SeenData * pSeenData;  // 0x18
+    SeenData *pSeenData;
 };
 
 class ExtraNorthRotation : public BSExtraData {
 public:
     ExtraNorthRotation();
-    float fNorthRot;  // 0x18
+    float fNorthRot;
 };
 
 class ExtraDetachTime : public BSExtraData {
 public:
     ExtraDetachTime();
-    unsigned int iTime;  // 0x18
+    unsigned int iTime;
 };
 
 class ExtraGIDBuffer : public BSExtraData {
 public:
     ExtraGIDBuffer();
     virtual ~ExtraGIDBuffer();
-    unsigned char * pBuffer;  // 0x18
-    unsigned int uiBufferSize;  // 0x20
+    unsigned char *pBuffer;
+    unsigned int uiBufferSize;
 };
 
 class ExtraCellGodRays : public BSExtraData {
 public:
-    ExtraCellGodRays(BGSGodRays * apGodRays);
+    ExtraCellGodRays(BGSGodRays *apGodRays);
 private:
-    virtual bool CompareImpl(const BSExtraData & arCompare) const;
+    virtual bool CompareImpl(const BSExtraData &arCompare) const;
 public:
-    BGSGodRays * pGodRays;  // 0x18
+    BGSGodRays *pGodRays;
 };

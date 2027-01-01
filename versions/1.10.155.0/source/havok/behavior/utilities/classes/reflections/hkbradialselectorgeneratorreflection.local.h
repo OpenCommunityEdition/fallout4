@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbRadialSelectorGeneratorGeneratorInfo_DefaultStruct {
     typedef signed char _hkBool;
@@ -40,4 +40,4 @@ struct hkbRadialSelectorGenerator_DefaultStruct {
     int m_currentEndpointIndex;  // 0x24
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

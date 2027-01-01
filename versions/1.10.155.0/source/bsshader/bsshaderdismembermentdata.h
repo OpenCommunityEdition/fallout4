@@ -30,7 +30,7 @@ struct Blade {
 
 class BSShaderDismembermentExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSShaderDismembermentExtraData(BSDismember::Blade & abSeveredLimb);
     BSShaderDismembermentExtraData(bool abSeveredLimb);
     virtual ~BSShaderDismembermentExtraData();
@@ -39,7 +39,7 @@ public:
     const unsigned int QHitCount() const;
     const bool QSeveredLimb() const;
     void ChangeHitBone(unsigned int auiIndex, NiNode * apBone);
-    static const BSFixedString & Tag();
+    static const BSFixedString & Tag() { return sTag; }
     static const NiRTTI ms_RTTI;
 private:
     static const BSFixedString sTag;

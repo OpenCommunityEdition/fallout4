@@ -6,7 +6,7 @@ class IDebugText;
 class ObstacleTaskData;
 template <class T> class NiPointer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ClearObstaclesFtor {
     BSContainer::ForEachResult operator()(unsigned int, const NiPointer<BSNavmeshReferenceObstacleArray> &);
@@ -19,4 +19,4 @@ struct DebugTextPrinterFunctor {
     IDebugText * pText;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

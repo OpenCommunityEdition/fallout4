@@ -11,15 +11,10 @@ struct hkInternalClassMember;
 
 class hclScratchBufferDefinition : public hclBufferDefinition {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclScratchBufferDefinition);
     static const hkClass & staticClass();
-    hclScratchBufferDefinition(hkFinishLoadedObjectFlag);
-    hclScratchBufferDefinition();
+    hclScratchBufferDefinition(hkFinishLoadedObjectFlag flag) : hclBufferDefinition(flag), m_triangleIndices(flag) {}
+    hclScratchBufferDefinition() : m_storeNormals(false), m_storeTangentsAndBiTangents(false) {}
     virtual hkBool checkBufferValidity(const hclBuffer *) const;
     void _initBufferLayout();
     static const hkInternalClassMember Members[0];

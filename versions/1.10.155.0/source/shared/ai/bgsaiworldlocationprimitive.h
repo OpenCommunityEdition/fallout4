@@ -2,6 +2,7 @@
 #include "bsmain/bspointerhandle.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgstypeditem.h"
 
 class BGSAIWorldLocation;

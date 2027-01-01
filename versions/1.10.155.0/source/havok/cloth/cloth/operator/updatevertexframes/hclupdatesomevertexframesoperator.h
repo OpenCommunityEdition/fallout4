@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -15,25 +16,23 @@ struct hkInternalClassMember;
 class hclUpdateSomeVertexFramesOperator : public hclOperator {
 public:
     struct Triangle {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         unsigned short m_indices[3];  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclUpdateSomeVertexFramesOperator);
     static const hkClass & staticClass();
-    hclUpdateSomeVertexFramesOperator(hkFinishLoadedObjectFlag);
-    hclUpdateSomeVertexFramesOperator();
+
+    hclUpdateSomeVertexFramesOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_involvedTriangles(flag), m_involvedVertices(flag), m_selectionVertexToInvolvedVertex(flag),
+          m_involvedVertexToNormalID(flag), m_triangleFlips(flag), m_referenceVertices(flag), m_tangentEdgeCosAngle(flag),
+          m_tangentEdgeSinAngle(flag), m_biTangentFlip(flag) {}
+
+    hclUpdateSomeVertexFramesOperator()
+        : hclOperator(HCL_OPERATOR_UPDATE_SOME_VERTEX_FRAMES), m_bufferIdx(0), m_updateNormals(true), m_updateTangents(true),
+          m_updateBiTangents(true) {}
+
     virtual ~hclUpdateSomeVertexFramesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

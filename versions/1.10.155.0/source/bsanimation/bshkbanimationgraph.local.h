@@ -30,22 +30,22 @@ class hkbNode;
 struct BSTObjectArenaScrapAlloc;
 struct hkTaskGraph;
 template <class T, class U, int V> class BSTObjectArena;
-template <class T, class U> class BSTSet;
+template <class T, template <class> class HashPolicy> class BSTSet;
 template <class T, class U> struct BSTTuple;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BShkbAnimationGraphInternal { struct PublishChannelsFunctor; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BShkbAutoScrapTracks {
-    BShkbAutoScrapTracks(const `anonymous-namespace'::BShkbAutoScrapTracks &);
+    BShkbAutoScrapTracks(const BShkbAutoScrapTracks &);
 public:
     BShkbAutoScrapTracks(const hkbCharacter &, const hkbBehaviorGraph &, void *);
     ~BShkbAutoScrapTracks();
     hkbGeneratorOutput::Tracks * QTracks() const;
 private:
-    `anonymous-namespace'::BShkbAutoScrapTracks & operator=(const `anonymous-namespace'::BShkbAutoScrapTracks &);
+    BShkbAutoScrapTracks & operator=(const BShkbAutoScrapTracks &);
     hkbGeneratorOutput::Tracks * pScrapTracks;  // 0x0
     bool bBorrowedMemory;  // 0x8
 };
@@ -83,7 +83,7 @@ private:
     BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> & rEventNameSet;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace BShkbAnimationGraphInternal {
 
@@ -101,7 +101,7 @@ private:
 
 }  // namespace BShkbAnimationGraphInternal
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct iStateReverseSortingFunctor {
     int operator()(const BSTTuple<int, BShkbAnimationGraph::PushediStateInfo> &, const BSTTuple<int, BShkbAnimationGraph::PushediStateInfo> &) const;
@@ -113,18 +113,18 @@ struct iStateComparison {
 
 struct SaveVariablesFunctor {
 private:
-    SaveVariablesFunctor(const `anonymous-namespace'::SaveVariablesFunctor &);
+    SaveVariablesFunctor(const SaveVariablesFunctor &);
 public:
     SaveVariablesFunctor(hkbBehaviorGraph &, IAnimationStreamWrite &);
     ~SaveVariablesFunctor();
     BSContainer::ForEachResult operator()(const BSFixedString &, int) const;
 private:
-    `anonymous-namespace'::SaveVariablesFunctor & operator=(const `anonymous-namespace'::SaveVariablesFunctor &);
+    SaveVariablesFunctor & operator=(const SaveVariablesFunctor &);
     hkbBehaviorGraph & rhkbBehaviorGraph;  // 0x0
     IAnimationStreamWrite & rWriteTo;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class NonTransControllerSyncFunctor {
 public:
@@ -145,7 +145,7 @@ protected:
     unsigned int uiFloatSlots;  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BShkbAnimationGraphLoadScrapper : public BSAnimationGraphLoadScrapper {
     virtual void ScrapLoadDataImpl(IAnimationStreamRead &) const;
@@ -157,4 +157,4 @@ struct CachedBodyInitData {
     hkVector4f AngVel;  // 0x50
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -104,28 +104,28 @@ class MapMarkerData {
 public:
     MapMarkerData();
     ~MapMarkerData();
-    bool Load(TESFile * apFile);
-    void Copy(MapMarkerData * apCopy);
-    bool Compare(MapMarkerData * apCompare);
-    const char * GetLocationName() const;
-    void SetLocationName(const char * apName);
-    const BGSLocalizedString & QLocationFixedString() const;
+    bool Load(TESFile *apFile);
+    void Copy(MapMarkerData *apCopy);
+    bool Compare(MapMarkerData *apCompare);
+    const char *GetLocationName() const;
+    void SetLocationName(const char *apName);
+    const BGSLocalizedString &QLocationFixedString() const;
     bool GetVisible() const;
     void SetVisible(bool abVal);
     bool GetTravelLoc() const;
     void SetTravelLoc(bool abVal);
     bool GetHidden() const;
     void SetHidden(bool abVal);
-    bool GetUseLocName() const;
+    bool GetUseLocName() const { return (cFlags >> 3) & 1; }
     void SetUseLocName(bool abVal);
     MARKER_TYPE GetMarkerType() const;
     void SetMarkerType(MARKER_TYPE aVal);
-    unsigned char GetFlags() const;
-    void SetFlags(unsigned char acFlags);
-    void ResetFlags();
+    unsigned char GetFlags() const { return cFlags; }
+    void SetFlags(unsigned char acFlags) { cFlags = acFlags; }
+    void ResetFlags() { cFlags = cOriginalFlags; }
 private:
-    TESFullName LocationName;  // 0x0
-    unsigned char cFlags;  // 0x10
-    unsigned char cOriginalFlags;  // 0x11
-    unsigned short sType;  // 0x12
+    TESFullName LocationName;
+    unsigned char cFlags;
+    unsigned char cOriginalFlags;
+    unsigned short sType;
 };

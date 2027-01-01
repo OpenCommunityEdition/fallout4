@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -15,14 +16,14 @@ namespace hknpRagdollKeyFrameHierarchyUtility {
 
 struct ControlData {
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    ControlData(hkFinishLoadedObjectFlag);
-    ControlData();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ControlData);
+    ControlData(hkFinishLoadedObjectFlag flag) {}
+
+    ControlData()
+        : m_hierarchyGain(0.17f), m_velocityDamping(0.0f), m_accelerationGain(1.0f), m_velocityGain(0.6f), m_positionGain(0.05f),
+          m_positionMaxLinearVelocity(1.4f), m_positionMaxAngularVelocity(1.8f), m_snapGain(0.1f), m_snapMaxLinearVelocity(0.3f),
+          m_snapMaxAngularVelocity(0.3f), m_snapMaxLinearDistance(0.03f), m_snapMaxAngularDistance(0.1f) {}
+
     hkBool isValid() const;
     static const hkInternalClassMember Members[0];
     float m_hierarchyGain;  // 0x0
@@ -40,12 +41,7 @@ struct ControlData {
 };
 
 struct WorkElem {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(WorkElem);
     hkVector4f m_prevPosition;  // 0x0
     hkQuaternionf m_prevRotation;  // 0x10
     hkVector4f m_prevLinearVelocity;  // 0x20
@@ -53,25 +49,15 @@ struct WorkElem {
 };
 
 struct PoseData {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PoseData);
     hkQsTransformf m_worldFromRoot;  // 0x0
     const hkQsTransformf * m_desiredPoseLocalSpace;  // 0x30
     hknpRagdollKeyFrameHierarchyUtility::WorkElem * m_workElements;  // 0x38
 };
 
 struct RagdollControl {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    RagdollControl();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(RagdollControl);
+    RagdollControl() : m_boneIndexToDataIndexMap(0), m_boneWeights(0) {}
     hknpRagdoll * m_ragdoll;  // 0x0
     hknpWorld * m_rwWorld;  // 0x8
     float m_deltaTime;  // 0x10
@@ -80,12 +66,7 @@ struct RagdollControl {
 };
 
 struct Output {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Output);
     float m_stressSquared;  // 0x0
 };
 

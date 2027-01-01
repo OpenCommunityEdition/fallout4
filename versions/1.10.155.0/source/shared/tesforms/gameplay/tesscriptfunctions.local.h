@@ -24,75 +24,75 @@ template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> class BSScrapArray;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AddToContainerFunctor {
 private:
-    AddToContainerFunctor(const `anonymous-namespace'::AddToContainerFunctor &);
+    AddToContainerFunctor(const AddToContainerFunctor &);
 public:
     AddToContainerFunctor(int, BSScrapArray<CALCED_OBJECT> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddToContainerFunctor & operator=(const `anonymous-namespace'::AddToContainerFunctor &);
+    AddToContainerFunctor &operator=(const AddToContainerFunctor &);
 public:
-    BSScrapArray<CALCED_OBJECT> & rTempCont;  // 0x0
-    int iCount;  // 0x8
+    BSScrapArray<CALCED_OBJECT> &rTempCont;
+    int iCount;
 };
 
 struct AddToRemoveAFunctor {
 private:
-    AddToRemoveAFunctor(const `anonymous-namespace'::AddToRemoveAFunctor &);
+    AddToRemoveAFunctor(const AddToRemoveAFunctor &);
 public:
     AddToRemoveAFunctor(BSTArray<TESForm *, BSTArrayHeapAllocator> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddToRemoveAFunctor & operator=(const `anonymous-namespace'::AddToRemoveAFunctor &);
+    AddToRemoveAFunctor &operator=(const AddToRemoveAFunctor &);
 public:
-    BSTArray<TESForm *, BSTArrayHeapAllocator> & rRemoveA;  // 0x0
+    BSTArray<TESForm *, BSTArrayHeapAllocator> &rRemoveA;
 };
 
 struct CheckFlagFunctor {
 private:
-    CheckFlagFunctor(const `anonymous-namespace'::CheckFlagFunctor &);
+    CheckFlagFunctor(const CheckFlagFunctor &);
 public:
     CheckFlagFunctor(TESObjectREFR &, float &, ScriptLocals &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::CheckFlagFunctor & operator=(const `anonymous-namespace'::CheckFlagFunctor &);
+    CheckFlagFunctor &operator=(const CheckFlagFunctor &);
 public:
-    TESObjectREFR & rRefObject;  // 0x0
-    ScriptLocals & rScriptLocals;  // 0x8
-    float & rReturnValue;  // 0x10
+    TESObjectREFR &rRefObject;
+    ScriptLocals &rScriptLocals;
+    float &rReturnValue;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class GatherDataFunctor {
 public:
-    GatherDataFunctor(TESBoundObject * apObj);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
+    GatherDataFunctor(TESBoundObject *apObj);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
     bool QHasObject() const;
     bool QObjectIsEquipped() const;
     unsigned short QItemCount() const;
 private:
-    TESBoundObject * pObj;  // 0x0
-    bool bHasObject;  // 0x8
-    bool bObjectIsEquipped;  // 0x9
-    unsigned short usCount;  // 0xa
+    TESBoundObject *pObj;
+    bool bHasObject;
+    bool bObjectIsEquipped;
+    unsigned short usCount;
 };
 
 class DisplayInventoryFunctor {
 public:
-    DisplayInventoryFunctor(Actor * apActor, int aiFlags);
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    BSContainer::ForEachResult operator()(const ExtraDataList & arItem);
+    DisplayInventoryFunctor(Actor *apActor, int aiFlags);
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    BSContainer::ForEachResult operator()(const ExtraDataList &arItem);
 private:
-    BSStringT<char, -1, DynamicMemoryManagementPol> OutfitString;  // 0x0
-    Actor * pActor;  // 0x10
-    int iFlags;  // 0x18
+    BSStringT<char, -1, DynamicMemoryManagementPol> OutfitString;
+    Actor *pActor;
+    int iFlags;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class GraphVarTypeQuery : public BSAnimGraphVisit::BShkbVisitor {
 public:
@@ -100,27 +100,27 @@ public:
     hkbVariableInfo::VariableType QType() const;
 private:
     virtual BSAnimGraphVisit::BSVisitControl Visit(hkbNode *);
-    hkbVariableInfo::VariableType TypeInfo;  // 0x18
-    const char * pVarName;  // 0x20
+    hkbVariableInfo::VariableType TypeInfo;
+    const char *pVarName;
 };
 
 struct SetAnimationGraphVarFunctor {
     SetAnimationGraphVarFunctor(const char *, const char *, const char *, const char *);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
-    BSFixedString VarName;  // 0x0
-    const char * pVarVal;  // 0x8
-    const char * pVarValOpt1;  // 0x10
-    const char * pVarValOpt2;  // 0x18
-    bool bSuccessful;  // 0x20
+    BSFixedString VarName;
+    const char *pVarVal;
+    const char *pVarValOpt1;
+    const char *pVarValOpt2;
+    bool bSuccessful;
 };
 
 struct ModifyMapMarkerFunctor {
     ModifyMapMarkerFunctor();
     BSContainer::ForEachResult operator()(TESForm *);
-    BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > MarkersA;  // 0x0
-    int iShowAll;  // 0x20
-    int iTurnOn;  // 0x24
-    int iEnableTravel;  // 0x28
+    BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > MarkersA;
+    int iShowAll;
+    int iTurnOn;
+    int iEnableTravel;
 };
 
-}  // namespace `anonymous-namespace'
+}

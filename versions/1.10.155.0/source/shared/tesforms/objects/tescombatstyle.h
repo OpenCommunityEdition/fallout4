@@ -14,78 +14,78 @@ struct CombatStyleRangedData;
 
 struct CombatStyleGeneralData {
     CombatStyleGeneralData();
-    float fOffensiveMult;  // 0x0
-    float fDefensiveMult;  // 0x4
-    float fGroupOffensiveMult;  // 0x8
-    float fMeleeScoreMult;  // 0xc
-    float fMagicScoreMult;  // 0x10
-    float fRangedScoreMult;  // 0x14
-    float fShoutScoreMult;  // 0x18
-    float fUnarmedScoreMult;  // 0x1c
-    float fStaffScoreMult;  // 0x20
-    float fAvoidThreatChance;  // 0x24
-    float fDodgeThreatChance;  // 0x28
-    float fEvadeThreatChance;  // 0x2c
+    float fOffensiveMult;
+    float fDefensiveMult;
+    float fGroupOffensiveMult;
+    float fMeleeScoreMult;
+    float fMagicScoreMult;
+    float fRangedScoreMult;
+    float fShoutScoreMult;
+    float fUnarmedScoreMult;
+    float fStaffScoreMult;
+    float fAvoidThreatChance;
+    float fDodgeThreatChance;
+    float fEvadeThreatChance;
 };
 
 struct CombatStyleMeleeData {
     CombatStyleMeleeData();
-    float fAttackIncapacitatedMult;  // 0x0
-    float fPowerAttackIncapacitatedMult;  // 0x4
-    float fPowerAttackBlockingMult;  // 0x8
-    float fBashMult;  // 0xc
-    float fBashRecoiledMult;  // 0x10
-    float fBashAttackMult;  // 0x14
-    float fBashPowerAttackMult;  // 0x18
-    float fSpecialAttackMult;  // 0x1c
-    float fBlockWhenIncapacitatedMult;  // 0x20
-    float fAttackWhenIncapacitatedMult;  // 0x24
+    float fAttackIncapacitatedMult;
+    float fPowerAttackIncapacitatedMult;
+    float fPowerAttackBlockingMult;
+    float fBashMult;
+    float fBashRecoiledMult;
+    float fBashAttackMult;
+    float fBashPowerAttackMult;
+    float fSpecialAttackMult;
+    float fBlockWhenIncapacitatedMult;
+    float fAttackWhenIncapacitatedMult;
 };
 
 struct CombatStyleRangedData {
     CombatStyleRangedData();
-    float fAccuracyMult;  // 0x0
+    float fAccuracyMult;
 };
 
 struct CombatStyleCloseRangeData {
     CombatStyleCloseRangeData();
-    float fCircleMult;  // 0x0
-    float fFallbackMult;  // 0x4
-    float fFlankDistanceMult;  // 0x8
-    float fStalkTimeMult;  // 0xc
-    float fChargeDistanceMult;  // 0x10
-    float fFlipThrowProbability;  // 0x14
-    float fSprintChargeProbability;  // 0x18
-    float fSideswipeProbability;  // 0x1c
-    float fDisengageProbability;  // 0x20
-    unsigned int iThrowMaxTargets;  // 0x24
-    float fFlankVarianceMult;  // 0x28
+    float fCircleMult;
+    float fFallbackMult;
+    float fFlankDistanceMult;
+    float fStalkTimeMult;
+    float fChargeDistanceMult;
+    float fFlipThrowProbability;
+    float fSprintChargeProbability;
+    float fSideswipeProbability;
+    float fDisengageProbability;
+    unsigned int iThrowMaxTargets;
+    float fFlankVarianceMult;
 };
 
 struct CombatStyleLongRangeData {
     CombatStyleLongRangeData();
-    float fStrafeMult;  // 0x0
-    float fAdjustRangeMult;  // 0x4
-    float fCrouchMult;  // 0x8
-    float fWaitMult;  // 0xc
-    float fRangeMult;  // 0x10
+    float fStrafeMult;
+    float fAdjustRangeMult;
+    float fCrouchMult;
+    float fWaitMult;
+    float fRangeMult;
 };
 
 struct CombatStyleCoverData {
     CombatStyleCoverData();
-    float fCoverSearchDistanceMult;  // 0x0
+    float fCoverSearchDistanceMult;
 };
 
 struct CombatStyleFlightData {
     CombatStyleFlightData();
-    float fHoverChance;  // 0x0
-    float fDiveBombChance;  // 0x4
-    float fGroundAttackChance;  // 0x8
-    float fHoverTimeMult;  // 0xc
-    float fGroundAttackTimeMult;  // 0x10
-    float fPerchAttackChance;  // 0x14
-    float fPerchAttackTimeMult;  // 0x18
-    float fFlyingAttackChance;  // 0x1c
+    float fHoverChance;
+    float fDiveBombChance;
+    float fGroundAttackChance;
+    float fHoverTimeMult;
+    float fGroundAttackTimeMult;
+    float fPerchAttackChance;
+    float fPerchAttackTimeMult;
+    float fFlyingAttackChance;
 };
 
 class TESCombatStyle : public TESForm {
@@ -99,28 +99,28 @@ public:
     };
     TESCombatStyle();
     virtual ~TESCombatStyle();
-    static TESCombatStyle * GetDefaultCombatStyle();
+    static TESCombatStyle *GetDefaultCombatStyle();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
-    const CombatStyleGeneralData * QGeneralData();
-    const CombatStyleMeleeData * QMeleeData();
-    const CombatStyleRangedData * QRangedData();
-    const CombatStyleCloseRangeData * QCloseRangeData();
-    const CombatStyleLongRangeData * QLongRangeData();
-    const CombatStyleCoverData * QCoverData();
-    const CombatStyleFlightData * QFlightData();
-    float QOffensiveMult() const;
-    float QDefensiveMult() const;
-    float QGroupOffensiveMult() const;
-    float QAvoidThreatChance() const;
-    float QDodgeThreatChance() const;
-    float QEvadeThreatChance() const;
-    float QMeleeScoreMult() const;
-    float QRangedScoreMult() const;
-    float QMagicScoreMult() const;
-    float QShoutScoreMult() const;
-    float QUnarmedScoreMult() const;
-    float QStaffScoreMult() const;
+    virtual bool Load(TESFile *apFile);
+    const CombatStyleGeneralData *QGeneralData() { return &GeneralData; }
+    const CombatStyleMeleeData *QMeleeData() { return &MeleeData; }
+    const CombatStyleRangedData *QRangedData() { return &RangedData; }
+    const CombatStyleCloseRangeData *QCloseRangeData() { return &CloseRangeData; }
+    const CombatStyleLongRangeData *QLongRangeData() { return &LongRangeData; }
+    const CombatStyleCoverData *QCoverData() { return &CoverData; }
+    const CombatStyleFlightData *QFlightData() { return &FlightData; }
+    float QOffensiveMult() const { return GeneralData.fOffensiveMult; }
+    float QDefensiveMult() const { return GeneralData.fDefensiveMult; }
+    float QGroupOffensiveMult() const { return GeneralData.fGroupOffensiveMult; }
+    float QAvoidThreatChance() const { return GeneralData.fAvoidThreatChance; }
+    float QDodgeThreatChance() const { return GeneralData.fDodgeThreatChance; }
+    float QEvadeThreatChance() const { return GeneralData.fEvadeThreatChance; }
+    float QMeleeScoreMult() const { return GeneralData.fMeleeScoreMult; }
+    float QRangedScoreMult() const { return GeneralData.fRangedScoreMult; }
+    float QMagicScoreMult() const { return GeneralData.fMagicScoreMult; }
+    float QShoutScoreMult() const { return GeneralData.fShoutScoreMult; }
+    float QUnarmedScoreMult() const { return GeneralData.fUnarmedScoreMult; }
+    float QStaffScoreMult() const { return GeneralData.fStaffScoreMult; }
     void SetOffensiveMult(float);
     void SetDefensiveMult(float);
     void SetGroupOffensiveMult(float);
@@ -133,16 +133,16 @@ public:
     void SetShoutScoreMult(float);
     void SetUnarmedScoreMult(float);
     void SetStaffScoreMult(float);
-    float QAttackIncapacitatedMult() const;
-    float QAttackWhenIncapacitatedMult() const;
-    float QPowerAttackIncapacitatedMult() const;
-    float QPowerAttackBlockingMult() const;
-    float QBashMult() const;
-    float QBashRecoiledMult() const;
-    float QBashAttackMult() const;
-    float QBashPowerAttackMult() const;
-    float QBlockWhenIncapacitatedMult() const;
-    float QSpecialAttackMult() const;
+    float QAttackIncapacitatedMult() const { return MeleeData.fAttackIncapacitatedMult; }
+    float QAttackWhenIncapacitatedMult() const { return MeleeData.fAttackWhenIncapacitatedMult; }
+    float QPowerAttackIncapacitatedMult() const { return MeleeData.fPowerAttackIncapacitatedMult; }
+    float QPowerAttackBlockingMult() const { return MeleeData.fPowerAttackBlockingMult; }
+    float QBashMult() const { return MeleeData.fBashMult; }
+    float QBashRecoiledMult() const { return MeleeData.fBashRecoiledMult; }
+    float QBashAttackMult() const { return MeleeData.fBashAttackMult; }
+    float QBashPowerAttackMult() const { return MeleeData.fBashPowerAttackMult; }
+    float QBlockWhenIncapacitatedMult() const { return MeleeData.fBlockWhenIncapacitatedMult; }
+    float QSpecialAttackMult() const { return MeleeData.fSpecialAttackMult; }
     void SetAttackIncapacitatedMult(float);
     void SetAttackWhenIncapacitatedMult(float);
     void SetPowerAttackIncapacitatedMult(float);
@@ -153,19 +153,19 @@ public:
     void SetBashPowerAttackMult(float);
     void SetBlockWhenIncapacitatedMult(float);
     void SetSpecialAttackMult(float);
-    float QAccuracyMult() const;
+    float QAccuracyMult() const { return RangedData.fAccuracyMult; }
     void SetAccuracyMult(float);
-    float QCircleMult() const;
-    float QFallbackMult() const;
-    float QFlankDistanceMult() const;
-    float QFlankVarianceMult() const;
-    float QStalkTimeMult() const;
-    float QChargeDistanceMult() const;
-    float QFlipThrowProbability() const;
-    float QSprintChargeProbability() const;
-    float QSideswipeProbability() const;
-    float QDisengageProbability() const;
-    unsigned int QThrowMaxTargets() const;
+    float QCircleMult() const { return CloseRangeData.fCircleMult; }
+    float QFallbackMult() const { return CloseRangeData.fFallbackMult; }
+    float QFlankDistanceMult() const { return CloseRangeData.fFlankDistanceMult; }
+    float QFlankVarianceMult() const { return CloseRangeData.fFlankVarianceMult; }
+    float QStalkTimeMult() const { return CloseRangeData.fStalkTimeMult; }
+    float QChargeDistanceMult() const { return CloseRangeData.fChargeDistanceMult; }
+    float QFlipThrowProbability() const { return CloseRangeData.fFlipThrowProbability; }
+    float QSprintChargeProbability() const { return CloseRangeData.fSprintChargeProbability; }
+    float QSideswipeProbability() const { return CloseRangeData.fSideswipeProbability; }
+    float QDisengageProbability() const { return CloseRangeData.fDisengageProbability; }
+    unsigned int QThrowMaxTargets() const { return CloseRangeData.iThrowMaxTargets; }
     void SetCircleMult(float);
     void SetFallbackMult(float);
     void SetFlankDistanceMult(float);
@@ -177,26 +177,26 @@ public:
     void SetSideswipeProbability(float);
     void SetDisengageProbability(float);
     void SetThrowMaxTargets(unsigned int);
-    float QStrafeMult() const;
-    float QAdjustRangeMult() const;
-    float QCrouchMult() const;
-    float QWaitMult() const;
-    float QRangeMult() const;
+    float QStrafeMult() const { return LongRangeData.fStrafeMult; }
+    float QAdjustRangeMult() const { return LongRangeData.fAdjustRangeMult; }
+    float QCrouchMult() const { return LongRangeData.fCrouchMult; }
+    float QWaitMult() const { return LongRangeData.fWaitMult; }
+    float QRangeMult() const { return LongRangeData.fRangeMult; }
     void SetStrafeMult(float);
     void SetAdjustRangeMult(float);
     void SetCrouchMult(float);
     void SetWaitMult(float);
     void SetRangeMult(float);
-    float QCoverSearchDistanceMult() const;
+    float QCoverSearchDistanceMult() const { return CoverData.fCoverSearchDistanceMult; }
     void SetCoverSearchDistanceMult(float);
-    float QHoverChance() const;
-    float QDiveBombChance() const;
-    float QGroundAttackChance() const;
-    float QHoverTimeMult() const;
-    float QGroundAttackTimeMult() const;
-    float QPerchAttackChance() const;
-    float QPerchAttackTimeMult() const;
-    float QFlyingAttackChance() const;
+    float QHoverChance() const { return FlightData.fHoverChance; }
+    float QDiveBombChance() const { return FlightData.fDiveBombChance; }
+    float QGroundAttackChance() const { return FlightData.fGroundAttackChance; }
+    float QHoverTimeMult() const { return FlightData.fHoverTimeMult; }
+    float QGroundAttackTimeMult() const { return FlightData.fGroundAttackTimeMult; }
+    float QPerchAttackChance() const { return FlightData.fPerchAttackChance; }
+    float QPerchAttackTimeMult() const { return FlightData.fPerchAttackTimeMult; }
+    float QFlyingAttackChance() const { return FlightData.fFlyingAttackChance; }
     void SetHoverChance(float);
     void SetDiveBombChance(float);
     void SetGroundAttackChance(float);
@@ -205,18 +205,18 @@ public:
     void SetPerchAttackChance(float);
     void SetPerchAttackTimeMult(float);
     void SetFlyingAttackChance(float);
-    bool QFlag(unsigned int auiFlags) const;
-    unsigned int QFlags() const;
+    bool QFlag(unsigned int auiFlags) const { return (uiFlags & auiFlags) != 0; }
+    unsigned int QFlags() const { return uiFlags; }
     void SetFlag(unsigned int, bool);
-    void DisplayDebugText(IDebugText * apDebugText);
-    static const unsigned int uiTypeID;
+    void DisplayDebugText(IDebugText *apDebugText);
+    static const unsigned int uiTypeID = CSTY_ID;
 private:
-    CombatStyleGeneralData GeneralData;  // 0x20
-    CombatStyleMeleeData MeleeData;  // 0x50
-    CombatStyleRangedData RangedData;  // 0x78
-    CombatStyleCloseRangeData CloseRangeData;  // 0x7c
-    CombatStyleLongRangeData LongRangeData;  // 0xa8
-    CombatStyleCoverData CoverData;  // 0xbc
-    CombatStyleFlightData FlightData;  // 0xc0
-    unsigned int uiFlags;  // 0xe0
+    CombatStyleGeneralData GeneralData;
+    CombatStyleMeleeData MeleeData;
+    CombatStyleRangedData RangedData;
+    CombatStyleCloseRangeData CloseRangeData;
+    CombatStyleLongRangeData LongRangeData;
+    CombatStyleCoverData CoverData;
+    CombatStyleFlightData FlightData;
+    unsigned int uiFlags;
 };

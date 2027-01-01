@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -23,12 +24,7 @@ public:
         STATE_TO_ANIMATION,
         STATE_TO_SIMULATION,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclAntiPinchConstraintInstanceData);
     hclAntiPinchConstraintInstanceData(const hclSimClothInstance *, const hclAntiPinchConstraintSet *);
     void step(float);
     hkArray<float, hkContainerHeapAllocator> m_maxDistance;  // 0x10
@@ -40,27 +36,17 @@ public:
 class hclAntiPinchConstraintSet : public hclConstraintSet {
 public:
     struct PerParticle {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PerParticle);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         unsigned short m_particleIndex;  // 0x0
         unsigned short m_referenceVertex;  // 0x2
     };
     typedef hkEnum<hclAntiPinchConstraintInstanceData::State, unsigned char> TransitionState;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclAntiPinchConstraintSet);
     static const hkClass & staticClass();
-    hclAntiPinchConstraintSet(hkFinishLoadedObjectFlag);
-    hclAntiPinchConstraintSet();
+    hclAntiPinchConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_perParticleData(flag) {}
+    hclAntiPinchConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_ANTI_PINCH) {}
     virtual ~hclAntiPinchConstraintSet();
     virtual hkReferencedObject * createInstanceData(const hclSimClothInstance *) const;
     virtual hkBool spuSupported(const hclSimClothInstance *) const;

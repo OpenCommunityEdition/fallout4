@@ -1,81 +1,494 @@
 #pragma once
+#include <emmintrin.h>
+#include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bssafesleep.h"
+#include "bscore/bstobjectarena.h"
 #include "bsresource/bsresourceconstants.h"
+#include "bsresource/bsresourceentry.h"
 
-class BSSafeSleep;
-namespace BSResource { struct DAP; struct ID; template <class T, class U> class Entry; }
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsresource\\BSResourceEntryCache.h"
 
 namespace BSResource {
 
+// Where the tables of the caches are allocated.
 struct DAP {
-    static void * Allocate(unsigned int auiSize);
-    static void Deallocate(void * apPtr);
+    static void *Allocate(unsigned int auiSize);
+    static void Deallocate(void *apPtr);
 };
 
 enum EntryCacheTryReleaseResult {
     ECTRR_SUCCESS,
     ECTRR_NO_LOCK,
     ECTRR_NO_RELEASE,
-    ECTRR_NOT_FOUND,
+    ECTRR_NOT_FOUND
 };
 
-template <class T, class U, class V, int W>
+template <class T, class Args, class AllocPolicy, int INITIAL_SIZE>
 struct EntryCacheTraits {
-    typedef BSResource::Entry<T, U> EntryType;
-    typedef BSResource::DAP AllocPol;
+    typedef Entry<T, Args> EntryType;
+    typedef AllocPolicy AllocPol;
     typedef T RDataType;
+
+    static const unsigned int InitialSizeC = INITIAL_SIZE;
 };
 
-template <class T>
+// The entries of a database by their names: a hash table with open addressing. Ctrl is its lock: the number of readers, or WRITE_MARK.
+// A removed entry leaves a tombstone, which a search steps over.
+template <class Traits>
 class REntryCache {
-    // TODO typedef BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> EntryType
+    typedef typename Traits::EntryType EntryType;
+
 public:
-    typedef BSResource::DAP AllocPol;
-    // TODO typedef DEPENDENT RDataType
-    // TODO typedef BSTObjectArena<BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> *, BSTObjectArenaScrapAlloc, 128> ArenaType
-    // TODO NoOpFunctor: void NoOpFunctor(const BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> &)
-    // TODO QTombstone: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * QTombstone()
+    typedef typename Traits::AllocPol AllocPol;
+    typedef typename Traits::RDataType RDataType;
+    typedef BSTObjectArena<EntryType *, BSTObjectArenaScrapAlloc, 128> ArenaType;
+
 private:
-    void AcquireReadCtrl(BSSafeSleep & arSleeper);
-    bool TryAcquireReadCtrl();
-    void ReleaseReadCtrl();
-    bool TryAcquireWriteOrResetCtrl(BSSafeSleep & arSleeper);
-    bool TryAcquireWriteOrResetCtrl();
-    void AcquireWriteCtrl(BSSafeSleep & arSleeper);
-    void ReleaseWriteCtrl();
-    // TODO AcquireIfAvailImpl: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireIfAvailImpl(const BSResource::ID &)
-    // TODO AcquireIfAvailOrBusyImpl: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireIfAvailOrBusyImpl(const BSResource::ID &)
-    // TODO AcquireIfExistImpl: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireIfExistImpl(const BSResource::ID &)
-    BSResource::ResourceState PollStateImpl(const BSResource::ID & arID) const;
+    static void NoOpFunctor(const EntryType &) {}
+
+    static EntryType *QTombstone() {
+        static unsigned char deadbeef[] = {0xde, 0xad, 0xbe, 0xef};
+        return reinterpret_cast<EntryType *>(deadbeef);
+    }
+
+    void AcquireReadCtrl(BSSafeSleep &arSleeper) {
+        unsigned int uiExpect = Ctrl.Get() & COUNT_MASK;
+        unsigned int uiSeen;
+        while ((uiSeen = Ctrl.CAS(uiExpect, uiExpect + 1)) != uiExpect) {
+            if (uiSeen & WRITE_MARK) {
+                arSleeper.Sleep();
+                uiExpect = Ctrl.Get();
+            } else {
+                uiExpect = uiSeen;
+            }
+            uiExpect &= COUNT_MASK;
+        }
+    }
+
+    bool TryAcquireReadCtrl() {
+        unsigned int uiExpect = Ctrl.Get() & COUNT_MASK;
+        return Ctrl.CAS(uiExpect, uiExpect + 1) == uiExpect;
+    }
+
+    void ReleaseReadCtrl() {
+        BSASSERT(118, Ctrl.Get() != 0 && Ctrl.Get() <= COUNT_MASK, "Bad control count.");
+        --Ctrl;
+    }
+
+    // For the only reader: makes it the writer. If there are others it is no reader any more either.
+    bool TryAcquireWriteOrResetCtrl() {
+        BSASSERT(132, Ctrl.Get() != 0, "Bad control count.");
+        bool bResult = Ctrl.CAS(1, WRITE_MARK) == 1;
+        if (!bResult)
+            --Ctrl;
+        else
+            _mm_mfence();
+        return bResult;
+    }
+
+    bool TryAcquireWriteOrResetCtrl(BSSafeSleep &arSleeper) {
+        bool bResult = TryAcquireWriteOrResetCtrl();
+        if (!bResult)
+            arSleeper.Sleep();
+        return bResult;
+    }
+
+    void AcquireWriteCtrl(BSSafeSleep &arSleeper) {
+        while (Ctrl.CAS(0, WRITE_MARK) != 0)
+            arSleeper.Sleep();
+        _mm_mfence();
+    }
+
+    void ReleaseWriteCtrl() {
+        BSASSERT(177, Ctrl.Get() == WRITE_MARK, "Bad control value.");
+        _mm_mfence();
+        Ctrl.AtomicSet(0);
+    }
+
+    template <class FunctorType>
+    void ForEachImpl(const FunctorType &aFunctor) const;
+    EntryType *AcquireIfAvailImpl(const ID &arID) const;
+    EntryType *AcquireIfAvailOrBusyImpl(const ID &arID) const;
+    EntryType *AcquireIfExistImpl(const ID &arID) const;
+    ResourceState PollStateImpl(const ID &arID) const;
+
 public:
     REntryCache();
     ~REntryCache();
-    unsigned int QSize() const;
-    // TODO Acquire: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * Acquire(const BSResource::ID &)
-    // TODO AcquireIfAvail: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireIfAvail(const BSResource::ID &)
-    // TODO AcquireIfAvailOrBusy: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireIfAvailOrBusy(const BSResource::ID &)
-    // TODO AcquireIfExist: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireIfExist(const BSResource::ID &)
-    // TODO AcquireFresh: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * AcquireFresh(const BSResource::ID &)
-    // TODO Remove: void Remove(const BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> *)
-    void Remove(const BSResource::ID & apEntry);
-    BSResource::ResourceState PollState(const BSResource::ID & arID);
+
+    unsigned int QSize() const { return Active; }
+
+    template <class FunctorType>
+    void ForEach(const FunctorType &aFunctor);
+
+    // The entry with a reference for the caller. If there is none yet it is made, and aOnCreate is called with it.
+    template <class FunctorType>
+    EntryType *Acquire(const ID &arID, const FunctorType &aOnCreate);
+    EntryType *Acquire(const ID &arID) { return Acquire(arID, NoOpFunctor); }
+    EntryType *AcquireIfAvail(const ID &arID);
+    EntryType *AcquireIfAvailOrBusy(const ID &arID);
+    EntryType *AcquireIfExist(const ID &arID);
+    // Puts a new entry, which its maker fills, into the place of the name.
+    EntryType *AcquireFresh(const ID &arID);
+
+    template <class FunctorType>
+    EntryCacheTryReleaseResult TryRelease(EntryType *apEntry, const FunctorType &aReleaseFunctor, bool abWait);
+    void Remove(const EntryType *apEntry);
+    void Remove(const ID &arID);
+    ResourceState PollState(const ID &arID);
     void Clear();
-    // TODO Create: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * Create(const BSResource::ID &, unsigned int)
-    // TODO Create: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * Create(const BSResource::ID &)
-    // TODO Destroy: void Destroy(BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> *)
-    // TODO Search: BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> ** Search(const BSResource::ID &, const BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> * const)
-    // TODO AddToFreshTable: void AddToFreshTable(BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> **, unsigned int, BSResource::Entry<DEPENDENT, BSResource::EntryDBTraits<DEPENDENT, BSResource::EntryDB<DEPENDENT> >::CArgs> *)
+
+    EntryType *Create(const ID &arID) { return new EntryType(arID); }
+    EntryType *Create(const ID &arID, unsigned int auiInitialCtrl) { return new EntryType(arID, auiInitialCtrl); }
+    void Destroy(EntryType *apEntry) { delete apEntry; }
+
 private:
+    EntryType **Search(const ID &arID, const EntryType *const apTombstone) const;
+    static void AddToFreshTable(EntryType **appTable, unsigned int auiTableSize, EntryType *apEntry);
     void RemoveTombstones();
-    static const unsigned int COUNT_MASK;
-    static const unsigned int WRITE_MARK;
-    // TODO ppTable: its type differs between instantiations, such as ?
+
+    static const unsigned int COUNT_MASK = 0x7fffffff;
+    static const unsigned int WRITE_MARK = 0x80000000;
+
     BSTAtomicValue<volatile unsigned int> Ctrl;
+    EntryType **ppTable;
     unsigned int TableSize;
     unsigned int TombstoneCount;
     unsigned int Active;
     unsigned int MaxActive;
     unsigned int Misses;
 };
+
+template <class Traits>
+template <class FunctorType>
+void REntryCache<Traits>::ForEachImpl(const FunctorType &aFunctor) const {
+    for (unsigned int i = 0; i < TableSize; ++i) {
+        if (ppTable[i] && ppTable[i] != QTombstone() && ppTable[i]->ReplicateIfAvailable())
+            aFunctor(ppTable[i]->QNameID(), ppTable[i]);
+    }
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfAvailImpl(const ID &arID) const {
+    EntryType *pResult = 0;
+    EntryType **ppEntry = Search(arID, QTombstone());
+    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID)
+        pResult = (*ppEntry)->ReplicateIfAvailable();
+    return pResult;
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfAvailOrBusyImpl(const ID &arID) const {
+    EntryType *pResult = 0;
+    EntryType **ppEntry = Search(arID, QTombstone());
+    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID)
+        pResult = (*ppEntry)->ReplicateIfAvailableOrBusy();
+    return pResult;
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfExistImpl(const ID &arID) const {
+    EntryType *pResult = 0;
+    EntryType **ppEntry = Search(arID, QTombstone());
+    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID) {
+        pResult = (*ppEntry)->Replicate();
+        _mm_mfence();
+    }
+    return pResult;
+}
+
+template <class Traits>
+ResourceState REntryCache<Traits>::PollStateImpl(const ID &arID) const {
+    ResourceState eResult = RS_NOT_SEEN;
+    EntryType **ppEntry = Search(arID, QTombstone());
+    if (ppEntry && *ppEntry && *ppEntry != QTombstone() && (*ppEntry)->QNameID() == arID)
+        eResult = static_cast<ResourceState>((*ppEntry)->QCtrl() & RS_MASK);
+    return eResult;
+}
+
+template <class Traits>
+REntryCache<Traits>::REntryCache() :
+    Ctrl(0),
+    ppTable(static_cast<EntryType **>(AllocPol::Allocate(Traits::InitialSizeC * sizeof(EntryType *)))),
+    TableSize(Traits::InitialSizeC),
+    TombstoneCount(0),
+    Active(0),
+    MaxActive(16),
+    Misses(0) {
+    BSASSERT(342, ppTable, "Failed to allocate table.");
+    memset(ppTable, 0, Traits::InitialSizeC * sizeof(EntryType *));
+}
+
+template <class Traits>
+REntryCache<Traits>::~REntryCache() {
+    Clear();
+    AllocPol::Deallocate(ppTable);
+}
+
+template <class Traits>
+template <class FunctorType>
+void REntryCache<Traits>::ForEach(const FunctorType &aFunctor) {
+    BSSafeSleep sleeper;
+    AcquireReadCtrl(sleeper);
+    ForEachImpl(aFunctor);
+    ReleaseReadCtrl();
+}
+
+template <class Traits>
+template <class FunctorType>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::Acquire(const ID &arID, const FunctorType &aOnCreate) {
+    EntryType *pResult = 0;
+    BSSafeSleep sleeper;
+    do {
+        AcquireReadCtrl(sleeper);
+        EntryType **ppEntry = Search(arID, QTombstone());
+        unsigned int uiTombstones = ppEntry && *ppEntry == QTombstone() ? 1 : 0;
+        if (ppEntry && !uiTombstones && *ppEntry) {
+            pResult = (*ppEntry)->Replicate();
+            _mm_mfence();
+            ReleaseReadCtrl();
+        } else if (ppEntry && Active + 1 < MaxActive) {
+            if (TryAcquireWriteOrResetCtrl(sleeper)) {
+                pResult = Create(arID);
+                aOnCreate(*pResult);
+                if (TableSize > 32 && TombstoneCount > TableSize / 2) {
+                    RemoveTombstones();
+                    AddToFreshTable(ppTable, TableSize, pResult);
+                } else {
+                    *ppEntry = pResult;
+                    BSASSERT(453, TombstoneCount != 0 || uiTombstones == 0, "Tombstone count corrupted.");
+                    TombstoneCount -= uiTombstones;
+                }
+                ++Active;
+                ++Misses;
+                ReleaseWriteCtrl();
+            }
+        } else if (TryAcquireWriteOrResetCtrl(sleeper)) {
+            unsigned int uiNewSize = TableSize * 2;
+            EntryType **ppNewTable = static_cast<EntryType **>(AllocPol::Allocate(uiNewSize * sizeof(EntryType *)));
+            memset(ppNewTable, 0, uiNewSize * sizeof(EntryType *));
+            for (unsigned int i = 0; i < TableSize; ++i) {
+                if (ppTable[i] && ppTable[i] != QTombstone())
+                    AddToFreshTable(ppNewTable, uiNewSize, ppTable[i]);
+            }
+            pResult = Create(arID);
+            aOnCreate(*pResult);
+            AddToFreshTable(ppNewTable, uiNewSize, pResult);
+            AllocPol::Deallocate(ppTable);
+            ppTable = ppNewTable;
+            TableSize = uiNewSize;
+            TombstoneCount = 0;
+            unsigned int uiNewMaxActive = uiNewSize * 2 / 3;
+            MaxActive = uiNewMaxActive < 16 ? 16 : uiNewMaxActive;
+            ++Active;
+            ++Misses;
+            ReleaseWriteCtrl();
+        }
+    } while (!pResult);
+    return pResult;
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfAvail(const ID &arID) {
+    BSSafeSleep sleeper;
+    AcquireReadCtrl(sleeper);
+    EntryType *pResult = AcquireIfAvailImpl(arID);
+    ReleaseReadCtrl();
+    return pResult;
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfAvailOrBusy(const ID &arID) {
+    BSSafeSleep sleeper;
+    AcquireReadCtrl(sleeper);
+    EntryType *pResult = AcquireIfAvailOrBusyImpl(arID);
+    ReleaseReadCtrl();
+    return pResult;
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireIfExist(const ID &arID) {
+    BSSafeSleep sleeper;
+    AcquireReadCtrl(sleeper);
+    EntryType *pResult = AcquireIfExistImpl(arID);
+    ReleaseReadCtrl();
+    return pResult;
+}
+
+template <class Traits>
+typename REntryCache<Traits>::EntryType *REntryCache<Traits>::AcquireFresh(const ID &arID) {
+    EntryType *pResult = 0;
+    BSSafeSleep sleeper;
+    do {
+        AcquireReadCtrl(sleeper);
+        EntryType **ppEntry = Search(arID, QTombstone());
+        if (ppEntry) {
+            EntryType *pOld = *ppEntry;
+            unsigned int uiTombstones = pOld == QTombstone() ? 1 : 0;
+            if (TryAcquireWriteOrResetCtrl(sleeper)) {
+                pResult = Create(arID, static_cast<unsigned int>(RS_DATA_LOCKED) | RS_LOADING);
+                *ppEntry = pResult;
+                BSASSERT(593, TombstoneCount != 0 || uiTombstones == 0, "Tombstone count corrupted.");
+                TombstoneCount -= uiTombstones;
+                if (uiTombstones || !pOld)
+                    ++Active;
+                ReleaseWriteCtrl();
+            }
+        } else if (TryAcquireWriteOrResetCtrl(sleeper)) {
+            unsigned int uiNewSize = TableSize * 2;
+            EntryType **ppNewTable = static_cast<EntryType **>(AllocPol::Allocate(uiNewSize * sizeof(EntryType *)));
+            memset(ppNewTable, 0, uiNewSize * sizeof(EntryType *));
+            for (unsigned int i = 0; i < TableSize; ++i) {
+                if (ppTable[i] && ppTable[i] != QTombstone())
+                    AddToFreshTable(ppNewTable, uiNewSize, ppTable[i]);
+            }
+            pResult = Create(arID, static_cast<unsigned int>(RS_DATA_LOCKED) | RS_LOADING);
+            AddToFreshTable(ppNewTable, uiNewSize, pResult);
+            AllocPol::Deallocate(ppTable);
+            ppTable = ppNewTable;
+            TableSize = uiNewSize;
+            TombstoneCount = 0;
+            ++Active;
+            ++Misses;
+            ReleaseWriteCtrl();
+        }
+    } while (!pResult);
+    return pResult;
+}
+
+template <class Traits>
+template <class FunctorType>
+EntryCacheTryReleaseResult REntryCache<Traits>::TryRelease(EntryType *apEntry, const FunctorType &aReleaseFunctor, bool abWait) {
+    BSSafeSleep sleeper;
+    while (Ctrl.CAS(0, WRITE_MARK) != 0) {
+        if (!abWait)
+            return ECTRR_NO_LOCK;
+        sleeper.Sleep();
+    }
+    _mm_mfence();
+
+    EntryCacheTryReleaseResult eResult = ECTRR_NO_RELEASE;
+    if (aReleaseFunctor(apEntry->QNameID(), apEntry->QData()) && apEntry->CASCtrl(RS_RELEASING, RS_DESTROYING) == RS_RELEASING) {
+        eResult = ECTRR_NOT_FOUND;
+        unsigned int uiMask = TableSize - 1;
+        unsigned int uiIndex = apEntry->QNameID().QFile() & uiMask;
+        unsigned int uiLeft = TableSize;
+        do {
+            EntryType *pEntry = ppTable[uiIndex];
+            if (pEntry == apEntry) {
+                ppTable[uiIndex] = QTombstone();
+                ++TombstoneCount;
+                --Active;
+                eResult = ECTRR_SUCCESS;
+                break;
+            }
+            if (!pEntry)
+                uiLeft = 1;
+            else
+                uiIndex = (uiIndex * 5 + 1) & uiMask;
+        } while (--uiLeft);
+    }
+    ReleaseWriteCtrl();
+    return eResult;
+}
+
+template <class Traits>
+void REntryCache<Traits>::Remove(const EntryType *apEntry) {
+    BSSafeSleep sleeper;
+    AcquireWriteCtrl(sleeper);
+    EntryType **ppEntry = Search(apEntry->QNameID(), QTombstone());
+    if (ppEntry && *ppEntry == apEntry) {
+        *ppEntry = QTombstone();
+        ++TombstoneCount;
+        --Active;
+        if (TableSize > 32 && TombstoneCount > TableSize / 2)
+            RemoveTombstones();
+    }
+    ReleaseWriteCtrl();
+}
+
+template <class Traits>
+ResourceState REntryCache<Traits>::PollState(const ID &arID) {
+    BSSafeSleep sleeper;
+    AcquireReadCtrl(sleeper);
+    ResourceState eResult = PollStateImpl(arID);
+    ReleaseReadCtrl();
+    return eResult;
+}
+
+template <class Traits>
+void REntryCache<Traits>::Clear() {
+    BSSafeSleep sleeper;
+    AcquireWriteCtrl(sleeper);
+    for (unsigned int i = 0; i < TableSize; ++i)
+        ppTable[i] = 0;
+    TombstoneCount = 0;
+    Active = 0;
+    ReleaseWriteCtrl();
+}
+
+// The place of the entry with this name, or else the place where it can go; 0 if the table is full.
+template <class Traits>
+typename REntryCache<Traits>::EntryType **REntryCache<Traits>::Search(const ID &arID, const EntryType *const apTombstone) const {
+    EntryType **ppResult = 0;
+    unsigned int uiMask = TableSize - 1;
+    unsigned int uiIndex = arID.QFile() & uiMask;
+    unsigned int uiLeft = TableSize;
+    do {
+        EntryType **ppEntry = ppTable + uiIndex;
+        if (!*ppEntry) {
+            if (!ppResult)
+                ppResult = ppEntry;
+            uiLeft = 1;
+        } else if (*ppEntry == apTombstone) {
+            if (!ppResult)
+                ppResult = ppEntry;
+            uiIndex = (uiIndex * 5 + 1) & uiMask;
+        } else if ((*ppEntry)->QNameID() == arID) {
+            ppResult = ppEntry;
+            uiLeft = 1;
+        } else {
+            uiIndex = (uiIndex * 5 + 1) & uiMask;
+        }
+    } while (--uiLeft);
+    return ppResult;
+}
+
+template <class Traits>
+void REntryCache<Traits>::AddToFreshTable(EntryType **appTable, unsigned int auiTableSize, EntryType *apEntry) {
+    unsigned int uiMask = auiTableSize - 1;
+    unsigned int uiIndex = apEntry->QNameID().QFile() & uiMask;
+    unsigned int uiLeft = uiMask;
+    do {
+        if (!appTable[uiIndex]) {
+            appTable[uiIndex] = apEntry;
+            uiLeft = 1;
+        } else {
+            uiIndex = (uiIndex * 5 + 1) & uiMask;
+        }
+    } while (--uiLeft);
+}
+
+template <class Traits>
+void REntryCache<Traits>::RemoveTombstones() {
+    if (Active) {
+        ArenaType entries;
+        for (unsigned int i = 0; i < TableSize; ++i) {
+            if (ppTable[i] && ppTable[i] != QTombstone())
+                entries.Add(ppTable[i]);
+        }
+        BSASSERT(897, entries.QSize() == Active, "Active count corrupted.");
+        memset(ppTable, 0, TableSize * sizeof(EntryType *));
+        TombstoneCount = 0;
+        for (typename ArenaType::Iterator it = entries.Begin(); it != entries.End(); ++it)
+            AddToFreshTable(ppTable, TableSize, *it);
+    } else {
+        memset(ppTable, 0, TableSize * sizeof(EntryType *));
+        TombstoneCount = 0;
+    }
+}
 
 }  // namespace BSResource

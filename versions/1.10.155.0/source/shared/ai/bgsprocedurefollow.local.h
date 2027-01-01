@@ -5,7 +5,7 @@ class AIProcess;
 class Actor;
 class CombatGroup;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct EnterIntoCombatToProtectLeaderFunctor {
     EnterIntoCombatToProtectLeaderFunctor(Actor *, AIProcess *);
@@ -15,4 +15,4 @@ struct EnterIntoCombatToProtectLeaderFunctor {
     bool bEntered;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

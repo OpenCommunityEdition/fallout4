@@ -20,10 +20,10 @@ public:
     NiPoint3 CalculateFleePointInterior(Actor * apActor, TESObjectREFR * aptarget, bool abusedoor);
     NiPoint3 CalculateFleePointExterior(Actor * apActor, TESObjectREFR * aptarget, bool abusedoor);
     bool FindTeleportDoor(Actor * apActor, TESObjectREFR * apThreat);
-    float GetFleeTimer();
+    float GetFleeTimer() { return fFleeTimer; }
     void ModFleeTimer(float aftime);
-    bool GetFleeSucceeded();
-    void SetFleeSucceeded(bool abflag);
+    bool GetFleeSucceeded() { return bFleeSucceeded; }
+    void SetFleeSucceeded(bool abflag) { bFleeSucceeded = abflag; }
     void UpdateAvoidedRefList(Actor & arActor);
     bool IsFleeListEmpty();
     bool ShouldShutDown();
@@ -33,18 +33,18 @@ public:
     void FindGuardFriend(Actor * apActor);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetRefFleeTo();
     void SetRefFleeTo(TESObjectREFR * apRef);
-    void SetCombatMode(bool abCombatMode);
-    bool GetCombatMode() const;
+    void SetCombatMode(bool abCombatMode) { bCombatMode = abCombatMode; }
+    bool GetCombatMode() const { return bCombatMode; }
     static bool EvaluateReferenceforTeleportDoor(TESObjectREFR * apRef, __int64 aiFilterData);
     static bool EvaluateReferenceforGuardorFriend(TESObjectREFR * apRef, __int64 aiFilterData);
-    void SetKnowsTarget(bool abflag);
-    bool GetKnowsTarget();
+    void SetKnowsTarget(bool abflag) { bknowstarget = abflag; }
+    bool GetKnowsTarget() { return bknowstarget; }
     bool GetUseHorse();
     void SetUseHorse(bool);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTeleportDoor();
     void SetTeleportDoor(TESObjectREFR * apdoor);
-    void SetCalculatePoint(bool abflag);
-    bool GetCalculatePoint();
+    void SetCalculatePoint(bool abflag) { bEvaluatePoint = abflag; }
+    bool GetCalculatePoint() { return bEvaluatePoint; }
     BSPathingAvoidNodeArray * CreateAvoidNodeArray();
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

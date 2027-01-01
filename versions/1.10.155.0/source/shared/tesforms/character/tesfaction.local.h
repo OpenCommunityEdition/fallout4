@@ -4,18 +4,18 @@
 class TESFaction;
 struct GROUP_REACTION;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ReactionsFunctor {
 private:
-    ReactionsFunctor(const `anonymous-namespace'::ReactionsFunctor &);
+    ReactionsFunctor(const ReactionsFunctor &);
 public:
     ReactionsFunctor(TESFaction &);
     BSContainer::ForEachResult operator()(GROUP_REACTION *);
 private:
-    `anonymous-namespace'::ReactionsFunctor & operator=(const `anonymous-namespace'::ReactionsFunctor &);
+    ReactionsFunctor &operator=(const ReactionsFunctor &);
 public:
-    TESFaction & rFaction;  // 0x0
+    TESFaction &rFaction;
 };
 
-}  // namespace `anonymous-namespace'
+}

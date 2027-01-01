@@ -24,15 +24,14 @@ public:
         hkVector4f prev;  // 0x0
         hkVector4f cur;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimulateOperator);
     static const hkClass & staticClass();
-    hclSimulateOperator(hkFinishLoadedObjectFlag);
-    hclSimulateOperator();
+    hclSimulateOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_constraintExecution(flag) {}
+
+    hclSimulateOperator()
+        : hclOperator(HCL_OPERATOR_SIMULATE), m_simClothIndex(0), m_subSteps(1), m_numberOfSolveIterations(2),
+          m_adaptConstraintStiffness(false) {}
+
     virtual ~hclSimulateOperator();
     virtual void notifyPreExecution(const hclOperatorExecutionData &) const;
     virtual unsigned int spuElfsSupported() const;

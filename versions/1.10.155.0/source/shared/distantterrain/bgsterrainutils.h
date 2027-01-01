@@ -47,7 +47,7 @@ public:
     static BSFixedString & QToggleRefExtraName();
     static unsigned int QObjectDetailLevels();
     static unsigned int QMaxObjectBlockDimension();
-    static unsigned int QMinObjectBlockDimension();
+    static unsigned int QMinObjectBlockDimension() { return 4; }
 private:
     static BSCriticalSection LandMutex;
     static const unsigned int NUM_OBJECT_DETAIL_LEVELS;

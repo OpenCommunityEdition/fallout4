@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -14,14 +15,9 @@ struct hkbHandIkControlData {
         HANDLE_CHANGE_MODE_ABRUPT,
         HANDLE_CHANGE_MODE_CONSTANT_VELOCITY,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbHandIkControlData);
     static const hkClass & staticClass();
-    hkbHandIkControlData(hkFinishLoadedObjectFlag);
+    hkbHandIkControlData(hkFinishLoadedObjectFlag flag) {}
     hkbHandIkControlData();
     static const hkInternalClassMember Members[0];
     hkVector4f m_targetPosition;  // 0x0

@@ -18,13 +18,13 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace BSResource { class CacheEvent; }
 namespace BSTextureStreamer { struct TextureModifyBatch; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CellDetachWatcher : public BSTEventSink<CellAttachDetachEvent> {
     virtual BSEventNotifyControl ProcessEvent(const CellAttachDetachEvent &, BSTEventSource<CellAttachDetachEvent> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class TextureUpdateStage {
 public:
@@ -181,7 +181,7 @@ public:
     virtual bool Update();
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ArchiveCacheEvent : public BSTEventSink<BSResource::CacheEvent>, public BSTSingletonSDM<ArchiveCacheEvent, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -190,7 +190,7 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const BSResource::CacheEvent &, BSTEventSource<BSResource::CacheEvent> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class ProcessObjectsLocal : public ProcessObjects {
 public:

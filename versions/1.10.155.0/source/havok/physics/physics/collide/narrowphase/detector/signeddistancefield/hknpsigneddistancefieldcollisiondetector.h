@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisiondetector.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/collide/narrowphase/detector/hknpcollisiondetector.h"
 
 class hknpCollideTimers;
 class hknpCollisionCacheStream;
@@ -14,11 +15,6 @@ struct hknpJacobianConsumer;
 
 class hknpSignedDistanceFieldCollisionDetector : public hknpCompositeCollisionDetector {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSignedDistanceFieldCollisionDetector);
     virtual void collideWithChildren(const hknpSimulationThreadContext &, const hknpInternalCollideSharedData &, hknpCdBody *, const hknpShape *, hknpCdBody *, const hknpShape *, hknpCompositeCollisionCache *, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCollisionCacheWriter *, hknpJacobianConsumer *, hknpCsContactJacInjector *, hknpCollideTimers *);
 };

@@ -50,15 +50,10 @@ public:
         unsigned short m_particleC;  // 0x2c
         unsigned short m_particleD;  // 0x2e
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBendStiffnessConstraintSetMx);
     static const hkClass & staticClass();
-    hclBendStiffnessConstraintSetMx(hkFinishLoadedObjectFlag);
-    hclBendStiffnessConstraintSetMx();
+    hclBendStiffnessConstraintSetMx(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_batches(flag), m_singles(flag) {}
+    hclBendStiffnessConstraintSetMx() : hclConstraintSet(HCL_CONSTRAINTSET_BEND_STIFFNESS_MX) {}
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

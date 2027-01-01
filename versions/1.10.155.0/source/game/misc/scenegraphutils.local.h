@@ -4,7 +4,7 @@
 class NiAVObject;
 class bhkNPCollisionObject;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindCollisionObjectFunctor {
     FindCollisionObjectFunctor();
@@ -12,4 +12,4 @@ struct FindCollisionObjectFunctor {
     bhkNPCollisionObject * pFound;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

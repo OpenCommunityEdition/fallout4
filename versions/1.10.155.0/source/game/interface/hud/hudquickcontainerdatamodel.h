@@ -8,7 +8,9 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmenu/uidebug.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/viewcaster.h"
 #include "game/gameenums.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/inventoryuseruiinterface.h"
 
@@ -37,55 +39,55 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 struct QuickContainerStateData {
     typedef BSTSmallArray<InventoryItemDisplayData, 5> ItemDataArray;
-    QuickContainerStateData(const QuickContainerStateData & arRHS);
+    QuickContainerStateData(const QuickContainerStateData &arRHS);
     QuickContainerStateData();
-    QuickContainerStateData & operator=(const QuickContainerStateData & arRHS);
-    bool HasPerkButton() const;
-    bool operator==(const QuickContainerStateData & arRHS) const;
+    QuickContainerStateData &operator=(const QuickContainerStateData & arRHS);
+    bool HasPerkButton() const { return !PerkButtonText.QEmpty(); }
+    bool operator==(const QuickContainerStateData &arRHS) const;
     bool IsPowerArmorMode() const;
     bool IsStealingMode() const;
     bool CanNavigateList() const;
     bool IsBasicContainer() const;
     bool ShouldHideItemList() const;
-    BSTSmallArray<InventoryItemDisplayData, 5> ItemDataA;  // 0x0
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainerRef;  // 0x88
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;  // 0x8c
-    BSFixedStringCS AButtonText;  // 0x90
-    BSFixedString ContainerName;  // 0x98
-    BSFixedStringCS PerkButtonText;  // 0xa0
-    int SelectedClipIndex;  // 0xa8
-    QuickContainerMode eMode;  // 0xac
-    bool PerkButtonEnabled;  // 0xb0
-    bool IsNewContainer;  // 0xb1
-    bool AddedDroppedItems;  // 0xb2
-    bool IsLocked;  // 0xb3
-    bool ButtonAEnabled;  // 0xb4
-    bool ButtonXEnabled;  // 0xb5
-    bool RefreshContainerSize;  // 0xb6
-    bool ContainerActivated;  // 0xb7
+    BSTSmallArray<InventoryItemDisplayData, 5> ItemDataA;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hContainerRef;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
+    BSFixedStringCS AButtonText;
+    BSFixedString ContainerName;
+    BSFixedStringCS PerkButtonText;
+    int SelectedClipIndex;
+    QuickContainerMode eMode;
+    bool PerkButtonEnabled;
+    bool IsNewContainer;
+    bool AddedDroppedItems;
+    bool IsLocked;
+    bool ButtonAEnabled;
+    bool ButtonXEnabled;
+    bool RefreshContainerSize;
+    bool ContainerActivated;
 };
 
 class QuickContainerStateEvent : public BSTValueEvent<QuickContainerStateData> {
 public:
-    QuickContainerStateEvent(const QuickContainerStateData & arValue);
-    QuickContainerStateEvent(BSTValueEventFlag arValue);
+    QuickContainerStateEvent(const QuickContainerStateData &arValue) : BSTValueEvent(arValue) {}
+    QuickContainerStateEvent(BSTValueEventFlag) {}
 };
 
 class InventoryUpdateEvent : public BSTValueEvent<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > {
 public:
-    InventoryUpdateEvent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aValue);
-    InventoryUpdateEvent(BSTValueEventFlag aValue);
+    InventoryUpdateEvent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aValue) : BSTValueEvent(aValue) {}
+    InventoryUpdateEvent(BSTValueEventFlag) {}
 };
 
 class RolloverSuppressedEvent : public BSTValueEvent<bool> {
 public:
-    RolloverSuppressedEvent(bool aValue);
-    RolloverSuppressedEvent(BSTValueEventFlag aValue);
+    RolloverSuppressedEvent(bool aValue) : BSTValueEvent(aValue) {}
+    RolloverSuppressedEvent(BSTValueEventFlag) {}
 };
 
 class QuickContainerStateRequiresUpdate : public BSTValueEvent<bool> {
 public:
-    QuickContainerStateRequiresUpdate();
+    QuickContainerStateRequiresUpdate() : BSTValueEvent(true) {}
 };
 
 class HUDQuickContainerDataModel : public BSInputEventUser, public BSTEventSink<MenuOpenCloseEvent>, public BSTEventSink<HUDModeEvent>, public BSTEventSink<OpenContainerMenuEventData>, public BSTEventSink<TESContainerChangedEvent>, public BSTEventSink<ClearQuickContainerEvent>, public BSTEventSink<MenuModeChangeEvent>, public nsUIDebug::UIDebugLogger_NoOp {
@@ -93,10 +95,10 @@ public:
     HUDQuickContainerDataModel();
     virtual ~HUDQuickContainerDataModel();
     void UpdateHUDModel();
-    void ProcessInputEventQueue(const InputEvent * apQueueHead);
+    void ProcessInputEventQueue(const InputEvent *apQueueHead);
 private:
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
     virtual BSEventNotifyControl ProcessEvent(const MenuModeChangeEvent &, BSTEventSource<MenuModeChangeEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const ClearQuickContainerEvent &, BSTEventSource<ClearQuickContainerEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TESContainerChangedEvent &, BSTEventSource<TESContainerChangedEvent> *);
@@ -106,17 +108,17 @@ private:
     void UpdateRolloverSuppressed();
     float GetHoldDownTime() const;
     bool ShouldOpenQuickContainer(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahPickRef);
-    QuickContainerMode CalculateMode(const TESObjectREFR & arContainer) const;
+    QuickContainerMode CalculateMode(const TESObjectREFR &arContainer) const;
     void UpdateInventoryInterface(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContainerRef, bool aShouldHideList);
-    void PopulateItemList(BSTSmallArray<InventoryItemDisplayData, 5> & arDataA);
-    bool AddTempDroppedItems(TESObjectREFR & arContainer) const;
-    void RemoveTempDroppedItems(TESObjectREFR & arContainer) const;
+    void PopulateItemList(BSTSmallArray<InventoryItemDisplayData, 5> &arDataA);
+    bool AddTempDroppedItems(TESObjectREFR &arContainer) const;
+    void RemoveTempDroppedItems(TESObjectREFR &arContainer) const;
     void OnActivate();
     void OnTransfer();
     void BeforeOpeningAnotherMenu();
     void ResetQuickContainerModelData();
     void TakeSelectedItem();
-    void TransferBestPowerArmorBattery(TESObjectREFR & arContainer);
+    void TransferBestPowerArmorBattery(TESObjectREFR &arContainer);
     void NavigateUp();
     void NavigateDown();
     int GetMaxItemsToShow() const;
@@ -125,20 +127,20 @@ private:
     bool GetRolloverSuppressed() const;
     bool GetContainerMenuSuppressed(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahContainerRef) const;
     bool GetPipboyActive() const;
-    BSTValueEventSource<QuickContainerStateEvent> QuickContainerState;  // 0x40
-    BSTValueEventSource<RolloverSuppressedEvent> RolloverSuppressed;  // 0x110
-    BSTValueEventSource<BlockPipboyOpeningEvent> BlockPipboyOpening;  // 0x128
-    BSTValueEventSink<ViewCasterUpdateEvent> ViewCasterEvent;  // 0x140
-    BSTValueEventSink<IsPipboyActiveEvent> IsPipboyActive;  // 0x198
-    InventoryUserUIInterface InvInterface;  // 0x1b0
-    HUDModes ValidHUDModes;  // 0x230
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> OverridingMenusA;  // 0x250
-    BSTOptional<float> LastRepeatTime;  // 0x268
-    int TopItemIndex;  // 0x270
-    int SelectedItemIndex;  // 0x274
-    int TotalItemCount;  // 0x278
-    int ExcludingMenusOpenCounter;  // 0x27c
-    bool RefreshContainerSize;  // 0x280
-    bool ReceivedActivatePress;  // 0x281
-    bool NextContainerActivated;  // 0x282
+    BSTValueEventSource<QuickContainerStateEvent> QuickContainerState;
+    BSTValueEventSource<RolloverSuppressedEvent> RolloverSuppressed;
+    BSTValueEventSource<BlockPipboyOpeningEvent> BlockPipboyOpening;
+    BSTValueEventSink<ViewCasterUpdateEvent> ViewCasterEvent;
+    BSTValueEventSink<IsPipboyActiveEvent> IsPipboyActive;
+    InventoryUserUIInterface InvInterface;
+    HUDModes ValidHUDModes;
+    BSTArray<BSFixedString, BSTArrayHeapAllocator> OverridingMenusA;
+    BSTOptional<float> LastRepeatTime;
+    int TopItemIndex;
+    int SelectedItemIndex;
+    int TotalItemCount;
+    int ExcludingMenusOpenCounter;
+    bool RefreshContainerSize;
+    bool ReceivedActivatePress;
+    bool NextContainerActivated;
 };

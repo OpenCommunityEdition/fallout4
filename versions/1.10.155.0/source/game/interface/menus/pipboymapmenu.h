@@ -26,46 +26,48 @@ struct Event {
 namespace LocalMapPostRendered {
 
 struct Event {
-    Event(NiPoint3 & arTopLeft, NiPoint3 & arTopRight, NiPoint3 & arBottomLeft);
-    NiPoint3 TopLeft;  // 0x0
-    NiPoint3 TopRight;  // 0xc
-    NiPoint3 BottomLeft;  // 0x18
+    Event(NiPoint3 &arTopLeft, NiPoint3 &arTopRight, NiPoint3 &arBottomLeft)
+        : TopLeft(arTopLeft), TopRight(arTopRight), BottomLeft(arBottomLeft) {}
+
+    NiPoint3 TopLeft;
+    NiPoint3 TopRight;
+    NiPoint3 BottomLeft;
 };
 
 }  // namespace LocalMapPostRendered
 
 class PipboyMapMenu : public PipboySubMenu {
 public:
-    PipboyMapMenu(Scaleform::GFx::Value & arDataObj, Scaleform::GFx::Value & arMenuObj);
+    PipboyMapMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     virtual ~PipboyMapMenu();
-    void SetMapPageObj(Scaleform::GFx::Value & arObj);
+    void SetMapPageObj(Scaleform::GFx::Value &arObj);
     void ClearMapPageObj();
     bool CheckFastTravel(unsigned int auiMarkerId);
     void CheckPlayerMarker();
     virtual void UpdateData();
-    void UpdateMarkers(Scaleform::GFx::Value & arMarkerArray, MapMarker::MARKER_SCOPE aeScope);
-    void UpdateTravelLocationMarkers(Scaleform::GFx::Value & arMarkerArray, Scaleform::GFx::Movie * apMovie);
-    void UpdateDoorMarkers(Scaleform::GFx::Value & arMarkerArray, Scaleform::GFx::Movie * apMovie);
-    void UpdateQuestMarkers(Scaleform::GFx::Value & arMarkerArray, Scaleform::GFx::Movie * apMovie, MapMarker::MARKER_SCOPE aeScope);
-    void UpdatePlayerMarker(Scaleform::GFx::Value & arMarkerArray, Scaleform::GFx::Movie * apMovie, MapMarker::MARKER_SCOPE aeScope);
-    void UpdateCustomMarker(Scaleform::GFx::Value & arMarkerArray, Scaleform::GFx::Movie * apMovie, MapMarker::MARKER_SCOPE aeScope);
-    void UpdatePowerArmorMarker(Scaleform::GFx::Value & arMarkerArray, Scaleform::GFx::Movie * apMovie, MapMarker::MARKER_SCOPE aeScope);
-    static void UpdateMarker(Scaleform::GFx::Value & arSfMarker, const PipboyObject & arMarkerData, const char * strName, MARKER_TYPE aeType);
+    void UpdateMarkers(Scaleform::GFx::Value &arMarkerArray, MapMarker::MARKER_SCOPE aeScope);
+    void UpdateTravelLocationMarkers(Scaleform::GFx::Value &arMarkerArray, Scaleform::GFx::Movie *apMovie);
+    void UpdateDoorMarkers(Scaleform::GFx::Value &arMarkerArray, Scaleform::GFx::Movie *apMovie);
+    void UpdateQuestMarkers(Scaleform::GFx::Value &arMarkerArray, Scaleform::GFx::Movie *apMovie, MapMarker::MARKER_SCOPE aeScope);
+    void UpdatePlayerMarker(Scaleform::GFx::Value &arMarkerArray, Scaleform::GFx::Movie *apMovie, MapMarker::MARKER_SCOPE aeScope);
+    void UpdateCustomMarker(Scaleform::GFx::Value &arMarkerArray, Scaleform::GFx::Movie *apMovie, MapMarker::MARKER_SCOPE aeScope);
+    void UpdatePowerArmorMarker(Scaleform::GFx::Value &arMarkerArray, Scaleform::GFx::Movie *apMovie, MapMarker::MARKER_SCOPE aeScope);
+    static void UpdateMarker(Scaleform::GFx::Value &arSfMarker, const PipboyObject &arMarkerData, const char *strName, MARKER_TYPE aeType);
     void InitMapTextures();
     void CheckForMapTexturesLoaded();
-    void SetCenteredQuestMarker(unsigned int auiFormID);
-    void SetCenteredMapMarker(unsigned int auiFormID);
+    void SetCenteredQuestMarker(unsigned int auiFormID) { CenteredQuestMarkerID = auiFormID; }
+    void SetCenteredMapMarker(unsigned int auiFormID) { CenteredMapMarkerID = auiFormID; }
     void GetCenterMarker(bool abWorldMap);
     void ClearPlayerMarker();
     void SetPlayerMarker(float afMapX, float afMapY);
     void OnLeftStickInput(float afXDelta, float afYDelta);
     void OnRightStickInput(float afXDelta, float afYDelta);
 protected:
-    BSScaleformExternalTexture WorldMapTexture;  // 0x18
-    Scaleform::GFx::Value MapPageObj;  // 0x30
-    unsigned int CenteredQuestMarkerID;  // 0x50
-    unsigned int CenteredMapMarkerID;  // 0x54
-    unsigned int uiQueuedFastTravelId;  // 0x58
-    bool bMapTexturesSentToMenu;  // 0x5c
-    bool bRequestedDelayedLocalMapRender;  // 0x5d
+    BSScaleformExternalTexture WorldMapTexture;
+    Scaleform::GFx::Value MapPageObj;
+    unsigned int CenteredQuestMarkerID;
+    unsigned int CenteredMapMarkerID;
+    unsigned int uiQueuedFastTravelId;
+    bool bMapTexturesSentToMenu;
+    bool bRequestedDelayedLocalMapRender;
 };

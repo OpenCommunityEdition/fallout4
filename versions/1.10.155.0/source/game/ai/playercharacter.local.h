@@ -23,42 +23,42 @@ template <class T, int U> class DynamicMemoryManagementPol;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace BShkbUtils { struct RecursionParameters; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ResetJigglerWSModifiersFunctor : public BShkbUtils::GraphInspectionFunctor {
 protected:
-    ResetJigglerWSModifiersFunctor(const `anonymous-namespace'::ResetJigglerWSModifiersFunctor &);
+    ResetJigglerWSModifiersFunctor(const ResetJigglerWSModifiersFunctor &);
 public:
     ResetJigglerWSModifiersFunctor();
     virtual bool operator()(const hkbContext &, hkbModifier &, BShkbUtils::RecursionParameters &);
 protected:
-    `anonymous-namespace'::ResetJigglerWSModifiersFunctor & operator=(const `anonymous-namespace'::ResetJigglerWSModifiersFunctor &);
+    ResetJigglerWSModifiersFunctor & operator=(const ResetJigglerWSModifiersFunctor &);
 };
 
 struct ResetGraphJigglerModifiersFunctor {
 private:
-    ResetGraphJigglerModifiersFunctor(const `anonymous-namespace'::ResetGraphJigglerModifiersFunctor &);
+    ResetGraphJigglerModifiersFunctor(const ResetGraphJigglerModifiersFunctor &);
 public:
     ResetGraphJigglerModifiersFunctor();
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::ResetGraphJigglerModifiersFunctor & operator=(const `anonymous-namespace'::ResetGraphJigglerModifiersFunctor &);
+    ResetGraphJigglerModifiersFunctor & operator=(const ResetGraphJigglerModifiersFunctor &);
     BShkbUtils::GraphInspectionConfiguration JigglerInspectionConfig;  // 0x0
 };
 
 struct SetIsFirstPersonActiveVarFunctor {
 private:
-    SetIsFirstPersonActiveVarFunctor(const `anonymous-namespace'::SetIsFirstPersonActiveVarFunctor &);
+    SetIsFirstPersonActiveVarFunctor(const SetIsFirstPersonActiveVarFunctor &);
 public:
     SetIsFirstPersonActiveVarFunctor(bool);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::SetIsFirstPersonActiveVarFunctor & operator=(const `anonymous-namespace'::SetIsFirstPersonActiveVarFunctor &);
+    SetIsFirstPersonActiveVarFunctor & operator=(const SetIsFirstPersonActiveVarFunctor &);
     bool bFirstPersonActive;  // 0x0
 };
 
 class GatherProgressDataFunctor {
-    GatherProgressDataFunctor(const `anonymous-namespace'::GatherProgressDataFunctor &);
+    GatherProgressDataFunctor(const GatherProgressDataFunctor &);
 public:
     GatherProgressDataFunctor(BSStringT<char, -1, DynamicMemoryManagementPol> &, bool, bool);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
@@ -66,14 +66,14 @@ public:
     void AccumulateItemValue(const BGSInventoryItem &);
     unsigned int QTotalValue() const;
 private:
-    `anonymous-namespace'::GatherProgressDataFunctor & operator=(const `anonymous-namespace'::GatherProgressDataFunctor &);
+    GatherProgressDataFunctor & operator=(const GatherProgressDataFunctor &);
     BSStringT<char, -1, DynamicMemoryManagementPol> & rInvString;  // 0x0
     unsigned int uiTotalValue;  // 0x8
     bool bCountQuest;  // 0xc
     bool bCountGold;  // 0xd
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class CheckGetMatchesPCLevelVisitor {
     CheckGetMatchesPCLevelVisitor(const CheckGetMatchesPCLevelVisitor &);
@@ -92,7 +92,7 @@ private:
     bool bFirstPerson;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CheckForQuestTargetsUpdateFunctor {
 public:
@@ -110,7 +110,7 @@ struct CombatingAGuardFunctor {
     bool bCombatingAGuard;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 enum PICK_DIRECTIONS {
     PD_FRONT,

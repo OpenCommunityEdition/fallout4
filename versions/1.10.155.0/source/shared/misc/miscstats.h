@@ -26,7 +26,7 @@ struct IMiscStatVisitor {
 struct FindStatByCRC : public MiscStatManager::IMiscStatVisitor {
     FindStatByCRC(unsigned int auiTargetCRC);
     virtual BSContainer::ForEachResult Visit(const BSFixedString &, const BSFixedString &, MiscStatManager::MISC_STAT_TYPE, int, bool);
-    const BSFixedString & QResult() const;
+    const BSFixedString & QResult() const { return strResult; }
 private:
     BSFixedString strResult;  // 0x8
     unsigned int uiTargetCRC;  // 0x10

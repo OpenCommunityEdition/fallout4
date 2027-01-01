@@ -36,7 +36,11 @@ enum TO_DIRECTION {
 struct CurrentState {
     CurrentState(const MovementLargeDelta::CurrentState &);
     CurrentState();
-    const MovementLargeDelta::CurrentState & operator=(const MovementLargeDelta::CurrentState & arEnums);
+    const MovementLargeDelta::CurrentState & operator=(const MovementLargeDelta::CurrentState & arEnums) {
+        eFromSpeed = arEnums.eFromSpeed;
+        eFromDirection = arEnums.eFromDirection;
+        return *this;
+    }
     bool operator==(const MovementLargeDelta::CurrentState & arEnums) const;
     bool operator!=(const MovementLargeDelta::CurrentState &) const;
     void Endian();
@@ -49,7 +53,11 @@ struct CurrentState {
 struct DesiredState {
     DesiredState(const MovementLargeDelta::DesiredState &);
     DesiredState();
-    const MovementLargeDelta::DesiredState & operator=(const MovementLargeDelta::DesiredState & arEnums);
+    const MovementLargeDelta::DesiredState & operator=(const MovementLargeDelta::DesiredState & arEnums) {
+        eToSpeed = arEnums.eToSpeed;
+        eToDirection = arEnums.eToDirection;
+        return *this;
+    }
     bool operator==(const MovementLargeDelta::DesiredState & arEnums) const;
     bool operator!=(const MovementLargeDelta::DesiredState &) const;
     void Endian();
@@ -63,7 +71,13 @@ struct DesiredState {
 struct IdleSelectionData {
     IdleSelectionData(const MovementLargeDelta::IdleSelectionData &);
     IdleSelectionData();
-    const MovementLargeDelta::IdleSelectionData & operator=(const MovementLargeDelta::IdleSelectionData & arEnums);
+    const MovementLargeDelta::IdleSelectionData & operator=(const MovementLargeDelta::IdleSelectionData & arEnums) {
+        FromState.eFromSpeed = arEnums.FromState.eFromSpeed;
+        FromState.eFromDirection = arEnums.FromState.eFromDirection;
+        ToState.eToSpeed = arEnums.ToState.eToSpeed;
+        ToState.eToDirection = arEnums.ToState.eToDirection;
+        return *this;
+    }
     bool operator==(const MovementLargeDelta::IdleSelectionData & arEnums) const;
     bool operator!=(const MovementLargeDelta::IdleSelectionData & arEnums) const;
     bool QHasChange() const;

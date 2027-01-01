@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsshader/bsshaderproperty.h"
 #include "bssystem/bsfixedstring.h"
@@ -13,7 +14,6 @@ class NiStream;
 class NiTexture;
 template <class T> class NiPointer;
 namespace BSResource { struct ID; template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
-namespace BSTextureDB { struct DBTraits; }
 
 class BSTextureSet : public NiObject {
 public:

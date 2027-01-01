@@ -1,5 +1,11 @@
 #pragma once
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/animation/animation/animation/mirrored/hkamirroredskeleton.h"
+#include "havok/source/animation/animation/mapper/hkaskeletonmapper.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
+#include "havok/source/behavior/behavior/character/hkbcharacterdata.h"
+#include "havok/source/behavior/behavior/linker/hkbsymbolidmap.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -18,13 +24,13 @@ struct hkInternalClassMember;
 class hkbCharacterSetup : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacterSetup(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSetup);
+
+    hkbCharacterSetup(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_retargetingSkeletonMappers(flag), m_animationSkeleton(flag),
+          m_ragdollToAnimationSkeletonMapper(flag), m_animationToRagdollSkeletonMapper(flag), m_animationBindingSet(flag), m_data(flag),
+          m_unscaledAnimationSkeleton(flag), m_mirroredSkeleton(flag), m_characterPropertyIdMap(flag) {}
+
     hkbCharacterSetup();
     virtual ~hkbCharacterSetup();
     const hkbCharacterData * getData() const;

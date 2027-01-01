@@ -24,7 +24,7 @@ public:
     virtual ~ImageSpaceEffectSunbeams();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool IsActive() const;
-    bool IsEnabled();
+    bool IsEnabled() { return bEnabled; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     virtual void ReturnTextures();
     static float fIntensity;

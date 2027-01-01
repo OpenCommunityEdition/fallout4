@@ -12,7 +12,7 @@ namespace LipSynchAnimDB {
 
 struct DBTraits {
     struct ArgsType {
-        ArgsType();
+        ArgsType() {}
     };
     typedef LipSynchAnim * StorageType;
     static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, const char *, const LipSynchAnimDB::DBTraits::ArgsType &, LipSynchAnim *&);

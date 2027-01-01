@@ -1,14 +1,12 @@
 #pragma once
+#include <type_traits>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
 
-class BSFixedString;
-template <class T, class U> struct BSTDefaultScatterTable;
 namespace BSScript { class ICachedErrorMessage; struct LogEvent; }
-namespace BSScript { namespace Internal { template <class T> class CachedErrorMessageImpl; }}
 
 namespace BSScript {
 
@@ -17,14 +15,14 @@ public:
     virtual ~ICachedErrorMessage();
     virtual void GetErrorMsg(BSFixedString &) const = 0;
 private:
-    ICachedErrorMessage(const BSScript::ICachedErrorMessage &);
+    ICachedErrorMessage(const ICachedErrorMessage &);
 public:
     ICachedErrorMessage();
 private:
-    BSScript::ICachedErrorMessage & operator=(const BSScript::ICachedErrorMessage &);
+    ICachedErrorMessage &operator=(const ICachedErrorMessage &);
 };
 
-class ErrorLogger : public BSTEventSource<BSScript::LogEvent> {
+class ErrorLogger : public BSTEventSource<LogEvent> {
 public:
     enum Severity {
         ERR_INFO,
@@ -33,68 +31,124 @@ public:
         ERR_FATAL,
         ERR_COUNT,
     };
+    struct PerThreadErrorCounts {
+        PerThreadErrorCounts();
+        unsigned int uiFatalCount;
+        unsigned int uiErrorCount;
+        unsigned int uiWarningCount;
+    };
     class TotalFatalFunctor {
     public:
         TotalFatalFunctor();
-        BSContainer::ForEachResult operator()(unsigned int, const BSScript::ErrorLogger::PerThreadErrorCounts &);
-        unsigned int uiTotal;  // 0x0
-    };
-    struct PerThreadErrorCounts {
-        PerThreadErrorCounts();
-        unsigned int uiFatalCount;  // 0x0
-        unsigned int uiErrorCount;  // 0x4
-        unsigned int uiWarningCount;  // 0x8
+        BSContainer::ForEachResult operator()(unsigned int, const PerThreadErrorCounts &);
+        unsigned int uiTotal;
     };
     class TotalErrorFunctor {
     public:
         TotalErrorFunctor();
-        BSContainer::ForEachResult operator()(unsigned int, const BSScript::ErrorLogger::PerThreadErrorCounts &);
-        unsigned int uiTotal;  // 0x0
+        BSContainer::ForEachResult operator()(unsigned int, const PerThreadErrorCounts &);
+        unsigned int uiTotal;
     };
     class TotalWarningFunctor {
     public:
         TotalWarningFunctor();
-        BSContainer::ForEachResult operator()(unsigned int, const BSScript::ErrorLogger::PerThreadErrorCounts &);
-        unsigned int uiTotal;  // 0x0
+        BSContainer::ForEachResult operator()(unsigned int, const PerThreadErrorCounts &);
+        unsigned int uiTotal;
     };
     virtual ~ErrorLogger();
 private:
-    virtual void PostErrorImpl(const BSScript::ICachedErrorMessage &, BSScript::ErrorLogger::Severity) = 0;
-    virtual void ResetImpl();
+    virtual void PostErrorImpl(const ICachedErrorMessage &, Severity) = 0;
+    virtual void ResetImpl() {}
 public:
-    ErrorLogger(const char * asLogName);
+    ErrorLogger(const char *asLogName);
     unsigned int GetThreadFatalCount() const;
     unsigned int GetThreadErrorCount() const;
     unsigned int GetThreadWarningCount() const;
     unsigned int GetGlobalFatalCount() const;
     unsigned int GetGlobalErrorCount() const;
     unsigned int GetGlobalWarningCount() const;
-    const BSFixedString & QName() const;
+    const BSFixedString &QName() const { return sLogName; }
     void Reset();
-    static void SeverityAsString(BSScript::ErrorLogger::Severity aeSeverity, BSFixedString & arsString);
+
+    // The message is a string or a functor that writes it to a BSFixedString.
+    template <class T>
+    void PostError(const T &aFunctorOrString, Severity aSeverity);
+
+    static void SeverityAsString(Severity aeSeverity, BSFixedString &arsString);
 private:
-    void PostCachedError(const BSScript::ICachedErrorMessage & aErrorFunctor, const char * aFilename, unsigned int aLineNumber, BSScript::ErrorLogger::Severity aSeverity);
-    void PostCachedError(const BSScript::ICachedErrorMessage & aErrorFunctor, const char * aFilename, BSScript::ErrorLogger::Severity aSeverity);
-    void PostCachedError(const BSScript::ICachedErrorMessage & aErrorFunctor, BSScript::ErrorLogger::Severity aeSeverity);
-    const BSFixedString sLogName;  // 0x60
-    BSSpinLock DataLock;  // 0x68
-    BSTHashMap<unsigned int, BSScript::ErrorLogger::PerThreadErrorCounts, BSTDefaultScatterTable> ThreadErrors;  // 0x70
+    void PostCachedError(const ICachedErrorMessage &aErrorFunctor, const char *aFilename, unsigned int aLineNumber, Severity aSeverity);
+    void PostCachedError(const ICachedErrorMessage &aErrorFunctor, const char *aFilename, Severity aSeverity);
+    void PostCachedError(const ICachedErrorMessage &aErrorFunctor, Severity aeSeverity);
+    const BSFixedString sLogName;
+    BSSpinLock DataLock;
+    BSTHashMap<unsigned int, PerThreadErrorCounts, BSTDefaultScatterTable> ThreadErrors;
 };
 
 namespace Internal {
 
+// A message that is made when something asks for it: by a functor, which writes it to the string that it gets, or of a plain string.
 template <class T>
-class CachedErrorMessageImpl : public BSScript::ICachedErrorMessage {
-    CachedErrorMessageImpl(const BSScript::Internal::CachedErrorMessageImpl<T> & aFunctor);
+class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
-    CachedErrorMessageImpl(const char * aFunctor);
-    virtual void GetErrorMsg(BSFixedString & arMessage) const;
+    CachedErrorMessageImpl(const T &aFunctor) : Functor(aFunctor) {}
+
+    virtual void GetErrorMsg(BSFixedString &arMessage) const {
+        if (sCachedValue == BSFixedString::QEmptyString())
+            Functor(sCachedValue);
+        arMessage = sCachedValue;
+    }
+
 private:
-    BSScript::Internal::CachedErrorMessageImpl<T> & operator=(const BSScript::Internal::CachedErrorMessageImpl<T> &);
-    const char * Message;
-    BSFixedString sCachedValue;
+    CachedErrorMessageImpl(const CachedErrorMessageImpl<T> &);
+    CachedErrorMessageImpl<T> &operator=(const CachedErrorMessageImpl<T> &);
+
+    const T &Functor;
+    mutable BSFixedString sCachedValue;
+};
+
+template <>
+class CachedErrorMessageImpl<char *> : public ICachedErrorMessage {
+public:
+    CachedErrorMessageImpl(const char *aMessage) : Message(aMessage) {}
+
+    virtual void GetErrorMsg(BSFixedString &arMessage) const {
+        if (sCachedValue == BSFixedString::QEmptyString())
+            sCachedValue << Message;
+        arMessage = sCachedValue;
+    }
+
+private:
+    CachedErrorMessageImpl(const CachedErrorMessageImpl<char *> &);
+    CachedErrorMessageImpl<char *> &operator=(const CachedErrorMessageImpl<char *> &);
+
+    const char *Message;
+    mutable BSFixedString sCachedValue;
+};
+
+template <>
+class CachedErrorMessageImpl<const char *> : public ICachedErrorMessage {
+public:
+    CachedErrorMessageImpl(const char *aMessage) : Message(aMessage) {}
+
+    virtual void GetErrorMsg(BSFixedString &arMessage) const {
+        if (sCachedValue == BSFixedString::QEmptyString())
+            sCachedValue << Message;
+        arMessage = sCachedValue;
+    }
+
+private:
+    CachedErrorMessageImpl(const CachedErrorMessageImpl<const char *> &);
+    CachedErrorMessageImpl<const char *> &operator=(const CachedErrorMessageImpl<const char *> &);
+
+    const char *Message;
+    mutable BSFixedString sCachedValue;
 };
 
 }  // namespace Internal
+
+template <class T>
+void ErrorLogger::PostError(const T &aFunctorOrString, Severity aSeverity) {
+    PostCachedError(Internal::CachedErrorMessageImpl<typename std::decay<T>::type>(aFunctorOrString), aSeverity);
+}
 
 }  // namespace BSScript

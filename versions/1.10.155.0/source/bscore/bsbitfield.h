@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bscoretypes.h"
 
 template <class T> class BSBitField;
 
@@ -35,7 +36,7 @@ public:
     void Deallocate();
     void Reallocate(unsigned int, unsigned int);
     const unsigned int * QBuffer() const;
-    unsigned int * QBuffer();
+    unsigned int * QBuffer() { return pBuffer; }
 private:
     unsigned int * pBuffer;  // 0x0
 };

@@ -10,22 +10,36 @@ class NiRTTI;
 
 class BSFogProperty : public NiFogProperty {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSFogProperty * pDest, NiCloningProcess & arCloneData);
     BSFogProperty();
     virtual ~BSFogProperty();
     void SetDepth(float afDepth);
-    void SetDistance(float afStart, float afEnd);
-    void SetPower(float afPower);
-    void SetMaxFogAmount(float afClamp);
-    void GetDistance(float & afStart, float & afEnd, float & afPower);
-    float GetMaxFogAmount() const;
-    void SetWaterDistance(float afStart, float afEnd);
+    void SetDistance(float afStart, float afEnd) {
+        fStartDistance = afStart;
+        fEndDistance = afEnd;
+    }
+    void SetPower(float afPower) { fPower = afPower; }
+    void SetMaxFogAmount(float afClamp) { fClamp = afClamp; }
+    void GetDistance(float & afStart, float & afEnd, float & afPower) {
+        afStart = fStartDistance;
+        afEnd = fEndDistance;
+        afPower = fPower;
+    }
+    float GetMaxFogAmount() const { return fClamp; }
+    void SetWaterDistance(float afStart, float afEnd) {
+        fStartWaterDistance = afStart;
+        fEndWaterDistance = afEnd;
+    }
     void GetWaterDistance(float &, float &);
     float GetFogHeight() const;
-    void SetFogHeight(float afHeight);
-    void SetWaterColor(const NiColor & aColor);
+    void SetFogHeight(float afHeight) { fHeight = afHeight; }
+    void SetWaterColor(const NiColor & aColor) {
+        kWaterColor.r = aColor.r;
+        kWaterColor.g = aColor.g;
+        kWaterColor.b = aColor.b;
+    }
     const NiColor & GetWaterColor() const;
     bool GetFog() const;
     static const NiRTTI ms_RTTI;

@@ -14,13 +14,12 @@ template <class T> class hkRefPtr;
 class hkaFootstepAnalysisInfo : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkaFootstepAnalysisInfo(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaFootstepAnalysisInfo);
+
+    hkaFootstepAnalysisInfo(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_name(flag), m_nameStrike(flag), m_nameLift(flag), m_nameLock(flag), m_nameUnlock(flag),
+          m_minPos(flag), m_maxPos(flag), m_minVel(flag), m_maxVel(flag), m_allBonesDown(flag), m_anyBonesDown(flag) {}
+
     hkaFootstepAnalysisInfo(int, float, float, float, const char *, const char *, const char *, const char *, const char *);
     virtual ~hkaFootstepAnalysisInfo();
     void updatePosition(int, float);
@@ -48,14 +47,9 @@ public:
 class hkaFootstepAnalysisInfoContainer : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkaFootstepAnalysisInfoContainer(hkFinishLoadedObjectFlag);
-    hkaFootstepAnalysisInfoContainer();
+    HK_DECLARE_CLASS_ALLOCATOR(hkaFootstepAnalysisInfoContainer);
+    hkaFootstepAnalysisInfoContainer(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_previewInfo(flag) {}
+    hkaFootstepAnalysisInfoContainer() {}
     virtual ~hkaFootstepAnalysisInfoContainer();
     hkaFootstepAnalysisInfo * newPreviewInfo(int, float, float, float, const char *, const char *, const char *, const char *, const char *);
     static const hkInternalClassMember Members[0];

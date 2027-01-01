@@ -1,64 +1,71 @@
 #pragma once
-#include "havok/source/common/base/container/pointermultimap/hkmultimap.h"
+#include "havok/common/base/container/pointermultimap/hkmultimap.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class Dummy;
 class hkBool;
 struct hkContainerHeapAllocator;
+struct hkMultiMapIntegralOperations;
 struct hkResult;
-template <class T, class U> class hkPointerMultiMap;
-template <class T> struct hkMultiMapOperations;
+template <class KEY, class VAL> class hkPointerMultiMap;
+template <class KEY> struct hkMultiMapOperations;
 
-template <class T, class U>
+template <int SIZE>
+struct hkPointerMultiMapStorage {
+    typedef unsigned __int64 Type;
+};
+
+template <class T>
+struct hkPointerMultiMapSelectOperations {
+    typedef hkMultiMapIntegralOperations Operations;
+};
+
+template <class KEY, class VAL>
 class hkPointerMultiMap {
 public:
-    typedef hkPointerMultiMap<T, U> ThisType;
+    typedef hkPointerMultiMap<KEY, VAL> ThisType;
     typedef unsigned __int64 Storage;
-    typedef Dummy * Iterator;
+    typedef Dummy *Iterator;
     typedef hkMultiMapOperations<unsigned __int64> Operations;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkPointerMultiMap);
 private:
-    hkPointerMultiMap(const hkPointerMultiMap<T, U> &);
+    hkPointerMultiMap(const hkPointerMultiMap<KEY, VAL> &);
 public:
     hkPointerMultiMap(void *, int);
     hkPointerMultiMap();
-    void insert(T, U);
-    hkResult tryInsert(T, U);
-    Dummy * findKey(T) const;
-    Dummy * findKeyWithValue(T, U) const;
-    Dummy * findOrInsertKey(T, U);
-    hkBool hasKey(T) const;
-    U getWithDefault(T, U) const;
-    hkResult get(T, U *) const;
-    hkResult remove(T, U);
-    hkResult remove(T);
+    void insert(KEY, VAL);
+    hkResult tryInsert(KEY, VAL);
+    Dummy *findKey(KEY) const;
+    Dummy *findKeyWithValue(KEY, VAL) const;
+    Dummy *findOrInsertKey(KEY, VAL);
+    hkBool hasKey(KEY) const;
+    VAL getWithDefault(KEY, VAL) const;
+    hkResult get(KEY, VAL *) const;
+    hkResult remove(KEY, VAL);
+    hkResult remove(KEY);
     void remove(Dummy *);
-    int removeAll(T);
+    int removeAll(KEY);
     int getSize() const;
     int getCapacity() const;
     int getMemSize() const;
-    void * getMemStart() const;
+    void *getMemStart() const;
     hkBool isOk() const;
-    Dummy * getIterator() const;
-    T getKey(Dummy *) const;
-    U getValue(Dummy *) const;
-    void setValue(Dummy *, U);
-    Dummy * getNext(Dummy *, T) const;
-    Dummy * getNext(Dummy *) const;
-    int findNumEntries(T, U) const;
-    int findNumEntries(T) const;
+    Dummy *getIterator() const;
+    KEY getKey(Dummy *) const;
+    VAL getValue(Dummy *) const;
+    void setValue(Dummy *, VAL);
+    Dummy *getNext(Dummy *, KEY) const;
+    Dummy *getNext(Dummy *) const;
+    int findNumEntries(KEY, VAL) const;
+    int findNumEntries(KEY) const;
     hkBool isValid(Dummy *) const;
     void clear();
     void reserve(int);
-    void swap(hkPointerMultiMap<T, U> &);
+    void swap(hkPointerMultiMap<KEY, VAL> &);
     hkBool wasReallocated() const;
     static int getSizeInBytesFor(int);
 private:
-    void operator=(const hkPointerMultiMap<T, U> &);
+    void operator=(const hkPointerMultiMap<KEY, VAL> &);
 protected:
     hkMultiMap<unsigned __int64, unsigned __int64, hkMultiMapOperations<unsigned __int64>, hkContainerHeapAllocator> m_map;
 };

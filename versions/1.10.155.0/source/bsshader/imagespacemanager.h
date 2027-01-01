@@ -309,9 +309,9 @@ public:
     float QModParameterDataFloat(unsigned int auiData) const;
     void SetBaseData(const ImageSpaceBaseData * apBaseData);
     void SetOverrideBaseData(const ImageSpaceBaseData * apBaseData);
-    const ImageSpaceBaseData * QOverrideBaseData() const;
+    const ImageSpaceBaseData * QOverrideBaseData() const { return pOverRideBaseData; }
     void SetUnderwaterBaseData(const ImageSpaceBaseData * apBaseData);
-    const ImageSpaceBaseData * QUnderwaterBaseData() const;
+    const ImageSpaceBaseData * QUnderwaterBaseData() const { return pUnderwaterBaseData; }
     ImageSpaceBaseData * GetConsoleBaseData();
     const ImageSpaceBaseData * GetCurrentBaseData() const;
     void ResetToBaseData();
@@ -332,15 +332,18 @@ public:
     BSTriShape * CreatePartialScreenGeometry(float afWidthRatio, float afHeightRatio);
     static BSResource::ErrorCode GetOrCreateLUTDataTexture(NiPointer<NiTexture> & arspOutTexture, const BSFixedString & arFilename);
     void SetRefractionTint(const NiColorA &);
-    const NiColorA & GetRefractionTint() const;
-    const ImageSpaceBaseData & QInitBaseData();
-    static BSReadWriteLock & QBaseDataLock();
+    const NiColorA & GetRefractionTint() const { return kRefractionTint; }
+    const ImageSpaceBaseData & QInitBaseData() { return kInitBaseData; }
+    static BSReadWriteLock & QBaseDataLock() { return kBaseDataLock; }
     BSTriShape * QScreenTriShape() const;
     BSTriShape * QScreenTriShapeColors() const;
     BSTriShape * QPartialScreenTriShape() const;
-    void SetMotionBlurParams(float aIntensity, float aMaxBlur);
+    void SetMotionBlurParams(float aIntensity, float aMaxBlur) {
+        MotionBlurIntensity = aIntensity;
+        MotionBlurMaxBlur = aMaxBlur;
+    }
     float QMotionBlurIntensity() const;
-    float QMotionBlurMaxBlur() const;
+    float QMotionBlurMaxBlur() const { return MotionBlurMaxBlur; }
     bool QUseBokehDepthOfField() const;
     void SetForceNoBokehDepthOfField(bool aBokeh);
     NiPointer<BSTriShape> QDynamicScreenTriShape() const;

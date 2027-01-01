@@ -94,7 +94,7 @@ public:
     void ProcessMessages();
     bool HasNewPathMessage() const;
     bool ClearPendingMessagesOfType(unsigned int auiMessageType);
-    MovementControllerNPC::MOVEMENT_TYPE QCurrentControllerState() const;
+    MovementControllerNPC::MOVEMENT_TYPE QCurrentControllerState() const { return eMovementType; }
     bool AnyMessages() const;
     virtual void SetDirectControl();
     virtual void SetMovementDirection(const NiPoint3 & arDirectionEuler);

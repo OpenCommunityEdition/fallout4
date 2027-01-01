@@ -17,22 +17,22 @@ public:
     };
     BGSCollisionLayer();
     virtual ~BGSCollisionLayer();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
     virtual void SetDelete(bool abDeleted);
     unsigned __int64 GenerateBitField() const;
-    unsigned int QCollisionIdx() const;
-    const BSFixedString & QName() const;
-    unsigned int QDebugColor() const;
-    bool QIsTriggerVolume() const;
-    bool QIsSensor() const;
-    bool QIsNavmeshObstacle() const;
-    static const BGSCollisionLayer * GetCollisionLayerFromIndex(unsigned int auiIndex);
+    unsigned int QCollisionIdx() const { return uiCollisionIdx; }
+    const BSFixedString &QName() const { return Name; }
+    unsigned int QDebugColor() const { return uiDebugColor; }
+    bool QIsTriggerVolume() const { return uiFlags & 1; }
+    bool QIsSensor() const { return (uiFlags >> 1) & 1; }
+    bool QIsNavmeshObstacle() const { return (uiFlags >> 2) & 1; }
+    static const BGSCollisionLayer *GetCollisionLayerFromIndex(unsigned int auiIndex);
 private:
-    unsigned int uiCollisionIdx;  // 0x38
-    unsigned int uiDebugColor;  // 0x3c
-    unsigned int uiFlags;  // 0x40
-    BSFixedString Name;  // 0x48
-    BSTArray<BGSCollisionLayer *, BSTArrayHeapAllocator> CollidesWithA;  // 0x50
+    unsigned int uiCollisionIdx;
+    unsigned int uiDebugColor;
+    unsigned int uiFlags;
+    BSFixedString Name;
+    BSTArray<BGSCollisionLayer *, BSTArrayHeapAllocator> CollidesWithA;
 };

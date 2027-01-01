@@ -1,4 +1,5 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -9,7 +10,6 @@ class BSResourceNiBinaryStream;
 class ITextureDB;
 class NiRTTI;
 class NiTexture;
-template <class T> class NiPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSGraphics { class Texture; }
 namespace BSResource { class Stream; }
@@ -33,80 +33,85 @@ enum TEXTURE_UPGRADE_FLAGS {
 
 class ITextureDB {
 public:
-    virtual ~ITextureDB();
+    virtual ~ITextureDB() {}
     virtual void SetTexture(NiTexture *) = 0;
     virtual bool GetTexture(const char *, NiPointer<NiTexture> &) = 0;
     virtual void Demand(const char *, NiPointer<NiTexture> &, bool, bool, NITEXTURE_READ_LEVEL, bool, bool, bool) = 0;
-    static void Install(ITextureDB * apHandler);
-    static void Uninstall(ITextureDB * apHandler);
-    static ITextureDB & QInstance();
-    static ITextureDB * QInstancePtr();
+    static void Install(ITextureDB *apHandler);
+    static void Uninstall(ITextureDB *apHandler);
+    static ITextureDB &QInstance() { return pHandler; }
+    static ITextureDB *QInstancePtr() { return pHandler; }
 private:
-    static ITextureDB * pHandler;
+    static ITextureDB *pHandler;
 };
 
 class NiTexture : public NiObject {
 public:
-    virtual BSTextureArray::Texture * IsBSTextureArray();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual BSTextureArray::Texture *IsBSTextureArray();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     NiTexture();
     virtual ~NiTexture();
-    static NiTexture * Create(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & apStream, const char * apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
-    static NiTexture * Create(BSResourceNiBinaryStream * apStream, const char * apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
-    static NiTexture * Create(const BSFixedString &, bool, bool);
-    static NiTexture * CreateStreaming(const void * apUserDataIn, void * apUserDataOut, const char * apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
-    static NiTexture * CreateEmpty(const BSFixedString &, bool, bool);
+    static NiTexture *Create(const BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &apStream, const char *apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
+    static NiTexture *Create(BSResourceNiBinaryStream *apStream, const char *apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
+    static NiTexture *Create(const BSFixedString &, bool, bool);
+    static NiTexture *CreateStreaming(const void *apUserDataIn, void *apUserDataOut, const char *apFileName, bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
+    static NiTexture *CreateEmpty(const BSFixedString &, bool, bool);
     unsigned int GetMemorySize() const;
     unsigned int GetTotalSize() const;
-    const char * GetFormatString() const;
-    void GetDimensions(unsigned int & arWidth, unsigned int & arHeight, unsigned int & arMipCount, unsigned int & arArrayCount) const;
-    void GetDimensions(unsigned int & arWidth, unsigned int & arHeight, unsigned int & arMipCount) const;
-    void GetDimensions(unsigned int & arWidth, unsigned int & arHeight) const;
+    const char *GetFormatString() const;
+    void GetDimensions(unsigned int &arWidth, unsigned int &arHeight, unsigned int &arMipCount, unsigned int &arArrayCount) const;
+    void GetDimensions(unsigned int &arWidth, unsigned int &arHeight, unsigned int &arMipCount) const;
+    void GetDimensions(unsigned int &arWidth, unsigned int &arHeight) const;
     unsigned short GetMinLOD() const;
     unsigned int QRawFlags() const;
-    bool GetFlag(unsigned int aiFlag) const;
+    bool GetFlag(unsigned int aiFlag) const { return (uiFlags & aiFlag) != 0; }
     static void SetLoadLevel(unsigned int aiLoadLevel);
     static unsigned int QLoadLevel();
     static void SetAllowDegrade(bool aAllowDegrade);
     void SetFlag(unsigned int aiFlag, bool abValue);
-    unsigned int QWantState();
-    void SetWantState(unsigned int auiState);
-    const BSFixedString & GetName() const;
-    void SetName(const BSFixedString & arName);
-    NiTexture * GetListNext();
-    NiTexture * GetListPrev();
-    static NiTexture * GetListHead();
-    static NiTexture * GetListTail();
+    unsigned int QWantState() { return uiFlags & 7; }
+    void SetWantState(unsigned int auiState) {
+        uiFlags &= ~0x7;
+        uiFlags |= auiState &7;
+    }
+    const BSFixedString &GetName() const { return m_kName; }
+    void SetName(const BSFixedString &arName);
+    NiTexture *GetListNext();
+    NiTexture *GetListPrev();
+    static NiTexture *GetListHead();
+    static NiTexture *GetListTail();
     static void LockTextureList();
     static void UnlockTextureList();
-    BSGraphics::Texture * QRendererTexture() const;
-    BSGraphics::Texture ** QRendererTexturePtr();
-    void SetRendererTexture(BSGraphics::Texture * apRendererTexture);
-    unsigned int QDesiredDegradeLevel() const;
-    void SetDesiredDegradeLevel(unsigned int auiDesiredDegradeLevel);
-    void SaveDesiredDegradeLevel();
-    unsigned int QSavedDegradeLevel() const;
+    BSGraphics::Texture *QRendererTexture() const { return pRendererTexture; }
+    BSGraphics::Texture **QRendererTexturePtr() { return &pRendererTexture; }
+    void SetRendererTexture(BSGraphics::Texture *apRendererTexture) { pRendererTexture = apRendererTexture; }
+    unsigned int QDesiredDegradeLevel() const { return DesiredDegradeLevel; }
+    void SetDesiredDegradeLevel(unsigned int auiDesiredDegradeLevel) { DesiredDegradeLevel = auiDesiredDegradeLevel; }
+    void SaveDesiredDegradeLevel() { SavedDegradeLevel = DesiredDegradeLevel; }
+    unsigned int QSavedDegradeLevel() const { return SavedDegradeLevel; }
     bool QIsDDX() const;
     bool QIsSRGB() const;
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & QStream();
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &QStream() { return spStream; }
 protected:
     void AddTextureToList();
     void RemoveTextureFromList();
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    static NiTexture * ms_pkHead;
-    static NiTexture * ms_pkTail;
+    static NiTexture *ms_pkHead;
+    static NiTexture *ms_pkTail;
     static BSCriticalSection ms_kTextureListCriticalSection;
     static bool ms_bMipmapByDefault;
-    BSFixedString m_kName;  // 0x10
-    unsigned int uiFlags;  // 0x18
-    NiTexture * m_pkPrev;  // 0x20
-    NiTexture * m_pkNext;  // 0x28
-    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;  // 0x30
-    BSGraphics::Texture * pRendererTexture;  // 0x38
-    unsigned char DesiredDegradeLevel;  // 0x40
-    unsigned char SavedDegradeLevel;  // 0x41
-    bool m_bIsDDX : 1;  // 0x42
-    bool m_bIsSRGB : 1;  // 0x42
+    BSFixedString m_kName;
+    unsigned int uiFlags;
+    NiTexture *m_pkPrev;
+    NiTexture *m_pkNext;
+    BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> spStream;
+    BSGraphics::Texture *pRendererTexture;
+    unsigned char DesiredDegradeLevel;
+    unsigned char SavedDegradeLevel;
+    bool m_bIsDDX : 1;
+    bool m_bIsSRGB : 1;
 };
+
+#include "gamebryo/corelibs/nimain/nitexture.inl"

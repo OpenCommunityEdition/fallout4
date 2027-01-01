@@ -11,7 +11,7 @@ namespace HeapPT {
 class AllocBitSet2 {
 public:
     AllocBitSet2(unsigned __int64);
-    void Reset();
+    void Reset() { Bin.Reset(); }
     static unsigned long * GetBitSet(const Scaleform::Heap::HeapSegment *);
     unsigned __int64 GetBitSetWords(unsigned __int64) const;
     unsigned __int64 GetBitSetBytes(unsigned __int64) const;
@@ -26,7 +26,7 @@ public:
     unsigned __int64 GetTotalFreeSpace() const;
     void VisitMem(Scaleform::Heap::MemVisitor *, Scaleform::Heap::MemVisitor::Category) const;
     void VisitUnused(Scaleform::Heap::SegVisitor *, unsigned int) const;
-    void CheckIntegrity() const;
+    void CheckIntegrity() const { Bin.CheckIntegrity(MinAlignShift); }
 private:
     unsigned __int64 MinAlignShift;  // 0x0
     unsigned __int64 MinAlignMask;  // 0x8

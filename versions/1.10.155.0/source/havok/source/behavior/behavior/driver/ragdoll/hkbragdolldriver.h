@@ -26,12 +26,7 @@ public:
         hkBool m_isKeyframed;  // 0x20
         hkBool m_isTargetValid;  // 0x21
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbRagdollDriver);
     hkbRagdollDriver(hkbCharacter *, bool);
     virtual ~hkbRagdollDriver();
     bool isEnabled() const;
@@ -40,7 +35,7 @@ public:
     bool isRigidBodyControllerEnabled();
     bool isRagdollActive();
     void setRagdollInterface(hkbRagdollInterface *);
-    hkbRagdollInterface * getRagdollInterface() const;
+    hkbRagdollInterface * getRagdollInterface() const { return m_ragdollInterface; }
     const hkQsTransformf * getRagdollPoseWS();
     void setRagdollPoseFromHighResLocal(const hkQsTransformf *, int);
     void extractRagdollPose(const hkbContext &, hkbGeneratorOutput &, bool, int, int, int);
@@ -96,21 +91,30 @@ protected:
 
 class BSIRagdollDriverSingleton {
 protected:
-    virtual ~BSIRagdollDriverSingleton();
+    virtual ~BSIRagdollDriverSingleton() {}
 private:
     virtual void TransformWorldSpacePoseToCharacterWorldSpaceImpl(const hkbContext &, hkQsTransformf *, const unsigned int) = 0;
     virtual void TransformCharacterWorldSpacePoseToWorldSpaceImpl(const hkbContext &, hkQsTransformf *, const unsigned int) = 0;
     virtual short GetRagdollBoneIndexImpl(const hkbContext &, short) = 0;
 public:
-    static void TransformWorldSpacePoseToCharacterWorldSpace(const hkbContext &, hkQsTransformf *, const unsigned int);
-    static void TransformCharacterWorldSpacePoseToWorldSpace(const hkbContext &, hkQsTransformf *, const unsigned int);
+
+    static void TransformWorldSpacePoseToCharacterWorldSpace(const hkbContext &a0, hkQsTransformf *a1, const unsigned int a2) {
+        if (pInstanceS)
+            pInstanceS->TransformWorldSpacePoseToCharacterWorldSpaceImpl(a0, a1, a2);
+    }
+
+    static void TransformCharacterWorldSpacePoseToWorldSpace(const hkbContext &a0, hkQsTransformf *a1, const unsigned int a2) {
+        if (pInstanceS)
+            pInstanceS->TransformCharacterWorldSpacePoseToWorldSpaceImpl(a0, a1, a2);
+    }
+
     static short GetRagdollBoneIndex(const hkbContext &, short);
-    static hkBool QInitialized();
+    static hkBool QInitialized() { return pInstanceS != nullptr; }
 private:
     BSIRagdollDriverSingleton(const BSIRagdollDriverSingleton &);
 protected:
-    BSIRagdollDriverSingleton();
-    static void SetInstance(BSIRagdollDriverSingleton * apInstance);
+    BSIRagdollDriverSingleton() {}
+    static void SetInstance(BSIRagdollDriverSingleton * apInstance) { pInstanceS = apInstance; }
 private:
     BSIRagdollDriverSingleton & operator=(const BSIRagdollDriverSingleton &);
     static BSIRagdollDriverSingleton * pInstanceS;

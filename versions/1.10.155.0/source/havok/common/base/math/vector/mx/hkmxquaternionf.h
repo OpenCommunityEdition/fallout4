@@ -1,19 +1,15 @@
 #pragma once
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
-template <int T> class hkMxQuaternionf;
+template <int N> class hkMxQuaternionf;
 
-template <int T>
-class hkMxQuaternionf : public hkMxVectorf<T> {
+template <int N>
+class hkMxQuaternionf : public hkMxVectorf<N> {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    void setInverse(const hkMxQuaternionf<T> &);
-    void setMulQ(const hkMxQuaternionf<T> & p, const hkMxQuaternionf<T> & q);
-    void setMulInverseQ(const hkMxQuaternionf<T> & p, const hkMxQuaternionf<T> & q);
-    void setInverseMulQ(const hkMxQuaternionf<T> &, const hkMxQuaternionf<T> &);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMxQuaternionf);
+    void setInverse(const hkMxQuaternionf<N> &);
+    void setMulQ(const hkMxQuaternionf<N> &p, const hkMxQuaternionf<N> &q);
+    void setMulInverseQ(const hkMxQuaternionf<N> &p, const hkMxQuaternionf<N> &q);
+    void setInverseMulQ(const hkMxQuaternionf<N> &, const hkMxQuaternionf<N> &);
 };

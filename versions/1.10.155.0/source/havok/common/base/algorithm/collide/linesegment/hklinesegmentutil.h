@@ -1,7 +1,8 @@
 #pragma once
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 class hkContactPoint;
 struct hkResult;
@@ -9,59 +10,34 @@ struct hkResult;
 class hkLineSegmentUtil {
 public:
     struct ClosestLineSegLineSegResult {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkVector4f m_closestPointA;  // 0x0
-        hkVector4f m_closestAminusClosestB;  // 0x10
-        hkPadSpu<float> m_distanceSquared;  // 0x20
-        hkSimdFloat32 m_t;  // 0x30
-        hkSimdFloat32 m_u;  // 0x40
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ClosestLineSegLineSegResult);
+        hkVector4f m_closestPointA;
+        hkVector4f m_closestAminusClosestB;
+        hkPadSpu<float> m_distanceSquared;
+        hkSimdFloat32 m_t;
+        hkSimdFloat32 m_u;
     };
     struct ClosestPointLineSegResult {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkVector4f m_pointOnEdge;  // 0x0
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ClosestPointLineSegResult);
+        hkVector4f m_pointOnEdge;
     };
     struct ClosestPointInfLineInfLineResult {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkPadSpu<float> m_distanceSquared;  // 0x0
-        hkPadSpu<float> m_fractionA;  // 0x4
-        hkPadSpu<float> m_fractionB;  // 0x8
-        hkVector4f m_closestPointA;  // 0x10
-        hkVector4f m_closestPointB;  // 0x20
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ClosestPointInfLineInfLineResult);
+        hkPadSpu<float> m_distanceSquared;
+        hkPadSpu<float> m_fractionA;
+        hkPadSpu<float> m_fractionB;
+        hkVector4f m_closestPointA;
+        hkVector4f m_closestPointB;
     };
     struct IntersectionInfLinePlaneResult {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkPadSpu<float> m_fractionA;  // 0x0
-        hkVector4f m_pointOnPlane;  // 0x10
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(IntersectionInfLinePlaneResult);
+        hkPadSpu<float> m_fractionA;
+        hkVector4f m_pointOnPlane;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static int closestLineSegLineSeg(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkLineSegmentUtil::ClosestLineSegLineSegResult &);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkLineSegmentUtil);
+    static int closestLineSegLineSeg(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, ClosestLineSegLineSegResult &);
     static int capsuleCapsuleManifold(const hkVector4f *, float, const hkVector4f *, float, hkContactPoint *);
-    static int closestPointLineSeg(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkLineSegmentUtil::ClosestPointLineSegResult &);
-    static hkResult closestPointInfLineInfLine(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkLineSegmentUtil::ClosestPointInfLineInfLineResult &);
-    static hkResult intersectionInfLinePlane(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkLineSegmentUtil::IntersectionInfLinePlaneResult &);
+    static int closestPointLineSeg(const hkVector4f &, const hkVector4f &, const hkVector4f &, ClosestPointLineSegResult &);
+    static hkResult closestPointInfLineInfLine(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, ClosestPointInfLineInfLineResult &);
+    static hkResult intersectionInfLinePlane(const hkVector4f &, const hkVector4f &, const hkVector4f &, IntersectionInfLinePlaneResult &);
 };

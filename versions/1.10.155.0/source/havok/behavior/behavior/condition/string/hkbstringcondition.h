@@ -10,14 +10,9 @@ struct hkInternalClassMember;
 class hkbStringCondition : public hkbCondition {
 public:
     typedef bool EvaluationFunction(const char *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStringCondition);
     static const hkClass & staticClass();
-    hkbStringCondition(hkFinishLoadedObjectFlag);
+    hkbStringCondition(hkFinishLoadedObjectFlag flag) : hkbCondition(flag), m_conditionString(flag) {}
     hkbStringCondition();
     virtual bool isTrue(const hkbContext &) const;
     static const hkInternalClassMember Members[0];

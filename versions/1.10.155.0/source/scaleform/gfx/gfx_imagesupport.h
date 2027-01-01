@@ -24,7 +24,7 @@ public:
     virtual ~ZlibImageSource();
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
     virtual Scaleform::Render::Image * CreateCompatibleImage(const Scaleform::Render::ImageCreateArgs &);
-    virtual unsigned int GetMipmapCount() const;
+    virtual unsigned int GetMipmapCount() const { return 1; }
 protected:
     Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> Zlib;  // 0x38
     unsigned short ColorTableSize;  // 0x40

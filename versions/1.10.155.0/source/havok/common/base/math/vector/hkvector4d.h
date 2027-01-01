@@ -1,6 +1,8 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
 #include "havok/common/base/math/header/hkmathheaderconstantdefinitions.h"
 #include "havok/common/base/math/types/sse/hkssemathtypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 class hkMatrix3d;
@@ -12,27 +14,26 @@ class hkTransformd;
 class hkVector4d;
 class hkVector4dComparison;
 struct hkResult;
-namespace hkTrait { template <int T> struct TraitBool; }
 
 namespace hkCompileError {
 
-template <int T>
+template <int N>
 struct HK_VECTOR4d_TEMPLATE_CONFIGURATION_NOT_IMPLEMENTED {
 };
 
-template <int T>
+template <int N>
 struct HK_VECTOR4d_SUBVECTOR_INDEX_OUT_OF_RANGE {
 };
 
-template <int T>
+template <int N>
 struct HK_VECTOR4d_NOT_IMPLEMENTED_FOR_THIS_VECTOR_LENGTH {
 };
 
-template <int T>
+template <int N>
 struct HK_VECTOR4d_UNSUPPORTED_VECTOR_LENGTH {
 };
 
-template <int T>
+template <int N>
 struct HK_VECTOR4d_UNKNOWN_CONSTANT {
 };
 
@@ -40,13 +41,8 @@ struct HK_VECTOR4d_UNKNOWN_CONSTANT {
 
 class hkVector4d {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    char operator==(const hkTrait::TraitBool<1> &) const;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVector4d);
+    HK_DECLARE_POD_TYPE();
     void operator=(const hkQuadDouble64 &);
     void operator=(const hkVector4d &);
     void set(double, double, double, double);
@@ -148,21 +144,21 @@ public:
     void setInt24W(int);
     int getInt24W() const;
     int getInt16W() const;
-    const double & operator()(int) const;
-    double & operator()(int);
+    const double &operator()(int) const;
+    double &operator()(int);
     const hkSimdDouble64 getComponent(const int) const;
     const hkSimdDouble64 getW() const;
-    double * getComponentAddress(int);
-    const double * getComponentAddress(int) const;
+    double *getComponentAddress(int);
+    const double *getComponentAddress(int) const;
     void setComponent(const int, const hkSimdDouble64 &);
     void broadcast(int);
     void setBroadcast(const hkVector4d &, int);
     void setBroadcast(const int, const hkVector4d &);
-    static const hkVector4d & getZero();
-    static const hkVector4d & getConstant(hkVectorConstant);
+    static const hkVector4d &getZero();
+    static const hkVector4d &getConstant(hkVectorConstant);
     void reduceToHalfPrecision();
-    const hkQuadDouble64 & getQuad() const;
-    hkQuadDouble64 & getQuad();
+    const hkQuadDouble64 &getQuad() const;
+    hkQuadDouble64 &getQuad();
     void add4(const hkVector4d &);
     void sub4(const hkVector4d &);
     void mul4(const hkSimdDouble64 &);
@@ -274,5 +270,5 @@ public:
     void _setMul4(const hkMatrix3d &, const hkVector4d &);
     void sub3clobberW(const hkVector4d &);
     void setAnd(const hkVector4d &, const hkVector4d &);
-    hkQuadDouble64 m_quad;  // 0x0
+    hkQuadDouble64 m_quad;
 };

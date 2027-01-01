@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -15,26 +16,16 @@ struct hkInternalClassMember;
 class hclGatherSomeVerticesOperator : public hclOperator {
 public:
     struct VertexPair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VertexPair);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         unsigned short m_indexInput;  // 0x0
         unsigned short m_indexOutput;  // 0x2
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclGatherSomeVerticesOperator);
     static const hkClass & staticClass();
-    hclGatherSomeVerticesOperator(hkFinishLoadedObjectFlag);
-    hclGatherSomeVerticesOperator();
+    hclGatherSomeVerticesOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_vertexPairs(flag) {}
+    hclGatherSomeVerticesOperator() : hclOperator(HCL_OPERATOR_GATHER_SOME_VERTICES), m_gatherNormals(false) {}
     virtual ~hclGatherSomeVerticesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

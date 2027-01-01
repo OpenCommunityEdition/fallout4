@@ -1,5 +1,6 @@
 #pragma once
 #include <windows.h>
+#include <objidl.h>
 #include "sdk/directx/include/audiodefs.h"
 #include "sdk/sdkenums.h"
 

@@ -19,7 +19,7 @@ private:
 public:
     IMovementMessageInterface();
     virtual ~IMovementMessageInterface();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
 private:
     const IMovementMessageInterface & operator=(const IMovementMessageInterface &);
 public:

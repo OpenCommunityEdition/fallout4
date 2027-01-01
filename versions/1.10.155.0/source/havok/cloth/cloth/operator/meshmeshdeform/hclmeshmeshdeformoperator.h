@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/operator/hcloperator.h"
@@ -23,12 +24,7 @@ public:
         SCALE_NORMAL_INVERT,
     };
     struct TriangleVertexPair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TriangleVertexPair);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkVector4f m_localPosition;  // 0x0
@@ -36,15 +32,13 @@ public:
         unsigned short m_triangleIndex;  // 0x20
         float m_weight;  // 0x24
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclMeshMeshDeformOperator);
     static const hkClass & staticClass();
-    hclMeshMeshDeformOperator(hkFinishLoadedObjectFlag);
-    hclMeshMeshDeformOperator();
+
+    hclMeshMeshDeformOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_inputTrianglesSubset(flag), m_triangleVertexPairs(flag), m_triangleVertexStartForVertex(flag) {}
+
+    hclMeshMeshDeformOperator() : hclOperator(HCL_OPERATOR_MESH_MESH_DEFORM), m_deformNormals(false) {}
     virtual ~hclMeshMeshDeformOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

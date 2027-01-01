@@ -32,23 +32,24 @@ public:
         THREAD_TASK_TEST_DISK_SPACE = 8,
     };
     struct AsyncRequest {
-        AsyncRequest();
-        unsigned int TaskTypeID;  // 0x0
-        BGSSaveLoadFile * Savefile;  // 0x8
-        void (*TaskFinishedCB)(bool);  // 0x10
-        BSFixedString PreviousSaveToDelete;  // 0x18
+        AsyncRequest() : TaskTypeID(0), Savefile(nullptr), TaskFinishedCB(nullptr) {}
+
+        unsigned int TaskTypeID;
+        BGSSaveLoadFile *Savefile;
+        void (*TaskFinishedCB)(bool);
+        BSFixedString PreviousSaveToDelete;
     };
-    BGSSaveLoadThread();
+    BGSSaveLoadThread() : IsRunnning(true), IsBusy(false), HaveTask(false, false, nullptr) {}
     virtual unsigned int ThreadProc();
-    void RequestTask(const BGSSaveLoadThread::AsyncRequest & aRequest);
+    void RequestTask(const BGSSaveLoadThread::AsyncRequest &aRequest);
     void Shutdown();
-    bool QBusy() const;
+    bool QBusy() const { return IsBusy; }
 private:
     void ExecuteTask();
-    bool IsRunnning;  // 0x50
-    bool IsBusy;  // 0x51
-    BSEventFlag HaveTask;  // 0x58
-    BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest, 8> AsyncSaveLoadOperationQueue;  // 0x80
+    bool IsRunnning;
+    bool IsBusy;
+    BSEventFlag HaveTask;
+    BSTCommonStaticMessageQueue<BGSSaveLoadThread::AsyncRequest, 8> AsyncSaveLoadOperationQueue;
 };
 
 class BGSSaveLoadManager : public BSTEventSink<SPECIALMenuEvent::NameChangedEvent> {
@@ -87,19 +88,19 @@ public:
     virtual ~BGSSaveLoadManager();
     static void Create();
     static void Destroy();
-    void GetSaveDirectoryPath(char * apDirectoryPath);
-    void GetFullFileName(const char * apFileName, char * apFullFileName);
-    void GetFullPath(const char * apFileName, char * apFullPath, bool abWrite);
-    BGSSaveLoadFile * OpenSaveFile(const char * apFileName, bool abWrite, BGSSaveLoadManager::SAVEFILE_TYPE aeBufferType, int aiDeviceID);
-    void CloseSaveFile(BGSSaveLoadFile * apFile, bool abWrite);
-    void DeleteSaveFile(const char * apFileName, int aiDeviceID, bool abSkipRemainingSavesCheck);
+    void GetSaveDirectoryPath(char *apDirectoryPath);
+    void GetFullFileName(const char *apFileName, char *apFullFileName);
+    void GetFullPath(const char *apFileName, char *apFullPath, bool abWrite);
+    BGSSaveLoadFile *OpenSaveFile(const char *apFileName, bool abWrite, BGSSaveLoadManager::SAVEFILE_TYPE aeBufferType, int aiDeviceID);
+    void CloseSaveFile(BGSSaveLoadFile *apFile, bool abWrite);
+    void DeleteSaveFile(const char *apFileName, int aiDeviceID, bool abSkipRemainingSavesCheck);
     void CheckAvailableDiskSpace();
-    unsigned int GetSaveFileSize(const char * apFileName);
-    bool SaveGame(const char * apFileName, int aiDeviceID, unsigned int auiOutputStats, bool abCompress);
-    bool SaveGameOnMemory(BGSSaveLoadFile * apFile, int aiDeviceID, unsigned int auiOutputStats, bool abCompress);
-    bool SaveGameOnDisk(BGSSaveLoadFile * apfile, bool abAutoSave);
-    bool LoadGame(const char * apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
-    bool DoLoadGame(const char * apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
+    unsigned int GetSaveFileSize(const char *apFileName);
+    bool SaveGame(const char *apFileName, int aiDeviceID, unsigned int auiOutputStats, bool abCompress);
+    bool SaveGameOnMemory(BGSSaveLoadFile *apFile, int aiDeviceID, unsigned int auiOutputStats, bool abCompress);
+    bool SaveGameOnDisk(BGSSaveLoadFile *apfile, bool abAutoSave);
+    bool LoadGame(const char *apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
+    bool DoLoadGame(const char *apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods, bool abIgnoreMissingContent);
     void Quicksave();
     bool Quickload();
     void Autosave();
@@ -112,66 +113,84 @@ public:
     void ConvertSaveGames();
     int GetMajorVersion();
     unsigned char GetMinorVersion();
-    void GetVersionInfo(char * apVersionInfo, unsigned int aiSize);
-    bool GetSimulatedMode();
+    void GetVersionInfo(char *apVersionInfo, unsigned int aiSize);
+    bool GetSimulatedMode() { return bSimulatedMode; }
     void BuildSaveGameList(unsigned __int64 aPlayerID);
     void CalculateSaveGameNumbers(unsigned __int64 aPlayerID);
     bool HasSaveGames();
     void DeleteSaveGameList();
-    BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> & GetSaveGameList();
-    bool QIsSaveGameListBuilt() const;
-    unsigned __int64 QSaveGameListBuildID() const;
-    unsigned int GetSaveGameCount() const;
-    void RemoveSaveGame(BGSSaveLoadFileEntry * apFileEntry);
+    BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> &GetSaveGameList();
+    bool QIsSaveGameListBuilt() const { return bIsSaveListBuilt; }
+    unsigned __int64 QSaveGameListBuildID() const { return SaveGameListBuildID; }
+    unsigned int GetSaveGameCount() const { return iSaveGameCount; }
+    void RemoveSaveGame(BGSSaveLoadFileEntry *apFileEntry);
     bool UpdatePlayerIDUsed(unsigned __int64 aPlayerID);
-    void GenerateSaveFileName(char * apSaveFileName, bool abDisplayOnly, BGSSaveLoadManager::SAVEFILE_CATEGORY aSaveCategory);
-    void ScrubFileName(char * apFileName);
-    static bool IsSaveFileNameGenerated(const char * apSaveFileName);
-    static bool IsSaveFileNameAutosave(const char * apSaveFileName);
-    static bool IsSaveFileNameExitsave(const char * apSaveFileName);
-    static bool IsSaveFileNameQuicksave(const char * apSaveFileName);
-    static bool IsSaveFileNameModded(const char * apSaveFileName);
-    bool IsSaveFileNameCustom(const char * apSaveFileName) const;
-    void GetPlayerLocationName(char * apLocationName) const;
+    void GenerateSaveFileName(char *apSaveFileName, bool abDisplayOnly, BGSSaveLoadManager::SAVEFILE_CATEGORY aSaveCategory);
+    void ScrubFileName(char *apFileName);
+    static bool IsSaveFileNameGenerated(const char *apSaveFileName);
+    static bool IsSaveFileNameAutosave(const char *apSaveFileName);
+    static bool IsSaveFileNameExitsave(const char *apSaveFileName);
+    static bool IsSaveFileNameQuicksave(const char *apSaveFileName);
+    static bool IsSaveFileNameModded(const char *apSaveFileName);
+    bool IsSaveFileNameCustom(const char *apSaveFileName) const;
+    void GetPlayerLocationName(char *apLocationName) const;
     void GetPlayTimeString(char *, bool);
-    void GetPlayTimeStringNice(char * apPlayTimeString);
-    void GetCreationTimeStringNice(char * apPlayTimeString);
-    unsigned int GetSaveGameNumber();
+    void GetPlayTimeStringNice(char *apPlayTimeString);
+    void GetCreationTimeStringNice(char *apPlayTimeString);
+    unsigned int GetSaveGameNumber() { return iCurrentSaveGameNumber; }
     bool HasMostRecentSaveGame();
-    void SetMostRecentSaveGame(const char * apSaveFileName, int aiDeviceID);
+    void SetMostRecentSaveGame(const char *apSaveFileName, int aiDeviceID);
     bool LoadMostRecentSaveGame();
-    void SetSaveDataFile(BGSSaveLoadFile * apSaveLoadFile);
+    void SetSaveDataFile(BGSSaveLoadFile *apSaveLoadFile) { pSaveLoadFile = apSaveLoadFile; }
     bool ExecuteSystemUtilitySave(BGSSaveLoadManager::SAVEFILE_CATEGORY aSaveCategory, bool abForcedSave);
     bool ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRecentlyAccessed, bool abBlock);
     bool QReturnedFromSystemUtility();
     bool QSystemUtilityLoadDataComplete();
     bool ExecuteLoadGameFromSystemUtilityData(bool abIgnoreMissingContent);
     bool ExecuteSystemUtilityDelete();
-    void SetSystemUtilitySaveCompleteCallback(void (*apCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&));
-    void SetSystemUtilityLoadCompleteCallback(void (*apCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&));
+
+    void SetSystemUtilitySaveCompleteCallback(void (*apCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&)) {
+        pSysUtilSaveCompleteCallback = apCallback;
+    }
+
+    void SetSystemUtilityLoadCompleteCallback(void (*apCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&)) {
+        pSysUtilLoadCompleteCallback = apCallback;
+    }
+
     void SetSaveDataCreateImage(BSSaveDataSystemUtilityImage &);
     void SetSaveDataBackgroundImage(BSSaveDataSystemUtilityImage &);
     void CopySaveGames(bool bFromMemoryStick);
     void BufferSceneScreenShot();
-    void ResetQueuedTasks();
+    void ResetQueuedTasks() { uiQueuedTasks = 0; }
     void QueueSaveLoadTask(BGSSaveLoadManager::QUEUED_TASK aeQueuedTask);
     void QueueBuildSaveGameList(void (*apTaskFinishedCB)(bool));
-    void QueueLoadGame(BGSSaveLoadFileEntry * apQueuedEntry);
+
+    void QueueLoadGame(BGSSaveLoadFileEntry *apQueuedEntry) {
+        pQueuedEntryToLoad = apQueuedEntry;
+        uiQueuedTasks |= QUEUED_LOAD_GAME;
+    }
+
     void QueueCheckAvailableDiskSpace();
     void UpdateQueuedTasks();
     void FillPlayerIDNameMap();
     void ClearPlayerIDNameMap();
     void SetCurrentPlayerID(unsigned __int64 aPlayerID);
     void UpdateCurrentPlayerID(bool abRebuildList);
-    unsigned __int64 QCurrentPlayerID() const;
-    unsigned __int64 QDisplayPlayerID() const;
-    void GetDisplayPlayerName(unsigned __int64 aPlayerID, BSFixedString & arName) const;
+
+    template <class Functor>
+    void ForEachPlayerIDandName(const Functor &arFunctor) const {
+        PlayerIDNameMap.ForEach(arFunctor);
+    }
+
+    unsigned __int64 QCurrentPlayerID() const { return CurrentPlayerID; }
+    unsigned __int64 QDisplayPlayerID() const { return DisplayPlayerID; }
+    void GetDisplayPlayerName(unsigned __int64 aPlayerID, BSFixedString &arName) const;
     void ChangeDisplayPlayerID(unsigned __int64 aNewID);
     void CreateNewPlayerID();
     void RemovePlayerID(unsigned __int64 aID);
     bool HasMultipleCharacters();
     virtual BSEventNotifyControl ProcessEvent(const SPECIALMenuEvent::NameChangedEvent &, BSTEventSource<SPECIALMenuEvent::NameChangedEvent> *);
-    BGSSaveLoadThread & QSaveLoadTasksThread();
+    BGSSaveLoadThread &QSaveLoadTasksThread() { return SaveLoadTasksThread; }
     bool HasQueuedSaveLoadTask();
     void CleanUpSaveLoadFile();
 protected:
@@ -179,46 +198,46 @@ protected:
     void EndSaveGame();
     void StartLoadGame();
     void EndLoadGame();
-    void SaveGameHeader(BGSSaveLoadFile * apFile);
-    bool LoadGameHeader(BGSSaveLoadFile * apFile, bool aPushLevelInformationToLoadingMenu);
-    BGSSaveLoadFileEntry * AddSaveGame(const SavefileMetadata & arSaveMetaData, int aiDeviceID);
+    void SaveGameHeader(BGSSaveLoadFile *apFile);
+    bool LoadGameHeader(BGSSaveLoadFile *apFile, bool aPushLevelInformationToLoadingMenu);
+    BGSSaveLoadFileEntry *AddSaveGame(const SavefileMetadata &arSaveMetaData, int aiDeviceID);
     NiPointer<NiTexture> GetScreenShot(UI_SCREENSHOT_TYPE type) const;
     void SendSaveLoadMessageEvent(SaveLoadMessageType aeSaveLoadMessageType);
     static void SysUtilSaveCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *& apSaveDataFile);
     static void SysUtilLoadCompleteCallback(BSSaveDataSystemUtility::RESULT aeResult, BSSaveDataSystemUtilityFile *& apSaveDataFile);
     static void SysUtilDeleteCompleteCallback(BSSaveDataSystemUtility::RESULT);
-    BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> SaveGameListA;  // 0x8
-    bool bIsSaveListBuilt;  // 0x20
-    unsigned int iSaveGameCount;  // 0x24
-    unsigned int iCurrentSaveGameNumber;  // 0x28
-    unsigned __int64 SaveGameListBuildID;  // 0x30
-    unsigned int uiCurrentAutoSaveNumber;  // 0x38
-    bool bSimulatedMode;  // 0x3c
-    bool bAutosaveDisabledForDiskspace;  // 0x3d
-    unsigned int uiQueuedTasks;  // 0x40
-    unsigned int SaveOperationDelayCounter;  // 0x44
-    BGSSaveLoadFileEntry * pQueuedEntryToLoad;  // 0x48
-    unsigned __int64 uiLastSaveTime;  // 0x50
-    bool bSavingAllowed;  // 0x58
-    char * pMostRecentSaveGame;  // 0x60
-    int iMostRecentSaveGameDeviceID;  // 0x68
-    BSTHashMap<unsigned __int64, BSFixedString, BSTDefaultScatterTable> PlayerIDNameMap;  // 0x70
-    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> EditorIdLocationMap;  // 0xa0
-    unsigned __int64 CurrentPlayerID;  // 0xd0
-    unsigned __int64 DisplayPlayerID;  // 0xd8
-    BSFixedString SavefileNameToDelete;  // 0xe0
-    BSTHashMap<unsigned int, BSFixedString, BSTDefaultScatterTable> AutosaveFileNames;  // 0xe8
-    BSFixedString QuicksaveFileName;  // 0x118
-    BSFixedString ExitsaveFileName;  // 0x120
-    bool bHasSaveData;  // 0x128
-    BGSSaveLoadFile * pSaveLoadFile;  // 0x130
-    bool bReturnedFromSysUtil;  // 0x138
-    bool bSysUtilLoadDataComplete;  // 0x139
-    void (*pSysUtilSaveCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&);  // 0x140
-    void (*pSysUtilLoadCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&);  // 0x148
-    BSSaveDataSystemUtilityImage SaveDataCreateImage;  // 0x150
-    BSSaveDataSystemUtilityImage SaveDataBackgroundImage;  // 0x168
-    BSSaveDataSystemUtilityImage SaveDataIconEncodedImage;  // 0x180
-    NiPointer<NiTexture> spScreenshot[1];  // 0x198
-    BGSSaveLoadThread SaveLoadTasksThread;  // 0x200
+    BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator> SaveGameListA;
+    bool bIsSaveListBuilt;
+    unsigned int iSaveGameCount;
+    unsigned int iCurrentSaveGameNumber;
+    unsigned __int64 SaveGameListBuildID;
+    unsigned int uiCurrentAutoSaveNumber;
+    bool bSimulatedMode;
+    bool bAutosaveDisabledForDiskspace;
+    unsigned int uiQueuedTasks;
+    unsigned int SaveOperationDelayCounter;
+    BGSSaveLoadFileEntry *pQueuedEntryToLoad;
+    unsigned __int64 uiLastSaveTime;
+    bool bSavingAllowed;
+    char *pMostRecentSaveGame;
+    int iMostRecentSaveGameDeviceID;
+    BSTHashMap<unsigned __int64, BSFixedString, BSTDefaultScatterTable> PlayerIDNameMap;
+    BSTHashMap<BSFixedString, BSFixedString, BSTDefaultScatterTable> EditorIdLocationMap;
+    unsigned __int64 CurrentPlayerID;
+    unsigned __int64 DisplayPlayerID;
+    BSFixedString SavefileNameToDelete;
+    BSTHashMap<unsigned int, BSFixedString, BSTDefaultScatterTable> AutosaveFileNames;
+    BSFixedString QuicksaveFileName;
+    BSFixedString ExitsaveFileName;
+    bool bHasSaveData;
+    BGSSaveLoadFile *pSaveLoadFile;
+    bool bReturnedFromSysUtil;
+    bool bSysUtilLoadDataComplete;
+    void (*pSysUtilSaveCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&);
+    void (*pSysUtilLoadCompleteCallback)(BSSaveDataSystemUtility::RESULT, BSSaveDataSystemUtilityFile *&);
+    BSSaveDataSystemUtilityImage SaveDataCreateImage;
+    BSSaveDataSystemUtilityImage SaveDataBackgroundImage;
+    BSSaveDataSystemUtilityImage SaveDataIconEncodedImage;
+    NiPointer<NiTexture> spScreenshot[1];
+    BGSSaveLoadThread SaveLoadTasksThread;
 };

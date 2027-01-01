@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -15,29 +16,19 @@ struct hkInternalClassMember;
 class hclBonePlanesConstraintSet : public hclConstraintSet {
 public:
     struct BonePlane {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BonePlane);
         static const hkClass & staticClass();
-        BonePlane();
+        BonePlane() : m_particleIndex(0), m_transformIndex(0), m_stiffness(0.0f) {}
         static const hkInternalClassMember Members[0];
         hkVector4f m_planeEquationBone;  // 0x0
         unsigned short m_particleIndex;  // 0x10
         unsigned short m_transformIndex;  // 0x12
         float m_stiffness;  // 0x14
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBonePlanesConstraintSet);
     static const hkClass & staticClass();
-    hclBonePlanesConstraintSet(hkFinishLoadedObjectFlag);
-    hclBonePlanesConstraintSet();
+    hclBonePlanesConstraintSet(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_bonePlanes(flag) {}
+    hclBonePlanesConstraintSet() : hclConstraintSet(HCL_CONSTRAINTSET_BONE_PLANES) {}
     virtual ~hclBonePlanesConstraintSet();
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;

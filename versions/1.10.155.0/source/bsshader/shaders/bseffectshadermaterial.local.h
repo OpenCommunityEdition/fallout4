@@ -3,7 +3,7 @@
 class NiTexture;
 template <class T> class NiPointer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct MaterialTextureLoadParams {
     NiPointer<NiTexture> * pspTexture;  // 0x0
@@ -12,4 +12,4 @@ struct MaterialTextureLoadParams {
     bool bSRGB;  // 0x11
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -22,8 +22,8 @@ public:
     ImageSpaceEffectRefraction();
     virtual ~ImageSpaceEffectRefraction();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
-    static void SetActive();
-    virtual bool IsActive() const;
+    static void SetActive() { bActive = 1; }
+    virtual bool IsActive() const { return bActive; }
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     static NiPoint3 kRenderNormalScreenSpaceBoundMin;

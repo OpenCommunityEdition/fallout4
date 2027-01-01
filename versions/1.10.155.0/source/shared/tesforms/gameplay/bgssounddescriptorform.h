@@ -13,20 +13,20 @@ public:
     virtual ~BGSSoundDescriptorForm();
     virtual void InitItemImpl();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     static void InitSDM();
     static ENUM_FORM_ID GetClassFormType();
     float GetMaxAudibleDistance() const;
     bool GetIsLoop() const;
-    bool HasChildForm(const TESForm * apFormToLookFor, unsigned int auiRecursionLimit) const;
+    bool HasChildForm(const TESForm *apFormToLookFor, unsigned int auiRecursionLimit) const;
     virtual bool SetFormEditorID(const char *);
 protected:
     virtual bool DoAudibilityTest(float afDistance) const;
-    virtual bool DoResolve(BSISoundDescriptor::Resolution & arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData * apData) const;
-    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> & arResolutionA, BSISoundDescriptor::ExtraResolutionData * apData) const;
+    virtual bool DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance, BSISoundDescriptor::ExtraResolutionData *apData) const;
+    virtual bool DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA, BSISoundDescriptor::ExtraResolutionData *apData) const;
     virtual bool DoGetMultiResolves() const;
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = SNDR_ID;
 protected:
-    BGSSoundDescriptor * pImpl;  // 0x28
+    BGSSoundDescriptor *pImpl;
 };

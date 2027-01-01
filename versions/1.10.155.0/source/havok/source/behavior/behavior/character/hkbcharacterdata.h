@@ -1,6 +1,13 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/character/hkbcharacterstringdata.h"
+#include "havok/source/behavior/behavior/character/hkbmirroredskeletoninfo.h"
+#include "havok/source/behavior/behavior/driver/footik/hkbfootikdriverinfo.h"
+#include "havok/source/behavior/behavior/driver/handik/hkbhandikdriverinfo.h"
+#include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalueset.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -20,14 +27,14 @@ struct hkInternalClassMember;
 
 class hkbCharacterData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterData);
     static const hkClass & staticClass();
-    hkbCharacterData(hkFinishLoadedObjectFlag);
+
+    hkbCharacterData(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_characterControllerSetup(flag), m_characterPropertyInfos(flag), m_numBonesPerLod(flag),
+          m_characterPropertyValues(flag), m_footIkDriverInfo(flag), m_handIkDriverInfo(flag), m_aiControlDriverInfo(flag),
+          m_stringData(flag), m_mirroredSkeletonInfo(flag), m_boneAttachmentBoneIndices(flag), m_boneAttachmentTransforms(flag) {}
+
     hkbCharacterData();
     virtual ~hkbCharacterData();
     const hkbCharacterStringData * getStringData() const;

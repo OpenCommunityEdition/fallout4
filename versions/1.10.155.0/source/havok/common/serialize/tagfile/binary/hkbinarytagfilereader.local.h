@@ -1,12 +1,12 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/array/hkarray.h"
 
 class hkBool;
 class hkDataArray;
 class hkIArchive;
 struct hkContainerTempAllocator;
 
-namespace `anonymous-namespace' {
+namespace  {
 
 struct IntReader {
     IntReader(hkIArchive *, int);
@@ -15,11 +15,11 @@ struct IntReader {
     int readInt();
     void readArray(hkDataArray &);
     hkBool isAtEnd() const;
-    int m_remaining;  // 0x0
-    hkIArchive * m_archive;  // 0x8
-    const unsigned char * m_cur;  // 0x10
-    const unsigned char * m_end;  // 0x18
-    hkArray<unsigned char, hkContainerTempAllocator> m_buffer;  // 0x20
+    int m_remaining;
+    hkIArchive *m_archive;
+    const unsigned char *m_cur;
+    const unsigned char *m_end;
+    hkArray<unsigned char, hkContainerTempAllocator> m_buffer;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

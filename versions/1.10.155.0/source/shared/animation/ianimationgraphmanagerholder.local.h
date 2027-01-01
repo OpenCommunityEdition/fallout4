@@ -21,21 +21,21 @@ private:
     bool bSuccessful;  // 0x8
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 template <class T>
 struct GetGraphVariableFunctor {
 private:
-    GetGraphVariableFunctor(const `anonymous-namespace'::GetGraphVariableFunctor<T> &);
+    GetGraphVariableFunctor(const GetGraphVariableFunctor<T> &);
 public:
     GetGraphVariableFunctor(const BSFixedString &, T &);
     void operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &) const;
 private:
-    `anonymous-namespace'::GetGraphVariableFunctor<T> & operator=(const `anonymous-namespace'::GetGraphVariableFunctor<T> &);
+    GetGraphVariableFunctor<T> & operator=(const GetGraphVariableFunctor<T> &);
 public:
     const BSFixedString & rVariableName;
     T & rVariable;
     bool bSuccessful;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

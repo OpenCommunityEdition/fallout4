@@ -9,12 +9,12 @@ public:
     static unsigned __int64 CodePointLength(const wchar_t *);
     static unsigned __int64 CodePointLength(const char *);
     static unsigned __int64 Count(const char *, char);
-    static wchar_t * FindChar(wchar_t *, wchar_t);
-    static const wchar_t * FindChar(const wchar_t *, wchar_t);
-    static char * FindChar(char *, char);
-    static const char * FindChar(const char *, char);
-    static char * FindString(char *, const char *);
-    static const char * FindString(const char *, const char *);
+    static wchar_t *FindChar(wchar_t *, wchar_t);
+    static const wchar_t *FindChar(const wchar_t *, wchar_t);
+    static char *FindChar(char *, char);
+    static const char *FindChar(const char *, char);
+    static char *FindString(char *, const char *);
+    static const char *FindString(const char *, const char *);
     static unsigned __int64 WCharToChar(char *, unsigned __int64, const wchar_t *, unsigned __int64);
     static unsigned __int64 CharToWChar(wchar_t *, unsigned __int64, const char *, unsigned __int64);
     static int vsnprintf(char *, unsigned __int64, const char *, char *);
@@ -37,9 +37,9 @@ public:
     static bool IsURLCompatible(char);
 private:
     StringUtil();
-    static unsigned short ConvertUTF16toUTF8Code(const char * const);
+    static unsigned short ConvertUTF16toUTF8Code(const char *const);
 public:
-    static const char * HEX_DIGITS;
+    static const char *HEX_DIGITS;
     static const unsigned __int64 MAX_UTF16_CODEPOINT_SIZE;
 };
 

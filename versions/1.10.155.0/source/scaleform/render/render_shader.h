@@ -1,8 +1,16 @@
 #pragma once
+#include <string.h>
 #include "scaleform/render/d3d1x/d3d1x_shaderdescs.h"
+#include "scaleform/kernel/sf_hash.h"
+#include "scaleform/render/render_containers.h"
+#include "scaleform/render/render_cxform.h"
+#include "scaleform/render/render_filtersle.h"
+#include "scaleform/render/render_matrixpool.h"
+#include "scaleform/render/render_states.h"
+#include "scaleform/render/render_vertex.h"
 #include "scaleform/render/render_primitive.h"
 
-namespace Scaleform { namespace Render { class ProfileViews; class Texture; struct SourceFormatHash; struct VertexFormat; }}
+namespace Scaleform { namespace Render { class Filter; class MatrixState; class ProfileViews; class RenderTarget; class Texture; }}
 namespace Scaleform { namespace Render { namespace D3D1x { struct ShaderPair; }}}
 
 namespace Scaleform {
@@ -19,32 +27,51 @@ enum VertexFormatFlags {
     MVF_EndianSwapFactors = 32,
 };
 
-template <class T, class U>
+// Collects the values of the uniforms, and hands them to the shader when something is drawn.
+template <class Uniforms, class ShaderPair>
 class ShaderInterfaceBase {
-    // TODO ShaderInterfaceBase: DEPENDENT ShaderInterfaceBase()
-    // TODO GetParameterStage: DEPENDENT GetParameterStage(const U &, DEPENDENT, DEPENDENT)
-    // TODO BeginPrimitive: DEPENDENT BeginPrimitive()
-    // TODO Finish: DEPENDENT Finish(DEPENDENT)
-    // TODO SetUniform0: DEPENDENT SetUniform0(const U &, DEPENDENT, const DEPENDENT *, DEPENDENT, DEPENDENT, DEPENDENT)
-    // TODO SetUniform: DEPENDENT SetUniform(const U &, DEPENDENT, const DEPENDENT *, DEPENDENT, DEPENDENT, DEPENDENT)
-    // TODO SetColor: DEPENDENT SetColor(const U &, DEPENDENT, Scaleform::Render::Color, DEPENDENT, DEPENDENT)
-    // TODO SetMatrix: DEPENDENT SetMatrix(const U &, DEPENDENT, const Scaleform::Render::Matrix2x4<DEPENDENT> &, const Scaleform::Render::MatrixPoolImpl::HMatrix &, const Scaleform::Render::MatrixState *, DEPENDENT, DEPENDENT)
-    // TODO SetMatrix: DEPENDENT SetMatrix(const U &, DEPENDENT, const Scaleform::Render::Matrix2x4<DEPENDENT> &, DEPENDENT, DEPENDENT)
-    // TODO SetCxform: DEPENDENT SetCxform(const U &, const Scaleform::Render::Cxform &, DEPENDENT, DEPENDENT)
-    // TODO GetUniformSize: DEPENDENT GetUniformSize(const U &, DEPENDENT)
-    // TODO IsBuiltinUniform: DEPENDENT IsBuiltinUniform(DEPENDENT)
-    // TODO SetUserUniforms: DEPENDENT SetUserUniforms(const U &, const Scaleform::Render::MatrixPoolImpl::HMatrix &, DEPENDENT)
-    // TODO BeginScene: DEPENDENT BeginScene()
-    // TODO UniformData: its type differs between instantiations, such as ?
-    // TODO UniformSet: its type differs between instantiations, such as ?
-    // TODO PrimitiveOpen: its type differs between instantiations, such as bool
+public:
+    ShaderInterfaceBase() : PrimitiveOpen(false) {
+        memset(Textures, 0, sizeof(Textures));
+        memset(UniformSet, 0, sizeof(UniformSet));
+    }
+
+    unsigned GetParameterStage(const ShaderPair &sd, unsigned var, int offset = 0) const;
+    void BeginPrimitive();
+    void Finish(unsigned meshCount) {
+        SF_UNUSED(meshCount);
+        PrimitiveOpen = false;
+    }
+
+    void SetUniform0(const ShaderPair &sd, unsigned var, const float *v, unsigned n, unsigned index = 0, unsigned batch = 0);
+    void SetUniform(const ShaderPair &sd, unsigned var, const float *v, unsigned n, unsigned index = 0, unsigned batch = 0);
+    void SetColor(const ShaderPair &sd, unsigned var, Color c, unsigned index = 0, unsigned batch = 0);
+    void SetMatrix(const ShaderPair &sd, unsigned var, const Matrix2x4<float> &m, unsigned index = 0, unsigned batch = 0);
+    void SetMatrix(const ShaderPair &sd, unsigned var, const Matrix2x4<float> &m0, const MatrixPoolImpl::HMatrix &m1,
+                   const MatrixState *mst, unsigned index = 0, unsigned batch = 0);
+    void SetCxform(const ShaderPair &sd, const Cxform &cx, unsigned index = 0, unsigned batch = 0);
+
+    unsigned GetUniformSize(const ShaderPair &sd, unsigned var);
+    static bool IsBuiltinUniform(unsigned var) { return (Uniforms::UniformFlags[var] & Uniforms::Uniform_Builtin) != 0; }
+    void SetUserUniforms(const ShaderPair &sd, const MatrixPoolImpl::HMatrix &m, int batch);
+
+    void BeginScene() {
+        memset(Textures, 0, sizeof(Textures));
+        PrimitiveOpen = false;
+    }
+
 protected:
-    Scaleform::Render::Texture * Textures[4];
+    float UniformData[Uniforms::SU_TotalSize];
+    UByte UniformSet[Uniforms::SU_Count];
+    Texture *Textures[4];
+    bool PrimitiveOpen;
 };
 
 struct SourceFormatHash {
-    SourceFormatHash(Scaleform::Render::PrimitiveFillType, const Scaleform::Render::VertexFormat *, unsigned int);
-    bool operator==(const Scaleform::Render::SourceFormatHash &) const;
+    SourceFormatHash(PrimitiveFillType fill, const VertexFormat *source, unsigned flags) : FillType(fill), FormatFlags(flags), SourceFormat(source) { }
+    bool operator==(const SourceFormatHash &other) const {
+        return FillType == other.FillType && SourceFormat == other.SourceFormat && FormatFlags == other.FormatFlags;
+    }
     Scaleform::Render::PrimitiveFillType FillType;  // 0x0
     unsigned int FormatFlags;  // 0x4
     const Scaleform::Render::VertexFormat * SourceFormat;  // 0x8
@@ -56,43 +83,64 @@ struct ResultFormat {
     const Scaleform::Render::VertexFormat * instanced;  // 0x10
 };
 
-template <class T, class U, class V, class W, class X>
+// Chooses the shaders that were built with the program, and sets their uniforms for fills, filters and drawable images.
+template <class ShaderDesc, class VShaderDesc, class Uniforms, class ShaderInterface, class TextureType>
 class StaticShaderManager {
 public:
     enum DrawableImageFlags {
         CPF_HalfPixelOffset = 1,
         CPF_InvertedViewport,
     };
-    typedef const Scaleform::Render::D3D1x::ShaderPair Shader;
-    // TODO ~StaticShaderManager: DEPENDENT ~StaticShaderManager()
-    virtual Scaleform::Render::D3D1x::ShaderDesc::ShaderVersion GetShaderVersion() const;
-    // TODO GetNumberOfUniforms: DEPENDENT GetNumberOfUniforms()
-    // TODO StaticShaderManager: DEPENDENT StaticShaderManager(Scaleform::Render::ProfileViews *)
-    // TODO StaticShaderForFill: Scaleform::Render::D3D1x::ShaderDesc::ShaderType StaticShaderForFill(Scaleform::Render::PrimitiveFillType, DEPENDENT &, DEPENDENT)
-    // TODO StaticShaderForFill: Scaleform::Render::D3D1x::ShaderDesc::ShaderType StaticShaderForFill(Scaleform::Render::PrimitiveFill *, DEPENDENT &, DEPENDENT)
-    // TODO GetVertexFormat: const Scaleform::Render::VertexFormat * GetVertexFormat(Scaleform::Render::VertexElement *, DEPENDENT, DEPENDENT, DEPENDENT)
-    // TODO MapVertexFormat: DEPENDENT MapVertexFormat(Scaleform::Render::PrimitiveFillType, const Scaleform::Render::VertexFormat *, const Scaleform::Render::VertexFormat **, const Scaleform::Render::VertexFormat **, const Scaleform::Render::VertexFormat **, DEPENDENT)
-    // TODO SetPrimitiveFill: const Scaleform::Render::D3D1x::ShaderPair & SetPrimitiveFill(Scaleform::Render::PrimitiveFill *, DEPENDENT &, DEPENDENT, const Scaleform::Render::VertexFormat *, DEPENDENT, const Scaleform::Render::MatrixState *, const Scaleform::Render::Primitive::MeshEntry *, W *)
-    // TODO SetFill: const Scaleform::Render::D3D1x::ShaderPair & SetFill(Scaleform::Render::PrimitiveFillType, DEPENDENT &, DEPENDENT, const Scaleform::Render::VertexFormat *, W *)
-    // TODO SetFilterFill: DEPENDENT SetFilterFill(const Scaleform::Render::Matrix2x4<DEPENDENT> &, const Scaleform::Render::Cxform &, const Scaleform::Render::Filter *, Scaleform::Ptr<Scaleform::Render::RenderTarget> *, DEPENDENT *, DEPENDENT, DEPENDENT, const Scaleform::Render::VertexFormat *, W *)
-    // TODO GetFilterPasses: DEPENDENT GetFilterPasses(const Scaleform::Render::Filter *, DEPENDENT, DEPENDENT *)
-    // TODO SetupFilter: DEPENDENT SetupFilter(const Scaleform::Render::Filter *, DEPENDENT, DEPENDENT *, Scaleform::Render::BlurFilterState &)
-    // TODO SetDrawableCopyPixelsFill: DEPENDENT SetDrawableCopyPixelsFill(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::Size<DEPENDENT>, const Scaleform::Render::Matrix2x4<DEPENDENT> &, DEPENDENT, DEPENDENT, const Scaleform::Render::VertexFormat *, W *, DEPENDENT)
-    // TODO SetDrawableMergeFill: DEPENDENT SetDrawableMergeFill(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::Size<DEPENDENT>, const Scaleform::Render::Matrix4x4<DEPENDENT> *, const Scaleform::Render::VertexFormat *, W *, DEPENDENT)
-    // TODO SetDrawableCxform: DEPENDENT SetDrawableCxform(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::Size<DEPENDENT>, const Scaleform::Render::Cxform *, const Scaleform::Render::VertexFormat *, W *, DEPENDENT)
-    // TODO SetDrawableCompare: DEPENDENT SetDrawableCompare(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::Size<DEPENDENT>, const Scaleform::Render::VertexFormat *, W *, DEPENDENT)
-    // TODO SetDrawablePaletteMap: DEPENDENT SetDrawablePaletteMap(Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::Size<DEPENDENT>, const Scaleform::Render::Matrix2x4<DEPENDENT> &, Scaleform::Render::Texture *, const Scaleform::Render::VertexFormat *, W *, DEPENDENT)
-    // TODO DrawableFinish: DEPENDENT DrawableFinish(DEPENDENT, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::Size<DEPENDENT>, const Scaleform::Render::Matrix2x4<DEPENDENT> &, W *, DEPENDENT)
-    // TODO SetBlendFill: DEPENDENT SetBlendFill(Scaleform::Render::BlendMode, const Scaleform::Render::Matrix2x4<DEPENDENT> &, Scaleform::Render::Texture **, const Scaleform::Render::Matrix2x4<DEPENDENT> *, const Scaleform::Render::VertexFormat *, W *)
-    // TODO BeginScene: DEPENDENT BeginScene()
-    // TODO EndScene: DEPENDENT EndScene()
-    // TODO VFormats: its type differs between instantiations, such as ?
-    // TODO VertexFormatComputedHash: its type differs between instantiations, such as ?
-    static const DEPENDENT MaximumBlurKernel;
-    static const DEPENDENT MaximumQuality;
-    static const DEPENDENT MaximumFilterPasses;
+    typedef const D3D1x::ShaderPair Shader;
+
+    StaticShaderManager(ProfileViews *prof) : Profiler(prof) { }
+    virtual ~StaticShaderManager() { }
+
+    virtual typename ShaderDesc::ShaderVersion GetShaderVersion() const;
+    unsigned GetNumberOfUniforms() const;
+
+    static typename ShaderDesc::ShaderType StaticShaderForFill(PrimitiveFill *pfill, unsigned &fillflags, unsigned batchType);
+    static typename ShaderDesc::ShaderType StaticShaderForFill(PrimitiveFillType fill, unsigned &fillflags, unsigned batchType);
+
+    const VertexFormat *GetVertexFormat(VertexElement *elements, unsigned count, unsigned size, unsigned alignment);
+    void MapVertexFormat(PrimitiveFillType fill, const VertexFormat *sourceFormat, const VertexFormat **single, const VertexFormat **batch,
+                         const VertexFormat **instanced, unsigned flags);
+
+    Shader &SetPrimitiveFill(PrimitiveFill *pfill, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat, unsigned meshCount,
+                             const MatrixState *matrices, const Primitive::MeshEntry *pmeshes, ShaderInterface *psi);
+    Shader &SetFill(PrimitiveFillType fillType, unsigned &fillflags, unsigned batchType, const VertexFormat *pFormat, ShaderInterface *psi);
+
+    bool SetFilterFill(const Matrix2x4<float> &mvp, const Cxform &cx, const Filter *filter, Ptr<RenderTarget> *targets, unsigned *shaders,
+                       unsigned pass, unsigned passes, const VertexFormat *pvf, ShaderInterface *psi);
+    unsigned GetFilterPasses(const Filter *filter, unsigned fillFlags, unsigned *passes) const;
+    unsigned SetupFilter(const Filter *filter, unsigned fillFlags, unsigned *passes, BlurFilterState &leBlur) const;
+
+    bool SetDrawableCopyPixelsFill(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
+                                   bool mergeAlpha, bool destAlpha, const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags);
+    bool SetDrawableMergeFill(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix4x4<float> *cxmul,
+                              const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags);
+    bool SetDrawableCxform(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Cxform *cx, const VertexFormat *pvf,
+                           ShaderInterface *psi, unsigned fillflags);
+    bool SetDrawableCompare(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const VertexFormat *pvf,
+                            ShaderInterface *psi, unsigned fillflags);
+    bool SetDrawablePaletteMap(Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
+                               Texture *palette, const VertexFormat *pvf, ShaderInterface *psi, unsigned fillflags);
+    bool DrawableFinish(unsigned passes, Texture **tex, const Matrix2x4<float> *texgen, const Size<int> destSize, const Matrix2x4<float> &mvp,
+                        ShaderInterface *psi, unsigned fillflags);
+    void SetBlendFill(BlendMode mode, const Matrix2x4<float> &mvp, Texture **tex, const Matrix2x4<float> *texgen, const VertexFormat *pvf,
+                      ShaderInterface *psi);
+
+    void BeginScene();
+    void EndScene();
+
 protected:
-    Scaleform::Render::ProfileViews * Profiler;
+    MultiKeyCollection<VertexElement, VertexFormat, 32, 8> VFormats;
+    ProfileViews *Profiler;
+    HashLH<SourceFormatHash, ResultFormat> VertexFormatComputedHash;
+
+    static const unsigned MaximumBlurKernel;
+    static const unsigned MaximumQuality;
+    static const unsigned MaximumFilterPasses;
 };
 
 }  // namespace Render

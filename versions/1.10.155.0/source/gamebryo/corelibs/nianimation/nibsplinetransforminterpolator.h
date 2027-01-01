@@ -21,23 +21,23 @@ public:
         ROTATION,
         SCALE,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBSplineTransformInterpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBSplineTransformInterpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     NiBSplineTransformInterpolator(NiQuatTransform kPoseValue);
-    NiBSplineTransformInterpolator(NiBSplineData * pkData, unsigned int kTransCPHandle, unsigned int kRotCPHandle, unsigned int kScaleCPHandle, NiBSplineBasisData * pkBasisData);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
+    NiBSplineTransformInterpolator(NiBSplineData *pkData, unsigned int kTransCPHandle, unsigned int kRotCPHandle, unsigned int kScaleCPHandle, NiBSplineBasisData *pkBasisData);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
     virtual bool IsTransformValueSupported() const;
     void SetPoseTranslate(NiPoint3 kTranslate);
     void SetPoseRotate(NiQuaternion kRotate);
@@ -51,8 +51,8 @@ public:
     virtual void SetControlHandle(unsigned int kControlHandle, unsigned short usChannel);
     static const NiRTTI ms_RTTI;
 protected:
-    NiQuatTransform m_kTransformValue;  // 0x30
-    unsigned int m_kTransCPHandle;  // 0x50
-    unsigned int m_kRotCPHandle;  // 0x54
-    unsigned int m_kScaleCPHandle;  // 0x58
+    NiQuatTransform m_kTransformValue;
+    unsigned int m_kTransCPHandle;
+    unsigned int m_kRotCPHandle;
+    unsigned int m_kScaleCPHandle;
 };

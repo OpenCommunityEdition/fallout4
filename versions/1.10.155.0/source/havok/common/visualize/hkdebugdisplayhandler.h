@@ -13,7 +13,7 @@ class hkTransformf;
 class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkResult;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 template <class T> class hkArrayBase;
 
 class hkDebugDisplayHandler {
@@ -31,8 +31,8 @@ public:
     virtual hkResult updateGeometry(const hkMatrix4f &, unsigned __int64, int) = 0;
     virtual hkResult updateGeometries(const hkTransformf *, const unsigned __int64 *, int, int);
     virtual hkResult skinGeometry(unsigned __int64 *, int, const hkMatrix4f *, int, const hkMatrix4f &, int) = 0;
-    virtual void addTextureSearchPath(const char *);
-    virtual void clearTextureSearchPaths();
+    virtual void addTextureSearchPath(const char *) {}
+    virtual void clearTextureSearchPaths() {}
     virtual hkResult removeGeometry(unsigned __int64, int, unsigned __int64) = 0;
     virtual hkResult updateCamera(const hkVector4f &, const hkVector4f &, const hkVector4f &, float, float, float, const char *) = 0;
     virtual hkResult displayPoint(const hkVector4f &, unsigned int, int, int) = 0;
@@ -50,8 +50,8 @@ public:
     virtual hkResult displayGeometry(const hkArrayBase<hkDisplayGeometry *> &, unsigned int, int, int) = 0;
     virtual hkResult sendMemStatsDump(const char *, int) = 0;
     virtual hkResult holdImmediate() = 0;
-    virtual void lockForUpdate();
-    virtual void unlockForUpdate();
+    virtual void lockForUpdate() {}
+    virtual void unlockForUpdate() {}
     virtual hkResult addGeometryLazily(const hkReferencedObject *, hkDisplayGeometryBuilder *, const hkTransformf &, unsigned __int64, int, unsigned __int64);
     virtual hkBool doesSupportHashes() const;
     virtual hkResult addGeometryHash(const hkReferencedObject *, hkDisplayGeometryBuilder *, const unsigned __int64 &, const hkAabb &, unsigned int, const hkTransformf &, unsigned __int64, int);

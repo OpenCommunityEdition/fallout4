@@ -7,7 +7,7 @@ class EffectItem;
 class TESForm;
 template <class T, class U> class BSTArray;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FreeFunc {
     BSContainer::ForEachResult operator()(unsigned int, const BGSCreatedObjectManager::CreatedMagicItemData &);
@@ -20,8 +20,8 @@ public:
     MatchCreatedItemFunctor(const BSTArray<EffectItem, BSTArrayHeapAllocator> &);
     bool operator()(const BGSCreatedObjectManager::CreatedMagicItemData &);
 private:
-    void operator=(`anonymous-namespace'::MatchCreatedItemFunctor &);
+    void operator=(MatchCreatedItemFunctor &);
     const BSTArray<EffectItem, BSTArrayHeapAllocator> & rEffectDataA;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -15,46 +15,61 @@ class NiTriStripsData;
 
 class NiGeometryData : public NiObject {
 public:
+    template <class T> class TConstPtrAccessor;
+    template <class T> class TPtrAccessor;
+
     template <class T>
     class TConstPtrAllocation {
     public:
-        TConstPtrAllocation(const T * aPtr);
-        TConstPtrAllocation();
-        void Access(NiGeometryData::TConstPtrAccessor<T> &) const;
-        operator bool() const;
-        bool operator==(NiGeometryData::TConstPtrAllocation<T> & arAlloc) const;
-        bool operator!=(NiGeometryData::TConstPtrAllocation<T> & arAlloc) const;
+        TConstPtrAllocation(const T *aPtr) : Ptr(const_cast<T *>(aPtr)) {}
+        TConstPtrAllocation() : Ptr(0) {}
+        void Access(TConstPtrAccessor<T> &arAccessor) const { arAccessor.Ptr = Ptr; }
+        operator bool() const { return Ptr != 0; }
+        bool operator==(TConstPtrAllocation<T> &arAlloc) const { return Ptr == arAlloc.Ptr; }
+        bool operator!=(TConstPtrAllocation<T> &arAlloc) const { return Ptr != arAlloc.Ptr; }
+
     protected:
-        T * Ptr;
+        template <class U> friend class TConstPtrAccessor;
+        template <class U> friend class TPtrAccessor;
+        T *Ptr;
     };
+
     template <class T>
-    class TPtrAllocation : public NiGeometryData::TConstPtrAllocation<T> {
+    class TPtrAllocation : public TConstPtrAllocation<T> {
     public:
-        TPtrAllocation(T * aPtr);
-        TPtrAllocation();
-        void Access(NiGeometryData::TConstPtrAccessor<T> &) const;
-        void Access(NiGeometryData::TPtrAccessor<T> &) const;
+        TPtrAllocation(T *aPtr) : TConstPtrAllocation<T>(aPtr) {}
+        TPtrAllocation() {}
+        void Access(TConstPtrAccessor<T> &arAccessor) const { arAccessor.Ptr = this->Ptr; }
+        void Access(TPtrAccessor<T> &arAccessor) const { arAccessor.Ptr = this->Ptr; }
     };
+
     template <class T>
     class TPtrAccessor {
     public:
-        TPtrAccessor(const NiGeometryData::TPtrAllocation<T> & rAlloc);
-        TPtrAccessor();
-        operator T *() const;
-        T & operator[](int aiIndex);
+        TPtrAccessor(const TPtrAllocation<T> &rAlloc) : Ptr(rAlloc.Ptr) {}
+        TPtrAccessor() : Ptr(0) {}
+        operator T *() const { return Ptr; }
+        T &operator[](int aiIndex) { return Ptr[aiIndex]; }
+
     private:
-        T * Ptr;
+        friend class TPtrAllocation<T>;
+        T *Ptr;
     };
+
     template <class T>
     class TConstPtrAccessor {
     public:
-        TConstPtrAccessor(const NiGeometryData::TConstPtrAllocation<T> & rAlloc);
-        TConstPtrAccessor();
-        operator const T *() const;
-        const T & operator[](int aiIndex);
+        TConstPtrAccessor(const TConstPtrAllocation<T> &rAlloc) : Ptr(rAlloc.Ptr) {}
+        TConstPtrAccessor() : Ptr(0) {}
+        operator const T *() const { return Ptr; }
+        const T &operator[](int aiIndex) { return Ptr[aiIndex]; }
+
     private:
-        const T * Ptr;
+        friend class TConstPtrAllocation<T>;
+        friend class TPtrAllocation<T>;
+        const T *Ptr;
     };
+
     enum DataFlags {
         NBT_METHOD_NONE,
         NBT_METHOD_NDL = 0x1000,
@@ -63,92 +78,78 @@ public:
         NBT_METHOD_MASK = 0xf000,
         TEXTURE_SET_MASK = 1,
     };
+
     enum Consistency {
         MUTABLE,
         STATIC = 0x4000,
         CONSISTENCY_MASK = 0x7000,
     };
-    typedef NiGeometryData::TPtrAllocation<NiPoint3> ?$TPtrAllocation@VNiPoint3@@;
-    typedef NiGeometryData::TPtrAllocation<NiPoint3> VertexAllocation;
-    typedef NiGeometryData::TConstPtrAllocation<NiPoint3> ?$TConstPtrAllocation@VNiPoint3@@;
-    typedef NiGeometryData::TConstPtrAllocation<NiPoint3> ConstVertexAllocation;
-    typedef NiGeometryData::TPtrAllocation<NiPoint3> NormalAllocation;
-    typedef NiGeometryData::TConstPtrAllocation<NiPoint3> ConstNormalAllocation;
-    typedef NiGeometryData::TPtrAllocation<NiColorA> ?$TPtrAllocation@VNiColorA@@;
-    typedef NiGeometryData::TPtrAllocation<NiColorA> ColorAllocation;
-    typedef NiGeometryData::TConstPtrAllocation<NiColorA> ?$TConstPtrAllocation@VNiColorA@@;
-    typedef NiGeometryData::TConstPtrAllocation<NiColorA> ConstColorAllocation;
-    typedef NiGeometryData::TPtrAllocation<NiPoint2> ?$TPtrAllocation@VNiPoint2@@;
-    typedef NiGeometryData::TPtrAllocation<NiPoint2> TextureAllocation;
-    typedef NiGeometryData::TConstPtrAllocation<NiPoint2> ?$TConstPtrAllocation@VNiPoint2@@;
-    typedef NiGeometryData::TConstPtrAllocation<NiPoint2> ConstTextureAllocation;
-    typedef NiGeometryData::TPtrAllocation<unsigned short> ?$TPtrAllocation@G;
-    typedef NiGeometryData::TPtrAllocation<unsigned short> IndexAllocation;
-    typedef NiGeometryData::TConstPtrAllocation<unsigned short> ?$TConstPtrAllocation@G;
-    typedef NiGeometryData::TConstPtrAllocation<unsigned short> ConstIndexAllocation;
-    typedef NiGeometryData::TPtrAccessor<NiPoint3> ?$TPtrAccessor@VNiPoint3@@;
-    typedef NiGeometryData::TPtrAccessor<NiPoint3> VertexAccessor;
-    typedef NiGeometryData::TConstPtrAccessor<NiPoint3> ?$TConstPtrAccessor@VNiPoint3@@;
-    typedef NiGeometryData::TConstPtrAccessor<NiPoint3> ConstVertexAccessor;
-    typedef NiGeometryData::TPtrAccessor<NiPoint3> NormalAccessor;
-    typedef NiGeometryData::TConstPtrAccessor<NiPoint3> ConstNormalAccessor;
-    typedef NiGeometryData::TPtrAccessor<NiColorA> ?$TPtrAccessor@VNiColorA@@;
-    typedef NiGeometryData::TPtrAccessor<NiColorA> ColorAccessor;
-    typedef NiGeometryData::TConstPtrAccessor<NiColorA> ?$TConstPtrAccessor@VNiColorA@@;
-    typedef NiGeometryData::TConstPtrAccessor<NiColorA> ConstColorAccessor;
-    typedef NiGeometryData::TPtrAccessor<NiPoint2> ?$TPtrAccessor@VNiPoint2@@;
-    typedef NiGeometryData::TPtrAccessor<NiPoint2> TextureAccessor;
-    typedef NiGeometryData::TConstPtrAccessor<NiPoint2> ?$TConstPtrAccessor@VNiPoint2@@;
-    typedef NiGeometryData::TConstPtrAccessor<NiPoint2> ConstTextureAccessor;
-    typedef NiGeometryData::TPtrAccessor<unsigned short> ?$TPtrAccessor@G;
-    typedef NiGeometryData::TPtrAccessor<unsigned short> IndexAccessor;
-    typedef NiGeometryData::TConstPtrAccessor<unsigned short> ?$TConstPtrAccessor@G;
-    typedef NiGeometryData::TConstPtrAccessor<unsigned short> ConstIndexAccessor;
+
+    typedef TPtrAllocation<NiPoint3> VertexAllocation;
+    typedef TConstPtrAllocation<NiPoint3> ConstVertexAllocation;
+    typedef TPtrAllocation<NiPoint3> NormalAllocation;
+    typedef TConstPtrAllocation<NiPoint3> ConstNormalAllocation;
+    typedef TPtrAllocation<NiColorA> ColorAllocation;
+    typedef TConstPtrAllocation<NiColorA> ConstColorAllocation;
+    typedef TPtrAllocation<NiPoint2> TextureAllocation;
+    typedef TConstPtrAllocation<NiPoint2> ConstTextureAllocation;
+    typedef TPtrAllocation<unsigned short> IndexAllocation;
+    typedef TConstPtrAllocation<unsigned short> ConstIndexAllocation;
+    typedef TPtrAccessor<NiPoint3> VertexAccessor;
+    typedef TConstPtrAccessor<NiPoint3> ConstVertexAccessor;
+    typedef TPtrAccessor<NiPoint3> NormalAccessor;
+    typedef TConstPtrAccessor<NiPoint3> ConstNormalAccessor;
+    typedef TPtrAccessor<NiColorA> ColorAccessor;
+    typedef TConstPtrAccessor<NiColorA> ConstColorAccessor;
+    typedef TPtrAccessor<NiPoint2> TextureAccessor;
+    typedef TConstPtrAccessor<NiPoint2> ConstTextureAccessor;
+    typedef TPtrAccessor<unsigned short> IndexAccessor;
+    typedef TConstPtrAccessor<unsigned short> ConstIndexAccessor;
     typedef unsigned char VertexMask;
     virtual void SetActiveVertexCount(unsigned short);
     virtual unsigned short GetActiveVertexCount() const;
-    virtual NiTriStripsData * IsTriStripsData();
-    virtual NiTriShapeData * IsTriShapeData();
+    virtual NiTriStripsData *IsTriStripsData() { return 0; }
+    virtual NiTriShapeData *IsTriShapeData() { return 0; }
     virtual void CalculateNormals() = 0;
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiGeometryData();
     void CreateVertices(bool bInitialize);
     unsigned short GetVertexCount() const;
-    const NiGeometryData::TConstPtrAllocation<NiPoint3> & GetVertices() const;
-    const NiGeometryData::TPtrAllocation<NiPoint3> & GetVertices();
-    bool HasVertices() const;
+    const TConstPtrAllocation<NiPoint3> &GetVertices() const { return VertexA; }
+    const TPtrAllocation<NiPoint3> &GetVertices() { return VertexA; }
+    bool HasVertices() const { return VertexA; }
     void CreateNormals(bool bInitialize);
-    const NiGeometryData::TConstPtrAllocation<NiPoint3> & GetNormals() const;
-    const NiGeometryData::TPtrAllocation<NiPoint3> & GetNormals();
-    bool HasNormals() const;
-    NiGeometryData::DataFlags GetNormalBinormalTangentMethod() const;
-    void StoreNormalBinormalTangent(NiGeometryData::DataFlags eNBTMethod);
+    const TConstPtrAllocation<NiPoint3> &GetNormals() const { return NormalA; }
+    const TPtrAllocation<NiPoint3> &GetNormals() { return NormalA; }
+    bool HasNormals() const { return NormalA; }
+    DataFlags GetNormalBinormalTangentMethod() const;
+    void StoreNormalBinormalTangent(DataFlags eNBTMethod);
     void SetBound(const NiBound &);
-    const NiBound & GetBound() const;
-    NiBound & GetBound();
+    const NiBound &GetBound() const;
+    NiBound &GetBound();
     void ClearNormals();
     void ClearColors();
     void CreateColors(bool bInitialize);
-    const NiGeometryData::TConstPtrAllocation<NiColorA> & GetColors() const;
-    const NiGeometryData::TPtrAllocation<NiColorA> & GetColors();
-    bool HasColors() const;
+    const TConstPtrAllocation<NiColorA> &GetColors() const { return ColorA; }
+    const TPtrAllocation<NiColorA> &GetColors() { return ColorA; }
+    bool HasColors() const { return ColorA; }
     void CreateTextures(bool bInitialize, unsigned short usSets);
     unsigned short GetTextureSets() const;
-    const NiGeometryData::TConstPtrAllocation<NiPoint2> & GetTextures() const;
-    const NiGeometryData::TPtrAllocation<NiPoint2> & GetTextures();
-    bool HasTextures() const;
-    const NiGeometryData::TConstPtrAllocation<NiPoint2> & GetTextureSet(unsigned short) const;
-    const NiGeometryData::TPtrAllocation<NiPoint2> & GetTextureSet(unsigned short);
-    void AppendTextureSet(NiPoint2 * pkSet);
-    void Replace(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod);
-    NiGeometryData::Consistency GetConsistency() const;
-    void SetConsistency(NiGeometryData::Consistency eConsistency);
-    void ForceConsistency(NiGeometryData::Consistency);
+    const TConstPtrAllocation<NiPoint2> &GetTextures() const { return TextureA; }
+    const TPtrAllocation<NiPoint2> &GetTextures() { return TextureA; }
+    bool HasTextures() const { return TextureA; }
+    const TConstPtrAllocation<NiPoint2> &GetTextureSet(unsigned short) const;
+    const TPtrAllocation<NiPoint2> &GetTextureSet(unsigned short);
+    void AppendTextureSet(NiPoint2 *pkSet);
+    void Replace(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod);
+    Consistency GetConsistency() const;
+    void SetConsistency(Consistency eConsistency);
+    void ForceConsistency(Consistency);
     void MarkAsChanged(unsigned short usFlags);
     unsigned int GetKeepFlags() const;
     void SetKeepFlags(unsigned int);
@@ -156,57 +157,59 @@ public:
     void SetIgnoreKeepFlags(bool);
     unsigned int GetCompressFlags() const;
     void SetCompressFlags(unsigned int);
-    NiAdditionalGeometryData * GetAdditionalGeometryData() const;
-    void SetAdditionalGeometryData(NiAdditionalGeometryData * pkAddData);
+    NiAdditionalGeometryData *GetAdditionalGeometryData() const;
+    void SetAdditionalGeometryData(NiAdditionalGeometryData *pkAddData);
     unsigned short GetRevisionID() const;
     void ClearRevisionID();
     unsigned short GetDirtyFlags();
     unsigned short GetDataFlags();
     unsigned int GetMaterialCRC();
     unsigned short GetUniqueID() const;
-    void SetData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod);
-    void ReplaceData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod);
-    void IndexSort(unsigned short *& pusIndex0, unsigned short *& pusIndex1, unsigned char mask) const;
-    int VertexCompare(unsigned short v0, unsigned short v1, const NiPoint3 * apVertices, const NiPoint3 * apNormals, const NiColorA * apColors, const NiPoint2 * apTextures) const;
-    static unsigned int GetDataAlignment();
-    NiGeometryData::TPtrAllocation<NiPoint3> AllocateVertices(unsigned int auiCount) const;
-    static NiGeometryData::TPtrAllocation<NiPoint3> AllocateVertices(unsigned int, unsigned int, bool);
-    NiGeometryData::TPtrAllocation<NiPoint3> AllocateNormals(unsigned int auiCount) const;
-    static NiGeometryData::TPtrAllocation<NiPoint3> AllocateNormals(unsigned int, unsigned int, bool);
-    NiGeometryData::TPtrAllocation<NiColorA> AllocateColors(unsigned int auiCount) const;
-    static NiGeometryData::TPtrAllocation<NiColorA> AllocateColors(unsigned int, unsigned int, bool);
-    NiGeometryData::TPtrAllocation<NiPoint2> AllocateTextures(unsigned int auiCount) const;
-    static NiGeometryData::TPtrAllocation<NiPoint2> AllocateTextures(unsigned int, unsigned int, bool);
-    static void DeallocateVertices(NiGeometryData::TPtrAllocation<NiPoint3> & arData);
-    static void DeallocateNormals(NiGeometryData::TPtrAllocation<NiPoint3> & arData);
-    static void DeallocateColors(NiGeometryData::TPtrAllocation<NiColorA> & arData);
-    static void DeallocateTextures(NiGeometryData::TPtrAllocation<NiPoint2> & arData);
+    void SetData(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod);
+    void ReplaceData(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod);
+    void IndexSort(unsigned short *&pusIndex0, unsigned short *&pusIndex1, unsigned char mask) const;
+    int VertexCompare(unsigned short v0, unsigned short v1, const NiPoint3 *apVertices, const NiPoint3 *apNormals, const NiColorA *apColors, const NiPoint2 *apTextures) const;
+    static unsigned int GetDataAlignment() { return uiDefaultAlignmentC; }
+    TPtrAllocation<NiPoint3> AllocateVertices(unsigned int auiCount) const { return AllocateVertices(auiCount, 16, true); }
+    static TPtrAllocation<NiPoint3> AllocateVertices(unsigned int auiCount, unsigned int auiAlignment, bool abAlignmentRequired);
+    TPtrAllocation<NiPoint3> AllocateNormals(unsigned int auiCount) const { return AllocateNormals(auiCount, GetDataAlignment(), true); }
+    static TPtrAllocation<NiPoint3> AllocateNormals(unsigned int auiCount, unsigned int auiAlignment, bool abAlignmentRequired);
+    TPtrAllocation<NiColorA> AllocateColors(unsigned int auiCount) const { return AllocateColors(auiCount, GetDataAlignment(), true); }
+    static TPtrAllocation<NiColorA> AllocateColors(unsigned int auiCount, unsigned int auiAlignment, bool abAlignmentRequired);
+    TPtrAllocation<NiPoint2> AllocateTextures(unsigned int auiCount) const { return AllocateTextures(auiCount, GetDataAlignment(), true); }
+    static TPtrAllocation<NiPoint2> AllocateTextures(unsigned int auiCount, unsigned int auiAlignment, bool abAlignmentRequired);
+    static void DeallocateVertices(TPtrAllocation<NiPoint3> &arData);
+    static void DeallocateNormals(TPtrAllocation<NiPoint3> &arData);
+    static void DeallocateColors(TPtrAllocation<NiColorA> &arData);
+    static void DeallocateTextures(TPtrAllocation<NiPoint2> &arData);
 protected:
     NiGeometryData();
-    NiGeometryData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, NiGeometryData::DataFlags eNBTMethod);
-    void IndexQSort(unsigned short * pusIndex, int l, int r, const NiPoint3 * apVertices, const NiPoint3 * apNormals, const NiColorA * apColors, const NiPoint2 * apTextures) const;
-    int ChoosePivot(unsigned short * pusIndex, int l, int r, const NiPoint3 * apVertices, const NiPoint3 * apNormals, const NiColorA * apColors, const NiPoint2 * apTextures) const;
+    NiGeometryData(unsigned short usVertices, TPtrAllocation<NiPoint3> pkVertex, TPtrAllocation<NiPoint3> pkNormal, TPtrAllocation<NiColorA> pkColor, TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets, DataFlags eNBTMethod);
+    void IndexQSort(unsigned short *pusIndex, int l, int r, const NiPoint3 *apVertices, const NiPoint3 *apNormals, const NiColorA *apColors, const NiPoint2 *apTextures) const;
+    int ChoosePivot(unsigned short *pusIndex, int l, int r, const NiPoint3 *apVertices, const NiPoint3 *apNormals, const NiColorA *apColors, const NiPoint2 *apTextures) const;
     void SetNumTextureSets(unsigned short usNumTextureSets);
-    void SetNormalBinormalTangentMethod(NiGeometryData::DataFlags eNBTMethod);
+    void SetNormalBinormalTangentMethod(DataFlags eNBTMethod);
 public:
     static const NiRTTI ms_RTTI;
-    static const unsigned int uiDefaultAlignmentC;
+    static const unsigned int uiDefaultAlignmentC = 4;
 protected:
     static unsigned short ms_usNextID;
-    unsigned short m_usVertices;  // 0x10
-    unsigned short m_usID;  // 0x12
-    unsigned short m_usDirtyFlags;  // 0x14
-    unsigned short m_usDataFlags;  // 0x16
-    NiBound m_kBound;  // 0x20
-    NiGeometryData::TPtrAllocation<NiPoint3> VertexA;  // 0x30
-    NiGeometryData::TPtrAllocation<NiPoint3> NormalA;  // 0x38
-    NiGeometryData::TPtrAllocation<NiColorA> ColorA;  // 0x40
-    NiGeometryData::TPtrAllocation<NiPoint2> TextureA;  // 0x48
-    BSReadWriteLock VBLock;  // 0x50
-    unsigned int m_uiMaterialCRC;  // 0x58
-    NiPointer<NiAdditionalGeometryData> m_spAdditionalGeomData;  // 0x60
-    unsigned char m_ucKeepFlags;  // 0x68
-    unsigned char m_ucCompressFlags;  // 0x69
-    bool m_bSaveVertexData;  // 0x6a
-    bool m_bIgnoreKeepFlags;  // 0x6b
+    unsigned short m_usVertices;
+    unsigned short m_usID;
+    unsigned short m_usDirtyFlags;
+    unsigned short m_usDataFlags;
+    NiBound m_kBound;
+    TPtrAllocation<NiPoint3> VertexA;
+    TPtrAllocation<NiPoint3> NormalA;
+    TPtrAllocation<NiColorA> ColorA;
+    TPtrAllocation<NiPoint2> TextureA;
+    BSReadWriteLock VBLock;
+    unsigned int m_uiMaterialCRC;
+    NiPointer<NiAdditionalGeometryData> m_spAdditionalGeomData;
+    unsigned char m_ucKeepFlags;
+    unsigned char m_ucCompressFlags;
+    bool m_bSaveVertexData;
+    bool m_bIgnoreKeepFlags;
 };
+
+#include "gamebryo/corelibs/nimain/nigeometrydata.inl"

@@ -2,22 +2,25 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/pattern/refcount.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/thread/win/winmutex.h"
 
-namespace bnet { namespace _impl { class SharedMutex; }}
-
 namespace bnet {
 
 namespace _impl {
 
-class SharedMutex : public bnet::_impl::RefCount {
+class SharedMutex : public RefCount {
 public:
-    static bnet::_impl::SharedMutex * Create();
-    void lock();
-    void unlock();
+    static SharedMutex *Create();
+
+    void lock() { m_mutex.lock(); }
+    void unlock() { m_mutex.unlock(); }
+
 protected:
     SharedMutex();
     virtual ~SharedMutex();
+
 private:
-    bnet::_impl::Mutex m_mutex;  // 0x10
+    friend class Memory;
+
+    Mutex m_mutex;
 };
 
 }  // namespace _impl

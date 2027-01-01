@@ -9,7 +9,7 @@ class IMovementQueryFlight : public IMovementInterface {
 public:
     IMovementQueryFlight();
     virtual ~IMovementQueryFlight();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
 private:
     const IMovementQueryFlight & operator=(const IMovementQueryFlight &);
 public:

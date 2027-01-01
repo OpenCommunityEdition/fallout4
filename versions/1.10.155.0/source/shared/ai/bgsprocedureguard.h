@@ -14,15 +14,17 @@ class IAIWorldLocation;
 class IProcedureTreeExecState;
 class PackageTarget;
 
-class BGSProcedureGuard : public BGSProcedureTyped<BGSProcedureBase, &kProcedureGuardParamTypes> {
+extern const BGSProcedureParamInfo kProcedureGuardParamTypes[];
+
+class BGSProcedureGuard : public BGSProcedureTyped<BGSProcedureBase, kProcedureGuardParamTypes> {
 public:
-    BGSProcedureGuard();
-    virtual ~BGSProcedureGuard();
+    BGSProcedureGuard() {}
+    virtual ~BGSProcedureGuard() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual IProcedureTreeExecState * CreateExecState() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     virtual bool CheckGuardWarnTargets(BGSProcessContext & arContext, BGSListForm & arFormList) const;
     static void InitSDM();
 protected:
@@ -30,15 +32,17 @@ protected:
     void ProcessLow(BGSProcessContext & arContext) const;
 };
 
-class BGSProcedureGuardArea : public BGSProcedureTyped<BGSProcedureBase, &kProcedureGuardAreaParamTypes> {
+extern const BGSProcedureParamInfo kProcedureGuardAreaParamTypes[];
+
+class BGSProcedureGuardArea : public BGSProcedureTyped<BGSProcedureBase, kProcedureGuardAreaParamTypes> {
 public:
-    BGSProcedureGuardArea();
-    virtual ~BGSProcedureGuardArea();
+    BGSProcedureGuardArea() {}
+    virtual ~BGSProcedureGuardArea() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual IProcedureTreeExecState * CreateExecState() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     virtual bool CheckGuardWarnTargets(BGSProcessContext & arContext, BGSListForm & arFormList) const;
     static void InitSDM();
 protected:
@@ -56,9 +60,9 @@ public:
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);
     virtual void LoadGame(BGSLoadFormBuffer *, CustomActorPackageData *);
     virtual void InitLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    const IAIWorldLocation * QWarnOnlyArea() const;
-    const IAIWorldLocation * QWarnAndAttackArea() const;
-    const IAIWorldLocation * QAttackImmediatelyArea() const;
+    const IAIWorldLocation *QWarnOnlyArea() const { return pWarnOnlyArea; }
+    const IAIWorldLocation *QWarnAndAttackArea() const { return pWarnAndAttackArea; }
+    const IAIWorldLocation *QAttackImmediatelyArea() const { return pAttackImmediatelyArea; }
     const IAIWorldLocation * QWarnFromLocation() const;
     bool QHasSuspicions() const;
     bool CheckGuardWarnTargets(BGSProcessContext & arContext, BGSListForm & arFormList) const;

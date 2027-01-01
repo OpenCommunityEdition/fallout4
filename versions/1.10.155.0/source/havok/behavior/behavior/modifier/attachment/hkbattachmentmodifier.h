@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/behavior/behavior/attachment/hkbattachmentsetup.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/utilities/physics/hkbphysicsbasetypes.h"
@@ -22,18 +23,21 @@ struct hkbAttachmentInstance;
 
 class hkbAttachmentModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbAttachmentModifier);
     static const hkClass & staticClass();
-    hkbAttachmentModifier(hkFinishLoadedObjectFlag);
+
+    hkbAttachmentModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_sendToAttacherOnAttach(flag), m_sendToAttacheeOnAttach(flag), m_sendToAttacherOnDetach(flag),
+          m_sendToAttacheeOnDetach(flag), m_attachmentSetup(flag), m_attacheeRB(flag) {}
+
 protected:
     hkbAttachmentModifier(const hkbAttachmentModifier &);
 public:
-    hkbAttachmentModifier();
+
+    hkbAttachmentModifier()
+        : hkbModifier(HKB_NODE_TYPE_FIRST_MODIFIER), m_attacherHandle(0), m_attacheeHandle(0), m_attacheeLayer(-1),
+          m_oldMotionType(static_cast<hkbRigidBodySetup::Type>(-1)), m_oldFilterInfo(0), m_attachment(0) {}
+
     virtual ~hkbAttachmentModifier();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

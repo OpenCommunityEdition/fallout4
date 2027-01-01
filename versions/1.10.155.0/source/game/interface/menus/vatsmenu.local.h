@@ -15,6 +15,7 @@
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/camera/vatscamera.h"
 #include "game/gameenums.h"
+#include "game/interface/hud/hudevents.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "scaleform/gfx/gfx_player.h"

@@ -5,10 +5,12 @@ namespace DeferredDeleter {
 
 class QueueStatusEvent {
 public:
-    QueueStatusEvent(const BSFixedString & aName, const unsigned int aMaxSize, const unsigned int aCurSize);
-    BSFixedString QueueName;  // 0x0
-    unsigned int MaxQueueSize;  // 0x8
-    unsigned int CurQueueSize;  // 0xc
+    QueueStatusEvent(const BSFixedString &aName, const unsigned int aMaxSize, const unsigned int aCurSize)
+        : QueueName(aName), MaxQueueSize(aMaxSize), CurQueueSize(aCurSize) {}
+
+    BSFixedString QueueName;
+    unsigned int MaxQueueSize;
+    unsigned int CurQueueSize;
 };
 
 }  // namespace DeferredDeleter

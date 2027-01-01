@@ -28,27 +28,27 @@ public:
     };
     TESClimate();
     virtual ~TESClimate();
-    const TESTexture * GetTexture(TESClimate::TextureType aeTxType) const;
-    const char * GetNightSkyModel() const;
+    const TESTexture *GetTexture(TESClimate::TextureType aeTxType) const;
+    const char *GetNightSkyModel() const;
     unsigned char GetTransTime(TESClimate::TransTime aeTT) const;
-    unsigned char GetVolatilityIndex() const;
-    TESWeather * GetRandomWeather();
-    TESWeather * GetWeatherOfType(unsigned int auiFlagNum) const;
-    unsigned int GetMoonPhaseDays() const;
-    bool UsesMasser() const;
-    bool UsesSecunda() const;
-    bool UsesWeather(TESWeather * apWeather) const;
+    unsigned char GetVolatilityIndex() const { return ucData[4]; }
+    TESWeather *GetRandomWeather() { return weatherList.GetRandomWeather(); }
+    TESWeather *GetWeatherOfType(unsigned int auiFlagNum) const { return weatherList.GetWeatherOfType(auiFlagNum); }
+    unsigned int GetMoonPhaseDays() const { return ucData[5] & 0x3F; }
+    bool UsesMasser() const { return ucData[5] >> 7; }
+    bool UsesSecunda() const { return (ucData[5] >> 6) & 1; }
+    bool UsesWeather(TESWeather *apWeather) const { return weatherList.UsesWeather(apWeather); }
 private:
     void SetMoonPhaseDays(unsigned int auiDays);
     void SetUsesMasser(bool abUses);
     void SetUsesSecunda(bool abUses);
 public:
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     void MakeDefault();
 protected:
-    TESModel mNightSky;  // 0x20
-    TESWeatherList weatherList;  // 0x50
-    TESTexture txSkyObjects[2];  // 0x60
-    unsigned char ucData[6];  // 0x80
+    TESModel mNightSky;
+    TESWeatherList weatherList;
+    TESTexture txSkyObjects[2];
+    unsigned char ucData[6];
 };

@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/dynamics/modifier/hknpmodifier.h"
 
 class hknpModifierSharedData;
 class hknpSimulationThreadContext;
@@ -8,12 +9,7 @@ struct hknpManifold;
 
 class hknpMassChangerModifier : public hknpModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    virtual int getEnabledFunctions();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMassChangerModifier);
+    virtual int getEnabledFunctions() { return 2; }
     virtual void manifoldProcessCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBody &, const hknpCdBody &, hknpManifold *);
 };

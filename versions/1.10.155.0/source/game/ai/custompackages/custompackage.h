@@ -12,12 +12,12 @@ class CustomActorPackageData : public ActorPackageData {
 public:
     CustomActorPackageData(TESPackage * apPackage);
     virtual ~CustomActorPackageData();
-    virtual PTYPE GetPackageType();
+    virtual PTYPE GetPackageType() { return PTYPE_CUSTOM; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     virtual void InitLoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     virtual void ResetPackData(TESPackage * apPack);
-    BGSPackageDataList & QPackageData();
+    BGSPackageDataList & QPackageData() { return PackageData; }
     virtual IProcedureTreeExecState * GetProcedureExecState();
     virtual void SetProcedureExecState(IProcedureTreeExecState & apProcedureExecState);
     virtual void ClearProcedureExecState();

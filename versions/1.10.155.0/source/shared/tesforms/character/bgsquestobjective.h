@@ -12,10 +12,10 @@ template <class T> class BSScrapArray;
 
 class QuestTargetArray : public BSTArray<TESQuestTarget *, BSTArrayHeapAllocator> {
 public:
-    QuestTargetArray(const BSScrapArray<TESQuestTarget *> & arSource);
+    QuestTargetArray(const BSScrapArray<TESQuestTarget *> &arSource);
     bool CheckRepath();
 private:
-    unsigned __int64 uiNextRepath;  // 0x18
+    unsigned __int64 uiNextRepath;
 };
 
 enum QUEST_OBJECTIVE_STATE {
@@ -38,50 +38,57 @@ public:
     ~BGSQuestObjective();
     void InitializeData();
     void ClearData();
-    void InitItem(TESQuest * apUser);
-    void Load(TESFile * apFile);
-    void AddTarget(TESQuestTarget * apTarget);
-    void RemoveTarget(TESQuestTarget * apTarget);
+    void InitItem(TESQuest *apUser);
+    void Load(TESFile *apFile);
+    void AddTarget(TESQuestTarget *apTarget);
+    void RemoveTarget(TESQuestTarget *apTarget);
     void ClearTargetList();
-    bool GetCompleted() const;
-    bool GetFailed() const;
+    bool GetCompleted() const { return cState - 2 <= 1; }
+    bool GetFailed() const { return cState - 4 <= 1; }
     bool GetDisplayed() const;
     bool CheckState(QUEST_OBJECTIVE_STATE) const;
     void SetState(QUEST_OBJECTIVE_STATE aeNewState);
-    void SetStateSimple(QUEST_OBJECTIVE_STATE aeState);
-    QUEST_OBJECTIVE_STATE GetState() const;
-    unsigned short QIndex() const;
+    void SetStateSimple(QUEST_OBJECTIVE_STATE aeState) { cState = aeState; }
+    QUEST_OBJECTIVE_STATE GetState() const { return static_cast<QUEST_OBJECTIVE_STATE>(cState); }
+    unsigned short QIndex() const { return usIndex; }
     void SetIndex(unsigned short);
     unsigned int GetDisplayTextLength() const;
-    const char * GetDisplayText() const;
+    const char *GetDisplayText() const { return strDisplayText.QString(); }
     void SetDisplayText(const char *);
-    TESQuest * GetOwner() const;
-    void SetOwner(TESQuest * apQuest);
+    TESQuest *GetOwner() const { return pOwnerQuest; }
+    void SetOwner(TESQuest *apQuest) { pOwnerQuest = apQuest; }
     bool QOrWithPrevious() const;
     void SetOrWithPrevious(bool);
     bool QNoStatsTracking() const;
     void SetNoStatsTracking(bool);
-    void UpdateCurrentTargetList(BSScrapArray<TESQuestTarget *> & arTargetArray, bool abPath);
-    void UpdateCurrentTargetList(QuestTargetArray & arTargetArray, bool abPath);
+    void UpdateCurrentTargetList(BSScrapArray<TESQuestTarget *> &arTargetArray, bool abPath);
+    void UpdateCurrentTargetList(QuestTargetArray &arTargetArray, bool abPath);
 protected:
     void SetORedObjectiveStates(QUEST_OBJECTIVE_STATE aeNewState);
-    BGSLocalizedString strDisplayText;  // 0x0
-    TESQuest * pOwnerQuest;  // 0x8
-    TESQuestTarget ** pTargetsA;  // 0x10
-    unsigned int uiNumTargets;  // 0x18
-    unsigned short usIndex;  // 0x1c
-    bool bInitialized;  // 0x1e
-    char cState;  // 0x1f
-    unsigned int uiFlags;  // 0x20
+public:
+    template <class Functor>
+    void VisitTargets(Functor &arFunc) {
+        for (unsigned int i = 0; i < uiNumTargets; ++i)
+            arFunc(pTargetsA[i]);
+    }
+protected:
+    BGSLocalizedString strDisplayText;
+    TESQuest *pOwnerQuest;
+    TESQuestTarget **pTargetsA;
+    unsigned int uiNumTargets;
+    unsigned short usIndex;
+    bool bInitialized;
+    char cState;
+    unsigned int uiFlags;
 };
 
 namespace ObjectiveState {
 
 struct Event {
-    Event(const BGSQuestObjective * apObj, QUEST_OBJECTIVE_STATE aePrevState, QUEST_OBJECTIVE_STATE aeNewState);
-    QUEST_OBJECTIVE_STATE ePrevState;  // 0x0
-    QUEST_OBJECTIVE_STATE eNewState;  // 0x4
-    const BGSQuestObjective * pObj;  // 0x8
+    Event(const BGSQuestObjective *apObj, QUEST_OBJECTIVE_STATE aePrevState, QUEST_OBJECTIVE_STATE aeNewState);
+    QUEST_OBJECTIVE_STATE ePrevState;
+    QUEST_OBJECTIVE_STATE eNewState;
+    const BGSQuestObjective *pObj;
 };
 
 }  // namespace ObjectiveState

@@ -15,11 +15,11 @@ public:
     MovementUpdateDataSmallDelta(float afTimeDelta);
     MovementUpdateDataSmallDelta();
     const MovementPathManagerUpdateData & QPathManagerUpdateData() const;
-    MovementPathManagerUpdateData & QPathManagerUpdateData();
+    MovementPathManagerUpdateData & QPathManagerUpdateData() { return PathManagerUpdateData; }
     const MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData() const;
-    MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData();
+    MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData() { return PlannerUpdateData; }
     const MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() const;
-    MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData();
+    MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() { return HandlerUpdateData; }
     const MovementHandlerOutputDataSmallDelta & QHandlerOutputData() const;
     MovementHandlerOutputDataSmallDelta & QHandlerOutputData();
     const MovementTweenerOutputData & QTweenerOutputData() const;
@@ -39,13 +39,13 @@ private:
 public:
     MovementUpdateDataLargeDelta(float afTimeDelta);
     const MovementPathManagerUpdateData & QPathManagerUpdateData() const;
-    MovementPathManagerUpdateData & QPathManagerUpdateData();
+    MovementPathManagerUpdateData & QPathManagerUpdateData() { return PathManagerUpdateData; }
     const MovementPlannerUpdateDataLargeDelta & QPlannerUpdateData() const;
-    MovementPlannerUpdateDataLargeDelta & QPlannerUpdateData();
+    MovementPlannerUpdateDataLargeDelta & QPlannerUpdateData() { return PlannerUpdateData; }
     const MovementHandlerUpdateDataLargeDelta & QHandlerUpdateData() const;
-    MovementHandlerUpdateDataLargeDelta & QHandlerUpdateData();
+    MovementHandlerUpdateDataLargeDelta & QHandlerUpdateData() { return HandlerUpdateData; }
     const MovementHandlerOutputDataLargeDelta & QHandlerOutputData() const;
-    MovementHandlerOutputDataLargeDelta & QHandlerOutputData();
+    MovementHandlerOutputDataLargeDelta & QHandlerOutputData() { return HandlerOutputData; }
 private:
     const MovementUpdateDataLargeDelta & operator=(const MovementUpdateDataLargeDelta &);
     MovementPathManagerUpdateData PathManagerUpdateData;  // 0x0

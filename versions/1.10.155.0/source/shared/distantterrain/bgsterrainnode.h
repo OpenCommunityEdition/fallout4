@@ -1,5 +1,8 @@
 #pragma once
 #include "bsresource/bsresourceentrydb.h"
+#include "shared/distantterrain/bgsdistantobjectblock.h"
+#include "shared/distantterrain/bgsdistanttreeblock.h"
+#include "shared/distantterrain/bgsterrainchunk.h"
 
 class BGSDistantObjectBlock;
 class BGSDistantTreeBlock;

@@ -1,27 +1,67 @@
 #pragma once
+#include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsscraparray.h"
+#include "bssystem/bstsmartpointer.h"
 
-class BShkbAnimationGraph;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> class BSScrapArray;
+class TESObjectREFR;
 template <class T> class BSTEventSource;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace AnimationSystemUtils { template <class T> struct GetEventSourcePointersFunctor; }
 
 namespace AnimationSystemUtils {
 
 template <class T>
 struct GetEventSourcePointersFunctor {
 private:
-    GetEventSourcePointersFunctor(const AnimationSystemUtils::GetEventSourcePointersFunctor<T> & arEventSourceA);
+    GetEventSourcePointersFunctor(const GetEventSourcePointersFunctor<T> &arEventSourceA);
 public:
-    GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<T> *> & arEventSourceA);
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
+    GetEventSourcePointersFunctor(BSScrapArray<BSTEventSource<T> *> &arEventSourceA) : rEventSourceA(arEventSourceA), bSuccessful(false) {}
+
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspGraph) {
+        if (aspGraph) {
+            rEventSourceA.Add(GetPtr(aspGraph));
+            bSuccessful = true;
+        }
+        return BSContainer::Continue;
+    }
 private:
-    AnimationSystemUtils::GetEventSourcePointersFunctor<T> & operator=(const AnimationSystemUtils::GetEventSourcePointersFunctor<T> &);
+    GetEventSourcePointersFunctor<T> &operator=(const GetEventSourcePointersFunctor<T> &);
 public:
-    BSScrapArray<BSTEventSource<T> *> & rEventSourceA;
+    BSScrapArray<BSTEventSource<T> *> &rEventSourceA;
     bool bSuccessful;
 };
+
+// The event sources of all graphs of a manager.
+template <class T>
+bool GetEventSourcePointersFromGraph(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &aspGraphManager,
+                                     BSScrapArray<BSTEventSource<T> *> &arEventSourceA) {
+    GetEventSourcePointersFunctor<T> getSourcePointersFunctor(arEventSourceA);
+    if (aspGraphManager)
+        aspGraphManager->ForEachAnimationGraph(getSourcePointersFunctor);
+    return getSourcePointersFunctor.bSuccessful;
+}
+
+template <class T>
+bool GetEventSourcePointerFromGraph(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &aspGraphManager,
+                                    unsigned int auiGraph, BSTEventSource<T> *&arpEventSource) {
+    bool breturnVal = false;
+    BSScrapArray<BSTEventSource<T> *> tempArray;
+    GetEventSourcePointersFromGraph(aspGraphManager, tempArray);
+    if (auiGraph < tempArray.QSize()) {
+        arpEventSource = tempArray[auiGraph];
+        breturnVal = true;
+    }
+    return breturnVal;
+}
+
+// The same for the graph of a reference: its active one if no graph is given.
+template <class T>
+bool GetEventSourcePointerFromGraph(const TESObjectREFR &arRefrWithGraph, BSTEventSource<T> *&arpEventSource, unsigned int auiGraph = -1) {
+    BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> spgraphManager;
+    arRefrWithGraph.GetAnimationGraphManager(spgraphManager);
+    if (auiGraph == -1)
+        auiGraph = spgraphManager ? spgraphManager->QActiveIndex() : 0;
+    return GetEventSourcePointerFromGraph(spgraphManager, auiGraph, arpEventSource);
+}
 
 }  // namespace AnimationSystemUtils

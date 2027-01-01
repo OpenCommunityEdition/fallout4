@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 
 class hkClass;
@@ -20,21 +21,11 @@ template <class T, class U> class hkArray;
 class hkbUtils {
 public:
     struct NodeBehaviorPair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(NodeBehaviorPair);
         hkbNode * m_nodeTemplate;  // 0x0
         hkbBehaviorGraph * m_behavior;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbUtils);
     static int computeAllNodeValidities(hkbCharacter *, hkArray<hkbNode *, hkContainerHeapAllocator> &, hkArray<hkbNode *, hkContainerHeapAllocator> &, hkArray<hkStringPtr, hkContainerHeapAllocator> &);
     static void collectNodesLeafFirst(hkbNode *, const hkbBehaviorGraph *, int, hkArray<hkbUtils::NodeBehaviorPair, hkContainerTempAllocator> &);
     static void collectActiveNodes(const hkbContext &, hkArray<hkbNodeInfo *, hkContainerHeapAllocator> &);

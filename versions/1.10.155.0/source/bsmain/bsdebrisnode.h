@@ -10,7 +10,7 @@ class NiStream;
 
 class BSDebrisNode : public BSRangeNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSDebrisNode * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSCyclicBlendTransitionGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct BSCyclicBlendTransitionGenerator_DefaultStruct {
     signed char m_eBlendCurve;  // 0x34
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

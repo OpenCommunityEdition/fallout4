@@ -9,15 +9,15 @@ class NiStream;
 
 class NiBooleanExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBooleanExtraData * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBooleanExtraData *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
 protected:
     NiBooleanExtraData();
 public:
@@ -27,5 +27,7 @@ public:
     bool GetValue() const;
     static const NiRTTI ms_RTTI;
 protected:
-    bool m_bValue;  // 0x18
+    bool m_bValue;
 };
+
+#include "gamebryo/corelibs/nimain/nibooleanextradata.inl"

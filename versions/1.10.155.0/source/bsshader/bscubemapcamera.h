@@ -30,11 +30,16 @@ public:
         FACE_NUM,
     };
     virtual void Click(BSCubeMapCamera::etFaceEnableFlags aeFaceEnableFlags, bool abSilhouette, bool abClearScene, bool abLODOnly);
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSCubeMapCamera();
     virtual ~BSCubeMapCamera();
     void SetupTransformation(BSCubeMapCamera::etFace aeFace);
-    void SetSilhouetteColor(const NiColorA & arColor);
+    void SetSilhouetteColor(const NiColorA & arColor) {
+        kSilhouetteColor.r = arColor.r;
+        kSilhouetteColor.g = arColor.g;
+        kSilhouetteColor.b = arColor.b;
+        kSilhouetteColor.a = arColor.a;
+    }
     void AddCubeMapScene(NiAVObject * apObject);
 protected:
     void ClickCubeMap(BSCubeMapCamera::etFaceEnableFlags aeFaceEnableFlags, bool abSilhouette, bool abClearScene, bool abLODOnly);

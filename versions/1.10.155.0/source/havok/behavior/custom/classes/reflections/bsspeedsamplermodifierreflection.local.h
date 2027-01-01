@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSSpeedSamplerModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct BSSpeedSamplerModifier_DefaultStruct {
     int m_state;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

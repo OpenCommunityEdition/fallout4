@@ -9,7 +9,6 @@
 class BSFixedString;
 template <class T, class U, template <class, class> class V> class BSTHashMap;
 template <class T, class U> class BSTScrapHashMap;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class BSTThreadScrapFunction;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
@@ -24,73 +23,73 @@ namespace Internal {
 
 struct LinkedType {
     struct VariableInfo {
-        unsigned int uiFlags;  // 0x0
-        BSScript::TypeInfo Type;  // 0x8
+        unsigned int uiFlags;
+        TypeInfo Type;
     };
     LinkedType();
     ~LinkedType();
-    BSFixedString sName;  // 0x0
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;  // 0x8
-    BSTScrapHashMap<BSFixedString, unsigned char> UserFlagCrossRef;  // 0x10
-    BSFixedString sDocString;  // 0x40
-    BSTScrapHashMap<BSFixedString, BSScript::TypeInfo> VariablesTypes;  // 0x48
-    BSTScrapHashMap<BSFixedString, unsigned int> VariablesFlags;  // 0x78
-    BSTScrapHashMap<BSFixedString, bool> VariableConst;  // 0xa8
-    BSTScrapHashMap<BSFixedString, unsigned int> VariableOrder;  // 0xd8
-    BSTScrapHashMap<BSFixedString, BSScript::PropertyTypeInfo> Properties;  // 0x108
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> > StaticFunctions;  // 0x138
-    BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> > EmptyState;  // 0x168
-    BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> > *> States;  // 0x198
-    BSScrapArray<BSTSmartPointer<BSScript::PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> > PropertyGroupsA;  // 0x1c8
-    BSFixedString sInitialState;  // 0x1e8
-    BSTScrapHashMap<BSFixedString, BSScript::Variable> InitialValues;  // 0x1f0
-    unsigned int uiUserFlags;  // 0x220
-    bool bValid;  // 0x224
-    bool bConst;  // 0x225
+    BSFixedString sName;
+    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;
+    BSTScrapHashMap<BSFixedString, unsigned char> UserFlagCrossRef;
+    BSFixedString sDocString;
+    BSTScrapHashMap<BSFixedString, TypeInfo> VariablesTypes;
+    BSTScrapHashMap<BSFixedString, unsigned int> VariablesFlags;
+    BSTScrapHashMap<BSFixedString, bool> VariableConst;
+    BSTScrapHashMap<BSFixedString, unsigned int> VariableOrder;
+    BSTScrapHashMap<BSFixedString, PropertyTypeInfo> Properties;
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> > StaticFunctions;
+    BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> > EmptyState;
+    BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> > *> States;
+    BSScrapArray<BSTSmartPointer<PropertyGroupInfo, BSTSmartPointerIntrusiveRefCount> > PropertyGroupsA;
+    BSFixedString sInitialState;
+    BSTScrapHashMap<BSFixedString, Variable> InitialValues;
+    unsigned int uiUserFlags;
+    bool bValid;
+    bool bConst;
 };
 
 }  // namespace Internal
 
-class LinkerProcessor : public BSScript::IObjectProcessor {
+class LinkerProcessor : public IObjectProcessor {
 protected:
-    LinkerProcessor(const BSScript::LinkerProcessor &);
+    LinkerProcessor(const LinkerProcessor &);
 public:
-    LinkerProcessor(BSScript::ErrorLogger & arErrorHandler, BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> & arClassMap, BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> & arStructMap);
-    void ForceReload(bool abForce);
-    void SetLinkedCallback(BSScript::ITypeLinkedCallback * apTypeLinkedCallback);
-    bool ConvertVariableType(const BSFixedString & asType, BSScript::TypeInfo & arType);
-    virtual BSScript::IObjectProcessor * Clone() const;
-    virtual void SetLoader(BSScript::ILoader * apNewLoader);
-    virtual bool Process(const BSFixedString & asName);
+    LinkerProcessor(ErrorLogger &arErrorHandler, BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> &arClassMap, BSTHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> &arStructMap);
+    void ForceReload(bool abForce) { bForceReload = abForce; }
+    void SetLinkedCallback(ITypeLinkedCallback *apTypeLinkedCallback) { pTypeLinkedCallback = apTypeLinkedCallback; }
+    bool ConvertVariableType(const BSFixedString &asType, TypeInfo &arType);
+    virtual IObjectProcessor *Clone() const;
+    virtual void SetLoader(ILoader *apNewLoader);
+    virtual bool Process(const BSFixedString &asName);
 protected:
-    BSScript::LinkerProcessor & operator=(const BSScript::LinkerProcessor &);
-    void LoadAndLinkClass(const BSFixedString & asName, bool abForceReload);
-    bool LinkParent(BSScript::Internal::LinkedType & arLinkerOutput, const BSFixedString & asParent);
-    bool ConvertObjectVariables(const BSScript::UnlinkedTypes::Object & aUnlinkedClass, BSScript::Internal::LinkedType & arLinkerOutput);
-    bool ConvertProperties(const BSScript::UnlinkedTypes::Object & aUnlinkedClass, BSScript::Internal::LinkedType & arLinkerOutput);
-    bool ConvertStaticFunctions(const BSScript::UnlinkedTypes::Object & aUnlinkedClass, BSScript::Internal::LinkedType & arLinkerOutput);
-    bool ConvertState(BSScript::UnlinkedTypes::Object & aUnlinkedClass, const BSFixedString & asStateName, BSScript::Internal::LinkedType & arLinkerOutput);
-    void ConvertPropertyGroupData(const BSScript::UnlinkedTypes::Object & aUnlinkedClass, BSScript::Internal::LinkedType & arObjectTypeInfo);
-    bool ConvertFunction(const BSScript::UnlinkedTypes::Object & aUnlinkedClass, BSScript::UnlinkedTypes::Function & aFunction, const BSFixedString & asName, const BSFixedString & asStateName, const BSTScrapHashMap<BSFixedString, unsigned int> * apMemberVariableLookup, BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & apFuncOut);
-    void ConvertChildStructs(const BSScript::UnlinkedTypes::Object & aUnlinkedClass, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> & apParentType, bool abForceReload);
-    bool ConvertVarTypeAndValue(const BSFixedString & aType, const BSScript::ByteCode::Argument & aValue, BSScript::TypeInfo & arConvertedType, BSScript::Variable & arConvertedValue, const BSTThreadScrapFunction<BSFixedString __cdecl(void)> & aNameFunctor);
+    LinkerProcessor &operator=(const LinkerProcessor &);
+    void LoadAndLinkClass(const BSFixedString &asName, bool abForceReload);
+    bool LinkParent(Internal::LinkedType &arLinkerOutput, const BSFixedString &asParent);
+    bool ConvertObjectVariables(const UnlinkedTypes::Object &aUnlinkedClass, Internal::LinkedType &arLinkerOutput);
+    bool ConvertProperties(const UnlinkedTypes::Object &aUnlinkedClass, Internal::LinkedType &arLinkerOutput);
+    bool ConvertStaticFunctions(const UnlinkedTypes::Object &aUnlinkedClass, Internal::LinkedType &arLinkerOutput);
+    bool ConvertState(UnlinkedTypes::Object &aUnlinkedClass, const BSFixedString &asStateName, Internal::LinkedType &arLinkerOutput);
+    void ConvertPropertyGroupData(const UnlinkedTypes::Object &aUnlinkedClass, Internal::LinkedType &arObjectTypeInfo);
+    bool ConvertFunction(const UnlinkedTypes::Object &aUnlinkedClass, UnlinkedTypes::Function &aFunction, const BSFixedString &asName, const BSFixedString &asStateName, const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFuncOut);
+    void ConvertChildStructs(const UnlinkedTypes::Object &aUnlinkedClass, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apParentType, bool abForceReload);
+    bool ConvertVarTypeAndValue(const BSFixedString &aType, const ByteCode::Argument &aValue, TypeInfo &arConvertedType, Variable &arConvertedValue, const BSTThreadScrapFunction<BSFixedString __cdecl(void)> &aNameFunctor);
     void TypeCheckObjects();
-    bool TypeCheckProperties(const BSScript::ObjectTypeInfo & aObjectType);
-    bool TypeCheckParents(const BSScript::ObjectTypeInfo & aObjectType);
-    bool TypeCheckStates(const BSScript::ObjectTypeInfo & aObjectType);
-    bool InheritedFunctionMatch(const BSScript::IFunction & aFunc, const BSScript::ObjectTypeInfo & aObjectTypeInfo, bool abMustExist);
-    bool FunctionSignaturesMatch(const BSScript::IFunction & aFunc1, const BSScript::IFunction & aFunc2);
-    bool AddFunction(const BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & apFunc, BSScript::Internal::LinkedType & arObjectTypeInfo);
-    BSScript::IVirtualMachine * pVM;  // 0x8
-    BSScript::ErrorLogger & rErrorHandler;  // 0x10
-    BSScript::ILoader * pLoader;  // 0x18
-    BSScript::ITypeLinkedCallback * pTypeLinkedCallback;  // 0x20
-    bool bForceReload;  // 0x28
-    BSScrapArray<BSFixedString> LoadedParentsA;  // 0x30
-    BSScrapArray<BSFixedString> ObjectsToTypecheckA;  // 0x50
-    BSScrapArray<BSFixedString> ProcessQueueA;  // 0x70
-    BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> & rClassMap;  // 0x90
-    BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::StructTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> & rStructMap;  // 0x98
+    bool TypeCheckProperties(const ObjectTypeInfo &aObjectType);
+    bool TypeCheckParents(const ObjectTypeInfo &aObjectType);
+    bool TypeCheckStates(const ObjectTypeInfo &aObjectType);
+    bool InheritedFunctionMatch(const IFunction &aFunc, const ObjectTypeInfo &aObjectTypeInfo, bool abMustExist);
+    bool FunctionSignaturesMatch(const IFunction &aFunc1, const IFunction &aFunc2);
+    bool AddFunction(const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunc, Internal::LinkedType &arObjectTypeInfo);
+    IVirtualMachine *pVM;
+    ErrorLogger &rErrorHandler;
+    ILoader *pLoader;
+    ITypeLinkedCallback *pTypeLinkedCallback;
+    bool bForceReload;
+    BSScrapArray<BSFixedString> LoadedParentsA;
+    BSScrapArray<BSFixedString> ObjectsToTypecheckA;
+    BSScrapArray<BSFixedString> ProcessQueueA;
+    BSTHashMap<BSFixedString, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> &rClassMap;
+    BSTHashMap<BSFixedString, BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> &rStructMap;
 };
 
 }  // namespace BSScript

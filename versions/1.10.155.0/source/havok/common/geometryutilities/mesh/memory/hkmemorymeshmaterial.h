@@ -1,8 +1,9 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -17,26 +18,21 @@ template <class T> class hkRefPtr;
 
 class hkMemoryMeshMaterial : public hkMeshMaterial {
 public:
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    static const hkClass &staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkMemoryMeshMaterial);
     hkMemoryMeshMaterial(hkFinishLoadedObjectFlag);
     hkMemoryMeshMaterial(const char *);
     virtual ~hkMemoryMeshMaterial();
-    hkMemoryMeshMaterial & operator=(const hkMemoryMeshMaterial &);
-    virtual const hkClass * getClassType() const;
+    hkMemoryMeshMaterial &operator=(const hkMemoryMeshMaterial &);
+    virtual const hkClass *getClassType() const;
     virtual hkResult createCompatibleVertexFormat(const hkVertexFormat &, hkVertexFormat &);
-    virtual hkMeshVertexBuffer * createCompatibleVertexBuffer(hkMeshVertexBuffer *);
+    virtual hkMeshVertexBuffer *createCompatibleVertexBuffer(hkMeshVertexBuffer *);
     virtual bool isCompatible(const hkMeshVertexBuffer *);
     virtual bool equals(const hkMeshMaterial *);
     virtual void setName(const char *);
-    virtual const char * getName() const;
+    virtual const char *getName() const;
     virtual int getNumTextures() const;
-    virtual hkMeshTexture * getTexture(int) const;
+    virtual hkMeshTexture *getTexture(int) const;
     virtual void addTexture(hkMeshTexture *);
     virtual void setTexture(int, hkMeshTexture *);
     virtual void getColors(hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &) const;
@@ -50,14 +46,14 @@ public:
 protected:
     int reserveTextureSlot(hkMeshTexture *);
 public:
-    static const hkInternalClassMember Members[0];
-    hkStringPtr m_materialName;  // 0x10
-    hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator> m_textures;  // 0x18
-    hkVector4f m_diffuseColor;  // 0x30
-    hkVector4f m_ambientColor;  // 0x40
-    hkVector4f m_specularColor;  // 0x50
-    hkVector4f m_emissiveColor;  // 0x60
-    unsigned __int64 m_userData;  // 0x70
-    float m_tesselationFactor;  // 0x78
-    float m_displacementAmount;  // 0x7c
+    static const hkInternalClassMember Members[];
+    hkStringPtr m_materialName;
+    hkArray<hkRefPtr<hkMeshTexture>, hkContainerHeapAllocator> m_textures;
+    hkVector4f m_diffuseColor;
+    hkVector4f m_ambientColor;
+    hkVector4f m_specularColor;
+    hkVector4f m_emissiveColor;
+    unsigned __int64 m_userData;
+    float m_tesselationFactor;
+    float m_displacementAmount;
 };

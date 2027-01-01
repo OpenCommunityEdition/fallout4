@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
@@ -20,27 +21,21 @@ public:
         unsigned int m_shadowBufferIndex;  // 0xc
     };
     struct TransformSetAccess {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TransformSetAccess);
         static const hkClass & staticClass();
-        TransformSetAccess(hkFinishLoadedObjectFlag);
+        TransformSetAccess(hkFinishLoadedObjectFlag flag) : m_transformSetUsage(flag) {}
         TransformSetAccess();
         static const hkInternalClassMember Members[0];
         unsigned int m_transformSetIndex;  // 0x0
         hclTransformSetUsage m_transformSetUsage;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclClothState);
     static const hkClass & staticClass();
-    hclClothState(hkFinishLoadedObjectFlag);
+
+    hclClothState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_name(flag), m_operators(flag), m_usedBuffers(flag), m_usedTransformSets(flag),
+          m_usedSimCloths(flag) {}
+
     hclClothState(const char *);
     virtual ~hclClothState();
     static const hkInternalClassMember Members[0];

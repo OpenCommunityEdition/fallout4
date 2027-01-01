@@ -11,20 +11,20 @@ class NiUpdateData;
 
 class BSFrustumFOVController : public NiFloatInterpController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(BSFrustumFOVController * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(BSFrustumFOVController *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     BSFrustumFOVController();
-    virtual void Update(NiUpdateData & UpdateData);
+    virtual void Update(NiUpdateData &UpdateData);
 protected:
-    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
-    virtual void GetTargetFloatValue(float & fValue);
+    virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
+    virtual void GetTargetFloatValue(float &fValue);
 public:
     static const NiRTTI ms_RTTI;
     static const float sfInvAspectRatio;

@@ -15,15 +15,15 @@ class PackageEventAction {
 public:
     PackageEventAction();
     ~PackageEventAction();
-    TESIdleForm * QIdle() const;
+    TESIdleForm * QIdle() const { return pIdle; }
     TESTopic * QTopicSpecific() const;
     DIALOGUE_SUBTYPE QTopicSubtype() const;
     TESTopicInfo * GetTopicInfo(TESObjectREFR * apSpeaker) const;
     void SetIdle(TESIdleForm * apIdle);
     void SetTopic(TESTopic *);
     void SetTopicSubtype(DIALOGUE_SUBTYPE);
-    void SetType(PACK_EVENT_ACTION_TYPE aeType);
-    PACK_EVENT_ACTION_TYPE GetType() const;
+    void SetType(PACK_EVENT_ACTION_TYPE aeType) { eType = aeType; }
+    PACK_EVENT_ACTION_TYPE GetType() const { return eType; }
     void ClearData();
     void Load(TESFile * apFile);
     void InitItem(TESForm * apOwner);

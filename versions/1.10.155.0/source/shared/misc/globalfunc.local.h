@@ -6,7 +6,7 @@ class BSFixedString;
 class NiAVObject;
 class NiAVObjectPalette;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class EditorMarkerRemover {
 protected:
@@ -23,7 +23,7 @@ protected:
     NiPointer<NiAVObject> spRoot;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 enum COLLISION_OBJECT_IGNORE_FLAGS {
     IGNORE_WEAPON_BONE = 1,
@@ -31,7 +31,7 @@ enum COLLISION_OBJECT_IGNORE_FLAGS {
     IGNORE_ARROWS = 4,
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CullChildMarkersFunctor {
 public:
@@ -41,4 +41,4 @@ private:
     bool bCull;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

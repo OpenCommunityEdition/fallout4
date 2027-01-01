@@ -1,17 +1,13 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/constraint/data/hkpconstraintinfo.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
-#include "havok/source/physics/constraint/data/hkpconstraintinfo.h"
 
 class hkpJacobianPairContactSchema : public hkpJacobianSchemaInfo::PairContact {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpJacobianPairContactSchema);
     void initPairContact(const hkpJacDouble2Bil &, float, int);
-    hkpJacDouble2Bil m_jac;  // 0x0
-    float m_invJac01;  // 0x60
-    float m_padding[3];  // 0x64
+    hkpJacDouble2Bil m_jac;
+    float m_invJac01;
+    float m_padding[3];
 };

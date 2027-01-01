@@ -1,6 +1,6 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkCriticalSection;
 class hkSemaphore;
@@ -12,53 +12,43 @@ struct hkgpJobQueue {
         virtual ~IJob();
         virtual void run() const = 0;
         IJob(int);
-        int m_id;  // 0x8
-        int m_multiplicity;  // 0xc
-        hkInplaceArray<int, 8, hkContainerHeapAllocator> m_dependencies;  // 0x10
+        int m_id;
+        int m_multiplicity;
+        hkInplaceArray<int, 8, hkContainerHeapAllocator> m_dependencies;
     };
     template <class T>
     struct ReferenceWrapper {
         ReferenceWrapper(T &);
-        T * operator->();
-        T & m_ref;
+        T *operator->();
+        T &m_ref;
     };
     template <class T>
     struct WrapType {
-        typedef hkgpJobQueue::ReferenceWrapper<T> Wrapper;
+        typedef ReferenceWrapper<T> Wrapper;
     };
     template <class T>
-    struct Box : public hkgpJobQueue::IJob {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct Box : public IJob {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Box);
         Box(const T &, int);
         virtual void run() const;
         T m_job;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpJobQueue);
     hkgpJobQueue(int);
     ~hkgpJobQueue();
     void waitForCompletion();
     int getNumThreads() const;
 private:
-    void push(hkgpJobQueue::IJob *);
+    void push(IJob *);
     void threadMain();
-    static void * threadStart(void *);
-    hkInplaceArray<hkThread *, 8, hkContainerHeapAllocator> m_threads;  // 0x0
-    hkCriticalSection * m_jobsLock;  // 0x50
-    hkSemaphore * m_newJobEvent;  // 0x58
-    hkSemaphore * m_endJobEvent;  // 0x60
-    hkSemaphore * m_endThreadEvent;  // 0x68
-    hkArray<hkgpJobQueue::IJob *, hkContainerHeapAllocator> m_jobs;  // 0x70
-    hkArray<hkgpJobQueue::IJob *, hkContainerHeapAllocator> m_jobsToDelete;  // 0x80
-    hkArray<int, hkContainerHeapAllocator> m_pendingJobIds;  // 0x90
-    int m_numPendings;  // 0xa0
+    static void *threadStart(void *);
+    hkInplaceArray<hkThread *, 8, hkContainerHeapAllocator> m_threads;
+    hkCriticalSection *m_jobsLock;
+    hkSemaphore *m_newJobEvent;
+    hkSemaphore *m_endJobEvent;
+    hkSemaphore *m_endThreadEvent;
+    hkArray<IJob *, hkContainerHeapAllocator> m_jobs;
+    hkArray<IJob *, hkContainerHeapAllocator> m_jobsToDelete;
+    hkArray<int, hkContainerHeapAllocator> m_pendingJobIds;
+    int m_numPendings;
 };

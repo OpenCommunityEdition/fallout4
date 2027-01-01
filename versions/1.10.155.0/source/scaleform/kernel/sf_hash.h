@@ -1,410 +1,976 @@
 #pragma once
-
-namespace Scaleform { class MemoryHeap; struct MemAddressStub; template <class T, class U, class V, class W, class X, class Y, class Z> class Hash; template <class T, class U, class V, class W, class X> class HashSet; template <class T, class U, class V, class W, class X> class HashSetBase; template <class T, class U, class V, class W> class HashIdentity; template <class T, class U, class V, class W> class HashSetUncached; template <class T, class U, class V, class W> class HashUncached; template <class T, class U, class V, int W, class X, class Y> class HashDH; template <class T, class U, class V, int W, class X, class Y> class HashLH; template <class T, class U, class V, int W, class X> class HashSetDH; template <class T, class U, class V, int W, class X> class HashSetLH; template <class T, class U, class V, int W> class HashSetUncachedLH; template <class T, class U, class V, int W> class HashUncachedDH; template <class T, class U, class V, int W> class HashUncachedLH; template <class T, class U, class V> struct HashNode; template <class T, class U, int V, class W> class HashIdentityDH; template <class T, class U, int V, class W> class HashIdentityLH; template <class T, class U> class HashsetCachedEntry; template <class T, class U> class HashsetCachedNodeEntry; template <class T, class U> class HashsetEntry; template <class T, class U> class HashsetNodeEntry; template <class T, int U> struct AllocatorDH; template <class T, int U> struct AllocatorLH; template <class T> class IdentityHash; template <class T> class Ptr; }
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class Object; }}}}}
-namespace Scaleform { namespace Render { namespace Text { class FontHandle; class TextFormat; }}}
+#include "scaleform/kernel/sf_types.h"
+#include "scaleform/kernel/sf_memory.h"
+#include "scaleform/kernel/sf_allocator.h"
+#include "scaleform/kernel/sf_alg.h"
 
 namespace Scaleform {
 
-template <class T>
+// Hash functors: the value itself, and a hash of its bytes.
+template <class C>
 class IdentityHash {
 public:
-    unsigned __int64 operator()(const T &) const;
+    UPInt operator()(const C &data) const { return (UPInt)data; }
 };
 
-template <class T>
+template <class C>
 class FixedSizeHash {
 public:
-    static unsigned __int64 SDBM_Hash(const void *, unsigned __int64, unsigned __int64);
-    unsigned __int64 operator()(const T &) const;
+    static UPInt SDBM_Hash(const void *data_in, UPInt size, UPInt seed = 5381) {
+        const UByte *data = (const UByte *)data_in;
+        UPInt h = seed;
+        while (size > 0) {
+            size--;
+            h = h * 65599 + (UPInt)data[size];
+        }
+        return h;
+    }
+
+    UPInt operator()(const C &data) const {
+        const UByte *p = (const UByte *)&data;
+        return SDBM_Hash(p, sizeof(C));
+    }
 };
 
-template <class T, class U>
+// Entries of the table. NextInChain is the index of the next entry with the same hash, -1 at the end of a chain and -2 when empty.
+template <class C, class HashF>
 class HashsetEntry {
 public:
-    HashsetEntry(const T &, __int64);
-    HashsetEntry(const Scaleform::HashsetEntry<T, U> &);
-    HashsetEntry();
-    bool IsEmpty() const;
-    bool IsEndOfChain() const;
-    unsigned __int64 GetCachedHash(unsigned __int64) const;
-    void SetCachedHash(unsigned __int64);
-    void Clear();
-    void Free();
-    __int64 NextInChain;
-    T Value;
+    SPInt NextInChain;
+    C Value;
+
+    HashsetEntry() : NextInChain(-2) { }
+    HashsetEntry(const HashsetEntry &e) : NextInChain(e.NextInChain), Value(e.Value) { }
+    HashsetEntry(const C &key, SPInt next) : NextInChain(next), Value(key) { }
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    bool IsEndOfChain() const { return NextInChain == -1; }
+
+    UPInt GetCachedHash(UPInt maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(UPInt) { }
+
+    void Clear() {
+        Value.~C();
+        NextInChain = -2;
+    }
+    void Free() { Clear(); }
 };
 
-template <class T, class U>
+// An entry that keeps the hash of its value.
+template <class C, class HashF>
 class HashsetCachedEntry {
 public:
-    HashsetCachedEntry(const T &, __int64);
-    HashsetCachedEntry(const Scaleform::HashsetCachedEntry<T, U> &);
-    HashsetCachedEntry();
-    bool IsEmpty() const;
-    bool IsEndOfChain() const;
-    unsigned __int64 GetCachedHash(unsigned __int64) const;
-    void SetCachedHash(unsigned __int64);
-    void Clear();
-    void Free();
-    __int64 NextInChain;
-    unsigned __int64 HashValue;
-    T Value;
+    SPInt NextInChain;
+    UPInt HashValue;
+    C Value;
+
+    HashsetCachedEntry() : NextInChain(-2) { }
+    HashsetCachedEntry(const HashsetCachedEntry &e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) { }
+    HashsetCachedEntry(const C &key, SPInt next) : NextInChain(next), Value(key) { }
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    bool IsEndOfChain() const { return NextInChain == -1; }
+
+    UPInt GetCachedHash(UPInt) const { return HashValue; }
+    void SetCachedHash(UPInt hashValue) { HashValue = hashValue; }
+
+    void Clear() {
+        Value.~C();
+        NextInChain = -2;
+    }
+    void Free() { Clear(); }
 };
 
-template <class T, class U, class V, class W, class X>
+// A set in an open table with chains. An entry whose natural place is taken by another chain moves that entry away, so that a chain
+// always begins at its own index. The heap of the table comes with every call that can allocate.
+template <class C, class HashF = FixedSizeHash<C>, class AltHashF = HashF, class Allocator = AllocatorGH<C>,
+          class Entry = HashsetCachedEntry<C, HashF> >
 class HashSetBase {
+    enum { HashMinSize = 8 };
+
 public:
+    SF_MEMORY_REDEFINE_NEW(HashSetBase, 2)
+
+    typedef HashSetBase<C, HashF, AltHashF, Allocator, Entry> SelfType;
+
+    HashSetBase() : pTable(NULL) { }
+    HashSetBase(int sizeHint) : pTable(NULL) { SetCapacity(this, sizeHint); }
+    explicit HashSetBase(void *pheapAddr) : pTable(NULL) { SF_UNUSED(pheapAddr); }
+    HashSetBase(void *pheapAddr, int sizeHint) : pTable(NULL) { SetCapacity(pheapAddr, sizeHint); }
+    HashSetBase(const SelfType &src) : pTable(NULL) { Assign(this, src); }
+
+    ~HashSetBase() {
+        if (pTable) {
+            for (UPInt i = 0, n = pTable->SizeMask; i <= n; i++) {
+                Entry *e = &E(i);
+                if (!e->IsEmpty())
+                    e->Free();
+            }
+            Allocator::Free(pTable);
+            pTable = NULL;
+        }
+    }
+
+    void Assign(void *pheapAddr, const SelfType &src) {
+        Clear();
+        if (src.IsEmpty() == false) {
+            SetCapacity(pheapAddr, src.GetSize());
+            for (ConstIterator it = src.Begin(); it != src.End(); ++it)
+                Add(pheapAddr, *it);
+        }
+    }
+
+    void Clear() {
+        if (pTable) {
+            for (UPInt i = 0, n = pTable->SizeMask; i <= n; i++) {
+                Entry *e = &E(i);
+                if (!e->IsEmpty())
+                    e->Free();
+            }
+            Allocator::Free(pTable);
+            pTable = NULL;
+        }
+    }
+
+    bool IsEmpty() const { return pTable == NULL || pTable->EntryCount == 0; }
+
+    // Replaces the value that equals key, or adds it.
+    template <class CRef>
+    void Set(void *pheapAddr, const CRef &key) {
+        UPInt hashValue = HashF()(key);
+        SPInt index = (SPInt)-1;
+
+        if (pTable != NULL)
+            index = findIndexCore(key, hashValue & pTable->SizeMask);
+
+        if (index >= 0)
+            E(index).Value = key;
+        else
+            add(pheapAddr, key, hashValue);
+    }
+
+    // For keys that are known to be new.
+    template <class CRef>
+    inline void Add(void *pheapAddr, const CRef &key) {
+        UPInt hashValue = HashF()(key);
+        add(pheapAddr, key, hashValue);
+    }
+
+    template <class K>
+    void RemoveAlt(const K &key) {
+        if (pTable == NULL)
+            return;
+
+        UPInt hashValue = AltHashF()(key);
+        SPInt index = hashValue & pTable->SizeMask;
+
+        Entry *e = &E(index);
+
+        // The chain of this hash does not exist.
+        if (e->IsEmpty() || e->GetCachedHash(pTable->SizeMask) != (UPInt)index)
+            return;
+
+        SPInt naturalIndex = index;
+        SPInt prevIndex = -1;
+
+        while (e->GetCachedHash(pTable->SizeMask) != (UPInt)naturalIndex || !(e->Value == key)) {
+            prevIndex = index;
+            index = e->NextInChain;
+            if (index == -1)
+                return;
+            e = &E(index);
+        }
+
+        if (naturalIndex == index) {
+            // The head of a chain must stay at its place: move the next entry there.
+            if (!e->IsEndOfChain()) {
+                Entry *enext = &E(e->NextInChain);
+                e->Clear();
+                new (e) Entry(*enext);
+                e = enext;
+            }
+        } else {
+            E(prevIndex).NextInChain = e->NextInChain;
+        }
+
+        e->Clear();
+        pTable->EntryCount--;
+    }
+
+    template <class CRef>
+    void Remove(const CRef &key) {
+        RemoveAlt(key);
+    }
+
+    template <class K>
+    C *Get(const K &key) {
+        SPInt index = findIndex(key);
+        if (index >= 0)
+            return &E(index).Value;
+        return 0;
+    }
+
+    template <class K>
+    const C *Get(const K &key) const {
+        SPInt index = findIndex(key);
+        if (index >= 0)
+            return &E(index).Value;
+        return 0;
+    }
+
+    template <class K>
+    const C *GetAlt(const K &key) const {
+        SPInt index = findIndexAlt(key);
+        if (index >= 0)
+            return &E(index).Value;
+        return 0;
+    }
+
+    template <class K>
+    C *GetAlt(const K &key) {
+        SPInt index = findIndexAlt(key);
+        if (index >= 0)
+            return &E(index).Value;
+        return 0;
+    }
+
+    template <class K>
+    bool GetAlt(const K &key, C *pval) const {
+        SPInt index = findIndexAlt(key);
+        if (index >= 0) {
+            if (pval)
+                *pval = E(index).Value;
+            return true;
+        }
+        return false;
+    }
+
+    UPInt GetSize() const { return pTable == NULL ? 0 : (UPInt)pTable->EntryCount; }
+
+    // Keeps the table at most 80% full.
+    void CheckExpand(void *pheapAddr) {
+        if (pTable == NULL)
+            setRawCapacity(pheapAddr, HashMinSize);
+        else if (pTable->EntryCount * 5 > (pTable->SizeMask + 1) * 4)
+            setRawCapacity(pheapAddr, (pTable->SizeMask + 1) * 2);
+    }
+
+    void Resize(void *pheapAddr, UPInt n) { SetCapacity(pheapAddr, n); }
+
+    void SetCapacity(void *pheapAddr, UPInt newSize) {
+        UPInt newRawSize = (newSize * 5) / 4;
+        if (newRawSize <= GetSize())
+            return;
+        setRawCapacity(pheapAddr, newRawSize);
+    }
+
     struct ConstIterator {
-        const T & operator*() const;
-        const T * operator->() const;
-        void operator++();
-        bool operator==(const typename Scaleform::HashSetBase<T, U, V, W, X>::ConstIterator &) const;
-        bool operator!=(const typename Scaleform::HashSetBase<T, U, V, W, X>::ConstIterator &) const;
-        bool IsEnd() const;
-        ConstIterator(const Scaleform::HashSetBase<T, U, V, W, X> *, __int64);
-        ConstIterator();
-        const Scaleform::HashSetBase<T, U, V, W, X> * GetContainer() const;
-        __int64 GetIndex() const;
+        const C &operator*() const { return pHash->E(Index).Value; }
+        const C *operator->() const { return &pHash->E(Index).Value; }
+
+        void operator++() {
+            if (Index <= (SPInt)pHash->pTable->SizeMask) {
+                Index++;
+                while ((UPInt)Index <= pHash->pTable->SizeMask && pHash->E(Index).IsEmpty())
+                    Index++;
+            }
+        }
+
+        bool operator==(const ConstIterator &it) const {
+            if (IsEnd() && it.IsEnd())
+                return true;
+            return pHash == it.pHash && Index == it.Index;
+        }
+        bool operator!=(const ConstIterator &it) const { return !(*this == it); }
+
+        bool IsEnd() const { return pHash == NULL || pHash->pTable == NULL || Index > (SPInt)pHash->pTable->SizeMask; }
+
+        ConstIterator() : pHash(NULL), Index(0) { }
+        ConstIterator(const SelfType *h, SPInt index) : pHash(h), Index(index) { }
+
+        const SelfType *GetContainer() const { return pHash; }
+        SPInt GetIndex() const { return Index; }
+
     protected:
-        const Scaleform::HashSetBase<T, U, V, W, X> * pHash;
-        __int64 Index;
+        friend class HashSetBase<C, HashF, AltHashF, Allocator, Entry>;
+
+        const SelfType *pHash;
+        SPInt Index;
     };
-    struct Iterator : public Scaleform::HashSetBase<T, U, V, W, X>::ConstIterator {
-        T & operator*() const;
-        T * operator->() const;
-        Iterator(const Scaleform::HashSetBase<T, U, V, W, X> *, __int64);
-        Iterator();
-        void Remove();
+    friend struct ConstIterator;
+
+    struct Iterator : public ConstIterator {
+        C &operator*() const { return const_cast<SelfType *>(this->pHash)->E(this->Index).Value; }
+        C *operator->() const { return &const_cast<SelfType *>(this->pHash)->E(this->Index).Value; }
+
+        Iterator() : ConstIterator(NULL, 0) { }
+        Iterator(const SelfType *h, SPInt index) : ConstIterator(h, index) { }
+
+        // Removes the element. The next ++ leads to the element after it.
+        void Remove() { RemoveAlt(operator*()); }
+
+        template <class K>
+        void RemoveAlt(const K &key) {
+            SelfType *phash = const_cast<SelfType *>(this->pHash);
+            UPInt hashValue = AltHashF()(key);
+            SPInt index = hashValue & phash->pTable->SizeMask;
+
+            Entry *e = &phash->E(index);
+
+            if (e->IsEmpty() || e->GetCachedHash(phash->pTable->SizeMask) != (UPInt)index)
+                return;
+
+            SPInt naturalIndex = index;
+            SPInt prevIndex = -1;
+
+            while (e->GetCachedHash(phash->pTable->SizeMask) != (UPInt)naturalIndex || !(e->Value == key)) {
+                prevIndex = index;
+                index = e->NextInChain;
+                if (index == -1)
+                    return;
+                e = &phash->E(index);
+            }
+
+            if (index == (SPInt)this->Index) {
+                if (naturalIndex == index) {
+                    // The next entry of the chain comes here, so that ++ has to find it again.
+                    if (!e->IsEndOfChain()) {
+                        Entry *enext = &phash->E(e->NextInChain);
+                        e->Clear();
+                        new (e) Entry(*enext);
+                        e = enext;
+                        --this->Index;
+                    }
+                } else {
+                    phash->E(prevIndex).NextInChain = e->NextInChain;
+                }
+
+                e->Clear();
+                phash->pTable->EntryCount--;
+            }
+        }
+
+    private:
+        friend class HashSetBase<C, HashF, AltHashF, Allocator, Entry>;
     };
+    friend struct Iterator;
+
+    Iterator Begin() {
+        if (pTable == 0)
+            return Iterator(NULL, 0);
+
+        UPInt i0 = 0;
+        while (i0 <= pTable->SizeMask && E(i0).IsEmpty())
+            i0++;
+        return Iterator(this, i0);
+    }
+    Iterator End() { return Iterator(NULL, 0); }
+
+    ConstIterator Begin() const { return const_cast<SelfType *>(this)->Begin(); }
+    ConstIterator End() const { return const_cast<SelfType *>(this)->End(); }
+
+    template <class K>
+    Iterator Find(const K &key) {
+        SPInt index = findIndex(key);
+        if (index >= 0)
+            return Iterator(this, index);
+        return Iterator(NULL, 0);
+    }
+
+    template <class K>
+    Iterator FindAlt(const K &key) {
+        SPInt index = findIndexAlt(key);
+        if (index >= 0)
+            return Iterator(this, index);
+        return Iterator(NULL, 0);
+    }
+
+    template <class K>
+    ConstIterator Find(const K &key) const {
+        return const_cast<SelfType *>(this)->Find(key);
+    }
+
+    template <class K>
+    ConstIterator FindAlt(const K &key) const {
+        return const_cast<SelfType *>(this)->FindAlt(key);
+    }
+
+private:
+    template <class K>
+    SPInt findIndex(const K &key) const {
+        if (pTable == NULL)
+            return -1;
+        UPInt hashValue = HashF()(key) & pTable->SizeMask;
+        return findIndexCore(key, hashValue);
+    }
+
+    template <class K>
+    SPInt findIndexAlt(const K &key) const {
+        if (pTable == NULL)
+            return -1;
+        UPInt hashValue = AltHashF()(key) & pTable->SizeMask;
+        return findIndexCore(key, hashValue);
+    }
+
+    // hashValue is already an index of the table.
+    template <class K>
+    SPInt findIndexCore(const K &key, UPInt hashValue) const {
+        UPInt index = hashValue;
+        const Entry *e = &E(index);
+
+        if (e->IsEmpty() || e->GetCachedHash(pTable->SizeMask) != index)
+            return -1;
+
+        while (1) {
+            if (e->GetCachedHash(pTable->SizeMask) == hashValue && e->Value == key)
+                return index;
+            index = e->NextInChain;
+            if (index == (UPInt)-1)
+                break;
+            e = &E(index);
+        }
+        return -1;
+    }
+
+    template <class CRef>
+    void add(void *pheapAddr, const CRef &key, UPInt hashValue) {
+        CheckExpand(pheapAddr);
+        hashValue &= pTable->SizeMask;
+
+        pTable->EntryCount++;
+
+        SPInt index = hashValue;
+        Entry *naturalEntry = &(E(index));
+
+        if (naturalEntry->IsEmpty()) {
+            new (naturalEntry) Entry(key, -1);
+        } else {
+            SPInt blankIndex = index;
+            do {
+                blankIndex = (blankIndex + 1) & pTable->SizeMask;
+            } while (!E(blankIndex).IsEmpty());
+
+            Entry *blankEntry = &E(blankIndex);
+
+            if (naturalEntry->GetCachedHash(pTable->SizeMask) == (UPInt)index) {
+                // The new value becomes the head of the chain.
+                new (blankEntry) Entry(*naturalEntry);
+                naturalEntry->Value = key;
+                naturalEntry->NextInChain = blankIndex;
+            } else {
+                // An entry of another chain is here. Move it and link its chain to the new place.
+                SPInt collidedIndex = naturalEntry->GetCachedHash(pTable->SizeMask);
+                for (;;) {
+                    Entry *e = &E(collidedIndex);
+                    if (e->NextInChain == index) {
+                        new (blankEntry) Entry(*naturalEntry);
+                        e->NextInChain = blankIndex;
+                        break;
+                    }
+                    collidedIndex = e->NextInChain;
+                }
+
+                naturalEntry->Value = key;
+                naturalEntry->NextInChain = -1;
+            }
+        }
+
+        naturalEntry->SetCachedHash(hashValue);
+    }
+
+    Entry &E(UPInt index) { return *(((Entry *)(pTable + 1)) + index); }
+    const Entry &E(UPInt index) const { return *(((Entry *)(pTable + 1)) + index); }
+
+    // Moves everything to a table for newSize entries, rounded up to a power of 2.
+    void setRawCapacity(void *pheapAddr, UPInt newSize) {
+        if (newSize == 0) {
+            Clear();
+            return;
+        }
+
+        if (newSize < HashMinSize) {
+            newSize = HashMinSize;
+        } else {
+            int bits = Alg::UpperBit(newSize - 1) + 1;
+            newSize = UPInt(1) << bits;
+        }
+
+        SelfType newHash;
+        newHash.pTable = (TableType *)Allocator::Alloc(pheapAddr, sizeof(TableType) + sizeof(Entry) * newSize, __FILE__, __LINE__);
+        newHash.pTable->EntryCount = 0;
+        newHash.pTable->SizeMask = newSize - 1;
+        UPInt i, n;
+
+        for (i = 0; i < newSize; i++)
+            newHash.E(i).NextInChain = -2;
+
+        if (pTable) {
+            for (i = 0, n = pTable->SizeMask; i <= n; i++) {
+                Entry *e = &E(i);
+                if (e->IsEmpty() == false) {
+                    newHash.Add(pheapAddr, e->Value);
+                    e->Clear();
+                }
+            }
+            Allocator::Free(pTable);
+        }
+
+        pTable = newHash.pTable;
+        newHash.pTable = NULL;
+    }
+
     struct TableType {
-        unsigned __int64 EntryCount;
-        unsigned __int64 SizeMask;
+        UPInt EntryCount;
+        UPInt SizeMask;
+        // The entries follow.
     };
-    typedef Scaleform::HashSetBase<T, U, V, W, X> SelfType;
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
-    HashSetBase(const Scaleform::HashSetBase<T, U, V, W, X> &);
-    HashSetBase(void *, int);
-    HashSetBase(void *);
-    HashSetBase(int);
-    HashSetBase();
-    ~HashSetBase();
-    void Assign(void *, const Scaleform::HashSetBase<T, U, V, W, X> &);
-    void Clear();
-    bool IsEmpty() const;
-    unsigned __int64 GetSize() const;
-    void CheckExpand(void *);
-    void Resize(void *, unsigned __int64);
-    void SetCapacity(void *, unsigned __int64);
-    typename Scaleform::HashSetBase<T, U, V, W, X>::ConstIterator Begin() const;
-    typename Scaleform::HashSetBase<T, U, V, W, X>::Iterator Begin();
-    typename Scaleform::HashSetBase<T, U, V, W, X>::ConstIterator End() const;
-    typename Scaleform::HashSetBase<T, U, V, W, X>::Iterator End();
-private:
-    const X & E(unsigned __int64) const;
-    X & E(unsigned __int64);
-    void setRawCapacity(void *, unsigned __int64);
-    typename Scaleform::HashSetBase<T, U, V, W, X>::TableType * pTable;
+    TableType *pTable;
 };
 
-template <class T, class U, class V, class W, class X>
-class HashSet : public Scaleform::HashSetBase<T, U, V, W, X> {
+// A set whose table is in the heap that holds the set, or in the global heap.
+template <class C, class HashF = FixedSizeHash<C>, class AltHashF = HashF, class Allocator = AllocatorGH<C>,
+          class Entry = HashsetCachedEntry<C, HashF> >
+class HashSet : public HashSetBase<C, HashF, AltHashF, Allocator, Entry> {
 public:
-    typedef Scaleform::HashSetBase<T, U, V, W, X> BaseType;
-    typedef Scaleform::HashSet<T, U, V, W, X> SelfType;
-    HashSet(const Scaleform::HashSet<T, U, V, W, X> &);
-    HashSet(void *, int);
-    HashSet(void *);
-    HashSet(int);
-    HashSet();
-    ~HashSet();
-    void operator=(const Scaleform::HashSet<T, U, V, W, X> &);
-    void CheckExpand();
-    void Resize(unsigned __int64);
-    void SetCapacity(unsigned __int64);
+    typedef HashSetBase<C, HashF, AltHashF, Allocator, Entry> BaseType;
+    typedef HashSet<C, HashF, AltHashF, Allocator, Entry> SelfType;
+
+    HashSet() { }
+    HashSet(int sizeHint) : BaseType(sizeHint) { }
+    explicit HashSet(void *pheap) : BaseType(pheap) { }
+    HashSet(void *pheap, int sizeHint) : BaseType(pheap, sizeHint) { }
+    HashSet(const SelfType &src) : BaseType(src) { }
+    ~HashSet() { }
+
+    void operator=(const SelfType &src) { BaseType::Assign(this, src); }
+
+    template <class CRef>
+    void Set(const CRef &key) {
+        BaseType::Set(this, key);
+    }
+
+    template <class CRef>
+    inline void Add(const CRef &key) {
+        BaseType::Add(this, key);
+    }
+
+    void CheckExpand() { BaseType::CheckExpand(this); }
+    void Resize(UPInt n) { BaseType::SetCapacity(this, n); }
+    void SetCapacity(UPInt newSize) { BaseType::SetCapacity(this, newSize); }
 };
 
-template <class T, class U, class V, int W, class X>
-class HashSetLH : public Scaleform::HashSet<T, U, U, Scaleform::AllocatorLH<T, W>, X> {
+template <class C, class HashF = FixedSizeHash<C>, class AltHashF = HashF, int SID = 2, class Entry = HashsetCachedEntry<C, HashF> >
+class HashSetLH : public HashSet<C, HashF, AltHashF, AllocatorLH<C, SID>, Entry> {
 public:
-    typedef Scaleform::HashSetLH<T, U, U, W, X> SelfType;
-    typedef Scaleform::HashSet<T, U, U, Scaleform::AllocatorLH<T, W>, X> BaseType;
-    HashSetLH(const Scaleform::HashSetLH<T, U, U, W, X> &);
-    HashSetLH(int);
-    HashSetLH();
-    ~HashSetLH();
-    void operator=(const Scaleform::HashSetLH<T, U, U, W, X> &);
+    typedef HashSetLH<C, HashF, AltHashF, SID, Entry> SelfType;
+    typedef HashSet<C, HashF, AltHashF, AllocatorLH<C, SID>, Entry> BaseType;
+
+    HashSetLH() { }
+    HashSetLH(int sizeHint) : BaseType(sizeHint) { }
+    HashSetLH(const SelfType &src) : BaseType(src) { }
+    ~HashSetLH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, int W, class X>
-class HashSetDH : public Scaleform::HashSetBase<T, U, V, Scaleform::AllocatorDH<T, W>, X> {
+// A set in a given heap.
+template <class C, class HashF = FixedSizeHash<C>, class AltHashF = HashF, int SID = 2, class Entry = HashsetCachedEntry<C, HashF> >
+class HashSetDH : public HashSetBase<C, HashF, AltHashF, AllocatorDH<C, SID>, Entry> {
+    void *pHeap;
+
 public:
-    typedef Scaleform::HashSetDH<T, U, V, W, X> SelfType;
-    typedef Scaleform::HashSetBase<T, U, V, Scaleform::AllocatorDH<T, W>, X> BaseType;
-    HashSetDH(const Scaleform::HashSetDH<T, U, V, W, X> &);
-    HashSetDH(void *, int);
-    HashSetDH(void *);
-    ~HashSetDH();
-    void operator=(const Scaleform::HashSetDH<T, U, V, W, X> &);
-    void CheckExpand();
-    void Resize(unsigned __int64);
-    void SetCapacity(unsigned __int64);
-private:
-    void * pHeap;
+    typedef HashSetDH<C, HashF, AltHashF, SID, Entry> SelfType;
+    typedef HashSetBase<C, HashF, AltHashF, AllocatorDH<C, SID>, Entry> BaseType;
+
+    explicit HashSetDH(void *pheap) : pHeap(pheap) { }
+    HashSetDH(void *pheap, int sizeHint) : BaseType(pheap, sizeHint), pHeap(pheap) { }
+    HashSetDH(const SelfType &src) : BaseType(src.pHeap), pHeap(src.pHeap) { BaseType::Assign(pHeap, src); }
+    ~HashSetDH() { }
+
+    void operator=(const SelfType &src) {
+        BaseType::Assign(src.pHeap, src);
+        pHeap = src.pHeap;
+    }
+
+    template <class CRef>
+    void Set(const CRef &key) {
+        BaseType::Set(pHeap, key);
+    }
+
+    template <class CRef>
+    inline void Add(const CRef &key) {
+        BaseType::Add(pHeap, key);
+    }
+
+    void CheckExpand() { BaseType::CheckExpand(pHeap); }
+    void Resize(UPInt n) { BaseType::SetCapacity(pHeap, n); }
+    void SetCapacity(UPInt newSize) { BaseType::SetCapacity(pHeap, newSize); }
 };
 
-template <class T, class U, class V, class W>
-class HashSetUncached : public Scaleform::HashSet<T, U, U, W, Scaleform::HashsetEntry<T, U> > {
+// Sets for values whose hash costs nothing to compute.
+template <class C, class HashF = FixedSizeHash<C>, class AltHashF = HashF, class Allocator = AllocatorGH<C> >
+class HashSetUncached : public HashSet<C, HashF, AltHashF, Allocator, HashsetEntry<C, HashF> > {
 public:
-    typedef Scaleform::HashSetUncached<T, U, U, W> SelfType;
-    typedef Scaleform::HashSet<T, U, U, W, Scaleform::HashsetEntry<T, U> > BaseType;
-    // TODO HashSetUncached: DEPENDENT HashSetUncached(const Scaleform::HashSetUncached<T, U, U, W> &)
-    // TODO HashSetUncached: DEPENDENT HashSetUncached(DEPENDENT)
-    // TODO HashSetUncached: DEPENDENT HashSetUncached()
-    // TODO ~HashSetUncached: DEPENDENT ~HashSetUncached()
-    // TODO operator=: DEPENDENT operator=(const Scaleform::HashSetUncached<T, U, U, W> &)
+    typedef HashSetUncached<C, HashF, AltHashF, Allocator> SelfType;
+    typedef HashSet<C, HashF, AltHashF, Allocator, HashsetEntry<C, HashF> > BaseType;
+
+    HashSetUncached() { }
+    HashSetUncached(int sizeHint) : BaseType(sizeHint) { }
+    HashSetUncached(const SelfType &src) : BaseType(src) { }
+    ~HashSetUncached() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, int W>
-class HashSetUncachedLH : public Scaleform::HashSet<T, U, U, Scaleform::AllocatorLH<T, W>, Scaleform::HashsetEntry<T, U> > {
+template <class C, class HashF = FixedSizeHash<C>, class AltHashF = HashF, int SID = 2>
+class HashSetUncachedLH : public HashSet<C, HashF, AltHashF, AllocatorLH<C, SID>, HashsetEntry<C, HashF> > {
 public:
-    typedef Scaleform::HashSetUncachedLH<T, U, U, W> SelfType;
-    typedef Scaleform::HashSet<T, U, U, Scaleform::AllocatorLH<T, W>, Scaleform::HashsetEntry<T, U> > BaseType;
-    HashSetUncachedLH(const Scaleform::HashSetUncachedLH<T, U, U, W> &);
-    HashSetUncachedLH(int);
-    HashSetUncachedLH();
-    ~HashSetUncachedLH();
-    void operator=(const Scaleform::HashSetUncachedLH<T, U, U, W> &);
+    typedef HashSetUncachedLH<C, HashF, AltHashF, SID> SelfType;
+    typedef HashSet<C, HashF, AltHashF, AllocatorLH<C, SID>, HashsetEntry<C, HashF> > BaseType;
+
+    HashSetUncachedLH() { }
+    HashSetUncachedLH(int sizeHint) : BaseType(sizeHint) { }
+    HashSetUncachedLH(const SelfType &src) : BaseType(src) { }
+    ~HashSetUncachedLH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V>
+// A key with its value, as the element of a set that compares only the key.
+template <class C, class U, class HashF>
 struct HashNode {
+    typedef HashNode<C, U, HashF> SelfType;
+    typedef C FirstType;
+    typedef U SecondType;
+
+    C First;
+    U Second;
+
+    // Key and value that are not in a node yet, so that adding does not copy them twice.
     struct NodeRef {
-        NodeRef(const typename Scaleform::HashNode<T, U, V>::NodeRef &);
-        NodeRef(const T &, const U &);
-        unsigned __int64 GetHash() const;
-        operator const T &() const;
-        const T * pFirst;
-        const U * pSecond;
+        const C *pFirst;
+        const U *pSecond;
+
+        NodeRef(const C &f, const U &s) : pFirst(&f), pSecond(&s) { }
+        NodeRef(const NodeRef &src) : pFirst(src.pFirst), pSecond(src.pSecond) { }
+
+        inline UPInt GetHash() const { return HashF()(*pFirst); }
+        operator const C &() const { return *pFirst; }
     };
+
+    HashNode(const HashNode &src) : First(src.First), Second(src.Second) { }
+    HashNode(const NodeRef &src) : First(*src.pFirst), Second(*src.pSecond) { }
+    void operator=(const NodeRef &src) {
+        First = *src.pFirst;
+        Second = *src.pSecond;
+    }
+
+    template <class K>
+    bool operator==(const K &src) const {
+        return First == src;
+    }
+
+    template <class K>
+    static UPInt CalcHash(const K &data) {
+        return HashF()(data);
+    }
+    inline UPInt GetHash() const { return HashF()(First); }
+
+    // Hash functors for nodes and NodeRefs, and for anything that compares with the key.
     struct NodeHashF {
+        template <class K>
+        UPInt operator()(const K &data) const {
+            return data.GetHash();
+        }
     };
     struct NodeAltHashF {
+        template <class K>
+        UPInt operator()(const K &data) const {
+            return HashNode<C, U, HashF>::CalcHash(data);
+        }
     };
-    typedef Scaleform::HashNode<T, U, V> SelfType;
-    typedef T FirstType;
-    typedef U SecondType;
-    HashNode(const typename Scaleform::HashNode<T, U, V>::NodeRef &);
-    HashNode(const Scaleform::HashNode<T, U, V> &);
-    unsigned __int64 GetHash() const;
-    T First;
-    U Second;
 };
 
-template <class T, class U>
+// Table entries for nodes, which can also be made from a NodeRef.
+template <class C, class HashF>
 class HashsetNodeEntry {
 public:
-    HashsetNodeEntry(const typename T::NodeRef &, __int64);
-    HashsetNodeEntry(const T &, __int64);
-    HashsetNodeEntry(const Scaleform::HashsetNodeEntry<T, U> &);
-    HashsetNodeEntry();
-    bool IsEmpty() const;
-    bool IsEndOfChain() const;
-    unsigned __int64 GetCachedHash(unsigned __int64) const;
-    void SetCachedHash(unsigned __int64);
-    void Clear();
-    void Free();
-    __int64 NextInChain;
-    T Value;
+    SPInt NextInChain;
+    C Value;
+
+    HashsetNodeEntry() : NextInChain(-2) { }
+    HashsetNodeEntry(const HashsetNodeEntry &e) : NextInChain(e.NextInChain), Value(e.Value) { }
+    HashsetNodeEntry(const C &key, SPInt next) : NextInChain(next), Value(key) { }
+    HashsetNodeEntry(const typename C::NodeRef &keyRef, SPInt next) : NextInChain(next), Value(keyRef) { }
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    bool IsEndOfChain() const { return NextInChain == -1; }
+    UPInt GetCachedHash(UPInt maskValue) const { return HashF()(Value) & maskValue; }
+    void SetCachedHash(UPInt) { }
+
+    void Clear() {
+        Value.~C();
+        NextInChain = -2;
+    }
+    void Free() { Clear(); }
 };
 
-template <class T, class U>
+template <class C, class HashF>
 class HashsetCachedNodeEntry {
 public:
-    HashsetCachedNodeEntry(const typename T::NodeRef &, __int64);
-    HashsetCachedNodeEntry(const T &, __int64);
-    HashsetCachedNodeEntry(const Scaleform::HashsetCachedNodeEntry<T, U> &);
-    HashsetCachedNodeEntry();
-    bool IsEmpty() const;
-    bool IsEndOfChain() const;
-    unsigned __int64 GetCachedHash(unsigned __int64) const;
-    void SetCachedHash(unsigned __int64);
-    void Clear();
-    void Free();
-    __int64 NextInChain;
-    unsigned __int64 HashValue;
-    T Value;
+    SPInt NextInChain;
+    UPInt HashValue;
+    C Value;
+
+    HashsetCachedNodeEntry() : NextInChain(-2) { }
+    HashsetCachedNodeEntry(const HashsetCachedNodeEntry &e) : NextInChain(e.NextInChain), HashValue(e.HashValue), Value(e.Value) { }
+    HashsetCachedNodeEntry(const C &key, SPInt next) : NextInChain(next), Value(key) { }
+    HashsetCachedNodeEntry(const typename C::NodeRef &keyRef, SPInt next) : NextInChain(next), Value(keyRef) { }
+
+    bool IsEmpty() const { return NextInChain == -2; }
+    bool IsEndOfChain() const { return NextInChain == -1; }
+    UPInt GetCachedHash(UPInt) const { return HashValue; }
+    void SetCachedHash(UPInt hashValue) { HashValue = hashValue; }
+
+    void Clear() {
+        Value.~C();
+        NextInChain = -2;
+    }
+    void Free() { Clear(); }
 };
 
-template <class T, class U, class V, class W, class X, class Y, class Z>
+// A map from C to U, over a set of nodes.
+template <class C, class U, class HashF = FixedSizeHash<C>, class Allocator = AllocatorGH<C>, class HashNode = HashNode<C, U, HashF>,
+          class Entry = HashsetCachedNodeEntry<HashNode, typename HashNode::NodeHashF>,
+          class Container = HashSet<HashNode, typename HashNode::NodeHashF, typename HashNode::NodeAltHashF, Allocator, Entry> >
 class Hash {
 public:
+    SF_MEMORY_REDEFINE_NEW(Hash, 2)
+
     typedef U ValueType;
-    typedef Scaleform::Hash<T, U, V, W, X, Y, Z> SelfType;
-    typedef typename Z::ConstIterator ConstIterator;
-    typedef typename Z::Iterator Iterator;
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
-    static void * operator new(unsigned __int64, int, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, const char *, int);
-    static void * operator new(unsigned __int64, const char *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemAddressStub *);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int);
-    static void * operator new(unsigned __int64, Scaleform::MemoryHeap *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, const char *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *, int);
-    static void operator delete(void *, Scaleform::MemAddressStub *);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, const char *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *, int);
-    static void operator delete(void *, Scaleform::MemoryHeap *);
-    static void operator delete(void *, int, const char *, int);
-    static void operator delete(void *, const char *, int);
-    static void operator delete(void *);
-    Hash(const Scaleform::Hash<T, U, V, W, X, Y, Z> &);
-    Hash(void *, int);
-    Hash(void *);
-    Hash(int);
-    Hash();
-    ~Hash();
-    void operator=(const Scaleform::Hash<T, U, V, W, X, Y, Z> &);
-    void Clear();
-    bool IsEmpty() const;
-    void Set(const T &, const U &);
-    void Add(const T &, const U &);
-    void Remove(const T &);
-    const U * Get(const T &) const;
-    U * Get(const T &);
-    bool Get(const T &, U *) const;
-    unsigned __int64 GetSize() const;
-    void Resize(unsigned __int64);
-    void SetCapacity(unsigned __int64);
-    typename Z::ConstIterator Begin() const;
-    typename Z::Iterator Begin();
-    typename Z::ConstIterator End() const;
-    typename Z::Iterator End();
-    typename Z::ConstIterator Find(const T &) const;
-    typename Z::Iterator Find(const T &);
-    Z mHash;
+    typedef Hash<C, U, HashF, Allocator, HashNode, Entry, Container> SelfType;
+
+    Container mHash;
+
+    Hash() { }
+    Hash(int sizeHint) : mHash(sizeHint) { }
+    explicit Hash(void *pheap) : mHash(pheap) { }
+    Hash(void *pheap, int sizeHint) : mHash(pheap, sizeHint) { }
+    Hash(const SelfType &src) : mHash(src.mHash) { }
+    ~Hash() { }
+
+    void operator=(const SelfType &src) { mHash = src.mHash; }
+
+    inline void Clear() { mHash.Clear(); }
+    inline bool IsEmpty() const { return mHash.IsEmpty(); }
+
+    inline void Set(const C &key, const U &value) {
+        typename HashNode::NodeRef e(key, value);
+        mHash.Set(e);
+    }
+
+    // For keys that are known to be new.
+    inline void Add(const C &key, const U &value) {
+        typename HashNode::NodeRef e(key, value);
+        mHash.Add(e);
+    }
+
+    inline void Remove(const C &key) { mHash.RemoveAlt(key); }
+
+    template <class K>
+    inline void RemoveAlt(const K &key) {
+        mHash.RemoveAlt(key);
+    }
+
+    // Copies the value to pvalue, which can be null.
+    bool Get(const C &key, U *pvalue) const {
+        const HashNode *p = mHash.GetAlt(key);
+        if (p) {
+            if (pvalue)
+                *pvalue = p->Second;
+            return true;
+        }
+        return false;
+    }
+
+    template <class K>
+    bool GetAlt(const K &key, U *pvalue) const {
+        const HashNode *p = mHash.GetAlt(key);
+        if (p) {
+            if (pvalue)
+                *pvalue = p->Second;
+            return true;
+        }
+        return false;
+    }
+
+    inline U *Get(const C &key) {
+        HashNode *p = mHash.GetAlt(key);
+        return p ? &p->Second : 0;
+    }
+    inline const U *Get(const C &key) const {
+        const HashNode *p = mHash.GetAlt(key);
+        return p ? &p->Second : 0;
+    }
+
+    template <class K>
+    inline U *GetAlt(const K &key) {
+        HashNode *p = mHash.GetAlt(key);
+        return p ? &p->Second : 0;
+    }
+    template <class K>
+    inline const U *GetAlt(const K &key) const {
+        const HashNode *p = mHash.GetAlt(key);
+        return p ? &p->Second : 0;
+    }
+
+    inline UPInt GetSize() const { return mHash.GetSize(); }
+    inline void Resize(UPInt n) { mHash.Resize(n); }
+    inline void SetCapacity(UPInt newSize) { mHash.SetCapacity(newSize); }
+
+    typedef typename Container::ConstIterator ConstIterator;
+    typedef typename Container::Iterator Iterator;
+
+    inline Iterator Begin() { return mHash.Begin(); }
+    inline Iterator End() { return mHash.End(); }
+    inline ConstIterator Begin() const { return mHash.Begin(); }
+    inline ConstIterator End() const { return mHash.End(); }
+
+    Iterator Find(const C &key) { return mHash.FindAlt(key); }
+    ConstIterator Find(const C &key) const { return mHash.FindAlt(key); }
+
+    template <class K>
+    Iterator FindAlt(const K &key) {
+        return mHash.FindAlt(key);
+    }
+    template <class K>
+    ConstIterator FindAlt(const K &key) const {
+        return mHash.FindAlt(key);
+    }
 };
 
-template <class T, class U, class V, int W, class X, class Y>
-class HashLH : public Scaleform::Hash<T, U, V, Scaleform::AllocatorLH<T, W>, X, Y, Scaleform::HashSet<X, typename X::NodeHashF, typename X::NodeAltHashF, Scaleform::AllocatorLH<T, W>, Y> > {
+template <class C, class U, class HashF = FixedSizeHash<C>, int SID = 2, class HashNode = HashNode<C, U, HashF>,
+          class Entry = HashsetCachedNodeEntry<HashNode, typename HashNode::NodeHashF> >
+class HashLH : public Hash<C, U, HashF, AllocatorLH<C, SID>, HashNode, Entry> {
 public:
-    typedef Scaleform::HashLH<T, U, V, W, X, Y> SelfType;
-    typedef Scaleform::Hash<T, U, V, Scaleform::AllocatorLH<T, W>, X, Y, Scaleform::HashSet<X, typename X::NodeHashF, typename X::NodeAltHashF, Scaleform::AllocatorLH<T, W>, Y> > BaseType;
-    HashLH(const Scaleform::HashLH<T, U, V, W, X, Y> &);
-    HashLH(int);
-    HashLH();
-    ~HashLH();
-    void operator=(const Scaleform::HashLH<T, U, V, W, X, Y> &);
+    typedef HashLH<C, U, HashF, SID, HashNode, Entry> SelfType;
+    typedef Hash<C, U, HashF, AllocatorLH<C, SID>, HashNode, Entry> BaseType;
+
+    HashLH() { }
+    HashLH(int sizeHint) : BaseType(sizeHint) { }
+    HashLH(const SelfType &src) : BaseType(src) { }
+    ~HashLH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, int W, class X, class Y>
-class HashDH : public Scaleform::Hash<T, U, V, Scaleform::AllocatorDH<T, W>, X, Y, Scaleform::HashSetDH<X, typename X::NodeHashF, typename X::NodeAltHashF, W, Y> > {
+template <class C, class U, class HashF = FixedSizeHash<C>, int SID = 2, class HashNode = HashNode<C, U, HashF>,
+          class Entry = HashsetCachedNodeEntry<HashNode, typename HashNode::NodeHashF> >
+class HashDH : public Hash<C, U, HashF, AllocatorDH<C, SID>, HashNode, Entry,
+                           HashSetDH<HashNode, typename HashNode::NodeHashF, typename HashNode::NodeAltHashF, SID, Entry> > {
 public:
-    typedef Scaleform::HashDH<T, U, V, W, X, Y> SelfType;
-    typedef Scaleform::Hash<T, U, V, Scaleform::AllocatorDH<T, W>, X, Y, Scaleform::HashSetDH<X, typename X::NodeHashF, typename X::NodeAltHashF, W, Y> > BaseType;
-    HashDH(const Scaleform::HashDH<T, U, V, W, X, Y> &);
-    HashDH(void *, int);
-    HashDH(void *);
-    ~HashDH();
-    void operator=(const Scaleform::HashDH<T, U, V, W, X, Y> &);
+    typedef HashDH<C, U, HashF, SID, HashNode, Entry> SelfType;
+    typedef Hash<C, U, HashF, AllocatorDH<C, SID>, HashNode, Entry,
+                 HashSetDH<HashNode, typename HashNode::NodeHashF, typename HashNode::NodeAltHashF, SID, Entry> > BaseType;
+
+    explicit HashDH(void *pheap) : BaseType(pheap) { }
+    HashDH(void *pheap, int sizeHint) : BaseType(pheap, sizeHint) { }
+    HashDH(const SelfType &src) : BaseType(src) { }
+    ~HashDH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, class W>
-class HashUncached : public Scaleform::Hash<T, T, V, W, Scaleform::HashNode<T, T, V>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, T, V>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<T, T, V>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeHashF, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeAltHashF, W, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, T, V>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeHashF> > > {
+// Maps whose key's hash costs nothing to compute.
+template <class C, class U, class HashF = FixedSizeHash<C>, class Allocator = AllocatorGH<C> >
+class HashUncached : public Hash<C, U, HashF, Allocator, HashNode<C, U, HashF>,
+                                 HashsetNodeEntry<HashNode<C, U, HashF>, typename HashNode<C, U, HashF>::NodeHashF> > {
 public:
-    typedef Scaleform::HashUncached<T, T, V, W> SelfType;
-    typedef Scaleform::Hash<T, T, V, W, Scaleform::HashNode<T, T, V>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, T, V>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<T, T, V>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeHashF, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeAltHashF, W, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, T, V>, Scaleform::HashNode<Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::GFx::AS3::Instances::fl::Object *, Scaleform::IdentityHash<Scaleform::GFx::AS3::Instances::fl::Object *> >::NodeHashF> > > BaseType;
-    // TODO HashUncached: DEPENDENT HashUncached(const Scaleform::HashUncached<T, T, V, W> &)
-    // TODO HashUncached: DEPENDENT HashUncached(DEPENDENT)
-    // TODO HashUncached: DEPENDENT HashUncached()
-    // TODO ~HashUncached: DEPENDENT ~HashUncached()
-    // TODO operator=: DEPENDENT operator=(const Scaleform::HashUncached<T, T, V, W> &)
+    typedef HashUncached<C, U, HashF, Allocator> SelfType;
+    typedef Hash<C, U, HashF, Allocator, HashNode<C, U, HashF>,
+                 HashsetNodeEntry<HashNode<C, U, HashF>, typename HashNode<C, U, HashF>::NodeHashF> > BaseType;
+
+    HashUncached() { }
+    HashUncached(int sizeHint) : BaseType(sizeHint) { }
+    HashUncached(const SelfType &src) : BaseType(src) { }
+    ~HashUncached() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, int W>
-class HashUncachedLH : public Scaleform::HashLH<T, U, V, W, Scaleform::HashNode<T, U, V>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, U, V>, typename Scaleform::HashNode<T, U, V>::NodeHashF> > {
+template <class C, class U, class HashF = FixedSizeHash<C>, int SID = 2>
+class HashUncachedLH : public HashLH<C, U, HashF, SID, HashNode<C, U, HashF>,
+                                     HashsetNodeEntry<HashNode<C, U, HashF>, typename HashNode<C, U, HashF>::NodeHashF> > {
 public:
-    typedef Scaleform::HashUncachedLH<T, U, V, W> SelfType;
-    typedef Scaleform::HashLH<T, U, V, W, Scaleform::HashNode<T, U, V>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, U, V>, typename Scaleform::HashNode<T, U, V>::NodeHashF> > BaseType;
-    HashUncachedLH(const Scaleform::HashUncachedLH<T, U, V, W> &);
-    HashUncachedLH(int);
-    HashUncachedLH();
-    ~HashUncachedLH();
-    void operator=(const Scaleform::HashUncachedLH<T, U, V, W> &);
+    typedef HashUncachedLH<C, U, HashF, SID> SelfType;
+    typedef HashLH<C, U, HashF, SID, HashNode<C, U, HashF>,
+                   HashsetNodeEntry<HashNode<C, U, HashF>, typename HashNode<C, U, HashF>::NodeHashF> > BaseType;
+
+    HashUncachedLH() { }
+    HashUncachedLH(int sizeHint) : BaseType(sizeHint) { }
+    HashUncachedLH(const SelfType &src) : BaseType(src) { }
+    ~HashUncachedLH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, int W>
-class HashUncachedDH : public Scaleform::HashDH<T, U, V, W, Scaleform::HashNode<T, U, V>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, U, V>, Scaleform::HashNode<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> >::NodeHashF> > {
+template <class C, class U, class HashF = FixedSizeHash<C>, int SID = 2>
+class HashUncachedDH : public HashDH<C, U, HashF, SID, HashNode<C, U, HashF>,
+                                     HashsetNodeEntry<HashNode<C, U, HashF>, typename HashNode<C, U, HashF>::NodeHashF> > {
 public:
-    typedef Scaleform::HashUncachedDH<T, U, V, W> SelfType;
-    typedef Scaleform::HashDH<T, U, V, W, Scaleform::HashNode<T, U, V>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<T, U, V>, Scaleform::HashNode<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> >::NodeHashF> > BaseType;
-    // TODO HashUncachedDH: DEPENDENT HashUncachedDH(const Scaleform::HashUncachedDH<T, U, V, W> &)
-    // TODO HashUncachedDH: DEPENDENT HashUncachedDH(DEPENDENT *, DEPENDENT)
-    // TODO HashUncachedDH: DEPENDENT HashUncachedDH(DEPENDENT *)
-    // TODO ~HashUncachedDH: DEPENDENT ~HashUncachedDH()
-    // TODO operator=: DEPENDENT operator=(const Scaleform::HashUncachedDH<T, U, V, W> &)
+    typedef HashUncachedDH<C, U, HashF, SID> SelfType;
+    typedef HashDH<C, U, HashF, SID, HashNode<C, U, HashF>,
+                   HashsetNodeEntry<HashNode<C, U, HashF>, typename HashNode<C, U, HashF>::NodeHashF> > BaseType;
+
+    explicit HashUncachedDH(void *pheap) : BaseType(pheap) { }
+    HashUncachedDH(void *pheap, int sizeHint) : BaseType(pheap, sizeHint) { }
+    HashUncachedDH(const SelfType &src) : BaseType(src) { }
+    ~HashUncachedDH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, class V, class W>
-class HashIdentity : public Scaleform::HashUncached<T, T, W, V> {
+// Maps whose key is its own hash.
+template <class C, class U, class Allocator = AllocatorGH<C>, class HashF = IdentityHash<C> >
+class HashIdentity : public HashUncached<C, U, HashF, Allocator> {
 public:
-    typedef Scaleform::HashIdentity<T, T, V, W> SelfType;
-    typedef Scaleform::HashUncached<T, T, W, V> BaseType;
-    // TODO HashIdentity: DEPENDENT HashIdentity(const Scaleform::HashIdentity<T, T, V, W> &)
-    // TODO HashIdentity: DEPENDENT HashIdentity(DEPENDENT)
-    // TODO HashIdentity: DEPENDENT HashIdentity()
-    // TODO ~HashIdentity: DEPENDENT ~HashIdentity()
-    // TODO operator=: DEPENDENT operator=(const Scaleform::HashIdentity<T, T, V, W> &)
+    typedef HashIdentity<C, U, Allocator, HashF> SelfType;
+    typedef HashUncached<C, U, HashF, Allocator> BaseType;
+
+    HashIdentity() { }
+    HashIdentity(int sizeHint) : BaseType(sizeHint) { }
+    HashIdentity(const SelfType &src) : BaseType(src) { }
+    ~HashIdentity() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, int V, class W>
-class HashIdentityLH : public Scaleform::HashUncachedLH<T, U, W, V> {
+template <class C, class U, int SID = 2, class HashF = IdentityHash<C> >
+class HashIdentityLH : public HashUncachedLH<C, U, HashF, SID> {
 public:
-    typedef Scaleform::HashIdentityLH<T, U, V, W> SelfType;
-    typedef Scaleform::HashUncachedLH<T, U, W, V> BaseType;
-    HashIdentityLH(const Scaleform::HashIdentityLH<T, U, V, W> &);
-    HashIdentityLH(int);
-    HashIdentityLH();
-    ~HashIdentityLH();
-    void operator=(const Scaleform::HashIdentityLH<T, U, V, W> &);
+    typedef HashIdentityLH<C, U, SID, HashF> SelfType;
+    typedef HashUncachedLH<C, U, HashF, SID> BaseType;
+
+    HashIdentityLH() { }
+    HashIdentityLH(int sizeHint) : BaseType(sizeHint) { }
+    HashIdentityLH(const SelfType &src) : BaseType(src) { }
+    ~HashIdentityLH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
-template <class T, class U, int V, class W>
-class HashIdentityDH : public Scaleform::HashUncachedDH<T, U, W, V> {
+template <class C, class U, int SID = 2, class HashF = IdentityHash<C> >
+class HashIdentityDH : public HashUncachedDH<C, U, HashF, SID> {
 public:
-    typedef Scaleform::HashIdentityDH<T, U, V, W> SelfType;
-    typedef Scaleform::HashUncachedDH<T, U, W, V> BaseType;
-    // TODO HashIdentityDH: DEPENDENT HashIdentityDH(const Scaleform::HashIdentityDH<T, U, V, W> &)
-    // TODO HashIdentityDH: DEPENDENT HashIdentityDH(DEPENDENT *, DEPENDENT)
-    // TODO HashIdentityDH: DEPENDENT HashIdentityDH(DEPENDENT *)
-    // TODO ~HashIdentityDH: DEPENDENT ~HashIdentityDH()
-    // TODO operator=: DEPENDENT operator=(const Scaleform::HashIdentityDH<T, U, V, W> &)
+    typedef HashIdentityDH<C, U, SID, HashF> SelfType;
+    typedef HashUncachedDH<C, U, HashF, SID> BaseType;
+
+    explicit HashIdentityDH(void *pheap) : BaseType(pheap) { }
+    HashIdentityDH(void *pheap, int sizeHint) : BaseType(pheap, sizeHint) { }
+    HashIdentityDH(const SelfType &src) : BaseType(src) { }
+    ~HashIdentityDH() { }
+
+    void operator=(const SelfType &src) { BaseType::operator=(src); }
 };
 
 }  // namespace Scaleform

@@ -23,20 +23,20 @@ namespace BSStreamer { class ScrapStreamer; }
 struct BGSHazardData {
     BGSHazardData();
     void Initialize();
-    void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-    unsigned int uiLimit;  // 0x0
-    float fRadius;  // 0x4
-    float fLifetime;  // 0x8
-    float fImageSpaceRadius;  // 0xc
-    float fTargetInterval;  // 0x10
-    unsigned int uiFlags;  // 0x14
-    MagicItem * pSpell;  // 0x18
-    TESObjectLIGH * pLight;  // 0x20
-    BGSImpactDataSet * pImpactDataSet;  // 0x28
-    BGSSoundDescriptorForm * pSound;  // 0x30
-    float fFullEffectRadius;  // 0x38
-    float fTaperWeight;  // 0x3c
-    float fTaperCurve;  // 0x40
+    void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+    unsigned int uiLimit;
+    float fRadius;
+    float fLifetime;
+    float fImageSpaceRadius;
+    float fTargetInterval;
+    unsigned int uiFlags;
+    MagicItem *pSpell;
+    TESObjectLIGH *pLight;
+    BGSImpactDataSet *pImpactDataSet;
+    BGSSoundDescriptorForm *pSound;
+    float fFullEffectRadius;
+    float fTaperWeight;
+    float fTaperCurve;
 };
 
 class BGSHazard : public TESBoundObject, public TESFullName, public TESModel, public BGSPreloadable, public TESImageSpaceModifiableForm {
@@ -51,22 +51,22 @@ public:
     };
     BGSHazard();
     virtual ~BGSHazard();
-    BGSHazardData * GetData();
+    BGSHazardData *GetData();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    unsigned int QLimit() const;
-    float QRadius() const;
-    float QLifetime() const;
-    float QTargetInterval() const;
-    float QFullEffectRadius() const;
-    float QTaperCurve() const;
-    float QTaperWeight() const;
-    TESObjectLIGH * QLight() const;
+    unsigned int QLimit() const { return Data.uiLimit; }
+    float QRadius() const { return Data.fRadius; }
+    float QLifetime() const { return Data.fLifetime; }
+    float QTargetInterval() const { return Data.fTargetInterval; }
+    float QFullEffectRadius() const { return Data.fFullEffectRadius; }
+    float QTaperCurve() const { return Data.fTaperCurve; }
+    float QTaperWeight() const { return Data.fTaperWeight; }
+    TESObjectLIGH *QLight() const { return Data.pLight; }
     float QImageSpaceRadius() const;
-    BGSImpactDataSet * QImpactDataSet() const;
-    MagicItem * QSpell() const;
-    BGSSoundDescriptorForm * QSound() const;
+    BGSImpactDataSet *QImpactDataSet() const { return Data.pImpactDataSet; }
+    MagicItem *QSpell() const { return Data.pSpell; }
+    BGSSoundDescriptorForm *QSound() const { return Data.pSound; }
     void SetLimit(unsigned int);
     void SetRadius(float);
     void SetLifetime(float);
@@ -81,13 +81,13 @@ public:
     void SetSound(BGSSoundDescriptorForm *);
     bool IsFlagSet(BGSHazard::BGSHazardFlags aeFlag);
     void SetFlag(BGSHazard::BGSHazardFlags aeFlag, bool abValue);
-    BGSTextureSet * GetDecalTextureSet(unsigned int aehkMatType);
-    BGSImpactData * GetImpactData(unsigned int aehkMatType);
+    BGSTextureSet *GetDecalTextureSet(unsigned int aehkMatType);
+    BGSImpactData *GetImpactData(unsigned int aehkMatType);
     void TestHavokLayer();
 private:
     virtual void QueueModelsImpl(BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> &, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *);
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = HAZD_ID;
 private:
-    BGSHazardData Data;  // 0xc0
+    BGSHazardData Data;
 };

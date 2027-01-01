@@ -1,16 +1,42 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
+#include "bscore/bssafesleep.h"
 
-class BSNonReentrantSpinLock;
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bscore\\BSNonReentrantSpinLock.h"
 
+// A lock that spins, for very short sections. Its thread must not lock it again.
 class BSNonReentrantSpinLock {
     BSNonReentrantSpinLock(const BSNonReentrantSpinLock &);
+
 public:
-    BSNonReentrantSpinLock();
-    ~BSNonReentrantSpinLock();
-    void Lock();
-    bool TryLock();
-    void Unlock();
+    BSNonReentrantSpinLock() : uiLock(0) {}
+    ~BSNonReentrantSpinLock() {}
+
+    void Lock() {
+        BSSafeSleep sleeper;
+        while (BSAtomicCompareExchange(&uiLock, 0, 1) != 0)
+            sleeper.Sleep();
+        _mm_mfence();
+    }
+
+    bool TryLock() {
+        bool bLocked = BSAtomicCompareExchange(&uiLock, 0, 1) == 0;
+        if (bLocked)
+            _mm_mfence();
+        return bLocked;
+    }
+
+    void Unlock() {
+        BSASSERT(73, uiLock == 1, "Unlock called on lock that isn't locked");
+        _mm_mfence();
+        BSAtomicAssign(uiLock, 0);
+    }
+
 private:
-    BSNonReentrantSpinLock & operator=(const BSNonReentrantSpinLock &);
-    unsigned int uiLock;  // 0x0
+    BSNonReentrantSpinLock &operator=(const BSNonReentrantSpinLock &);
+
+    unsigned int uiLock;
 };

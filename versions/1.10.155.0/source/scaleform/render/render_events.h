@@ -44,9 +44,9 @@ enum EventListenerStatus {
 class RenderEvent {
 public:
     virtual ~RenderEvent();
-    virtual bool GetListenerStatus() const;
+    virtual bool GetListenerStatus() const { return false; }
     virtual void Begin(Scaleform::String);
-    virtual void End();
+    virtual void End() {}
 };
 
 class ScopedRenderEvent {

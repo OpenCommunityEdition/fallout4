@@ -33,268 +33,268 @@ public:
     class InstructionFunctor {
     public:
         virtual ~InstructionFunctor();
-        virtual BSContainer::ForEachResult operator()(BSScript::ByteCode::Opcode, unsigned int) = 0;
-        virtual BSContainer::ForEachResult operator()(const BSScript::ByteCode::Argument &) = 0;
+        virtual BSContainer::ForEachResult operator()(ByteCode::Opcode, unsigned int) = 0;
+        virtual BSContainer::ForEachResult operator()(const ByteCode::Argument &) = 0;
     private:
-        InstructionFunctor(const BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor &);
+        InstructionFunctor(const InstructionFunctor &);
     public:
         InstructionFunctor();
     private:
-        BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor & operator=(const BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor &);
+        InstructionFunctor &operator=(const InstructionFunctor &);
     };
     struct ArgumentSeqElem {
-        BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem * pPrev;  // 0x0
-        BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem * pNext;  // 0x8
-        unsigned int uiNumUsed;  // 0x10
-        BSScript::ByteCode::Argument * pArgumentsA;  // 0x18
+        ArgumentSeqElem *pPrev;
+        ArgumentSeqElem *pNext;
+        unsigned int uiNumUsed;
+        ByteCode::Argument *pArgumentsA;
     };
 private:
-    InstructionStream(const BSScript::UnlinkedTypes::InstructionStream & auiNumInstructions);
+    InstructionStream(const InstructionStream &auiNumInstructions);
 public:
-    InstructionStream(const BSTArray<BSScript::ByteCode::PackedInstructionStream::InstructionInfo, BSTArrayHeapAllocator> & akInstructions, const BSTArray<BSScript::ByteCode::Argument, BSTArrayHeapAllocator> & akArguments);
+    InstructionStream(const BSTArray<ByteCode::PackedInstructionStream::InstructionInfo, BSTArrayHeapAllocator> &akInstructions, const BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> &akArguments);
     InstructionStream(unsigned int auiNumInstructions);
     ~InstructionStream();
-    unsigned int QInstructionCount() const;
-    void Swap(BSScript::UnlinkedTypes::InstructionStream & arOther);
+    unsigned int QInstructionCount() const { return uiNumInstructions; }
+    void Swap(InstructionStream &arOther);
     void Clear();
-    void LookupVariables(const BSScript::Internal::VDescTable & arLocalDesc, const BSScript::Internal::StackIndexMap & arLocalMap, const BSTScrapHashMap<BSFixedString, unsigned int> * apMemberVariableLookup, BSScript::ErrorLogger & arErrorLogger, const BSFixedString & asTypeName, const BSFixedString & asFunctionName);
-    void UnpackVariableIndices(const BSScript::Internal::VDescTable & arLocalDesc, const BSScrapArray<BSFixedString> * apReverseMemberVariableLookup, BSScript::ErrorLogger & arErrorLogger, const BSFixedString & asTypeName, const BSFixedString & asFunctionName);
-    void BuildLinkedStreamAndClearSelf(BSScript::ByteCode::PackedInstructionStream & arDestStream);
-    void UnpackStream(const BSScript::ByteCode::PackedInstructionStream & arSource);
-    void ForEachInstruction(BSScript::UnlinkedTypes::InstructionStream::InstructionFunctor & apFunctor) const;
-    void AddToStringTable(BSScript::Internal::WritableStringTable & arStringTable) const;
-    bool WriteToStorage(const BSScript::Internal::WritableStringTable & aStringTable, BSStorage & arOutput) const;
-    bool ReadFromStorage(const BSScript::Internal::ReadableStringTable & aStringTable, const BSStorage & aInput, unsigned char ucByteCodeMajorVersion, unsigned char ucByteCodeMinorVersion, const char * asFilename, BSScript::ErrorLogger & arErrorLogger);
+    void LookupVariables(const Internal::VDescTable &arLocalDesc, const Internal::StackIndexMap &arLocalMap, const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup, ErrorLogger &arErrorLogger, const BSFixedString &asTypeName, const BSFixedString &asFunctionName);
+    void UnpackVariableIndices(const Internal::VDescTable &arLocalDesc, const BSScrapArray<BSFixedString> *apReverseMemberVariableLookup, ErrorLogger &arErrorLogger, const BSFixedString &asTypeName, const BSFixedString &asFunctionName);
+    void BuildLinkedStreamAndClearSelf(ByteCode::PackedInstructionStream &arDestStream);
+    void UnpackStream(const ByteCode::PackedInstructionStream &arSource);
+    void ForEachInstruction(InstructionFunctor &apFunctor) const;
+    void AddToStringTable(Internal::WritableStringTable &arStringTable) const;
+    bool WriteToStorage(const Internal::WritableStringTable &aStringTable, BSStorage &arOutput) const;
+    bool ReadFromStorage(const Internal::ReadableStringTable &aStringTable, const BSStorage &aInput, unsigned char ucByteCodeMajorVersion, unsigned char ucByteCodeMinorVersion, const char *asFilename, ErrorLogger &arErrorLogger);
 private:
-    BSScript::UnlinkedTypes::InstructionStream & operator=(const BSScript::UnlinkedTypes::InstructionStream &);
-    void AddArgument(const BSScript::ByteCode::Argument & arArgument);
+    InstructionStream &operator=(const InstructionStream &);
+    void AddArgument(const ByteCode::Argument &arArgument);
     static const unsigned int uiArgumentSeqElemReserve;
-    ScrapHeap * pScrapHeap;  // 0x0
-    unsigned int uiNumInstructions;  // 0x8
-    unsigned int uiNumArguments;  // 0xc
-    unsigned int uiLocalVarBitCount;  // 0x10
-    unsigned int uiMemberVarBitCount;  // 0x14
-    MemoryManager::AutoScrapBuffer ScrapBuffer;  // 0x18
-    BSScript::ByteCode::PackedInstructionStream::InstructionInfo * pBaseIntruction;  // 0x20
-    BSScript::ByteCode::PackedInstructionStream::InstructionInfo * pCurrentInstruction;  // 0x28
-    BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem * pHead;  // 0x30
-    BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem * pCurrent;  // 0x38
-    BSScript::UnlinkedTypes::InstructionStream::ArgumentSeqElem ** ppTail;  // 0x40
+    ScrapHeap *pScrapHeap;
+    unsigned int uiNumInstructions;
+    unsigned int uiNumArguments;
+    unsigned int uiLocalVarBitCount;
+    unsigned int uiMemberVarBitCount;
+    MemoryManager::AutoScrapBuffer ScrapBuffer;
+    ByteCode::PackedInstructionStream::InstructionInfo *pBaseIntruction;
+    ByteCode::PackedInstructionStream::InstructionInfo *pCurrentInstruction;
+    ArgumentSeqElem *pHead;
+    ArgumentSeqElem *pCurrent;
+    ArgumentSeqElem **ppTail;
 };
 
 class InstructionBuilder {
-    InstructionBuilder(const BSScript::UnlinkedTypes::InstructionBuilder &);
+    InstructionBuilder(const InstructionBuilder &);
 public:
-    InstructionBuilder(BSScript::UnlinkedTypes::InstructionStream & arBuilder, BSScript::ByteCode::Opcode aeOpcode);
+    InstructionBuilder(InstructionStream &arBuilder, ByteCode::Opcode aeOpcode);
     ~InstructionBuilder();
-    void SetArgumentsInvalid();
-    void AddArgument(const BSScript::ByteCode::Argument & arArgument);
+    void SetArgumentsInvalid() { bAllArgsValid = false; }
+    void AddArgument(const ByteCode::Argument &arArgument);
 private:
-    BSScript::UnlinkedTypes::InstructionBuilder & operator=(const BSScript::UnlinkedTypes::InstructionBuilder &);
+    InstructionBuilder &operator=(const InstructionBuilder &);
     void RevertAllArguments();
-    BSScript::UnlinkedTypes::InstructionStream & rBuilder;  // 0x0
-    BSScript::ByteCode::Opcode eOpcode;  // 0x8
-    unsigned int uiNumArguments;  // 0xc
-    BSScript::ByteCode::PackedInstructionStream::InstructionInfo * pInstruction;  // 0x10
-    bool bAllArgsValid;  // 0x18
-    BSTArray<BSScript::ByteCode::Argument, BSTArrayHeapAllocator> AllArgumentsA;  // 0x20
+    InstructionStream &rBuilder;
+    ByteCode::Opcode eOpcode;
+    unsigned int uiNumArguments;
+    ByteCode::PackedInstructionStream::InstructionInfo *pInstruction;
+    bool bAllArgsValid;
+    BSTArray<ByteCode::Argument, BSTArrayHeapAllocator> AllArgumentsA;
 };
 
 class Function {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 auiBytes);
+    static void *operator new(unsigned __int64, void *);
+    static void *operator new(unsigned __int64 auiBytes);
     static void operator delete(void *, void *);
-    static void operator delete(void * apMem);
+    static void operator delete(void *apMem);
 private:
-    Function(const BSScript::UnlinkedTypes::Function &);
+    Function(const Function &);
 public:
     Function();
-    void Swap(BSScript::UnlinkedTypes::Function & arOther);
+    void Swap(Function &arOther);
     void Clear();
-    const BSFixedString & QReturnType() const;
-    void SetReturnType(const BSFixedString & arRetType);
-    const BSFixedString & QDocString() const;
-    void SetDocString(const BSFixedString & asNewStr);
-    bool QNative() const;
-    void SetNative(bool abNative);
-    bool QStatic() const;
-    void SetStatic(bool abStatic);
-    BSScript::IFunction::FunctionType QFunctionType() const;
-    void SetFunctionType(BSScript::IFunction::FunctionType aeFunctionType);
-    unsigned int QUserFlags() const;
-    void SetUserFlags(unsigned int auiFlags);
+    const BSFixedString &QReturnType() const { return sReturnType; }
+    void SetReturnType(const BSFixedString &arRetType);
+    const BSFixedString &QDocString() const { return sDocString; }
+    void SetDocString(const BSFixedString &asNewStr);
+    bool QNative() const { return bNative; }
+    void SetNative(bool abNative) { bNative = abNative; }
+    bool QStatic() const { return bStatic; }
+    void SetStatic(bool abStatic) { bStatic = abStatic; }
+    IFunction::FunctionType QFunctionType() const { return eFunctionType; }
+    void SetFunctionType(IFunction::FunctionType aeFunctionType) { eFunctionType = aeFunctionType; }
+    unsigned int QUserFlags() const { return uiUserFlags; }
+    void SetUserFlags(unsigned int auiFlags) { uiUserFlags = auiFlags; }
     unsigned int QArgumentCount() const;
     void SetArgumentCount(unsigned int auiCount);
-    void GetArgument(unsigned int auiIndex, BSFixedString & arsName, BSFixedString & arsType) const;
-    void SetArgument(unsigned int auiIndex, const BSFixedString & arsName, const BSFixedString & arsType);
+    void GetArgument(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const;
+    void SetArgument(unsigned int auiIndex, const BSFixedString &arsName, const BSFixedString &arsType);
     void SwapArguments(BSScrapArray<BSFixedString> &, BSScrapArray<BSFixedString> &);
     unsigned int QLocalCount() const;
     void SetLocalCount(unsigned int auiCount);
-    void GetLocal(unsigned int auiIndex, BSFixedString & arsName, BSFixedString & arsType) const;
-    void SetLocal(unsigned int auiIndex, const BSFixedString & arsName, const BSFixedString & arsType);
+    void GetLocal(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const;
+    void SetLocal(unsigned int auiIndex, const BSFixedString &arsName, const BSFixedString &arsType);
     void SwapLocals(BSScrapArray<BSFixedString> &, BSScrapArray<BSFixedString> &);
     unsigned int QInstructionCount() const;
-    void SwapInstructions(BSScript::UnlinkedTypes::InstructionStream & arInstructionsA);
-    const BSScript::UnlinkedTypes::InstructionStream & QInstructions() const;
-    BSScript::UnlinkedTypes::InstructionStream & QInstructions();
-    bool SignatureMatches(const BSScript::UnlinkedTypes::Function & arOther) const;
-    bool ConvertFunction(const BSFixedString & aSourceFilename, const BSFixedString & aObjectName, const BSFixedString & aStateName, const BSFixedString & aFunctionName, const BSTScrapHashMap<BSFixedString, unsigned int> * apMemberVariableLookup, const BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,BSScript::TypeInfo &)> & aConvertTypeFunctor, BSScrapArray<unsigned int> * apLineNumbers, BSScript::ErrorLogger & arErrorLogger, BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & aspFuncOut);
-    void SetFromFunction(const BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & apFunction, const BSScrapArray<BSFixedString> * apReverseMemberVariableLookupA, BSScript::ErrorLogger & aErrorLogger);
-    void AddToStringTable(BSScript::Internal::WritableStringTable & arStringTable) const;
-    bool WriteToStorage(const BSScript::Internal::WritableStringTable & aStringTable, BSStorage & arOutput) const;
-    bool ReadFromStorage(const BSScript::Internal::ReadableStringTable & aStringTable, const BSStorage & aInput, unsigned char aucByteCodeMajorVersion, unsigned char aucByteCodeMinorVersion, bool abReadDocString, const char * asFilename, BSScript::ErrorLogger & arErrorLogger);
+    void SwapInstructions(InstructionStream &arInstructionsA);
+    const InstructionStream &QInstructions() const { return FunctionCode; }
+    InstructionStream &QInstructions() { return FunctionCode; }
+    bool SignatureMatches(const Function &arOther) const;
+    bool ConvertFunction(const BSFixedString &aSourceFilename, const BSFixedString &aObjectName, const BSFixedString &aStateName, const BSFixedString &aFunctionName, const BSTScrapHashMap<BSFixedString, unsigned int> *apMemberVariableLookup, const BSTThreadScrapFunction<bool __cdecl(BSFixedString const &,TypeInfo &)> &aConvertTypeFunctor, BSScrapArray<unsigned int> *apLineNumbers, ErrorLogger &arErrorLogger, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &aspFuncOut);
+    void SetFromFunction(const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &apFunction, const BSScrapArray<BSFixedString> *apReverseMemberVariableLookupA, ErrorLogger &aErrorLogger);
+    void AddToStringTable(Internal::WritableStringTable &arStringTable) const;
+    bool WriteToStorage(const Internal::WritableStringTable &aStringTable, BSStorage &arOutput) const;
+    bool ReadFromStorage(const Internal::ReadableStringTable &aStringTable, const BSStorage &aInput, unsigned char aucByteCodeMajorVersion, unsigned char aucByteCodeMinorVersion, bool abReadDocString, const char *asFilename, ErrorLogger &arErrorLogger);
 private:
-    BSScript::UnlinkedTypes::Function & operator=(const BSScript::UnlinkedTypes::Function &);
-    BSFixedString sReturnType;  // 0x0
-    BSFixedString sDocString;  // 0x8
-    bool bNative;  // 0x10
-    bool bStatic;  // 0x11
-    BSScript::IFunction::FunctionType eFunctionType;  // 0x14
-    unsigned int uiUserFlags;  // 0x18
-    BSScrapArray<BSFixedString> ArgumentNamesA;  // 0x20
-    BSScrapArray<BSFixedString> ArgumentTypesA;  // 0x40
-    BSScrapArray<BSFixedString> LocalNamesA;  // 0x60
-    BSScrapArray<BSFixedString> LocalTypesA;  // 0x80
-    BSScript::UnlinkedTypes::InstructionStream FunctionCode;  // 0xa0
+    Function &operator=(const Function &);
+    BSFixedString sReturnType;
+    BSFixedString sDocString;
+    bool bNative;
+    bool bStatic;
+    IFunction::FunctionType eFunctionType;
+    unsigned int uiUserFlags;
+    BSScrapArray<BSFixedString> ArgumentNamesA;
+    BSScrapArray<BSFixedString> ArgumentTypesA;
+    BSScrapArray<BSFixedString> LocalNamesA;
+    BSScrapArray<BSFixedString> LocalTypesA;
+    InstructionStream FunctionCode;
 };
 
 struct Property {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 auiBytes);
+    static void *operator new(unsigned __int64, void *);
+    static void *operator new(unsigned __int64 auiBytes);
     static void operator delete(void *, void *);
-    static void operator delete(void * apMem);
+    static void operator delete(void *apMem);
 private:
-    Property(const BSScript::UnlinkedTypes::Property &);
+    Property(const Property &);
 public:
     Property();
     ~Property();
     void Clear();
-    void Swap(BSScript::UnlinkedTypes::Property & arOther);
+    void Swap(Property &arOther);
 private:
-    BSScript::UnlinkedTypes::Property & operator=(const BSScript::UnlinkedTypes::Property &);
+    Property &operator=(const Property &);
 public:
-    BSScript::PropertyTypeInfo::Permissions ePermissions;  // 0x0
-    BSFixedString sType;  // 0x8
-    BSScript::UnlinkedTypes::Function * pGetFunction;  // 0x10
-    BSScript::UnlinkedTypes::Function * pSetFunction;  // 0x18
-    BSFixedString sAutoVar;  // 0x20
-    BSFixedString sDocString;  // 0x28
-    unsigned int uiUserFlags;  // 0x30
+    PropertyTypeInfo::Permissions ePermissions;
+    BSFixedString sType;
+    Function *pGetFunction;
+    Function *pSetFunction;
+    BSFixedString sAutoVar;
+    BSFixedString sDocString;
+    unsigned int uiUserFlags;
 };
 
 struct ObjVariable {
     ObjVariable(const BSFixedString &, unsigned int, bool);
     ObjVariable();
-    BSFixedString sType;  // 0x0
-    unsigned int uiUserFlags;  // 0x8
-    bool bIsConst;  // 0xc
+    BSFixedString sType;
+    unsigned int uiUserFlags;
+    bool bIsConst;
 };
 
 struct ObjStruct {
     void Clear(bool);
-    void Swap(BSScript::UnlinkedTypes::ObjStruct &);
-    BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::ObjVariable> Variables;  // 0x0
-    BSTScrapHashMap<BSFixedString, BSScript::ByteCode::Argument> InitialValues;  // 0x30
-    BSTScrapHashMap<BSFixedString, BSFixedString> DocStrings;  // 0x60
+    void Swap(ObjStruct &);
+    BSTScrapHashMap<BSFixedString, ObjVariable> Variables;
+    BSTScrapHashMap<BSFixedString, ByteCode::Argument> InitialValues;
+    BSTScrapHashMap<BSFixedString, BSFixedString> DocStrings;
 };
 
 struct FunctionDebugInfo {
 private:
-    FunctionDebugInfo(const BSScript::UnlinkedTypes::FunctionDebugInfo &);
+    FunctionDebugInfo(const FunctionDebugInfo &);
 public:
     FunctionDebugInfo();
     void Clear(bool);
-    void Swap(BSScript::UnlinkedTypes::FunctionDebugInfo & arOther);
+    void Swap(FunctionDebugInfo &arOther);
 private:
-    BSScript::UnlinkedTypes::FunctionDebugInfo & operator=(const BSScript::UnlinkedTypes::FunctionDebugInfo &);
+    FunctionDebugInfo &operator=(const FunctionDebugInfo &);
 public:
-    BSScript::IFunction::FunctionType eFunctionType;  // 0x0
-    BSFixedString sObjectName;  // 0x8
-    BSFixedString sStateName;  // 0x10
-    BSFixedString sFunctionName;  // 0x18
-    BSScrapArray<unsigned int> InstructionLineNumberA;  // 0x20
+    IFunction::FunctionType eFunctionType;
+    BSFixedString sObjectName;
+    BSFixedString sStateName;
+    BSFixedString sFunctionName;
+    BSScrapArray<unsigned int> InstructionLineNumberA;
 };
 
 struct PropertyGroupInfo {
 private:
-    PropertyGroupInfo(const BSScript::UnlinkedTypes::PropertyGroupInfo &);
+    PropertyGroupInfo(const PropertyGroupInfo &);
 public:
     PropertyGroupInfo();
     void Clear(bool);
-    void Swap(BSScript::UnlinkedTypes::PropertyGroupInfo & arOther);
+    void Swap(PropertyGroupInfo &arOther);
 private:
-    BSScript::UnlinkedTypes::PropertyGroupInfo & operator=(const BSScript::UnlinkedTypes::PropertyGroupInfo &);
+    PropertyGroupInfo &operator=(const PropertyGroupInfo &);
 public:
-    BSFixedString sObjName;  // 0x0
-    BSFixedString sGroupName;  // 0x8
-    BSFixedString sDocString;  // 0x10
-    unsigned int uiUserFlags;  // 0x18
-    BSScrapArray<BSFixedString> PropertyNamesA;  // 0x20
+    BSFixedString sObjName;
+    BSFixedString sGroupName;
+    BSFixedString sDocString;
+    unsigned int uiUserFlags;
+    BSScrapArray<BSFixedString> PropertyNamesA;
 };
 
 struct StructOrderInfo {
 private:
-    StructOrderInfo(const BSScript::UnlinkedTypes::StructOrderInfo &);
+    StructOrderInfo(const StructOrderInfo &);
 public:
     StructOrderInfo();
     void Clear(bool);
-    void Swap(BSScript::UnlinkedTypes::StructOrderInfo & arOther);
+    void Swap(StructOrderInfo &arOther);
 private:
-    BSScript::UnlinkedTypes::StructOrderInfo & operator=(const BSScript::UnlinkedTypes::StructOrderInfo &);
+    StructOrderInfo &operator=(const StructOrderInfo &);
 public:
-    BSFixedString sObjName;  // 0x0
-    BSFixedString sStructName;  // 0x8
-    BSScrapArray<BSFixedString> VarNamesA;  // 0x10
+    BSFixedString sObjName;
+    BSFixedString sStructName;
+    BSScrapArray<BSFixedString> VarNamesA;
 };
 
 struct DebugInfo {
 private:
-    DebugInfo(const BSScript::UnlinkedTypes::DebugInfo &);
+    DebugInfo(const DebugInfo &);
 public:
     DebugInfo();
     ~DebugInfo();
 private:
-    BSScript::UnlinkedTypes::DebugInfo & operator=(const BSScript::UnlinkedTypes::DebugInfo &);
+    DebugInfo &operator=(const DebugInfo &);
 public:
-    __int64 SourceModificationTime;  // 0x0
-    BSScrapArray<BSScript::UnlinkedTypes::FunctionDebugInfo *> FunctionDebugInfoA;  // 0x8
-    BSScrapArray<BSScript::UnlinkedTypes::PropertyGroupInfo *> PropertyGroupInfoA;  // 0x28
-    BSScrapArray<BSScript::UnlinkedTypes::StructOrderInfo *> StructOrderInfoA;  // 0x48
+    __int64 SourceModificationTime;
+    BSScrapArray<FunctionDebugInfo *> FunctionDebugInfoA;
+    BSScrapArray<PropertyGroupInfo *> PropertyGroupInfoA;
+    BSScrapArray<StructOrderInfo *> StructOrderInfoA;
 };
 
 struct Object {
-    typedef BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function *> State;
+    typedef BSTScrapHashMap<BSFixedString, Function *> State;
 private:
-    Object(const BSScript::UnlinkedTypes::Object &);
+    Object(const Object &);
 public:
     Object();
     ~Object();
     void ClearClassInfo();
 private:
-    BSScript::UnlinkedTypes::Object & operator=(const BSScript::UnlinkedTypes::Object &);
+    Object &operator=(const Object &);
 public:
-    BSFixedString sSourceFilename;  // 0x0
-    __int64 CompilationTime;  // 0x8
-    BSFixedString sUsername;  // 0x10
-    BSFixedString sComputerName;  // 0x18
-    bool bHasDebugInfo;  // 0x20
-    BSScript::UnlinkedTypes::DebugInfo ObjDebugInfo;  // 0x28
-    BSTScrapHashMap<BSFixedString, unsigned char> UserFlagInfo;  // 0x90
-    BSFixedString sName;  // 0xc0
-    BSFixedString sParentClass;  // 0xc8
-    BSFixedString sDocString;  // 0xd0
-    bool bConst;  // 0xd8
-    unsigned int uiUserFlags;  // 0xdc
-    BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::ObjVariable> Variables;  // 0xe0
-    BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Property *> Properties;  // 0x110
-    BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function *> StaticFunctions;  // 0x140
-    BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::ObjStruct *> ChildStructs;  // 0x170
-    BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function *> EmptyState;  // 0x1a0
-    BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, BSScript::UnlinkedTypes::Function *> *> States;  // 0x1d0
-    unsigned int uiTotalStateFunctions;  // 0x200
-    BSTScrapHashMap<BSFixedString, BSScript::ByteCode::Argument> InitialValues;  // 0x208
-    BSFixedString sAutoState;  // 0x238
+    BSFixedString sSourceFilename;
+    __int64 CompilationTime;
+    BSFixedString sUsername;
+    BSFixedString sComputerName;
+    bool bHasDebugInfo;
+    DebugInfo ObjDebugInfo;
+    BSTScrapHashMap<BSFixedString, unsigned char> UserFlagInfo;
+    BSFixedString sName;
+    BSFixedString sParentClass;
+    BSFixedString sDocString;
+    bool bConst;
+    unsigned int uiUserFlags;
+    BSTScrapHashMap<BSFixedString, ObjVariable> Variables;
+    BSTScrapHashMap<BSFixedString, Property *> Properties;
+    BSTScrapHashMap<BSFixedString, Function *> StaticFunctions;
+    BSTScrapHashMap<BSFixedString, ObjStruct *> ChildStructs;
+    BSTScrapHashMap<BSFixedString, Function *> EmptyState;
+    BSTScrapHashMap<BSFixedString, BSTScrapHashMap<BSFixedString, Function *> *> States;
+    unsigned int uiTotalStateFunctions;
+    BSTScrapHashMap<BSFixedString, ByteCode::Argument> InitialValues;
+    BSFixedString sAutoState;
 };
 
 }  // namespace UnlinkedTypes

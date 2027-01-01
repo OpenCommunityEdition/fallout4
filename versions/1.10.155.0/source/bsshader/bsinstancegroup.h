@@ -13,7 +13,7 @@ class NiRTTI;
 
 class BSInstanceGroup : public BSGeometry {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSInstanceGroup();
     virtual ~BSInstanceGroup();
     bool CullInstances(BSCuller & arCuller);

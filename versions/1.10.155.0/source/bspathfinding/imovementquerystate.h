@@ -10,6 +10,6 @@ public:
     virtual bool CanIgnoreFaceTarget() const = 0;
     IMovementQueryState();
     virtual ~IMovementQueryState();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

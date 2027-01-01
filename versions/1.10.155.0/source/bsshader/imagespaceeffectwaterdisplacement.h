@@ -35,8 +35,8 @@ public:
     static ImageSpaceEffectWaterDisplacement * GetInstance();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
-    virtual void Shutdown();
-    virtual bool IsActive() const;
+    virtual void Shutdown() {}
+    virtual bool IsActive() const { return true; }
     static float fBlendAmount;
     static float fDamp;
     static bool bWadingWater;

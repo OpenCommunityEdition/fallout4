@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
@@ -10,44 +11,29 @@ struct hkInternalClassMember;
 
 class hknpVehicleDriverInputStatus : public hkReferencedObject {
 public:
-    virtual hknpVehicleDriverInputStatus * clone() const = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    virtual hknpVehicleDriverInputStatus *clone() const = 0;
+    HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInputStatus);
+    static const hkClass &staticClass();
     hknpVehicleDriverInputStatus(hkFinishLoadedObjectFlag);
     hknpVehicleDriverInputStatus();
     virtual ~hknpVehicleDriverInputStatus();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };
 
 class hknpVehicleDriverInput : public hkReferencedObject {
 public:
     struct FilteredDriverInputOutput {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        float m_acceleratorPedalInput;  // 0x0
-        float m_brakePedalInput;  // 0x4
-        float m_steeringWheelInput;  // 0x8
-        hkBool m_handbrakeOn;  // 0xc
-        hkBool m_tryingToReverse;  // 0xd
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FilteredDriverInputOutput);
+        float m_acceleratorPedalInput;
+        float m_brakePedalInput;
+        float m_steeringWheelInput;
+        hkBool m_handbrakeOn;
+        hkBool m_tryingToReverse;
     };
-    virtual void calcDriverInput(const float, const hknpVehicleInstance *, const hknpVehicleDriverInputStatus *, hknpVehicleDriverInput::FilteredDriverInputOutput &) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    virtual void calcDriverInput(const float, const hknpVehicleInstance *, const hknpVehicleDriverInputStatus *, FilteredDriverInputOutput &) = 0;
+    HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleDriverInput);
+    static const hkClass &staticClass();
     hknpVehicleDriverInput(hkFinishLoadedObjectFlag);
     hknpVehicleDriverInput();
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };

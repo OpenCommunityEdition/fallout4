@@ -15,38 +15,38 @@ public:
     void UpdateCompassMarkerDisplay(float afCompassRadius, float afCompassDirection, float afCompassViewAngle);
     void SetCompassMarkerColor();
 protected:
-    HUDCompassMarkerBase(BSGFxDisplayObject & arParentObject, const BSGFxDisplayObject::DisplayObjectInit & arObjectInit);
-    bool bShowHUDWarningColor;  // 0xb0
+    HUDCompassMarkerBase(BSGFxDisplayObject &arParentObject, const BSGFxDisplayObject::DisplayObjectInit &arObjectInit);
+    bool bShowHUDWarningColor;
 };
 
 class HUDCompassDirectionMarker : public HUDCompassMarkerBase {
 public:
-    HUDCompassDirectionMarker(BSGFxDisplayObject & arParentObject, float afDirection, const char * apLocalizationString);
+    HUDCompassDirectionMarker(BSGFxDisplayObject &arParentObject, float afDirection, const char *apLocalizationString);
 private:
-    virtual bool CanBeVisible() const;
-    virtual float QHeading() const;
-    virtual bool CanStickToSides() const;
-    virtual bool IsDirectionMarker() const;
-    BSGFxDisplayObject Direction_tf;  // 0xb8
-    float fHeading;  // 0x108
+    virtual bool CanBeVisible() const { return true; }
+    virtual float QHeading() const { return fHeading; }
+    virtual bool CanStickToSides() const { return false; }
+    virtual bool IsDirectionMarker() const { return true; }
+    BSGFxDisplayObject Direction_tf;
+    float fHeading;
 };
 
 class HUDCompassMarker : public HUDCompassMarkerBase {
 public:
-    HUDCompassMarker(BSGFxDisplayObject & arParentObject, const BSGFxDisplayObject::DisplayObjectInit & arObjectInit);
-    void SetCompassMarkerData(const HUDMarkerData & arMarkerData);
+    HUDCompassMarker(BSGFxDisplayObject &arParentObject, const BSGFxDisplayObject::DisplayObjectInit &arObjectInit);
+    void SetCompassMarkerData(const HUDMarkerData &arMarkerData);
     void SetCompassMarkerDataInvalid();
-    const HUDMarkerData & QCompassMarkerData() const;
+    const HUDMarkerData &QCompassMarkerData() const { return CompassMarkerData; }
 private:
-    virtual bool CanBeVisible() const;
-    virtual float QHeading() const;
-    virtual bool CanStickToSides() const;
-    virtual bool IsDirectionMarker() const;
-    HUDMarkerData CompassMarkerData;  // 0xb8
-    BSFixedStringCS MajorFrameLabel;  // 0xf0
-    BSFixedStringCS MinorFrameLabel;  // 0xf8
-    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spLocationIcon_mc;  // 0x100
-    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spMarkerShape_mc;  // 0x108
-    float MarkerDistanceSqr;  // 0x110
-    MARKER_TYPE eMapMarkerType;  // 0x114
+    virtual bool CanBeVisible() const { return CompassMarkerData.IsTargetTypeValid(); }
+    virtual float QHeading() const { return CompassMarkerData.fHeading; }
+    virtual bool CanStickToSides() const { return CompassMarkerData.IsQuestMarker(); }
+    virtual bool IsDirectionMarker() const { return false; }
+    HUDMarkerData CompassMarkerData;
+    BSFixedStringCS MajorFrameLabel;
+    BSFixedStringCS MinorFrameLabel;
+    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spLocationIcon_mc;
+    std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject> > spMarkerShape_mc;
+    float MarkerDistanceSqr;
+    MARKER_TYPE eMapMarkerType;
 };

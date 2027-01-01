@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/havokenums.h"
@@ -21,22 +22,17 @@ struct hkContainerHeapAllocator;
 class hclSimClothInstance : public hkReferencedObject {
 public:
     struct ConstraintInstanceData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ConstraintInstanceData);
         int m_constraintSetIndex;  // 0x0
         hkReferencedObject * m_data;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hclSimClothInstance(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSimClothInstance);
+
+    hclSimClothInstance(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_particlePositions(flag), m_particlePositionsPrevious(flag), m_particleNormals(flag),
+          m_constraintInstanceDatas(flag), m_antiPinchConstraintInstanceDatas(flag), m_instanceCollidables(flag),
+          m_worldCollidables(flag), m_actions(flag), m_allActions(flag), m_allActionIds(flag) {}
+
     hclSimClothInstance(const hclSimClothData *, const hkTransformf &);
     virtual ~hclSimClothInstance();
     int getNumberOfParticles() const;
@@ -63,7 +59,7 @@ public:
     void removeLandscapeCollision();
     hclCollidable * getLandscapePlanes() const;
     bool isLandscapeCollisionEnabled() const;
-    int getNumberOfLandscapeCollidableParticles() const;
+    int getNumberOfLandscapeCollidableParticles() const { return m_simClothData->m_numLandscapeCollidableParticles; }
     const hclSimClothData * m_simClothData;  // 0x10
     hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositions;  // 0x18
     hkArray<hkVector4f, hkContainerHeapAllocator> m_particlePositionsPrevious;  // 0x28

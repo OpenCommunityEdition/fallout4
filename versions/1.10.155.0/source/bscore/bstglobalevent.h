@@ -2,22 +2,53 @@
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 
-class BSTGlobalEvent;
-template <class T> struct BSTSingletonSDMOpStaticBuffer;
-
+// Events that anyone can send and hear: every type of event has one source, made at its first use.
 class BSTGlobalEvent : public BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer> {
 public:
+    // Sent at shutdown, to destroy the sources.
     struct KillSDMEvent {
     };
+
     class KillSDMEventSource : public BSTEventSource<BSTGlobalEvent::KillSDMEvent> {
     };
-    template <class T>
-    class EventSource : public BSTSingletonSDM<BSTGlobalEvent::EventSource<T>, BSTSingletonSDMOpStaticBuffer>, public BSTEventSink<BSTGlobalEvent::KillSDMEvent>, public BSTEventSource<T> {
+
+    virtual ~BSTGlobalEvent() { EventSourceSDMKiller.Notify(KillSDMEvent()); }
+
+    template <class Event>
+    static void RegisterSink(BSTEventSink<Event> *apSink) {
+        if (!EventSource<Event>::QInitialized())
+            EventSource<Event>::InitSDM(&QInstance().EventSourceSDMKiller);
+        EventSource<Event>::QInstance().RegisterSink(apSink);
+    }
+
+    template <class Event>
+    static void UnregisterSink(BSTEventSink<Event> *apSink) {
+        if (EventSource<Event>::QInitialized())
+            EventSource<Event>::QInstance().UnregisterSink(apSink);
+    }
+
+    template <class Event>
+    static void Notify(const Event &arEvent) {
+        if (!EventSource<Event>::QInitialized())
+            EventSource<Event>::InitSDM(&QInstance().EventSourceSDMKiller);
+        EventSource<Event>::QInstance().Notify(arEvent);
+    }
+
+    template <class Event>
+    class EventSource : public BSTSingletonSDM<EventSource<Event>, ::BSTSingletonSDMOpStaticBuffer>,
+                        public BSTEventSink<BSTGlobalEvent::KillSDMEvent>,
+                        public BSTEventSource<Event> {
     public:
-        EventSource(BSTGlobalEvent::KillSDMEventSource * apEventSourceSDMKiller);
-        virtual BSEventNotifyControl ProcessEvent(const BSTGlobalEvent::KillSDMEvent & arEvent, BSTEventSource<BSTGlobalEvent::KillSDMEvent> * apEventSource);
+        EventSource(BSTGlobalEvent::KillSDMEventSource *apEventSourceSDMKiller) { apEventSourceSDMKiller->RegisterSink(this); }
+
+        virtual BSEventNotifyControl ProcessEvent(const BSTGlobalEvent::KillSDMEvent &arEvent,
+                                                  BSTEventSource<BSTGlobalEvent::KillSDMEvent> *apEventSource) {
+            apEventSource->UnregisterSink(this);
+            EventSource<Event>::KillSDM();
+            return Continue;
+        }
     };
-    virtual ~BSTGlobalEvent();
+
 private:
-    BSTGlobalEvent::KillSDMEventSource EventSourceSDMKiller;  // 0x10
+    BSTGlobalEvent::KillSDMEventSource EventSourceSDMKiller;
 };

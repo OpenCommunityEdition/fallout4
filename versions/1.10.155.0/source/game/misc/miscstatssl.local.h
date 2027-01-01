@@ -7,16 +7,16 @@ class BSFixedString;
 
 namespace MiscStatManager {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SaveStatVisitor : public MiscStatManager::IMiscStatVisitor {
 private:
-    SaveStatVisitor(const MiscStatManager::`anonymous-namespace'::SaveStatVisitor &);
+    SaveStatVisitor(const SaveStatVisitor &);
 public:
     SaveStatVisitor(BGSSaveGameBuffer &);
     virtual BSContainer::ForEachResult Visit(const BSFixedString &, const BSFixedString &, MiscStatManager::MISC_STAT_TYPE, int, bool);
 private:
-    MiscStatManager::`anonymous-namespace'::SaveStatVisitor & operator=(const MiscStatManager::`anonymous-namespace'::SaveStatVisitor &);
+    SaveStatVisitor & operator=(const SaveStatVisitor &);
     BGSSaveGameBuffer & rBuffer;  // 0x8
 };
 
@@ -24,6 +24,6 @@ struct RevertStatVisitor : public MiscStatManager::IMiscStatVisitor {
     virtual BSContainer::ForEachResult Visit(const BSFixedString &, const BSFixedString &, MiscStatManager::MISC_STAT_TYPE, int, bool);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace MiscStatManager

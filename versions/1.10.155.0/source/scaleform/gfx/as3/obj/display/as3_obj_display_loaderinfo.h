@@ -65,12 +65,12 @@ public:
     void ExecuteErrorEvent(const char *);
     void ExecuteOpenEvent();
     void ExecuteInitEvent(Scaleform::GFx::DisplayObject *);
-    void SetLoader(Scaleform::GFx::AS3::Instances::fl_display::Loader *);
+    void SetLoader(Scaleform::GFx::AS3::Instances::fl_display::Loader * ploader) { pLoader.SetPtr(ploader); }
     void ResetContent();
     void SetAppDomain(Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain *);
     void VerifyAppDomain();
     Scaleform::GFx::DisplayObject * GetContentDispObj() const;
-    void SetContent(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
+    void SetContent(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject * pdisplayObject) { Content.SetPtr(pdisplayObject); }
     unsigned long actionScriptVersionGet();
     void actionScriptVersionGet(unsigned long &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain> applicationDomainGet();

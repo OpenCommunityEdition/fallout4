@@ -1,36 +1,46 @@
 #pragma once
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/json/jsonbuilder.h"
 
-namespace bnet { namespace JSON { class Serializer; }}
-
 namespace bnet {
 
 namespace JSON {
 
 class Serializer {
 public:
-    template <class T>
+    // An object that is being written. Parent is what it is in, and where End goes back to.
+    template <class Parent>
     class implObject {
-        // TODO implObject: DEPENDENT implObject(const bnet::JSON::Serializer::implObject<T> &)
-        // TODO implObject: DEPENDENT implObject(T &, bnet::_impl::JsonBuilder &)
-        // TODO implObject: DEPENDENT implObject(bnet::JSON::Serializer::implObject<T> &&)
     public:
-        const T & End();
-        const T & EndObject();
+        implObject(Parent &parent, _impl::JsonBuilder &builder);
+        implObject(const implObject &other);
+        implObject(implObject &&other);
+
+        const Parent &End();
+        const Parent &EndObject();
+
     private:
-        bnet::JSON::Serializer::implObject<T> & operator=(const bnet::JSON::Serializer::implObject<T> &);
-        // TODO m_ended: its type differs between instantiations, such as bool
+        implObject &operator=(const implObject &other);
+
+        bool m_ended;
+
     protected:
-        T & m_parent;
-        bnet::_impl::JsonBuilder & m_builder;
+        Parent &m_parent;
+        _impl::JsonBuilder &m_builder;
     };
-    typedef bnet::JSON::Serializer::Object<bnet::JSON::Serializer> ?$Object@VSerializer@JSON@bnet@@;
-    typedef bnet::JSON::Serializer::implObject<bnet::JSON::Serializer> ?$implObject@VSerializer@JSON@bnet@@;
+
+    template <class Parent>
+    class Object : public implObject<Parent> {
+    public:
+        Object(Parent &parent, _impl::JsonBuilder &builder);
+    };
+
     Serializer();
-    bnet::JSON::Serializer::Object<bnet::JSON::Serializer> Start();
-    const char * c_str() const;
+
+    Object<Serializer> Start();
+    const char *c_str() const;
+
 private:
-    bnet::_impl::JsonBuilder m_builder;  // 0x0
+    _impl::JsonBuilder m_builder;
 };
 
 }  // namespace JSON

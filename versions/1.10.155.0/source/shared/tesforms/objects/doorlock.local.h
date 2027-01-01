@@ -11,12 +11,12 @@ class GatherKeysFunctor {
     GatherKeysFunctor(const GatherKeysFunctor &);
 public:
     GatherKeysFunctor();
-    BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
-    const BSScrapArray<TESKey *> & QKeyData() const;
+    BSContainer::ForEachResult operator()(const BGSInventoryItem &arItem);
+    const BSScrapArray<TESKey *> &QKeyData() const;
     bool QHasLockpick() const;
 private:
-    GatherKeysFunctor & operator=(const GatherKeysFunctor &);
-    BSScrapArray<TESKey *> AllKeysA;  // 0x0
-    const TESForm * pLockpick;  // 0x20
-    bool bHasLockpick;  // 0x28
+    GatherKeysFunctor &operator=(const GatherKeysFunctor &);
+    BSScrapArray<TESKey *> AllKeysA;
+    const TESForm *pLockpick;
+    bool bHasLockpick;
 };

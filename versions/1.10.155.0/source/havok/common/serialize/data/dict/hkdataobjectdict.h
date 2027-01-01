@@ -1,9 +1,16 @@
 #pragma once
+#include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/container/stringmap/hkstringmap.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/serialize/data/hkdataobject.h"
 #include "havok/common/serialize/typemanager/hktypemanager.h"
 #include "havok/common/serialize/util/hkserializemultimap.h"
-#include "havok/source/common/base/container/pointermap/hkpointermap.h"
+
+namespace {
+struct InternedString;
+struct InternedStringHandle;
+class InternedStringRefCounted;
+}  // namespace
 
 class hkClass;
 class hkDataArrayImpl;
@@ -18,8 +25,8 @@ struct hkContainerHeapAllocator;
 struct hkContainerTempAllocator;
 struct hkDataClass_MemberInfo;
 struct hkDataObject_Handle;
-template <class T, class U> class hkArray;
-template <class T, class U> class hkEnum;
+template <class ENUM, class STORAGE> class hkEnum;
+template <class T, class Allocator> class hkArray;
 
 class hkDataWorldDict : public hkDataWorld {
 public:
@@ -29,17 +36,12 @@ public:
         typedef hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator> > DerivedClassFromParentMap;
         typedef hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> ArrayMap;
         typedef hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator> ClassToArraysMap;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ObjectTracker);
         ObjectTracker(hkMemoryAllocator *);
         ~ObjectTracker();
         void trackClass(hkDataClassDict *);
         void untrackClass(hkDataClassDict *);
-        hkDataClassDict * findTrackedClass(const char *) const;
+        hkDataClassDict *findTrackedClass(const char *) const;
         void findTrackedClasses(hkArray<hkDataClassImpl *, hkContainerTempAllocator> &) const;
         void retrackRenamedClass(const char *, const char *);
         void retrackDerivedClass(hkDataClassDict *, hkDataClassDict *);
@@ -48,43 +50,38 @@ public:
         void getTrackedStructArrays(hkDataClassDict *, unsigned int, hkArray<hkDataArrayImpl *, hkContainerTempAllocator> &);
         void trackObject(hkDataObjectDict *);
         void untrackObject(hkDataObjectDict *);
-        hkDataObjectDict * getTopLevelObject();
+        hkDataObjectDict *getTopLevelObject();
         void getTrackedObjects(const char *, unsigned int, unsigned int, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
         void retractCastedObject(hkDataObjectDict *, hkDataClassDict *);
         void retractCastedObjects(hkDataClassDict *, hkDataClassDict *);
-        `anonymous-namespace'::InternedString intern(const char *);
-        `anonymous-namespace'::InternedStringHandle internClassNameHandle(const char *);
+        InternedString intern(const char *);
+        InternedStringHandle internClassNameHandle(const char *);
     private:
         void replaceClassNameInInternHandle(const char *, const char *);
         void removeClassContent(hkDataClassDict *);
         void findTrackedObjectsByBase(const char *, unsigned int, unsigned int, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
-        hkMemoryAllocator * m_allocator;  // 0x0
-        hkStringMap<hkDataClassDict *, hkContainerHeapAllocator> m_classes;  // 0x8
-        hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator> > m_derivedFromParent;  // 0x20
-        hkDataObjectDict * m_topLevelObject;  // 0x48
-        hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator> > m_objectsFromClass;  // 0x50
-        hkStringMap<char *, hkContainerHeapAllocator> m_interns;  // 0x78
-        hkStringMap<InternedStringRefCounted *, hkContainerHeapAllocator> m_internedClassNames;  // 0x90
-        hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator> m_arraysFromClass;  // 0xa8
+        hkMemoryAllocator *m_allocator;
+        hkStringMap<hkDataClassDict *, hkContainerHeapAllocator> m_classes;
+        hkSerializeMultiMap<hkDataClassDict *, hkDataClassDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator> > m_derivedFromParent;
+        hkDataObjectDict *m_topLevelObject;
+        hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator> > m_objectsFromClass;
+        hkStringMap<char *, hkContainerHeapAllocator> m_interns;
+        hkStringMap<InternedStringRefCounted *, hkContainerHeapAllocator> m_internedClassNames;
+        hkPointerMap<hkDataClassDict *, hkPointerMap<hkDataArrayImpl *, int, hkContainerHeapAllocator> *, hkContainerHeapAllocator> m_arraysFromClass;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkDataWorldDict);
     hkDataWorldDict(hkMemoryAllocator *);
     hkDataWorldDict();
     virtual ~hkDataWorldDict();
     virtual hkDataObject getContents() const;
-    virtual hkDataClassImpl * newClass(const hkDataClass::Cinfo &);
-    virtual hkDataArrayImpl * newArray(hkDataObject &, const _hkDataObject_MemberHandle *, const hkDataClass_MemberInfo &) const;
-    virtual hkDataObjectImpl * newObject(const hkDataClass &, bool) const;
+    virtual hkDataClassImpl *newClass(const hkDataClass::Cinfo &);
+    virtual hkDataArrayImpl *newArray(hkDataObject &, const _hkDataObject_MemberHandle *, const hkDataClass_MemberInfo &) const;
+    virtual hkDataObjectImpl *newObject(const hkDataClass &, bool) const;
     virtual hkEnum<hkDataWorld::DataWorldType, int> getType() const;
     virtual void findAllClasses(hkArray<hkDataClassImpl *, hkContainerTempAllocator> &) const;
-    virtual hkDataClassImpl * findClass(const char *) const;
-    hkDataClassImpl * wrapClass(const hkClass &);
-    virtual hkDataClassImpl * copyClassFromWorld(const char *, const hkDataWorld &);
+    virtual hkDataClassImpl *findClass(const char *) const;
+    hkDataClassImpl *wrapClass(const hkClass &);
+    virtual hkDataClassImpl *copyClassFromWorld(const char *, const hkDataWorld &);
     virtual void renameClass(hkDataClass &, const char *);
     virtual void removeClass(hkDataClass &);
     virtual void setClassVersion(hkDataClass &, int);
@@ -97,8 +94,8 @@ public:
     virtual void castObject(hkDataObject &, const hkDataClass &);
     virtual void findObjectsByBaseClass(const char *, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
     virtual void findObjectsByExactClass(const char *, hkArray<hkDataObjectImpl *, hkContainerTempAllocator> &) const;
-    virtual hkTypeManager & getTypeManager();
-    hkDataWorldDict::ObjectTracker * m_tracker;  // 0x10
-    hkMemoryAllocator * m_allocator;  // 0x18
-    hkTypeManager m_typeManager;  // 0x20
+    virtual hkTypeManager &getTypeManager();
+    ObjectTracker *m_tracker;
+    hkMemoryAllocator *m_allocator;
+    hkTypeManager m_typeManager;
 };

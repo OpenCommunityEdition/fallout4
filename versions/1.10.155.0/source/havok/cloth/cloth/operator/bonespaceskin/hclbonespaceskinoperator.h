@@ -12,15 +12,10 @@ struct hkInternalClassMember;
 
 class hclBoneSpaceSkinOperator : public hclOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBoneSpaceSkinOperator);
     static const hkClass & staticClass();
-    hclBoneSpaceSkinOperator(hkFinishLoadedObjectFlag);
-    hclBoneSpaceSkinOperator(hclOperatorType);
+    hclBoneSpaceSkinOperator(hkFinishLoadedObjectFlag flag) : hclOperator(flag), m_transformSubset(flag), m_boneSpaceDeformer(flag) {}
+    hclBoneSpaceSkinOperator(hclOperatorType type) : hclOperator(type), m_outputBufferIndex(0), m_transformSetIndex(0) {}
     virtual ~hclBoneSpaceSkinOperator();
     virtual void getTransformSetUsage(hclTransformSetUsageTracker &) const;
     static const hkInternalClassMember Members[0];

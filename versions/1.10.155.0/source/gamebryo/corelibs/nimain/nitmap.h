@@ -1,14 +1,15 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 
-template <class T, class U> class NiTMapItem;
-template <class T> class DFALL;
-
-template <class T, class U>
-class NiTMap : public NiTMapBase<DFALL<NiTMapItem<T, U> >, T, U> {
+template <class TKEY, class TVAL>
+class NiTMap : public NiTMapBase<DFALL<NiTMapItem<TKEY, TVAL> >, TKEY, TVAL> {
 public:
-    NiTMap(unsigned int uiHashSize);
+    NiTMap(unsigned int uiHashSize = 37);
     virtual ~NiTMap();
-    virtual NiTMapItem<T, U> * NewItem();
-    virtual void DeleteItem(NiTMapItem<T, U> * pkItem);
+
+    virtual NiTMapItem<TKEY, TVAL> *NewItem();
+    virtual void DeleteItem(NiTMapItem<TKEY, TVAL> *pkItem);
 };
+
+#include "gamebryo/corelibs/nimain/nitmap.inl"

@@ -13,7 +13,7 @@ public:
     static unsigned int GetClassType();
     virtual void Write(BSPathingStreamWrite & arStream) const;
     virtual void Read(BSPathingStreamRead & arStream);
-    bool QStaticPath() const;
+    bool QStaticPath() const { return bStaticPath; }
 protected:
     bool bStaticPath;  // 0x10
 };

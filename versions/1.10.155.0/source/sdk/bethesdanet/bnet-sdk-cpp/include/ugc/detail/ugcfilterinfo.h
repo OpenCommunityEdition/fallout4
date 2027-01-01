@@ -3,8 +3,7 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/optional.h"
 #include "sdk/sdkenums.h"
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/platform.h"
 
 namespace bnet {
 
@@ -12,38 +11,49 @@ namespace _detail {
 
 class UgcFilterInfo {
 public:
-    typedef bnet::_impl::FixedString<256, 1, 1, bnet::_impl::StdAllocator<char> > SearchTextStringT;
-    UgcFilterInfo();
-    void SetSearchText(const char * searchText);
+    typedef _impl::FixedString<256> SearchTextStringT;
+    UgcFilterInfo() {  }
+    void SetSearchText(const char *searchText) {
+        m_searchText = searchText;
+    }
     bool IsSearchTextSet() const;
-    void AddCategory(const char * category);
+    void AddCategory(const char *category) {
+        m_categories.push_back(_impl::FixedString<64>());
+        m_categories.back() = category;
+    }
     bool IsCategoriesSet() const;
     void SetContentName(const char *);
     bool IsContentNameSet() const;
     void SetFranchise(const char *);
     bool IsFranchiseSet() const;
-    void SetPlatform(bnet::Platform platform);
+    void SetPlatform(Platform platform) {
+        m_platform = PlatformEnumToString(platform);
+    }
     bool IsPlatformSet() const;
-    void SetProduct(const char * product);
+    void SetProduct(const char *product) {
+        m_product = product;
+    }
     bool IsProductSet() const;
-    void SetCreationClubContent(bool creationClubContent);
+    void SetCreationClubContent(bool creationClubContent) {
+        m_creationClubContent = creationClubContent;
+    }
     bool IsCreationClubContentSet() const;
     void SetCreationClubStudioMods(bool);
     void SetCreationClubStudioOwner(bool);
     bool IsCreationClubStudioModsSet() const;
     bool IsCreationClubStudioOwnerSet() const;
 protected:
-    ~UgcFilterInfo();
+    ~UgcFilterInfo() {  }
 private:
     static const unsigned __int64 SEARCH_TEXT_SIZE;
-    bnet::_impl::FixedString<256, 1, 1, bnet::_impl::StdAllocator<char> > m_searchText;  // 0x0
-    bnet::_impl::FixedVector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >, 40, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > > > m_categories;  // 0x120
-    bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > m_contentName;  // 0x1040
-    bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > m_franchise;  // 0x10e0
-    bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char> > m_platform;  // 0x1180
-    bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > m_product;  // 0x11b0
-    bnet::Optional<bool, 1> m_creationClubContent;  // 0x1250
-    bnet::Optional<bool, 1> m_creationClubStudioMods;  // 0x1252
+    _impl::FixedString<256> m_searchText;
+    _impl::FixedVector<_impl::FixedString<64>, 40> m_categories;
+    _impl::FixedString<128> m_contentName;
+    _impl::FixedString<128> m_franchise;
+    _impl::FixedString<10> m_platform;
+    _impl::FixedString<128> m_product;
+    Optional<bool, 1> m_creationClubContent;
+    Optional<bool, 1> m_creationClubStudioMods;
 };
 
 }  // namespace _detail

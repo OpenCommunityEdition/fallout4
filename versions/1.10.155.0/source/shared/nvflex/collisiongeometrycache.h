@@ -20,8 +20,8 @@ class CollisionGeometryCache {
 public:
     struct ShapeRef {
         ShapeRef(const hknpShape *, unsigned int);
-        ShapeRef();
-        bool operator==(const NVFlex::CollisionGeometryCache::ShapeRef & rhs) const;
+        ShapeRef() : shape(0) {}
+        bool operator==(const NVFlex::CollisionGeometryCache::ShapeRef &rhs) const { return shape == rhs.shape; }
         const hknpShape * shape;  // 0x0
     };
     struct CachedShape {

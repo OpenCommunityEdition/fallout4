@@ -28,7 +28,7 @@ public:
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     static bool SetBlurSigma(float afValue);
-    static float QBlurSigma();
+    static float QBlurSigma() { return fBlurSigma; }
     static float fLightingStrength;
     static float fSceneStrength;
     static float fRadius;

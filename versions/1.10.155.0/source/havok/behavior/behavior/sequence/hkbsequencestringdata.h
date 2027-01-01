@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -10,14 +11,9 @@ struct hkInternalClassMember;
 
 class hkbSequenceStringData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSequenceStringData);
     static const hkClass & staticClass();
-    hkbSequenceStringData(hkFinishLoadedObjectFlag);
+    hkbSequenceStringData(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_eventNames(flag), m_variableNames(flag) {}
     hkbSequenceStringData();
     static const hkInternalClassMember Members[0];
     hkArray<hkStringPtr, hkContainerHeapAllocator> m_eventNames;  // 0x10

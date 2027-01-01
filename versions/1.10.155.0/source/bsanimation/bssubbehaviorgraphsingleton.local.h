@@ -22,7 +22,7 @@ template <class T> class NiPointer;
 namespace BSResource { template <class T, class U> class Entry; template <class T, class U> class RHandleType; template <class T> class EntryDB; }
 namespace BShkbHkxDB { struct DBTraits; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class QueuedSubBehaviorHandles : public BShkbHkxDB::QueuedHandles {
 public:
@@ -36,7 +36,7 @@ private:
     NiPointer<BSSubBehaviorGraphSingletonData> spBSSubBehaviorGraphSingletonData;  // 0xe0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class BSSubBehaviorGraphSingletonData : public IOTask {
     BSSubBehaviorGraphSingletonData(const BSSubBehaviorGraphSingletonData &);
@@ -67,14 +67,14 @@ private:
     bool bFoundSubgraphFilenames;  // 0x1a4
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSSubBehaviorGraphSingletonDataQueuePolicy {
     typedef NiPointer<BSSubBehaviorGraphSingletonData> ItemType;
     static const char * QName();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class BSSubBehaviorGraphSingletonDataAddToDeferredDeleterTask : public IOTask {
 public:
@@ -85,20 +85,20 @@ private:
     NiPointer<BSSubBehaviorGraphSingletonData> spDataToDelete;  // 0x40
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct LoadAppropriateDataFunctor {
 private:
-    LoadAppropriateDataFunctor(const `anonymous-namespace'::LoadAppropriateDataFunctor &);
+    LoadAppropriateDataFunctor(const LoadAppropriateDataFunctor &);
 public:
     LoadAppropriateDataFunctor(BSSubBehaviorGraphSingletonData &, BSAutoQueuedResourceCollection<QueuedSubBehaviorHandles> &);
     BSContainer::ForEachResult operator()(const BSFixedString &, const BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &);
     bool QQueuedSomething() const;
 private:
-    `anonymous-namespace'::LoadAppropriateDataFunctor & operator=(const `anonymous-namespace'::LoadAppropriateDataFunctor &);
+    LoadAppropriateDataFunctor & operator=(const LoadAppropriateDataFunctor &);
     BSSubBehaviorGraphSingletonData & rData;  // 0x0
     BSAutoQueuedResourceCollection<QueuedSubBehaviorHandles> & rAutoQueue;  // 0x8
     bool bQueuedSomething;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

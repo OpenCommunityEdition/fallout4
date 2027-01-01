@@ -98,7 +98,7 @@ class ProjectileBeginUpdateEvent {
     ProjectileBeginUpdateEvent(ProjectileBeginUpdateEvent & arProjectile);
 public:
     ProjectileBeginUpdateEvent(const Projectile & arProjectile);
-    const Projectile & QProjectile() const;
+    const Projectile & QProjectile() const { return rProjectile; }
 private:
     ProjectileBeginUpdateEvent & operator=(const ProjectileBeginUpdateEvent &);
     const Projectile & rProjectile;  // 0x0
@@ -265,7 +265,7 @@ protected:
     virtual bool HandleHits(const hknpAllHitsCollector & arCollector, const NiPoint3 & arFrom, const NiPoint3 & arTo);
     virtual void OnEnterTrigger();
     virtual void AddInitialVelocity();
-    virtual void Handle3DLoaded();
+    virtual void Handle3DLoaded() {}
     virtual bool ShouldUseDesiredTarget();
 public:
     Projectile(const ProjectileLaunchData & arData);
@@ -302,47 +302,47 @@ public:
     virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
     BGSProjectile * GetProjectileBase() const;
     void SetProjectileOrientation(const NiMatrix3 & aRot);
-    float QPower() const;
-    void SetRange(float afRange);
-    float QRange() const;
+    float QPower() const { return fPower; }
+    void SetRange(float afRange) { fRange = afRange; }
+    float QRange() const { return fRange; }
     void SetWeaponSource(const BGSObjectInstanceT<TESObjectWEAP> & arSource);
-    const BGSObjectInstanceT<TESObjectWEAP> & QWeaponSource() const;
-    void SetAmmoSource(TESAmmo * apSource);
-    TESAmmo * QAmmoSource() const;
+    const BGSObjectInstanceT<TESObjectWEAP> & QWeaponSource() const { return WeaponSource; }
+    void SetAmmoSource(TESAmmo * apSource) { pAmmoSource = apSource; }
+    TESAmmo * QAmmoSource() const { return pAmmoSource; }
     void SetEquipIndex(BGSEquipIndex aEquipIndex);
     BGSEquipIndex QEquipIndex() const;
-    void SetDamage(float afDamage);
+    void SetDamage(float afDamage) { fDamage = afDamage; }
     float GetDistanceDamageMult(TESObjectREFR * apTarget) const;
-    float GetBaseDamage() const;
+    float GetBaseDamage() const { return fDamage; }
     float GetTotalDamage() const;
-    void SetAge(float afAge);
-    float QAge() const;
+    void SetAge(float afAge) { fAge = afAge; }
+    float QAge() const { return fAge; }
     void SetDesiredTarget(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetDesiredTarget() const;
     void GetDesiredTargetWorldLoc(Actor * apCaster, NiPoint3 & arLocation);
-    void SetExplosion(BGSExplosion * apExplosion);
-    void SetExplosionTimer(float afExplosionTimer);
-    float GetExplosionTimer() const;
+    void SetExplosion(BGSExplosion * apExplosion) { pExplosion = apExplosion; }
+    void SetExplosionTimer(float afExplosionTimer) { fExplosionTimer = afExplosionTimer; }
+    float GetExplosionTimer() const { return fExplosionTimer; }
     float GetSpeed() const;
-    void SetDistanceMoved(float afDist);
-    float QDistanceMoved() const;
-    const NiPoint3 & GetMovementDirection() const;
+    void SetDistanceMoved(float afDist) { fDistanceMoved = afDist; }
+    float QDistanceMoved() const { return fDistanceMoved; }
+    const NiPoint3 & GetMovementDirection() const { return MovementDirection; }
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetShooter() const;
     void SetShooter(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahShooter);
     bool GetIgnoresResist() const;
-    void SetSpeedMult(float afSpeedMult);
-    float GetSpeedMult();
+    void SetSpeedMult(float afSpeedMult) { fSpeedMult = afSpeedMult; }
+    float GetSpeedMult() { return fSpeedMult; }
     void SetAlpha(float);
-    float GetAlpha() const;
-    BGSBodyPartDefs::LIMB_ENUM QTargetLimb() const;
+    float GetAlpha() const { return fAlpha; }
+    BGSBodyPartDefs::LIMB_ENUM QTargetLimb() const { return eTargetLimb; }
     void SetCollisionController(bhkNPCollisionObject * apColObj);
     bhkNPCollisionObject * QCollisionController() const;
     virtual void SetActorCause(ActorCause * apActorCause);
     virtual ActorCause * GetActorCause() const;
     const Projectile::ImpactData * GetImpactData() const;
     Projectile::ImpactData * GetImpactData(TESObjectREFR * apRef);
-    const BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator> & GetImpacts() const;
-    bool IsFlagSet(unsigned __int64 aeFlag) const;
+    const BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator> & GetImpacts() const { return ImpactsA; }
+    bool IsFlagSet(unsigned __int64 aeFlag) const { return (uiFlags & aeFlag) != 0; }
     void SetFlag(unsigned __int64 aeFlag, bool abValue);
     bool GetImpactProcessed() const;
     void SetImpactProcessed(bool abValue);
@@ -359,22 +359,22 @@ public:
     bool FindBlastNodes(NiAVObject * apRoot, NiPoint3 & arBlastPosition);
     bool GetMineReactsToTarget(Actor * apTarget, Actor * apShooterActor, TESFaction * apOwnerFaction);
     static bool ProcessTargetPick(bhkPickData & arPickData, Projectile * apProjectile);
-    MagicItem * QSpell() const;
-    MagicSystem::CastingSource QCastingSource() const;
+    MagicItem * QSpell() const { return pSpell; }
+    MagicSystem::CastingSource QCastingSource() const { return eCastingSource; }
     virtual MagicCaster * GetMagicCaster(MagicSystem::CastingSource);
     MagicCaster * DetermineMagicCaster() const;
     void SetPosition(const NiPoint3 & arLoc);
     void GetPosition(NiPoint3A & aptLoc);
     void SetHeading(float afAngle);
-    float GetHeading() const;
+    float GetHeading() const { return data.Angle.z; }
     void SetLooking(float afAngle);
-    float GetLooking() const;
+    float GetLooking() const { return data.Angle.x; }
     bool ApplyGravity(const NiPoint3 & arMovementVector, float afTimeDelta);
     void HandleNew3D(NiAVObject * ap3D);
     void RemoveImpacts();
     bool ShouldBeRemoved() const;
     virtual void GetLinearVelocity(NiPoint3 & arVelocity) const;
-    const NiPoint3 & QVelocity() const;
+    const NiPoint3 & QVelocity() const { return Velocity; }
     void CalcVelocityVector();
     NiAVObject * GetFireNode() const;
     bool GetFireNodePos(NiPoint3 & arPos) const;
@@ -393,8 +393,8 @@ public:
     void Move(float afDeltaTime);
     void AimProjectile();
     void AimAtPoint(const NiPoint3 & arTargetLocation);
-    const NiPointer<NiAVObject> & QTargetLimbObj() const;
-    void SetClonePoolKey(NiAVObject * apKey);
+    const NiPointer<NiAVObject> & QTargetLimbObj() const { return spTargetLimbObj; }
+    void SetClonePoolKey(NiAVObject * apKey) { pClonePoolKey = apKey; }
     void CombatHit(Actor * apCollidee);
     void Do3DLoaded();
 protected:
@@ -406,7 +406,11 @@ protected:
     bool HandleSpellCollision(TESObjectREFR * apTargetRef, const NiPoint3 & arHitLocation, const NiPoint3 & arHitNormal, const COL_LAYER aeCollisionLayer, const unsigned int auiMaterial);
     void CastSpell(TESObjectREFR * apTargetRef, const NiPoint3 & arHitLocation, float afEffectiveness, float afAreaOverride);
     bool CheckTriggerBox(TESObjectREFR * apTarget, COL_LAYER aeCollisionLayer);
-    void SetVelocity(const NiPoint3 & arVel);
+    void SetVelocity(const NiPoint3 & arVel) {
+        Velocity.x = arVel.x;
+        Velocity.y = arVel.y;
+        Velocity.z = arVel.z;
+    }
     void SetMovementDelta(const NiPoint3 & arDelta, bool abAddDistance);
     void Sync3DWithReference(bool abSyncRotation, bool abDoArcReorientation, NiAVObject * ap3D);
     void GetRotation(NiMatrix3 & arRotation, NiAVObject * apFireNode);
@@ -419,8 +423,8 @@ protected:
     void StartCountdownSound();
     void StopCountdownSound();
     void StopMainSound();
-    EffectSetting * QSpellAVEffect() const;
-    BGSExplosion * QExplosion() const;
+    EffectSetting * QSpellAVEffect() const { return pAVEffect; }
+    BGSExplosion * QExplosion() const { return pExplosion; }
     bool Check3DLoaded();
     bool GetProjectileArtReady();
     bool HasMuzzleFlash() const;
@@ -428,7 +432,7 @@ protected:
 private:
     void RequestArt();
     static void AnimationsLoadedCallback(void * apProjectile);
-    void SetPower(float afValue);
+    void SetPower(float afValue) { fPower = afValue; }
 public:
     static const unsigned __int64 HITSCAN_MODE;
     static const unsigned __int64 NO_3D;

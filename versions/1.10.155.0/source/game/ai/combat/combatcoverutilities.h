@@ -89,10 +89,10 @@ public:
     bool QFlag(short aFlags) const;
     bool QFlags(short aFlags) const;
     void SetFlag(short aFlags, bool abValue);
-    COVER_TYPE QCoverType() const;
-    unsigned char QMinCoverHeight() const;
-    unsigned char QMaxCoverHeight() const;
-    bool QLedgeCover() const;
+    COVER_TYPE QCoverType() const { return eCoverType; }
+    unsigned char QMinCoverHeight() const { return ucMinCoverHeight; }
+    unsigned char QMaxCoverHeight() const { return ucMaxCoverHeight; }
+    bool QLedgeCover() const { return eCoverType == COVER_LEDGE; }
     bool QLeftEdgeOpen() const;
     bool QRightEdgeOpen() const;
     bool QEdgeOpen(unsigned int) const;
@@ -117,10 +117,10 @@ public:
     bool CheckThreatDirection(const NiPoint3 & arThreatLocation) const;
     bool IsDynamic() const;
     const NiPoint3 & QVertex(unsigned int auiIndex) const;
-    const BSFastNavmeshEdgeHandle & QEdge() const;
+    const BSFastNavmeshEdgeHandle & QEdge() const { return hEdge; }
     const BSNavmesh * QNavmesh() const;
-    unsigned int QCoverKey() const;
-    unsigned short QCoverEdgeIndex() const;
+    unsigned int QCoverKey() const { return uiCoverKey; }
+    unsigned short QCoverEdgeIndex() const { return usCoverEdgeIndex; }
     float GetLength() const;
 protected:
     NiPoint3 VertexArray[2];  // 0x0
@@ -136,12 +136,12 @@ public:
     bool operator==(const CombatCoverEdge & arCoverEdge) const;
     bool operator!=(const CombatCoverEdge &) const;
     const BSNavmeshInfo * QNavmesh() const;
-    const BSNavmeshEdgeHandle & QEdge() const;
-    unsigned int QCoverKey() const;
+    const BSNavmeshEdgeHandle & QEdge() const { return hEdge; }
+    unsigned int QCoverKey() const { return uiCoverKey; }
     const NiPoint3 & QVertex(unsigned int auiDirection) const;
-    const NiPoint3 & QNormal() const;
-    const NiPoint3 & QEdgeVector() const;
-    float QLength() const;
+    const NiPoint3 & QNormal() const { return Normal; }
+    const NiPoint3 & QEdgeVector() const { return EdgeVector; }
+    float QLength() const { return fLength; }
     unsigned short QCoverEdgeIndex(unsigned int auiDirection) const;
     float GetOffset(const NiPoint3 & arLocation) const;
     float GetOffset(float arLocation) const;
@@ -187,9 +187,9 @@ protected:
 class CombatCoverEdgeLocation {
 public:
     CombatCoverEdgeLocation(unsigned int auiCoverEdgeIndex, unsigned int auiCoverEdgeSegmentIndex, float afCoverOffset);
-    unsigned short QCoverEdgeIndex() const;
-    unsigned short QCoverEdgeSegmentIndex() const;
-    float QCoverOffset() const;
+    unsigned short QCoverEdgeIndex() const { return usCoverEdgeIndex; }
+    unsigned short QCoverEdgeSegmentIndex() const { return usCoverEdgeSegmentIndex; }
+    float QCoverOffset() const { return fCoverOffset; }
 protected:
     unsigned short usCoverEdgeIndex;  // 0x0
     unsigned short usCoverEdgeSegmentIndex;  // 0x2
@@ -199,8 +199,8 @@ protected:
 class CombatConnectedCoverLocation : public CombatCoverEdgeLocation {
 public:
     CombatConnectedCoverLocation(const CombatCoverEdgeLocation & arCoverEdgeLocation, float afDistance, unsigned int auiDirection);
-    float QDistance() const;
-    unsigned char QDirection() const;
+    float QDistance() const { return fDistance; }
+    unsigned char QDirection() const { return ucDirection; }
 protected:
     float fDistance;  // 0x8
     unsigned char ucDirection;  // 0xc
@@ -227,24 +227,24 @@ public:
     CombatCoverSearchData();
     ~CombatCoverSearchData();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
-    float QActorRadius() const;
+    float QActorRadius() const { return fActorRadius; }
     float QActorWidth() const;
     float QActorAttackOffset(COVER_TYPE aeCoverType) const;
-    float QActorSpeed() const;
-    const CombatRange & QOptimalRange() const;
-    const CombatRange & QMaximumRange() const;
+    float QActorSpeed() const { return fActorSpeed; }
+    const CombatRange & QOptimalRange() const { return OptimalRange; }
+    const CombatRange & QMaximumRange() const { return MaximumRange; }
     const NiPoint3 QActorLocation() const;
-    const NiPoint3 & QThreatLocation() const;
-    const NiPoint3 & QThreatAimLocation() const;
-    const BSTArray<NiPoint3, BSTArrayHeapAllocator> & QSecondaryThreatArray() const;
-    bool QCanCrouch() const;
-    unsigned char QMinCoverHeight() const;
-    unsigned char QVeryLowCoverHeight() const;
-    unsigned char QLowCoverHeight() const;
-    unsigned char QLowNarrowCoverHeight() const;
-    unsigned char QMidCoverHeight() const;
-    unsigned char QHighCoverHeight() const;
-    unsigned char QCrouchCoverHeight() const;
+    const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
+    const NiPoint3 & QThreatAimLocation() const { return ThreatAimLocation; }
+    const BSTArray<NiPoint3, BSTArrayHeapAllocator> & QSecondaryThreatArray() const { return SecondaryThreatArray; }
+    bool QCanCrouch() const { return ucActorCrouchCoverHeight < ucActorStandCoverHeight; }
+    unsigned char QMinCoverHeight() const { return ucActorMinCoverHeight; }
+    unsigned char QVeryLowCoverHeight() const { return ucActorVeryLowCoverHeight; }
+    unsigned char QLowCoverHeight() const { return ucActorLowCoverHeight; }
+    unsigned char QLowNarrowCoverHeight() const { return ucActorLowNarrowCoverHeight; }
+    unsigned char QMidCoverHeight() const { return ucActorMidCoverHeight; }
+    unsigned char QHighCoverHeight() const { return ucActorHighCoverHeight; }
+    unsigned char QCrouchCoverHeight() const { return ucActorCrouchCoverHeight; }
     unsigned char QStandCoverHeight() const;
     unsigned char GetCoverHeight(COVER_TYPE aeCoverType) const;
     const NiPointer<CombatAimController> & QAimController() const;
@@ -320,7 +320,7 @@ public:
     CombatCoverSearch(const CombatCoverSearchData & arSearchData);
     CombatCoverSearch();
     virtual ~CombatCoverSearch();
-    const CombatCoverSearchData & QSearchData() const;
+    const CombatCoverSearchData & QSearchData() const { return SearchData; }
     void StartedSearch();
     void FinishedSearch();
     void FinishedPath();
@@ -337,19 +337,28 @@ public:
     bool CheckCoverLocationKey(unsigned __int64 auiCoverLocationKey) const;
     void AddCoverLocationKey(unsigned __int64 auiCoverLocationKey);
     void ClearSearchData();
-    void SetSearchResult(CombatCoverSearchResult * apResult);
+    void SetSearchResult(CombatCoverSearchResult * apResult) { pCoverSearchResult = apResult; }
     void ClearSearchResult();
-    BSSpinLock & QResultLock();
+    BSSpinLock & QResultLock() { return ResultLock; }
     const NiPoint3 & QCoverLocation() const;
-    bool GetCoverLocation(NiPoint3 & arCoverLocation);
+    bool GetCoverLocation(NiPoint3 & arCoverLocation) {
+        arCoverLocation.x = CoverLocation.x;
+        arCoverLocation.y = CoverLocation.y;
+        arCoverLocation.z = CoverLocation.z;
+        return eResult == COVER_RESULT_SELECTED;
+    }
     COVER_RESULT QResult() const;
     void SetResult(COVER_RESULT);
-    void SetCurrentLocation(const NiPoint3 & arLocation);
-    const NiPoint3 & QCurrentLocation() const;
-    void SetCurrentDistance(float afCurrentDistance);
-    float QCurrentDistance() const;
-    void SetCurrentCoverOffset(float afOffset);
-    const float QCurrentCoverOffset() const;
+    void SetCurrentLocation(const NiPoint3 & arLocation) {
+        CurrentLocation.x = arLocation.x;
+        CurrentLocation.y = arLocation.y;
+        CurrentLocation.z = arLocation.z;
+    }
+    const NiPoint3 & QCurrentLocation() const { return CurrentLocation; }
+    void SetCurrentDistance(float afCurrentDistance) { fCurrentDistance = afCurrentDistance; }
+    float QCurrentDistance() const { return fCurrentDistance; }
+    void SetCurrentCoverOffset(float afOffset) { fCurrentCoverOffset = afOffset; }
+    const float QCurrentCoverOffset() const { return fCurrentCoverOffset; }
     void SetThreatLocation(const NiPoint3 & arThreatLocation);
     void SetRequest(const CombatPathingRequest * apRequest);
     const CombatPathingRequest * QRequest() const;
@@ -421,21 +430,21 @@ public:
     bool QFlag(int aFlags) const;
     bool QFlags(int aFlags) const;
     void SetFlag(int aFlags, bool abValue);
-    const CombatCoverEdge & QCoverEdge() const;
-    const CombatCoverEdgeSegment & QCoverEdgeSegment() const;
+    const CombatCoverEdge & QCoverEdge() const { return CoverEdge; }
+    const CombatCoverEdgeSegment & QCoverEdgeSegment() const { return CoverEdgeSegment; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QActor() const;
-    const NiPoint3 & QCoverLocation() const;
-    const NiPoint3 & QAttackLocation() const;
+    const NiPoint3 & QCoverLocation() const { return CoverLocation; }
+    const NiPoint3 & QAttackLocation() const { return AttackLocation; }
     const NiPoint3 & QCurrentCoverLocation() const;
-    const NiPoint3 & QThreatLocation() const;
+    const NiPoint3 & QThreatLocation() const { return ThreatLocation; }
     NiPoint3 GetCoverEdgeLocation(float afOffset) const;
-    float GetCoverEdgeOffset(const NiPoint3 & arLocation) const;
+    float GetCoverEdgeOffset(const NiPoint3 & arLocation) const { return CoverEdge.GetOffset(arLocation); }
     unsigned int QCoverKey() const;
-    float QCoverOffset() const;
-    float QAttackOffset() const;
-    ACTOR_STANCE QActorStance() const;
+    float QCoverOffset() const { return fCoverOffset; }
+    float QAttackOffset() const { return fAttackOffset; }
+    ACTOR_STANCE QActorStance() const { return eActorStance; }
     bool QActive() const;
-    bool HasCoverStance() const;
+    bool HasCoverStance() const { return eActorStance - 2u <= 3u; }
     bool QHasAttackLocation() const;
     bool QNarrowCover() const;
     bool QPartialCover() const;
@@ -444,12 +453,22 @@ public:
     COVER_TYPE QCoverType() const;
     unsigned char QMinHeight() const;
     unsigned char QMaxHeight() const;
-    unsigned char GetCoverHeight() const;
+    unsigned char GetCoverHeight() const { return CoverEdge.GetCoverHeight(fCoverOffset); }
     float GetCoverWorldHeight() const;
     float GetHeadingDelta(const NiPoint3 & arLocation) const;
     void Initialize(const CombatCoverSearchData & arSearchData, const NiPoint3 & arCoverLocation, const NiPoint3 & arAttackLocation, float afAttackOffset, ACTOR_STANCE aeActorStance);
-    void SetCoverLocation(const NiPoint3 & arCoverLocation, float afCoverOffset);
-    void SetAttackLocation(const NiPoint3 & arAttackLocation, float afAttackOffset);
+    void SetCoverLocation(const NiPoint3 & arCoverLocation, float afCoverOffset) {
+        CoverLocation.x = arCoverLocation.x;
+        CoverLocation.y = arCoverLocation.y;
+        CoverLocation.z = arCoverLocation.z;
+        fCoverOffset = afCoverOffset;
+    }
+    void SetAttackLocation(const NiPoint3 & arAttackLocation, float afAttackOffset) {
+        AttackLocation.x = arAttackLocation.x;
+        AttackLocation.y = arAttackLocation.y;
+        AttackLocation.z = arAttackLocation.z;
+        fAttackOffset = afAttackOffset;
+    }
     void SetCoverEdge(const CombatCoverEdge & arCoverEdge);
     bool CheckValid() const;
     bool ReserveCoverLocation();
@@ -538,7 +557,7 @@ public:
     float GetHeuristic(const CombatNavmeshSearchNode & arNode) const;
     bool GetGoalLocation(NiPoint3 & arGoalLocation) const;
     void StartSearch(CombatNavmeshSearch *);
-    void FinishSearch(CombatNavmeshSearch *);
+    void FinishSearch(CombatNavmeshSearch *) {}
     void FinishPath(CombatPathBuilder *);
     static unsigned int GetClassType();
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;

@@ -36,18 +36,20 @@ public:
         CHILD_TO_GENERATOR,
         CHILD_NONE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbGeneratorTransitionEffect);
     static const hkClass & staticClass();
-    hkbGeneratorTransitionEffect(hkFinishLoadedObjectFlag);
+    hkbGeneratorTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbTransitionEffect(flag), m_transitionGenerator(flag) {}
 protected:
     hkbGeneratorTransitionEffect(const hkbGeneratorTransitionEffect &);
 public:
-    hkbGeneratorTransitionEffect();
+
+    hkbGeneratorTransitionEffect()
+        : hkbTransitionEffect(HKB_NODE_TYPE_GENERATOR_TRANSITION_EFFECT), m_blendInDuration(0.0f), m_blendOutDuration(0.0f),
+          m_syncToGeneratorStartTime(true), m_timeInTransition(0.0f), m_duration(0.0f), m_effectiveBlendInDuration(0.0f),
+          m_effectiveBlendOutDuration(0.0f), m_toGeneratorState(STATE_INACTIVE), m_echoTransitionGenerator(false),
+          m_toGeneratorSelfTransitionMode(static_cast<hkbTransitionEffect::SelfTransitionMode>(-1)), m_justActivated(false),
+          m_updateActiveNodes(false), m_stage(STAGE_BLENDING_IN) {}
+
     virtual ~hkbGeneratorTransitionEffect();
     void setTransitionGenerator(hkbGenerator *);
     hkbGenerator * getTransitionGenerator() const;
@@ -63,7 +65,7 @@ public:
     virtual bool isDone();
     virtual float getFromGeneratorBlendOutTime();
     virtual float getToGeneratorBlendInTime();
-    float QTimeInTransition() const;
+    float QTimeInTransition() const { return m_timeInTransition; }
     hkBool QApplySelfTransition() const;
     void SetTimeInTransition(float);
     void SetApplySelfTransition(hkBool abApplySelfTransition);

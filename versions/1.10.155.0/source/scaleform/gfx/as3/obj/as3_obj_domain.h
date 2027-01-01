@@ -42,7 +42,7 @@ protected:
 public:
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
-    const Scaleform::String & GetPath() const;
+    const Scaleform::String & GetPath() const { return Path; }
     void loadBytes(Scaleform::GFx::AS3::Instances::fl_utils::ByteArray *);
     void loadBytes(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Instances::fl_utils::ByteArray *);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Domain> parentDomainGet();

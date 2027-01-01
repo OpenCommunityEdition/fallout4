@@ -12,14 +12,9 @@ struct hkInternalClassMember;
 class hkbGeneratorTransitionEffectInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbGeneratorTransitionEffectInternalState(hkFinishLoadedObjectFlag);
-    hkbGeneratorTransitionEffectInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbGeneratorTransitionEffectInternalState);
+    hkbGeneratorTransitionEffectInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbGeneratorTransitionEffectInternalState() {}
     static const hkInternalClassMember Members[0];
     float m_timeInTransition;  // 0x10
     float m_duration;  // 0x14

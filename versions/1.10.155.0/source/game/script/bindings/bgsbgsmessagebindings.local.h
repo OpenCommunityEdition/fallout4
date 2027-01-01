@@ -7,17 +7,17 @@ namespace BSScript { class IVirtualMachine; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ScriptMessageBoxCallback : public IMessageBoxCallback {
 public:
     ScriptMessageBoxCallback(unsigned int, BSScript::IVirtualMachine *);
     virtual void operator()(char);
 private:
-    unsigned int uiStackID;  // 0x10
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x18
+    unsigned int uiStackID;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

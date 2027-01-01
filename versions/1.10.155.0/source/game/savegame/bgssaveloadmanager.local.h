@@ -11,13 +11,13 @@ template <int T> class BSStaticStringT;
 namespace LoadGameJob { struct Data; }
 namespace PlayerDifficultySettingChanged { struct Event; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct PlayerIDUpdater : public BSTEventSink<PlayerDifficultySettingChanged::Event> {
     virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &, BSTEventSource<PlayerDifficultySettingChanged::Event> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct SavefileMetadata {
     SavefileMetadata();
@@ -48,7 +48,7 @@ public:
     bool Survival;  // 0x15c
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LoadGameMissingContentCallBack : public IMessageBoxCallback {
 public:
@@ -60,7 +60,7 @@ public:
     virtual void operator()(char);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace LoadGameJob {
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 
 class hkBitField;
@@ -9,7 +10,7 @@ class hkSimdFloat32;
 class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkResult;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 
 class hkMeshVertexBufferUtil {
 public:
@@ -20,18 +21,13 @@ public:
     };
     struct Thresholds {
         Thresholds();
-        float m_positionThreshold;  // 0x0
-        float m_normalThreshold;  // 0x4
-        float m_colorThreshold;  // 0x8
-        float m_otherThreshold;  // 0xc
-        float m_texCoordThreshold;  // 0x10
+        float m_positionThreshold;
+        float m_normalThreshold;
+        float m_colorThreshold;
+        float m_otherThreshold;
+        float m_texCoordThreshold;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMeshVertexBufferUtil);
     static hkResult getElementVectorArray(hkMeshVertexBuffer *, hkVertexFormat::ComponentUsage, int, hkArray<hkVector4f, hkContainerHeapAllocator> &);
     static hkResult getElementVectorArray(const hkMeshVertexBuffer::LockedVertices &, int, const hkBitField &, float *);
     static hkResult getElementVectorArray(const hkMeshVertexBuffer::LockedVertices &, int, float *);
@@ -55,8 +51,8 @@ public:
     static void partitionVertexFormat(const hkVertexFormat &, hkVertexFormat &, hkVertexFormat &);
     static hkResult transform(hkMeshVertexBuffer *, const hkMatrix4f &, int);
     static void transform(const hkMeshVertexBuffer::LockedVertices::Buffer &, const hkMatrix4f &, int, int);
-    static hkMeshVertexBuffer * concatVertexBuffers(hkMeshSystem *, hkMeshVertexBuffer **, int);
-    static unsigned int isBufferDataEqual(const hkMeshVertexBuffer::LockedVertices::Buffer *, const hkMeshVertexBuffer::LockedVertices::Buffer *, int, const hkMeshVertexBufferUtil::Thresholds &);
+    static hkMeshVertexBuffer *concatVertexBuffers(hkMeshSystem *, hkMeshVertexBuffer **, int);
+    static unsigned int isBufferDataEqual(const hkMeshVertexBuffer::LockedVertices::Buffer *, const hkMeshVertexBuffer::LockedVertices::Buffer *, int, const Thresholds &);
     static unsigned int isBufferDataEqual(const hkMeshVertexBuffer::LockedVertices::Buffer &, const hkMeshVertexBuffer::LockedVertices::Buffer &, const hkSimdFloat32 &);
     static unsigned int isBufferNormalDataEqual(const hkMeshVertexBuffer::LockedVertices::Buffer &, const hkMeshVertexBuffer::LockedVertices::Buffer &, const hkSimdFloat32 &);
     static void interpolate(const hkVertexFormat::Element &, const void *, const void *, const hkSimdFloat32 &, void *);
@@ -64,5 +60,5 @@ public:
     static bool bufferHasWeights(hkMeshVertexBuffer *);
     static void mergeVertexFormat(hkVertexFormat &, const hkVertexFormat &);
     static void computeMostFittingVertexFormat(hkVertexFormat &, const hkVertexFormat *, int);
-    static hkMeshVertexBuffer * cloneBuffer(hkMeshSystem *, hkMeshVertexBuffer *);
+    static hkMeshVertexBuffer *cloneBuffer(hkMeshSystem *, hkMeshVertexBuffer *);
 };

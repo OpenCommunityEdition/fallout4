@@ -21,6 +21,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_display {
+
+extern const Scaleform::GFx::AS3::TypeInfo DisplayObjectTI;
+
+}  // namespace fl_display
+
 namespace Instances {
 
 namespace fl_display {
@@ -95,7 +101,7 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_display::DisplayObject ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObject TraitsType;
     virtual Scaleform::GFx::DisplayObject * CreateStageObject();
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::DisplayObjectTI; }
 protected:
     DisplayObject(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

@@ -21,28 +21,28 @@ public:
     BGSNote();
     virtual ~BGSNote();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    NOTE_TYPE GetNoteType() const;
+    NOTE_TYPE GetNoteType() const { return static_cast<NOTE_TYPE>(cType); }
     void SetNoteType(NOTE_TYPE aeVal);
-    BGSSoundDescriptorForm * GetNoteSound() const;
-    void SetNoteSound(BGSSoundDescriptorForm * apSound);
-    BGSScene * GetNoteScene() const;
-    const BSFixedString & GetNoteProgram() const;
-    void SetNoteProgram(const BSFixedString & arName);
-    BGSTerminal * GetNoteTerminal() const;
+    BGSSoundDescriptorForm *GetNoteSound() const;
+    void SetNoteSound(BGSSoundDescriptorForm *apSound);
+    BGSScene *GetNoteScene() const;
+    const BSFixedString &GetNoteProgram() const;
+    void SetNoteProgram(const BSFixedString &arName);
+    BGSTerminal *GetNoteTerminal() const;
     bool QHasBeenRead() const;
     void SetHasBeenRead(bool abRead);
     virtual bool Activate(TESObjectREFR *, TESObjectREFR *, TESBoundObject *, int);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
-    static const unsigned int uiTypeID;
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
+    static const unsigned int uiTypeID = NOTE_ID;
 protected:
-    BSFixedString ProgramFile;  // 0xf0
+    BSFixedString ProgramFile;
     union {
-        BGSSoundDescriptorForm * pNoteSound;  // 0xf8
-        unsigned __int64 uiNoteFormID;  // 0xf8
+        BGSSoundDescriptorForm *pNoteSound;
+        unsigned __int64 uiNoteFormID;
     };
-    char cType;  // 0x100
-    bool bHasBeenRead;  // 0x101
+    char cType;
+    bool bHasBeenRead;
 };

@@ -11,21 +11,21 @@ class NiUpdateData;
 
 class NiLightDimmerController : public NiFloatInterpController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiLightDimmerController * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiLightDimmerController *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     NiLightDimmerController();
     virtual ~NiLightDimmerController();
-    virtual void Update(NiUpdateData & UpdateData);
+    virtual void Update(NiUpdateData &UpdateData);
 protected:
-    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
-    virtual void GetTargetFloatValue(float & fValue);
+    virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
+    virtual void GetTargetFloatValue(float &fValue);
 public:
     static const NiRTTI ms_RTTI;
 };

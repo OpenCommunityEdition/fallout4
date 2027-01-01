@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbStateMachineStateInfo_DefaultStruct {
     typedef signed char _hkBool;
@@ -34,4 +34,4 @@ struct hkbStateMachine_DefaultStruct {
     signed char m_selfTransitionMode;  // 0x82
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

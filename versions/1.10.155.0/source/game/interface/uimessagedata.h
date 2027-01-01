@@ -8,6 +8,7 @@
 #include "bsmenu/uidefs.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/interface/menus/promptmenu.h"
 
 class BGSLocation;
 class BSTArrayHeapAllocator;
@@ -35,45 +36,50 @@ enum HUDDataClass {
 
 class HUDDataBase : public IUIMessageData {
 public:
-    HUDDataBase(HUDDataClass aeClass);
-    void SetType(const BSFixedString & aType);
-    bool IsType(const BSFixedString & aType) const;
-    const BSFixedString & QType() const;
-    HUDDataClass QClass() const;
+    HUDDataBase(HUDDataClass aeClass) : MessageType(nullptr), eClassType(aeClass) {}
+    void SetType(const BSFixedString &aType) { MessageType = aType; }
+    bool IsType(const BSFixedString &aType) const { return MessageType == aType; }
+    const BSFixedString &QType() const { return MessageType; }
+    HUDDataClass QClass() const { return eClassType; }
 private:
-    BSFixedString MessageType;  // 0x18
-    HUDDataClass eClassType;  // 0x20
+    BSFixedString MessageType;
+    HUDDataClass eClassType;
 };
 
 class HUDData : public HUDDataBase {
 public:
-    HUDData();
-    virtual ~HUDData();
-    BSFixedStringCS String;  // 0x28
-    BSFixedString FixedStringData;  // 0x30
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRefFar;  // 0x38
-    bool bFlag;  // 0x3c
-    unsigned int uiValue;  // 0x40
-    unsigned int uiValue2;  // 0x44
-    float fValue;  // 0x48
+    HUDData() : HUDDataBase(HUD_DATA), bFlag(false), uiValue(0), uiValue2(0), fValue(0.0f) {}
+    virtual ~HUDData() {}
+    BSFixedStringCS String;
+    BSFixedString FixedStringData;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRefFar;
+    bool bFlag;
+    unsigned int uiValue;
+    unsigned int uiValue2;
+    float fValue;
 };
 
 class HUDActionPointData : public HUDDataBase {
 public:
     typedef BSTSmallArray<float, 16> SegmentArray;
-    HUDActionPointData();
-    void AddSegment(float afWidth);
-    const BSTSmallArray<float, 16> & QSegments() const;
+    HUDActionPointData() : HUDDataBase(ACTION_POINT) {}
+
+    void AddSegment(float afWidth) {
+        if (SegmentWidths.QSize() < SegmentArray::InternalItemCount)
+            SegmentWidths.Add(afWidth);
+    }
+
+    const BSTSmallArray<float, 16> &QSegments() const { return SegmentWidths; }
 private:
-    BSTSmallArray<float, 16> SegmentWidths;  // 0x28
+    BSTSmallArray<float, 16> SegmentWidths;
 };
 
 class PromptMenuData : public IUIMessageData {
 public:
-    PromptMenuData(IPromptMenuRequest * apRequestObj);
-    IPromptMenuRequest * QRequestObj() const;
+    PromptMenuData(IPromptMenuRequest *apRequestObj) : spRequestObj(apRequestObj) {}
+    IPromptMenuRequest *QRequestObj() const { return spRequestObj.GetPtr(); }
 private:
-    BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount> spRequestObj;  // 0x18
+    BSTSmartPointer<IPromptMenuRequest, BSTSmartPointerIntrusiveRefCount> spRequestObj;
 };
 
 class ConsoleData : public IUIMessageData {
@@ -87,62 +93,67 @@ public:
         None,
     };
     ConsoleData(ConsoleData::DataType aeType);
-    ConsoleData();
+    ConsoleData() : Type(None), pString(nullptr), pFile(nullptr) {}
     virtual ~ConsoleData();
-    ConsoleData::DataType Type;  // 0x18
-    BSStringT<char, -1, DynamicMemoryManagementPol> * pString;  // 0x20
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRef;  // 0x28
-    NiBinaryStream * pFile;  // 0x30
+    ConsoleData::DataType Type;
+    BSStringT<char, -1, DynamicMemoryManagementPol> *pString;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hPickRef;
+    NiBinaryStream *pFile;
 };
 
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
-    virtual ~IMessageBoxCallback();
+    virtual ~IMessageBoxCallback() {}
     virtual void operator()(char) = 0;
 private:
     IMessageBoxCallback(const IMessageBoxCallback &);
 public:
-    IMessageBoxCallback();
+    IMessageBoxCallback() {}
 private:
-    IMessageBoxCallback & operator=(const IMessageBoxCallback &);
+    IMessageBoxCallback &operator=(const IMessageBoxCallback &);
 };
 
 class MessageBoxData : public IUIMessageData {
     MessageBoxData(const MessageBoxData &);
 public:
-    MessageBoxData(BSStringT<char, -1, DynamicMemoryManagementPol> & arHeader, BSStringT<char, -1, DynamicMemoryManagementPol> & arBody, const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > & arButtonText, const BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> & arCallback, WARNING_TYPES aWarningContext, UI_DEPTH_PRIORITY aeDepth, bool abModal, bool abEnsureUnique);
+    MessageBoxData(BSStringT<char, -1, DynamicMemoryManagementPol> &arHeader, BSStringT<char, -1, DynamicMemoryManagementPol> &arBody, const BSScrapArray<BSStringT<char, -1, DynamicMemoryManagementPol> > &arButtonText, const BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> &arCallback, WARNING_TYPES aWarningContext, UI_DEPTH_PRIORITY aeDepth, bool abModal, bool abEnsureUnique);
     MessageBoxData();
 private:
-    MessageBoxData & operator=(const MessageBoxData &);
+    MessageBoxData &operator=(const MessageBoxData &);
 public:
-    BSStringT<char, -1, DynamicMemoryManagementPol> strHeaderText;  // 0x18
-    BSStringT<char, -1, DynamicMemoryManagementPol> strBodyText;  // 0x28
-    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> kButtonText;  // 0x38
-    WARNING_TYPES _WarningContext;  // 0x50
-    BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> pCallback;  // 0x58
-    UI_DEPTH_PRIORITY eMenuDepth;  // 0x60
-    bool bModal;  // 0x64
-    bool bEnsureUnique;  // 0x65
+    BSStringT<char, -1, DynamicMemoryManagementPol> strHeaderText;
+    BSStringT<char, -1, DynamicMemoryManagementPol> strBodyText;
+    BSTArray<BSStringT<char, -1, DynamicMemoryManagementPol>, BSTArrayHeapAllocator> kButtonText;
+    WARNING_TYPES _WarningContext;
+    BSTSmartPointer<IMessageBoxCallback, BSTSmartPointerIntrusiveRefCount> pCallback;
+    UI_DEPTH_PRIORITY eMenuDepth;
+    bool bModal;
+    bool bEnsureUnique;
 };
 
 class DefaultMessageBoxCallback : public IMessageBoxCallback {
 public:
-    DefaultMessageBoxCallback(void (*afpCallback)(char));
-    virtual void operator()(char acButtonPressed);
+    DefaultMessageBoxCallback(void (*afpCallback)(char)) : fpCallback(afpCallback) {}
+
+    virtual void operator()(char acButtonPressed) {
+        if (fpCallback)
+            fpCallback(acButtonPressed);
+    }
+
 private:
-    void (*fpCallback)(char);  // 0x10
+    void (*fpCallback)(char);
 };
 
 class IFadeDoneCallback : public BSIntrusiveRefCounted {
 public:
-    virtual ~IFadeDoneCallback();
+    virtual ~IFadeDoneCallback() {}
     virtual void OnFadeComplete() = 0;
 private:
     IFadeDoneCallback(const IFadeDoneCallback &);
 public:
-    IFadeDoneCallback();
+    IFadeDoneCallback() {}
 private:
-    IFadeDoneCallback & operator=(const IFadeDoneCallback &);
+    IFadeDoneCallback &operator=(const IFadeDoneCallback &);
 };
 
 struct FaderData : public IUIMessageData {
@@ -150,64 +161,86 @@ struct FaderData : public IUIMessageData {
         FMF_ForceSuppressLoadingIcon = 1,
         FMF_SetImmediateWhiteFullFade,
     };
-    FaderData();
-    void Init();
-    bool CheckFlag(unsigned int aFlag) const;
-    void SetFlag(unsigned int aFlag, bool aFlagOn);
-    BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> spCallback;  // 0x18
-    unsigned int DataFlags;  // 0x20
-    float fMinSeconds;  // 0x24
-    float fFadeDurationSecs;  // 0x28
-    unsigned char ucFaderDepth;  // 0x2c
-    bool bFadeOut;  // 0x2d
-    bool bBlackFade;  // 0x2e
-    bool bRemainVisible;  // 0x2f
-    bool bFreezeFrame;  // 0x30
-    bool bBlockPlayerInput;  // 0x31
+
+    FaderData()
+        : DataFlags(0), fMinSeconds(0.0f), fFadeDurationSecs(1.0f), ucFaderDepth(UIDP_STANDARD), bFadeOut(true), bBlackFade(true),
+          bRemainVisible(false), bFreezeFrame(false), bBlockPlayerInput(true) {}
+
+    void Init() {
+        spCallback = nullptr;
+        DataFlags = 0;
+        fFadeDurationSecs = 1.0f;
+        ucFaderDepth = UIDP_STANDARD;
+        bFadeOut = true;
+        bBlackFade = true;
+        bRemainVisible = false;
+        bFreezeFrame = false;
+        bBlockPlayerInput = true;
+    }
+
+    bool CheckFlag(unsigned int aFlag) const { return (DataFlags &aFlag) != 0; }
+
+    void SetFlag(unsigned int aFlag, bool aFlagOn) {
+        if (aFlagOn)
+            DataFlags |= aFlag;
+        else
+            DataFlags &= ~aFlag;
+    }
+
+    BSTSmartPointer<IFadeDoneCallback, BSTSmartPointerIntrusiveRefCount> spCallback;
+    unsigned int DataFlags;
+    float fMinSeconds;
+    float fFadeDurationSecs;
+    unsigned char ucFaderDepth;
+    bool bFadeOut;
+    bool bBlackFade;
+    bool bRemainVisible;
+    bool bFreezeFrame;
+    bool bBlockPlayerInput;
 };
 
 class InventoryUpdateData : public IUIMessageData {
 public:
-    InventoryUpdateData();
+    InventoryUpdateData() : hInventoryRef(BSUntypedPointerHandle<21, 5>::hNull), pUpdateObj(nullptr) {}
     const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QInventoryRef() const;
-    const TESBoundObject * QUpdateObj() const;
-    void SetInventoryRef(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & ahRef);
-    void SetUpdateObj(const TESBoundObject * apObj);
-    static bool QSuppressInventoryUpdateMessages();
-    static void SetSuppressInventoryUpdateMessages(bool abFlag);
+    const TESBoundObject *QUpdateObj() const { return pUpdateObj; }
+    void SetInventoryRef(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &ahRef) { hInventoryRef = ahRef; }
+    void SetUpdateObj(const TESBoundObject *apObj) { pUpdateObj = apObj; }
+    static bool QSuppressInventoryUpdateMessages() { return bSuppressInventoryUpdateMessages; }
+    static void SetSuppressInventoryUpdateMessages(bool abFlag) { bSuppressInventoryUpdateMessages = abFlag; }
 protected:
     static bool bSuppressInventoryUpdateMessages;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;  // 0x18
-    const TESBoundObject * pUpdateObj;  // 0x20
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hInventoryRef;
+    const TESBoundObject *pUpdateObj;
 };
 
 class RefHandleUIData : public IUIMessageData {
 public:
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;  // 0x18
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRef;
 };
 
 class TESFormUIData : public IUIMessageData {
 public:
-    TESForm * pForm;  // 0x18
+    TESForm *pForm;
 };
 
 class LoadingMenuData : public IUIMessageData {
 public:
-    BSFixedString strAction;  // 0x18
-    BGSLocation * pLocation;  // 0x20
-    bool bInterior;  // 0x28
+    BSFixedString strAction;
+    BGSLocation *pLocation;
+    bool bInterior;
 };
 
 namespace DialogueMenuUtils {
 
 class DialogueMessageData : public IUIMessageData {
 public:
-    DialogueMessageData();
-    unsigned char byButtonID;  // 0x18
-    BSStringT<char, -1, DynamicMemoryManagementPol> strInfoText;  // 0x20
-    BSFixedString strAction;  // 0x30
-    unsigned char byChallengeDifficulty;  // 0x38
-    bool bFlag;  // 0x39
+    DialogueMessageData() : byButtonID(0), byChallengeDifficulty(0), bFlag(false) {}
+    unsigned char byButtonID;
+    BSStringT<char, -1, DynamicMemoryManagementPol> strInfoText;
+    BSFixedString strAction;
+    unsigned char byChallengeDifficulty;
+    bool bFlag;
 };
 
 }  // namespace DialogueMenuUtils

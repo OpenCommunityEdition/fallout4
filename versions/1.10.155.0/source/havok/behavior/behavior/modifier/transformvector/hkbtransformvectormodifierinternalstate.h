@@ -9,14 +9,9 @@ struct hkInternalClassMember;
 class hkbTransformVectorModifierInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbTransformVectorModifierInternalState(hkFinishLoadedObjectFlag);
-    hkbTransformVectorModifierInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbTransformVectorModifierInternalState);
+    hkbTransformVectorModifierInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbTransformVectorModifierInternalState() {}
     static const hkInternalClassMember Members[0];
     hkVector4f m_vectorOut;  // 0x10
 };

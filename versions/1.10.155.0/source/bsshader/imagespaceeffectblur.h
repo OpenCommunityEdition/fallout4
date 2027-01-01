@@ -22,10 +22,10 @@ public:
         TEXTURE_LIGHT_ADAPT,
         TEXTURE_COUNT,
     };
-    virtual void SetRadius(int aiRadius);
-    virtual void SetBrightPass(bool abBrightPass);
-    virtual void SetHDRPass(bool abHDRPass);
-    virtual void SetComputeShader(bool abComputeShader);
+    virtual void SetRadius(int aiRadius) { iRadius = aiRadius; }
+    virtual void SetBrightPass(bool abBrightPass) { bBrightPass = abBrightPass; }
+    virtual void SetHDRPass(bool abHDRPass) { bHDRPass = abHDRPass; }
+    virtual void SetComputeShader(bool abComputeShader) { bComputeShader = abComputeShader; }
     ImageSpaceEffectBlur();
     virtual ~ImageSpaceEffectBlur();
     virtual void Setup(ImageSpaceManager *, ImageSpaceEffectParam *);

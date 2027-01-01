@@ -7,9 +7,9 @@ class TESObjectSTAT;
 namespace SkyStaticFunctors {
 
 struct InitSkyStaticFunctor {
-    InitSkyStaticFunctor(TESForm * apOwner);
-    BSContainer::ForEachResult operator()(TESObjectSTAT *& apSkyStatic);
-    TESForm * pOwner;  // 0x0
+    InitSkyStaticFunctor(TESForm *apOwner);
+    BSContainer::ForEachResult operator()(TESObjectSTAT *&apSkyStatic);
+    TESForm *pOwner;
 };
 
 }  // namespace SkyStaticFunctors

@@ -17,24 +17,24 @@ template <class T> struct CallFunctorForEachDragonMarkerInRefPtrArray;
 template <class T> struct CallFunctorForEachPerchInRefPtrArray;
 template <int T, int U> class BSUntypedPointerHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class FlightAvoidAreaCheckFunctor {
-    FlightAvoidAreaCheckFunctor(const `anonymous-namespace'::FlightAvoidAreaCheckFunctor &);
+    FlightAvoidAreaCheckFunctor(const FlightAvoidAreaCheckFunctor &);
 public:
     FlightAvoidAreaCheckFunctor(const NiPoint3 &, const float, float &);
     BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &) const;
 private:
-    `anonymous-namespace'::FlightAvoidAreaCheckFunctor & operator=(const `anonymous-namespace'::FlightAvoidAreaCheckFunctor &);
-    const NiPoint3 & rPos;  // 0x0
-    const float Radius;  // 0x8
-    float & rMaxHeight;  // 0x10
+    FlightAvoidAreaCheckFunctor &operator=(const FlightAvoidAreaCheckFunctor &);
+    const NiPoint3 &rPos;
+    const float Radius;
+    float &rMaxHeight;
 };
 
 struct WorldSkyCellSaveData {
     WorldSkyCellSaveData();
-    TESWorldSpace * pWorld;  // 0x0
-    unsigned int uiSkyCellID;  // 0x8
+    TESWorldSpace *pWorld;
+    unsigned int uiSkyCellID;
 };
 
 struct PutWorldFullLODRefsInSkyFunc {
@@ -43,101 +43,101 @@ struct PutWorldFullLODRefsInSkyFunc {
 
 struct AddSkyCellDataToArrayFunctor {
 private:
-    AddSkyCellDataToArrayFunctor(const `anonymous-namespace'::AddSkyCellDataToArrayFunctor &);
+    AddSkyCellDataToArrayFunctor(const AddSkyCellDataToArrayFunctor &);
 public:
     AddSkyCellDataToArrayFunctor(BSScrapArray<WorldSkyCellSaveData> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddSkyCellDataToArrayFunctor & operator=(const `anonymous-namespace'::AddSkyCellDataToArrayFunctor &);
+    AddSkyCellDataToArrayFunctor &operator=(const AddSkyCellDataToArrayFunctor &);
 public:
-    BSScrapArray<WorldSkyCellSaveData> & rSaveDataA;  // 0x0
+    BSScrapArray<WorldSkyCellSaveData> &rSaveDataA;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class LargeRefDataUpdateFunc {
 public:
-    LargeRefDataUpdateFunc(BGSLargeRefData * apData);
-    BSContainer::ForEachResult operator()(TESObjectREFR * apRef) const;
+    LargeRefDataUpdateFunc(BGSLargeRefData *apData);
+    BSContainer::ForEachResult operator()(TESObjectREFR *apRef) const;
 private:
-    BGSLargeRefData * pData;  // 0x0
+    BGSLargeRefData *pData;
 };
 
 template <class T>
 struct CallFunctorForEachDragonMarkerInRefPtrArray {
     // TODO CallFunctorForEachDragonMarkerInRefPtrArray: DEPENDENT CallFunctorForEachDragonMarkerInRefPtrArray(T &)
-    CallFunctorForEachDragonMarkerInRefPtrArray<T> & operator=(CallFunctorForEachDragonMarkerInRefPtrArray<T> &);
+    CallFunctorForEachDragonMarkerInRefPtrArray<T> &operator=(CallFunctorForEachDragonMarkerInRefPtrArray<T> &);
     // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *)
-    T & Functor;
+    T &Functor;
 };
 
 class FindClosestLandingZoneFunctor {
 public:
-    FindClosestLandingZoneFunctor(const NiPoint3 & arStartLocation);
-    bool operator()(TESObjectREFR * apLandingMarker);
-    bool IsLandingAreaClear(TESObjectREFR * apLandingMarker);
-    TESObjectREFR * QClosestLandMarker() const;
-    TESObjectREFR * QClosestCrashMarker() const;
+    FindClosestLandingZoneFunctor(const NiPoint3 &arStartLocation);
+    bool operator()(TESObjectREFR *apLandingMarker);
+    bool IsLandingAreaClear(TESObjectREFR *apLandingMarker);
+    TESObjectREFR *QClosestLandMarker() const;
+    TESObjectREFR *QClosestCrashMarker() const;
     float QClosestLandMarkerDistanceSquared() const;
     float QClosestCrashMarkerDistanceSquared() const;
 protected:
-    NiPoint3 StartLocation;  // 0x0
-    float fClosestLandMarkerDistanceSquared;  // 0xc
-    TESObjectREFR * pClosestLandMarker;  // 0x10
-    float fClosestCrashMarkerDistanceSquared;  // 0x18
-    TESObjectREFR * pClosestCrashMarker;  // 0x20
+    NiPoint3 StartLocation;
+    float fClosestLandMarkerDistanceSquared;
+    TESObjectREFR *pClosestLandMarker;
+    float fClosestCrashMarkerDistanceSquared;
+    TESObjectREFR *pClosestCrashMarker;
 };
 
 template <class T>
 struct CallFunctorForEachPerchInRefPtrArray {
     // TODO CallFunctorForEachPerchInRefPtrArray: DEPENDENT CallFunctorForEachPerchInRefPtrArray(T &)
-    CallFunctorForEachPerchInRefPtrArray<T> & operator=(CallFunctorForEachPerchInRefPtrArray<T> &);
+    CallFunctorForEachPerchInRefPtrArray<T> &operator=(CallFunctorForEachPerchInRefPtrArray<T> &);
     // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *)
-    T & Functor;
+    T &Functor;
 };
 
 class FindClosestPerchFunctor {
 public:
-    FindClosestPerchFunctor(const NiPoint3 & arStartLocation);
-    bool operator()(TESObjectREFR * apPerch);
-    TESObjectREFR * QClosestPerch() const;
+    FindClosestPerchFunctor(const NiPoint3 &arStartLocation);
+    bool operator()(TESObjectREFR *apPerch);
+    TESObjectREFR *QClosestPerch() const;
 protected:
-    NiPoint3 StartLocation;  // 0x0
-    float fClosestPerchDistanceSquared;  // 0xc
-    TESObjectREFR * pClosestPerch;  // 0x10
+    NiPoint3 StartLocation;
+    float fClosestPerchDistanceSquared;
+    TESObjectREFR *pClosestPerch;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct AddMapMarkersFunctor {
 private:
-    AddMapMarkersFunctor(const `anonymous-namespace'::AddMapMarkersFunctor &);
+    AddMapMarkersFunctor(const AddMapMarkersFunctor &);
 public:
     AddMapMarkersFunctor(TESWorldSpace *, BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddMapMarkersFunctor & operator=(const `anonymous-namespace'::AddMapMarkersFunctor &);
+    AddMapMarkersFunctor &operator=(const AddMapMarkersFunctor &);
 public:
-    TESWorldSpace * pParent;  // 0x0
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> & rBuiltList;  // 0x8
+    TESWorldSpace *pParent;
+    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> &rBuiltList;
 };
 
 struct AddMapMarkersScrapFunctor {
 private:
-    AddMapMarkersScrapFunctor(const `anonymous-namespace'::AddMapMarkersScrapFunctor &);
+    AddMapMarkersScrapFunctor(const AddMapMarkersScrapFunctor &);
 public:
     AddMapMarkersScrapFunctor(TESWorldSpace *, BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &);
     BSContainer::ForEachResult operator()(TESForm *);
 private:
-    `anonymous-namespace'::AddMapMarkersScrapFunctor & operator=(const `anonymous-namespace'::AddMapMarkersScrapFunctor &);
+    AddMapMarkersScrapFunctor &operator=(const AddMapMarkersScrapFunctor &);
 public:
-    TESWorldSpace * pParent;  // 0x0
-    BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > & rBuiltList;  // 0x8
+    TESWorldSpace *pParent;
+    BSScrapArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > > &rBuiltList;
 };
 
 struct ZoneData {
-    SettingT<GameSettingCollection> * pMin;  // 0x0
-    SettingT<GameSettingCollection> * pMax;  // 0x8
+    SettingT<GameSettingCollection> *pMin;
+    SettingT<GameSettingCollection> *pMax;
 };
 
-}  // namespace `anonymous-namespace'
+}

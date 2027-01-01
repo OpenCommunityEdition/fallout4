@@ -34,7 +34,7 @@ public:
         VV_IS_SYNCEDANIM,
         VV_COUNT,
     };
-    static bool GetParamIsTESForm(const FUNCTION_DATA & arFuncData, unsigned int aiParam);
-    static bool GetVATSValueFunction(const SCRIPT_PARAMETER * apParameters, const char * apCompiledParams, TESObjectREFR * apRefObject, TESObjectREFR * apContainer, Script * apScript, ScriptLocals * apScriptLocals, float & afReturnValue, unsigned int & auiOffset);
-    static bool GetVATSValueConditionFunction(ConditionCheckParams & arData, void * apParam1, void * apParam2, float & afReturnValue);
+    static bool GetParamIsTESForm(const FUNCTION_DATA &arFuncData, unsigned int aiParam);
+    static bool GetVATSValueFunction(const SCRIPT_PARAMETER *apParameters, const char *apCompiledParams, TESObjectREFR *apRefObject, TESObjectREFR *apContainer, Script *apScript, ScriptLocals *apScriptLocals, float &afReturnValue, unsigned int &auiOffset);
+    static bool GetVATSValueConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue);
 };

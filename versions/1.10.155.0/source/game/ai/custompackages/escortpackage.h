@@ -19,7 +19,7 @@ public:
     void Init(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor, TESPackage * apPackage);
     void AddEscortedActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
     void RemoveEscortedActor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahActor);
-    virtual PTYPE GetPackageType();
+    virtual PTYPE GetPackageType() { return PTYPE_ESCORT; }
     virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     virtual void LoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     int GetNumEscortedActorsOfType(Actor * apEscorter, TESBoundObject * apType);

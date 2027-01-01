@@ -31,7 +31,7 @@ struct AutoCombatDialogueWriteLock {
     BSReadWriteLock * pLock;  // 0x0
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum DIALOGUE_RESULT {
     DIALOGUE_RESULT_NONE,
@@ -45,4 +45,4 @@ enum DIALOGUE_RESULT {
     DIALOGUE_RESULT_COUNT,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

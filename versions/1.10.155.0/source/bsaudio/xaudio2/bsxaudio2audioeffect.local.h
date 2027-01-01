@@ -8,7 +8,7 @@ class BSIAudioEffectParameters;
 struct XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS;
 struct XAPO_PROCESS_BUFFER_PARAMETERS;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSOverdrive_XAPO : public BSCXAPOWrapper {
 public:
@@ -90,4 +90,4 @@ struct AutoRegisterBSCXAPOCreator {
     AutoRegisterBSCXAPOCreator(unsigned int, BSCXAPOWrapper * (*)(), const BSFixedString &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

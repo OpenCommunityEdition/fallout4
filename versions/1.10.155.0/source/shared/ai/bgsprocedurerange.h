@@ -44,7 +44,9 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureRange : public BGSProcedureTyped<BGSProcedureBase, &kProcedureRangeParamTypes> {
+extern const BGSProcedureParamInfo kProcedureRangeParamTypes[];
+
+class BGSProcedureRange : public BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes> {
 public:
     BGSProcedureRange();
     virtual ~BGSProcedureRange();

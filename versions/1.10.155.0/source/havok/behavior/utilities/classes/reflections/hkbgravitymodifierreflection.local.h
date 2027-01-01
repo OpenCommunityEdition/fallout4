@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbGravityModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbGravityModifier_DefaultStruct {
     float m_gravityConstant;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

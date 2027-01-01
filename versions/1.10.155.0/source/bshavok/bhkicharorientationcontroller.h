@@ -24,18 +24,18 @@ private:
     virtual void UpdateNoSimImpl();
     virtual void EnableNoSimImpl(bool);
 public:
-    void SetSize(bhkCharacterController & arCharCon, float afSize);
-    void CalculatePitchAndRoll(bhkCharacterController & arCharCon);
-    void UpdateSupportQueryLocations(bhkCharacterController & arCharCon);
-    int AdjustCastBasedOnSupport(bhkCharacterController & arCharCon, const hkVector4f & arContactPosC, hkVector4f & arCastFrom);
-    void AddToClosestSupport(const hkVector4f & arPosC);
-    void AdjustMovingBumpedObject(bhkCharacterController & arCharCon, const hkVector4f & arPosC, float afImpulseMag, hkVector4f & arImpulse);
-    void ApplyRotationForBumpedCharacter(bhkCharacterController & arCharCon, const hkContactPoint & arContactC, bhkCharacterController & arCharConHit);
-    bool IsContactPointTooHigh(bhkCharacterController & arCharCon, float afStepHeightAdjust, float afHitz, int aiClosestIdx, bool & arbStairMaterialOnly);
+    void SetSize(bhkCharacterController &arCharCon, float afSize);
+    void CalculatePitchAndRoll(bhkCharacterController &arCharCon);
+    void UpdateSupportQueryLocations(bhkCharacterController &arCharCon);
+    int AdjustCastBasedOnSupport(bhkCharacterController &arCharCon, const hkVector4f &arContactPosC, hkVector4f &arCastFrom);
+    void AddToClosestSupport(const hkVector4f &arPosC);
+    void AdjustMovingBumpedObject(bhkCharacterController &arCharCon, const hkVector4f &arPosC, float afImpulseMag, hkVector4f &arImpulse);
+    void ApplyRotationForBumpedCharacter(bhkCharacterController &arCharCon, const hkContactPoint &arContactC, bhkCharacterController &arCharConHit);
+    bool IsContactPointTooHigh(bhkCharacterController &arCharCon, float afStepHeightAdjust, float afHitz, int aiClosestIdx, bool &arbStairMaterialOnly);
     void ResetSupport();
     bool IsReleasable();
-    void UpdateSupported(bool & arSupported);
-    void SetWorld(bhkWorld * apWorld);
+    void UpdateSupported(bool &arSupported);
+    void SetWorld(bhkWorld *apWorld);
     void UpdateNoSim();
     void EnableNoSim(bool abNoSim);
 protected:

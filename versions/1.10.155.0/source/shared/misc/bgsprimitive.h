@@ -31,7 +31,7 @@ public:
     virtual void SetColor(const NiColorA &) = 0;
     virtual void SetRadii(const NiPoint3 &) = 0;
     virtual bool IsInside(const NiPoint3 &) const = 0;
-    virtual BSMultiBoundShape * MakeMultiBoundShape(const NiPoint3 &) const;
+    virtual BSMultiBoundShape *MakeMultiBoundShape(const NiPoint3 &) const { return 0; }
     static BGSPrimitive * Copy(const BGSPrimitive * apCopy);
     static BGSPrimitive * CreateAbstract(BGSPrimitive::PRIMITIVE_TYPE eType, const NiPoint3 & aRadii, const NiColorA & aColor);
     static BGSPrimitivePlane * CreatePlane(const NiPoint2 & aSize, const NiColorA & aColor);
@@ -44,8 +44,8 @@ public:
     bool Compare(BGSPrimitive * apCopy) const;
     BSFadeNode * GetNode() const;
     NiPoint3 GetRadii() const;
-    const NiPoint3 & QRadii() const;
-    BGSPrimitive::PRIMITIVE_TYPE GetType() const;
+    const NiPoint3 &QRadii() const { return Radii; }
+    BGSPrimitive::PRIMITIVE_TYPE GetType() const { return eType; }
     NiColorA GetColor() const;
 protected:
     BGSPrimitive();

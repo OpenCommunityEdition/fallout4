@@ -43,9 +43,9 @@ enum EXPRESSION_OPERATORS {
 };
 
 struct SCRIPT_OPERATOR {
-    EXPRESSION_OPERATORS eCode;  // 0x0
-    char cPrecedence;  // 0x4
-    char pOperator[3];  // 0x5
+    EXPRESSION_OPERATORS eCode;
+    char cPrecedence;
+    char pOperator[3];
 };
 
 enum SCRIPT_ERROR {
@@ -1486,13 +1486,13 @@ enum COMPILER_NAME {
 };
 
 struct SCRIPT_HEADER {
-    unsigned int variableCount;  // 0x0
-    unsigned int refObjectCount;  // 0x4
-    unsigned int dataSize;  // 0x8
-    unsigned int m_uiLastID;  // 0xc
-    bool bIsQuestScript;  // 0x10
-    bool bIsMagicEffectScript;  // 0x11
-    bool bIsCompiled;  // 0x12
+    unsigned int variableCount;
+    unsigned int refObjectCount;
+    unsigned int dataSize;
+    unsigned int m_uiLastID;
+    bool bIsQuestScript;
+    bool bIsMagicEffectScript;
+    bool bIsCompiled;
 };
 
 enum SCRIPT_PARAM_TYPE {
@@ -1588,36 +1588,36 @@ enum SCRIPT_PARAM_TYPE {
 };
 
 struct SCRIPT_PARAMETER_DEF {
-    SCRIPT_PARAM_TYPE eParamType;  // 0x0
-    bool bCanBeVariable;  // 0x4
-    bool bReferencedObject;  // 0x5
+    SCRIPT_PARAM_TYPE eParamType;
+    bool bCanBeVariable;
+    bool bReferencedObject;
 };
 
 struct SCRIPT_PARAMETER {
-    const char * pParamName;  // 0x0
-    SCRIPT_PARAM_TYPE eParamType;  // 0x8
-    bool bOptional;  // 0xc
+    const char *pParamName;
+    SCRIPT_PARAM_TYPE eParamType;
+    bool bOptional;
 };
 
 struct SCRIPT_FUNCTION {
-    const char * pFunctionName;  // 0x0
-    const char * pShortName;  // 0x8
-    SCRIPT_OUTPUT eOutput;  // 0x10
-    const char * pHelpString;  // 0x18
-    bool bReferenceFunction;  // 0x20
-    unsigned short sParamCount;  // 0x22
-    SCRIPT_PARAMETER * pParameters;  // 0x28
-    bool (*pExecuteFunction)(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);  // 0x30
-    bool (*pCompileFunction)(const unsigned short, const SCRIPT_PARAMETER *, SCRIPT_LINE *, ScriptCompileData *);  // 0x38
-    bool (*pConditionFunction)(ConditionCheckParams &, void *, void *, float &);  // 0x40
-    bool bEditorFilter;  // 0x48
-    bool bInvalidatesCellList;  // 0x49
+    const char *pFunctionName;
+    const char *pShortName;
+    SCRIPT_OUTPUT eOutput;
+    const char *pHelpString;
+    bool bReferenceFunction;
+    unsigned short sParamCount;
+    SCRIPT_PARAMETER *pParameters;
+    bool (*pExecuteFunction)(const SCRIPT_PARAMETER *, const char *, TESObjectREFR *, TESObjectREFR *, Script *, ScriptLocals *, float &, unsigned int &);
+    bool (*pCompileFunction)(const unsigned short, const SCRIPT_PARAMETER *, SCRIPT_LINE *, ScriptCompileData *);
+    bool (*pConditionFunction)(ConditionCheckParams &, void *, void *, float &);
+    bool bEditorFilter;
+    bool bInvalidatesCellList;
 };
 
 struct SCRIPT_REFERENCED_OBJECT {
-    SCRIPT_REFERENCED_OBJECT(SCRIPT_REFERENCED_OBJECT * apCopy);
+    SCRIPT_REFERENCED_OBJECT(SCRIPT_REFERENCED_OBJECT *apCopy);
     SCRIPT_REFERENCED_OBJECT();
-    BSStringT<char, -1, DynamicMemoryManagementPol> cEditorID;  // 0x0
-    TESForm * pForm;  // 0x10
-    unsigned int uiVariableID;  // 0x18
+    BSStringT<char, -1, DynamicMemoryManagementPol> cEditorID;
+    TESForm *pForm;
+    unsigned int uiVariableID;
 };

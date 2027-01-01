@@ -1,5 +1,5 @@
 #pragma once
-#include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
+#include "havok/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 
 class hknpBody;
 class hknpCollisionCacheWriter;

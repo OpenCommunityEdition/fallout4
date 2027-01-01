@@ -21,8 +21,8 @@ namespace BSResource { class IEntryDB; }
 
 class BSTaskThread : public BSThread {
 protected:
-    static unsigned int ToPausedCount(unsigned __int64 aValue);
-    static unsigned int ToResumeCount(unsigned __int64 aValue);
+    static unsigned int ToPausedCount(unsigned __int64 aValue) { return aValue; }
+    static unsigned int ToResumeCount(unsigned __int64 aValue) { return aValue >> 32; }
     static unsigned __int64 SetPauseCount(unsigned __int64 aValue, unsigned int aCount);
     static unsigned __int64 SetResumeCount(unsigned __int64 aValue, unsigned int aCount);
 public:
@@ -37,10 +37,10 @@ public:
     bool Pause();
     bool Resume();
     void SetExit();
-    static void SetPauseSleepEnabled(bool abEnable);
-    static void SetPauseSleepValue(int aiValue);
-    static void SetUpdateSleepEnabled(bool abEnable);
-    static void SetUpdateSleepValue(int aiValue);
+    static void SetPauseSleepEnabled(bool abEnable) { sDoPauseSleep = abEnable; }
+    static void SetPauseSleepValue(int aiValue) { sPauseSleepValue = aiValue; }
+    static void SetUpdateSleepEnabled(bool abEnable) { sDoUpdateSleep = abEnable; }
+    static void SetUpdateSleepValue(int aiValue) { sUpdateSleepValue = aiValue; }
     static void DoPauseSleep();
     static void DoUpdateSleep();
 protected:
@@ -157,28 +157,28 @@ public:
     bool UpdateQueue();
     void AddPostProcessTask(IOTask * apTask);
     void LoadQueuedPriority(IO_TASK_PRIORITY aePriority);
-    void LoadAllQueuedPriorities();
+    void LoadAllQueuedPriorities() { LoadQueuedPriority(IO_TASK_PRIORITY_VERY_LOW); }
     void RequeuePrioritiesToNewPriority(IO_TASK_PRIORITY aeOldPriority, IO_TASK_PRIORITY aeNewPriority);
     void CancelAllTasks();
     void Pause();
     void Resume();
     bool PauseIfNotInIOManagerThread();
-    bool IsLoadingQueuedPriority() const;
+    bool IsLoadingQueuedPriority() const { return eLoadingQueuedPriority != IO_TASK_PRIORITY_COUNT; }
     unsigned int GetPostProcessingCount();
-    void ForceHighestPriority();
+    void ForceHighestPriority() { eLoadingQueuedPriority = IO_TASK_PRIORITY_VERY_LOW; }
     void StopForcingHighestPriority();
-    unsigned int GetQueuedCount() const;
-    bool GetPaused() const;
+    unsigned int GetQueuedCount() const { return uiQueuedCount; }
+    bool GetPaused() const { return bTasksPaused; }
     unsigned int GetThreadID() const;
     unsigned int GetBucketCount(unsigned int aiBucket) const;
     unsigned int GetCumulativeBucketCount(unsigned int aiBucket) const;
-    void SetGetExternalCountCallback(unsigned int (*apCallback)());
-    void SetUpdateQueueCallback(void (*apCallback)());
-    void SetUpdateSecondaryQueueCallback(bool (*apCallback)());
-    void SetLoadQueuedPriorityCallback(void (*apCallback)(float));
-    void SetLoadQueuedPriorityStartedCallback(void (*apCallback)());
-    void SetPauseCallback(void (*apCallback)());
-    void SetResumeCallback(void (*apCallback)());
+    void SetGetExternalCountCallback(unsigned int (*apCallback)()) { pGetExternalCountCallback = apCallback; }
+    void SetUpdateQueueCallback(void (*apCallback)()) { pUpdateQueueCallback = apCallback; }
+    void SetUpdateSecondaryQueueCallback(bool (*apCallback)()) { pUpdateSecondaryQueueCallback = apCallback; }
+    void SetLoadQueuedPriorityCallback(void (*apCallback)(float)) { pLoadQueuedPriorityCallback = apCallback; }
+    void SetLoadQueuedPriorityStartedCallback(void (*apCallback)()) { pLoadQueuedPriorityStartedCallback = apCallback; }
+    void SetPauseCallback(void (*apCallback)()) { pPauseCallback = apCallback; }
+    void SetResumeCallback(void (*apCallback)()) { pResumeCallback = apCallback; }
     unsigned int GetExternalCount() const;
     IO_TASK_PRIORITY GetLoadingQueuedPriority() const;
     void SetLoadingQueuedPriority(IO_TASK_PRIORITY);
@@ -252,14 +252,14 @@ private:
     IOTask(const IOTask &);
 public:
     IOTask(IO_TASK_PRIORITY aePriority, bool abPausable);
-    unsigned __int64 GetKey() const;
-    bool GetTaskPending() const;
-    bool GetTaskFinished() const;
-    bool GetTaskCompleted() const;
-    bool GetTaskCanceled() const;
-    void SetTaskFinished();
-    void SetTaskCanceled();
-    BS_TASK_STATE GetState() const;
+    unsigned __int64 GetKey() const { return iKey; }
+    bool GetTaskPending() const { return eState == BS_TASK_STATE_PENDING; }
+    bool GetTaskFinished() const { return eState >= BS_TASK_STATE_FINISHED; }
+    bool GetTaskCompleted() const { return eState == BS_TASK_STATE_COMPLETED; }
+    bool GetTaskCanceled() const { return eState == BS_TASK_STATE_CANCELED; }
+    void SetTaskFinished() { eState = BS_TASK_STATE_COMPLETED; }
+    void SetTaskCanceled() { eState = BS_TASK_STATE_CANCELED; }
+    BS_TASK_STATE GetState() const { return eState; }
     bool SwitchState(BS_TASK_STATE aCurrentState, BS_TASK_STATE aNewState);
     void IncRefCount();
     void DecRefCount();
@@ -274,10 +274,10 @@ public:
     unsigned short GetNextCounter();
     unsigned int GetNextOffset();
     void AddToPostProcessQueue();
-    static unsigned char GetFileIndexFromKey(unsigned __int64 aiKey);
+    static unsigned char GetFileIndexFromKey(unsigned __int64 aiKey) { return aiKey >> 48; }
     static unsigned int GetOffsetFromKey(unsigned __int64);
-    static unsigned char GetPriorityFromKey(unsigned __int64 aiKey);
-    bool QPausable() const;
+    static unsigned char GetPriorityFromKey(unsigned __int64 aiKey) { return aiKey >> 56; }
+    bool QPausable() const { return bPausable; }
 private:
     IOTask & operator=(const IOTask &);
     static const int MAX_REF_COUNT;

@@ -1,10 +1,10 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace  {
 
 struct WriteLocation {
-    int m_sectionIndex;  // 0x0
-    int m_offset;  // 0x4
+    int m_sectionIndex;
+    int m_offset;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

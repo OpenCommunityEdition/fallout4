@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbTransitionEffect_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbTransitionEffect_DefaultStruct {
     signed char m_eventMode;  // 0x19
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

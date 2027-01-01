@@ -34,15 +34,10 @@ public:
         unsigned short m_particleA;  // 0x10
         unsigned short m_particleB;  // 0x12
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclCompressibleLinkConstraintSetMx);
     static const hkClass & staticClass();
-    hclCompressibleLinkConstraintSetMx(hkFinishLoadedObjectFlag);
-    hclCompressibleLinkConstraintSetMx();
+    hclCompressibleLinkConstraintSetMx(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_batches(flag), m_singles(flag) {}
+    hclCompressibleLinkConstraintSetMx() : hclConstraintSet(HCL_CONSTRAINTSET_COMPRESSIBLE_LINK_MX) {}
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

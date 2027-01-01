@@ -9,12 +9,7 @@ template <class T, class U> class hkArray;
 
 class hkbFootIkViewer : public hkbWorldViewerBase {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkViewer);
     hkbFootIkViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbFootIkViewer();
     virtual void postGenerateCallback(hkbCharacter *, float);

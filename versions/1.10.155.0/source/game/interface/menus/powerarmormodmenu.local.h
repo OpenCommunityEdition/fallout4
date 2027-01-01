@@ -3,7 +3,7 @@
 
 class ExamineMenu;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RepairFailureCallback : public ExamineConfirmMenu::ICallback {
 public:
@@ -11,4 +11,4 @@ public:
     virtual void OnAccept();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

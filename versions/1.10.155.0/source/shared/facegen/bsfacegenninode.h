@@ -1,4 +1,5 @@
 #pragma once
+#include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"

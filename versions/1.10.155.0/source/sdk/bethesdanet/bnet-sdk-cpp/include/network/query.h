@@ -8,18 +8,18 @@ namespace bnet {
 
 class Query {
 public:
-    Query(bnet::Query &&);
-    Query(const bnet::Query &);
-    Query(bnet::QuerySeparator);
+    Query(Query &&);
+    Query(const Query &);
+    Query(QuerySeparator);
     Query();
-    bnet::Query & operator=(bnet::Query &&);
-    bnet::Query & operator=(const bnet::Query &);
-    const char * c_str() const;
+    Query &operator=(Query &&);
+    Query &operator=(const Query &);
+    const char *c_str() const;
     unsigned __int64 size() const;
-    void Append(const char * key, const bnet::QueryArray & value);
-    void Append(const char * key, const char * value);
+    void Append(const char *key, const QueryArray &value);
+    void Append(const char *key, const char *value);
 private:
-    bnet::Url m_query;  // 0x0
+    Url m_query;
 };
 
 }  // namespace bnet

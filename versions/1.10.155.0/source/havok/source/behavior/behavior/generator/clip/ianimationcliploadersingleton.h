@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/types/hkbasetypes.h"
 
 class IAnimationClipLoaderSingleton;
 class hkBool;
@@ -8,7 +9,7 @@ class hkbContext;
 
 class IAnimationClipLoaderSingleton {
 protected:
-    virtual ~IAnimationClipLoaderSingleton();
+    virtual ~IAnimationClipLoaderSingleton() {}
 private:
     virtual hkbAnimationBindingWithTriggers * GetBindingForClipGeneratorImpl(const hkbContext &, hkbClipGenerator &) = 0;
     virtual hkbAnimationBindingWithTriggers * GetBindingForDynamicClipImpl(const hkbContext &, hkbClipGenerator &) = 0;
@@ -17,13 +18,21 @@ private:
 public:
     static hkbAnimationBindingWithTriggers * GetBindingForClipGenerator(const hkbContext &, hkbClipGenerator &);
     static hkbAnimationBindingWithTriggers * GetBindingForDynamicClip(const hkbContext &, hkbClipGenerator &);
-    static void DeactivateDynamicClip(const hkbContext &, hkbClipGenerator &);
-    static hkBool CheckLoadingClip(const hkbContext & arContext, hkbClipGenerator & arClipGen);
+
+    static void DeactivateDynamicClip(const hkbContext &a0, hkbClipGenerator &a1) {
+        if (pInstance)
+            pInstance->DeactivateDynamicClipImpl(a0, a1);
+    }
+
+    static hkBool CheckLoadingClip(const hkbContext & arContext, hkbClipGenerator & arClipGen) {
+        return pInstance ? pInstance->CheckLoadingClipImpl(arContext, arClipGen) : hkBool(false);
+    }
+
 private:
     IAnimationClipLoaderSingleton(const IAnimationClipLoaderSingleton &);
 protected:
-    IAnimationClipLoaderSingleton();
-    static void SetInstance(IAnimationClipLoaderSingleton * apInstance);
+    IAnimationClipLoaderSingleton() {}
+    static void SetInstance(IAnimationClipLoaderSingleton * apInstance) { pInstance = apInstance; }
 private:
     IAnimationClipLoaderSingleton & operator=(const IAnimationClipLoaderSingleton &);
     static IAnimationClipLoaderSingleton * pInstance;

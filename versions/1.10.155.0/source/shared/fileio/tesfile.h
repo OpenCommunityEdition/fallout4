@@ -30,35 +30,35 @@ class TESPageCache : public BSTSingletonExplicit<TESPageCache> {
 public:
     TESPageCache(unsigned int aPageCount);
     ~TESPageCache();
-    const BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> & QCache() const;
+    const BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> &QCache() const;
 private:
-    BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> spCache;  // 0x0
+    BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> spCache;
 };
 
 struct FORM {
-    unsigned int form;  // 0x0
-    unsigned int length;  // 0x4
-    unsigned int flags;  // 0x8
-    unsigned int iFormID;  // 0xc
-    unsigned int iVersionControl;  // 0x10
-    unsigned short sFormVersion;  // 0x14
-    unsigned short sVCVersion;  // 0x16
+    unsigned int form;
+    unsigned int length;
+    unsigned int flags;
+    unsigned int iFormID;
+    unsigned int iVersionControl;
+    unsigned short sFormVersion;
+    unsigned short sVCVersion;
 };
 
 struct CHUNK {
-    unsigned int chunk;  // 0x0
-    unsigned short length;  // 0x4
+    unsigned int chunk;
+    unsigned short length;
 };
 
 struct FILE_HEADER {
-    float fVersion;  // 0x0
-    unsigned int iFormCount;  // 0x4
-    unsigned int iNextFormID;  // 0x8
+    float fVersion;
+    unsigned int iFormCount;
+    unsigned int iNextFormID;
 };
 
 struct FORM_GROUP {
-    FORM GroupData;  // 0x0
-    unsigned __int64 iGroupOffset;  // 0x18
+    FORM GroupData;
+    unsigned __int64 iGroupOffset;
 };
 
 enum FORM_GROUP_TYPE {
@@ -95,77 +95,77 @@ enum TES_RETURN_CODE {
 class TESFile {
 public:
     struct InteriorCellOffsetDataStruct {
-        unsigned int uiCellID;  // 0x0
-        unsigned int uiTempOffset;  // 0x4
-        unsigned int uiInteriorOffset;  // 0x8
+        unsigned int uiCellID;
+        unsigned int uiTempOffset;
+        unsigned int uiInteriorOffset;
     };
     typedef BSTHashMap<unsigned int, TESFile *, BSTDefaultScatterTable> ThreadFileMap;
     typedef BSSystemFile::Info FileDataType;
-    TESFile(const char * ppath, const char * pfilename, unsigned int auiBufferSize, NiFile::OpenMode accessmode, TESFile * apParentFile);
+    TESFile(const char *ppath, const char *pfilename, unsigned int auiBufferSize, NiFile::OpenMode accessmode, TESFile *apParentFile);
     ~TESFile();
-    bool CreateTES(const char * ppath, const char * pfilename, NiFile::OpenMode accessmode);
+    bool CreateTES(const char *ppath, const char *pfilename, NiFile::OpenMode accessmode);
     bool CreateTES(NiFile::OpenMode accessmode);
-    bool OpenTES(const char * apPath, const char * apFilename, NiFile::OpenMode aeAccessmode, bool abLock);
+    bool OpenTES(const char *apPath, const char *apFilename, NiFile::OpenMode aeAccessmode, bool abLock);
     bool OpenTES(NiFile::OpenMode accessmode, bool lock);
     bool CloseTES(bool abForceClose);
     bool DeleteTES();
     bool IsOpen();
-    TES_RETURN_CODE LoadTESInfo(TESFile * apParentFile);
-    TESForm * BuildTESInfoForm();
-    unsigned int GetFormCount() const;
+    TES_RETURN_CODE LoadTESInfo(TESFile *apParentFile);
+    TESForm *BuildTESInfoForm();
+    unsigned int GetFormCount() const { return fileHeaderInfo.iFormCount; }
     void ModFormCount(int);
     void SetFormCount(int);
-    unsigned int GetTempOffsetForCell(TESObjectCELL * apCell) const;
-    unsigned int GetInteriorOffsetForCell(TESObjectCELL * apCell) const;
-    void SetTempOffsetForCell(TESObjectCELL * apCell, unsigned int auiOffset);
-    void SetInteriorOffsetForCell(TESObjectCELL * apCell, unsigned int auiOffset);
-    float GetFileVersion() const;
-    void SetFileVersion(float afVal);
+    unsigned int GetTempOffsetForCell(TESObjectCELL *apCell) const;
+    unsigned int GetInteriorOffsetForCell(TESObjectCELL *apCell) const;
+    void SetTempOffsetForCell(TESObjectCELL *apCell, unsigned int auiOffset);
+    void SetInteriorOffsetForCell(TESObjectCELL *apCell, unsigned int auiOffset);
+    float GetFileVersion() const { return fileHeaderInfo.fVersion; }
+    void SetFileVersion(float afVal) { fileHeaderInfo.fVersion = afVal; }
     bool IsFileVersionTooHigh();
-    unsigned int GetFORMSize();
-    char * GetPath();
-    const char * GetFilename() const;
-    unsigned int GetFileSize() const;
-    const BSSystemFile::Info & GetFileData() const;
-    void GetCreateTime(_SYSTEMTIME * ptime) const;
-    void GetLastWriteTime(_FILETIME * ft) const;
-    void GetLastWriteTime(_SYSTEMTIME * ft) const;
-    BSStringT<char, -1, DynamicMemoryManagementPol> * GetCreator();
-    BSStringT<char, -1, DynamicMemoryManagementPol> * GetSummary();
-    bool MastersChecked(BSSimpleList<TESFile *> * pFileList);
-    bool GenIndexTable(BSSimpleList<TESFile *> * pFileList, bool showerror);
-    TESFile * GetIndexFile(unsigned int index);
-    char * GetIndexName(unsigned int index);
+    unsigned int GetFORMSize() { return 24; }
+    char *GetPath() { return m_Path; }
+    const char *GetFilename() const { return m_Filename; }
+    unsigned int GetFileSize() const { return m_filesize; }
+    const BSSystemFile::Info &GetFileData() const { return m_FileInfo; }
+    void GetCreateTime(_SYSTEMTIME *ptime) const;
+    void GetLastWriteTime(_FILETIME *ft) const;
+    void GetLastWriteTime(_SYSTEMTIME *ft) const;
+    BSStringT<char, -1, DynamicMemoryManagementPol> *GetCreator();
+    BSStringT<char, -1, DynamicMemoryManagementPol> *GetSummary();
+    bool MastersChecked(BSSimpleList<TESFile *> *pFileList);
+    bool GenIndexTable(BSSimpleList<TESFile *> *pFileList, bool showerror);
+    TESFile *GetIndexFile(unsigned int index);
+    char *GetIndexName(unsigned int index);
     unsigned int GetIndexCount();
-    unsigned int GetFileIndex(TESFile * pFile);
+    unsigned int GetFileIndex(TESFile *pFile);
     void ClearMasters();
-    void AddMaster(const char * szMaster);
-    bool AddMasters(BSSimpleList<TESFile *> * apFileList);
+    void AddMaster(const char *szMaster);
+    bool AddMasters(BSSimpleList<TESFile *> *apFileList);
     void RemoveMaster(unsigned int aiIndex);
-    bool DependsOnMaster(const char * apMasterName);
+    bool DependsOnMaster(const char *apMasterName);
     bool MastersChanged();
     bool CheckMastersPresent();
-    BSSimpleList<char *> * GetMasterList();
+    BSSimpleList<char *> *GetMasterList() { return &listMasters; }
     bool SetDependenciesChecked();
     unsigned char GetCompileIndex();
     void SetCompileIndex(unsigned char acIndex);
     void ClearCompileIndex();
     bool IsCompiledFile() const;
     static bool CheckValidIDForSmallFile(unsigned int auiFormID);
-    unsigned short GetSmallCompileIndex() const;
-    void SetSmallCompileIndex(unsigned short aVal);
+    unsigned short GetSmallCompileIndex() const { return sSmallFileCompileIndex; }
+    void SetSmallCompileIndex(unsigned short aVal) { sSmallFileCompileIndex = aVal; }
     void AddToDataHandler();
-    bool CurrentGroupMayContainForm(TESForm * apForm);
-    void StartGroup(FORM * apNewGroupData);
+    bool CurrentGroupMayContainForm(TESForm *apForm);
+    void StartGroup(FORM *apNewGroupData);
     void EndGroup();
-    void OpenGroup(FORM * apGroupData);
+    void OpenGroup(FORM *apGroupData);
     void CloseGroup();
-    bool FindForm(TESForm * apForm);
+    bool FindForm(TESForm *apForm);
     bool NextGroup();
-    void StartAndEndGroupsForForm(TESForm * apForm);
+    void StartAndEndGroupsForForm(TESForm *apForm);
     void CloseAllOpenGroups();
-    FORM_GROUP * GetCurrentGroup();
-    BSSimpleList<FORM_GROUP *> * GetGroupList();
+    FORM_GROUP *GetCurrentGroup();
+    BSSimpleList<FORM_GROUP *> *GetGroupList();
     void TESRewind(bool getform);
     void TESRewindChunk();
     bool NextForm(bool abSkipIgnored);
@@ -173,31 +173,97 @@ public:
     void GetTESFormNoRet();
     ENUM_FORM_ID GetTESForm();
     ENUM_FORM_ID QTESForm();
-    unsigned int GetOffset();
+    unsigned int GetOffset() { return m_fileoffset; }
     unsigned int GetOffsetChunk();
     bool SetOffset(unsigned int newoffset);
     bool SetOffsetChunk(unsigned int newoffset);
     ENUM_FORM_ID GetFormAtOffset(unsigned int offset);
-    unsigned int CopyCurrentFormToBuffer(void * apBuffer, unsigned int aiBufferSize);
+    unsigned int CopyCurrentFormToBuffer(void *apBuffer, unsigned int aiBufferSize);
     CHUNK_ID GetTESChunk();
     CHUNK_ID QTESChunk();
     bool NextChunk();
-    unsigned int GetChunkSize();
-    bool GetChunkData(char * apData);
-    bool GetChunkData(void * apData, unsigned int auiMaxSize);
-    bool GetChunkString(BSFixedString & arOutString);
+    unsigned int GetChunkSize() { return m_actualChunkSize; }
+    bool GetChunkData(char *apData);
+    bool GetChunkData(void *apData, unsigned int auiMaxSize);
+    template <class T>
+    bool GetChunkData(T &arData) { return GetChunkData(&arData, sizeof(T)); }
+
+    // Reads a form ID into a pointer, for TESForm::InitItemT to turn it into the form.
+    template <class T>
+    bool GetChunkFormID(T *&arpFormPtr) {
+        unsigned int uiformID = 0;
+        bool bres = GetChunkData(uiformID);
+        if (bres)
+            arpFormPtr = reinterpret_cast<T *>(static_cast<size_t>(uiformID));
+        return bres;
+    }
+
+    template <class T>
+    bool GetChunkDataArray(T *apData, unsigned int auiCount) { return GetChunkData(apData, auiCount * sizeof(T)); }
+
+    template <class T>
+    bool GetChunkDataStruct(T &aStruct) { return GetChunkData(&aStruct, sizeof(T)); }
+
+    // For a structure that reads itself, by the version of the form.
+    template <class T>
+    bool GetChunkDataStructStream(T &aStruct) {
+        BSStreamer::ScrapStreamer buffer(GetChunkSize(), false);
+        buffer.SetVersion(GetFormVersion());
+        bool bres = GetChunkData(const_cast<unsigned char *>(buffer.QBuffer()), buffer.QMaxSize());
+        if (bres)
+            aStruct.LoadFrom(buffer);
+        return bres;
+    }
+
+    template <class T>
+    bool GetChunkDataStructArray(T *apData, unsigned int auiCount) { return GetChunkData(apData, auiCount * sizeof(T)); }
+
+    template <class T>
+    bool GetChunkDataStructArrayStream(T *apData, unsigned int auiCount) {
+        BSStreamer::ScrapStreamer streamer(GetChunkSize(), false);
+        streamer.SetVersion(GetFormVersion());
+        bool bres = GetChunkData(const_cast<unsigned char *>(streamer.QBuffer()), GetChunkSize());
+        if (bres) {
+            for (unsigned int i = 0; i < auiCount; ++i)
+                apData[i].LoadFrom(streamer);
+        }
+        return bres;
+    }
+
+    // The keys are in this chunk, the values in the next.
+    template <class Key, class Value>
+    bool GetChunkDataMap(CHUNK_ID aeValueChunkID, BSTHashMap<Key, Value> &arMap) {
+        unsigned int uicount = GetChunkSize() / sizeof(Key);
+        BSScrapBuffer kkeysBuf(uicount * sizeof(Key));
+        BSScrapBuffer kvaluesBuf(uicount * sizeof(Value));
+        Key *pkeysBuf = static_cast<Key *>(kkeysBuf.QBuffer());
+        Value *pvaluesBuf = static_cast<Value *>(kvaluesBuf.QBuffer());
+        arMap.Clear();
+        bool bres = GetChunkDataArray(pkeysBuf, uicount);
+        if (bres) {
+            NextChunk();
+            BSASSERT(705, GetTESChunk() == aeValueChunkID, "GetTESChunk() == aeValueChunkID");
+            bres = GetChunkDataArray(pvaluesBuf, uicount);
+            if (bres) {
+                for (unsigned int i = 0; i < uicount; ++i)
+                    arMap.SetAt(pkeysBuf[i], pvaluesBuf[i]);
+            }
+        }
+        return bres;
+    }
+    bool GetChunkString(BSFixedString &arOutString);
     void ClearCurrentChunk();
-    bool SetFilename(char * newfilename);
-    TES_RETURN_CODE AddTESForm(TESForm * apForm);
-    TES_RETURN_CODE StartForm(TESForm * apForm);
-    void LoadForm(TESForm * apForm);
-    TES_RETURN_CODE AddChunk(CHUNK_ID aChunkID, void * apData, unsigned int aiSize);
+    bool SetFilename(char *newfilename);
+    TES_RETURN_CODE AddTESForm(TESForm *apForm);
+    TES_RETURN_CODE StartForm(TESForm *apForm);
+    void LoadForm(TESForm *apForm);
+    TES_RETURN_CODE AddChunk(CHUNK_ID aChunkID, void *apData, unsigned int aiSize);
     unsigned int CloseForm();
     void SetMaster(bool master);
     bool GetMaster() const;
     void SetSmallFile(bool master);
     bool GetSmallFile() const;
-    void AdjustFormIDFileIndex(unsigned int & aruiFormID) const;
+    void AdjustFormIDFileIndex(unsigned int &aruiFormID) const;
     void SetOptimizedFile(bool abVal);
     bool GetOptimizedFile() const;
     void SetChecked(bool checked);
@@ -209,44 +275,44 @@ public:
     void SetDelocalized(bool abDelocalized);
     bool QDelocalized() const;
     void SetPrecalcDataOnly(bool);
-    bool QPrecalcDataOnly() const;
-    bool GetHasGroups();
-    void SetHasGroups(bool abVal);
+    bool QPrecalcDataOnly() const { return (m_Flags >> 8) & 1; }
+    bool GetHasGroups() { return bHasGroups; }
+    void SetHasGroups(bool abVal) { bHasGroups = abVal; }
     float GetPercentage();
     void CopyToBackup();
-    static void DeleteFileList(BSSimpleList<TESFile *> * apFileList);
-    TESFile * GetThreadSafeFile(unsigned int auiBufferSize);
-    TESFile * GetThreadSafeParent();
+    static void DeleteFileList(BSSimpleList<TESFile *> *apFileList);
+    TESFile *GetThreadSafeFile(unsigned int auiBufferSize);
+    TESFile *GetThreadSafeParent();
     void CopyThreadSafeParentAuxBuffer();
     void ClearAuxBuffer();
-    void SetFile(BSFile * apFile);
-    BSFile * GetFile();
+    void SetFile(BSFile *apFile);
+    BSFile *GetFile() { return m_pFile; }
     TES_RETURN_CODE GetLastFileError();
-    FORM * GetFormData();
-    unsigned int GetID();
-    unsigned short GetFormVersion();
+    FORM *GetFormData() { return &m_currentform; }
+    unsigned int GetID() { return m_currentform.iFormID; }
+    unsigned short GetFormVersion() { return m_currentform.sFormVersion; }
     bool TakeOwnership();
-    static bool TakeFileOwnership(char * apFilename);
+    static bool TakeFileOwnership(char *apFilename);
     static unsigned short GetFileFormVersion();
-    unsigned int GetMasterCount();
+    unsigned int GetMasterCount() { return iMasterCount; }
     void ClearThreadSafeFiles();
 private:
-    unsigned int GetFlags();
+    unsigned int GetFlags() { return m_currentform.flags; }
     unsigned int GetVersionInfo();
 protected:
     bool IsCurrentFormCompressed();
-    unsigned int GetDecompressedBufferSize();
-    char * GetDecompressedBuffer();
+    unsigned int GetDecompressedBufferSize() { return iDecompressedFormBufferSize; }
+    char *GetDecompressedBuffer();
     void FreeDecompressedBuffer();
     void DecompressCurrentForm();
     bool ReadFormHeader();
     bool ReadChunkHeader();
-    BSSimpleList<_ULARGE_INTEGER *> * GetMasterDataList();
+    BSSimpleList<_ULARGE_INTEGER *> *GetMasterDataList() { return &listMastersData; }
     void ClearMasterLists();
-    void SetThreadSafeParent(TESFile * apFile);
-    TESFile * GetThreadSafeFileForThread(unsigned int aiThreadID, unsigned int auiBufferSize);
+    void SetThreadSafeParent(TESFile *apFile);
+    TESFile *GetThreadSafeFileForThread(unsigned int aiThreadID, unsigned int auiBufferSize);
 private:
-    TES_RETURN_CODE EasyWrite(void * ptr, unsigned int count);
+    TES_RETURN_CODE EasyWrite(void *ptr, unsigned int count);
 public:
     void ChangeBufferSize(int aiNewSize);
     bool AddAuxBuffer(unsigned int aiMinIndex, unsigned int aiMaxIndex);
@@ -254,78 +320,93 @@ public:
     bool GetTempIDOwner();
     static ENUM_FORM_ID GetTypeForTransientFormID(unsigned int auiID);
     static void SetTypeForTransientFormID(unsigned int auiID, ENUM_FORM_ID aeType);
-    static void SetTempIDOwnedByFile(unsigned int aiID, TESFile * apFile);
-    static bool GetTempIDCanLoadFromFile(unsigned int aiID, TESFile * apFile);
-    static TESFile * GetFileForTempID(unsigned int aiID);
+    static void SetTempIDOwnedByFile(unsigned int aiID, TESFile *apFile);
+    static bool GetTempIDCanLoadFromFile(unsigned int aiID, TESFile *apFile);
+    static TESFile *GetFileForTempID(unsigned int aiID);
     void RemoveFromOwnedIDMap();
 protected:
     static BSTHashMap<unsigned int, ENUM_FORM_ID, BSTDefaultScatterTable> TransientFormTypeMap;
-    static NiTMap<unsigned int, TESFile *> * pOwnedTempIDMap;
+    static NiTMap<unsigned int, TESFile *> *pOwnedTempIDMap;
     static unsigned int iOwnerFileCount;
-    TES_RETURN_CODE m_lastError;  // 0x0
-    TESFile * pThreadSafeParent;  // 0x8
-    BSTHashMap<unsigned int, TESFile *, BSTDefaultScatterTable> ThreadSafeFileMap;  // 0x10
+    TES_RETURN_CODE m_lastError;
+    TESFile *pThreadSafeParent;
+    BSTHashMap<unsigned int, TESFile *, BSTDefaultScatterTable> ThreadSafeFileMap;
 private:
-    BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> spPageCache;  // 0x40
-    BSFile * m_pLockedFile;  // 0x48
-    BSFile * m_pFile;  // 0x50
-    TESBitArrayFile * pFormUserDataBitArray;  // 0x58
-    TESBitArrayFile * pFormVersionBitArray;  // 0x60
-    TESBitArrayFile * pFormIDBitArray;  // 0x68
-    char m_Filename[260];  // 0x70
-    char m_Path[260];  // 0x174
-    char * m_pBuffer;  // 0x278
-    unsigned int m_uiBufferAllocSize;  // 0x280
-    unsigned int m_firstCellOffset;  // 0x284
-    unsigned int m_currCellOffset;  // 0x288
-    TESObjectCELL * m_pCurrCell;  // 0x290
-    unsigned int m_currRefOffset;  // 0x298
-    FORM m_currentform;  // 0x29c
-    CHUNK_ID m_currentchunkID;  // 0x2b4
-    unsigned int m_actualChunkSize;  // 0x2b8
-    unsigned int m_filesize;  // 0x2bc
-    unsigned int m_fileoffset;  // 0x2c0
-    unsigned int m_formoffset;  // 0x2c4
-    unsigned int m_chunkoffset;  // 0x2c8
-    FORM m_saveform;  // 0x2cc
-    unsigned int m_saveformoffset;  // 0x2e4
-    unsigned int m_savechunkoffset;  // 0x2e8
-    BSSimpleList<FORM_GROUP *> m_grouplist;  // 0x2f0
-    bool bHasGroups;  // 0x300
-    BSSystemFile::Info m_FileInfo;  // 0x308
-    FILE_HEADER fileHeaderInfo;  // 0x328
-    unsigned int m_Flags;  // 0x334
-    BSSimpleList<char *> listMasters;  // 0x338
-    BSSimpleList<_ULARGE_INTEGER *> listMastersData;  // 0x348
-    unsigned int iMasterCount;  // 0x358
-    TESFile ** m_pMasterPtrs;  // 0x360
-    _FILETIME DeletedFormTime;  // 0x368
-    unsigned char cCompileIndex;  // 0x370
-    unsigned short sSmallFileCompileIndex;  // 0x372
-    BSStringT<char, -1, DynamicMemoryManagementPol> cCreatedBy;  // 0x378
-    BSStringT<char, -1, DynamicMemoryManagementPol> cSummary;  // 0x388
-    char * pDecompressedFormBuffer;  // 0x398
-    unsigned int iDecompressedFormBufferSize;  // 0x3a0
-    void * pReservedDecompressionBuffer;  // 0x3a8
-    unsigned int iReservedDecompressionBufferSize;  // 0x3b0
-    BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator> * pInteriorCellOffsetData;  // 0x3b8
+    BSTSmartPointer<BSFile::PageCache, BSTSmartPointerIntrusiveRefCount> spPageCache;
+    BSFile *m_pLockedFile;
+    BSFile *m_pFile;
+    TESBitArrayFile *pFormUserDataBitArray;
+    TESBitArrayFile *pFormVersionBitArray;
+    TESBitArrayFile *pFormIDBitArray;
+    char m_Filename[260];
+    char m_Path[260];
+    char *m_pBuffer;
+    unsigned int m_uiBufferAllocSize;
+    unsigned int m_firstCellOffset;
+    unsigned int m_currCellOffset;
+    TESObjectCELL *m_pCurrCell;
+    unsigned int m_currRefOffset;
+    FORM m_currentform;
+    CHUNK_ID m_currentchunkID;
+    unsigned int m_actualChunkSize;
+    unsigned int m_filesize;
+    unsigned int m_fileoffset;
+    unsigned int m_formoffset;
+    unsigned int m_chunkoffset;
+    FORM m_saveform;
+    unsigned int m_saveformoffset;
+    unsigned int m_savechunkoffset;
+    BSSimpleList<FORM_GROUP *> m_grouplist;
+    bool bHasGroups;
+    BSSystemFile::Info m_FileInfo;
+    FILE_HEADER fileHeaderInfo;
+    unsigned int m_Flags;
+    BSSimpleList<char *> listMasters;
+    BSSimpleList<_ULARGE_INTEGER *> listMastersData;
+    unsigned int iMasterCount;
+    TESFile **m_pMasterPtrs;
+    _FILETIME DeletedFormTime;
+    unsigned char cCompileIndex;
+    unsigned short sSmallFileCompileIndex;
+    BSStringT<char, -1, DynamicMemoryManagementPol> cCreatedBy;
+    BSStringT<char, -1, DynamicMemoryManagementPol> cSummary;
+    char *pDecompressedFormBuffer;
+    unsigned int iDecompressedFormBufferSize;
+    void *pReservedDecompressionBuffer;
+    unsigned int iReservedDecompressionBufferSize;
+    BSTArray<TESFile::InteriorCellOffsetDataStruct, BSTArrayHeapAllocator> *pInteriorCellOffsetData;
 };
 
 class TESFileCollection {
 public:
     TESFileCollection();
     ~TESFileCollection();
-    bool IsInCollection(TESFile * apFile) const;
-    void RemoveFile(TESFile * apFile);
+    bool IsInCollection(TESFile *apFile) const;
+    void RemoveFile(TESFile *apFile);
     void Clear();
-    unsigned int AddNormalFile(TESFile * apFile);
-    TESFile * GetNormalFile(unsigned int auiIndex) const;
+    unsigned int AddNormalFile(TESFile *apFile);
+    TESFile *GetNormalFile(unsigned int auiIndex) const;
     unsigned int QNormalFileCount() const;
-    unsigned int AddSmallFile(TESFile * apFile);
-    TESFile * GetSmallFile(unsigned int auiIndex) const;
+    unsigned int AddSmallFile(TESFile *apFile);
+    TESFile *GetSmallFile(unsigned int auiIndex) const;
     unsigned int QSmallFileCount() const;
-    TESFile * GetFileForID(unsigned int auiFormID) const;
+    TESFile *GetFileForID(unsigned int auiFormID) const;
 private:
-    BSTArray<TESFile *, BSTArrayHeapAllocator> FileA;  // 0x0
-    BSTArray<TESFile *, BSTArrayHeapAllocator> SmallFileA;  // 0x18
+
+public:
+    template <class Functor>
+    BSContainer::ForEachResult ForEachNormalFile(const Functor &arFunc) const { return FileA.ForEach(arFunc); }
+    template <class Functor>
+    BSContainer::ForEachResult ForEachSmallFile(const Functor &arFunc) const { return SmallFileA.ForEach(arFunc); }
+    template <class Functor>
+    BSContainer::ForEachResult ForEachFile(const Functor &arFunc) const {
+        BSContainer::ForEachResult eres = ForEachNormalFile(arFunc);
+        if (eres == BSContainer::Continue)
+            eres = ForEachSmallFile(arFunc);
+        return eres;
+    }
+
+private:
+    BSTArray<TESFile *, BSTArrayHeapAllocator> FileA;
+    BSTArray<TESFile *, BSTArrayHeapAllocator> SmallFileA;
 };

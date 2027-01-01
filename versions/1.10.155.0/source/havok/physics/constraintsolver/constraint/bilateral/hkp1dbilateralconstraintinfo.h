@@ -1,117 +1,78 @@
 #pragma once
 #include "havok/common/base/math/vector/hkvector4f.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 class hkVector4f;
 class hkpSolverResults;
 
 class hkp1dLinearBilateralConstraintInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dLinearBilateralConstraintInfo);
     hkp1dLinearBilateralConstraintInfo();
-    hkVector4f m_pivotA;  // 0x0
-    hkVector4f m_pivotB;  // 0x10
-    hkVector4f m_constrainedDofW;  // 0x20
+    hkVector4f m_pivotA;
+    hkVector4f m_pivotB;
+    hkVector4f m_constrainedDofW;
 };
 
 class hkp1dLinearBilateralUserTauConstraintInfo : public hkp1dLinearBilateralConstraintInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkPadSpu<float> m_tau;  // 0x30
-    hkPadSpu<float> m_damping;  // 0x34
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dLinearBilateralUserTauConstraintInfo);
+    hkPadSpu<float> m_tau;
+    hkPadSpu<float> m_damping;
 };
 
 class hkp1dAngularBilateralConstraintInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dAngularBilateralConstraintInfo);
     hkp1dAngularBilateralConstraintInfo();
-    hkVector4f m_zeroErrorAxisAinW;  // 0x0
-    hkVector4f m_constrainedDofW;  // 0x10
-    hkVector4f m_perpZeroErrorAxisBinW;  // 0x20
+    hkVector4f m_zeroErrorAxisAinW;
+    hkVector4f m_constrainedDofW;
+    hkVector4f m_perpZeroErrorAxisBinW;
 };
 
 class hkp1dLinearLimitInfo : public hkp1dLinearBilateralConstraintInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkPadSpu<float> m_min;  // 0x30
-    hkPadSpu<float> m_max;  // 0x34
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dLinearLimitInfo);
+    hkPadSpu<float> m_min;
+    hkPadSpu<float> m_max;
 };
 
 class hkp1dAngularFrictionInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkPadSpu<const hkVector4f *> m_constrainedDofW;  // 0x0
-    hkPadSpu<hkpSolverResults *> m_lastSolverResults;  // 0x8
-    hkPadSpu<float> m_maxFrictionTorque;  // 0x10
-    hkPadSpu<int> m_numFriction;  // 0x14
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dAngularFrictionInfo);
+    hkPadSpu<const hkVector4f *> m_constrainedDofW;
+    hkPadSpu<hkpSolverResults *> m_lastSolverResults;
+    hkPadSpu<float> m_maxFrictionTorque;
+    hkPadSpu<int> m_numFriction;
 };
 
 class hkp1dLinearFrictionInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkVector4f m_pivot;  // 0x0
-    hkVector4f m_constrainedDofW;  // 0x10
-    hkPadSpu<float> m_maxFrictionForce;  // 0x20
-    hkPadSpu<hkpSolverResults *> m_lastSolverResults;  // 0x28
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dLinearFrictionInfo);
+    hkVector4f m_pivot;
+    hkVector4f m_constrainedDofW;
+    hkPadSpu<float> m_maxFrictionForce;
+    hkPadSpu<hkpSolverResults *> m_lastSolverResults;
 };
 
 class hkp1dAngularLimitInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkVector4f m_constrainedDofW;  // 0x0
-    hkPadSpu<float> m_min;  // 0x10
-    hkPadSpu<float> m_max;  // 0x14
-    hkPadSpu<float> m_computedAngle;  // 0x18
-    hkPadSpu<float> m_tau;  // 0x1c
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dAngularLimitInfo);
+    hkVector4f m_constrainedDofW;
+    hkPadSpu<float> m_min;
+    hkPadSpu<float> m_max;
+    hkPadSpu<float> m_computedAngle;
+    hkPadSpu<float> m_tau;
 };
 
 class hkpPulleyConstraintInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkVector4f m_positionA;  // 0x0
-    hkVector4f m_positionB;  // 0x10
-    hkVector4f m_pulleyPivotA;  // 0x20
-    hkVector4f m_pulleyPivotB;  // 0x30
-    hkPadSpu<float> m_ropeLength;  // 0x40
-    hkPadSpu<float> m_leverageOnBodyB;  // 0x44
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpPulleyConstraintInfo);
+    hkVector4f m_positionA;
+    hkVector4f m_positionB;
+    hkVector4f m_pulleyPivotA;
+    hkVector4f m_pulleyPivotB;
+    hkPadSpu<float> m_ropeLength;
+    hkPadSpu<float> m_leverageOnBodyB;
 };

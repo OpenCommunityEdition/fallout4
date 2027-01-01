@@ -2,8 +2,12 @@
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_gc.h"
+#include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/as3_stringmanager.h"
+#include "scaleform/gfx/as3/as3_traits.h"
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_valuestack.h"
+#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
 #include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_arraypaged.h"
@@ -33,59 +37,114 @@ namespace GFx {
 
 namespace AS3 {
 
-template <class T, int U>
+// What a name and a namespace stand for.
+template <class T, int SID>
 class MultinameHash {
 public:
     struct Key {
+        ASString Name;
+        SPtr<const Instances::fl::Namespace> pNs;
+
+        Key(const ASString &name, const Instances::fl::Namespace *ns) : Name(name), pNs(ns) { }
+        Key(const Key &other) : Name(other.Name), pNs(other.pNs) { }
+
+        bool operator==(const Key &other) const { return Name == other.Name && *pNs == *other.pNs; }
+
         struct HashFunctor {
-            unsigned __int64 operator()(const typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key &) const;
+            UPInt operator()(const Key &key) const { return key.Name.GetHash() ^ key.pNs->GetHash(); }
         };
-        Key(const typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key &);
-        Key(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace *);
-        bool operator==(const typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key &) const;
-        Scaleform::GFx::ASString Name;
-        Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::Instances::fl::Namespace> pNs;
     };
-    typedef Scaleform::HashDH<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor, U, Scaleform::HashNode<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor>, typename Scaleform::HashNode<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor>::NodeHashF> > TContainer;
+
     typedef T ValueType;
-    typedef Scaleform::GFx::AS3::MultinameHash<T, U> SelfType;
-    MultinameHash(void *);
-    ~MultinameHash();
-    T * Get(const Scaleform::GFx::AS3::Multiname &);
-    T * Get(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &);
-    void Add(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, const T &);
-    void Set(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, const T &);
-    void Remove(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &);
-    void RemoveValue(const T &);
-    void Clear();
-    void GetMultinames(Scaleform::Array<Scaleform::GFx::AS3::SPtr<const Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> &) const;
-    bool IsEmpty() const;
+    typedef MultinameHash<T, SID> SelfType;
+    typedef HashDH<Key, T, typename Key::HashFunctor, SID> TContainer;
+
+    MultinameHash(void *memAddr) : Entries(memAddr) { }
+    ~MultinameHash() { Clear(); }
+
+    T *Get(const ASString &name, const Instances::fl::Namespace &ns) { return Entries.Get(Key(name, &ns)); }
+
+    T *Get(const Multiname &mn) {
+        if (!mn.IsMultiname())
+            return Get(mn.GetName().AsString(), mn.GetNamespace());
+
+        T *value = 0;
+        const NamespaceSet &nss = mn.GetNamespaceSet();
+        const UPInt size = nss.GetNamespaces().GetSize();
+        for (UPInt i = 0; !value && i < size; ++i)
+            value = Get(mn.GetName().AsString(), *nss.GetNamespaces()[i]);
+        return value;
+    }
+
+    void Add(const ASString &name, const Instances::fl::Namespace &ns, const T &v) { Entries.Add(Key(name, &ns), v); }
+    void Set(const ASString &name, const Instances::fl::Namespace &ns, const T &v) { Entries.Set(Key(name, &ns), v); }
+    void Remove(const ASString &name, const Instances::fl::Namespace &ns) { Entries.Remove(Key(name, &ns)); }
+
+    void RemoveValue(const T &v) {
+        for (typename TContainer::Iterator it = Entries.Begin(); !it.IsEnd(); ++it) {
+            if (it->Second == v) {
+                Entries.Remove(it->First);
+                break;
+            }
+        }
+    }
+
+    void Clear() { Entries.Clear(); }
+
+    void GetMultinames(Array<SPtr<const Instances::fl::Namespace> > &namespaces) const {
+        for (typename TContainer::ConstIterator it = Entries.Begin(); !it.IsEnd(); ++it)
+            namespaces.PushBack(it->First.pNs);
+    }
+
+    bool IsEmpty() const { return Entries.IsEmpty(); }
+
 private:
-    Scaleform::HashDH<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor, U, Scaleform::HashNode<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor>, typename Scaleform::HashNode<typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key, T, typename Scaleform::GFx::AS3::MultinameHash<T, U>::Key::HashFunctor>::NodeHashF> > Entries;
+    TContainer Entries;
 };
 
-template <class T, int U>
+// The same for the names of a file, by their indices in it.
+template <class T, int SID>
 class AbcMultinameHash {
 public:
     struct Key {
-        // TODO Key: DEPENDENT Key(const Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key &)
-        // TODO Key: DEPENDENT Key(DEPENDENT, DEPENDENT)
-        // TODO operator==: DEPENDENT operator==(const Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key &)
-        // TODO NsInd: its type differs between instantiations, such as unsigned __int64
-        // TODO NextMnInd: its type differs between instantiations, such as __int64
+        UPInt NsInd;
+        SPInt NextMnInd;
+
+        Key(UPInt nsInd, long nextMnInd) : NsInd(nsInd), NextMnInd(nextMnInd) { }
+        Key(const Key &other) : NsInd(other.NsInd), NextMnInd(other.NextMnInd) { }
+
+        bool operator==(const Key &other) const { return NsInd == other.NsInd && NextMnInd == other.NextMnInd; }
     };
+
     typedef T ValueType;
-    // TODO typedef Scaleform::GFx::AS3::AbcMultinameHash<T, DEPENDENT> SelfType
-    typedef Scaleform::HashLH<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, T, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key>, U, Scaleform::HashNode<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, T, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key> >, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, T, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key> >, Scaleform::HashNode<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key> >::NodeHashF> > ContainerType;
-    // TODO ~AbcMultinameHash: DEPENDENT ~AbcMultinameHash()
-    T * Get(const Scaleform::GFx::AS3::Abc::Multiname &);
-    // TODO Get: T * Get(DEPENDENT, DEPENDENT)
-    // TODO Add: DEPENDENT Add(const Scaleform::GFx::AS3::Abc::Multiname &, const T &)
-    // TODO Add: DEPENDENT Add(DEPENDENT, const T &)
-    // TODO Clear: DEPENDENT Clear()
-    // TODO ForEachChild_GC: DEPENDENT ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<DEPENDENT> *, DEPENDENT (*)(Scaleform::GFx::AS3::RefCountCollector<DEPENDENT> *, const Scaleform::GFx::AS3::RefCountBaseGC<DEPENDENT> **))
+    typedef AbcMultinameHash<T, SID> SelfType;
+    typedef HashLH<Key, T, FixedSizeHash<Key>, SID> ContainerType;
+
+    AbcMultinameHash() { }
+    ~AbcMultinameHash() { Clear(); }
+
+    T *Get(UPInt nsInd, long nextMnInd = -1) { return Entries.Get(Key(nsInd, nextMnInd)); }
+
+    T *Get(const Abc::Multiname &mn) {
+        switch (mn.Kind & Abc::MN_NS_Mask) {
+        case Abc::MN_NS_Qualified:
+        case Abc::MN_NS_Runtime:
+            return Get(mn.Ind, mn.NextIndex);
+        }
+        return 0;
+    }
+
+    void Add(UPInt nsInd, const T &v) { Entries.Add(Key(nsInd, -1), v); }
+    void Add(const Abc::Multiname &mn, const T &v) { Entries.Add(Key(mn.Ind, mn.NextIndex), v); }
+    void Clear() { Entries.Clear(); }
+
+    void ForEachChild_GC(RefCountCollector<328> *prcc, RefCountBaseGC<328>::GcOp op) const {
+        for (typename ContainerType::ConstIterator it = Entries.Begin(); !it.IsEnd(); ++it)
+            AS3::ForEachChild_GC(prcc, it->Second, op);
+    }
+
 private:
-    Scaleform::HashLH<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, T, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key>, U, Scaleform::HashNode<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, T, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key> >, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, T, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key> >, Scaleform::HashNode<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Key> >::NodeHashF> > Entries;
+    ContainerType Entries;
 };
 
 class VMFile : public Scaleform::GFx::AS3::GASRefCountBase {
@@ -110,7 +169,7 @@ public:
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetActivationInstanceTraits(const Scaleform::GFx::AS3::Abc::MbiInd);
     void RegisterLoadedClass(const Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits> &);
     Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
-    Scaleform::GFx::AS3::VM & GetVM() const;
+    Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
 protected:
     void Clear();
     void AddClassTrait(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, Scaleform::GFx::AS3::ClassTraits::Traits *);
@@ -140,7 +199,7 @@ public:
     typedef Scaleform::HashSetLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> >, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> >, 2, Scaleform::HashsetCachedEntry<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> > > > TGlobalObjectScriptSet;
     typedef Scaleform::HashLH<unsigned long, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function>, Scaleform::FixedSizeHash<unsigned long>, 340, Scaleform::HashNode<unsigned long, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function>, Scaleform::FixedSizeHash<unsigned long> >, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<unsigned long, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function>, Scaleform::FixedSizeHash<unsigned long> >, Scaleform::HashNode<unsigned long, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function>, Scaleform::FixedSizeHash<unsigned long> >::NodeHashF> > TFunctionTraitsCache;
 private:
-    virtual bool HasFinalize_GC() const;
+    virtual bool HasFinalize_GC() const { return true; }
 public:
     VMAbcFile(Scaleform::GFx::AS3::VM &, const Scaleform::Ptr<Scaleform::GFx::AS3::Abc::File> &, Scaleform::GFx::AS3::VMAppDomain &);
     virtual ~VMAbcFile();
@@ -194,24 +253,24 @@ public:
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo & GetMethodBodyInfo() const;
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;
     const Scaleform::GFx::AS3::Abc::Multiname & GetReturnType() const;
-    const Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> & GetCode() const;
+    const Scaleform::ArrayLH_POD<unsigned __int64, 338, Scaleform::ArrayDefaultPolicy> & GetCode() const { return pFile->GetOpCode(*this); }
     const unsigned __int64 * GetCP() const;
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetSavedScope() const;
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetSavedScope() const { return *pSavedScope; }
     Scaleform::GFx::AS3::Value & GetRegister(unsigned __int64) const;
     const Scaleform::GFx::AS3::Value & GetThis() const;
-    unsigned __int64 GetScopeStackBaseInd() const;
-    bool NeedToDiscardResult() const;
-    const Scaleform::GFx::AS3::Traits & GetOriginationTraits() const;
+    unsigned __int64 GetScopeStackBaseInd() const { return ScopeStackBaseInd; }
+    bool NeedToDiscardResult() const { return DiscardResult; }
+    const Scaleform::GFx::AS3::Traits & GetOriginationTraits() const { return *OriginationTraits; }
     Scaleform::GFx::AS3::VM & GetVM() const;
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
-    const Scaleform::GFx::AS3::Value & GetInvoker() const;
+    Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return *pFile; }
+    const Scaleform::GFx::AS3::Value & GetInvoker() const { return Invoker; }
     Scaleform::GFx::AS3::Instances::fl::Namespace * GetDefXMLNamespace() const;
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObject() const;
     void ClearOpStack();
     void ClearScopeStack();
     void SetACopy();
 private:
-    void SetCP(const unsigned __int64 *);
+    void SetCP(const unsigned __int64 * cp) { CP = cp; }
     void SetRegister(unsigned __int64, const Scaleform::GFx::AS3::Value &);
     void SetRegisterPickUnsafe(unsigned __int64, Scaleform::GFx::AS3::Value &);
     void SwapRegister(unsigned __int64, Scaleform::GFx::AS3::Value &);
@@ -260,7 +319,7 @@ protected:
 public:
     virtual ~XMLSupport();
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
-    bool IsEnabled() const;
+    bool IsEnabled() const { return Enabled; }
 private:
     bool Enabled;  // 0x28
 };
@@ -284,7 +343,7 @@ public:
     bool IsEmpty() const;
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     static void SetEnabled(bool);
-    static bool IsEnabled();
+    static bool IsEnabled() { return Enabled; }
 private:
     static bool Enabled;
     Scaleform::GFx::AS3::VMAppDomain * ParentDomain;  // 0x28
@@ -777,14 +836,14 @@ public:
     const Scaleform::GFx::AS3::ClassTraits::Traits & GetClassTraits(const Scaleform::GFx::AS3::Value &) const;
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetInstanceTraits(const Scaleform::GFx::AS3::Value &) const;
     Scaleform::GFx::AS3::Traits & GetValueTraits(const Scaleform::GFx::AS3::Value &) const;
-    Scaleform::GFx::AS3::StringManager & GetStringManager() const;
+    Scaleform::GFx::AS3::StringManager & GetStringManager() const { return StringManagerRef; }
     Scaleform::GFx::ASString AsString(const Scaleform::GFx::AS3::Value &);
     const Scaleform::GFx::AS3::ValueStack & GetOpStack() const;
     unsigned __int64 GetScopeStackBaseInd() const;
     unsigned __int64 GetOpStackBaseInd() const;
     const Scaleform::GFx::AS3::CallFrame & GetCurrCallFrame() const;
     const Scaleform::GFx::AS3::Value & GetThis() const;
-    const Scaleform::ArrayPagedCC<Scaleform::GFx::AS3::CallFrame, 6, 64, 329> & GetCallStack() const;
+    const Scaleform::ArrayPagedCC<Scaleform::GFx::AS3::CallFrame, 6, 64, 329> & GetCallStack() const { return CallStack; }
     bool IsInitialized() const;
     void GetStackTraceASString(Scaleform::GFx::ASString &, const char *) const;
     void GetCodeFileName(Scaleform::GFx::ASString &) const;
@@ -793,13 +852,13 @@ public:
     Scaleform::GFx::ASString GetASString(const char *, unsigned __int64) const;
     Scaleform::GFx::ASString GetASString(const char *) const;
 private:
-    Scaleform::GFx::AS3::ValueRegisterFile & GetRegisters();
+    Scaleform::GFx::AS3::ValueRegisterFile & GetRegisters() { return RegisterFile; }
 public:
     const Scaleform::GFx::AS3::ValueRegisterFile & GetRegisters() const;
 private:
-    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack();
+    Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() { return ScopeStack; }
 public:
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() const;
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetScopeStack() const { return ScopeStack; }
 private:
     Scaleform::GFx::AS3::Value & GetRegister(Scaleform::GFx::AS3::AbsoluteIndex);
 public:
@@ -810,11 +869,13 @@ private:
     void SetRegisterPickUnsafe(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
     void SwapRegister(Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Value &);
 public:
-    Scaleform::GFx::AS3::FlashUI & GetUI() const;
+    Scaleform::GFx::AS3::FlashUI & GetUI() const { return UI; }
     Scaleform::GFx::AS3::ASRefCountCollector & GetGC() const;
-    const Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl::GlobalObject *, 2, Scaleform::ArrayDefaultPolicy> & GetGlobalObjects() const;
-    Scaleform::MemoryHeap * GetMemoryHeap() const;
-    bool IsInAS3VMDestructor() const;
+    const Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl::GlobalObject *, 2, Scaleform::ArrayDefaultPolicy> & GetGlobalObjects() const {
+        return GlobalObjects;
+    }
+    Scaleform::MemoryHeap * GetMemoryHeap() const { return MHeap; }
+    bool IsInAS3VMDestructor() const { return InDestructor; }
     bool IsClassClass(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     bool IsObject(const Scaleform::GFx::AS3::ClassTraits::Traits &) const;
     Scaleform::GFx::AS3::Classes::ClassClass & GetClassClass() const;
@@ -888,7 +949,10 @@ private:
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetFunctReturnType(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::VMAppDomain &);
     Scaleform::GFx::AS3::InstanceTraits::Traits & GetFunctReturnType(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VMAppDomain &);
 public:
-    void Throw(const Scaleform::GFx::AS3::Value &);
+    void Throw(const Scaleform::GFx::AS3::Value & value) {
+        HandleException = true;
+        ExceptionObj.Assign(value);
+    }
     void OutputError(const Scaleform::GFx::AS3::Value &);
     void ThrowError(const Scaleform::GFx::AS3::VM::Error &);
     void ThrowEvalError(const Scaleform::GFx::AS3::VM::Error &);
@@ -902,9 +966,9 @@ public:
     void ThrowUninitializedError(const Scaleform::GFx::AS3::VM::Error &);
     void ThrowArgumentError(const Scaleform::GFx::AS3::VM::Error &);
     void ThrowMemoryError(const Scaleform::GFx::AS3::VM::Error &);
-    bool IsException() const;
-    const Scaleform::GFx::AS3::Value & GetExceptionValue() const;
-    void IgnoreException();
+    bool IsException() const { return HandleException; }
+    const Scaleform::GFx::AS3::Value & GetExceptionValue() const { return ExceptionObj; }
+    void IgnoreException() { HandleException = false; }
     void OutputAndIgnoreException();
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &) const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeNamespace(Scaleform::GFx::AS3::Abc::NamespaceKind);
@@ -940,9 +1004,9 @@ private:
     void ThrowErrorInternal(const Scaleform::GFx::AS3::VM::Error &, const Scaleform::GFx::AS3::TypeInfo &);
     const Scaleform::GFx::AS3::Value & GetGlobalObjectCPPValue() const;
     Scaleform::GFx::ASStringNode * CreateConstStringNode(const char *);
-    bool IsInInitializer() const;
-    void EnterInitializer();
-    void LeaveInitializer();
+    bool IsInInitializer() const { return InInitializer > 0; }
+    void EnterInitializer() { ++InInitializer; }
+    void LeaveInitializer() { --InInitializer; }
     bool ProcessException(const unsigned __int64 *&, Scaleform::GFx::AS3::CallFrame &, Scaleform::GFx::AS3::VM::State &);
     bool NeedToStepInto(unsigned __int64, Scaleform::GFx::AS3::VM::State &);
     int OnException(unsigned __int64, Scaleform::GFx::AS3::CallFrame &);
@@ -968,7 +1032,7 @@ public:
     void ExecuteFunction(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     void Execute_IgnoreExceptionUnsafe(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
 private:
-    Scaleform::GFx::AS3::VM & GetSelf();
+    Scaleform::GFx::AS3::VM & GetSelf() { return *this; }
     Scaleform::GFx::AS3::ClassTraits::UserDefined & GetUserDefinedTraits(Scaleform::GFx::AS3::VMFile &, const Scaleform::GFx::AS3::Abc::ClassInfo &);
     void RegisterClassTraitsVector(Scaleform::GFx::AS3::ClassTraits::Traits &, Scaleform::GFx::AS3::VMAppDomain &);
 public:

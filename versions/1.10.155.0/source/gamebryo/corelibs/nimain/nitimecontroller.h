@@ -25,62 +25,62 @@ public:
     virtual void Start(float fTime);
     virtual void Stop();
     virtual void Update(NiUpdateData &) = 0;
-    virtual void SetTarget(NiObjectNET * pkTarget);
-    virtual bool IsTransformController() const;
-    virtual bool IsVertexController() const;
+    virtual void SetTarget(NiObjectNET *pkTarget);
+    virtual bool IsTransformController() const { return false; }
+    virtual bool IsVertexController() const { return false; }
     virtual float ComputeScaledTime(float fTime);
     virtual void OnPreDisplay();
-    virtual bool IsStreamable() const;
+    virtual bool IsStreamable() const { return true; }
 protected:
     virtual bool TargetIsRequiredType() const = 0;
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiTimeController * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiTimeController *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
 protected:
     void SetField(unsigned short uVal, unsigned short uMask, unsigned short uPos);
-    unsigned short GetField(unsigned short uMask, unsigned short uPos) const;
-    void SetBit(bool bVal, unsigned short uMask);
-    bool GetBit(unsigned short uMask) const;
+    unsigned short GetField(unsigned short uMask, unsigned short uPos) const { return m_uFlags.GetField(uMask, uPos); }
+    void SetBit(bool bVal, unsigned short uMask) { m_uFlags.SetBit(bVal, uMask); }
+    bool GetBit(unsigned short uMask) const { return m_uFlags.GetBit(uMask); }
 public:
     NiTimeController();
     virtual ~NiTimeController();
-    void SetAnimType(NiTimeController::AnimType eType);
-    NiTimeController::AnimType GetAnimType() const;
-    void SetCycleType(NiTimeController::CycleType eType);
-    NiTimeController::CycleType GetCycleType() const;
+    void SetAnimType(AnimType eType);
+    AnimType GetAnimType() const;
+    void SetCycleType(CycleType eType);
+    CycleType GetCycleType() const;
     void SetPlayBackwards(bool bPlayBackwards);
     bool GetPlayBackwards() const;
-    void SetFrequency(float fFreq);
-    float GetFrequency() const;
-    void SetPhase(float fPhase);
-    float GetPhase() const;
-    void SetBeginKeyTime(float fBegin);
-    float GetBeginKeyTime() const;
-    void SetEndKeyTime(float fEnd);
-    float GetEndKeyTime() const;
-    NiObjectNET * GetTarget() const;
+    void SetFrequency(float fFreq) { m_fFrequency = fFreq; }
+    float GetFrequency() const { return m_fFrequency; }
+    void SetPhase(float fPhase) { m_fPhase = fPhase; }
+    float GetPhase() const { return m_fPhase; }
+    void SetBeginKeyTime(float fBegin) { m_fLoKeyTime = fBegin; }
+    float GetBeginKeyTime() const { return m_fLoKeyTime; }
+    void SetEndKeyTime(float fEnd) { m_fHiKeyTime = fEnd; }
+    float GetEndKeyTime() const { return m_fHiKeyTime; }
+    NiObjectNET *GetTarget() const { return m_pkTarget; }
     void SetMandatoryUpdate(bool abUpdate);
     bool QMandatoryUpdate() const;
-    static void StartAnimations(NiObjectNET * pkObj);
-    static void StartAnimations(NiObjectNET * pkObj, float fTime);
-    static void StopAnimations(NiObjectNET * pkObj);
+    static void StartAnimations(NiObjectNET *pkObj);
+    static void StartAnimations(NiObjectNET *pkObj, float fTime);
+    static void StopAnimations(NiObjectNET *pkObj);
     unsigned int ItemsInList() const;
-    void SetNext(NiTimeController * pkNext);
-    NiTimeController * GetNext() const;
+    void SetNext(NiTimeController *pkNext);
+    NiTimeController *GetNext() const;
     float GetLastScaledTime() const;
     bool DontDoUpdate(float fTime);
-    float GetStartTime() const;
-    float GetLastTime() const;
+    float GetStartTime() const { return m_fStartTime; }
+    float GetLastTime() const { return m_fLastTime; }
     static void OnPreDisplayIterate(NiTimeController *);
     void SetActive(bool bActive);
     bool GetActive() const;
     bool GetManagerControlledBit() const;
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
     void ForceNextUpdate();
 protected:
     void SetManagerControlledBit(bool bManagerControlled);
@@ -91,15 +91,31 @@ protected:
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiTFlags<unsigned short, NiTimeController> m_uFlags;  // 0x10
-    float m_fFrequency;  // 0x14
-    float m_fPhase;  // 0x18
-    float m_fLoKeyTime;  // 0x1c
-    float m_fHiKeyTime;  // 0x20
-    float m_fStartTime;  // 0x24
-    float m_fLastTime;  // 0x28
-    float m_fWeightedLastTime;  // 0x2c
-    float m_fScaledTime;  // 0x30
-    NiObjectNET * m_pkTarget;  // 0x38
-    NiPointer<NiTimeController> m_spNext;  // 0x40
+    NiTFlags<unsigned short, NiTimeController> m_uFlags;
+    float m_fFrequency;
+    float m_fPhase;
+    float m_fLoKeyTime;
+    float m_fHiKeyTime;
+    float m_fStartTime;
+    float m_fLastTime;
+    float m_fWeightedLastTime;
+    float m_fScaledTime;
+    NiObjectNET *m_pkTarget;
+    NiPointer<NiTimeController> m_spNext;
+
+protected:
+    enum {
+        ANIM_TYPE_MASK = 0x1,
+        ANIM_TYPE_POS = 0,
+        CYCLE_TYPE_MASK = 0x6,
+        CYCLE_TYPE_POS = 1,
+        ACTIVE_MASK = 0x8,
+        PLAY_BACKWARDS_MASK = 0x10,
+        MANAGER_CONTROLLED_BIT_MASK = 0x20,
+        COMPUTE_SCALED_TIME_MASK = 0x40,
+        FORCE_UPDATE_MASK = 0x80,
+        MANDATORY_UPDATE_MASK = 0x100,
+    };
 };
+
+#include "gamebryo/corelibs/nimain/nitimecontroller.inl"

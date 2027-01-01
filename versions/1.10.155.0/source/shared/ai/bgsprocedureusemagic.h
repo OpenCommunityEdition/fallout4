@@ -22,7 +22,9 @@ struct TESSpellCastEvent;
 template <class T> class BSTEventSource;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureUseMagic : public BGSProcedureTyped<BGSProcedureBase, &kProcedureUseMagicParamTypes> {
+extern const BGSProcedureParamInfo kProcedureUseMagicParamTypes[];
+
+class BGSProcedureUseMagic : public BGSProcedureTyped<BGSProcedureBase, kProcedureUseMagicParamTypes> {
 public:
     BGSProcedureUseMagic();
     virtual ~BGSProcedureUseMagic();

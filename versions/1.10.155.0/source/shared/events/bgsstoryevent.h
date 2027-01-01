@@ -22,8 +22,8 @@ public:
     unsigned int QValue(unsigned int auiMemberIndex) const;
     BGSKeyword * QKeyword(unsigned int auiMemberIndex) const;
     TESForm * QBaseForm(unsigned int auiMemberIndex) const;
-    unsigned int QEventIndex() const;
-    unsigned int QEventID() const;
+    unsigned int QEventIndex() const { return uiIndex; }
+    unsigned int QEventID() const { return uiID; }
     unsigned int AssignNextID();
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

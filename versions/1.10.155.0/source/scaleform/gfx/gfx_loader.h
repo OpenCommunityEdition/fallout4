@@ -65,7 +65,7 @@ public:
     };
     State(Scaleform::GFx::State::StateType);
     virtual ~State();
-    Scaleform::GFx::State::StateType GetStateType() const;
+    Scaleform::GFx::State::StateType GetStateType() const { return SType; }
 protected:
     Scaleform::GFx::State::StateType SType;  // 0x10
 };
@@ -118,15 +118,15 @@ public:
         unsigned __int64 ProposedWordWrapPoint;  // 0x40
         bool UseHyphenation;  // 0x48
     };
-    virtual unsigned int GetCaps() const;
-    virtual void Translate(Scaleform::GFx::Translator::TranslateInfo * ptranslateInfo);
+    virtual unsigned int GetCaps() const { return 0; }
+    virtual void Translate(Scaleform::GFx::Translator::TranslateInfo * ptranslateInfo) {}
     virtual bool OnWordWrapping(Scaleform::GFx::Translator::LineFormatDesc *);
     virtual bool OnBidirectionalText(const wchar_t *, unsigned __int64, wchar_t *, unsigned int *, bool *);
     Translator(unsigned int);
     Translator();
     bool CanReceiveHtml() const;
     bool NeedStripNewLines() const;
-    bool HandlesCustomWordWrapping() const;
+    bool HandlesCustomWordWrapping() const { return WWMode != 0; }
     bool HandlesBidirectionalText() const;
     unsigned int WWMode;  // 0x18
 };
@@ -143,7 +143,7 @@ public:
     };
     ActionControl(unsigned int);
     void SetActionFlags(unsigned int);
-    unsigned int GetActionFlags() const;
+    unsigned int GetActionFlags() const { return ActionFlags; }
     void SetVerboseAction(bool);
     void SetActionErrorSuppress(bool);
     void SetLogRootFilenames(bool);
@@ -233,8 +233,8 @@ public:
     };
     ParseControl(unsigned int);
     void SetParseFlags(unsigned int);
-    unsigned int GetParseFlags() const;
-    bool IsVerboseParse() const;
+    unsigned int GetParseFlags() const { return ParseFlags; }
+    bool IsVerboseParse() const { return ParseFlags & 1; }
     bool IsVerboseParseShape() const;
     bool IsVerboseParseMorphShape() const;
     bool IsVerboseParseAction() const;
@@ -276,11 +276,16 @@ public:
     };
     virtual Scaleform::GFx::State::StateType GetStateType() const;
     FontPackParams();
-    void GetTextureConfig(Scaleform::GFx::FontPackParams::TextureConfig *);
+    void GetTextureConfig(Scaleform::GFx::FontPackParams::TextureConfig * ptextureConfig) {
+        ptextureConfig->NominalSize = PackTextureConfig.NominalSize;
+        ptextureConfig->PadPixels = PackTextureConfig.PadPixels;
+        ptextureConfig->TextureWidth = PackTextureConfig.TextureWidth;
+        ptextureConfig->TextureHeight = PackTextureConfig.TextureHeight;
+    }
     void SetTextureConfig(const Scaleform::GFx::FontPackParams::TextureConfig &);
-    bool GetUseSeparateTextures() const;
+    bool GetUseSeparateTextures() const { return SeparateTextures; }
     void SetUseSeparateTextures(bool);
-    int GetGlyphCountLimit() const;
+    int GetGlyphCountLimit() const { return GlyphCountLimit; }
     void SetGlyphCountLimit(int);
     float GetDrawGlyphScale(int);
     static float GetTextureGlyphMaxHeight(const Scaleform::GFx::FontResource *);
@@ -295,8 +300,8 @@ class FontCompactorParams : public Scaleform::GFx::State {
 public:
     FontCompactorParams(unsigned int, bool);
     virtual ~FontCompactorParams();
-    unsigned int GetNominalSize() const;
-    bool NeedMergeContours() const;
+    unsigned int GetNominalSize() const { return NominalSize; }
+    bool NeedMergeContours() const { return MergeContours; }
 private:
     unsigned int NominalSize;  // 0x18
     bool MergeContours;  // 0x1c
@@ -358,15 +363,15 @@ public:
         Format_Html = 32,
         Format_URL = 64,
     };
-    virtual unsigned long GetSupportedFormats();
-    virtual unsigned long GetAvailableFormats();
-    virtual bool HasFormat(Scaleform::GFx::Clipboard::Formats);
+    virtual unsigned long GetSupportedFormats() { return 0; }
+    virtual unsigned long GetAvailableFormats() { return 0; }
+    virtual bool HasFormat(Scaleform::GFx::Clipboard::Formats) { return false; }
     virtual const Scaleform::WStringBuffer & GetText();
     virtual Scaleform::Render::Text::StyledText * GetStyledText();
-    virtual bool ContainsRichText() const;
-    virtual void OnTextStore(const wchar_t *, unsigned __int64);
-    virtual void Clear();
-    virtual void ClearData(Scaleform::GFx::Clipboard::Formats);
+    virtual bool ContainsRichText() const { return pStyledText != 0; }
+    virtual void OnTextStore(const wchar_t *, unsigned __int64) {}
+    virtual void Clear() {}
+    virtual void ClearData(Scaleform::GFx::Clipboard::Formats) {}
 protected:
     void SetPlainText(const wchar_t *, unsigned __int64);
     void SetStyledText(Scaleform::Render::Text::StyledText *);
@@ -500,7 +505,7 @@ public:
 
 class StateBag : public Scaleform::GFx::FileTypeConstants {
 protected:
-    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const;
+    virtual Scaleform::GFx::StateBag * GetStateBagImpl() const { return 0; }
 public:
     virtual ~StateBag();
     virtual void SetState(Scaleform::GFx::State::StateType, Scaleform::GFx::State *);

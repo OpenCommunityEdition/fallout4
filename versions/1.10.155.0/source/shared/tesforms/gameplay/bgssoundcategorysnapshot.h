@@ -10,25 +10,25 @@ namespace BSStreamer { class ScrapStreamer; }
 class BGSSoundCategorySnapshot : public TESForm {
 public:
     struct CategoryMapTESFileHelper {
-        CategoryMapTESFileHelper(BGSSoundCategory * apCategory, float afMultiplier);
+        CategoryMapTESFileHelper(BGSSoundCategory *apCategory, float afMultiplier);
         CategoryMapTESFileHelper();
-        BGSSoundCategory * QCategoryAsForm();
-        void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
-        unsigned int uiCategoryFormID;  // 0x0
-        float fMultiplier;  // 0x4
+        BGSSoundCategory *QCategoryAsForm();
+        void LoadFrom(const BSStreamer::ScrapStreamer &arStreamer);
+        unsigned int uiCategoryFormID;
+        float fMultiplier;
     };
     BGSSoundCategorySnapshot(unsigned char aucPriority);
     BGSSoundCategorySnapshot();
     virtual ~BGSSoundCategorySnapshot();
-    float GetCategoryMult(BGSSoundCategory * apCategory) const;
-    unsigned char QPriority() const;
-    virtual bool Load(TESFile * apFile);
+    float GetCategoryMult(BGSSoundCategory *apCategory) const;
+    unsigned char QPriority() const { return ucPriority; }
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
-    static const unsigned int uiTypeID;
-    static const unsigned char ucHighestPrioritySC;
-    static const unsigned char ucLowestPrioritySC;
+    static const unsigned int uiTypeID = SCSN_ID;
+    static const unsigned char ucHighestPrioritySC = 0;
+    static const unsigned char ucLowestPrioritySC = 100;
 private:
-    BSTHashMap<BGSSoundCategory *, float, BSTDefaultScatterTable> CategoryMultM;  // 0x20
-    unsigned char ucPriority;  // 0x50
+    BSTHashMap<BGSSoundCategory *, float, BSTDefaultScatterTable> CategoryMultM;
+    unsigned char ucPriority;
 };

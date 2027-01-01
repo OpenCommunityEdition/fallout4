@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpBody_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,7 +11,7 @@ struct hknpBody_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[20];  // 0x0
+    int s_defaultOffsets[20];
 };
 
 struct hknpBodyCinfo_DefaultStruct {
@@ -23,8 +23,8 @@ struct hknpBodyCinfo_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[14];  // 0x0
-    float m_orientation[4];  // 0x38
+    int s_defaultOffsets[14];
+    float m_orientation[4];
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

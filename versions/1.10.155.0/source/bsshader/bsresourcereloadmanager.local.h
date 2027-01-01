@@ -1,7 +1,7 @@
 #pragma once
 #include "bsresource/bsresourceutil.h"
 
-namespace `anonymous-namespace' {
+namespace {
 
 class MaterialNameContext : public BSResource::NameContext {
 public:
@@ -9,4 +9,4 @@ public:
     ~MaterialNameContext();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

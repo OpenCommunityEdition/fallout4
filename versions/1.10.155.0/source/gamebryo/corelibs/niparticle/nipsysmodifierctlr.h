@@ -13,30 +13,30 @@ class NiStream;
 class NiPSysModifierCtlr : public NiSingleInterpController {
 public:
     virtual void HandleReset();
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiPSysModifierCtlr * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiPSysModifierCtlr *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
     virtual ~NiPSysModifierCtlr();
-    virtual void SetTarget(NiObjectNET * pkTarget);
-    const BSFixedString & GetModifierName() const;
-    NiPSysModifier * GetModifierPointer() const;
-    virtual const char * GetCtlrID();
-    virtual void ProcessClone(NiCloningProcess & kCloning);
-    virtual void PostLinkObject(NiStream & kStream);
+    virtual void SetTarget(NiObjectNET *pkTarget);
+    const BSFixedString &GetModifierName() const;
+    NiPSysModifier *GetModifierPointer() const { return m_pkModifier; }
+    virtual const char *GetCtlrID();
+    virtual void ProcessClone(NiCloningProcess &kCloning);
+    virtual void PostLinkObject(NiStream &kStream);
 protected:
     NiPSysModifierCtlr();
-    NiPSysModifierCtlr(const BSFixedString & kModifierName);
-    virtual bool InterpTargetIsCorrectType(NiObjectNET * pkTarget) const;
+    NiPSysModifierCtlr(const BSFixedString &kModifierName);
+    virtual bool InterpTargetIsCorrectType(NiObjectNET *pkTarget) const;
 private:
     void GetModifierPointerFromName();
-    void SetModifierName(const BSFixedString & kName);
+    void SetModifierName(const BSFixedString &kName);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    BSFixedString m_kModifierName;  // 0x50
-    NiPSysModifier * m_pkModifier;  // 0x58
+    BSFixedString m_kModifierName;
+    NiPSysModifier *m_pkModifier;
 };

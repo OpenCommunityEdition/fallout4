@@ -13,25 +13,25 @@ class NiTransform;
 
 class NiPSysVolumeEmitter : public NiPSysEmitter {
 public:
-    virtual void SetEmitterObj(NiAVObject * pkEmitterObj);
+    virtual void SetEmitterObj(NiAVObject *pkEmitterObj) { m_pkEmitterObj = pkEmitterObj; }
 protected:
     virtual void ComputeVolumeInitialPositionAndVelocity(NiTransform &, NiPoint3 &, NiPoint3 &) = 0;
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    void CopyMembers(NiPSysVolumeEmitter * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    NiAVObject * GetEmitterObj() const;
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    void CopyMembers(NiPSysVolumeEmitter *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    NiAVObject *GetEmitterObj() const { return m_pkEmitterObj; }
+    virtual void ProcessClone(NiCloningProcess &kCloning);
 protected:
     NiPSysVolumeEmitter();
-    NiPSysVolumeEmitter(const char * pcName, NiAVObject * pkEmitterObj, float fSpeed, float fSpeedVar, float fDeclination, float fDeclinationVar, float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius, float fLifeSpan, float fLifeSpanVar, float fRadiusVar);
+    NiPSysVolumeEmitter(const char *pcName, NiAVObject *pkEmitterObj, float fSpeed, float fSpeedVar, float fDeclination, float fDeclinationVar, float fPlanarAngle, float fPlanarAngleVar, NiColorA kInitialColor, float fInitialRadius, float fLifeSpan, float fLifeSpanVar, float fRadiusVar);
 public:
-    virtual void ComputeInitialPositionAndVelocity(NiPoint3 & kPosition, NiPoint3 & kVelocity);
+    virtual void ComputeInitialPositionAndVelocity(NiPoint3 &kPosition, NiPoint3 &kVelocity);
     static const NiRTTI ms_RTTI;
 protected:
-    NiAVObject * m_pkEmitterObj;  // 0x70
+    NiAVObject *m_pkEmitterObj;
 };

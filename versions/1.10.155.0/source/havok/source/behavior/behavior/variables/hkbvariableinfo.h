@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/behavior/behavior/attributes/hkbattributes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -19,12 +20,7 @@ public:
         VARIABLE_TYPE_VECTOR4,
         VARIABLE_TYPE_QUATERNION,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbVariableInfo);
     static const hkClass & staticClass();
     bool isWord() const;
     bool isQuad() const;

@@ -9,15 +9,15 @@ class NiStream;
 
 class NiAmbientLight : public NiLight {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiAmbientLight * pDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & stream);
-    virtual void LinkObject(NiStream & stream);
-    virtual bool RegisterStreamables(NiStream & stream);
-    virtual void SaveBinary(NiStream & stream);
-    virtual bool IsEqual(NiObject * pObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiAmbientLight *pDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &stream);
+    virtual void LinkObject(NiStream &stream);
+    virtual bool RegisterStreamables(NiStream &stream);
+    virtual void SaveBinary(NiStream &stream);
+    virtual bool IsEqual(NiObject *pObject);
+    static NiObject *CreateObject();
     NiAmbientLight();
     static const NiRTTI ms_RTTI;
 };

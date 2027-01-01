@@ -15,18 +15,27 @@ enum StateMachineCallbackType {
 
 class IStateMachineCallbackSingleton {
 protected:
-    virtual ~IStateMachineCallbackSingleton();
+    virtual ~IStateMachineCallbackSingleton() {}
 private:
     virtual void OnActivateImpl(const hkbContext &, const hkbStateMachine &) = 0;
     virtual void OnDeactivateImpl(const hkbContext &, const hkbStateMachine &) = 0;
 public:
-    static void OnActivate(const hkbContext &, const hkbStateMachine &);
-    static void OnDeactivate(const hkbContext &, const hkbStateMachine &);
+
+    static void OnActivate(const hkbContext &a0, const hkbStateMachine &a1) {
+        if (pInstance)
+            pInstance->OnActivateImpl(a0, a1);
+    }
+
+    static void OnDeactivate(const hkbContext &a0, const hkbStateMachine &a1) {
+        if (pInstance)
+            pInstance->OnDeactivateImpl(a0, a1);
+    }
+
 private:
     IStateMachineCallbackSingleton(const IStateMachineCallbackSingleton &);
 protected:
-    IStateMachineCallbackSingleton();
-    static void SetInstance(IStateMachineCallbackSingleton * apInstance);
+    IStateMachineCallbackSingleton() {}
+    static void SetInstance(IStateMachineCallbackSingleton * apInstance) { pInstance = apInstance; }
 private:
     IStateMachineCallbackSingleton & operator=(const IStateMachineCallbackSingleton &);
     static IStateMachineCallbackSingleton * pInstance;

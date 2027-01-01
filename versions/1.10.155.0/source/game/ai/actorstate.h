@@ -61,17 +61,17 @@ public:
     bool SetSneaking(bool abTF);
     bool GetSneaking() const;
     bool SetSwimming(bool abTF);
-    bool GetSwimming() const;
+    bool GetSwimming() const { return DoGetMoveModeBits(1024); }
     bool SetHovering(bool);
     bool GetHovering() const;
-    bool GetRunning() const;
+    bool GetRunning() const { return DoGetMoveModeBits(128); }
     bool SetJogging(bool);
-    bool GetJogging() const;
+    bool GetJogging() const { return DoGetMoveModeBits(0x1000); }
     bool SetFastWalking(bool);
-    bool GetFastWalking() const;
-    bool SetMoveMode(unsigned short asMoveMode);
+    bool GetFastWalking() const { return DoGetMoveModeBits(0x2000); }
+    bool SetMoveMode(unsigned short asMoveMode) { return DoSetMoveMode(asMoveMode); }
     bool GetMoveMode(unsigned short) const;
-    unsigned short GetMoveMode() const;
+    unsigned short GetMoveMode() const { return DoGetMoveMode(); }
     bool ClearMoveMode(unsigned short);
     unsigned short GetMoveModeForMaxSpeed(unsigned char aeSpeed);
     bool SetForceRun(bool abTF);

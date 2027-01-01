@@ -1,11 +1,11 @@
 #pragma once
+#include "bsaudio/bsaudio.h"
 #include "bscore/bstsmallarray.h"
 #include "bsresource/bsresourceid.h"
 
 class BSISoundCategory;
 class BSISoundOutputModel;
 template <class T> class BSScrapArray;
-namespace BSAudioMonitor { class Request; }
 
 class BSISoundDescriptor {
 public:

@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/behavior/physicsbridge/charactercontroller/hkbnpcharactercontroller.h"
+#include "havok/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class hkVector4f;
@@ -14,12 +15,7 @@ struct hknpCharacterRigidBodyCinfo;
 
 class hkbnpCharacterRigidBodyController : public hkbnpCharacterController {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbnpCharacterRigidBodyController);
     hkbnpCharacterRigidBodyController(const hkbnpPhysicsInterface &, hknpCharacterRigidBodyCinfo &);
     virtual void applyVelocityModifiers(const hkbContext &, const hkbGeneratorOutput &, const hkVector4f &, hkBinaryReal, float, hkVector4f &);
     virtual void integrate(const hkVector4f &, float);

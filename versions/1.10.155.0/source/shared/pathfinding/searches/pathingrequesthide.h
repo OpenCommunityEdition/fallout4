@@ -14,9 +14,9 @@ public:
     PathingRequestHide & operator=(const PathingRequestHide & aRequest);
     void SetMinHideDistance(float);
     void SetThreatLocation(const BSPathingLocation &);
-    float GetMinHideDistance() const;
-    BSPathingLocation & GetThreatLocation();
-    const BSPathingLocation & GetThreatLocation() const;
+    float GetMinHideDistance() const { return fMinHideDistance; }
+    BSPathingLocation & GetThreatLocation() { return ThreatLocation; }
+    const BSPathingLocation & GetThreatLocation() const { return ThreatLocation; }
     virtual void CopyTo(BSPathingRequest * apDest) const;
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

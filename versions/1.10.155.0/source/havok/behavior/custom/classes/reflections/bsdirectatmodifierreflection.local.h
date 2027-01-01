@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSDirectAtModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -31,4 +31,4 @@ struct BSDirectAtModifier_DefaultStruct {
     int m_snapToTargetEventId;  // 0xec
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

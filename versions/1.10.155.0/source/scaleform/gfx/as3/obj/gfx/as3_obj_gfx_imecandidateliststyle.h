@@ -15,6 +15,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_gfx {
+
+extern const Scaleform::GFx::AS3::TypeInfo IMECandidateListStyleTI;
+
+}  // namespace fl_gfx
+
 namespace Instances {
 
 namespace fl_gfx {
@@ -24,20 +30,20 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::IMECandidateListStyle SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::IMECandidateListStyle ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::IMECandidateListStyle TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_gfx::IMECandidateListStyleTI; }
 protected:
     IMECandidateListStyle(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void set_textColor(long);
-    void set_selectedTextColor(long);
-    void set_fontSize(long);
-    void set_backgroundColor(long);
-    void set_selectedBackgroundColor(long);
-    void set_indexBackgroundColor(long);
-    void set_selectedIndexBackgroundColor(long);
-    void set_readingWindowTextColor(long);
-    void set_readinwWindowBackgroundColor(long);
-    void set_readingWindowFontSize(long);
+    void set_textColor(long value) { textColor = value; }
+    void set_selectedTextColor(long value) { selectedTextColor = value; }
+    void set_fontSize(long value) { fontSize = value; }
+    void set_backgroundColor(long value) { backgroundColor = value; }
+    void set_selectedBackgroundColor(long value) { selectedBackgroundColor = value; }
+    void set_indexBackgroundColor(long value) { indexBackgroundColor = value; }
+    void set_selectedIndexBackgroundColor(long value) { selectedIndexBackgroundColor = value; }
+    void set_readingWindowTextColor(long value) { readingWindowTextColor = value; }
+    void set_readinwWindowBackgroundColor(long value) { readingWindowBackgroundColor = value; }
+    void set_readingWindowFontSize(long value) { readingWindowFontSize = value; }
     long textColor;  // 0x40
     long selectedTextColor;  // 0x44
     long fontSize;  // 0x48

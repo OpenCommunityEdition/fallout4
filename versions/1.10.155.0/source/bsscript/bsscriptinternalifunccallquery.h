@@ -27,22 +27,22 @@ public:
         TYPE_MAX,
     };
     virtual ~IFuncCallQuery();
-    virtual bool GetFunctionCallInfo(BSScript::Internal::IFuncCallQuery::CallType &, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, BSFixedString &, BSScript::Variable &, BSScrapArray<BSScript::Variable> &) const = 0;
-    void PreSave(BSScript::IVMSaveLoadInterface & arkSaveLoadInterface) const;
-    bool WriteQuery(BSStorage & arkStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface) const;
-    static bool ReadQuery(const BSStorage & akStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface, BSScript::IVirtualMachine & arkVM, bool & arbDataValid, BSTSmartPointer<BSScript::Internal::IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> & arkNewQuery);
+    virtual bool GetFunctionCallInfo(CallType &, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const = 0;
+    void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
+    bool WriteQuery(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;
+    static bool ReadQuery(const BSStorage &akStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid, BSTSmartPointer<IFuncCallQuery, BSTSmartPointerIntrusiveRefCount> &arkNewQuery);
 };
 
-class RawFuncCallQuery : public BSScript::Internal::IFuncCallQuery {
+class RawFuncCallQuery : public IFuncCallQuery {
 public:
-    RawFuncCallQuery(BSScript::Internal::IFuncCallQuery::CallType aeCallType, const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> & akObjType, const BSFixedString & asName, const BSScript::Variable & akSelf, const BSScrapArray<BSScript::Variable> & akArgs);
-    virtual bool GetFunctionCallInfo(BSScript::Internal::IFuncCallQuery::CallType & areCallType, BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> & arkObjectType, BSFixedString & arsName, BSScript::Variable & arkSelf, BSScrapArray<BSScript::Variable> & arkArguments) const;
+    RawFuncCallQuery(IFuncCallQuery::CallType aeCallType, const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &akObjType, const BSFixedString &asName, const Variable &akSelf, const BSScrapArray<Variable> &akArgs);
+    virtual bool GetFunctionCallInfo(IFuncCallQuery::CallType &areCallType, BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arkObjectType, BSFixedString &arsName, Variable &arkSelf, BSScrapArray<Variable> &arkArguments) const;
 private:
-    BSScript::Internal::IFuncCallQuery::CallType eCallType;  // 0x10
-    BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;  // 0x18
-    BSFixedString sName;  // 0x20
-    BSScript::Variable kSelf;  // 0x28
-    BSTArray<BSScript::Variable, BSTArrayHeapAllocator> kArgs;  // 0x38
+    IFuncCallQuery::CallType eCallType;
+    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;
+    BSFixedString sName;
+    Variable kSelf;
+    BSTArray<Variable, BSTArrayHeapAllocator> kArgs;
 };
 
 }  // namespace Internal

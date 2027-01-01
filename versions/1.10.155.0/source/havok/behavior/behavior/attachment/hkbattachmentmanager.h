@@ -1,4 +1,6 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -13,12 +15,7 @@ struct hkbSceneCharacters;
 
 class hkbAttachmentManager {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbAttachmentManager);
     hkbAttachmentManager(hkbPhysicsInterface *);
     ~hkbAttachmentManager();
     hkbAttachmentInstance * attach(hkbAttachmentSetup *, const hkbAttachmentTargets &);

@@ -12,14 +12,13 @@ struct hkInternalClassMember;
 class hkbStateMachineInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbStateMachineInternalState(hkFinishLoadedObjectFlag);
-    hkbStateMachineInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStateMachineInternalState);
+
+    hkbStateMachineInternalState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_activeTransitions(flag), m_transitionFlags(flag), m_wildcardTransitionFlags(flag),
+          m_delayedTransitions(flag) {}
+
+    hkbStateMachineInternalState() {}
     static const hkInternalClassMember Members[0];
     hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> m_activeTransitions;  // 0x10
     hkArray<unsigned char, hkContainerHeapAllocator> m_transitionFlags;  // 0x20

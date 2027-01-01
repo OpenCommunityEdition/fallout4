@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSLookAtModifierBoneData_DefaultStruct {
     typedef signed char _hkBool;
@@ -28,4 +28,4 @@ struct BSLookAtModifierBoneData_DefaultStruct {
     signed char m_enabled;  // 0xd9
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

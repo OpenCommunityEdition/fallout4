@@ -14,7 +14,7 @@ public:
     AsyncOperation();
     unsigned __int64 GetOperationId() const;
 protected:
-    unsigned __int64 m_operationId;  // 0x8
+    unsigned __int64 m_operationId;
 };
 
 }  // namespace _impl

@@ -3,6 +3,7 @@
 #include "bscore/bstevent.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstvalueevent.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
 
 class BSFixedString;

@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbSequence_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbSequence_DefaultStruct {
     int m_disableEventId;  // 0x40
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

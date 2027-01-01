@@ -41,37 +41,57 @@ public:
     static void KillSDM();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     bool QRestrictedKeyword() const;
     bool IsType(BGSKeyword::KeywordType aeType) const;
     virtual void InitItemImpl();
-    const char * GetDisplayName() const;
-    static BGSAttractionRule * GetAttractionRuleForKeyword(const BGSKeyword * apAttractionKeyword);
-    static unsigned short GetIndexForTypedKeyword(const BGSKeyword * apKeyword, BGSKeyword::KeywordType aeType);
-    static BGSKeyword * GetTypedKeywordByIndex(BGSKeyword::KeywordType aeType, unsigned short aIndex);
+    const char *GetDisplayName() const;
+    static BGSAttractionRule *GetAttractionRuleForKeyword(const BGSKeyword *apAttractionKeyword);
+    static unsigned short GetIndexForTypedKeyword(const BGSKeyword *apKeyword, BGSKeyword::KeywordType aeType);
+    static BGSKeyword *GetTypedKeywordByIndex(BGSKeyword::KeywordType aeType, unsigned short aIndex);
     static unsigned int QNumTypedKeywordsByIndex(BGSKeyword::KeywordType aeType);
     static void ClearTypedKeywordArrays();
     virtual bool SetFormEditorID(const char *);
-    virtual const char * GetFormEditorID() const;
-    static const unsigned int InvalidTypedKeywordIndexC;
-    static const unsigned int uiTypeID;
+    virtual const char *GetFormEditorID() const { return cFormEditorID.QString(); }
+
+    template <class Functor>
+    static void ForEachKeywordOfType(KeywordType aeType, const Functor &arFunc) {
+        if (aeType < TYPE_COUNT)
+            pTypedKeywordsA[aeType].ForEach(arFunc);
+    }
+
+    static const unsigned int InvalidTypedKeywordIndexC = 0xFFFF;
+    static const unsigned int uiTypeID = KYWD_ID;
 protected:
     static BSTArray<BGSKeyword *, BSTArrayHeapAllocator> pTypedKeywordsA[19];
 private:
-    BSFixedString cFormEditorID;  // 0x20
+    BSFixedString cFormEditorID;
 };
 
 template <int T>
 class BGSTypedKeywordValue {
 public:
-    BGSTypedKeywordValue();
-    void Clear();
-    BGSKeyword * GetKeyword() const;
-    void SetKeyword(BGSKeyword * apKeyword);
-    void Load(unsigned int auiID, TESForm * apOwner);
-    void Load(BSStreamer::ScrapStreamer & auiID, TESForm * apOwner);
-    void Load(TESFile * auiID, TESForm * apOwner);
-    void Copy(const BGSTypedKeywordValue<T> & arCopyFrom, TESForm * apOwner);
+    BGSTypedKeywordValue() { Clear(); }
+    void Clear() { KeywordIndex = BGSKeyword::InvalidTypedKeywordIndexC; }
+    BGSKeyword *GetKeyword() const { return BGSKeyword::GetTypedKeywordByIndex(static_cast<BGSKeyword::KeywordType>(T), KeywordIndex); }
+    void SetKeyword(BGSKeyword *apKeyword) { KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(apKeyword, static_cast<BGSKeyword::KeywordType>(T)); }
+    void Load(unsigned int auiID, TESForm *apOwner) {
+        BGSKeyword *pkeyword = reinterpret_cast<BGSKeyword *>(static_cast<size_t>(auiID));
+        TESForm::InitItemT(pkeyword, auiID, apOwner);
+        if (pkeyword)
+            KeywordIndex = BGSKeyword::GetIndexForTypedKeyword(pkeyword, static_cast<BGSKeyword::KeywordType>(T));
+    }
+    void Load(BSStreamer::ScrapStreamer &arStream, TESForm *apOwner) {
+        unsigned int uiid;
+        arStream >> uiid;
+        Load(uiid, apOwner);
+    }
+    void Load(TESFile *apFile, TESForm *apOwner) {
+        unsigned int uitempint = 0;
+        apFile->GetChunkData(uitempint);
+        Load(uitempint, apOwner);
+    }
+    void Copy(const BGSTypedKeywordValue<T> &arCopyFrom, TESForm *apOwner) { KeywordIndex = arCopyFrom.KeywordIndex; }
 protected:
     unsigned short KeywordIndex;
 };
@@ -79,19 +99,108 @@ protected:
 template <int T>
 class BGSTypedKeywordValueArray {
 public:
-    BGSTypedKeywordValueArray();
-    ~BGSTypedKeywordValueArray();
-    void Clear();
-    unsigned int QSize() const;
-    BGSKeyword * GetKeyword(unsigned int auiIndex) const;
-    unsigned int FindKeyword(BGSKeyword * apKeyword) const;
-    bool HasKeyword(BGSKeyword * apKeyword) const;
-    void LoadData(BSStreamer::ScrapStreamer & apFile, TESForm * apOwner);
-    void LoadData(TESFile * apFile, TESForm * apOwner);
-    void Copy(const BGSTypedKeywordValueArray<T> & arCopyFrom, TESForm * apOwner);
-    void AddKeyword(BGSKeyword * apKeyword);
-    void RemoveKeyword(BGSKeyword * apKeyword);
+    BGSTypedKeywordValueArray() {
+        pArray = 0;
+        uiSize = 0;
+    }
+    ~BGSTypedKeywordValueArray() { Clear(); }
+    void Clear() {
+        delete[] pArray;
+        pArray = 0;
+        uiSize = 0;
+    }
+    unsigned int QSize() const { return uiSize; }
+    BGSKeyword *GetKeyword(unsigned int auiIndex) const { return auiIndex < uiSize ? pArray[auiIndex].GetKeyword() : 0; }
+    unsigned int FindKeyword(BGSKeyword *apKeyword) const {
+        unsigned int uiindex = 0xFFFFFFFF;
+        for (unsigned int i = 0; i < uiSize; ++i) {
+            if (pArray[i].GetKeyword() == apKeyword) {
+                uiindex = i;
+                i = uiSize;
+            }
+        }
+        return uiindex;
+    }
+    bool HasKeyword(BGSKeyword *apKeyword) const {
+        unsigned int uiindex = FindKeyword(apKeyword);
+        return uiindex != 0xFFFFFFFF;
+    }
+    void LoadData(TESFile *apFile, TESForm *apOwner) {
+        unsigned int uidatasize = apFile->GetChunkSize();
+        uiSize = uidatasize / sizeof(unsigned int);
+        if (uiSize) {
+            pArray = new BGSTypedKeywordValue<T>[uiSize];
+            BSScrapBuffer buff(uiSize * sizeof(unsigned int));
+            unsigned int *pbuff = static_cast<unsigned int *>(buff.QBuffer());
+            apFile->GetChunkDataArray(pbuff, uiSize);
+            for (unsigned int i = 0; i < uiSize; ++i)
+                pArray[i].Load(pbuff[i], apOwner);
+        }
+    }
+    void LoadData(BSStreamer::ScrapStreamer &arStream, TESForm *apOwner) {
+        arStream >> uiSize;
+        if (uiSize) {
+            pArray = new BGSTypedKeywordValue<T>[uiSize];
+            for (unsigned int i = 0; i < uiSize; ++i) {
+                unsigned int uiid;
+                arStream >> uiid;
+                pArray[i].Load(uiid, apOwner);
+            }
+        }
+    }
+
+    // Calls aFunc(keyword) until it returns Stop.
+    template <class Functor>
+    void ForEachKeyword(const Functor &aFunc) const {
+        for (unsigned int i = 0; i < uiSize; ++i) {
+            if (aFunc(pArray[i].GetKeyword()) == BSContainer::Stop)
+                break;
+        }
+    }
+    template <class Functor>
+    void ForEachKeyword(Functor &aFunc) const {
+        for (unsigned int i = 0; i < uiSize; ++i) {
+            if (aFunc(pArray[i].GetKeyword()) == BSContainer::Stop)
+                break;
+        }
+    }
+
+    void Copy(const BGSTypedKeywordValueArray<T> &arCopyFrom, TESForm *apOwner) {
+        Clear();
+        uiSize = arCopyFrom.uiSize;
+        pArray = new BGSTypedKeywordValue<T>[uiSize];
+        for (unsigned int i = 0; i < uiSize; ++i)
+            pArray[i].Copy(arCopyFrom.pArray[i], apOwner);
+    }
+    void AddKeyword(BGSKeyword *apKeyword) {
+        if (apKeyword) {
+            if (!HasKeyword(apKeyword)) {
+                BGSTypedKeywordValue<T> *pnewarray = new BGSTypedKeywordValue<T>[uiSize + 1];
+                for (unsigned int i = 0; i < uiSize; ++i)
+                    pnewarray[i].Copy(pArray[i], 0);
+                pnewarray[uiSize].SetKeyword(apKeyword);
+                delete[] pArray;
+                pArray = pnewarray;
+                ++uiSize;
+            }
+        }
+    }
+    void RemoveKeyword(BGSKeyword *apKeyword) {
+        if (apKeyword) {
+            unsigned int uiindex = FindKeyword(apKeyword);
+            if (uiindex != 0xFFFFFFFF) {
+                BGSTypedKeywordValue<T> *pnewarray = new BGSTypedKeywordValue<T>[uiSize - 1];
+                for (unsigned int i = 0; i < uiSize; ++i) {
+                    if (i != uiindex)
+                        pnewarray[i < uiindex ? i : i - 1].Copy(pArray[i], 0);
+                }
+                delete[] pArray;
+                pArray = pnewarray;
+                --uiSize;
+            }
+        }
+    }
 protected:
-    BGSTypedKeywordValue<T> * pArray;
+    BGSTypedKeywordValue<T> *pArray;
     unsigned int uiSize;
 };

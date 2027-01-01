@@ -35,15 +35,15 @@ public:
     const IProcedureTreeItem * GetProcedureTree() const;
     bool HasNameMap() const;
     void GetNameMap(BSTSmartPointer<BGSPackageDataNameMap, BSTSmartPointerIntrusiveRefCount> & arspNameMap) const;
-    const BGSPackageDataList & QData() const;
+    const BGSPackageDataList & QData() const { return Data; }
     const TESPackage * QTemplateParent() const;
     const char * GetName(const IPackageData * apPackData) const;
     bool GetPublic(const IPackageData *) const;
     void SetName(const IPackageData * apPackData, const char * acName);
     void SetPublic(const IPackageData *, bool);
-    bool QAlwaysRecheckConditions() const;
+    bool QAlwaysRecheckConditions() const { return bAlwaysRecheckConditions; }
     bool IsVersionCurrent(unsigned int auiVersion) const;
-    unsigned int QVersion() const;
+    unsigned int QVersion() const { return iVersion; }
     virtual void SaveGame(BGSSaveFormBuffer *);
     virtual void LoadGame(BGSLoadFormBuffer *);
     void BuildKeepAnEyeOnProcedureTree();

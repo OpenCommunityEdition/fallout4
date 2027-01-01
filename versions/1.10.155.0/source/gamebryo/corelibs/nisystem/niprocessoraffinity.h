@@ -46,13 +46,13 @@ public:
         PROCESSOR_XENON_CORE_2 = 48,
         PROCESSOR_DONT_CARE = -1,
     };
-    NiProcessorAffinity(NiProcessorAffinity::Processor, unsigned int);
+    NiProcessorAffinity(Processor, unsigned int);
     NiProcessorAffinity();
     unsigned int GetAffinityMask() const;
     void SetAffinityMask(unsigned int);
-    NiProcessorAffinity::Processor GetIdealProcessor() const;
-    void SetIdealProcessor(NiProcessorAffinity::Processor);
+    Processor GetIdealProcessor() const;
+    void SetIdealProcessor(Processor);
 private:
-    NiProcessorAffinity::Processor m_eIdealProcessor;  // 0x0
-    unsigned int m_uiAffinityMask;  // 0x4
+    Processor m_eIdealProcessor;
+    unsigned int m_uiAffinityMask;
 };

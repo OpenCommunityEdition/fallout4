@@ -16,7 +16,7 @@ struct IsValidStorageType {
     static const bool bResult;
 };
 
-}  // namespace BSStorage_Internal
+}
 
 namespace BSStorageDefs {
 
@@ -29,19 +29,19 @@ enum ErrorCode {
 class StreamBuffer {
 public:
     StreamBuffer(unsigned __int64 aCapacity);
-    const unsigned char * QBuffer() const;
+    const unsigned char *QBuffer() const { return static_cast<const unsigned char *>(Buffer.QPtr()); }
     unsigned __int64 QPosition() const;
     unsigned __int64 QAvailableSize() const;
     void Reset();
-    void Write(unsigned __int64 aSize, const unsigned char * apData);
-    void WriteString(const char * apValue, bool aUseShortLength);
+    void Write(unsigned __int64 aSize, const unsigned char *apData);
+    void WriteString(const char *apValue, bool aUseShortLength);
 private:
-    unsigned __int64 Capacity;  // 0x0
-    MemoryManager::AutoScrapBuffer Buffer;  // 0x8
-    unsigned char * pHead;  // 0x10
+    unsigned __int64 Capacity;
+    MemoryManager::AutoScrapBuffer Buffer;
+    unsigned char *pHead;
 };
 
-}  // namespace BSStorageDefs
+}
 
 class BSStorage : public BSIntrusiveRefCounted {
 public:
@@ -55,17 +55,17 @@ private:
     BSStorage(const BSStorage &);
 public:
     BSStorage();
-    BSStorageDefs::ErrorCode ReadString(BSFixedString & arkValue, bool abUseShortStrLen) const;
-    BSStorageDefs::ErrorCode ReadString(BSFixedStringCS & arkValue, bool abUseShortStrLen) const;
-    BSStorageDefs::ErrorCode WriteString(const char * akValue, bool abUseShortStrLen);
+    BSStorageDefs::ErrorCode ReadString(BSFixedString &arkValue, bool abUseShortStrLen) const;
+    BSStorageDefs::ErrorCode ReadString(BSFixedStringCS &arkValue, bool abUseShortStrLen) const;
+    BSStorageDefs::ErrorCode WriteString(const char *akValue, bool abUseShortStrLen);
 protected:
     bool QUseStreamBuffer() const;
-    void SetUseStreamBuffer(bool aUse);
+    void SetUseStreamBuffer(bool aUse) { UseStreamBuffer = aUse; }
     BSStorageDefs::ErrorCode PrepareStreamBuffer(unsigned __int64 aSize);
     BSStorageDefs::ErrorCode FlushStreamBuffer();
 private:
-    BSStorage & operator=(const BSStorage &);
+    BSStorage &operator=(const BSStorage &);
 protected:
-    std::unique_ptr<BSStorageDefs::StreamBuffer, std::default_delete<BSStorageDefs::StreamBuffer> > upStreamBuffer;  // 0x10
-    bool UseStreamBuffer;  // 0x18
+    std::unique_ptr<BSStorageDefs::StreamBuffer, std::default_delete<BSStorageDefs::StreamBuffer> > upStreamBuffer;
+    bool UseStreamBuffer;
 };

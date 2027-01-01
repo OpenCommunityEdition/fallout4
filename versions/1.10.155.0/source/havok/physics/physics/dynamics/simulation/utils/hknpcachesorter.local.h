@@ -1,16 +1,16 @@
 #pragma once
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CacheInfo {
     struct CompareBodyIds {
-        unsigned int operator()(const `anonymous-namespace'::CacheInfo &, const `anonymous-namespace'::CacheInfo &);
+        unsigned int operator()(const CacheInfo &, const CacheInfo &);
     };
-    int m_linkIndex;  // 0x0
-    hknpBodyIdPair m_bodyPair;  // 0x4
-    const void * m_data;  // 0x10
+    int m_linkIndex;
+    hknpBodyIdPair m_bodyPair;
+    const void *m_data;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

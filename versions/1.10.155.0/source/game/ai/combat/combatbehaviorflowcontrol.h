@@ -93,9 +93,9 @@ protected:
 
 class ChildSelectorBase {
 public:
-    void SaveGame(BGSSaveFormBuffer *) const;
-    void LoadGame(BGSLoadFormBuffer *);
-    static bool Validate(const CombatBehaviorTreeNode *);
+    void SaveGame(BGSSaveFormBuffer *) const {}
+    void LoadGame(BGSLoadFormBuffer *) {}
+    static bool Validate(const CombatBehaviorTreeNode *) { return true; }
     static bool ValidateChildren(const CombatBehaviorTreeNode * apNode, const BSFixedString & arChildType);
 };
 
@@ -298,7 +298,7 @@ protected:
     CombatBehaviorIdle(CombatBehaviorIdle & afTime);
 public:
     CombatBehaviorIdle(float afTime);
-    void Enter();
+    void Enter() {}
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

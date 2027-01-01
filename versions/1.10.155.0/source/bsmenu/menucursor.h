@@ -12,8 +12,8 @@ class MenuCursor : public BSTSingletonSDM<MenuCursor, BSTSingletonSDMOpStaticBuf
 public:
     MenuCursor();
     virtual ~MenuCursor();
-    int QCursorX() const;
-    int QCursorY() const;
+    int QCursorX() const { return iCursorPosX; }
+    int QCursorY() const { return iCursorPosY; }
     void CenterCursor();
     void SetCursorBounds(int aiMinX, int aiMinY, int aiMaxX, int aiMaxY);
     void RefreshCursorPos();
@@ -29,12 +29,12 @@ public:
     virtual void HandleEvent(const CursorMoveEvent * apCursorEvent);
     void RegisterCursor();
     void UnregisterCursor();
-    bool QCursorsRegistered() const;
+    bool QCursorsRegistered() const { return uiRegisteredCursors > 0; }
     bool GetShouldForceOSCursor();
-    void SetGamepadCursorSpeed(float afCursorSpeed);
+    void SetGamepadCursorSpeed(float afCursorSpeed) { fGamepadCursorSpeed = afCursorSpeed; }
     void RestoreDefaultGamepadCursorSpeed();
-    void EnableGamepadCursorOverride();
-    void DisableGamepadCursorOverride();
+    void EnableGamepadCursorOverride() { _AllowGamepadCursorOverride = true; }
+    void DisableGamepadCursorOverride() { _AllowGamepadCursorOverride = false; }
 protected:
     void SetCursorPos(int aiX, int aiY);
     int iCursorPosX;  // 0x24

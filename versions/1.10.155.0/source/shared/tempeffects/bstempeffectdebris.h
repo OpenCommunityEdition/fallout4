@@ -13,18 +13,18 @@ template <class T> class BSList;
 
 class BSTempEffectDebris : public BSTempEffect {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSTempEffectDebris(TESObjectCELL * apCell, float afLifetime, const char * apFilename, TESObjectREFR * apSourceRef, const NiPoint3 & aPosition, const NiMatrix3 & aRotation, const NiPoint3 & aStartLinearVelocity, const NiPoint3 & aStartAngularVelocity, float afScale, bool bUseCache, bool abAddDebrisCount, bool ab1stPerson);
     BSTempEffectDebris();
     virtual ~BSTempEffectDebris();
     void InitHavok(TESObjectREFR * apSourceRef);
     virtual bool Update(float afTimeDelta);
-    virtual TEMP_EFFECT_TYPE GetType() const;
+    virtual TEMP_EFFECT_TYPE GetType() const { return TEMP_EFFECT_DEBRIS; }
     virtual NiAVObject * Get3D() const;
     bool GetUseDebrisCounter();
     bool GetForceDelete();
-    void SetForceDelete(bool abValue);
-    bool Q1stPerson() const;
+    void SetForceDelete(bool abValue) { bForceDelete = abValue; }
+    bool Q1stPerson() const { return b1stPerson; }
     static void AddtoDebrisCounter(BSTempEffectDebris * abDebrisObject);
     static void RemoveFromDebrisCounter(BSTempEffectDebris * abDebrisObject);
     static void LimitDebrisObjects();

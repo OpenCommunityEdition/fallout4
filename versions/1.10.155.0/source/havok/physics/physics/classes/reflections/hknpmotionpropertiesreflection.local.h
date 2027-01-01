@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpMotionProperties_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,10 +11,10 @@ struct hknpMotionProperties_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[20];  // 0x0
-    float m_gravityFactor;  // 0x50
-    float m_timeFactor;  // 0x54
-    float m_solverStabilizationSpeedThreshold;  // 0x58
+    int s_defaultOffsets[20];
+    float m_gravityFactor;
+    float m_timeFactor;
+    float m_solverStabilizationSpeedThreshold;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

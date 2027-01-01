@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/node/hkbbindable.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -12,16 +13,15 @@ struct hkInternalClassMember;
 
 class hkbJigglerGroup : public hkbBindable {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbJigglerGroup);
     static const hkClass & staticClass();
-    hkbJigglerGroup(hkFinishLoadedObjectFlag);
+    hkbJigglerGroup(hkFinishLoadedObjectFlag flag) : hkbBindable(flag), m_boneIndices(flag) {}
     hkbJigglerGroup(const hkbJigglerGroup &);
-    hkbJigglerGroup();
+
+    hkbJigglerGroup()
+        : m_mass(1.0f), m_stiffness(1e+02f), m_damping(1.0f), m_maxElongation(1.0f), m_maxCompression(0.5f), m_propagateToChildren(true),
+          m_affectSiblings(false), m_rotateBonesForSkinning(false) {}
+
     virtual ~hkbJigglerGroup();
     virtual void collectBindables(hkbBindableCollector &);
     static const hkInternalClassMember Members[0];

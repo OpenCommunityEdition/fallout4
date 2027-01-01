@@ -1,22 +1,22 @@
 #pragma once
-#include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
+class hkDataClassDict;
+class hkDataObjectDict;
 struct hkContainerHeapAllocator;
+template <class KEY, class VAL, class Allocator> class hkPointerMap;
 
 template <class T, class U, class V>
 class hkSerializeMultiMap {
 public:
     struct Value {
-        // TODO operator==: char operator==(const hkTrait::TraitBool<DEPENDENT> &)
+        HK_DECLARE_POD_TYPE();
         Value(const U &, int);
         Value();
     private:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Value);
     public:
         U value;
         int next;
@@ -24,15 +24,10 @@ public:
 protected:
     int getFreeIndex();
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSerializeMultiMap);
     hkSerializeMultiMap();
     int getFirstIndex(T) const;
-    const U & getValue(int) const;
+    const U &getValue(int) const;
     int getNextIndex(int) const;
     unsigned int insert(T, const U &);
     int addPendingValue(const U &, int);
@@ -43,7 +38,7 @@ public:
     void removeByValue(T, const U &);
     void removeKey(T);
     void changeKey(T, T);
-    hkArray<typename hkSerializeMultiMap<T, U, V>::Value, hkContainerHeapAllocator> m_valueChain;
+    hkArray<hkSerializeMultiMap<hkDataClassDict *, hkDataObjectDict *, hkPointerMap<hkDataClassDict *, int, hkContainerHeapAllocator> >::Value, hkContainerHeapAllocator> m_valueChain;
     V m_indexMap;
     int m_freeChainStart;
 };

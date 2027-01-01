@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -20,7 +21,7 @@ class hkbLayerGenerator;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 template <class T, class U, class V> class hkPointerMap;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 class hkbLayerGenerator : public hkbGenerator {
 public:
@@ -34,14 +35,9 @@ public:
             FADING_STATE_OUT,
         };
         static const hkClass & staticClass();
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LayerInternalState);
         char operator==(const hkTrait::TraitBool<1> &) const;
-        LayerInternalState(hkFinishLoadedObjectFlag);
+        LayerInternalState(hkFinishLoadedObjectFlag flag) {}
         LayerInternalState();
         static const hkInternalClassMember Members[0];
         float m_weight;  // 0x0
@@ -53,18 +49,17 @@ public:
         hkBool m_isActive;  // 0xf
     };
     typedef hkFlags<hkbLayerGenerator::LayerFlagBits, unsigned short> LayerFlags;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbLayerGenerator);
     static const hkClass & staticClass();
-    hkbLayerGenerator(hkFinishLoadedObjectFlag);
+    hkbLayerGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_layers(flag), m_layerInternalStates(flag) {}
 protected:
     hkbLayerGenerator(const hkbLayerGenerator &);
 public:
-    hkbLayerGenerator();
+
+    hkbLayerGenerator()
+        : hkbGenerator(HKB_NODE_TYPE_LAYER_GENERATOR), m_indexOfSyncMasterChild(-1),
+          m_flags(static_cast<hkbLayerGenerator::LayerFlagBits>(0)), m_numActiveLayers(0) {}
+
     virtual ~hkbLayerGenerator();
     virtual void collectBindables(hkbBindableCollector &);
     virtual void activate(const hkbContext &);

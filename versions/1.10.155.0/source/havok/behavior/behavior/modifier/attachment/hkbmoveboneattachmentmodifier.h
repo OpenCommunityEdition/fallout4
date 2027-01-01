@@ -14,16 +14,11 @@ struct hkInternalClassMember;
 
 class hkbMoveBoneAttachmentModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbMoveBoneAttachmentModifier);
     static const hkClass & staticClass();
-    hkbMoveBoneAttachmentModifier(hkFinishLoadedObjectFlag);
+    hkbMoveBoneAttachmentModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_attachment(flag), m_localFrame(flag) {}
     hkbMoveBoneAttachmentModifier(const hkbMoveBoneAttachmentModifier &);
-    hkbMoveBoneAttachmentModifier();
+    hkbMoveBoneAttachmentModifier() : hkbModifier(HKB_NODE_TYPE_MOVE_BONE_ATTACHMENT_MODIFIER), m_activateEventId(-1) {}
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void handleEvent(const hkbContext &, const hkbEvent);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

@@ -33,8 +33,8 @@ public:
     virtual void Render(BSTriShape * apGeometry, ImageSpaceEffectParam * apParam);
     virtual void Shutdown();
     static void ClearAdaptedLight();
-    static void ClearAdaptedLightNextRender();
-    static void SetUsePipboyScreenMask(bool aUseMask);
+    static void ClearAdaptedLightNextRender() { bClearAdaptedLight = 1; }
+    static void SetUsePipboyScreenMask(bool aUseMask) { UsePipboyScreenMask = aUseMask; }
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     static bool bShowDebugTextures;
     static bool bEditor;

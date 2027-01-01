@@ -56,7 +56,7 @@ public:
     bool GetCrouch() const;
     bool GetHoldFire() const;
     bool GetVolleyFire() const;
-    bool GetRepeatFire() const;
+    bool GetRepeatFire() const { return bRepeatFire; }
     unsigned short GetBurstCount() const;
     unsigned short GetVolleyShotsMin() const;
     unsigned short GetVolleyShotsMax() const;
@@ -88,7 +88,7 @@ public:
     virtual void HandleDeletedReference(TESObjectREFR * pDeletedObj);
     UseWeaponActorPackageData();
     virtual ~UseWeaponActorPackageData();
-    virtual PTYPE GetPackageType();
+    virtual PTYPE GetPackageType() { return PTYPE_USEWEAPON; }
     virtual void SaveGame(BGSSaveFormBuffer *);
     virtual void LoadGame(ActorPackageLoadFormBuffer *);
     virtual void InitLoadGame(ActorPackageLoadFormBuffer *);

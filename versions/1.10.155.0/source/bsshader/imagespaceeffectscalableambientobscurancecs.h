@@ -65,11 +65,11 @@ public:
     void ActivateDownsample2X();
     void ActivateFullResolution();
     static void Init();
-    static void SetUseAsync(bool aUseAsync);
-    static bool QUseAsync();
+    static void SetUseAsync(bool aUseAsync) { UseAsync = aUseAsync; }
+    static bool QUseAsync() { return UseAsync; }
     bool QDepthBufferRendering() const;
     void SetDepthBufferRendering(bool aValue);
-    bool QAOEnabled() const;
+    bool QAOEnabled() const { return AOEnabled; }
     void SetAOEnabled(bool aValue);
     static bool IsDownscaled;
     static bool IsEnableMovementBased;

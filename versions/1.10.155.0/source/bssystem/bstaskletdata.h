@@ -12,5 +12,5 @@ public:
     bool QTaskYield() const;
     void TaskYield();
 protected:
-    bool bYielding;  // 0x8
+    bool bYielding;
 };

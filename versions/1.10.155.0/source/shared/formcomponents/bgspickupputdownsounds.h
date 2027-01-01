@@ -13,16 +13,16 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     void Load(TESFile *);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    virtual void InitComponent(TESForm * apOwner);
-    static BGSSoundDescriptorForm * GetPickupSound(TESForm * apForm, bool abReturnDefaultIfNone);
-    BGSSoundDescriptorForm * GetPickupSound() const;
-    static BGSSoundDescriptorForm * GetPutdownSound(TESForm * apForm, bool abReturnDefaultIfNone);
-    BGSSoundDescriptorForm * GetPutdownSound() const;
-    void SetPickupSound(BGSSoundDescriptorForm * apSound);
-    void SetPutdownSound(BGSSoundDescriptorForm * apSound);
-    static const unsigned int uiComponentType;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    virtual void InitComponent(TESForm *apOwner);
+    static BGSSoundDescriptorForm *GetPickupSound(TESForm *apForm, bool abReturnDefaultIfNone);
+    BGSSoundDescriptorForm *GetPickupSound() const { return pPickupSound; }
+    static BGSSoundDescriptorForm *GetPutdownSound(TESForm *apForm, bool abReturnDefaultIfNone);
+    BGSSoundDescriptorForm *GetPutdownSound() const { return pPutdownSound; }
+    void SetPickupSound(BGSSoundDescriptorForm *apSound) { pPickupSound = apSound; }
+    void SetPutdownSound(BGSSoundDescriptorForm *apSound) { pPutdownSound = apSound; }
+    static const unsigned int uiComponentType = 'SPPC';
 private:
-    BGSSoundDescriptorForm * pPickupSound;  // 0x8
-    BGSSoundDescriptorForm * pPutdownSound;  // 0x10
+    BGSSoundDescriptorForm *pPickupSound;
+    BGSSoundDescriptorForm *pPutdownSound;
 };

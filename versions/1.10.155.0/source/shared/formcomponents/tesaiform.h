@@ -25,39 +25,50 @@ enum ACTOR_AGGRO_RADIUS {
 };
 
 struct AIDATA {
-    unsigned char cAggression;  // 0x0
-    unsigned char cConfidence;  // 0x1
-    unsigned char cEnergy;  // 0x2
-    unsigned char cMorality;  // 0x3
-    unsigned char cUnused;  // 0x4
-    unsigned char cAssistance;  // 0x5
-    bool bAggroRadius;  // 0x6
-    unsigned int uiAggroRadius[3];  // 0x8
-    bool bNoSlowApproach;  // 0x14
+    unsigned char cAggression;
+    unsigned char cConfidence;
+    unsigned char cEnergy;
+    unsigned char cMorality;
+    unsigned char cUnused;
+    unsigned char cAssistance;
+    bool bAggroRadius;
+    unsigned int uiAggroRadius[3];
+    bool bNoSlowApproach;
 };
 
 struct AIDATA_GAME {
-    unsigned int cAggression : 2;  // 0x0
-    unsigned int cConfidence : 3;  // 0x0
-    unsigned int cEnergy : 8;  // 0x0
-    unsigned int cMorality : 2;  // 0x0
-    unsigned int cUnused : 3;  // 0x0
-    unsigned int cAssistance : 2;  // 0x0
-    unsigned int bAggroRadius : 1;  // 0x0
-    unsigned short uiAggroRadius[3];  // 0x4
-    unsigned int bNoSlowApproach : 1;  // 0xc
+    unsigned int cAggression : 2;
+    unsigned int cConfidence : 3;
+    unsigned int cEnergy : 8;
+    unsigned int cMorality : 2;
+    unsigned int cUnused : 3;
+    unsigned int cAssistance : 2;
+    unsigned int bAggroRadius : 1;
+    unsigned short uiAggroRadius[3];
+    unsigned int bNoSlowApproach : 1;
 };
 
 struct OLD_AIDATA {
-    void CopyTo(AIDATA & arNewData);
-    unsigned char cAggression;  // 0x0
-    unsigned char cConfidence;  // 0x1
-    unsigned char cEnergy;  // 0x2
-    unsigned char cMorality;  // 0x3
-    unsigned char cUnused;  // 0x4
-    unsigned char cAssistance;  // 0x5
-    bool bAggroRadius;  // 0x6
-    unsigned int uiAggroRadius[3];  // 0x8
+    void CopyTo(AIDATA &arNewData) {
+        arNewData.cAggression = cAggression;
+        arNewData.cConfidence = cConfidence;
+        arNewData.cEnergy = cEnergy;
+        arNewData.cMorality = cMorality;
+        arNewData.cUnused = cUnused;
+        arNewData.cAssistance = cAssistance;
+        arNewData.bAggroRadius = bAggroRadius;
+        arNewData.uiAggroRadius[0] = uiAggroRadius[0];
+        arNewData.uiAggroRadius[1] = uiAggroRadius[1];
+        arNewData.uiAggroRadius[2] = uiAggroRadius[2];
+    }
+    unsigned char cAggression;
+    unsigned char cConfidence;
+    unsigned char cEnergy;
+    unsigned char cMorality;
+    unsigned char cUnused;
+    unsigned char cAssistance;
+    bool bAggroRadius;
+    unsigned int uiAggroRadius[3];
 };
 
 class TESAIForm : public BaseFormComponent {
@@ -67,10 +78,10 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    virtual void InitComponent(TESForm * apOwner);
-    void CopyAIData(TESAIForm * apAIForm);
-    void CopyAIPackageList(TESAIForm * apAIForm);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    virtual void InitComponent(TESForm *apOwner);
+    void CopyAIData(TESAIForm *apAIForm);
+    void CopyAIPackageList(TESAIForm *apAIForm);
     unsigned char GetAggression() const;
     void SetAggression(unsigned char acAggression, bool abAddChange);
     unsigned char GetAssistance() const;
@@ -84,27 +95,27 @@ public:
     void SetEnergy(unsigned char acEnergy, bool abAddChange);
     unsigned char QMorality() const;
     void SetMorality(unsigned char acMorality, bool abAddChange);
-    void SetAIData(AIDATA * pAIData);
+    void SetAIData(AIDATA *pAIData);
     bool HasAnAggroRadius() const;
     void SetHasAggroRadius(bool abAggro);
     bool GetNoSlowApproachAggroRadius() const;
     void SetNoSlowApproachAggroRadius(bool abSlow);
     unsigned int GetAggroRadius(unsigned int auiType) const;
     void SetAggroRadius(unsigned int auiType, unsigned int auiRadius);
-    bool HasPackage(TESPackage * apPack);
-    void AddPackage(TESPackage * apPack);
-    bool MovePackage(TESPackage * apPack, bool abDown);
-    void InsertPackageAt(TESPackage * apPack, TESPackage * apInsertAt, bool abAfter);
-    void DeletePackage(TESPackage * apPack);
+    bool HasPackage(TESPackage *apPack);
+    void AddPackage(TESPackage *apPack);
+    bool MovePackage(TESPackage *apPack, bool abDown);
+    void InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt, bool abAfter);
+    void DeletePackage(TESPackage *apPack);
     void AddFormChange(int aiChangeFlags);
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    const PackageList & QPackageList() const;
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    const PackageList &QPackageList() const { return AIPackList; }
 protected:
-    PackageList * GetPackageList();
+    PackageList *GetPackageList();
 public:
-    static const unsigned int uiComponentType;
+    static const unsigned int uiComponentType = 'FIAC';
 private:
-    AIDATA_GAME AIData;  // 0x8
-    PackageList AIPackList;  // 0x18
+    AIDATA_GAME AIData;
+    PackageList AIPackList;
 };

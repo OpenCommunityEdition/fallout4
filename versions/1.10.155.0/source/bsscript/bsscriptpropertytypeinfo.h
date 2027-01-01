@@ -19,97 +19,120 @@ public:
         WRITE_ONLY,
         READ_WRITE,
     };
-    PropertyTypeInfo(const BSFixedString & asParentObjName, const BSFixedString & asPropertyName, BSScript::TypeInfo akType, BSScript::PropertyTypeInfo::Permissions aePermissions, const BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & akGetFunc, const BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & akSetFunc, unsigned int auiAutoVarIndex, unsigned int auiUserFlags, const BSFixedString & asDocString);
-    PropertyTypeInfo(const BSScript::PropertyTypeInfo & arOther);
-    PropertyTypeInfo();
-    BSScript::PropertyTypeInfo & operator=(const BSScript::PropertyTypeInfo & arOther);
-    BSScript::TypeInfo QType() const;
-    BSScript::PropertyTypeInfo::Permissions QPermissions() const;
-    void GetGetFunction(BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & arkFunction) const;
-    void GetSetFunction(BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> & arkFunction) const;
-    bool QIsAutoProp() const;
-    unsigned int QAutoVarIndex() const;
-    unsigned int QUserFlags() const;
-    const BSFixedString & QDocString() const;
-    static const unsigned int uiInvalidAutoVarC;
+    PropertyTypeInfo(const BSFixedString &asParentObjName, const BSFixedString &asPropertyName, TypeInfo akType, Permissions aePermissions, const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &akGetFunc, const BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &akSetFunc, unsigned int auiAutoVarIndex, unsigned int auiUserFlags, const BSFixedString &asDocString)
+        : sParentObjName(asParentObjName), sPropertyName(asPropertyName), kType(akType), ePermissions(aePermissions), uiAutoVarIndex(auiAutoVarIndex),
+          uiUserFlags(auiUserFlags), sDocString(asDocString) {
+        if ((ePermissions == READ_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
+            kGetFunction = akGetFunc;
+        if ((ePermissions == WRITE_ONLY || ePermissions == READ_WRITE) && !QIsAutoProp())
+            kSetFunction = akSetFunc;
+    }
+    PropertyTypeInfo(const PropertyTypeInfo &arOther)
+        : sParentObjName(arOther.sParentObjName), sPropertyName(arOther.sPropertyName), kType(arOther.kType), ePermissions(arOther.ePermissions),
+          kGetFunction(arOther.kGetFunction), kSetFunction(arOther.kSetFunction), uiAutoVarIndex(arOther.uiAutoVarIndex), uiUserFlags(arOther.uiUserFlags),
+          sDocString(arOther.sDocString) {}
+    PropertyTypeInfo() : ePermissions(NONE), uiAutoVarIndex(uiInvalidAutoVarC), uiUserFlags(0), sDocString(BSFixedString::QEmptyString()) {}
+    PropertyTypeInfo &operator=(const PropertyTypeInfo &arOther) {
+        sParentObjName = arOther.sParentObjName;
+        sPropertyName = arOther.sPropertyName;
+        kType = arOther.kType;
+        ePermissions = arOther.ePermissions;
+        kGetFunction = arOther.kGetFunction;
+        kSetFunction = arOther.kSetFunction;
+        uiAutoVarIndex = arOther.uiAutoVarIndex;
+        uiUserFlags = arOther.uiUserFlags;
+        sDocString = arOther.sDocString;
+        return *this;
+    }
+    TypeInfo QType() const { return kType; }
+    Permissions QPermissions() const { return ePermissions; }
+    void GetGetFunction(BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &arkFunction) const;
+    void GetSetFunction(BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> &arkFunction) const;
+    bool QIsAutoProp() const { return uiAutoVarIndex != uiInvalidAutoVarC; }
+    unsigned int QAutoVarIndex() const { return uiAutoVarIndex; }
+    unsigned int QUserFlags() const { return uiUserFlags; }
+    const BSFixedString &QDocString() const { return sDocString; }
+    static const unsigned int uiInvalidAutoVarC = 0xffffffff;
 private:
-    BSFixedString sParentObjName;  // 0x0
-    BSFixedString sPropertyName;  // 0x8
-    BSScript::TypeInfo kType;  // 0x10
-    BSScript::PropertyTypeInfo::Permissions ePermissions;  // 0x18
-    BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> kGetFunction;  // 0x20
-    BSTSmartPointer<BSScript::IFunction, BSTSmartPointerIntrusiveRefCount> kSetFunction;  // 0x28
-    unsigned int uiAutoVarIndex;  // 0x30
-    unsigned int uiUserFlags;  // 0x34
-    BSFixedString sDocString;  // 0x38
+    BSFixedString sParentObjName;
+    BSFixedString sPropertyName;
+    TypeInfo kType;
+    Permissions ePermissions;
+    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> kGetFunction;
+    BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount> kSetFunction;
+    unsigned int uiAutoVarIndex;
+    unsigned int uiUserFlags;
+    BSFixedString sDocString;
 };
 
 namespace Internal {
 
-class AutoPropGetFunction : public BSScript::IFunction {
+class AutoPropGetFunction : public IFunction {
 protected:
-    AutoPropGetFunction(const BSScript::Internal::AutoPropGetFunction &);
+    AutoPropGetFunction(const AutoPropGetFunction &);
 public:
-    AutoPropGetFunction(const BSFixedString & asObjName, const BSFixedString & asPropName, const BSScript::TypeInfo & akType, unsigned int auiVarIndex);
-    virtual const BSFixedString & GetName() const;
-    virtual const BSFixedString & GetObjectTypeName() const;
-    virtual const BSFixedString & GetStateName() const;
-    virtual BSScript::TypeInfo GetReturnType() const;
+    AutoPropGetFunction(const BSFixedString &asObjName, const BSFixedString &asPropName, const TypeInfo &akType, unsigned int auiVarIndex)
+        : sObjName(asObjName), sPropName(asPropName), kRetType(akType), uiVarIndex(auiVarIndex) {}
+    virtual const BSFixedString &GetName() const;
+    virtual const BSFixedString &GetObjectTypeName() const;
+    virtual const BSFixedString &GetStateName() const;
+    virtual TypeInfo GetReturnType() const;
     virtual unsigned int GetParamCount() const;
-    virtual void GetParam(unsigned int, BSFixedString &, BSScript::TypeInfo &) const;
+    virtual void GetParam(unsigned int, BSFixedString &, TypeInfo &) const;
     virtual unsigned int GetStackFrameSize() const;
     virtual bool GetIsNative() const;
     virtual bool GetIsStatic() const;
     virtual bool GetIsEmpty() const;
-    virtual BSScript::IFunction::FunctionType GetFunctionType() const;
+    virtual IFunction::FunctionType GetFunctionType() const;
     virtual unsigned int GetUserFlags() const;
-    virtual const BSFixedString & GetDocString() const;
-    virtual void InsertLocals(BSScript::StackFrame &) const;
-    virtual BSScript::IFunction::CallResult Call(const BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> & apStack, BSScript::ErrorLogger & arkErrorLogger, BSScript::Internal::VirtualMachine & arkVM, bool abInScriptTasklet) const;
-    virtual const BSFixedString & GetSourceFilename() const;
+    virtual const BSFixedString &GetDocString() const;
+    virtual void InsertLocals(StackFrame &) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM, bool abInScriptTasklet) const;
+    virtual const BSFixedString &GetSourceFilename() const;
     virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const;
     virtual bool GetVarNameForStackIndex(unsigned int, BSFixedString &) const;
     virtual bool CanBeCalledFromTasklets() const;
     virtual void SetCallableFromTasklets(bool abTaskletCallable);
 protected:
-    BSScript::Internal::AutoPropGetFunction & operator=(const BSScript::Internal::AutoPropGetFunction &);
-    BSFixedString sObjName;  // 0x10
-    BSFixedString sPropName;  // 0x18
-    BSScript::TypeInfo kRetType;  // 0x20
-    unsigned int uiVarIndex;  // 0x28
+    AutoPropGetFunction &operator=(const AutoPropGetFunction &);
+    BSFixedString sObjName;
+    BSFixedString sPropName;
+    TypeInfo kRetType;
+    unsigned int uiVarIndex;
 };
 
-class AutoPropSetFunction : public BSScript::IFunction {
+class AutoPropSetFunction : public IFunction {
 protected:
-    AutoPropSetFunction(const BSScript::Internal::AutoPropSetFunction &);
+    AutoPropSetFunction(const AutoPropSetFunction &);
 public:
-    AutoPropSetFunction(const BSFixedString & asObjName, const BSFixedString & asPropName, const BSScript::TypeInfo & akType, unsigned int auiVarIndex);
-    virtual const BSFixedString & GetName() const;
-    virtual const BSFixedString & GetObjectTypeName() const;
-    virtual const BSFixedString & GetStateName() const;
-    virtual BSScript::TypeInfo GetReturnType() const;
+    AutoPropSetFunction(const BSFixedString &asObjName, const BSFixedString &asPropName, const TypeInfo &akType, unsigned int auiVarIndex)
+        : sObjName(asObjName), sPropName(asPropName), kParamType(akType), uiVarIndex(auiVarIndex) {}
+    virtual const BSFixedString &GetName() const;
+    virtual const BSFixedString &GetObjectTypeName() const;
+    virtual const BSFixedString &GetStateName() const;
+    virtual TypeInfo GetReturnType() const;
     virtual unsigned int GetParamCount() const;
-    virtual void GetParam(unsigned int auiParam, BSFixedString & arsParamName, BSScript::TypeInfo & arkParamType) const;
+    virtual void GetParam(unsigned int auiParam, BSFixedString &arsParamName, TypeInfo &arkParamType) const;
     virtual unsigned int GetStackFrameSize() const;
     virtual bool GetIsNative() const;
     virtual bool GetIsStatic() const;
     virtual bool GetIsEmpty() const;
-    virtual BSScript::IFunction::FunctionType GetFunctionType() const;
+    virtual IFunction::FunctionType GetFunctionType() const;
     virtual unsigned int GetUserFlags() const;
-    virtual const BSFixedString & GetDocString() const;
-    virtual void InsertLocals(BSScript::StackFrame &) const;
-    virtual BSScript::IFunction::CallResult Call(const BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> & apStack, BSScript::ErrorLogger & arkErrorLogger, BSScript::Internal::VirtualMachine & arkVM, bool abInScriptTasklet) const;
-    virtual const BSFixedString & GetSourceFilename() const;
+    virtual const BSFixedString &GetDocString() const;
+    virtual void InsertLocals(StackFrame &) const;
+    virtual IFunction::CallResult Call(const BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &apStack, ErrorLogger &arkErrorLogger, VirtualMachine &arkVM, bool abInScriptTasklet) const;
+    virtual const BSFixedString &GetSourceFilename() const;
     virtual bool TranslateIPToLineNumber(unsigned int, unsigned int &) const;
-    virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString & arsVariableName) const;
+    virtual bool GetVarNameForStackIndex(unsigned int auiIndex, BSFixedString &arsVariableName) const;
     virtual bool CanBeCalledFromTasklets() const;
     virtual void SetCallableFromTasklets(bool abTaskletCallable);
 protected:
-    BSScript::Internal::AutoPropSetFunction & operator=(const BSScript::Internal::AutoPropSetFunction &);
-    BSFixedString sObjName;  // 0x10
-    BSFixedString sPropName;  // 0x18
-    BSScript::TypeInfo kParamType;  // 0x20
-    unsigned int uiVarIndex;  // 0x28
+    AutoPropSetFunction &operator=(const AutoPropSetFunction &);
+    BSFixedString sObjName;
+    BSFixedString sPropName;
+    TypeInfo kParamType;
+    unsigned int uiVarIndex;
 };
 
 }  // namespace Internal

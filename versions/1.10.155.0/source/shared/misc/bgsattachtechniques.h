@@ -16,14 +16,14 @@ struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
     virtual void Clear();
     void SetObject(TESObjectREFR *);
     TESObjectREFR * QObject() const;
-    void SetRace(TESRace * apRace);
-    TESRace * QRace() const;
-    void SetHavokWorld(bhkWorld * apWorld);
-    bhkWorld * QHavokWorld() const;
-    void SetCollisionGroup(unsigned int auiGroup);
-    unsigned int QCollisionGroup() const;
+    void SetRace(TESRace *apRace) { pRace = apRace; }
+    TESRace *QRace() const { return pRace; }
+    void SetHavokWorld(bhkWorld *apWorld) { pHavokWorld = apWorld; }
+    bhkWorld *QHavokWorld() const { return pHavokWorld; }
+    void SetCollisionGroup(unsigned int auiGroup) { uiCollisionGroup = auiGroup; }
+    unsigned int QCollisionGroup() const { return uiCollisionGroup; }
     void SetTechniqueSuffix(const BSFixedString & arSuffix);
-    const BSFixedString & QTechniqueSuffix() const;
+    const BSFixedString &QTechniqueSuffix() const { return TechniqueSuffix; }
 protected:
     TESObjectREFR * pObject;  // 0x20
     TESRace * pRace;  // 0x28

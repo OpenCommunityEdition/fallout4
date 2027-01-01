@@ -1,15 +1,11 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkImage;
 class hkIstream;
 
 class hkTgaImageDecoder {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static hkImage * load(hkIstream &);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkTgaImageDecoder);
+    static hkImage *load(hkIstream &);
 };

@@ -9,7 +9,7 @@ class hknpRagdoll;
 template <class T> class NiPointer;
 template <class T> struct BSTScatterTableDefaultHashPolicy;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ContactListenerData {
     ContactListenerData();
@@ -19,4 +19,4 @@ struct ContactListenerData {
     hkBitField ManifoldProcessedFlagSet;  // 0x40
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

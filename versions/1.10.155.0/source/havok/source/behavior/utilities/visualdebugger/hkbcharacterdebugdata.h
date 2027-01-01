@@ -1,7 +1,11 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/common/geometryutilities/mesh/hkmeshbody.h"
+#include "havok/source/animation/animation/rig/hkaboneattachment.h"
+#include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -15,35 +19,20 @@ struct hkContainerHeapAllocator;
 class hkbCharacterDebugData : public hkReferencedObject {
 public:
     struct MeshBodyIdPair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MeshBodyIdPair);
         unsigned __int64 m_id;  // 0x0
         hkRefPtr<hkMeshBody> m_mesh;  // 0x8
         hkStringPtr m_filename;  // 0x10
         hkStringPtr m_meshName;  // 0x18
     };
     struct AttachmentIdPair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(AttachmentIdPair);
         unsigned __int64 m_id;  // 0x0
         hkRefPtr<hkaBoneAttachment> m_attachment;  // 0x8
         hkStringPtr m_filename;  // 0x10
         hkStringPtr m_attachmentName;  // 0x18
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterDebugData);
     hkbCharacterDebugData(hkbCharacter *);
     virtual ~hkbCharacterDebugData();
     void loadSkins(hkbSkinLoader *);

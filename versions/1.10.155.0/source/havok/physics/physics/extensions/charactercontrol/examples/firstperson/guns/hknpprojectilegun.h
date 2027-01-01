@@ -1,9 +1,10 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpfirstpersongun.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -27,13 +28,8 @@ public:
     };
     virtual void onDestroy(hknpWorld *);
     virtual void onHit(hknpWorld *, const hknpContactImpulseEvent *);
-    virtual void onUpdate(hknpWorld *, float);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    virtual void onUpdate(hknpWorld *, float) {}
+    HK_DECLARE_CLASS_ALLOCATOR(hknpGunProjectile);
     hknpGunProjectile(hknpProjectileGun *, hknpBodyId);
     virtual ~hknpGunProjectile();
     bool isDestroyed() const;
@@ -41,37 +37,32 @@ public:
     bool wasHit() const;
     void clearHit();
     hknpBodyId getRigidBodyId() const;
-    float getExistenceTime() const;
+    float getExistenceTime() const { return m_existenceTime; }
     bool isHitListening();
     void setHitListening(hknpWorld *, bool);
     void addToWorld(hknpWorld *);
     void removeFromWorld(hknpWorld *);
     void update(hknpWorld *, float);
-    hknpProjectileGun * getGun() const;
+    hknpProjectileGun *getGun() const;
     static void flyTrue(hknpWorld *, hknpBodyId, float, float);
 private:
     void _destroyBody(hknpWorld *);
 protected:
-    hkFlags<hknpGunProjectile::Flags, unsigned char> m_flags;  // 0x10
-    hknpBodyId m_bodyId;  // 0x14
-    float m_existenceTime;  // 0x18
-    hknpProjectileGun * m_gun;  // 0x20
+    hkFlags<Flags, unsigned char> m_flags;
+    hknpBodyId m_bodyId;
+    float m_existenceTime;
+    hknpProjectileGun *m_gun;
 };
 
 class hknpProjectileGun : public hknpFirstPersonGun {
 public:
-    virtual void onGunFired(hknpWorld *, const hkTransformf &);
+    virtual void onGunFired(hknpWorld *, const hkTransformf &) {}
     virtual void onUpdate(float, hknpWorld *, hknpBodyId, const hkTransformf &, bool, bool);
 protected:
     virtual void destroyAgedProjectiles(float);
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpProjectileGun);
+    static const hkClass &staticClass();
     hknpProjectileGun(hkFinishLoadedObjectFlag);
     hknpProjectileGun(hknpWorld *);
     virtual ~hknpProjectileGun();
@@ -84,13 +75,13 @@ protected:
     void removeDestroyedProjectiles();
     void updateProjectiles(float);
     void clearHitProjectiles();
-    hknpGunProjectile * getFirstActiveProjectile() const;
+    hknpGunProjectile *getFirstActiveProjectile() const;
     void addProjectile(hknpWorld *, hknpGunProjectile *);
 public:
-    static const hkInternalClassMember Members[0];
-    int m_maxProjectiles;  // 0x40
-    float m_reloadTime;  // 0x44
-    float m_reload;  // 0x48
-    hkArray<hknpGunProjectile *, hkContainerHeapAllocator> m_projectiles;  // 0x50
-    hknpWorld * m_npWorld;  // 0x60
+    static const hkInternalClassMember Members[];
+    int m_maxProjectiles;
+    float m_reloadTime;
+    float m_reload;
+    hkArray<hknpGunProjectile *, hkContainerHeapAllocator> m_projectiles;
+    hknpWorld *m_npWorld;
 };

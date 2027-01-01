@@ -10,12 +10,12 @@ class TESBoundObject;
 class TESObjectREFR;
 class ValidateAndAddToObjectListFunctor;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindEvalContext {
     FindEvalContext(Actor &, PackageTarget &, BGSPackageDataObjectList &, bool, bool, const IAIWorldLocation &);
 private:
-    `anonymous-namespace'::FindEvalContext & operator=(const `anonymous-namespace'::FindEvalContext &);
+    FindEvalContext & operator=(const FindEvalContext &);
 public:
     Actor & rActor;  // 0x0
     PackageTarget & rPackageTarget;  // 0x8
@@ -25,13 +25,13 @@ public:
     const IAIWorldLocation & rLocation;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class ValidateAndAddToObjectListFunctor {
     ValidateAndAddToObjectListFunctor(const ValidateAndAddToObjectListFunctor & arContext);
 public:
     ValidateAndAddToObjectListFunctor(const Actor & arActor, TESObjectREFR * apCandidateRef, PackageTarget & arPackTarget, BGSPackageDataObjectList & arObjectList);
-    ValidateAndAddToObjectListFunctor(const `anonymous-namespace'::FindEvalContext & arContext);
+    ValidateAndAddToObjectListFunctor(const FindEvalContext & arContext);
     BSContainer::ForEachResult operator()(const BGSInventoryItem & arItem);
     bool ValidateAndAddToObjectList(TESBoundObject * apObj, bool abWorn);
     void SetStopAfterFirstFind(bool abSetting);

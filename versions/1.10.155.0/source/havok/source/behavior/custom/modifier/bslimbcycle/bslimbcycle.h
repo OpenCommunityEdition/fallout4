@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -20,15 +21,14 @@ struct hkInternalClassMember;
 
 class BSLimbCycleModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSLimbCycleModifier);
     static const hkClass & staticClass();
     BSLimbCycleModifier(const BSLimbCycleModifier &);
-    BSLimbCycleModifier(hkFinishLoadedObjectFlag);
+
+    BSLimbCycleModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_limbBoneIndexA(flag), m_EventCycleLeft(flag), m_EventCycleRight(flag), m_EventCycleReset(flag),
+          m_boneChainIndexA(flag) {}
+
     BSLimbCycleModifier();
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

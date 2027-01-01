@@ -20,6 +20,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo TextFormatTI;
+
+}  // namespace fl_text
+
 namespace Instances {
 
 namespace fl_text {
@@ -67,7 +73,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::TextFormat SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::TextFormat ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::TextFormat TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::TextFormatTI; }
 protected:
     TextFormat(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;

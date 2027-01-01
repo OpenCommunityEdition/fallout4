@@ -18,7 +18,7 @@ public:
     virtual BSShaderMaterial * GetDefault() const;
     virtual unsigned int GetType() const;
     void LoadTextures(bool abCheckHD);
-    BSGraphics::TextureAddressMode QClampMode() const;
+    BSGraphics::TextureAddressMode QClampMode() const { return static_cast<BSGraphics::TextureAddressMode>(ucTextureClampMode); }
     float GetLightingInfluence() const;
     static void CreateDefault();
     static void DestroyDefault();

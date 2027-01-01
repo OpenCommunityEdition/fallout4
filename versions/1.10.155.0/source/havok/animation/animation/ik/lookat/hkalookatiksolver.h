@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 
@@ -8,13 +9,8 @@ class hkQsTransformf;
 class hkaLookAtIkSolver : public hkReferencedObject {
 public:
     struct Setup {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        Setup();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Setup);
+        Setup() {}
         hkVector4f m_fwdLS;  // 0x0
         hkVector4f m_eyePositionLS;  // 0x10
         hkVector4f m_limitAxisMS;  // 0x20
@@ -27,12 +23,7 @@ public:
         float m_limitAngleRight;  // 0xc
         hkVector4f m_upAxisMS;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaLookAtIkSolver);
     static hkBool solve(const hkaLookAtIkSolver::Setup &, const hkVector4f &, float, hkQsTransformf &, const hkaLookAtIkSolver::RangeLimits *);
     static void cartesianFromSpherical(hkVector4f &);
     static void sphericalFromCartesian(hkVector4f &);

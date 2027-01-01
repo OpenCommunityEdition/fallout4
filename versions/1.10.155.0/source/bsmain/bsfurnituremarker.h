@@ -31,14 +31,18 @@ public:
     BSFurnitureMarker();
     ~BSFurnitureMarker();
     const BSFurnitureMarker & operator=(const BSFurnitureMarker & aRhs);
-    const NiPoint3 & QPosition() const;
-    void SetPosition(const NiPoint3 & aPosition);
-    float QHeading() const;
-    void SetHeading(float afHeading);
-    BGSKeyword * QActorMustHaveKeyword() const;
-    void SetActorMustHaveKeyword(BGSKeyword * apKeyword);
-    unsigned int QAllowedAnimations() const;
-    void SetAllowedAnimations(unsigned int aAllowedAnimations);
+    const NiPoint3 & QPosition() const { return Position; }
+    void SetPosition(const NiPoint3 & aPosition) {
+        Position.x = aPosition.x;
+        Position.y = aPosition.y;
+        Position.z = aPosition.z;
+    }
+    float QHeading() const { return Heading; }
+    void SetHeading(float afHeading) { Heading = afHeading; }
+    BGSKeyword * QActorMustHaveKeyword() const { return pActorMustHaveKeyword; }
+    void SetActorMustHaveKeyword(BGSKeyword * apKeyword) { pActorMustHaveKeyword = apKeyword; }
+    unsigned int QAllowedAnimations() const { return AllowedAnimations; }
+    void SetAllowedAnimations(unsigned int aAllowedAnimations) { AllowedAnimations = aAllowedAnimations; }
     void LoadBinary(NiStream & aStream);
     void SaveBinary(NiStream & aStream);
 private:
@@ -58,7 +62,7 @@ struct BSFurnitureMarkerSaveStruct {
 
 class BSFurnitureMarkerNode : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BSFurnitureMarkerNode * pDest, NiCloningProcess & aCloneData);
     virtual void LoadBinary(NiStream & aStream);
@@ -73,8 +77,8 @@ public:
     const BSFurnitureMarker & GetMarker(unsigned int auiMarker) const;
     void AddMarker(const BSFurnitureMarker & aMarker);
     static BSFurnitureMarkerNode * FindBSFurnitureMarkerNode(NiObjectNET * apObject);
-    static const BSFixedString & GetTag();
-    virtual bool KeepForExport() const;
+    static const BSFixedString & GetTag() { return TagS; }
+    virtual bool KeepForExport() const { return true; }
     static const NiRTTI ms_RTTI;
 private:
     static const BSFixedString TagS;

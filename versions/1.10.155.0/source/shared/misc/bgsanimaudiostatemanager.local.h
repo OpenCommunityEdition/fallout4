@@ -10,7 +10,7 @@ template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class AnimSoundEntry : public BSIntrusiveRefCounted {
 public:
@@ -28,4 +28,4 @@ public:
     void StopAllSounds();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

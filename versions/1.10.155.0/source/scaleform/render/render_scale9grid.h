@@ -53,8 +53,8 @@ struct Scale9GridTess {
     };
     typedef Scaleform::ArrayStaticBuffPOD<Scaleform::Render::Scale9GridTess::TmpVertexType, 72, 2> TmpVertices;
     Scale9GridTess(Scaleform::MemoryHeap *, const Scaleform::Render::Scale9GridInfo &, const Scaleform::Render::Rect<float> &, const Scaleform::Render::Matrix2x4<float> &, const Scaleform::Render::Matrix2x4<float> &);
-    unsigned int GetVertexCount() const;
-    Scaleform::Render::Image9GridVertex * GetVertices();
+    unsigned int GetVertexCount() const { return VerCount; }
+    Scaleform::Render::Image9GridVertex * GetVertices() { return Vertices; }
     unsigned int GetIndexCount() const;
     unsigned short * GetIndices();
 private:

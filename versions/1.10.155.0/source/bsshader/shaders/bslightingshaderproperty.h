@@ -26,7 +26,7 @@ template <class T, class U> class BSTArray;
 
 class BSLightingShaderProperty : public BSShaderProperty {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSLightingShaderProperty * pDest, NiCloningProcess & arCloneData);
     static NiObject * CreateObject();
@@ -89,7 +89,7 @@ public:
     void SetWetnessControl_ScreenSpaceReflection(bool abWetnessControl_ScreenSpaceReflection);
     void SetSpecularColor(const NiColor & akColor);
     void SetSpecularColorScale(float afScale);
-    void SetEmitColorScale(float afScale);
+    void SetEmitColorScale(float afScale) { fEmitColorScale = afScale; }
     void SetRefractionPower(float afRefractionPower);
     void SetRootName(const BSFixedString & afRootName);
     void SetParallaxOccMaxPasses(unsigned int);
@@ -100,14 +100,14 @@ public:
     void SetRimLightPower(float afPower);
     void SetBackLightPower(float afPower);
     NiColor GetEmitColor() const;
-    NiColor * QEmitColorPtr() const;
-    float QEmitColorScale() const;
+    NiColor * QEmitColorPtr() const { return pEmitColor; }
+    float QEmitColorScale() const { return fEmitColorScale; }
     virtual const BSFixedString & GetRootName() const;
     void SetEmitColor(const NiColor & akColor);
     void ReplaceEmitColor(NiColor * apColor);
     static void SetRefractionRecurse(NiAVObject * apObject, bool abEnable, float afRefractionPower, bool abTinted);
     float QSpecularLODFade() const;
-    float QEnvmapLODFade() const;
+    float QEnvmapLODFade() const { return fEnvmapLODFade; }
     static void SetSpecularLODFadeStart(float);
     static void SetSpecularLODFadeEnd(float);
     static void SetEnvmapLODFadeStart(float);
@@ -116,11 +116,21 @@ public:
     static void SetDecalLODFadeEnd(float);
     static void SetEyeEnvmapLODEnd(float);
     const D3DXMATRIX & QModelSpaceProjection() const;
-    const NiColorA & QProjectedUVParams() const;
-    void SetProjectedUVParams(const NiColorA & akParams);
-    const NiColorA & QProjectedUVColor() const;
-    void SetProjectedUVColor(const NiColorA & akColor);
-    void SetForcedDarkness(float afDarkness);
+    const NiColorA & QProjectedUVParams() const { return kProjectedUVParams; }
+    void SetProjectedUVParams(const NiColorA & akParams) {
+        kProjectedUVParams.r = akParams.r;
+        kProjectedUVParams.g = akParams.g;
+        kProjectedUVParams.b = akParams.b;
+        kProjectedUVParams.a = akParams.a;
+    }
+    const NiColorA & QProjectedUVColor() const { return kProjectedUVColor; }
+    void SetProjectedUVColor(const NiColorA & akColor) {
+        kProjectedUVColor.r = akColor.r;
+        kProjectedUVColor.g = akColor.g;
+        kProjectedUVColor.b = akColor.b;
+        kProjectedUVColor.a = akColor.a;
+    }
+    void SetForcedDarkness(float afDarkness) { fForcedDarkness = afDarkness; }
     float QForcedDarkness() const;
     unsigned int DetermineBaseTechnique(BSGeometry * apGeom) const;
     virtual unsigned int DetermineUtilityShaderDecl() const;
@@ -134,8 +144,8 @@ public:
     unsigned int QDebugTintIndex() const;
     const NiColor & QDebugTintColor() const;
     void SetDebugTintIndex(unsigned int);
-    const unsigned short QStencilRef() const;
-    void SetStencilRef(unsigned short auiValue);
+    const unsigned short QStencilRef() const { return uiStencilRef; }
+    void SetStencilRef(unsigned short auiValue) { uiStencilRef = auiValue; }
     void UpdateStencilRef(unsigned short auiValue);
     virtual bool AcceptsEffectData() const;
     virtual int ForEachTexture(BSShaderProperty::ForEachVisitor & arVisitor);
@@ -143,7 +153,7 @@ public:
     BSLightingShaderMaterialBase * QWritableLightingShaderMaterial();
     unsigned int ComputeCRC32(NiAlphaProperty * apAlphaProperty) const;
 protected:
-    virtual unsigned int GetMaterialType() const;
+    virtual unsigned int GetMaterialType() const { return 2; }
 private:
     virtual void DoClearRenderPasses();
 public:

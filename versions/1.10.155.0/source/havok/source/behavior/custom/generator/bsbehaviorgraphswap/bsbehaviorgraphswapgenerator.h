@@ -12,17 +12,12 @@ struct hkInternalClassMember;
 
 class BSBehaviorGraphSwapGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSBehaviorGraphSwapGenerator);
     static const hkClass & staticClass();
 private:
     BSBehaviorGraphSwapGenerator(const BSBehaviorGraphSwapGenerator &);
 public:
-    BSBehaviorGraphSwapGenerator(hkFinishLoadedObjectFlag);
+    BSBehaviorGraphSwapGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
     BSBehaviorGraphSwapGenerator();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

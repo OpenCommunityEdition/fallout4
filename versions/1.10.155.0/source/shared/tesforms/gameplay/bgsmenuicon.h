@@ -8,5 +8,5 @@ class BGSMenuIcon : public TESForm, public TESIcon {
 public:
     BGSMenuIcon();
     virtual ~BGSMenuIcon();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
 };

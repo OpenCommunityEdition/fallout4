@@ -22,17 +22,12 @@ public:
         None,
         WeaponGrip,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSAlignBoneModifier);
     static const hkClass & staticClass();
 protected:
     BSAlignBoneModifier(const BSAlignBoneModifier &);
 public:
-    BSAlignBoneModifier(hkFinishLoadedObjectFlag);
+    BSAlignBoneModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_targetName(flag) {}
     BSAlignBoneModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

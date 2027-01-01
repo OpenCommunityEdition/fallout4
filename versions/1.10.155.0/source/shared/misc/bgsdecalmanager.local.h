@@ -14,7 +14,7 @@ class NiRTTI;
 template <class T> class NiPointer;
 namespace BSDeferredDecal { class BSDFDecal; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSTempEffectScreenSpaceDecal : public BSTempEffect {
 public:
@@ -40,12 +40,12 @@ public:
 };
 
 class DoAddDecal {
-    DoAddDecal(const `anonymous-namespace'::DoAddDecal &);
+    DoAddDecal(const DoAddDecal &);
 public:
     DoAddDecal(DECAL_CREATION_DATA &, bool, unsigned int);
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
-    `anonymous-namespace'::DoAddDecal & operator=(const `anonymous-namespace'::DoAddDecal &);
+    DoAddDecal & operator=(const DoAddDecal &);
     DECAL_CREATION_DATA & rDecalData;  // 0x0
     unsigned int uiSkinnedDecalsThisFrame;  // 0x8
     unsigned int uiCurrTriIndex;  // 0xc
@@ -58,4 +58,4 @@ struct RemoveTempDecalNodeFunctor {
     BSContainer::ForEachResult operator()(const NiPointer<BGSDecalNode> &, bool &) const;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

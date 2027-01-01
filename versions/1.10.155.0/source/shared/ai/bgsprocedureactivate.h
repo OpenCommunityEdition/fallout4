@@ -25,7 +25,9 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace AttachReference { struct Event; }
 
-class BGSProcedureActivate : public BGSProcedureTyped<BGSProcedureBase, &kProcedureActivateParamTypes> {
+extern const BGSProcedureParamInfo kProcedureActivateParamTypes[];
+
+class BGSProcedureActivate : public BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes> {
 public:
     BGSProcedureActivate();
     virtual ~BGSProcedureActivate();

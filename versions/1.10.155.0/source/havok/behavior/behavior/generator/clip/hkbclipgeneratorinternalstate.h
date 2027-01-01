@@ -13,14 +13,9 @@ struct hkInternalClassMember;
 class hkbClipGeneratorInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbClipGeneratorInternalState(hkFinishLoadedObjectFlag);
-    hkbClipGeneratorInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbClipGeneratorInternalState);
+    hkbClipGeneratorInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_echos(flag) {}
+    hkbClipGeneratorInternalState() {}
     static const hkInternalClassMember Members[0];
     hkQsTransformf m_extractedMotion;  // 0x10
     hkArray<hkbClipGenerator::Echo, hkContainerHeapAllocator> m_echos;  // 0x40

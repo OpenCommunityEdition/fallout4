@@ -1,5 +1,10 @@
 #pragma once
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/animation/animation/animation/hkaanimationbinding.h"
+#include "havok/source/animation/animation/deform/skinning/hkameshbinding.h"
+#include "havok/source/animation/animation/rig/hkaboneattachment.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
 class hkClass;
@@ -16,14 +21,12 @@ template <class T> class hkRefPtr;
 
 class hkaAnimationContainer : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaAnimationContainer);
     static const hkClass & staticClass();
-    hkaAnimationContainer(hkFinishLoadedObjectFlag);
+
+    hkaAnimationContainer(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_skeletons(flag), m_animations(flag), m_bindings(flag), m_attachments(flag), m_skins(flag) {}
+
     hkaAnimationContainer(const hkaAnimationContainer &);
     hkaAnimationContainer();
     hkaAnimationContainer & operator=(const hkaAnimationContainer &);

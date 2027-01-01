@@ -10,7 +10,7 @@ class TESFile;
 class PathingStreamMasterFileRead : public BSPathingStreamRead {
     PathingStreamMasterFileRead(const PathingStreamMasterFileRead &);
 public:
-    PathingStreamMasterFileRead(char * apBuffer, TESFile * apFile);
+    PathingStreamMasterFileRead(char *apBuffer, TESFile *apFile) : pPointer(apBuffer), pFile(apFile) {}
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
 private:

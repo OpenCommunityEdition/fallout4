@@ -23,7 +23,9 @@ public:
     void QueueMe();
     virtual void Finish();
     virtual void Cancel(BS_TASK_STATE, void *);
-    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * GetPromotedRefsArray();
+    BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * GetPromotedRefsArray() {
+        return &PromotedRefsArray;
+    }
     virtual void GenerateKey();
 protected:
     BSTArray<UnloadedRefData, BSTArrayHeapAllocator> RefDataArray;  // 0x40

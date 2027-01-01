@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/cloth/cloth/job/hcljob.h"
 #include "havok/source/cloth/cloth/operator/hcloperatortype.h"
 
@@ -9,14 +10,9 @@ struct hclClothRunTimeSequence;
 
 struct hclClothRunTimeSequence {
     struct Entry {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Entry);
         Entry(const hclOperator *, const hclClothInstance *);
-        Entry();
+        Entry() : m_operator(0), m_operatorTypeAndFlags(0) {}
         const hclOperator * getOperator() const;
         hclOperatorType getOperatorType() const;
         unsigned int spuElfsSupported() const;
@@ -24,24 +20,14 @@ struct hclClothRunTimeSequence {
         const hclOperator * m_operator;  // 0x0
         unsigned int m_operatorTypeAndFlags;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclClothRunTimeSequence);
     hclClothRunTimeSequence(const hclOperatorExecutionData &);
     hclClothRunTimeSequence::Entry m_entries[100];  // 0x0
     unsigned int m_numEntries;  // 0x640
 };
 
 struct hclOperatorSequenceJob : public hclJob {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclOperatorSequenceJob);
     hclOperatorSequenceJob(const hclOperatorExecutionData &);
     int m_currentOperator;  // 0x40
     const hclClothRunTimeSequence * m_runtimeSequence;  // 0x48

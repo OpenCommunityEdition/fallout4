@@ -16,84 +16,84 @@ namespace BSScript { class IVirtualMachine; class Variable; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
-class AttachAshPileFunctor : public GameScript::DelayFunctor {
-    AttachAshPileFunctor(const GameScript::`anonymous-namespace'::AttachAshPileFunctor &);
+class AttachAshPileFunctor : public DelayFunctor {
+    AttachAshPileFunctor(const AttachAshPileFunctor &);
 public:
     AttachAshPileFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &, TESBoundObject *, BSScript::IVirtualMachine *, unsigned int);
     AttachAshPileFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::AttachAshPileFunctor & operator=(const GameScript::`anonymous-namespace'::AttachAshPileFunctor &);
+    AttachAshPileFunctor &operator=(const AttachAshPileFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;  // 0x10
-    TESBoundObject * pAshObject;  // 0x18
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x20
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;
+    TESBoundObject *pAshObject;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-class ResurrectFunctor : public GameScript::DelayFunctor {
-    ResurrectFunctor(const GameScript::`anonymous-namespace'::ResurrectFunctor &);
+class ResurrectFunctor : public DelayFunctor {
+    ResurrectFunctor(const ResurrectFunctor &);
 public:
     ResurrectFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
     ResurrectFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::ResurrectFunctor & operator=(const GameScript::`anonymous-namespace'::ResurrectFunctor &);
+    ResurrectFunctor &operator=(const ResurrectFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;  // 0x10
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x18
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTargetActor;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-class MoveToPackLocFunctor : public GameScript::DelayFunctor {
-    MoveToPackLocFunctor(const GameScript::`anonymous-namespace'::MoveToPackLocFunctor &);
+class MoveToPackLocFunctor : public DelayFunctor {
+    MoveToPackLocFunctor(const MoveToPackLocFunctor &);
 public:
     MoveToPackLocFunctor(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSScript::IVirtualMachine *, unsigned int);
     MoveToPackLocFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::MoveToPackLocFunctor & operator=(const GameScript::`anonymous-namespace'::MoveToPackLocFunctor &);
+    MoveToPackLocFunctor &operator=(const MoveToPackLocFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hkActorToMove;  // 0x10
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x18
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hkActorToMove;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SetSubGraphFloatVariableFunctor {
 private:
-    SetSubGraphFloatVariableFunctor(const GameScript::`anonymous-namespace'::`anonymous-namespace'::SetSubGraphFloatVariableFunctor &);
+    SetSubGraphFloatVariableFunctor(const SetSubGraphFloatVariableFunctor &);
 public:
     SetSubGraphFloatVariableFunctor(const BSFixedString &, float);
     BSContainer::ForEachResult operator()(BSAnimationGraphManager &);
 private:
-    GameScript::`anonymous-namespace'::`anonymous-namespace'::SetSubGraphFloatVariableFunctor & operator=(const GameScript::`anonymous-namespace'::`anonymous-namespace'::SetSubGraphFloatVariableFunctor &);
-    AnimationSystemUtils::SetGraphVariableFunctor<float> SetVariableFunctor;  // 0x0
+    SetSubGraphFloatVariableFunctor &operator=(const SetSubGraphFloatVariableFunctor &);
+    AnimationSystemUtils::SetGraphVariableFunctor<float> SetVariableFunctor;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

@@ -1,41 +1,32 @@
 #pragma once
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 struct hkSurfaceConstraintInfo;
 struct hkSurfaceConstraintInteraction;
 
 struct hkSurfaceConstraintInfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkVector4f m_plane;  // 0x0
-    hkVector4f m_velocity;  // 0x10
-    float m_staticFriction;  // 0x20
-    float m_extraUpStaticFriction;  // 0x24
-    float m_extraDownStaticFriction;  // 0x28
-    float m_dynamicFriction;  // 0x2c
-    int m_priority;  // 0x30
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSurfaceConstraintInfo);
+    hkVector4f m_plane;
+    hkVector4f m_velocity;
+    float m_staticFriction;
+    float m_extraUpStaticFriction;
+    float m_extraDownStaticFriction;
+    float m_dynamicFriction;
+    int m_priority;
 };
 
 struct hkSimplexSolverInput {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSimplexSolverInput);
     hkSimplexSolverInput();
-    hkVector4f m_position;  // 0x0
-    hkVector4f m_velocity;  // 0x10
-    hkVector4f m_maxSurfaceVelocity;  // 0x20
-    hkVector4f m_upVector;  // 0x30
-    float m_deltaTime;  // 0x40
-    float m_minDeltaTime;  // 0x44
-    hkSurfaceConstraintInfo * m_constraints;  // 0x48
-    int m_numConstraints;  // 0x50
+    hkVector4f m_position;
+    hkVector4f m_velocity;
+    hkVector4f m_maxSurfaceVelocity;
+    hkVector4f m_upVector;
+    float m_deltaTime;
+    float m_minDeltaTime;
+    hkSurfaceConstraintInfo *m_constraints;
+    int m_numConstraints;
 };
 
 struct hkSurfaceConstraintInteraction {
@@ -44,28 +35,18 @@ struct hkSurfaceConstraintInteraction {
         HK_STATUS_3D_FAILURE,
         HK_STATUS_2D_FAILURE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    unsigned char m_touched;  // 0x0
-    unsigned char m_stopped;  // 0x1
-    float m_surfaceTime;  // 0x4
-    float m_penaltyDistance;  // 0x8
-    hkSurfaceConstraintInteraction::hkStatus m_status;  // 0xc
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSurfaceConstraintInteraction);
+    unsigned char m_touched;
+    unsigned char m_stopped;
+    float m_surfaceTime;
+    float m_penaltyDistance;
+    hkStatus m_status;
 };
 
 struct hkSimplexSolverOutput {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkVector4f m_position;  // 0x0
-    hkVector4f m_velocity;  // 0x10
-    float m_deltaTime;  // 0x20
-    hkSurfaceConstraintInteraction * m_planeInteractions;  // 0x28
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSimplexSolverOutput);
+    hkVector4f m_position;
+    hkVector4f m_velocity;
+    float m_deltaTime;
+    hkSurfaceConstraintInteraction *m_planeInteractions;
 };

@@ -18,7 +18,16 @@ struct BSPathingFaceTarget {
     BSPathingFaceTarget(const NiPoint3 & arPoint, float afToleranceCCW, float afToleranceCW, bool abHeadingOnly);
     BSPathingFaceTarget(const BSPathingFaceTarget &);
     BSPathingFaceTarget();
-    const BSPathingFaceTarget & operator=(const BSPathingFaceTarget & arTarget);
+    const BSPathingFaceTarget & operator=(const BSPathingFaceTarget & arTarget) {
+        eType = arTarget.eType;
+        fAngle = arTarget.fAngle;
+        Point.x = arTarget.Point.x;
+        Point.y = arTarget.Point.y;
+        Point.z = arTarget.Point.z;
+        fAngleToleranceCCW = arTarget.fAngleToleranceCCW;
+        fAngleToleranceCW = arTarget.fAngleToleranceCW;
+        return *this;
+    }
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     bool HasFaceTarget() const;

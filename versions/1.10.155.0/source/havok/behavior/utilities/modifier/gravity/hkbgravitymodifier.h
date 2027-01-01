@@ -10,14 +10,9 @@ struct hkInternalClassMember;
 
 class hkbGravityModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbGravityModifier);
     static const hkClass & staticClass();
-    hkbGravityModifier(hkFinishLoadedObjectFlag);
+    hkbGravityModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
     hkbGravityModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

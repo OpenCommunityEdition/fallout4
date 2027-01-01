@@ -7,23 +7,24 @@ namespace _detail {
 
 class UgcPageFilterInfo {
 public:
-    UgcPageFilterInfo(bnet::UgcType::Sort sort, bnet::UgcType::Order order, int page, int resultCount);
-    UgcPageFilterInfo(bnet::UgcType::Sort, int, int);
-    bnet::UgcType::Sort GetSort() const;
-    void SetSort(bnet::UgcType::Sort);
-    bnet::UgcType::Order GetOrder() const;
-    void SetOrder(bnet::UgcType::Order);
+    UgcPageFilterInfo(UgcType::Sort sort, UgcType::Order order, int page, int resultCount)
+        : m_sort(sort), m_order(order), m_page(page), m_resultCount(resultCount) {}
+    UgcPageFilterInfo(UgcType::Sort, int, int);
+    UgcType::Sort GetSort() const;
+    void SetSort(UgcType::Sort);
+    UgcType::Order GetOrder() const;
+    void SetOrder(UgcType::Order);
     int GetPage() const;
     void SetPage(int);
     int GetResultCount() const;
     void SetResultCount(int);
 protected:
-    ~UgcPageFilterInfo();
+    ~UgcPageFilterInfo() {  }
 private:
-    bnet::UgcType::Sort m_sort;  // 0x0
-    bnet::UgcType::Order m_order;  // 0x4
-    int m_page;  // 0x8
-    int m_resultCount;  // 0xc
+    UgcType::Sort m_sort;
+    UgcType::Order m_order;
+    int m_page;
+    int m_resultCount;
 };
 
 }  // namespace _detail

@@ -2,6 +2,7 @@
 #include "bscore/bscoretypes.h"
 #include "game/ai/processlists.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/misc/handlemanager.h"
 
 class Actor;
 class ActorTargetCheck;

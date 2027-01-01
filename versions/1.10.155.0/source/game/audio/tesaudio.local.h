@@ -5,6 +5,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstset.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bssystem/bstsmartpointer.h"
@@ -38,17 +39,17 @@ namespace MainStatus { struct StageEvent; }
 namespace TESAudio { namespace DuckingMgmt { class InstancedIni; }}
 namespace TESAudio { namespace VoiceCategoryMgmt { class DuckingModeManager; }}
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct KillEmAll {
 private:
-    KillEmAll(const `anonymous-namespace'::KillEmAll &);
+    KillEmAll(const KillEmAll &);
     KillEmAll();
 public:
     KillEmAll(bool);
     void operator()(unsigned int, BSSoundHandle *);
 private:
-    `anonymous-namespace'::KillEmAll & operator=(const `anonymous-namespace'::KillEmAll &);
+    KillEmAll & operator=(const KillEmAll &);
 public:
     bool bFadeEmOut;  // 0x0
 };
@@ -59,13 +60,13 @@ struct RegionSoundIDMatch {
 
 struct NotInRegionFinder {
 private:
-    NotInRegionFinder(const `anonymous-namespace'::NotInRegionFinder &);
+    NotInRegionFinder(const NotInRegionFinder &);
     NotInRegionFinder();
 public:
     NotInRegionFinder(const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> *);
     BSContainer::ForEachResult operator()(unsigned int, BSSoundHandle *);
 private:
-    `anonymous-namespace'::NotInRegionFinder & operator=(const `anonymous-namespace'::NotInRegionFinder &);
+    NotInRegionFinder & operator=(const NotInRegionFinder &);
 public:
     BSScrapArray<unsigned int> SoundIDArray;  // 0x0
     const BSTArray<TESRegionSound *, BSTArrayHeapAllocator> * pRegionSoundsA;  // 0x20
@@ -107,7 +108,7 @@ public:
     CellAcousticSpaceListener();
 private:
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent &, BSTEventSource<BGSActorCellEvent> *);
-    `anonymous-namespace'::CellAcousticSpaceListener::LAST_CELL_TYPE eLastCell;  // 0x8
+    CellAcousticSpaceListener::LAST_CELL_TYPE eLastCell;  // 0x8
 };
 
 namespace MenuModeHandler {
@@ -156,20 +157,20 @@ class TESAudioInitialLoadListener : public BSTEventSink<MainStatus::StageEvent> 
 };
 
 class ChildMarkerSet : public BSIntrusiveRefCounted {
-    ChildMarkerSet(const `anonymous-namespace'::ChildMarkerSet &);
+    ChildMarkerSet(const ChildMarkerSet &);
 public:
     ChildMarkerSet();
 private:
-    `anonymous-namespace'::ChildMarkerSet & operator=(const `anonymous-namespace'::ChildMarkerSet &);
+    ChildMarkerSet & operator=(const ChildMarkerSet &);
 public:
     BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> Data;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace TESAudio {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SnapshotEntry {
     const BGSSoundCategorySnapshot * pSnapForm;  // 0x0
@@ -177,7 +178,7 @@ struct SnapshotEntry {
 };
 
 struct SnapshotCompareFunctor {
-    bool operator()(const TESAudio::`anonymous-namespace'::SnapshotEntry &, const TESAudio::`anonymous-namespace'::SnapshotEntry &);
+    bool operator()(const SnapshotEntry &, const SnapshotEntry &);
 };
 
 struct SnapTransitionData {
@@ -185,7 +186,7 @@ struct SnapTransitionData {
     float fDesiredMult;  // 0x4
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace VoiceCategoryMgmt {
 
@@ -283,21 +284,21 @@ private:
 
 }  // namespace DuckingMgmt
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RepeaterData : public BSIntrusiveRefCounted {
-    RepeaterData(const TESAudio::`anonymous-namespace'::RepeaterData &);
+    RepeaterData(const TESAudio::RepeaterData &);
 public:
     RepeaterData(const TESSound &, float);
     ~RepeaterData();
 private:
-    TESAudio::`anonymous-namespace'::RepeaterData & operator=(const TESAudio::`anonymous-namespace'::RepeaterData &);
+    TESAudio::RepeaterData & operator=(const TESAudio::RepeaterData &);
 public:
     BSSoundHandle CurrSound;  // 0x4
     const TESSound & rSoundBase;  // 0x10
     float Countdown;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace TESAudio

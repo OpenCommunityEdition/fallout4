@@ -11,8 +11,8 @@ public:
     const Scaleform::String & GetGrouping() const;
     unsigned long GetGroupSeparator() const;
     unsigned long GetDecimalSeparator() const;
-    unsigned long GetPositiveSign() const;
-    unsigned long GetNegativeSign() const;
+    unsigned long GetPositiveSign() const { return PositiveSign; }
+    unsigned long GetNegativeSign() const { return NegativeSign; }
     unsigned long GetExponentialSign() const;
 protected:
     void SetEnglishName(const Scaleform::String &);

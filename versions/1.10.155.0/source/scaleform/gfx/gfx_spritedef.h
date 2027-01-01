@@ -17,38 +17,42 @@ namespace GFx {
 
 class SpriteDef : public Scaleform::GFx::TimelineIODef {
 public:
-    virtual float GetWidth() const;
-    virtual float GetHeight() const;
+    virtual float GetWidth() const { return 1.0f; }
+    virtual float GetHeight() const { return 1.0f; }
     virtual float GetFrameRate() const;
     virtual Scaleform::Render::Rect<float> GetFrameRect() const;
-    virtual unsigned int GetLoadingFrame() const;
+    virtual unsigned int GetLoadingFrame() const { return LoadingFrame; }
     virtual unsigned int GetSWFFlags() const;
-    virtual unsigned int GetTagCount() const;
+    virtual unsigned int GetTagCount() const { return 0; }
     virtual unsigned long GetFileBytes() const;
     virtual const char * GetFileURL() const;
     SpriteDef(Scaleform::GFx::MovieDataDef *);
     virtual ~SpriteDef();
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::Sprite; }
     void InitEmptyClipDef();
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::ResourceId);
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
-    virtual unsigned int GetFrameCount() const;
+    virtual unsigned int GetFrameCount() const { return FrameCount; }
     virtual unsigned int GetVersion() const;
-    virtual bool GetLabeledFrame(const char *, unsigned int *, bool) const;
-    virtual const Scaleform::String * GetFrameLabel(unsigned int, unsigned int *) const;
+    virtual bool GetLabeledFrame(const char * pstr, unsigned int * pint, bool value) const {
+        return Scaleform::GFx::MovieDataDef::TranslateFrameString(NamedFrames, pstr, pint, value);
+    }
+    virtual const Scaleform::String * GetFrameLabel(unsigned int index, unsigned int * pint) const {
+        return Scaleform::GFx::MovieDataDef::TranslateNumberToFrameString(NamedFrames, index, pint);
+    }
     virtual Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> * GetFrameLabels(unsigned int, Scaleform::Array<Scaleform::String, 2, Scaleform::ArrayDefaultPolicy> *) const;
     virtual void AddFrameName(const Scaleform::String &, Scaleform::GFx::LogState *);
     virtual void SetLoadingPlaylistFrame(const Scaleform::GFx::TimelineDef::Frame &, Scaleform::GFx::LogState *);
     virtual const Scaleform::GFx::TimelineDef::Frame GetPlaylist(int) const;
-    virtual bool GetInitActions(Scaleform::GFx::TimelineDef::Frame *, int) const;
-    virtual unsigned int GetResourceTypeCode() const;
+    virtual bool GetInitActions(Scaleform::GFx::TimelineDef::Frame *, int) const { return false; }
+    virtual unsigned int GetResourceTypeCode() const { return 0x8400; }
     void SetScale9Grid(const Scaleform::Render::Rect<float> &);
     Scaleform::Render::Rect<float> GetScale9Grid() const;
     bool HasScale9Grid() const;
-    bool HasSpecialFrames() const;
-    bool HasFrame_up() const;
-    bool HasFrame_down() const;
-    bool HasFrame_over() const;
+    bool HasSpecialFrames() const { return (Flags & 0x7) != 0; }
+    bool HasFrame_up() const { return Flags & 1; }
+    bool HasFrame_down() const { return (Flags >> 1) & 1; }
+    bool HasFrame_over() const { return (Flags >> 2) & 1; }
 private:
     Scaleform::GFx::MovieDataDef * pMovieDef;  // 0x20
     Scaleform::StringHashLH<unsigned int, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF> > NamedFrames;  // 0x28
@@ -109,7 +113,9 @@ public:
     };
     Scaleform::GFx::TimelineSnapshot::SnapshotElement * FindDepth(int, unsigned __int64 *);
 private:
-    static int DepthLess(int, const Scaleform::GFx::TimelineSnapshot::SnapshotElement *);
+    static int DepthLess(int value, const Scaleform::GFx::TimelineSnapshot::SnapshotElement * psnapshotElement) {
+        return value < psnapshotElement->Depth;
+    }
 public:
     TimelineSnapshot(Scaleform::GFx::TimelineSnapshot::DirectionType, Scaleform::MemoryHeap *, Scaleform::GFx::InteractiveObject *);
     ~TimelineSnapshot();

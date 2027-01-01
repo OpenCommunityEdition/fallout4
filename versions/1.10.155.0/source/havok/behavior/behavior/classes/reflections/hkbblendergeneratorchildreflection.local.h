@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbBlenderGeneratorChild_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbBlenderGeneratorChild_DefaultStruct {
     float m_worldFromModelWeight;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

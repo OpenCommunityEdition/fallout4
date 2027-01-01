@@ -10,11 +10,15 @@ public:
     MovementParameters(const float afMaxSpeedC, const float afAccelerationC, const float afDecelerationC, const NiPoint3 & arMaxRotationSpeedMultC, const float afAngleAccelerationC);
     MovementParameters();
     virtual ~MovementParameters();
-    virtual float GetMaxSpeed() const;
-    virtual float GetAcceleration() const;
-    virtual float GetDeceleration() const;
-    virtual void GetRotationSpeedMult(NiPoint3 & arRotationSpeedMult) const;
-    virtual float GetAngleAcceleration() const;
+    virtual float GetMaxSpeed() const { return fMaxSpeed; }
+    virtual float GetAcceleration() const { return fAcceleration; }
+    virtual float GetDeceleration() const { return fDeceleration; }
+    virtual void GetRotationSpeedMult(NiPoint3 & arRotationSpeedMult) const {
+        arRotationSpeedMult.x = MaxRotationSpeedMult.x;
+        arRotationSpeedMult.y = MaxRotationSpeedMult.y;
+        arRotationSpeedMult.z = MaxRotationSpeedMult.z;
+    }
+    virtual float GetAngleAcceleration() const { return fAngleAcceleration; }
     void SetParameters(const float afMaxSpeedC, const float afAccelerationC, const float afDecelerationC, const NiPoint3 & arMaxRotationSpeedMultC, const float afAngleAccelerationC);
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();

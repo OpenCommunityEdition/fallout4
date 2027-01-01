@@ -45,7 +45,7 @@ template <class T, class U, int V> class BSTObjectArena;
 template <class T, class U> class BSPointerHandle;
 template <class T, class U> class BSPointerHandleManagerInterface;
 template <class T, class U> class BSTArray;
-template <class T, class U> class BSTSet;
+template <class T, template <class> class HashPolicy> class BSTSet;
 template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
@@ -73,7 +73,7 @@ struct Item {
 
 }  // namespace Workshop
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct HasLinkedChildRefr {
     HasLinkedChildRefr(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >);
@@ -84,13 +84,13 @@ struct HasLinkedChildRefr {
 
 struct SnappedReferencePointStatus {
     SnappedReferencePointStatus();
-    bool operator==(const `anonymous-namespace'::SnappedReferencePointStatusEnum &) const;
-    bool operator!=(const `anonymous-namespace'::SnappedReferencePointStatusEnum &) const;
-    `anonymous-namespace'::SnappedReferencePointStatusEnum Status;  // 0x0
+    bool operator==(const SnappedReferencePointStatusEnum &) const;
+    bool operator!=(const SnappedReferencePointStatusEnum &) const;
+    SnappedReferencePointStatusEnum Status;  // 0x0
     BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> spFoundSnapPoint;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace SplineUtils {
 

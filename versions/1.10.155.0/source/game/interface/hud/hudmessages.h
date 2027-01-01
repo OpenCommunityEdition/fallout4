@@ -3,6 +3,7 @@
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudevents.h"
 
 class CanDisplayNextHUDMessage;
 class HUDMessageDisplayDataEvent;

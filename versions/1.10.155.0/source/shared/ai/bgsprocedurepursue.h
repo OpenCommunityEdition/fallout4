@@ -6,7 +6,9 @@ class BGSProcessContext;
 class BGSVisitProceduresInitActorLocation;
 class IProcedureTreeExecState;
 
-class BGSProcedurePursue : public BGSProcedureTyped<BGSProcedureBase, &kProcedurePursueParamTypes> {
+extern const BGSProcedureParamInfo kProcedurePursueParamTypes[];
+
+class BGSProcedurePursue : public BGSProcedureTyped<BGSProcedureBase, kProcedurePursueParamTypes> {
 public:
     virtual unsigned int GetNumParamsExpected() const;
     virtual IProcedureTreeExecState * CreateExecState() const;

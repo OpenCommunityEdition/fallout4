@@ -17,6 +17,6 @@ public:
     virtual void ForcePathFailure() = 0;
     IMovementSetGoal();
     virtual ~IMovementSetGoal();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

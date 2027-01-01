@@ -21,18 +21,18 @@ public:
     BGSMovementType();
     virtual ~BGSMovementType();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    static void LoadMaxSpeeds(TESFile * apFile, Movement::MaxSpeeds & arSpeeds);
-    const Movement::TypeData & QMovementTypeData() const;
-    const BSFixedString & QTypeName() const;
-    const Movement::MaxSpeeds & QDefaultMaxSpeeds() const;
-    float QFloatHeight() const;
-    float QFlightAngleGain() const;
-    static BGSMovementType * GetMovementTypeFromID(const BSFixedString & aTypeName);
-    static BGSMovementType * GetDefaultMovementType(BGSMovementType::BaseMoveType aeType);
-    static const char * pBaseMoveTypeNames[4];
+    static void LoadMaxSpeeds(TESFile *apFile, Movement::MaxSpeeds &arSpeeds);
+    const Movement::TypeData &QMovementTypeData() const;
+    const BSFixedString &QTypeName() const;
+    const Movement::MaxSpeeds &QDefaultMaxSpeeds() const { return MovementTypeData.DefaultData; }
+    float QFloatHeight() const { return MovementTypeData.fFloatHeight; }
+    float QFlightAngleGain() const { return MovementTypeData.fFlightAngleGain; }
+    static BGSMovementType *GetMovementTypeFromID(const BSFixedString &aTypeName);
+    static BGSMovementType *GetDefaultMovementType(BGSMovementType::BaseMoveType aeType);
+    static const char *pBaseMoveTypeNames[4];
 protected:
     static BSTHashMap<BSFixedString, BGSMovementType *, BSTDefaultScatterTable> MovementTypeMap;
-    Movement::TypeData MovementTypeData;  // 0x20
+    Movement::TypeData MovementTypeData;
 };

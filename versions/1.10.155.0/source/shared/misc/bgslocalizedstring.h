@@ -59,7 +59,7 @@ public:
     BGSLocalizedStrings::ScrapStringBuffer & operator=(BGSLocalizedStrings::ScrapStringBuffer && amBuffer);
     const char * QString() const;
     char * QBufPtr() const;
-    void SetStartOffset(unsigned int aOffsetChars);
+    void SetStartOffset(unsigned int aOffsetChars) { Offset = aOffsetChars; }
 private:
     MemoryManager::AutoScrapBuffer Buffer;  // 0x0
     unsigned __int64 Offset;  // 0x8

@@ -11,30 +11,20 @@ struct hkInternalClassMember;
 
 class hkbEventPayload : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEventPayload);
     static const hkClass & staticClass();
-    hkbEventPayload(hkFinishLoadedObjectFlag);
+    hkbEventPayload(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
 protected:
-    hkbEventPayload();
+    hkbEventPayload() {}
 public:
     static const hkInternalClassMember Members[0];
 };
 
 class hkbRealEventPayload : public hkbEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbRealEventPayload);
     static const hkClass & staticClass();
-    hkbRealEventPayload(hkFinishLoadedObjectFlag);
+    hkbRealEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag) {}
     hkbRealEventPayload();
     static const hkInternalClassMember Members[0];
     float m_data;  // 0x10
@@ -42,14 +32,9 @@ public:
 
 class hkbIntEventPayload : public hkbEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbIntEventPayload);
     static const hkClass & staticClass();
-    hkbIntEventPayload(hkFinishLoadedObjectFlag);
+    hkbIntEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag) {}
     hkbIntEventPayload();
     static const hkInternalClassMember Members[0];
     int m_data;  // 0x10
@@ -57,29 +42,19 @@ public:
 
 class hkbStringEventPayload : public hkbEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStringEventPayload);
     static const hkClass & staticClass();
-    hkbStringEventPayload(hkFinishLoadedObjectFlag);
-    hkbStringEventPayload();
+    hkbStringEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag), m_data(flag) {}
+    hkbStringEventPayload() {}
     static const hkInternalClassMember Members[0];
     hkStringPtr m_data;  // 0x10
 };
 
 class hkbNamedEventPayload : public hkbEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNamedEventPayload);
     static const hkClass & staticClass();
-    hkbNamedEventPayload(hkFinishLoadedObjectFlag);
+    hkbNamedEventPayload(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag), m_name(flag) {}
     hkbNamedEventPayload();
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
@@ -87,14 +62,9 @@ public:
 
 class hkbNamedRealEventPayload : public hkbNamedEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNamedRealEventPayload);
     static const hkClass & staticClass();
-    hkbNamedRealEventPayload(hkFinishLoadedObjectFlag);
+    hkbNamedRealEventPayload(hkFinishLoadedObjectFlag flag) : hkbNamedEventPayload(flag) {}
     hkbNamedRealEventPayload();
     static const hkInternalClassMember Members[0];
     float m_data;  // 0x18
@@ -102,14 +72,9 @@ public:
 
 class hkbNamedIntEventPayload : public hkbNamedEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNamedIntEventPayload);
     static const hkClass & staticClass();
-    hkbNamedIntEventPayload(hkFinishLoadedObjectFlag);
+    hkbNamedIntEventPayload(hkFinishLoadedObjectFlag flag) : hkbNamedEventPayload(flag) {}
     hkbNamedIntEventPayload();
     static const hkInternalClassMember Members[0];
     int m_data;  // 0x18
@@ -117,14 +82,9 @@ public:
 
 class hkbNamedStringEventPayload : public hkbNamedEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNamedStringEventPayload);
     static const hkClass & staticClass();
-    hkbNamedStringEventPayload(hkFinishLoadedObjectFlag);
+    hkbNamedStringEventPayload(hkFinishLoadedObjectFlag flag) : hkbNamedEventPayload(flag), m_data(flag) {}
     hkbNamedStringEventPayload();
     static const hkInternalClassMember Members[0];
     hkStringPtr m_data;  // 0x18
@@ -132,14 +92,9 @@ public:
 
 class hkbEventPayloadList : public hkbEventPayload {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEventPayloadList);
     static const hkClass & staticClass();
-    hkbEventPayloadList(hkFinishLoadedObjectFlag);
+    hkbEventPayloadList(hkFinishLoadedObjectFlag flag) : hkbEventPayload(flag), m_payloads(flag) {}
     hkbEventPayloadList();
     virtual ~hkbEventPayloadList();
     static const hkInternalClassMember Members[0];

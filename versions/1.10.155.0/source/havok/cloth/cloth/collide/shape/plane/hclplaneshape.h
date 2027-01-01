@@ -11,14 +11,9 @@ struct hkInternalClassMember;
 
 class hclPlaneShape : public hclShape {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclPlaneShape);
     static const hkClass & staticClass();
-    hclPlaneShape(hkFinishLoadedObjectFlag);
+    hclPlaneShape(hkFinishLoadedObjectFlag flag) : hclShape(flag) {}
     hclPlaneShape(const hkVector4f &);
     const hkVector4f & getPlaneEquation() const;
     hclPlaneShape * createTransformedShape(const hkTransformf &, hclShape::hclShapeBufferStorage &) const;

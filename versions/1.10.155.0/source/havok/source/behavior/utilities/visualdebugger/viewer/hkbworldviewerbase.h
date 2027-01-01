@@ -20,12 +20,7 @@ public:
     virtual void showCharacter(hkbCharacter *);
     virtual void hideCharacter(hkbCharacter *);
     virtual bool isVisible(hkbCharacter *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbWorldViewerBase);
     hkbWorldViewerBase(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbWorldViewerBase();
     virtual hkProcess::ProcessType getType() const;

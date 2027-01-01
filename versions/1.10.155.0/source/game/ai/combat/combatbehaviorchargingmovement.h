@@ -82,9 +82,9 @@ public:
     float CalcInitialStompRoarChance() const;
     float CalcChargePastRoarChance() const;
     float CalcTooLongWithoutHittingChance() const;
-    float QTimeInCloseProximityToTarget() const;
-    float QTimeNearTargetWithoutHitting() const;
-    void SetKeepTryingToFlipThrow(bool abVal);
+    float QTimeInCloseProximityToTarget() const { return fTimeInCloseProximityToTarget; }
+    float QTimeNearTargetWithoutHitting() const { return fTimeNearTargetWithoutHitting; }
+    void SetKeepTryingToFlipThrow(bool abVal) { bKeepTryingToFlipThrow = abVal; }
     void SetTimeUntilFlipAllowed(float afTime);
     void SetTimeUntilAOEAttackAllowed(float afTime);
     void SetTimeUntilSideswipeAllowed(float afTime);
@@ -151,9 +151,9 @@ public:
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void DisplayDebugText(const CombatDebugText & arDebugText) const;
-    bool QFaceTarget() const;
-    bool QFailImmediatelyIfAnimDriven() const;
-    bool QUseRelentDistance() const;
+    bool QFaceTarget() const { return bRelentMode; }
+    bool QFailImmediatelyIfAnimDriven() const { return bRelentMode == false; }
+    bool QUseRelentDistance() const { return bRelentMode; }
 protected:
     CombatPath::SPEED eSpeed;  // 0x4
     CombatPath::SPEED eGoalSpeed;  // 0x8

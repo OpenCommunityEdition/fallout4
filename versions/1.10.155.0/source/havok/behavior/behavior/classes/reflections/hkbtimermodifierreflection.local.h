@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbTimerModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -14,4 +14,4 @@ struct hkbTimerModifier_DefaultStruct {
     int s_defaultOffsets[3];  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

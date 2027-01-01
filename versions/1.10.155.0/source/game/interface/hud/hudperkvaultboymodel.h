@@ -4,6 +4,7 @@
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstvalueevent.h"
 #include "game/interface/countdowntimer.h"
+#include "game/interface/hud/hudevents.h"
 
 class HUDPerkVaultBoySwfDisplayEvent;
 class ShowingDialogueSpeechChallengeAnim;

@@ -1,12 +1,12 @@
 #pragma once
-#include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
+#include "havok/physics/physics/extensions/actions/hknpactionmanager.h"
 
 class hkVector4f;
 class hknpWorld;
 struct hknpBodyId;
 struct hknpStepInput;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class hknpActionManagerEx : public hknpActionManager {
 public:
@@ -19,4 +19,4 @@ private:
     hknpActionManagerEx();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

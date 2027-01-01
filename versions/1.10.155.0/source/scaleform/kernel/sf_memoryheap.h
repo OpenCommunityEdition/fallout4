@@ -2,10 +2,19 @@
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_list.h"
 
-namespace Scaleform { class MemoryHeap; class StatBag; class StringBuffer; class SysAlloc; class SysAllocPaged; struct AllocInfo; struct MemItem; }
-namespace Scaleform { namespace Heap { class MemVisitor; class SegVisitor; }}
-
 namespace Scaleform {
+
+class StatBag;
+class StringBuffer;
+class SysAlloc;
+class SysAllocPaged;
+struct AllocInfo;
+struct MemItem;
+
+namespace Heap {
+class MemVisitor;
+class SegVisitor;
+}
 
 enum StatHeap {
     StatHeap_Summary = 16,
@@ -23,7 +32,7 @@ enum StatHeap {
     StatHeap_Reserve,
 };
 
-class MemoryHeap : public Scaleform::ListNode<Scaleform::MemoryHeap> {
+class MemoryHeap : public ListNode<MemoryHeap> {
 public:
     enum MemReportType {
         MemReportBrief,
@@ -31,6 +40,7 @@ public:
         MemReportFileSummary,
         MemReportHeapDetailed,
     };
+
     enum HeapFlags {
         Heap_ThreadUnsafe = 1,
         Heap_FastTinyBlocks,
@@ -39,6 +49,7 @@ public:
         Heap_NoDebugInfo = 16,
         Heap_UserDebug = 0x1000,
     };
+
     enum RootHeapParameters {
         RootHeap_MinAlign = 16,
         RootHeap_Granularity = 0x4000,
@@ -46,139 +57,173 @@ public:
         RootHeap_Threshold = 0x40000,
         RootHeap_Limit = 0,
     };
+
     struct HeapDesc {
-        HeapDesc(unsigned int flags, unsigned __int64 minAlign, unsigned __int64 granularity, unsigned __int64 reserve, unsigned __int64 threshold, unsigned __int64 limit, unsigned __int64 heapId, unsigned __int64 arena);
-        void Clear();
-        unsigned int Flags;  // 0x0
-        unsigned __int64 MinAlign;  // 0x8
-        unsigned __int64 Granularity;  // 0x10
-        unsigned __int64 Reserve;  // 0x18
-        unsigned __int64 Threshold;  // 0x20
-        unsigned __int64 Limit;  // 0x28
-        unsigned __int64 HeapId;  // 0x30
-        unsigned __int64 Arena;  // 0x38
+        HeapDesc(unsigned flags = 0, UPInt minAlign = 16, UPInt granularity = 8 * 1024, UPInt reserve = 8 * 1024,
+                 UPInt threshold = ~UPInt(0), UPInt limit = 0, UPInt heapId = 0, UPInt arena = 0)
+            : Flags(flags), MinAlign(minAlign), Granularity(granularity), Reserve(reserve), Threshold(threshold), Limit(limit),
+              HeapId(heapId), Arena(arena) { }
+
+        void Clear() {
+            Flags = 0;
+            MinAlign = Granularity = Reserve = Threshold = Limit = HeapId = Arena = 0;
+        }
+
+        unsigned Flags;
+        UPInt MinAlign;
+        UPInt Granularity;
+        UPInt Reserve;
+        UPInt Threshold;
+        UPInt Limit;
+        UPInt HeapId;
+        UPInt Arena;
     };
-    struct RootHeapDesc : public Scaleform::MemoryHeap::HeapDesc {
-        RootHeapDesc();
+
+    // The heap with id 1 is the global one.
+    struct RootHeapDesc : public HeapDesc {
+        RootHeapDesc()
+            : HeapDesc(0, RootHeap_MinAlign, RootHeap_Granularity, RootHeap_Reserve, RootHeap_Threshold, RootHeap_Limit, 1) { }
     };
+
     struct HeapInfo {
-        Scaleform::MemoryHeap::HeapDesc Desc;  // 0x0
-        Scaleform::MemoryHeap * pParent;  // 0x40
-        char * pName;  // 0x48
+        HeapDesc Desc;
+        MemoryHeap *pParent;
+        char *pName;
     };
+
     struct HeapVisitor {
-        virtual ~HeapVisitor();
-        virtual void Visit(Scaleform::MemoryHeap *, Scaleform::MemoryHeap *) = 0;
+        virtual ~HeapVisitor() { }
+        virtual void Visit(MemoryHeap *, MemoryHeap *) = 0;
     };
+
     struct LimitHandler {
-        virtual ~LimitHandler();
-        virtual bool OnExceedLimit(Scaleform::MemoryHeap *, unsigned __int64) = 0;
-        virtual void OnFreeSegment(Scaleform::MemoryHeap *, unsigned __int64) = 0;
-        LimitHandler();
-        bool IsInsideAlloc() const;
-        int AllocCount;  // 0x8
+        LimitHandler() : AllocCount(0) { }
+        virtual ~LimitHandler() { }
+
+        virtual bool OnExceedLimit(MemoryHeap *, UPInt) = 0;
+        virtual void OnFreeSegment(MemoryHeap *, UPInt) = 0;
+
+        bool IsInsideAlloc() const { return AllocCount > 0; }
+
+        int AllocCount;
     };
+
     struct HeapTracer {
-        virtual ~HeapTracer();
-        virtual void OnCreateHeap(const Scaleform::MemoryHeap *) = 0;
-        virtual void OnDestroyHeap(const Scaleform::MemoryHeap *) = 0;
-        virtual void OnAlloc(const Scaleform::MemoryHeap *, unsigned __int64, unsigned __int64, unsigned int, const void *) = 0;
-        virtual void OnRealloc(const Scaleform::MemoryHeap *, const void *, unsigned __int64, const void *) = 0;
-        virtual void OnFree(const Scaleform::MemoryHeap *, const void *) = 0;
+        virtual ~HeapTracer() { }
+        virtual void OnCreateHeap(const MemoryHeap *) = 0;
+        virtual void OnDestroyHeap(const MemoryHeap *) = 0;
+        virtual void OnAlloc(const MemoryHeap *, UPInt, UPInt, unsigned, const void *) = 0;
+        virtual void OnRealloc(const MemoryHeap *, const void *, UPInt, const void *) = 0;
+        virtual void OnFree(const MemoryHeap *, const void *) = 0;
     };
+
     struct RootStats {
-        unsigned __int64 SysMemFootprint;  // 0x0
-        unsigned __int64 SysMemUsedSpace;  // 0x8
-        unsigned __int64 PageMapFootprint;  // 0x10
-        unsigned __int64 PageMapUsedSpace;  // 0x18
-        unsigned __int64 BookkeepingFootprint;  // 0x20
-        unsigned __int64 BookkeepingUsedSpace;  // 0x28
-        unsigned __int64 DebugInfoFootprint;  // 0x30
-        unsigned __int64 DebugInfoUsedSpace;  // 0x38
-        unsigned __int64 UserDebugFootprint;  // 0x40
-        unsigned __int64 UserDebugUsedSpace;  // 0x48
+        UPInt SysMemFootprint;
+        UPInt SysMemUsedSpace;
+        UPInt PageMapFootprint;
+        UPInt PageMapUsedSpace;
+        UPInt BookkeepingFootprint;
+        UPInt BookkeepingUsedSpace;
+        UPInt DebugInfoFootprint;
+        UPInt DebugInfoUsedSpace;
+        UPInt UserDebugFootprint;
+        UPInt UserDebugUsedSpace;
     };
-    typedef Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap> ChildListType;
+
+    typedef List<MemoryHeap, MemoryHeap> ChildListType;
+
 protected:
-    virtual ~MemoryHeap();
+    virtual ~MemoryHeap() { };
+
 public:
-    virtual void CreateArena(unsigned __int64, Scaleform::SysAllocPaged *) = 0;
-    virtual void DestroyArena(unsigned __int64) = 0;
-    virtual bool ArenaIsEmpty(unsigned __int64) = 0;
-    virtual Scaleform::MemoryHeap * CreateHeap(const char *, const Scaleform::MemoryHeap::HeapDesc &) = 0;
-    virtual void SetLimitHandler(Scaleform::MemoryHeap::LimitHandler *) = 0;
-    virtual void SetLimit(unsigned __int64) = 0;
+    virtual void CreateArena(UPInt, SysAllocPaged *) = 0;
+    virtual void DestroyArena(UPInt) = 0;
+    virtual bool ArenaIsEmpty(UPInt) = 0;
+    virtual MemoryHeap *CreateHeap(const char *, const HeapDesc &) = 0;
+    virtual void SetLimitHandler(LimitHandler *) = 0;
+    virtual void SetLimit(UPInt) = 0;
     virtual void AddRef() = 0;
     virtual void Release() = 0;
-    virtual void * Alloc(unsigned __int64, const Scaleform::AllocInfo *) = 0;
-    virtual void * Alloc(unsigned __int64, unsigned __int64, const Scaleform::AllocInfo *) = 0;
-    virtual void * Realloc(void *, unsigned __int64) = 0;
+    virtual void *Alloc(UPInt, const AllocInfo *info = 0) = 0;
+    virtual void *Alloc(UPInt, UPInt, const AllocInfo *info = 0) = 0;
+    virtual void *Realloc(void *, UPInt) = 0;
     virtual void Free(void *) = 0;
-    virtual void * AllocAutoHeap(const void *, unsigned __int64, const Scaleform::AllocInfo *) = 0;
-    virtual void * AllocAutoHeap(const void *, unsigned __int64, unsigned __int64, const Scaleform::AllocInfo *) = 0;
-    virtual Scaleform::MemoryHeap * GetAllocHeap(const void *) = 0;
-    virtual unsigned __int64 GetUsableSize(const void *) = 0;
-    virtual void * AllocSysDirect(unsigned __int64) = 0;
-    virtual void FreeSysDirect(void *, unsigned __int64) = 0;
-    virtual bool GetStats(Scaleform::StatBag *) = 0;
-    virtual unsigned __int64 GetFootprint() const = 0;
-    virtual unsigned __int64 GetTotalFootprint() const = 0;
-    virtual unsigned __int64 GetUsedSpace() const = 0;
-    virtual unsigned __int64 GetTotalUsedSpace() const = 0;
-    virtual void GetRootStats(Scaleform::MemoryHeap::RootStats *) = 0;
-    virtual void VisitMem(Scaleform::Heap::MemVisitor *, unsigned int) = 0;
-    virtual void VisitRootSegments(Scaleform::Heap::SegVisitor *) = 0;
-    virtual void VisitHeapSegments(Scaleform::Heap::SegVisitor *) const = 0;
-    virtual void SetTracer(Scaleform::MemoryHeap::HeapTracer *) = 0;
+    virtual void *AllocAutoHeap(const void *, UPInt, const AllocInfo *info = 0) = 0;
+    virtual void *AllocAutoHeap(const void *, UPInt, UPInt, const AllocInfo *info = 0) = 0;
+    virtual MemoryHeap *GetAllocHeap(const void *) = 0;
+    virtual UPInt GetUsableSize(const void *) = 0;
+    virtual void *AllocSysDirect(UPInt) = 0;
+    virtual void FreeSysDirect(void *, UPInt) = 0;
+    virtual bool GetStats(StatBag *) = 0;
+    virtual UPInt GetFootprint() const = 0;
+    virtual UPInt GetTotalFootprint() const = 0;
+    virtual UPInt GetUsedSpace() const = 0;
+    virtual UPInt GetTotalUsedSpace() const = 0;
+    virtual void GetRootStats(RootStats *) = 0;
+    virtual void VisitMem(Heap::MemVisitor *, unsigned) = 0;
+    virtual void VisitRootSegments(Heap::SegVisitor *) = 0;
+    virtual void VisitHeapSegments(Heap::SegVisitor *) const = 0;
+    virtual void SetTracer(HeapTracer *) = 0;
+
 protected:
     virtual void destroyItself() = 0;
     virtual void ultimateCheck() = 0;
     virtual void releaseCachedMem() = 0;
     virtual bool dumpMemoryLeaks() = 0;
     virtual void checkIntegrity() const = 0;
-    virtual void getUserDebugStats(Scaleform::MemoryHeap::RootStats *) const = 0;
+    virtual void getUserDebugStats(RootStats *) const = 0;
     MemoryHeap();
+
 public:
-    static void InitPT(Scaleform::SysAllocPaged *);
-    static void InitMH(Scaleform::SysAlloc *);
+    static void InitPT(SysAllocPaged *);
+    static void InitMH(SysAlloc *);
     static void CleanUpPT();
     static void CleanUpMH();
-    static Scaleform::MemoryHeap * CreateRootHeapPT(const Scaleform::MemoryHeap::HeapDesc &);
-    static Scaleform::MemoryHeap * CreateRootHeapPT();
-    static Scaleform::MemoryHeap * CreateRootHeapMH(const Scaleform::MemoryHeap::HeapDesc &);
-    static Scaleform::MemoryHeap * CreateRootHeapMH();
+    static MemoryHeap *CreateRootHeapPT(const HeapDesc &);
+    static MemoryHeap *CreateRootHeapPT();
+    static MemoryHeap *CreateRootHeapMH(const HeapDesc &);
+    static MemoryHeap *CreateRootHeapMH();
     static bool ReleaseRootHeapPT();
     static bool ReleaseRootHeapMH();
-    Scaleform::MemoryHeap * CreateHeap(const char *, unsigned int, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-    void GetHeapInfo(Scaleform::MemoryHeap::HeapInfo *) const;
-    const char * GetName() const;
-    unsigned __int64 GetId() const;
-    Scaleform::MemoryHeap * GetParentHeap() const;
-    unsigned int GetFlags() const;
-    unsigned __int64 GetGranularity() const;
-    unsigned __int64 GetLimit() const;
-    bool IsThreadSafe() const;
+
+    MemoryHeap *CreateHeap(const char *name, unsigned flags = 0, UPInt minAlign = 16, UPInt granularity = 8 * 1024,
+                           UPInt reserve = 8 * 1024, UPInt threshold = ~UPInt(0), UPInt limit = 0, UPInt heapId = 0, UPInt arena = 0) {
+        HeapDesc desc(flags, minAlign, granularity, reserve, threshold, limit, heapId, arena);
+        return CreateHeap(name, desc);
+    }
+
+    void GetHeapInfo(HeapInfo *) const;
+
+    const char *GetName() const { return Info.pName; }
+    UPInt GetId() const { return Info.Desc.HeapId; }
+    MemoryHeap *GetParentHeap() const { return Info.pParent; }
+    unsigned GetFlags() const { return Info.Desc.Flags; }
+    UPInt GetGranularity() const { return Info.Desc.Granularity; }
+    UPInt GetLimit() const { return Info.Desc.Limit; }
+    bool IsThreadSafe() const { return UseLocks; }
+
     void ReleaseOnFree(void *);
     void AssignToCurrentThread();
-    void MemReport(Scaleform::MemItem *, Scaleform::MemoryHeap::MemReportType);
-    void MemReport(Scaleform::StringBuffer &, Scaleform::MemoryHeap::MemReportType, bool);
+    void MemReport(MemItem *, MemReportType);
+    void MemReport(StringBuffer &, MemReportType, bool);
     bool DumpMemoryLeaks();
     void UltimateCheck();
-    void VisitChildHeaps(Scaleform::MemoryHeap::HeapVisitor *);
-    void LockAndVisit(Scaleform::MemoryHeap::HeapVisitor *);
+    void VisitChildHeaps(HeapVisitor *);
+    void LockAndVisit(HeapVisitor *);
     void CheckIntegrity();
     void ReleaseCachedMem();
     int CheckRead(int) const;
+
 protected:
-    unsigned __int64 SelfSize;  // 0x18
-    volatile unsigned int RefCount;  // 0x20
-    unsigned __int64 OwnerThreadId;  // 0x28
-    void * pAutoRelease;  // 0x30
-    Scaleform::MemoryHeap::HeapInfo Info;  // 0x38
-    Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap> ChildHeaps;  // 0x88
-    Scaleform::Lock HeapLock;  // 0x98
-    bool UseLocks;  // 0xc0
-    bool TrackDebugInfo;  // 0xc1
+    UPInt SelfSize;
+    volatile unsigned RefCount;
+    UPInt OwnerThreadId;
+    void *pAutoRelease;
+    HeapInfo Info;
+    List<MemoryHeap, MemoryHeap> ChildHeaps;
+    Lock HeapLock;
+    bool UseLocks;
+    bool TrackDebugInfo;
 };
 
 }  // namespace Scaleform

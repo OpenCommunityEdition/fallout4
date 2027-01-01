@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbCameraShakeEventPayload_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbCameraShakeEventPayload_DefaultStruct {
     float m_halfLife;  // 0xc
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

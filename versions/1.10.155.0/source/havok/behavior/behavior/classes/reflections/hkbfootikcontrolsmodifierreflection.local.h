@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbFootIkControlsModifierLeg_DefaultStruct {
     typedef signed char _hkBool;
@@ -29,4 +29,4 @@ struct hkbFootIkControlsModifier_DefaultStruct {
     float m_alignWithGroundRotation[4];  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

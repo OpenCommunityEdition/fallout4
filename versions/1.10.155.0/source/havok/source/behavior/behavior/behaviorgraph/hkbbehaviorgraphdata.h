@@ -1,6 +1,9 @@
 #pragma once
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphstringdata.h"
+#include "havok/source/behavior/behavior/event/hkbeventinfo.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalue.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -15,14 +18,13 @@ struct hkbVariableBounds;
 
 class hkbBehaviorGraphData : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorGraphData);
     static const hkClass & staticClass();
-    hkbBehaviorGraphData(hkFinishLoadedObjectFlag);
+
+    hkbBehaviorGraphData(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_attributeDefaults(flag), m_variableInfos(flag), m_characterPropertyInfos(flag), m_eventInfos(flag),
+          m_variableBounds(flag), m_stringData(flag) {}
+
     hkbBehaviorGraphData();
     virtual ~hkbBehaviorGraphData();
     hkbBehaviorGraphStringData * getStringData();

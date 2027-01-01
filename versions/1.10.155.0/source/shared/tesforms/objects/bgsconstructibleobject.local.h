@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsttuple.h"
 #include "bscore/bscoretypes.h"
 
 class BGSComponent;
@@ -12,19 +13,19 @@ template <class T, class U> struct BSTTuple;
 template <class T> class BSScrapArray;
 namespace BGSTypedFormValuePair { union SharedVal; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RecipeFinder {
     RecipeFinder(const TESForm *);
     BSContainer::ForEachResult operator()(TESForm *);
-    BGSConstructibleObject * QFound() const;
+    BGSConstructibleObject *QFound() const;
 private:
-    const TESForm * pSearch;  // 0x0
-    BGSConstructibleObject * pFound;  // 0x8
+    const TESForm *pSearch;
+    BGSConstructibleObject *pFound;
 };
 
 class ComponentFinder {
-    ComponentFinder(const `anonymous-namespace'::ComponentFinder &);
+    ComponentFinder(const ComponentFinder &);
 public:
     ComponentFinder(BGSComponent *, unsigned int, BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *);
     BSContainer::ForEachResult operator()(const BGSInventoryItem &);
@@ -32,13 +33,13 @@ public:
     bool QHasRequired() const;
     void SetEvalScrapItems(bool);
 private:
-    `anonymous-namespace'::ComponentFinder & operator=(const `anonymous-namespace'::ComponentFinder &);
-    BGSComponent * pSearchComp;  // 0x0
-    BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > * pOutItemsA;  // 0x8
-    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * pRequiredItemsA;  // 0x10
-    unsigned int uiRequiredCount;  // 0x18
-    unsigned int uiStillNeeded;  // 0x1c
-    bool EvaluatingScrapItems;  // 0x20
+    ComponentFinder &operator=(const ComponentFinder &);
+    BGSComponent *pSearchComp;
+    BSScrapArray<BSTTuple<TESBoundObject *, unsigned int> > *pOutItemsA;
+    BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pRequiredItemsA;
+    unsigned int uiRequiredCount;
+    unsigned int uiStillNeeded;
+    bool EvaluatingScrapItems;
 };
 
-}  // namespace `anonymous-namespace'
+}

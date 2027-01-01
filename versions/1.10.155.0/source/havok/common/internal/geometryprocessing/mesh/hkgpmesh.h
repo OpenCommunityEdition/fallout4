@@ -2,9 +2,9 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
 #include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 class hkAabb;
 class hkBool;
@@ -21,59 +21,39 @@ struct hkgpJobQueue;
 struct hkgpMeshBase {
     struct BaseVertex {
     };
-    struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<hkgpMeshBase::Vertex, hkgpMeshBase::BaseVertex> {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        int compare(const hkgpMeshBase::Vertex &) const;
+    struct Vertex : public hkgpAbstractMeshDefinitions::Vertex<Vertex, BaseVertex> {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
+        int compare(const Vertex &) const;
         Vertex();
-        hkVector4f m_source;  // 0x10
-        hkVector4f m_position;  // 0x20
-        hkVector4f m_normal;  // 0x30
-        hkVector4f m_data;  // 0x40
-        int m_refs;  // 0x50
-        int m_tag;  // 0x54
+        hkVector4f m_source;
+        hkVector4f m_position;
+        hkVector4f m_normal;
+        hkVector4f m_data;
+        int m_refs;
+        int m_tag;
     };
     struct BaseTriangle {
     };
-    struct Triangle : public hkgpAbstractMeshDefinitions::Triangle<hkgpMeshBase::Triangle, hkgpMeshBase::BaseTriangle, hkgpMeshBase::Vertex *> {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        const hkVector4f & position(int) const;
-        hkVector4f & position(int);
-        hkVector4f m_plane;  // 0x40
-        int m_partId;  // 0x50
-        int m_planeId;  // 0x54
-        int m_material;  // 0x58
-        unsigned __int64 m_tag;  // 0x60
-        unsigned __int64 m_leafIdx;  // 0x68
+    struct Triangle : public hkgpAbstractMeshDefinitions::Triangle<Triangle, BaseTriangle, Vertex *> {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Triangle);
+        const hkVector4f &position(int) const;
+        hkVector4f &position(int);
+        hkVector4f m_plane;
+        int m_partId;
+        int m_planeId;
+        int m_material;
+        unsigned __int64 m_tag;
+        unsigned __int64 m_leafIdx;
     };
-    struct Edge : public hkgpTopology::Edge<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkgpMeshBase::Vertex *> {
-        typedef hkgpTopology::Edge<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkgpMeshBase::Vertex *> tBase;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct Edge : public hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> {
+        typedef hkgpTopology::Edge<Edge, Vertex, Triangle, Vertex *> tBase;
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Edge);
         Edge(unsigned __int64);
-        Edge(hkgpMeshBase::Triangle *, unsigned int);
+        Edge(Triangle *, unsigned int);
         Edge();
         bool hasTetrahedralTopology() const;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkgpMeshBase);
 };
 
 class hkgpMesh : public hkgpAbstractMesh<hkgpMeshBase::Edge, hkgpMeshBase::Vertex, hkgpMeshBase::Triangle, hkContainerHeapAllocator> {
@@ -84,30 +64,20 @@ public:
         HOLLOW_DISCARD,
     };
     struct TrianglePair {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkgpMeshBase::Triangle * m_a;  // 0x0
-        hkgpMeshBase::Triangle * m_b;  // 0x8
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrianglePair);
+        hkgpMeshBase::Triangle *m_a;
+        hkgpMeshBase::Triangle *m_b;
     };
     struct SingleEdge {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SingleEdge);
         SingleEdge(const hkgpMeshBase::Vertex *, const hkgpMeshBase::Vertex *);
         SingleEdge();
         int hash() const;
-        bool operator==(const hkgpMesh::SingleEdge &) const;
-        const hkgpMeshBase::Vertex * m_a;  // 0x0
-        const hkgpMeshBase::Vertex * m_b;  // 0x8
-        hkgpMeshBase::Edge m_e;  // 0x10
-        int m_refs;  // 0x20
+        bool operator==(const SingleEdge &) const;
+        const hkgpMeshBase::Vertex *m_a;
+        const hkgpMeshBase::Vertex *m_b;
+        hkgpMeshBase::Edge m_e;
+        int m_refs;
     };
     struct FloodPolicy {
         bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const;
@@ -119,24 +89,14 @@ public:
         bool canCrossEdge(hkgpMesh *, const hkgpMeshBase::Edge &) const;
     };
     struct CollapseEdgePolicy {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollapseEdgePolicy);
         bool operator()(const hkgpMeshBase::Edge &) const;
-        hkgpMesh * m_mesh;  // 0x0
-        hkgpMeshBase::Vertex * m_newVertex;  // 0x8
-        bool m_updatePlanes;  // 0x10
+        hkgpMesh *m_mesh;
+        hkgpMeshBase::Vertex *m_newVertex;
+        bool m_updatePlanes;
     };
     struct FanEdgeCollector {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FanEdgeCollector);
         bool operator()(const hkgpMeshBase::Edge &);
         bool hasNakedEdges() const;
         bool hasHeterogeneousPlaneIds() const;
@@ -144,60 +104,40 @@ public:
         void setVerticesTag(int) const;
         void incVerticesTag(int) const;
         int countVerticesTag(int) const;
-        hkInplaceArray<hkgpMeshBase::Edge, 16, hkContainerHeapAllocator> m_edges;  // 0x0
+        hkInplaceArray<hkgpMeshBase::Edge, 16, hkContainerHeapAllocator> m_edges;
     };
     struct CollapseMetric {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CollapseMetric);
         CollapseMetric(hkgpMesh *, const hkVector4f &);
         bool operator()(hkgpMeshBase::Edge);
-        hkgpMesh * m_mesh;  // 0x0
-        hkVector4f m_position;  // 0x10
-        hkSimdFloat32 m_minDot;  // 0x20
-        hkSimdFloat32 m_srcArea;  // 0x30
-        hkSimdFloat32 m_dstArea;  // 0x40
+        hkgpMesh *m_mesh;
+        hkVector4f m_position;
+        hkSimdFloat32 m_minDot;
+        hkSimdFloat32 m_srcArea;
+        hkSimdFloat32 m_dstArea;
     };
     struct SimplifyConfig {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SimplifyConfig);
         SimplifyConfig();
-        hkSimdFloat32 m_maxCosAngle;  // 0x0
-        hkSimdFloat32 m_minArea;  // 0x10
+        hkSimdFloat32 m_maxCosAngle;
+        hkSimdFloat32 m_minArea;
     };
     struct SurfaceSamplingConfig {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(SurfaceSamplingConfig);
         SurfaceSamplingConfig();
-        hkSimdFloat32 m_offset;  // 0x0
-        hkSimdFloat32 m_edgeSamplesSpacing;  // 0x10
-        hkSimdFloat32 m_maxCosAngle;  // 0x20
-        unsigned int m_discardConvex;  // 0x30
-        unsigned int m_doVertices;  // 0x34
-        unsigned int m_doEdges;  // 0x38
-        unsigned int m_edgeCenterOnly;  // 0x3c
+        hkSimdFloat32 m_offset;
+        hkSimdFloat32 m_edgeSamplesSpacing;
+        hkSimdFloat32 m_maxCosAngle;
+        unsigned int m_discardConvex;
+        unsigned int m_doVertices;
+        unsigned int m_doEdges;
+        unsigned int m_edgeCenterOnly;
     };
     struct HoleFillingConfig {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(HoleFillingConfig);
         HoleFillingConfig();
-        unsigned int m_fillRings;  // 0x0
-        unsigned int m_fillAFM;  // 0x4
+        unsigned int m_fillRings;
+        unsigned int m_fillAFM;
     };
     class IConvexOverlap {
     public:
@@ -209,87 +149,57 @@ public:
             virtual hkAabb getBoundingBox() const = 0;
         };
         virtual ~IConvexOverlap();
-        virtual float distance(const hkgpMesh::IConvexOverlap::IConvexShape *, const hkgpMesh::IConvexOverlap::IConvexShape *, bool) const = 0;
-        virtual bool checkOverlap(const hkgpMesh::IConvexOverlap::IConvexShape *, const hkgpMesh::IConvexOverlap::IConvexShape *, float) const = 0;
+        virtual float distance(const IConvexOverlap::IConvexShape *, const IConvexOverlap::IConvexShape *, bool) const = 0;
+        virtual bool checkOverlap(const IConvexOverlap::IConvexShape *, const IConvexOverlap::IConvexShape *, float) const = 0;
     };
-    class PointShape : public hkgpMesh::IConvexOverlap::IConvexShape {
+    class PointShape : public IConvexOverlap::IConvexShape {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PointShape);
         PointShape(const hkVector4f &);
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
-        hkVector4f m_x;  // 0x10
+        hkVector4f m_x;
     };
-    class LineShape : public hkgpMesh::IConvexOverlap::IConvexShape {
+    class LineShape : public IConvexOverlap::IConvexShape {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(LineShape);
         LineShape(const hkVector4f &, const hkVector4f &, float);
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
-        hkVector4f m_a;  // 0x10
-        hkVector4f m_b;  // 0x20
-        hkSimdFloat32 m_radius;  // 0x30
+        hkVector4f m_a;
+        hkVector4f m_b;
+        hkSimdFloat32 m_radius;
     };
-    class ExtrudeShape : public hkgpMesh::IConvexOverlap::IConvexShape {
+    class ExtrudeShape : public IConvexOverlap::IConvexShape {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExtrudeShape);
         ExtrudeShape(hkgpMeshBase::Triangle *, float);
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
-        hkInplaceArray<hkFourTransposedPointsf, 2, hkContainerHeapAllocator> m_vertices;  // 0x10
+        hkInplaceArray<hkFourTransposedPointsf, 2, hkContainerHeapAllocator> m_vertices;
     };
-    struct TriangleShape : public hkgpMesh::IConvexOverlap::IConvexShape {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct TriangleShape : public IConvexOverlap::IConvexShape {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TriangleShape);
         TriangleShape(hkgpMeshBase::Triangle *);
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
-        hkgpMeshBase::Triangle * m_triangle;  // 0x8
+        hkgpMeshBase::Triangle *m_triangle;
     };
-    struct ExternShape : public hkgpMesh::IConvexOverlap::IConvexShape {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct ExternShape : public IConvexOverlap::IConvexShape {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ExternShape);
         ExternShape(const hkVector4f *, int);
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
-        const hkVector4f * m_vertices;  // 0x8
-        int m_numVertices;  // 0x10
+        const hkVector4f *m_vertices;
+        int m_numVertices;
     };
-    struct ConvexHullShape : public hkgpMesh::IConvexOverlap::IConvexShape {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+    struct ConvexHullShape : public IConvexOverlap::IConvexShape {
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ConvexHullShape);
         ConvexHullShape(const hkgpConvexHull *);
         virtual int getMaxIndex() const;
         virtual void getSupportingVertex(const hkVector4f &, hkVector4f &) const;
         virtual hkAabb getBoundingBox() const;
-        const hkgpConvexHull * m_hull;  // 0x8
+        const hkgpConvexHull *m_hull;
     };
     struct SortByArea {
         bool operator()(const hkgpMeshBase::Triangle *, const hkgpMeshBase::Triangle *) const;
@@ -302,26 +212,16 @@ public:
                 EDGE,
                 VERTEX,
             };
-            static void * operator new(unsigned __int64, void *);
-            static void * operator new(unsigned __int64);
-            static void operator delete(void *, void *);
-            static void operator delete(void *, unsigned __int64);
-            static void * operator new[](unsigned __int64, void *);
-            static void operator delete[](void *, void *);
-            Region(hkgpMesh::Location::Region::eType, hkgpMeshBase::Edge);
+            HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Region);
+            Region(Location::Region::eType, hkgpMeshBase::Edge);
             Region();
-            unsigned int operator==(const hkgpMesh::Location::Region &) const;
-            unsigned int operator!=(const hkgpMesh::Location::Region &) const;
-            static unsigned int hasCommonSuperset(const hkgpMesh::Location::Region * const *, int);
-            hkgpMesh::Location::Region::eType m_type;  // 0x0
-            hkgpMeshBase::Edge m_feature;  // 0x8
+            unsigned int operator==(const Location::Region &) const;
+            unsigned int operator!=(const Location::Region &) const;
+            static unsigned int hasCommonSuperset(const Location::Region *const *, int);
+            Location::Region::eType m_type;
+            hkgpMeshBase::Edge m_feature;
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Location);
         Location();
         hkSimdFloat32 signedDistance() const;
         hkVector4f signedNormal() const;
@@ -329,20 +229,15 @@ public:
         unsigned int isOutside() const;
         void setInside();
         void setOutside();
-        hkVector4f m_normal;  // 0x0
-        hkVector4f m_pseudoNormal;  // 0x10
-        hkVector4f m_coordinates;  // 0x20
-        hkVector4f m_projection;  // 0x30
-        hkSimdFloat32 m_squaredDistance;  // 0x40
-        hkSimdFloat32 m_inside;  // 0x50
-        hkgpMesh::Location::Region m_region;  // 0x60
+        hkVector4f m_normal;
+        hkVector4f m_pseudoNormal;
+        hkVector4f m_coordinates;
+        hkVector4f m_projection;
+        hkSimdFloat32 m_squaredDistance;
+        hkSimdFloat32 m_inside;
+        Location::Region m_region;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkgpMesh);
     hkgpMesh();
     virtual ~hkgpMesh();
     virtual void reset();
@@ -355,18 +250,18 @@ public:
     int floodFillDetachedParts();
     int floodFillDetachedOrMaterialBoundariesParts();
     int countParts() const;
-    int explodeParts(hkArray<hkgpMesh *, hkContainerHeapAllocator> &, bool, bool, bool, hkgpMesh::eHollows) const;
+    int explodeParts(hkArray<hkgpMesh *, hkContainerHeapAllocator> &, bool, bool, bool, eHollows) const;
     void updatePlaneEquations();
     void collapseEdge(hkgpMeshBase::Edge, bool);
     hkgpMeshBase::Edge splitEdge(hkgpMeshBase::Edge, const hkVector4f &, bool);
     hkgpMeshBase::Edge splitEdge(hkgpMeshBase::Edge, hkgpMeshBase::Vertex *, bool);
     void splitTriangle(hkgpMeshBase::Triangle *, const hkVector4f &, bool);
-    void simplify(const hkgpMesh::SimplifyConfig &);
-    void locate(const hkVector4f &, hkgpMesh::Location &, hkBool) const;
+    void simplify(const SimplifyConfig &);
+    void locate(const hkVector4f &, Location &, hkBool) const;
     hkSimdFloat32 squaredDistanceToPoint(const hkVector4f &, hkVector4f &, hkVector4fComparison &) const;
-    hkgpConvexHull * getConvexHull() const;
+    hkgpConvexHull *getConvexHull() const;
     hkSimdFloat32 getConvexHullVolume() const;
-    hkgpMesh * clone() const;
+    hkgpMesh *clone() const;
     void append(hkgpMesh *);
     void invalidateConvexHull();
     bool rebuildConvexHull();
@@ -386,11 +281,11 @@ public:
     void assignVertexNormals();
     void fetchAreaSortedTriangles(hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> &, bool) const;
     void appendConcaveEdges(float, float, const hkgpMesh *);
-    bool checkOverlap(hkgpMesh::IConvexOverlap::IConvexShape *, float, bool) const;
-    bool enumerateOverlaps(hkgpMesh::IConvexOverlap::IConvexShape *, hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> &, float, bool) const;
+    bool checkOverlap(IConvexOverlap::IConvexShape *, float, bool) const;
+    bool enumerateOverlaps(IConvexOverlap::IConvexShape *, hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> &, float, bool) const;
     bool isConcave(hkgpMeshBase::Edge, float) const;
     static hkSimdFloat32 tetrahedronVolume6(hkgpMeshBase::Edge);
-    hkgpMeshBase::Triangle * createTriangle(hkgpMeshBase::Vertex *, hkgpMeshBase::Vertex *, hkgpMeshBase::Vertex *);
+    hkgpMeshBase::Triangle *createTriangle(hkgpMeshBase::Vertex *, hkgpMeshBase::Vertex *, hkgpMeshBase::Vertex *);
     hkgpMeshBase::Edge findEdge(const hkgpMeshBase::Vertex *, const hkgpMeshBase::Vertex *) const;
     hkgpMeshBase::Edge flipEdge(hkgpMeshBase::Edge) const;
     int buildPlaneIndices(float, float, bool);
@@ -401,7 +296,7 @@ public:
     hkSimdFloat32 projectPointOnSurface(float, const hkVector4f &, hkVector4f &, int) const;
     hkSimdFloat32 projectPointOnSurface(float, hkVector4f &, int) const;
     bool computeOffsetPoint(const hkSimdFloat32 &, const hkVector4f &, hkVector4f &, int, bool) const;
-    void generateSurfaceSamples(const hkgpMesh::SurfaceSamplingConfig &, hkArray<hkVector4f, hkContainerHeapAllocator> &, bool) const;
+    void generateSurfaceSamples(const SurfaceSamplingConfig &, hkArray<hkVector4f, hkContainerHeapAllocator> &, bool) const;
     void generateConcaveEdges(float, hkArray<hkVector4f, hkContainerHeapAllocator> &, unsigned int, hkgpJobQueue *) const;
     void generateEmptySpaceSamples(int, float, hkArray<hkVector4f, hkContainerHeapAllocator> &, bool) const;
     void reportBadAreaTriangle(const hkVector4f &, const hkVector4f &, const hkVector4f &);
@@ -411,7 +306,7 @@ public:
     bool hasValidTopology(bool) const;
     bool bindEdge(hkgpMeshBase::Edge, bool, bool);
     void bindEdgeList(hkArray<hkgpMeshBase::Edge, hkContainerHeapAllocator> &);
-    void fillHoles(const hkgpMesh::HoleFillingConfig &);
+    void fillHoles(const HoleFillingConfig &);
     void fixTJunctions(float, bool);
     void fixBindings();
     void removePartTriangles(int);
@@ -425,7 +320,7 @@ public:
     int extractAllLoops(hkArray<hkArray<hkgpMeshBase::Edge, hkContainerHeapAllocator> *, hkContainerHeapAllocator> &, int) const;
     int countFanPlanes(hkgpMeshBase::Edge) const;
     hkBool checkEdgeCollapseConvex(hkgpMeshBase::Edge) const;
-    hkBool checkEdgeCollapseConvex(const hkgpMesh::FanEdgeCollector &, hkgpMeshBase::Edge) const;
+    hkBool checkEdgeCollapseConvex(const FanEdgeCollector &, hkgpMeshBase::Edge) const;
     void simplifyPlanes(bool);
     void initializeQEM();
     void computeQEM(hkgpMeshBase::Edge);
@@ -433,14 +328,14 @@ public:
     void applyLaplacianSmoothing(float);
     static hkSimdFloat32 getTwiceArea(const hkgpMeshBase::Triangle *);
     static hkVector4f getCentroid(const hkgpMeshBase::Triangle *);
-    const hkgpMesh::IConvexOverlap * m_iconvexoverlap;  // 0x40
-    void * m_trianglesTree;  // 0x48
-    hkArray<hkVector4f, hkContainerHeapAllocator> m_randSamples;  // 0x50
-    hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;  // 0x60
-    hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> m_planeRoots;  // 0x70
-    hkgpConvexHull * m_convexHull;  // 0x80
-    bool m_hasErrors;  // 0x88
-    bool m_hasPerVertexNormals;  // 0x89
-    float m_epsMinEdgeSqLength;  // 0x8c
-    float m_epsMinTwiceTriangleArea;  // 0x90
+    const IConvexOverlap *m_iconvexoverlap;
+    void *m_trianglesTree;
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_randSamples;
+    hkArray<hkVector4f, hkContainerHeapAllocator> m_planes;
+    hkArray<hkgpMeshBase::Triangle *, hkContainerHeapAllocator> m_planeRoots;
+    hkgpConvexHull *m_convexHull;
+    bool m_hasErrors;
+    bool m_hasPerVertexNormals;
+    float m_epsMinEdgeSqLength;
+    float m_epsMinTwiceTriangleArea;
 };

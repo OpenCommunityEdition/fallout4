@@ -13,26 +13,26 @@ class BGSAcousticSpace : public TESBoundObject {
 public:
     BGSAcousticSpace();
     virtual ~BGSAcousticSpace();
-    BGSReverbParameters * GetReverbType() const;
-    void SetReverbType(BGSReverbParameters * apType);
-    TESRegion * GetRegion() const;
-    void SetRegion(TESRegion * apRegion);
-    BGSSoundDescriptorForm * GetLoopingSound() const;
-    void SetLoopingSound(BGSSoundDescriptorForm * apSound);
-    bool GetIsInterior() const;
-    void SetIsInterior(bool abIsInterior);
-    unsigned short QWeatherAttenuation() const;
+    BGSReverbParameters *GetReverbType() const { return pReverbType; }
+    void SetReverbType(BGSReverbParameters *apType) { pReverbType = apType; }
+    TESRegion *GetRegion() const { return pSoundRegion; }
+    void SetRegion(TESRegion *apRegion) { pSoundRegion = apRegion; }
+    BGSSoundDescriptorForm *GetLoopingSound() const { return pLoopingSound; }
+    void SetLoopingSound(BGSSoundDescriptorForm *apSound) { pLoopingSound = apSound; }
+    bool GetIsInterior() const { return bIsInterior; }
+    void SetIsInterior(bool abIsInterior) { bIsInterior = abIsInterior; }
+    unsigned short QWeatherAttenuation() const { return WeatherAttenMillibels; }
     void SetWeatherAttenuation(unsigned short);
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    virtual void Clone3D(TESObjectREFR * apRequester, NiPointer<NiAVObject> & arsp3d);
-    virtual void UnClone3D(TESObjectREFR * apRequester);
-    static const unsigned int uiTypeID;
+    virtual void Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d);
+    virtual void UnClone3D(TESObjectREFR *apRequester);
+    static const unsigned int uiTypeID = ASPC_ID;
 protected:
-    BGSSoundDescriptorForm * pLoopingSound;  // 0x68
-    TESRegion * pSoundRegion;  // 0x70
-    BGSReverbParameters * pReverbType;  // 0x78
-    unsigned short WeatherAttenMillibels;  // 0x80
-    bool bIsInterior;  // 0x82
+    BGSSoundDescriptorForm *pLoopingSound;
+    TESRegion *pSoundRegion;
+    BGSReverbParameters *pReverbType;
+    unsigned short WeatherAttenMillibels;
+    bool bIsInterior;
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 struct hkAabb24_16_24;
@@ -7,21 +8,16 @@ struct hkInternalClassMember;
 struct hkAabb24_16_24 {
     union Coords {
         union {
-            unsigned __int64 m_u64;  // 0x0
+            unsigned __int64 m_u64;
             struct {
                 unsigned int m_lyzzz;
                 unsigned int m_xxxhy;
             } m_comp;
-            unsigned char m_u8[8];  // 0x0
+            unsigned char m_u8[8];
         };
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkAabb24_16_24);
+    static const hkClass &staticClass();
     void setEmpty();
     void set(const hkAabb24_16_24 &);
     bool isEqual(const hkAabb24_16_24 &) const;
@@ -33,9 +29,9 @@ struct hkAabb24_16_24 {
     unsigned __int64 disjoint_usingUint64(const hkAabb24_16_24 &) const;
     unsigned int disjoint_usingSimd2(const hkAabb24_16_24 &) const;
     unsigned int disjoint_usingSimd4(const hkAabb24_16_24 &) const;
-    static const hkInternalClassMember Members[0];
-    hkAabb24_16_24::Coords m_min;  // 0x0
-    hkAabb24_16_24::Coords m_max;  // 0x8
+    static const hkInternalClassMember Members[];
+    Coords m_min;
+    Coords m_max;
 };
 
 struct hkAabb24_16_24_WithKey : public hkAabb24_16_24 {
@@ -46,5 +42,5 @@ struct hkAabb24_16_24_WithKey : public hkAabb24_16_24 {
     bool isEndMarker() const;
     unsigned int getMinXSortKey() const;
     unsigned int getMaxXSortKey() const;
-    unsigned int m_key;  // 0x10
+    unsigned int m_key;
 };

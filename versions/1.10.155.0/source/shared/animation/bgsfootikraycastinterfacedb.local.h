@@ -58,16 +58,16 @@ private:
     bool bGraphFootIKEnable;  // 0x20
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RegisterFootIKDataFunctor {
 private:
-    RegisterFootIKDataFunctor(const `anonymous-namespace'::RegisterFootIKDataFunctor &);
+    RegisterFootIKDataFunctor(const RegisterFootIKDataFunctor &);
 public:
     RegisterFootIKDataFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &, TESObjectREFR &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::RegisterFootIKDataFunctor & operator=(const `anonymous-namespace'::RegisterFootIKDataFunctor &);
+    RegisterFootIKDataFunctor & operator=(const RegisterFootIKDataFunctor &);
 public:
     BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> & rCharacterCastM;  // 0x0
     TESObjectREFR & rRefr;  // 0x8
@@ -75,34 +75,34 @@ public:
 
 struct ReleaseFootIKDataFunctor {
 private:
-    ReleaseFootIKDataFunctor(const `anonymous-namespace'::ReleaseFootIKDataFunctor &);
+    ReleaseFootIKDataFunctor(const ReleaseFootIKDataFunctor &);
 public:
     ReleaseFootIKDataFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &, BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::ReleaseFootIKDataFunctor & operator=(const `anonymous-namespace'::ReleaseFootIKDataFunctor &);
+    ReleaseFootIKDataFunctor & operator=(const ReleaseFootIKDataFunctor &);
     BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> & rCharacterCastM;  // 0x0
     BSTArray<CachedRaycastData, BSTArrayHeapAllocator> & rCachedRaycastA;  // 0x8
 };
 
 class hknpBSFootIKCollector : public hknpClosestHitCollector {
-    hknpBSFootIKCollector(const `anonymous-namespace'::hknpBSFootIKCollector &);
+    hknpBSFootIKCollector(const hknpBSFootIKCollector &);
 public:
     hknpBSFootIKCollector(const bhkWorld &);
     virtual void addHit(const hknpCollisionResult &);
 private:
-    `anonymous-namespace'::hknpBSFootIKCollector & operator=(const `anonymous-namespace'::hknpBSFootIKCollector &);
+    hknpBSFootIKCollector & operator=(const hknpBSFootIKCollector &);
     const bhkWorld & rWorld;  // 0x90
 };
 
 struct ExtractFootIKGraphVarFunctor {
 private:
-    ExtractFootIKGraphVarFunctor(const `anonymous-namespace'::ExtractFootIKGraphVarFunctor &);
+    ExtractFootIKGraphVarFunctor(const ExtractFootIKGraphVarFunctor &);
 public:
     ExtractFootIKGraphVarFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &, BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &, TESObjectREFR &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::ExtractFootIKGraphVarFunctor & operator=(const `anonymous-namespace'::ExtractFootIKGraphVarFunctor &);
+    ExtractFootIKGraphVarFunctor & operator=(const ExtractFootIKGraphVarFunctor &);
     BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> & rCharacterCastM;  // 0x0
     BSTArray<CachedRaycastData, BSTArrayHeapAllocator> & rCachedRaycastA;  // 0x8
     TESObjectREFR & rRefr;  // 0x10
@@ -110,12 +110,12 @@ private:
 
 struct QueryFootIKGraphVarFunctor {
 private:
-    QueryFootIKGraphVarFunctor(const `anonymous-namespace'::QueryFootIKGraphVarFunctor &);
+    QueryFootIKGraphVarFunctor(const QueryFootIKGraphVarFunctor &);
 public:
     QueryFootIKGraphVarFunctor(BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> &, BSTArray<CachedRaycastData, BSTArrayHeapAllocator> &, bool &, bool &, bool &);
     BSContainer::ForEachResult operator()(BShkbAnimationGraph &);
 private:
-    `anonymous-namespace'::QueryFootIKGraphVarFunctor & operator=(const `anonymous-namespace'::QueryFootIKGraphVarFunctor &);
+    QueryFootIKGraphVarFunctor & operator=(const QueryFootIKGraphVarFunctor &);
     BSTHashMap<const hkbCharacter *, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, int>, BSTDefaultScatterTable> & rCharacterCastM;  // 0x0
     BSTArray<CachedRaycastData, BSTArrayHeapAllocator> & rCachedRaycastA;  // 0x8
     bool & rbSync;  // 0x10
@@ -123,4 +123,4 @@ private:
     bool & rbFootIKEnable;  // 0x20
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

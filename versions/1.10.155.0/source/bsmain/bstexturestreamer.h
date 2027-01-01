@@ -17,7 +17,7 @@ struct TextureModifyBatch {
     virtual ~TextureModifyBatch();
 private:
     virtual BSTextureStreamer::TextureRequest * AllocRequest();
-    virtual void Cleanup();
+    virtual void Cleanup() {}
 public:
     TextureModifyBatch();
 private:

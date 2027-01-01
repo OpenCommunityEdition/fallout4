@@ -73,7 +73,7 @@ public:
     Scaleform::HeapPT::AllocLite::ReallocResult ReallocInPlace(Scaleform::HeapPT::TreeSeg *, void *, unsigned __int64, unsigned __int64, unsigned __int64);
     void Extend(Scaleform::HeapPT::TreeSeg *, unsigned __int64);
     bool TrimAt(Scaleform::HeapPT::TreeSeg *, unsigned char *);
-    unsigned __int64 GetMinSize() const;
+    unsigned __int64 GetMinSize() const { return MinSize; }
     unsigned __int64 GetFreeBytes() const;
     void VisitMem(Scaleform::Heap::MemVisitor *, Scaleform::Heap::MemVisitor::Category) const;
     void VisitUnused(Scaleform::Heap::SegVisitor *, unsigned int) const;

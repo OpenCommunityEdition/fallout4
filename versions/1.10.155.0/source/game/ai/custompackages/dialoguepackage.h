@@ -26,11 +26,11 @@ public:
     bool QWaitForEvent() const;
     void UpdateWaitTimer(float);
     float QEventWaitTimer() const;
-    void SetEventWaitTimer(float afTime);
+    void SetEventWaitTimer(float afTime) { fEventWaitTimer = afTime; }
     float QListenTimer() const;
-    void SetListenTimer(float afTime);
+    void SetListenTimer(float afTime) { fListenTimer = afTime; }
     void SetSceneGenerated(bool abFlag);
-    bool QSceneGenerated() const;
+    bool QSceneGenerated() const { return bSceneGenerated; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorStartedConversation();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetTargetOfConversation();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hTalkingActor;  // 0xc8

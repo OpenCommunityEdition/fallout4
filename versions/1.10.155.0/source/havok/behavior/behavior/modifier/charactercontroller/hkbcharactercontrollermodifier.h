@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
@@ -17,16 +18,14 @@ struct hkInternalClassMember;
 struct hkbCharacterControllerModifierControlData;
 
 struct hkbCharacterControllerModifierControlData {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbCharacterControllerModifierControlData);
     static const hkClass & staticClass();
-    hkbCharacterControllerModifierControlData(hkFinishLoadedObjectFlag);
+    hkbCharacterControllerModifierControlData(hkFinishLoadedObjectFlag flag) {}
     hkbCharacterControllerModifierControlData(const hkbCharacterControllerModifierControlData &);
-    hkbCharacterControllerModifierControlData();
+
+    hkbCharacterControllerModifierControlData()
+        : m_verticalGain(1.0f), m_horizontalCatchUpGain(1.0f), m_maxVerticalSeparation(0.0f), m_maxHorizontalSeparation(0.0f) {}
+
     static const hkInternalClassMember Members[0];
     float m_verticalGain;  // 0x0
     float m_horizontalCatchUpGain;  // 0x4
@@ -44,14 +43,9 @@ public:
         MOTION_MODE_FOLLOW_ANIMATION,
         MOTION_MODE_DYNAMIC,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterControllerModifier);
     static const hkClass & staticClass();
-    hkbCharacterControllerModifier(hkFinishLoadedObjectFlag);
+    hkbCharacterControllerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_controlData(flag) {}
 protected:
     hkbCharacterControllerModifier(const hkbCharacterControllerModifier &);
 public:

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -71,39 +72,24 @@ public:
             OP_CLERP,
             OP_COND,
         };
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Token);
         static const hkClass & staticClass();
-        Token(hkFinishLoadedObjectFlag);
-        Token();
+        Token(hkFinishLoadedObjectFlag flag) {}
+        Token() : m_data(0.0f), m_type(TOKEN_TYPE_NONE), m_operator(OP_NOP) {}
         static const hkInternalClassMember Members[0];
         float m_data;  // 0x0
         hkEnum<hkbCompiledExpressionSet::Token::TokenType, signed char> m_type;  // 0x4
         hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char> m_operator;  // 0x5
     };
     struct FunctionOpStruct {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(FunctionOpStruct);
         const char * functionName;  // 0x0
         hkEnum<hkbCompiledExpressionSet::Token::Operator, signed char> m_operator;  // 0x8
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCompiledExpressionSet);
     static const hkClass & staticClass();
-    hkbCompiledExpressionSet(hkFinishLoadedObjectFlag);
-    hkbCompiledExpressionSet();
+    hkbCompiledExpressionSet(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_rpn(flag), m_expressionToRpnIndex(flag) {}
+    hkbCompiledExpressionSet() : m_numExpressions(0) {}
     bool addExpression(const char *, hkStringMap<int, hkContainerHeapAllocator> *, hkStringMap<int, hkContainerHeapAllocator> *, hkStringBuf &);
     void clear();
     int getNumExpressions() const;

@@ -17,15 +17,10 @@ class hkbPoseStoringGeneratorOutputListener : public hkbGeneratorOutputListener 
 public:
     class StoredPose : public hkReferencedObject {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_CLASS_ALLOCATOR(StoredPose);
         static const hkClass & staticClass();
-        StoredPose(hkFinishLoadedObjectFlag);
-        StoredPose();
+        StoredPose(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_pose(flag) {}
+        StoredPose() : m_node(0), m_isPoseValid(false) {}
         static const hkInternalClassMember Members[0];
         hkbNode * m_node;  // 0x10
         hkArray<hkQsTransformf, hkContainerHeapAllocator> m_pose;  // 0x18
@@ -33,14 +28,9 @@ public:
         hkBool m_isPoseValid;  // 0x60
     };
     typedef hkPointerMap<const hkbNode *, int, hkContainerHeapAllocator> * NodeToIndexMapPtr;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbPoseStoringGeneratorOutputListener);
     static const hkClass & staticClass();
-    hkbPoseStoringGeneratorOutputListener(hkFinishLoadedObjectFlag);
+    hkbPoseStoringGeneratorOutputListener(hkFinishLoadedObjectFlag flag) : hkbGeneratorOutputListener(flag), m_storedPoses(flag) {}
     hkbPoseStoringGeneratorOutputListener();
     virtual ~hkbPoseStoringGeneratorOutputListener();
     virtual void handleOutput(const hkbNode &, const hkbGeneratorOutput &);

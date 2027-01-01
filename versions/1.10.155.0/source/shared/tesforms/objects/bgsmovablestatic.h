@@ -12,7 +12,7 @@ struct MOVABLE_STATIC_DATA {
     void Copy(MOVABLE_STATIC_DATA &);
     bool Compare(MOVABLE_STATIC_DATA &);
     void Endian();
-    unsigned char cFlags;  // 0x0
+    unsigned char cFlags;
 };
 
 class BGSMovableStatic : public TESObjectSTAT, public BGSDestructibleObjectForm, public BGSKeywordForm {
@@ -20,14 +20,14 @@ public:
     BGSMovableStatic();
     virtual ~BGSMovableStatic();
     virtual void InitializeData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    BGSSoundDescriptorForm * GetLoopingSound();
-    void SetLoopingSound(BGSSoundDescriptorForm * apSound);
+    BGSSoundDescriptorForm *GetLoopingSound() { return pSoundLoop; }
+    void SetLoopingSound(BGSSoundDescriptorForm *apSound) { pSoundLoop = apSound; }
     bool CanBeAmmo() const;
     void SetCanBeAmmo(bool);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = MSTT_ID;
 protected:
-    BGSSoundDescriptorForm * pSoundLoop;  // 0x118
-    MOVABLE_STATIC_DATA data;  // 0x120
+    BGSSoundDescriptorForm *pSoundLoop;
+    MOVABLE_STATIC_DATA data;
 };

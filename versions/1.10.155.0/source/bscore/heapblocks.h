@@ -11,18 +11,18 @@ public:
     void MarkAsFree(bool);
     void SetAsFree();
     void SetAsAllocated();
-    void SetAsAllocatedWithSize(unsigned __int64 auiSize);
+    void SetAsAllocatedWithSize(unsigned __int64 auiSize) { uiMemSize = auiSize; }
     bool IsMarkedFree() const;
     unsigned __int64 GetSize() const;
     unsigned __int64 GetTotalSize() const;
     char * GetMem(unsigned __int64 aiOffset);
     void SetSize(unsigned __int64 aSize);
-    HeapBlock * Prev();
+    HeapBlock * Prev() { return pPrevious; }
     HeapBlock * Next();
-    void SetPrev(HeapBlock * apBlock);
+    void SetPrev(HeapBlock * apBlock) { pPrevious = apBlock; }
     HeapBlock * PrevFree();
-    HeapBlock * NextFree();
-    void SetNextFree(HeapBlock * apBlock);
+    HeapBlock * NextFree() { return pNextFree; }
+    void SetNextFree(HeapBlock * apBlock) { pNextFree = apBlock; }
     void SetPrevFree(HeapBlock * apBlock);
     bool ListInsertBefore(HeapBlock * apBefore);
     bool ListInsertAfter(HeapBlock * apAfter);
@@ -44,7 +44,7 @@ public:
     static HeapBlock * MemToBlock(const void * apPtr);
     static unsigned __int64 TotalSize(unsigned __int64 aSize);
     void InitGuard();
-    bool GuardInTact();
+    bool GuardInTact() { return true; }
     const HeapBlockFreeHead * GetFreeHead() const;
     HeapBlockFreeHead * GetFreeHead();
     void SetFreeHead(bool abFreeHead);
@@ -89,11 +89,11 @@ public:
     void SetRed(bool abRed);
     HeapBlockFreeHead * QParent() const;
     void SetParent(HeapBlockFreeHead * apNewParent);
-    HeapBlockFreeHead * QLeftChild() const;
-    void SetLeftChild(HeapBlockFreeHead * apNewLeftChild);
-    HeapBlockFreeHead * QRightChild() const;
-    void SetRightChild(HeapBlockFreeHead * apNewRightChild);
-    void SetRootPtr(HeapBlockFreeHead ** appRootPtr);
+    HeapBlockFreeHead * QLeftChild() const { return pLeftChild; }
+    void SetLeftChild(HeapBlockFreeHead * apNewLeftChild) { pLeftChild = apNewLeftChild; }
+    HeapBlockFreeHead * QRightChild() const { return pRightChild; }
+    void SetRightChild(HeapBlockFreeHead * apNewRightChild) { pRightChild = apNewRightChild; }
+    void SetRootPtr(HeapBlockFreeHead ** appRootPtr) { ppRoot = appRootPtr; }
     HeapBlockFreeHead ** QRootPtr() const;
     static void TreeInsert(HeapBlockFreeHead *& arpTreeRoot, HeapBlock * apInsertBlock);
     static void TreeRemove(HeapBlock * apRemoveBlock);

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hknpCollisionCacheStream;
 class hknpCsContactJacGrid;
@@ -7,7 +8,7 @@ class hknpSolverData;
 class hknpWorld;
 struct hknpCollisionCache;
 template <class T> class hkBlockStream;
-template <class T> class hknpGrid;
+template <class TYPE> class hknpGrid;
 namespace hkBlockStreamBase { class Range; }
 
 class hknpSimulation {
@@ -21,13 +22,8 @@ public:
     virtual ~hknpSimulation();
     virtual void collide(hknpSimulationContext &, hknpSolverData *&) = 0;
     virtual void solve(hknpSimulationContext &, hknpSolverData *) = 0;
-    virtual void checkConsistency(hknpWorld *, int);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    virtual void checkConsistency(hknpWorld *, int) {}
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSimulation);
     static void checkConsistencyOfJacobians(hknpWorld *, int, hknpCsContactJacGrid *);
     static void checkConsistencyOfCacheStream(hknpWorld *, int, hkBlockStream<hknpCollisionCache> &, hknpCollisionCacheStream &, bool);
     static void checkConsistencyOfCacheStream(hknpWorld *, int, hknpCollisionCacheStream &);

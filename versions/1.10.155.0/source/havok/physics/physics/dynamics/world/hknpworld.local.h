@@ -1,7 +1,7 @@
 #pragma once
-#include "havok/source/common/base/thread/task/hktask.h"
-#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
-#include "havok/source/physics/physics/hknptypes.h"
+#include "havok/common/base/thread/task/hktask.h"
+#include "havok/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/physics/physics/hknptypes.h"
 
 class hkStringBuf;
 class hknpBody;
@@ -51,14 +51,14 @@ class hknpPostCollideTask : public hkTask {
 public:
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;
-    const hknpWorld * m_world;  // 0x10
-    hknpSolverData * m_solverData;  // 0x18
+    const hknpWorld *m_world;
+    hknpSolverData *m_solverData;
 };
 
 class hknpPostSolveTask : public hkTask {
 public:
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;
-    const hknpWorld * m_world;  // 0x10
-    hknpSolverData * m_solverData;  // 0x18
+    const hknpWorld *m_world;
+    hknpSolverData *m_solverData;
 };

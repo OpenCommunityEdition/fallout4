@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -14,14 +15,9 @@ struct hkInternalClassMember;
 class hkbFootIkDriverInfo : public hkReferencedObject {
 public:
     struct Leg {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Leg);
         static const hkClass & staticClass();
-        Leg(hkFinishLoadedObjectFlag);
+        Leg(hkFinishLoadedObjectFlag flag) {}
         Leg();
         static const hkInternalClassMember Members[0];
         hkVector4f m_kneeAxisLS;  // 0x0
@@ -38,14 +34,9 @@ public:
         short m_kneeSiblingIndex;  // 0x3e
         short m_ankleIndex;  // 0x40
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbFootIkDriverInfo);
     static const hkClass & staticClass();
-    hkbFootIkDriverInfo(hkFinishLoadedObjectFlag);
+    hkbFootIkDriverInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_legs(flag) {}
     hkbFootIkDriverInfo();
     bool isValid(const hkaSkeleton *, hkStringPtr &) const;
     static const hkInternalClassMember Members[0];

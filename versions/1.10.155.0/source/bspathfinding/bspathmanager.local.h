@@ -76,7 +76,7 @@ public:
     PATHING_MESSAGE_TYPE msgType;  // 0x8
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class PathManagerServer : public BSThread {
     bool GetNextTask(BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount> &);
@@ -101,7 +101,7 @@ private:
     bool bShutdown;  // 0x75
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class PathManagerImpl {
 public:
@@ -138,7 +138,7 @@ public:
     bool QIsServerThread(unsigned int aiThread) const;
 private:
     void ProcessTaskletMessages();
-    `anonymous-namespace'::PathManagerServer Server;  // 0x0
+    PathManagerServer Server;  // 0x0
     BSSpinLock TaskletsCompleteQueueLock;  // 0x78
     BSTArray<PathManagerMessage, BSTArrayHeapAllocator> TaskletsCompleteQueue;  // 0x80
     PathManagerImpl::PATH_MANAGER_STATE eState;  // 0x98
@@ -154,10 +154,10 @@ private:
     BSTHashMap<BSPathingRequest *, BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> RequestToTaskletDataMap;  // 0x5b08
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ClearDataMapFunctor {
     BSContainer::ForEachResult operator()(BSPathingRequest *, const BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount> &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

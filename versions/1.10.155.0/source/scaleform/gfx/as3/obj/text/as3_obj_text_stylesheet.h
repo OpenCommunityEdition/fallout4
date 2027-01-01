@@ -18,6 +18,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_text {
+
+extern const Scaleform::GFx::AS3::TypeInfo StyleSheetTI;
+
+}  // namespace fl_text
+
 namespace Instances {
 
 namespace fl_text {
@@ -35,7 +41,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::StyleSheet SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::StyleSheet ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::StyleSheetTI; }
 protected:
     StyleSheet(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
@@ -51,7 +57,7 @@ public:
     void setStyle(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::TextFormat> transform(const Scaleform::GFx::AS3::Value &);
     void transform(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::TextFormat> &, const Scaleform::GFx::AS3::Value &);
-    Scaleform::GFx::Text::StyleManager * GetTextStyleManager();
+    Scaleform::GFx::Text::StyleManager * GetTextStyleManager() { return &CSS; }
 protected:
     Scaleform::GFx::Text::StyleManager CSS;  // 0x58
 };

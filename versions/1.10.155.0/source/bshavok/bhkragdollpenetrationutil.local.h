@@ -1,29 +1,25 @@
 #pragma once
-#include "havok/source/physics/physics/collide/query/collector/hknpclosesthitcollector.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/collide/query/collector/hknpclosesthitcollector.h"
 
 class hknpBSWorld;
 struct hknpCollisionResult;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class hknpRagdollPenetrationHitCollector : public hknpClosestHitCollector {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpRagdollPenetrationHitCollector);
 private:
-    hknpRagdollPenetrationHitCollector(const `anonymous-namespace'::hknpRagdollPenetrationHitCollector &);
+    hknpRagdollPenetrationHitCollector(const hknpRagdollPenetrationHitCollector &);
 public:
     hknpRagdollPenetrationHitCollector(const hknpBSWorld &);
     virtual ~hknpRagdollPenetrationHitCollector();
     virtual void addHit(const hknpCollisionResult &);
 private:
-    `anonymous-namespace'::hknpRagdollPenetrationHitCollector & operator=(const `anonymous-namespace'::hknpRagdollPenetrationHitCollector &);
+    hknpRagdollPenetrationHitCollector &operator=(const hknpRagdollPenetrationHitCollector &);
 public:
-    const hknpBSWorld & rWorld;  // 0x90
+    const hknpBSWorld &rWorld;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

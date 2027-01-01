@@ -96,7 +96,7 @@ public:
     CombatBehaviorContextHide();
     void Enter();
     void Update();
-    void Exit();
+    void Exit() {}
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

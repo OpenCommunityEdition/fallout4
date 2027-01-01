@@ -30,15 +30,10 @@ public:
         unsigned int m_particleA;  // 0x8
         unsigned int m_particleB;  // 0xc
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclStretchLinkConstraintSetMx);
     static const hkClass & staticClass();
-    hclStretchLinkConstraintSetMx(hkFinishLoadedObjectFlag);
-    hclStretchLinkConstraintSetMx();
+    hclStretchLinkConstraintSetMx(hkFinishLoadedObjectFlag flag) : hclConstraintSet(flag), m_batches(flag), m_singles(flag) {}
+    hclStretchLinkConstraintSetMx() : hclConstraintSet(HCL_CONSTRAINTSET_STRETCH_LINK_MX) {}
     virtual hkBool spuSupported(const hclSimClothInstance *) const;
     virtual unsigned int spuElfsSupported() const;
     virtual void apply(hclSimClothInstance *, const hclClothInstance *, int, float, bool) const;

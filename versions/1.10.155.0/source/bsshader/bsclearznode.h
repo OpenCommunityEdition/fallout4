@@ -8,7 +8,7 @@ class NiRTTI;
 
 class BSClearZNode : public NiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSClearZNode * pDest, NiCloningProcess & arCloneData);
     BSClearZNode();

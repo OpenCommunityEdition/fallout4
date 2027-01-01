@@ -17,46 +17,76 @@ namespace GFx {
 class IMECandidateListStyle : public Scaleform::NewOverrideBase<327> {
 public:
     IMECandidateListStyle();
-    void SetTextColor(unsigned long);
+    void SetTextColor(unsigned long textColor) {
+        Flags |= 1;
+        TextColor = textColor;
+    }
     unsigned long GetTextColor() const;
     void ClearTextColor();
-    bool HasTextColor() const;
-    void SetBackgroundColor(unsigned long);
+    bool HasTextColor() const { return Flags & 1; }
+    void SetBackgroundColor(unsigned long backgroundColor) {
+        Flags |= 2;
+        BackgroundColor = backgroundColor;
+    }
     unsigned long GetBackgroundColor() const;
     void ClearBackgroundColor();
-    bool HasBackgroundColor() const;
-    void SetIndexBackgroundColor(unsigned long);
+    bool HasBackgroundColor() const { return (Flags >> 1) & 1; }
+    void SetIndexBackgroundColor(unsigned long indexBackgroundColor) {
+        Flags |= 4;
+        IndexBackgroundColor = indexBackgroundColor;
+    }
     unsigned long GetIndexBackgroundColor() const;
     void ClearIndexBackgroundColor();
-    bool HasIndexBackgroundColor() const;
-    void SetSelectedTextColor(unsigned long);
+    bool HasIndexBackgroundColor() const { return (Flags >> 2) & 1; }
+    void SetSelectedTextColor(unsigned long selectedTextColor) {
+        Flags |= 8;
+        SelectedTextColor = selectedTextColor;
+    }
     unsigned long GetSelectedTextColor() const;
     void ClearSelectedTextColor();
-    bool HasSelectedTextColor() const;
-    void SetSelectedBackgroundColor(unsigned long);
+    bool HasSelectedTextColor() const { return (Flags >> 3) & 1; }
+    void SetSelectedBackgroundColor(unsigned long selectedBackgroundColor) {
+        Flags |= 0x10;
+        SelectedBackgroundColor = selectedBackgroundColor;
+    }
     unsigned long GetSelectedBackgroundColor() const;
     void ClearSelectedBackgroundColor();
-    bool HasSelectedBackgroundColor() const;
-    void SetSelectedIndexBackgroundColor(unsigned long);
+    bool HasSelectedBackgroundColor() const { return (Flags >> 4) & 1; }
+    void SetSelectedIndexBackgroundColor(unsigned long selectedIndexBackgroundColor) {
+        Flags |= 0x20;
+        SelectedIndexBackgroundColor = selectedIndexBackgroundColor;
+    }
     unsigned long GetSelectedIndexBackgroundColor() const;
     void ClearSelectedIndexBackgroundColor();
-    bool HasSelectedIndexBackgroundColor() const;
-    void SetFontSize(unsigned int);
+    bool HasSelectedIndexBackgroundColor() const { return (Flags >> 5) & 1; }
+    void SetFontSize(unsigned int fontSize) {
+        Flags |= 0x40;
+        FontSize = fontSize;
+    }
     unsigned int GetFontSize() const;
     void ClearFontSize();
-    bool HasFontSize() const;
-    void SetReadingWindowTextColor(unsigned int);
+    bool HasFontSize() const { return (Flags >> 6) & 1; }
+    void SetReadingWindowTextColor(unsigned int readingWindowTextColor) {
+        ReadingWindowTextColor = readingWindowTextColor;
+        Flags |= 0x80;
+    }
     unsigned int GetReadingWindowTextColor() const;
     void ClearReadingWindowTextColor();
-    bool HasReadingWindowTextColor() const;
-    void SetReadingWindowBackgroundColor(unsigned int);
+    bool HasReadingWindowTextColor() const { return (Flags >> 7) & 1; }
+    void SetReadingWindowBackgroundColor(unsigned int readingWindowBackgroundColor) {
+        ReadingWindowBackgroundColor = readingWindowBackgroundColor;
+        Flags |= 0x100;
+    }
     unsigned int GetReadingWindowBackgroundColor() const;
     void ClearReadingWindowBackgroundColor();
-    bool HasReadingWindowBackgroundColor() const;
-    void SetReadingWindowFontSize(unsigned int);
+    bool HasReadingWindowBackgroundColor() const { return (Flags >> 8) & 1; }
+    void SetReadingWindowFontSize(unsigned int readingWindowFontSize) {
+        ReadingWindowFontSize = readingWindowFontSize;
+        Flags |= 0x200;
+    }
     unsigned int GetReadingWindowFontSize() const;
     void ClearReadingWindowFontSize();
-    bool HasReadingWindowFontSize() const;
+    bool HasReadingWindowFontSize() const { return (Flags >> 9) & 1; }
 private:
     unsigned long TextColor;  // 0x0
     unsigned long BackgroundColor;  // 0x4
@@ -82,14 +112,14 @@ public:
     };
     typedef Scaleform::Hash<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>, Scaleform::AllocatorGH<Scaleform::GFx::Movie *, 2>, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >::NodeHashF, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::GFx::Movie *, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *> >::NodeHashF> > > MovieASIMEManagerHashDef;
     virtual unsigned long Init(Scaleform::Log *, Scaleform::GFx::FileOpenerBase *, const char *, bool);
-    virtual void IMECommand(Scaleform::GFx::Movie *, const char *, const char *);
-    virtual void ProcessIMEMessage(const Scaleform::GFx::FunctionHandler::Params &);
+    virtual void IMECommand(Scaleform::GFx::Movie *, const char *, const char *) { }
+    virtual void ProcessIMEMessage(const Scaleform::GFx::FunctionHandler::Params &) { }
     virtual unsigned int HandleIMEEvent(Scaleform::GFx::Movie *, const Scaleform::GFx::IMEEvent &);
-    virtual void ClearCandidateListPath();
+    virtual void ClearCandidateListPath() { }
     virtual bool SetConversionMode(const unsigned long);
-    virtual const char * GetConversionMode();
-    virtual bool SetEnabled(bool);
-    virtual bool GetEnabled();
+    virtual const char * GetConversionMode() { return "UNKNOWN"; }
+    virtual bool SetEnabled(bool) { return false; }
+    virtual bool GetEnabled() { return false; }
     virtual const Scaleform::String GetInputLanguage();
     virtual void BroadcastIMEConversion(const wchar_t *);
     virtual void BroadcastSwitchLanguage(const char *);
@@ -100,15 +130,15 @@ public:
     virtual void BroadcastSetConversionStatus(const char *);
     virtual void BroadcastRemoveStatusWindow();
     virtual void BroadcastDisplayStatusWindow();
-    virtual void SendLangBarMessage(Scaleform::GFx::DisplayObject *, const Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &);
-    virtual bool SetCompositionString(const char *);
+    virtual void SendLangBarMessage(Scaleform::GFx::DisplayObject *, const Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &) { }
+    virtual bool SetCompositionString(const char *) { return false; }
     virtual const wchar_t * GetCompositionString();
-    virtual void OnShutdown();
-    virtual void OnFinalize();
-    virtual void OnCandidateListStyleChanged(const Scaleform::GFx::IMECandidateListStyle &);
-    virtual void OnCandidateListLoaded(const char *);
+    virtual void OnShutdown() { }
+    virtual void OnFinalize() { }
+    virtual void OnCandidateListStyleChanged(const Scaleform::GFx::IMECandidateListStyle &) { }
+    virtual void OnCandidateListLoaded(const char *) { }
     virtual void OnCandidateListStyleRequest(Scaleform::GFx::IMECandidateListStyle *) const;
-    virtual void OnEnableIME(bool);
+    virtual void OnEnableIME(bool) { }
     virtual void SetActiveMovie(Scaleform::GFx::Movie *);
     virtual bool IsMovieActive(Scaleform::GFx::Movie *) const;
     virtual Scaleform::GFx::Movie * GetActiveMovie() const;
@@ -117,7 +147,7 @@ public:
     IMEManagerBase();
     virtual ~IMEManagerBase();
     void SetLoader(Scaleform::GFx::Loader *);
-    Scaleform::GFx::Loader * GetLoader();
+    Scaleform::GFx::Loader * GetLoader() { return pLoader; }
     void ASRootMovieCreated(Scaleform::Ptr<Scaleform::GFx::Sprite>);
     void SetIMEMoviePath(const char *);
     bool Invoke(const char *, Scaleform::GFx::Value *, const Scaleform::GFx::Value *, unsigned int);
@@ -125,7 +155,7 @@ public:
     void OnMouseDown(Scaleform::GFx::Movie *, int, Scaleform::GFx::InteractiveObject *);
     void OnMouseUp(Scaleform::GFx::Movie *, int, Scaleform::GFx::InteractiveObject *);
     Scaleform::GFx::InteractiveObject * HandleFocus(Scaleform::GFx::Movie *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::InteractiveObject *);
-    bool IsTextFieldFocused(Scaleform::GFx::InteractiveObject *) const;
+    bool IsTextFieldFocused(Scaleform::GFx::InteractiveObject *) const { return false; }
     bool IsTextFieldFocused() const;
     void StartComposition();
     void FinalizeComposition(const wchar_t *, unsigned __int64);
@@ -144,7 +174,7 @@ public:
     bool GetCandidateListErrorMsg(Scaleform::String *);
     bool IsCandidateListLoaded();
     void EnableIME(bool);
-    bool CheckCandListExists();
+    bool CheckCandListExists() { return bCheckIMEExists; }
 private:
     Scaleform::Ptr<Scaleform::GFx::ASIMEManager> pASIMEManager;  // 0x18
     Scaleform::GFx::Movie * pMovie;  // 0x20

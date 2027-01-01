@@ -20,21 +20,27 @@ public:
     bool operator<(const Scaleform::GFx::AS3::AbsoluteIndex &);
     bool operator>(unsigned __int64);
     bool operator>(const Scaleform::GFx::AS3::AbsoluteIndex &);
-    void operator+=(__int64);
+    void operator+=(__int64 value) { Index += value; }
     void operator+=(const Scaleform::GFx::AS3::AbsoluteIndex &);
     Scaleform::GFx::AS3::AbsoluteIndex operator+(const Scaleform::GFx::AS3::AbsoluteIndex &);
     Scaleform::GFx::AS3::AbsoluteIndex operator+(unsigned __int64);
     Scaleform::GFx::AS3::AbsoluteIndex operator++(int);
-    Scaleform::GFx::AS3::AbsoluteIndex & operator++();
+    Scaleform::GFx::AS3::AbsoluteIndex & operator++() {
+        ++Index;
+        return *this;
+    }
     void operator-=(__int64);
     void operator-=(const Scaleform::GFx::AS3::AbsoluteIndex &);
     Scaleform::GFx::AS3::AbsoluteIndex operator-(const Scaleform::GFx::AS3::AbsoluteIndex &);
     Scaleform::GFx::AS3::AbsoluteIndex operator-(unsigned __int64);
     Scaleform::GFx::AS3::AbsoluteIndex operator--(int);
-    Scaleform::GFx::AS3::AbsoluteIndex & operator--();
+    Scaleform::GFx::AS3::AbsoluteIndex & operator--() {
+        --Index;
+        return *this;
+    }
     unsigned long Get() const;
-    __int64 GetRaw() const;
-    bool IsValid() const;
+    __int64 GetRaw() const { return Index; }
+    bool IsValid() const { return Index >= 0; }
 protected:
     __int64 Index;  // 0x0
 };
@@ -77,8 +83,8 @@ public:
     Scaleform::GFx::AS3::SlotIndex operator++(int);
     Scaleform::GFx::AS3::SlotIndex & operator++();
     void operator+=(const Scaleform::GFx::AS3::SlotIndex &);
-    unsigned long Get() const;
-    bool IsValid() const;
+    unsigned long Get() const { return Index; }
+    bool IsValid() const { return Index > 0; }
 protected:
     unsigned long Index;  // 0x0
 };
@@ -102,11 +108,14 @@ public:
     Scaleform::GFx::AS3::GlobalSlotIndex operator+(const Scaleform::GFx::AS3::GlobalSlotIndex &);
     Scaleform::GFx::AS3::GlobalSlotIndex operator+(unsigned long);
     Scaleform::GFx::AS3::GlobalSlotIndex operator++(int);
-    Scaleform::GFx::AS3::GlobalSlotIndex & operator++();
+    Scaleform::GFx::AS3::GlobalSlotIndex & operator++() {
+        ++Index;
+        return *this;
+    }
     void operator+=(const Scaleform::GFx::AS3::GlobalSlotIndex &);
-    void operator+=(unsigned long);
-    unsigned long Get() const;
-    bool IsValid() const;
+    void operator+=(unsigned long value) { Index += value; }
+    unsigned long Get() const { return Index; }
+    bool IsValid() const { return Index > 0; }
 protected:
     unsigned long Index;  // 0x0
 };

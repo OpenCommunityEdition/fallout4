@@ -20,7 +20,7 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 namespace MainStatus { struct StageEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class RobotSelectionCallback : public IMessageBoxCallback {
 public:
@@ -34,7 +34,7 @@ class MainStatusHandler : public BSTEventSink<MainStatus::StageEvent> {
     virtual BSEventNotifyControl ProcessEvent(const MainStatus::StageEvent &, BSTEventSource<MainStatus::StageEvent> *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 class UpdateHPGainFunctor {
     UpdateHPGainFunctor(const UpdateHPGainFunctor &);

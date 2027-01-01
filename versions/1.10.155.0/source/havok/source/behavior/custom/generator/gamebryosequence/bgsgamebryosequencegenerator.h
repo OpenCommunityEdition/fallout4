@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
@@ -20,18 +21,13 @@ struct hkInternalClassMember;
 
 class BGSGamebryoSequenceTrigger {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BGSGamebryoSequenceTrigger);
     BGSGamebryoSequenceTrigger(const BGSGamebryoSequenceTrigger &);
     BGSGamebryoSequenceTrigger(float, int, const char *);
     BGSGamebryoSequenceTrigger(float, int);
-    BGSGamebryoSequenceTrigger();
-    float QTriggerTime() const;
-    const hkbEventProperty & QEvent() const;
+    BGSGamebryoSequenceTrigger() : m_fTime(0.0f) {}
+    float QTriggerTime() const { return m_fTime; }
+    const hkbEventProperty & QEvent() const { return m_Event; }
 protected:
     float m_fTime;  // 0x0
     hkbEventProperty m_Event;  // 0x8
@@ -48,17 +44,12 @@ public:
         NOT_USING_TIME_PERCENTAGE,
         USING_TIME_PERCENTAGE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BGSGamebryoSequenceGenerator);
     static const hkClass & staticClass();
 protected:
     BGSGamebryoSequenceGenerator(const BGSGamebryoSequenceGenerator &);
 public:
-    BGSGamebryoSequenceGenerator(hkFinishLoadedObjectFlag);
+    BGSGamebryoSequenceGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_events(flag) {}
     BGSGamebryoSequenceGenerator();
     virtual ~BGSGamebryoSequenceGenerator();
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
@@ -69,7 +60,7 @@ public:
     virtual void deactivate(const hkbContext &);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
-    float QCurrentTime() const;
+    float QCurrentTime() const { return m_fTime; }
     float GetBlendPercentage() const;
     void SetLooping(bool abLooping);
     bool QLooping() const;

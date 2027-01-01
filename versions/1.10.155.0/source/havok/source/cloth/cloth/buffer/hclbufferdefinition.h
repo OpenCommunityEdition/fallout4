@@ -14,15 +14,10 @@ class hclBufferDefinition : public hkReferencedObject {
 public:
     virtual hkBool checkBufferValidity(const hclBuffer *) const;
     virtual hkBool checkBufferValidity(const hclBuffer *, const hclBufferUsage &) const;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclBufferDefinition);
     static const hkClass & staticClass();
-    hclBufferDefinition(hkFinishLoadedObjectFlag);
-    hclBufferDefinition();
+    hclBufferDefinition(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag), m_bufferLayout(flag) {}
+    hclBufferDefinition() : m_type(0), m_subType(-1), m_numVertices(0), m_numTriangles(0) {}
     static const hkInternalClassMember Members[0];
     hkStringPtr m_name;  // 0x10
     int m_type;  // 0x18

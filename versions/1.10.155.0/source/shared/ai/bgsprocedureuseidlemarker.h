@@ -23,7 +23,9 @@ template <class T> class BSTEventSource;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureUseIdleMarker : public BGSProcedureTyped<BGSProcedureBase, &kProcedureUseIdleMarkerParamTypes> {
+extern const BGSProcedureParamInfo kProcedureUseIdleMarkerParamTypes[];
+
+class BGSProcedureUseIdleMarker : public BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes> {
 public:
     BGSProcedureUseIdleMarker();
     virtual ~BGSProcedureUseIdleMarker();

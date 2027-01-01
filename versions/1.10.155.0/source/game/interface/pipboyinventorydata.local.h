@@ -5,7 +5,7 @@ class BGSInventoryItem;
 class BSFixedStringCS;
 class PipboyObject;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ItemEntrySorter {
     int ItemCardValueSorter(PipboyObject *, PipboyObject *, const BSFixedStringCS &) const;
@@ -16,4 +16,4 @@ struct ItemEntrySorter {
     PipboyInventoryData::SORT_ON_FIELD CurrentSort;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

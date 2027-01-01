@@ -9,7 +9,7 @@ class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack {
 public:
     BGSMusicTrackFormWrapper();
     virtual ~BGSMusicTrackFormWrapper();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void ClearData();
 protected:
@@ -24,5 +24,5 @@ protected:
     virtual void DoSetDuckingAttenuation(unsigned short ausDucking);
     virtual void DoClearDucking();
 private:
-    BGSMusicTrack * pTrackImpl;  // 0x30
+    BGSMusicTrack *pTrackImpl;
 };

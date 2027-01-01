@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 
 class hkBool;
@@ -10,20 +11,15 @@ class hkVtableClassRegistry;
 struct hkContainerHeapAllocator;
 struct hkStridedBasicArray;
 struct hkVariant;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 
 struct hkStridedBasicArray {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkClassMember::Type m_type;  // 0x0
-    int m_tupleSize;  // 0x4
-    void * m_data;  // 0x8
-    int m_size;  // 0x10
-    int m_stride;  // 0x14
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkStridedBasicArray);
+    hkClassMember::Type m_type;
+    int m_tupleSize;
+    void *m_data;
+    int m_size;
+    int m_stride;
 };
 
 struct hkVariantDataUtil {
@@ -34,7 +30,7 @@ struct hkVariantDataUtil {
     static __int64 getInt(hkClassMember::Type, const void *);
     static void setInt(hkClassMember::Type, hkClassMember::Type, void *, __int64);
     static void setInt(hkClassMember::Type, void *, __int64);
-    static const char * getString(hkClassMember::Type, const void *);
+    static const char *getString(hkClassMember::Type, const void *);
     static void setString(hkClassMember::Type, void *, const char *);
     static hkBool needsConstruction(const hkTypeInfoRegistry *, hkClassMember &);
     static void newInstance(const hkClass &, void *);
@@ -47,17 +43,17 @@ struct hkVariantDataUtil {
     static void deleteArray(const hkTypeInfoRegistry *, hkClassMember::Type, const hkClass *, void *, int, int);
     static void deleteArray(const hkTypeInfoRegistry *, const hkClass &, void *, int, int);
     static void clearArray(const hkTypeInfoRegistry *, void *, hkClassMember::Type, const hkClass *);
-    static void * setArraySize(const hkTypeInfoRegistry *, void *, hkClassMember::Type, const hkClass *, int);
+    static void *setArraySize(const hkTypeInfoRegistry *, void *, hkClassMember::Type, const hkClass *, int);
     static int getArraySize(void *);
-    static void * reserveArray(void *, hkClassMember::Type, const hkClass *, int);
+    static void *reserveArray(void *, hkClassMember::Type, const hkClass *, int);
     static unsigned __int64 calcElementSize(hkClassMember::Type, hkClassMember::Type, const hkClass *, int);
     static int calcElementSize(hkClassMember::Type, const hkClass *);
     static int calcNumReals(hkClassMember::Type, int);
     static void setReals(hkClassMember::Type, int, const float *, void *, int);
-    static const float * getReals(hkClassMember::Type, int, const void *, hkArray<unsigned char, hkContainerHeapAllocator> &);
+    static const float *getReals(hkClassMember::Type, int, const void *, hkArray<unsigned char, hkContainerHeapAllocator> &);
     static void setObject(const hkVariant &, hkClassMember::Type, void *);
     static hkVariant getObject(hkClassMember::Type, const hkClass *, const hkVtableClassRegistry *, const hkClassNameRegistry *, const void *);
-    static const hkClass * findMostDerivedClass(const void *, const hkVtableClassRegistry *, const hkClassNameRegistry *);
+    static const hkClass *findMostDerivedClass(const void *, const hkVtableClassRegistry *, const hkClassNameRegistry *);
     static hkVariant getVariantWithMostDerivedClass(const hkClass *, const void *, const hkVtableClassRegistry *, const hkClassNameRegistry *);
     static void setPointer(const hkClass &, void *, void **, hkBool);
     static unsigned __int64 calcBasicElementSize(hkClassMember::Type, const hkClass *);

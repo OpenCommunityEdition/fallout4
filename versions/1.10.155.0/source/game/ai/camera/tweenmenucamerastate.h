@@ -27,10 +27,15 @@ public:
     virtual void End();
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);
     virtual void GetRotation(NiQuaternion & arRotation) const;
-    void SetRotation(const NiQuaternion & arRotation);
+    void SetRotation(const NiQuaternion & arRotation) {
+        InitialRotation.m_fW = arRotation.m_fW;
+        InitialRotation.m_fX = arRotation.m_fX;
+        InitialRotation.m_fY = arRotation.m_fY;
+        InitialRotation.m_fZ = arRotation.m_fZ;
+    }
     void SetCameraPosition(TweenMenuCameraState::TWEEN_CAMERA_POSITION aeNewPosition);
     void ZoomInAndCloseCamera();
-    bool QStateEnding() const;
+    bool QStateEnding() const { return bEndingState; }
 protected:
     void UpdateInterpolation();
     NiQuaternion InitialRotation;  // 0x28

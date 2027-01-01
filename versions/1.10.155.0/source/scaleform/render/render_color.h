@@ -71,16 +71,16 @@ public:
     Color();
     void SetColor(unsigned char, unsigned char, unsigned char, unsigned char);
     void SetColor(unsigned long, unsigned char);
-    void SetColor(unsigned long raw);
+    void SetColor(unsigned long raw) { Raw = raw; }
     void SetColor(const Scaleform::Render::Color &, Scaleform::Render::Color);
     void SetColor(const Scaleform::Render::Color &, unsigned char);
-    void SetColor(const Scaleform::Render::Color & raw);
+    void SetColor(const Scaleform::Render::Color & raw) { Raw = raw.Raw; }
     void SetColorRGB(const Scaleform::Render::Color & c);
     void SetColorAlpha(const Scaleform::Render::Color &);
     Scaleform::Render::Color GetColorRGB() const;
     Scaleform::Render::Color GetColorAlpha() const;
     Scaleform::Render::Color GetColorGray() const;
-    unsigned long ToColor32() const;
+    unsigned long ToColor32() const { return Raw; }
     static Scaleform::Render::Color FromColor32(const unsigned long);
     static Scaleform::Render::Color FromRed(unsigned char);
     static Scaleform::Render::Color FromGreen(unsigned char);
@@ -98,14 +98,14 @@ public:
     void GetRGBAFloat(float *, float *, float *, float *) const;
     void SetAlphaFloat(float a);
     void GetAlphaFloat(float *) const;
-    unsigned char GetAlpha() const;
-    unsigned char GetRed() const;
-    unsigned char GetGreen() const;
-    unsigned char GetBlue() const;
-    void SetAlpha(unsigned char a);
-    void SetRed(unsigned char r);
-    void SetGreen(unsigned char g);
-    void SetBlue(unsigned char b);
+    unsigned char GetAlpha() const { return Channels.Alpha; }
+    unsigned char GetRed() const { return Channels.Red; }
+    unsigned char GetGreen() const { return Channels.Green; }
+    unsigned char GetBlue() const { return Channels.Blue; }
+    void SetAlpha(unsigned char a) { Channels.Alpha = a; }
+    void SetRed(unsigned char r) { Channels.Red = r; }
+    void SetGreen(unsigned char g) { Channels.Green = g; }
+    void SetBlue(unsigned char b) { Channels.Blue = b; }
     unsigned char GetGray() const;
     void SetGray(unsigned char);
     static unsigned char XOrCh(unsigned int, unsigned int);

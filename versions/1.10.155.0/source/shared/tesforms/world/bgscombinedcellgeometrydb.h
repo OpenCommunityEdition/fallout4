@@ -26,26 +26,26 @@ namespace ModelDB {
 
 struct DBTraits {
     struct ArgsType : public BSModelDB::DBTraits::ArgsType {
-        ArgsType(BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType && arspOwner);
-        ArgsType(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType & arspOwner);
-        ArgsType(const NiPointer<BGSCombinedCellGeometryDB::LoadTask> & arspOwner);
+        ArgsType(BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &&arspOwner);
+        ArgsType(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arspOwner);
+        ArgsType(const NiPointer<BGSCombinedCellGeometryDB::LoadTask> &arspOwner);
         ArgsType();
         ~ArgsType();
-        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType & operator=(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType & arRhs);
-        NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;  // 0x10
+        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &operator=(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arRhs);
+        NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;
     };
     struct StorageType {
-        StorageType(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType && arRhs);
-        StorageType(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType & arRhs);
+        StorageType(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &&arRhs);
+        StorageType(const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arRhs);
         StorageType();
         ~StorageType();
-        BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType & operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType && arRhs);
-        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType & operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType & arRhs);
-        NiPointer<NiNode> spNode;  // 0x0
-        NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;  // 0x8
+        BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &&arRhs);
+        const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &operator=(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arRhs);
+        NiPointer<NiNode> spNode;
+        NiPointer<BGSCombinedCellGeometryDB::LoadTask> spOwner;
     };
-    static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> & arspStream, const char * apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType & aArgs, BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType & arStorage);
-    static void Destroy(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType & arStorage);
+    static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &arspStream, const char *apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &aArgs, BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arStorage);
+    static void Destroy(BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &arStorage);
     static bool IsReleasable(const BSResource::ID &, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType &);
 };
 
@@ -60,15 +60,15 @@ public:
 private:
     QueuedHandles(const BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &);
 public:
-    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
+    QueuedHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
     virtual ~QueuedHandles();
-    BSResource::ErrorCode AddRequest(const BSResource::ID & apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType & arArgs);
-    BSResource::ErrorCode AddRequest(const char * apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType & arArgs);
-    virtual bool GetDescription(char * apDescription, unsigned int aiSize) const;
+    BSResource::ErrorCode AddRequest(const BSResource::ID &apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arArgs);
+    BSResource::ErrorCode AddRequest(const char *apNameText, const BGSCombinedCellGeometryDB::ModelDB::DBTraits::ArgsType &arArgs);
+    virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
 protected:
     virtual void DoOnChildrenFinished();
 private:
-    BGSCombinedCellGeometryDB::ModelDB::QueuedHandles & operator=(const BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &);
+    BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &operator=(const BGSCombinedCellGeometryDB::ModelDB::QueuedHandles &);
     virtual void OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType, BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::ModelDB::DBTraits, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BGSCombinedCellGeometryDB::ModelDB::DBTraits> > &, const BSFixedString &, BSResource::ErrorCode);
 };
 
@@ -77,23 +77,23 @@ private:
 class Data {
 public:
     ~Data();
-    bool GetClone(BSGeometry * apGeom, NiPointer<BSFadeNode> & arspOutClone) const;
-    void GetPhysicsNode(NiPointer<NiNode> & arOutNode) const;
-    bool GetRootNode(unsigned int aKey, NiPointer<NiNode> & arOutNode) const;
+    bool GetClone(BSGeometry *apGeom, NiPointer<BSFadeNode> &arspOutClone) const;
+    void GetPhysicsNode(NiPointer<NiNode> &arOutNode) const;
+    bool GetRootNode(unsigned int aKey, NiPointer<NiNode> &arOutNode) const;
 private:
     Data(unsigned int aKeyCount);
-    BSTHashMap<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable> CloneMap;  // 0x0
-    BSTHashMap<unsigned int, NiPointer<NiNode>, BSTDefaultScatterTable> KeyToRootNodeMap;  // 0x30
-    NiPointer<NiNode> PhysicsNode;  // 0x60
+    BSTHashMap<BSGeometry *, NiPointer<BSFadeNode>, BSTDefaultScatterTable> CloneMap;
+    BSTHashMap<unsigned int, NiPointer<NiNode>, BSTDefaultScatterTable> KeyToRootNodeMap;
+    NiPointer<NiNode> PhysicsNode;
 };
 
 struct DBTraits {
     struct ArgsType {
     };
-    typedef BGSCombinedCellGeometryDB::Data * StorageType;
+    typedef BGSCombinedCellGeometryDB::Data *StorageType;
     static void Create(BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, const char *, const BGSCombinedCellGeometryDB::DBTraits::ArgsType &, BGSCombinedCellGeometryDB::Data *&);
-    static void Destroy(BGSCombinedCellGeometryDB::Data *& arpData);
-    static bool IsReleasable(const BSResource::ID &, BGSCombinedCellGeometryDB::Data * const &);
+    static void Destroy(BGSCombinedCellGeometryDB::Data *&arpData);
+    static bool IsReleasable(const BSResource::ID &, BGSCombinedCellGeometryDB::Data *const &);
 };
 
 }  // namespace BGSCombinedCellGeometryDB

@@ -6,8 +6,8 @@ class BSByteBuffer {
 public:
     virtual ~BSByteBuffer();
     BSByteBuffer(unsigned __int64 aCapacity, float aExpansionFactor, const BSFixedString & arName);
-    unsigned __int64 QCapacity() const;
-    unsigned __int64 QLength() const;
+    unsigned __int64 QCapacity() const { return Capacity; }
+    unsigned __int64 QLength() const { return Offset; }
     unsigned __int64 QRemaining() const;
     const unsigned char * QData() const;
     void Write(const void * aSource, unsigned __int64 aSize);

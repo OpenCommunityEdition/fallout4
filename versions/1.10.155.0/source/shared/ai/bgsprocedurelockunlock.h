@@ -12,27 +12,31 @@ class CustomActorPackageData;
 class IAIWorldLocation;
 class IProcedureTreeExecState;
 
-class BGSProcedureLock : public BGSProcedureTyped<BGSProcedureBase, &kProcedureLockParamTypes> {
+extern const BGSProcedureParamInfo kProcedureLockParamTypes[];
+
+class BGSProcedureLock : public BGSProcedureTyped<BGSProcedureBase, kProcedureLockParamTypes> {
 public:
-    BGSProcedureLock();
-    virtual ~BGSProcedureLock();
+    BGSProcedureLock() {}
+    virtual ~BGSProcedureLock() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitActorLocation(BGSProcessContext & arContext, BGSVisitProceduresInitActorLocation & arVisitor) const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     virtual IProcedureTreeExecState * CreateExecState() const;
     static void InitSDM();
 };
 
-class BGSProcedureUnlock : public BGSProcedureTyped<BGSProcedureBase, &kProcedureUnlockParamTypes> {
+extern const BGSProcedureParamInfo kProcedureUnlockParamTypes[];
+
+class BGSProcedureUnlock : public BGSProcedureTyped<BGSProcedureBase, kProcedureUnlockParamTypes> {
 public:
-    BGSProcedureUnlock();
-    virtual ~BGSProcedureUnlock();
+    BGSProcedureUnlock() {}
+    virtual ~BGSProcedureUnlock() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void InitExecState(BGSProcessContext & arContext) const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     virtual IProcedureTreeExecState * CreateExecState() const;
     static void InitSDM();
 };

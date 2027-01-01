@@ -79,12 +79,12 @@ public:
     long InitializeCubeFromImages(const DirectX::Image * images, unsigned __int64 nImages);
     long Initialize3DFromImages(const DirectX::Image * images, unsigned __int64 depth);
     void Release();
-    const DirectX::TexMetadata & GetMetadata() const;
+    const DirectX::TexMetadata & GetMetadata() const { return _metadata; }
     const DirectX::Image * GetImage(unsigned __int64 mip, unsigned __int64 item, unsigned __int64 slice) const;
     const DirectX::Image * GetImages() const;
-    unsigned __int64 GetImageCount() const;
-    unsigned char * GetPixels() const;
-    unsigned __int64 GetPixelsSize() const;
+    unsigned __int64 GetImageCount() const { return _nimages; }
+    unsigned char * GetPixels() const { return _memory; }
+    unsigned __int64 GetPixelsSize() const { return _size; }
 private:
     DirectX::ScratchImage & operator=(const DirectX::ScratchImage &);
     unsigned __int64 _nimages;  // 0x0
@@ -101,8 +101,8 @@ public:
     ~Blob();
     long Initialize(unsigned __int64 size);
     void Release();
-    void * GetBufferPointer() const;
-    unsigned __int64 GetBufferSize() const;
+    void * GetBufferPointer() const { return _buffer; }
+    unsigned __int64 GetBufferSize() const { return _size; }
 private:
     DirectX::Blob & operator=(const DirectX::Blob &);
     void * _buffer;  // 0x0

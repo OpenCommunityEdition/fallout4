@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbLayer_DefaultStruct {
     typedef signed char _hkBool;
@@ -18,4 +18,4 @@ struct hkbLayer_DefaultStruct {
     signed char m_useMotion;  // 0x34
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

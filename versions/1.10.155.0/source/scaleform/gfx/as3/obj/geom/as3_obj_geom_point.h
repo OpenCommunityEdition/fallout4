@@ -17,6 +17,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_geom {
+
+extern const Scaleform::GFx::AS3::TypeInfo PointTI;
+
+}  // namespace fl_geom
+
 namespace Instances {
 
 namespace fl_geom {
@@ -36,7 +42,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Point SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Point ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Point TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::PointTI; }
 protected:
     Point(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -57,10 +63,10 @@ public:
     void subtract(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Point> &, Scaleform::GFx::AS3::Instances::fl_geom::Point *);
     Scaleform::GFx::ASString toString();
     void toString(Scaleform::GFx::ASString &);
-    double GetX() const;
-    double GetY() const;
-    void SetX(double);
-    void SetY(double);
+    double GetX() const { return x; }
+    double GetY() const { return y; }
+    void SetX(double value) { x = value; }
+    void SetY(double value) { y = value; }
     double x;  // 0x40
     double y;  // 0x48
 };

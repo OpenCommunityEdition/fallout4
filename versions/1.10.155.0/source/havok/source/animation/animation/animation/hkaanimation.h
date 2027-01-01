@@ -1,6 +1,8 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/animation/animation/animation/hkaannotationtrack.h"
+#include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -27,12 +29,7 @@ public:
         HK_REFERENCE_POSE_ANIMATION,
     };
     struct DataChunk {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(DataChunk);
         void setRaw(const unsigned char *, unsigned int);
         void * getDMAStart() const;
         int getDMASize() const;
@@ -41,12 +38,7 @@ public:
         unsigned int m_size;  // 0x8
     };
     struct TrackAnnotation {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackAnnotation);
         unsigned short m_trackID;  // 0x0
         hkaAnnotationTrack::Annotation m_annotation;  // 0x8
     };
@@ -67,14 +59,9 @@ public:
     virtual bool requiresSkeleton() const;
     virtual const hkaSkeleton * getSkeleton() const;
     virtual void setSkeleton(const hkaSkeleton *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaAnimation);
     static const hkClass & staticClass();
-    hkaAnimation(hkFinishLoadedObjectFlag);
+    hkaAnimation(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_extractedMotion(flag), m_annotationTracks(flag) {}
 protected:
     hkaAnimation(const hkaAnimation &);
 public:

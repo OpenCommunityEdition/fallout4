@@ -5,6 +5,7 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/faceemotionalidles.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesnpcdef.h"
 
 class BSFaceGenAnimationData;

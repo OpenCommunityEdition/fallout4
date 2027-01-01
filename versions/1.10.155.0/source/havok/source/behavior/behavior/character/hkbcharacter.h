@@ -1,7 +1,17 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
+#include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
+#include "havok/source/behavior/behavior/driver/charactercontroller/hkbcharactercontrollerdriver.h"
+#include "havok/source/behavior/behavior/driver/docking/hkbdockingdriver.h"
+#include "havok/source/behavior/behavior/driver/footik/hkbfootikdriver.h"
+#include "havok/source/behavior/behavior/driver/handik/hkbhandikdriver.h"
+#include "havok/source/behavior/behavior/driver/ragdoll/hkbragdolldriver.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/project/hkbprojectdata.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -54,13 +64,13 @@ public:
     virtual void getNearbyRigidBodies(const hkVector4f &, float, hkbPhysicsInterface *, hkArray<hkReferencedObject *, hkContainerHeapAllocator> &, unsigned int, bool, bool);
     virtual void getNearbyCharacters(float, hkArray<hkbCharacter *, hkContainerHeapAllocator> &);
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbCharacter(hkFinishLoadedObjectFlag);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacter);
+
+    hkbCharacter(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_nearbyCharacters(flag), m_name(flag), m_ragdollDriver(flag), m_ragdollInterface(flag),
+          m_characterControllerDriver(flag), m_footIkDriver(flag), m_handIkDriver(flag), m_dockingDriver(flag), m_aiControlDriver(flag),
+          m_setup(flag), m_behaviorGraph(flag), m_projectData(flag), m_animationBindingSet(flag), m_boneAttachments(flag) {}
+
     hkbCharacter(int);
     hkbCharacter();
     virtual ~hkbCharacter();

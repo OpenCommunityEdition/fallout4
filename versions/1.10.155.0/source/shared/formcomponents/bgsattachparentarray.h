@@ -12,16 +12,16 @@ class BGSAttachParentArray : public BaseFormComponent, public BGSTypedKeywordVal
 public:
     BGSAttachParentArray();
     virtual ~BGSAttachParentArray();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent();
+    virtual unsigned int GetFormComponentType() const { return 'APPA'; }
+    virtual void InitializeDataComponent() {}
     virtual void ClearDataComponent();
-    unsigned int GetParentGroupNumber(BGSKeyword * apParent) const;
-    void SetParentGroupNumber(BGSKeyword * apParent, unsigned int auiGroupID);
-    bool GetParentGroup(BGSKeyword * apParent, BSScrapArray<BGSKeyword *> & arOutArray) const;
+    unsigned int GetParentGroupNumber(BGSKeyword *apParent) const;
+    void SetParentGroupNumber(BGSKeyword *apParent, unsigned int auiGroupID);
+    bool GetParentGroup(BGSKeyword *apParent, BSScrapArray<BGSKeyword *> &arOutArray) const;
     void ClearAllParentGroups();
-    void Load(BSStreamer::ScrapStreamer & apFile, TESForm * apOwner);
-    void Load(TESFile * apFile, TESForm * apOwner);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC, TESForm * apOwner);
-    virtual void CopyComponent(BaseFormComponent *);
-    static const unsigned int uiComponentType;
+    void Load(BSStreamer::ScrapStreamer &apFile, TESForm *apOwner);
+    void Load(TESFile *apFile, TESForm *apOwner);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
+    virtual void CopyComponent(BaseFormComponent *) {}
+    static const unsigned int uiComponentType = 'APPA';
 };

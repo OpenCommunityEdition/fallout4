@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSLimbIKModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -20,4 +20,4 @@ struct BSLimbIKModifier_DefaultStruct {
     float m_castOffset;  // 0x34
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

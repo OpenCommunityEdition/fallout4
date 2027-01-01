@@ -3,14 +3,14 @@
 
 class BGSKeyword;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindKeywordFTor {
     FindKeywordFTor(const BGSKeyword *);
     BSContainer::ForEachResult operator()(const BGSKeyword *);
-    const BGSKeyword * pKeyword;  // 0x0
-    unsigned int uiIndex;  // 0x8
-    unsigned int uiRunningIndex;  // 0xc
+    const BGSKeyword *pKeyword;
+    unsigned int uiIndex;
+    unsigned int uiRunningIndex;
 };
 
-}  // namespace `anonymous-namespace'
+}

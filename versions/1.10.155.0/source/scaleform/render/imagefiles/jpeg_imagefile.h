@@ -40,7 +40,7 @@ struct ImageWriteArgs : public Scaleform::Render::ImageWriteArgs {
 };
 
 struct ExtraData : public Scaleform::RefCountBase<Scaleform::Render::JPEG::ExtraData, 2> {
-    virtual bool IsTableHeader() const;
+    virtual bool IsTableHeader() const { return false; }
     ExtraData(Scaleform::MemoryHeap *, unsigned __int64);
     ExtraData();
     virtual ~ExtraData();
@@ -52,7 +52,7 @@ struct ExtraData : public Scaleform::RefCountBase<Scaleform::Render::JPEG::Extra
 
 struct TablesHeader : public Scaleform::Render::JPEG::ExtraData {
     TablesHeader(Scaleform::MemoryHeap *, unsigned __int64);
-    virtual bool IsTableHeader() const;
+    virtual bool IsTableHeader() const { return true; }
 };
 
 class Input : public Scaleform::NewOverrideBase<2> {

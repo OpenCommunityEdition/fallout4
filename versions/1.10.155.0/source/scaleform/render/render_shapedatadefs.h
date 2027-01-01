@@ -99,13 +99,13 @@ struct StrokeStyleType {
 
 class ShapeDataInterface : public Scaleform::RefCountBase<Scaleform::Render::ShapeDataInterface, 71> {
 public:
-    virtual bool IsEmpty() const;
+    virtual bool IsEmpty() const { return false; }
     virtual unsigned int GetFillStyleCount() const = 0;
     virtual unsigned int GetStrokeStyleCount() const = 0;
     virtual void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const = 0;
     virtual void GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *) const = 0;
     virtual unsigned int GetStartingPos() const = 0;
-    virtual void Rewind() const;
+    virtual void Rewind() const {}
     virtual Scaleform::Render::ShapePathType ReadPathInfo(Scaleform::Render::ShapePosInfo *, float *, unsigned int *) const = 0;
     virtual Scaleform::Render::PathEdgeType ReadEdge(Scaleform::Render::ShapePosInfo *, float *) const = 0;
     virtual void SkipPathData(Scaleform::Render::ShapePosInfo *) const;

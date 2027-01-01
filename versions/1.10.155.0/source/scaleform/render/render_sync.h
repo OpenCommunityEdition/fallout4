@@ -42,7 +42,7 @@ public:
     const Scaleform::Render::FenceImpl * GetFencePtr() const;
     Fence(Scaleform::Render::FenceImpl *);
     Fence();
-    void AddRef();
+    void AddRef() { ++RefCount; }
     void Release();
 private:
     union {
@@ -77,8 +77,8 @@ protected:
     virtual bool IsPending(Scaleform::Render::FenceType, unsigned __int64, const Scaleform::Render::FenceFrame &) = 0;
     virtual void WaitFence(Scaleform::Render::FenceType, unsigned __int64, const Scaleform::Render::FenceFrame &) = 0;
     virtual unsigned __int64 SetFence() = 0;
-    virtual bool CheckWraparound(unsigned __int64);
-    virtual void ReleaseFence(unsigned __int64);
+    virtual bool CheckWraparound(unsigned __int64) { return false; }
+    virtual void ReleaseFence(unsigned __int64) {}
 public:
     RenderSync();
     virtual ~RenderSync();

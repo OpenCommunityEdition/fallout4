@@ -11,10 +11,10 @@ class CachedValues;
 class CachedValueData {
 public:
     CachedValueData();
-    float QValue() const;
-    void SetValue(float afValue);
-    bool IsDirty() const;
-    void SetDirty(bool abDirty);
+    float QValue() const { return fValue; }
+    void SetValue(float afValue) { fValue = afValue; }
+    bool IsDirty() const { return bDirty; }
+    void SetDirty(bool abDirty) { bDirty = abDirty; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void Copy(CachedValueData & arFrom);
@@ -58,9 +58,9 @@ public:
     void Revert();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void SetUpToDate(CachedValues::Flags aiFlag);
+    void SetUpToDate(CachedValues::Flags aiFlag) { iFlags |= aiFlag; }
     void SetDirty(CachedValues::Flags aiFlag);
-    bool IsDirty(CachedValues::Flags aiFlag) const;
+    bool IsDirty(CachedValues::Flags aiFlag) const { return (iFlags & aiFlag) == 0; }
     bool IsActorValueDirty(const ActorValueInfo & arInfo) const;
     void SetActorValueDirty(const ActorValueInfo & arInfo);
     bool IsPermanentActorValueDirty(const ActorValueInfo & arInfo) const;

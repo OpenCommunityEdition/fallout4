@@ -18,12 +18,12 @@ public:
 struct NiBlendWeights {
     NiBlendWeights(float f0, float f1, float f2, float f3);
     NiBlendWeights();
-    const float & operator[](int) const;
-    float & operator[](int);
+    const float &operator[](int) const;
+    float &operator[](int);
     bool operator!=(const NiBlendWeights &);
     bool operator==(const NiBlendWeights &);
     static const NiBlendWeights ZERO;
-    float fWeights[4];  // 0x0
+    float fWeights[4];
 };
 
 class NiGeometryDataIteratorNiBlendWeights : public NiTConvertingStrideIterator<NiBlendWeights> {
@@ -35,9 +35,9 @@ public:
 };
 
 struct NiBlendIndices {
-    const unsigned char & operator[](int) const;
-    unsigned char & operator[](int);
-    unsigned char Indices[4];  // 0x0
+    const unsigned char &operator[](int) const;
+    unsigned char &operator[](int);
+    unsigned char Indices[4];
 };
 
 class NiGeometryDataIteratorNiBlendIndices : public NiTConvertingStrideIterator<NiBlendIndices> {
@@ -60,8 +60,8 @@ class NiGeometryDataIteratorNiPoint3 : public NiTConvertingStrideIterator<NiPoin
 public:
     NiGeometryDataIteratorNiPoint3(void *, unsigned __int64, __int64, bool);
     NiGeometryDataIteratorNiPoint3();
-    void Get(NiPoint3 & kValue);
-    void Get(__int64 iIndex, NiPoint3 & kValue) const;
+    void Get(NiPoint3 &kValue);
+    void Get(__int64 iIndex, NiPoint3 &kValue) const;
     void Set(const NiPoint3 &);
     void Set(__int64, const NiPoint3 &);
 };

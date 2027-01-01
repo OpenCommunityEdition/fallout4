@@ -1,29 +1,38 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
 
-template <class T> class NiTListItem;
-
-template <class T, class U>
-class NiTPointerListBase : public NiTListBase<T, U> {
+// A list of pointers, or of other elements that 0 can be assigned to.
+template <class TAlloc, class T>
+class NiTPointerListBase : public NiTListBase<TAlloc, T> {
 public:
     ~NiTPointerListBase();
-    void AddHead(const U & element);
-    void AddTail(const U & element);
-    void * InsertBefore(void * kPos, const U & element);
-    void * InsertAfter(void *, const U &);
-    const U & GetHead() const;
-    const U & GetTail() const;
-    const U & Get(void * kPos) const;
-    const U & GetNext(void *& kPos) const;
-    const U & GetPrev(void *&) const;
-    U RemoveHead();
-    U RemoveTail();
-    U Remove(const U & element);
-    U RemovePos(void *& kPos);
-    void * FindPos(const U & element, void * kStart) const;
+
+    void AddHead(const T &element);
+    void AddTail(const T &element);
+    void *InsertBefore(void *kPos, const T &element);
+    void *InsertAfter(void *kPos, const T &element);
+
+    const T &GetHead() const;
+    const T &GetTail() const;
+    const T &Get(void *kPos) const;
+
+    // These two move the position on.
+    const T &GetNext(void *&kPos) const;
+    const T &GetPrev(void *&kPos) const;
+
+    T RemoveHead();
+    T RemoveTail();
+    T Remove(const T &element);
+    T RemovePos(void *&kPos);
     void RemoveAll();
-    void Sort(int (*)(void *, void *));
+
+    void *FindPos(const T &element, void *kStart = 0) const;
+
+    void Sort(int (*pfnCompare)(void *, void *));
+
 protected:
-    NiTListItem<U> * NewItem();
-    void DeleteItem(NiTListItem<U> * pkItem);
+    NiTListItem<T> *NewItem();
+    void DeleteItem(NiTListItem<T> *pkItem);
 };
+
+#include "gamebryo/corelibs/nimain/nitpointerlistbase.inl"

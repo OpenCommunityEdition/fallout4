@@ -8,8 +8,8 @@ namespace BSScript {
 class IObjectProcessor {
 public:
     virtual ~IObjectProcessor();
-    virtual BSScript::IObjectProcessor * Clone() const = 0;
-    virtual void SetLoader(BSScript::ILoader *) = 0;
+    virtual IObjectProcessor *Clone() const = 0;
+    virtual void SetLoader(ILoader *) = 0;
     virtual bool Process(const BSFixedString &) = 0;
 };
 

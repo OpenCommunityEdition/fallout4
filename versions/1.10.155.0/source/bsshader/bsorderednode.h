@@ -13,7 +13,7 @@ class NiUpdateData;
 
 class BSOrderedNode : public BSNiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & kCloning);
     void CopyMembers(BSOrderedNode * apDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & kStream);

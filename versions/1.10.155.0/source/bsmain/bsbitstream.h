@@ -33,7 +33,7 @@ public:
     BSBitWriter(void * apStream, unsigned __int64 aiStartBitOffset);
     void Write(unsigned __int64 auiValue, unsigned __int64 auiBitCount);
     void Poke(unsigned __int64 auiValue, unsigned __int64 auiBitCount);
-    void Write32(unsigned int auiValue);
+    void Write32(unsigned int auiValue) { Write(auiValue, 32); }
     void PokeWord(unsigned __int64);
     void ZeroToAlignment(unsigned __int64 auiBitAlign);
 };

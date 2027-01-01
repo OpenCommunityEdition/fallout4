@@ -20,27 +20,27 @@ public:
     class Manager : public BSTSingletonSDM<NonActorMagicCaster::Manager, BSTSingletonSDMOpStaticBuffer> {
     public:
         Manager();
-        ~Manager();
-        void Add(TESObjectREFR * apCaster);
-        void Remove(TESObjectREFR * apCaster);
-        void Update(float aDelta, BSJobs::JobList * apJobList);
+        ~Manager() {}
+        void Add(TESObjectREFR *apCaster);
+        void Remove(TESObjectREFR *apCaster);
+        void Update(float aDelta, BSJobs::JobList *apJobList);
     protected:
-        static NonActorMagicCaster::Manager * pInstance;
-        BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> listData;  // 0x8
+        static NonActorMagicCaster::Manager *pInstance;
+        BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> listData;
     };
-    NonActorMagicCaster(TESObjectREFR * apCasterObject);
-    NonActorMagicCaster();
+    NonActorMagicCaster(TESObjectREFR *apCasterObject) : pCasterObject(apCasterObject) {}
+    NonActorMagicCaster() : pCasterObject(nullptr) {}
     virtual ~NonActorMagicCaster();
-    virtual void CastSpellImmediate(MagicItem * apSpell, bool abLoadCast, TESObjectREFR * apDesiredTarget, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, float afMagnitudeOverride, Actor * apBlameActor);
-    virtual Actor * GetCasterAsActor() const;
-    virtual TESObjectREFR * GetCasterObjectReference(Actor **) const;
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual NiNode * GetMagicNode();
+    virtual void CastSpellImmediate(MagicItem *apSpell, bool abLoadCast, TESObjectREFR *apDesiredTarget, float afEffectivenessMult, bool abAdjustOnlyHostileEffectiveness, float afMagnitudeOverride, Actor *apBlameActor);
+    virtual Actor *GetCasterAsActor() const;
+    virtual TESObjectREFR *GetCasterObjectReference(Actor **) const;
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual NiNode *GetMagicNode();
 protected:
-    virtual TESObjectREFR * GetCasterStatsObject() const;
+    virtual TESObjectREFR *GetCasterStatsObject() const;
     virtual void FinishCastImpl();
 private:
-    TESObjectREFR * pCasterObject;  // 0x60
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBlameActor;  // 0x68
+    TESObjectREFR *pCasterObject;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBlameActor;
 };

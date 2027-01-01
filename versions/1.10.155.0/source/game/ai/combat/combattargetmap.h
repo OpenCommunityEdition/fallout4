@@ -39,10 +39,10 @@ class CombatTargetLocationAngle {
 public:
     CombatTargetLocationAngle(float afAngle, float afWidth);
     CombatTargetLocationAngle();
-    float QAngle() const;
-    float QWidth() const;
-    float QStart() const;
-    float QEnd() const;
+    float QAngle() const { return fAngle; }
+    float QWidth() const { return fWidth; }
+    float QStart() const { return fStart; }
+    float QEnd() const { return fEnd; }
     bool CheckAngle(float afAngle, float afAngleMult) const;
     bool CheckAngle(float arAngle) const;
     bool CheckAngle(const CombatTargetLocationAngle & arAngle) const;
@@ -60,10 +60,10 @@ public:
     CombatTargetLocation(unsigned int auiTargetID, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahOwner, const CombatTargetLocationAngle & arAngle, const NiPoint3 & arLocationOffset);
     CombatTargetLocation();
     virtual ~CombatTargetLocation();
-    unsigned int QTargetID() const;
+    unsigned int QTargetID() const { return uiTargetID; }
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QOwner() const;
-    const NiPoint3 & QLocationOffset() const;
-    const CombatTargetLocationAngle & QAngle() const;
+    const NiPoint3 & QLocationOffset() const { return LocationOffset; }
+    const CombatTargetLocationAngle & QAngle() const { return Angle; }
     bool CheckPoint(const NiPoint3 & arTargetLocation, const NiPoint3 & arPoint, float afAngleMult) const;
     bool CheckAngle(const NiPoint3 & arTargetLocation, const NiPoint3 & arPoint, float afAngleMult) const;
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -102,14 +102,14 @@ public:
     unsigned int QGoalLocationCount() const;
     const NiPoint3 & QGoalLocation(unsigned int auiIndex) const;
     const CombatTargetLocationAngle & QGoalAngle(unsigned int auiIndex) const;
-    CombatTargetLocationSearch::STATE QState() const;
-    float QDistance() const;
-    const NiPoint3 & QCenter() const;
-    unsigned int QTargetID() const;
+    CombatTargetLocationSearch::STATE QState() const { return eState; }
+    float QDistance() const { return fDistance; }
+    const NiPoint3 & QCenter() const { return TargetLocation; }
+    unsigned int QTargetID() const { return uiTargetID; }
     bool ReserveGoalLocation(unsigned int auiIndex);
-    void SetSearchResult(CombatTargetLocationSearchResult * apResult);
+    void SetSearchResult(CombatTargetLocationSearchResult * apResult) { pTargetLocationSearchResult = apResult; }
     void ClearSearchResult();
-    BSSpinLock & QResultLock();
+    BSSpinLock & QResultLock() { return ResultLock; }
     static float CalculateActorSize(Actor * apActor);
     static float CalculateActorWidth(Actor * afActorSize, float afDistance);
     static float CalculateActorWidth(float afActorSize, float afDistance);
@@ -153,8 +153,8 @@ public:
     CombatTargetArc(CombatTargetLocation * afAngle, const CombatTargetLocationAngle & afWidth);
     CombatTargetArc(float afAngle, float afWidth);
     CombatTargetArc();
-    CombatTargetLocation * QTargetLocation() const;
-    bool QFree() const;
+    CombatTargetLocation * QTargetLocation() const { return pTargetLocation; }
+    bool QFree() const { return pTargetLocation == 0; }
 protected:
     CombatTargetLocation * pTargetLocation;  // 0x10
 };

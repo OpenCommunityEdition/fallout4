@@ -9,49 +9,49 @@ class BSFixedString;
 class BSStorage;
 class TESObjectREFR;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class SceneResultsCallBack : public REFREventCallbacks::IEventCallback {
-    SceneResultsCallBack(const `anonymous-namespace'::SceneResultsCallBack &);
+    SceneResultsCallBack(const SceneResultsCallBack &);
 public:
     SceneResultsCallBack(unsigned int);
     SceneResultsCallBack();
     virtual void operator()();
     virtual bool Save(BSStorage &) const;
 protected:
-    virtual const BSFixedString & GetType() const;
+    virtual const BSFixedString &GetType() const;
     virtual bool Load(const BSStorage &);
 private:
-    `anonymous-namespace'::SceneResultsCallBack & operator=(const `anonymous-namespace'::SceneResultsCallBack &);
+    SceneResultsCallBack &operator=(const SceneResultsCallBack &);
 public:
     static const BSFixedString sCallbackTypeC;
 private:
-    unsigned int uiSceneFormID;  // 0x10
+    unsigned int uiSceneFormID;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class CalculateActorScenePackageFunctor {
 public:
-    CalculateActorScenePackageFunctor(BGSScene * apParentScene);
-    BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-    BGSScene * pParentScene;  // 0x0
-    Actor * pActor;  // 0x8
+    CalculateActorScenePackageFunctor(BGSScene *apParentScene);
+    BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+    BGSScene *pParentScene;
+    Actor *pActor;
 };
 
 class CalculateDialogueActionPlayerFOVFunctor {
 public:
-    CalculateDialogueActionPlayerFOVFunctor(BGSScene * apParentScene);
-    BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-    BGSScene * pParentScene;  // 0x0
-    float fFOV;  // 0x8
-    float fChangeRate;  // 0xc
+    CalculateDialogueActionPlayerFOVFunctor(BGSScene *apParentScene);
+    BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+    BGSScene *pParentScene;
+    float fFOV;
+    float fChangeRate;
 };
 
 class CompleteReferenceCurrentActionFunctor {
 public:
-    CompleteReferenceCurrentActionFunctor(BGSScene * apParentScene);
-    BSContainer::ForEachResult operator()(BGSSceneAction * apAction);
-    BGSScene * pParentScene;  // 0x0
-    TESObjectREFR * pRef;  // 0x8
+    CompleteReferenceCurrentActionFunctor(BGSScene *apParentScene);
+    BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+    BGSScene *pParentScene;
+    TESObjectREFR *pRef;
 };

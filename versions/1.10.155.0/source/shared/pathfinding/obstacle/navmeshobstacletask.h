@@ -42,7 +42,7 @@ public:
     bool ReplaceNavMesh();
     bool GetSrcNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aRetNavMeshPtr);
     bool GetNewNavMesh(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> & aRetNavMeshPtr);
-    BSNavmeshInfo * QNavmeshInfo();
+    BSNavmeshInfo * QNavmeshInfo() { return pInfo; }
     void PrintDebugText(DEBUGTEXT_LOCATION aLoc, IDebugText * apText);
 private:
     BSNavmeshInfo * pInfo;  // 0x18

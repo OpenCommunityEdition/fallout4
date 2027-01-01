@@ -21,21 +21,21 @@ public:
     virtual void HideGenericMenu();
     GenericMenu(const UIMessage &);
     virtual ~GenericMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void PreDisplay();
-    static void ShowGenericMenu(const char * apFileName, const char * apAnimName);
-    static void ShowGenericMenu(const char * apFileName, const char * apAnimName, const char * apAnimCloseName, unsigned int auiOnPipboyFlag, unsigned int auiScaleMode, TESObjectREFR * apObjectREFR, const char * apMenuName, bool abSkipPipboyDefaultOpen, bool abSkipPipboyDefaultClose);
+    static void ShowGenericMenu(const char *apFileName, const char *apAnimName);
+    static void ShowGenericMenu(const char *apFileName, const char *apAnimName, const char *apAnimCloseName, unsigned int auiOnPipboyFlag, unsigned int auiScaleMode, TESObjectREFR *apObjectREFR, const char *apMenuName, bool abSkipPipboyDefaultOpen, bool abSkipPipboyDefaultClose);
     static void ShowPipboyPlugin();
-    static void ShowPipboyBootSequence(const BSFixedString & astrAnimName);
+    static void ShowPipboyBootSequence(const BSFixedString &astrAnimName);
     static void ProcessConsoleLog();
 protected:
-    void ExecuteCommand(const char * apCommand);
+    void ExecuteCommand(const char *apCommand);
 public:
     static const char MenuName[0];
 protected:
-    static TESQuest * pScopeQuest;
+    static TESQuest *pScopeQuest;
     static NiPointer<TESObjectREFR> spPickRef;
     static BSFixedString strPath;
     static BSFixedString strAnim;
@@ -44,13 +44,13 @@ protected:
     static unsigned int uiOverrideFlags;
     static bool bRendersOnGeometry;
     static bool bSkipPipboyDefaultClose_S;
-    ScriptCompiler * pCompiler;  // 0xe0
-    bool bInitGeometry;  // 0xe8
+    ScriptCompiler *pCompiler;
+    bool bInitGeometry;
 };
 
 class PipboyOpeningSequenceMenu : public GenericMenu {
 public:
-    PipboyOpeningSequenceMenu(const UIMessage & arMessage);
+    PipboyOpeningSequenceMenu(const UIMessage &arMessage) : GenericMenu(arMessage) {}
     virtual ~PipboyOpeningSequenceMenu();
     virtual void HideGenericMenu();
 };

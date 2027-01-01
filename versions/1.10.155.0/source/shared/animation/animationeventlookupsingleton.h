@@ -23,7 +23,7 @@ private:
     virtual BSContainer::ForEachResult AnimationEventDataOperator(const ImportantEventData &) = 0;
     IAnimationEventDataForEachFunctor(const IAnimationEventDataForEachFunctor &);
 public:
-    IAnimationEventDataForEachFunctor();
+    IAnimationEventDataForEachFunctor() {}
     BSContainer::ForEachResult operator()(const ImportantEventData & arEventData);
 private:
     IAnimationEventDataForEachFunctor & operator=(const IAnimationEventDataForEachFunctor &);

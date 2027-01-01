@@ -13,7 +13,7 @@ namespace DDS {
 
 class FileReader : public Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::DDS::FileReader, Scaleform::Render::ImageFileReader> {
 public:
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const { return Scaleform::Render::ImageFile_DDS; }
     virtual bool MatchFormat(Scaleform::File *, unsigned char *, unsigned __int64) const;
     virtual Scaleform::Render::ImageSource * ReadImageSource(Scaleform::File *, const Scaleform::Render::ImageCreateArgs &) const;
     static Scaleform::Render::DDS::FileReader Instance;

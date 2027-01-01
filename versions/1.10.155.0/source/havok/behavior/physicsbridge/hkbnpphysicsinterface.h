@@ -3,12 +3,7 @@
 
 template <class T>
 struct hkbnpRefCountedId : public hkReferencedObject {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbnpRefCountedId);
     hkbnpRefCountedId(T);
     virtual ~hkbnpRefCountedId();
     T m_id;

@@ -15,7 +15,7 @@ namespace NVFlex {
 
 class DebrisInstanceNode : public BSNiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & cloneData);
     void CopyMembers(NVFlex::DebrisInstanceNode * dest, NiCloningProcess & cloneData);
 private:
@@ -25,9 +25,9 @@ public:
     DebrisInstanceNode(NiNode * node);
     virtual ~DebrisInstanceNode();
     static NiPointer<NVFlex::DebrisInstanceNode> Interpose(BSGeometry * geom);
-    unsigned __int64 QKey() const;
+    unsigned __int64 QKey() const { return m_key; }
     BSGeometry * QGeom() const;
-    const NVFlex::DebrisData & QData() const;
+    const NVFlex::DebrisData & QData() const { return m_data; }
     virtual void UpdateDownwardPass(NiUpdateData & data, unsigned int flags);
     virtual void UpdateSelectedDownwardPass(NiUpdateData & data, unsigned int flags);
     virtual void UpdateRigidDownwardPass(NiUpdateData & data, unsigned int flags);

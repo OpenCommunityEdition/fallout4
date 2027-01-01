@@ -11,29 +11,38 @@ class TESWorldSpace;
 
 class BGSWorldLocation {
 public:
-    BGSWorldLocation(const BSPathingLocation & arPathingLocation);
-    BGSWorldLocation(const NiPoint3 & arPoint, TESForm * apSpace);
+    BGSWorldLocation(const BSPathingLocation &arPathingLocation);
+    BGSWorldLocation(const NiPoint3 &arPoint, TESForm *apSpace);
     BGSWorldLocation();
     void Clear();
-    void SetPoint(const NiPoint3 & arPoint);
+    void SetPoint(const NiPoint3 &arPoint) {
+        Point.x = arPoint.x;
+        Point.y = arPoint.y;
+        Point.z = arPoint.z;
+    }
     void SetSpace(TESForm *);
-    void SetLocation(const NiPoint3 & arPoint, TESForm * apSpace);
-    const NiPoint3 & GetPoint() const;
-    TESForm * GetSpace() const;
-    TESObjectCELL * GetCell() const;
-    bool GetCellOrWorld(TESObjectCELL *& arpCell, TESWorldSpace *& arpWorld) const;
-    bool IsValid() const;
+    void SetLocation(const NiPoint3 &arPoint, TESForm *apSpace) {
+        pSpace = apSpace;
+        Point.x = arPoint.x;
+        Point.y = arPoint.y;
+        Point.z = arPoint.z;
+    }
+    const NiPoint3 &GetPoint() const { return Point; }
+    TESForm *GetSpace() const { return pSpace; }
+    TESObjectCELL *GetCell() const;
+    bool GetCellOrWorld(TESObjectCELL *&arpCell, TESWorldSpace *&arpWorld) const;
+    bool IsValid() const { return pSpace != 0; }
     bool IsLocationLoaded() const;
     bool IsLocationAttached() const;
-    float GetDistanceSquared(const BGSWorldLocation & arWorldLocation) const;
-    float GetDistance(const BGSWorldLocation & arWorldLocation) const;
-    float GetModifiedDistanceSquared(const BGSWorldLocation & arWorldLocation, const NiPoint3 & arCoordMult) const;
-    float GetModifiedDistance(const BGSWorldLocation & arWorldLocation, const NiPoint3 & arCoordMult) const;
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
-    static bool CheckSpace(TESForm * apSpace);
+    float GetDistanceSquared(const BGSWorldLocation &arWorldLocation) const;
+    float GetDistance(const BGSWorldLocation &arWorldLocation) const;
+    float GetModifiedDistanceSquared(const BGSWorldLocation &arWorldLocation, const NiPoint3 &arCoordMult) const;
+    float GetModifiedDistance(const BGSWorldLocation &arWorldLocation, const NiPoint3 &arCoordMult) const;
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+    static bool CheckSpace(TESForm *apSpace);
     static BGSWorldLocation INVALID;
 protected:
-    NiPoint3 Point;  // 0x0
-    TESForm * pSpace;  // 0x10
+    NiPoint3 Point;
+    TESForm *pSpace;
 };

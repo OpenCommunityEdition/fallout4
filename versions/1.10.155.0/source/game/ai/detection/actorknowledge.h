@@ -1,4 +1,7 @@
 #pragma once
+#include <float.h>
+#include <float.h>
+#include <float.h>
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bspointerhandle.h"
@@ -32,11 +35,11 @@ public:
     FIGHT_REACTION GetFightReaction();
     void ClearFightReaction();
     AITimeStamp QShouldAttackTargetTimeStamp() const;
-    bool QShouldAttackTarget() const;
+    bool QShouldAttackTarget() const { return (iFlags >> 2) & 1; }
     void SetShouldAttackTarget(bool abValue);
     float GetDamagePerSecond();
-    void ClearDamagePerSecond();
-    const NiPointer<DetectionState> & QDetectionState() const;
+    void ClearDamagePerSecond() { fDamagePerSecond = -FLT_MAX; }
+    const NiPointer<DetectionState> & QDetectionState() const { return spDetectionState; }
     void AddDetectionListener(DetectionListener * apListener, DETECTION_PRIORITY aePriority);
     void RemoveDetectionListener(DetectionListener * apListener);
     DetectionState * RequestDetectionState(DETECTION_PRIORITY aePriority);
@@ -46,7 +49,7 @@ public:
     void UpdateDetectionState(DetectionState * apState);
     void SetDetectionState(DetectionState * apState);
     void ClearDetectionState();
-    bool QFlag(ActorKnowledge::FLAGS aeFlag) const;
+    bool QFlag(ActorKnowledge::FLAGS aeFlag) const { return (iFlags & aeFlag) != 0; }
     void SetFlag(ActorKnowledge::FLAGS aeFlag, bool abValue);
     unsigned int QDetectionListenerCount();
     bool IsQueued() const;

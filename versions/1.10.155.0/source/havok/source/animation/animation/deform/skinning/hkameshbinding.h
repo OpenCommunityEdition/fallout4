@@ -1,6 +1,10 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/scenedata/mesh/hkxmesh.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -15,28 +19,22 @@ struct hkInternalClassMember;
 class hkaMeshBinding : public hkReferencedObject {
 public:
     struct Mapping {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Mapping);
         static const hkClass & staticClass();
         Mapping(const hkaMeshBinding::Mapping &);
-        Mapping(hkFinishLoadedObjectFlag);
+        Mapping(hkFinishLoadedObjectFlag flag) : m_mapping(flag) {}
         Mapping();
         static const hkInternalClassMember Members[0];
         hkArray<short, hkContainerHeapAllocator> m_mapping;  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaMeshBinding);
     static const hkClass & staticClass();
-    hkaMeshBinding(hkFinishLoadedObjectFlag);
-    hkaMeshBinding();
+
+    hkaMeshBinding(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_mesh(flag), m_originalSkeletonName(flag), m_name(flag), m_skeleton(flag), m_mappings(flag),
+          m_boneFromSkinMeshTransforms(flag) {}
+
+    hkaMeshBinding() {}
     virtual ~hkaMeshBinding();
     static const hkInternalClassMember Members[0];
     hkRefPtr<hkxMesh> m_mesh;  // 0x10

@@ -61,7 +61,9 @@ public:
     };
 private:
     static int DepthLess(const Scaleform::GFx::DisplayList::DisplayEntry &, int);
-    static int DepthLess1(const Scaleform::GFx::DisplayList::DepthToIndexMapElem &, int);
+    static int DepthLess1(const Scaleform::GFx::DisplayList::DepthToIndexMapElem & depthToIndexMapElem, int value) {
+        return depthToIndexMapElem.Depth < value;
+    }
     void CheckAndInvalidateDepthMappings();
     void InsertIntoRenderTree(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
     void RemoveFromRenderTree(Scaleform::GFx::DisplayObjectBase *, unsigned __int64);
@@ -101,12 +103,12 @@ public:
     Scaleform::GFx::DisplayObjectBase * GetDisplayObjectAtDepthAndUnmark(Scaleform::GFx::DisplayObjectBase *, int);
     Scaleform::GFx::DisplayObject * GetDisplayObjectByName(const Scaleform::GFx::ASString &, bool) const;
     void VisitMembers(Scaleform::GFx::DisplayList::MemberVisitor *) const;
-    void ResetCachedCharacter();
+    void ResetCachedCharacter() { pCachedChar = 0; }
     Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
     Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    void InvalidateDepthMappings();
-    unsigned int GetCurModId() const;
-    void CheckConsistency(Scaleform::GFx::DisplayObjectBase *) const;
+    void InvalidateDepthMappings() { Flags |= 3; }
+    unsigned int GetCurModId() const { return ModId; }
+    void CheckConsistency(Scaleform::GFx::DisplayObjectBase *) const {}
 private:
     Scaleform::ArrayLH<Scaleform::GFx::DisplayList::DisplayEntry, 2, Scaleform::ArrayDefaultPolicy> DisplayObjectArray;  // 0x0
     Scaleform::GFx::DisplayList::DepthToIndexContainer * DepthToIndexMap;  // 0x18

@@ -12,7 +12,7 @@ class BSRangeNode : public BSNiNode {
 public:
     typedef void (*VISIBILITYCHANGEDFUNC)(NiNode *, bool);
     virtual void ParseNameForRanges();
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSRangeNode * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -23,12 +23,12 @@ public:
     static NiObject * CreateObject();
     BSRangeNode(NiNode * apNode);
     BSRangeNode();
-    unsigned char QMin();
-    unsigned char QMax();
-    unsigned char QCurrent();
+    unsigned char QMin() { return cMin; }
+    unsigned char QMax() { return cMax; }
+    unsigned char QCurrent() { return cCurrent; }
     bool QEnabled();
-    void SetMin(unsigned char acVal);
-    void SetMax(unsigned char acVal);
+    void SetMin(unsigned char acVal) { cMin = acVal; }
+    void SetMax(unsigned char acVal) { cMax = acVal; }
     bool SetCurrent(unsigned char acVal);
     static void (*QVisibilityChangedCB())(NiNode *, bool);
     static void SetVisibilityChangedCB(void (*apVisibilityChangedCB)(NiNode *, bool));

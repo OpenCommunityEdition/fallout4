@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -25,14 +26,9 @@ struct hkInternalClassMember;
 class hkbHandIkModifier : public hkbModifier {
 public:
     struct Hand {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Hand);
         static const hkClass & staticClass();
-        Hand(hkFinishLoadedObjectFlag);
+        Hand(hkFinishLoadedObjectFlag flag) : m_localFrameName(flag) {}
         Hand();
         static const hkInternalClassMember Members[0];
         hkVector4f m_elbowAxisLS;  // 0x0
@@ -51,12 +47,7 @@ public:
         hkStringPtr m_localFrameName;  // 0x58
     };
     struct InternalHandData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(InternalHandData);
         hkVector4f m_currentTargetMS;  // 0x0
         hkQuaternionf m_currentTargetRotationMS;  // 0x10
         hkVector4f m_currentTargetHandNormalMS;  // 0x20
@@ -69,18 +60,13 @@ public:
         float m_fadeOutDuration;  // 0x74
         float m_previousTrackOnFraction;  // 0x78
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbHandIkModifier);
     static const hkClass & staticClass();
-    hkbHandIkModifier(hkFinishLoadedObjectFlag);
+    hkbHandIkModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_hands(flag), m_internalHandData(flag) {}
 protected:
     hkbHandIkModifier(const hkbHandIkModifier &);
 public:
-    hkbHandIkModifier();
+    hkbHandIkModifier() : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_fadeInOutCurve(hkbBlendCurveUtils::BLEND_CURVE_SMOOTH) {}
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;

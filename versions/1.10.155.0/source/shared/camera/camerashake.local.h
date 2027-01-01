@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
@@ -8,7 +9,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 namespace BSModelDB { struct DBTraits; }
 namespace BSResource { template <class T, class U> class Entry; template <class T> class EntryDB; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ShakeData : public BSTSingletonSDM<ShakeData, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -20,4 +21,4 @@ private:
     NiPointer<NiNode> spShakeNode;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -10,14 +11,9 @@ template <class T> class hkArrayBase;
 class hknpRagdollController : public hkReferencedObject {
 public:
     virtual void driveToPose() = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hknpRagdollController);
     virtual ~hknpRagdollController();
-    hknpRagdoll * getRagdoll();
+    hknpRagdoll * getRagdoll() { return m_ragdoll; }
     void setDesiredPose(const hkQsTransformf *);
     const hkQsTransformf * getDesiredPose() const;
     void calcDesiredPoseWorldSpace(hkArrayBase<hkQsTransformf> &, const hkQsTransformf &) const;

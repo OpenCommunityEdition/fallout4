@@ -128,7 +128,7 @@ public:
         BSSmallBlockAllocator::MegaBlockPage * Next();
         BSSmallBlockAllocator::MegaBlockPage * Prev();
         char Mem[2088960];  // 0x0
-        `anonymous-namespace'::BlockPageInternal BlockPageA[255];  // 0x1fe000
+        BlockPageInternal BlockPageA[255];  // 0x1fe000
         BSSmallBlockAllocator::MegaBlockPage * pLeft;  // 0x1fffe0
         BSSmallBlockAllocator::MegaBlockPage * pRight;  // 0x1fffe8
         BSSmallBlockAllocatorUtil::BlockPage * pFreeBlockPages;  // 0x1ffff0

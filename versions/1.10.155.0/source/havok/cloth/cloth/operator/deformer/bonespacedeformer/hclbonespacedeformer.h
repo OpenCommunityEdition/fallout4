@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkpackedvector3.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -99,15 +100,13 @@ public:
         hkVector4f m_localTangent[16];  // 0x200
         hkVector4f m_localBiTangent[16];  // 0x300
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclBoneSpaceDeformer);
     static const hkClass & staticClass();
-    hclBoneSpaceDeformer(hkFinishLoadedObjectFlag);
-    hclBoneSpaceDeformer();
+
+    hclBoneSpaceDeformer(hkFinishLoadedObjectFlag flag)
+        : m_fourBlendEntries(flag), m_threeBlendEntries(flag), m_twoBlendEntries(flag), m_oneBlendEntries(flag), m_controlBytes(flag) {}
+
+    hclBoneSpaceDeformer() {}
     void flagVerticesWritten(hclBufferUsageTracker &, unsigned int, hclBufferUsage::Component) const;
     void flagTransformsRead(hclTransformSetUsageTracker &, unsigned int) const;
     static const hkInternalClassMember Members[0];

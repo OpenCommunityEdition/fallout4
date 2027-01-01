@@ -85,36 +85,36 @@ public:
     TESRegionObject(TESRegionObject * apParent, TESRegionObject::REGION_OBJECT_FILE_DATA_OLD * apObjectDataOld);
     TESRegionObject(TESRegionObject * apParent, TESForm * apForm, short asRadius);
     virtual ~TESRegionObject();
-    virtual REGION_OBJECT_ID GetID() const;
-    virtual TESForm * GetObjectA() const;
-    TESRegionObjectList * GetChildren() const;
+    virtual REGION_OBJECT_ID GetID() const { return REGION_OBJECT_OBJECT_ID; }
+    virtual TESForm * GetObjectA() const { return pForm; }
+    TESRegionObjectList * GetChildren() const { return pChildren; }
     TESRegionObject * GetParent() const;
-    void SetParent(TESRegionObject * apNewParent);
-    float GetDensity() const;
+    void SetParent(TESRegionObject * apNewParent) { pParent = apNewParent; }
+    float GetDensity() const { return Data.fDensity; }
     bool SetDensity(const float afDensity);
-    unsigned char GetCluster() const;
+    unsigned char GetCluster() const { return Data.cCluster; }
     bool SetCluster(const unsigned char acCluster);
-    unsigned char GetMinSlopeDegrees() const;
+    unsigned char GetMinSlopeDegrees() const { return Data.cMinSlopeDegrees; }
     bool SetMinSlopeDegrees(const unsigned char acMinSlopeDegrees);
-    unsigned char GetMaxSlopeDegrees() const;
+    unsigned char GetMaxSlopeDegrees() const { return Data.cMaxSlopeDegrees; }
     bool SetMaxSlopeDegrees(const unsigned char acMaxSlopeDegrees);
     float GetMinSlope() const;
     float GetMaxSlope() const;
-    unsigned short GetParentRadius() const;
+    unsigned short GetParentRadius() const { return Data.sParentRadius; }
     bool SetParentRadius(const unsigned short asParentRadius);
-    unsigned short GetGenerateNearRadius() const;
+    unsigned short GetGenerateNearRadius() const { return Data.sGenerateNearRadius; }
     bool SetGenerateNearRadius(const unsigned short asGenerateNearRadius);
-    float GetMinimumZ() const;
+    float GetMinimumZ() const { return Data.fMinimumZ; }
     bool SetMinimumZ(const float afMinimumZ);
-    float GetMaximumZ() const;
+    float GetMaximumZ() const { return Data.fMaximumZ; }
     bool SetMaximumZ(const float afMaximumZ);
-    float GetSinkVariance() const;
+    float GetSinkVariance() const { return Data.fSinkVariance; }
     void SetSinkVariance(float afSinkVariance);
-    float GetSizeVariance() const;
+    float GetSizeVariance() const { return Data.fScaleVariance; }
     void SetSizeVariance(float afSizeVariance);
-    float GetSink() const;
+    float GetSink() const { return Data.fSinkBase; }
     void SetSink(float afSink);
-    unsigned char GetFlags() const;
+    unsigned char GetFlags() const { return Data.cObjectFlags; }
     void SetFlags(const unsigned char acFlags);
     void SetAngleVariances(short asX, short asY, short asZ);
     void GetAngleVariances(short & asX, short & asY, short & asZ) const;
@@ -136,7 +136,7 @@ public:
     void SetHasColoredVerts(bool);
     unsigned char GetColorFalloff() const;
     void SetColorFalloff(unsigned int aiIn);
-    unsigned int GetVertColor() const;
+    unsigned int GetVertColor() const { return Data.dVertexColor & 0xFFFFFF; }
     void SetVertColor(unsigned int adIN);
     float GetDimension(bool abX, bool abY) const;
     void ConstrainData();

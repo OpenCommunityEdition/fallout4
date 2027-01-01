@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -16,14 +17,12 @@ struct hkInternalClassMember;
 class hkbBlendingTransitionEffectInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbBlendingTransitionEffectInternalState(hkFinishLoadedObjectFlag);
-    hkbBlendingTransitionEffectInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBlendingTransitionEffectInternalState);
+
+    hkbBlendingTransitionEffectInternalState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_characterPoseAtBeginningOfTransition(flag) {}
+
+    hkbBlendingTransitionEffectInternalState() {}
     static const hkInternalClassMember Members[0];
     hkVector4f m_fromPos;  // 0x10
     hkQuaternionf m_fromRot;  // 0x20

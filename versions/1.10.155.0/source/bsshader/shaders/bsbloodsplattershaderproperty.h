@@ -14,7 +14,7 @@ class NiTexture;
 
 class BSBloodSplatterShaderProperty : public BSShaderProperty {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSBloodSplatterShaderProperty * pDest, NiCloningProcess & arCloneData);
     BSBloodSplatterShaderProperty();
@@ -29,7 +29,7 @@ public:
     NiTexture * QTexture(unsigned int auiIndex) const;
     void SetTexture(unsigned int auiIndex, NiTexture * apTex);
     float GetAlpha() const;
-    void SetAlphaSource(float * pfAlphaSource);
+    void SetAlphaSource(float * pfAlphaSource) { pfFadeAlpha = pfAlphaSource; }
     static void SetFadeSourceRecurse(NiAVObject * apObject, float * apfAlphaSource);
     static const NiRTTI ms_RTTI;
 protected:

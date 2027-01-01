@@ -6,56 +6,56 @@
 
 class TESFile;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ObjectFactoryVisitor : public IFormFactory::IFactoryVisitor {
 private:
-    ObjectFactoryVisitor(const `anonymous-namespace'::ObjectFactoryVisitor &);
+    ObjectFactoryVisitor(const ObjectFactoryVisitor &);
 public:
     ObjectFactoryVisitor(IFormFactory::IFactoryVisitor &);
     virtual BSContainer::ForEachResult VisitFactory(const IFormFactory &);
 private:
-    `anonymous-namespace'::ObjectFactoryVisitor & operator=(const `anonymous-namespace'::ObjectFactoryVisitor &);
+    ObjectFactoryVisitor &operator=(const ObjectFactoryVisitor &);
 public:
-    IFormFactory::IFactoryVisitor & rVisitor;  // 0x8
+    IFormFactory::IFactoryVisitor &rVisitor;
 };
 
 struct ObjectTypeFinder : public IFormFactory::IFactoryVisitor {
     ObjectTypeFinder(OBJECT_TYPE);
     virtual BSContainer::ForEachResult VisitFactory(const IFormFactory &);
-    OBJECT_TYPE eType;  // 0x8
-    IFormFactory * pFactory;  // 0x10
+    OBJECT_TYPE eType;
+    IFormFactory *pFactory;
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 class BSVMLoadTask : public IOTask {
 public:
-    BSVMLoadTask(void * apBuffer, unsigned int auiBufferSize, unsigned __int64 akObjHandle, TESFile * apDestFile, bool abReference);
-    virtual bool GetDescription(char * apDescription, unsigned int aiSize) const;
+    BSVMLoadTask(void *apBuffer, unsigned int auiBufferSize, unsigned __int64 akObjHandle, TESFile *apDestFile, bool abReference);
+    virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
     virtual void Run();
     virtual void Finish();
     virtual void PostProcess();
 private:
-    void * pBuffer;  // 0x40
-    TESFile * pDestFile;  // 0x48
-    unsigned __int64 uiBufferSize;  // 0x50
-    unsigned __int64 kObjHandle;  // 0x58
+    void *pBuffer;
+    TESFile *pDestFile;
+    unsigned __int64 uiBufferSize;
+    unsigned __int64 kObjHandle;
 };
 
 namespace BGSTypedFormValuePair {
 
 struct OLD_FILE_DATA {
     OLD_FILE_DATA();
-    unsigned int uiFormID;  // 0x0
-    unsigned short uiValue;  // 0x4
+    unsigned int uiFormID;
+    unsigned short uiValue;
 };
 
 struct FILE_DATA {
     FILE_DATA(unsigned int, unsigned int);
     FILE_DATA();
-    unsigned int uiFormID;  // 0x0
-    unsigned int uiValue;  // 0x4
+    unsigned int uiFormID;
+    unsigned int uiValue;
 };
 
 }  // namespace BGSTypedFormValuePair

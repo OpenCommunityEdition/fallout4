@@ -17,6 +17,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_geom {
+
+extern const Scaleform::GFx::AS3::TypeInfo TransformTI;
+
+}  // namespace fl_geom
+
 namespace Instances {
 
 namespace fl_geom {
@@ -40,7 +46,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Transform SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Transform ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Transform TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::TransformTI; }
 protected:
     Transform(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

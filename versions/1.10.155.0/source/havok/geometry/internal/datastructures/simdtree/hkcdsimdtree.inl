@@ -16,10 +16,10 @@ enum _ {
 }  // namespace CountBitsSet
 
 struct CompactAndCount_GenericSimd {
-    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector & vIn0, const hkIntVector & vIn1, hkIntVector * vOut0, hkIntVector * vOut1);
-    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector & vIn, hkIntVector * vOut);
-    static int compactAndCount(const hkVector4fComparison & comp, const hkIntVector & vIn0, const hkIntVector & vIn1, hkIntVector * vOut0, hkIntVector * vOut1);
-    static int compactAndCount(const hkVector4fComparison & comp, const hkIntVector & vIn, hkIntVector * vOut);
+    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector &vIn0, const hkIntVector &vIn1, hkIntVector *vOut0, hkIntVector *vOut1);
+    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector &vIn, hkIntVector *vOut);
+    static int compactAndCount(const hkVector4fComparison &comp, const hkIntVector &vIn0, const hkIntVector &vIn1, hkIntVector *vOut0, hkIntVector *vOut1);
+    static int compactAndCount(const hkVector4fComparison &comp, const hkIntVector &vIn, hkIntVector *vOut);
 };
 
 struct CompactAndCount_SSE_Base {
@@ -34,10 +34,10 @@ struct CompactAndCount_SSE31 : public hkcdSimdTreeUtils::CompactAndCount_SSE_Bas
 };
 
 struct CompactAndCount_SSE42 : public hkcdSimdTreeUtils::CompactAndCount_SSE_Base {
-    static int compactAndCount(const hkVector4fComparison & comp, const hkIntVector & vIn0, const hkIntVector & vIn1, hkIntVector * vOut0, hkIntVector * vOut1);
-    static int compactAndCount(const hkVector4fComparison & comp, const hkIntVector & vIn, hkIntVector * vOut);
-    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector & vIn0, const hkIntVector & vIn1, hkIntVector * vOut0, hkIntVector * vOut1);
-    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector & vIn, hkIntVector * vOut);
+    static int compactAndCount(const hkVector4fComparison &comp, const hkIntVector &vIn0, const hkIntVector &vIn1, hkIntVector *vOut0, hkIntVector *vOut1);
+    static int compactAndCount(const hkVector4fComparison &comp, const hkIntVector &vIn, hkIntVector *vOut);
+    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector &vIn0, const hkIntVector &vIn1, hkIntVector *vOut0, hkIntVector *vOut1);
+    static int compactAndCount(hkVector4ComparisonMask::Mask comp, const hkIntVector &vIn, hkIntVector *vOut);
 };
 
 template <class T>

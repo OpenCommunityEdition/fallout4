@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
+#include "havok/source/behavior/behavior/utils/hkbhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class hkClass;
@@ -15,18 +16,16 @@ struct hkInternalClassMember;
 
 class hkbGetHandleOnBoneModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbGetHandleOnBoneModifier);
     static const hkClass & staticClass();
-    hkbGetHandleOnBoneModifier(hkFinishLoadedObjectFlag);
+    hkbGetHandleOnBoneModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_handleOut(flag), m_localFrameName(flag) {}
 protected:
     hkbGetHandleOnBoneModifier(const hkbGetHandleOnBoneModifier &);
 public:
-    hkbGetHandleOnBoneModifier();
+
+    hkbGetHandleOnBoneModifier()
+        : hkbModifier(HKB_NODE_TYPE_GET_HANDLE_ON_BONE_MODIFIER), m_ragdollBoneIndex(-1), m_animationBoneIndex(-1) {}
+
     virtual ~hkbGetHandleOnBoneModifier();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

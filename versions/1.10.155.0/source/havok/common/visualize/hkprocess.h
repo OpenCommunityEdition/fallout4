@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
 class hkDebugDisplayHandler;
@@ -14,23 +15,18 @@ public:
     };
     virtual ~hkProcess();
     virtual int getProcessTag() = 0;
-    virtual hkProcess::ProcessType getType() const;
+    virtual ProcessType getType() const;
     virtual void getConsumableCommands(unsigned char *&, int &);
-    virtual void consumeCommand(unsigned char);
+    virtual void consumeCommand(unsigned char) {}
     virtual bool isOk();
-    virtual void init();
-    virtual void step(float);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    virtual void init() {}
+    virtual void step(float) {}
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkProcess);
     hkProcess(hkBool);
     bool isLocalViewer() const;
-    hkBool m_selectable;  // 0x8
-    hkDisplaySerializeIStream * m_inStream;  // 0x10
-    hkDisplaySerializeOStream * m_outStream;  // 0x18
-    hkDebugDisplayHandler * m_displayHandler;  // 0x20
-    hkProcessHandler * m_processHandler;  // 0x28
+    hkBool m_selectable;
+    hkDisplaySerializeIStream *m_inStream;
+    hkDisplaySerializeOStream *m_outStream;
+    hkDebugDisplayHandler *m_displayHandler;
+    hkProcessHandler *m_processHandler;
 };

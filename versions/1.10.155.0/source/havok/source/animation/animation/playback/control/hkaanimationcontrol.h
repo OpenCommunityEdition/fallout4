@@ -25,16 +25,11 @@ public:
     virtual int getNumPartitionIndices() const;
     virtual const short * getPartitionIndices() const;
     virtual const hkaSkeletonMapper * getSkeletonMapper() const;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaAnimationControl);
     hkaAnimationControl(const hkaAnimationBinding *);
     virtual ~hkaAnimationControl();
-    float getLocalTime() const;
-    void setLocalTime(float lTime);
+    float getLocalTime() const { return m_localTime; }
+    void setLocalTime(float lTime) { m_localTime = lTime; }
     float getWeight() const;
     unsigned char getTransformTrackWeight(unsigned int) const;
     unsigned char getFloatTrackWeight(unsigned int) const;

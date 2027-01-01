@@ -57,7 +57,7 @@ public:
     unsigned int LoadSlices(BSTextureArray::StaticTexture::LoadDesc * apToLoadA, unsigned int auiLoadCount);
     bool PollLoadSlices() const;
     void WaitLoadSlices() const;
-    unsigned int GetSliceCount() const;
+    unsigned int GetSliceCount() const { return uiSliceCount; }
 protected:
     bool LoadSliceFromDesc(BSTextureArray::StaticTexture::LoadDesc & arToLoad);
 public:

@@ -26,7 +26,7 @@ public:
     virtual ~Stream();
     void Initialize(Scaleform::File *, Scaleform::Log *, Scaleform::GFx::ParseControl *);
     void ShutDown();
-    void Align();
+    void Align() { UnusedBits = 0; }
     unsigned int ReadUInt(unsigned int);
     int ReadSInt(unsigned int);
     unsigned int ReadUInt1();
@@ -74,7 +74,7 @@ public:
     void LogParseClass(const Scaleform::Render::Cxform &);
     void LogParseClass(const Scaleform::Render::Rect<float> &);
     void LogParseClass(Scaleform::Render::Color);
-    Scaleform::GFx::ParseControl * GetParseControl() const;
+    Scaleform::GFx::ParseControl * GetParseControl() const { return pParseControl; }
     Scaleform::MemoryHeap * GetHeap() const;
 private:
     bool EnsureBufferSize1();

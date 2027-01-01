@@ -6,11 +6,11 @@ namespace Scaleform { namespace GFx { class Value; }}
 
 class PipboyRadioMenu : public PipboySubMenu {
 public:
-    PipboyRadioMenu(Scaleform::GFx::Value & arDataObj, Scaleform::GFx::Value & arMenuObj);
+    PipboyRadioMenu(Scaleform::GFx::Value &arDataObj, Scaleform::GFx::Value &arMenuObj);
     virtual void UpdateData();
     void ToggleRadioMode();
-    bool QRadioModeOn() const;
+    bool QRadioModeOn() const { return bRadioModeOn; }
 protected:
-    PipboyRadioController & QRadioController() const;
-    bool bRadioModeOn;  // 0x18
+    PipboyRadioController &QRadioController() const;
+    bool bRadioModeOn;
 };

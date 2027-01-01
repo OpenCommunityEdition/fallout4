@@ -14,7 +14,7 @@ public:
     BSFogProperty * GetFog() const;
     BSTriShape * GetAthmosphereGeo() const;
     BSTriShape * GetSkyQuadGeo() const;
-    void UpdateFogDistance(bool abUpdateFogDistance);
+    void UpdateFogDistance(bool abUpdateFogDistance) { bUpdateFogDistance = abUpdateFogDistance; }
     void Init(NiNode * apSkyRoot, BSFogProperty * apFog);
     virtual void Update(Sky * apSky, float afSecondsPassed);
     static bool bOverrideFogDistance;

@@ -13,17 +13,12 @@ struct hkInternalClassMember;
 
 class hkbReferencePoseGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbReferencePoseGenerator);
     static const hkClass & staticClass();
-    hkbReferencePoseGenerator(hkFinishLoadedObjectFlag);
+    hkbReferencePoseGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag) {}
     hkbReferencePoseGenerator(const hkbReferencePoseGenerator &);
-    hkbReferencePoseGenerator(const hkaSkeleton *);
-    hkbReferencePoseGenerator();
+    hkbReferencePoseGenerator(const hkaSkeleton *skeleton) : hkbGenerator(HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR), m_skeleton(skeleton) {}
+    hkbReferencePoseGenerator() : hkbGenerator(HKB_NODE_TYPE_REFERENCE_POSE_GENERATOR), m_skeleton(0) {}
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void generate(const hkbContext &, const hkbGeneratorOutput **, hkbGeneratorOutput &, float) const;
     static const hkInternalClassMember Members[0];

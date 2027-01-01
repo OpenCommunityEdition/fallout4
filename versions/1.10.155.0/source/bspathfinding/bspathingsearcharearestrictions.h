@@ -9,7 +9,13 @@ struct BSPathingSearchAreaRestrictions {
     BSPathingSearchAreaRestrictions(const BSPathingSearchAreaRestrictions &);
     BSPathingSearchAreaRestrictions(const NiPoint3 & arCenter, float afRadius);
     BSPathingSearchAreaRestrictions();
-    const BSPathingSearchAreaRestrictions & operator=(const BSPathingSearchAreaRestrictions & arArea);
+    const BSPathingSearchAreaRestrictions & operator=(const BSPathingSearchAreaRestrictions & arArea) {
+        Center.x = arArea.Center.x;
+        Center.y = arArea.Center.y;
+        Center.z = arArea.Center.z;
+        fRadius = arArea.fRadius;
+        return *this;
+    }
     bool QNoRestrictions() const;
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);

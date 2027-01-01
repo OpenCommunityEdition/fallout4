@@ -5,7 +5,7 @@
 class hkAabb;
 class hkVector4f;
 struct hkAabb16;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 namespace hkcdSimdTreeUtils {
 

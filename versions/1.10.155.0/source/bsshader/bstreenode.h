@@ -17,7 +17,7 @@ template <class T> class SettingT;
 
 class BSTreeNode : public BSLeafAnimNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSTreeNode * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -31,7 +31,7 @@ public:
     virtual ~BSTreeNode();
     virtual void OnVisible(NiCullingProcess & arCuller);
     void KillSkinnedTreeData();
-    virtual BSTreeNode * IsTreeNode();
+    virtual BSTreeNode * IsTreeNode() { return this; }
     BSMultiBoundNode * GetMultiBoundNode();
     virtual void ProcessClone(NiCloningProcess & arCloneData);
 private:

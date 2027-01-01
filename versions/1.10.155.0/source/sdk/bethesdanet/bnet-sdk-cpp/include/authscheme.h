@@ -16,7 +16,7 @@ struct AuthSchemes {
 private:
     AuthSchemes();
 public:
-    static const char * const DURANGO_STATIC_PAYLOAD;
+    static const char *const DURANGO_STATIC_PAYLOAD;
 };
 
 }  // namespace _impl

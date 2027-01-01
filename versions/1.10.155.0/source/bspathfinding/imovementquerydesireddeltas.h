@@ -11,6 +11,6 @@ public:
     virtual void GetDesiredAngle(NiPoint3 &) const = 0;
     IMovementQueryDesiredDeltas();
     virtual ~IMovementQueryDesiredDeltas();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
     static const BSFixedString TypeString;
 };

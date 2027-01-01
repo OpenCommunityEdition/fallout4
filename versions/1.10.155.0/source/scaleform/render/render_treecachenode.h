@@ -52,7 +52,7 @@ struct TransformArgs {
     void AppendMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     void PrependMatrix3D(const Scaleform::Render::Matrix3x4<float> &);
     void GetMatrix3D(Scaleform::Render::TransformFlags, Scaleform::Render::Matrix3x4<float> *) const;
-    const Scaleform::Render::Matrix3x4<float> & GetMat3DDirect() const;
+    const Scaleform::Render::Matrix3x4<float> & GetMat3DDirect() const { return Mat3D; }
     const Scaleform::Render::Matrix4x4<float> & GetViewProj() const;
     void SetViewProj(const Scaleform::Render::TreeNode::NodeData *, const Scaleform::Render::TransformArgs *);
     void SetViewProj(const Scaleform::Render::ViewMatrix3DState *, const Scaleform::Render::ProjectionMatrix3DState *);
@@ -96,18 +96,21 @@ public:
     unsigned int GetFlags() const;
     void SetFlags(unsigned int);
     void ApplyFlags(unsigned int, unsigned int);
-    bool IsMaskNode() const;
+    bool IsMaskNode() const { return (Flags >> 5) & 1; }
     bool IsDrawn() const;
     bool HasMask() const;
     Scaleform::Render::TreeCacheNode * GetMask() const;
     void SetMask(Scaleform::Render::TreeCacheNode *);
-    void ClearMask();
+    void ClearMask() {
+        pMask = 0;
+        Flags &= ~0x10;
+    }
     static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::EdgeAAMode);
     static Scaleform::Render::EdgeAAMode CalcEdgeAAMode(const Scaleform::Render::TreeNode::NodeData *, Scaleform::Render::TreeCacheNode *);
     Scaleform::Render::TreeNode * GetNode() const;
     const Scaleform::Render::TreeNode::NodeData * GetNodeData() const;
     void SetParent(Scaleform::Render::TreeCacheNode *);
-    Scaleform::Render::TreeCacheNode * GetParent() const;
+    Scaleform::Render::TreeCacheNode * GetParent() const { return pParent; }
     Scaleform::Render::HAL * GetHAL() const;
     Scaleform::Render::PrimitiveFillManager & GetPrimitiveFillManager() const;
     Scaleform::Render::MatrixPoolImpl::MatrixPool & GetMatrixPool() const;
@@ -175,7 +178,7 @@ public:
     virtual ~TreeCacheRoot();
     Scaleform::Render::TreeRoot * GetNode() const;
     const Scaleform::Render::TreeRoot::NodeData * GetNodeData() const;
-    Scaleform::Render::TreeCacheRoot * GetThis();
+    Scaleform::Render::TreeCacheRoot * GetThis() { return this; }
     void ChainUpdatesByDepth();
     void ClearDepthUpdates();
     void AddToUpdate(Scaleform::Render::TreeCacheNode *, unsigned int);
@@ -197,7 +200,7 @@ protected:
 public:
     virtual Scaleform::Render::MeshBase * GetMesh() = 0;
     virtual void RemoveMesh() = 0;
-    Scaleform::Render::TreeCacheMeshBase * GetThis();
+    Scaleform::Render::TreeCacheMeshBase * GetThis() { return this; }
     TreeCacheMeshBase(Scaleform::Render::TreeNode *, const Scaleform::Render::SortKey &, Scaleform::Render::Renderer2DImpl *, unsigned int);
     virtual ~TreeCacheMeshBase();
     const Scaleform::Render::Matrix2x4<float> & GetMatrixSafe();

@@ -1,22 +1,18 @@
 #pragma once
+#include "havok/common/base/types/hktrait.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 class hkClass;
 class hkUFloat8;
 struct hkInternalClassMember;
-namespace hkTrait { template <int T> struct TraitBool; }
 
 class hkUFloat8 {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkUFloat8);
+    static const hkClass &staticClass();
     hkBool operator==(const hkUFloat8 &) const;
-    char operator==(const hkTrait::TraitBool<1> &) const;
+    HK_DECLARE_POD_TYPE();
     hkUFloat8(const double);
     hkUFloat8(const float);
     hkUFloat8();
@@ -30,6 +26,6 @@ public:
 protected:
     static unsigned short getEncodedFloat(unsigned char);
 public:
-    static const hkInternalClassMember Members[0];
-    unsigned char m_value;  // 0x0
+    static const hkInternalClassMember Members[];
+    unsigned char m_value;
 };

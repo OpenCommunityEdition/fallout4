@@ -27,23 +27,23 @@ namespace PlayerActiveEffectChanged { struct Event; }
 class PipboyStatsData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>, public BSTEventSink<BGSInventoryListEvent::Event>, public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<ConditionBoyEvent>, public BSTEventSink<ActorItemEquipped::Event>, public BSTEventSink<BGSInventoryItemEvent::Event> {
 public:
     class PopulateActiveEffectsFunctor {
-        PopulateActiveEffectsFunctor(const PipboyStatsData::PopulateActiveEffectsFunctor & arStatsData);
+        PopulateActiveEffectsFunctor(const PipboyStatsData::PopulateActiveEffectsFunctor &arStatsData);
     public:
-        PopulateActiveEffectsFunctor(PipboyStatsData & arStatsData);
-        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
+        PopulateActiveEffectsFunctor(PipboyStatsData &arStatsData);
+        BSContainer::ForEachResult operator()(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
     private:
-        PipboyStatsData::PopulateActiveEffectsFunctor & operator=(const PipboyStatsData::PopulateActiveEffectsFunctor &);
-        PipboyStatsData & rStatsData;  // 0x0
+        PipboyStatsData::PopulateActiveEffectsFunctor &operator=(const PipboyStatsData::PopulateActiveEffectsFunctor &);
+        PipboyStatsData &rStatsData;
     };
 private:
     PipboyStatsData(const PipboyStatsData &);
 public:
-    PipboyStatsData(PipboyThrottleManager & arThrottleManager, PipboyObject & arStatsObject);
+    PipboyStatsData(PipboyThrottleManager &arThrottleManager, PipboyObject &arStatsObject);
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();
-    const PipboyObject & QStatsObject() const;
-    const PipboyArray * QActiveEffects() const;
+    const PipboyObject &QStatsObject() const { return rPlayerStatsObject; }
+    const PipboyArray *QActiveEffects() const { return pActiveEffectsArray; }
 protected:
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryItemEvent::Event &, BSTEventSource<BGSInventoryItemEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const ActorItemEquipped::Event &, BSTEventSource<ActorItemEquipped::Event> *);
@@ -52,13 +52,13 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &, BSTEventSource<BGSInventoryListEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const ActorValueEvents::ActorValueChangedEvent &, BSTEventSource<ActorValueEvents::ActorValueChangedEvent> *);
 private:
-    void CreateEntry(const ActorValueInfo & arActorValue, PipboyThrottleSettings<float> & arThrottleSettings);
-    void UpdateEntry(const ActorValueInfo & arActorValue);
-    const BSFixedString & GetKeyByActorValue(const ActorValueInfo & arActorValue);
+    void CreateEntry(const ActorValueInfo &arActorValue, PipboyThrottleSettings<float> &arThrottleSettings);
+    void UpdateEntry(const ActorValueInfo &arActorValue);
+    const BSFixedString &GetKeyByActorValue(const ActorValueInfo &arActorValue);
     void PopulateActiveEffects();
-    void AddEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
-    void RemoveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
-    void UpdateEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
+    void AddEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    void RemoveEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    void UpdateEffect(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
     void operator=(const PipboyStatsData &);
 public:
     static const BSFixedString HeadConditionKeySC;
@@ -84,8 +84,8 @@ public:
     static const BSFixedString ActiveEffectEntryShowPercentKeySC;
 private:
     static const float UPDATE_THROTTLE_DELAY_MS;
-    PipboyObject & rPlayerStatsObject;  // 0xc8
-    PipboyArray * pActiveEffectsArray;  // 0xd0
-    BSTHashMap<MagicItem *, PipboyObject *, BSTDefaultScatterTable> ActiveEffectsMap;  // 0xd8
-    BSTHashMap<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject *, BSTDefaultScatterTable> ActiveEffectEntriesMap;  // 0x108
+    PipboyObject &rPlayerStatsObject;
+    PipboyArray *pActiveEffectsArray;
+    BSTHashMap<MagicItem *, PipboyObject *, BSTDefaultScatterTable> ActiveEffectsMap;
+    BSTHashMap<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, PipboyObject *, BSTDefaultScatterTable> ActiveEffectEntriesMap;
 };

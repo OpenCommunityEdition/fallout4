@@ -68,7 +68,7 @@ public:
     void FiredProjectile(Projectile * apProjectile);
     void ReloadingWeapon(TESObjectWEAP * apWeapon, bool abForced);
     void PerformedMeleeAttack(Actor * apTarget);
-    void DamagedTarget(Actor *, float);
+    void DamagedTarget(Actor *, float) {}
     void DamagedByAttacker(Actor * apAttacker, float afDamage);
     void ActivatedReference(TESObjectREFR * apRef, TESBoundObject * apObject, int aiCount, bool abActivatedScriptOnly);
     void TargetChanged();
@@ -86,12 +86,12 @@ public:
     bool IsFleeing() const;
     bool IsSearching() const;
     bool ShouldStopCombat();
-    CombatState * GetCombatState() const;
-    CombatGroup * GetCombatGroup() const;
-    CombatInventory * QCombatInventory() const;
-    CombatBlackboard * QCombatBlackboard() const;
-    CombatBehaviorController * QCombatBehaviorController() const;
-    void SetCombatGroup(CombatGroup * apGroup);
+    CombatState * GetCombatState() const { return pCombatState; }
+    CombatGroup * GetCombatGroup() const { return pCombatGroup; }
+    CombatInventory * QCombatInventory() const { return pCombatInventory; }
+    CombatBlackboard * QCombatBlackboard() const { return pCombatBlackboard; }
+    CombatBehaviorController * QCombatBehaviorController() const { return pBehaviorController; }
+    void SetCombatGroup(CombatGroup * apGroup) { pCombatGroup = apGroup; }
     void SetTarget(Actor * apTarget);
     bool QTargetChanged() const;
     bool CanChangeTarget() const;
@@ -99,11 +99,11 @@ public:
     void AddTargetSelector(CombatTargetSelector * apTargetSelector);
     void RemoveTargetSelector(CombatTargetSelector * apTargetSelector);
     void SetDefaultTargetSelector(CombatTargetSelector * apTargetSelector);
-    TESCombatStyle * GetCurrentCombatStyle();
+    TESCombatStyle * GetCurrentCombatStyle() { return pCurrentCombatStyle; }
     void UpdateCurrentCombatStyle();
     void UpdatePackageData(TESPackage * apCurrentPackage);
-    COMBAT_STANCE QStance() const;
-    COMBAT_STANCE QDesiredStance() const;
+    COMBAT_STANCE QStance() const { return eCurrentStance; }
+    COMBAT_STANCE QDesiredStance() const { return eDesiredStance; }
     bool ChangeStance(COMBAT_STANCE aeStance);
     void ForceStance(COMBAT_STANCE aeStance);
     void ClearStance();
@@ -115,12 +115,12 @@ public:
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
     void InitLoadGame(BGSLoadFormBuffer *);
     void FinishLoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void ForceStopCombat();
+    void ForceStopCombat() { bStopCombat = true; }
     void PauseCombat();
     void UnPauseCombat();
-    bool QPaused() const;
+    bool QPaused() const { return bPaused; }
     void ShutdownCombat();
-    bool QInactive() const;
+    bool QInactive() const { return bInactive; }
     void SetInactive(bool abValue);
     bool QActive() const;
     AITimeStamp QCombatStartTimeStamp() const;
@@ -129,8 +129,8 @@ public:
     bool GetAimLocation(unsigned int auiOwnerID, NiPoint3 & arAimLocation) const;
     bool GetAimLocation(NiPoint3 & arAimLocation) const;
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetAimTarget(unsigned int auiOwnerID) const;
-    CombatAimController * QActiveAimController() const;
-    CombatAimController * QCurrentAimController() const;
+    CombatAimController * QActiveAimController() const { return pActiveAimController; }
+    CombatAimController * QCurrentAimController() const { return pCurrentAimController; }
     bool CheckAim(const ActorStance & arStance, const NiPoint3 & arLocation, const NiPoint3 & arTargetLocation) const;
     bool CheckAim(const NiPoint3 & arStance, const NiPoint3 & arLocation) const;
     bool CheckAim(const ActorStance & arStance, const NiPoint3 & arLocation) const;
@@ -141,7 +141,7 @@ public:
     void AddViewController(CombatViewController * apViewController);
     void RemoveViewController(CombatViewController * apViewController);
     bool GetViewLocation(NiPoint3 & arViewLocation) const;
-    CombatArea * QActiveCombatArea() const;
+    CombatArea * QActiveCombatArea() const { return pActiveCombatArea; }
     bool CheckCombatArea(Actor * apActor) const;
     void ForceUpdateCombatArea();
     void StartHoldPosition(TESPackage * apPackage, const IAIWorldLocation * apHoldLocation, const IAIWorldLocation * apHoldPreferredLocation, const IAIWorldLocation * apHoldUntilEngagedLocation);
@@ -163,8 +163,8 @@ public:
     void CacheActorHandles();
     void UnCacheActorHandles();
     void UpdateCachedTarget(Actor * apTarget);
-    float QLowMovementDelta() const;
-    void SetLowMovementDelta(float afValue);
+    float QLowMovementDelta() const { return fLowMovementDelta; }
+    void SetLowMovementDelta(float afValue) { fLowMovementDelta = afValue; }
     const CombatBehaviorTree * GetBehaviorTree(const BSFixedString & arTreeName) const;
     void SetBehaviorTree(const BSFixedString & arTreeName, const CombatBehaviorTree * apTree);
     void ClearBehaviorTree(const BSFixedString & arTreeName);

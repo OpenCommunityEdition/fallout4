@@ -1,33 +1,29 @@
 #pragma once
 #include "havok/common/base/math/types/mx/hkmxmathtypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
-template <int T> class hkMxVectord;
-template <int T> class hkMxVectorf;
+template <int N> class hkMxVectord;
+template <int N> class hkMxVectorf;
 
-template <int T>
+template <int N>
 class hkMxHalf8 {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    void pack(const hkMxVectord<T> & v0, const hkMxVectord<T> & v1);
-    void pack(const hkMxVectorf<T> & v0, const hkMxVectorf<T> & v1);
-    void packFirst(const hkMxVectord<T> &);
-    void packFirst(const hkMxVectorf<T> &);
-    void packSecond(const hkMxVectord<T> &);
-    void packSecond(const hkMxVectorf<T> &);
-    void unpack(hkMxVectord<T> & v0, hkMxVectord<T> & v1) const;
-    void unpack(hkMxVectorf<T> & v0, hkMxVectorf<T> & v1) const;
-    void unpackFirst(hkMxVectord<T> &) const;
-    void unpackFirst(hkMxVectorf<T> &) const;
-    void unpackSecond(hkMxVectord<T> &) const;
-    void unpackSecond(hkMxVectorf<T> &) const;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMxHalf8);
+    void pack(const hkMxVectord<N> &v0, const hkMxVectord<N> &v1);
+    void pack(const hkMxVectorf<N> &v0, const hkMxVectorf<N> &v1);
+    void packFirst(const hkMxVectord<N> &);
+    void packFirst(const hkMxVectorf<N> &);
+    void packSecond(const hkMxVectord<N> &);
+    void packSecond(const hkMxVectorf<N> &);
+    void unpack(hkMxVectord<N> &v0, hkMxVectord<N> &v1) const;
+    void unpack(hkMxVectorf<N> &v0, hkMxVectorf<N> &v1) const;
+    void unpackFirst(hkMxVectord<N> &) const;
+    void unpackFirst(hkMxVectorf<N> &) const;
+    void unpackSecond(hkMxVectord<N> &) const;
+    void unpackSecond(hkMxVectorf<N> &) const;
     void setZero();
-    static void reducePrecision(hkMxVectord<T> & v);
-    static void reducePrecision(hkMxVectorf<T> & v);
+    static void reducePrecision(hkMxVectord<N> &v);
+    static void reducePrecision(hkMxVectorf<N> &v);
 protected:
-    hkMxHalf8Storage<T> m_half;
+    hkMxHalf8Storage<N> m_half;
 };

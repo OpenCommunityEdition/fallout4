@@ -5,22 +5,22 @@
 
 namespace BSScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct StructElement {
-    StructElement(BSScript::`anonymous-namespace'::StructElement &&);
-    StructElement(const BSScript::`anonymous-namespace'::StructElement &);
-    StructElement(const BSFixedString &, const BSScript::BoundScript::SimpleValue &);
+    StructElement(StructElement &&);
+    StructElement(const StructElement &);
+    StructElement(const BSFixedString &, const BoundScript::SimpleValue &);
     StructElement();
     ~StructElement();
-    BSScript::`anonymous-namespace'::StructElement & operator=(BSScript::`anonymous-namespace'::StructElement &&);
-    BSScript::`anonymous-namespace'::StructElement & operator=(const BSScript::`anonymous-namespace'::StructElement &);
-    bool operator==(const BSScript::`anonymous-namespace'::StructElement &);
-    bool operator!=(const BSScript::`anonymous-namespace'::StructElement &);
-    BSFixedString sName;  // 0x0
-    BSScript::BoundScript::SimpleValue Value;  // 0x8
+    StructElement &operator=(StructElement &&);
+    StructElement &operator=(const StructElement &);
+    bool operator==(const StructElement &);
+    bool operator!=(const StructElement &);
+    BSFixedString sName;
+    BoundScript::SimpleValue Value;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace BSScript

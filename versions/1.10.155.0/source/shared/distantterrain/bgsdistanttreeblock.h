@@ -27,10 +27,10 @@ struct DBTraits {
         ArgsType(const BGSBttDB::DBTraits::ArgsType & aRhs);
         ArgsType(BGSTerrainNode * apNode, unsigned int auiLevel);
         ArgsType();
-        ~ArgsType();
+        ~ArgsType() {}
         const BGSBttDB::DBTraits::ArgsType & operator=(const BGSBttDB::DBTraits::ArgsType & aRhs);
-        BGSTerrainNode * QNode() const;
-        unsigned int QLevel() const;
+        BGSTerrainNode *QNode() const { return pNode; }
+        unsigned int QLevel() const { return uiLevel; }
     private:
         BGSTerrainNode * pNode;  // 0x0
         unsigned int uiLevel;  // 0x8
@@ -79,12 +79,12 @@ public:
         bool bShaderPropertyUpToDate;  // 0x24
         unsigned char ucTreeType;  // 0x25
     };
-    bool QAttached() const;
+    bool QAttached() const { return bAttached; }
     BGSDistantTreeBlock(BGSTerrainNode * apNode, unsigned int auiLevel);
     ~BGSDistantTreeBlock();
     static unsigned int GetBlockCount();
     void SetOwningNode(BGSTerrainNode *);
-    BGSTerrainNode * GetOwningNode() const;
+    BGSTerrainNode *GetOwningNode() const { return pNode; }
     void AddTree(unsigned int uiType, const BGSDistantTreeBlock::InstanceData & apInstanceData);
     static void AddType(const BGSDistantTreeBlock::TreeType & aType);
     void ClearTrees();
@@ -99,7 +99,7 @@ public:
     void ShowTree(const unsigned int);
     void UpdateShaderProperties();
     void UpdateTreeVisibility();
-    void ShowAllTrees();
+    void ShowAllTrees() { bAllVisible = true; }
     void CullTrees(const bool abCull);
     static void ClearTypes();
     static void DeallocateStaticData();

@@ -47,17 +47,17 @@ protected:
     bool hasOption(int);
     Scaleform::GFx::ASString optionFlagsGet();
 public:
-    void SetGlobal(bool);
-    long GetMatchOffset();
-    long GetMatchLength();
+    void SetGlobal(bool isGlobal) { IsGlobal = isGlobal; }
+    long GetMatchOffset() { return MatchOffset; }
+    long GetMatchLength() { return MatchLength; }
     Scaleform::GFx::ASString ToString();
     virtual ~RegExp();
     static void toStringProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     Scaleform::GFx::ASString sourceGet();
     void sourceGet(Scaleform::GFx::ASString &);
-    bool globalGet();
+    bool globalGet() { return IsGlobal; }
     void globalGet(bool &);
-    bool ignoreCaseGet();
+    bool ignoreCaseGet() { return OptionFlags & 1; }
     void ignoreCaseGet(bool &);
     bool multilineGet();
     void multilineGet(bool &);

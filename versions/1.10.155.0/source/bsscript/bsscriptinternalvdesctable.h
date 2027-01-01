@@ -1,8 +1,12 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bsttuple.h"
+#include "bsscript/bsscripttypeinfo.h"
+#include "bssystem/bsfixedstring.h"
 
-class BSFixedString;
-template <class T, class U> struct BSTTuple;
-namespace BSScript { class TypeInfo; }
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsscript\\BSScriptInternalVDescTable.h"
+
 namespace BSScript { namespace Internal { class StackIndexMap; class VDescTable; }}
 
 namespace BSScript {
@@ -11,55 +15,75 @@ namespace Internal {
 
 class VDescTable {
 public:
-    typedef BSTTuple<BSFixedString, BSScript::TypeInfo> EntryType;
+    typedef BSTTuple<BSFixedString, TypeInfo> EntryType;
 private:
-    static const BSTTuple<BSFixedString, BSScript::TypeInfo> & QEmpty();
-    VDescTable(const BSScript::Internal::VDescTable &);
+    static const BSTTuple<BSFixedString, TypeInfo> &QEmpty() {
+        static BSTTuple<BSFixedString, TypeInfo> instance;
+        return instance;
+    }
+
+    VDescTable(const VDescTable &);
 public:
     VDescTable(unsigned int auiParamCount, unsigned int auiLocalsCount);
     VDescTable();
     ~VDescTable();
-    unsigned int QParamCount() const;
-    unsigned int QLocalCount() const;
-    unsigned int QEntryCount() const;
-    BSTTuple<BSFixedString, BSScript::TypeInfo> & operator[](unsigned int auiIndex);
-    const BSTTuple<BSFixedString, BSScript::TypeInfo> & operator[](unsigned int auiIndex) const;
-    void GetParam(unsigned int auiParam, BSFixedString & arsParamName, BSScript::TypeInfo & arkParamType) const;
-    void GetLocal(unsigned int auiLocal, BSFixedString & arsLocalName, BSScript::TypeInfo & arkLocalType) const;
-    void Adopt(BSScript::Internal::VDescTable & arDescTable);
+    unsigned int QParamCount() const { return usParamCount; }
+    unsigned int QLocalCount() const { return usTotalEntries - usParamCount; }
+    unsigned int QEntryCount() const { return usTotalEntries; }
+
+    BSTTuple<BSFixedString, TypeInfo> &operator[](unsigned int auiIndex) {
+        BSASSERT(69, auiIndex < usTotalEntries, "Invalid index");
+        return pEntries[auiIndex];
+    }
+
+    const BSTTuple<BSFixedString, TypeInfo> &operator[](unsigned int auiIndex) const { return auiIndex < usTotalEntries ? pEntries[auiIndex] : QEmpty(); }
+
+    void GetParam(unsigned int auiParam, BSFixedString &arsParamName, TypeInfo &arkParamType) const {
+        const BSTTuple<BSFixedString, TypeInfo> &rkEntry = auiParam < usParamCount ? pEntries[auiParam] : QEmpty();
+        arsParamName = rkEntry.First;
+        arkParamType = rkEntry.Second;
+    }
+
+    void GetLocal(unsigned int auiLocal, BSFixedString &arsLocalName, TypeInfo &arkLocalType) const {
+        const BSTTuple<BSFixedString, TypeInfo> &rkEntry = (*this)[usParamCount + auiLocal];
+        arsLocalName = rkEntry.First;
+        arkLocalType = rkEntry.Second;
+    }
+
+    void Adopt(VDescTable &arDescTable);
 private:
-    const BSScript::Internal::VDescTable & operator=(const BSScript::Internal::VDescTable &);
+    const VDescTable &operator=(const VDescTable &);
     void RemoveTable();
-    BSTTuple<BSFixedString, BSScript::TypeInfo> * pEntries;  // 0x0
-    unsigned short usParamCount;  // 0x8
-    unsigned short usTotalEntries;  // 0xa
+    BSTTuple<BSFixedString, TypeInfo> *pEntries;
+    unsigned short usParamCount;
+    unsigned short usTotalEntries;
 };
 
 class StackIndexMap {
 public:
     struct Slot {
     private:
-        Slot(const BSScript::Internal::StackIndexMap::Slot &);
+        Slot(const Slot &);
     public:
         Slot();
         ~Slot();
     private:
-        const BSScript::Internal::StackIndexMap::Slot & operator=(const BSScript::Internal::StackIndexMap::Slot &);
+        const Slot &operator=(const Slot &);
     public:
-        unsigned int uiIndex;  // 0x0
+        unsigned int uiIndex;
     };
 private:
-    StackIndexMap(const BSScript::Internal::StackIndexMap & arDesc);
+    StackIndexMap(const StackIndexMap &arDesc);
 public:
-    StackIndexMap(const BSScript::Internal::VDescTable & arDesc);
+    StackIndexMap(const VDescTable &arDesc);
     StackIndexMap();
     ~StackIndexMap();
-    bool GetIndex(const BSScript::Internal::VDescTable & arDescTable, const BSFixedString & arKey, unsigned int & aruiIndex) const;
+    bool GetIndex(const VDescTable &arDescTable, const BSFixedString &arKey, unsigned int &aruiIndex) const;
 private:
-    const BSScript::Internal::StackIndexMap & operator=(const BSScript::Internal::StackIndexMap &);
+    const StackIndexMap &operator=(const StackIndexMap &);
     static const unsigned int uiEmptySlot;
-    BSScript::Internal::StackIndexMap::Slot * pkSlots;  // 0x0
-    unsigned int uiSize;  // 0x8
+    Slot *pkSlots;
+    unsigned int uiSize;
 };
 
 }  // namespace Internal

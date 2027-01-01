@@ -19,21 +19,21 @@ struct UIMenuEntry {
     void (*pfStaticUpdate)();  // 0x10
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SetCaptureThreadIDFunc {
     BSContainer::ForEachResult operator()(const BSFixedString &, const UIMenuEntry &);
 };
 
 class CloseAllMenusFunctor {
-    CloseAllMenusFunctor(const `anonymous-namespace'::CloseAllMenusFunctor &);
+    CloseAllMenusFunctor(const CloseAllMenusFunctor &);
 public:
     CloseAllMenusFunctor(BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> &);
     BSContainer::ForEachResult operator()(const BSFixedString &, const UIMenuEntry &);
 private:
-    `anonymous-namespace'::CloseAllMenusFunctor & operator=(const `anonymous-namespace'::CloseAllMenusFunctor &);
+    CloseAllMenusFunctor & operator=(const CloseAllMenusFunctor &);
 protected:
     BSTArray<Scaleform::Ptr<IMenu>, BSTArrayHeapAllocator> & rMenuStack;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

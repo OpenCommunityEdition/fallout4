@@ -1,18 +1,14 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/common/base/types/hkrefptr.h"
 
 class hkStreamReader;
 
 class hkIArchive : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkIArchive);
     hkIArchive(const void *, int, hkBool);
     hkIArchive(const char *, hkBool);
     hkIArchive(hkStreamReader *, hkBool);
@@ -43,9 +39,9 @@ public:
     void setByteSwap(hkBool);
     hkBool getByteSwap() const;
     hkBool isOk() const;
-    hkStreamReader * getStreamReader();
+    hkStreamReader *getStreamReader();
     void setStreamReader(hkStreamReader *);
 protected:
-    hkRefPtr<hkStreamReader> m_streamReader;  // 0x10
-    hkBool m_byteSwap;  // 0x18
+    hkRefPtr<hkStreamReader> m_streamReader;
+    hkBool m_byteSwap;
 };

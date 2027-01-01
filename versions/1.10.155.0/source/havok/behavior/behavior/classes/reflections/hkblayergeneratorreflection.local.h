@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbLayerGenerator_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbLayerGenerator_DefaultStruct {
     short m_indexOfSyncMasterChild;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

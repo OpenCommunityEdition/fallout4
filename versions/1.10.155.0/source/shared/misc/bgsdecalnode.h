@@ -14,14 +14,14 @@ template <class T> class NiPointer;
 
 class BGSDecalNode : public NiNode {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BGSDecalNode *, NiCloningProcess &);
     BGSDecalNode(NiNode * apNode, bool abSkinnedNode);
     BGSDecalNode();
     virtual ~BGSDecalNode();
     void Init();
-    bool IsSkinnedDecalNode();
+    bool IsSkinnedDecalNode() { return bSkinnedNode; }
     void AttachChildEffect(BSTempEffect * apDecal, bool bFirstAvail);
     void RemoveTempDecals(NiAVObject * apAVObj);
     void RemoveFromDecalList(BSTempEffect * apDecal);
@@ -32,7 +32,7 @@ public:
     void AddDecal(BSTempEffect * apDecal);
     unsigned int GetOldestSkinnedDecalCreationFrameIndex(unsigned int & arCreationFrame);
     void FadeSkinnedDecalAtIndex(unsigned int aIndex);
-    const BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> & QDecalA() const;
+    const BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> & QDecalA() const { return DecalA; }
     static const NiRTTI ms_RTTI;
 private:
     BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> DecalA;  // 0x140

@@ -34,11 +34,11 @@ public:
     CombatAttackData(BGSAttackData * apAttackData);
     CombatAttackData();
     ~CombatAttackData();
-    BGSAttackData * QAttackData() const;
-    const NiPoint3 & QAttackVector() const;
-    const NiPoint3 & QAttackTranslation() const;
-    float QAttackDistance() const;
-    float QAttackTime() const;
+    BGSAttackData * QAttackData() const { return pAttackData; }
+    const NiPoint3 & QAttackVector() const { return AttackVector; }
+    const NiPoint3 & QAttackTranslation() const { return AttackTranslation; }
+    float QAttackDistance() const { return fAttackDistance; }
+    float QAttackTime() const { return fAttackTime; }
     bool QMotionDriven() const;
     bool IsDirectionalAttack() const;
     bool IsValid() const;
@@ -95,9 +95,9 @@ public:
     bool CheckLimbCrippled(const CombatAttackData & arAttackData) const;
     bool CheckAttackRange() const;
     void FinishedAttack(const CombatAttackData * apAttackData);
-    bool CanSpecialAttack() const;
+    bool CanSpecialAttack() const { return eType == NORMAL_ATTACK; }
     CombatBehaviorContextMelee::ATTACK_TYPE QAttackType() const;
-    const BGSObjectInstance & QEquippedItem() const;
+    const BGSObjectInstance & QEquippedItem() const { return Item; }
     BGSEquipIndex QEquipIndex() const;
     const CombatAttackData * GetAttackData(const BSFixedString & arEvent) const;
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

@@ -17,18 +17,13 @@ public:
     virtual void predictiveModify(const hkbContext &, hkbGeneratorOutput &, float);
     virtual void modifySyncInfo(const hkbContext &, hkbGeneratorSyncInfo &);
     virtual void modifyPartitionInfo(const hkbContext &, hkbGeneratorPartitionInfo &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbModifier);
     static const hkClass & staticClass();
-    hkbModifier(hkFinishLoadedObjectFlag);
+    hkbModifier(hkFinishLoadedObjectFlag flag) : hkbNode(flag) {}
 protected:
     hkbModifier(const hkbModifier &);
 public:
-    hkbModifier(hkbNodeType);
+    hkbModifier(hkbNodeType type) : hkbNode(type), m_enable(true) {}
     static const hkInternalClassMember Members[0];
     hkBool m_enable;  // 0x50
 private:

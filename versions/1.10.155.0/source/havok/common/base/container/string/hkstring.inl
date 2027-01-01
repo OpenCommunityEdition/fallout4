@@ -1,0 +1,93 @@
+#pragma once
+#include <xmmintrin.h>
+
+inline void hkString::memCpy4(void *dst, const void *src, int numWords) {
+    unsigned int *d = static_cast<unsigned int *>(dst);
+    const unsigned int *s = static_cast<const unsigned int *>(src);
+    for (int i = 0; i < numWords; ++i) {
+        *d = *s;
+        ++s;
+        ++d;
+    }
+}
+
+inline void hkString::memCpy16(void *dst, const void *src, int numQuads) {
+    float *d = static_cast<float *>(dst);
+    const float *s = static_cast<const float *>(src);
+    for (; numQuads; --numQuads) {
+        _mm_store_ps(d, _mm_load_ps(s));
+        s += 4;
+        d += 4;
+    }
+}
+
+inline void hkString::memCpy16NonEmpty(void *dst, const void *src, int numQuads) {
+    float *d = static_cast<float *>(dst);
+    const float *s = static_cast<const float *>(src);
+    do {
+        _mm_store_ps(d, _mm_load_ps(s));
+        s += 4;
+        d += 4;
+    } while (--numQuads > 0);
+}
+
+template <int SIZE>
+inline void hkString::memCpy16(void *dst, const void *src) {
+    memCpy16NonEmpty(dst, src, SIZE >> 4);
+}
+
+template <>
+inline void hkString::memCpy16<64>(void *dst, const void *src) {
+    float *d = static_cast<float *>(dst);
+    const float *s = static_cast<const float *>(src);
+    __m128 q0 = _mm_load_ps(s);
+    __m128 q1 = _mm_load_ps(s + 4);
+    __m128 q2 = _mm_load_ps(s + 8);
+    __m128 q3 = _mm_load_ps(s + 12);
+    _mm_store_ps(d + 4, q1);
+    _mm_store_ps(d + 8, q2);
+    _mm_store_ps(d, q0);
+    _mm_store_ps(d + 12, q3);
+}
+
+inline void hkString::memSet4(void *dst, int value, int numWords) {
+    int *d = static_cast<int *>(dst);
+    for (int i = 0; i < numWords; ++i) {
+        d[i] = value;
+    }
+}
+
+inline void hkString::memClear16(void *dst, int numQuads) {
+    float *d = static_cast<float *>(dst);
+    const __m128 zero = _mm_setzero_ps();
+    for (int i = numQuads - 1; i >= 0; --i) {
+        _mm_store_ps(d, zero);
+        d += 4;
+    }
+}
+
+template <int SIZE>
+inline void hkString::memSet16(void *dst, const void *__restrict value) {
+    float *d = static_cast<float *>(dst);
+    const __m128 q = _mm_load_ps(static_cast<const float *>(value));
+    for (int i = 0; i < SIZE >> 4; ++i) {
+        _mm_store_ps(d + 4 * i, q);
+    }
+}
+
+inline void hkString::memSet16(void *dst, const void *value, int numQuads) {
+    __m128 *d = static_cast<__m128 *>(dst);
+    const __m128 q = _mm_load_ps(static_cast<const float *>(value));
+    for (int i = numQuads - 1; i >= 0; --i) {
+        *d++ = q;
+    }
+}
+
+inline int hkString::memCmpUint32(const unsigned int *buf1, const unsigned int *buf2, int numWords) {
+    for (int i = 0; i < numWords; ++i) {
+        if (buf1[i] != buf2[i]) {
+            return buf1[i] < buf2[i] ? -1 : 1;
+        }
+    }
+    return 0;
+}

@@ -11,7 +11,7 @@ struct EFFECT_ITEM_PRE_22 {
     int iDuration;  // 0x8
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class EffectItemReplaceTagsFunc {
 public:
@@ -26,4 +26,4 @@ protected:
     float CalcedDuration;  // 0x2c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

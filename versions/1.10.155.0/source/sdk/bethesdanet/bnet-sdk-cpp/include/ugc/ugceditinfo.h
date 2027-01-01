@@ -4,21 +4,33 @@
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/language.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/optional.h"
 #include "sdk/sdkenums.h"
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/platform.h"
 
 namespace bnet { class UgcContent; }
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
 
 namespace bnet {
 
 class UgcEditInfo {
 public:
-    UgcEditInfo(const bnet::UgcContent &);
-    UgcEditInfo();
-    void SetTitle(const char * title);
+    UgcEditInfo(const UgcContent &);
+    UgcEditInfo()
+        : m_titleSet(false), m_descriptionSet(false), m_categoriesSet(false), m_language(LanguageEnumToString(Language::ENGLISH)),
+          m_languageSet(false), m_isPublic(false), m_isPublicSet(false), m_isPublished(false), m_isPublishedSet(false),
+          m_requiredModsSet(false), m_requiredDlcSet(false), m_publicPlatformsSet(false), m_privatePlatformsSet(false) {}
+    void SetTitle(const char *title) {
+        m_title = title;
+        m_titleSet = true;
+    }
     void TouchTitle();
-    void SetDescription(const char * description);
+    void SetDescription(const char *description) {
+        m_description = description;
+        m_descriptionSet = true;
+    }
     void TouchDescription();
-    void AddCategory(const char * category);
+    void AddCategory(const char *category) {
+        m_categories.push_back(category);
+        m_categoriesSet = true;
+    }
     bool RemoveCategory(const char *);
     void TouchCategories();
     void AddRequiredMod(const char *);
@@ -33,36 +45,39 @@ public:
     void TouchPublished();
     void TouchAll();
     bool IsUpdateRequired() const;
-    void SetLanguage(bnet::Language);
+    void SetLanguage(Language);
     void TouchLanguage();
     void SetWorkInProgress(bool);
     void TouchWorkInProgress();
-    void AddPublicPlatform(bnet::Platform platform);
-    bool RemovePublicPlatform(bnet::Platform);
-    void AddPrivatePlatform(bnet::Platform);
-    bool RemovePrivatePlatform(bnet::Platform);
+    void AddPublicPlatform(Platform platform) {
+        m_publicPlatforms.push_back(platform);
+        m_publicPlatformsSet = true;
+    }
+    bool RemovePublicPlatform(Platform);
+    void AddPrivatePlatform(Platform);
+    bool RemovePrivatePlatform(Platform);
 private:
-    bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > m_title;  // 0x0
-    bool m_titleSet;  // 0xa0
-    bnet::_impl::FixedString<512, 1, 0, bnet::_impl::StdAllocator<char> > m_description;  // 0xa8
-    bool m_descriptionSet;  // 0x2c8
-    bnet::_impl::FixedVector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >, 40, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > > > m_categories;  // 0x2d0
-    bool m_categoriesSet;  // 0x11f0
-    bnet::_impl::FixedString<50, 1, 1, bnet::_impl::StdAllocator<char> > m_language;  // 0x11f8
-    bool m_languageSet;  // 0x1250
-    bool m_isPublic;  // 0x1251
-    bool m_isPublicSet;  // 0x1252
-    bool m_isPublished;  // 0x1253
-    bool m_isPublishedSet;  // 0x1254
-    bnet::_impl::FixedVector<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char> >, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<10, 1, 1, bnet::_impl::StdAllocator<char> > > > m_requiredMods;  // 0x1258
-    bool m_requiredModsSet;  // 0x1578
-    bnet::_impl::FixedVector<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> >, 16, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<128, 1, 1, bnet::_impl::StdAllocator<char> > > > m_requiredDlc;  // 0x1580
-    bool m_requiredDlcSet;  // 0x1fa0
-    bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform> > m_publicPlatforms;  // 0x1fa8
-    bool m_publicPlatformsSet;  // 0x1ff0
-    bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform> > m_privatePlatforms;  // 0x1ff8
-    bool m_privatePlatformsSet;  // 0x2040
-    bnet::Optional<bool, 1> m_wip;  // 0x2041
+    _impl::FixedString<128> m_title;
+    bool m_titleSet;
+    _impl::FixedString<512, true, false> m_description;
+    bool m_descriptionSet;
+    _impl::FixedVector<_impl::FixedString<64>, 40> m_categories;
+    bool m_categoriesSet;
+    _impl::FixedString<50> m_language;
+    bool m_languageSet;
+    bool m_isPublic;
+    bool m_isPublicSet;
+    bool m_isPublished;
+    bool m_isPublishedSet;
+    _impl::FixedVector<_impl::FixedString<10>, 16> m_requiredMods;
+    bool m_requiredModsSet;
+    _impl::FixedVector<_impl::FixedString<128>, 16> m_requiredDlc;
+    bool m_requiredDlcSet;
+    _impl::FixedVector<Platform, 10> m_publicPlatforms;
+    bool m_publicPlatformsSet;
+    _impl::FixedVector<Platform, 10> m_privatePlatforms;
+    bool m_privatePlatformsSet;
+    Optional<bool, 1> m_wip;
 };
 
 }  // namespace bnet

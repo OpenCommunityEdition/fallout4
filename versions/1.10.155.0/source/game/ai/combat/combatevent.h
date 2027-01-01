@@ -34,10 +34,10 @@ protected:
     void Register(unsigned int auiEventID, const CombatDelegateBase & arDelegate);
     void Unregister(unsigned int auiEventID, const CombatPtr & arObjectPtr);
 public:
-    BSSpinLock & QLock() const;
+    BSSpinLock & QLock() const { return Lock; }
 protected:
     BSTHashMap<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, BSTDefaultScatterTable> Map;  // 0x0
-    BSSpinLock Lock;  // 0x30
+    mutable BSSpinLock Lock;  // 0x30
     unsigned int uiRegisteredEvents;  // 0x38
     unsigned int uiModifiedCount;  // 0x3c
 };

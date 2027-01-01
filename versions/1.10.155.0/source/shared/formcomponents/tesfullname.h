@@ -8,21 +8,21 @@ class TESFullName;
 
 class TESFullName : public BaseFormComponent {
 public:
-    virtual unsigned int GetFullNameLength() const;
-    virtual const char * GetFullName() const;
+    virtual unsigned int GetFullNameLength() const { return strFullName.QLength(); }
+    virtual const char *GetFullName() const { return strFullName.QString(); }
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCopyFC);
-    bool CompareComponent(BaseFormComponent * apCompareFC);
-    static unsigned int GetFullNameLength(TESForm * apObj);
-    static const char * GetFullName(const TESForm * apObj);
-    const BGSLocalizedString & GetFullNameString() const;
-    void SetFullName(const char * apFullName);
-    static void LoadFullNameChunk(TESFullName * apFullName, TESFile * apFile);
+    virtual void CopyComponent(BaseFormComponent *apCopyFC);
+    bool CompareComponent(BaseFormComponent *apCompareFC);
+    static unsigned int GetFullNameLength(TESForm *apObj);
+    static const char *GetFullName(const TESForm *apObj);
+    const BGSLocalizedString &GetFullNameString() const { return strFullName; }
+    void SetFullName(const char *apFullName);
+    static void LoadFullNameChunk(TESFullName *apFullName, TESFile *apFile);
     static void ClearSparseFullNames();
-    static void SetSparseFullName(TESForm * apForm, const BGSLocalizedString & arString);
-    static const unsigned int uiComponentType;
+    static void SetSparseFullName(TESForm *apForm, const BGSLocalizedString &arString);
+    static const unsigned int uiComponentType = 'NLFC';
 private:
-    BGSLocalizedString strFullName;  // 0x8
+    BGSLocalizedString strFullName;
 };

@@ -28,7 +28,7 @@ class BGSStoryTeller : public BSTSingletonSDM<BGSStoryTeller, BSTSingletonSDMOpS
 public:
     class CompleteQuestSceneActionsforReferenceFunctor {
     public:
-        CompleteQuestSceneActionsforReferenceFunctor();
+        CompleteQuestSceneActionsforReferenceFunctor() : pRef(0) {}
         BSContainer::ForEachResult operator()(TESQuest * apQuest);
         TESObjectREFR * pRef;  // 0x0
     };
@@ -55,11 +55,11 @@ public:
     bool GetIsQuestRunning(TESQuest *) const;
     bool GetIsQuestStarted(TESQuest * apQuest) const;
     void AddWaitingStageForQuest(unsigned int auiQuestID, unsigned int auiStageID, unsigned int auiStageItemID);
-    bool QStartUpQuestsInitted();
+    bool QStartUpQuestsInitted() { return bStartUpQuestsInitted; }
     const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & QImmediateEvents();
     const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & QStoryEventQueue();
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QStartQuests();
-    const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QRunningQuests();
+    const BSTArray<TESQuest *, BSTArrayHeapAllocator> &QRunningQuests() { return RunningQuestsA; }
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QGreetingTopicQuests();
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QHelloTopicQuests();
     const BSTArray<TESQuest *, BSTArrayHeapAllocator> & QStopQuests();

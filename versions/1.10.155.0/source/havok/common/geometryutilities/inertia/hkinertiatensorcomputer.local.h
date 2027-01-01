@@ -14,21 +14,21 @@ struct InternalInertiaTensorComputer {
     const hkVector4f backSubstitute(int, const hkSimdFloat32 &, const hkSimdFloat32 &, const hkSimdFloat32 &) const;
     const hkVector4f backSubstitute(int, const hkVector4f &) const;
     static void compGeometryAabb(const float *, int, int, hkVector4f &, hkVector4f &);
-    int m_C;  // 0x0
-    hkSimdFloat32 m_P1;  // 0x10
-    hkSimdFloat32 m_Pab;  // 0x20
-    hkSimdFloat32 m_Paab;  // 0x30
-    hkSimdFloat32 m_Pabb;  // 0x40
-    hkVector4f m_P_a;  // 0x50
-    hkVector4f m_P_b;  // 0x60
-    hkSimdFloat32 m_Faab;  // 0x70
-    hkSimdFloat32 m_Fbbc;  // 0x80
-    hkSimdFloat32 m_Fcca;  // 0x90
-    hkVector4f m_F_a;  // 0xa0
-    hkVector4f m_F_b;  // 0xb0
-    hkVector4f m_F_c;  // 0xc0
-    hkSimdFloat32 m_T0;  // 0xd0
-    hkVector4f m_T1;  // 0xe0
-    hkVector4f m_T2;  // 0xf0
-    hkVector4f m_TP;  // 0x100
+    int m_C;
+    hkSimdFloat32 m_P1;
+    hkSimdFloat32 m_Pab;
+    hkSimdFloat32 m_Paab;
+    hkSimdFloat32 m_Pabb;
+    hkVector4f m_P_a;
+    hkVector4f m_P_b;
+    hkSimdFloat32 m_Faab;
+    hkSimdFloat32 m_Fbbc;
+    hkSimdFloat32 m_Fcca;
+    hkVector4f m_F_a;
+    hkVector4f m_F_b;
+    hkVector4f m_F_c;
+    hkSimdFloat32 m_T0;
+    hkVector4f m_T1;
+    hkVector4f m_T2;
+    hkVector4f m_TP;
 };

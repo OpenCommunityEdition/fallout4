@@ -21,7 +21,7 @@ template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class AudioLoadTask : public QueuedFile {
 public:
@@ -42,14 +42,14 @@ struct SoundKiller {
 
 struct FreeSoundInfoStack {
 private:
-    FreeSoundInfoStack(const `anonymous-namespace'::FreeSoundInfoStack &);
+    FreeSoundInfoStack(const FreeSoundInfoStack &);
 public:
     FreeSoundInfoStack(unsigned int);
     ~FreeSoundInfoStack();
     void Push(BSSoundInfo &);
     BSSoundInfo * Pop();
 private:
-    `anonymous-namespace'::FreeSoundInfoStack & operator=(const `anonymous-namespace'::FreeSoundInfoStack &);
+    FreeSoundInfoStack & operator=(const FreeSoundInfoStack &);
     BSSoundInfo * pTop;  // 0x0
 };
 
@@ -116,7 +116,7 @@ public:
 };
 
 class FadeMessageInterface {
-    FadeMessageInterface(const `anonymous-namespace'::FadeMessageInterface &);
+    FadeMessageInterface(const FadeMessageInterface &);
 public:
     FadeMessageInterface(BSSoundMessage &);
     bool QIsInitialized();
@@ -129,7 +129,7 @@ public:
     SOUND_MSG QFollowupAction();
     unsigned short GetAttenuationAt(unsigned __int64);
 private:
-    `anonymous-namespace'::FadeMessageInterface & operator=(const `anonymous-namespace'::FadeMessageInterface &);
+    FadeMessageInterface & operator=(const FadeMessageInterface &);
     static const unsigned int uiStartAttnIndex;
     static const unsigned int uiEndAttnIndex;
     static const unsigned int uiFollowupActionIndex;
@@ -144,12 +144,12 @@ struct PendingAudioIO {
 };
 
 class SourceInvalidator {
-    SourceInvalidator(const `anonymous-namespace'::SourceInvalidator &);
+    SourceInvalidator(const SourceInvalidator &);
 public:
     SourceInvalidator(unsigned int, const BSISoundDescriptor *);
     BSContainer::ForEachResult operator()(const unsigned int &, BSGameSound *);
 private:
-    `anonymous-namespace'::SourceInvalidator & operator=(const `anonymous-namespace'::SourceInvalidator &);
+    SourceInvalidator & operator=(const SourceInvalidator &);
     const BSISoundDescriptor * pDescriptor;  // 0x0
     const unsigned int uiSource;  // 0x8
 };
@@ -162,16 +162,16 @@ struct SndCallbackEntry {
     void * pContext;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
-class AudioLoadForPlaybackTask : public `anonymous-namespace'::AudioLoadTask {
+class AudioLoadForPlaybackTask : public AudioLoadTask {
 public:
     AudioLoadForPlaybackTask(BSGameSound * apSound);
     virtual void Run();
     virtual void Cancel(BS_TASK_STATE, void *);
 };
 
-class AudioLoadToCacheTask : public `anonymous-namespace'::AudioLoadTask {
+class AudioLoadToCacheTask : public AudioLoadTask {
 public:
     AudioLoadToCacheTask(BSGameSound * apSound);
     virtual void Run();

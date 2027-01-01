@@ -14,39 +14,39 @@ class TESTopic;
 class BGSSceneActionRadio : public BGSSceneAction {
 public:
     BGSSceneActionRadio();
-    virtual bool Load(TESFile * apFile);
-    virtual void InitItem(BGSScene * apParentScene);
-    BGSSoundOutput * QSoundOutputModel() const;
+    virtual bool Load(TESFile *apFile);
+    virtual void InitItem(BGSScene *apParentScene);
+    BGSSoundOutput *QSoundOutputModel() const;
     void SetSoundOutputModel(BGSSoundOutput *);
-    virtual void Copy(BGSSceneAction * apCopy);
+    virtual void Copy(BGSSceneAction *apCopy);
     virtual SCENE_ACTION_TYPE GetActionType() const;
-    TESTopic * QTopic() const;
-    BGSSoundDescriptorForm * QSound() const;
-    bool QStartedTalking() const;
+    TESTopic *QTopic() const;
+    BGSSoundDescriptorForm *QSound() const;
+    bool QStartedTalking() const { return (iFlags >> 14) & 1; }
     void SetStartedTalking(bool abTalk);
-    bool QUseSubtype() const;
+    bool QUseSubtype() const { return (iFlags >> 10) & 1; }
     void SetUseSubType(bool);
     void SetSubtypeKeyword(BGSKeyword *);
-    BGSKeyword * QSubtypeKeyword() const;
-    virtual void StartAction(BGSScene * apParentScene);
-    virtual void EndAction(BGSScene * apParentScene);
-    virtual void UpdateAction(BGSScene * apParentScene);
-    virtual void LoadGame(BGSScene * apParentScene, BGSLoadFormBuffer * apLoadGameBuffer);
-    virtual void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
-    virtual void Revert(BGSLoadFormBuffer * apLoadGameBuffer);
+    BGSKeyword *QSubtypeKeyword() const { return pSubtypeKeyword; }
+    virtual void StartAction(BGSScene *apParentScene);
+    virtual void EndAction(BGSScene *apParentScene);
+    virtual void UpdateAction(BGSScene *apParentScene);
+    virtual void LoadGame(BGSScene *apParentScene, BGSLoadFormBuffer *apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
+    virtual void Revert(BGSLoadFormBuffer *apLoadGameBuffer);
     virtual void InitLoadGame(BGSScene *, BGSLoadFormBuffer *);
-    void SetTopicSound(BGSSoundDescriptorForm * apSound);
-    void SetSoundID(unsigned int aiID);
+    void SetTopicSound(BGSSoundDescriptorForm *apSound) { pTopicSound = apSound; }
+    void SetSoundID(unsigned int aiID) { uiSoundID = aiID; }
 protected:
-    TESTopic * pTopic;  // 0x20
-    BGSSoundDescriptorForm * pSound;  // 0x28
-    BGSSoundOutput * pOutputModel;  // 0x30
-    BGSKeyword * pSubtypeKeyword;  // 0x38
+    TESTopic *pTopic;
+    BGSSoundDescriptorForm *pSound;
+    BGSSoundOutput *pOutputModel;
+    BGSKeyword *pSubtypeKeyword;
 private:
-    BGSSoundDescriptorForm * pTopicSound;  // 0x40
-    float fSoundDuration;  // 0x48
-    unsigned int uiSoundID;  // 0x4c
-    bool bSoundDone;  // 0x50
-    TESTopic * pCurrentTopic;  // 0x58
-    float fFailTimer;  // 0x60
+    BGSSoundDescriptorForm *pTopicSound;
+    float fSoundDuration;
+    unsigned int uiSoundID;
+    bool bSoundDone;
+    TESTopic *pCurrentTopic;
+    float fFailTimer;
 };

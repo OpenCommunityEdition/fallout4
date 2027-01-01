@@ -2,6 +2,7 @@
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/hud/hudcomponentbase.h"
+#include "game/interface/hud/hudnotificationevents.h"
 
 class ExperienceMeterDisplayEvent;
 namespace Scaleform { namespace GFx { class Value; }}

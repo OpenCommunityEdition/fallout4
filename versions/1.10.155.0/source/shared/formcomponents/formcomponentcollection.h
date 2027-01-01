@@ -58,12 +58,12 @@ class FormComponentCollection {
 public:
     FormComponentCollection();
     ~FormComponentCollection();
-    void InitFormComponentArray(TESForm * apForm);
+    void InitFormComponentArray(TESForm *apForm);
     void ClearFormComponentArray();
     void InitializeDataAllComponents();
     void ClearDataAllComponents();
-    void CopyAllComponents(FormComponentCollection * apFCC);
-    void InitAllComponents(TESForm * apOwner);
+    void CopyAllComponents(FormComponentCollection *apFCC);
+    void InitAllComponents(TESForm *apOwner);
 private:
-    BaseFormComponent * pFCArray[46];  // 0x0
+    BaseFormComponent *pFCArray[46];
 };

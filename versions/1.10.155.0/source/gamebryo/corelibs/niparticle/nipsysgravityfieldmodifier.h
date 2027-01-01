@@ -13,29 +13,29 @@ class NiStream;
 
 class NiPSysGravityFieldModifier : public NiPSysFieldModifier {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysGravityFieldModifier * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysGravityFieldModifier *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysGravityFieldModifier();
 public:
-    NiPSysGravityFieldModifier(const char * pcName, NiAVObject * pkFieldObj, float fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance, NiPoint3 kDirection);
+    NiPSysGravityFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance, NiPoint3 kDirection);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
-    const NiPoint3 & GetDirection() const;
-    void SetDirection(const NiPoint3 & kDirection);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    const NiPoint3 &GetDirection() const;
+    void SetDirection(const NiPoint3 &kDirection);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
 protected:
-    void UpdateNoAttenuationNoDist(float fTime, NiPSysData * pkData);
+    void UpdateNoAttenuationNoDist(float fTime, NiPSysData *pkData);
     void UpdateNoAttenuationNoDirNoDist(float, NiPSysData *);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiPoint3 m_kDirection;  // 0x50
-    NiPoint3 m_kUnitDirection;  // 0x5c
+    NiPoint3 m_kDirection;
+    NiPoint3 m_kUnitDirection;
 };

@@ -7,7 +7,7 @@ struct BSNavmeshVertex;
 struct NavMeshWarningData;
 template <class T, class U> class BSTArray;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NavMeshWarningTracker {
 public:
@@ -21,13 +21,13 @@ private:
 
 struct Transformer {
 private:
-    Transformer(const `anonymous-namespace'::Transformer &);
+    Transformer(const Transformer &);
 public:
     Transformer(const NiTransform &);
     BSContainer::ForEachResult operator()(BSNavmeshVertex &);
 private:
-    `anonymous-namespace'::Transformer & operator=(const `anonymous-namespace'::Transformer &);
+    Transformer & operator=(const Transformer &);
     const NiTransform & Transform;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

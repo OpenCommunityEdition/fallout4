@@ -10,14 +10,9 @@ struct hkInternalClassMember;
 class hkbLookAtModifierInternalState : public hkReferencedObject {
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbLookAtModifierInternalState(hkFinishLoadedObjectFlag);
-    hkbLookAtModifierInternalState();
+    HK_DECLARE_CLASS_ALLOCATOR(hkbLookAtModifierInternalState);
+    hkbLookAtModifierInternalState(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbLookAtModifierInternalState() {}
     static const hkInternalClassMember Members[0];
     hkVector4f m_lookAtLastTargetWS;  // 0x10
     float m_lookAtWeight;  // 0x20

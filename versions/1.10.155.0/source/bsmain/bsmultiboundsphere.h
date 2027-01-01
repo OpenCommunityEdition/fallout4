@@ -14,7 +14,7 @@ class NiTransform;
 
 class BSMultiBoundSphere : public BSMultiBoundShape {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSMultiBoundSphere * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -26,16 +26,16 @@ public:
     BSMultiBoundSphere(const NiPoint3 & arCenter, float afRadius);
     BSMultiBoundSphere();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
-    const NiPoint3 & QCenter() const;
-    const float QRadius() const;
+    const NiPoint3 & QCenter() const { return Center; }
+    const float QRadius() const { return Radius; }
     virtual void SetCenter(const NiPoint3 & arCenter);
-    void SetRadius(float afRadius);
+    void SetRadius(float afRadius) { Radius = afRadius; }
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound & aTargetBound) const;
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound & aTargetBound) const;
     virtual bool WithinFrustum(const NiFrustumPlanes & aPlanes) const;
     virtual bool CompletelyWithinFrustum(const NiFrustumPlanes & aPlanes) const;
     virtual void GetNiBound(NiBound & aBound) const;
-    virtual float QMultiBoundRadius() const;
+    virtual float QMultiBoundRadius() const { return Radius; }
     virtual bool GetPointWithin(const NiPoint3 & aPoint) const;
     virtual bool MoveToWorld(const NiTransform & akWorld);
     static const NiRTTI ms_RTTI;

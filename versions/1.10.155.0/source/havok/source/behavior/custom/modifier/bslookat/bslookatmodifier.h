@@ -32,15 +32,13 @@ public:
         Generic,
         Biped,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSLookAtModifier);
     static const hkClass & staticClass();
     BSLookAtModifier(const BSLookAtModifier &);
-    BSLookAtModifier(hkFinishLoadedObjectFlag);
+
+    BSLookAtModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_rootBone(flag), m_bones(flag), m_eyeBones(flag), m_targetOutOfLimitEvent(flag) {}
+
     BSLookAtModifier();
     virtual void activate(const hkbContext &);
     virtual void deactivate(const hkbContext &);

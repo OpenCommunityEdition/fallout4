@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkaAnimationBinding_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkaAnimationBinding_DefaultStruct {
     signed char m_blendHint;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -28,14 +28,9 @@ public:
         ROTATION_AXIS_IN_PARENT_COORDINATES,
         ROTATION_AXIS_IN_LOCAL_COORDINATES,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbTwistModifier);
     static const hkClass & staticClass();
-    hkbTwistModifier(hkFinishLoadedObjectFlag);
+    hkbTwistModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_boneChainIndices(flag), m_parentBoneIndices(flag) {}
 protected:
     hkbTwistModifier(const hkbTwistModifier &);
 public:

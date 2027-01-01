@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/system/io/socket/hksocket.h"
 
 class hkBool;
@@ -8,12 +9,7 @@ struct hkResult;
 class hkBsdSocket : public hkSocket {
 public:
     typedef unsigned __int64 socket_t;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkBsdSocket);
     hkBsdSocket(unsigned __int64);
     virtual ~hkBsdSocket();
     virtual hkBool isOk() const;
@@ -24,10 +20,10 @@ public:
     virtual hkResult asyncSelect(void *, unsigned int, hkSocket::SOCKET_EVENTS);
     virtual bool canRead();
     virtual hkResult listen(int);
-    virtual hkSocket * pollForNewClient();
+    virtual hkSocket *pollForNewClient();
     virtual void getAddress(hkStringBuf &, int &) const;
     hkResult setBlocking(hkBool);
 protected:
     hkResult createSocket();
-    unsigned __int64 m_socket;  // 0x40
+    unsigned __int64 m_socket;
 };

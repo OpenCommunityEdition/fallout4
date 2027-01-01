@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
@@ -26,14 +27,9 @@ struct hkbEventRangeData {
         EVENT_MODE_SEND_ON_ENTER_RANGE,
         EVENT_MODE_SEND_WHEN_IN_RANGE,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbEventRangeData);
     static const hkClass & staticClass();
-    hkbEventRangeData(hkFinishLoadedObjectFlag);
+    hkbEventRangeData(hkFinishLoadedObjectFlag flag) : m_event(flag) {}
     hkbEventRangeData();
     static const hkInternalClassMember Members[0];
     float m_upperBound;  // 0x0
@@ -43,14 +39,9 @@ struct hkbEventRangeData {
 
 class hkbEventRangeDataArray : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEventRangeDataArray);
     static const hkClass & staticClass();
-    hkbEventRangeDataArray(hkFinishLoadedObjectFlag);
+    hkbEventRangeDataArray(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_eventData(flag) {}
     hkbEventRangeDataArray(const hkbEventRangeDataArray &);
     hkbEventRangeDataArray();
     static const hkInternalClassMember Members[0];
@@ -59,18 +50,13 @@ public:
 
 class hkbEventsFromRangeModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbEventsFromRangeModifier);
     static const hkClass & staticClass();
-    hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag);
+    hkbEventsFromRangeModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_eventRanges(flag), m_wasActiveInPreviousFrame(flag) {}
 private:
     hkbEventsFromRangeModifier(const hkbEventsFromRangeModifier &);
 public:
-    hkbEventsFromRangeModifier();
+    hkbEventsFromRangeModifier() : hkbModifier(HKB_NODE_TYPE_EVENTS_FROM_RANGE_MODIFIER), m_inputValue(0.0f), m_lowerBound(0.0f) {}
     virtual ~hkbEventsFromRangeModifier();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);

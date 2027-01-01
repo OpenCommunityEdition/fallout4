@@ -1,10 +1,10 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSPointerAllocatorPageAllocator {
-    static void * Allocate(unsigned __int64);
-    static void Deallocate(void *);
+    static void *Allocate(unsigned __int64 auiSize);
+    static void Deallocate(void *apMem);
 };
 
-}  // namespace `anonymous-namespace'
+}

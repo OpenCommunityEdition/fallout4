@@ -16,7 +16,7 @@ class Receiver {
     BSAudioMonitor::Receiver & operator=(const BSAudioMonitor::Receiver &);
 public:
     Receiver(const float & arfAmplitude);
-    float QAmplitude() const;
+    float QAmplitude() const { return rfAmplitude; }
     static BSAudioMonitor::Receiver NoMonitor;
 private:
     const float & rfAmplitude;  // 0x0
@@ -26,8 +26,8 @@ class Request {
 public:
     Request(unsigned int auiID, float afSendLevel);
     Request();
-    float QSendLevel() const;
-    unsigned int QID() const;
+    float QSendLevel() const { return fSendLevel; }
+    unsigned int QID() const { return usMonitorID; }
 private:
     float fSendLevel;  // 0x0
     unsigned short usMonitorID;  // 0x4
@@ -46,17 +46,17 @@ public:
     virtual void ApplyReverbType(unsigned char, const BSIReverbType *, unsigned __int64);
     virtual void SetSpeedOfSound(float);
     virtual void PostGameSoundUpdates();
-    virtual unsigned int CreateMonitor(float);
-    virtual void ReleaseMonitor(unsigned int);
+    virtual unsigned int CreateMonitor(float) { return 0; }
+    virtual void ReleaseMonitor(unsigned int) {}
     virtual const BSAudioMonitor::Receiver GetReceiver(unsigned int);
     virtual void GetDeviceInfo(BSStringT<char, -1, DynamicMemoryManagementPol> &);
     const BSAudioListener * GetListener() const;
-    BSAudioListener * GetListener();
+    BSAudioListener * GetListener() { return pListener; }
     const NiPoint3 & GetListenerPosition() const;
     const NiPoint3 & GetListenerFront() const;
     const NiPoint3 & GetListenerTop() const;
     bool IsInitialized() const;
-    unsigned int QOutputChannels();
+    unsigned int QOutputChannels() { return uiOutputChannels; }
 protected:
     BSAudio();
     BSAudioListener * pListener;  // 0x8

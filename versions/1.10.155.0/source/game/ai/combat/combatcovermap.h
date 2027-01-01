@@ -27,13 +27,13 @@ public:
     bool CheckOffset(float afOffset) const;
     bool CheckOverlap(const CombatCoverSegment & arSegment) const;
     float CalculateDistance(float afOffset) const;
-    void SetStart(float afStart);
-    void SetEnd(float afEnd);
+    void SetStart(float afStart) { fStart = afStart; }
+    void SetEnd(float afEnd) { fEnd = afEnd; }
     void SetData(float afStart, float afEnd, CombatCoverLocation * apCoverLocation);
-    CombatCoverLocation * QCoverLocation() const;
-    bool QFree() const;
-    float QStart() const;
-    float QEnd() const;
+    CombatCoverLocation * QCoverLocation() const { return pCoverLocation; }
+    bool QFree() const { return pCoverLocation == 0; }
+    float QStart() const { return fStart; }
+    float QEnd() const { return fEnd; }
 protected:
     CombatCoverLocation * pCoverLocation;  // 0x0
     float fStart;  // 0x8
@@ -43,7 +43,7 @@ protected:
 class CombatCoverReservation {
 public:
     CombatCoverReservation(const CombatCoverEdge & arCoverEdge);
-    const CombatCoverEdge & QCoverEdge() const;
+    const CombatCoverEdge & QCoverEdge() const { return CoverEdge; }
     bool FindCoverReservations(const CombatCoverEdge & arCoverEdge, const CombatCoverEdgeSegment & arCoverEdgeSegment, const CombatCoverSearch * apCoverSearch, BSTSmallArray<float, 32> & arOffsetArray) const;
     bool ReserveCover(CombatCoverLocation * apCoverLocation);
     CombatCoverLocation * ReserveCover(const CombatCoverEdgeSegment & arCoverEdgeSegment, const CombatCoverSearch * apCoverSearch, float afCoverOffset);

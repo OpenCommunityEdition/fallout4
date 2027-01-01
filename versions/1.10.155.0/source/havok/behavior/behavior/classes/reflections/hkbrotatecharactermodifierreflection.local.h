@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbRotateCharacterModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -17,4 +17,4 @@ struct hkbRotateCharacterModifier_DefaultStruct {
     float m_axisOfRotation[4];  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

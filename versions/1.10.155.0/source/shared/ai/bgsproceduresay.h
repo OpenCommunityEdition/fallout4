@@ -10,19 +10,21 @@ class BGSSaveFormBuffer;
 class CustomActorPackageData;
 class IProcedureTreeExecState;
 
-class BGSProcedureSay : public BGSProcedureTyped<BGSProcedureBase, &kProcedureSayParamTypes> {
+extern const BGSProcedureParamInfo kProcedureSayParamTypes[];
+
+class BGSProcedureSay : public BGSProcedureTyped<BGSProcedureBase, kProcedureSayParamTypes> {
 public:
-    BGSProcedureSay();
-    virtual ~BGSProcedureSay();
+    BGSProcedureSay() {}
+    virtual ~BGSProcedureSay() {}
     virtual unsigned int GetNumParamsExpected() const;
     virtual void Process(BGSProcessContext & arContext) const;
-    virtual bool GetMentalOnly() const;
+    virtual bool GetMentalOnly() const { return true; }
     static void InitSDM();
 };
 
 class BGSProcedureSayExecState : public BGSTypedItem<BGSProcedureSayExecState, IProcedureTreeExecState> {
 public:
-    BGSProcedureSayExecState();
+    BGSProcedureSayExecState() : bBeganSpeaking(false) {}
     virtual ~BGSProcedureSayExecState();
     virtual void RecycleChildren();
     virtual void SaveGame(BGSSaveFormBuffer *, CustomActorPackageData *);

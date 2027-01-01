@@ -1,16 +1,15 @@
 #pragma once
+#include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedvector.h"
-
-namespace bnet { namespace _impl { template <class T> class StdAllocator; template <int T, int U, int V, class W> class FixedString; }}
 
 namespace bnet {
 
 class UgcListCategoriesResult {
 public:
-    const bnet::_impl::FixedVector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >, 40, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > > > & GetCategories() const;
+    const _impl::FixedVector<_impl::FixedString<64>, 40> &GetCategories() const { return m_categories; }
 private:
     UgcListCategoriesResult();
-    bnet::_impl::FixedVector<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> >, 40, 1, bnet::_impl::StdAllocator<bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > > > m_categories;  // 0x0
+    _impl::FixedVector<_impl::FixedString<64>, 40> m_categories;
 };
 
 }  // namespace bnet

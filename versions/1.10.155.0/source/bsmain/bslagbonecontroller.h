@@ -14,7 +14,7 @@ class NiUpdateData;
 
 class BSLagBoneController : public NiTimeController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSLagBoneController * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -24,16 +24,25 @@ public:
     virtual bool IsEqual(NiObject * apObject);
     static NiObject * CreateObject();
     BSLagBoneController();
-    void SetLinVelocity(float afVelocity);
+    void SetLinVelocity(float afVelocity) { fLinVelocity = afVelocity; }
     void SetRotVelocity(float afVelocity);
-    void SetLocalPosition(const NiPoint3 & arPos);
-    void SetLocalRotation(const NiQuaternion & arRot);
-    void SetMaxDistance(float afMax);
-    float QLinVelocity() const;
-    float QRotVelocity() const;
-    const NiPoint3 & QLocalPosition() const;
-    const NiQuaternion & QLocalRotation() const;
-    float QMaxDistance() const;
+    void SetLocalPosition(const NiPoint3 & arPos) {
+        LocalPosition.x = arPos.x;
+        LocalPosition.y = arPos.y;
+        LocalPosition.z = arPos.z;
+    }
+    void SetLocalRotation(const NiQuaternion & arRot) {
+        LocalRotation.m_fW = arRot.m_fW;
+        LocalRotation.m_fX = arRot.m_fX;
+        LocalRotation.m_fY = arRot.m_fY;
+        LocalRotation.m_fZ = arRot.m_fZ;
+    }
+    void SetMaxDistance(float afMax) { fMaxDistance = afMax; }
+    float QLinVelocity() const { return fLinVelocity; }
+    float QRotVelocity() const { return fRotVelocity; }
+    const NiPoint3 & QLocalPosition() const { return LocalPosition; }
+    const NiQuaternion & QLocalRotation() const { return LocalRotation; }
+    float QMaxDistance() const { return fMaxDistance; }
     float GetMaxDistanceSqr() const;
     virtual void Update(NiUpdateData & arUpdateData);
     virtual bool TargetIsRequiredType() const;

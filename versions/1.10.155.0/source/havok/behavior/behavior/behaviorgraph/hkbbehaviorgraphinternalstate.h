@@ -2,6 +2,8 @@
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablevalueset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -15,15 +17,13 @@ struct hkInternalClassMember;
 
 class hkbNodeInternalStateInfo : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbNodeInternalStateInfo);
     static const hkClass & staticClass();
-    hkbNodeInternalStateInfo(hkFinishLoadedObjectFlag);
-    hkbNodeInternalStateInfo();
+
+    hkbNodeInternalStateInfo(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_syncInfo(flag), m_name(flag), m_internalState(flag) {}
+
+    hkbNodeInternalStateInfo() {}
     static const hkInternalClassMember Members[0];
     hkRefPtr<hkbReferencedGeneratorSyncInfo> m_syncInfo;  // 0x10
     hkStringPtr m_name;  // 0x18
@@ -35,14 +35,12 @@ public:
 
 class hkbBehaviorGraphInternalState : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorGraphInternalState);
     static const hkClass & staticClass();
-    hkbBehaviorGraphInternalState(hkFinishLoadedObjectFlag);
+
+    hkbBehaviorGraphInternalState(hkFinishLoadedObjectFlag flag)
+        : hkReferencedObject(flag), m_nodeInternalStateInfos(flag), m_variableValueSet(flag) {}
+
     hkbBehaviorGraphInternalState();
     static const hkInternalClassMember Members[0];
     hkArray<hkRefPtr<hkbNodeInternalStateInfo>, hkContainerHeapAllocator> m_nodeInternalStateInfos;  // 0x10

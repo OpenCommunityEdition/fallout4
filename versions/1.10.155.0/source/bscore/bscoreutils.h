@@ -1,39 +1,53 @@
 #pragma once
+#include "bscore/bscoretypes.h"
+
+// A static_cast where the type is known. (The beta checks it.)
+template <class To, class From>
+inline To BSBetaDyncast(From apObject) {
+    return static_cast<To>(apObject);
+}
+
+template <class T>
+inline void BSSwap(T &a, T &b) {
+    T temp = b;
+    b = a;
+    a = temp;
+}
 
 namespace BSCoreUtils {
 
 struct StackTrace {
-    StackTrace();
+    StackTrace() : uiNumFrames(0) {}
     void Reset();
     void AddFrame(unsigned __int64);
     static void SetCaptureDepth(unsigned int aDepth);
-    static unsigned int GetCaptureDepth();
+    static unsigned int GetCaptureDepth() { return uiFramesS; }
     static const unsigned int uiMaxFramesSC;
 private:
     static unsigned int uiFramesS;
 public:
-    unsigned int uiNumFrames;  // 0x0
-    unsigned __int64 FramesA[64];  // 0x8
+    unsigned int uiNumFrames;
+    unsigned __int64 FramesA[64];
 };
 
 }  // namespace BSCoreUtils
 
 struct BSProcessModuleSectionInfo {
-    unsigned int uiInitSize;  // 0x0
-    unsigned int uiTextSize;  // 0x4
-    unsigned int uiFiniSize;  // 0x8
-    unsigned int uiRoDataSize;  // 0xc
-    unsigned int uiSpuImageSize;  // 0x10
-    unsigned int uiSysProcParamSize;  // 0x14
-    unsigned int uiSysProcPrxParamSize;  // 0x18
-    unsigned int uiCtorsSize;  // 0x1c
-    unsigned int uiDtorsSize;  // 0x20
-    unsigned int uiJcrSize;  // 0x24
-    unsigned int uiOpdSize;  // 0x28
-    unsigned int uiGotSize;  // 0x2c
-    unsigned int uiTDataSize;  // 0x30
-    unsigned int uiTBssSize;  // 0x34
-    unsigned int uiDataSize;  // 0x38
-    unsigned int uiBssSize;  // 0x3c
-    unsigned int uiPPUDataSize;  // 0x40
+    unsigned int uiInitSize;
+    unsigned int uiTextSize;
+    unsigned int uiFiniSize;
+    unsigned int uiRoDataSize;
+    unsigned int uiSpuImageSize;
+    unsigned int uiSysProcParamSize;
+    unsigned int uiSysProcPrxParamSize;
+    unsigned int uiCtorsSize;
+    unsigned int uiDtorsSize;
+    unsigned int uiJcrSize;
+    unsigned int uiOpdSize;
+    unsigned int uiGotSize;
+    unsigned int uiTDataSize;
+    unsigned int uiTBssSize;
+    unsigned int uiDataSize;
+    unsigned int uiBssSize;
+    unsigned int uiPPUDataSize;
 };

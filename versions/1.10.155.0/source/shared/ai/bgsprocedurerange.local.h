@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RangingSettings {
     float MaxOnScreenRangingSpeed;  // 0x0
@@ -15,4 +15,4 @@ struct RangingSettings {
     float RangingSpeedSpringDamping;  // 0x24
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

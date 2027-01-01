@@ -213,7 +213,7 @@ public:
     static int GetOSPriority(Scaleform::Thread::ThreadPriority);
     static bool Sleep(unsigned int);
     static bool MSleep(unsigned int);
-    virtual bool IsSignaled() const;
+    virtual bool IsSignaled() const { return (ThreadFlags.Value >> 1) & 1; }
     virtual Scaleform::AcquireInterface * GetAcquireInterface();
     virtual bool CanAcquire();
     virtual bool TryAcquire();

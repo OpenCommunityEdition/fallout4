@@ -50,7 +50,7 @@ class StaticString {
 public:
     StaticString(const char * czstring);
     operator const char *() const;
-    const char * c_str() const;
+    const char * c_str() const { return c_str_; }
 private:
     const char * c_str_;  // 0x0
 };

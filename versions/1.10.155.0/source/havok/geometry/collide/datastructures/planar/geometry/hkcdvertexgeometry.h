@@ -1,10 +1,11 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryprimitivescollection.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
 class hkcdPlanarEntityDebugger;
 class hkcdPlanarGeometry;
@@ -17,35 +18,25 @@ namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 class hkcdVertexGeometry : public hkcdPlanarEntity {
 public:
     struct Vertex {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Vertex);
         void setPlanesAndId(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, int);
-        hkIntVector & accessPlanes();
-        const hkIntVector & getPlanes() const;
-        hkIntVector & accessPosition();
-        const hkIntVector & getPosition() const;
+        hkIntVector &accessPlanes();
+        const hkIntVector &getPlanes() const;
+        hkIntVector &accessPosition();
+        const hkIntVector &getPosition() const;
     protected:
-        hkIntVector m_planes;  // 0x0
-        hkIntVector m_pos;  // 0x10
+        hkIntVector m_planes;
+        hkIntVector m_pos;
     };
     struct LineIdDiscriminant {
     };
     struct Line {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        void set(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>);
-        const hkIntVector & getPlanes() const;
-        void setId(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Line);
+        void set(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
+        const hkIntVector &getPlanes() const;
+        void setId(hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
     protected:
-        hkIntVector m_data;  // 0x0
+        hkIntVector m_data;
     };
     enum EdgeIdConstants {
         NUM_BITS_EDGE_ID = 28,
@@ -57,86 +48,61 @@ public:
     struct EdgeIdDiscriminant {
     };
     struct Edge {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        void set(int, int, hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>, hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Edge);
+        void set(int, int, hkHandle<unsigned int, 4294967295, LineIdDiscriminant>, hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant>);
         int getStartVertex() const;
         int getEndVertex() const;
         int getVertex(int) const;
         bool hasVertex(int) const;
-        void setLineId(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>);
-        hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant> getLineId() const;
-        const hkIntVector & getVertices() const;
-        hkIntVector & accessVertices();
+        void setLineId(hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
+        hkHandle<unsigned int, 4294967295, LineIdDiscriminant> getLineId() const;
+        const hkIntVector &getVertices() const;
+        hkIntVector &accessVertices();
     protected:
-        hkIntVector m_data;  // 0x0
+        hkIntVector m_data;
     };
     class VPolygonCollectionBase : public hkcdPlanarGeometryPrimitives::Collection<28> {
     public:
         struct VPolygonIdDiscriminant {
         };
-        typedef hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> VPolygonId;
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        VPolygonCollectionBase(const hkcdVertexGeometry::VPolygonCollectionBase &);
+        typedef hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> VPolygonId;
+        HK_DECLARE_CLASS_ALLOCATOR(VPolygonCollectionBase);
+        VPolygonCollectionBase(const VPolygonCollectionBase &);
         VPolygonCollectionBase();
-        hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> alloc(unsigned int, unsigned int, int);
-        void free(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>);
+        hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> alloc(unsigned int, unsigned int, int);
+        void free(hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>);
     };
     struct VPolygon {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(VPolygon);
         unsigned int getMaterialId() const;
         void setMaterialId(int);
         unsigned int getUserData() const;
         void setUserData(unsigned int);
-        hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant> getBoundaryEdgeId(int) const;
-        void setBoundaryEdgeId(int, hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>);
+        hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant> getBoundaryEdgeId(int) const;
+        void setBoundaryEdgeId(int, hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant>);
     protected:
-        unsigned int m_materialId;  // 0x0
-        unsigned int m_userData;  // 0x4
+        unsigned int m_materialId;
+        unsigned int m_userData;
     };
-    struct VPolygonCollection : public hkcdVertexGeometry::VPolygonCollectionBase {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        const hkcdVertexGeometry::VPolygon & getPolygon(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
-        hkcdVertexGeometry::VPolygon & accessPolygon(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>);
-        hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> getFirstPolygonId() const;
-        hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> getLastPolygonId() const;
-        hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> getNextPolygonId(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
-        hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> getPrevPolygonId(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
+    struct VPolygonCollection : public VPolygonCollectionBase {
+        HK_DECLARE_CLASS_ALLOCATOR(VPolygonCollection);
+        const VPolygon &getPolygon(hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
+        VPolygon &accessPolygon(hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>);
+        hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> getFirstPolygonId() const;
+        hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> getLastPolygonId() const;
+        hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> getNextPolygonId(hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
+        hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> getPrevPolygonId(hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
         int getNumPolygons() const;
-        int getNumBoundaryEdges(hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
+        int getNumBoundaryEdges(hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>) const;
     };
-    typedef hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant> LineId;
-    typedef hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant> EdgeId;
-    typedef hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant> VPolygonId;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    typedef hkHandle<unsigned int, 4294967295, LineIdDiscriminant> LineId;
+    typedef hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant> EdgeId;
+    typedef hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant> VPolygonId;
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdVertexGeometry);
     hkcdVertexGeometry(hkcdPlanarGeometryPlanesCollection *, hkcdPlanarEntityDebugger *);
     virtual ~hkcdVertexGeometry();
-    static hkcdVertexGeometry * createFromPlanarGeometry(const hkcdPlanarGeometry *);
-    static hkcdVertexGeometry * createFromPlanarGeometry(const hkcdPlanarGeometry *, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
+    static hkcdVertexGeometry *createFromPlanarGeometry(const hkcdPlanarGeometry *);
+    static hkcdVertexGeometry *createFromPlanarGeometry(const hkcdPlanarGeometry *, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
     void weldIdenticalVertices();
     void weldVertices();
     void weldIdenticalLines();
@@ -146,21 +112,21 @@ public:
     void remapVertices(const hkArray<int, hkContainerHeapAllocator> &);
     void remapLines(const hkArray<int, hkContainerHeapAllocator> &);
     void remapEdges(const hkArray<int, hkContainerHeapAllocator> &);
-    void getAllPolygonIds(hkArray<hkHandle<unsigned int, 0, hkcdVertexGeometry::VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator> &);
-    const hkcdPlanarGeometryPlanesCollection * getPlanesCollection() const;
-    hkcdPlanarGeometryPlanesCollection * accessPlanesCollection();
-    const hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator> & getVertices() const;
-    hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator> & accessVertices();
-    const hkcdVertexGeometry::Edge & getEdge(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>) const;
-    hkcdVertexGeometry::Edge & accessEdge(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::EdgeIdDiscriminant>);
-    const hkcdVertexGeometry::Line & getLine(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>) const;
-    hkcdVertexGeometry::Line & accessLine(hkHandle<unsigned int, 4294967295, hkcdVertexGeometry::LineIdDiscriminant>);
-    const hkcdVertexGeometry::VPolygonCollection & getPolygons() const;
-    hkcdVertexGeometry::VPolygonCollection & accessPolygons();
+    void getAllPolygonIds(hkArray<hkHandle<unsigned int, 0, VPolygonCollectionBase::VPolygonIdDiscriminant>, hkContainerHeapAllocator> &);
+    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
+    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection();
+    const hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator> &getVertices() const { return m_vertices; }
+    hkArray<Vertex, hkContainerHeapAllocator> &accessVertices();
+    const Edge &getEdge(hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant>) const;
+    Edge &accessEdge(hkHandle<unsigned int, 4294967295, EdgeIdDiscriminant>);
+    const Line &getLine(hkHandle<unsigned int, 4294967295, LineIdDiscriminant>) const;
+    Line &accessLine(hkHandle<unsigned int, 4294967295, LineIdDiscriminant>);
+    const VPolygonCollection &getPolygons() const;
+    VPolygonCollection &accessPolygons();
 protected:
-    hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;  // 0x18
-    hkArray<hkcdVertexGeometry::Vertex, hkContainerHeapAllocator> m_vertices;  // 0x20
-    hkArray<hkcdVertexGeometry::Line, hkContainerHeapAllocator> m_lines;  // 0x30
-    hkArray<hkcdVertexGeometry::Edge, hkContainerHeapAllocator> m_edges;  // 0x40
-    hkcdVertexGeometry::VPolygonCollection m_polys;  // 0x50
+    hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;
+    hkArray<Vertex, hkContainerHeapAllocator> m_vertices;
+    hkArray<Line, hkContainerHeapAllocator> m_lines;
+    hkArray<Edge, hkContainerHeapAllocator> m_edges;
+    VPolygonCollection m_polys;
 };

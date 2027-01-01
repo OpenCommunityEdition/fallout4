@@ -12,10 +12,10 @@ public:
     virtual void MoveItem(unsigned int, unsigned int, unsigned int, unsigned int) = 0;
     virtual void SwapItem(unsigned int, unsigned int, unsigned int, unsigned int) = 0;
     GridArray();
-    int CenterX() const;
-    int CenterY() const;
-    unsigned int GetDimension() const;
-    void SetDimension(unsigned int aiVal);
+    int CenterX() const { return iCenterX; }
+    int CenterY() const { return iCenterY; }
+    unsigned int GetDimension() const { return iDimension; }
+    void SetDimension(unsigned int aiVal) { iDimension = aiVal; }
     void Init();
 protected:
     int iCenterX;  // 0x8

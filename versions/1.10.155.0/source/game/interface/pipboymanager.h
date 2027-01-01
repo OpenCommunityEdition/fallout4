@@ -49,42 +49,47 @@ public:
     };
     PipboyManager();
     virtual ~PipboyManager();
-    void PlayPipboyOpenAnim(const BSFixedString & arMenuToOpen);
-    void PlayPipboyOpenTerminalAnim(BGSTerminal * apTerminalRef);
-    void PlayPipboyLoadHolotapeAnim(BGSNote * apHolotape, bool abNoAnim);
-    void PlayPipboyGenericOpenAnim(const BSFixedString & astrMenuToOpen, const BSFixedString & astrAnimType, bool abNoAnim);
+    void PlayPipboyOpenAnim(const BSFixedString &arMenuToOpen);
+    void PlayPipboyOpenTerminalAnim(BGSTerminal *apTerminalRef);
+    void PlayPipboyLoadHolotapeAnim(BGSNote *apHolotape, bool abNoAnim);
+    void PlayPipboyGenericOpenAnim(const BSFixedString &astrMenuToOpen, const BSFixedString &astrAnimType, bool abNoAnim);
     void OnPipboyOpenAnim();
     void OnPipboyOpenAnimFailed();
     void OnPipboyOpened();
     void StartExamineMode();
     void StopExamineMode();
-    void AddMenuToPipboy(IMenu & arMenu, const NiRect<float> & aStandardVP, const NiRect<float> & aPowerArmorVP);
+    void AddMenuToPipboy(IMenu &arMenu, const NiRect<float> &aStandardVP, const NiRect<float> &aPowerArmorVP);
     void LowerPipboy(PipboyManager::LOWER_REASON aeReason);
     void RaisePipboy();
     void PlayPipboyCloseAnim(bool abNoAnim);
     void OnPipboyCloseAnim();
     void OnPipboyClosed();
     void OnPipboyCloseAnimFailed();
-    Inventory3DManager & Q3DManager();
-    PipboyRadioController & QRadioController();
-    bool QPipboyAnimating() const;
-    bool QPipboyOpening() const;
-    bool QPipboyLowered() const;
+    Inventory3DManager &Q3DManager() { return _3DModelManager; }
+    PipboyRadioController &QRadioController() { return RadioController; }
+    bool QPipboyAnimating() const { return bPipboyOpening || bPipboyClosing || QPipboyLowered(); }
+    bool QPipboyOpening() const { return bPipboyOpening; }
+    bool QPipboyLowered() const { return eLoweringReason != 0; }
     bool QPipboyActive() const;
-    bool QPipboyExamineMode() const;
+    bool QPipboyExamineMode() const { return bPipboyExamineMode; }
     void IgnoreOpeningAnim();
-    void AutoSaveOnClose();
-    void ItemAnimOnClose(TESBoundObject * apObj);
-    void ClearItemAnimOnClose();
-    TESBoundObject * GetItemAnimOnClose() const;
+    void AutoSaveOnClose() { bAutoSaveOnClose = true; }
+    void ItemAnimOnClose(TESBoundObject *apObj) { pItemAnimOnClose = apObj; }
+    void ClearItemAnimOnClose() { pItemAnimOnClose = nullptr; }
+    TESBoundObject *GetItemAnimOnClose() const { return pItemAnimOnClose; }
     void PlayItemAnimOnClose();
-    void SetFastTravelLoc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > & arLoc);
-    void RequestItemInspection(InventoryInterface::Handle ahItem, unsigned int aStack);
-    const BSFixedString & Get3DRendererName() const;
-    virtual bool ShouldHandleEvent(const InputEvent * apEvent);
-    virtual void HandleEvent(const ButtonEvent * apEvent);
-    virtual void HandleEvent(const MouseMoveEvent * apEvent);
-    virtual void HandleEvent(const ThumbstickEvent * apEvent);
+    void SetFastTravelLoc(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arLoc) { FastTravelLocation = arLoc; }
+
+    void RequestItemInspection(InventoryInterface::Handle ahItem, unsigned int aStack) {
+        hInspectRequestItem = ahItem;
+        InspectRequestStack = aStack;
+    }
+
+    const BSFixedString &Get3DRendererName() const;
+    virtual bool ShouldHandleEvent(const InputEvent *apEvent);
+    virtual void HandleEvent(const ButtonEvent *apEvent);
+    virtual void HandleEvent(const MouseMoveEvent *apEvent);
+    virtual void HandleEvent(const ThumbstickEvent *apEvent);
     void Update();
     void EnableRenderer(bool abEnable);
     bool GetRendererEnabled() const;
@@ -101,7 +106,7 @@ protected:
     void InitPipboy();
     void ClosedownPipboy();
     void SetInputGraphVariables();
-    bool GetLoadMenuImmediate(const BSFixedString & arMenuName) const;
+    bool GetLoadMenuImmediate(const BSFixedString &arMenuName) const;
     bool GetAnimationsAllowed() const;
     void EnablePipboyShader();
     void DisablePipboyShader();
@@ -117,31 +122,31 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
 protected:
     static bool bPipboyZoomedIn;
-    BSSoundHandle hPipboyHumSound;  // 0x1c
-    BSTPoint2<float, BSTPointDefaultOps<float> > InputVector;  // 0x24
-    BSTPoint2<float, BSTPointDefaultOps<float> > NewInput;  // 0x2c
-    NiPointer<BSTriShape> spDebugModeGeom;  // 0x38
-    Inventory3DManager _3DModelManager;  // 0x40
-    BGSNote * pHolotapeToLoad;  // 0x180
-    BGSTerminal * pTerminalToLoad;  // 0x188
-    BSFixedString strMenuToOpen;  // 0x190
-    BSFixedString strOpenAnimEvent;  // 0x198
-    BSFixedString strCloseAnimEvent;  // 0x1a0
-    PipboyManager::LOWER_REASON eLoweringReason;  // 0x1a8
-    PipboyRadioController RadioController;  // 0x1ac
-    TESBoundObject * pItemAnimOnClose;  // 0x1b0
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FastTravelLocation;  // 0x1b8
-    InventoryInterface::Handle hInspectRequestItem;  // 0x1bc
-    unsigned int InspectRequestStack;  // 0x1c0
-    bool bPipboyExamineMode;  // 0x1c4
-    bool bPipboyExamineDirtyFlag;  // 0x1c5
-    bool bPipboyOpening;  // 0x1c6
-    bool bPipboyClosing;  // 0x1c7
-    BSTValueEventSource<IsPipboyActiveEvent> bPipboyActive;  // 0x1c8
-    bool bIgnoreOpeningFlag;  // 0x1e0
-    bool bAutoSaveOnClose;  // 0x1e1
-    bool _PipboyMenuCloseQueued;  // 0x1e2
-    bool _PipboyRaising;  // 0x1e3
-    bool _WasMotionBlurActive;  // 0x1e4
-    bool _WasPipboyLightActive;  // 0x1e5
+    BSSoundHandle hPipboyHumSound;
+    BSTPoint2<float, BSTPointDefaultOps<float> > InputVector;
+    BSTPoint2<float, BSTPointDefaultOps<float> > NewInput;
+    NiPointer<BSTriShape> spDebugModeGeom;
+    Inventory3DManager _3DModelManager;
+    BGSNote *pHolotapeToLoad;
+    BGSTerminal *pTerminalToLoad;
+    BSFixedString strMenuToOpen;
+    BSFixedString strOpenAnimEvent;
+    BSFixedString strCloseAnimEvent;
+    PipboyManager::LOWER_REASON eLoweringReason;
+    PipboyRadioController RadioController;
+    TESBoundObject *pItemAnimOnClose;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > FastTravelLocation;
+    InventoryInterface::Handle hInspectRequestItem;
+    unsigned int InspectRequestStack;
+    bool bPipboyExamineMode;
+    bool bPipboyExamineDirtyFlag;
+    bool bPipboyOpening;
+    bool bPipboyClosing;
+    BSTValueEventSource<IsPipboyActiveEvent> bPipboyActive;
+    bool bIgnoreOpeningFlag;
+    bool bAutoSaveOnClose;
+    bool _PipboyMenuCloseQueued;
+    bool _PipboyRaising;
+    bool _WasMotionBlurActive;
+    bool _WasPipboyLightActive;
 };

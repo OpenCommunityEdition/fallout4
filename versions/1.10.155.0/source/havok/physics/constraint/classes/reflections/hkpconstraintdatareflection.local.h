@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkpConstraintData_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,7 +11,7 @@ struct hkpConstraintData_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[1];  // 0x0
+    int s_defaultOffsets[1];
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

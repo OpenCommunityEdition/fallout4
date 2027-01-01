@@ -36,14 +36,14 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const BGSHotloadCompletedEvent &, BSTEventSource<BGSHotloadCompletedEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSActorCellEvent &, BSTEventSource<BGSActorCellEvent> *);
     void GetRegionSoundsCopy(BSTArray<TESRegionSound *, BSTArrayHeapAllocator> & arOutSounds);
-    bool QCellFullyBorderContained() const;
-    bool QLastTestInBorderRegion() const;
-    TESRegion * QLastKnownWeatherRegion();
-    BGSMusicType * QLastKnownRegionMusic();
-    float QLastKnownOcclusionAccuracy();
-    float QLastKnownDistantLODMultiplier();
-    void ClearLastKnownWeatherRegion();
-    void SetLastKnownWeatherRegion(TESRegion * apRegion);
+    bool QCellFullyBorderContained() const { return MyData.bPlayerCellFullyBorderContained; }
+    bool QLastTestInBorderRegion() const { return MyData.bLastTestInBorderRegion; }
+    TESRegion * QLastKnownWeatherRegion() { return MyData.pLastKnownWeatherRegion; }
+    BGSMusicType * QLastKnownRegionMusic() { return MyData.pLastKnownRegionMusic; }
+    float QLastKnownOcclusionAccuracy() { return MyData.OcclusionAccuracy; }
+    float QLastKnownDistantLODMultiplier() { return MyData.LODMult; }
+    void ClearLastKnownWeatherRegion() { MyData.pLastKnownWeatherRegion = 0; }
+    void SetLastKnownWeatherRegion(TESRegion * apRegion) { MyData.pLastKnownWeatherRegion = apRegion; }
     bool CurrentBorderRegionPointTest(const NiPoint3 & arTestPoint);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);

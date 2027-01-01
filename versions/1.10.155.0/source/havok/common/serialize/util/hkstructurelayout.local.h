@@ -5,10 +5,10 @@ namespace hkSerializerHostDetection {
 struct EndPadding {
     struct Quad {
         Quad();
-        int x[4];  // 0x0
+        int x[4];
     };
-    hkSerializerHostDetection::EndPadding::Quad q;  // 0x0
-    int y;  // 0x10
+    Quad q;
+    int y;
 };
 
 }  // namespace hkSerializerHostDetection

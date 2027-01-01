@@ -23,7 +23,7 @@ public:
     virtual void ClearTargetImpl();
     static ActiveEffect * Instantiate(Actor * apCaster, MagicItem * apSpell, EffectItem * apEffect);
     static bool CheckTarget(ActiveEffectFactory::CheckTargetArgs & arArgs);
-    const ActorValueInfo & QActorValue() const;
+    const ActorValueInfo & QActorValue() const { return *pWhichActorValue; }
     virtual bool IsCausingHealthDamage();
     virtual bool IsCausingRadDamage();
     virtual void OnAdd(MagicTarget * apOriginalTarget);
@@ -37,7 +37,7 @@ protected:
     virtual bool CheckCustomSkillUseConditions() const;
     virtual float GetCustomSkillUseMagnitudeMultiplier(float afSecondsElapsed) const;
     float CheckAdjustNoNegativeMagnitude(float afMagnitude, Actor * apTarget);
-    void SetActorValue(const ActorValueInfo * apActorValue);
+    void SetActorValue(const ActorValueInfo * apActorValue) { pWhichActorValue = apActorValue; }
 private:
     const ActorValueInfo * pWhichActorValue;  // 0x98
     float fLastAVDelta;  // 0xa0

@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/physics/physics/extensions/vehicle/driverinput/hknpvehicledriverinput.h"
 
@@ -13,27 +14,17 @@ struct hkInternalClassMember;
 class hknpVehicleBrake : public hkReferencedObject {
 public:
     struct WheelBreakingOutput {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hkInplaceArray<float, 32, hkContainerHeapAllocator> m_brakingTorque;  // 0x0
-        hkInplaceArray<hkBool, 32, hkContainerHeapAllocator> m_isFixed;  // 0x90
-        float m_wheelsTimeSinceMaxPedalInput;  // 0xc0
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(WheelBreakingOutput);
+        hkInplaceArray<float, 32, hkContainerHeapAllocator> m_brakingTorque;
+        hkInplaceArray<hkBool, 32, hkContainerHeapAllocator> m_isFixed;
+        float m_wheelsTimeSinceMaxPedalInput;
     };
-    virtual void calcBreakingInfo(const float, const hknpVehicleInstance *, const hknpVehicleDriverInput::FilteredDriverInputOutput &, hknpVehicleBrake::WheelBreakingOutput &) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    virtual void calcBreakingInfo(const float, const hknpVehicleInstance *, const hknpVehicleDriverInput::FilteredDriverInputOutput &, WheelBreakingOutput &) = 0;
+    HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleBrake);
+    static const hkClass &staticClass();
 protected:
     hknpVehicleBrake();
 public:
     hknpVehicleBrake(hkFinishLoadedObjectFlag);
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 };

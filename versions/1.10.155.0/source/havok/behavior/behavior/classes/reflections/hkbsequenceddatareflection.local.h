@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbBoolVariableSequencedDataSample_DefaultStruct {
     typedef signed char _hkBool;
@@ -89,4 +89,4 @@ struct hkbRealVariableSequencedData_DefaultStruct {
     int m_variableIndex;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -10,17 +10,17 @@ class BSBNetEnvironment {
 public:
     BSBNetEnvironment();
     void SetEnvironment(const char * apEnvironment, bool abAllowINIOverrides, bool abEditor, int aiIssuerId);
-    BSPlatform::EnvironmentType QEnvironment() const;
+    BSPlatform::EnvironmentType QEnvironment() const { return eEnvironment; }
     const char * QBeamKey() const;
     const char * QOAuthId() const;
-    int QEntitlementsProductId() const;
-    int QMotdProductId() const;
+    int QEntitlementsProductId() const { return iEntitlementsProductId; }
+    int QMotdProductId() const { return iMotdProductId; }
     const char * QLoggingKey() const;
-    int QLoggingProductId() const;
-    bool QEnableLogging() const;
+    int QLoggingProductId() const { return iLoggingProductId; }
+    bool QEnableLogging() const { return bEnableLogging; }
     int QMinHttpResonseStatusToLog() const;
-    bool QEnableEventLogging() const;
-    bool QIsLiveEventLogging() const;
+    bool QEnableEventLogging() const { return bEnableEventLogging; }
+    bool QIsLiveEventLogging() const { return bIsLiveEventLogging; }
     const char * QAccountsURL() const;
     const char * QModsURL() const;
 private:

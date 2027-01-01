@@ -8,12 +8,12 @@ struct PathingCellInfo {
     const PathingCellInfo & operator=(const PathingCellInfo &);
     bool operator==(const PathingCellInfo & aInfo) const;
     bool operator!=(const PathingCellInfo &) const;
-    unsigned int QWorldSpaceID() const;
-    int QCellKey() const;
-    unsigned int QCellID() const;
-    void SetWorldSpaceID(unsigned int aID);
-    void SetCellKey(int aiCellKey);
-    void SetCellID(unsigned int aiCellID);
+    unsigned int QWorldSpaceID() const { return WorldSpaceID; }
+    int QCellKey() const { return iCellKey; }
+    unsigned int QCellID() const { return iCellKey; }
+    void SetWorldSpaceID(unsigned int aID) { WorldSpaceID = aID; }
+    void SetCellKey(int aiCellKey) { iCellKey = aiCellKey; }
+    void SetCellID(unsigned int aiCellID) { iCellKey = aiCellID; }
 private:
     unsigned int WorldSpaceID;  // 0x0
     union {

@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/physics/physics/dynamics/modifier/hknpmodifier.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/dynamics/modifier/hknpmodifier.h"
 
 class hknpModifierSharedData;
 class hknpSimulationThreadContext;
@@ -9,36 +10,21 @@ struct hknpManifold;
 
 class hknpTriangleWeldingModifier : public hknpWeldingModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpTriangleWeldingModifier);
     hknpTriangleWeldingModifier();
     virtual void postMeshCollideCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpWeldingModifier::WeldingInfo &, const hknpCdBody &, const hknpCdBodyBase &, hknpManifold *, int);
 };
 
 class hknpNeighborWeldingModifier : public hknpWeldingModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpNeighborWeldingModifier);
     hknpNeighborWeldingModifier();
     virtual void postMeshCollideCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpWeldingModifier::WeldingInfo &, const hknpCdBody &, const hknpCdBodyBase &, hknpManifold *, int);
 };
 
 class hknpMotionWeldingModifier : public hknpWeldingModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpMotionWeldingModifier);
     hknpMotionWeldingModifier();
     virtual void postMeshCollideCallback(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpWeldingModifier::WeldingInfo &, const hknpCdBody &, const hknpCdBodyBase &, hknpManifold *, int);
 };

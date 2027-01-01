@@ -25,7 +25,7 @@ public:
 class FileReader : public Scaleform::Render::ImageFileReader_Mixin<Scaleform::Render::PNG::FileReader, Scaleform::Render::ImageFileReader> {
 public:
     virtual Scaleform::Render::PNG::Input * CreateInput(Scaleform::File *) const;
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const { return Scaleform::Render::ImageFile_PNG; }
     virtual bool MatchFormat(Scaleform::File *, unsigned char *, unsigned __int64) const;
     virtual Scaleform::Render::ImageSource * ReadImageSource(Scaleform::File *, const Scaleform::Render::ImageCreateArgs &) const;
     static Scaleform::Render::PNG::FileReader Instance;
@@ -33,7 +33,7 @@ public:
 
 class FileWriter : public Scaleform::Render::ImageFileWriter_Mixin<Scaleform::Render::PNG::FileWriter, Scaleform::Render::ImageFileWriter> {
 public:
-    virtual Scaleform::Render::ImageFileFormat GetFormat() const;
+    virtual Scaleform::Render::ImageFileFormat GetFormat() const { return Scaleform::Render::ImageFile_PNG; }
     virtual bool Write(Scaleform::File *, const Scaleform::Render::ImageData &, const Scaleform::Render::ImageWriteArgs *) const;
     static Scaleform::Render::PNG::FileWriter Instance;
 };

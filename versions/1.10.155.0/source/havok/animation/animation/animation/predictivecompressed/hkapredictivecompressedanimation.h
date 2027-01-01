@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
@@ -14,14 +15,14 @@ template <class T> class hkArrayBase;
 class hkaPredictiveCompressedAnimation : public hkaAnimation {
 public:
     struct TrackCompressionParams {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackCompressionParams);
         static const hkClass & staticClass();
-        TrackCompressionParams();
+
+        TrackCompressionParams()
+            : m_staticTranslationTolerance(0.0001f), m_staticRotationTolerance(0.0001f), m_staticScaleTolerance(0.0001f),
+              m_staticFloatTolerance(0.0001f), m_dynamicTranslationTolerance(0.0001f), m_dynamicRotationTolerance(0.0f),
+              m_dynamicScaleTolerance(0.0001f), m_dynamicFloatTolerance(0.0001f) {}
+
         static const hkInternalClassMember Members[0];
         float m_staticTranslationTolerance;  // 0x0
         float m_staticRotationTolerance;  // 0x4
@@ -33,12 +34,7 @@ public:
         float m_dynamicFloatTolerance;  // 0x1c
     };
     struct CompressionParams {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CompressionParams);
     private:
         CompressionParams(const hkaPredictiveCompressedAnimation::CompressionParams &);
     public:
@@ -84,14 +80,12 @@ public:
         DYNAMIC_OFFSETS,
         NUM_FLOAT_ARRAYS,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaPredictiveCompressedAnimation);
     static const hkClass & staticClass();
-    hkaPredictiveCompressedAnimation(hkFinishLoadedObjectFlag);
+
+    hkaPredictiveCompressedAnimation(hkFinishLoadedObjectFlag flag)
+        : hkaAnimation(flag), m_compressedData(flag), m_intData(flag), m_floatData(flag) {}
+
     hkaPredictiveCompressedAnimation(const hkaAnimationBinding &, const hkaSkeleton &, const hkaPredictiveCompressedAnimation::CompressionParams &);
     hkaPredictiveCompressedAnimation(const hkaAnimationBinding &, const hkaSkeleton &);
     virtual void sampleTracks(float, hkQsTransformf *, float *) const;

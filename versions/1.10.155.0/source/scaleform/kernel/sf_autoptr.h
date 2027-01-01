@@ -1,28 +1,57 @@
 #pragma once
-
-namespace Scaleform { template <class T> class AutoPtr; }
+#include <stddef.h>
 
 namespace Scaleform {
 
-template <class T>
+// Owns an object, or refers to one that someone else owns. A copy takes over the ownership.
+template <typename T>
 class AutoPtr {
 public:
-    AutoPtr(const Scaleform::AutoPtr<T> &);
-    AutoPtr(T *, bool);
-    AutoPtr(T *);
-    ~AutoPtr();
-    Scaleform::AutoPtr<T> & operator=(T *);
-    Scaleform::AutoPtr<T> & operator=(const Scaleform::AutoPtr<T> &);
-    T & operator*() const;
-    T * operator->() const;
-    T * GetPtr() const;
-    operator bool() const;
-    T * Release();
-    void Reset(T *, bool);
+    explicit AutoPtr(T *p = NULL) : pObject(p), Owner(true) { }
+    AutoPtr(T *p, bool owner) : pObject(p), Owner(owner) { }
+    AutoPtr(const AutoPtr<T> &src) : pObject(NULL), Owner(src.Owner) { pObject = src.constRelease(); }
+    ~AutoPtr() { Reset(); }
+
+    AutoPtr<T> &operator=(const AutoPtr<T> &src) {
+        if (this != &src) {
+            const bool owner = src.Owner;
+            Reset(src.constRelease(), owner);
+        }
+        return *this;
+    }
+
+    AutoPtr<T> &operator=(T *p) {
+        Reset(p, true);
+        return *this;
+    }
+
+    T &operator*() const { return *pObject; }
+    T *operator->() const { return pObject; }
+    T *GetPtr() const { return pObject; }
+    operator bool() const { return pObject != NULL; }
+
+    // Gives up the ownership, but still refers to the object.
+    T *Release() { return constRelease(); }
+
+    void Reset(T *p = NULL, bool owner = true) {
+        if (pObject != p) {
+            if (pObject && Owner) {
+                Owner = false;
+                delete pObject;
+            }
+            pObject = p;
+        }
+        Owner = pObject && owner;
+    }
+
 private:
-    T * constRelease() const;
-    T * pObject;
-    bool Owner;
+    T *constRelease() const {
+        Owner = false;
+        return pObject;
+    }
+
+    T *pObject;
+    mutable bool Owner;
 };
 
 }  // namespace Scaleform

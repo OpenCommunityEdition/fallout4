@@ -1,10 +1,11 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkrefptr.h"
 #include "havok/geometry/collide/datastructures/planar/hkcdplanarentity.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
 #include "havok/geometry/collide/datastructures/planar/predicates/hkcdplanargeometrypredicates.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/hkrefptr.h"
 
 class hkBitField;
 class hkClass;
@@ -23,22 +24,12 @@ namespace hkcdPlanarGeometryPrimitives { class PlaneIdDiscriminant; }
 class hkcdPlanarGeometry : public hkcdPlanarEntity {
 public:
     struct VertexStorage : public hkReferencedObject, public hkArray<hkVector4d, hkContainerHeapAllocator> {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_CLASS_ALLOCATOR(VertexStorage);
         virtual ~VertexStorage();
     };
     typedef hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant> VertexId;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdPlanarGeometry);
+    static const hkClass &staticClass();
     hkcdPlanarGeometry(hkFinishLoadedObjectFlag);
     hkcdPlanarGeometry(const hkcdPlanarGeometry &);
     hkcdPlanarGeometry(hkcdPlanarGeometryPlanesCollection *, hkcdPlanarGeometryPolygonCollection *, hkcdPlanarEntityDebugger *);
@@ -74,18 +65,18 @@ public:
     void recomputeVerticesCache(int);
     void transformVerticesCache(const hkQTransform &, bool);
     void copyVerticesCacheFrom(const hkcdPlanarGeometry &);
-    const hkcdPlanarGeometryPlanesCollection * getPlanesCollection() const;
-    hkcdPlanarGeometryPlanesCollection * accessPlanesCollection();
+    const hkcdPlanarGeometryPlanesCollection *getPlanesCollection() const;
+    hkcdPlanarGeometryPlanesCollection *accessPlanesCollection();
     hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> addPolygon(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, unsigned int, int);
-    const hkcdPlanarGeometryPolygonCollection::Polygon & getPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>) const;
-    hkcdPlanarGeometryPolygonCollection::Polygon & accessPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>);
+    const hkcdPlanarGeometryPolygonCollection::Polygon &getPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>) const;
+    hkcdPlanarGeometryPolygonCollection::Polygon &accessPolygon(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>);
     int getNumBoundaryPlanes(hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>) const;
-    const hkcdPlanarGeometryPolygonCollection & getPolygons() const;
-    hkcdPlanarGeometryPolygonCollection & accessPolygons();
+    const hkcdPlanarGeometryPolygonCollection &getPolygons() const;
+    hkcdPlanarGeometryPolygonCollection &accessPolygons();
     void setPolygons(hkcdPlanarGeometryPolygonCollection *);
-    static const hkInternalClassMember Members[0];
+    static const hkInternalClassMember Members[];
 protected:
-    hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;  // 0x18
-    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;  // 0x20
-    hkRefPtr<hkcdPlanarGeometry::VertexStorage> m_vertices;  // 0x28
+    hkRefPtr<hkcdPlanarGeometryPlanesCollection> m_planes;
+    hkRefPtr<hkcdPlanarGeometryPolygonCollection> m_polys;
+    hkRefPtr<VertexStorage> m_vertices;
 };

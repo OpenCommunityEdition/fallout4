@@ -1,9 +1,15 @@
 #pragma once
+#include "bscore/bsassert.h"
+#include "bscore/bssafesleep.h"
+#include <intrin.h>
+#include <new>
 
-template <class T, class U> struct BSTSDMTraits;
-template <class T, template <class> class U> struct BSTSingletonSDM;
-template <class T> struct BSTSingletonSDMBase;
-template <class T> struct BSTSingletonSDMOpStaticBuffer;
+#undef BS_FILE
+#define BS_FILE "g:\\_F4\\Code\\GameSln\\BSCore\\BSTSingleton.h"
+
+// Singletons whose lifetime is managed explicitly, with InitSDM and KillSDM. ("SDM": startup and shutdown manager.)
+//
+//     class TESDataHandler : public BSTSingletonSDM<TESDataHandler> { ... };
 
 template <class T, class U>
 struct BSTSDMTraits {
@@ -11,70 +17,201 @@ struct BSTSDMTraits {
     typedef U FactoryType;
 };
 
+template <class Traits>
+struct BSTSingletonSDMBase : public Traits, private Traits::FactoryType {
+    typedef typename Traits::InstanceType InstanceType;
+    typedef typename Traits::FactoryType FactoryType;
+
+private:
+    static InstanceType *&QInstancePtr() {
+        static InstanceType *pinstanceS = nullptr;
+        return pinstanceS;
+    }
+
+    BSTSingletonSDMBase(const BSTSingletonSDMBase<Traits> &);
+
+protected:
+    BSTSingletonSDMBase() {
+        BSASSERT(87, !QInstancePtr(), "BSTSingletonSDMBase is already initialized");
+        QInstancePtr() = (InstanceType *)this;
+    }
+
+    ~BSTSingletonSDMBase() {
+        BSASSERT(93, QInstancePtr(), "BSTSingletonSDMBase wasn't ever initialized");
+        QInstancePtr() = nullptr;
+    }
+
+public:
+    static bool QInitialized() { return QInstancePtr() != nullptr; }
+
+    static void InitSDM() {
+        if (!QInstancePtr())
+            QInstancePtr() = FactoryType::Create();
+    }
+
+    template <class Arg>
+    static void InitSDM(Arg aArg) {
+        if (!QInstancePtr())
+            QInstancePtr() = FactoryType::Create(aArg);
+    }
+
+    static void KillSDM() {
+        if (QInstancePtr()) {
+            FactoryType::Destroy(QInstancePtr());
+            QInstancePtr() = nullptr;
+        }
+    }
+
+    static InstanceType &QInstance() {
+        BSASSERT(139, QInstancePtr(), "BSTSingletonSDMBase isn't initialized yet.");
+        return *QInstancePtr();
+    }
+
+private:
+    const BSTSingletonSDMBase<Traits> &operator=(const BSTSingletonSDMBase<Traits> &);
+};
+
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer;
+
+template <class T, template <class> class Factory = BSTSingletonSDMOpStaticBuffer>
+struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, Factory<T> > > {
+    typedef BSTSingletonSDMBase<BSTSDMTraits<T, Factory<T> > > BaseType;
+    typedef T InstanceType;
+
+protected:
+    BSTSingletonSDM() {}
+
+private:
+    BSTSingletonSDM(const BSTSingletonSDM<T, Factory> &);
+
+protected:
+    ~BSTSingletonSDM() {}
+
+public:
+    static void InitSDM() { BaseType::InitSDM(); }
+
+    template <class Arg>
+    static void InitSDM(Arg aArg) {
+        BaseType::InitSDM(aArg);
+    }
+
+    static void KillSDM() { BaseType::KillSDM(); }
+    static InstanceType &QInstance() { return BaseType::QInstance(); }
+};
+
+// The place of a BSTSingletonSDM: a static buffer.
 template <class T>
 struct BSTSingletonSDMOpStaticBuffer {
 private:
     BSTSingletonSDMOpStaticBuffer(const BSTSingletonSDMOpStaticBuffer<T> &);
+
 public:
-    BSTSingletonSDMOpStaticBuffer();
-    ~BSTSingletonSDMOpStaticBuffer();
-    static void * QBuffer();
-    static T * Create();
-    static void Destroy(T * apPtr);
+    BSTSingletonSDMOpStaticBuffer() {}
+    ~BSTSingletonSDMOpStaticBuffer() {}
+
+    static void *QBuffer() {
+        __declspec(align(16)) static char cBuffer[sizeof(T)];
+        return cBuffer;
+    }
+
+    static T *Create() { return new (QBuffer()) T; }
+
+    template <class Arg>
+    static T *Create(Arg aArg) {
+        return new (QBuffer()) T(aArg);
+    }
+
+    static void Destroy(T *apPtr) { apPtr->~T(); }
+
 private:
-    const BSTSingletonSDMOpStaticBuffer<T> & operator=(const BSTSingletonSDMOpStaticBuffer<T> &);
+    const BSTSingletonSDMOpStaticBuffer<T> &operator=(const BSTSingletonSDMOpStaticBuffer<T> &);
 };
 
-template <class T>
-struct BSTSingletonSDMBase : public T, private BSTSingletonSDMOpStaticBuffer<typename T::InstanceType> {
-    typedef typename T::InstanceType InstanceType;
-    typedef BSTSingletonSDMOpStaticBuffer<typename T::InstanceType> FactoryType;
-private:
-    static typename T::InstanceType *& QInstancePtr();
-    BSTSingletonSDMBase(const BSTSingletonSDMBase<T> &);
-protected:
-    BSTSingletonSDMBase();
-    ~BSTSingletonSDMBase();
-public:
-    static bool QInitialized();
-    static void InitSDM();
-    static void KillSDM();
-    static typename T::InstanceType & QInstance();
-private:
-    const BSTSingletonSDMBase<T> & operator=(const BSTSingletonSDMBase<T> &);
-};
-
-template <class T, template <class> class U>
-struct BSTSingletonSDM : public BSTSingletonSDMBase<BSTSDMTraits<T, U<T> > > {
-    typedef BSTSingletonSDMBase<BSTSDMTraits<T, U<T> > > BaseType;
-    typedef T InstanceType;
-protected:
-    BSTSingletonSDM();
-private:
-    BSTSingletonSDM(const BSTSingletonSDM<T, BSTSingletonSDMOpStaticBuffer> &);
-protected:
-    ~BSTSingletonSDM();
-public:
-    static void InitSDM();
-    static void KillSDM();
-    static T & QInstance();
-};
-
+// A singleton that its owner creates and destroys.
 template <class T>
 class BSTSingletonExplicit {
-    static T *& QinstancePtr();
+    static T *&QinstancePtr() {
+        static T *pInstanceS = nullptr;
+        return pInstanceS;
+    }
+
 protected:
-    BSTSingletonExplicit();
-    ~BSTSingletonExplicit();
+    BSTSingletonExplicit() {
+        BSASSERT(317, !QinstancePtr(), "BSTSingletonExplicit is already initialized");
+        QinstancePtr() = (T *)this;
+#ifdef F4_BETA
+        spDebuggingInstance = QinstancePtr();
+#endif
+    }
+
+    ~BSTSingletonExplicit() {
+        BSASSERT(329, QinstancePtr(), "BSTSingletonExplicit wasn't ever initialized");
+        QinstancePtr() = nullptr;
+    }
+
 public:
-    static T & QInstance();
-    static bool QInitialized();
+    static T &QInstance() {
+        BSASSERT(337, QinstancePtr(), "BSTSingletonExplicit isn't initialized yet!");
+        return *QinstancePtr();
+    }
+
+    static bool QInitialized() { return QinstancePtr() != nullptr; }
+
+#ifdef F4_BETA
+private:
+    static T *spDebuggingInstance;
+#endif
 };
 
+#ifdef F4_BETA
+template <class T>
+T *BSTSingletonExplicit<T>::spDebuggingInstance = nullptr;
+#endif
+
+// A singleton that comes to life at its first use, by whichever thread is first.
 template <class T>
 class BSTSingletonImplicit {
 protected:
-    BSTSingletonImplicit();
-    ~BSTSingletonImplicit();
-    // TODO QInstance: DEPENDENT & QInstance()
+    BSTSingletonImplicit() {
+#ifdef F4_BETA
+        spDebuggingInstance = (T *)this;
+#endif
+    }
+
+    ~BSTSingletonImplicit() {}
+
+public:
+    static T &QInstance() {
+        enum { NOT_INITIALIZED, INITIALIZING, INITIALIZED };
+        static unsigned int initBarrier = NOT_INITIALIZED;
+
+        unsigned int uiState = initBarrier;
+        if (uiState != INITIALIZED) {
+            uiState = _InterlockedCompareExchange((volatile long *)&initBarrier, INITIALIZING, NOT_INITIALIZED);
+            if (uiState == INITIALIZING) {
+                BSSafeSleep sleeper;
+                do {
+                    sleeper.Sleep();
+                    uiState = initBarrier;
+                } while (uiState == INITIALIZING);
+            }
+        }
+        static T instance;
+        if (uiState == NOT_INITIALIZED) {
+            _mm_mfence();
+            initBarrier = INITIALIZED;
+        }
+        return instance;
+    }
+
+#ifdef F4_BETA
+private:
+    static T *spDebuggingInstance;
+#endif
 };
+
+#ifdef F4_BETA
+template <class T>
+T *BSTSingletonImplicit<T>::spDebuggingInstance = nullptr;
+#endif

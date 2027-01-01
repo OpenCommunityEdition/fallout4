@@ -125,7 +125,7 @@ public:
     void timeoutSet(const Scaleform::GFx::AS3::Value &, unsigned long);
     void close();
     void close(const Scaleform::GFx::AS3::Value &);
-    void connect(const Scaleform::GFx::ASString &, long);
+    void connect(const Scaleform::GFx::ASString &, long) { Scaleform::GFx::AS3::Value::GetUndefined(); }
     void connect(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &, long);
     void flush();
     void flush(const Scaleform::GFx::AS3::Value &);

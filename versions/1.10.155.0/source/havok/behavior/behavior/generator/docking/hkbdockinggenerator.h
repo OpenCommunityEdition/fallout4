@@ -29,14 +29,9 @@ public:
         FLAG_DOCK_TO_FUTURE_POSITION,
         FLAG_OVERRIDE_MOTION,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbDockingGenerator);
     static const hkClass & staticClass();
-    hkbDockingGenerator(hkFinishLoadedObjectFlag);
+    hkbDockingGenerator(hkFinishLoadedObjectFlag flag) : hkbGenerator(flag), m_child(flag) {}
 protected:
     hkbDockingGenerator(const hkbDockingGenerator &);
 public:

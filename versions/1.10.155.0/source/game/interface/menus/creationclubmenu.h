@@ -16,19 +16,19 @@ public:
     CreationClubMenu(const UIMessage &);
     virtual ~CreationClubMenu();
     virtual void MapCodeObjectFunctions();
-    virtual void HandleEvent(const ThumbstickEvent * apEvent);
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void HandleEvent(const ThumbstickEvent *apEvent);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
     virtual void AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime);
     void UpdateCreationClub();
     void UpdateCreationClub_RenderLock();
     virtual void PreDisplay();
 private:
     void OnRightStickInput(float afXDelta, float afYDelta);
-    HUDColorTypes GetColorType() const;
+    HUDColorTypes GetColorType() const { return HUDColorTypes::PLAYER_SET_COLOR; }
     virtual BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent &, BSTEventSource<MenuOpenCloseEvent> *);
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHeaderPanel;  // 0xe8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pWalletPanel;  // 0xf0
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCategoryListPanel;  // 0xf8
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDetailsPanel;  // 0x100
-    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCCButtons;  // 0x108
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pHeaderPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pWalletPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCategoryListPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pDetailsPanel;
+    std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget> > pCCButtons;
 };

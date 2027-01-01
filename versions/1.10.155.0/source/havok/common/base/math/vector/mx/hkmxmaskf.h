@@ -1,21 +1,17 @@
 #pragma once
 #include "havok/common/base/math/types/mx/hkmxmathtypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkVector4fComparison;
-template <int T> class hkMxMaskf;
+template <int N> class hkMxMaskf;
 
-template <int T>
+template <int N>
 class hkMxMaskf {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    void setAnd(const hkMxMaskf<T> &, const hkMxMaskf<T> &);
-    void setOr(const hkMxMaskf<T> &, const hkMxMaskf<T> &);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkMxMaskf);
+    void setAnd(const hkMxMaskf<N> &, const hkMxMaskf<N> &);
+    void setOr(const hkMxMaskf<N> &, const hkMxMaskf<N> &);
     unsigned int anyIsSet() const;
     void horizontalAnd4(hkVector4fComparison &) const;
-    hkMxMaskfStorage<T> m_comp;
+    hkMxMaskfStorage<N> m_comp;
 };

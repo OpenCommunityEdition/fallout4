@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/render/render_vertex.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_list.h"
@@ -183,12 +184,19 @@ struct PrimitiveFillData {
     PrimitiveFillData(Scaleform::Render::PrimitiveFillType, const Scaleform::Render::VertexFormat *, Scaleform::Render::Color);
     PrimitiveFillData(Scaleform::Render::PrimitiveFillType, const Scaleform::Render::VertexFormat *);
     PrimitiveFillData();
-    bool operator==(const Scaleform::Render::PrimitiveFillData &) const;
-    bool operator!=(const Scaleform::Render::PrimitiveFillData &) const;
+    bool operator==(const PrimitiveFillData &other) const {
+        return Type == other.Type && SolidColor == other.SolidColor && FillModes[0] == other.FillModes[0] &&
+               FillModes[1] == other.FillModes[1] && Textures[0] == other.Textures[0] && Textures[1] == other.Textures[1] &&
+               (pFormat == other.pFormat || *pFormat == *other.pFormat);
+    }
+    bool operator!=(const PrimitiveFillData &other) const { return !(*this == other); }
     Scaleform::Render::PrimitiveFillData & operator=(const Scaleform::Render::PrimitiveFillData &);
     unsigned char GetTextureCount() const;
     unsigned char GetTextureMatrixCount() const;
-    unsigned __int64 GetHashValue() const;
+    unsigned __int64 GetHashValue() const {
+        return (UPInt)Type ^ ((UPInt)Textures[0].GetPtr() >> 2) ^ (UPInt)Textures[1].GetPtr() ^ (UPInt)SolidColor.Raw ^
+               (UPInt)((FillModes[0].Fill ^ (FillModes[1].Fill << 2)) << 2) ^ (UPInt)pFormat->Size;
+    }
     bool RequiresBlend() const;
     static bool CheckVertexFormat(Scaleform::Render::PrimitiveFillType, const Scaleform::Render::VertexFormat *);
     Scaleform::Render::PrimitiveFillType Type;  // 0x0
@@ -228,8 +236,8 @@ public:
 class PrimitiveFill : public Scaleform::RefCountBaseNTS<Scaleform::Render::PrimitiveFill, 71> {
 public:
     struct PtrHashFunctor {
-        unsigned __int64 operator()(const Scaleform::Render::PrimitiveFillData &) const;
-        unsigned __int64 operator()(const Scaleform::Render::PrimitiveFill *) const;
+        unsigned __int64 operator()(const PrimitiveFillData &data) const { return data.GetHashValue(); }
+        unsigned __int64 operator()(const PrimitiveFill *fill) const { return fill->Data.GetHashValue(); }
     };
 private:
     void operator=(const Scaleform::Render::PrimitiveFill &);
@@ -252,10 +260,14 @@ public:
     const Scaleform::Render::PrimitiveFillData & GetData() const;
     void SetManager(Scaleform::Render::PrimitiveFillManager *);
     Scaleform::Render::PrimitiveFillManager * GetManager() const;
+    friend bool operator==(const PrimitiveFill *a, const PrimitiveFillData &b);
+
 protected:
     const Scaleform::Render::PrimitiveFillData Data;  // 0x10
     Scaleform::Render::PrimitiveFillManager * pManager;  // 0x38
 };
+
+inline bool operator==(const PrimitiveFill *a, const PrimitiveFillData &b) { return a->Data == b; }
 
 class PrimitiveFillManager : public Scaleform::RefCountBase<Scaleform::Render::PrimitiveFillManager, 71> {
 public:

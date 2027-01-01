@@ -1,8 +1,9 @@
 #pragma once
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/constraintsolver/jacobian/hkpjacobianelement.h"
-#include "havok/source/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolvertypes.h"
+#include "havok/physics/internal/dynamics/solver/contact/stream/hknpstreamcontactsolvertypes.h"
 
 class hkSimdFloat32;
 class hknpCsContactJacWriter;
@@ -53,59 +54,59 @@ enum ModifierType {
 struct JacAngular {
     hkSimdFloat32 getEffMass() const;
     hkSimdFloat32 getRhs() const;
-    void setEffMass(const hkSimdFloat32 & val);
-    void setRhs(const hkSimdFloat32 & val);
-    float * getEffMassPtr();
-    float * getRhsPtr();
+    void setEffMass(const hkSimdFloat32 &val);
+    void setRhs(const hkSimdFloat32 &val);
+    float *getEffMassPtr();
+    float *getRhsPtr();
     float getRhsReal() const;
-    hkVector4f m_angular[2];  // 0x0
+    hkVector4f m_angular[2];
 };
 
 struct Jac3dFriction {
-    hkp1Lin2AngJacobian m_jacDir0;  // 0x0
-    hkp1Lin2AngJacobian m_jacDir1;  // 0x30
-    hkp2AngJacobian m_jacAng;  // 0x60
-    float m_invJac01;  // 0x80
-    float m_maxImpulse;  // 0x84
-    float m_contactRadius;  // 0x88
-    float m_iterativeFriction;  // 0x8c
+    hkp1Lin2AngJacobian m_jacDir0;
+    hkp1Lin2AngJacobian m_jacDir1;
+    hkp2AngJacobian m_jacAng;
+    float m_invJac01;
+    float m_maxImpulse;
+    float m_contactRadius;
+    float m_iterativeFriction;
 };
 
 struct PairVelocities {
-    hkVector4f m_angVelA;  // 0x0
-    hkVector4f m_angVelB;  // 0x10
-    hkVector4f m_linVelA;  // 0x20
-    hkVector4f m_linVelB;  // 0x30
+    hkVector4f m_angVelA;
+    hkVector4f m_angVelB;
+    hkVector4f m_linVelA;
+    hkVector4f m_linVelB;
 };
 
 struct VelocityAccumulator : public StreamContactSolver::PairVelocities {
-    hkVector4f m_invMassA;  // 0x40
-    hkVector4f m_invMassB;  // 0x50
-    hknpSolverVelocity * m_velA;  // 0x60
-    hknpSolverVelocity * m_velB;  // 0x68
-    hkSimdFloat32 m_iterSumImpulses;  // 0x70
+    hkVector4f m_invMassA;
+    hkVector4f m_invMassB;
+    hknpSolverVelocity *m_velA;
+    hknpSolverVelocity *m_velB;
+    hkSimdFloat32 m_iterSumImpulses;
 };
 
 struct SolveStateHdr {
-    float * getNormalImpulsesAddress();
-    const float * getNormalImpulsesAddress() const;
-    float * normalImpulse(int pi);
+    float *getNormalImpulsesAddress();
+    const float *getNormalImpulsesAddress() const;
+    float *normalImpulse(int pi);
     void init(int numPoints);
     void read(const hknpManifoldCollisionCache *, int);
-    float frictionFraction;  // 0x0
-    float firstNormalImpulse;  // 0x4
+    float frictionFraction;
+    float firstNormalImpulse;
 };
 
 struct ImpulseClipper {
-    void clipBelow(const hkSimdFloat32 & prevImpulse, hkSimdFloat32 & impulse) const;
-    void clipAbove(hkSimdFloat32 & impulse);
-    hkSimdFloat32 maxImpulseThreshold;  // 0x0
-    hkSimdFloat32 maxImpulseToAppply;  // 0x10
-    float sumUnclipped;  // 0x20
-    float sumClipped;  // 0x24
-    unsigned int wasClipped;  // 0x28
-    bool hasModifier;  // 0x2c
-    bool enableSticky;  // 0x2d
+    void clipBelow(const hkSimdFloat32 &prevImpulse, hkSimdFloat32 &impulse) const;
+    void clipAbove(hkSimdFloat32 &impulse);
+    hkSimdFloat32 maxImpulseThreshold;
+    hkSimdFloat32 maxImpulseToAppply;
+    float sumUnclipped;
+    float sumClipped;
+    unsigned int wasClipped;
+    bool hasModifier;
+    bool enableSticky;
 };
 
 }  // namespace StreamContactSolver
@@ -114,15 +115,10 @@ namespace hknpStreamContactSolverInternal {
 
 class BuildContext {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hknpCsContactJacWriter * m_writer;  // 0x0
-    hknpStreamContactSolverTypes::BuildConfig m_buildConfig;  // 0x10
-    hknpStreamContactSolverTypes::BuildState m_buildState;  // 0xe0
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BuildContext);
+    hknpCsContactJacWriter *m_writer;
+    hknpStreamContactSolverTypes::BuildConfig m_buildConfig;
+    hknpStreamContactSolverTypes::BuildState m_buildState;
 };
 
 }  // namespace hknpStreamContactSolverInternal

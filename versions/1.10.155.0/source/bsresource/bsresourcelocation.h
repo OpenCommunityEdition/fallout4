@@ -19,21 +19,27 @@ class Location {
 public:
     virtual ~Location();
 private:
-    virtual BSResource::ErrorCode DoMount();
-    virtual void DoUnmount();
+    virtual BSResource::ErrorCode DoMount() { return BSResource::EC_NONE; }
+    virtual void DoUnmount() {}
     virtual BSResource::ErrorCode DoCreateStream(const char *, BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *) = 0;
-    virtual BSResource::ErrorCode DoCreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *);
+    virtual BSResource::ErrorCode DoCreateAsyncStream(const char *, BSTSmartPointer<BSResource::AsyncStream, BSTSmartPointerIntrusiveRefCount> &, BSResource::Location *&, bool, BSResource::LocationTraverser *) {
+        return BSResource::EC_UNSUPPORTED;
+    }
     virtual BSResource::ErrorCode DoTraversePrefix(const char *, BSResource::LocationTraverser &) = 0;
-    virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::LocationTraverser *);
-    virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::Location *&);
-    virtual BSResource::ErrorCode DoDelete(const char *);
-    virtual const char * DoGetName() const;
-    virtual unsigned int DoQBufferHint() const;
-    virtual unsigned int DoGetMinimumAsyncPacketSize() const;
+    virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::LocationTraverser *) {
+        return BSResource::EC_UNSUPPORTED;
+    }
+    virtual BSResource::ErrorCode DoGetInfo(const char *, BSResource::Info &, BSResource::Location *&) {
+        return BSResource::EC_UNSUPPORTED;
+    }
+    virtual BSResource::ErrorCode DoDelete(const char *) { return BSResource::EC_UNSUPPORTED; }
+    virtual const char * DoGetName() const { return 0; }
+    virtual unsigned int DoQBufferHint() const { return 0x10000; }
+    virtual unsigned int DoGetMinimumAsyncPacketSize() const { return 0x10000; }
     Location(const BSResource::Location &);
 protected:
     Location();
-    void SetMounted(bool abMounted);
+    void SetMounted(bool abMounted) { bMounted = abMounted; }
 public:
     BSResource::ErrorCode Mount();
     void Unmount();

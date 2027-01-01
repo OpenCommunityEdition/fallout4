@@ -20,6 +20,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_vec {
+
+extern const Scaleform::GFx::AS3::TypeInfo Vector_intTI;
+
+}  // namespace fl_vec
+
 namespace Instances {
 
 namespace fl_vec {
@@ -54,7 +60,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_vec::Vector_int SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_int ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_int TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_vec::Vector_intTI; }
 protected:
     Vector_int(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

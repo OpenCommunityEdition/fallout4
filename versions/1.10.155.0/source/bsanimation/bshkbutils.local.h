@@ -26,19 +26,19 @@ namespace BSResource { template <class T, class U> class Entry; template <class 
 namespace BShkbHkxDB { struct DBTraits; }
 namespace BShkbUtils { struct CreateStateArrayFunctor; struct RecursionParameters; struct StateRecursionData; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BSResourceAssetLoader : public hkbAssetLoader {
 public:
     struct Entry {
-        `anonymous-namespace'::BSResourceAssetLoader::Entry * pNext;  // 0x0
+        BSResourceAssetLoader::Entry * pNext;  // 0x0
         BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > Handle;  // 0x8
     };
     typedef BSTObjectArena<BSResourceAssetLoader::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator LoadedIterator;
 private:
     void InitBuckets();
 protected:
-    BSResourceAssetLoader(const `anonymous-namespace'::BSResourceAssetLoader &);
+    BSResourceAssetLoader(const BSResourceAssetLoader &);
 public:
     BSResourceAssetLoader(BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> >, BSTArrayHeapAllocator> &);
     BSResourceAssetLoader(bool);
@@ -50,11 +50,11 @@ public:
     bool QProjectLoaded() const;
     bool ReplicateLastLoadedHandle(BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &) const;
 protected:
-    `anonymous-namespace'::BSResourceAssetLoader & operator=(const `anonymous-namespace'::BSResourceAssetLoader &);
+    BSResourceAssetLoader & operator=(const BSResourceAssetLoader &);
     bool AddHandle(BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > &);
     BSTObjectArena<BSResourceAssetLoader::Entry, BSTObjectArenaScrapAlloc, 32> Arena;  // 0x10
     MemoryManager::AutoScrapBuffer BucketBuffer;  // 0x50
-    `anonymous-namespace'::BSResourceAssetLoader::Entry * pLastLoaded;  // 0x58
+    BSResourceAssetLoader::Entry * pLastLoaded;  // 0x58
     BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> > ProjectHandle;  // 0x60
     BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> >, BSTArrayHeapAllocator> * pHandleA;  // 0x68
     bool bAttemptPopulateHandles;  // 0x70
@@ -64,7 +64,7 @@ protected:
 
 class NullAssetLoader : public hkbAssetLoader {
 protected:
-    NullAssetLoader(const `anonymous-namespace'::NullAssetLoader &);
+    NullAssetLoader(const NullAssetLoader &);
 public:
     NullAssetLoader();
     virtual ~NullAssetLoader();
@@ -72,21 +72,21 @@ public:
     virtual void unloadAsset(const char *, const char *);
     virtual void * loadAssetFromStream(const char *, const char *, hkStreamReader *, const hkClass &);
 protected:
-    `anonymous-namespace'::NullAssetLoader & operator=(const `anonymous-namespace'::NullAssetLoader &);
+    NullAssetLoader & operator=(const NullAssetLoader &);
 };
 
 class ClipAddingFunctor : public BShkbUtils::GraphInspectionFunctor {
 protected:
-    ClipAddingFunctor(const `anonymous-namespace'::ClipAddingFunctor &);
+    ClipAddingFunctor(const ClipAddingFunctor &);
 public:
     ClipAddingFunctor(BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> &);
     virtual bool operator()(const hkbContext &, float, hkbClipGenerator &, BShkbUtils::RecursionParameters &);
 protected:
-    `anonymous-namespace'::ClipAddingFunctor & operator=(const `anonymous-namespace'::ClipAddingFunctor &);
+    ClipAddingFunctor & operator=(const ClipAddingFunctor &);
     BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> & rClipA;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace BShkbUtils {
 
@@ -110,7 +110,7 @@ private:
 
 }  // namespace BShkbUtils
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CompileExpressionFunctor : public BShkbUtils::GraphInspectionFunctor {
 public:
@@ -119,4 +119,4 @@ public:
     virtual bool operator()(const hkbContext &, hkbStateMachine &, BShkbUtils::RecursionParameters &, BSScrapArray<BShkbUtils::StateRecursionData> &);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

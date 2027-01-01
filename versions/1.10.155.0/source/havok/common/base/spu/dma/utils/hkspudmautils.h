@@ -6,7 +6,7 @@ struct hkSpuDmaUtils {
     static int incrementInt32InMainMemory(int *, int, int);
     static void setInt32InMainMemory(int *, int, int);
     static int getInt32FromMainMemory(const int *, int);
-    static void * getPntrFromMainMemory(void **, int);
+    static void *getPntrFromMainMemory(void **, int);
     static void setFloat32InMainMemory(float *, float, int);
     static void setFloat16InMainMemory(hkHalf *, float, int);
     static hkHalf getFloat16FromMainMemory(const hkHalf *, int);

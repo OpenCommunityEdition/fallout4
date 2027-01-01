@@ -17,7 +17,7 @@ public:
     bool CanEquipItem() const;
     bool EquipItem();
     CombatInventoryItem::TYPE GetEquipmentType() const;
-    const NiPointer<CombatInventoryItem> & QEquippedItem() const;
+    const NiPointer<CombatInventoryItem> & QEquippedItem() const { return spItem; }
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
 protected:

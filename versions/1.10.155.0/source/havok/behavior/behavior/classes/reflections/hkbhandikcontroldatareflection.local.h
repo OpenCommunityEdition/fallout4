@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbHandIkControlData_DefaultStruct {
     typedef signed char _hkBool;
@@ -20,4 +20,4 @@ struct hkbHandIkControlData_DefaultStruct {
     signed char m_handleChangeMode;  // 0x68
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

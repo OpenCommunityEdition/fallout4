@@ -5,7 +5,7 @@ class BSTempEffect;
 class NiAVObject;
 template <class T> class NiPointer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct RemoveDecalFunctor {
     RemoveDecalFunctor(BSTempEffect *);
@@ -19,4 +19,4 @@ struct RemoveTempDecalFunctor {
     NiAVObject * pAVObj;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

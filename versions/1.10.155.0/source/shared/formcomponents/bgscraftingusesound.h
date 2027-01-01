@@ -13,12 +13,12 @@ public:
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
     void Load(TESFile *);
-    virtual void CopyComponent(BaseFormComponent * apCopyFC, TESForm * apOwner);
-    virtual void InitComponent(TESForm * apOwner);
-    BGSSoundDescriptorForm * QCraftingUseSound() const;
-    static BGSSoundDescriptorForm * GetCraftingUseSound(TESForm * apForm);
-    void SetCraftingUseSound(BGSSoundDescriptorForm * apSound);
-    static const unsigned int uiComponentType;
+    virtual void CopyComponent(BaseFormComponent *apCopyFC, TESForm *apOwner);
+    virtual void InitComponent(TESForm *apOwner);
+    BGSSoundDescriptorForm *QCraftingUseSound() const { return pCraftingUseSound; }
+    static BGSSoundDescriptorForm *GetCraftingUseSound(TESForm *apForm);
+    void SetCraftingUseSound(BGSSoundDescriptorForm *apSound) { pCraftingUseSound = apSound; }
+    static const unsigned int uiComponentType = 'SUCC';
 protected:
-    BGSSoundDescriptorForm * pCraftingUseSound;  // 0x8
+    BGSSoundDescriptorForm *pCraftingUseSound;
 };

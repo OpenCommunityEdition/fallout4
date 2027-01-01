@@ -188,7 +188,7 @@ struct CloseModManager_ConfirmCallback : public IMessageBoxCallback {
 
 }  // namespace ModManager
 
-namespace `anonymous-namespace' {
+namespace {
 
 enum SWF_CODE_FUNCS {
     SCF_INIT_CREAION_CLUB,
@@ -217,4 +217,4 @@ enum SWF_CODE_FUNCS {
     SCF_DOWNLOAD_CREATION,
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

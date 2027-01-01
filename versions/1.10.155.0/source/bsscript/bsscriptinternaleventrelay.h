@@ -1,16 +1,15 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "bssystem/bstsmartpointer.h"
 
 class BSFixedString;
 class BSStorage;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T> class BSTThreadScrapFunction;
-template <class T> struct BSTScatterTableDefaultHashPolicy;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace BSScript { class IStackCallbackFunctor; class IVMSaveLoadInterface; class IVirtualMachine; class Object; }
+namespace BSScript { class IStackCallbackFunctor; class IVMSaveLoadInterface; class IVirtualMachine; class Object; class Variable; }
 namespace BSScript { namespace Internal { class EventRelay; }}
 
 namespace BSScript {
@@ -21,55 +20,55 @@ class EventRelay : public BSIntrusiveRefCounted {
 public:
     class TargetList : public BSIntrusiveRefCounted {
     public:
-        BSTSet<BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultHashPolicy> kTargets;  // 0x8
+        BSTSet<BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultHashPolicy> kTargets;
     };
     class RemoveObjectFunctor {
-        RemoveObjectFunctor(const BSScript::Internal::EventRelay::RemoveObjectFunctor & apTargetObj);
+        RemoveObjectFunctor(const RemoveObjectFunctor &apTargetObj);
     public:
-        RemoveObjectFunctor(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apTargetObj);
-        BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, BSTSmartPointerIntrusiveRefCount> &, bool &);
+        RemoveObjectFunctor(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apTargetObj);
+        BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &, bool &);
     private:
-        BSScript::Internal::EventRelay::RemoveObjectFunctor & operator=(const BSScript::Internal::EventRelay::RemoveObjectFunctor &);
-        BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> pTargetObj;  // 0x0
+        RemoveObjectFunctor &operator=(const RemoveObjectFunctor &);
+        BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> pTargetObj;
     };
     class PreSaveRelayFunctor {
-        PreSaveRelayFunctor(const BSScript::Internal::EventRelay::PreSaveRelayFunctor & arkSaveLoadInterface);
+        PreSaveRelayFunctor(const PreSaveRelayFunctor &arkSaveLoadInterface);
     public:
-        PreSaveRelayFunctor(BSScript::IVMSaveLoadInterface & arkSaveLoadInterface);
-        BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, BSTSmartPointerIntrusiveRefCount> &);
+        PreSaveRelayFunctor(IVMSaveLoadInterface &arkSaveLoadInterface);
+        BSContainer::ForEachResult operator()(const BSFixedString &, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &);
     private:
-        BSScript::Internal::EventRelay::PreSaveRelayFunctor & operator=(const BSScript::Internal::EventRelay::PreSaveRelayFunctor &);
-        BSScript::IVMSaveLoadInterface & rkSaveLoadInterface;  // 0x0
+        PreSaveRelayFunctor &operator=(const PreSaveRelayFunctor &);
+        IVMSaveLoadInterface &rkSaveLoadInterface;
     };
     class SaveRelayFunctor {
-        SaveRelayFunctor(const BSScript::Internal::EventRelay::SaveRelayFunctor &);
+        SaveRelayFunctor(const SaveRelayFunctor &);
     public:
-        SaveRelayFunctor(BSStorage & arkStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface);
+        SaveRelayFunctor(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface);
         bool QSuccess() const;
-        BSContainer::ForEachResult operator()(const BSFixedString & asEventName, const BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, BSTSmartPointerIntrusiveRefCount> & apTargetList);
+        BSContainer::ForEachResult operator()(const BSFixedString &asEventName, const BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> &apTargetList);
     private:
-        BSScript::Internal::EventRelay::SaveRelayFunctor & operator=(const BSScript::Internal::EventRelay::SaveRelayFunctor &);
-        BSStorage & rkStorage;  // 0x0
-        const BSScript::IVMSaveLoadInterface & kSaveLoadInterface;  // 0x8
-        bool bSuccess;  // 0x10
+        SaveRelayFunctor &operator=(const SaveRelayFunctor &);
+        BSStorage &rkStorage;
+        const IVMSaveLoadInterface &kSaveLoadInterface;
+        bool bSuccess;
     };
-    typedef BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, BSTSmartPointerIntrusiveRefCount> TargetListSmartPtr;
+    typedef BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount> TargetListSmartPtr;
 private:
-    EventRelay(const BSScript::Internal::EventRelay &);
+    EventRelay(const EventRelay &);
 public:
     EventRelay();
-    void AddRelay(const BSFixedString & asEventName, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apDestObj);
-    void RemoveRelay(const BSFixedString & asEventName, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apDestObj);
-    void RemoveAllRelays(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & apDestObj);
+    void AddRelay(const BSFixedString &asEventName, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apDestObj);
+    void RemoveRelay(const BSFixedString &asEventName, const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apDestObj);
+    void RemoveAllRelays(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apDestObj);
     bool QHasRelays() const;
-    void RelayEvent(unsigned __int64 aEventSource, const BSFixedString & aEventName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<BSScript::Variable> &)> & aArguments, BSScript::IVirtualMachine & arVM, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &)> & apFilter, const BSTSmartPointer<BSScript::IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> & aspCallback) const;
-    void PreSave(BSScript::IVMSaveLoadInterface & arkSaveLoadInterface) const;
-    bool Save(BSStorage & arkStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface) const;
-    static bool Load(const BSStorage & akStorage, const BSScript::IVMSaveLoadInterface & akSaveLoadInterface, BSScript::IVirtualMachine & arkVM, bool & arbDataValid, BSTSmartPointer<BSScript::Internal::EventRelay, BSTSmartPointerIntrusiveRefCount> & arkNewRelay);
-    void DumpEventsSentToObj(const char * aLinePrefix, unsigned __int64 aSourceObject, unsigned __int64 aTargetObject, const BSFixedString & aScriptName, const BSScript::IVirtualMachine & arVM);
+    void RelayEvent(unsigned __int64 aEventSource, const BSFixedString &aEventName, const BSTThreadScrapFunction<bool __cdecl(BSScrapArray<Variable> &)> &aArguments, IVirtualMachine &arVM, const BSTThreadScrapFunction<bool __cdecl(BSTSmartPointer<Object,BSTSmartPointerIntrusiveRefCount> const &)> &apFilter, const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> &aspCallback) const;
+    void PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const;
+    bool Save(BSStorage &arkStorage, const IVMSaveLoadInterface &akSaveLoadInterface) const;
+    static bool Load(const BSStorage &akStorage, const IVMSaveLoadInterface &akSaveLoadInterface, IVirtualMachine &arkVM, bool &arbDataValid, BSTSmartPointer<EventRelay, BSTSmartPointerIntrusiveRefCount> &arkNewRelay);
+    void DumpEventsSentToObj(const char *aLinePrefix, unsigned __int64 aSourceObject, unsigned __int64 aTargetObject, const BSFixedString &aScriptName, const IVirtualMachine &arVM);
 private:
-    BSScript::Internal::EventRelay & operator=(const BSScript::Internal::EventRelay &);
-    BSTHashMap<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kEvents;  // 0x8
+    EventRelay &operator=(const EventRelay &);
+    BSTHashMap<BSFixedString, BSTSmartPointer<TargetList, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kEvents;
 };
 
 }  // namespace Internal

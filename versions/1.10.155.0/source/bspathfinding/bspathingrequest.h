@@ -98,8 +98,8 @@ public:
     void SetActorLockData(const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & aspLockData);
     const BSTSmartPointer<BSPathingLockData, BSTSmartPointerIntrusiveRefCount> & GetActorLockData() const;
     void SetGoalAngleToFace(float afTargetAngle, float afTolerance);
-    void SetGoalPointToFace(const NiPoint3 & arPoint, float afTolerance);
-    void SetGoalAngleTolerance(float afTolerance);
+    void SetGoalPointToFace(const NiPoint3 & arPoint, float afTolerance) { Goal.SetPointToFace(arPoint, afTolerance); }
+    void SetGoalAngleTolerance(float afTolerance) { Goal.fTargetAngleTolerance = afTolerance; }
     void ClearGoalFaceTarget();
     bool GetFaceTargetAtGoal() const;
     float GetGoalAngleToFace(float afOnFailureValue) const;
@@ -121,7 +121,7 @@ public:
     bool QAvoidPreferredPath() const;
     void SetAvoidPreferredPath(bool abAvoidPreferredPath);
     float GetPreferredTriangleCost() const;
-    void SetPreferredTriangleCost(float aCost);
+    void SetPreferredTriangleCost(float aCost) { SearchParameters.fPreferredCostFactor = aCost; }
     bool GetSoftGoalRadius() const;
     void SetSoftGoalRadius(bool abUseSoft);
     bool GetGoalHeightFixed() const;
@@ -154,26 +154,28 @@ public:
     void SetResolveGoalToClosestValidLoc(bool aResolveGoal);
     bool GetIgnoreLocks() const;
     void SetIgnoreLocks(bool abIgnoreLocks);
-    unsigned short GetRetryCount() const;
+    unsigned short GetRetryCount() const { return SearchParameters.uiRetryCount; }
     void SetRetryCount(unsigned short);
     bool GetFailIfGoalOccupied() const;
     void SetFailIfGoalOccupied(bool);
     void SetDefaultParameters(const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & aspParameters);
-    const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & QDefaultParameters() const;
-    void SetFaceTarget(const BSPathingFaceTarget & arNewFaceTarget);
+    const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> & QDefaultParameters() const {
+        return spDefaultParameters;
+    }
+    void SetFaceTarget(const BSPathingFaceTarget & arNewFaceTarget) { Goal.SetFaceTarget(arNewFaceTarget); }
     MovementActorAvoidanceParameters & QActorAvoidanceParameters();
     const MovementActorAvoidanceParameters & QActorAvoidanceParameters() const;
-    BSPathingActorAttributes & QActorAttributes();
+    BSPathingActorAttributes & QActorAttributes() { return ActorAttributes; }
     const BSPathingActorAttributes & QActorAttributes() const;
     void SetActorAvoidanceParametersAllActors();
     void SetActorAvoidanceParametersNoActor();
     void SetActorAvoidanceParametersIgnoreOneActor(unsigned int aiActorID);
-    static float GetDefaultRadius();
-    static float GetDefaultHeight();
-    const BSPathingStart & QStart() const;
-    const BSPathingGoal & QGoal() const;
+    static float GetDefaultRadius() { return fDefaultActorRadiusC; }
+    static float GetDefaultHeight() { return 128.0f; }
+    const BSPathingStart & QStart() const { return Start; }
+    const BSPathingGoal & QGoal() const { return Goal; }
     void GetSmoothingParameters(BSPathSmootherRayCastParams & arOutParams) const;
-    void SetTangentSmoothingFactor(float afNewFactor);
+    void SetTangentSmoothingFactor(float afNewFactor) { SearchParameters.fTangentSmoothingFactor = afNewFactor; }
     float GetTangentSmoothingFactor() const;
     void SetPathBuilderTracker(IPathBuilderTracker & arBuilderTracker);
     IPathBuilderTracker & GetPathBuilderTracker() const;
@@ -189,16 +191,16 @@ public:
     void SetPathAsLargeCreature(bool abLarge);
     bool GetLargeCreature() const;
     void AddOptionalStart(const BSPathingLocation & aLocation, bool abUseInitialHeading, float afInitialPathHeading, const bool aStartsMovingC);
-    const BSTArray<BSPathingStart, BSTArrayHeapAllocator> & GetOptionalStartArray() const;
-    BSTArray<BSPathingStart, BSTArrayHeapAllocator> & GetOptionalStartArray();
-    void SetShouldMotionCorrectStartIdle(bool abNewState);
-    bool QShouldMotionCorrectStartIdle() const;
-    void SetRequiresPathStartIdle(bool abNewState);
-    bool QRequiresPathStartIdle() const;
-    void SetDisablePathEndIdle(bool abNewState);
-    bool QDisablePathEndIdle() const;
+    const BSTArray<BSPathingStart, BSTArrayHeapAllocator> & GetOptionalStartArray() const { return OptionalStartArray; }
+    BSTArray<BSPathingStart, BSTArrayHeapAllocator> & GetOptionalStartArray() { return OptionalStartArray; }
+    void SetShouldMotionCorrectStartIdle(bool abNewState) { bShouldMotionCorrectStartIdle = abNewState; }
+    bool QShouldMotionCorrectStartIdle() const { return bShouldMotionCorrectStartIdle; }
+    void SetRequiresPathStartIdle(bool abNewState) { bRequiresPathStartIdle = abNewState; }
+    bool QRequiresPathStartIdle() const { return bRequiresPathStartIdle; }
+    void SetDisablePathEndIdle(bool abNewState) { bDisablePathEndIdle = abNewState; }
+    bool QDisablePathEndIdle() const { return bDisablePathEndIdle; }
     void SetMeanderSettings(const MeanderSettingsData &);
-    MeanderSettingsData & QMeanderSettings();
+    MeanderSettingsData & QMeanderSettings() { return MeanderSettings; }
 private:
     BSPathingRequest & operator=(const BSPathingRequest &);
 protected:

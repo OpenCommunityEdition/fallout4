@@ -43,44 +43,44 @@ public:
     virtual ~BGSTextureSet();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
     virtual void Clone3D(TESObjectREFR *, NiPointer<NiAVObject> &, bool);
-    virtual void UnClone3D(TESObjectREFR * apRequester);
-    bool HasDecalData();
-    DecalData * GetDecalData();
+    virtual void UnClone3D(TESObjectREFR *apRequester);
+    bool HasDecalData() { return pDecalData != 0; }
+    DecalData *GetDecalData();
     bool QHasMaterial() const;
-    TESTexture * GetTESTexture(BGSTextureSet::TexType aeType);
-    const char * GetBGSTextureFilename(BGSTextureSet::TexType aeType);
-    void SetBGSTextureFilename(BGSTextureSet::TexType aeType, const char * apFilename);
-    BSTextureSet * GetAsShaderTextureSet();
-    BSShaderTextureSet * CreateShaderTextureSet();
-    virtual const BSFixedString & GetTextureFilenameFS(BSShaderProperty::TextureTypeEnum aiType) const;
-    virtual const char * GetTextureFilename(BSShaderProperty::TextureTypeEnum aiType) const;
-    virtual void GetTexture(BSShaderProperty::TextureTypeEnum aiType, NiPointer<NiTexture> & aspTexture, bool abSRGB) const;
-    virtual void SetTextureFilename(BSShaderProperty::TextureTypeEnum aiType, const char * aFilename);
+    TESTexture *GetTESTexture(BGSTextureSet::TexType aeType);
+    const char *GetBGSTextureFilename(BGSTextureSet::TexType aeType);
+    void SetBGSTextureFilename(BGSTextureSet::TexType aeType, const char *apFilename);
+    BSTextureSet *GetAsShaderTextureSet();
+    BSShaderTextureSet *CreateShaderTextureSet();
+    virtual const BSFixedString &GetTextureFilenameFS(BSShaderProperty::TextureTypeEnum aiType) const;
+    virtual const char *GetTextureFilename(BSShaderProperty::TextureTypeEnum aiType) const;
+    virtual void GetTexture(BSShaderProperty::TextureTypeEnum aiType, NiPointer<NiTexture> &aspTexture, bool abSRGB) const;
+    virtual void SetTextureFilename(BSShaderProperty::TextureTypeEnum aiType, const char *aFilename);
     void GetTexturesFromMaterial();
-    void QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile * apParent, bool abNoSpecular) const;
+    void QueueTextureSet(IO_TASK_PRIORITY aePriority, QueuedFile *apParent, bool abNoSpecular) const;
     bool QHasSpecular();
     void SetHasSpecular(bool abValue);
     bool QHasModelSpaceNormalMap();
     void SetHasModelSpaceNormalMap(bool abValue);
     bool QIsFacegenTextureSet();
     void SetIsFacegenTextureSet(bool);
-    const char * QMaterialName() const;
+    const char *QMaterialName() const;
     void SetMaterialName(const char *);
-    BSShaderData & QMaterialData();
+    BSShaderData &QMaterialData() { return MaterialData; }
     static void CreateNullTextureSet();
     static void ClearNullTextureSet();
-    static BGSTextureSet * GetNullTextureSet();
-    static const unsigned int uiTypeID;
+    static BGSTextureSet *GetNullTextureSet();
+    static const unsigned int uiTypeID = TXST_ID;
 protected:
     static CHUNK_ID pTextTypeChunk[8];
-    static BGSTextureSet * pNullTextureSet;
-    BSFixedString cMaterialName;  // 0x78
-    TESTexture TexturesA[8];  // 0x80
-    DecalData * pDecalData;  // 0x100
-    unsigned short iFlags;  // 0x108
-    BSResource::ID TextureFileIDA[8];  // 0x10c
-    BSShaderData MaterialData;  // 0x170
+    static BGSTextureSet *pNullTextureSet;
+    BSFixedString cMaterialName;
+    TESTexture TexturesA[8];
+    DecalData *pDecalData;
+    unsigned short iFlags;
+    BSResource::ID TextureFileIDA[8];
+    BSShaderData MaterialData;
 };

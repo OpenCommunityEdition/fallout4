@@ -17,7 +17,7 @@ private:
 public:
     IMovementPlannerDirectControl();
     virtual ~IMovementPlannerDirectControl();
-    static const BSFixedString & QClassType();
+    static const BSFixedString & QClassType() { return TypeString; }
 private:
     const IMovementPlannerDirectControl & operator=(const IMovementPlannerDirectControl &);
 public:

@@ -42,21 +42,21 @@ public:
     virtual void SetupPathingRequest(CombatPathingRequest *) const = 0;
     virtual float CalculateDistance(const NiPoint3 &) const = 0;
     virtual void Update();
-    virtual void ClearCombatController();
+    virtual void ClearCombatController() { pCombatController = 0; }
     virtual void FinishLoadGame(BGSLoadGameBuffer *);
     CombatArea(CombatController * apCombatController);
     CombatArea();
     virtual ~CombatArea();
     void ForceTriggerUpdate();
     bool CheckShouldUpdate() const;
-    void SetPriority(CombatArea::PRIORITY aePriority);
-    CombatArea::PRIORITY QPriority() const;
-    void SetEnabled(bool abValue);
-    bool QEnabled() const;
-    bool QActive() const;
-    void SetOwner(TESForm * apOwner);
-    TESForm * QOwner() const;
-    void SetCombatController(CombatController * apCombatController);
+    void SetPriority(CombatArea::PRIORITY aePriority) { ePriority = aePriority; }
+    CombatArea::PRIORITY QPriority() const { return ePriority; }
+    void SetEnabled(bool abValue) { bEnabled = abValue; }
+    bool QEnabled() const { return bEnabled; }
+    bool QActive() const { return bActive; }
+    void SetOwner(TESForm * apOwner) { pOwner = apOwner; }
+    TESForm * QOwner() const { return pOwner; }
+    void SetCombatController(CombatController * apCombatController) { pCombatController = apCombatController; }
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     static unsigned short GetShapeID();
@@ -125,7 +125,7 @@ public:
     class Area {
     public:
         Area(const IAIWorldLocation * apWorldLocation);
-        bool QValid() const;
+        bool QValid() const { return pSpace != 0; }
     protected:
         CombatMathUtilities::GenericShape Shape;  // 0x0
         TESForm * pSpace;  // 0xa0
@@ -152,7 +152,7 @@ public:
     virtual unsigned int GetObjectType() const;
     static unsigned int GetClassType();
 protected:
-    bool QActiveAreaValid() const;
+    bool QActiveAreaValid() const { return iActiveAreaIndex >= 0; }
     CombatAreaHoldPosition::HOLD_AREA QActiveAreaType() const;
     const CombatAreaHoldPosition::Area & QActiveArea() const;
     bool CheckActiveAreaValid();

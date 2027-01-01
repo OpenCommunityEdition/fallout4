@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbFootIkDriverInfoLeg_DefaultStruct {
     typedef signed char _hkBool;
@@ -44,4 +44,4 @@ struct hkbFootIkDriverInfo_DefaultStruct {
     signed char m_keepSourceFootEndAboveGround;  // 0x48
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

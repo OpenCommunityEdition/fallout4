@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSEventEveryNEventsModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct BSEventEveryNEventsModifier_DefaultStruct {
     signed char m_minimumNumberOfEventsBeforeSend;  // 0x1d
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

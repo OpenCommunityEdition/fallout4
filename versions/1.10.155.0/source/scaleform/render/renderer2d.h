@@ -19,7 +19,7 @@ class Renderer2D : public Scaleform::RefCountBase<Scaleform::Render::Renderer2D,
 public:
     Renderer2D(Scaleform::Render::HAL *);
     virtual ~Renderer2D();
-    Scaleform::Render::Renderer2DImpl * GetImpl() const;
+    Scaleform::Render::Renderer2DImpl * GetImpl() const { return pImpl; }
     Scaleform::Render::ContextImpl::RenderNotify * GetContextNotify() const;
     Scaleform::Render::HAL * GetHAL() const;
     Scaleform::Render::MeshCacheConfig * GetMeshCacheConfig() const;

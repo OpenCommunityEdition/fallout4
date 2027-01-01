@@ -10,14 +10,14 @@ class TESRegionDataObjects : public TESRegionData {
 public:
     virtual bool LoadRegionDataObjectsOld(TESFile * apFile);
     virtual bool LoadRegionDataObjects(TESFile * apFile);
-    virtual TESRegionObjectList * GetObjectList();
-    virtual bool GetGeneratedObjects();
-    virtual void SetGeneratedObjects(bool abGeneratedObjects);
+    virtual TESRegionObjectList * GetObjectList() { return pObjects; }
+    virtual bool GetGeneratedObjects() { return bGeneratedObjects; }
+    virtual void SetGeneratedObjects(bool abGeneratedObjects) { bGeneratedObjects = abGeneratedObjects; }
     TESRegionDataObjects(const TESRegionData & aData);
     TESRegionDataObjects(const TESRegionDataObjects & aData);
     TESRegionDataObjects();
     virtual ~TESRegionDataObjects();
-    virtual REGION_DATA_ID GetID() const;
+    virtual REGION_DATA_ID GetID() const { return REGION_DATA_OBJECTS_ID; }
     virtual TESRegionData * Copy() const;
     virtual TESRegionData * Blend(const TESRegionData * apRegionData) const;
     virtual void BlendInto(const TESRegionData * apRegionData, unsigned int aiTotalBlending);

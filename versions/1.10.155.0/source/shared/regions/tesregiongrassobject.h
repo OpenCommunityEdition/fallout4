@@ -26,15 +26,15 @@ public:
         unsigned int iFormID;  // 0x0
         unsigned int iParentFormID;  // 0x4
     };
-    virtual TESLandTexture * GetParentTexture() const;
-    virtual void SetParentTexture(TESLandTexture * apLandTexture);
+    virtual TESLandTexture * GetParentTexture() const { return pParent; }
+    virtual void SetParentTexture(TESLandTexture * apLandTexture) { pParent = apLandTexture; }
     virtual TESRegionGrassObject * Copy(TESRegionGrassObject * apCopyInto) const;
     virtual float GetGenerateChance(const NiPoint3 & arWorldLoc, TESWorldSpace * apWorldSpace, bool abRegionTest);
     TESRegionGrassObject(TESRegionGrassObject & apObjectData);
     TESRegionGrassObject(TESRegionGrassObject::REGION_GRASS_OBJECT_FILE_DATA * apObjectData);
     TESRegionGrassObject(TESGrass * apObject, TESLandTexture * apParent);
     virtual ~TESRegionGrassObject();
-    virtual REGION_OBJECT_ID GetID() const;
+    virtual REGION_OBJECT_ID GetID() const { return REGION_OBJECT_GRASS_ID; }
     virtual TESForm * GetObjectA() const;
     static TESRegionGrassObject::REGION_GRASS_OBJECT_VALID ValidObject(TESGrass * apObject);
 protected:

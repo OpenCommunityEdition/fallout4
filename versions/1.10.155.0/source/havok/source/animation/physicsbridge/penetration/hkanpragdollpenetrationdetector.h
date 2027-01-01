@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -15,35 +16,20 @@ class hkaNpRagdollRaycastInterface {
 public:
     virtual ~hkaNpRagdollRaycastInterface();
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, hkVector4f &, hkVector4f &) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaNpRagdollRaycastInterface);
 };
 
 class hkaNpRagdollPenetrationDetector : public hkReferencedObject {
 public:
     struct Setup {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        Setup();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Setup);
+        Setup() : m_ragdollSkeleton(0), m_raycastInterface(0) {}
         const hkaSkeleton * m_ragdollSkeleton;  // 0x0
         hkaNpRagdollRaycastInterface * m_raycastInterface;  // 0x8
     };
     struct BonePenetration {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        BonePenetration();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BonePenetration);
+        BonePenetration() : m_boneBeginIndex(0), m_boneEndIndex(1) {}
         ~BonePenetration();
         short m_boneBeginIndex;  // 0x0
         short m_boneEndIndex;  // 0x2
@@ -56,24 +42,16 @@ public:
         HK_YESP_DESCENDANT,
     };
     struct Output {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Output);
         hkArray<hkaNpRagdollPenetrationDetector::BonePenetration, hkContainerHeapAllocator> m_penetrations;  // 0x0
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaNpRagdollPenetrationDetector);
     hkaNpRagdollPenetrationDetector(const hkaNpRagdollPenetrationDetector::Setup &);
     hkBool detectPenetration(const hkaPose &, hkaNpRagdollPenetrationDetector::Output &);
     void resetBoneStates();
-    const hkArray<hkaNpRagdollPenetrationDetector::BonePenetrationStatus, hkContainerHeapAllocator> & getBoneStatusArray();
+    const hkArray<hkaNpRagdollPenetrationDetector::BonePenetrationStatus, hkContainerHeapAllocator> & getBoneStatusArray() {
+        return m_boneStates;
+    }
 private:
     hkaNpRagdollPenetrationDetector::Setup m_setup;  // 0x10
     int m_numBones;  // 0x20

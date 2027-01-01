@@ -14,28 +14,18 @@ struct hkInternalClassMember;
 class hkbStateChooser : public hkReferencedObject {
 public:
     virtual int chooseStateId(const hkbContext &, const hkbStateMachine &) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStateChooser);
     static const hkClass & staticClass();
-    hkbStateChooser(hkFinishLoadedObjectFlag);
+    hkbStateChooser(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
     hkbStateChooser();
     static const hkInternalClassMember Members[0];
 };
 
 class hkbStateChooserWrapper : public hkbCustomIdSelector {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStateChooserWrapper);
     static const hkClass & staticClass();
-    hkbStateChooserWrapper(hkFinishLoadedObjectFlag);
+    hkbStateChooserWrapper(hkFinishLoadedObjectFlag flag) : hkbCustomIdSelector(flag) {}
     hkbStateChooserWrapper(hkbStateChooser &);
     virtual ~hkbStateChooserWrapper();
     virtual bool canSelect(hkbNodeType);

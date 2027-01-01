@@ -37,11 +37,11 @@ public:
     CombatAcquireObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance & arObject, float afRadius, const NiPoint3 & arLocation, float afAngle);
     CombatAcquireObject();
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const;
-    const BGSObjectInstance & QObject() const;
-    float QRadius() const;
-    const NiPoint3 & QLocation() const;
-    float QAngle() const;
-    void SetRadius(float afRadius);
+    const BGSObjectInstance & QObject() const { return Object; }
+    float QRadius() const { return fRadius; }
+    const NiPoint3 & QLocation() const { return Location; }
+    float QAngle() const { return fAngle; }
+    void SetRadius(float afRadius) { fRadius = afRadius; }
     bool IsSet() const;
     bool IsValid() const;
     void Clear();
@@ -61,8 +61,8 @@ public:
     void Enter();
     void Update();
     void Exit();
-    const CombatAcquireObject & QObject() const;
-    const CombatAcquireObject & QSecondaryObject() const;
+    const CombatAcquireObject & QObject() const { return Object; }
+    const CombatAcquireObject & QSecondaryObject() const { return SecondaryObject; }
     ENUM_FORM_ID GetObjectType();
     bool IsFurniture();
     bool QHasSecondaryObject() const;

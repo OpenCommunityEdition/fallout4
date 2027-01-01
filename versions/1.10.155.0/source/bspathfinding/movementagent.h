@@ -1,8 +1,8 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstsmartpointer.h"
 
-class BSFixedString;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class IMovementControllerRegisterInterface;
@@ -10,7 +10,6 @@ class IMovementDebugRenderingInterface;
 class MovementAgent;
 struct IMovementState;
 struct IPipelineStageInterface;
-template <class T, class U, int V> class BSTCreateFactoryManager;
 
 class MovementAgent : public BSIntrusiveRefCounted {
 public:
@@ -59,8 +58,8 @@ private:
     MovementAgent(const MovementAgent &);
 public:
     MovementAgent();
-    void SetMovementState(const IMovementState & arState);
-    const IMovementState & QMovementState() const;
+    void SetMovementState(const IMovementState & arState) { pMovementState = &arState; }
+    const IMovementState & QMovementState() const { return *pMovementState; }
     static void RegisterSaveType(unsigned char aucSaveType, const BSFixedString & asAgentType);
     static bool GetTypeFromSaveType(unsigned char aucSaveType, BSFixedString & arsAgentType);
 private:
@@ -68,7 +67,11 @@ private:
     const IMovementState * pMovementState;  // 0x10
 };
 
+// Makes a movement agent known by its name, and by a number in saved games.
 template <class T>
 struct AutoRegisterMovementAgentCreator : public AutoRegisterCreator<T, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64> > {
-    AutoRegisterMovementAgentCreator(const BSFixedString & arIdentifier, unsigned char aucSaveType);
+    AutoRegisterMovementAgentCreator(const BSFixedString &arIdentifier, unsigned char aucSaveType)
+        : AutoRegisterCreator<T, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64> >(arIdentifier) {
+        MovementAgent::RegisterSaveType(aucSaveType, arIdentifier);
+    }
 };

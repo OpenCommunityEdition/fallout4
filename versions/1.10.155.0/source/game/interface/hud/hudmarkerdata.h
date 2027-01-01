@@ -27,39 +27,39 @@ enum MarkerIconTypes {
 
 class HUDMarkerData {
 public:
-    HUDMarkerData(TESObjectREFR & arTargetREFR, MarkerIconTypes aeMarkerFrame, bool abShowFloatingQuestMarker, bool abHostile);
+    HUDMarkerData(TESObjectREFR &arTargetREFR, MarkerIconTypes aeMarkerFrame, bool abShowFloatingQuestMarker, bool abHostile);
     HUDMarkerData();
-    const BSFixedStringCS & GetMajorFrame() const;
-    const BSFixedStringCS & GetMinorFrame() const;
-    const BSFixedStringCS & GetFlashSymbolNameForMapMarker() const;
-    float QQuestMarkerDisplayDistance() const;
+    const BSFixedStringCS &GetMajorFrame() const;
+    const BSFixedStringCS &GetMinorFrame() const;
+    const BSFixedStringCS &GetFlashSymbolNameForMapMarker() const;
+    float QQuestMarkerDisplayDistance() const { return fMarkerDisplayDistance; }
     float CalculateQuestMarkerDisplayScale() const;
     float CalculateLocationMarkerScale() const;
     float CalculateLocationMarkerAlpha() const;
-    bool IsMatchFor(const HUDMarkerData & arRHS) const;
-    bool CalculateFloatingMarkerPositionAndVisiblity(const Scaleform::Render::Rect<float> & visibleRect);
+    bool IsMatchFor(const HUDMarkerData &arRHS) const;
+    bool CalculateFloatingMarkerPositionAndVisiblity(const Scaleform::Render::Rect<float> &visibleRect);
     bool FloatingMarkerCanBeVisible(float fdist) const;
     float CalculateFloatingQuestMarkerAlpha() const;
     bool IsQuestMarker() const;
     bool IsEnemyMarker() const;
-    bool QIsHostile() const;
-    bool IsLocationMarker() const;
-    bool IsTargetTypeValid() const;
-    void SetMarkerDataInvalid();
+    bool QIsHostile() const { return bHostile; }
+    bool IsLocationMarker() const { return eMarkerIconType == MIT_MARKER_LOCATIONS; }
+    bool IsTargetTypeValid() const { return eMarkerIconType != MIT_MARKER_INVALID; }
+    void SetMarkerDataInvalid() { eMarkerIconType = MIT_MARKER_INVALID; }
     bool DisplaysMarkerDistance() const;
-    bool IgnoreHeightDifference() const;
+    bool IgnoreHeightDifference() const { return eMarkerIconType == MIT_MARKER_PLAYERSET; }
     static float fMarkerRevealDistSqr;
     static float fMarkerFullAlphaDistanceSqr;
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hMarkerTarget;  // 0x0
-    NiPoint3 tMarkerLocation;  // 0x4
-    NiPoint2 MovieCoords;  // 0x10
-    float fHeading;  // 0x18
-    float fDistanceToPlayerSqr;  // 0x1c
-    float fMarkerDisplayDistance;  // 0x20
-    MarkerIconTypes eMarkerIconType;  // 0x24
-    RelativeMarkerHeight eRelativeMarkerHeight;  // 0x28
-    MapMarkerSubCategories eMapMarkerSubCategories;  // 0x2c
-    MARKER_TYPE eMapMarkerType;  // 0x30
-    bool bShowFloatingQuestMarker;  // 0x34
-    bool bHostile;  // 0x35
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hMarkerTarget;
+    NiPoint3 tMarkerLocation;
+    NiPoint2 MovieCoords;
+    float fHeading;
+    float fDistanceToPlayerSqr;
+    float fMarkerDisplayDistance;
+    MarkerIconTypes eMarkerIconType;
+    RelativeMarkerHeight eRelativeMarkerHeight;
+    MapMarkerSubCategories eMapMarkerSubCategories;
+    MARKER_TYPE eMapMarkerType;
+    bool bShowFloatingQuestMarker;
+    bool bHostile;
 };

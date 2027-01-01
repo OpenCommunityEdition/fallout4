@@ -16,7 +16,7 @@ public:
 private:
     BSIFootIkRaycastInterfaceDB(const BSIFootIkRaycastInterfaceDB &);
 protected:
-    BSIFootIkRaycastInterfaceDB();
+    BSIFootIkRaycastInterfaceDB() {}
     static void SetInstance(BSIFootIkRaycastInterfaceDB * apInstance);
 private:
     BSIFootIkRaycastInterfaceDB & operator=(const BSIFootIkRaycastInterfaceDB &);

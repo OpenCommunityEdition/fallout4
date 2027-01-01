@@ -54,38 +54,38 @@ public:
     BGSAttackData();
     void Copy(BGSAttackData * apCopy, TESForm * apOwner);
     bool Compare(BGSAttackData * apCompare);
-    const BSFixedString & QEvent() const;
-    float QDamageMult() const;
-    float QAttackChance() const;
-    SpellItem * QAttackSpell() const;
-    float QAttackAngle() const;
-    float QStrikeAngle() const;
-    int QStaggerOffset() const;
-    float QKnockdown() const;
-    float QRecoveryTime() const;
-    float QActionPointsMult() const;
-    BGSKeyword * QAttackType() const;
-    BGSEquipSlot * QWeaponEquipSlot() const;
-    BGSEquipSlot * QRequiredEquipSlot() const;
-    bool QFlag(BGSAttackData::FLAGS aeFlag) const;
+    const BSFixedString &QEvent() const { return Event; }
+    float QDamageMult() const { return Data.fDamageMult; }
+    float QAttackChance() const { return Data.fAttackChance; }
+    SpellItem *QAttackSpell() const { return Data.pAttackSpell; }
+    float QAttackAngle() const { return Data.fAttackAngle; }
+    float QStrikeAngle() const { return Data.fStrikeAngle; }
+    int QStaggerOffset() const { return Data.iStaggerOffset; }
+    float QKnockdown() const { return Data.fKnockdown; }
+    float QRecoveryTime() const { return Data.fRecoveryTime; }
+    float QActionPointsMult() const { return Data.fActionPointsMult; }
+    BGSKeyword *QAttackType() const { return Data.pAttackType; }
+    BGSEquipSlot *QWeaponEquipSlot() const { return pWeaponEquipSlot; }
+    BGSEquipSlot *QRequiredEquipSlot() const { return pRequiredEquipSlot; }
+    bool QFlag(BGSAttackData::FLAGS aeFlag) const { return (Data.uiFlags & aeFlag) != 0; }
     static bool GetAttackClipData(const InteractionUtils::InteractionCombatData & arAttackAnimation, float & arfHitFrameTime, NiPoint3 & arHitFrameTranslation, NiPoint3 & arClipTranslation);
     static bool GetAttackClipData(const char * apProjectName, const BSFixedString & arClipName, float & arfHitFrameTime, NiPoint3 & arHitFrameTranslation, NiPoint3 & arClipTranslation);
-    static const NiPointer<BGSAttackData> & QNull();
+    static const NiPointer<BGSAttackData> &QNull() { return spNull; }
 protected:
     void SetEvent(const BSFixedString & arEvent);
     void SetDamageMult(float);
     void SetAttackChance(float);
-    void SetAttackSpell(SpellItem * apSpell);
+    void SetAttackSpell(SpellItem *apSpell) { Data.pAttackSpell = apSpell; }
     void SetAttackAngle(float);
     void SetStrikeAngle(float);
     void SetStaggerOffset(int);
     void SetKnockdown(float);
     void SetRecoveryTime(float);
     void SetActionPointsMult(float);
-    void SetAttackType(BGSKeyword * apAttackType);
+    void SetAttackType(BGSKeyword *apAttackType) { Data.pAttackType = apAttackType; }
     void SetFlag(BGSAttackData::FLAGS, bool);
-    void SetWeaponEquipSlot(BGSEquipSlot * apWeaponEquipSlot);
-    void SetRequiredEquipSlot(BGSEquipSlot * apRequiredEquipSlot);
+    void SetWeaponEquipSlot(BGSEquipSlot *apWeaponEquipSlot) { pWeaponEquipSlot = apWeaponEquipSlot; }
+    void SetRequiredEquipSlot(BGSEquipSlot *apRequiredEquipSlot) { pRequiredEquipSlot = apRequiredEquipSlot; }
     static NiPointer<BGSAttackData> spNull;
     BSFixedString Event;  // 0x10
     AttackData Data;  // 0x18

@@ -11,13 +11,13 @@ class BSBNetAccountInfo {
 public:
     BSBNetAccountInfo();
     const char * QEmailAddress() const;
-    void SetEmailAddress(const char * apEmailAddress);
+    void SetEmailAddress(const char * apEmailAddress) { sEmailAddress.Set(apEmailAddress, 0); }
     const char * QUsername() const;
     void SetUsername(const char * apUsername);
-    bool QNewsOptIn() const;
-    void SetNewsOptIn(bool abNewsOptIn);
-    bool QCoppaCompliant() const;
-    void SetCoppaCompliant(bool abCoppaCompliant);
+    bool QNewsOptIn() const { return bNewsOptIn; }
+    void SetNewsOptIn(bool abNewsOptIn) { bNewsOptIn = abNewsOptIn; }
+    bool QCoppaCompliant() const { return bCoppaCompliant; }
+    void SetCoppaCompliant(bool abCoppaCompliant) { bCoppaCompliant = abCoppaCompliant; }
     void AcceptLegalDocument(int aiDocumentId);
     void GetAcceptedLegalDocuments(BSTArray<int, BSTArrayHeapAllocator> & arAcceptedDocuments) const;
     void Clear();

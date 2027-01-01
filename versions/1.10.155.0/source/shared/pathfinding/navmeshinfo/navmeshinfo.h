@@ -13,11 +13,11 @@ public:
     ~NavMeshInfo();
     void CopyTo(NavMeshInfo * apDestInfo) const;
     void CreateFromNavMesh(const NavMesh & arNavmesh);
-    bool QHasMesh() const;
+    bool QHasMesh() const { return pNavMesh != 0; }
     bool GetNavMesh(NavMesh *& aReturnNavMeshPtr) const;
     bool GetNavMesh(BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> & aReturnNavMeshPtr) const;
     void SetNavMesh(NavMesh * apNavMesh);
-    bool GetAltered() const;
+    bool GetAltered() const { return false; }
     void SetAltered(bool abAltered);
     const PathingCell * QCell() const;
     PathingCell * QCell();

@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/behavior/behavior/utils/hkbcustomidselector.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
@@ -24,18 +25,20 @@ template <class T, class U, class V> class hkPointerMap;
 
 class hkbManualSelectorGenerator : public hkbGenerator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbManualSelectorGenerator);
     static const hkClass & staticClass();
-    hkbManualSelectorGenerator(hkFinishLoadedObjectFlag);
+
+    hkbManualSelectorGenerator(hkFinishLoadedObjectFlag flag)
+        : hkbGenerator(flag), m_generators(flag), m_indexSelector(flag), m_activeTransitions(flag) {}
+
 protected:
     hkbManualSelectorGenerator(const hkbManualSelectorGenerator &);
 public:
-    hkbManualSelectorGenerator();
+
+    hkbManualSelectorGenerator()
+        : hkbGenerator(HKB_NODE_TYPE_MANUAL_SELECTOR_GENERATOR), m_selectedGeneratorIndex(0), m_selectedIndexCanChangeAfterActivate(true),
+          m_generatorChangedTransitionEffect(0), m_currentGeneratorIndex(0), m_generatorIndexAtActivate(0) {}
+
     virtual ~hkbManualSelectorGenerator();
     virtual void activate(const hkbContext &);
     virtual void update(const hkbContext &, float);
@@ -49,11 +52,13 @@ public:
     virtual bool canRecycleOutput() const;
     virtual void updateSync(const hkbContext &);
     void setGenerator(int, hkbGenerator *);
-    const hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & QActiveTransitions() const;
-    hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & QActiveTransitions();
-    const short & QCurrentGeneratorIndex() const;
-    short & QCurrentGeneratorIndex();
-    short & QGeneratorIndexAtActivate();
+    const hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & QActiveTransitions() const {
+        return m_activeTransitions;
+    }
+    hkArray<hkbStateMachine::ActiveTransitionInfo, hkContainerHeapAllocator> & QActiveTransitions() { return m_activeTransitions; }
+    const short & QCurrentGeneratorIndex() const { return m_currentGeneratorIndex; }
+    short & QCurrentGeneratorIndex() { return m_currentGeneratorIndex; }
+    short & QGeneratorIndexAtActivate() { return m_generatorIndexAtActivate; }
 private:
     short getSelectedGeneratorIndex(const hkbContext &);
 public:

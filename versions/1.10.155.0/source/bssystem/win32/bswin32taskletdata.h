@@ -10,10 +10,10 @@ public:
     BSWin32TaskletData();
     virtual ~BSWin32TaskletData();
 protected:
-    BSWin32TaskletGroupData * QGroupData();
+    BSWin32TaskletGroupData *QGroupData() { return pGroupData; }
 private:
-    BSWin32TaskletGroupData * pGroupData;  // 0x10
-    bool bRunOnStartup;  // 0x18
-    BSNonReentrantSpinLock TaskDataLock;  // 0x1c
-    BSWin32TaskletData * pLink;  // 0x20
+    BSWin32TaskletGroupData *pGroupData;
+    bool bRunOnStartup;
+    BSNonReentrantSpinLock TaskDataLock;
+    BSWin32TaskletData *pLink;
 };

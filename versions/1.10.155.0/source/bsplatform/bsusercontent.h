@@ -15,9 +15,9 @@ public:
     BNetImage(const char * apImageURL, unsigned __int64 auiImageSize);
     BNetImage();
     const char * QURL() const;
-    void SetURL(const char * apURL);
-    unsigned __int64 QSize() const;
-    void SetSize(unsigned __int64 auiSize);
+    void SetURL(const char * apURL) { sImageURL.Set(apURL, 0); }
+    unsigned __int64 QSize() const { return uiImageSize; }
+    void SetSize(unsigned __int64 auiSize) { uiImageSize = auiSize; }
     void Clear();
 private:
     BSStringT<char, -1, DynamicMemoryManagementPol> sImageURL;  // 0x0
@@ -80,13 +80,13 @@ public:
     int QEntitlementId() const;
     bool IsPublished() const;
     bool IsPublic() const;
-    bool IsWIP() const;
+    bool IsWIP() const { return bIsWIP; }
     void SetWIP(bool);
     const char * QLastUpdated() const;
-    int QProjectId() const;
-    int QBranchId() const;
-    int QVersion() const;
-    unsigned __int64 QFileSize() const;
+    int QProjectId() const { return iProjectId; }
+    int QBranchId() const { return iBranchId; }
+    int QVersion() const { return iVersion; }
+    unsigned __int64 QFileSize() const { return uiFileSize; }
     void AddPlatform(BSPlatform::BNetPlatform aPlatform);
     void RemovePlatform(BSPlatform::BNetPlatform aPlatform);
     void GetPlatforms(BSTArray<BSPlatform::BNetPlatform, BSTArrayHeapAllocator> & arPlatformsOut) const;
@@ -103,12 +103,12 @@ public:
     void RemoveRequiredDLC(BSPlatform::BSUserContent::DLC aRequiredDLC);
     void GetRequiredDLC(BSTArray<BSPlatform::BSUserContent::DLC, BSTArrayHeapAllocator> & arRequiredDLCOut) const;
     void ClearRequiredDLC();
-    float QRating() const;
-    int QRatingCount() const;
+    float QRating() const { return fRating; }
+    int QRatingCount() const { return iRatingCount; }
     int QViewCount() const;
     int QLikeCount() const;
-    int QFollowerCount() const;
-    int QTotalDownloadCount() const;
+    int QFollowerCount() const { return iFollowerCount; }
+    int QTotalDownloadCount() const { return iTotalDownloadCount; }
     int QWeekDownloadCount() const;
     const char * QPreviewImageURL() const;
     unsigned __int64 QPreviewImageSize() const;
@@ -162,9 +162,9 @@ public:
     BSCreation(const bnet::UgcContent & arContent);
     BSCreation();
     bool IsBrief() const;
-    bool IsOwned() const;
-    void SetIsOwned(bool abIsOwned);
-    bool IsBundle() const;
+    bool IsOwned() const { return bIsOwned; }
+    void SetIsOwned(bool abIsOwned) { bIsOwned = abIsOwned; }
+    bool IsBundle() const { return bIsBundle; }
     void SetBundle(bool);
     const char * QTitle() const;
     void SetTitle(const char *);
@@ -179,7 +179,7 @@ public:
     unsigned int QNumDetailedImages() const;
     const char * GetDetailedImageURL(unsigned int auiImage) const;
     unsigned __int64 GetDetailedImageSize(unsigned int auiImage) const;
-    BSPlatform::BNetPlatform QPlatform() const;
+    BSPlatform::BNetPlatform QPlatform() const { return Platform; }
     void SetPlatform(BSPlatform::BNetPlatform);
     void AddCategory(const char * apCategory);
     void RemoveCategory(const char * apCategory);
@@ -194,14 +194,14 @@ public:
     bool IsPublic() const;
     bool IsDownloadable() const;
     const char * QLastUpdated() const;
-    int QProjectId() const;
-    int QBranchId() const;
-    int QVersion() const;
-    unsigned __int64 QFileSize() const;
-    bool IsOnSale() const;
-    unsigned int QPriceId() const;
-    unsigned __int64 QOrignialPrice() const;
-    unsigned __int64 QCurrentPrice() const;
+    int QProjectId() const { return iProjectId; }
+    int QBranchId() const { return iBranchId; }
+    int QVersion() const { return iVersion; }
+    unsigned __int64 QFileSize() const { return uiFileSize; }
+    bool IsOnSale() const { return bOnSale; }
+    unsigned int QPriceId() const { return uiPriceId; }
+    unsigned __int64 QOrignialPrice() const { return uiOriginalPrice; }
+    unsigned __int64 QCurrentPrice() const { return uiCurrentPrice; }
     void SetCreation(const bnet::UgcContent & arContent);
     void Clear();
     BSPlatform::BSCreation & operator=(const BSPlatform::BSCreation & rhs);
@@ -256,14 +256,14 @@ public:
         BNET_ALPHABETICAL,
     };
     BSSearchParams();
-    int QPage() const;
+    int QPage() const { return iPage; }
     void SetPage(int aiPage);
-    int QCount() const;
+    int QCount() const { return iCount; }
     void SetCount(int aiCount);
-    BSPlatform::BSSearchParams::SearchOrder QSearchOrder() const;
-    void SetSearchOrder(BSPlatform::BSSearchParams::SearchOrder aeSearchOrder);
+    BSPlatform::BSSearchParams::SearchOrder QSearchOrder() const { return eSearchOrder; }
+    void SetSearchOrder(BSPlatform::BSSearchParams::SearchOrder aeSearchOrder) { eSearchOrder = aeSearchOrder; }
     const char * QSearchText() const;
-    void SetSearchText(const char * apSearchText);
+    void SetSearchText(const char * apSearchText) { sSearchText.Set(apSearchText, 0); }
     const char * QSearchAuthor() const;
     void SetSearchAuthor(const char *);
     void AddCategory(const char * apCategory);

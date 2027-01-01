@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbMoveCharacterModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbMoveCharacterModifier_DefaultStruct {
     float m_offsetPerSecondMS[4];  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

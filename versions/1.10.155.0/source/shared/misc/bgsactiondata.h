@@ -20,10 +20,10 @@ public:
         AP_TRY,
     };
     struct Data {
-        Data(float abData);
-        Data(unsigned int abData);
-        Data(int abData);
-        Data(bool abData);
+        Data(float abData) : fData(abData) {}
+        Data(unsigned int abData) : uiData(abData) {}
+        Data(int abData) : iData(abData) {}
+        Data(bool abData) : uiData(abData) {}
         union {
             float fData;  // 0x0
             int iData;  // 0x0

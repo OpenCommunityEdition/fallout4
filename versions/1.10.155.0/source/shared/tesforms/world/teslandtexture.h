@@ -13,8 +13,8 @@ template <class T> class NiPointer;
 
 struct TEXTURE_HAVOK_DATA {
     void Endian();
-    unsigned char cFriction;  // 0x0
-    unsigned char cRestitution;  // 0x1
+    unsigned char cFriction;
+    unsigned char cRestitution;
 };
 
 class TESLandTexture : public TESForm {
@@ -23,30 +23,30 @@ public:
     virtual ~TESLandTexture();
     virtual void InitializeData();
     virtual void ClearData();
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
     virtual void InitItemImpl();
-    void QueueTexture(IO_TASK_PRIORITY aePriority, QueuedFile * apParent);
-    BSSimpleList<TESGrass *> * GetGrassList();
-    const BSSimpleList<TESGrass *> * QGrassListC() const;
-    void AddGrass(TESGrass * apGrass);
-    void RemoveGrass(TESGrass * apGrass);
-    BGSTextureSet * GetTextureSet() const;
-    void SetTextureSet(BGSTextureSet * apSet);
-    void GetBaseImage(NiPointer<NiTexture> & aspTexture) const;
+    void QueueTexture(IO_TASK_PRIORITY aePriority, QueuedFile *apParent);
+    BSSimpleList<TESGrass *> *GetGrassList();
+    const BSSimpleList<TESGrass *> *QGrassListC() const;
+    void AddGrass(TESGrass *apGrass);
+    void RemoveGrass(TESGrass *apGrass);
+    BGSTextureSet *GetTextureSet() const { return pTextureSet; }
+    void SetTextureSet(BGSTextureSet *apSet) { pTextureSet = apSet; }
+    void GetBaseImage(NiPointer<NiTexture> &aspTexture) const;
     unsigned int GetHavokMaterialType() const;
     float GetHavokFrictionValue() const;
     float GetHavokRestitutionValue() const;
-    BGSMaterialType * QMaterialType() const;
-    void SetMaterialType(BGSMaterialType * apType);
+    BGSMaterialType *QMaterialType() const;
+    void SetMaterialType(BGSMaterialType *apType) { pMaterialType = apType; }
     unsigned char GetSpecularExponent() const;
     void SetSpecularExponent(unsigned char acVal);
     int QShaderTextureIndex() const;
     void SetShaderTextureIndex(int);
 private:
-    BGSTextureSet * pTextureSet;  // 0x20
-    TEXTURE_HAVOK_DATA HavokData;  // 0x28
-    BGSMaterialType * pMaterialType;  // 0x30
-    unsigned char cSpecularExponent;  // 0x38
-    int iShaderTextureIndex;  // 0x3c
-    BSSimpleList<TESGrass *> TextureGrassList;  // 0x40
+    BGSTextureSet *pTextureSet;
+    TEXTURE_HAVOK_DATA HavokData;
+    BGSMaterialType *pMaterialType;
+    unsigned char cSpecularExponent;
+    int iShaderTextureIndex;
+    BSSimpleList<TESGrass *> TextureGrassList;
 };

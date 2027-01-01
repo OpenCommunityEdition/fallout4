@@ -6,14 +6,14 @@ class NiAVObject;
 class NiNode;
 template <class T, class U> class BSTArray;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class DoFindBones {
 public:
     DoFindBones(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &, BSTArray<NiAVObject *, BSTArrayHeapAllocator> &);
     BSVisit::BSVisitControl operator()(NiAVObject *);
 private:
-    `anonymous-namespace'::DoFindBones & operator=(const `anonymous-namespace'::DoFindBones &);
+    DoFindBones & operator=(const DoFindBones &);
     BSTArray<NiAVObject *, BSTArrayHeapAllocator> & rTrunkBones;  // 0x0
     BSTArray<NiAVObject *, BSTArrayHeapAllocator> & rBranchBones;  // 0x8
 };
@@ -23,8 +23,8 @@ public:
     DoFindBoneWithCollision(NiNode *&);
     BSVisit::BSVisitControl operator()(NiNode *);
 private:
-    `anonymous-namespace'::DoFindBoneWithCollision & operator=(const `anonymous-namespace'::DoFindBoneWithCollision &);
+    DoFindBoneWithCollision & operator=(const DoFindBoneWithCollision &);
     NiNode *& pBone;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

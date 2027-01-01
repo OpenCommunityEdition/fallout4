@@ -18,7 +18,9 @@ class TESObjectREFR;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureFlightGrab : public BGSProcedureTyped<BGSProcedureBase, &kProcedureFlightGrabParamTypes> {
+extern const BGSProcedureParamInfo kProcedureFlightGrabParamTypes[];
+
+class BGSProcedureFlightGrab : public BGSProcedureTyped<BGSProcedureBase, kProcedureFlightGrabParamTypes> {
 public:
     BGSProcedureFlightGrab();
     virtual ~BGSProcedureFlightGrab();

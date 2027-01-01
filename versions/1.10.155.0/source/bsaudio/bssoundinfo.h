@@ -6,19 +6,19 @@ class BSSoundInfo {
     BSSoundInfo(const BSSoundInfo &);
 public:
     BSSoundInfo();
-    unsigned int GetID() const;
+    unsigned int GetID() const { return iID; }
     float GetFrequency() const;
-    float GetVolume() const;
-    unsigned int GetType() const;
-    unsigned __int64 GetDuration() const;
-    bool IsPlaying() const;
-    bool IsPaused() const;
-    unsigned int QPlaybackPositionMilliseconds() const;
+    float GetVolume() const { return fVolume; }
+    unsigned int GetType() const { return uiSoundType; }
+    unsigned __int64 GetDuration() const { return uiDuration; }
+    bool IsPlaying() const { return bIsPlaying; }
+    bool IsPaused() const { return bIsPaused; }
+    unsigned int QPlaybackPositionMilliseconds() const { return uiPlaybackPositionMS; }
     bool IsClear() const;
-    void Clear();
+    void Clear() { iID = 0; }
     void Set(unsigned int aiID, float afFreq, float afVol, unsigned int auiType, unsigned int auiDuration, bool abIsPlaying, bool abIsPaused, unsigned int auiCurrentPlayPosition);
-    BSSoundInfo * GetNext() const;
-    void SetNext(BSSoundInfo * apNext);
+    BSSoundInfo * GetNext() const { return pNext; }
+    void SetNext(BSSoundInfo * apNext) { pNext = apNext; }
 private:
     BSSoundInfo & operator=(const BSSoundInfo &);
     static const unsigned int uiInvalidIDC;

@@ -18,7 +18,12 @@ struct BSNavmeshTriangleEdgePortal {
     void FixupNumericID(BSPathingNumericIDVisitor & arVisitor);
     void SetInvalid();
     bool IsValid() const;
-    BSNavmeshTriangleEdgePortal & operator=(const BSNavmeshTriangleEdgePortal & arPortal);
+    BSNavmeshTriangleEdgePortal & operator=(const BSNavmeshTriangleEdgePortal & arPortal) {
+        OtherMeshID = arPortal.OtherMeshID;
+        sTriangle = arPortal.sTriangle;
+        EdgeIndex = arPortal.EdgeIndex;
+        return *this;
+    }
     bool operator==(const BSNavmeshTriangleEdgePortal &) const;
     bool operator!=(const BSNavmeshTriangleEdgePortal &) const;
     unsigned int OtherMeshID;  // 0x0

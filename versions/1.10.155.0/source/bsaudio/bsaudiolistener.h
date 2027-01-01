@@ -7,9 +7,9 @@ public:
     virtual void SetPosition(const NiPoint3 &) = 0;
     virtual void SetOrientation(const NiPoint3 &, const NiPoint3 &) = 0;
     BSAudioListener();
-    const NiPoint3 & GetPosition() const;
-    const NiPoint3 & GetFrontOrientation() const;
-    const NiPoint3 & GetTopOrientation() const;
+    const NiPoint3 & GetPosition() const { return ListenerPosition; }
+    const NiPoint3 & GetFrontOrientation() const { return FrontOrientation; }
+    const NiPoint3 & GetTopOrientation() const { return TopOrientation; }
 protected:
     NiPoint3 ListenerPosition;  // 0x8
     NiPoint3 FrontOrientation;  // 0x14

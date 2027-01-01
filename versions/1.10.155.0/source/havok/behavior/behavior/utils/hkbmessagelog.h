@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -9,14 +10,9 @@ template <class T, class U> class hkArray;
 
 class hkbMessageLog {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbMessageLog);
     static const hkClass & staticClass();
-    hkbMessageLog(hkFinishLoadedObjectFlag);
+    hkbMessageLog(hkFinishLoadedObjectFlag flag) {}
     hkbMessageLog();
     ~hkbMessageLog();
     int getNumMessages();

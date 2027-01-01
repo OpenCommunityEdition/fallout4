@@ -1,8 +1,9 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkhandle.h"
 #include "havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdconvexcellscollection.h"
 #include "havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometrypolygoncollection.h"
-#include "havok/source/common/base/types/hkhandle.h"
 
 class hkBitField;
 class hkVector4f;
@@ -26,12 +27,7 @@ public:
         POLY_VISITED_FLAG = 16,
     };
     typedef hkcdConvexCellsCollection::Labels CellLabel;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkcdConvexCellsTree3D);
     hkcdConvexCellsTree3D(const hkcdConvexCellsTree3D &);
     hkcdConvexCellsTree3D(hkcdConvexCellsCollection *, hkcdPlanarGeometry *, bool);
     hkcdConvexCellsTree3D(hkcdConvexCellsCollection *, hkcdPlanarGeometry *, const hkcdConvexCellsTree3D &);
@@ -46,7 +42,7 @@ public:
     void debugPrint() const;
     void computeCellVertices(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkArray<hkVector4f, hkContainerHeapAllocator> &, bool) const;
     void removeCellsOfType(hkcdConvexCellsCollection::Labels);
-    hkcdPlanarSolid * buildSolidFromSubsetOfCells(const hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator> &);
+    hkcdPlanarSolid *buildSolidFromSubsetOfCells(const hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator> &);
     void extractBoundaryPolygonsFromCellIds(const hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator> &, hkcdPlanarGeometry &, hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
     void getUniquePolygonIdsFromCellIds(const hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator> &, hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &);
     void computeSolidRegionIslands(hkArray<hkArray<hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator> &);
@@ -55,8 +51,8 @@ public:
     void collectUsedPlaneIds(hkBitField &, bool) const;
     void enableConnectivityCollection(bool);
     bool hasManifoldCells() const;
-    const hkcdConvexCellsCollection::Cell & getCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;
-    hkcdConvexCellsCollection::Cell & accessCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>);
+    const hkcdConvexCellsCollection::Cell &getCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;
+    hkcdConvexCellsCollection::Cell &accessCell(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>);
     int getNumBoundaryPlanes(hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>) const;
     void createSplittingPolygon(hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> *) const;
 protected:
@@ -66,6 +62,6 @@ protected:
     void markBoundaryCells(const hkcdPlanarGeometry &, const hkArray<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkContainerHeapAllocator> &, hkcdPlanarEntityDebugger *);
     void updateConnectivity(hkcdPlanarSolid *, hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant>, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>);
     hkHandle<unsigned int, 0, hkcdConvexCellsCollection::CellIdDiscriminant> findOutputCell();
-    hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> m_boundingPolys[6];  // 0x28
-    bool m_buildCellConnectivity;  // 0x40
+    hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> m_boundingPolys[6];
+    bool m_buildCellConnectivity;
 };

@@ -32,13 +32,13 @@ public:
     virtual hkBool isCollisionEnabled(unsigned int, unsigned int) const = 0;
     virtual void getGravity(hkVector4f &) const = 0;
     virtual void step(float) = 0;
-    virtual void endFrame();
+    virtual void endFrame() {}
 protected:
     virtual void getRigidBodyCenterOfMassImpl(hkReferencedObject *, hkVector4f &) const = 0;
     virtual void setRigidBodyTransformImpl(hkReferencedObject *, const hkQsTransformf &) const = 0;
     virtual void getRigidBodyTransformImpl(hkReferencedObject *, hkQsTransformf &) const = 0;
     virtual void getRigidBodyFutureTransformImpl(hkReferencedObject *, float, hkQsTransformf &) const;
-    virtual const hkLocalFrame * getRigidBodyLocalFrameImpl(hkReferencedObject *) const;
+    virtual const hkLocalFrame * getRigidBodyLocalFrameImpl(hkReferencedObject *) const { return 0; }
     virtual void setRigidBodyLinearVelocityImpl(hkReferencedObject *, const hkVector4f &) const = 0;
     virtual void getRigidBodyLinearVelocityImpl(hkReferencedObject *, hkVector4f &) const = 0;
     virtual void setRigidBodyAngularVelocityImpl(hkReferencedObject *, const hkVector4f &) const = 0;
@@ -54,12 +54,7 @@ protected:
     virtual void removeConstraintImpl(hkReferencedObject *) = 0;
 public:
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbPhysicsInterface);
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, unsigned int, float &, hkVector4f &) = 0;
     virtual hkBool castRay(const hkVector4f &, const hkVector4f &, float &, hkVector4f &) = 0;
     void getRigidBodyCenterOfMass(hkReferencedObject *, hkVector4f &) const;
@@ -80,13 +75,13 @@ public:
     void setRigidBodyProperty(hkReferencedObject *, unsigned short, hkSimplePropertyValue) const;
     hkReferencedObject * createConstraint(const hkbConstraintSetup &, const hkbConstraintInstanceSetup &);
     void removeConstraint(hkReferencedObject *);
-    void markForWrite();
-    void unmarkForWrite();
-    void markForRead() const;
-    void unmarkForRead() const;
+    void markForWrite() {}
+    void unmarkForWrite() {}
+    void markForRead() const {}
+    void unmarkForRead() const {}
     virtual void lock() = 0;
     virtual void unlock() = 0;
-    hkbPhysicsInterface(hkFinishLoadedObjectFlag);
-    hkbPhysicsInterface();
+    hkbPhysicsInterface(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbPhysicsInterface() {}
     static const hkInternalClassMember Members[0];
 };

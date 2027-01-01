@@ -7,16 +7,16 @@ template <class T> class NiPointer;
 
 namespace TESModelDB {
 
-namespace `anonymous-namespace' {
+namespace {
 
 class NameContext : public BSResource::NameContext {
-    NameContext(const TESModelDB::`anonymous-namespace'::NameContext &);
+    NameContext(const TESModelDB::NameContext &);
     NameContext();
 public:
     NameContext(const char *);
     ~NameContext();
 private:
-    TESModelDB::`anonymous-namespace'::NameContext & operator=(const TESModelDB::`anonymous-namespace'::NameContext &);
+    TESModelDB::NameContext &operator=(const TESModelDB::NameContext &);
 };
 
 class TESProcessor : public BSModelDB::BSModelProcessor {
@@ -24,6 +24,6 @@ protected:
     virtual void PostCreate(const BSModelDB::DBTraits::ArgsType &, const char *, NiPointer<NiNode> &, unsigned int &);
 };
 
-}  // namespace `anonymous-namespace'
+}
 
 }  // namespace TESModelDB

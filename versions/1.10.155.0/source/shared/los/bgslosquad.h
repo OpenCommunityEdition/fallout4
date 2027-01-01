@@ -16,8 +16,8 @@ class BGSLOSQuadInterior : public BGSLOSQuad {
 public:
     BGSLOSQuadInterior();
     unsigned int QOffset() const;
-    unsigned int QBaseHeight() const;
-    unsigned int QHeight() const;
+    unsigned int QBaseHeight() const { return (uiData & 0x3FF) << 4; }
+    unsigned int QHeight() const { return ((uiData >> 6) & 0x70) + 64; }
     static BGSLOSQuad::QUAD_TYPE QType();
     bool TestPoint(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint, unsigned int auiHeight) const;
     unsigned int GetBaseHeight(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint) const;
@@ -43,7 +43,7 @@ public:
     BGSLOSQuadExterior();
     unsigned int QOffset() const;
     unsigned int QBaseHeight() const;
-    unsigned int QHeight() const;
+    unsigned int QHeight() const { return ((uiData >> 6) & 0x70) + 64; }
     static BGSLOSQuad::QUAD_TYPE QType();
     bool TestPoint(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint, unsigned int auiHeight) const;
     unsigned int GetBaseHeight(BSTPoint2<int, BSTPointDefaultOps<int> > & arGridPoint) const;

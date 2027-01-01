@@ -27,49 +27,49 @@ struct TextFieldDef : public Scaleform::GFx::CharacterDef {
     };
     TextFieldDef();
     virtual ~TextFieldDef();
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::TextField; }
     void SetWordWrap(bool);
     void ClearWordWrap();
-    bool IsWordWrap() const;
+    bool IsWordWrap() const { return Flags & 1; }
     void SetMultiline(bool);
     void ClearMultiline();
-    bool IsMultiline() const;
+    bool IsMultiline() const { return (Flags >> 1) & 1; }
     void SetPassword(bool);
     void ClearPassword();
-    bool IsPassword() const;
+    bool IsPassword() const { return (Flags >> 2) & 1; }
     void SetReadOnly(bool);
     void ClearReadOnly();
-    bool IsReadOnly() const;
+    bool IsReadOnly() const { return (Flags >> 3) & 1; }
     void SetAutoSize(bool);
     void ClearAutoSize();
-    bool IsAutoSize() const;
+    bool IsAutoSize() const { return (Flags >> 4) & 1; }
     void SetSelectable(bool);
     void ClearSelectable();
-    bool IsSelectable() const;
+    bool IsSelectable() const { return (Flags >> 5) & 1; }
     void SetBorder(bool);
     void ClearBorder();
-    bool IsBorder() const;
+    bool IsBorder() const { return (Flags >> 6) & 1; }
     void SetHtml(bool);
     void ClearHtml();
-    bool IsHtml() const;
+    bool IsHtml() const { return (Flags >> 7) & 1; }
     void SetUseDeviceFont(bool);
     void ClearUseDeviceFont();
-    bool DoesUseDeviceFont() const;
+    bool DoesUseDeviceFont() const { return (Flags >> 8) & 1; }
     void SetHasLayout(bool);
     void ClearHasLayout();
-    bool HasLayout() const;
+    bool HasLayout() const { return (Flags >> 9) & 1; }
     void SetAAForReadability(bool);
     void ClearAAForReadability();
-    bool IsAAForReadability() const;
+    bool IsAAForReadability() const { return (Flags >> 10) & 1; }
     void SetEmptyTextDef(bool);
     void ClearEmptyTextDef();
-    bool IsEmptyTextDef() const;
+    bool IsEmptyTextDef() const { return (Flags >> 11) & 1; }
     void SetWasStatic(bool);
     void ClearWasStatic();
-    bool WasStatic() const;
+    bool WasStatic() const { return (Flags >> 12) & 1; }
     void InitEmptyTextDef();
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);
-    virtual unsigned int GetResourceTypeCode() const;
+    virtual unsigned int GetResourceTypeCode() const { return 0x8300; }
     Scaleform::GFx::ResourcePtr<Scaleform::GFx::FontResource> pFont;  // 0x20
     Scaleform::GFx::ResourceId FontId;  // 0x30
     Scaleform::StringLH FontClass;  // 0x38
@@ -119,17 +119,17 @@ public:
 class StaticTextDef : public Scaleform::GFx::CharacterDef {
 public:
     StaticTextDef();
-    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const;
+    virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const { return Scaleform::GFx::CharacterDef::StaticText; }
     void SetAAForReadability(bool);
     void ClearAAForReadability();
-    bool IsAAForReadability() const;
+    bool IsAAForReadability() const { return Flags & 1; }
     void SetHasInstances(bool);
     void ClearHasInstances();
-    bool HasInstances() const;
+    bool HasInstances() const { return (Flags >> 1) & 1; }
     void Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType);
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
-    virtual unsigned int GetResourceTypeCode() const;
+    virtual unsigned int GetResourceTypeCode() const { return 0x8200; }
     Scaleform::Render::Rect<float> TextRect;  // 0x20
     Scaleform::Render::Matrix2x4<float> MatrixPriv;  // 0x30
     Scaleform::GFx::StaticTextRecordList TextRecords;  // 0x50

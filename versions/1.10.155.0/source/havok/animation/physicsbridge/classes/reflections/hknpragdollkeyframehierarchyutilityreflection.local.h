@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpRagdollKeyFrameHierarchyUtilityControlData_DefaultStruct {
     typedef signed char _hkBool;
@@ -25,4 +25,4 @@ struct hknpRagdollKeyFrameHierarchyUtilityControlData_DefaultStruct {
     float m_snapMaxAngularDistance;  // 0x58
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

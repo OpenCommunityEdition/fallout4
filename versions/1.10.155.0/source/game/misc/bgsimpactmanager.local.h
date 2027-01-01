@@ -5,7 +5,7 @@
 class BGSImpactDataSet;
 class TESForm;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindImpactEffectFunctor {
     FindImpactEffectFunctor(const char *);
@@ -14,4 +14,4 @@ struct FindImpactEffectFunctor {
     BGSImpactDataSet * pFoundImpact;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

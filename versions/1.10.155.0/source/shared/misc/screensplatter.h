@@ -18,11 +18,11 @@ struct BSSplatterData {
 
 class BSSplatterExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSSplatterExtraData(const BSSplatterData & aSplatterData);
-    BSSplatterData & GetValue();
-    float * GetAlphaSource();
-    static const BSFixedString & Tag();
+    BSSplatterData & GetValue() { return SplatterData; }
+    float * GetAlphaSource() { return &SplatterData.fAlpha; }
+    static const BSFixedString & Tag() { return sTag; }
     static void InitSDM();
     static void KillSDM();
     static const NiRTTI ms_RTTI;

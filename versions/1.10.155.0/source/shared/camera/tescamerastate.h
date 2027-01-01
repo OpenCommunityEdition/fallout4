@@ -15,17 +15,17 @@ template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
 class TESCameraState : public BSIntrusiveRefCounted, public BSInputEventUser {
 public:
-    virtual void Begin();
-    virtual void End();
+    virtual void Begin() {}
+    virtual void End() {}
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> & aspNextState);
     virtual void GetRotation(NiQuaternion & arRotation) const;
     virtual void GetTranslation(NiPoint3 & arTranslation) const;
-    virtual void SaveGame(BGSSaveFormBuffer *);
-    virtual void LoadGame(BGSLoadFormBuffer *);
-    virtual void Revert(BGSLoadFormBuffer *);
+    virtual void SaveGame(BGSSaveFormBuffer *) {}
+    virtual void LoadGame(BGSLoadFormBuffer *) {}
+    virtual void Revert(BGSLoadFormBuffer *) {}
     TESCameraState(TESCamera & arCamera, unsigned int auiID);
     virtual ~TESCameraState();
-    unsigned int QID();
+    unsigned int QID() { return uiID; }
 protected:
     TESCamera & rCamera;  // 0x18
     unsigned int uiID;  // 0x20

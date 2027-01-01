@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbBlendingTransitionEffect_DefaultStruct {
     typedef signed char _hkBool;
@@ -18,4 +18,4 @@ struct hkbBlendingTransitionEffect_DefaultStruct {
     short m_alignmentBone;  // 0x50
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

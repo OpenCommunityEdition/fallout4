@@ -9,7 +9,7 @@ template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> class DoNothingUnhandledPolicy;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ActorAnimationResponseDictionaryLookup {
     void operator()(const BSFixedString &, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount> &) const;
@@ -17,13 +17,13 @@ struct ActorAnimationResponseDictionaryLookup {
 
 struct MapResponseLookup {
 private:
-    MapResponseLookup(const `anonymous-namespace'::MapResponseLookup &);
+    MapResponseLookup(const MapResponseLookup &);
 public:
     MapResponseLookup(BSTHashMap<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> &);
     void operator()(const BSFixedString &, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount> &) const;
 private:
-    `anonymous-namespace'::MapResponseLookup & operator=(const `anonymous-namespace'::MapResponseLookup &);
+    MapResponseLookup & operator=(const MapResponseLookup &);
     const BSTHashMap<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> & rMapToInitialize;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

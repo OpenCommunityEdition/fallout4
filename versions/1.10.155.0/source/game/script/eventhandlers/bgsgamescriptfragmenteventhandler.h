@@ -20,10 +20,10 @@ namespace GameScript { class FragmentEventHandler; class FragmentSystem; class H
 
 namespace GameScript {
 
-class FragmentEventHandler : public BSTSingletonSDM<GameScript::FragmentEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TerminalMenuItemRunEvent>, private BSTEventSink<TESPackageEvent>, private BSTEventSink<TESPerkEntryRunEvent>, private BSTEventSink<TESQuestStageEvent>, private BSTEventSink<TESSceneActionEvent>, private BSTEventSink<TESSceneEvent>, private BSTEventSink<TESScenePhaseEvent>, private BSTEventSink<TESTopicInfoEvent> {
-    FragmentEventHandler(const GameScript::FragmentEventHandler & apGameVM);
+class FragmentEventHandler : public BSTSingletonSDM<FragmentEventHandler, BSTSingletonSDMOpStaticBuffer>, private BSTEventSink<TerminalMenuItemRunEvent>, private BSTEventSink<TESPackageEvent>, private BSTEventSink<TESPerkEntryRunEvent>, private BSTEventSink<TESQuestStageEvent>, private BSTEventSink<TESSceneActionEvent>, private BSTEventSink<TESSceneEvent>, private BSTEventSink<TESScenePhaseEvent>, private BSTEventSink<TESTopicInfoEvent> {
+    FragmentEventHandler(const FragmentEventHandler &apGameVM);
 public:
-    FragmentEventHandler(GameVM * apGameVM);
+    FragmentEventHandler(GameVM *apGameVM);
     virtual ~FragmentEventHandler();
     void RegisterForAllGameEvents();
     void UnregisterForAllGameEvents();
@@ -36,11 +36,11 @@ public:
     virtual BSEventNotifyControl ProcessEvent(const TESPackageEvent &, BSTEventSource<TESPackageEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const TerminalMenuItemRunEvent &, BSTEventSource<TerminalMenuItemRunEvent> *);
 private:
-    GameScript::FragmentEventHandler & operator=(const GameScript::FragmentEventHandler &);
-    GameVM & rGameVM;  // 0x48
-    GameScript::FragmentSystem & rFragmentSystem;  // 0x50
-    GameScript::HandlePolicy & rHandlePolicy;  // 0x58
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;  // 0x60
+    FragmentEventHandler &operator=(const FragmentEventHandler &);
+    GameVM &rGameVM;
+    FragmentSystem &rFragmentSystem;
+    HandlePolicy &rHandlePolicy;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
 };
 
 }  // namespace GameScript

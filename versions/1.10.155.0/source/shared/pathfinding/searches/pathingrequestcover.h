@@ -19,35 +19,43 @@ public:
     PathingRequestCover();
     PathingRequestCover & operator=(const PathingRequestCover &);
     void SetThreat(TESObjectREFR * apRef);
-    void SetThreat(const NiPoint3 & apRef);
-    void SetCrouchHeight(float afCrouch);
-    void SetCanCrouch(bool abCanCrouch);
-    void SetMaxCoverDistance(float afDistance);
-    void SetMaxHeightChange(float afHeightChange);
-    void SetMaxResults(unsigned int aiResults);
+    void SetThreat(const NiPoint3 & apRef) {
+        Threat.x = apRef.x;
+        Threat.y = apRef.y;
+        Threat.z = apRef.z;
+    }
+    void SetCrouchHeight(float afCrouch) { fActorCrouchHeight = afCrouch; }
+    void SetCanCrouch(bool abCanCrouch) { bCanCrouch = abCanCrouch; }
+    void SetMaxCoverDistance(float afDistance) { fMaxCoverDistance = afDistance; }
+    void SetMaxHeightChange(float afHeightChange) { fMaxHeightChange = afHeightChange; }
+    void SetMaxResults(unsigned int aiResults) { iMaxResults = aiResults; }
     NiPoint3 GetThreat() const;
-    float GetCrouchHeight() const;
-    bool GetCanCrouch() const;
-    float GetMaxCoverDistance() const;
-    float GetMaxHeightChange() const;
-    unsigned int GetMaxResults() const;
+    float GetCrouchHeight() const { return fActorCrouchHeight; }
+    bool GetCanCrouch() const { return bCanCrouch; }
+    float GetMaxCoverDistance() const { return fMaxCoverDistance; }
+    float GetMaxHeightChange() const { return fMaxHeightChange; }
+    unsigned int GetMaxResults() const { return iMaxResults; }
     virtual unsigned int GetType() const;
     static unsigned int GetClassType();
     virtual void CopyTo(BSPathingRequest * apDest) const;
-    void SetFindBothSides(bool abValue);
-    void SetFindBehindTarget(bool abValue);
-    void SetSortFarthestFirst(bool abValue);
-    void SetSortDistanceFromTarget(bool abValue);
-    void SetHideCover(bool abValue);
-    void SetDistanceProjectionVector(const NiPoint3 & arVector);
+    void SetFindBothSides(bool abValue) { bFindBothSides = abValue; }
+    void SetFindBehindTarget(bool abValue) { bFindBehindTarget = abValue; }
+    void SetSortFarthestFirst(bool abValue) { bSortFarthestFirst = abValue; }
+    void SetSortDistanceFromTarget(bool abValue) { bSortDistanceFromTarget = abValue; }
+    void SetHideCover(bool abValue) { bHideCover = abValue; }
+    void SetDistanceProjectionVector(const NiPoint3 & arVector) {
+        DistanceProjectionVector.x = arVector.x;
+        DistanceProjectionVector.y = arVector.y;
+        DistanceProjectionVector.z = arVector.z;
+    }
     void SetActorLocation(const NiPoint3 &);
-    bool GetFindBothSides();
-    bool GetFindBehindTarget();
-    bool GetSortFarthestFirst();
-    bool GetSortDistanceFromTarget();
-    bool GetHideCover();
-    NiPoint3 & GetDistanceProjectionVector();
-    NiPoint3 & GetActorLocation();
+    bool GetFindBothSides() { return bFindBothSides; }
+    bool GetFindBehindTarget() { return bFindBehindTarget; }
+    bool GetSortFarthestFirst() { return bSortFarthestFirst; }
+    bool GetSortDistanceFromTarget() { return bSortDistanceFromTarget; }
+    bool GetHideCover() { return bHideCover; }
+    NiPoint3 & GetDistanceProjectionVector() { return DistanceProjectionVector; }
+    NiPoint3 & GetActorLocation() { return ActorLocation; }
 protected:
     NiPoint3 Threat;  // 0x140
     float fMaxCoverDistance;  // 0x14c
@@ -66,7 +74,7 @@ protected:
 
 class PathingCoverLocation : public BSPathingLocation {
 public:
-    virtual ~PathingCoverLocation();
+    virtual ~PathingCoverLocation() {}
     virtual void Read(BSPathingStreamRead & aStream);
     virtual void Write(BSPathingStreamWrite & aStream) const;
     PathingCoverLocation(const NiPoint3 & aLocation, const BSNavmeshInfo * apNavMeshInfo, unsigned short ausTriangleIndex);
@@ -75,7 +83,17 @@ public:
     PathingCoverLocation(TESObjectREFR * apRef);
     PathingCoverLocation(const BSPathingLocation & apRef);
     PathingCoverLocation();
-    void SetEdgeOrientation(const NiPoint3 & aLeftVertex, const NiPoint3 & aRightVertex, const NiPoint3 & aDirection);
+    void SetEdgeOrientation(const NiPoint3 & aLeftVertex, const NiPoint3 & aRightVertex, const NiPoint3 & aDirection) {
+        LeftVertex.x = aLeftVertex.x;
+        LeftVertex.y = aLeftVertex.y;
+        LeftVertex.z = aLeftVertex.z;
+        RightVertex.x = aRightVertex.x;
+        RightVertex.y = aRightVertex.y;
+        RightVertex.z = aRightVertex.z;
+        EdgeDirection.x = aDirection.x;
+        EdgeDirection.y = aDirection.y;
+        EdgeDirection.z = aDirection.z;
+    }
     void SetCoverData(unsigned short aiCoverVal, unsigned short aiStandVal, unsigned short aiCrouchVal, bool abLeftOpen, bool abRightOpen, unsigned char acEdge);
     PathingCoverLocation & operator=(const PathingCoverLocation & aLoc);
     unsigned char GetHeight();

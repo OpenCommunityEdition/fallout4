@@ -30,7 +30,7 @@ public:
         State_Finished,
     };
     virtual void Execute() = 0;
-    virtual void OnAbandon(bool);
+    virtual void OnAbandon(bool) {}
     Task(Scaleform::GFx::Task::TaskId);
     virtual ~Task();
     Scaleform::GFx::Task::TaskId GetTaskId() const;

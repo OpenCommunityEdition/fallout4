@@ -2,17 +2,17 @@
 
 struct StaticAvoidNode;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindCloseAvoidNode {
 private:
-    FindCloseAvoidNode(const `anonymous-namespace'::FindCloseAvoidNode &);
+    FindCloseAvoidNode(const FindCloseAvoidNode &);
 public:
     FindCloseAvoidNode(float);
     bool operator()(const StaticAvoidNode &, const StaticAvoidNode &) const;
 private:
-    const `anonymous-namespace'::FindCloseAvoidNode & operator=(const `anonymous-namespace'::FindCloseAvoidNode &);
+    const FindCloseAvoidNode & operator=(const FindCloseAvoidNode &);
     const float fSqrTolerance;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/source/behavior/behavior/condition/hkbcondition.h"
+#include "havok/source/behavior/behavior/utils/hkbcompiledexpressionset.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
 class hkClass;
@@ -11,15 +12,10 @@ struct hkInternalClassMember;
 
 class hkbExpressionCondition : public hkbCondition {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbExpressionCondition);
     static const hkClass & staticClass();
-    hkbExpressionCondition(hkFinishLoadedObjectFlag);
-    hkbExpressionCondition();
+    hkbExpressionCondition(hkFinishLoadedObjectFlag flag) : hkbCondition(flag), m_expression(flag), m_compiledExpressionSet(flag) {}
+    hkbExpressionCondition() {}
     virtual ~hkbExpressionCondition();
     virtual bool isTrue(const hkbContext &) const;
     void compile(const hkbContext &);

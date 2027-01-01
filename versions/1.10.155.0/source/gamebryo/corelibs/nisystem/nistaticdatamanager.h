@@ -6,12 +6,12 @@ class NiStaticDataManager {
 public:
     typedef void (*InitFunction)();
     typedef void (*ShutdownFunction)();
-    static void Init(const NiInitOptions * pkOptions);
+    static void Init(const NiInitOptions *pkOptions);
     static void Shutdown();
     static void SetRootLibrary(void (*pfnInit)(), void (*pfnShutdown)());
     static void AddLibrary(void (*pfnInit)(), void (*pfnShutdown)());
     static void RemoveLibrary(void (*pfnInit)(), void (*pfnShutdown)());
-    static const NiInitOptions * GetInitOptions();
+    static const NiInitOptions *GetInitOptions();
 private:
     static void (*ms_pfnRootInitFunction)();
     static void (*ms_pfnRootShutdownFunction)();
@@ -21,5 +21,7 @@ private:
     static bool ms_bAutoCreatedInitOptions;
     static bool ms_bInitialized;
 public:
-    static const NiInitOptions * ms_pkInitOptions;
+    static const NiInitOptions *ms_pkInitOptions;
 };
+
+#include "gamebryo/corelibs/nisystem/nistaticdatamanager.inl"

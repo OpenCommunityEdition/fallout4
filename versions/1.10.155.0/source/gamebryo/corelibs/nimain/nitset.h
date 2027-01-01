@@ -1,48 +1,55 @@
 #pragma once
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 
-template <class T, class U> class NiTSet;
-template <class T> class NiTMallocInterface;
-template <class T> class NiTNewInterface;
-
-template <class T, class U>
+// An unordered array without empty elements.
+template <class T, class TAlloc>
 class NiTSet {
-    NiTSet(const NiTSet<T, U> & uiInitialSize);
 public:
-    NiTSet(unsigned int uiInitialSize);
+    NiTSet(unsigned int uiInitialSize = 0);
     ~NiTSet();
+
     unsigned int GetSize() const;
-    T * GetBase() const;
-    T & GetAt(unsigned int uiIndex);
-    const T & GetAt(unsigned int uiIndex) const;
-    void Add(const T & element);
-    void AddUnique(const T & element);
+    T *GetBase() const;
+
+    const T &GetAt(unsigned int uiIndex) const;
+    T &GetAt(unsigned int uiIndex);
+
+    void Add(const T &element);
+    void AddUnique(const T &element);
+    int Find(const T &element) const;
+
+    // RemoveAt puts the last element in the place of the removed one, OrderedRemoveAt keeps the order.
     void RemoveAt(unsigned int uiIndex);
     void OrderedRemoveAt(unsigned int uiIndex);
-    bool Remove(const T &);
-    bool OrderedRemove(const T &);
-    void ReplaceAt(unsigned int, const T &);
+    bool Remove(const T &element);
+    bool OrderedRemove(const T &element);
+    void ReplaceAt(unsigned int uiIndex, const T &element);
     void RemoveAll();
+
+    void Realloc();
+
 protected:
     void Realloc(unsigned int uiNewSize);
-public:
-    void Realloc();
-    int Find(const T & element) const;
-private:
-    NiTSet<T, U> & operator=(const NiTSet<T, U> &);
-protected:
-    T * m_pBase;
+
+    T *m_pBase;
     unsigned int m_uiAlloced;
     unsigned int m_uiUsed;
+
+private:
+    NiTSet(const NiTSet<T, TAlloc> &);
+    NiTSet<T, TAlloc> &operator=(const NiTSet<T, TAlloc> &);
 };
 
 template <class T>
 class NiTObjectSet : public NiTSet<T, NiTNewInterface<T> > {
 public:
-    NiTObjectSet(unsigned int uiInitialSize);
+    NiTObjectSet(unsigned int uiInitialSize = 0);
 };
 
 template <class T>
 class NiTPrimitiveSet : public NiTSet<T, NiTMallocInterface<T> > {
 public:
-    NiTPrimitiveSet(unsigned int uiInitialSize);
+    NiTPrimitiveSet(unsigned int uiInitialSize = 0);
 };
+
+#include "gamebryo/corelibs/nimain/nitset.inl"

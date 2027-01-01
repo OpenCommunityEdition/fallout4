@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbHandle_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbHandle_DefaultStruct {
     short m_animationBoneIndex;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

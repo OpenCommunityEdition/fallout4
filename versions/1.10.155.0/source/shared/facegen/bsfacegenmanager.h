@@ -6,6 +6,7 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"

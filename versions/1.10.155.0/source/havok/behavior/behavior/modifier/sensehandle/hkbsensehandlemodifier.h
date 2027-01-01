@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -38,14 +39,9 @@ public:
         SENSE_IN_GIVEN_LOCAL_FRAME_GROUP,
     };
     struct Range {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Range);
         static const hkClass & staticClass();
-        Range(hkFinishLoadedObjectFlag);
+        Range(hkFinishLoadedObjectFlag flag) : m_event(flag) {}
         Range();
         static const hkInternalClassMember Members[0];
         hkbEventProperty m_event;  // 0x0
@@ -53,14 +49,13 @@ public:
         float m_maxDistance;  // 0x14
         hkBool m_ignoreHandle;  // 0x18
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSenseHandleModifier);
     static const hkClass & staticClass();
-    hkbSenseHandleModifier(hkFinishLoadedObjectFlag);
+
+    hkbSenseHandleModifier(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_handle(flag), m_ranges(flag), m_handleOut(flag), m_handleIn(flag), m_localFrameName(flag),
+          m_sensorLocalFrameName(flag) {}
+
 protected:
     hkbSenseHandleModifier(const hkbSenseHandleModifier &);
 public:

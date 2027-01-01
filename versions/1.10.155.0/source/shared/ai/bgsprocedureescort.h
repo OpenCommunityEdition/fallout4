@@ -29,7 +29,9 @@ template <class T, class U> class BSTArray;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <int T, int U> class BSUntypedPointerHandle;
 
-class BGSProcedureEscort : public BGSProcedureTyped<BGSProcedureBase, &kProcedureEscortParamTypes> {
+extern const BGSProcedureParamInfo kProcedureEscortParamTypes[];
+
+class BGSProcedureEscort : public BGSProcedureTyped<BGSProcedureBase, kProcedureEscortParamTypes> {
 public:
     BGSProcedureEscort();
     virtual ~BGSProcedureEscort();

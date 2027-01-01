@@ -54,7 +54,7 @@ public:
     virtual ~LogState();
     void LogMessageByType(Scaleform::LogMessageId, const char *, ...);
     Scaleform::Log * GetLog() const;
-    bool IsLogNotNull() const;
+    bool IsLogNotNull() const { return true; }
 private:
     Scaleform::Ptr<Scaleform::Log> pLog;  // 0x20
 };

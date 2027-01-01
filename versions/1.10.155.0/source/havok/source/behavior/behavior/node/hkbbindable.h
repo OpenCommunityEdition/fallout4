@@ -1,6 +1,8 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/variables/hkbvariablebindingset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 
@@ -18,42 +20,27 @@ class hkbBindableCollector {
 public:
     virtual void collectBindable(hkbBindable *) = 0;
     virtual ~hkbBindableCollector();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBindableCollector);
 };
 
 class hkbBindable : public hkReferencedObject {
 public:
     class CacheBindablesCollector : public hkbBindableCollector {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(CacheBindablesCollector);
         virtual void collectBindable(hkbBindable *);
         hkbBindable * m_rootBindable;  // 0x8
     };
     virtual void collectBindables(hkbBindableCollector &);
     virtual unsigned int copyVariablesToMembers(hkbSyncVariableSetup &, hkbBehaviorGraph &, bool);
     virtual void copyVariableToEnable(hkbSyncVariableSetup &, hkbBehaviorGraph &);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBindable);
     static const hkClass & staticClass();
-    hkbBindable(hkFinishLoadedObjectFlag);
+    hkbBindable(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_variableBindingSet(flag), m_cachedBindables(flag) {}
 protected:
     hkbBindable(const hkbBindable &);
 public:
-    hkbBindable();
+    hkbBindable() : m_areBindablesCached(false), m_hasEnableChanged(false) {}
     virtual ~hkbBindable();
     void setVariableBindings(hkbVariableBindingSet *);
     hkbVariableBindingSet * getVariableBindings() const;

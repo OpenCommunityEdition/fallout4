@@ -159,14 +159,17 @@ enum ImageUse {
 
 class Palette {
 public:
-    bool HasAlpha() const;
-    unsigned int GetColorCount() const;
+    bool HasAlpha() const { return HasAlphaFlag; }
+    unsigned int GetColorCount() const { return ColorCount; }
     const Scaleform::Render::Color * GetColors() const;
     const Scaleform::Render::Color & operator[](unsigned int) const;
     Scaleform::Render::Color & operator[](unsigned int);
-    void AddRef();
+    void AddRef() { RefCount++; }
     void Release();
-    bool operator==(const Scaleform::Render::Palette &) const;
+    bool operator==(const Palette &other) const {
+        return ColorCount == other.ColorCount && HasAlphaFlag == other.HasAlphaFlag &&
+               memcmp(Colors, other.Colors, sizeof(Color) * ColorCount) == 0;
+    }
     bool operator!=(const Scaleform::Render::Palette &) const;
     static Scaleform::Render::Palette * Create(unsigned int, bool, Scaleform::MemoryHeap *);
 private:
@@ -199,17 +202,17 @@ public:
     void GetPlane(unsigned int, Scaleform::Render::ImagePlane *) const;
     const Scaleform::Render::ImagePlane & GetPlaneRef(unsigned int) const;
     Scaleform::Render::ImagePlane & GetPlaneRef(unsigned int);
-    unsigned int GetMipLevelCount() const;
+    unsigned int GetMipLevelCount() const { return LevelCount; }
     void GetMipLevelPlane(unsigned int, unsigned int, Scaleform::Render::ImagePlane *) const;
-    Scaleform::Render::ImageFormat GetFormat() const;
+    Scaleform::Render::ImageFormat GetFormat() const { return Format; }
     Scaleform::Render::ImageFormat GetFormatNoConv() const;
     bool IsCompressed() const;
     bool IsHWSpecific() const;
-    bool HasSeparateMipmaps() const;
-    unsigned int GetBitsPerPixel() const;
-    unsigned __int64 GetPitch() const;
-    unsigned long GetWidth() const;
-    unsigned long GetHeight() const;
+    bool HasSeparateMipmaps() const { return Flags & 1; }
+    unsigned int GetBitsPerPixel() const { return GetFormatBitsPerPixel(Format, 0); }
+    unsigned __int64 GetPitch() const { return pPlanes->Pitch; }
+    unsigned long GetWidth() const { return pPlanes->Width; }
+    unsigned long GetHeight() const { return pPlanes->Height; }
     Scaleform::Render::Size<unsigned long> GetSize() const;
     unsigned char * GetDataPtr() const;
     const unsigned char * GetScanline(unsigned int) const;
@@ -246,7 +249,7 @@ private:
 class ImageSwizzler {
 public:
     virtual ~ImageSwizzler();
-    virtual void Initialize(Scaleform::Render::ImageSwizzlerContext &);
+    virtual void Initialize(Scaleform::Render::ImageSwizzlerContext &) {}
     virtual void CacheScanline(Scaleform::Render::ImageSwizzlerContext &, unsigned int);
     virtual void SetPixelInScanline(Scaleform::Render::ImageSwizzlerContext &, unsigned int, Scaleform::Render::Color);
     virtual void SetPixelInScanline(Scaleform::Render::ImageSwizzlerContext &, unsigned int, unsigned long);
@@ -328,14 +331,14 @@ public:
     virtual void ApplyTexture(unsigned int, const Scaleform::Render::ImageFillMode &) = 0;
     virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int);
     virtual bool Unmap();
-    virtual bool UpdateRenderTargetData(Scaleform::Render::RenderTargetData *, Scaleform::Render::HAL *);
-    virtual bool UpdateStagingData(Scaleform::Render::RenderTargetData *);
+    virtual bool UpdateRenderTargetData(Scaleform::Render::RenderTargetData *, Scaleform::Render::HAL *) { return false; }
+    virtual bool UpdateStagingData(Scaleform::Render::RenderTargetData *) { return false; }
     virtual bool Update(const Scaleform::Render::Texture::UpdateDesc *, unsigned int, unsigned int) = 0;
     virtual bool Update();
     virtual unsigned __int64 GetBytes(int *) const;
 protected:
     virtual void computeUpdateConvertRescaleFlags(bool, bool, Scaleform::Render::ImageFormat, Scaleform::Render::ResizeImageType &, Scaleform::Render::ImageFormat &, bool &) = 0;
-    virtual void uploadImage(Scaleform::Render::ImageData *);
+    virtual void uploadImage(Scaleform::Render::ImageData *) {}
 public:
     Texture(Scaleform::Render::TextureManagerLocks *, const Scaleform::Render::Size<unsigned long> &, unsigned char, unsigned short, Scaleform::Render::ImageBase *, const Scaleform::Render::TextureFormat *);
     virtual ~Texture();
@@ -343,7 +346,7 @@ public:
     Scaleform::Render::Size<unsigned long> GetSize() const;
     unsigned int GetMipmapCount() const;
     unsigned int GetPlaneCount() const;
-    unsigned int GetTextureStageCount() const;
+    unsigned int GetTextureStageCount() const { return TextureCount; }
 protected:
     Scaleform::Ptr<Scaleform::Render::TextureManagerLocks> pManagerLocks;  // 0x20
 public:
@@ -378,7 +381,7 @@ public:
 
 class ImageUpdate : public Scaleform::RefCountBase<Scaleform::Render::ImageUpdate, 2> {
 public:
-    virtual void HandleUpdate(Scaleform::Render::TextureManager *);
+    virtual void HandleUpdate(Scaleform::Render::TextureManager *) {}
     ImageUpdate(Scaleform::Render::Image *);
     Scaleform::Render::Image * GetImage();
 protected:
@@ -407,11 +410,13 @@ public:
     typedef Scaleform::List<Scaleform::Render::Texture, Scaleform::Render::Texture> TextureList;
     typedef Scaleform::List<Scaleform::Render::DepthStencilSurface, Scaleform::Render::DepthStencilSurface> DepthStencilList;
     virtual Scaleform::Render::Texture * CreateTexture(Scaleform::Render::ImageFormat, unsigned int, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::Render::ImageBase *, Scaleform::Render::MemoryManager *) = 0;
-    virtual unsigned int GetTextureFormatSupport() const;
+    virtual unsigned int GetTextureFormatSupport() const { return 0; }
     virtual unsigned int GetTextureUseCaps(Scaleform::Render::ImageFormat) = 0;
-    virtual bool IsNonPow2Supported(Scaleform::Render::ImageFormat, unsigned short);
+    virtual bool IsNonPow2Supported(Scaleform::Render::ImageFormat, unsigned short) { return true; }
     virtual Scaleform::Render::DepthStencilSurface * CreateDepthStencilSurface(const Scaleform::Render::Size<unsigned long> &, Scaleform::Render::MemoryManager *) = 0;
-    virtual Scaleform::Render::DepthStencilBuffer * CreateDSBuffer(const Scaleform::Render::Size<unsigned long> & size, Scaleform::Render::MemoryManager * manager);
+    virtual Scaleform::Render::DepthStencilBuffer * CreateDSBuffer(const Scaleform::Render::Size<unsigned long> & size, Scaleform::Render::MemoryManager * manager) {
+        return 0;
+    }
     virtual bool CanCreateTextureCurrentThread() const;
     virtual void ProcessQueues();
     virtual void BeginFrame();
@@ -422,10 +427,10 @@ public:
     virtual bool IsDrawableImageFormat(Scaleform::Render::ImageFormat) const;
     virtual Scaleform::Render::ImageSwizzler & GetImageSwizzler() const;
 protected:
-    virtual void processTextureKillList();
-    virtual void processInitTextures();
+    virtual void processTextureKillList() {}
+    virtual void processInitTextures() {}
     virtual const Scaleform::Render::TextureFormat * getTextureFormat(Scaleform::Render::ImageFormat) const;
-    virtual bool isScanlineCompatible(const Scaleform::Render::TextureFormat *);
+    virtual bool isScanlineCompatible(const Scaleform::Render::TextureFormat *) { return true; }
     virtual Scaleform::Render::MappedTextureBase * mapTexture(Scaleform::Render::Texture *, unsigned int, unsigned int);
     virtual Scaleform::Render::MappedTextureBase * mapTexture(Scaleform::Render::Texture * p);
     virtual void unmapTexture(Scaleform::Render::Texture *, bool);
@@ -438,8 +443,8 @@ public:
     virtual void UpdateImage(Scaleform::Render::Image *);
     Scaleform::Render::TextureCache * GetTextureCache() const;
 protected:
-    Scaleform::Render::TextureManager * getThis();
-    void processImageUpdates();
+    Scaleform::Render::TextureManager * getThis() { return this; }
+    void processImageUpdates() { ImageUpdates.ProcessUpdates(this); }
     const Scaleform::Render::TextureFormat * precreateTexture(Scaleform::Render::ImageFormat, unsigned int, Scaleform::Render::ImageBase *);
     Scaleform::Render::Texture * postCreateTexture(Scaleform::Render::Texture *, unsigned int);
     Scaleform::Render::DepthStencilSurface * postCreateDepthStencilSurface(Scaleform::Render::DepthStencilSurface *);
@@ -457,6 +462,9 @@ protected:
 
 class ImageBase : public Scaleform::RefCountBaseV<Scaleform::Render::Image, 3> {
 public:
+    // Converts a line of pixels while it is copied.
+    typedef void (*CopyScanlineFunc)(unsigned char *pdest, const unsigned char *psrc, unsigned __int64 size, Palette *ppal, void *arg);
+
     enum ImageType {
         Type_ImageBase,
         Type_Image,
@@ -468,14 +476,16 @@ public:
         Type_Other,
     };
     typedef void (*CopyScanlineFunc)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *);
-    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
+    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const { return Type_ImageBase; }
     virtual Scaleform::Render::ImageFormat GetFormat() const = 0;
     virtual Scaleform::Render::Size<unsigned long> GetSize() const = 0;
     virtual Scaleform::Render::Rect<unsigned long> GetRect() const;
     virtual unsigned int GetMipmapCount() const = 0;
-    virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
+    virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const {
+        return false;
+    }
     virtual Scaleform::Render::Image * GetAsImage() = 0;
-    virtual bool IsDelegate() const;
+    virtual bool IsDelegate() const { return false; }
     Scaleform::Render::ImageFormat GetFormatNoConv() const;
     static void CopyScanlineDefault(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *);
 };
@@ -493,15 +503,15 @@ public:
     virtual void GetMatrix(Scaleform::Render::Matrix2x4<float> *) const;
     virtual void SetMatrixInverse(const Scaleform::Render::Matrix2x4<float> &, Scaleform::MemoryHeap *);
     virtual bool GetMatrixInverse(Scaleform::Render::Matrix2x4<float> *) const;
-    virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int);
-    virtual bool Unmap();
+    virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int) { return false; }
+    virtual bool Unmap() { return false; }
     virtual bool Update();
     virtual bool Update(Scaleform::Render::ImageUpdate *);
-    virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *);
+    virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *) { return pTexture.Value; }
     virtual void GetUVGenMatrix(Scaleform::Render::Matrix2x4<float> *, Scaleform::Render::TextureManager *);
     virtual void GetUVNormMatrix(Scaleform::Render::Matrix2x4<float> *, Scaleform::Render::TextureManager *);
     virtual void TextureLost(Scaleform::Render::Image::TextureLossReason);
-    virtual Scaleform::Render::MemoryBufferImage * GetAsMemoryImage();
+    virtual Scaleform::Render::MemoryBufferImage * GetAsMemoryImage() { return 0; }
 protected:
     void releaseTexture();
     void initTexture_NoAddRef(Scaleform::Render::Texture *);
@@ -509,11 +519,13 @@ public:
     Image(Scaleform::Render::Texture *, Scaleform::Render::ImageUpdateSync *);
     virtual ~Image();
     static Scaleform::Render::Image * Create(Scaleform::Render::ImageFormat, unsigned int, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::MemoryHeap *, Scaleform::Render::TextureManager *, Scaleform::Render::ImageUpdateSync *);
-    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
+    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const { return Scaleform::Render::ImageBase::Type_Image; }
     virtual Scaleform::Render::ImageFormat GetFormat() const = 0;
     virtual Scaleform::Render::Size<unsigned long> GetSize() const = 0;
     virtual Scaleform::Render::Rect<unsigned long> GetRect() const;
-    virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
+    virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const {
+        return false;
+    }
 protected:
     Scaleform::AtomicPtr<Scaleform::Render::Texture> pTexture;  // 0x10
     Scaleform::Render::ImageUpdateSync * pUpdateSync;  // 0x18
@@ -547,7 +559,7 @@ public:
     virtual bool Update();
     virtual Scaleform::Render::Image * GetAsImage();
     virtual Scaleform::Render::MemoryBufferImage * GetAsMemoryImage();
-    virtual bool IsDelegate() const;
+    virtual bool IsDelegate() const { return true; }
     Scaleform::Ptr<Scaleform::Render::Image> pImage;  // 0x28
 };
 
@@ -593,11 +605,11 @@ public:
     static Scaleform::Render::RawImage * Create(Scaleform::Render::ImageFormat, unsigned int, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::MemoryHeap *, Scaleform::Render::ImageUpdateSync *);
     bool GetImageData(Scaleform::Render::ImageData *);
     void SetImageData(Scaleform::Render::ImageData *);
-    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
-    virtual Scaleform::Render::ImageFormat GetFormat() const;
-    virtual unsigned int GetUse() const;
+    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const { return Scaleform::Render::ImageBase::Type_RawImage; }
+    virtual Scaleform::Render::ImageFormat GetFormat() const { return Data.Format; }
+    virtual unsigned int GetUse() const { return Data.Use; }
     virtual Scaleform::Render::Size<unsigned long> GetSize() const;
-    virtual unsigned int GetMipmapCount() const;
+    virtual unsigned int GetMipmapCount() const { return Data.LevelCount; }
     virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int);
     virtual bool Unmap();
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
@@ -611,9 +623,9 @@ class TextureImage : public Scaleform::Render::Image {
 public:
     TextureImage(Scaleform::Render::ImageFormat, const Scaleform::Render::Size<unsigned long> &, unsigned int, Scaleform::Render::Texture *, Scaleform::Render::ImageUpdateSync *);
     void RefreshCachedFormat();
-    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
-    virtual Scaleform::Render::ImageFormat GetFormat() const;
-    virtual unsigned int GetUse() const;
+    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const { return Scaleform::Render::ImageBase::Type_TextureImage; }
+    virtual Scaleform::Render::ImageFormat GetFormat() const { return Format; }
+    virtual unsigned int GetUse() const { return Use; }
     virtual Scaleform::Render::Size<unsigned long> GetSize() const;
     virtual unsigned int GetMipmapCount() const;
     virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int);
@@ -629,15 +641,15 @@ private:
 class SubImage : public Scaleform::Render::Image {
 public:
     SubImage(Scaleform::Render::Image *, const Scaleform::Render::Rect<unsigned long> &);
-    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const;
+    virtual Scaleform::Render::ImageBase::ImageType GetImageType() const { return Scaleform::Render::ImageBase::Type_SubImage; }
     virtual Scaleform::Render::ImageFormat GetFormat() const;
     virtual unsigned int GetUse() const;
     virtual Scaleform::Render::Size<unsigned long> GetSize() const;
     virtual unsigned int GetMipmapCount() const;
     virtual Scaleform::Render::Rect<unsigned long> GetRect() const;
     virtual bool GetMatrixInverse(Scaleform::Render::Matrix2x4<float> *) const;
-    virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int);
-    virtual bool Unmap();
+    virtual bool Map(Scaleform::Render::ImageData *, unsigned int, unsigned int) { return false; }
+    virtual bool Unmap() { return false; }
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
     virtual Scaleform::Render::Texture * GetTexture(Scaleform::Render::TextureManager *);
     virtual void TextureLost(Scaleform::Render::Image::TextureLossReason);
@@ -675,7 +687,7 @@ struct ImageFillMode {
     ImageFillMode(Scaleform::Render::WrapMode, Scaleform::Render::SampleMode);
     ImageFillMode();
     void operator=(const Scaleform::Render::ImageFillMode &);
-    bool operator==(const Scaleform::Render::ImageFillMode &) const;
+    bool operator==(const ImageFillMode &other) const { return Fill == other.Fill; }
     bool operator!=(const Scaleform::Render::ImageFillMode &) const;
     void Set(Scaleform::Render::WrapMode, Scaleform::Render::SampleMode);
     Scaleform::Render::WrapMode GetWrapMode() const;
@@ -688,8 +700,8 @@ struct ImageFillMode {
 struct TextureFormat : public Scaleform::NewOverrideBase<72> {
     virtual ~TextureFormat();
     virtual Scaleform::Render::ImageFormat GetImageFormat() const = 0;
-    virtual void (*GetScanlineCopyFn())(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *) const = 0;
-    virtual void (*GetScanlineUncopyFn())(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *) const;
+    virtual ImageBase::CopyScanlineFunc GetScanlineCopyFn() const = 0;
+    virtual ImageBase::CopyScanlineFunc GetScanlineUncopyFn() const { return 0; }
     unsigned int GetPlaneCount() const;
 };
 

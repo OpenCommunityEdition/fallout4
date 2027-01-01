@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hknpCharacterProxyCinfo_DefaultStruct {
     typedef signed char _hkBool;
@@ -11,17 +11,17 @@ struct hknpCharacterProxyCinfo_DefaultStruct {
     typedef float _hkQsTransform[12];
     typedef float _hkMatrix4[16];
     typedef float _hkTransform[16];
-    int s_defaultOffsets[22];  // 0x0
-    float m_dynamicFriction;  // 0x58
-    float m_keepContactTolerance;  // 0x5c
-    float m_keepDistance;  // 0x60
-    float m_contactAngleSensitivity;  // 0x64
-    unsigned int m_userPlanes;  // 0x68
-    float m_maxCharacterSpeedForSolver;  // 0x6c
-    float m_characterStrength;  // 0x70
-    float m_maxSlope;  // 0x74
-    float m_penetrationRecoverySpeed;  // 0x78
-    int m_maxCastIterations;  // 0x7c
+    int s_defaultOffsets[22];
+    float m_dynamicFriction;
+    float m_keepContactTolerance;
+    float m_keepDistance;
+    float m_contactAngleSensitivity;
+    unsigned int m_userPlanes;
+    float m_maxCharacterSpeedForSolver;
+    float m_characterStrength;
+    float m_maxSlope;
+    float m_penetrationRecoverySpeed;
+    int m_maxCastIterations;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

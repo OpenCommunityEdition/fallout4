@@ -14,17 +14,17 @@ public:
 class BSAnimNoteListener {
 public:
     struct BSAnimReceiverType {
-        BSAnimReceiverType(BSAnimNote::AnimNoteType aeNoteType, IBSAnimNoteReceiver * apReceiver);
-        BSAnimNote::AnimNoteType eNoteType;  // 0x0
-        IBSAnimNoteReceiver * pReceiver;  // 0x8
+        BSAnimReceiverType(BSAnimNote::AnimNoteType aeNoteType, IBSAnimNoteReceiver *apReceiver);
+        BSAnimNote::AnimNoteType eNoteType;
+        IBSAnimNoteReceiver *pReceiver;
     };
     BSAnimNoteListener();
     ~BSAnimNoteListener();
-    bool Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver * apReceiver);
-    bool Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver * apReceiver);
+    bool Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver *apReceiver);
+    bool Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver *apReceiver);
     bool UnregisterAll();
-    void Update(BSAnimNote * apNote);
+    void Update(BSAnimNote *apNote);
 protected:
-    int Registered(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver * apReceiver);
-    NiTPrimitiveArray<BSAnimNoteListener::BSAnimReceiverType *> ReceiverA;  // 0x0
+    int Registered(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver *apReceiver);
+    NiTPrimitiveArray<BSAnimReceiverType *> ReceiverA;
 };

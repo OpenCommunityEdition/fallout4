@@ -9,7 +9,7 @@ class InputEvent;
 template <class T, int U> class DynamicMemoryManagementPol;
 template <class T> struct BSTSingletonSDMOpStaticBuffer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class ConsoleLogPrinter : public IStringForwarder {
 public:
@@ -69,7 +69,7 @@ protected:
     virtual void PerformInputProcessing(const InputEvent *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace ConsoleUtils {
 

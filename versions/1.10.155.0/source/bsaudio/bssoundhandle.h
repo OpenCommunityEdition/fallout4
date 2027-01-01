@@ -48,7 +48,7 @@ public:
     bool IsReady() const;
     bool SetPosition(const NiPoint3 & arPos);
     bool SetBeamEnd(const NiPoint3 & arPos);
-    unsigned int GetID() const;
+    unsigned int GetID() const { return iSoundID; }
     void SetObjectToFollow(NiAVObject * apObj);
     void ClearFollowedObject();
     void Seek(unsigned __int64 aiMilliseconds);
@@ -62,7 +62,7 @@ public:
     bool FadeInPlay(unsigned short ausMilliseconds);
     bool FadeOutAndRelease(unsigned short ausMilliseconds);
     void SetPriority(unsigned char aiPriority);
-    void SetAssumeSuccess(bool abAssumeSuccess);
+    void SetAssumeSuccess(bool abAssumeSuccess) { bAssumeSuccess = abAssumeSuccess; }
     void CloneState(unsigned int auiIDToClone);
     BSSoundHandle::ASSUMED_STATE QState() const;
     bool operator==(unsigned int) const;

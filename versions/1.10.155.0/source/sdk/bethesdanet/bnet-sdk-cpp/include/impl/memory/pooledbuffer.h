@@ -7,26 +7,26 @@ namespace bnet {
 namespace _impl {
 
 class PooledBuffer {
-    PooledBuffer(const bnet::_impl::PooledBuffer &);
+    PooledBuffer(const _impl::PooledBuffer &);
 public:
-    PooledBuffer(bnet::_impl::PooledBuffer &&);
-    PooledBuffer(bnet::_impl::IPool *);
+    PooledBuffer(_impl::PooledBuffer &&);
+    PooledBuffer(_impl::IPool *);
     ~PooledBuffer();
 private:
-    bnet::_impl::PooledBuffer & operator=(const bnet::_impl::PooledBuffer &);
+    _impl::PooledBuffer &operator=(const _impl::PooledBuffer &);
 public:
-    bnet::_impl::PooledBuffer & operator=(bnet::_impl::PooledBuffer &&);
-    unsigned char * get() const;
+    _impl::PooledBuffer &operator=(_impl::PooledBuffer &&);
+    unsigned char *get() const { return m_buffer; }
     unsigned __int64 size() const;
     void resize(unsigned __int64);
     void invalidate();
 private:
     void clear();
-    bnet::_impl::IPool * m_pool;  // 0x0
-    unsigned char * m_buffer;  // 0x8
-    unsigned __int64 m_size;  // 0x10
-    unsigned __int64 m_allocatedSize;  // 0x18
-    bool m_usingPool;  // 0x20
+    _impl::IPool *m_pool;
+    unsigned char *m_buffer;
+    unsigned __int64 m_size;
+    unsigned __int64 m_allocatedSize;
+    bool m_usingPool;
 };
 
 }  // namespace _impl

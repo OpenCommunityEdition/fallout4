@@ -1,7 +1,9 @@
 #pragma once
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboyobject.h"
 
 class BGSPerk;
 class BSFixedString;
@@ -20,6 +22,13 @@ private:
     PipboyPerksData(const PipboyPerksData &);
 public:
     PipboyPerksData(PipboyThrottleManager & arThrottleManager, PipboyArray & arPerkChains);
+
+    template <class Functor>
+    void ForEachPerkChain(const Functor &arFunc) const {
+        for (unsigned int i = 0; i < rPerkChains.GetSize(); ++i)
+            arFunc(rPerkChains.GetElement<PipboyObject>(i));
+    }
+
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();

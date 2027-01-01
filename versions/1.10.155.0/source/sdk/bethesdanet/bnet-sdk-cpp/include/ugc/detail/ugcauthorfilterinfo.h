@@ -1,21 +1,21 @@
 #pragma once
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/fixedstring.h"
 
-namespace bnet { namespace _impl { template <class T> class StdAllocator; }}
-
 namespace bnet {
 
 namespace _detail {
 
 class UgcAuthorFilterInfo {
 public:
-    UgcAuthorFilterInfo();
-    void SetAuthorName(const char * authorName);
+    UgcAuthorFilterInfo() {  }
+    void SetAuthorName(const char *authorName) {
+        m_authorName = authorName;
+    }
     bool IsAuthorNameSet() const;
 protected:
-    ~UgcAuthorFilterInfo();
+    ~UgcAuthorFilterInfo() {  }
 private:
-    bnet::_impl::FixedString<64, 1, 1, bnet::_impl::StdAllocator<char> > m_authorName;  // 0x0
+    _impl::FixedString<64> m_authorName;
 };
 
 }  // namespace _detail

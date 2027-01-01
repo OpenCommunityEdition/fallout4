@@ -18,6 +18,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_events {
+
+extern const Scaleform::GFx::AS3::TypeInfo EventTI;
+
+}  // namespace fl_events
+
 namespace Instances {
 
 namespace fl_events {
@@ -43,11 +49,11 @@ public:
     typedef Scaleform::GFx::AS3::Classes::fl_events::Event ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::Event TraitsType;
 protected:
-    virtual const char * GetEventName() const;
+    virtual const char * GetEventName() const { return "Event"; }
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
 public:
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> Clone() const;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_events::EventTI; }
 protected:
     Event(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);

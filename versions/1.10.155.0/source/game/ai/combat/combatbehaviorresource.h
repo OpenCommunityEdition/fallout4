@@ -37,12 +37,12 @@ public:
     CombatBehaviorThread * QCurrentThread() const;
     unsigned int QCurrentPriority() const;
     unsigned int ChangePriority(const CombatBehaviorThread & arThread, unsigned int auiPriority);
-    CombatBehaviorThread * QOwner() const;
+    CombatBehaviorThread * QOwner() const { return pOwner; }
     void SetOwner(CombatBehaviorThread * apThread);
     void ClearOwner(CombatBehaviorThread * apThread);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer);
     void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    const BSFixedString & QID() const;
+    const BSFixedString & QID() const { return ResourceID; }
 protected:
     CombatBehaviorController * pController;  // 0x10
     BSFixedString ResourceID;  // 0x18

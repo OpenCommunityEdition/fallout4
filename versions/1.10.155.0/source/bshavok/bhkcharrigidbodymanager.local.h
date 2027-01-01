@@ -1,7 +1,7 @@
 #pragma once
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bshavok/bhkcharrigidbodymanager.h"
-#include "havok/source/common/base/thread/task/hktask.h"
+#include "havok/common/base/thread/task/hktask.h"
 
 class BSTArrayHeapAllocator;
 class bhkCharRigidBodyController;
@@ -11,7 +11,7 @@ class hknpSolverData;
 template <class T, class U> class BSTArray;
 template <class T> class NiPointer;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class CharRigidBodyBetweenCollideAndSolveTask : public hkTask {
 public:
@@ -19,10 +19,10 @@ public:
     virtual void process();
     virtual void getName(hkStringBuf &, hkStringBuf *) const;
 private:
-    bhkCharRigidBodyController * pCharRigidBodyController;  // 0x10
-    hknpSolverData * pSolverData;  // 0x18
-    BSTArray<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> * pDeferredCommandsA;  // 0x20
-    BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> * pDeferredReleaseColObjs;  // 0x28
+    bhkCharRigidBodyController *pCharRigidBodyController;
+    hknpSolverData *pSolverData;
+    BSTArray<bhkCharRigidBodyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> *pDeferredCommandsA;
+    BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, BSTArrayHeapAllocator> *pDeferredReleaseColObjs;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

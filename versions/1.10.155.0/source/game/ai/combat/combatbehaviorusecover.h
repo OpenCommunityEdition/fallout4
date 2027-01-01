@@ -32,7 +32,7 @@ public:
     void LeaveCoverLocation();
     void EnteredCoverLocation(CombatCoverLocation * apCoverLocation);
     void ChangeCoverStance(ACTOR_STANCE aeNewStance, bool abDirection);
-    const NiPointer<CombatCoverLocation> & QCoverLocation() const;
+    const NiPointer<CombatCoverLocation> & QCoverLocation() const { return spCoverLocation; }
     float CalcChangeStanceChance() const;
     float CalcChangePositionChance() const;
     float CalcCoverAdvanceChance() const;
@@ -49,8 +49,8 @@ public:
     bool StartAttackFromCover();
     void StopAttackFromCover();
     void SetAttackFromCoverResult(bool abResult);
-    bool QAttackFromCoverFailed() const;
-    unsigned char QAttackFromCoverFailedCount() const;
+    bool QAttackFromCoverFailed() const { return ucAttackFromCoverFailedCount > 0; }
+    unsigned char QAttackFromCoverFailedCount() const { return ucAttackFromCoverFailedCount; }
     bool IsSuppressing() const;
     bool CheckSuppressiveFireAvailable() const;
     bool RequestSuppressiveFire(const NiPoint3 & arDestination, NiPointer<CombatSuppressiveFireBehavior> & arspBehavior) const;

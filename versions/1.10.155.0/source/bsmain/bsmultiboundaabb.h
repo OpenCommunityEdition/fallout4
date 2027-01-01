@@ -18,7 +18,7 @@ class NiTransform;
 class BSMultiBoundAABB : public BSMultiBoundShape {
 public:
     virtual bool IntersectPlane(const NiPlane & aPlane) const;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSMultiBoundAABB * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -34,10 +34,14 @@ public:
     BSMultiBoundAABB(const NiPoint3 & arCenter, const NiPoint3 & arHalfExtents);
     BSMultiBoundAABB();
     virtual BSMultiBoundShape::BSMBShapeType QType() const;
-    const NiPoint3A & QCenter() const;
-    const NiPoint3A & QHalfExtents() const;
+    const NiPoint3A & QCenter() const { return Center; }
+    const NiPoint3A & QHalfExtents() const { return HalfExtents; }
     virtual void SetCenter(const NiPoint3 & arCenter);
-    void SetHalfExtents(const NiPoint3 & arHalfExtents);
+    void SetHalfExtents(const NiPoint3 & arHalfExtents) {
+        HalfExtents.x = arHalfExtents.x;
+        HalfExtents.y = arHalfExtents.y;
+        HalfExtents.z = arHalfExtents.z;
+    }
     void GetVertices(NiPoint3 * apPoints) const;
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const BSMultiBound & aTargetBound) const;
     virtual BSMultiBoundShape::BSMBIntersectResult CheckBound(const NiBound & aTargetBound) const;

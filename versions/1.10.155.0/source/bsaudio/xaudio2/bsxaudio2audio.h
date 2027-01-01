@@ -23,7 +23,7 @@ protected:
 public:
     BSXAudio2Audio();
     virtual ~BSXAudio2Audio();
-    const unsigned char (&QX3DAudioHandle())[20] const;
+    const unsigned char (&QX3DAudioHandle() const)[20];
     IXAudio2MasteringVoice * QMasteringVoice(bool aProtected) const;
     unsigned int QChannelMask() const;
     IXAudio2 * QXAudio2InstancePtr() const;

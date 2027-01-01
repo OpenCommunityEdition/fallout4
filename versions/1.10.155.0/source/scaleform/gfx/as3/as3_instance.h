@@ -45,7 +45,9 @@ public:
     CTraits(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     virtual ~CTraits();
     const Scaleform::GFx::AS3::ClassInfo & GetCI() const;
-    const Scaleform::ArrayLH<Scaleform::GFx::AS3::Multiname, 2, Scaleform::ArrayDefaultPolicy> & GetImplementedInterfaces() const;
+    const Scaleform::ArrayLH<Scaleform::GFx::AS3::Multiname, 2, Scaleform::ArrayDefaultPolicy> & GetImplementedInterfaces() const {
+        return ImplementsInterfaces;
+    }
     virtual Scaleform::GFx::ASString GetName() const;
     virtual bool SupportsInterface(const Scaleform::GFx::AS3::InstanceTraits::Traits &) const;
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
@@ -99,7 +101,7 @@ class Instance : public Scaleform::GFx::AS3::Object {
 public:
     Instance(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~Instance();
-    static void * operator new(unsigned __int64, void *);
+    static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
     static void * operator new(unsigned __int64, Scaleform::MemAddressStub *, int, const char *, int);
     static void * operator new(unsigned __int64, Scaleform::MemoryHeap *, int, const char *, int);
     static void * operator new(unsigned __int64, int, const char *, int);

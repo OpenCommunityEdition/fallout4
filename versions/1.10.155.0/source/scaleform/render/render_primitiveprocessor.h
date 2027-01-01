@@ -18,7 +18,7 @@ public:
     Scaleform::Render::RenderQueueItem::QIPrepareResult ProcessPrimitive(bool);
 private:
     PrimitivePrepareBuffer();
-    Scaleform::Render::Primitive * getPrimitive() const;
+    Scaleform::Render::Primitive * getPrimitive() const { return pPrimitive; }
     Scaleform::Render::MeshCache * getCache() const;
     bool batchConvertBegin();
     void batchConvertStep();

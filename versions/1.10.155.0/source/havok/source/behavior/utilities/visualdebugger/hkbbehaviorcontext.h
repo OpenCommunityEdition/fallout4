@@ -1,7 +1,9 @@
 #pragma once
 #include "havok/behavior/behavior/world/hkbworldlistener.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/visualize/hkprocesscontext.h"
+#include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -22,22 +24,12 @@ public:
     virtual void worldRemovedCallback(hkbWorld *);
     virtual void characterAddedToContextCallback(hkbCharacter *);
     virtual void characterRemovedFromContextCallback(hkbCharacter *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbBehaviorContextWorldListener);
 };
 
 class hkbBehaviorContext : public hkReferencedObject, public hkbWorldListener, public hkProcessContext {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void * p, void * nbytes);
-    static void operator delete(void * p, unsigned __int64 nbytes);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorContext);
     hkbBehaviorContext(hkbAssetLoader *, hkbSkinLoader *);
     virtual ~hkbBehaviorContext();
     static void registerAllBehaviorViewers();

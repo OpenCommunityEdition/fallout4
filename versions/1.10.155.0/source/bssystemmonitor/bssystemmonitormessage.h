@@ -76,8 +76,8 @@ public:
         NUM_TYPES,
     };
     BSSystemMonitorMessage(unsigned int auiMsgSize, BSSystemMonitorMessage::TYPE aeType);
-    unsigned int QMsgSize() const;
-    BSSystemMonitorMessage::TYPE QType() const;
+    unsigned int QMsgSize() const { return uiMsgSize; }
+    BSSystemMonitorMessage::TYPE QType() const { return eType; }
     static void EndianConvert(BSSystemMonitorMessage & aMessage);
 protected:
     void DoEndianConvert();
@@ -472,7 +472,7 @@ protected:
 class BSSystemMonitorMessageToggleMemOps : public BSSystemMonitorMessage {
 public:
     BSSystemMonitorMessageToggleMemOps(bool);
-    bool QAllow() const;
+    bool QAllow() const { return bAllow; }
 private:
     bool bAllow;  // 0xc
 };
@@ -501,7 +501,7 @@ public:
         MEM_CONTEXT eContext;  // 0x21c
     };
     BSSystemMonitorMessageMemOps();
-    unsigned int QNumMemOps() const;
+    unsigned int QNumMemOps() const { return uiNumMemOps; }
     const BSSystemMonitorMessageMemOps::MemOp & QMemOp(unsigned int) const;
     void AddMemOp(const BSSystemMonitorMessageMemOps::MemOp & arMemOpC);
     static const unsigned int uiMaxMemOpsSC;
@@ -546,8 +546,8 @@ public:
         __int64 RefCount;  // 0x140
     };
     BSSystemMonitorMessageTextureInfoSendPacket();
-    unsigned int QNumInfo() const;
-    void ClearInfo();
+    unsigned int QNumInfo() const { return NumInfo; }
+    void ClearInfo() { NumInfo = 0; }
     void AddInfo(const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & arInfo);
     const BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo & GetInfo(unsigned int) const;
     static const unsigned int MaxInfoSC;
@@ -587,8 +587,8 @@ public:
         unsigned int RefCount;  // 0x128
     };
     BSSystemMonitorMessageModelInfoSendPacket();
-    unsigned int QNumInfo() const;
-    void ClearInfo();
+    unsigned int QNumInfo() const { return NumInfo; }
+    void ClearInfo() { NumInfo = 0; }
     void AddInfo(const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & arInfo);
     const BSSystemMonitorMessageModelInfoSendPacket::ModelInfo & GetInfo(unsigned int) const;
     static const unsigned int MaxInfoSC;
@@ -643,7 +643,7 @@ public:
 class BSSystemMonitorMessageToggleCellInfo : public BSSystemMonitorMessage {
 public:
     BSSystemMonitorMessageToggleCellInfo(bool);
-    bool QAllow() const;
+    bool QAllow() const { return Allow; }
 private:
     bool Allow;  // 0xc
 };

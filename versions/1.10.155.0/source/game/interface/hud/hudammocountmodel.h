@@ -1,5 +1,6 @@
 #pragma once
 #include "bscore/bstvalueevent.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/menus/hudtypes.h"
 
 class PlayerAmmoCountEvent;

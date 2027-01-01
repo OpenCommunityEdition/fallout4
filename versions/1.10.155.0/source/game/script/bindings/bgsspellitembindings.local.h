@@ -13,31 +13,31 @@ namespace BSScript { class IVirtualMachine; class Variable; }
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
-class CastFunctor : public GameScript::DelayFunctor {
-    CastFunctor(const GameScript::`anonymous-namespace'::CastFunctor &);
+class CastFunctor : public DelayFunctor {
+    CastFunctor(const CastFunctor &);
 public:
     CastFunctor(SpellItem *, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > &, BSScript::IVirtualMachine *, unsigned int);
     CastFunctor();
     virtual BSScript::Variable operator()();
     virtual bool IsLatent() const;
 protected:
-    virtual GameScript::DelayFunctor::FunctorType GetType() const;
+    virtual DelayFunctor::FunctorType GetType() const;
     virtual bool SaveImpl(BSStorage &) const;
     virtual bool LoadImpl(const BSStorage &, unsigned int, bool &);
 private:
-    GameScript::`anonymous-namespace'::CastFunctor & operator=(const GameScript::`anonymous-namespace'::CastFunctor &);
+    CastFunctor &operator=(const CastFunctor &);
 public:
-    static const GameScript::DelayFunctor::FunctorType eFunctorTypeC;
+    static const DelayFunctor::FunctorType eFunctorTypeC;
 private:
-    SpellItem * pSpell;  // 0x10
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCaster;  // 0x18
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;  // 0x1c
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBlameActor;  // 0x20
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x28
+    SpellItem *pSpell;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCaster;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hBlameActor;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GameScript

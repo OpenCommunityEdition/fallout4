@@ -26,9 +26,9 @@ public:
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     void SetLocation(const BSPathingLocation & arDestination);
-    BSPathingLocation & QLocation();
-    const BSPathingLocation & QLocation() const;
-    float QTangent() const;
+    BSPathingLocation & QLocation() { return Location; }
+    const BSPathingLocation & QLocation() const { return Location; }
+    float QTangent() const { return Tangent; }
     void SetTangent(const float aTangent);
     BSPathingStart::START_TANGENT_TYPE QTangentType() const;
     void SetTangentType(BSPathingStart::START_TANGENT_TYPE aeType);
@@ -37,10 +37,12 @@ public:
     bool QStartsMoving() const;
     void SetStartsMoving(bool aValue);
     bool ResolveNavMeshInfo();
-    bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter);
+    bool ResolveNavMeshInfo(FindTriangleForLocationFilter & arFilter) { return Location.ResolveNavMeshInfo(arFilter); }
     bool ResolveToClosestNavmeshAndTriangle();
-    bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter);
-    void ClearLocationTriangleData();
+    bool ResolveToClosestNavmeshAndTriangle(FindTriangleForLocationFilter & arFilter) {
+        return Location.ResolveToClosestNavmeshAndTriangle(arFilter);
+    }
+    void ClearLocationTriangleData() { Location.ClearTriangleData(); }
 private:
     BSPathingLocation Location;  // 0x0
     float Tangent;  // 0x30

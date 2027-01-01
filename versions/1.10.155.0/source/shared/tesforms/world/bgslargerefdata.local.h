@@ -11,8 +11,8 @@ template <class T, class U> class BSTArray;
 
 class QueuedPromoteLargeReferencesTask : public QueuedPromoteReferencesTask {
 public:
-    QueuedPromoteLargeReferencesTask(TESObjectCELL * apOwner);
-    virtual bool GetDescription(char * apDescription, unsigned int aiSize) const;
+    QueuedPromoteLargeReferencesTask(TESObjectCELL *apOwner);
+    virtual bool GetDescription(char *apDescription, unsigned int aiSize) const;
     virtual void Finish();
     virtual void PostProcess();
 };
@@ -20,20 +20,20 @@ public:
 class OverlapRefDataRemoverFunc {
 public:
     OverlapRefDataRemoverFunc(unsigned int auiRefID);
-    BSContainer::ForEachResult operator()(BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> * apSearchArray);
+    BSContainer::ForEachResult operator()(BSTArray<BGSLargeRefData::REF_CELL_DATA, BSTArrayHeapAllocator> *apSearchArray);
 private:
-    unsigned int uiRemoveRefID;  // 0x0
+    unsigned int uiRemoveRefID;
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct OwnerCellChecker {
-    OwnerCellChecker(const `anonymous-namespace'::OwnerCellChecker &);
+    OwnerCellChecker(const OwnerCellChecker &);
     OwnerCellChecker(const TESObjectREFR &);
     BSContainer::ForEachResult operator()(TESForm *);
-    `anonymous-namespace'::OwnerCellChecker & operator=(const `anonymous-namespace'::OwnerCellChecker &);
-    const TESObjectREFR & rRef;  // 0x0
-    bool bAttached;  // 0x8
+    OwnerCellChecker &operator=(const OwnerCellChecker &);
+    const TESObjectREFR &rRef;
+    bool bAttached;
 };
 
-}  // namespace `anonymous-namespace'
+}

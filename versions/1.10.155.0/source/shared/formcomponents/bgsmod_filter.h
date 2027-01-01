@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsttuple.h"
 #include "bscore/bsstring.h"
 #include "bscore/bststaticprimitivearray.h"
 #include "shared/formcomponents/baseformcomponent.h"
@@ -45,19 +46,22 @@ enum OP {
 
 union TypeUnion {
     union {
-        const char * c;  // 0x0
-        float f;  // 0x0
-        int i;  // 0x0
-        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * ppairs;  // 0x0
+        const char *c;
+        float f;
+        int i;
+        BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *ppairs;
     };
 };
 
 class Value {
 public:
     Value(unsigned int);
-    void CheckType(BGSMod::Filter::OP aeType) const;
-    void Set(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> * aiValue);
-    void Set(const char * aiValue);
+    void CheckType(BGSMod::Filter::OP aeType) const {}
+    void Set(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *aiValue) {
+        eOP = BGSMod::Filter::OP_PAIRS;
+        uValue.ppairs = aiValue;
+    }
+    void Set(const char *aiValue);
     void Set(const int aiValue);
     void Set(const float aiValue);
     // TODO operator <type>: its parameters differ between instantiations
@@ -65,14 +69,14 @@ public:
     // TODO operator <type>: its parameters differ between instantiations
     // TODO operator <type>: its parameters differ between instantiations
     // TODO operator <type>: its parameters differ between instantiations
-    BGSMod::Filter::OP eOP;  // 0x0
-    BGSMod::Filter::TypeUnion uValue;  // 0x8
+    BGSMod::Filter::OP eOP;
+    BGSMod::Filter::TypeUnion uValue;
 };
 
 class Data : public BSTStaticPrimitiveArray<char> {
 public:
-    static BGSMod::Filter::Data * CreateAndLoad(TESFile * apFile);
-    static BGSMod::Filter::Data * Create(unsigned int auiSize, const char * apSource);
+    static BGSMod::Filter::Data *CreateAndLoad(TESFile *apFile);
+    static BGSMod::Filter::Data *Create(unsigned int auiSize, const char *apSource);
 protected:
     Data(unsigned int);
 };
@@ -82,20 +86,20 @@ public:
     static unsigned int GetComponentType();
     virtual void InitializeDataComponent();
     virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent * apCompareFC);
-    const char * QBuffer() const;
+    virtual void CopyComponent(BaseFormComponent *apCompareFC);
+    const char *QBuffer() const;
     void Set(const char *);
-    static const unsigned int uiComponentType;
+    static const unsigned int uiComponentType = 'IFMC';
 private:
-    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;  // 0x8
+    BSStringT<char, -1, DynamicMemoryManagementPol> cBuffer;
 };
 
 struct TestInput {
     TestInput(const BGSMod::Filter::Data *, const BGSMod::Property::BridgeI *, const TBO_InstanceData *, void *);
-    const BGSMod::Filter::Data * pFilter;  // 0x0
-    const BGSMod::Property::BridgeI * pBridge;  // 0x8
-    const TBO_InstanceData * pInstanceMin;  // 0x10
-    void * pItem;  // 0x18
+    const BGSMod::Filter::Data *pFilter;
+    const BGSMod::Property::BridgeI *pBridge;
+    const TBO_InstanceData *pInstanceMin;
+    void *pItem;
 };
 
 }  // namespace Filter

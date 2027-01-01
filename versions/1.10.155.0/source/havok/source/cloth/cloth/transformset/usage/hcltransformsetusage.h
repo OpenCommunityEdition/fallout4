@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 
@@ -23,15 +24,10 @@ struct hclTransformSetUsage {
         USAGE_READ_BEFORE_WRITE = 8,
     };
     struct TransformTracker {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TransformTracker);
         static const hkClass & staticClass();
-        TransformTracker(hkFinishLoadedObjectFlag);
-        TransformTracker();
+        TransformTracker(hkFinishLoadedObjectFlag flag) : m_read(flag), m_readBeforeWrite(flag), m_written(flag) {}
+        TransformTracker() {}
         void setNumberOfTransforms(unsigned int);
         hkBool isRead(unsigned int) const;
         hkBool isWritten(unsigned int) const;
@@ -41,15 +37,10 @@ struct hclTransformSetUsage {
         hkBitField m_readBeforeWrite;  // 0x18
         hkBitField m_written;  // 0x30
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclTransformSetUsage);
     static const hkClass & staticClass();
     hclTransformSetUsage(const hclTransformSetUsage &);
-    hclTransformSetUsage(hkFinishLoadedObjectFlag);
+    hclTransformSetUsage(hkFinishLoadedObjectFlag flag) : m_perComponentTransformTrackers(flag) {}
     hclTransformSetUsage();
     hkBool isComponentRead(hclTransformSetUsage::Component) const;
     hkBool isComponentWritten(hclTransformSetUsage::Component) const;

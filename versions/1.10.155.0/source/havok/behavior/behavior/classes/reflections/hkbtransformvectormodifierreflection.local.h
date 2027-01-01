@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbTransformVectorModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbTransformVectorModifier_DefaultStruct {
     signed char m_computeOnActivate;  // 0x30
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

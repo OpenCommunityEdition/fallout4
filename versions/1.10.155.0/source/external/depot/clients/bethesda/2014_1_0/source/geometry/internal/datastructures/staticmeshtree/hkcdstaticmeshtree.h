@@ -3,7 +3,7 @@
 
 class hkClass;
 struct hkInternalClassMember;
-namespace hkTrait { template <int T> struct TraitBool; }
+namespace hkTrait { template <bool B> struct TraitBool; }
 
 struct hkcdStaticMeshTreeDefaultDataRun : public hkcdStaticMeshTreeBase::PrimitiveDataRunBase<unsigned short> {
     char operator==(const hkTrait::TraitBool<1> &) const;

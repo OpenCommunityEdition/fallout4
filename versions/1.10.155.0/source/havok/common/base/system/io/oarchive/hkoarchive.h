@@ -1,20 +1,16 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
-#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/common/base/types/hkrefptr.h"
 
 class hkStreamWriter;
 struct hkContainerHeapAllocator;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
 
 class hkOArchive : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkOArchive);
     hkOArchive(hkArray<char, hkContainerHeapAllocator> &, hkBool);
     hkOArchive(void *, int, hkBool);
     hkOArchive(const char *, hkBool);
@@ -46,9 +42,9 @@ public:
     void setByteSwap(hkBool);
     hkBool getByteSwap() const;
     hkBool isOk() const;
-    hkStreamWriter * getStreamWriter();
+    hkStreamWriter *getStreamWriter();
     void setStreamWriter(hkStreamWriter *);
 protected:
-    hkRefPtr<hkStreamWriter> m_writer;  // 0x10
-    hkBool m_byteSwap;  // 0x18
+    hkRefPtr<hkStreamWriter> m_writer;
+    hkBool m_byteSwap;
 };

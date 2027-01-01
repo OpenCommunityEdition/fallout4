@@ -15,46 +15,46 @@ public:
         BS_ANT_GRABIK,
         BS_ANT_LOOKIK,
     };
-    virtual bool ParseTextKey(const NiTextKey * apTextKey);
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    virtual NiObject * CreateClone(NiCloningProcess &);
-    void CopyMembers(BSAnimNote * pDest, NiCloningProcess & arCloneData);
+    virtual bool ParseTextKey(const NiTextKey *apTextKey);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    virtual NiObject *CreateClone(NiCloningProcess &);
+    void CopyMembers(BSAnimNote *pDest, NiCloningProcess &arCloneData);
 protected:
-    BSAnimNote(BSAnimNote::AnimNoteType aeType, float afTime);
+    BSAnimNote(AnimNoteType aeType, float afTime);
 public:
     BSAnimNote();
     virtual ~BSAnimNote() = 0;
-    BSAnimNote::AnimNoteType QType() const;
-    float QTime() const;
+    AnimNoteType QType() const { return eType; }
+    float QTime() const { return fTime; }
     static const NiRTTI ms_RTTI;
 protected:
-    BSAnimNote::AnimNoteType eType;  // 0x10
-    float fTime;  // 0x14
+    AnimNoteType eType;
+    float fTime;
 };
 
 class BSAnimNotes : public NiObject {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
-    virtual NiObject * CreateClone(NiCloningProcess &);
-    void CopyMembers(BSAnimNotes * pDest, NiCloningProcess & arCloneData);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &);
+    void CopyMembers(BSAnimNotes *pDest, NiCloningProcess &arCloneData);
     BSAnimNotes();
     virtual ~BSAnimNotes();
-    void SetAnimNotes(BSAnimNote ** apNoteA, unsigned short ausNumNotes);
-    BSAnimNote * GetNoteAt(unsigned short ausIdx);
+    void SetAnimNotes(BSAnimNote **apNoteA, unsigned short ausNumNotes);
+    BSAnimNote *GetNoteAt(unsigned short ausIdx);
     unsigned int GetNumNotes();
     static const NiRTTI ms_RTTI;
 protected:
-    BSAnimNote ** NoteA;  // 0x10
-    unsigned short usNumNotes;  // 0x18
+    BSAnimNote **NoteA;
+    unsigned short usNumNotes;
 };

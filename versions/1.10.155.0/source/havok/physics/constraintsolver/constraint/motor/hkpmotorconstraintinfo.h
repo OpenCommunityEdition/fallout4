@@ -1,56 +1,37 @@
 #pragma once
-#include "havok/source/common/base/types/hkbasetypes.h"
-#include "havok/source/physics/constraintsolver/solve/hkpsolverresults.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/constraintsolver/solve/hkpsolverresults.h"
 
 class hkpConstraintQueryStepInfo;
 
 class hkp1dBilateralConstraintStatus {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkPadSpu<float> m_effMass;  // 0x0
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dBilateralConstraintStatus);
+    hkPadSpu<float> m_effMass;
 };
 
 class hkp1dConstraintMotorInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkPadSpu<float> m_targetPosition;  // 0x0
-    hkPadSpu<float> m_targetVelocity;  // 0x4
-    hkPadSpu<float> m_maxForce;  // 0x8
-    hkPadSpu<float> m_minForce;  // 0xc
-    hkPadSpu<float> m_tau;  // 0x10
-    hkPadSpu<float> m_damping;  // 0x14
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkp1dConstraintMotorInfo);
+    hkPadSpu<float> m_targetPosition;
+    hkPadSpu<float> m_targetVelocity;
+    hkPadSpu<float> m_maxForce;
+    hkPadSpu<float> m_minForce;
+    hkPadSpu<float> m_tau;
+    hkPadSpu<float> m_damping;
 };
 
 class hkpConstraintMotorInput : public hkp1dBilateralConstraintStatus {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkPadSpu<const hkpConstraintQueryStepInfo *> m_stepInfo;  // 0x8
-    hkpSolverResults m_lastResults;  // 0x10
-    hkPadSpu<float> m_deltaTarget;  // 0x18
-    hkPadSpu<float> m_positionError;  // 0x1c
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConstraintMotorInput);
+    hkPadSpu<const hkpConstraintQueryStepInfo *> m_stepInfo;
+    hkpSolverResults m_lastResults;
+    hkPadSpu<float> m_deltaTarget;
+    hkPadSpu<float> m_positionError;
 };
 
 class hkpConstraintMotorOutput : public hkp1dConstraintMotorInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConstraintMotorOutput);
 };

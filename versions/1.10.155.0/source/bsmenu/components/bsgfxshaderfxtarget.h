@@ -18,7 +18,7 @@ template <class T, class U, int V> class BSTObjectArena;
 template <class T> class BSTEventSource;
 namespace Scaleform { namespace GFx { class Movie; class Value; }}
 
-enum HUDColorTypes {
+enum class HUDColorTypes {
     NO_COLOR_MULTIPLIER,
     MENU_NO_COLOR_BACKGROUND,
     GAMEPLAY_HUD_COLOR,
@@ -29,7 +29,7 @@ enum HUDColorTypes {
     CUSTOM_COLOR,
 };
 
-enum BackgroundColorTypes {
+enum class BackgroundColorTypes {
     NO_BACKGROUND_COLOR,
     GAMEPLAY_HUD_COLOR,
     PLAYER_SET_COLOR,

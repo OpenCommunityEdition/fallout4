@@ -12,40 +12,40 @@ class NiTriStripsData;
 
 class NiTriStripsData : public NiTriBasedGeomData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
     NiTriStripsData();
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkColor, NiGeometryData::DataFlags pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkColor, NiGeometryData::DataFlags pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    NiTriStripsData(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex, NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor, NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, NiGeometryData::DataFlags eNBTMethod, unsigned short usTriangles, unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
     virtual ~NiTriStripsData();
-    virtual void GetTriangleIndices(unsigned short i, unsigned short & i0, unsigned short & i1, unsigned short & i2) const;
+    virtual void GetTriangleIndices(unsigned short i, unsigned short &i0, unsigned short &i1, unsigned short &i2) const;
     unsigned short GetStripCount() const;
-    unsigned short * GetStripLengths() const;
-    unsigned short * GetStripLists() const;
+    unsigned short *GetStripLengths() const;
+    unsigned short *GetStripLists() const;
     unsigned short GetStripLengthSum() const;
-    virtual NiTriStripsData * IsTriStripsData();
-    void SetData(unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
-    void Replace(unsigned short usStrips, unsigned short * pusStripLengths, unsigned short * pusStripLists);
+    virtual NiTriStripsData *IsTriStripsData() { return this; }
+    void SetData(unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
+    void Replace(unsigned short usStrips, unsigned short *pusStripLengths, unsigned short *pusStripLists);
     virtual void CalculateNormals();
-    virtual void GetStripData(unsigned short & usStrips, const unsigned short *& pusStripLengths, const unsigned short *& pusTriList, unsigned int & uiStripLengthSum) const;
+    virtual void GetStripData(unsigned short &usStrips, const unsigned short *&pusStripLengths, const unsigned short *&pusTriList, unsigned int &uiStripLengthSum) const;
     virtual unsigned int GetBlockAllocationSize() const;
 protected:
-    void CheckStrips() const;
+    void CheckStrips() const {}
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    unsigned short m_usStrips;  // 0x80
-    unsigned short * m_pusStripLengths;  // 0x88
-    unsigned short * m_pusStripLists;  // 0x90
+    unsigned short m_usStrips;
+    unsigned short *m_pusStripLengths;
+    unsigned short *m_pusStripLists;
 };

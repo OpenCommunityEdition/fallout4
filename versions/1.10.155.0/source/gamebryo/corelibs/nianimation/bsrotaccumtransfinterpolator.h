@@ -14,25 +14,25 @@ class NiStream;
 
 class BSRotAccumTransfInterpolator : public NiTransformInterpolator {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(BSRotAccumTransfInterpolator * pkDest, NiCloningProcess & kCloning);
-    BSRotAccumTransfInterpolator(NiTransformInterpolator * apTransInterp);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(BSRotAccumTransfInterpolator *pkDest, NiCloningProcess &kCloning);
+    BSRotAccumTransfInterpolator(NiTransformInterpolator *apTransInterp);
     BSRotAccumTransfInterpolator();
     virtual ~BSRotAccumTransfInterpolator();
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue);
     static const NiRTTI ms_RTTI;
 protected:
-    NiQuaternion PrevKeyRot;  // 0x48
+    NiQuaternion PrevKeyRot;
 };

@@ -11,7 +11,7 @@ namespace Scaleform {
 
 namespace GFx {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct Params {
     Params(void **, unsigned int, Scaleform::Render::ImageFormat);
@@ -36,7 +36,7 @@ struct ZlibDecodeParams {
     unsigned int ColorTableSize;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace GFx
 

@@ -22,8 +22,8 @@ public:
     virtual RefrInteraction::INTERACT_METHOD QInteractMethod() const;
     virtual bool CanInteractionTeleport() const;
     virtual void InitHavok();
-    const BGSKeyword * QSeatKeyword();
-    void SetSeatKeyword(const BGSKeyword * apKeyword);
+    const BGSKeyword * QSeatKeyword() { return pSeatKeyword; }
+    void SetSeatKeyword(const BGSKeyword * apKeyword) { pSeatKeyword = apKeyword; }
     static bool ActorsGettingOnOrOff(const TESObjectREFR & arMount);
     static NiNode * GetAttachNode(NiAVObject * apModel, const BGSKeyword * apSeatKeyword);
     static ExtraInteraction * GetInteractionExtra(const TESObjectREFR & arMount);

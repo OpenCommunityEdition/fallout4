@@ -1,9 +1,9 @@
 #pragma once
-#include "havok/source/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
+#include "havok/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
 
 class hkVector4f;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class hknpConvexPolytopeShapeEx : public hknpConvexPolytopeShape {
 public:
@@ -12,4 +12,4 @@ private:
     hknpConvexPolytopeShapeEx();
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

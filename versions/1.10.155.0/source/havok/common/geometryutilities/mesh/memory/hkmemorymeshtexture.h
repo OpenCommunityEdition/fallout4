@@ -1,9 +1,9 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -16,31 +16,21 @@ class hkMemoryMeshTexture : public hkMeshTexture {
 public:
     class Sampler : public hkMeshTexture::Sampler {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_CLASS_ALLOCATOR(Sampler);
         virtual void sample(const hkVector4f &, hkVector4f &) const;
-        virtual hkImage * getImage(int) const;
+        virtual hkImage *getImage(int) const;
         Sampler(const hkStringPtr &);
     protected:
-        hkStringPtr m_imgFilename;  // 0x10
+        hkStringPtr m_imgFilename;
     };
-    static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    static const hkClass &staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hkMemoryMeshTexture);
     hkMemoryMeshTexture(hkFinishLoadedObjectFlag);
     hkMemoryMeshTexture();
     virtual void getData(unsigned char *&, int &, hkMeshTexture::Format &);
     virtual void setData(unsigned char *, int, hkMeshTexture::Format);
     virtual hkMeshTexture::Format getFormat() const;
-    virtual const char * getFilename() const;
+    virtual const char *getFilename() const;
     virtual void setFilename(const char *);
     virtual bool getHasMipMaps() const;
     virtual void setHasMipMaps(bool);
@@ -50,17 +40,17 @@ public:
     virtual void setUsageHint(hkMeshTexture::TextureUsageType);
     virtual int getTextureCoordChannel() const;
     virtual void setTextureCoordChannel(int);
-    virtual bool isReadOnly() const;
-    virtual hkMeshTexture::Sampler * createSampler() const;
+    virtual bool isReadOnly() const { return false; }
+    virtual hkMeshTexture::Sampler *createSampler() const;
     virtual bool equals(const hkMeshTexture *) const;
-    virtual const hkClass * getClassType() const;
-    static const hkInternalClassMember Members[0];
+    virtual const hkClass *getClassType() const;
+    static const hkInternalClassMember Members[];
 protected:
-    hkStringPtr m_filename;  // 0x10
-    hkArray<unsigned char, hkContainerHeapAllocator> m_data;  // 0x18
-    hkEnum<hkMeshTexture::Format, signed char> m_format;  // 0x28
-    hkBool m_hasMipMaps;  // 0x29
-    hkEnum<hkMeshTexture::FilterMode, signed char> m_filterMode;  // 0x2a
-    hkEnum<hkMeshTexture::TextureUsageType, signed char> m_usageHint;  // 0x2b
-    int m_textureCoordChannel;  // 0x2c
+    hkStringPtr m_filename;
+    hkArray<unsigned char, hkContainerHeapAllocator> m_data;
+    hkEnum<hkMeshTexture::Format, signed char> m_format;
+    hkBool m_hasMipMaps;
+    hkEnum<hkMeshTexture::FilterMode, signed char> m_filterMode;
+    hkEnum<hkMeshTexture::TextureUsageType, signed char> m_usageHint;
+    int m_textureCoordChannel;
 };

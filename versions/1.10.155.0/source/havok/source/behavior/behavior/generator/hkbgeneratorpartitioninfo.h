@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
@@ -9,18 +10,13 @@ struct hkInternalClassMember;
 
 class hkbGeneratorPartitionInfo {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGeneratorPartitionInfo);
     static const hkClass & staticClass();
 private:
     hkbGeneratorPartitionInfo(const hkbGeneratorPartitionInfo &);
 public:
-    hkbGeneratorPartitionInfo(hkFinishLoadedObjectFlag);
-    hkbGeneratorPartitionInfo();
+    hkbGeneratorPartitionInfo(hkFinishLoadedObjectFlag flag) {}
+    hkbGeneratorPartitionInfo() : m_numBones(0), m_numMaxPartitions(0) {}
     ~hkbGeneratorPartitionInfo();
     void initWithPartitionIndices(const hkaSkeleton &, const short *, int);
     void initWithAllPartitions(const hkaSkeleton &);

@@ -7,7 +7,7 @@ class RobotModMenu;
 class TESBoundObject;
 template <class T, class U> struct BSTTuple;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class BaseBotConfirmCallback : public ExamineConfirmMenu::ICallback {
 public:
@@ -22,4 +22,4 @@ public:
     BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> RequiredItems;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -313,7 +313,7 @@ public:
     bool operator==(const Scaleform::GFx::Value & other) const;
     Scaleform::String ToString() const;
     const wchar_t * ToStringW(wchar_t *, unsigned __int64) const;
-    Scaleform::GFx::Value::ValueType GetType() const;
+    Scaleform::GFx::Value::ValueType GetType() const { return Scaleform::GFx::Value::ValueType(Type & 0x8F); }
     bool IsUndefined() const;
     bool IsNull() const;
     bool IsBool() const;
@@ -328,10 +328,10 @@ public:
     bool IsDisplayObject() const;
     bool IsClosure() const;
     bool IsOrphaned() const;
-    bool GetBool() const;
-    long GetInt() const;
-    unsigned long GetUInt() const;
-    double GetNumber() const;
+    bool GetBool() const { return mValue.BValue; }
+    long GetInt() const { return mValue.IValue; }
+    unsigned long GetUInt() const { return mValue.IValue; }
+    double GetNumber() const { return mValue.NValue; }
     const char * GetString() const;
     const wchar_t * GetStringW() const;
     void SetUndefined();

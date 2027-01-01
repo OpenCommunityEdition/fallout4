@@ -2,7 +2,7 @@
 
 namespace bnet {
 
-enum HttpMethod {
+enum class HttpMethod {
     Get,
     Post,
     Put,

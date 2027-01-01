@@ -14,7 +14,7 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSThreadEvent { struct ThreadEvent; }
 
-namespace `anonymous-namespace' {
+namespace {
 
 class HavokThreadMemorySink : public BSTEventSink<BSThreadEvent::ThreadEvent>, public BSTSingletonSDM<HavokThreadMemorySink, BSTSingletonSDMOpStaticBuffer> {
 public:
@@ -26,4 +26,4 @@ public:
     static BSNonReentrantSpinLock MapLock;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

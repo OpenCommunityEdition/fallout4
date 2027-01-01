@@ -1,5 +1,7 @@
 #pragma once
+#include "havok/behavior/behavior/sequence/hkbsequencestringdata.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/linker/hkbsymbolidmap.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -23,18 +25,18 @@ struct hkInternalClassMember;
 
 class hkbSequence : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbSequence);
     static const hkClass & staticClass();
-    hkbSequence(hkFinishLoadedObjectFlag);
+
+    hkbSequence(hkFinishLoadedObjectFlag flag)
+        : hkbModifier(flag), m_eventSequencedData(flag), m_realVariableSequencedData(flag), m_boolVariableSequencedData(flag),
+          m_intVariableSequencedData(flag), m_stringData(flag), m_variableIdMap(flag), m_eventIdMap(flag), m_nextSampleEvents(flag),
+          m_nextSampleReals(flag), m_nextSampleBools(flag), m_nextSampleInts(flag) {}
+
 protected:
     hkbSequence(const hkbSequence &);
 public:
-    hkbSequence();
+    hkbSequence() : hkbModifier(HKB_NODE_TYPE_SEQUENCE), m_enableEventId(-1), m_disableEventId(-1), m_time(0.0f), m_isEnabled(false) {}
     virtual ~hkbSequence();
     virtual void activate(const hkbContext &);
     virtual void handleEvent(const hkbContext &, const hkbEvent);

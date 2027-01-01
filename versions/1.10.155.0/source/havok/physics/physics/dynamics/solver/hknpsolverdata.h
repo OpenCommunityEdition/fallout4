@@ -1,9 +1,10 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/blockstream/hkblockstream.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/physics/physics/dynamics/simulation/deactivation/hknpcollisionpair.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/blockstream/hkblockstream.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
+#include "havok/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 
 class hkThreadLocalBlockStreamAllocator;
 class hknpMaterial;
@@ -16,57 +17,42 @@ struct hknpContactJacobian;
 struct hknpImmediateConstraintIdDiscriminant;
 struct hknpManifold;
 template <class T, int U, class V> struct hkHandle;
-template <int T> struct hknpMxContactJacobianBase;
+template <int SIZE> struct hknpMxContactJacobianBase;
 
 class hknpSolverData : public hkBaseObject {
 public:
     struct ThreadData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        hknpCdPairStream m_activePairStream;  // 0x0
-        hkBlockStream<unsigned char> m_jacMovingStream;  // 0x100
-        hkBlockStream<unsigned char> m_jacFixedStream;  // 0x200
-        hkBlockStream<unsigned char> m_jacConstraintsStream;  // 0x300
-        hkBlockStream<unsigned char> m_solverTempsStream;  // 0x400
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ThreadData);
+        hknpCdPairStream m_activePairStream;
+        hkBlockStream<unsigned char> m_jacMovingStream;
+        hkBlockStream<unsigned char> m_jacFixedStream;
+        hkBlockStream<unsigned char> m_jacConstraintsStream;
+        hkBlockStream<unsigned char> m_solverTempsStream;
     };
     struct SimpleMaterial {
         SimpleMaterial();
-        float m_friction;  // 0x0
-        float m_maxImpulse;  // 0x4
-        float m_fractionOfClippedImpulseToApply;  // 0x8
+        float m_friction;
+        float m_maxImpulse;
+        float m_fractionOfClippedImpulseToApply;
     };
     virtual void clear(hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *);
-    virtual void addImmediateContactConstraint(hknpBodyId, hknpBodyId, const hknpManifold &, const hknpMaterial *, const hknpMaterial *, const hknpSolverData::SimpleMaterial &, hknpMxContactJacobianBase<1> **, int *);
+    virtual void addImmediateContactConstraint(hknpBodyId, hknpBodyId, const hknpManifold &, const hknpMaterial *, const hknpMaterial *, const SimpleMaterial &, hknpMxContactJacobianBase<1> **, int *);
     virtual void addImmediateContactConstraintUsingJacobian(const hknpContactJacobian *);
     virtual void addImmediateConstraint(hknpBodyId, hknpBodyId, hkpConstraintData *, hkHandle<unsigned short, 65535, hknpImmediateConstraintIdDiscriminant>, unsigned char);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverData);
     hknpSolverData(const hknpSimulationThreadContext &, hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *, int, int, int);
     virtual ~hknpSolverData();
     void addImmediateConstraint(hknpBodyId, hknpBodyId, hkpConstraintData *);
-    hknpCsContactJacGrid m_jacMovingGrid;  // 0x10
-    hknpCsContactJacGrid m_jacFixedGrid;  // 0x20
-    hknpCsAtomJacGrid m_jacConstraintsGrid;  // 0x30
-    hkBlockStream<unsigned char> m_contactSolverTempsStream;  // 0x40
-    hkArray<hknpSolverData::ThreadData, hkContainerHeapAllocator> m_threadData;  // 0x140
-    hknpSimulationContext * m_simulationContext;  // 0x150
+    hknpCsContactJacGrid m_jacMovingGrid;
+    hknpCsContactJacGrid m_jacFixedGrid;
+    hknpCsAtomJacGrid m_jacConstraintsGrid;
+    hkBlockStream<unsigned char> m_contactSolverTempsStream;
+    hkArray<ThreadData, hkContainerHeapAllocator> m_threadData;
+    hknpSimulationContext *m_simulationContext;
 };
 
 class hknpSingleThreadedSolverData : public hknpSolverData {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSingleThreadedSolverData);
     hknpSingleThreadedSolverData(const hknpSimulationThreadContext &, hkThreadLocalBlockStreamAllocator *, hkThreadLocalBlockStreamAllocator *);
 };

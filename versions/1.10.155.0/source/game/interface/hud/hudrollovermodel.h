@@ -4,6 +4,7 @@
 #include "bscore/bstvalueevent.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmenu/uidebug.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudquickcontainerdatamodel.h"
 #include "game/interface/menus/multiactivatemenu.h"
 

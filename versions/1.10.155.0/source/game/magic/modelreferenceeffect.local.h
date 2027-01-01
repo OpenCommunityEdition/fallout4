@@ -3,10 +3,10 @@
 
 class NiAVObject;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct SetAlwaysDrawFunctor {
     BSVisit::BSVisitControl operator()(NiAVObject *);
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -6,7 +6,7 @@ class ActiveEffect;
 class Actor;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct DispelAppropriateEffectsVisitor {
     DispelAppropriateEffectsVisitor(ActiveEffect *, Actor *);
@@ -15,4 +15,4 @@ struct DispelAppropriateEffectsVisitor {
     Actor * pCost;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -1,7 +1,8 @@
 #pragma once
 #include "havok/common/base/math/matrix/hkmatrix6f.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
-#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkbasetypes.h"
 
 class hkVector8f;
 class hkp1Lin2AngJacobian;
@@ -13,69 +14,49 @@ struct hkpConstraintChainMatrix6Triple;
 struct hkpSolverInfo;
 
 struct hkpConstraintChainMatrix6Triple {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkMatrix6f m_lower;  // 0x0
-    hkMatrix6f m_diagonalInv;  // 0xc0
-    hkMatrix6f m_upper;  // 0x180
-    hkMatrix6f m_mtxDiag;  // 0x240
-    hkMatrix6f m_mtxNextOffdiag;  // 0x300
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpConstraintChainMatrix6Triple);
+    hkMatrix6f m_lower;
+    hkMatrix6f m_diagonalInv;
+    hkMatrix6f m_upper;
+    hkMatrix6f m_mtxDiag;
+    hkMatrix6f m_mtxNextOffdiag;
 };
 
 struct hkpChainSolverInfo {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpChainSolverInfo);
     hkpChainSolverInfo(const hkpSolverInfo &);
-    const hkpSolverInfo & m_solverInfo;  // 0x0
-    hkPadSpu<int> m_numConstraints;  // 0x8
-    hkSimdFloat32 m_schemaTau;  // 0x10
-    hkSimdFloat32 m_schemaDamping;  // 0x20
-    hkPadSpu<hkp1Lin2AngJacobian *> m_j;  // 0x30
-    hkPadSpu<hkp2AngJacobian *> m_jAng;  // 0x38
-    hkPadSpu<hkpVelocityAccumulatorOffset *> m_va;  // 0x40
-    hkPadSpu<hkpVelocityAccumulator *> m_accumsBase;  // 0x48
-    hkPadSpu<hkpConstraintChainMatrix6Triple *> m_triples;  // 0x50
-    hkPadSpu<hkp3dAngularMotorSolverInfo *> m_motorsState;  // 0x58
-    hkPadSpu<hkVector8f *> m_gTempBuffer;  // 0x60
-    hkPadSpu<hkVector8f *> m_velocitiesBuffer;  // 0x68
+    const hkpSolverInfo &m_solverInfo;
+    hkPadSpu<int> m_numConstraints;
+    hkSimdFloat32 m_schemaTau;
+    hkSimdFloat32 m_schemaDamping;
+    hkPadSpu<hkp1Lin2AngJacobian *> m_j;
+    hkPadSpu<hkp2AngJacobian *> m_jAng;
+    hkPadSpu<hkpVelocityAccumulatorOffset *> m_va;
+    hkPadSpu<hkpVelocityAccumulator *> m_accumsBase;
+    hkPadSpu<hkpConstraintChainMatrix6Triple *> m_triples;
+    hkPadSpu<hkp3dAngularMotorSolverInfo *> m_motorsState;
+    hkPadSpu<hkVector8f *> m_gTempBuffer;
+    hkPadSpu<hkVector8f *> m_velocitiesBuffer;
 };
 
 struct hkpCfmParam {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    float m_linAdd;  // 0x0
-    float m_linMul;  // 0x4
-    float m_angAdd;  // 0x8
-    float m_angMul;  // 0xc
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpCfmParam);
+    float m_linAdd;
+    float m_linMul;
+    float m_angAdd;
+    float m_angMul;
 };
 
 struct hkpPoweredChainBuildJacobianParams {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    int m_numConstraints;  // 0x0
-    float m_chainTau;  // 0x4
-    float m_chainDamping;  // 0x8
-    hkpCfmParam m_cfm;  // 0xc
-    hkpVelocityAccumulatorOffset * m_accumulators;  // 0x20
-    const hkpVelocityAccumulator * m_accumsBase;  // 0x28
-    hkp3dAngularMotorSolverInfo * m_motorsState;  // 0x30
-    float m_maxTorqueHysterisys;  // 0x38
-    unsigned char * m_childConstraintStatusWriteBackBuffer;  // 0x40
-    hkp2AngJacobian * m_jacobiansEnd;  // 0x48
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpPoweredChainBuildJacobianParams);
+    int m_numConstraints;
+    float m_chainTau;
+    float m_chainDamping;
+    hkpCfmParam m_cfm;
+    hkpVelocityAccumulatorOffset *m_accumulators;
+    const hkpVelocityAccumulator *m_accumsBase;
+    hkp3dAngularMotorSolverInfo *m_motorsState;
+    float m_maxTorqueHysterisys;
+    unsigned char *m_childConstraintStatusWriteBackBuffer;
+    hkp2AngJacobian *m_jacobiansEnd;
 };

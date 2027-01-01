@@ -13,12 +13,7 @@ namespace hknpRagdollKeyFrameHierarchyUtility { struct ControlData; struct Outpu
 
 class hknpRagdollKeyFrameHierarchyController : public hknpRagdollController {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hknpRagdollKeyFrameHierarchyController);
 protected:
     hknpRagdollKeyFrameHierarchyController(hknpRagdoll *, hknpWorld *, bool);
 public:

@@ -18,6 +18,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_geom {
+
+extern const Scaleform::GFx::AS3::TypeInfo Vector3DTI;
+
+}  // namespace fl_geom
+
 namespace Instances {
 
 namespace fl_geom {
@@ -53,7 +59,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Vector3D SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Vector3D ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::Vector3DTI; }
 protected:
     Vector3D(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
@@ -106,9 +112,9 @@ public:
     void subtract(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> &, Scaleform::GFx::AS3::Instances::fl_geom::Vector3D *);
     Scaleform::GFx::ASString toString();
     void toString(Scaleform::GFx::ASString &);
-    double GetX();
-    double GetY();
-    double GetZ();
+    double GetX() { return x; }
+    double GetY() { return y; }
+    double GetZ() { return z; }
     double GetW();
     double x;  // 0x40
     double y;  // 0x48

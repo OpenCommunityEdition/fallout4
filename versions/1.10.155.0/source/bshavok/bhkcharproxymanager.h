@@ -3,12 +3,12 @@
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bshavok/bhkiworldsteplistener.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/types/physics/contactpoint/hkcontactpoint.h"
-#include "havok/source/physics/physics/collide/event/hknpcollideevents.h"
-#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
-#include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
-#include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
+#include "havok/physics/physics/collide/event/hknpcollideevents.h"
+#include "havok/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
+#include "havok/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 
 class BSTArrayHeapAllocator;
 class bhkCharProxyController;
@@ -22,42 +22,42 @@ template <class T, class U> struct BSTDefaultScatterTable;
 class bhkCharProxyManager : public bhkIWorldStepListener {
 public:
     struct HandleBumpedCharacterCmd {
-        hkContactPoint ContactPoint;  // 0x0
-        bhkCharacterController * pMyController;  // 0x20
-        bhkCharacterController * pOtherController;  // 0x28
+        hkContactPoint ContactPoint;
+        bhkCharacterController *pMyController;
+        bhkCharacterController *pOtherController;
     };
     struct AddDynamicBodyContactCmd {
-        hknpCharacterRigidBody::ContactPointInfo ContactPoint;  // 0x0
-        bhkCharRigidBodyController * pOtherController;  // 0x40
+        hknpCharacterRigidBody::ContactPointInfo ContactPoint;
+        bhkCharRigidBodyController *pOtherController;
     };
     struct TriggerVolumeEventCmd {
-        hknpBodyId TriggerBodyId;  // 0x0
-        hknpBodyId OtherBodyId;  // 0x4
-        hknpTriggerEvent::Status eStatus;  // 0x8
-        hknpWorld * pPhysicsWorld;  // 0x10
+        hknpBodyId TriggerBodyId;
+        hknpBodyId OtherBodyId;
+        hknpTriggerEvent::Status eStatus;
+        hknpWorld *pPhysicsWorld;
     };
     struct DeferredHkObjectInteractionsCmd {
-        DeferredHkObjectInteractionsCmd(const bhkCharProxyManager::DeferredHkObjectInteractionsCmd & rhs);
+        DeferredHkObjectInteractionsCmd(const DeferredHkObjectInteractionsCmd &rhs);
         DeferredHkObjectInteractionsCmd();
-        hknpCharacterProxy * pHkCharacterProxy;  // 0x0
-        hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> ObjectInteractionsA;  // 0x8
+        hknpCharacterProxy *pHkCharacterProxy;
+        hkArray<hknpCharacterProxy::ObjectInteraction, hkContainerHeapAllocator> ObjectInteractionsA;
     };
     struct ThreadLocalCharRBDeferredCmds {
-        BSTArray<bhkCharProxyManager::HandleBumpedCharacterCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> HandleBumpedCharacterCmdA;  // 0x0
-        BSTArray<bhkCharProxyManager::AddDynamicBodyContactCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> AddDynamicBodyContactCmdA;  // 0x18
-        BSTArray<bhkCharProxyManager::TriggerVolumeEventCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> TriggerVolumeEventCmdA;  // 0x30
-        BSTArray<bhkCharProxyManager::DeferredHkObjectInteractionsCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> DeferredHkObjectInteractionsCmdA;  // 0x48
+        BSTArray<HandleBumpedCharacterCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> HandleBumpedCharacterCmdA;
+        BSTArray<AddDynamicBodyContactCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> AddDynamicBodyContactCmdA;
+        BSTArray<TriggerVolumeEventCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> TriggerVolumeEventCmdA;
+        BSTArray<DeferredHkObjectInteractionsCmd, BSTAlignedHeapArrayAllocator<16>::Allocator> DeferredHkObjectInteractionsCmdA;
     };
     virtual ~bhkCharProxyManager();
-    bool RegisterCharProxyController(bhkCharProxyController * apController);
-    bool UnregisterCharProxyController(bhkCharProxyController * apController);
-    bool IsCharProxyControllerRegistered(bhkCharProxyController * apController) const;
+    bool RegisterCharProxyController(bhkCharProxyController *apController);
+    bool UnregisterCharProxyController(bhkCharProxyController *apController);
+    bool IsCharProxyControllerRegistered(bhkCharProxyController *apController) const;
     void UnregisterAllCharProxyControllers();
-    virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumThreads, hkTaskGraph * apTaskGraphOut);
+    virtual void BeforeWholePhysicsUpdate_GenerateGraphImpl(int aiNumThreads, hkTaskGraph *apTaskGraphOut);
     virtual void BeforeWholePhysicsUpdate_FinishImpl();
     virtual void AfterWholePhysicsUpdate_GenerateGraphImpl(int, hkTaskGraph *);
 protected:
-    BSTArray<bhkCharProxyController *, BSTArrayHeapAllocator> ProxyControllersA;  // 0x10
-    BSTHashMap<bhkCharProxyController *, unsigned int, BSTDefaultScatterTable> mProxyControllerIndex;  // 0x28
-    BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> DeferredCommandsA;  // 0x58
+    BSTArray<bhkCharProxyController *, BSTArrayHeapAllocator> ProxyControllersA;
+    BSTHashMap<bhkCharProxyController *, unsigned int, BSTDefaultScatterTable> mProxyControllerIndex;
+    BSTArray<ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator> DeferredCommandsA;
 };

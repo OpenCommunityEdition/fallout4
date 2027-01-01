@@ -14,19 +14,19 @@ public:
     TESSoulGem();
     virtual ~TESSoulGem();
     virtual void InitializeData();
-    virtual BGSKeyword * GetDefaultKeyword() const;
+    virtual BGSKeyword *GetDefaultKeyword() const;
     SOUL_LEVEL QSoul() const;
     void SetSoul(SOUL_LEVEL);
     SOUL_LEVEL QSoulCapacity() const;
     void SetSoulCapacity(SOUL_LEVEL);
-    static const char * GetSoulLevelName(SOUL_LEVEL aeVal);
+    static const char *GetSoulLevelName(SOUL_LEVEL aeVal);
     static unsigned int GetSoulLevelValue(SOUL_LEVEL aeVal);
-    TESSoulGem * QLinkedSoulGem() const;
+    TESSoulGem *QLinkedSoulGem() const;
 protected:
-    virtual void LoadImpl(TESFile * apFile, CHUNK_ID aeChunkID);
+    virtual void LoadImpl(TESFile *apFile, CHUNK_ID aeChunkID);
     virtual void InitItemImpl();
 public:
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = SLGM_ID;
 protected:
     static SettingT<GameSettingCollection> sSoulLevelNamePetty;
     static SettingT<GameSettingCollection> iSoulLevelValuePetty;
@@ -38,7 +38,7 @@ protected:
     static SettingT<GameSettingCollection> iSoulLevelValueGreater;
     static SettingT<GameSettingCollection> sSoulLevelNameGrand;
     static SettingT<GameSettingCollection> iSoulLevelValueGrand;
-    TESSoulGem * pLinkedSoulGem;  // 0x168
-    unsigned char cCurrentSoul;  // 0x170
-    unsigned char cSoulCapacity;  // 0x171
+    TESSoulGem *pLinkedSoulGem;
+    unsigned char cCurrentSoul;
+    unsigned char cSoulCapacity;
 };

@@ -4,11 +4,11 @@ class NiAllocator;
 
 class NiInitOptions {
 public:
-    NiInitOptions(NiAllocator * pkAllocator);
+    NiInitOptions(NiAllocator *pkAllocator);
     NiInitOptions();
     ~NiInitOptions();
-    NiAllocator * GetAllocator() const;
+    NiAllocator *GetAllocator() const;
 private:
-    NiAllocator * m_pkAllocator;  // 0x0
-    bool m_bAllocatedInternally;  // 0x8
+    NiAllocator *m_pkAllocator;
+    bool m_bAllocatedInternally;
 };

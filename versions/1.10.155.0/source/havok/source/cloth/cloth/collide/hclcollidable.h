@@ -13,18 +13,13 @@ struct hkInternalClassMember;
 
 class hclCollidable : public hkReferencedObject {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclCollidable);
     static const hkClass & staticClass();
-    hclCollidable(hkFinishLoadedObjectFlag);
+    hclCollidable(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_name(flag) {}
     hclCollidable(const hclCollidable *);
     hclCollidable(const hclShape *);
     virtual ~hclCollidable();
-    const hclShape * getShape() const;
+    const hclShape * getShape() const { return m_shape; }
     void getPointVelocity(const hkVector4f &, hkVector4f &) const;
     hclCollidable * createCopy() const;
     void implicitSet(const hkTransformf &, const hkTransformf &, float, bool);

@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bsfixedstring.h"
 
@@ -18,11 +19,11 @@ class FlatScreenModel : public BSTSingletonSDM<FlatScreenModel, BSTSingletonSDMO
 public:
     FlatScreenModel();
     virtual ~FlatScreenModel();
-    const BSFixedString & Get3DRendererName() const;
+    const BSFixedString &Get3DRendererName() const { return CustomRendererName; }
 private:
     virtual BSEventNotifyControl ProcessEvent(const UIAdvanceMenusFunctionCompleteEvent &, BSTEventSource<UIAdvanceMenusFunctionCompleteEvent> *);
-    Interface3D::Renderer * GetRenderer();
+    Interface3D::Renderer *GetRenderer();
     void InitModel();
-    BSFixedString CustomRendererName;  // 0x10
-    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hModel;  // 0x18
+    BSFixedString CustomRendererName;
+    BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > hModel;
 };

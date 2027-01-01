@@ -7,6 +7,7 @@
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
+#include "game/interface/hud/hudmodes.h"
 
 class BSFixedString;
 class BSGFxShaderFXTarget;
@@ -18,8 +19,8 @@ template <class T> class NiRect;
 
 class ControlsRemappedEvent : public BSTValueEvent<bool> {
 public:
-    ControlsRemappedEvent(bool aValue);
-    ControlsRemappedEvent(BSTValueEventFlag aValue);
+    ControlsRemappedEvent(bool aValue) : BSTValueEvent(aValue) {}
+    ControlsRemappedEvent(BSTValueEventFlag) {}
 };
 
 class GameMenuBase : public IMenu {

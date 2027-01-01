@@ -19,25 +19,25 @@ public:
     enum Channel {
         POINT3,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBSplinePoint3Interpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
-    NiBSplinePoint3Interpolator(const NiPoint3 & kPoseValue);
-    NiBSplinePoint3Interpolator(NiBSplineData * pkData, unsigned int kPoint3CPHandle, NiBSplineBasisData * pkBasisData);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBSplinePoint3Interpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
+    NiBSplinePoint3Interpolator(const NiPoint3 &kPoseValue);
+    NiBSplinePoint3Interpolator(NiBSplineData *pkData, unsigned int kPoint3CPHandle, NiBSplineBasisData *pkBasisData);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue);
     virtual bool IsPoint3ValueSupported() const;
-    void SetPoseValue(NiPoint3 & rkPoseValue);
+    void SetPoseValue(NiPoint3 &rkPoseValue);
     virtual unsigned short GetChannelCount() const;
     virtual unsigned int GetDimension(unsigned short usChannel) const;
     virtual unsigned int GetDegree(unsigned short usChannel) const;
@@ -46,6 +46,6 @@ public:
     virtual void SetControlHandle(unsigned int kControlHandle, unsigned short usChannel);
     static const NiRTTI ms_RTTI;
 protected:
-    NiPoint3 m_kPoint3Value;  // 0x30
-    unsigned int m_kPoint3CPHandle;  // 0x3c
+    NiPoint3 m_kPoint3Value;
+    unsigned int m_kPoint3CPHandle;
 };

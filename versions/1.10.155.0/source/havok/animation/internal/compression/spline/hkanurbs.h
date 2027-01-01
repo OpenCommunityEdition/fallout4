@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 class hkVector4f;
@@ -9,12 +10,7 @@ class hkaNURBS {
 public:
     class Point {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Point);
         Point(float, float, float, float);
         hkaNURBS::Point & operator=(const hkaNURBS::Point &);
         hkaNURBS::Point & operator+=(const hkaNURBS::Point &);
@@ -43,12 +39,7 @@ public:
         float point[4];  // 0x0
     };
 private:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkaNURBS);
 public:
     static void ApproximateCurve(int, const float *, const hkVector4f *, int, float, int *, float *, int *, hkVector4f *);
 private:

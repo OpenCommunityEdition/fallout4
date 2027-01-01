@@ -34,10 +34,12 @@ public:
     };
     virtual Scaleform::GFx::CharacterDef::CharacterDefType GetType() const = 0;
     virtual void Display(Scaleform::GFx::DisplayContext &, Scaleform::GFx::DisplayObjectBase *);
-    virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
+    virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const {
+        return false;
+    }
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
-    virtual unsigned int GetVersion() const;
+    virtual unsigned int GetVersion() const { return 0; }
     CharacterDef();
     virtual ~CharacterDef();
     Scaleform::GFx::ResourceId GetId() const;

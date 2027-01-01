@@ -1,24 +1,34 @@
 #pragma once
+#include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bscoretypes.h"
-
-class BShkbAnimationGraph;
-template <class T, template <class> class U> class BSTSmartPointer;
-template <class T> struct BSTSmartPointerIntrusiveRefCount;
-namespace AnimationSystemUtils { template <class T> struct VisithkbGraphFunctor; }
+#include "bssystem/bstsmartpointer.h"
 
 namespace AnimationSystemUtils {
 
+// Calls a functor for the graphs that are Havok behavior graphs.
 template <class T>
 struct VisithkbGraphFunctor {
 private:
-    VisithkbGraphFunctor(const AnimationSystemUtils::VisithkbGraphFunctor<T> & arFunctor);
-    // TODO VisithkbGraphFunctor: void VisithkbGraphFunctor(DEPENDENT &)
+    VisithkbGraphFunctor(const VisithkbGraphFunctor<T> &arFunctor);
 public:
-    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph) const;
-    BSContainer::ForEachResult operator()(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & aspGraph);
+    VisithkbGraphFunctor(T &arFunctor) : rFunctor(arFunctor) {}
+
+    BSContainer::ForEachResult operator()(BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspGraph) {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        if (aspGraph && aspGraph->GetGraphType() == BShkbAnimationGraph::GraphTypeName)
+            eresult = rFunctor(*aspGraph);
+        return eresult;
+    }
+
+    BSContainer::ForEachResult operator()(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &aspGraph) const {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        if (aspGraph != 0 && aspGraph->GetGraphType() == BShkbAnimationGraph::GraphTypeName)
+            eresult = rFunctor(*aspGraph);
+        return eresult;
+    }
 private:
-    AnimationSystemUtils::VisithkbGraphFunctor<T> & operator=(const AnimationSystemUtils::VisithkbGraphFunctor<T> &);
-    // TODO rFunctor: its type differs between instantiations, such as ?
+    VisithkbGraphFunctor<T> &operator=(const VisithkbGraphFunctor<T> &);
+    T &rFunctor;
 };
 
 }  // namespace AnimationSystemUtils

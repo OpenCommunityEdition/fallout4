@@ -24,18 +24,18 @@ struct FastNavMeshEdgeLocationProxy {
     float fzDelta;  // 0x2c
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct FindClosestOpenEdgeFunctor : public BSPathing::EdgeFoundVisitor {
 private:
-    FindClosestOpenEdgeFunctor(const `anonymous-namespace'::FindClosestOpenEdgeFunctor &);
+    FindClosestOpenEdgeFunctor(const FindClosestOpenEdgeFunctor &);
 public:
     FindClosestOpenEdgeFunctor(const NiPoint3 &, float);
     virtual ~FindClosestOpenEdgeFunctor();
     virtual BSContainer::ForEachResult operator()(BSNavmesh *, unsigned short, int);
     bool GetClosestEdge(BSNavmeshEdgeLocation &) const;
 private:
-    const `anonymous-namespace'::FindClosestOpenEdgeFunctor & operator=(const `anonymous-namespace'::FindClosestOpenEdgeFunctor &);
+    const FindClosestOpenEdgeFunctor & operator=(const FindClosestOpenEdgeFunctor &);
     NiPoint3 Center;  // 0x8
     float fRadius;  // 0x14
     BSNavmeshEdgeLocation ClosestEdgeLocation;  // 0x18
@@ -44,13 +44,13 @@ private:
 
 struct SortIntersectingEdgesFunctor : public BSPathing::EdgeFoundVisitor {
 private:
-    SortIntersectingEdgesFunctor(const `anonymous-namespace'::SortIntersectingEdgesFunctor &);
+    SortIntersectingEdgesFunctor(const SortIntersectingEdgesFunctor &);
 public:
     SortIntersectingEdgesFunctor(const NiPoint3 &, float, float, float, BSScrapArray<BSFastNavmeshEdgeLocation> &);
     virtual ~SortIntersectingEdgesFunctor();
     virtual BSContainer::ForEachResult operator()(BSNavmesh *, unsigned short, int);
 private:
-    const `anonymous-namespace'::SortIntersectingEdgesFunctor & operator=(const `anonymous-namespace'::SortIntersectingEdgesFunctor &);
+    const SortIntersectingEdgesFunctor & operator=(const SortIntersectingEdgesFunctor &);
 public:
     static const unsigned int uiOutEdgesPresizeSC;
 private:
@@ -63,16 +63,16 @@ private:
 };
 
 class CheckLineOfSightFilterAdapter {
-    CheckLineOfSightFilterAdapter(const `anonymous-namespace'::CheckLineOfSightFilterAdapter &);
+    CheckLineOfSightFilterAdapter(const CheckLineOfSightFilterAdapter &);
 public:
     CheckLineOfSightFilterAdapter(BSPathing::CheckLineOfSightFilter *);
     bool operator()(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE);
 private:
-    const `anonymous-namespace'::CheckLineOfSightFilterAdapter & operator=(const `anonymous-namespace'::CheckLineOfSightFilterAdapter &);
+    const CheckLineOfSightFilterAdapter & operator=(const CheckLineOfSightFilterAdapter &);
     BSPathing::CheckLineOfSightFilter * pFilter;  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct CrossedTriangle {
     CrossedTriangle(unsigned int aiTriangleIndex, char acTriangleNeighborCount);
@@ -81,18 +81,18 @@ struct CrossedTriangle {
     char iNeighborCount;  // 0x4
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CheckSphereVisitor : public BSPathing::EdgeFoundVisitor {
 private:
-    CheckSphereVisitor(const `anonymous-namespace'::CheckSphereVisitor &);
+    CheckSphereVisitor(const CheckSphereVisitor &);
 public:
     CheckSphereVisitor(const NiPoint3 &, float);
     virtual ~CheckSphereVisitor();
     virtual BSContainer::ForEachResult operator()(BSNavmesh *, unsigned short, int);
     bool QFit() const;
 private:
-    const `anonymous-namespace'::CheckSphereVisitor & operator=(const `anonymous-namespace'::CheckSphereVisitor &);
+    const CheckSphereVisitor & operator=(const CheckSphereVisitor &);
     NiPoint3 Center;  // 0x8
     float fRadius;  // 0x14
     bool bSphereFits;  // 0x18
@@ -113,22 +113,22 @@ struct TangentData {
 
 template <class T, class U, class V>
 class EdgeTraversal3FunctorWrapper {
-    // TODO EdgeTraversal3FunctorWrapper: DEPENDENT EdgeTraversal3FunctorWrapper(const `anonymous-namespace'::EdgeTraversal3FunctorWrapper<T, U, V> &)
-    // TODO EdgeTraversal3FunctorWrapper: DEPENDENT EdgeTraversal3FunctorWrapper(`anonymous-namespace'::EdgeFilterFunctor_NoLedgesNoWater &, U &, `anonymous-namespace'::CheckLineOfSightFilterAdapter &)
+    // TODO EdgeTraversal3FunctorWrapper: DEPENDENT EdgeTraversal3FunctorWrapper(const EdgeTraversal3FunctorWrapper<T, U, V> &)
+    // TODO EdgeTraversal3FunctorWrapper: DEPENDENT EdgeTraversal3FunctorWrapper(EdgeFilterFunctor_NoLedgesNoWater &, U &, CheckLineOfSightFilterAdapter &)
     // TODO operator(): DEPENDENT operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE)
-    const `anonymous-namespace'::EdgeTraversal3FunctorWrapper<T, U, V> & operator=(const `anonymous-namespace'::EdgeTraversal3FunctorWrapper<T, U, V> &);
-    `anonymous-namespace'::EdgeFilterFunctor_NoLedgesNoWater & rFunctor1;
+    const EdgeTraversal3FunctorWrapper<T, U, V> & operator=(const EdgeTraversal3FunctorWrapper<T, U, V> &);
+    EdgeFilterFunctor_NoLedgesNoWater & rFunctor1;
     U & rFunctor2;
-    `anonymous-namespace'::CheckLineOfSightFilterAdapter & rFunctor3;
+    CheckLineOfSightFilterAdapter & rFunctor3;
 };
 
 class EdgeFilterFunctor_NoLedgesNoWater {
-    EdgeFilterFunctor_NoLedgesNoWater(const `anonymous-namespace'::EdgeFilterFunctor_NoLedgesNoWater &);
+    EdgeFilterFunctor_NoLedgesNoWater(const EdgeFilterFunctor_NoLedgesNoWater &);
 public:
     EdgeFilterFunctor_NoLedgesNoWater(const unsigned char);
     bool operator()(const BSFastNavmeshEdgeLocation &, const BSFastNavmeshEdgeHandle &, const EDGE_EXTRA_INFO_TYPE);
 private:
-    const `anonymous-namespace'::EdgeFilterFunctor_NoLedgesNoWater & operator=(const `anonymous-namespace'::EdgeFilterFunctor_NoLedgesNoWater &);
+    const EdgeFilterFunctor_NoLedgesNoWater & operator=(const EdgeFilterFunctor_NoLedgesNoWater &);
     unsigned char ucTraversalFlags;  // 0x0
 };
 
@@ -138,9 +138,9 @@ struct PathSmootherRayCastBuildNodesForLargeZDelta : public IPathSmootherRayCast
     virtual bool CheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation &, const NiPoint3 &, BSFastNavmeshEdgeLocation &, float &);
 private:
     FindMatchingEdgeFunctorUseHandles FindMatchingEdgeFunctor;  // 0x8
-    `anonymous-namespace'::EdgeFilterFunctor_NoLedgesNoWater EdgeFunctor;  // 0x9
+    EdgeFilterFunctor_NoLedgesNoWater EdgeFunctor;  // 0x9
     PathSmootherAddNodeForLargeZDeltaFunctor ZChangeFunctor;  // 0x10
-    `anonymous-namespace'::CheckLineOfSightFilterAdapter FilterAdapter;  // 0x60
+    CheckLineOfSightFilterAdapter FilterAdapter;  // 0x60
 };
 
 struct TripleCheckRayData {
@@ -150,4 +150,4 @@ struct TripleCheckRayData {
     float fActorRadius;  // 0x40
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

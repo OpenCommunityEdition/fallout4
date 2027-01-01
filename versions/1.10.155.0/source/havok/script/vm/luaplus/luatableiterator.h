@@ -15,10 +15,10 @@ public:
     void Invalidate();
     void Next();
     hkbInternal::LuaPlus::LuaTableIterator & operator++();
-    bool IsValid() const;
+    bool IsValid() const { return m_finished; }
     operator bool() const;
-    hkbInternal::LuaPlus::LuaObject & GetKey();
-    hkbInternal::LuaPlus::LuaObject & GetValue();
+    hkbInternal::LuaPlus::LuaObject & GetKey() { return m_key; }
+    hkbInternal::LuaPlus::LuaObject & GetValue() { return m_value; }
 private:
     hkbInternal::LuaPlus::LuaObject m_table;  // 0x0
     hkbInternal::LuaPlus::LuaObject m_key;  // 0x28

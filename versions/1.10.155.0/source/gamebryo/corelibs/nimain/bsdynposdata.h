@@ -10,17 +10,17 @@ class NiRTTI;
 
 class BSDynPosData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess &);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &);
     void CopyMembers(NiExtraData *, NiCloningProcess &);
-    BSDynPosData(char * apData);
-    virtual ~BSDynPosData();
-    char * QData() const;
-    static BSDynPosData * Find(const NiObjectNET * apObject);
-    void RemoveFrom(NiObjectNET & arObject);
-    const BSFixedString & Tag();
+    BSDynPosData(char *apData);
+    virtual ~BSDynPosData() {}
+    char *QData() const { return pBuffer; }
+    static BSDynPosData *Find(const NiObjectNET *apObject);
+    void RemoveFrom(NiObjectNET &arObject);
+    const BSFixedString &Tag();
     static const NiRTTI ms_RTTI;
 private:
     static const BSFixedString TagS;
-    char * pBuffer;  // 0x18
+    char *pBuffer;
 };

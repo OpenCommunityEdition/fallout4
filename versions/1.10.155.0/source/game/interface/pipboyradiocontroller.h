@@ -4,9 +4,9 @@ class PipboyRadioController {
 public:
     PipboyRadioController();
     void SetRadioStation(float afStation, bool abTemporary);
-    void SetChaseStation(float afNewStation);
+    void SetChaseStation(float afNewStation) { fChaseStation = afNewStation; }
     void UpdateStationChase();
-    float QRadioTargetFreq();
+    float QRadioTargetFreq() { return fChaseStation; }
 private:
-    float fChaseStation;  // 0x0
+    float fChaseStation;
 };

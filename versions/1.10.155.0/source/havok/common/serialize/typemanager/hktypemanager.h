@@ -1,16 +1,56 @@
 #pragma once
 #include "havok/common/base/container/pointermultimap/hkpointermultimap.h"
 #include "havok/common/base/container/stringmap/hkstoragestringmap.h"
+#include "havok/common/base/memory/allocator/freelist/hkfreelist.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
-#include "havok/source/common/base/memory/allocator/freelist/hkfreelist.h"
-#include "havok/source/common/serialize/typemanager/hktypemanager.h"
 
 class hkBool;
 class hkOstream;
 class hkStringPtr;
 struct hkContainerHeapAllocator;
 struct hkSubString;
-template <class T, class U> class hkArray;
+template <class T, class Allocator> class hkArray;
+
+struct hkLegacyType {
+    enum Type {
+        TYPE_VOID,
+        TYPE_BYTE,
+        TYPE_INT,
+        TYPE_REAL,
+        TYPE_VEC_4,
+        TYPE_VEC_8,
+        TYPE_VEC_12,
+        TYPE_VEC_16,
+        TYPE_OBJECT,
+        TYPE_STRUCT,
+        TYPE_CSTRING,
+        TYPE_NUM_BASIC_TYPES,
+        TYPE_MASK_BASIC_TYPES = 15,
+        TYPE_ARRAY,
+        TYPE_ARRAY_BYTE,
+        TYPE_ARRAY_INT,
+        TYPE_ARRAY_REAL,
+        TYPE_ARRAY_VEC_4,
+        TYPE_ARRAY_VEC_8,
+        TYPE_ARRAY_VEC_12,
+        TYPE_ARRAY_VEC_16,
+        TYPE_ARRAY_OBJECT,
+        TYPE_ARRAY_STRUCT,
+        TYPE_ARRAY_CSTRING,
+        TYPE_TUPLE = 32,
+        TYPE_TUPLE_BYTE,
+        TYPE_TUPLE_INT,
+        TYPE_TUPLE_REAL,
+        TYPE_TUPLE_VEC_4,
+        TYPE_TUPLE_VEC_8,
+        TYPE_TUPLE_VEC_12,
+        TYPE_TUPLE_VEC_16,
+        TYPE_TUPLE_OBJECT,
+        TYPE_TUPLE_STRUCT,
+        TYPE_TUPLE_CSTRING,
+    };
+};
 
 class hkTypeManager : public hkReferencedObject {
 public:
@@ -28,12 +68,7 @@ public:
         SUB_TYPE_COUNT_OF,
     };
     struct Type {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Type);
         hkBool isClass(char *) const;
         hkBool isClass() const;
         hkBool isTuple() const;
@@ -48,71 +83,66 @@ public:
         hkBool isClassPointer() const;
         hkBool isValid() const;
         hkBool isTerminal() const;
-        hkTypeManager::Type * findTerminal();
-        hkTypeManager::Type * getParent() const;
+        Type *findTerminal();
+        Type *getParent() const;
         int getTupleSize() const;
-        const char * getTypeName() const;
-        hkTypeManager::SubType getSubType() const;
+        const char *getTypeName() const;
+        SubType getSubType() const;
         unsigned int calcHash() const;
-        static void asText(const hkTypeManager::Type *, hkOstream &);
+        static void asText(const Type *, hkOstream &);
         void asText(hkOstream &) const;
         hkStringPtr asString() const;
-        hkBool isEqual(const hkTypeManager::Type *) const;
-        static void getTypePath(hkTypeManager::Type *, hkArray<hkTypeManager::Type *, hkContainerHeapAllocator> &);
+        hkBool isEqual(const Type *) const;
+        static void getTypePath(Type *, hkArray<Type *, hkContainerHeapAllocator> &);
     protected:
-        static unsigned int _calcHash(const hkTypeManager::Type *);
-        hkBool _equals(const hkTypeManager::Type &) const;
-        static hkBool _isEqual(const hkTypeManager::Type *, const hkTypeManager::Type *);
-        hkTypeManager::SubType m_subType;  // 0x0
-        hkTypeManager::Type * m_parent;  // 0x8
+        static unsigned int _calcHash(const Type *);
+        hkBool _equals(const Type &) const;
+        static hkBool _isEqual(const Type *, const Type *);
+        SubType m_subType;
+        Type *m_parent;
         union {
-            const char * m_name;
+            const char *m_name;
             int m_size;
         } m_extra;
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkTypeManager::Type * addClass(const char *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkTypeManager);
+    Type *addClass(const char *);
     void renameClass(const char *, const char *);
-    void findTypesUsingClass(hkTypeManager::Type *, hkArray<hkTypeManager::Type *, hkContainerHeapAllocator> &);
-    void removeClass(hkTypeManager::Type *);
-    hkTypeManager::Type * getClass(const char *) const;
-    hkBool isOwned(hkTypeManager::Type *) const;
-    hkTypeManager::Type * copyType(hkTypeManager::Type *);
-    hkTypeManager::Type * replaceClass(hkTypeManager::Type *, const char *);
-    hkTypeManager::Type * getHomogenousClass() const;
+    void findTypesUsingClass(Type *, hkArray<Type *, hkContainerHeapAllocator> &);
+    void removeClass(Type *);
+    Type *getClass(const char *) const;
+    hkBool isOwned(Type *) const;
+    Type *copyType(Type *);
+    Type *replaceClass(Type *, const char *);
+    Type *getHomogenousClass() const;
     void garbageCollect();
-    hkTypeManager::Type * getVoid() const;
-    hkTypeManager::Type * getByte() const;
-    hkTypeManager::Type * getReal() const;
-    hkTypeManager::Type * getCstringType() const;
-    hkTypeManager::Type * getIntType() const;
-    hkTypeManager::Type * getSubType(hkTypeManager::SubType) const;
-    hkTypeManager::Type * makePointer(hkTypeManager::Type *);
-    hkTypeManager::Type * makeArray(hkTypeManager::SubType);
-    hkTypeManager::Type * makeArray(hkTypeManager::Type *);
-    hkTypeManager::Type * makeTuple(hkTypeManager::Type *, int);
-    hkTypeManager::Type * getClassPointer(const char *);
-    hkTypeManager::Type * replaceParent(hkTypeManager::Type *, hkTypeManager::Type *);
-    hkTypeManager::Type * replaceTerminal(hkTypeManager::Type *, hkTypeManager::Type *);
-    hkTypeManager::Type * parseTypeExpression(const char *);
-    static void appendTypeExpression(const hkTypeManager::Type *, hkOstream &);
-    hkTypeManager::Type * getType(hkLegacyType::Type, const char *, int);
-    static hkLegacyType::Type getTerminalLegacyType(hkTypeManager::Type *, const char **);
-    static hkLegacyType::Type getLegacyType(hkTypeManager::Type *, const char **, int &);
+    Type *getVoid() const;
+    Type *getByte() const;
+    Type *getReal() const;
+    Type *getCstringType() const;
+    Type *getIntType() const;
+    Type *getSubType(SubType) const;
+    Type *makePointer(Type *);
+    Type *makeArray(SubType);
+    Type *makeArray(Type *);
+    Type *makeTuple(Type *, int);
+    Type *getClassPointer(const char *);
+    Type *replaceParent(Type *, Type *);
+    Type *replaceTerminal(Type *, Type *);
+    Type *parseTypeExpression(const char *);
+    static void appendTypeExpression(const Type *, hkOstream &);
+    Type *getType(hkLegacyType::Type, const char *, int);
+    static hkLegacyType::Type getTerminalLegacyType(Type *, const char **);
+    static hkLegacyType::Type getLegacyType(Type *, const char **, int &);
     hkTypeManager();
     virtual ~hkTypeManager();
-    hkTypeManager::Type * _addBuiltIn(hkTypeManager::SubType);
-    hkTypeManager::Type * _addType(const hkTypeManager::Type &);
+    Type *_addBuiltIn(SubType);
+    Type *_addType(const Type &);
     static hkBool _isValidClassName(const char *);
     static hkSubString _findClass(const char *);
-    hkTypeManager::Type * m_homogenousClass;  // 0x10
-    hkTypeManager::Type * m_builtInTypes[10];  // 0x18
-    hkStorageStringMap<hkTypeManager::Type *, hkContainerHeapAllocator> m_classMap;  // 0x68
-    hkPointerMultiMap<unsigned int, hkTypeManager::Type *> m_typeMultiMap;  // 0x80
-    hkFreeList m_typeFreeList;  // 0x90
+    Type *m_homogenousClass;
+    Type *m_builtInTypes[10];
+    hkStorageStringMap<Type *, hkContainerHeapAllocator> m_classMap;
+    hkPointerMultiMap<unsigned int, Type *> m_typeMultiMap;
+    hkFreeList m_typeFreeList;
 };

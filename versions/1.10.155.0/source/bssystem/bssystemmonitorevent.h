@@ -11,7 +11,7 @@ public:
         AutoSetFileName(const char *);
         ~AutoSetFileName();
     private:
-        const char * pPrevious;  // 0x0
+        const char *pPrevious;
     };
     FileEvent(const char *, BSSystemMonitorMessageFileOp::OP_TYPE, __int64);
     FileEvent();
@@ -19,15 +19,15 @@ public:
     void Stop();
     static void SetAllowMessages(bool);
     static void SetFileNameOverride(const char *);
-    static const char * QFileNameOverride();
+    static const char *QFileNameOverride();
 private:
     static bool bAllowMessagesS;
-    static const char * pFileNameOverrideS;
-    const char * pFileName;  // 0x0
-    BSSystemMonitorMessageFileOp::OP_TYPE eType;  // 0x8
-    unsigned __int64 uiStartTime;  // 0x10
-    __int64 iSize;  // 0x18
-    BSPrecisionTimer Timer;  // 0x20
+    static const char *pFileNameOverrideS;
+    const char *pFileName;
+    BSSystemMonitorMessageFileOp::OP_TYPE eType;
+    unsigned __int64 uiStartTime;
+    __int64 iSize;
+    BSPrecisionTimer Timer;
 };
 
-}  // namespace BSSystemMonitorEvent
+}

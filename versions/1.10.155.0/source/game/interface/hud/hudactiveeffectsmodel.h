@@ -27,46 +27,46 @@ enum EffectIconColor {
 };
 
 struct ActiveEffectIcon {
-    PipboyInventoryData::ITEM_ICON_ID eIcon;  // 0x0
-    EffectIconColor eColor;  // 0x4
+    PipboyInventoryData::ITEM_ICON_ID eIcon;
+    EffectIconColor eColor;
 };
 
 struct PlayerActiveEffectData {
-    PlayerActiveEffectData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & arspEffect);
-    bool operator==(const PlayerActiveEffectData & arRHS) const;
+    PlayerActiveEffectData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect);
+    bool operator==(const PlayerActiveEffectData &arRHS) const;
     bool ShouldDisplayOnPipboy() const;
     bool ShouldDisplayOnHUD() const;
     bool ShouldStore() const;
     bool IsDetrimental() const;
     float GetFullDuration() const;
     PipboyInventoryData::ITEM_ICON_ID QItemIconID() const;
-    EffectIconColor QColor() const;
-    const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> & QEffect() const;
+    EffectIconColor QColor() const { return eColor; }
+    const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &QEffect() const;
 private:
-    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;  // 0x0
-    PipboyInventoryData::ITEM_ICON_ID eEffectID;  // 0x8
-    EffectIconColor eColor;  // 0xc
+    BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> spEffect;
+    PipboyInventoryData::ITEM_ICON_ID eEffectID;
+    EffectIconColor eColor;
 };
 
 struct PlayerActiveEffectIcons {
     typedef unsigned __int64 BitFieldType;
-    PlayerActiveEffectIcons(const PlayerActiveEffectIcons & arRHS);
+    PlayerActiveEffectIcons(const PlayerActiveEffectIcons &arRHS);
     PlayerActiveEffectIcons();
-    PlayerActiveEffectIcons & operator=(const PlayerActiveEffectIcons & arRHS);
-    bool operator==(const PlayerActiveEffectIcons & arRHS) const;
-    void SetIcon(const PlayerActiveEffectData & arIconData);
-    void GetIconArray(BSScrapArray<ActiveEffectIcon> & arOutArray) const;
+    PlayerActiveEffectIcons &operator=(const PlayerActiveEffectIcons & arRHS);
+    bool operator==(const PlayerActiveEffectIcons &arRHS) const;
+    void SetIcon(const PlayerActiveEffectData &arIconData);
+    void GetIconArray(BSScrapArray<ActiveEffectIcon> &arOutArray) const;
     bool HasIcons() const;
 private:
     unsigned __int64 GetMergedField() const;
     static const unsigned int NumBitsInField;
     static const unsigned int NumBytesInArray;
-    unsigned __int64 pEffectIconA[4];  // 0x0
+    unsigned __int64 pEffectIconA[4];
 };
 
 struct PlayerActiveEffectIconsEvent : public BSTValueEvent<PlayerActiveEffectIcons> {
-    PlayerActiveEffectIconsEvent(const PlayerActiveEffectIcons & arValue);
-    PlayerActiveEffectIconsEvent(BSTValueEventFlag arValue);
+    PlayerActiveEffectIconsEvent(const PlayerActiveEffectIcons &arValue) : BSTValueEvent(arValue) {}
+    PlayerActiveEffectIconsEvent(BSTValueEventFlag) {}
 };
 
 class HUDActiveEffectsModel : public BSTEventSink<PlayerActiveEffectChanged::Event>, public BSTEventSink<EndLoadGameEvent>, public nsUIDebug::UIDebugLogger_NoOp {
@@ -79,9 +79,9 @@ private:
     virtual BSEventNotifyControl ProcessEvent(const EndLoadGameEvent &, BSTEventSource<EndLoadGameEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const PlayerActiveEffectChanged::Event &, BSTEventSource<PlayerActiveEffectChanged::Event> *);
     void PopulateActiveEffects();
-    void AddActiveEffect(const PlayerActiveEffectData & arEffectData);
-    void RemoveActiveEffect(const PlayerActiveEffectData & arEffectData);
-    BSTSmallArray<PlayerActiveEffectData, 64> PlayerActiveEffectsA;  // 0x10
-    BSSpinLock PlayerActiveEffectsLock;  // 0x420
-    BSTValueEventSource<PlayerActiveEffectIconsEvent> CurrentActiveEffectIcons;  // 0x428
+    void AddActiveEffect(const PlayerActiveEffectData &arEffectData);
+    void RemoveActiveEffect(const PlayerActiveEffectData &arEffectData);
+    BSTSmallArray<PlayerActiveEffectData, 64> PlayerActiveEffectsA;
+    BSSpinLock PlayerActiveEffectsLock;
+    BSTValueEventSource<PlayerActiveEffectIconsEvent> CurrentActiveEffectIcons;
 };

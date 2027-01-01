@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbSenseHandleModifierRange_DefaultStruct {
     typedef signed char _hkBool;
@@ -32,4 +32,4 @@ struct hkbSenseHandleModifier_DefaultStruct {
     signed char m_sensingMode;  // 0x64
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

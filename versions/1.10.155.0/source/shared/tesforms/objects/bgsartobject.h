@@ -21,15 +21,15 @@ public:
         AT_COUNT,
     };
     struct Data {
-        BGSArtObject::ArtType eArtType;  // 0x0
+        BGSArtObject::ArtType eArtType;
     };
     BGSArtObject();
     virtual ~BGSArtObject();
     BGSArtObject::ArtType QArtType() const;
     void SetArtType(BGSArtObject::ArtType);
-    virtual bool Load(TESFile * apFile);
+    virtual bool Load(TESFile *apFile);
 private:
-    BGSArtObject::Data data;  // 0xc8
+    BGSArtObject::Data data;
 };
 
 class BGSArtObjectCloneTask : public BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 1> {
@@ -38,22 +38,22 @@ public:
         DONT_USE_BASE = 1,
     };
 private:
-    BGSArtObjectCloneTask(const BGSArtObjectCloneTask & apArtObject);
+    BGSArtObjectCloneTask(const BGSArtObjectCloneTask &apArtObject);
 public:
-    BGSArtObjectCloneTask(BGSArtObject * apArtObject);
+    BGSArtObjectCloneTask(BGSArtObject *apArtObject);
     virtual ~BGSArtObjectCloneTask();
-    const NiPointer<NiNode> & QClone() const;
+    const NiPointer<NiNode> &QClone() const { return spClone; }
     bool PollAvailableState() const;
     bool IsFlagSet(BGSArtObjectCloneTask::Flags) const;
     void SetFlag(BGSArtObjectCloneTask::Flags aeFlag, bool abValue);
-    static void Create(NiPointer<BGSArtObjectCloneTask> & arspCloneTask, BGSArtObject * apArtObject);
+    static void Create(NiPointer<BGSArtObjectCloneTask> &arspCloneTask, BGSArtObject *apArtObject);
 protected:
     virtual void DoRequestHandles();
     virtual void DoOnCollectionFinished();
     virtual bool Process();
 private:
-    const BGSArtObjectCloneTask & operator=(const BGSArtObjectCloneTask &);
-    BGSArtObject * pArtObject;  // 0xb8
-    NiPointer<NiNode> spClone;  // 0xc0
-    unsigned int uiFlags;  // 0xc8
+    const BGSArtObjectCloneTask &operator=(const BGSArtObjectCloneTask &);
+    BGSArtObject *pArtObject;
+    NiPointer<NiNode> spClone;
+    unsigned int uiFlags;
 };

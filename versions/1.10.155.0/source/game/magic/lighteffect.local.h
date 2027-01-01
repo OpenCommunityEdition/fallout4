@@ -5,7 +5,7 @@
 class NiAVObject;
 class ReferenceEffect;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class AttachLightHitEffectVisitor : public ActiveEffect::ForEachHitEffectVisitor {
 public:
@@ -19,4 +19,4 @@ private:
     bool bAllAttached;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

@@ -56,7 +56,7 @@ struct CountChangedEvent {
 };
 
 struct FavoriteChangedEvent {
-    FavoriteChangedEvent(const BGSInventoryItem * apItemAffected);
+    FavoriteChangedEvent(const BGSInventoryItem *apItemAffected) : pItemAffected(apItemAffected) {}
     const BGSInventoryItem * pItemAffected;  // 0x0
 };
 
@@ -80,7 +80,7 @@ public:
         bool bEquipStateLocked;  // 0x18
         bool bShouldEquip;  // 0x19
     };
-    BGSInventoryInterface();
+    BGSInventoryInterface() {}
     const BGSInventoryItem * RequestInventoryItem(const unsigned int & arHandleID) const;
     static bool IsValidHandle(const unsigned int & arHandleID);
     TESBoundObject * GetObjectA(const unsigned int & arHandleID) const;

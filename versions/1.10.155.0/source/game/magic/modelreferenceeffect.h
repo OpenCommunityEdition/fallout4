@@ -32,24 +32,31 @@ public:
         DONE = 8,
         ART_READY = 16,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    ModelReferenceEffect(ReferenceEffectController & arController);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    ModelReferenceEffect(ReferenceEffectController &arController);
     ModelReferenceEffect();
     virtual ~ModelReferenceEffect();
-    NiAVObject * GetArtObject3D() const;
-    virtual NiAVObject * Get3D() const;
+    NiAVObject *GetArtObject3D() const { return spArtObject3D; }
+    virtual NiAVObject *Get3D() const;
     virtual bool Init();
     virtual bool Update(float afTimeDelta);
     virtual void UpdatePosition();
-    virtual void UpdateParentCell(NiAVObject * apRoot);
-    virtual TEMP_EFFECT_TYPE GetType() const;
-    virtual NiAVObject * GetAttachRoot();
-    virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer);
-    virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
+    virtual void UpdateParentCell(NiAVObject *apRoot);
+    virtual TEMP_EFFECT_TYPE GetType() const { return REFERENCE_EFFECT_MODEL; }
+    virtual NiAVObject *GetAttachRoot();
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer);
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
     virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *);
-    BGSArtObject * QArtObject() const;
-    bool IsFlagSet(ModelReferenceEffect::Flags aeFlag) const;
-    void SetFlag(ModelReferenceEffect::Flags aeFlag, bool abValue);
+    BGSArtObject *QArtObject() const { return pArtObject; }
+    bool IsFlagSet(ModelReferenceEffect::Flags aeFlag) const { return (uiFlags &aeFlag) != 0; }
+
+    void SetFlag(ModelReferenceEffect::Flags aeFlag, bool abValue) {
+        if (abValue)
+            uiFlags |= aeFlag;
+        else
+            uiFlags &= ~aeFlag;
+    }
+
     virtual bool GetAttached() const;
 protected:
     virtual void DetachImpl();
@@ -58,18 +65,18 @@ protected:
     void SwitchFirstThirdPerson();
     bool CheckArtReady();
 private:
-    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & arspOldAnimGraphMgr);
-    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > & arChannelA);
-    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> & arspAnimGraph);
+    virtual void PostChangeAnimationManager(const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspNewAnimGraphMgr, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> &arspOldAnimGraphMgr);
+    virtual bool CreateAnimationChannels(BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel, BSTSmartPointerIntrusiveRefCount> > &arChannelA);
+    virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount> &arspAnimGraph);
     void RestoreLoadedAnimationData();
     void FinishArtReady();
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    RefAttachTechniqueInput HitEffectArtData;  // 0x68
-    BGSLoadGameSubBuffer LoadedDataSubBuffer;  // 0xb0
-    BGSArtObject * pArtObject;  // 0xb8
-    NiPointer<BGSArtObjectCloneTask> spCloneTask;  // 0xc0
-    NiPointer<NiAVObject> spArtObject3D;  // 0xc8
-    unsigned int uiFlags;  // 0xd0
+    RefAttachTechniqueInput HitEffectArtData;
+    BGSLoadGameSubBuffer LoadedDataSubBuffer;
+    BGSArtObject *pArtObject;
+    NiPointer<BGSArtObjectCloneTask> spCloneTask;
+    NiPointer<NiAVObject> spArtObject3D;
+    unsigned int uiFlags;
 };

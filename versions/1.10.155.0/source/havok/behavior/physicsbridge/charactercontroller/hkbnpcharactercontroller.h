@@ -14,12 +14,7 @@ class hkbnpCharacterController : public hkbCharacterController {
 public:
     virtual hknpWorld * getWorld() const = 0;
     virtual hknpBodyId getBodyId() const = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbnpCharacterController);
     hkbnpCharacterController(const hkbnpPhysicsInterface &);
     virtual ~hkbnpCharacterController();
     virtual void applyVelocityModifiers(const hkbContext &, const hkbGeneratorOutput &, const hkVector4f &, hkBinaryReal, float, hkVector4f &);

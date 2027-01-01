@@ -1,7 +1,9 @@
 #pragma once
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
+#include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
+#include "game/interface/pipboyobject.h"
 
 class ActorValueInfo;
 class BGSDefaultObject;
@@ -25,6 +27,13 @@ private:
     PipboyWorkshopData(const PipboyWorkshopData &);
 public:
     PipboyWorkshopData(PipboyThrottleManager & arThrottleManager, PipboyArray & arWorkshopArray);
+
+    template <class Functor>
+    void ForEachWorkshopEntry(const Functor &arFunc) const {
+        for (unsigned int i = 0; i < rWorkshopArray.GetSize(); ++i)
+            arFunc(rWorkshopArray.GetElement<PipboyObject>(i));
+    }
+
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();

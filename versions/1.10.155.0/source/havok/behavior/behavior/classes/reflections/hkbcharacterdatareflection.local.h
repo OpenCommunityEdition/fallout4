@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbCharacterData_DefaultStruct {
     typedef signed char _hkBool;
@@ -15,4 +15,4 @@ struct hkbCharacterData_DefaultStruct {
     float m_scale;  // 0x44
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

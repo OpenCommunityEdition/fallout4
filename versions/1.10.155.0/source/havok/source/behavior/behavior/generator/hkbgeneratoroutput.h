@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -81,12 +82,7 @@ public:
         TRACK_FLAG_DISABLED = 16,
     };
     struct TrackHeader {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackHeader);
         short m_capacity;  // 0x0
         short m_numData;  // 0x2
         short m_dataOffset;  // 0x4
@@ -96,35 +92,20 @@ public:
         hkEnum<hkbGeneratorOutput::TrackTypes, signed char> m_type;  // 0xd
     };
     struct TrackMasterHeader {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(TrackMasterHeader);
         int m_numBytes;  // 0x0
         int m_numTracks;  // 0x4
         signed char m_unused[8];  // 0x8
     };
     struct Tracks {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Tracks);
         hkbGeneratorOutput::TrackMasterHeader m_masterHeader;  // 0x0
         hkbGeneratorOutput::TrackHeader m_trackHeaders[1];  // 0x10
     };
     class ConstTrack {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        ConstTrack(hkbGeneratorOutput::TrackHeader * header, float * data);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(ConstTrack);
+        ConstTrack(hkbGeneratorOutput::TrackHeader *header, float *data) : m_header(header), m_data(data) {}
         const hkbGeneratorOutput::TrackHeader * getTrackHeader() const;
         const float * getDataReal() const;
         const hkQsTransformf * getDataQsTransform() const;
@@ -143,32 +124,22 @@ public:
     };
     class Track : public hkbGeneratorOutput::ConstTrack {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        Track(hkbGeneratorOutput::TrackHeader * header, float * data);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Track);
+        Track(hkbGeneratorOutput::TrackHeader * header, float * data) : ConstTrack(header, data) {}
         float * accessDataReal();
         hkQsTransformf * accessDataQsTransform();
         signed char * accessIndices() const;
-        void setDataReal(int, const float &);
-        void setDataReal(const float *, int);
-        void setDataQsTransform(int, const hkQsTransformf &);
-        void setDataQsTransform(const hkQsTransformf *, int);
+        void setDataReal(int index, const float & data);
+        void setDataReal(const float * data, int numData);
+        void setDataQsTransform(int index, const hkQsTransformf & data);
+        void setDataQsTransform(const hkQsTransformf * data, int numData);
         void setValid();
-        void setOnFraction(float);
+        void setOnFraction(float onFraction);
         void setNumData(short numData);
     };
     struct OutputSetup {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        OutputSetup();
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(OutputSetup);
+        OutputSetup() : m_numBones(1), m_numRagdollBones(0), m_numAttributes(0), m_numHands(0), m_numFloatSlots(0), m_numTracks(NUM_TRACKS) {}
         int m_numBones;  // 0x0
         int m_numRagdollBones;  // 0x4
         int m_numAttributes;  // 0x8
@@ -177,14 +148,9 @@ public:
         int m_numTracks;  // 0x14
         hkBitField m_enabledTracks;  // 0x18
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbGeneratorOutput);
     hkbGeneratorOutput(int);
-    hkbGeneratorOutput(hkbGeneratorOutput::Tracks *);
+    hkbGeneratorOutput(hkbGeneratorOutput::Tracks *tracks) : m_tracks(tracks), m_deleteTracks(false) {}
     hkbGeneratorOutput(const hkbGeneratorOutput::OutputSetup &);
     hkbGeneratorOutput();
     ~hkbGeneratorOutput();
@@ -192,9 +158,9 @@ public:
     void setValid(int trackId);
     bool isValid(int trackId) const;
     bool trackExists(int trackId) const;
-    hkbGeneratorOutput::ConstTrack getTrack(int) const;
+    hkbGeneratorOutput::ConstTrack getTrack(int trackId) const;
     hkbGeneratorOutput::Track accessTrack(int trackId);
-    hkbGeneratorOutput::TrackHeader & accessTrackHeader(int);
+    hkbGeneratorOutput::TrackHeader & accessTrackHeader(int trackId);
     hkbGeneratorOutput::Tracks * accessTracks();
     const hkbGeneratorOutput::Tracks * getTracks() const;
     const float * getTrackDataReal(int trackId) const;
@@ -213,7 +179,7 @@ public:
     int getNumBoneWeights() const;
     int getNumFloats() const;
     int getNumAttributes() const;
-    int getNumData(int) const;
+    int getNumData(int trackId) const;
     int getCapacity(int) const;
     float * accessTrackDataReal(int trackId);
     hkQsTransformf * accessTrackDataQsTransform(int trackId);
@@ -231,3 +197,5 @@ private:
     hkbGeneratorOutput::Tracks * m_tracks;  // 0x0
     bool m_deleteTracks;  // 0x8
 };
+
+#include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.inl"

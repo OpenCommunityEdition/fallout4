@@ -10,49 +10,49 @@ namespace Encryptor {
 
 struct RawBuffer {
     RawBuffer(void *, unsigned __int64);
-    void * Buffer;  // 0x0
-    unsigned __int64 BufferSize;  // 0x8
+    void *Buffer;
+    unsigned __int64 BufferSize;
 };
 
 struct ConstRawBuffer {
-    ConstRawBuffer(bnet::Encryptor::RawBuffer);
+    ConstRawBuffer(Encryptor::RawBuffer);
     ConstRawBuffer(const void *, unsigned __int64);
-    const void * Buffer;  // 0x0
-    unsigned __int64 BufferSize;  // 0x8
+    const void *Buffer;
+    unsigned __int64 BufferSize;
 };
 
 struct OwningBuffer {
 private:
-    OwningBuffer(const bnet::Encryptor::OwningBuffer &);
+    OwningBuffer(const Encryptor::OwningBuffer &);
 public:
-    OwningBuffer(bnet::Encryptor::OwningBuffer &&);
-    OwningBuffer(bnet::UniquePtr<unsigned char>, unsigned __int64);
+    OwningBuffer(Encryptor::OwningBuffer &&);
+    OwningBuffer(UniquePtr<unsigned char>, unsigned __int64);
 private:
-    bnet::Encryptor::OwningBuffer & operator=(const bnet::Encryptor::OwningBuffer &);
+    Encryptor::OwningBuffer &operator=(const Encryptor::OwningBuffer &);
 public:
-    bnet::Encryptor::OwningBuffer & operator=(bnet::Encryptor::OwningBuffer &&);
-    bnet::Encryptor::ConstRawBuffer GetRawBuffer() const;
-    bnet::Encryptor::RawBuffer GetRawBuffer();
+    Encryptor::OwningBuffer &operator=(Encryptor::OwningBuffer &&);
+    Encryptor::ConstRawBuffer GetRawBuffer() const;
+    Encryptor::RawBuffer GetRawBuffer();
 private:
-    bnet::UniquePtr<unsigned char> m_buffer;  // 0x0
-    unsigned __int64 m_bufferSize;  // 0x10
+    UniquePtr<unsigned char> m_buffer;
+    unsigned __int64 m_bufferSize;
 };
 
 class EncryptionResult {
-    EncryptionResult(const bnet::Encryptor::EncryptionResult &);
+    EncryptionResult(const Encryptor::EncryptionResult &);
 public:
-    EncryptionResult(bnet::Encryptor::EncryptionResult &&);
-    EncryptionResult(bnet::Encryptor::Error, bnet::Encryptor::OwningBuffer);
+    EncryptionResult(Encryptor::EncryptionResult &&);
+    EncryptionResult(Encryptor::Error, Encryptor::OwningBuffer);
 private:
-    bnet::Encryptor::EncryptionResult & operator=(const bnet::Encryptor::EncryptionResult &);
+    Encryptor::EncryptionResult &operator=(const Encryptor::EncryptionResult &);
 public:
-    bnet::Encryptor::EncryptionResult & operator=(bnet::Encryptor::EncryptionResult &&);
-    bnet::Encryptor::Error GetError() const;
-    bnet::Encryptor::ConstRawBuffer GetInitializationVector() const;
-    bnet::Encryptor::OwningBuffer AcquireInitializationVector();
+    Encryptor::EncryptionResult &operator=(Encryptor::EncryptionResult &&);
+    Encryptor::Error GetError() const;
+    Encryptor::ConstRawBuffer GetInitializationVector() const;
+    Encryptor::OwningBuffer AcquireInitializationVector();
 private:
-    bnet::Encryptor::Error m_result;  // 0x0
-    bnet::Encryptor::OwningBuffer m_buffer;  // 0x8
+    Encryptor::Error m_result;
+    Encryptor::OwningBuffer m_buffer;
 };
 
 }  // namespace Encryptor

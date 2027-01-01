@@ -64,8 +64,8 @@ public:
     void UpdateCamera();
     void UpdateFreeCamera();
     void UpdateNonTrailerCamera();
-    void SetBowZoom(bool abZoomIn);
-    bool QBowZoom();
+    void SetBowZoom(bool abZoomIn) { bBowZoomedIn = abZoomIn; }
+    bool QBowZoom() { return bBowZoomedIn; }
     virtual void PerformInputProcessing(const InputEvent * apQueueHead);
     virtual void SetEnabled(bool abEnabled);
     virtual BSEventNotifyControl ProcessEvent(const OtherEventEnabledEvent &, BSTEventSource<OtherEventEnabledEvent> *);
@@ -76,10 +76,10 @@ public:
     void Get1stPersonGeometryOffset(NiPoint3 & arOffset) const;
     void Get1stPersonDampeningOffset(NiPoint3 & arOffset) const;
     float Get3rdPersonCameraEyeHeight();
-    float QCameraHeading() const;
+    float QCameraHeading() const { return fHeading; }
     void UpdateCameraHeading();
     void ReturnToLastTempState();
-    bool QIsIn1stPerson() const;
+    bool QIsIn1stPerson() const { return QCameraEquals(0); }
     void Set1stPerson();
     void Force1stPerson();
     void Init1stPersonCamera3D(NiAVObject & ar3DRoot, NiAVObject * apCamera3D);
@@ -101,11 +101,11 @@ public:
     bool IsCameraDrivingLooking() const;
     NiAVObject * GetCameraNode() const;
     const NiPoint2 & GetMountStateFreeRotation() const;
-    bool QIsInAutoVanity() const;
+    bool QIsInAutoVanity() const { return QCameraEquals(1); }
     void SetAllowAutoVanityMode(bool abFlag);
-    bool QAllowAutoVanity() const;
+    bool QAllowAutoVanity() const { return bAllowAutoVanityMode; }
     void ForceAutoVanityMode();
-    bool QIsInPipboyMode() const;
+    bool QIsInPipboyMode() const { return bPipboyMode; }
     void StartPipboyMode(bool abForcePipboyModeC);
     void StopPipboyMode();
     bool IsInVATSState() const;
@@ -116,15 +116,15 @@ public:
     void SetSpecialCameraRotation(float afXRot, float afYRot, float afZRot);
     bool GetVATSReturnsTo1stPerson();
     void StartPlayerDeathCamera();
-    bool QIsInDialogueMode() const;
+    bool QIsInDialogueMode() const { return QCameraEquals(12); }
     void StartDialogueMode(bool abIsResume);
     void StopDialogueMode(bool abSwitchingTo1stP);
-    bool QIsInFreeCameraMode() const;
+    bool QIsInFreeCameraMode() const { return QCameraEquals(3); }
     void ToggleFreeCameraMode(bool abFreezeTime);
-    bool QIsInTrailerCameraMode() const;
+    bool QIsInTrailerCameraMode() const { return bTrailerCameraMode; }
     void ToggleTrailerCameraMode();
     void UpdateTrailerCameraMode();
-    bool QIsTransitioning() const;
+    bool QIsTransitioning() const { return QCameraEquals(5); }
     bool QIsInIronSights() const;
     void StartIronSightsMode();
     void StopIronSightsMode();
@@ -140,10 +140,10 @@ public:
     bool QIsInMountMode() const;
     void StartMountMode(const NiPointer<Actor> & arspMount);
     void StopMountMode();
-    bool QIsInBleedoutMode() const;
+    bool QIsInBleedoutMode() const { return QCameraEquals(11); }
     void StartBleedoutMode();
     void StopBleedoutMode(bool abWasKnockDown);
-    bool QIsInAnimatedMode() const;
+    bool QIsInAnimatedMode() const { return QCameraEquals(7); }
     void StartAnimatedMode(const BSFixedString & arAnimatedBone, bool abApplyOffsets);
     void StopAnimatedMode();
     void GetDialogueCameraPrimary(NiPointer<TESObjectREFR> & aspPrimary);
@@ -162,17 +162,17 @@ public:
     void MovePhysicsBodyToWorld(TESObjectCELL *, TESObjectCELL *);
     void UpdateCameraRigidBodyPos();
     float GetDefaultFOV() const;
-    float QWorldFOV() const;
+    float QWorldFOV() const { return fWorldFOV; }
     float GetAdjustedWorldFOV() const;
-    void SetWorldFOV(float afNewFOV);
+    void SetWorldFOV(float afNewFOV) { fWorldFOV = afNewFOV; }
     float Q1stPersonFOV() const;
     float GetAdjusted1stPersonFOV() const;
-    void Set1stPersonFOV(float afNewFOV);
+    void Set1stPersonFOV(float afNewFOV) { f1stPersonFOV = afNewFOV; }
     void ResetFOVToDefaults();
     void SetFOVAdjust(float afAdjust, float afAnimSeconds);
-    void SetAnimatorFOVAdjust(float afAdjust);
-    void SetAdjustFOVEnabled(bool abAdjust);
-    float QFOVAdjustCurrent() const;
+    void SetAnimatorFOVAdjust(float afAdjust) { fFOVAnimatorAdjust = afAdjust; }
+    void SetAdjustFOVEnabled(bool abAdjust) { bAdjustFOV = abAdjust; }
+    float QFOVAdjustCurrent() const { return fFOVAdjustCurrent; }
     float QFOVAdjustTarget() const;
     float QFOVAnimatorAjust() const;
     bool GetCameraTarget(NiPointer<Actor> & arTarget) const;
@@ -181,7 +181,7 @@ public:
     bool CanActivateObjects() const;
     void UpdateTargetLooking();
     void ProcessWeaponDrawnChange(bool abDrawn);
-    void SetFreeCameraRotation(bool abFreeRot);
+    void SetFreeCameraRotation(bool abFreeRot) { bFreeRotationReady = abFreeRot; }
     void SetCameraOverride(bool abEnable);
     void Set1stPersonCameraPitchOverride(bool abEnable);
     void SetZeroOutPitch(bool abEnable);
@@ -193,10 +193,10 @@ public:
     BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> GetCameraCurrentState() const;
     BSTSmallArray<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>, 13> * GetCameraReturnArray();
     BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > QHiddenActor() const;
-    float QCollisionDistancePercentage() const;
+    float QCollisionDistancePercentage() const { return fCollisionDistPercent; }
     static unsigned int SetReferenceCollisionGroupToCamera(TESObjectREFR & arReference);
     static void RestoreReferenceCollisionGroup(TESObjectREFR & arReference, unsigned int auiCollisionGroup);
-    void SetPipboyMode(bool aValue);
+    void SetPipboyMode(bool aValue) { bPipboyMode = aValue; }
 protected:
     void StartAutoVanityMode();
     void StopAutoVanityMode();

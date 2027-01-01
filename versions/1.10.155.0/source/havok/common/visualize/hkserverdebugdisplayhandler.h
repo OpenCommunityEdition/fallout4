@@ -1,11 +1,12 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/container/pointermap/hkpointermap.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/hkdebugdisplayhandler.h"
 #include "havok/common/visualize/hkprocess.h"
-#include "havok/source/common/base/container/array/hkarray.h"
-#include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
 class hkAabb;
 class hkCriticalSection;
@@ -24,23 +25,13 @@ template <class T> class hkArrayBase;
 class hkServerDebugDisplayHandler : public hkReferencedObject, public hkProcess, public hkDebugDisplayHandler {
 public:
     struct UnbuiltGeometryInfo {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
-        unsigned __int64 m_hash;  // 0x0
-        const hkReferencedObject * m_source;  // 0x8
-        hkDisplayGeometryBuilder * m_builder;  // 0x10
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(UnbuiltGeometryInfo);
+        unsigned __int64 m_hash;
+        const hkReferencedObject *m_source;
+        hkDisplayGeometryBuilder *m_builder;
     };
     typedef hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator> HashCountMap;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkServerDebugDisplayHandler);
     hkServerDebugDisplayHandler(hkDisplaySerializeOStream *, hkDisplaySerializeIStream *);
     virtual ~hkServerDebugDisplayHandler();
     virtual hkResult addGeometry(const hkArrayBase<hkDisplayGeometry *> &, const hkTransformf &, unsigned __int64, int, unsigned __int64, hkGeometry::GeometryType);
@@ -73,7 +64,7 @@ public:
     virtual hkResult holdImmediate();
     virtual void getConsumableCommands(unsigned char *&, int &);
     virtual void consumeCommand(unsigned char);
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return -1; }
     virtual void step(float);
 protected:
     void sendGeometryData(const hkArrayBase<hkDisplayGeometry *> &);
@@ -91,12 +82,12 @@ protected:
     int findIndexForGeometryAwaitingRequest(const unsigned __int64 &) const;
     void addUseOfSourceAndGeometry(const hkReferencedObject *, const hkDisplayGeometryBuilder *);
     void removeUseOfSourceAndGeometry(const hkReferencedObject *, const hkDisplayGeometryBuilder *);
-    hkCriticalSection * m_outstreamLock;  // 0x48
-    hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator> m_geometriesAwaitingRequests;  // 0x50
-    hkArray<hkServerDebugDisplayHandler::UnbuiltGeometryInfo, hkContainerHeapAllocator> m_geometriesAwaitingDeparture;  // 0x60
-    hkReferencedObject * m_continueData;  // 0x70
-    hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator> m_hashCountMap;  // 0x78
-    int m_simpleShapesPerPart;  // 0x88
-    int m_simpleShapesPerFrame;  // 0x8c
-    hkBool m_sendHashes;  // 0x90
+    hkCriticalSection *m_outstreamLock;
+    hkArray<UnbuiltGeometryInfo, hkContainerHeapAllocator> m_geometriesAwaitingRequests;
+    hkArray<UnbuiltGeometryInfo, hkContainerHeapAllocator> m_geometriesAwaitingDeparture;
+    hkReferencedObject *m_continueData;
+    hkPointerMap<unsigned __int64, int, hkContainerHeapAllocator> m_hashCountMap;
+    int m_simpleShapesPerPart;
+    int m_simpleShapesPerFrame;
+    hkBool m_sendHashes;
 };

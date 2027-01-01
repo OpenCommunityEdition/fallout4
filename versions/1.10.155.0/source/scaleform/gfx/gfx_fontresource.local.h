@@ -11,7 +11,7 @@ namespace Scaleform {
 
 namespace GFx {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct Range {
     unsigned short start;  // 0x0
@@ -19,10 +19,10 @@ struct Range {
 };
 
 struct RangeLess {
-    bool operator()(const Scaleform::GFx::`anonymous-namespace'::Range &, const Scaleform::GFx::`anonymous-namespace'::Range &) const;
+    bool operator()(const Range &, const Range &) const;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 struct Normalizer {
     Normalizer(unsigned int);

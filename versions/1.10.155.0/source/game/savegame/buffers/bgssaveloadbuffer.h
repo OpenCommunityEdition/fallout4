@@ -2,51 +2,96 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
 #include "bssystem/bssystemfile.h"
-
-class BGSSaveLoadBuffer;
-class BGSSaveLoadPagedBufferManager;
-class BGSSaveLoadScrapBuffer;
-class BSTArrayHeapAllocator;
-class ScrapHeap;
+#include <string.h>
 
 class BGSSaveLoadBuffer {
+    friend class BGSSaveLoadBufferPointer;
+
 public:
-    BGSSaveLoadBuffer();
-    void CopyBuffer(const char * apBuffer, unsigned int auiSize);
-    void AllocateBuffer(unsigned int auiSize);
-    void DeleteBuffer();
-    void ReleaseBuffer();
-    bool QEmpty() const;
+    BGSSaveLoadBuffer() : pBuffer(nullptr) {}
+
+    void CopyBuffer(const char *apBuffer, unsigned int auiSize) {
+        AllocateBuffer(auiSize);
+        memcpy_s(pBuffer, auiSize, apBuffer, auiSize);
+    }
+
+    void AllocateBuffer(unsigned int auiSize) {
+        AutoMemContext context(MC_GAME_SAVELOAD, false, __FILE__, __LINE__);
+        pBuffer = new char[auiSize];
+    }
+
+    void DeleteBuffer() {
+        delete[] pBuffer;
+        pBuffer = nullptr;
+    }
+
+    void ReleaseBuffer() { pBuffer = nullptr; }
+    bool QEmpty() const { return pBuffer == nullptr; }
+
 protected:
-    char * pBuffer;  // 0x0
+    char *pBuffer;
 };
 
 class BGSSaveLoadScrapBuffer {
 public:
-    BGSSaveLoadScrapBuffer();
-    void CopyBuffer(const char * apBuffer, unsigned int auiSize);
-    void SetBufferSize(unsigned int auiSize);
-    char * QBufferPtr() const;
-    void AllocateBuffer(unsigned int auiSize);
-    void DeleteBuffer();
-    void ReleaseBuffer();
-    bool QEmpty() const;
-    unsigned int QSize() const;
+    BGSSaveLoadScrapBuffer() : pBuffer(nullptr), pScrapHeap(nullptr), uiSize(0) {}
+
+    void CopyBuffer(const char *apBuffer, unsigned int auiSize) {
+        SetBufferSize(auiSize);
+        memcpy_s(pBuffer, auiSize, apBuffer, auiSize);
+    }
+
+    void SetBufferSize(unsigned int auiSize) {
+        if (uiSize < auiSize) {
+            if (pBuffer)
+                DeleteBuffer();
+            AllocateBuffer(auiSize);
+        }
+    }
+
+    char *QBufferPtr() const { return pBuffer; }
+
+    void AllocateBuffer(unsigned int auiSize) {
+        uiSize = auiSize;
+        AutoMemContext context(MC_GAME_SAVELOAD, false, __FILE__, __LINE__);
+        pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        pBuffer = static_cast<char *>(pScrapHeap->Allocate(auiSize, 8));
+    }
+
+    void DeleteBuffer() {
+        pScrapHeap->Deallocate(pBuffer);
+        ReleaseBuffer();
+    }
+
+    void ReleaseBuffer() {
+        pBuffer = nullptr;
+        pScrapHeap = nullptr;
+        uiSize = 0;
+    }
+
+    bool QEmpty() const { return pBuffer == nullptr; }
+    unsigned int QSize() const { return uiSize; }
+
 protected:
-    char * pBuffer;  // 0x0
-    ScrapHeap * pScrapHeap;  // 0x8
-    unsigned int uiSize;  // 0x10
+    char *pBuffer;
+    ScrapHeap *pScrapHeap;
+    unsigned int uiSize;
 };
 
 class BGSSaveLoadBufferPointer {
 public:
-    BGSSaveLoadBufferPointer(const BGSSaveLoadScrapBuffer & arBuffer);
-    BGSSaveLoadBufferPointer(const BGSSaveLoadBuffer & arBuffer);
-    operator char *();
-    char * QBuffer();
+    BGSSaveLoadBufferPointer(const BGSSaveLoadScrapBuffer &arBuffer) { pBuffer = arBuffer.QBufferPtr(); }
+    BGSSaveLoadBufferPointer(const BGSSaveLoadBuffer &arBuffer) { pBuffer = arBuffer.pBuffer; }
+
+    operator char *() { return pBuffer; }
+    char *QBuffer() { return pBuffer; }
+
 protected:
-    char * pBuffer;  // 0x0
+    char *pBuffer;
 };
 
 class BGSSaveLoadPagedBuffer : public BGSSaveLoadBuffer {
@@ -58,10 +103,12 @@ public:
 };
 
 class BGSSaveLoadPagedBufferManager : public BSTSingletonImplicit<BGSSaveLoadPagedBufferManager> {
+    struct PagedBuffer;
+
 public:
     BGSSaveLoadPagedBufferManager();
     ~BGSSaveLoadPagedBufferManager();
-    char * AcquireBuffer(unsigned int);
+    char *AcquireBuffer(unsigned int);
     void ReleaseBuffer(unsigned int);
     void DeleteBuffer(unsigned int);
     unsigned int PageBuffer(const char *, unsigned int);
@@ -71,14 +118,14 @@ public:
 protected:
     bool WriteBuffer(const char *, unsigned int, bool);
     bool ExpandFile(unsigned int);
-    BSTArray<BGSSaveLoadPagedBufferManager::PagedBuffer, BSTArrayHeapAllocator> BufferArray;  // 0x0
-    BSSystemFile PageFile;  // 0x18
-    char * pWriteBuffer;  // 0x28
-    unsigned int uiWriteBufferSize;  // 0x30
-    unsigned int uiFileSize;  // 0x34
-    unsigned int uiPhysicalFileSize;  // 0x38
-    char * pReadBuffer;  // 0x40
-    unsigned int uiReadBufferStart;  // 0x48
-    unsigned int uiReadBufferEnd;  // 0x4c
-    BSSpinLock Lock;  // 0x50
+    BSTArray<PagedBuffer, BSTArrayHeapAllocator> BufferArray;
+    BSSystemFile PageFile;
+    char *pWriteBuffer;
+    unsigned int uiWriteBufferSize;
+    unsigned int uiFileSize;
+    unsigned int uiPhysicalFileSize;
+    char *pReadBuffer;
+    unsigned int uiReadBufferStart;
+    unsigned int uiReadBufferEnd;
+    BSSpinLock Lock;
 };

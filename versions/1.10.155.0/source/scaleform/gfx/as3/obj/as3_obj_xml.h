@@ -142,9 +142,9 @@ protected:
 public:
     virtual ~XML();
     Scaleform::GFx::AS3::Instances::fl::XML * GetParent() const;
-    void SetParent(Scaleform::GFx::AS3::Instances::fl::XML *);
-    Scaleform::GFx::AS3::Instances::fl::XML * ResolveValue();
-    Scaleform::GFx::ASString & GetText();
+    void SetParent(Scaleform::GFx::AS3::Instances::fl::XML * pxml) { Parent.SetPtr(pxml); }
+    Scaleform::GFx::AS3::Instances::fl::XML * ResolveValue() { return this; }
+    Scaleform::GFx::ASString & GetText() { return Text; }
     const Scaleform::GFx::ASString & GetText() const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML> MakeInstance();
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeXMLListInstance(Scaleform::GFx::AS3::Instances::fl::Object &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace &);
@@ -204,7 +204,7 @@ public:
     void AS3insertChildAfter(Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
     Scaleform::GFx::AS3::Value AS3insertChildBefore(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
     void AS3insertChildBefore(Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::AS3::Value &);
-    long AS3length();
+    long AS3length() { return 1; }
     void AS3length(long &);
     Scaleform::GFx::ASString AS3localName();
     void AS3localName(Scaleform::GFx::ASString &);
@@ -358,7 +358,7 @@ public:
     virtual ~XMLAttr();
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     bool NameMatches(const Scaleform::GFx::AS3::Instances::fl::XMLAttr &) const;
-    const Scaleform::GFx::ASString & GetData() const;
+    const Scaleform::GFx::ASString & GetData() const { return Data; }
     void SetData(const Scaleform::GFx::ASString &);
     virtual Scaleform::GFx::AS3::Instances::fl::XML::Kind GetKind() const;
     virtual Scaleform::GFx::AS3::Instances::fl::Namespace & GetCurrNamespace() const;
@@ -404,7 +404,9 @@ public:
     unsigned long ForEachAttr(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Instances::fl::XMLElement::CallBack &);
     unsigned long ForEachChild(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Instances::fl::XMLElement::CallBack &);
     Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLAttr>, 2, Scaleform::ArrayDefaultPolicy> & GetElementAttrs();
-    Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2, Scaleform::ArrayDefaultPolicy> & GetElementChildren();
+    Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>, 2, Scaleform::ArrayDefaultPolicy> & GetElementChildren() {
+        return Children;
+    }
     Scaleform::GFx::AS3::Instances::fl::XMLAttr * GetAttr(unsigned __int64) const;
     Scaleform::GFx::AS3::Instances::fl::XML * GetChild(unsigned __int64) const;
     virtual const Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> * GetInScopeNamespaces() const;

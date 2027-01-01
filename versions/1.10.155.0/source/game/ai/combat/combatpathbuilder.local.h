@@ -5,7 +5,7 @@
 class CombatPathingRequest;
 struct BSFastNavmeshEdgeHandle;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CheckNavmeshPathFilter : public BSPathing::CheckLineOfSightFilter {
     CheckNavmeshPathFilter(CombatPathingRequest *);
@@ -13,4 +13,4 @@ struct CheckNavmeshPathFilter : public BSPathing::CheckLineOfSightFilter {
     CombatPathingSearchPolicyStandard Policy;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

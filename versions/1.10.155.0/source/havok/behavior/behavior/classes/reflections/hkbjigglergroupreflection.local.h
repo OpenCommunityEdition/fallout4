@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbJigglerGroup_DefaultStruct {
     typedef signed char _hkBool;
@@ -20,4 +20,4 @@ struct hkbJigglerGroup_DefaultStruct {
     signed char m_propagateToChildren;  // 0x3c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

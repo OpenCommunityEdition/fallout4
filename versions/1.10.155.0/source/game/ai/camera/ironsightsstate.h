@@ -16,7 +16,7 @@ public:
     virtual void Update(BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);
     virtual void GetRotation(NiQuaternion & arRotation) const;
     virtual void GetTranslation(NiPoint3 & arTranslation) const;
-    void SetCameraObject(NiAVObject * apObj);
+    void SetCameraObject(NiAVObject * apObj) { pCameraObject = apObj; }
 protected:
     NiAVObject * pCameraObject;  // 0x28
 };

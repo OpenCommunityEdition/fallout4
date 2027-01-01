@@ -32,37 +32,37 @@ enum INITIAL_DATA_TYPE {
 };
 
 struct ExteriorCellInitialDataChar {
-    unsigned short sWorldSpaceIDIndex;  // 0x0
-    char cCellX;  // 0x2
-    char cCellY;  // 0x3
-    int iDetachTime;  // 0x4
+    unsigned short sWorldSpaceIDIndex;
+    char cCellX;
+    char cCellY;
+    int iDetachTime;
 };
 
 struct ExteriorCellInitialDataShort {
-    unsigned short sWorldSpaceIDIndex;  // 0x0
-    short sCellX;  // 0x2
-    short sCellY;  // 0x4
-    int iDetachTime;  // 0x6
+    unsigned short sWorldSpaceIDIndex;
+    short sCellX;
+    short sCellY;
+    int iDetachTime;
 };
 
 struct InteriorCellInitialData {
-    int iDetachTime;  // 0x0
+    int iDetachTime;
 };
 
 struct CellInitialData {
-    void Initialize(InteriorCellInitialData * apExteriorCellInitialDataChar);
-    void Initialize(ExteriorCellInitialDataShort * apExteriorCellInitialDataChar);
-    void Initialize(ExteriorCellInitialDataChar * apExteriorCellInitialDataChar);
-    unsigned int iWorldSpaceID;  // 0x0
-    int iCellX;  // 0x4
-    int iCellY;  // 0x8
-    int iDetachTime;  // 0xc
+    void Initialize(InteriorCellInitialData *apExteriorCellInitialDataChar);
+    void Initialize(ExteriorCellInitialDataShort *apExteriorCellInitialDataChar);
+    void Initialize(ExteriorCellInitialDataChar *apExteriorCellInitialDataChar);
+    unsigned int iWorldSpaceID;
+    int iCellX;
+    int iCellY;
+    int iDetachTime;
 };
 
 struct ReferenceLocationInitialData {
-    BGSNumericIDIndex LocationIDIndex;  // 0x0
-    NiPoint3 Location;  // 0x3
-    NiPoint3 Angle;  // 0xf
+    BGSNumericIDIndex LocationIDIndex;
+    NiPoint3 Location;
+    NiPoint3 Angle;
 };
 
 enum CreatedReferenceType {
@@ -73,55 +73,55 @@ enum CreatedReferenceType {
 };
 
 struct CreatedReferenceInitialData {
-    ReferenceLocationInitialData RefLocationData;  // 0x0
-    unsigned char cCreatedReferenceFlags;  // 0x1b
-    BGSNumericIDIndex BoundIDIndex;  // 0x1c
+    ReferenceLocationInitialData RefLocationData;
+    unsigned char cCreatedReferenceFlags;
+    BGSNumericIDIndex BoundIDIndex;
 };
 
 struct MovedReferenceInitialData {
-    ReferenceLocationInitialData RefLocationData;  // 0x0
-    BGSNumericIDIndex OriginalLocationIDIndex;  // 0x1b
-    short sOriginalCellX;  // 0x1e
-    short sOriginalCellY;  // 0x20
+    ReferenceLocationInitialData RefLocationData;
+    BGSNumericIDIndex OriginalLocationIDIndex;
+    short sOriginalCellX;
+    short sOriginalCellY;
 };
 
 struct ReferenceInitialData {
-    void Initialize(MovedReferenceInitialData * apReferenceLocationInitialData);
-    void Initialize(CreatedReferenceInitialData * apReferenceLocationInitialData);
-    void Initialize(ReferenceLocationInitialData * apReferenceLocationInitialData);
+    void Initialize(MovedReferenceInitialData *apReferenceLocationInitialData);
+    void Initialize(CreatedReferenceInitialData *apReferenceLocationInitialData);
+    void Initialize(ReferenceLocationInitialData *apReferenceLocationInitialData);
     bool GetLocationCellAndWorld(TESObjectCELL *& arpCell, TESWorldSpace *& arpWorld);
     bool GetOriginalLocationCellAndWorld(TESObjectCELL *& arpCell, TESWorldSpace *& arpWorld);
-    unsigned int iLocationID;  // 0x0
-    unsigned int iBoundID;  // 0x4
-    unsigned int iOriginalLocationID;  // 0x8
-    int iOriginalCellX;  // 0xc
-    int iOriginalCellY;  // 0x10
-    NiPoint3 Location;  // 0x14
-    NiPoint3 Angle;  // 0x20
-    unsigned char cCreatedReferenceFlags;  // 0x2c
+    unsigned int iLocationID;
+    unsigned int iBoundID;
+    unsigned int iOriginalLocationID;
+    int iOriginalCellX;
+    int iOriginalCellY;
+    NiPoint3 Location;
+    NiPoint3 Angle;
+    unsigned char cCreatedReferenceFlags;
 };
 
 struct InitialDataTypeData {
-    unsigned char cSize;  // 0x0
-    bool bRefType;  // 0x1
-    bool bCellType;  // 0x2
+    unsigned char cSize;
+    bool bRefType;
+    bool bCellType;
 };
 
 class BGSSaveLoadInitialData {
 public:
     static INITIAL_DATA_TYPE GetInitialDataType(unsigned int aiFormID, ENUM_FORM_ID aeFormType, BGSChangeFlags aiChangeFlags);
-    static INITIAL_DATA_TYPE GetInitialDataType(TESForm * apForm, BGSChangeFlags aiChangeFlags);
-    static unsigned int GetInitialDataTypeSize(INITIAL_DATA_TYPE aeType);
+    static INITIAL_DATA_TYPE GetInitialDataType(TESForm *apForm, BGSChangeFlags aiChangeFlags);
+    static unsigned int GetInitialDataTypeSize(INITIAL_DATA_TYPE aeType) { return iInitialDataTypeData[aeType].cSize; }
     static unsigned int GetInitialDataTypeDataSize(INITIAL_DATA_TYPE aeType);
-    static bool IsInitialDataRefType(INITIAL_DATA_TYPE aeType);
-    static bool IsInitialDataCellType(INITIAL_DATA_TYPE aeType);
-    static unsigned int LoadInitialDataStruct(char * apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void * apInitialDataBuffer);
-    static unsigned int LoadInitialDataStruct(const BGSUnloadedFormBuffer & apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void * apInitialDataBuffer);
-    static unsigned int LoadInitialDataStruct(BGSLoadFormBuffer * apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void * apInitialDataBuffer);
-    static unsigned int LoadInitialDataStruct(BGSSaveLoadFile * apFile, unsigned int auiCompressedSize, INITIAL_DATA_TYPE aeType, void * apInitialDataBuffer);
-    static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer * apSaveGameBuffer, TESForm * apForm, BGSChangeFlags aiChangeFlags);
-    static INITIAL_DATA_TYPE LoadInitialData(BGSLoadFormBuffer * apLoadGameBuffer, TESForm * apForm, BGSChangeFlags aiChangeFlags);
-    static TESForm * CreateReference(unsigned int aiFormID, ReferenceInitialData * apReferenceInitialData, TESForm * apPreExistingForm);
+    static bool IsInitialDataRefType(INITIAL_DATA_TYPE aeType) { return iInitialDataTypeData[aeType].bRefType; }
+    static bool IsInitialDataCellType(INITIAL_DATA_TYPE aeType) { return iInitialDataTypeData[aeType].bCellType; }
+    static unsigned int LoadInitialDataStruct(char *apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
+    static unsigned int LoadInitialDataStruct(const BGSUnloadedFormBuffer &apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
+    static unsigned int LoadInitialDataStruct(BGSLoadFormBuffer *apLoadGameBuffer, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
+    static unsigned int LoadInitialDataStruct(BGSSaveLoadFile *apFile, unsigned int auiCompressedSize, INITIAL_DATA_TYPE aeType, void *apInitialDataBuffer);
+    static INITIAL_DATA_TYPE SaveInitialData(BGSSaveFormBuffer *apSaveGameBuffer, TESForm *apForm, BGSChangeFlags aiChangeFlags);
+    static INITIAL_DATA_TYPE LoadInitialData(BGSLoadFormBuffer *apLoadGameBuffer, TESForm *apForm, BGSChangeFlags aiChangeFlags);
+    static TESForm *CreateReference(unsigned int aiFormID, ReferenceInitialData *apReferenceInitialData, TESForm *apPreExistingForm);
 protected:
     static InitialDataTypeData iInitialDataTypeData[7];
 };

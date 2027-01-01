@@ -31,7 +31,7 @@ protected:
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> Clone() const;
 public:
-    void SetControllerIdx(unsigned int);
+    void SetControllerIdx(unsigned int value) { controllerIdx = value; }
     unsigned long controllerIdx;  // 0x78
 };
 

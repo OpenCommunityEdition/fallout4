@@ -106,7 +106,7 @@ public:
         float fAIDelayTime;  // 0xf8
     };
     struct SoundPair {
-        SoundPair(MagicSystem::SoundID aeID, BGSSoundDescriptorForm * apSound);
+        SoundPair(MagicSystem::SoundID aeID, BGSSoundDescriptorForm *apSound) : eID(aeID), pSound(apSound) {}
         void LoadFrom(const BSStreamer::ScrapStreamer & arStreamer);
         static unsigned int GetSaveSize();
         bool operator==(const EffectSetting::SoundPair &) const;
@@ -119,22 +119,29 @@ public:
     virtual void InitItemImpl();
     virtual void Copy(TESForm * apCopy);
     virtual void ClearData();
+
+    template <class Functor>
+    static void ForEachCastingSound(Functor &arFunctor) {
+        for (int i = 0; i <= 4; ++i)
+            arFunctor(static_cast<MagicSystem::SoundID>(i));
+    }
+
     bool IsFlagSet(EffectSetting::EffectFlag aiFlag) const;
-    bool IsFlagSetAll(unsigned int aiFlags) const;
+    bool IsFlagSetAll(unsigned int aiFlags) const { return (data.iFlags & aiFlags) == aiFlags; }
     bool IsFlagSetAny(unsigned int aiFlags) const;
     void SetFlag(EffectSetting::EffectFlag aiFlag, bool abValue);
     void Disable();
     void Enable();
     bool IsDisabled() const;
     bool ShouldNegateMagnitude(const ActorValueInfo & arActorValue);
-    bool IsAssociatedFormUsed();
+    bool IsAssociatedFormUsed() { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) != 0; }
     bool IsAssociatedActorValueUsed() const;
     bool IsSecondaryActorValueUsed() const;
-    bool IsKeywordUsed() const;
+    bool IsKeywordUsed() const { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) == KYWD_ID; }
     bool IsScriptEffect() const;
     bool IsBarrierEffect() const;
-    bool CreatesProjectileOnLocation() const;
-    bool IsSummonCreatureEffect() const;
+    bool CreatesProjectileOnLocation() const { return data.eDelivery == MagicSystem::TARGET_LOCATION && data.pProjectileBase; }
+    bool IsSummonCreatureEffect() const { return EffectArchetypes::GetAssociatedFormType(data.eArchetype) == NPC__ID; }
     const BGSLocalizedString & GetEffectName() const;
     void SetEffectName(const char * apEffectName);
     float QBaseCost() const;
@@ -145,15 +152,24 @@ public:
     void SetPrimaryAV(ActorValueInfo * apInfo);
     const ActorValueInfo * QSecondaryAV() const;
     void SetSecondaryAV(ActorValueInfo * apInfo);
-    float GetSecondaryAVWeight() const;
-    void SetSecondaryAVWeight(float afWeight);
+    float GetSecondaryAVWeight() const { return data.pSecondaryAV ? data.fSecondaryAVWeight : 0.0f; }
+    void SetSecondaryAVWeight(float afWeight) { data.fSecondaryAVWeight = data.pSecondaryAV ? afWeight : 0.0f; }
     bool QTaperEligible() const;
-    float GetTaperDuration() const;
-    void SetTaperDuration(float afDuration);
-    float GetTaperWeight() const;
-    void SetTaperWeight(float afWeight);
-    float GetTaperCurve() const;
-    void SetTaperCurve(float afCurve);
+    float GetTaperDuration() const { return QTaperEligible() ? data.fTaperDuration : 0.0f; }
+    void SetTaperDuration(float afDuration) {
+        if (QTaperEligible() && afDuration >= 0.0f)
+            data.fTaperDuration = afDuration;
+    }
+    float GetTaperWeight() const { return QTaperEligible() ? data.fTaperWeight : 0.0f; }
+    void SetTaperWeight(float afWeight) {
+        if (QTaperEligible())
+            data.fTaperWeight = afWeight;
+    }
+    float GetTaperCurve() const { return QTaperEligible() ? data.fTaperCurve : 0.0f; }
+    void SetTaperCurve(float afCurve) {
+        if (QTaperEligible())
+            data.fTaperCurve = afCurve;
+    }
     const ActorValueInfo * QAssociatedSkill() const;
     void SetAssociatedSkill(ActorValueInfo * apSkill);
     const BSSimpleList<EffectSetting *> & QCounterEffects() const;

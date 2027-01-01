@@ -12,7 +12,7 @@ class NiStream;
 
 class BSWindModifier : public NiPSysModifier {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
     void CopyMembers(BSWindModifier * apDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -22,8 +22,8 @@ public:
     virtual bool IsEqual(NiObject * apObject);
     static NiObject * CreateObject();
     BSWindModifier();
-    void SetStrength(float afStrength);
-    float QStrength();
+    void SetStrength(float afStrength) { fStrength = afStrength; }
+    float QStrength() { return fStrength; }
     static void SetDir(const NiPoint3 &);
     static const NiPoint3 & QDir();
     static void SetWind(float afSpeed, float afAngle);

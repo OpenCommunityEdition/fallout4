@@ -16,6 +16,12 @@ namespace GFx {
 
 namespace AS3 {
 
+namespace fl_system {
+
+extern const Scaleform::GFx::AS3::TypeInfo LoaderContextTI;
+
+}  // namespace fl_system
+
 namespace Instances {
 
 namespace fl_system {
@@ -25,7 +31,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_system::LoaderContext SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::LoaderContext ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext TraitsType;
-    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
+    static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::LoaderContextTI; }
 protected:
     LoaderContext(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:

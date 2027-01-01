@@ -13,25 +13,25 @@ class NiUpdateData;
 
 class NiColorExtraDataController : public NiExtraDataController {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiColorExtraDataController * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiColorExtraDataController *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiColorExtraDataController();
 public:
-    NiColorExtraDataController(const BSFixedString & kColorExtraDataName);
-    virtual void Update(NiUpdateData & UpdateData);
-    virtual NiInterpolator * CreatePoseInterpolator(unsigned short usIndex);
-    virtual void SynchronizePoseInterpolator(NiInterpolator * pkInterp, unsigned short usIndex);
-    virtual NiBlendInterpolator * CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations, float fWeightThreshold, unsigned char ucArraySize) const;
+    NiColorExtraDataController(const BSFixedString &kColorExtraDataName);
+    virtual void Update(NiUpdateData &UpdateData);
+    virtual NiInterpolator *CreatePoseInterpolator(unsigned short usIndex);
+    virtual void SynchronizePoseInterpolator(NiInterpolator *pkInterp, unsigned short usIndex);
+    virtual NiBlendInterpolator *CreateBlendInterpolator(unsigned short usIndex, bool bManagerControlled, bool bAccumulateAnimations, float fWeightThreshold, unsigned char ucArraySize) const;
 protected:
-    virtual bool InterpolatorIsCorrectType(NiInterpolator * pkInterpolator, unsigned short usIndex) const;
+    virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const;
 public:
     static const NiRTTI ms_RTTI;
 };

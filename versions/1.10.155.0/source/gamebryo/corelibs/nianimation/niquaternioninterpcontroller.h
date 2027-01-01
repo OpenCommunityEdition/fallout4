@@ -14,16 +14,16 @@ class NiQuaternionInterpController : public NiSingleInterpController {
 protected:
     virtual void GetTargetQuaternionValue(NiQuaternion &) = 0;
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const;
     void CopyMembers(NiQuaternionInterpController *, NiCloningProcess &);
     virtual void LoadBinary(NiStream &);
     virtual void LinkObject(NiStream &);
     virtual bool RegisterStreamables(NiStream &);
     virtual void SaveBinary(NiStream &);
     virtual bool IsEqual(NiObject *);
-    virtual NiInterpolator * CreatePoseInterpolator(unsigned short);
+    virtual NiInterpolator *CreatePoseInterpolator(unsigned short);
     virtual void SynchronizePoseInterpolator(NiInterpolator *, unsigned short);
-    virtual NiBlendInterpolator * CreateBlendInterpolator(unsigned short, bool, bool, float, unsigned char) const;
+    virtual NiBlendInterpolator *CreateBlendInterpolator(unsigned short, bool, bool, float, unsigned char) const;
 protected:
     NiQuaternionInterpController();
     virtual bool InterpolatorIsCorrectType(NiInterpolator *, unsigned short) const;

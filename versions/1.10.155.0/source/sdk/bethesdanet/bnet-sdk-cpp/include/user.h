@@ -9,27 +9,27 @@ namespace bnet {
 
 class User {
 public:
-    typedef bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> LogoutCallback;
+    typedef Callback<bnet_std::void_t, HttpResponseInfo> LogoutCallback;
     ~User();
-    const char * GetId() const;
-    const char * GetMasterAccountId() const;
-    const char * GetUsername() const;
-    const bnet::AccessToken & GetAccessToken() const;
-    const char * GetSessionId() const;
-    const bnet::Session::Token & GetSessionToken() const;
-    const bnet::SessionExternalAccountInfo & GetSessionExternalAccountInfo() const;
+    const char *GetId() const;
+    const char *GetMasterAccountId() const;
+    const char *GetUsername() const;
+    const AccessToken &GetAccessToken() const;
+    const char *GetSessionId() const;
+    const Session::Token &GetSessionToken() const;
+    const SessionExternalAccountInfo &GetSessionExternalAccountInfo() const;
     bool HasSessionAuthentication() const;
     bool HasLinkedGameAccount() const;
-    const bnet::CdpAccessToken & GetCdpAccessToken() const;
-    bnet::AsyncOperationProxy Logout(const bnet::Callback<bnet_std::void_t, bnet::HttpResponseInfo> &);
+    const CdpAccessToken &GetCdpAccessToken() const;
+    AsyncOperationProxy Logout(const Callback<bnet_std::void_t, HttpResponseInfo> &);
     void Logout();
-    const char * GetLoginToken() const;
-    const char * GetResumeToken();
+    const char *GetLoginToken() const;
+    const char *GetResumeToken();
 private:
-    User(const bnet::User &);
+    User(const User &);
     User();
-    bnet::User & operator=(const bnet::User &);
-    std::shared_ptr<bnet::InternalUser> m_userData;  // 0x0
+    User &operator=(const User &);
+    std::shared_ptr<InternalUser> m_userData;
 };
 
 }  // namespace bnet

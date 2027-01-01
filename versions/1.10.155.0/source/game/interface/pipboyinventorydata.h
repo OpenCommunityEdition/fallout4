@@ -159,33 +159,50 @@ public:
     private:
         StackEntry(const PipboyInventoryData::StackEntry &);
     public:
-        StackEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, TESBoundObject * apObject);
+        StackEntry(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahItemOwner, TESBoundObject *apObject)
+            : pLinkedObject(nullptr), InventoryHandle(ahItemOwner, apObject) {}
+
     private:
-        PipboyInventoryData::StackEntry & operator=(const PipboyInventoryData::StackEntry &);
+        PipboyInventoryData::StackEntry &operator=(const PipboyInventoryData::StackEntry &);
     public:
-        PipboyObject * pLinkedObject;  // 0x0
-        const InventoryInterface::Handle InventoryHandle;  // 0x8
+        PipboyObject *pLinkedObject;
+        const InventoryInterface::Handle InventoryHandle;
     };
     struct ItemEntry {
-        ItemEntry();
-        BSTList<PipboyInventoryData::StackEntry *, BSTListHeapAllocator> StackEntries;  // 0x0
+        ItemEntry() {}
+        BSTList<PipboyInventoryData::StackEntry *, BSTListHeapAllocator> StackEntries;
     };
 private:
     PipboyInventoryData(const PipboyInventoryData &);
 public:
-    PipboyInventoryData(PipboyThrottleManager & arThrottleManager, PipboyObject & arInventoryObject);
+    PipboyInventoryData(PipboyThrottleManager &arThrottleManager, PipboyObject &arInventoryObject);
     virtual void Populate(bool);
     virtual void DoClearData();
     virtual void DoClearSink();
     PipboyInventoryData::SORT_ON_FIELD QCurrentSort() const;
     void SortItems(PipboyInventoryData::SORT_ON_FIELD aSortType);
-    const PipboyObject & QDataObject() const;
-    const PipboyObject * QItemDataEntryByIndex(unsigned int auiWantedIndex) const;
+    const PipboyObject &QDataObject() const { return rInventoryObject; }
+
+    const PipboyObject *QItemDataEntryByIndex(unsigned int auiWantedIndex) const {
+        unsigned int uiIndex = 0;
+        for (auto it = SortedItems.begin(); it != SortedItems.end(); ++it) {
+            if (uiIndex == auiWantedIndex)
+                return *it;
+            ++uiIndex;
+        }
+        return nullptr;
+    }
+
+    template <class Functor>
+    void ForEachItem(const Functor &arFunc) const {
+        ItemEntries.ForEach([&arFunc](const int &, ItemEntry *const &arpEntry) -> BSContainer::ForEachResult { return arFunc(arpEntry); });
+    }
+
     unsigned int GetIndexFromObjectID(unsigned int aValueID) const;
     const unsigned int QInventoryVersion() const;
     void RepopulateItemCards(bool aForceUpdate);
-    static PipboyInventoryData::ITEM_ICON_ID GetItemIconID(TESForm * apForm, const BGSInventoryItem::Stack * apStack);
-    static void GetAbbrev(const EffectItem * apEffect, BSStringT<char, -1, DynamicMemoryManagementPol> & arOutAbbrev);
+    static PipboyInventoryData::ITEM_ICON_ID GetItemIconID(TESForm *apForm, const BGSInventoryItem::Stack *apStack);
+    static void GetAbbrev(const EffectItem *apEffect, BSStringT<char, -1, DynamicMemoryManagementPol> &arOutAbbrev);
 protected:
     virtual BSEventNotifyControl ProcessEvent(const PlayerDifficultySettingChanged::Event &, BSTEventSource<PlayerDifficultySettingChanged::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const FavoriteMgr_Events::ComponentFavoriteEvent &, BSTEventSource<FavoriteMgr_Events::ComponentFavoriteEvent> *);
@@ -198,33 +215,33 @@ protected:
     virtual BSEventNotifyControl ProcessEvent(const ActorEquipManagerEvent::Event &, BSTEventSource<ActorEquipManagerEvent::Event> *);
     virtual BSEventNotifyControl ProcessEvent(const BGSInventoryListEvent::Event &, BSTEventSource<BGSInventoryListEvent::Event> *);
 private:
-    void AddItemToData(const BGSInventoryItem * apInventoryItem, const BGSInventoryItem::Stack * apStack, unsigned int auiStackID);
-    void CreateItemInData(const BGSInventoryItem * apInventoryItem, const BGSInventoryItem::Stack * apStack, unsigned int auiStackID);
-    void AddComponents(const BGSInventoryItem * apInventoryItem);
-    void RemoveComponents(const BGSInventoryItem * apInventoryItem);
-    void InitializeItem(const BGSInventoryItem * apInventoryItem, const BGSInventoryItem::Stack * apStack, PipboyObject * apData, const unsigned int & arHandleID, unsigned int auiStackID);
-    void UpdateMergeableData(const BGSInventoryItem::Stack * apStack, PipboyObject * apData);
-    void PopulateItemCardInfo(const BGSInventoryItem * apInventoryItem, const BGSInventoryItem::Stack * apStack, PipboyObject * apData);
-    PipboyObject & AddItemCardInfoEntry(const BSFixedStringCS & apString, int aValue, PipboyArray & arItemCardSection);
-    PipboyObject & AddItemCardInfoEntry(const BSFixedStringCS & apString, BSFixedStringCS aValue, PipboyArray & arItemCardSection);
-    PipboyObject & AddItemCardInfoEntry(const BSFixedStringCS & apString, float aValue, PipboyArray & arItemCardSection);
-    PipboyObject & BaseAddItemCardInfoEntry(const BSFixedStringCS & apString, PipboyArray & arItemCardSection);
-    void PopulatePaperDollSection(const BGSInventoryItem * apInventoryItem, PipboyObject * apItemEntry);
+    void AddItemToData(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, unsigned int auiStackID);
+    void CreateItemInData(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, unsigned int auiStackID);
+    void AddComponents(const BGSInventoryItem *apInventoryItem);
+    void RemoveComponents(const BGSInventoryItem *apInventoryItem);
+    void InitializeItem(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, PipboyObject *apData, const unsigned int &arHandleID, unsigned int auiStackID);
+    void UpdateMergeableData(const BGSInventoryItem::Stack *apStack, PipboyObject *apData);
+    void PopulateItemCardInfo(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack, PipboyObject *apData);
+    PipboyObject &AddItemCardInfoEntry(const BSFixedStringCS &apString, int aValue, PipboyArray &arItemCardSection);
+    PipboyObject &AddItemCardInfoEntry(const BSFixedStringCS &apString, BSFixedStringCS aValue, PipboyArray &arItemCardSection);
+    PipboyObject &AddItemCardInfoEntry(const BSFixedStringCS &apString, float aValue, PipboyArray &arItemCardSection);
+    PipboyObject &BaseAddItemCardInfoEntry(const BSFixedStringCS &apString, PipboyArray &arItemCardSection);
+    void PopulatePaperDollSection(const BGSInventoryItem *apInventoryItem, PipboyObject *apItemEntry);
     void PopulateComparisonInfoForSection(ENUM_FORM_ID aItemTypeID);
-    void PopulateComparisonInfoForItem(ENUM_FORM_ID aItemTypeID, PipboyObject * apItemObj);
-    void GetComparisonItems(ENUM_FORM_ID aItemTypeID, BSScrapArray<PipboyInventoryData::StackEntry *> & aComparisonItems);
-    void PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, PipboyObject * apItemObj, BSScrapArray<PipboyInventoryData::StackEntry *> & aComparisonItems);
-    PipboyArray * RetrievePipboyArrayFromItem(const BGSInventoryItem * apInventoryItem);
-    PipboyInventoryData::StackEntry * GetMergeableStackEntry(const BGSInventoryItem * apInventoryItem, const BGSInventoryItem::Stack * apStack);
-    bool IsUIMergeableStack(const BGSInventoryItem::Stack * apStack1, const BGSInventoryItem::Stack * apStack2) const;
+    void PopulateComparisonInfoForItem(ENUM_FORM_ID aItemTypeID, PipboyObject *apItemObj);
+    void GetComparisonItems(ENUM_FORM_ID aItemTypeID, BSScrapArray<PipboyInventoryData::StackEntry *> &aComparisonItems);
+    void PopulateComparisonInfo(ENUM_FORM_ID aItemTypeID, PipboyObject *apItemObj, BSScrapArray<PipboyInventoryData::StackEntry *> &aComparisonItems);
+    PipboyArray *RetrievePipboyArrayFromItem(const BGSInventoryItem *apInventoryItem);
+    PipboyInventoryData::StackEntry *GetMergeableStackEntry(const BGSInventoryItem *apInventoryItem, const BGSInventoryItem::Stack *apStack);
+    bool IsUIMergeableStack(const BGSInventoryItem::Stack *apStack1, const BGSInventoryItem::Stack *apStack2) const;
     void RepopulateItemCardOnSection(ENUM_FORM_ID aiItemtypeID);
-    void RepopulateItem(const BGSInventoryItem * apInventoryItem);
+    void RepopulateItem(const BGSInventoryItem *apInventoryItem);
     void QueueItemCardRepopulate(ENUM_FORM_ID aFormType);
     void IncrementVersion();
     void RepopulateSortedIds();
-    void RemoveObjectFromSortData(PipboyObject * apObjectToRemove);
+    void RemoveObjectFromSortData(PipboyObject *apObjectToRemove);
     void ReduceItemCount(const BGSInventoryItem *, unsigned int, unsigned int);
-    void RemoveItem(const BGSInventoryItem * apInventoryItem);
+    void RemoveItem(const BGSInventoryItem *apInventoryItem);
     void ClearAllItems();
     void ClearAllItemsOnSection(ENUM_FORM_ID aiItemtypeID);
     void operator=(const PipboyInventoryData &);
@@ -282,9 +299,9 @@ public:
     static const BSFixedString RadawayIDIsValidKeySC;
     static const BSFixedString SortModeKeySC;
 private:
-    PipboyObject & rInventoryObject;  // 0xe8
-    BSTHashMap<int, PipboyInventoryData::ItemEntry *, BSTDefaultScatterTable> ItemEntries;  // 0xf0
-    BSTHashMap<const BGSComponent *, PipboyObject *, BSTDefaultScatterTable> InvComponents;  // 0x120
-    BSTArray<PipboyObject *, BSTArrayHeapAllocator> SortedItems;  // 0x150
-    BSTSet<ENUM_FORM_ID, BSTScatterTableDefaultHashPolicy> QueuedRepopulateCategories;  // 0x168
+    PipboyObject &rInventoryObject;
+    BSTHashMap<int, PipboyInventoryData::ItemEntry *, BSTDefaultScatterTable> ItemEntries;
+    BSTHashMap<const BGSComponent *, PipboyObject *, BSTDefaultScatterTable> InvComponents;
+    BSTArray<PipboyObject *, BSTArrayHeapAllocator> SortedItems;
+    BSTSet<ENUM_FORM_ID, BSTScatterTableDefaultHashPolicy> QueuedRepopulateCategories;
 };

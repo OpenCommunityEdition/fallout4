@@ -26,9 +26,9 @@ class BSTransformDeltaEvent {
     BSTransformDeltaEvent(const BSTransformDeltaEvent &);
 public:
     BSTransformDeltaEvent(const NiTransform & arnimTransformC, const hkQsTransformf & arStartTransformC, const hkQsTransformf & arEndTransformC);
-    const NiTransform & getTransform() const;
-    const hkQsTransformf & QStartTransform() const;
-    const hkQsTransformf & QEndTransform() const;
+    const NiTransform & getTransform() const { return nimTransformC; }
+    const hkQsTransformf & QStartTransform() const { return StartTransformC; }
+    const hkQsTransformf & QEndTransform() const { return EndTransformC; }
 private:
     BSTransformDeltaEvent & operator=(const BSTransformDeltaEvent &);
     const NiTransform nimTransformC;  // 0x0

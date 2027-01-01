@@ -1,5 +1,6 @@
 #pragma once
-#include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisiondetector.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/physics/physics/collide/narrowphase/detector/hknpcollisiondetector.h"
 
 class hkAabb;
 class hknpCollideTimers;
@@ -32,11 +33,6 @@ public:
     static int queryAabbWithNmp(hknpCollisionQueryContext *, const hknpAabbQuery &, const hknpShapeQueryInfo &, const hknpShape &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, hkArray<unsigned int, hkContainerHeapAllocator> *, hkAabb *, hknpQueryAabbTimers *);
     static void collideConvexWithCompositeKeys(const hknpSimulationThreadContext &, const hknpInternalCollideSharedData &, const hknpCdBody &, hknpCdBody *, const unsigned int *, int, int, hknpCollisionShapeKeyArrayCache *, hknpCollisionCacheConsumer *, hknpCollisionCacheWriter *, hknpManifold *, hknpJacobianConsumer *, hknpCsContactJacInjector *, unsigned short *, unsigned int *, hknpCvxCompositeKeysTimers *);
     static void reuseConvexWithComposite(const hknpSimulationThreadContext &, const hknpInternalCollideSharedData &, const hknpCdBody &, hknpCdBody *, int, hknpCollisionCacheConsumer *, hknpCollisionCacheWriter *, hknpJacobianConsumer *, hknpCsContactJacInjector *, hknpReuseContactCacheTimers *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpConvexCompositeCollisionDetector);
     virtual void collideWithChildren(const hknpSimulationThreadContext &, const hknpInternalCollideSharedData &, hknpCdBody *, const hknpShape *, hknpCdBody *, const hknpShape *, hknpCompositeCollisionCache *, hknpCollisionCacheStream *, hknpCollisionCacheStream *, hknpCollisionCacheWriter *, hknpJacobianConsumer *, hknpCsContactJacInjector *, hknpCollideTimers *);
 };

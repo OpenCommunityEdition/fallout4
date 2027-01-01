@@ -1,5 +1,6 @@
 #pragma once
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgstypeditem.h"
 
 class BGSAIWorldLocation;
@@ -20,7 +21,7 @@ public:
     virtual IAIWorldLocation * Clone() const;
     virtual float GetRefDistanceSqFrom(TESObjectREFR * apThatRef) const;
     virtual bool IsRefAt(TESObjectREFR * apThatRef) const;
-    virtual float GetOrientation() const;
+    virtual float GetOrientation() const { return 1.0f; }
     virtual const NiPoint3 & GetLocationCoord() const;
     virtual TESObjectCELL * GetParentCell() const;
     virtual TESWorldSpace * GetWorldSpace() const;

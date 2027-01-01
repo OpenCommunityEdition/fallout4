@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct BSGetTimeStepModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -14,4 +14,4 @@ struct BSGetTimeStepModifier_DefaultStruct {
     int s_defaultOffsets[1];  // 0x0
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

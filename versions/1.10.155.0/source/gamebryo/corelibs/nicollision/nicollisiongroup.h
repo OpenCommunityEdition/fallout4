@@ -10,16 +10,16 @@ public:
     public:
         Intersect(NiAVObject *, NiAVObject *, NiAVObject *, NiAVObject *);
         Intersect();
-        NiAVObject * pkRoot0;  // 0x0
-        NiAVObject * pkRoot1;  // 0x8
-        NiAVObject * pkObj0;  // 0x10
-        NiAVObject * pkObj1;  // 0x18
-        float fTime;  // 0x20
-        NiPoint3 kPoint;  // 0x24
-        NiPoint3 kNormal0;  // 0x30
-        NiPoint3 kNormal1;  // 0x3c
-        const NiPoint3 ** appkTri1;  // 0x48
-        const NiPoint3 ** appkTri2;  // 0x50
+        NiAVObject *pkRoot0;
+        NiAVObject *pkRoot1;
+        NiAVObject *pkObj0;
+        NiAVObject *pkObj1;
+        float fTime;
+        NiPoint3 kPoint;
+        NiPoint3 kNormal0;
+        NiPoint3 kNormal1;
+        const NiPoint3 **appkTri1;
+        const NiPoint3 **appkTri2;
     };
     class Record {
     public:
@@ -28,22 +28,22 @@ public:
             INTERSECT,
             NEED_TEST,
         };
-        Record(NiAVObject * pkRoot, NiAVObject * pkObject, int iMaxDepth, int iBinSize);
-        NiAVObject * GetRoot();
+        Record(NiAVObject *pkRoot, NiAVObject *pkObject, int iMaxDepth, int iBinSize);
+        NiAVObject *GetRoot();
         void SetAVObject(NiAVObject *);
-        NiAVObject * GetAVObject();
+        NiAVObject *GetAVObject();
         int GetMaxDepth();
         int GetBinSize();
-        bool m_bLocked;  // 0x0
-        NiCollisionGroup::Record::IntersectCacheMode m_eIntersectCache;  // 0x4
+        bool m_bLocked;
+        IntersectCacheMode m_eIntersectCache;
     protected:
-        NiAVObject * m_pkRoot;  // 0x8
-        NiAVObject * m_pkObject;  // 0x10
-        int m_iMaxDepth;  // 0x18
-        int m_iBinSize;  // 0x1c
+        NiAVObject *m_pkRoot;
+        NiAVObject *m_pkObject;
+        int m_iMaxDepth;
+        int m_iBinSize;
     };
-    typedef int (*Callback)(NiCollisionGroup::Intersect &);
-    typedef NiTPrimitiveArray<NiCollisionGroup::Record *> NiRecordArray;
+    typedef int (*Callback)(Intersect &);
+    typedef NiTPrimitiveArray<Record *> NiRecordArray;
     NiCollisionGroup();
     ~NiCollisionGroup();
     void AddCollider(NiAVObject *, bool, int, int);
@@ -56,7 +56,7 @@ public:
     bool TestCollisions(float);
     void FindCollisions(float);
 protected:
-    void Add(NiAVObject *, NiTPrimitiveArray<NiCollisionGroup::Record *> &, bool, int, int);
-    NiTPrimitiveArray<NiCollisionGroup::Record *> m_kColliders;  // 0x0
-    NiTPrimitiveArray<NiCollisionGroup::Record *> m_kCollidees;  // 0x18
+    void Add(NiAVObject *, NiTPrimitiveArray<Record *> &, bool, int, int);
+    NiTPrimitiveArray<Record *> m_kColliders;
+    NiTPrimitiveArray<Record *> m_kCollidees;
 };

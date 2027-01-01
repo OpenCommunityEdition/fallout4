@@ -24,16 +24,16 @@ public:
     void AttachLight();
     void UpdateLight(bool abPlayerAdjust);
     void DetachLight();
-    const NiPointer<NiLight> & QNiLight() const;
-    bool GetEnabled() const;
+    const NiPointer<NiLight> & QNiLight() const { return spLight; }
+    bool GetEnabled() const { return bEnabled; }
     NiAVObject * GetAVObject() const;
-    BGSProjectile * GetProjectile() const;
-    TESObjectWEAP * GetWeaponSource() const;
+    BGSProjectile * GetProjectile() const { return pProjectile; }
+    TESObjectWEAP * GetWeaponSource() const { return pWeaponSource; }
     const TESModel * GetMuzzleFlashModel() const;
     TESObjectLIGH * GetMuzzleFlashLight() const;
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetParentRefHandle() const;
     void SetDurationTimer(float);
-    float QEnableTimer() const;
+    float QEnableTimer() const { return fEnableTimer; }
     static void SpawnMuzzleFlash(TESObjectREFR * apParentRef, Projectile * apProjectile);
 protected:
     bool bEnabled;  // 0x0

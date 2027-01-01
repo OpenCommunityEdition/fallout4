@@ -15,7 +15,7 @@ class BSOcclusionShape : public NiObject {
 public:
     virtual bool GetIsPlane() = 0;
     virtual bool GetIsBox() = 0;
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BSOcclusionShape *, NiCloningProcess &);
     static void * operator new(unsigned __int64, void *);
@@ -28,14 +28,14 @@ public:
     const NiMatrix3 QRotation() const;
     void SetCenter(const NiPoint3 & arCenter);
     void SetRotation(const NiMatrix3 & arRotation);
-    BSMultiBoundShape::BSMBCullResult QCullResult();
-    void SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres);
-    void ResetCullResult();
+    BSMultiBoundShape::BSMBCullResult QCullResult() { return kCullResult; }
+    void SetCullResult(BSMultiBoundShape::BSMBCullResult kcullres) { kCullResult = kcullres; }
+    void ResetCullResult() { kCullResult = BSMultiBoundShape::BS_CULL_UNTESTED; }
     static bool TestLineSegment(NiPoint3 & akPoint0, NiPoint3 & akPoint1, const NiPlane & akPlane0, const NiPlane & akPlane1, const NiPlane & akPlane2);
     static bool TestLineSegmentAllPlanes(NiPoint3 & akPoint0, NiPoint3 & akPoint1, const NiPlane & akPlane0, const NiFrustumPlanes & akPlanes);
     static bool TestQuadVisible(const NiFrustumPlanes & aViewPlanes, NiPoint3 * apQuadPoints, bool * apEdgeDisabled);
     static void SetAdjustedViewPlanes(const NiFrustumPlanes & aViewPlanes, const NiPoint3 & aViewPos);
-    static const NiFrustumPlanes & QAdjustedViewPlanes();
+    static const NiFrustumPlanes & QAdjustedViewPlanes() { return kAdjustedViewPlanes; }
     static const NiRTTI ms_RTTI;
 protected:
     static NiFrustumPlanes kAdjustedViewPlanes;

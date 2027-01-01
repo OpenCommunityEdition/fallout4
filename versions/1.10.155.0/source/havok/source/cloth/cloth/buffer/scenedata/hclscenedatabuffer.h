@@ -18,12 +18,7 @@ public:
         COMPONENT_PNT = 7,
         COMPONENT_PNTB = 15,
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclSceneDataBuffer);
     hclSceneDataBuffer(const hkxScene *, const hkxNode *, unsigned int);
     virtual ~hclSceneDataBuffer();
     static hclBufferDefinition * createBufferDefinition(const hkxNode *, unsigned int);

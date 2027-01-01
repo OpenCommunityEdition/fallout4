@@ -5,69 +5,69 @@
 
 union hkQuadFloat32Union {
     union {
-        float r[4];  // 0x0
-        __m128 q;  // 0x0
+        float r[4];
+        __m128 q;
     };
 };
 
 union hkQuadDouble64Union {
     union {
-        double r[4];  // 0x0
-        hkQuadDouble64 q;  // 0x0
+        double r[4];
+        hkQuadDouble64 q;
     };
 };
 
 union hkQuadIntUnion {
     union {
-        int u[4];  // 0x0
-        __m128i q;  // 0x0
+        int u[4];
+        __m128i q;
     };
 };
 
 union hkQuadUintUnion {
     union {
-        unsigned int u[4];  // 0x0
-        __m128i q;  // 0x0
+        unsigned int u[4];
+        __m128i q;
     };
 };
 
 union hkQuadShortUnion {
     union {
-        short u[8];  // 0x0
-        __m128i q;  // 0x0
+        short u[8];
+        __m128i q;
     };
 };
 
 union hkQuadUshortUnion {
     union {
-        unsigned short u[8];  // 0x0
-        __m128i q;  // 0x0
+        unsigned short u[8];
+        __m128i q;
     };
 };
 
 union hkQuadCharUnion {
     union {
-        unsigned char u[16];  // 0x0
-        __m128i q;  // 0x0
+        unsigned char u[16];
+        __m128i q;
     };
 };
 
 union hkQuadUcharUnion {
     union {
-        unsigned char u[16];  // 0x0
-        __m128i q;  // 0x0
+        unsigned char u[16];
+        __m128i q;
     };
 };
 
 union hkIntUnion64 {
     union {
-        __int64 i64;  // 0x0
-        unsigned __int64 u64;  // 0x0
-        int i32[2];  // 0x0
-        unsigned int u32[2];  // 0x0
-        short i16[4];  // 0x0
-        unsigned short u16[4];  // 0x0
-        signed char i8[8];  // 0x0
-        unsigned char u8[8];  // 0x0
+        __int64 i64;
+        unsigned __int64 u64;
+        int i32[2];
+        unsigned int u32[2];
+        short i16[4];
+        unsigned short u16[4];
+        signed char i8[8];
+        unsigned char u8[8];
     };
 };

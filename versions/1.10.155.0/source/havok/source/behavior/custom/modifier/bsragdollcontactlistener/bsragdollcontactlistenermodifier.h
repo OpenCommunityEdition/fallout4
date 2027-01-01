@@ -1,5 +1,6 @@
 #pragma once
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/behavior/behavior/character/hkbboneindexarray.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -18,17 +19,12 @@ struct hkInternalClassMember;
 
 class BSRagdollContactListenerModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSRagdollContactListenerModifier);
     static const hkClass & staticClass();
 protected:
     BSRagdollContactListenerModifier(const BSRagdollContactListenerModifier &);
 public:
-    BSRagdollContactListenerModifier(hkFinishLoadedObjectFlag);
+    BSRagdollContactListenerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_contactEvent(flag), m_bones(flag) {}
     BSRagdollContactListenerModifier();
     virtual ~BSRagdollContactListenerModifier();
     virtual void collectBindables(hkbBindableCollector &);

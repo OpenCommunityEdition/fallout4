@@ -969,7 +969,7 @@ enum LoggerChannel {
 
 namespace BSPlatform {
 
-enum ErrorLogType : unsigned int {
+enum class ErrorLogType : unsigned int {
     Unknown,
     BdkInternal,
     BdkAuth,

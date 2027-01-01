@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/physics/constraint/data/wrapper/hkpwrappedconstraintdata.h"
 
 class hkClass;
@@ -8,20 +9,15 @@ struct hkInternalClassMember;
 
 class hknpBreakableConstraintData : public hkpWrappedConstraintData {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    static const hkClass & staticClass();
+    HK_DECLARE_CLASS_ALLOCATOR(hknpBreakableConstraintData);
+    static const hkClass &staticClass();
     hknpBreakableConstraintData(hkFinishLoadedObjectFlag);
     hknpBreakableConstraintData(hkpConstraintData *);
     float getBreakingThreshold() const;
     void setBreakingThreshold(float);
     virtual int getType() const;
-    virtual hkpWrappedConstraintData * deepClone() const;
-    static const hkInternalClassMember Members[0];
+    virtual hkpWrappedConstraintData *deepClone() const;
+    static const hkInternalClassMember Members[];
 protected:
-    float m_threshold;  // 0x20
+    float m_threshold;
 };

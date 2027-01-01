@@ -454,7 +454,7 @@ public:
     int GetMinLineHeight() const;
     Scaleform::Render::Text::FontHandle * FindFirstFontInfo() const;
     void Dump() const;
-    void CheckIntegrity() const;
+    void CheckIntegrity() const {}
     Scaleform::ArrayLH<Scaleform::Render::Text::LineBuffer::Line *, 2, Scaleform::ArrayDefaultPolicy> Lines;  // 0x0
     Scaleform::Render::Text::LineBufferGeometry Geom;  // 0x20
     Scaleform::Render::Text::LineBuffer::TextLineAllocator LineAllocator;  // 0x50

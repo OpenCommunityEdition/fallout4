@@ -121,8 +121,11 @@ protected:
 class TreeNodeArray {
 public:
     struct ArrayData {
-        void AddRef();
-        void Release();
+        void AddRef() { InterlockedExchangeAdd((volatile long *)&RefCount, 1); }
+        void Release() {
+            if (InterlockedDecrement((volatile long *)&RefCount) == 0)
+                Memory::Free(this);
+        }
         volatile int RefCount;  // 0x0
         unsigned __int64 Size;  // 0x8
         Scaleform::Render::TreeNode * pNodes[2];  // 0x10

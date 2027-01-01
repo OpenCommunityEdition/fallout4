@@ -1,9 +1,13 @@
 #pragma once
+#include "havok/behavior/behavior/utils/hkbscenemodifierutils.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/source/behavior/behavior/generator/clip/hkbunloadedanimationlistener.h"
 #include "havok/source/behavior/behavior/linker/hkbsymbollinker.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -41,13 +45,8 @@ struct hkbWorldEnums {
         DO_NOT_ACCUMULATE_MOTION,
     };
     static const hkClass & staticClass();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    hkbWorldEnums(hkFinishLoadedObjectFlag);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkbWorldEnums);
+    hkbWorldEnums(hkFinishLoadedObjectFlag flag) {}
     hkbWorldEnums();
     static const hkInternalClassMember Members[0];
 };
@@ -61,12 +60,7 @@ public:
         STAGE_FINISH,
     };
     struct StepWorkingData {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(StepWorkingData);
         hkbContext * m_contexts;  // 0x0
         hkbGeneratorOutput * m_generatorOutputs;  // 0x8
         hkbBehaviorGraph::GenerateWorkingData * m_generateWorkingData;  // 0x10
@@ -74,12 +68,7 @@ public:
         float m_deltaTime;  // 0x1c
     };
     virtual void step(float, hkJobQueue *, hkThreadPool *);
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64 nbytes);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbWorld);
     hkbWorld(const hkbWorldCinfo &);
     virtual ~hkbWorld();
     const hkVector4f & getUp() const;

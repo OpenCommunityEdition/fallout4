@@ -1,37 +1,74 @@
 #pragma once
-
-namespace Scaleform { template <class T, int U> struct AllocatorDH; template <class T, int U> struct AllocatorLH; template <class T> class FixedBitSetBase; }
+#include <string.h>
+#include "scaleform/kernel/sf_types.h"
+#include "scaleform/kernel/sf_allocator.h"
 
 namespace Scaleform {
 
-template <class T>
+// A set of bits whose number is given at construction.
+template <class Allocator>
 class FixedBitSetBase {
 public:
-    FixedBitSetBase(const Scaleform::FixedBitSetBase<T> &);
-    FixedBitSetBase(const void *, unsigned int);
-    ~FixedBitSetBase();
-    Scaleform::FixedBitSetBase<T> & operator=(const Scaleform::FixedBitSetBase<T> &);
-    void Set(unsigned int, bool);
-    void Set(unsigned int);
-    void Clear(unsigned int);
-    bool IsSet(unsigned int) const;
-    bool operator[](unsigned int) const;
+    FixedBitSetBase(const void *pheapAddr, unsigned bitsCount) : BitsCount(bitsCount) {
+        unsigned numBytes = (bitsCount + 7) / 8;
+        pData = (UByte *)Allocator::Alloc(pheapAddr, numBytes, __FILE__, __LINE__);
+        memset(pData, 0, numBytes);
+    }
+
+    FixedBitSetBase(const FixedBitSetBase &o) : BitsCount(o.BitsCount) {
+        unsigned numBytes = (BitsCount + 7) / 8;
+        pData = (UByte *)Allocator::Alloc(Memory::GetHeapByAddress(o.pData), numBytes, __FILE__, __LINE__);
+        memcpy(pData, o.pData, numBytes);
+    }
+
+    ~FixedBitSetBase() { Allocator::Free(pData); }
+
+    FixedBitSetBase &operator=(const FixedBitSetBase &o) {
+        if (this != &o) {
+            Allocator::Free(pData);
+            BitsCount = o.BitsCount;
+            unsigned numBytes = (BitsCount + 7) / 8;
+            pData = (UByte *)Allocator::Alloc(Memory::GetHeapByAddress(o.pData), numBytes, __FILE__, __LINE__);
+            memcpy(pData, o.pData, numBytes);
+        }
+        return *this;
+    }
+
+    void Set(unsigned bitIndex) { pData[bitIndex >> 3] |= (1 << (bitIndex & 7)); }
+
+    void Set(unsigned bitIndex, bool state) {
+        if (state)
+            Set(bitIndex);
+        else
+            Clear(bitIndex);
+    }
+
+    void Clear(unsigned bitIndex) { pData[bitIndex >> 3] &= ~(1 << (bitIndex & 7)); }
+
+    bool IsSet(unsigned bitIndex) const { return (pData[bitIndex >> 3] & (1 << (bitIndex & 7))) != 0; }
+    bool operator[](unsigned bitIndex) const { return IsSet(bitIndex); }
+
 protected:
-    unsigned char * pData;
-    unsigned int BitsCount;
+    UByte *pData;
+    unsigned BitsCount;
 };
 
-template <int T>
-class FixedBitSetLH : public Scaleform::FixedBitSetBase<Scaleform::AllocatorLH<DEPENDENT, T> > {
-    // TODO typedef Scaleform::FixedBitSetBase<Scaleform::AllocatorLH<DEPENDENT, T> > BaseType
-    // TODO getThis: DEPENDENT * getThis()
-    // TODO FixedBitSetLH: DEPENDENT FixedBitSetLH(DEPENDENT)
+template <int SID = 2>
+class FixedBitSetLH : public FixedBitSetBase<AllocatorLH<UByte, SID> > {
+    typedef FixedBitSetBase<AllocatorLH<UByte, SID> > BaseType;
+
+    void *getThis() { return this; }
+
+public:
+    FixedBitSetLH(unsigned bitsCount) : BaseType(getThis(), bitsCount) { }
 };
 
-template <int T>
-class FixedBitSetDH : public Scaleform::FixedBitSetBase<Scaleform::AllocatorDH<DEPENDENT, T> > {
-    // TODO typedef Scaleform::FixedBitSetBase<Scaleform::AllocatorDH<DEPENDENT, T> > BaseType
-    // TODO FixedBitSetDH: DEPENDENT FixedBitSetDH(Scaleform::MemoryHeap *, DEPENDENT)
+template <int SID = 2>
+class FixedBitSetDH : public FixedBitSetBase<AllocatorDH<UByte, SID> > {
+    typedef FixedBitSetBase<AllocatorDH<UByte, SID> > BaseType;
+
+public:
+    FixedBitSetDH(MemoryHeap *pheap, unsigned bitsCount) : BaseType(pheap, bitsCount) { }
 };
 
 }  // namespace Scaleform

@@ -24,22 +24,52 @@ namespace nsWS_Caravan {
 
 class MessageData : public IUIMessageData {
 public:
-    MessageData();
-    void Clear();
-    void CopyData(nsWS_Caravan::MessageData * apOtherData);
-    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hScriptRef;  // 0x18
-    const BGSKeyword * pResultKW;  // 0x20
-    const BGSListForm * apIncludeList;  // 0x28
-    const BGSListForm * apExcludeList;  // 0x30
-    const BGSLocation * pHighlightLoc;  // 0x38
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;  // 0x40
-    unsigned int uiStackID;  // 0x48
-    BSStringT<char, -1, DynamicMemoryManagementPol> strConfirmMessage;  // 0x50
-    bool ExcludeZeroPopulation;  // 0x60
-    bool OnlyOwnedWorkshops;  // 0x61
-    bool TurnOffHeader;  // 0x62
-    bool OnlyPotentialVassalSettlements;  // 0x63
-    bool DisableReservedByQuests;  // 0x64
+    MessageData() : uiStackID(0) { Clear(); }
+
+    void Clear() {
+        hScriptRef = BSUntypedPointerHandle<21, 5>::hNull;
+        pResultKW = nullptr;
+        apIncludeList = nullptr;
+        apExcludeList = nullptr;
+        strConfirmMessage = "";
+        spVM = nullptr;
+        uiStackID = 0;
+        pHighlightLoc = nullptr;
+        ExcludeZeroPopulation = false;
+        OnlyOwnedWorkshops = true;
+        TurnOffHeader = false;
+        OnlyPotentialVassalSettlements = false;
+    }
+
+    void CopyData(nsWS_Caravan::MessageData *apOtherData) {
+        hScriptRef = apOtherData->hScriptRef;
+        pResultKW = apOtherData->pResultKW;
+        apIncludeList = apOtherData->apIncludeList;
+        apExcludeList = apOtherData->apExcludeList;
+        strConfirmMessage = apOtherData->strConfirmMessage;
+        spVM = apOtherData->spVM;
+        uiStackID = apOtherData->uiStackID;
+        pHighlightLoc = apOtherData->pHighlightLoc;
+        ExcludeZeroPopulation = apOtherData->ExcludeZeroPopulation;
+        OnlyOwnedWorkshops = apOtherData->OnlyOwnedWorkshops;
+        TurnOffHeader = apOtherData->TurnOffHeader;
+        OnlyPotentialVassalSettlements = apOtherData->OnlyPotentialVassalSettlements;
+        DisableReservedByQuests = apOtherData->DisableReservedByQuests;
+    }
+
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hScriptRef;
+    const BGSKeyword *pResultKW;
+    const BGSListForm *apIncludeList;
+    const BGSListForm *apExcludeList;
+    const BGSLocation *pHighlightLoc;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> spVM;
+    unsigned int uiStackID;
+    BSStringT<char, -1, DynamicMemoryManagementPol> strConfirmMessage;
+    bool ExcludeZeroPopulation;
+    bool OnlyOwnedWorkshops;
+    bool TurnOffHeader;
+    bool OnlyPotentialVassalSettlements;
+    bool DisableReservedByQuests;
 };
 
 }  // namespace nsWS_Caravan
@@ -48,18 +78,18 @@ class Workshop_CaravanMenu : public GameMenuBase {
 public:
     class FXWorkshopCaravanMenu : public BSGFxShaderFXTarget {
     public:
-        FXWorkshopCaravanMenu(const Scaleform::GFx::Value & arMenuObj);
+        FXWorkshopCaravanMenu(const Scaleform::GFx::Value &arMenuObj);
     private:
-        BSGFxShaderFXTarget BracketContainer_mc;  // 0xb0
-        BSGFxShaderFXTarget CaravanList_mc;  // 0x160
-        BSGFxShaderFXTarget ConfirmMessage_tf;  // 0x210
-        BSGFxShaderFXTarget Header_tf;  // 0x2c0
+        BSGFxShaderFXTarget BracketContainer_mc;
+        BSGFxShaderFXTarget CaravanList_mc;
+        BSGFxShaderFXTarget ConfirmMessage_tf;
+        BSGFxShaderFXTarget Header_tf;
     };
     Workshop_CaravanMenu(const UIMessage &);
     virtual ~Workshop_CaravanMenu();
-    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage & arMessage);
+    virtual UI_MESSAGE_RESULTS ProcessMessage(UIMessage &arMessage);
     virtual void MapCodeObjectFunctions();
-    virtual void Call(const Scaleform::GFx::FunctionHandler::Params & params);
+    virtual void Call(const Scaleform::GFx::FunctionHandler::Params &params);
 private:
-    nsWS_Caravan::MessageData CurrData;  // 0xe0
+    nsWS_Caravan::MessageData CurrData;
 };

@@ -31,13 +31,13 @@ public:
         virtual void Release();
     };
     virtual Scaleform::GFx::ResourceId GetBaseImageId();
-    virtual Scaleform::GFx::Resource::ResourceUse GetImageUse();
+    virtual Scaleform::GFx::Resource::ResourceUse GetImageUse() { return UseType; }
     ImageResource(Scaleform::Render::Image *, const Scaleform::GFx::ResourceKey &, Scaleform::GFx::Resource::ResourceUse);
     ImageResource(Scaleform::Render::Image *, Scaleform::GFx::Resource::ResourceUse);
     ImageResource(Scaleform::Render::ImageSource *, Scaleform::GFx::Resource::ResourceUse);
     ImageResource(Scaleform::Render::ImageBase *, Scaleform::GFx::Resource::ResourceUse);
     virtual ~ImageResource();
-    Scaleform::Render::ImageBase * GetImage();
+    Scaleform::Render::ImageBase * GetImage() { return pImage; }
     const Scaleform::Render::ImageBase * GetImage() const;
     void SetImageSource(Scaleform::Render::ImageSource *);
     void SetImage(Scaleform::Render::Image *);

@@ -44,7 +44,7 @@ protected:
     TextSnapshot(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
     void ProcessSnapshot(Scaleform::GFx::Sprite *);
-    Scaleform::GFx::StaticTextSnapshotData & GetSnapshotData();
+    Scaleform::GFx::StaticTextSnapshotData & GetSnapshotData() { return SnapshotData; }
     long charCountGet();
     void charCountGet(long &);
     long findText(long, const Scaleform::GFx::ASString &, bool);

@@ -20,25 +20,25 @@ public:
         BS_GIK_RIGHT_ARM,
         BS_GIK_NUM_ARMS,
     };
-    virtual const NiRTTI * GetRTTI() const;
-    virtual void LoadBinary(NiStream & arStream);
-    virtual void LinkObject(NiStream & arStream);
-    virtual bool RegisterStreamables(NiStream & arStream);
-    virtual void SaveBinary(NiStream & arStream);
-    virtual bool IsEqual(NiObject * apObject);
-    static NiObject * CreateObject();
-    virtual NiObject * CreateClone(NiCloningProcess & arCloneData);
-    void CopyMembers(BSGrabIKNote * pDest, NiCloningProcess & arCloneData);
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual void LoadBinary(NiStream &arStream);
+    virtual void LinkObject(NiStream &arStream);
+    virtual bool RegisterStreamables(NiStream &arStream);
+    virtual void SaveBinary(NiStream &arStream);
+    virtual bool IsEqual(NiObject *apObject);
+    static NiObject *CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    void CopyMembers(BSGrabIKNote *pDest, NiCloningProcess &arCloneData);
     BSGrabIKNote();
     BSGrabIKNote(float afTime);
-    BSGrabIKNote(float afTime, BSGrabIKNote::GRABIK_ARM aeArm, float afGain, BSGrabIKNote::GRABIK_STATE aeState);
-    BSGrabIKNote::GRABIK_ARM QArm();
+    BSGrabIKNote(float afTime, GRABIK_ARM aeArm, float afGain, GRABIK_STATE aeState);
+    GRABIK_ARM QArm();
     float QGain();
-    BSGrabIKNote::GRABIK_STATE QState();
-    virtual bool ParseTextKey(const NiTextKey * apTextKey);
+    GRABIK_STATE QState();
+    virtual bool ParseTextKey(const NiTextKey *apTextKey);
     static const NiRTTI ms_RTTI;
 protected:
-    BSGrabIKNote::GRABIK_ARM eArm;  // 0x18
-    float fGain;  // 0x1c
-    BSGrabIKNote::GRABIK_STATE eState;  // 0x20
+    GRABIK_ARM eArm;
+    float fGain;
+    GRABIK_STATE eState;
 };

@@ -16,10 +16,5 @@ public:
     virtual void getLinearVelocity(hkVector4f &) const = 0;
     virtual bool checkSupport(const hkVector4f &, float, hkVector4f &) = 0;
     virtual void setCollisionFilterInfo(unsigned int) = 0;
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterController);
 };

@@ -15,33 +15,33 @@ class NiStream;
 
 class NiBlendColorInterpolator : public NiBlendInterpolator {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiBlendColorInterpolator * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiBlendColorInterpolator *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiBlendColorInterpolator();
 public:
     NiBlendColorInterpolator(bool bManagerControlled, float fWeightThreshold, unsigned char ucArraySize);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuaternion & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiQuatTransform & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiPoint3 & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, float & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, bool & kValue);
-    virtual bool Update(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuaternion &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiQuatTransform &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiPoint3 &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, float &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, bool &kValue) { return NiInterpolator::Update(fTime, pkInterpTarget, kValue); }
+    virtual bool Update(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
     virtual bool IsColorAValueSupported() const;
 protected:
-    virtual bool InterpolatorIsCorrectType(NiInterpolator * pkInterpolator) const;
-    bool StoreSingleValue(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
-    bool BlendValues(float fTime, NiObjectNET * pkInterpTarget, NiColorA & kValue);
+    virtual bool InterpolatorIsCorrectType(NiInterpolator *pkInterpolator) const;
+    bool StoreSingleValue(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
+    bool BlendValues(float fTime, NiObjectNET *pkInterpTarget, NiColorA &kValue);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    NiColorA m_kColorValue;  // 0x48
-    bool m_bValidValue;  // 0x58
+    NiColorA m_kColorValue;
+    bool m_bValidValue;
 };

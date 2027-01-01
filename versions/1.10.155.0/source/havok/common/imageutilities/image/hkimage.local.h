@@ -1,21 +1,17 @@
 #pragma once
+#include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/imageutilities/image/hkimage.h"
-#include "havok/source/common/base/container/array/hkarray.h"
 
 struct hkContainerHeapAllocator;
 
 class hkDefaultImage : public hkImage {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkDefaultImage);
     hkDefaultImage(const hkImage::Descriptor &);
     virtual void getDescriptor(hkImage::Descriptor &) const;
-    virtual void * accessData();
+    virtual void *accessData();
 protected:
-    hkArray<unsigned char, hkContainerHeapAllocator> m_data;  // 0x10
-    hkImage::Descriptor m_descriptor;  // 0x20
+    hkArray<unsigned char, hkContainerHeapAllocator> m_data;
+    hkImage::Descriptor m_descriptor;
 };

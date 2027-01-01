@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/cloth/cloth/operator/convert/hclruntimeconversioninfo.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
@@ -18,15 +19,10 @@ struct hclBufferLayout {
         TF_OTHER,
     };
     struct BufferElement {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BufferElement);
         static const hkClass & staticClass();
-        BufferElement(hkFinishLoadedObjectFlag);
-        BufferElement();
+        BufferElement(hkFinishLoadedObjectFlag flag) {}
+        BufferElement() {}
         static const hkInternalClassMember Members[0];
         hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char> m_vectorConversion;  // 0x0
         unsigned char m_vectorSize;  // 0x1
@@ -34,27 +30,17 @@ struct hclBufferLayout {
         unsigned char m_slotStart;  // 0x3
     };
     struct Slot {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(Slot);
         static const hkClass & staticClass();
-        Slot(hkFinishLoadedObjectFlag);
-        Slot();
+        Slot(hkFinishLoadedObjectFlag flag) {}
+        Slot() {}
         static const hkInternalClassMember Members[0];
         hkEnum<hclBufferLayout::SlotFlags, unsigned char> m_flags;  // 0x0
         unsigned char m_stride;  // 0x1
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclBufferLayout);
     static const hkClass & staticClass();
-    hclBufferLayout(hkFinishLoadedObjectFlag);
+    hclBufferLayout(hkFinishLoadedObjectFlag flag) {}
     hclBufferLayout();
     void checkLayoutValidity();
     static const hkInternalClassMember Members[0];

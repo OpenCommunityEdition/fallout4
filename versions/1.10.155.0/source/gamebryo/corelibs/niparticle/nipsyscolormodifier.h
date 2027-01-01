@@ -14,26 +14,26 @@ class NiStream;
 
 class NiPSysColorModifier : public NiPSysModifier {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysColorModifier * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysColorModifier *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysColorModifier();
 public:
-    NiPSysColorModifier(const char * pcName, NiColorData * pkColorData);
+    NiPSysColorModifier(const char *pcName, NiColorData *pkColorData);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
-    NiColorData * GetColorData() const;
-    void SetColorData(NiColorData * pkColorData);
+    NiColorData *GetColorData() const;
+    void SetColorData(NiColorData *pkColorData);
     void ResetKeyTimeExtrema();
     static const NiRTTI ms_RTTI;
 protected:
-    NiPointer<NiColorData> m_spColorData;  // 0x30
-    float m_fLoKeyTime;  // 0x38
-    float m_fHiKeyTime;  // 0x3c
+    NiPointer<NiColorData> m_spColorData;
+    float m_fLoKeyTime;
+    float m_fHiKeyTime;
 };

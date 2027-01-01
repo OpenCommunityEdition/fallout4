@@ -44,8 +44,8 @@ public:
     void UnCullBlock(const unsigned int auiHandle);
     void CullBlock(const unsigned int auiHandle);
     void Render();
-    void Enable(bool abEnable);
-    bool QEnabled();
+    void Enable(bool abEnable) { bEnabled = abEnable; }
+    bool QEnabled() { return bEnabled; }
     void SetWorldTransforms(const NiPoint3 & aOffset, const NiMatrix3 & aRotate);
     static BSDistantObjectInstanceRenderer & QInstance();
     static void KillSDM();

@@ -39,7 +39,9 @@ public:
     virtual bool UpdateParams(ImageSpaceEffectParam *);
     bool UpdateGeometry(BSDynamicTriShape * apGeom);
     BSDynamicTriShape * QGeometry();
-    void SetUIFXInfoArrays(const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> * apShaderArray);
+    void SetUIFXInfoArrays(const BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> * apShaderArray) {
+        pUIShaderFXInfoArray = apShaderArray;
+    }
 protected:
     static const unsigned int NUM_GEOMETRY;
 public:

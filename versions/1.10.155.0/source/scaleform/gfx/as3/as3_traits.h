@@ -125,8 +125,8 @@ public:
     bool IsParentOf(const Scaleform::GFx::AS3::Traits &) const;
     Scaleform::GFx::AS3::Class & GetClass();
     const Scaleform::GFx::AS3::Class & GetClass() const;
-    Scaleform::GFx::AS3::BuiltinTraitsType GetTraitsType() const;
-    unsigned int GetMemSize() const;
+    Scaleform::GFx::AS3::BuiltinTraitsType GetTraitsType() const { return TraitsType; }
+    unsigned int GetMemSize() const { return MemSize; }
     bool IsDynamic() const;
     bool IsSealed() const;
     bool IsArrayLike() const;
@@ -140,14 +140,16 @@ public:
     bool IsTmpBit() const;
     void SetTmpBit(bool) const;
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetPublicNamespace() const;
-    Scaleform::GFx::AS3::VM & GetVM() const;
+    Scaleform::GFx::AS3::VM & GetVM() const { return *pVM; }
     Scaleform::GFx::AS3::VTable & GetVT() const;
     Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
     Scaleform::GFx::AS3::StringManager & GetStringManager() const;
     Scaleform::GFx::AS3::GC & GetGC() const;
     Scaleform::GFx::AS3::Traits & GetSelf();
-    unsigned __int64 GetFixedValueSlotNumber() const;
-    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetStoredScopeStack() const;
+    unsigned __int64 GetFixedValueSlotNumber() const { return FixedValueSlotNumber; }
+    const Scaleform::ArrayDH<Scaleform::GFx::AS3::Value, 2, Scaleform::ArrayDefaultPolicy> & GetStoredScopeStack() const {
+        return InitScope;
+    }
     Scaleform::GFx::ASString GetASString(const Scaleform::String &) const;
     Scaleform::GFx::ASString GetASString(const char *, unsigned __int64) const;
     Scaleform::GFx::ASString GetASString(const char *) const;
@@ -192,7 +194,7 @@ protected:
     void SetIsAbcObject(bool);
     void SetIsClassTraits(bool);
     Scaleform::GFx::AS3::SlotInfo::BindingType GetBindingType(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::Multiname &) const;
-    void SetMemSize(unsigned int);
+    void SetMemSize(unsigned int memSize) { MemSize = memSize; }
     void CalculateMemSize(unsigned int);
     static const Scaleform::GFx::AS3::ClassTraits::Traits * RetrieveParentClassTraits(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &, Scaleform::GFx::AS3::VMAppDomain &);
     Scaleform::GFx::AS3::CheckResult RegisterWithVT(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::SlotInfo &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SlotInfo::BindingType);
@@ -211,7 +213,7 @@ private:
     void UpdateVT(const Scaleform::GFx::AS3::SlotInfo &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SlotInfo::BindingType);
     void UpdateVT4IM(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::SlotInfo::BindingType);
     static Scaleform::GFx::AS3::SlotInfo::BindingType GetNewBT(Scaleform::GFx::AS3::SlotInfo::BindingType, Scaleform::GFx::AS3::SlotInfo::BindingType);
-    void SetParentTraits(const Scaleform::GFx::AS3::Traits *);
+    void SetParentTraits(const Scaleform::GFx::AS3::Traits * ptraits) { pParent.SetPtr(ptraits); }
     void DestructTail(Scaleform::GFx::AS3::Object &) const;
     void ConstructTail(Scaleform::GFx::AS3::Object &) const;
     Scaleform::GFx::AS3::CheckResult AddSlotsWithID(const Scaleform::GFx::AS3::Abc::HasTraits &, Scaleform::GFx::AS3::VMAbcFile &);

@@ -4,7 +4,7 @@
 class ActiveEffect;
 class EffectItem;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct CloakEffectCallbackFunctor : public MagicTarget::IPostCreationModification {
     CloakEffectCallbackFunctor(EffectItem *, EffectItem *);
@@ -13,4 +13,4 @@ struct CloakEffectCallbackFunctor : public MagicTarget::IPostCreationModificatio
     EffectItem * pCostliest;  // 0x10
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

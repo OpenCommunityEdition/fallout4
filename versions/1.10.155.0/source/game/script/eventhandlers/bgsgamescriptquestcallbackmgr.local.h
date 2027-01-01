@@ -8,7 +8,6 @@ class BGSBaseAlias;
 class BSStorage;
 class BSTArrayHeapAllocator;
 class TESQuest;
-template <class T, class U> struct BSTDefaultScatterTable;
 template <class T, template <class> class U> class BSTSmartPointer;
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 namespace BSScript { class IVirtualMachine; struct IObjectHandlePolicy; }
@@ -17,31 +16,31 @@ namespace GameScript { namespace QuestMgrInternal { class WaitingOnProcessEventS
 
 namespace GameScript {
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ScriptWithStage {
-    ScriptWithStage(const GameScript::`anonymous-namespace'::ScriptWithStage &);
+    ScriptWithStage(const ScriptWithStage &);
     ScriptWithStage(bool, unsigned int, unsigned int, BSScript::IVirtualMachine *);
     ScriptWithStage();
-    GameScript::`anonymous-namespace'::ScriptWithStage & operator=(const GameScript::`anonymous-namespace'::ScriptWithStage &);
+    ScriptWithStage &operator=(const ScriptWithStage &);
     bool Save(BSStorage &) const;
     bool Load(const BSStorage &);
-    bool bSetStageOnStart;  // 0x0
-    unsigned int uiStageToSet;  // 0x4
-    unsigned int uiStackID;  // 0x8
-    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;  // 0x10
+    bool bSetStageOnStart;
+    unsigned int uiStageToSet;
+    unsigned int uiStackID;
+    BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> pVM;
 };
 
 class SaveItemsDoneFunctor {
-    SaveItemsDoneFunctor(const GameScript::`anonymous-namespace'::SaveItemsDoneFunctor &);
+    SaveItemsDoneFunctor(const SaveItemsDoneFunctor &);
 public:
     SaveItemsDoneFunctor(BSStorage &);
     bool QSuccess() const;
     BSContainer::ForEachResult operator()(unsigned int, bool);
 private:
-    GameScript::`anonymous-namespace'::SaveItemsDoneFunctor & operator=(const GameScript::`anonymous-namespace'::SaveItemsDoneFunctor &);
-    bool bSuccess;  // 0x0
-    BSStorage & rkStorage;  // 0x8
+    SaveItemsDoneFunctor &operator=(const SaveItemsDoneFunctor &);
+    bool bSuccess;
+    BSStorage &rkStorage;
 };
 
 class WaitingOnQuestStageItemScripts : public BSIntrusiveRefCounted {
@@ -55,89 +54,89 @@ public:
     bool Save(BSStorage &) const;
     bool Load(const BSStorage &);
 private:
-    BSTArray<GameScript::SuspendedScript, BSTArrayHeapAllocator> kScripts;  // 0x8
-    BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> kItemsDone;  // 0x20
-    unsigned int uiItemsLeft;  // 0x50
+    BSTArray<SuspendedScript, BSTArrayHeapAllocator> kScripts;
+    BSTHashMap<unsigned int, bool, BSTDefaultScatterTable> kItemsDone;
+    unsigned int uiItemsLeft;
 };
 
 class WriteScriptsWithStageFunctor {
-    WriteScriptsWithStageFunctor(const GameScript::`anonymous-namespace'::WriteScriptsWithStageFunctor &);
+    WriteScriptsWithStageFunctor(const WriteScriptsWithStageFunctor &);
 public:
     WriteScriptsWithStageFunctor(BSStorage &);
     bool QSuccess() const;
-    BSContainer::ForEachResult operator()(const GameScript::`anonymous-namespace'::ScriptWithStage &);
+    BSContainer::ForEachResult operator()(const ScriptWithStage &);
 private:
-    GameScript::`anonymous-namespace'::WriteScriptsWithStageFunctor & operator=(const GameScript::`anonymous-namespace'::WriteScriptsWithStageFunctor &);
-    bool bSuccess;  // 0x0
-    BSStorage & rkStorage;  // 0x8
+    WriteScriptsWithStageFunctor &operator=(const WriteScriptsWithStageFunctor &);
+    bool bSuccess;
+    BSStorage &rkStorage;
 };
 
 template <class T>
 class WriteIntMapFunctor {
-    WriteIntMapFunctor(const GameScript::`anonymous-namespace'::WriteIntMapFunctor<T> &);
+    WriteIntMapFunctor(const WriteIntMapFunctor<T> &);
 public:
     WriteIntMapFunctor(BSStorage &, bool);
     bool QSuccess() const;
     BSContainer::ForEachResult operator()(unsigned int, const T &);
 private:
-    GameScript::`anonymous-namespace'::WriteIntMapFunctor<T> & operator=(const GameScript::`anonymous-namespace'::WriteIntMapFunctor<T> &);
+    WriteIntMapFunctor<T> &operator=(const WriteIntMapFunctor<T> &);
     bool bSuccess;
     bool bKeyIsFormID;
-    BSStorage & rkStorage;
+    BSStorage &rkStorage;
 };
 
 class UnregisterAliasForEventsFunctor {
-    UnregisterAliasForEventsFunctor(const GameScript::`anonymous-namespace'::UnregisterAliasForEventsFunctor &);
+    UnregisterAliasForEventsFunctor(const UnregisterAliasForEventsFunctor &);
 public:
     UnregisterAliasForEventsFunctor(BSScript::IObjectHandlePolicy &);
     BSContainer::ForEachResult operator()(const BGSBaseAlias *) const;
 private:
-    GameScript::`anonymous-namespace'::UnregisterAliasForEventsFunctor & operator=(const GameScript::`anonymous-namespace'::UnregisterAliasForEventsFunctor &);
-    BSScript::IObjectHandlePolicy & rkHandlePolicy;  // 0x0
+    UnregisterAliasForEventsFunctor &operator=(const UnregisterAliasForEventsFunctor &);
+    BSScript::IObjectHandlePolicy &rkHandlePolicy;
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 namespace QuestMgrInternal {
 
 class WaitingOnQuestStartScripts : public BSIntrusiveRefCounted {
-    WaitingOnQuestStartScripts(const GameScript::QuestMgrInternal::WaitingOnQuestStartScripts &);
+    WaitingOnQuestStartScripts(const WaitingOnQuestStartScripts &);
 public:
     WaitingOnQuestStartScripts();
-    void AddWaitingScript(bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine * apVM);
-    void ResumeAllScripts(TESQuest * apQuestResumed, bool abStarted, bool abFailed);
-    bool Save(BSStorage & arkStorage) const;
-    bool Load(const BSStorage & akStorage);
+    void AddWaitingScript(bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
+    void ResumeAllScripts(TESQuest *apQuestResumed, bool abStarted, bool abFailed);
+    bool Save(BSStorage &arkStorage) const;
+    bool Load(const BSStorage &akStorage);
 private:
-    GameScript::QuestMgrInternal::WaitingOnQuestStartScripts & operator=(const GameScript::QuestMgrInternal::WaitingOnQuestStartScripts &);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;  // 0x8
+    WaitingOnQuestStartScripts &operator=(const WaitingOnQuestStartScripts &);
+    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
 };
 
 class WaitingOnQuestStageScripts : public BSIntrusiveRefCounted {
 public:
     WaitingOnQuestStageScripts(unsigned int auiQuestFormID);
     bool QEmpty() const;
-    bool AddWaitingScript(unsigned int auiStageToWaitFor, unsigned int auiStackID, BSScript::IVirtualMachine * apVM);
+    bool AddWaitingScript(unsigned int auiStageToWaitFor, unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
     void ClearWait(unsigned int auiStageToWaitFor, unsigned int auiStackID);
     void HandleItemDone(unsigned int auiStageID, unsigned int auiItemID);
-    bool Save(BSStorage & arkStorage) const;
-    bool Load(const BSStorage & akStorage);
+    bool Save(BSStorage &arkStorage) const;
+    bool Load(const BSStorage &akStorage);
 private:
-    unsigned int uiQuestFormID;  // 0x4
-    BSTHashMap<unsigned int, BSTSmartPointer<WaitingOnQuestStageItemScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kStages;  // 0x8
+    unsigned int uiQuestFormID;
+    BSTHashMap<unsigned int, BSTSmartPointer<WaitingOnQuestStageItemScripts, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> kStages;
 };
 
 class WaitingOnProcessEventScripts : public BSIntrusiveRefCounted {
-    WaitingOnProcessEventScripts(const GameScript::QuestMgrInternal::WaitingOnProcessEventScripts &);
+    WaitingOnProcessEventScripts(const WaitingOnProcessEventScripts &);
 public:
     WaitingOnProcessEventScripts();
-    void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine * apVM);
+    void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine *apVM);
     void ResumeAllScripts(bool abQuestStarted);
-    bool Save(BSStorage & arkStorage) const;
-    bool Load(const BSStorage & akStorage);
+    bool Save(BSStorage &arkStorage) const;
+    bool Load(const BSStorage &akStorage);
 private:
-    GameScript::QuestMgrInternal::WaitingOnProcessEventScripts & operator=(const GameScript::QuestMgrInternal::WaitingOnProcessEventScripts &);
-    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;  // 0x8
+    WaitingOnProcessEventScripts &operator=(const WaitingOnProcessEventScripts &);
+    BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
 };
 
 }  // namespace QuestMgrInternal

@@ -31,15 +31,15 @@ public:
         bool bClearRenderTarget;  // 0xe9
         bool bResolveRenderTarget;  // 0xea
     };
-    virtual bool GetIsFrustumLight() const;
-    virtual bool GetIsDirectionalLight() const;
-    virtual bool GetIsParabolicLight() const;
-    virtual bool GetIsDualParabolicLight() const;
+    virtual bool GetIsFrustumLight() const { return false; }
+    virtual bool GetIsDirectionalLight() const { return false; }
+    virtual bool GetIsParabolicLight() const { return false; }
+    virtual bool GetIsDualParabolicLight() const { return false; }
     virtual void Accumulate(BSCullingGroup *) = 0;
     virtual void Render(unsigned int) = 0;
     virtual void SetShadowMapCount(unsigned int auiMapCount);
-    virtual unsigned int GetPassExtraParam(unsigned int) const;
-    virtual bool GetNeedsClipPlanes() const;
+    virtual unsigned int GetPassExtraParam(unsigned int) const { return 0; }
+    virtual bool GetNeedsClipPlanes() const { return false; }
 protected:
     virtual bool UpdateCamerasI(const NiCamera *) = 0;
 public:
@@ -48,11 +48,11 @@ public:
 protected:
     void ClearShadowMapData(unsigned int auiClearIndex);
 public:
-    virtual bool GetIsShadowLight() const;
+    virtual bool GetIsShadowLight() const { return true; }
     bool UpdateCameras(const NiCamera * apViewCamera);
     void AccumulateShadowMap(BSShadowLight::ShadowMapData & aData, BSCullingGroup * apFullCuller);
     void RenderShadowMap(BSShadowLight::ShadowMapData & aData);
-    unsigned int QMapCount() const;
+    unsigned int QMapCount() const { return uiShadowMapCount; }
     int QShadowMap(unsigned int auiMapIndex) const;
     int QShadowMapIndex(unsigned int auiMapIndex) const;
     virtual void GetProjection(unsigned int auiMapIndex, DirectX::XMFLOAT4X4A & aProjection) const;
@@ -63,14 +63,14 @@ public:
     BSCullingProcess * QCullingProcess(unsigned int auiMapIndex) const;
     void QShadowMapRange(unsigned int auiMapIndex, unsigned int & akX, unsigned int & akY) const;
     void QShadowMapRect(unsigned int auiMapIndex, NiRect<unsigned int> & arRect);
-    void SetMaskIndex(unsigned int auiMaskIndex);
+    void SetMaskIndex(unsigned int auiMaskIndex) { uiMaskIndex = auiMaskIndex; }
     unsigned int QMaskIndex();
-    void SetShadowBias(float afBias);
-    float QShadowBias() const;
-    void SetVolumetric(bool vol);
-    bool GetIsLightVolumetric() const;
-    void SetVolumetricIntensity(float afVal);
-    float GetVolumetricIntensity() const;
+    void SetShadowBias(float afBias) { fShadowBias = afBias; }
+    float QShadowBias() const { return fShadowBias; }
+    void SetVolumetric(bool vol) { bVolumetricLight = vol; }
+    bool GetIsLightVolumetric() const { return bVolumetricLight; }
+    void SetVolumetricIntensity(float afVal) { fVolumetricLightIntensity = afVal; }
+    float GetVolumetricIntensity() const { return fVolumetricLightIntensity; }
     void SetGodrayEmitter(bool abIsEmitter);
     bool QIsGodrayEmitter() const;
     void SetGodrayIntensity(float afIntensity);
@@ -79,7 +79,7 @@ public:
     float QGodrayNearClipDistance() const;
     void SetGodrayGridResolution(unsigned int auiGridResolution);
     unsigned int QGodrayGridResolution() const;
-    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> & QSceneAccumArray();
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> & QSceneAccumArray() { return kSceneAccumA; }
     NiRect<unsigned int> & QProjectedBoundingBox();
     void SetProjectedBoundingBox(unsigned int, unsigned int, unsigned int, unsigned int);
     static unsigned int uiPrimaryResolution;

@@ -13,8 +13,8 @@ public:
     hknpCachedVertexReader(hknpCollisionCacheConsumer *);
     void readContactPointCache(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCdBody *, hknpCdBody *, unsigned short, unsigned short, hkSimdFloat32 &, hkSimdFloat32 &, hkSimdFloat32 &);
     void consumeRemaining(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpCdBody *, hknpCdBody *, unsigned short);
-    hknpSignedDistanceFieldChildCollisionCache * m_currentCache;  // 0x0
-    hkBool m_cacheWasCopied;  // 0x8
-    int m_nextVertexIndex;  // 0xc
-    hknpCollisionCacheConsumer * m_srcChildCacheConsumer;  // 0x10
+    hknpSignedDistanceFieldChildCollisionCache *m_currentCache;
+    hkBool m_cacheWasCopied;
+    int m_nextVertexIndex;
+    hknpCollisionCacheConsumer *m_srcChildCacheConsumer;
 };

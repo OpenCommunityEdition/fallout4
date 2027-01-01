@@ -7,8 +7,8 @@ class BGSRefAlias;
 class TESObjectREFR;
 
 struct FILE_POS_ROT {
-    NiPoint3 pos;  // 0x0
-    NiPoint3 rot;  // 0xc
+    NiPoint3 pos;
+    NiPoint3 rot;
 };
 
 namespace TESObjectREFRDef {

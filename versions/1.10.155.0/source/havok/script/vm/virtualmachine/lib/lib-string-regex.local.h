@@ -12,7 +12,7 @@ struct match_stack {
     hkbInternal::hks::rg_state * repeat;  // 0x8
 };
 
-namespace `anonymous-namespace' {
+namespace {
 
 class SafePattern {
 public:
@@ -29,7 +29,7 @@ private:
     const char * m_patternEnd;  // 0x8
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
 
 }  // namespace hks
 

@@ -17,18 +17,16 @@ struct hkInternalClassMember;
 
 class hkbStateDependentModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStateDependentModifier);
     static const hkClass & staticClass();
-    hkbStateDependentModifier(hkFinishLoadedObjectFlag);
+    hkbStateDependentModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_stateIds(flag), m_modifier(flag) {}
 protected:
     hkbStateDependentModifier(const hkbStateDependentModifier &);
 public:
-    hkbStateDependentModifier();
+
+    hkbStateDependentModifier()
+        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_applyModifierDuringTransition(true), m_isActive(false), m_stateMachine(0) {}
+
     virtual int getMaxNumChildren(int);
     virtual void getChildren(int, hkbNode::ChildrenInfo &);
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

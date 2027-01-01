@@ -1,57 +1,142 @@
 #pragma once
+#include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
+#include <new>
+#include <type_traits>
 
-template <class T, int U> class BSTStaticFreeList;
-template <class T> class BSTFreeList;
-template <class T> struct BSTFreeListElem;
-
+// A place for an object, which is constructed when the element is allocated.
 template <class T>
 struct BSTFreeListElem {
-    // TODO typedef DEPENDENT RawT
+    typedef typename std::aligned_storage<sizeof(T), std::alignment_of<T>::value>::type RawT;
+
 private:
     BSTFreeListElem(const BSTFreeListElem<T> &);
+
 public:
-    BSTFreeListElem();
-    ~BSTFreeListElem();
-    const T & Elem() const;
-    T & Elem();
-    void ConstructElem();
-    void DestructElem();
+    BSTFreeListElem() : pNext(nullptr) {}
+    ~BSTFreeListElem() {}
+
+    void ConstructElem() { new (&RawElem) T; }
+
+    template <class P0>
+    void ConstructElem(P0 aP0) {
+        new (&RawElem) T(aP0);
+    }
+
+    void DestructElem() { Elem().~T(); }
+
+    T &Elem() { return *reinterpret_cast<T *>(&RawElem); }
+    const T &Elem() const { return *reinterpret_cast<const T *>(&RawElem); }
+
 private:
-    const BSTFreeListElem<T> & operator=(const BSTFreeListElem<T> &);
-    // TODO RawElem: its type differs between instantiations, such as unsigned char[8]
+    const BSTFreeListElem<T> &operator=(const BSTFreeListElem<T> &);
+
+    RawT RawElem;
+
 public:
-    BSTFreeListElem<T> * pNext;
+    BSTFreeListElem<T> *pNext;
 };
 
+// Gives out the elements of an array that belongs to someone else, to any thread.
 template <class T>
 class BSTFreeList {
 public:
     typedef BSTFreeListElem<T> ElemType;
-    virtual ~BSTFreeList();
+
+    virtual ~BSTFreeList() {}
+
 private:
     BSTFreeList(const BSTFreeList<T> &);
+
 public:
-    BSTFreeList(unsigned int, BSTFreeListElem<T> *);
-    BSTFreeList();
-    bool Allocate(BSTFreeListElem<T> *& apResult);
-    void Deallocate(BSTFreeListElem<T> *& apElem);
+    bool Allocate(ElemType *&apResult) {
+        if (!DoAllocate(apResult))
+            return false;
+        apResult->ConstructElem();
+        return true;
+    }
+
+    template <class P0>
+    bool Allocate(ElemType *&apResult, P0 aP0) {
+        if (!DoAllocate(apResult))
+            return false;
+        apResult->ConstructElem(aP0);
+        return true;
+    }
+
+    void Deallocate(ElemType *&apElem) {
+        apElem->DestructElem();
+        DoDeallocate(apElem);
+    }
+
+    BSTFreeList() : uiLock(0), pFree(nullptr) {}
+    BSTFreeList(unsigned int auiNumElem, ElemType *apElem) : uiLock(0), pFree(nullptr) { Init(auiNumElem, apElem); }
+
 protected:
-    void Init(unsigned int auiNumElem, BSTFreeListElem<T> * apElem);
+    void Init(unsigned int auiNumElem, ElemType *apElem) {
+        pFree = apElem;
+        Lock();
+        for (unsigned int i = auiNumElem - 1; i; --i) {
+            apElem->pNext = apElem + 1;
+            ++apElem;
+        }
+        apElem->pNext = nullptr;
+        Unlock();
+    }
+
 private:
-    bool DoAllocate(BSTFreeListElem<T> *& apResult);
-    void DoDeallocate(BSTFreeListElem<T> *& apElem);
-    const BSTFreeList<T> & operator=(const BSTFreeList<T> &);
+    bool DoAllocate(ElemType *&apResult) {
+        bool bAllocated;
+        Lock();
+        if (pFree) {
+            apResult = pFree;
+            pFree = pFree->pNext;
+            apResult->pNext = nullptr;
+            bAllocated = true;
+        } else {
+            apResult = nullptr;
+            bAllocated = false;
+        }
+        Unlock();
+        return bAllocated;
+    }
+
+    void DoDeallocate(ElemType *&apElem) {
+        Lock();
+        apElem->pNext = pFree;
+        pFree = apElem;
+        apElem = nullptr;
+        Unlock();
+    }
+
+    __forceinline void Lock() {
+        while (BSAtomicCompareExchange(&uiLock, 0, 1) != 0) {
+        }
+        _mm_mfence();
+    }
+
+    __forceinline void Unlock() {
+        _mm_mfence();
+        BSAtomicCompareExchange(&uiLock, 1, 0);
+    }
+
+    const BSTFreeList<T> &operator=(const BSTFreeList<T> &);
+
     unsigned int uiLock;
-    BSTFreeListElem<T> * pFree;
+    ElemType *pFree;
 };
 
-template <class T, int U>
+// A free list with its elements.
+template <class T, int Size>
 class BSTStaticFreeList : public BSTFreeList<T> {
-    BSTStaticFreeList(const BSTStaticFreeList<T, U> &);
+    BSTStaticFreeList(const BSTStaticFreeList<T, Size> &);
+
 public:
-    BSTStaticFreeList();
-    virtual ~BSTStaticFreeList();
+    BSTStaticFreeList() { this->Init(Size, Elems); }
+    virtual ~BSTStaticFreeList() {}
+
 private:
-    const BSTStaticFreeList<T, U> & operator=(const BSTStaticFreeList<T, U> &);
-    BSTFreeListElem<T> Elems[U];
+    const BSTStaticFreeList<T, Size> &operator=(const BSTStaticFreeList<T, Size> &);
+
+    BSTFreeListElem<T> Elems[Size];
 };

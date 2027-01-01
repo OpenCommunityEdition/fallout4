@@ -23,8 +23,8 @@ public:
     virtual void UpdateTransform(const Scaleform::Render::TreeNode::NodeData *, const Scaleform::Render::TransformArgs &, Scaleform::Render::TransformFlags);
     virtual void HandleChanges(unsigned int);
     virtual void propagateMaskFlag(unsigned int);
-    virtual Scaleform::Render::MeshBase * GetMesh();
-    virtual void RemoveMesh();
+    virtual Scaleform::Render::MeshBase * GetMesh() { return 0; }
+    virtual void RemoveMesh() {}
     Scaleform::Render::TextMeshProvider * GetMeshProvider();
     Scaleform::Render::TextMeshProvider * CreateMeshProvider();
     Scaleform::Render::Bundle * GetBundle() const;

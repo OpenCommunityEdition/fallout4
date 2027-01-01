@@ -1,5 +1,6 @@
 #pragma once
 #include "bsmain/bspointerhandle.h"
+#include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgstypeditem.h"
 
 class BGSAIWorldLocation;
@@ -29,7 +30,7 @@ public:
     virtual const NiPoint3 & GetLocationCoord() const;
     virtual TESObjectCELL * GetParentCell() const;
     virtual TESWorldSpace * GetWorldSpace() const;
-    virtual float GetRadius() const;
+    virtual float GetRadius() const { return fRadius; }
     virtual bool IsMobile() const;
     virtual bool GetPathingShouldOrientAtEnd() const;
     virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetAsRef() const;

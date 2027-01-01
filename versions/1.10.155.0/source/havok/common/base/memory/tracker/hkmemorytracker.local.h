@@ -10,7 +10,7 @@ public:
     virtual void onNewRaw(const char *, unsigned __int64, void *);
     virtual void onDeleteRaw(void *);
     virtual void addTypeDefinition(const hkMemoryTracker::TypeDefinition &);
-    virtual const hkMemoryTracker::TypeDefinition * findTypeDefinition(const char *);
+    virtual const hkMemoryTracker::TypeDefinition *findTypeDefinition(const char *);
     virtual unsigned __int64 getTypeDefinitions(const hkMemoryTracker::TypeDefinition **);
     virtual void clearTypeDefinitions();
 };

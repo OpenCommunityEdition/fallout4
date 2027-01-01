@@ -12,17 +12,17 @@ class NiRTTI;
 
 class BSSegmentDataStorage : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BSSegmentDataStorage *, NiCloningProcess &);
     BSSegmentDataStorage(BSGeometrySegmentData * apData);
     virtual ~BSSegmentDataStorage();
-    const NiPointer<BSGeometrySegmentData> & QSegmentData() const;
+    const NiPointer<BSGeometrySegmentData> & QSegmentData() const { return spSegmentData; }
     void ApplyTo(BSSubIndexTriShape * apTarget) const;
     static void Restore(BSSubIndexTriShape * apObject);
     static bool HasExtra(BSSubIndexTriShape * apObject);
     static const BSSegmentDataStorage * Get(BSSubIndexTriShape * apObject);
-    static const BSFixedString & Tag();
+    static const BSFixedString & Tag() { return TagS; }
     static const NiRTTI ms_RTTI;
 private:
     static const BSFixedString TagS;

@@ -1,4 +1,5 @@
 #pragma once
+#include "bssystem/bsfixedstring.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
 
@@ -19,9 +20,9 @@ class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public 
 class AITargetContext {
     AITargetContext(const AITargetContext &);
 public:
-    AITargetContext(TESObjectREFR & arUser, const TESQuest * apQuest);
-    TESObjectREFR & QUser();
-    const TESQuest * QQuest() const;
+    AITargetContext(TESObjectREFR &arUser, const TESQuest *apQuest) : rUser(arUser), pQuest(apQuest) {}
+    TESObjectREFR &QUser() { return rUser; }
+    const TESQuest *QQuest() const { return pQuest; }
 private:
     const AITargetContext & operator=(const AITargetContext &);
 protected:
@@ -38,8 +39,12 @@ public:
     virtual bool GetHasFurtherTargets() const = 0;
     virtual void AdvanceToNextTarget() = 0;
     virtual int GetCount() const = 0;
-    virtual ObjectListIterInterface * GetIterInterface();
-    virtual ~IAITarget();
+    virtual ObjectListIterInterface *GetIterInterface() { return 0; }
+    virtual ~IAITarget() {}
     virtual const IAIWorldLocation * AllocateLocation(AIWorldLocationContext &) const = 0;
-    static const BSFixedString & QTypeS();
+
+    static const BSFixedString &QTypeS() {
+        static BSFixedString str("Target");
+        return str;
+    }
 };

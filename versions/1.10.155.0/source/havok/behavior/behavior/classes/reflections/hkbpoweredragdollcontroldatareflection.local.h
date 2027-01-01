@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbPoweredRagdollControlData_DefaultStruct {
     typedef signed char _hkBool;
@@ -19,4 +19,4 @@ struct hkbPoweredRagdollControlData_DefaultStruct {
     float m_constantRecoveryVelocity;  // 0x24
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

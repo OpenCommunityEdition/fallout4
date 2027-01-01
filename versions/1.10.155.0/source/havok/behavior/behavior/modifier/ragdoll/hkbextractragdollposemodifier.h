@@ -15,18 +15,17 @@ struct hkInternalClassMember;
 
 class hkbExtractRagdollPoseModifier : public hkbModifier {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbExtractRagdollPoseModifier);
     static const hkClass & staticClass();
-    hkbExtractRagdollPoseModifier(hkFinishLoadedObjectFlag);
+    hkbExtractRagdollPoseModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag) {}
 protected:
     hkbExtractRagdollPoseModifier(const hkbExtractRagdollPoseModifier &);
 public:
-    hkbExtractRagdollPoseModifier();
+
+    hkbExtractRagdollPoseModifier()
+        : hkbModifier(HKB_NODE_TYPE_OTHER_MODIFIER), m_poseMatchingBone0(-1), m_poseMatchingBone1(-1), m_poseMatchingBone2(-1),
+          m_enableComputeWorldFromModel(false) {}
+
     virtual bool isValid(const hkbCharacter *, hkStringPtr &) const;
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;
     virtual void modify(const hkbContext &, hkbGeneratorOutput &);

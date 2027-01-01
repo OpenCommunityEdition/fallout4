@@ -1,105 +1,117 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
+class hkHalf;
+class hkIntVector;
+class hkMatrix3f;
+class hkQTransformf;
+class hkQsTransformf;
+class hkQuaternionf;
+class hkRotationf;
+class hkSimdFloat32;
+class hkStringBuf;
+class hkTransformf;
+class hkVector4d;
+class hkVector4dComparison;
+class hkVector4f;
+class hkVector4fComparison;
+struct hkResult;
 template <class T> class hkVector4UtilImpl;
+union hkIntUnion64;
 
 template <class T>
 class hkVector4UtilImpl {
 public:
     typedef hkVector4UtilImpl<T> ThisType;
-    // TODO typedef const DEPENDENT & VectorParameter
-    // TODO typedef const DEPENDENT & ScalarParameter
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
-    // TODO setNormalOfTriangle: void setNormalOfTriangle(DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &)
-    // TODO computeAffineTransformFromTriangles: bool computeAffineTransformFromTriangles(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO atan2: DEPENDENT atan2(const DEPENDENT &)
-    // TODO atan2: void atan2(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO atan2: DEPENDENT atan2(const DEPENDENT &, const DEPENDENT &)
-    // TODO linearAtan2Approximation: void linearAtan2Approximation(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO linearAtan2Approximation: DEPENDENT linearAtan2Approximation(const DEPENDENT &, const DEPENDENT &)
-    // TODO linearAtan2ApproximationRough: void linearAtan2ApproximationRough(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO linearAtan2ApproximationRough: DEPENDENT linearAtan2ApproximationRough(const DEPENDENT &, const DEPENDENT &)
-    // TODO logApproximation: void logApproximation(const DEPENDENT &, DEPENDENT &)
-    // TODO convertQuaternionToRotation: void convertQuaternionToRotation(const DEPENDENT &, DEPENDENT &)
-    // TODO convertQuaternionToRotationNoInline: void convertQuaternionToRotationNoInline(const DEPENDENT &, DEPENDENT &)
-    // TODO convert4QuaternionsToRotations: void convert4QuaternionsToRotations(const DEPENDENT *, DEPENDENT *, DEPENDENT *, DEPENDENT *, DEPENDENT *)
-    // TODO convertFromHalf: void convertFromHalf(const hkHalf &, const hkHalf &, const hkHalf &, const hkHalf &, DEPENDENT &)
-    // TODO convertToUint16WithClip: void convertToUint16WithClip(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, hkIntUnion64 &)
+    typedef const hkVector4f &VectorParameter;
+    typedef const hkSimdFloat32 &ScalarParameter;
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkVector4UtilImpl);
+    static void setNormalOfTriangle(hkVector4f &result, const hkVector4f &a, const hkVector4f &b, const hkVector4f &c);
+    static bool computeAffineTransformFromTriangles(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkTransformf &);
+    static hkSimdFloat32 atan2(const hkVector4f &);
+    static void atan2(const hkVector4f &y, const hkVector4f &x, hkVector4f &result);
+    static hkSimdFloat32 atan2(const hkSimdFloat32 &, const hkSimdFloat32 &);
+    static void linearAtan2Approximation(const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static hkSimdFloat32 linearAtan2Approximation(const hkSimdFloat32 &, const hkSimdFloat32 &);
+    static void linearAtan2ApproximationRough(const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static hkSimdFloat32 linearAtan2ApproximationRough(const hkSimdFloat32 &, const hkSimdFloat32 &);
+    static void logApproximation(const hkVector4f &, hkVector4f &);
+    static void convertQuaternionToRotation(const hkQuaternionf &, hkRotationf &);
+    static void convertQuaternionToRotationNoInline(const hkQuaternionf &, hkRotationf &);
+    static void convert4QuaternionsToRotations(const hkQuaternionf *, hkRotationf *, hkRotationf *, hkRotationf *, hkRotationf *);
+    static void convertFromHalf(const hkHalf &, const hkHalf &, const hkHalf &, const hkHalf &, hkVector4f &);
+    static void convertToUint16WithClip(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkIntUnion64 &);
     static void getFloatToInt16FloorCorrection(T &);
-    // TODO convertToUint32: void convertToUint32(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, unsigned int *)
-    // TODO convertToUint32WithClip: void convertToUint32WithClip(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, unsigned int *)
+    static void convertToUint32(const hkVector4f &, const hkVector4f &, const hkVector4f &, unsigned int *);
+    static void convertToUint32WithClip(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, unsigned int *);
     static void getFloatToInt32FloorCorrection(T &);
-    // TODO convertComparison: void convertComparison(const DEPENDENT &, hkVector4fComparison &)
-    // TODO convertComparison: void convertComparison(const DEPENDENT &, hkVector4dComparison &)
-    // TODO convertVector: void convertVector(const DEPENDENT &, hkVector4f &)
-    // TODO convertVector: void convertVector(const DEPENDENT &, hkVector4d &)
-    // TODO calculatePerpendicularVector: void calculatePerpendicularVector(const DEPENDENT &, DEPENDENT &)
-    // TODO transpose: void transpose(DEPENDENT &, DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO transpose: void transpose(DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO transformPoints: void transformPoints(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO transformPoints: void transformPoints(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO transformPoints: void transformPoints(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO mul4xyz1Points: void mul4xyz1Points(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO transformSpheres: void transformSpheres(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO transformSpheres: void transformSpheres(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO transformPlaneEquation: void transformPlaneEquation(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO transformPlaneEquations: void transformPlaneEquations(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO transformAndScalePlane: void transformAndScalePlane(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO scalePlane: void scalePlane(const DEPENDENT &, DEPENDENT &)
-    // TODO translatePlane: void translatePlane(const DEPENDENT &, DEPENDENT &)
-    // TODO rotatePoints: void rotatePoints(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO rotateInversePoints: void rotateInversePoints(const DEPENDENT &, const DEPENDENT *, int, DEPENDENT *)
-    // TODO setMul: void setMul(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO setInverseMul: void setInverseMul(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO _setMulInverseMul: void _setMulInverseMul(const DEPENDENT &, const DEPENDENT &, DEPENDENT *)
-    // TODO invert2x2Matrix: hkResult invert2x2Matrix(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO sinCos: void sinCos(const DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO sinCos: void sinCos(const DEPENDENT &, DEPENDENT &)
-    // TODO sinCos: void sinCos(const DEPENDENT &, DEPENDENT &)
-    // TODO sinCos: void sinCos(const DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO sinCosApproximation: void sinCosApproximation(const DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO sinCosApproximation: void sinCosApproximation(const DEPENDENT &, DEPENDENT &)
-    // TODO sinCosApproximation: void sinCosApproximation(const DEPENDENT &, DEPENDENT &)
-    // TODO aSin: DEPENDENT aSin(const DEPENDENT &)
-    // TODO aSin: void aSin(const DEPENDENT &, DEPENDENT &)
-    // TODO aCos: DEPENDENT aCos(const DEPENDENT &)
-    // TODO aCos: void aCos(const DEPENDENT &, DEPENDENT &)
-    // TODO aSinAcos: void aSinAcos(const DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO aSinAcos: void aSinAcos(const DEPENDENT &, DEPENDENT &)
-    // TODO aSinAcos: void aSinAcos(const DEPENDENT &, DEPENDENT &)
-    // TODO toRange: const DEPENDENT toRange(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO toRange: const DEPENDENT toRange(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO toRange: const DEPENDENT toRange(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot3_3vs3: void dot3_3vs3(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot3_4vs4: void dot3_4vs4(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot4_4vs4: void dot4_4vs4(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot3_1vs3: void dot3_1vs3(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot3_1vs4: void dot3_1vs4(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot4_1vs4: void dot4_1vs4(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot4_1vs3: void dot4_1vs3(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot4xyz1_1vs4: void dot4xyz1_1vs4(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot3_2vs2: void dot3_2vs2(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO dot4xyz1_2vs2: void dot4xyz1_2vs2(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO cross_3vs1: void cross_3vs1(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO cross_4vs1: void cross_4vs1(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &, DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO computeCyclicCrossProducts: void computeCyclicCrossProducts(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &, DEPENDENT &, DEPENDENT &)
-    // TODO computeQuadEdgePlanes: void computeQuadEdgePlanes(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT *, DEPENDENT *)
-    // TODO buildOrthonormal: void buildOrthonormal(const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO buildOrthonormal: void buildOrthonormal(const DEPENDENT &, DEPENDENT &)
-    // TODO distToLineSquared: const DEPENDENT distToLineSquared(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &)
-    // TODO setMax44: void setMax44(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO setMin44: void setMin44(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO setXAtVectorMax: void setXAtVectorMax(const DEPENDENT &, hkIntVector &, DEPENDENT &, DEPENDENT &)
-    // TODO setLength: void setLength(const DEPENDENT &, DEPENDENT &)
-    // TODO setProjectedLength: void setProjectedLength(const DEPENDENT &, const DEPENDENT &, const DEPENDENT &, DEPENDENT &)
-    // TODO toString3: const char * toString3(const DEPENDENT &, hkStringBuf &, char)
-    // TODO toString4: const char * toString4(const DEPENDENT &, hkStringBuf &, char)
-    // TODO packQuaternionIntoInt32: unsigned int packQuaternionIntoInt32(const DEPENDENT &)
-    // TODO unPackInt32IntoQuaternion: void unPackInt32IntoQuaternion(unsigned int, DEPENDENT &)
-    // TODO sortVectorIncreasing: void sortVectorIncreasing(DEPENDENT &)
-    // TODO sortVectorDecreasing: void sortVectorDecreasing(DEPENDENT &)
+    static void convertComparison(const hkVector4fComparison &, hkVector4fComparison &);
+    static void convertComparison(const hkVector4fComparison &, hkVector4dComparison &);
+    static void convertVector(const hkVector4f &, hkVector4f &);
+    static void convertVector(const hkVector4f &, hkVector4d &);
+    static void calculatePerpendicularVector(const hkVector4f &, hkVector4f &);
+    static void transpose(hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &);
+    static void transpose(hkVector4f &, hkVector4f &, hkVector4f &);
+    static void transformPoints(const hkQsTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void transformPoints(const hkQTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void transformPoints(const hkTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void mul4xyz1Points(const hkTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void transformSpheres(const hkQsTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void transformSpheres(const hkTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void transformPlaneEquation(const hkTransformf &transform, const hkVector4f &plane, hkVector4f &planeOut);
+    static void transformPlaneEquations(const hkTransformf &, const hkVector4f *, int, hkVector4f *);
+    static void transformAndScalePlane(const hkTransformf &, const hkVector4f &, hkVector4f &);
+    static void scalePlane(const hkVector4f &, hkVector4f &);
+    static void translatePlane(const hkVector4f &, hkVector4f &);
+    static void rotatePoints(const hkMatrix3f &t, const hkVector4f *vectorsIn, int numVectors, hkVector4f *vectorsOut);
+    static void rotateInversePoints(const hkRotationf &, const hkVector4f *, int, hkVector4f *);
+    static void setMul(const hkMatrix3f &, const hkMatrix3f &, hkMatrix3f &);
+    static void setInverseMul(const hkRotationf &, const hkMatrix3f &, hkMatrix3f &);
+    static void _setMulInverseMul(const hkTransformf &, const hkTransformf &, hkTransformf *);
+    static hkResult invert2x2Matrix(const hkVector4f &, const hkSimdFloat32 &, hkVector4f &);
+    static void sinCos(const hkSimdFloat32 &, hkSimdFloat32 &, hkSimdFloat32 &);
+    static void sinCos(const hkSimdFloat32 &, hkVector4f &);
+    static void sinCos(const hkVector4f &, hkVector4f &);
+    static void sinCos(const hkVector4f &, hkVector4f &, hkVector4f &);
+    static void sinCosApproximation(const hkSimdFloat32 &, hkSimdFloat32 &, hkSimdFloat32 &);
+    static void sinCosApproximation(const hkSimdFloat32 &, hkVector4f &);
+    static void sinCosApproximation(const hkVector4f &, hkVector4f &);
+    static hkSimdFloat32 aSin(const hkSimdFloat32 &);
+    static void aSin(const hkVector4f &, hkVector4f &);
+    static hkSimdFloat32 aCos(const hkSimdFloat32 &);
+    static void aCos(const hkVector4f &, hkVector4f &);
+    static void aSinAcos(const hkSimdFloat32 &, hkSimdFloat32 &, hkSimdFloat32 &);
+    static void aSinAcos(const hkSimdFloat32 &, hkVector4f &);
+    static void aSinAcos(const hkVector4f &, hkVector4f &);
+    static const hkSimdFloat32 toRange(const hkSimdFloat32 &v, const hkSimdFloat32 &radius, const hkSimdFloat32 &diameter, const hkSimdFloat32 &diameterReciprocal, hkSimdFloat32 &k);
+    static const hkSimdFloat32 toRange(const hkSimdFloat32 &v, const hkSimdFloat32 &radius, const hkSimdFloat32 &diameter, hkSimdFloat32 &k);
+    static const hkSimdFloat32 toRange(const hkSimdFloat32 &, const hkSimdFloat32 &, hkSimdFloat32 &);
+    static void dot3_3vs3(const hkVector4f &a0, const hkVector4f &b0, const hkVector4f &a1, const hkVector4f &b1, const hkVector4f &a2, const hkVector4f &b2, hkVector4f &dotsOut);
+    static void dot3_4vs4(const hkVector4f &a0, const hkVector4f &b0, const hkVector4f &a1, const hkVector4f &b1, const hkVector4f &a2, const hkVector4f &b2, const hkVector4f &a3, const hkVector4f &b3, hkVector4f &dotsOut);
+    static void dot4_4vs4(const hkVector4f &a0, const hkVector4f &b0, const hkVector4f &a1, const hkVector4f &b1, const hkVector4f &a2, const hkVector4f &b2, const hkVector4f &a3, const hkVector4f &b3, hkVector4f &dotsOut);
+    static void dot3_1vs3(const hkVector4f &vectorIn, const hkVector4f &a0, const hkVector4f &a1, const hkVector4f &a2, hkVector4f &dotsOut);
+    static void dot3_1vs4(const hkVector4f &vectorIn, const hkVector4f &a0, const hkVector4f &a1, const hkVector4f &a2, const hkVector4f &a3, hkVector4f &dotsOut);
+    static void dot4_1vs4(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static void dot4_1vs3(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static void dot4xyz1_1vs4(const hkVector4f &vectorIn, const hkVector4f &a0, const hkVector4f &a1, const hkVector4f &a2, const hkVector4f &a3, hkVector4f &dotsOut);
+    static void dot3_2vs2(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static void dot4xyz1_2vs2(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static void cross_3vs1(const hkVector4f &a, const hkVector4f &b, const hkVector4f &c, const hkVector4f &n, hkVector4f &an, hkVector4f &bn, hkVector4f &cn);
+    static void cross_4vs1(const hkVector4f &a, const hkVector4f &b, const hkVector4f &c, const hkVector4f &d, const hkVector4f &n, hkVector4f &an, hkVector4f &bn, hkVector4f &cn, hkVector4f &dn);
+    static void computeCyclicCrossProducts(const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &, hkVector4f &, hkVector4f &);
+    static void computeQuadEdgePlanes(const hkVector4f &vA, const hkVector4f &vB, const hkVector4f &vC, const hkVector4f &vD, hkVector4f *normalOut, hkTransformf *edgesOut);
+    static void buildOrthonormal(const hkVector4f &, const hkVector4f &, hkMatrix3f &);
+    static void buildOrthonormal(const hkVector4f &, hkMatrix3f &);
+    static const hkSimdFloat32 distToLineSquared(const hkVector4f &, const hkVector4f &, const hkVector4f &);
+    static void setMax44(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static void setMin44(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &);
+    static void setXAtVectorMax(const hkVector4f &check, hkIntVector &iVinOut, hkVector4f &v0InOut, hkVector4f &v1InOut);
+    static void setLength(const hkSimdFloat32 &, hkVector4f &);
+    static void setProjectedLength(const hkSimdFloat32 &, const hkVector4f &, const hkSimdFloat32 &, hkVector4f &);
+    static const char *toString3(const hkVector4f &, hkStringBuf &, char);
+    static const char *toString4(const hkVector4f &, hkStringBuf &, char);
+    static unsigned int packQuaternionIntoInt32(const hkVector4f &);
+    static void unPackInt32IntoQuaternion(unsigned int, hkVector4f &);
+    static void sortVectorIncreasing(hkVector4f &);
+    static void sortVectorDecreasing(hkVector4f &);
 };

@@ -1,9 +1,10 @@
 #pragma once
+#include <math.h>
+#include "bscore/bscoremath.h"
 #include "bssystem/bsfixedstring.h"
 
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
-namespace Movement { struct MaxSpeeds; }
 
 namespace Movement {
 
@@ -28,28 +29,106 @@ enum SPEED_TYPE {
     TYPE_COUNT,
 };
 
+// The maximum speed of a mover by direction and gait, in units or radians per second.
 struct MaxSpeeds {
-    MaxSpeeds(const Movement::MaxSpeeds & aMaxSpeeds);
-    MaxSpeeds();
-    const Movement::MaxSpeeds & operator=(const Movement::MaxSpeeds & aMaxSpeeds);
-    void ModifyAllSpeeds(float afMultiplier);
-    void ModifyTranslationSpeeds(float afMultiplier);
-    void ModifyRunTranslationSpeeds(float afMultiplier);
-    void ModifyRotationSpeeds(const float afMultiplierC);
-    void Write(BSPathingStreamWrite & arStream) const;
-    void Read(BSPathingStreamRead & arStream);
-    float Speeds[7][4];  // 0x0
+    MaxSpeeds() {
+        for (unsigned int i = 0; i < DIR_COUNT; i++) {
+            for (unsigned int j = 0; j < TYPE_COUNT; j++)
+                Speeds[i][j] = 0.0f;
+        }
+    }
+
+    MaxSpeeds(const MaxSpeeds &aMaxSpeeds) {
+        for (unsigned int i = 0; i < DIR_COUNT; i++) {
+            for (unsigned int j = 0; j < TYPE_COUNT; j++)
+                Speeds[i][j] = aMaxSpeeds.Speeds[i][j];
+        }
+    }
+
+    const MaxSpeeds &operator=(const MaxSpeeds &aMaxSpeeds) {
+        for (unsigned int i = 0; i < DIR_COUNT; i++) {
+            for (unsigned int j = 0; j < TYPE_COUNT; j++)
+                Speeds[i][j] = aMaxSpeeds.Speeds[i][j];
+        }
+        return *this;
+    }
+
+    void ModifyAllSpeeds(float afMultiplier) {
+        if (afMultiplier >= 0.0f) {
+            for (unsigned int i = 0; i < DIR_COUNT; i++) {
+                for (unsigned int j = 0; j < TYPE_COUNT; j++)
+                    Speeds[i][j] *= afMultiplier;
+            }
+        }
+    }
+
+    void ModifyTranslationSpeeds(float afMultiplier) {
+        if (afMultiplier >= 0.0f) {
+            for (unsigned int i = TRANSLATION; i < ROTATIONS; i++) {
+                for (unsigned int j = 0; j < TYPE_COUNT; j++)
+                    Speeds[i][j] *= afMultiplier;
+            }
+        }
+    }
+
+    // A run never gets slower than the walk in the same direction.
+    void ModifyRunTranslationSpeeds(float afMultiplier) {
+        if (afMultiplier >= 0.0f) {
+            for (unsigned int i = TRANSLATION; i < ROTATIONS; i++) {
+                float fSpeed = Speeds[i][RUN] * afMultiplier;
+                if (fSpeed > Speeds[i][WALK])
+                    Speeds[i][RUN] = fSpeed;
+                else
+                    Speeds[i][RUN] = Speeds[i][WALK];
+            }
+        }
+    }
+
+    void ModifyRotationSpeeds(const float afMultiplierC) {
+        if (afMultiplierC >= 0.0f) {
+            for (unsigned int i = ROTATIONS; i < DIR_COUNT; i++) {
+                for (unsigned int j = 0; j < TYPE_COUNT; j++)
+                    Speeds[i][j] *= afMultiplierC;
+            }
+        }
+    }
+
+    void Write(BSPathingStreamWrite &arStream) const;
+    void Read(BSPathingStreamRead &arStream);
+
+    float Speeds[DIR_COUNT][TYPE_COUNT];
 };
 
+namespace Constants {
+
+static const float fSmallAngleS = DEG_1;
+static const float fSmallAngleSpeedS = DEG_1;
+static const float fMaxAngleToConsiderForwardC = DEG_15;
+
+}  // namespace Constants
+
 struct TypeData {
-    TypeData();
-    bool QValid() const;
-    void Write(BSPathingStreamWrite & arStream) const;
-    void Read(BSPathingStreamRead & arStream);
-    BSFixedString TypeName;  // 0x0
-    Movement::MaxSpeeds DefaultData;  // 0x8
-    float fFloatHeight;  // 0x78
-    float fFlightAngleGain;  // 0x7c
+    TypeData() : fFloatHeight(0.0f), fFlightAngleGain(0.1f) {}
+
+    bool QValid() const { return TypeName.QLength() > 0; }
+
+    void Write(BSPathingStreamWrite &arStream) const;
+    void Read(BSPathingStreamRead &arStream);
+
+    BSFixedString TypeName;
+    MaxSpeeds DefaultData;
+    float fFloatHeight;
+    float fFlightAngleGain;
 };
 
 }  // namespace Movement
+
+// Brings an angle into the range from -pi to pi.
+inline float BSAngleWrap(float aAngle) {
+    BSWrap(aAngle, -3.1415927f, 3.1415927f);
+    return aAngle;
+}
+
+inline float BSAngleWrapAndAbs(float aAngle) {
+    return BSAbs(BSAngleWrap(aAngle));
+}

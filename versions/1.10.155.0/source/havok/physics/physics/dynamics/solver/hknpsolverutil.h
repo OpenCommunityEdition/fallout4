@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkVector4f;
 class hknpCsAbstractJacGrid;
@@ -14,12 +15,7 @@ template <class T> class hkBlockStream;
 
 class hknpSolverUtil {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hknpSolverUtil);
     static void initSolverJacGrids(hknpSolverData *, hknpCsAbstractJacGrid *, hknpCsJacGridSchedulerInfo *);
     static void solveSt(hknpSimulationContext &, hknpSimulationThreadContext &, const hknpCsJacGridSchedulerInfo *, hknpCsAbstractJacGrid *, hknpSolverVelocity *, hknpSolverSumVelocity *, int, hkBlockStream<unsigned char> *, hkBlockStream<unsigned char> *);
     static void allocateSolverTemps(const hknpSimulationThreadContext &, const hknpCsJacGridSchedulerInfo *, hknpCsAbstractJacGrid *, const int, hkBlockStream<unsigned char> *, hkBlockStream<unsigned char> *);

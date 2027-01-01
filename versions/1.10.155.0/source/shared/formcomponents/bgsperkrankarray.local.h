@@ -5,14 +5,14 @@
 class TESForm;
 struct PerkRankData;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class InitItemPerkRankDataVisitor : public PerkRankVisitor {
 public:
     InitItemPerkRankDataVisitor(TESForm *);
     virtual BSContainer::ForEachResult operator()(PerkRankData *);
 private:
-    TESForm * pOwner;  // 0x8
+    TESForm *pOwner;
 };
 
-}  // namespace `anonymous-namespace'
+}

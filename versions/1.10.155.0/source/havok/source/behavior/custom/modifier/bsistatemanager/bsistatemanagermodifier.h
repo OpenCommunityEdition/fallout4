@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -20,12 +21,7 @@ class BSIStateManagerModifier : public hkbModifier {
 public:
     class BSiStateData {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(BSiStateData);
         static const hkClass & staticClass();
         static const hkInternalClassMember Members[0];
         hkbGenerator * m_pStateMachine;  // 0x0
@@ -34,15 +30,10 @@ public:
     };
     class BSIStateManagerStateListener : public hkbStateListener {
     public:
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_CLASS_ALLOCATOR(BSIStateManagerStateListener);
         static const hkClass & staticClass();
-        BSIStateManagerStateListener(hkFinishLoadedObjectFlag);
-        BSIStateManagerStateListener();
+        BSIStateManagerStateListener(hkFinishLoadedObjectFlag flag) : hkbStateListener(flag) {}
+        BSIStateManagerStateListener() : m_pStateManager(0) {}
         virtual hkbStateListener * clone();
         virtual void onEnterImplementation(const hkbContext &, hkbStateMachine &);
         void SetStateManager(BSIStateManagerModifier &);
@@ -50,17 +41,12 @@ public:
     protected:
         BSIStateManagerModifier * m_pStateManager;  // 0x10
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(BSIStateManagerModifier);
     static const hkClass & staticClass();
 protected:
     BSIStateManagerModifier(const BSIStateManagerModifier &);
 public:
-    BSIStateManagerModifier(hkFinishLoadedObjectFlag);
+    BSIStateManagerModifier(hkFinishLoadedObjectFlag flag) : hkbModifier(flag), m_stateData(flag), m_myStateListener(flag) {}
     BSIStateManagerModifier();
     virtual ~BSIStateManagerModifier();
     virtual hkbNode * cloneNode(hkbBehaviorGraph &) const;

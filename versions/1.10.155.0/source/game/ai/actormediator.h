@@ -13,7 +13,9 @@ public:
     ActorMediator();
     virtual ~ActorMediator();
     bool DoAction(BGSActionData & arData);
-    void SetEventCallback(BSEventNotifyControl (*apCallback)(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *));
+    void SetEventCallback(BSEventNotifyControl (*apCallback)(const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *)) {
+        pCallback = apCallback;
+    }
     static void InitEventTraceActorID();
     static void SetEventTraceActorID(unsigned int auiActorID);
 private:

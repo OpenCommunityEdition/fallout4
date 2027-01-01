@@ -67,23 +67,23 @@ public:
     static void AddFurnitureExitOptionalPathStarts(Actor & arActor, const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest, bool abPreferWalkingExits);
     void Update(float);
     void SetInDialog(bool);
-    bool IsWaitingForAvoidance() const;
-    bool IsMovementBlocked() const;
+    bool IsWaitingForAvoidance() const { return false; }
+    bool IsMovementBlocked() const { return false; }
     unsigned short GetPreferredMoveMode() const;
     unsigned int GetMoveMode() const;
     NiPoint3 GetNextNodeLocation() const;
-    unsigned int GetCurrentNodeIndex() const;
-    bool GetNodeLocation(unsigned int, NiPoint3 &) const;
-    BSPathingLocation * GetFailedPathDestination();
+    unsigned int GetCurrentNodeIndex() const { return 0; }
+    bool GetNodeLocation(unsigned int, NiPoint3 &) const { return false; }
+    BSPathingLocation * GetFailedPathDestination() { return 0; }
     bool IsPathIncomplete() const;
-    float GetCurrentPercent() const;
-    float GetDistanceRemaining() const;
+    float GetCurrentPercent() const { return 0.0f; }
+    float GetDistanceRemaining() const { return 0.0f; }
     float GetDistanceTraveled() const;
     NiPoint3 ComputeApproximateLocation(float) const;
-    bool ComputePathPassesThroughPlayersArea() const;
+    bool ComputePathPassesThroughPlayersArea() const { return false; }
     bool GetForcedMoveMode();
-    void ClearCurrentData();
-    bool MoveActorToLocation(const NiPoint3 &);
+    void ClearCurrentData() {}
+    bool MoveActorToLocation(const NiPoint3 &) { return false; }
 private:
     Actor * pActor;  // 0x8
 };

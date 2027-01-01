@@ -52,17 +52,17 @@ public:
     BGSCameraShot * GetCurrentCamera() const;
     float GetCurrentCameraTimer() const;
     float GetCurrentCameraMinTimer() const;
-    float GetCurrentPlaybackTimer() const;
+    float GetCurrentPlaybackTimer() const { return fPlaybackTimer; }
     float GetNextSceneTimer() const;
     const NiPointer<Actor> & QAttacker() const;
-    const NiPointer<TESObjectREFR> & QTarget() const;
-    const NiPointer<TESObjectREFR> & QSpeaker() const;
-    const NiPointer<TESObjectREFR> & QListener() const;
-    const NiPointer<TESObjectREFR> & QPrimary() const;
-    const NiPointer<TESObjectREFR> & QEventCamRef() const;
+    const NiPointer<TESObjectREFR> & QTarget() const { return spDialogueTarget; }
+    const NiPointer<TESObjectREFR> & QSpeaker() const { return spDialogueSpeaker; }
+    const NiPointer<TESObjectREFR> & QListener() const { return spDialogueListener; }
+    const NiPointer<TESObjectREFR> & QPrimary() const { return spDialoguePrimary; }
+    const NiPointer<TESObjectREFR> & QEventCamRef() const { return spDialogueEventCamRef; }
     const NiPointer<TESObjectREFR> & QEventCamTargetRef() const;
-    bool QEnteredFrom1stP() const;
-    bool QAllow1stP() const;
+    bool QEnteredFrom1stP() const { return bEnteredFrom1stP; }
+    bool QAllow1stP() const { return bAllow1stP; }
     void PlayEventCamera(BGSCameraShot * apCameraList, TESObjectREFR * apLocationRef, TESObjectREFR * apTargetRef);
     void PlayEventCamera(BSSimpleList<BGSCameraShot *> * apCameraList, TESObjectREFR * apLocationRef, TESObjectREFR * apTargetRef);
     bool QPlayingEventCam() const;

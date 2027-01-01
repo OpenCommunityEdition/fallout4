@@ -1,15 +1,11 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 class hkBool;
 struct hkSubString;
 
 struct hkSubString {
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkSubString);
     hkSubString();
     hkSubString(const hkSubString &);
     hkSubString(const char *, int);
@@ -21,7 +17,10 @@ struct hkSubString {
     void operator=(const hkSubString &);
     int getInt() const;
     hkBool isEmpty() const;
-    void empty();
+    void empty() {
+        m_start = 0;
+        m_end = 0;
+    }
     static unsigned int isValid(const hkSubString &);
     hkBool isValid() const;
     void setInvalid();
@@ -35,6 +34,6 @@ struct hkSubString {
     static unsigned int hash(const hkSubString &, unsigned int);
     static void invalidate(hkSubString &);
     static unsigned int equal(const hkSubString &, const hkSubString &);
-    const char * m_start;  // 0x0
-    const char * m_end;  // 0x8
+    const char *m_start;
+    const char *m_end;
 };

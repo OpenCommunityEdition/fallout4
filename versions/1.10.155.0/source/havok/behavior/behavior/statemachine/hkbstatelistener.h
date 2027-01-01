@@ -14,15 +14,10 @@ public:
     virtual void onUpdateImplementation(const hkbContext &, float, hkbStateMachine &);
     virtual void onExitImplementation(const hkbContext &, hkbStateMachine &);
     virtual hkbStateListener * clone();
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkbStateListener);
     static const hkClass & staticClass();
-    hkbStateListener(hkFinishLoadedObjectFlag);
-    hkbStateListener();
+    hkbStateListener(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hkbStateListener() {}
     void onEnter(const hkbContext &, hkbStateMachine &);
     void onUpdate(const hkbContext &, float, hkbStateMachine &);
     void onExit(const hkbContext &, hkbStateMachine &);

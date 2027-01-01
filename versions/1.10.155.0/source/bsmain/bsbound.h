@@ -12,7 +12,7 @@ class NiStream;
 
 class BSBound : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     virtual NiObject * CreateClone(NiCloningProcess &);
     void CopyMembers(BSBound * pDest, NiCloningProcess & arCloneData);
     virtual void LoadBinary(NiStream & arStream);
@@ -23,17 +23,25 @@ public:
     static NiObject * CreateObject();
     BSBound(const NiPoint3 &, const NiPoint3 &);
     BSBound();
-    void SetCenter(const NiPoint3 & arCenter);
-    void SetExtents(const NiPoint3 & arExtents);
-    const NiPoint3 & GetCenter() const;
-    const NiPoint3 & GetExtents() const;
+    void SetCenter(const NiPoint3 & arCenter) {
+        Center.x = arCenter.x;
+        Center.y = arCenter.y;
+        Center.z = arCenter.z;
+    }
+    void SetExtents(const NiPoint3 & arExtents) {
+        Extents.x = arExtents.x;
+        Extents.y = arExtents.y;
+        Extents.z = arExtents.z;
+    }
+    const NiPoint3 & GetCenter() const { return Center; }
+    const NiPoint3 & GetExtents() const { return Extents; }
     void GetBoundMin(NiPoint3 & arPoint) const;
     void GetBoundMax(NiPoint3 & arPoint) const;
     NiPoint3 & GetPoint(unsigned int, NiPoint3 &) const;
     NiPoint3 operator[](unsigned int);
     static BSBound * Find(const NiObjectNET * apObject);
-    static const BSFixedString & Tag();
-    virtual bool KeepForExport() const;
+    static const BSFixedString & Tag() { return TagS; }
+    virtual bool KeepForExport() const { return true; }
     static const NiRTTI ms_RTTI;
 protected:
     static const BSFixedString TagS;

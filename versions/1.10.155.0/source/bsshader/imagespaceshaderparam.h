@@ -20,7 +20,10 @@ public:
     void SetPixelConstant(int aiIndex, float * apfVal);
     float * GetVertexConstant(int aiIndex);
     float * GetPixelConstant(int aiIndex);
-    void SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY);
+    void SetDispatchValues(unsigned int auiDispatchX, unsigned int auiDispatchY) {
+        uiDispatchX = auiDispatchX;
+        uiDispatchY = auiDispatchY;
+    }
     void SetBlurClearMode();
 protected:
     static const int VCONSTANT_REG_START;

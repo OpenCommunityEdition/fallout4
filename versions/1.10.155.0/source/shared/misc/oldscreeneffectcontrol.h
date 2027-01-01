@@ -4,23 +4,48 @@
 class OldScreenEffectControl {
 public:
     OldScreenEffectControl();
-    void TriggerBurst(float afIntensity, float afFadeRate);
-    void TriggerShudder(float afIntensity, float afLength);
-    void TriggerVerticalHold(float afRate, float afCount);
-    void TriggerVerticalScan();
-    void TriggerFlicker();
-    const NiPoint2 & QUVOffset();
-    const float QBurstAmount();
-    const float QBrightness();
-    const float QVerticalScanPosition();
-    void SetVScanRate(float afRate);
-    void SetPulseParameters(float afIntensity, float afRate);
-    void SetFlickerParameters(float afFrequency, float afBrightness);
-    void SetFlickerDelay(float afMinDelay, float afMaxDelay);
-    void SetFlickerDuration(float afMinDuration, float afMaxDuration);
-    void SetVScanDelay(float afMinDelay, float afMaxDelay);
-    void SetScanlinesEnabled(bool abEnable);
-    bool QScanlinesEnabled();
+    void TriggerBurst(float afIntensity, float afFadeRate) {
+        fBurstState = afIntensity;
+        fBurstFadeRate = afFadeRate;
+    }
+    void TriggerShudder(float afIntensity, float afLength) {
+        fShudderScale = afIntensity;
+        fShudderLength = afLength;
+        fShudderState = 0;
+    }
+    void TriggerVerticalHold(float afRate, float afCount) {
+        fVHoldState = afCount;
+        fVHoldRate = afRate;
+    }
+    void TriggerVerticalScan() { fVScanDelay = 0; }
+    void TriggerFlicker() { fFlickerDelay = 0; }
+    const NiPoint2 & QUVOffset() { return UVOffset; }
+    const float QBurstAmount() { return fBurstAmount; }
+    const float QBrightness() { return fBrightness; }
+    const float QVerticalScanPosition() { return fVScanState; }
+    void SetVScanRate(float afRate) { fVScanRate = afRate; }
+    void SetPulseParameters(float afIntensity, float afRate) {
+        fPulseIntensity = afIntensity;
+        fPulseRate = afRate;
+    }
+    void SetFlickerParameters(float afFrequency, float afBrightness) {
+        fFlickerFrequency = afFrequency;
+        fFlickerBrightness = afBrightness;
+    }
+    void SetFlickerDelay(float afMinDelay, float afMaxDelay) {
+        fFlickerMinDelay = afMinDelay;
+        fFlickerMaxDelay = afMaxDelay;
+    }
+    void SetFlickerDuration(float afMinDuration, float afMaxDuration) {
+        fFlickerMinDuration = afMinDuration;
+        fFlickerMaxDuration = afMaxDuration;
+    }
+    void SetVScanDelay(float afMinDelay, float afMaxDelay) {
+        fVScanDelayMin = afMinDelay;
+        fVScanDelayMax = afMaxDelay;
+    }
+    void SetScanlinesEnabled(bool abEnable) { bDoScanlines = abEnable; }
+    bool QScanlinesEnabled() { return bDoScanlines; }
     void Update();
 private:
     NiPoint2 UVOffset;  // 0x0

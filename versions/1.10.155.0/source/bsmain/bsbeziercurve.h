@@ -37,7 +37,7 @@ public:
     void AddSamplePoint(const NiPoint3 & arPoint);
     unsigned int QNumPoints() const;
     const NiPoint3 & QPoint(unsigned int auiIndex) const;
-    const BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> & QSamples() const;
+    const BSTArray<BSBezierCurve::Sample, BSTArrayHeapAllocator> & QSamples() const { return SamplesA; }
     void GenerateDebugGeometry(NiPointer<NiNode> & arspNode, float afControlPointGeometryRadius, unsigned int auiNumDisplaySamples, float afSampleGeometryRadius) const;
 protected:
     float GetBernsteinValue(unsigned int auiN, unsigned int auiI, float afTime) const;

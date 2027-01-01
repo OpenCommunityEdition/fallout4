@@ -7,7 +7,9 @@
 #include "bscore/bstvalueevent.h"
 #include "bsmenu/uidebug.h"
 #include "game/interface/countdowntimer.h"
+#include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/hud/hudnotificationevents.h"
 
 class BSTArrayHeapAllocator;
 class CanDisplayNextHUDObjective;

@@ -35,7 +35,7 @@ public:
     float GetMaxX() const;
     float GetMinY() const;
     float GetMaxY() const;
-    unsigned int ItemsInList() const;
+    unsigned int ItemsInList() const { return iCount; }
     bool IntersectsRect(const NiPoint2 & aRectMin, const NiPoint2 & aRectMax) const;
     TESRegionPointList * Copy(TESRegionPointList * apCopyInto);
     bool Validate(bool abMinPointsTest) const;

@@ -1,46 +1,54 @@
 #pragma once
+#include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+#include <string.h>
 
-template <class T, class U, class V> class NiTMapBase;
-template <class T, class U> class NiTMapItem;
-
-template <class T, class U>
+template <class TKEY, class TVAL>
 class NiTMapItem {
 public:
-    NiTMapItem<T, U> * m_pkNext;
-    T m_key;
-    U m_val;
+    NiTMapItem<TKEY, TVAL> *m_pkNext;
+    TKEY m_key;
+    TVAL m_val;
 };
 
-template <class T, class U, class V>
+// A hash table with chains. Its size never changes.
+template <class TAlloc, class TKEY, class TVAL>
 class NiTMapBase {
 public:
-    struct AntiBloatAllocator : public T {
+    struct AntiBloatAllocator : public TAlloc {
         unsigned int m_uiCount;
     };
+
+    NiTMapBase(unsigned int uiHashSize = 37);
     virtual ~NiTMapBase();
-    virtual unsigned int KeyToHashIndex(U key) const;
-    virtual bool IsKeysEqual(U key1, U key2) const;
-    virtual void SetValue(NiTMapItem<U, V> * pkItem, U key, V val);
-    virtual void ClearValue(NiTMapItem<U, V> *);
-    virtual NiTMapItem<U, V> * NewItem() = 0;
-    virtual void DeleteItem(NiTMapItem<U, V> *) = 0;
-private:
-    NiTMapBase(const NiTMapBase<T, U, V> & uiHashSize);
-public:
-    NiTMapBase(unsigned int uiHashSize);
+
     unsigned int GetCount() const;
     bool IsEmpty() const;
-    void SetAt(U key, V val);
-    bool RemoveAt(U key);
+
+    void SetAt(TKEY key, TVAL val);
+    bool RemoveAt(TKEY key);
     void RemoveAll();
-    bool GetAt(U key, V & val) const;
-    void * GetFirstPos() const;
-    void GetNext(void *& pos, U & key, V & val) const;
-    NiTMapItem<U, V> * GetPtrToAssoc(U) const;
-private:
-    NiTMapBase<T, U, V> & operator=(const NiTMapBase<T, U, V> &);
-public:
+    bool GetAt(TKEY key, TVAL &val) const;
+
+    // for (void *pos = map.GetFirstPos(); pos;) map.GetNext(pos, key, val);
+    void *GetFirstPos() const;
+    void GetNext(void *&pos, TKEY &key, TVAL &val) const;
+
+    NiTMapItem<TKEY, TVAL> *GetPtrToAssoc(TKEY key) const;
+
+    virtual unsigned int KeyToHashIndex(TKEY key) const;
+    virtual bool IsKeysEqual(TKEY key1, TKEY key2) const;
+    virtual void SetValue(NiTMapItem<TKEY, TVAL> *pkItem, TKEY key, TVAL val);
+    virtual void ClearValue(NiTMapItem<TKEY, TVAL> *pkItem);
+    virtual NiTMapItem<TKEY, TVAL> *NewItem() = 0;
+    virtual void DeleteItem(NiTMapItem<TKEY, TVAL> *pkItem) = 0;
+
     unsigned int m_uiHashSize;
-    NiTMapItem<U, V> ** m_ppkHashTable;
-    typename NiTMapBase<T, U, V>::AntiBloatAllocator m_kAllocator;
+    NiTMapItem<TKEY, TVAL> **m_ppkHashTable;
+    AntiBloatAllocator m_kAllocator;
+
+private:
+    NiTMapBase(const NiTMapBase<TAlloc, TKEY, TVAL> &);
+    NiTMapBase<TAlloc, TKEY, TVAL> &operator=(const NiTMapBase<TAlloc, TKEY, TVAL> &);
 };
+
+#include "gamebryo/corelibs/nimain/nitmapbase.inl"

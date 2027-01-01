@@ -44,8 +44,8 @@ public:
     void Write(BSPathingStreamWrite & arStream) const;
     void Read(BSPathingStreamRead & arStream);
     bool SetTargetLocation(const NiPoint3 & arTargetLocation);
-    bool QHasCorrection() const;
-    MovementCorrection::CORRECTION_TYPE QCorrectionType() const;
+    bool QHasCorrection() const { return eCorrectionType != CORRECTION_TYPE_NONE; }
+    MovementCorrection::CORRECTION_TYPE QCorrectionType() const { return eCorrectionType; }
     float QCorrectionEndTime() const;
 private:
     bool ComputeCorrectionTargetPosVelAndIdle(const IMovementState & arState, MovementCorrectionData & arOutCorrection) const;

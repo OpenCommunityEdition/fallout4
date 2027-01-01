@@ -9,11 +9,11 @@ class TESWordOfPower : public TESForm, public TESFullName {
 public:
     TESWordOfPower();
     virtual ~TESWordOfPower();
-    virtual bool Load(TESFile * apFile);
-    const char * GetTranslation() const;
-    unsigned int GetTranslationLength() const;
+    virtual bool Load(TESFile *apFile);
+    const char *GetTranslation() const { return Translation.QString(); }
+    unsigned int GetTranslationLength() const { return Translation.QLength(); }
     void SetTranslation(const char *);
-    static const unsigned int uiTypeID;
+    static const unsigned int uiTypeID = WOOP_ID;
 protected:
-    BGSLocalizedString Translation;  // 0x30
+    BGSLocalizedString Translation;
 };

@@ -13,27 +13,27 @@ class NiStream;
 
 class NiPSysRadialFieldModifier : public NiPSysFieldModifier {
 public:
-    virtual const NiRTTI * GetRTTI() const;
-    virtual NiObject * CreateClone(NiCloningProcess & kCloning);
-    void CopyMembers(NiPSysRadialFieldModifier * pkDest, NiCloningProcess & kCloning);
-    virtual void LoadBinary(NiStream & kStream);
-    virtual void LinkObject(NiStream & kStream);
-    virtual bool RegisterStreamables(NiStream & kStream);
-    virtual void SaveBinary(NiStream & kStream);
-    virtual bool IsEqual(NiObject * pkObject);
-    static NiObject * CreateObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiObject *CreateClone(NiCloningProcess &kCloning);
+    void CopyMembers(NiPSysRadialFieldModifier *pkDest, NiCloningProcess &kCloning);
+    virtual void LoadBinary(NiStream &kStream);
+    virtual void LinkObject(NiStream &kStream);
+    virtual bool RegisterStreamables(NiStream &kStream);
+    virtual void SaveBinary(NiStream &kStream);
+    virtual bool IsEqual(NiObject *pkObject);
+    static NiObject *CreateObject();
 protected:
     NiPSysRadialFieldModifier();
 public:
-    NiPSysRadialFieldModifier(const char * pcName, NiAVObject * pkFieldObj, float fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance, float fRadialType);
+    NiPSysRadialFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation, bool bUseMaxDistance, float fMaxDistance, float fRadialType);
     virtual bool Update(float, NiPSysData *, NiPoint3 *, NiPoint3 *, NiColorA *);
     float GetRadialType() const;
     void SetRadialType(float fRadialType);
-    virtual void ProcessClone(NiCloningProcess & kCloning);
+    virtual void ProcessClone(NiCloningProcess &kCloning);
 protected:
-    void UpdateNoAttenuationNoDirNoDist(float fTime, NiPSysData * pkData, NiPoint3 * apVerts);
+    void UpdateNoAttenuationNoDirNoDist(float fTime, NiPSysData *pkData, NiPoint3 *apVerts);
 public:
     static const NiRTTI ms_RTTI;
 protected:
-    float m_fRadialType;  // 0x50
+    float m_fRadialType;
 };

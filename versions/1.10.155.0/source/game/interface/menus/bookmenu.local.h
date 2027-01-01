@@ -4,7 +4,7 @@
 
 class NiMatrix3;
 
-namespace `anonymous-namespace' {
+namespace {
 
 class LocationRotationInterpolator {
 public:
@@ -13,7 +13,7 @@ public:
         LIT_EASE_OUT,
     };
     LocationRotationInterpolator();
-    void StartInterpolation(const NiPoint3 &, const NiMatrix3 &, NiPoint3, const NiMatrix3 &, float, float, float, float, `anonymous-namespace'::LocationRotationInterpolator::LOCATION_INTERPOLATOR_TYPE, float);
+    void StartInterpolation(const NiPoint3 &, const NiMatrix3 &, NiPoint3, const NiMatrix3 &, float, float, float, float, LocationRotationInterpolator::LOCATION_INTERPOLATOR_TYPE, float);
     float GetPercent();
     void GetLocation(NiPoint3 &);
     void GetRotation(NiQuaternion &);
@@ -25,10 +25,10 @@ protected:
     NiQuaternion Rotations[2];  // 0x18
     float fOffsetMult[2];  // 0x38
     float fScale[2];  // 0x40
-    `anonymous-namespace'::LocationRotationInterpolator::LOCATION_INTERPOLATOR_TYPE eType;  // 0x48
+    LocationRotationInterpolator::LOCATION_INTERPOLATOR_TYPE eType;  // 0x48
     float fDuration;  // 0x4c
     float fStartTime;  // 0x50
     bool bFinished;  // 0x54
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

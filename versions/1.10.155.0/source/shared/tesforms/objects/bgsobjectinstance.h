@@ -16,37 +16,49 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class BGSObjectInstance {
 public:
-    BGSObjectInstance(const BGSObjectInstance & arCopy);
-    BGSObjectInstance(TESForm * apObject, TBO_InstanceData * apInstanceData);
-    TESForm * QObject() const;
-    const TBO_InstanceData * QInstanceData() const;
-    const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> & QInstanceDataPtr() const;
-    bool IsValid() const;
-    BGSObjectInstance & operator=(const BGSObjectInstance & arCopy);
-    bool operator==(const BGSObjectInstance & arObjectInstance) const;
-    bool operator!=(const BGSObjectInstance & arObjectInstance) const;
-    TESForm * operator->() const;
-    const TESForm & operator*() const;
+    BGSObjectInstance(const BGSObjectInstance &arCopy);
+    BGSObjectInstance(TESForm *apObject, TBO_InstanceData *apInstanceData);
+    TESForm *QObject() const { return pObject; }
+    const TBO_InstanceData *QInstanceData() const;
+    const BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> &QInstanceDataPtr() const { return spInstanceData; }
+    bool IsValid() const { return pObject != 0; }
+    BGSObjectInstance &operator=(const BGSObjectInstance &arCopy);
+    bool operator==(const BGSObjectInstance &arObjectInstance) const;
+    bool operator!=(const BGSObjectInstance &arObjectInstance) const;
+    TESForm *operator->() const { return pObject; }
+    const TESForm &operator*() const;
     operator void *() const;
-    void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer, TESObjectREFR * apRef, bool abIgnoreFailure) const;
-    void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
-    void LoadGame(BGSLoadFormBuffer * apLoadGameBuffer);
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer, TESObjectREFR * ahRef);
-    void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
+    template <class T>
+    operator T *() const { return static_cast<T *>(pObject); }
+    template <class T>
+    bool operator==(T *apObject) const { return apObject == pObject; }
+    template <class T>
+    bool operator!=(T *apObject) const { return apObject != pObject; }
+    void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const;
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer, TESObjectREFR *apRef, bool abIgnoreFailure) const;
+    void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const;
+    void LoadGame(BGSLoadFormBuffer *apLoadGameBuffer);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer, TESObjectREFR *ahRef);
+    void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef);
 protected:
-    TESForm * pObject;  // 0x0
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;  // 0x8
+    TESForm *pObject;
+    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;
 };
 
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 public:
-    BGSObjectInstanceT(const BGSObjectInstance & arObjectInstance);
-    BGSObjectInstanceT(T * apObject, TBO_InstanceData * apInstanceData);
-    T * QObject() const;
-    const typename T::InstanceData * QInstanceData() const;
-    T * operator->() const;
-    const T & operator*() const;
-    static const typename T::InstanceData * GetObjectInstanceData(const BGSObjectInstanceT<T> & arObject);
+    BGSObjectInstanceT(const BGSObjectInstance &arObjectInstance)
+        : BGSObjectInstance(arObjectInstance.QObject(), const_cast<TBO_InstanceData *>(arObjectInstance.QInstanceData())) {}
+    BGSObjectInstanceT(T *apObject, TBO_InstanceData *apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
+    T *QObject() const { return static_cast<T *>(pObject); }
+    const typename T::InstanceData *QInstanceData() const {
+        return static_cast<const typename T::InstanceData *>(spInstanceData.GetPtr());
+    }
+    T *operator->() const { return static_cast<T *>(pObject); }
+    const T &operator*() const { return *static_cast<const T *>(pObject); }
+    static const typename T::InstanceData *GetObjectInstanceData(const BGSObjectInstanceT<T> &arObject) {
+        return arObject.QInstanceData() ? arObject.QInstanceData()
+                                        : static_cast<const typename T::InstanceData *>(arObject.QObject() ? arObject->GetBaseInstanceData() : 0);
+    }
 };

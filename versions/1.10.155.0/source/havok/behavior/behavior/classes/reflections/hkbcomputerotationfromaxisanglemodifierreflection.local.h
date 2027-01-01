@@ -1,6 +1,6 @@
 #pragma once
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct hkbComputeRotationFromAxisAngleModifier_DefaultStruct {
     typedef signed char _hkBool;
@@ -16,4 +16,4 @@ struct hkbComputeRotationFromAxisAngleModifier_DefaultStruct {
     float m_axis[4];  // 0x1c
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace

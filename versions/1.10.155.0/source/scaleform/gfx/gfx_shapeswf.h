@@ -32,12 +32,12 @@ public:
         Empty_Shape,
     };
     virtual Scaleform::Render::Rect<float> GetBoundsLocal() const;
-    virtual void SetBoundsLocal(const Scaleform::Render::Rect<float> &);
+    virtual void SetBoundsLocal(const Scaleform::Render::Rect<float> &) { }
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal() const;
-    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &);
+    virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &) { }
     virtual bool Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType, unsigned int, bool) = 0;
     virtual Scaleform::GFx::ShapeDataBase * Clone() const = 0;
-    virtual void BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &);
+    virtual void BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) { }
     ShapeDataBase(Scaleform::GFx::ShapeDataBase::EmptyShape);
     ShapeDataBase(const Scaleform::GFx::ShapeDataBase &);
     ShapeDataBase();
@@ -46,7 +46,7 @@ public:
     unsigned long ComputeGeometryHash() const;
     bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const;
     const unsigned char * GetNativePathData() const;
-    virtual unsigned int GetStartingPos() const;
+    virtual unsigned int GetStartingPos() const { return 0; }
     virtual Scaleform::Render::ShapePathType ReadPathInfo(Scaleform::Render::ShapePosInfo *, float *, unsigned int *) const;
     virtual Scaleform::Render::PathEdgeType ReadEdge(Scaleform::Render::ShapePosInfo *, float *) const;
 protected:
@@ -54,8 +54,8 @@ protected:
 public:
     void SetValidBoundsFlag(bool);
     bool HasValidBounds() const;
-    unsigned char GetFlags() const;
-    void SetNeedsResolving();
+    unsigned char GetFlags() const { return Flags; }
+    void SetNeedsResolving() { Flags |= 4; }
 private:
     const unsigned char * Paths;  // 0x10
     unsigned char Flags;  // 0x18
@@ -65,10 +65,10 @@ class ConstShapeNoStyles : public Scaleform::GFx::ShapeDataBase {
 public:
     ConstShapeNoStyles(Scaleform::GFx::ShapeDataBase::EmptyShape);
     ConstShapeNoStyles();
-    virtual unsigned int GetFillStyleCount() const;
-    virtual unsigned int GetStrokeStyleCount() const;
-    virtual void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const;
-    virtual void GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *) const;
+    virtual unsigned int GetFillStyleCount() const { return 0; }
+    virtual unsigned int GetStrokeStyleCount() const { return 0; }
+    virtual void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const { }
+    virtual void GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *) const { }
     virtual bool Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType, unsigned int, bool);
     virtual Scaleform::GFx::ShapeDataBase * Clone() const;
 };
@@ -83,8 +83,8 @@ public:
     virtual void SetBoundsLocal(const Scaleform::Render::Rect<float> &);
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal() const;
     virtual void SetRectBoundsLocal(const Scaleform::Render::Rect<float> &);
-    virtual unsigned int GetFillStyleCount() const;
-    virtual unsigned int GetStrokeStyleCount() const;
+    virtual unsigned int GetFillStyleCount() const { return FillStylesNum; }
+    virtual unsigned int GetStrokeStyleCount() const { return StrokeStylesNum; }
     virtual void GetFillStyle(unsigned int, Scaleform::Render::FillStyleType *) const;
     virtual void GetStrokeStyle(unsigned int, Scaleform::Render::StrokeStyleType *) const;
     virtual bool Read(Scaleform::GFx::LoadProcess *, Scaleform::GFx::TagType, unsigned int, bool);
@@ -109,8 +109,8 @@ public:
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
-    virtual unsigned long ComputeGeometryHash() const;
-    virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const;
+    virtual unsigned long ComputeGeometryHash() const { return 0; }
+    virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const { return false; }
     virtual Scaleform::Render::ShapeDataInterface * GetShape();
     virtual Scaleform::Ptr<Scaleform::Render::ShapeMeshProvider> BindResourcesInStyles(const Scaleform::GFx::ResourceBinding &) const;
     virtual bool NeedsResolving() const;
@@ -124,8 +124,8 @@ public:
     virtual Scaleform::Render::Rect<float> GetBoundsLocal(float) const;
     virtual Scaleform::Render::Rect<float> GetRectBoundsLocal(float) const;
     virtual bool DefPointTestLocal(const Scaleform::Render::Point<float> &, bool, const Scaleform::GFx::DisplayObjectBase *) const;
-    virtual unsigned long ComputeGeometryHash() const;
-    virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const;
+    virtual unsigned long ComputeGeometryHash() const { return 0; }
+    virtual bool IsEqualGeometry(const Scaleform::GFx::ShapeBaseCharacterDef &) const { return false; }
     virtual Scaleform::Render::ShapeDataInterface * GetShape();
 protected:
     Scaleform::Ptr<Scaleform::Render::ShapeDataInterface> pShape;  // 0x28

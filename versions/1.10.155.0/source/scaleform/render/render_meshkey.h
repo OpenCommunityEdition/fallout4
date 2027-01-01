@@ -31,10 +31,10 @@ public:
     static bool CalcMatrixKey(const Scaleform::Render::Matrix2x4<float> &, float *, Scaleform::Render::Matrix2x4<float> *);
     static bool CalcMatrixKey_NonOpt(const Scaleform::Render::Matrix2x4<float> &, float *, Scaleform::Render::Matrix2x4<float> *);
     bool Match(unsigned int, unsigned int, const float *, const Scaleform::Render::ToleranceParams &) const;
-    void AddRef();
+    void AddRef() { ++UseCount; }
     void Release();
-    bool NotInUse() const;
-    Scaleform::Render::MeshKeySet * GetKeySet() const;
+    bool NotInUse() const { return UseCount == 0; }
+    Scaleform::Render::MeshKeySet * GetKeySet() const { return pKeySet; }
     Scaleform::Render::MeshKeySet * pKeySet;  // 0x10
     Scaleform::Ptr<Scaleform::Render::MeshBase> pMesh;  // 0x18
     unsigned short Size;  // 0x20
@@ -83,7 +83,7 @@ public:
     virtual unsigned int GetFillCount(unsigned int, unsigned int) const;
     virtual void GetFillData(Scaleform::Render::FillData *, unsigned int, unsigned int, unsigned int);
     virtual void GetFillMatrix(Scaleform::Render::MeshBase *, Scaleform::Render::Matrix2x4<float> *, unsigned int, unsigned int, unsigned int);
-    virtual bool IsValid() const;
+    virtual bool IsValid() const { return pDelegate != 0; }
     bool IsEmpty() const;
 private:
     Scaleform::Render::MeshKey * findMatchingKey(unsigned int, unsigned int, const float *, const Scaleform::Render::ToleranceParams &);
@@ -107,7 +107,7 @@ public:
     Scaleform::Render::MeshKey * CreateMatchingKey(Scaleform::Render::MeshKeySet *, unsigned int, unsigned int, const float *, const Scaleform::Render::ToleranceParams &);
     Scaleform::Render::MeshKey * CreateMatchingKey(Scaleform::Render::MeshProvider_KeySupport *, unsigned int, unsigned int, const float *, const Scaleform::Render::ToleranceParams &);
 private:
-    Scaleform::Lock * getLock();
+    Scaleform::Lock * getLock() { return &KeySetLock; }
     void providerLost(Scaleform::Render::MeshKeySetHandle &);
     void destroyKeySet(Scaleform::Render::MeshKeySet *);
     void destroyKeySetList_NTS(Scaleform::Render::MeshKeyManager::KeySetListType);

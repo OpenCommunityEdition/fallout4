@@ -15,9 +15,9 @@ public:
     virtual void CopyMembers(const BSShaderMaterial * apSource);
     virtual unsigned int ComputeCRC32(unsigned int, bool) const;
     virtual BSShaderMaterial * GetDefault() const;
-    virtual unsigned int GetFeature() const;
-    virtual unsigned int GetType() const;
-    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty * apProp);
+    virtual unsigned int GetFeature() const { return 0; }
+    virtual unsigned int GetType() const { return 0; }
+    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty * apProp) {}
 private:
     virtual bool DoIsCopy(const BSShaderMaterial *) const;
 public:
@@ -36,10 +36,10 @@ public:
 
 class BSShaderMaterialExtraData : public NiExtraData {
 public:
-    virtual const NiRTTI * GetRTTI() const;
+    virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSShaderMaterialExtraData(BSShaderMaterial * apShaderMaterial);
     virtual ~BSShaderMaterialExtraData();
-    static const BSFixedString & Tag();
+    static const BSFixedString & Tag() { return TagS; }
     static const NiRTTI ms_RTTI;
 private:
     static const BSFixedString TagS;

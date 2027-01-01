@@ -14,15 +14,17 @@ struct hkInternalClassMember;
 
 class hclUpdateAllVertexFramesOperator : public hclOperator {
 public:
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hclUpdateAllVertexFramesOperator);
     static const hkClass & staticClass();
-    hclUpdateAllVertexFramesOperator(hkFinishLoadedObjectFlag);
-    hclUpdateAllVertexFramesOperator();
+
+    hclUpdateAllVertexFramesOperator(hkFinishLoadedObjectFlag flag)
+        : hclOperator(flag), m_vertToNormalID(flag), m_triangleFlips(flag), m_referenceVertices(flag), m_tangentEdgeCosAngle(flag),
+          m_tangentEdgeSinAngle(flag), m_biTangentFlip(flag) {}
+
+    hclUpdateAllVertexFramesOperator()
+        : hclOperator(HCL_OPERATOR_UPDATE_ALL_VERTEX_FRAMES), m_bufferIdx(0), m_updateNormals(true), m_updateTangents(true),
+          m_updateBiTangents(true) {}
+
     virtual ~hclUpdateAllVertexFramesOperator();
     virtual unsigned int spuElfsSupported() const;
     virtual hkBool spuSupported(const hclClothInstance *) const;

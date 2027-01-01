@@ -12,25 +12,23 @@ template <class T> struct BSTScatterTableHeapAllocator;
 class NiCloningProcess {
 public:
     template <class T, class U>
-    struct TableType : public BSTScatterTable<NiObject *, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256> {
+    struct TableType : public BSTScatterTable<T, U, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256> {
         TableType(unsigned int);
         TableType();
     };
-    typedef BSTHashMap<NiObject *, NiObject *, NiCloningProcess::TableType> CloneMapType;
-    typedef BSTHashMap<NiObject *, bool, NiCloningProcess::TableType> ProcessMapType;
-    typedef NiCloningProcess::TableType<NiObject *, NiObject *> ?$TableType@PEAVNiObject@@PEAV1@;
-    typedef NiCloningProcess::TableType<NiObject *, bool> ?$TableType@PEAVNiObject@@_N;
+    typedef BSTHashMap<NiObject *, NiObject *, TableType> CloneMapType;
+    typedef BSTHashMap<NiObject *, bool, TableType> ProcessMapType;
     NiCloningProcess(unsigned int uiHashSize);
-    ~NiCloningProcess();
-    const NiPoint3 & QScale() const;
-    float QScaleU();
+    ~NiCloningProcess() {}
+    const NiPoint3 &QScale() const;
+    float QScaleU() { return Scale.x; }
     void SetScale(float afScale);
-    void SetScale(NiPoint3 & afScale);
+    void SetScale(NiPoint3 &afScale);
     bool QFull();
-    BSTHashMap<NiObject *, NiObject *, NiCloningProcess::TableType> m_kCloneMap;  // 0x0
-    BSTHashMap<NiObject *, bool, NiCloningProcess::TableType> m_kProcessMap;  // 0x30
-    NiObjectNET::CopyType m_eCopyType;  // 0x60
-    char m_cAppendChar;  // 0x64
+    BSTHashMap<NiObject *, NiObject *, TableType> m_kCloneMap;
+    BSTHashMap<NiObject *, bool, TableType> m_kProcessMap;
+    NiObjectNET::CopyType m_eCopyType;
+    char m_cAppendChar;
 protected:
-    NiPoint3 Scale;  // 0x68
+    NiPoint3 Scale;
 };

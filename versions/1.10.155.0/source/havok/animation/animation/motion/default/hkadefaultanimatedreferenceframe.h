@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/motion/hkaanimatedreferenceframe.h"
@@ -13,12 +14,7 @@ struct hkInternalClassMember;
 class hkaDefaultAnimatedReferenceFrame : public hkaAnimatedReferenceFrame {
 public:
     struct MotionExtractionOptions {
-        static void * operator new(unsigned __int64, void *);
-        static void * operator new(unsigned __int64);
-        static void operator delete(void *, void *);
-        static void operator delete(void *, unsigned __int64);
-        static void * operator new[](unsigned __int64, void *);
-        static void operator delete[](void *, void *);
+        HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(MotionExtractionOptions);
         MotionExtractionOptions();
         const hkQsTransformf * m_referenceFrameTransforms;  // 0x0
         int m_numReferenceFrameTransforms;  // 0x8
@@ -31,16 +27,11 @@ public:
         hkVector4f m_up;  // 0x20
         hkVector4f m_forward;  // 0x30
     };
-    static void * operator new(unsigned __int64, void *);
-    static void * operator new(unsigned __int64);
-    static void operator delete(void *, void *);
-    static void operator delete(void *, unsigned __int64);
-    static void * operator new[](unsigned __int64, void *);
-    static void operator delete[](void *, void *);
+    HK_DECLARE_CLASS_ALLOCATOR(hkaDefaultAnimatedReferenceFrame);
     static const hkClass & staticClass();
     hkaDefaultAnimatedReferenceFrame(hkFinishLoadedObjectFlag, hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum);
     hkaDefaultAnimatedReferenceFrame(const hkaDefaultAnimatedReferenceFrame::MotionExtractionOptions &, hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum);
-    hkaDefaultAnimatedReferenceFrame(hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum);
+    hkaDefaultAnimatedReferenceFrame(hkaAnimatedReferenceFrame::hkaReferenceFrameTypeEnum type) : hkaAnimatedReferenceFrame(type) {}
     virtual void getReferenceFrame(float, hkQsTransformf &) const;
     virtual void getDeltaReferenceFrame(float, float, int, hkQsTransformf &, float, float) const;
     virtual float getDuration() const;

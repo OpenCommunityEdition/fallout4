@@ -3,16 +3,16 @@
 class GameSettingCollection;
 template <class T> class SettingT;
 
-namespace `anonymous-namespace' {
+namespace {
 
 struct ResistanceFactors {
 private:
-    ResistanceFactors(const `anonymous-namespace'::ResistanceFactors &);
+    ResistanceFactors(const ResistanceFactors &);
 public:
     ResistanceFactors();
     void Set(const SettingT<GameSettingCollection> &, const SettingT<GameSettingCollection> &, const SettingT<GameSettingCollection> &, const SettingT<GameSettingCollection> &, const SettingT<GameSettingCollection> &, const SettingT<GameSettingCollection> &, const SettingT<GameSettingCollection> &);
 private:
-    `anonymous-namespace'::ResistanceFactors & operator=(const `anonymous-namespace'::ResistanceFactors &);
+    ResistanceFactors & operator=(const ResistanceFactors &);
 public:
     float fDamageFactor;  // 0x0
     float fDamageBase;  // 0x4
@@ -23,4 +23,4 @@ public:
     float fMaxDamageReduction;  // 0x18
 };
 
-}  // namespace `anonymous-namespace'
+}  // namespace
