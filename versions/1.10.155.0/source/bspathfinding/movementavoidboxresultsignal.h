@@ -14,8 +14,8 @@ public:
     };
     class Result {
     public:
-        Result(const MovementAvoidBoxResultSignal::Result &) : eType(RESULT_INVALID) {}
-        Result();
+        Result(const MovementAvoidBoxResultSignal::Result &);
+        Result() : eType(RESULT_INVALID) {}
         const MovementAvoidBoxResultSignal::Result & operator=(const MovementAvoidBoxResultSignal::Result & arResult);
         MovementAvoidBoxResultSignal::RESULT_TYPE eType;  // 0x0
         BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> spDoor;  // 0x8

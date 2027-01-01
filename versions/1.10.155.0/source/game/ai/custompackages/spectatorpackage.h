@@ -30,7 +30,9 @@ public:
     };
     SpectatorThreatInfo()
         : eThreatLevel(static_cast<THREAT_LEVEL>(0)), iLastPerceivedTime(0), fRadius(1.0f), LastKnownPosSource(NiPoint3::ZERO), LastKnownPosTarget(NiPoint3::ZERO),
-          bHasSource(false), bHasTarget(false) {}
+          bHasSource(false), bHasTarget(false) {
+        spDebugGeometry = 0;
+    }
     ~SpectatorThreatInfo();
     void SetupThreatFromActorToCombatTarget(Actor & aSource);
     void Update();

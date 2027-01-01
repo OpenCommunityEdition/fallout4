@@ -41,8 +41,8 @@ public:
     static const FilterInput &getTargetShapeInput(bool, const FilterInput &, const FilterInput &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpCollisionFilter);
     static const hkClass &staticClass();
-    hknpCollisionFilter(hkFinishLoadedObjectFlag type);
-    hknpCollisionFilter(Type type);
+    hknpCollisionFilter(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+    hknpCollisionFilter(Type type) : m_type(type) {}
     virtual ~hknpCollisionFilter() {}
     static const hkInternalClassMember Members[];
     hkEnum<Type, unsigned char> m_type;

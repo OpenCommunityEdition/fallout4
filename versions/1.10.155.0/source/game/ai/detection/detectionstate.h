@@ -30,6 +30,9 @@ public:
     NiPoint3 QDetectedEventLocation() const { return DetectedEventLocation; }
     void SetDetectionData(DetectionLevels aDetectionLevel, DETECTION_TYPE aeDetectionType, bool abLOS, bool ab360LOS, ACTOR_LOS_LOCATION aeLOSLocation, const NiPoint3 & arTargetLocation, const NiPoint3 & arDetectedLocation, const NiPoint3 & arVisibleLocation);
     void SetDetectionTime(float afTime) { fDetectionRunTimeStamp = afTime; }
+#ifdef BETAVERSION
+    void SetDebugDetectionData(const DetectionFormulaData &arData) { DetectionStats = arData; }
+#endif
     void Clear();
     void Copy(const DetectionState * apState);
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

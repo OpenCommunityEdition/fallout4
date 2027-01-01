@@ -38,7 +38,7 @@ public:
     virtual void SaveBinary(NiStream &kStream);
     virtual bool IsEqual(NiObject *pkObject);
     static NiObject *CreateObject();
-    NiNode(unsigned int uiNumChildren);
+    NiNode(unsigned int uiNumChildren = 0);
     virtual ~NiNode();
     unsigned int GetArrayCount() const;
     unsigned int GetChildCount() const;

@@ -39,9 +39,9 @@ protected:
 template <class T>
 class CombatBehaviorTrackedFlightAction : public CombatBehaviorAction {
 public:
-    CombatBehaviorTrackedFlightAction();
-    ~CombatBehaviorTrackedFlightAction();
-    static unsigned int QActiveCount();
+    CombatBehaviorTrackedFlightAction() { uiActiveCount++; }
+    ~CombatBehaviorTrackedFlightAction() { uiActiveCount--; }
+    static unsigned int QActiveCount() { return uiActiveCount; }
 protected:
     static unsigned int uiActiveCount;
 };
@@ -125,7 +125,7 @@ protected:
 
 class CombatBehaviorFlyingAttack : public CombatBehaviorAction {
 public:
-    CombatBehaviorFlyingAttack() {}
+    CombatBehaviorFlyingAttack() : TargetLocation(NiPoint3::ZERO) {}
     void Enter();
     void Update();
     void SaveGame(BGSSaveFormBuffer * apSaveGameBuffer) const;

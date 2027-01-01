@@ -6,6 +6,9 @@
 #include "bspathfinding/bsnavmeshdef.h"
 #include "bspathfinding/bspathfindingenums.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bscore/bscoretypes.h"
+#endif
 
 class BSActorPathingMessage;
 class BSActorPathingMessageQueue;
@@ -57,6 +60,13 @@ private:
 
 class BSPathManager {
 public:
+#ifdef BETAVERSION
+    struct PathBuiltDebugStruct;
+    struct IPendingRequestVisitor {
+        virtual ~IPendingRequestVisitor();
+        virtual BSContainer::ForEachResult operator()(const BSPathManager::PathBuiltDebugStruct &) = 0;
+    };
+#endif
 #ifdef BETAVERSION
     enum PATH_REQUEST_STATE {
         PRS_INVALID = -1,

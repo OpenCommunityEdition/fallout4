@@ -89,8 +89,8 @@ public:
     float QZDelta() const { return fZDelta; }
     void SetZDelta(float azDelta) { fZDelta = azDelta; }
     void SetAngleToFace(float afTargetAngle, float afTolerance) {
-        TargetPoint.x = afTargetAngle;
         SetTargetType(FACE_TARGET_ANGLE);
+        TargetPoint.x = afTargetAngle;
         if (afTolerance != FLT_MIN)
             fTargetAngleTolerance = afTolerance;
     }

@@ -55,7 +55,7 @@ private:
     void DumpInformationToLogImpl(bool aIncludePersistenceInfo, const char *apLinePrefix, unsigned __int64 aObject,
                                   const BSFixedString &aScriptName, BSScript::ErrorLogger &arLogger) const;
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock CustomEventLock;
+    mutable BSSpinLock CustomEventLock;
     BSTHashMap<BSTSmartPointer<BSScript::Object>, BSTSmartPointer<Internal::CustomEventRelay>, BSTDefaultScatterTable> CustomEventRelays;
 };
 

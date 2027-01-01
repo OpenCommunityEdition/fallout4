@@ -43,3 +43,15 @@ protected:
 };
 
 }
+
+#ifdef BETAVERSION
+namespace BSJobs {
+
+class Registration {
+public:
+    Registration(void (*)(void *), const char *);
+    unsigned int uiID;
+};
+
+}  // namespace BSJobs
+#endif

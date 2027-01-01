@@ -39,6 +39,10 @@ public:
     virtual void GetAvoidNodesForNavmesh(const BSNavmeshInfo & arNavmeshInfo, BSScrapArray<StaticAvoidNode> & arOutStaticNodes);
     bool IsLocationInAvoidNode(const NiPoint3 & arLocation);
     void Clear();
+#ifdef BETAVERSION
+    void ToggleDebugGeometry(bool abDrawDebugGeometry);
+    bool QDrawDebugGeometry() const { return spDebugGeometry != 0; }
+#endif
 
     template <class Functor>
     BSContainer::ForEachResult ForEachAvoidNode(const Functor &arFunctor) {
@@ -58,6 +62,7 @@ private:
     BSTHashMap<const BSNavmeshInfo *, StaticAvoidNodeArray *, BSTDefaultScatterTable> AvoidNodeMap;  // 0x18
     BSSpinLock Lock;  // 0x48
 #ifdef BETAVERSION
+    void CreateDebugGeometry();
     NiPointer<NiNode> spDebugGeometry;  // 0x58
 #endif
 };

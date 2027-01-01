@@ -26,6 +26,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_xml::XMLNode SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_xml::XMLNode ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     XMLNode(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -52,8 +53,12 @@ class XMLNode : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_xml::XMLNode InstanceType;
     XMLNode(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_xml::XMLNode> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[8];
     static const Scaleform::GFx::AS3::ThunkInfo ti[14];

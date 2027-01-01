@@ -32,6 +32,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::Error SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Error ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Error TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::Error;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
     Error(Scaleform::GFx::AS3::InstanceTraits::Traits &, int);
 protected:
@@ -71,8 +72,12 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::Error InstanceType;
     Error(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Error> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits &, int);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Error> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::Error &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Error> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::Error &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Error> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::Error &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Error> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::Error &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[2];
     static const Scaleform::GFx::AS3::ThunkInfo ti[2];

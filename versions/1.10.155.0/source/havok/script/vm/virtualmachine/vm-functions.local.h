@@ -134,6 +134,20 @@ rg_state * parse_pattern(lua_State *, const char *, unsigned __int64, int, char 
 int rg_find(rg_state *, const char *, unsigned __int64, unsigned __int64, unsigned __int64 *, unsigned __int64 *, RegexCapture *);
 }
 
+// hksstruct.cpp
+namespace hks {
+namespace StructUtil {
+const StructProto * findProto(lua_State *, InternString *);
+const StructProto * findProtoSafe(lua_State *, unsigned int);
+int canAddAnotherProto(lua_State *);
+const StructProto * newStructProto(lua_State *, const StructProto *);
+StructInst * newInstance(lua_State *, const StructProto *);
+StructInst * newInstance(lua_State *, const StructProto *, unsigned int, unsigned int);
+HksObjectType resolveType(InternString *);
+void throwTypeError(lua_State *, HksObjectType, const StructProto *, const HksObject *, const char *, ...);
+}
+}
+
 // memoryutils.cpp
 namespace hks {
 int OutOfMemoryError(lua_State *, unsigned __int64);

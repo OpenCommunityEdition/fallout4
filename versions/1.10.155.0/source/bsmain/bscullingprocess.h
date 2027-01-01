@@ -47,7 +47,7 @@ public:
     ~BSCuller();
     void SetClipPlanes(const DirectX::XMFLOAT4A *apPlanes) {
         for (unsigned int i = 0; i < 6; ++i)
-            kPlanes[i] = apPlanes[i];
+            DirectX::XMStoreFloat4A(&kPlanes[i], DirectX::XMLoadFloat4A(&apPlanes[i]));
     }
     void SetClipPlanes(const NiFrustumPlanes &apPlanes);
     const DirectX::XMFLOAT4A *QPlanes() const;
@@ -124,7 +124,7 @@ public:
     typedef BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::Iterator SubGroupIter;
     static void *operator new(unsigned __int64 aiValue, void *apBuffer) { return apBuffer; }
     static void *operator new(unsigned __int64 apPtr);
-    static void operator delete(void *, void *);
+    static void operator delete(void *, void *) {}
     static void operator delete(void *ptr);
     BSCullingGroup() :
         pCurN(0), pCurP1(0), pCurP2(0), pCompoundFrustum(0), pCamera(0), bUseExistingVis(false), bCallFadeNodeOnVisible(false),
@@ -200,7 +200,7 @@ public:
     void PushCullMode(BSCullingProcess::BSCPCullingType aeType);
     void PopCullMode();
     BSCompoundFrustum *QCompoundFrustum() const;
-    void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum);
+    void SetCompoundFrustum(BSCompoundFrustum *apCompoundFrustum) { pCompoundFrustum = apCompoundFrustum; }
     BSPortalGraphEntry *QPortalGraphEntry() const { return pPortalGraphEntry; }
     void SetPortalGraphEntry(BSPortalGraphEntry *apPortalGraphEntry) { pPortalGraphEntry = apPortalGraphEntry; }
     bool AddShared(NiAVObject *apObject);

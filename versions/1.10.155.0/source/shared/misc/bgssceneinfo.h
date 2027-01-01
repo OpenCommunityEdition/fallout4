@@ -1,5 +1,8 @@
 #pragma once
 #include "bsshader/bsshaderproperty.h"
+#ifdef BETAVERSION
+#include "bsmain/setting.h"
+#endif
 
 class BGSSceneInfo;
 class BSGeometry;
@@ -98,3 +101,22 @@ protected:
     SCENE_INFO_DATA_STRUCT SceneData;  // 0x8
     TESForm * pAssociatedForm;  // 0x50
 };
+
+#ifdef BETAVERSION
+struct BGSSceneInfoMapManager {
+    static void KillSDM();
+};
+#endif
+
+#ifdef BETAVERSION
+class INISettingCollection;
+
+struct SCENE_INFO_INFO {
+    const char *pSceneInfoName;
+    SettingT<INISettingCollection> *pSceneInfoThreshhold;
+    SettingT<INISettingCollection> *pSceneInfoThreshholdInterior;
+    SettingT<INISettingCollection> *pSceneInfoMsCount;
+    bool bMemoryRelated;
+    bool bTimeRelated;
+};
+#endif

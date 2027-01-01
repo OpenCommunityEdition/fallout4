@@ -29,7 +29,9 @@ public:
         unsigned char * pbBuffer;  // 0x8
     };
     struct StreamPacket : public BSIntrusiveRefCounted {
-        StreamPacket() : uiPlaybackBufferUtilization(0), uiDataOffset(0), uiFlags(0), uiReleasesQueued(0), uiSubmitOrdinal(0) {}
+        StreamPacket() :
+            uiPlaybackBufferUtilization(0), uiDataOffset(0), uiFlags(0), uiReleasesQueued(0), uiSubmitOrdinal(0),
+            AlignedReadBuffer(pPlaybackBuffer, sizeof(pPlaybackBuffer)) {}
         bool QLastPacket() const { return (uiFlags & 1) != 0; }
         void SetLastPacket(bool abLast) {
             if (abLast)
@@ -49,13 +51,16 @@ public:
         }
         void QueueRelease();
         bool PerformRelease() {
-            for (unsigned int uiCount = uiReleasesQueued; uiCount; --uiCount) {
-                DecRef();
-                BSAtomicDecrement(uiReleasesQueued);
-            }
-            if (QRefCount() == 0) {
-                SetInFlight(false);
-                return true;
+            unsigned int uiCount = uiReleasesQueued;
+            if (uiCount) {
+                for (unsigned int i = 0; i < uiCount; ++i) {
+                    DecRef();
+                    BSAtomicDecrement(uiReleasesQueued);
+                }
+                if (QRefCount() == 0) {
+                    SetInFlight(false);
+                    return true;
+                }
             }
             return false;
         }

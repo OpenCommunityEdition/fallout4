@@ -28,6 +28,11 @@ inline Class &Traits::GetConstructor() {
     return *pConstructor;
 }
 
+inline void *Traits::Alloc() const {
+    const AllocInfo info(337, 0, 0);
+    return GetVM().GetMemoryHeap()->Alloc(MemSize, &info);
+}
+
 inline InstanceTraits::Traits &VM::GetITraitsBoolean() const { return TraitsBoolean->GetInstanceTraits(); }
 
 inline InstanceTraits::Traits &VM::GetITraitsNumber() const { return TraitsNumber->GetInstanceTraits(); }

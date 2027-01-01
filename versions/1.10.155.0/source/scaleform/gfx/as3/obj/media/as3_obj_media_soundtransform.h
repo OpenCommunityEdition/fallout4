@@ -44,6 +44,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::SoundTransform SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::SoundTransform ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_media::SoundTransformTI; }
 protected:
     SoundTransform(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -86,8 +87,12 @@ class SoundTransform : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::SoundTransform InstanceType;
     SoundTransform(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::SoundTransform> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::SoundTransform> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::SoundTransform> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::SoundTransform> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_media::SoundTransform &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[12];
     static const Scaleform::GFx::AS3::TypeInfo * tit[18];

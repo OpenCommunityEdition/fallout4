@@ -46,11 +46,16 @@ public:
     };
     virtual void clear();
     HK_DECLARE_CLASS_ALLOCATOR(hkMemoryTrackStreamWriter);
-    hkMemoryTrackStreamWriter(hkMemoryTrack *, TrackOwnership);
-    virtual ~hkMemoryTrackStreamWriter();
+    hkMemoryTrackStreamWriter(hkMemoryTrack *track, TrackOwnership ownership) : m_track(track), m_ownerShip(ownership) {}
+    virtual ~hkMemoryTrackStreamWriter() {
+        if (m_ownerShip == TRACK_TAKE) {
+            delete m_track;
+        }
+    }
+
     virtual int write(const void *, int);
     virtual hkBool isOk() const { return hkBool(true); }
-    virtual hkBool seekTellSupported() const;
+    virtual hkBool seekTellSupported() const { return hkBool(false); }
     virtual hkResult seek(int, hkStreamWriter::SeekWhence) { return hkResult(HK_FAILURE); }
     virtual int tell() const {
         return (m_track->m_numSectorsUnloaded - 1 + m_track->m_sectors.getSize()) * m_track->m_numBytesPerSector + m_track->m_numBytesLastSector;
@@ -82,6 +87,8 @@ protected:
     bool m_unloadSectorsAfterRead;
 };
 
+extern const hkClass hkArrayStreamWriterClass;
+
 class hkArrayStreamWriter : public hkStreamWriter {
 public:
     enum ArrayOwnership {
@@ -90,18 +97,33 @@ public:
     };
     virtual void clear();
     HK_DECLARE_CLASS_ALLOCATOR(hkArrayStreamWriter);
-    void nullTerminate();
+    void nullTerminate() {
+        m_arr->_reserve(m_allocator, m_arr->getSize() + 1);
+        *m_arr->end() = 0;
+    }
+
     void *getData();
     int getDataSize();
-    hkArrayStreamWriter(hkArrayBase<char> *, hkMemoryAllocator &, ArrayOwnership);
-    hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator> *, ArrayOwnership);
-    virtual ~hkArrayStreamWriter();
+    hkArrayStreamWriter(hkArrayBase<char> *arr, hkMemoryAllocator &allocator, ArrayOwnership ownership) : m_arr(arr), m_allocator(allocator), m_offset(arr->getSize()), m_ownerShip(ownership) {
+        nullTerminate();
+    }
+
+    hkArrayStreamWriter(hkArray<char, hkContainerHeapAllocator> *arr, ArrayOwnership ownership) : m_arr(arr), m_allocator(hkContainerHeapAllocator().get(arr)), m_offset(arr->getSize()), m_ownerShip(ownership) {
+        nullTerminate();
+    }
+
+    virtual ~hkArrayStreamWriter() {
+        if (m_ownerShip == ARRAY_TAKE) {
+            delete m_arr;
+        }
+    }
+
     virtual int write(const void *, int);
     virtual hkBool isOk() const { return hkBool(true); }
     virtual hkBool seekTellSupported() const { return hkBool(true); }
     virtual hkResult seek(int, hkStreamWriter::SeekWhence);
     virtual int tell() const { return m_offset; }
-    virtual const hkClass *getClassType() const;
+    virtual const hkClass *getClassType() const { return &hkArrayStreamWriterClass; }
 protected:
     hkArrayBase<char> *m_arr;
     hkMemoryAllocator &m_allocator;

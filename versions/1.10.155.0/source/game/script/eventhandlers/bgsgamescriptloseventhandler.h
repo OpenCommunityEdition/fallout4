@@ -64,7 +64,7 @@ private:
                                         const BSFixedString &asSourceNode, unsigned __int64 aTarget, const BSFixedString &asTargetNode,
                                         unsigned char aeType);
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock LOSLock;
+    mutable BSSpinLock LOSLock;
     BSTArray<BSTSmartPointer<Internal::LOSEventData>> LOSEventA;
     unsigned int uiNextLOSEventToCheck;
 };

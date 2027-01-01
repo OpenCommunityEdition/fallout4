@@ -682,3 +682,31 @@ protected:
 #endif
     NiPointer<LoadedAreaBound> spLoadedAreaBound;
 };
+
+#ifdef BETAVERSION
+namespace TACEvents {
+
+enum TAC_EVENT_TYPE {
+    TET_COMPLETED,
+    TET_COUNT,
+};
+
+}  // namespace TACEvents
+#endif
+
+#ifdef BETAVERSION
+namespace TACEvents {
+
+struct TACEvent {
+private:
+    TACEvent(const TACEvents::TACEvent &aeType);
+public:
+    TACEvent(TACEvents::TAC_EVENT_TYPE aeType);
+    TACEvents::TAC_EVENT_TYPE QType() const;
+private:
+    TACEvents::TACEvent &operator=(const TACEvents::TACEvent &);
+    TACEvents::TAC_EVENT_TYPE eType;
+};
+
+}  // namespace TACEvents
+#endif

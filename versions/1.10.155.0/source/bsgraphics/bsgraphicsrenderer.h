@@ -188,11 +188,16 @@ public:
     void UnmapTexture(BSGraphics::Texture * apTexture);
     void CopyTexture(BSGraphics::Texture * apSourceTexture, BSGraphics::Texture * apDestTexture, unsigned int auiX, unsigned int auiY, unsigned int auiWidth, unsigned int auiHeight);
     void SaveTextureToFile(BSGraphics::Texture * apTexture, const char * apFilename, BSGraphics::TextureFileFormat eFormat, bool abSaveAlphaChannel, bool abNoConversion);
-    static void GetTextureDimensions(const BSGraphics::TextureHeader & arHeader, unsigned int & auiWidth, unsigned int & auiHeight);
+    static void GetTextureDimensions(const BSGraphics::TextureHeader & arHeader, unsigned int & auiWidth, unsigned int & auiHeight) {
+        auiWidth = arHeader.uiWidth;
+        auiHeight = arHeader.uiHeight;
+    }
     void GetTextureDimensions(BSGraphics::Texture * apTexture, unsigned int & arWidth, unsigned int & arHeight, unsigned int & arMipCount, unsigned int & arArrayCount);
     void GetTextureDimensions(BSGraphics::Texture * apTexture, unsigned int & arWidth, unsigned int & arHeight, unsigned int & arMipCount);
     void GetTextureDimensions(BSGraphics::Texture * arHeader, unsigned int & auiWidth, unsigned int & auiHeight);
-    static BSGraphics::Format GetTextureFormat(const BSGraphics::TextureHeader & arHeader);
+    static BSGraphics::Format GetTextureFormat(const BSGraphics::TextureHeader & arHeader) {
+        return static_cast<BSGraphics::Format>(arHeader.uiFormat);
+    }
     BSGraphics::Format GetTextureFormat(BSGraphics::Texture * arHeader);
     unsigned int GetTextureDataSize(const BSGraphics::Texture * apTexture);
     unsigned int GetTextureTotalSize(const BSGraphics::Texture * apTexture);
@@ -426,7 +431,7 @@ protected:
     void SyncDepthTarget(const unsigned int auiDepthTargetC);
 public:
     static void SetContextRollOptimEnabled(const bool abContextRollOptim) { bContextRollOptimEnabledS = abContextRollOptim; }
-    static const bool QContextRollOptimEnabled();
+    static const bool QContextRollOptimEnabled() { return bContextRollOptimEnabledS; }
 protected:
     static bool bContextRollOptimEnabledS;
 private:
@@ -440,3 +445,14 @@ private:
 }  // namespace BSGraphics
 
 #include "bsgraphics/win32/bsgraphicsrenderer.inl"
+
+#ifdef BETAVERSION
+namespace BSGraphics {
+
+struct AutoDebugMarker {
+    AutoDebugMarker(const char *apName);
+    ~AutoDebugMarker();
+};
+
+}  // namespace BSGraphics
+#endif

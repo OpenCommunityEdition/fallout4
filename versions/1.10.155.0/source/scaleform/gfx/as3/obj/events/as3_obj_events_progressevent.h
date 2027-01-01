@@ -34,6 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::ProgressEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     ProgressEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -71,8 +72,12 @@ class ProgressEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Eve
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent InstanceType;
     ProgressEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::ProgressEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[6];
     static const Scaleform::GFx::AS3::TypeInfo * tit[8];

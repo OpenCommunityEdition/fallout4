@@ -3,6 +3,7 @@
 #include "bsmain/bspointerhandle.h"
 
 class Actor;
+class IDebugText;
 class ActorPackageData;
 class BGSLoadFormBuffer;
 class BGSPackageFlagOverrides;
@@ -22,6 +23,9 @@ public:
     ~ActorPackage();
     void Clear(Actor & arActor);
     void NullOut();
+#ifdef BETAVERSION
+    void RenderPackageFlagDebugInfo(IDebugText *apDebugText, Actor *) const;
+#endif
     void InitFromPackage(TESPackage * apPackage, TESObjectREFR * apTarget, Actor & arActor);
     const TESPackage * GetTESPackage() const { return pPackage; }
     TESPackage * GetTESPackage() { return pPackage; }

@@ -51,18 +51,23 @@ public:
     class FrameScript {
     public:
         struct Descr {
-            Descr(const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr &);
-            Descr(unsigned int, const Scaleform::GFx::AS3::Value &);
+            Descr(const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr & descr) : Method(descr.Method), Frame(descr.Frame) {
+            }
+
+            Descr(unsigned int frame, const Scaleform::GFx::AS3::Value & method) : Method(method), Frame(frame) { }
             Descr();
             bool operator<(const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr &) const;
             Scaleform::GFx::AS3::Value Method;  // 0x0
             unsigned int Frame;  // 0x20
         };
     private:
-        Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr * GetDescs() const;
-        unsigned __int64 GetDescSize(unsigned int) const;
+        Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr * GetDescs() const {
+            return reinterpret_cast<Descr *>(pData + (FrameCnt + 31) / 32 * 4);
+        }
+
+        unsigned __int64 GetDescSize(unsigned int descrCnt) const { return (FrameCnt + 31) / 32 * 4 + descrCnt * sizeof(Descr); }
     public:
-        FrameScript();
+        FrameScript() : pData(NULL), DescrCnt(0), FrameCnt(0) { }
         ~FrameScript();
         void Set(Scaleform::MemoryHeap *, unsigned int, unsigned int, const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr *);
         const Scaleform::GFx::AS3::Instances::fl_display::MovieClip::FrameScript::Descr * Get(unsigned int);
@@ -77,6 +82,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::MovieClip SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::MovieClip ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     MovieClip(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -145,8 +151,12 @@ class MovieClip : public Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::MovieClip InstanceType;
     MovieClip(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::MovieClip> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::MovieClip> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::MovieClip> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::MovieClip> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::MovieClip &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[21];
     static const Scaleform::GFx::AS3::TypeInfo * tit[27];

@@ -27,6 +27,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::AsyncErrorEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 private:
     AsyncErrorEvent(const Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent &);
@@ -52,8 +53,12 @@ class AsyncErrorEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_events::E
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent InstanceType;
     AsyncErrorEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::AsyncErrorEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[1];
     static const Scaleform::GFx::AS3::ThunkInfo ti[2];

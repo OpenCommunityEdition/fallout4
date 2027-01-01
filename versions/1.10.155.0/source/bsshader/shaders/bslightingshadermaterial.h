@@ -20,6 +20,35 @@ namespace BSTextureDB { struct DBTraits; }
 
 class BSLightingShaderMaterialBase : public BSShaderMaterial {
 public:
+#ifdef BETAVERSION
+    enum LIGHTING_SHADER_MATERIAL_DIFFERENCES : unsigned int {
+        MD_BASEMAP = 1,
+        MD_NORMALMAP,
+        MD_GLOWMAP,
+        MD_SMOOTHSPECMAP,
+        MD_LOOKUPMAP,
+        MD_ALPHA,
+        MD_SMOOTHNESS,
+        MD_SPEC_RED,
+        MD_SPEC_GREEN,
+        MD_SPEC_BLUE,
+        MD_SPEC_SCALE,
+        MD_REFRACTION_POW,
+        MD_SUBSURF_ROLLOFF,
+        MD_RIMLIGHT_POW,
+        MD_BACKLIGHT_POW,
+        MD_LOOKUP_SCALE,
+        MD_FRESNEL_POWER,
+        MD_WETNESS_SPEC_SCALE,
+        MD_WETNESS_SPEC_POWER,
+        MD_WETNESS_SPEC_MIN,
+        MD_WETNESS_ENVMAP_SCALE,
+        MD_WETNESS_FRESNEL_POWER,
+        MD_WETNESS_METALNESS,
+        MD_DISPLACEMENTMAP,
+        MD_LS_END,
+    };
+#endif
     virtual const BSLightingShaderMaterialEnvmap * IsLightingShaderMaterialEnvmap() const { return 0; }
 #ifdef BETAVERSION
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
@@ -419,6 +448,15 @@ public:
 
 class BSLightingShaderMaterialSnow : public BSLightingShaderMaterialBase {
 public:
+#ifdef BETAVERSION
+    enum LIGHTING_SHADER_MATERIAL_DIFFERENCES_SNOW {
+        MD_LS_SNOW = 25,
+        MD_LS_SPARKLE_R,
+        MD_LS_SPARKLE_G,
+        MD_LS_SPARKLE_B,
+        MD_LS_SNOW_END,
+    };
+#endif
     BSLightingShaderMaterialSnow();
     virtual BSShaderMaterial * Create() const;
     virtual void CopyMembers(const BSShaderMaterial * apSource);

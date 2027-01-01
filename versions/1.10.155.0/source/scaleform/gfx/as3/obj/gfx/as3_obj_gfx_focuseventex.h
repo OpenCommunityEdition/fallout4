@@ -25,6 +25,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::FocusEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     FocusEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -47,8 +48,12 @@ class FocusEventEx : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Focu
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx InstanceType;
     FocusEventEx(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::FocusEventEx> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::FocusEventEx &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[1];
 };

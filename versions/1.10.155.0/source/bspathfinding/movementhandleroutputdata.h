@@ -14,7 +14,7 @@ struct MovementData {
         RotationSpeed(arData.RotationSpeed),
         fMovementSpeed(arData.fMovementSpeed) {
     }
-    MovementData();
+    MovementData() : MovementRotation(NiPoint3::ZERO), RotationSpeed(NiPoint3::ZERO), fMovementSpeed(0.0f) {}
     const MovementData & operator=(const MovementData & arData) {
         MovementRotation = arData.MovementRotation;
         RotationSpeed = arData.RotationSpeed;
@@ -33,8 +33,8 @@ struct MovementData {
 
 struct MovementHandlerOutputDataSmallDelta : public MovementData {
     MovementHandlerOutputDataSmallDelta(const MovementHandlerOutputDataSmallDelta & afTimeDelta);
-    MovementHandlerOutputDataSmallDelta(float afTimeDelta);
-    MovementHandlerOutputDataSmallDelta();
+    MovementHandlerOutputDataSmallDelta(float afTimeDelta) : fTimeDelta(afTimeDelta) {}
+    MovementHandlerOutputDataSmallDelta() : fTimeDelta(0.0f) {}
     const MovementHandlerOutputDataSmallDelta & operator=(const MovementHandlerOutputDataSmallDelta & arData) {
         MovementRotation = arData.MovementRotation;
         RotationSpeed = arData.RotationSpeed;

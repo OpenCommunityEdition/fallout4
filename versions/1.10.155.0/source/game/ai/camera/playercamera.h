@@ -87,7 +87,7 @@ public:
     float GetSittingRotation();
     void SetSittingRotation(float afNewRotation);
     void SetSittingRotationPitch(float afRotation, float afPitch);
-    bool GetIsIn3rdPerson() const { return spCurrentState && spCurrentState->QID() >= 8; }
+    bool GetIsIn3rdPerson() const { return spCurrentState ? spCurrentState->QID() >= 8 : false; }
     void StartTempForced3rdPerson();
     void StopTempForced3rdPerson();
     void Set3rdPerson();

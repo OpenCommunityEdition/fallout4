@@ -12,6 +12,11 @@
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
 #endif
+#ifdef BETAVERSION
+#include "shared/misc/bgsjsonutil.h"
+
+namespace Json { class Value; }
+#endif
 
 #undef BS_FILE
 #define BS_FILE "g:\\_f4\\code\\gamesln\\shared\\sky\\../TESForms/World/TESWeather.h"
@@ -32,6 +37,13 @@ namespace BSStreamer { class ScrapStreamer; }
 
 class TESWeather : public TESForm {
 public:
+#ifdef BETAVERSION
+    class WeatherSerializer : public JSONSerializerBase<TESWeather::WeatherSerializer, TESWeather, (ENUM_FORM_ID)57> {
+    public:
+        void DoApplyValues(TESWeather *pWeather, const Json::Value &arRoot);
+        void DoCollectValues(const TESWeather *pWeather, Json::Value &arRoot);
+    };
+#endif
     enum WeatherData {
         WD_WIND_SPEED,
         WD_CLOUD_SPEEDY,

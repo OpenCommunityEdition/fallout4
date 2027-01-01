@@ -4,6 +4,7 @@
 #include "bscore/bstset.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshdef.h"
+#include "bspathfinding/bsnavmeshedgeextrainfo.h"
 #include "bspathfinding/bsnavmeshgrid.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bsnavmeshvertex.h"
@@ -31,7 +32,6 @@ struct BSFastNavmeshEdgeHandle;
 struct BSFastNavmeshTriHandle;
 struct BSNavmeshClosedDoorInfo;
 struct BSNavmeshEdge;
-struct BSNavmeshEdgeExtraInfo;
 struct BSNavmeshEdgeHandle;
 struct BSNavmeshEdgeVertices;
 struct BSNavmeshTriHandle;
@@ -92,10 +92,17 @@ public:
     BSNavmeshTriangle * GetTriangle(unsigned short ahTriangle);
     const BSNavmeshTriangle * GetTriangle_Safe(unsigned short asTriangleIndex) const;
     BSNavmeshTriangle * GetTriangle_Safe(unsigned short asTriangleIndex);
-    const BSNavmeshEdgeExtraInfo * GetExtraEdgeInfo(unsigned short asExtraInfoIndex) const;
-    BSNavmeshEdgeExtraInfo * GetExtraEdgeInfo(unsigned short asExtraInfoIndex);
+    const BSNavmeshEdgeExtraInfo * GetExtraEdgeInfo(unsigned short asExtraInfoIndex) const { return &ExtraEdgeInfo[asExtraInfoIndex]; }
+    BSNavmeshEdgeExtraInfo * GetExtraEdgeInfo(unsigned short asExtraInfoIndex) { return &ExtraEdgeInfo[asExtraInfoIndex]; }
     const BSNavmeshEdgeExtraInfo * GetEdgeExtraInfo(unsigned short ausTriangleIndex, int aiEdgeIndex) const;
-    BSNavmeshEdgeExtraInfo * GetEdgeExtraInfo(unsigned short ausTriangleIndex, int aiEdgeIndex);
+    BSNavmeshEdgeExtraInfo * GetEdgeExtraInfo(unsigned short ausTriangleIndex, int aiEdgeIndex) {
+        if (static_cast<unsigned int>(aiEdgeIndex) < 3 && Triangles[ausTriangleIndex].EdgeHasExtraInfo(aiEdgeIndex)) {
+            unsigned int uiIndex = Triangles[ausTriangleIndex].GetEdgeExtraInfo(aiEdgeIndex);
+            if (uiIndex < ExtraEdgeInfo.QSize())
+                return &ExtraEdgeInfo[uiIndex];
+        }
+        return 0;
+    }
     NiPoint3 GetCenter(const BSNavmeshTriangle & ahTriangle) const;
     NiPoint3 GetCenter(unsigned short ahTriangle) const;
     static NiPoint3 GetCenter(const BSFastNavmeshTriHandle & ahTriangle);

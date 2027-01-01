@@ -54,7 +54,7 @@ public:
     virtual void DisplayDebugTextInternal(const CombatDebugText & arDebugText) const;
 #endif
     CombatArea(CombatController *apCombatController)
-        : pCombatController(apCombatController), pOwner(0), ePriority(MEDIUM), bEnabled(true), bActive(true) {}
+        : pCombatController(apCombatController), pOwner(0), ePriority(LOW), bEnabled(true), bActive(true) {}
     CombatArea() {}
     virtual ~CombatArea();
     void ForceTriggerUpdate() { UpdateTimer.ForceTrigger(); }

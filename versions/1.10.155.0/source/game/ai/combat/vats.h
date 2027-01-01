@@ -101,6 +101,10 @@ public:
     };
     VATS();
     virtual ~VATS();
+#ifdef BETAVERSION
+    float GetDynamicCamCutTime() const;
+    float GetDynamicCamShotTimer() const;
+#endif
     static void InitializeCommand(VATSCommand & arCommand, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahTarget, ActionPoints::Action aeAction);
     static float PredictCommandDamage(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> & aspCommand);
     static void AimActorAtObject(Actor & arActor, NiPointer<NiAVObject> & aspObject, bool abMelee);

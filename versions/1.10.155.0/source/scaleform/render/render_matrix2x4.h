@@ -109,15 +109,17 @@ public:
     Matrix2x4<T> &AppendRotation(T angle) { return Append(Rotation(angle)); }
     Matrix2x4<T> &PrependRotation(T angle) { return Prepend(Rotation(angle)); }
     Matrix2x4<T> &AppendTranslation(T dx, T dy) {
-        Tx() += dx;
-        Ty() += dy;
+        T tx = Tx() + dx;
+        T ty = Ty() + dy;
+        Tx() = tx;
+        Ty() = ty;
         return *this;
     }
     Matrix2x4<T> &PrependTranslation(T dx, T dy) {
-        T tx = Sx() * dx + Shx() * dy;
-        T ty = Shy() * dx + Sy() * dy;
-        Tx() += tx;
-        Ty() += ty;
+        T tx = Tx() + (dy * Shx() + dx * Sx());
+        T ty = Ty() + (dx * Shy() + dy * Sy());
+        Tx() = tx;
+        Ty() = ty;
         return *this;
     }
 

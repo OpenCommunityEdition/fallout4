@@ -76,6 +76,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::BitmapData SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::BitmapData ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::BitmapDataTI; }
 protected:
     BitmapData(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -175,8 +176,12 @@ class BitmapData : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::BitmapData InstanceType;
     BitmapData(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::BitmapData &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[35];
     static const Scaleform::GFx::AS3::TypeInfo * tit[136];

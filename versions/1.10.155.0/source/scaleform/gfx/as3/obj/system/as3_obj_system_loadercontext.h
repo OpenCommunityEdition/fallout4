@@ -31,6 +31,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_system::LoaderContext SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_system::LoaderContext ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_system::LoaderContextTI; }
 protected:
     LoaderContext(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -54,8 +55,12 @@ class LoaderContext : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_system::LoaderContext InstanceType;
     LoaderContext(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_system::LoaderContext> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::LoaderContext> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_system::LoaderContext> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::LoaderContext> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_system::LoaderContext &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[4];
 };

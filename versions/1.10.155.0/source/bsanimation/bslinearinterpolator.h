@@ -123,3 +123,10 @@ void BSLinearInterpolate(const BSTInterpolatorData<T> &arData, float afTime, T &
         arOut = arData.GetEnd();
     }
 }
+
+#ifdef BETAVERSION
+template <class T>
+struct InterpolatorComparisonFunctor {
+    int operator()(const BSTTuple<float, T> &aP0, const BSTTuple<float, T> &aP1) const;
+};
+#endif

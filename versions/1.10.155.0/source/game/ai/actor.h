@@ -811,6 +811,18 @@ public:
     }
 
     void Jump(const float afRequestedJumpHeightC);
+#ifdef BETAVERSION
+    void ForceMovementDirection(const NiPoint3 &arDirectionEuler);
+    void ForceMovementSpeed(float afSpeedMult);
+    void ForceMovementRotationSpeed(const NiPoint3 &arRotationSpeedMult);
+    void ForceMovementDirectionRamp(const NiPoint3 &arDirectionEuler, float afTime);
+    void ForceMovementSpeedRamp(float afSpeedMult, float afTime);
+    void ForceMovementRotationSpeedRamp(const NiPoint3 &arRotationSpeedMult, float afTime);
+    void ForceTargetDirection(const NiPoint3 &arDirectionEuler);
+    void ForceTargetSpeed(float afSpeedMult);
+    void ForceTargetAngle(const NiPoint3 &arAngle);
+    void ClearForcedMovement();
+#endif
     bhkCharacterController * GetCharController() const;
     void EnableCollision() const;
     void DisableCollision() const;

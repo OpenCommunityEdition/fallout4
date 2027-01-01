@@ -31,6 +31,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::TimerEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::TimerEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     TimerEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -57,8 +58,12 @@ class TimerEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Event 
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::TimerEvent InstanceType;
     TimerEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::TimerEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TimerEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::TimerEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TimerEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[3];
     static const Scaleform::GFx::AS3::TypeInfo * tit[3];

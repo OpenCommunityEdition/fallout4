@@ -34,10 +34,20 @@ public:
     int getLexemeStartIndex() const { return m_lexemeStart - m_bufferStart; }
     int getLexemeEndIndex() const { return static_cast<int>(m_pos - m_buffer.begin()) - m_bufferStart; }
     hkSubString getLexeme(int start, int end) const {
-        return hkSubString(m_buffer.begin() + m_bufferStart + start, m_buffer.begin() + m_bufferStart + end);
+        const char *begin = m_buffer.begin() + m_bufferStart;
+        return hkSubString(begin + start, begin + end);
     }
 
-    char nextChar();
+    char nextChar() {
+        if (m_pos >= m_buffer.begin() + m_buffer.getSize()) {
+            read(256);
+            if (m_pos >= m_buffer.begin() + m_buffer.getSize()) {
+                return 0;
+            }
+        }
+        return *m_pos++;
+    }
+
     void advance(int num) {
         if (num <= getPostSize()) {
             m_pos += num;
@@ -53,7 +63,7 @@ public:
     void setLexemePosition(int);
     int getLexemePosition() const;
     int getBufferSize() const;
-    int getPostSize() const { return m_buffer.getSize() - static_cast<int>(m_pos - m_buffer.begin()); }
+    int getPostSize() const { return static_cast<int>(m_buffer.getSize() - (m_pos - m_buffer.begin())); }
     int requirePostSize(int size) {
         const int postSize = getPostSize();
         if (size > postSize) {

@@ -80,3 +80,15 @@ void ArrayFromValue(const Json::Value &arValue, T *apOut, unsigned int auiSize) 
 }
 
 }  // namespace BGSJSONUtil
+
+#ifdef BETAVERSION
+namespace BGSJSONUtil {
+
+struct Init {
+    typedef void (*MessageHandler)(const char *);
+    Init();
+    void (*pMessageHandler)(const char *);
+};
+
+}  // namespace BGSJSONUtil
+#endif

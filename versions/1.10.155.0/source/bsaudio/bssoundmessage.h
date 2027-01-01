@@ -19,9 +19,10 @@ public:
         BSmemset(vector3, 0, sizeof(vector3));
     }
     ~BSSoundMessage() {
-        if (spData)
+        if (spData) {
             NiObjectGarbage::Add(NiPointer<NiRefObject>(static_cast<NiAVObject *>(spData)));
-        spData = 0;
+            spData = 0;
+        }
     }
     SOUND_MSG QMessage() const { return static_cast<SOUND_MSG>(uiMessage); }
     void SetMessage(SOUND_MSG aeNewMsg) { uiMessage = aeNewMsg; }

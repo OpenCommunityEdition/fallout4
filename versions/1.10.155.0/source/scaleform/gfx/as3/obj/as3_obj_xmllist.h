@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/kernel/sf_array.h"
 
@@ -81,6 +82,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::XMLList SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::XMLList ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::XMLList TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::XMLList;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     XMLList(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -214,8 +216,12 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::XMLList InstanceType;
     XMLList(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Instances::fl::Object &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::XMLList &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::XMLList &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::XMLList &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::XMLList &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static void toStringProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     static const Scaleform::GFx::AS3::ThunkInfo ti[41];

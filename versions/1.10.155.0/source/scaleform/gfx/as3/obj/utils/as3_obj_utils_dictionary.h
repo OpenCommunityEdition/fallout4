@@ -27,6 +27,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_utils::Dictionary SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_utils::Dictionary ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     Dictionary(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -61,8 +62,12 @@ class Dictionary : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_utils::Dictionary InstanceType;
     Dictionary(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::Dictionary> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_utils::Dictionary &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };
 

@@ -67,7 +67,7 @@ protected:
     }
     NiExtraData *GetAt(unsigned int auiIndex) const {
         AutoReadLock lock(Lock);
-        return ExtraA[auiIndex];
+        return ExtraA.GetAt(auiIndex);
     }
     NiExtraData *FindExtra(const BSFixedString &arKey) const {
         AutoReadLock lock(Lock);

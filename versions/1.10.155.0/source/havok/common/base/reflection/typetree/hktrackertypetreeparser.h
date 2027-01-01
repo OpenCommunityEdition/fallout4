@@ -35,8 +35,14 @@ public:
         const Token *m_end;
     };
     struct TokenContainer {
-        TokenContainer();
-        void addToken(TokenType, const hkSubString &, hkTrackerTypeTreeNode::Type);
+        TokenContainer() : m_numTokens(0) {}
+        void addToken(TokenType token, const hkSubString &string, hkTrackerTypeTreeNode::Type builtInType) {
+            Token &t = m_tokens[m_numTokens++];
+            t.m_token = token;
+            t.m_string = string;
+            t.m_builtInType = builtInType;
+        }
+
         int m_numTokens;
         Token m_tokens[64];
     };

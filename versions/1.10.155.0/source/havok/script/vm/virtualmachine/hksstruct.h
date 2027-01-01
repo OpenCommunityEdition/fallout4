@@ -48,6 +48,7 @@ enum StructSlotType {
 };
 
 class StructSlot {
+    friend class StructProto;
 public:
     unsigned __int64 getSlotOffset() const { return StructUtil::posIndexToDataOffset(m_slotPosIndex); }
     unsigned __int64 getSlotTypeOffset() const { return StructUtil::posIndexToTypeOffset(m_slotPosIndex); }

@@ -34,6 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::BlurFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     BlurFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -68,8 +69,12 @@ class BlurFilter : public Scaleform::GFx::AS3::InstanceTraits::fl_filters::Bitma
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter InstanceType;
     BlurFilter(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BlurFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BlurFilter &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[7];
     static const Scaleform::GFx::AS3::TypeInfo * tit[10];

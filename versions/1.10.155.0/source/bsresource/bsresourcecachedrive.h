@@ -116,7 +116,7 @@ public:
         };
         typedef BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> OpContainer;
         typedef BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, BSTSmartPointerIntrusiveRefCount> > OpIterator;
-        virtual ~Task();
+        virtual ~Task() {}
         virtual void OnBeginInitial(unsigned int, volatile unsigned int *);
     private:
         virtual void OnAccumulateTotalsComplete();

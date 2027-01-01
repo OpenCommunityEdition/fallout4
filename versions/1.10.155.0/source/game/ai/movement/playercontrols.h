@@ -208,3 +208,14 @@ private:
     float CameraAutoRotationX;  // 0x254
     float CameraAutoRotationY;  // 0x258
 };
+
+#ifdef BETAVERSION
+namespace PlayerControlsUtils {
+
+struct DebugData {
+    NiPoint2 InitialLook;
+    NiPoint2 FinalLook;
+};
+
+}  // namespace PlayerControlsUtils
+#endif

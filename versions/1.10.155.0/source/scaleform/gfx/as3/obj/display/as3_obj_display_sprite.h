@@ -50,6 +50,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::Sprite SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::Sprite ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite;
     virtual bool HasFrameScript() const { return false; }
     virtual bool GetFrameScript(unsigned int, Scaleform::GFx::AS3::Value *) { return false; }
     virtual bool IsMovieClip() const { return false; }
@@ -105,8 +106,12 @@ class Sprite : public Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayOb
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::Sprite InstanceType;
     Sprite(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::Sprite> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Sprite> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::Sprite> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Sprite> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::Sprite &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[14];
     static const Scaleform::GFx::AS3::TypeInfo * tit[24];

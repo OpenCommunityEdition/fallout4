@@ -12,6 +12,7 @@ void CheckCurrentThread();
 // The bits of RendererShadowState::uiDirty: what is to be set before the next draw call.
 enum {
     DIRTY_RENDER_TARGET = 0,
+    DIRTY_VIEWPORT = 1,
     DIRTY_DEPTH_STENCIL_STATE = 2,
     DIRTY_RASTER_STATE = 3,
     DIRTY_ALPHA_BLEND_STATE = 4,

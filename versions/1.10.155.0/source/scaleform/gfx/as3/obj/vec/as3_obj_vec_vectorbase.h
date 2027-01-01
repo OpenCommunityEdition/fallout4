@@ -2,6 +2,7 @@
 #include "scaleform/gfx/as3/as3_traits.h"
 #include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/as3_vm.h"
+#include "scaleform/gfx/as3/obj/as3_obj_array.h"
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_array.h"
 
@@ -341,6 +342,243 @@ protected:
 private:
     ArrayDH<T> ValueA;
 };
+
+// The callback gets the element, its index and the Vector. Its results become the elements of the new Vector.
+template <class T>
+template <class Arr>
+void VectorBase<T>::Map(SPtr<Arr> &result, const Value &callback, const Value &thisObject, Arr *_this) {
+    Pickable<Arr> arr = Arr::TraitsType::MakeInstance(static_cast<typename Arr::TraitsType &>(_this->GetTraits()));
+    Arr &res = *arr;
+    result = arr;
+
+    if (callback.IsNullOrUndefined())
+        return;
+    if (!CheckCallable(callback))
+        return;
+
+    const Value thisValue(!thisObject.IsNullOrUndefined() ? thisObject : callback);
+    const ClassTraits::Traits &tr = _this->GetEnclosedClassTraits();
+
+    for (UPInt i = 0; i < GetSize(); ++i) {
+        const Value argv[3] = { Value(ValueA[i]), Value(static_cast<UInt32>(i)), Value(_this) };
+        Value r;
+        GetVM().ExecuteUnsafe(callback, thisValue, r, 3, argv);
+        if (GetVM().IsException())
+            break;
+
+        Value v;
+        if (!tr.Coerce(r, v)) {
+            GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+            break;
+        }
+        res.PushBack(v);
+    }
+}
+
+// Every argument is an element or a Vector of the same class.
+template <class T>
+template <class Arr>
+void VectorBase<T>::Concat(Value &result, unsigned argc, const Value *const argv, Arr &_this) {
+    VM &vm = GetVM();
+    const Traits &tr = _this.GetTraits();
+    const ClassTraits::Traits &thisTr = tr.GetConstructor().GetClassTraits();
+    Pickable<Arr> arr = Arr::TraitsType::MakeInstance(static_cast<typename Arr::TraitsType &>(_this.GetTraits()));
+    result.Pick(arr);
+    arr->Append(_this);
+
+    for (unsigned i = 0; i < argc; ++i) {
+        const Value &v = argv[i];
+        const Traits &valueTr = vm.GetValueTraits(v);
+        const ClassTraits::Traits &classTr = vm.GetClassTraits(v);
+        if (!valueTr.IsArrayLike() || !vm.GetClassTraitsArray().IsParentTypeOf(classTr)) {
+            if (&thisTr == &classTr)
+                arr->Append(*static_cast<const Arr *>(v.GetObject()));
+            else if (OfCorrectType(v, thisTr))
+                arr->PushBack(v);
+            else {
+                GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+                return;
+            }
+        } else {
+            GetVM().ThrowError(VM::Error(VM::eNotImplementedError, GetVM()));
+            return;
+        }
+    }
+}
+
+template <class T>
+template <class Arr>
+void VectorBase<T>::Filter(SPtr<Arr> &result, const Value &callback, const Value &thisObject, Arr &_this) {
+    Pickable<Arr> arr = Arr::TraitsType::MakeInstance(static_cast<typename Arr::TraitsType &>(_this.GetTraits()));
+    Arr &res = *arr;
+    result = arr;
+
+    if (callback.IsNullOrUndefined())
+        return;
+    if (!CheckCallable(callback))
+        return;
+
+    const Value thisValue(!thisObject.IsNullOrUndefined() ? thisObject : callback);
+
+    for (UPInt i = 0; i < GetSize(); ++i) {
+        const Value argv[3] = { Value(ValueA[i]), Value(static_cast<UInt32>(i)), Value(&_this) };
+        Value r;
+        GetVM().ExecuteUnsafe(callback, thisValue, r, 3, argv);
+        if (GetVM().IsException())
+            break;
+        if (!r.IsBool() || !r.AsBool())
+            continue;
+        res.PushBack(ValueA[i]);
+    }
+}
+
+// The argument is a function that compares, or the flags of Array::SortFlags.
+template <class T>
+template <class Arr>
+void VectorBase<T>::Sort(SPtr<Arr> &result, const Value &compare, Arr &_this) {
+    Value func;
+    SInt32 flags = 0;
+    if (compare.IsCallable())
+        func.Assign(compare);
+    else if (!compare.Convert2Int32(flags)) {
+        GetVM().ThrowTypeError(VM::Error(VM::eCheckTypeFailedError, GetVM()));
+        return;
+    }
+
+    ArrayDH<T> sorted(GetVM().GetMemoryHeap());
+    if (!func.IsNullOrUndefined()) {
+        ValuePtrArray ptrs(GetVM().GetMemoryHeap());
+        ValuePtrCollector collector(ptrs);
+        ForEach(collector);
+
+        CompareValuePtr less(GetVM(), func);
+        Alg::QuickSortSlicedSafe(ptrs, 0, ptrs.GetSize(), less);
+        if (flags & Instances::fl::Array::SortFlags_UniqueSort) {
+            for (UInt32 i = 1; i < ptrs.GetSize(); ++i) {
+                if (less.Equal(ptrs[i - 1], ptrs[i])) {
+                    result = NULL;
+                    return;
+                }
+            }
+        }
+        for (UPInt i = 0; i < ptrs.GetSize(); ++i)
+            sorted.PushBack(*ptrs[i]);
+    } else if (flags & Instances::fl::Array::SortFlags_Numeric) {
+        ArrayDH<Pair<double, unsigned long> > pairs(GetVM().GetMemoryHeap());
+        Value2NumberCollector collector(pairs);
+        ForEach(collector);
+
+        Impl::CompareAsNumberInd less((flags & Instances::fl::Array::SortFlags_Descending) != 0);
+        Alg::QuickSortSlicedSafe(pairs, 0, pairs.GetSize(), less);
+        if (flags & Instances::fl::Array::SortFlags_UniqueSort) {
+            for (UInt32 i = 1; i < pairs.GetSize(); ++i) {
+                if (less.Equal(pairs[i - 1], pairs[i])) {
+                    result = NULL;
+                    return;
+                }
+            }
+        }
+        for (UPInt i = 0; i < pairs.GetSize(); ++i)
+            sorted.PushBack(ValueA[pairs[i].Second]);
+    } else {
+        ArrayDH<Pair<ASString, unsigned long> > pairs(GetVM().GetMemoryHeap());
+        Value2StrCollector collector(GetVM(), pairs);
+        ForEach(collector);
+
+        Impl::CompareAsStringInd less((flags & Instances::fl::Array::SortFlags_Descending) != 0,
+                                      (flags & Instances::fl::Array::SortFlags_CaseInsensitive) != 0,
+                                      (flags & Instances::fl::Array::SortFlags_Locale) != 0);
+        Alg::QuickSortSlicedSafe(pairs, 0, pairs.GetSize(), less);
+        if (flags & Instances::fl::Array::SortFlags_UniqueSort) {
+            for (UInt32 i = 1; i < pairs.GetSize(); ++i) {
+                if (less.Equal(pairs[i - 1], pairs[i])) {
+                    result = NULL;
+                    return;
+                }
+            }
+        }
+        for (UPInt i = 0; i < pairs.GetSize(); ++i)
+            sorted.PushBack(ValueA[pairs[i].Second]);
+    }
+
+    if (flags & Instances::fl::Array::SortFlags_ReturnIndexedArray) {
+        result = Arr::TraitsType::MakeInstance(static_cast<typename Arr::TraitsType &>(_this.GetTraits()));
+        result->Append(sorted);
+    } else {
+        ValueA = sorted;
+        result = &_this;
+    }
+}
+
+// Negative positions count from the end.
+template <class T>
+template <class Arr>
+void VectorBase<T>::Slice(Value &result, unsigned argc, const Value *const argv, Arr &_this) {
+    Pickable<Arr> arr = Arr::TraitsType::MakeInstance(static_cast<typename Arr::TraitsType &>(_this.GetTraits()));
+    result.Pick(arr);
+
+    SInt32 start = 0;
+    SInt32 end = 0xFFFFFF;
+    if (argc > 0) {
+        if (!argv[0].Convert2Int32(start))
+            return;
+    }
+    if (argc > 1) {
+        if (!argv[1].Convert2Int32(end))
+            return;
+    }
+
+    if (start < 0)
+        start += GetSize();
+    start = Alg::Max<SInt32>(0, start);
+    if (end < 0)
+        end += GetSize();
+    end = Alg::Min<SInt32>(GetSize(), end);
+
+    for (SInt32 i = start; i < end; ++i)
+        arr->PushBack(ValueA[i]);
+}
+
+// The arguments are the position, the number of elements to take out, and the elements to put in.
+template <class T>
+template <class Arr>
+void VectorBase<T>::Splice(Value &result, unsigned argc, const Value *const argv, Arr &_this) {
+    if (!CheckFixed())
+        return;
+
+    SInt32 start = 0;
+    if (argc > 0) {
+        if (!argv[0].Convert2Int32(start))
+            return;
+    }
+
+    const UInt32 size = GetSize();
+    UInt32 count = 0;
+    if (start < 0)
+        start += size;
+
+    if (argc > 1) {
+        if (!argv[1].Convert2UInt32(count))
+            return;
+        const SInt32 end = start + count;
+        if (end < 0 || static_cast<UInt32>(end) > size) {
+            GetVM().ThrowRangeError(VM::Error(VM::eOutOfRangeError, GetVM()));
+            return;
+        }
+    } else
+        count = size - start;
+
+    Pickable<Arr> arr = Arr::TraitsType::MakeInstance(static_cast<typename Arr::TraitsType &>(_this.GetTraits()));
+    result.Pick(arr);
+
+    if (start <= static_cast<SInt32>(size) && start >= 0) {
+        DeleteMultipleAt(start, count, *arr);
+        if (argc > 2) {
+            start = Alg::Min<SInt32>(GetSize(), start);
+            Insert(start, argc - 2, argv + 2);
+        }
+    }
+}
 
 template <>
 inline void VectorBase<Value>::IndexOf(long &result, const Value &v, long from) {

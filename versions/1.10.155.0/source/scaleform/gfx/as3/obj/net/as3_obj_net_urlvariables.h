@@ -29,6 +29,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::URLVariables SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLVariables ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::URLVariables TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::URLVariables;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     URLVariables(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -52,8 +53,12 @@ class URLVariables : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::URLVariables InstanceType;
     URLVariables(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::URLVariables> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLVariables &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLVariables> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLVariables &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::URLVariables> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLVariables &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLVariables> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLVariables &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[2];
     static const Scaleform::GFx::AS3::TypeInfo * tit[3];

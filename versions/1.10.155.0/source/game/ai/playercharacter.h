@@ -27,6 +27,7 @@
 #include "shared/magic/magicsystemdefs.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/xgamesetting.h"
 #include "shared/pathfinding/movement/imovementplayercontrols.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgscharactertintdef.h"
@@ -41,6 +42,7 @@ class Actor;
 class ActorValueInfo;
 class AimModel;
 extern BSTimer appTimer;
+extern SettingT<GameSettingCollection> fPlayerFireWeaponEvent;
 
 class AlchemyItem;
 class BGSConstructibleObject;
@@ -927,9 +929,14 @@ public:
     bool QUpdatingDialogueRotation() const;
     void StopRotation();
     bool CanSendFireWeaponEvent() const { return 0.0f >= fFireWeaponEventTimer; }
-    void SetFireWeaponEventTimer() { fFireWeaponEventTimer = 1e+01f; }
+    void SetFireWeaponEventTimer() { fFireWeaponEventTimer = fPlayerFireWeaponEvent.Float(); }
     virtual bool IsInCombat() const { return bPlayerInCombat; }
     void RemoveActorFromPlayercombatList(Actor * apActor);
+#ifdef BETAVERSION
+    void ExportProgressData(PlayerCharacter::PROGRESS_EVENT aeEvent);
+    void DialogueCameraDrawDebug(const NiPointer<TESObjectREFR> &arpSpeaker, const NiPointer<NiNode> &arpMidLookAt) const;
+    void Set1stPersonHandsCulled(bool abCullhands);
+#endif
     void AddActorToPlayerCombatList(Actor * apActor);
     virtual CombatGroup * GetCombatGroup() const { return pCombatGroup; }
     virtual void SetCombatGroup(CombatGroup * apGroup) { pCombatGroup = apGroup; }

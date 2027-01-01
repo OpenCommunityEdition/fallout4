@@ -13,19 +13,24 @@ public:
         BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > Dimensions;  // 0x8
     };
     virtual ~BSGUIWidget();
-    virtual void UpdateVisible(bool);
+    virtual void UpdateVisible(bool) {}
     void Init(BSGUIOverlay & arOverlay, const BSGUIWidget::Info & arInfo);
-    BSGUIOverlay * QOverlay() const;
-    const BSGUIWidget::Info & QInfo() const;
+    BSGUIOverlay * QOverlay() const { return pOverlay; }
+    const BSGUIWidget::Info & QInfo() const { return WidgetInfo; }
     void SetPosition(const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arPosition);
-    unsigned int QPosX() const;
-    unsigned int QPosY() const;
+    unsigned int QPosX() const { return WidgetInfo.Position.x; }
+    unsigned int QPosY() const { return WidgetInfo.Position.y; }
     void SetDimensions(const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arDimensions);
-    unsigned int QWidth() const;
-    unsigned int QHeight() const;
-    void SetVisible(bool abVisible);
-    bool QVisible() const;
-    void UpdateVisible();
+    unsigned int QWidth() const { return WidgetInfo.Dimensions.x; }
+    unsigned int QHeight() const { return WidgetInfo.Dimensions.y; }
+    void SetVisible(bool abVisible) {
+        if (abVisible != bVisible) {
+            bVisible = abVisible;
+            UpdateVisible(abVisible);
+        }
+    }
+    bool QVisible() const { return bVisible; }
+    void UpdateVisible() { UpdateVisible(bVisible); }
 protected:
     BSGUIWidget();
 private:

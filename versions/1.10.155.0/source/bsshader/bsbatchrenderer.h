@@ -158,12 +158,13 @@ public:
             ucGroup = static_cast<unsigned char>(auiGroup);
         }
         ~GeometryGroup();
-        bool GetFlag(unsigned int auiFlag) { return (ucFlags & (1 << (auiFlag & 7))) > 0; }
+        bool GetFlag(unsigned int auiFlag) { return (ucFlags & (1u << (auiFlag & 7))) > 0; }
         void SetFlag(unsigned int auiFlag, bool abSetFlag) {
+            unsigned int uiMask = 1 << (auiFlag & 7);
             if (abSetFlag)
-                ucFlags |= 1 << (auiFlag & 7);
+                ucFlags |= uiMask;
             else
-                ucFlags &= ~(1 << (auiFlag & 7));
+                ucFlags &= ~uiMask;
         }
         float QDepth() const { return fDepth; }
         void SetDepth(float afDepth) { fDepth = afDepth; }
@@ -191,7 +192,8 @@ public:
     };
     struct CommandBufferPassesMapAccess {
         static unsigned int QKeyHash(const BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> & arEntryA, unsigned int auiIndex) {
-            return static_cast<unsigned int>(arEntryA[auiIndex].uiGroupAndPass) + static_cast<unsigned int>(arEntryA[auiIndex].uiGroupAndPass >> 32);
+            unsigned __int64 uiKey = arEntryA[auiIndex].uiGroupAndPass;
+            return static_cast<unsigned int>(uiKey >> 32) + static_cast<unsigned int>(uiKey);
         }
     };
     typedef BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess> RenderPassMapTraits;

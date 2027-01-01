@@ -20,7 +20,7 @@ public:
     hknpAllShapeViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &arContextA);
     virtual ~hknpAllShapeViewer() {}
     static const char *getName() { return "NP Shapes (All)"; }
-    static const char *getLowDetailName();
+    static const char *getLowDetailName() { return "NP Shapes (All) (low detail)"; }
     static void registerViewer(hkProcessFactory &arFactory);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &arContextA);
     static hkProcess *createWithoutRadius(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &arContextA);

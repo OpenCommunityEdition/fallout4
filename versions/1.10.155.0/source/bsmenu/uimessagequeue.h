@@ -36,3 +36,14 @@ private:
     BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> MessagesA;  // 0x8
     BSSpinLock UIMessagesLock;  // 0x218
 };
+
+#ifdef BETAVERSION
+namespace nsUIDebug {
+
+struct UIMessageQueueEvent {
+    UIMessageQueueEvent(const BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> &arMessageArray);
+    const BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> *pMessageArray;
+};
+
+}  // namespace nsUIDebug
+#endif

@@ -16,6 +16,8 @@ public:
         CONTAINS_INTERIOR_LOOP = 0x4000000,
     };
 
+    virtual ~BSAudioDataSrcBase() {}
+
     virtual unsigned int GetStorageSize() const = 0;
     virtual unsigned int GetDurationMS() const = 0;
     virtual unsigned int GetDecayMS() const = 0;
@@ -27,7 +29,6 @@ protected:
 
 public:
     BSAudioDataSrcBase() : uiFlags(0) {}
-    virtual ~BSAudioDataSrcBase() {}
 
     bool QIsSample() const { return (uiFlags & SAMPLE) != 0; }
     bool QIsStream() const { return (uiFlags & STREAM) != 0; }

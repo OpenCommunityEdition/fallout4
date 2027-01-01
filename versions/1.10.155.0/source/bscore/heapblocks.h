@@ -12,7 +12,7 @@ public:
     void SetAsFree();
     void SetAsAllocated();
     void SetAsAllocatedWithSize(unsigned __int64 auiSize) { uiMemSize = auiSize; }
-    bool IsMarkedFree() const { return (uiMemSize & FREE_MARKER) ? true : false; }
+    bool IsMarkedFree() const { return (uiMemSize & FREE_MARKER) != 0; }
     unsigned __int64 GetSize() const { return uiMemSize & SIZE_MASK; }
     unsigned __int64 GetTotalSize() const { return TotalSize(GetSize()); }
     char *GetMem(unsigned __int64 aiOffset);
@@ -38,7 +38,7 @@ public:
     void SetAsNotDecommitted() { uiMemSize &= ~DECOMMIT_MARKER; }
     void InheritDecommitted(unsigned __int64 apBlock) { uiMemSize |= apBlock & DECOMMIT_MARKER; }
     void InheritDecommitted(const HeapBlock *apBlock) { uiMemSize |= apBlock->QDecomittedMarker(); }
-    bool IsDecommitted() const { return (uiMemSize & DECOMMIT_MARKER) ? true : false; }
+    bool IsDecommitted() const { return (uiMemSize & DECOMMIT_MARKER) != 0; }
     unsigned __int64 QDecomittedMarker() const { return uiMemSize & DECOMMIT_MARKER; }
     void SetMemContext(MEM_CONTEXT memContext);
     MEM_CONTEXT GetMemContext() const;

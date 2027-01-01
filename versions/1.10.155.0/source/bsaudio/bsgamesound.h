@@ -284,7 +284,7 @@ public:
         usDistanceAttenuation = aiNewAtt;
         SetVolume(fCurrentVolume);
     }
-    unsigned short GetDistanceAttenuation() const;
+    unsigned short GetDistanceAttenuation() const { return usDistanceAttenuation; }
     float GetLastDistanceToListener() const { return fDistanceToListener; }
     void SetDistanceToListener(float afnewDistance) { fDistanceToListener = afnewDistance; }
     void SetBeamEnd(const NiPoint3 & arvIn) {

@@ -1,0 +1,95 @@
+#pragma once
+#include "bscore/bstsingleton.h"
+#include "bshavokmigration/bhkmigrationcollisionfilterdefs.h"
+#include "bssystem/bsfixedstring.h"
+#include "havok/physics2012/collide/filter/hkpcollisionfilter.h"
+
+class NiColor;
+class hkBool;
+class hkpCdBody;
+class hkpCollidable;
+class hkpShapeContainer;
+struct hkpCollisionInput;
+struct hkpShapeRayCastInput;
+struct hkpWorldRayCastInput;
+template <class T> class NiTPrimitiveArray;
+template <class T> struct BSTSingletonSDMOpStaticBuffer;
+
+class CMigrationFilter {
+public:
+    CMigrationFilter(COL_LAYER_MIGRATION, unsigned int, BIPED_PART_MIGRATION);
+    CMigrationFilter(unsigned int iV);
+    bool QLinkedGroup() const;
+    void SetLinkedGroup(bool);
+    bool QNoCollision() const;
+    void SetNoCollision(bool abTF);
+    bool QMoppScaled() const;
+    void SetMoppScaled(bool abTF);
+    bool QBipLayer() const;
+    bool QCCBumper() const;
+    void SetCCTriggerOnly(bool);
+    bool GetCCTriggerOnly() const;
+    COL_LAYER_MIGRATION GetLayer() const;
+    void SetLayer(COL_LAYER_MIGRATION);
+    void SetQueryLayer(unsigned int);
+    BIPED_PART_MIGRATION GetBipedPart() const;
+    unsigned int GetPart() const;
+    void SetPart(unsigned int aiPart);
+    unsigned int GetGroup() const;
+    void SetGroup(unsigned int aiGroup);
+    void Init(COL_LAYER_MIGRATION, unsigned int, BIPED_PART_MIGRATION);
+    // TODO operator <type>: its parameters differ between instantiations
+    // TODO operator <type>: its parameters differ between instantiations
+    // TODO operator <type>: its parameters differ between instantiations
+    // TODO operator <type>: its parameters differ between instantiations
+    bool operator==(COL_LAYER_MIGRATION) const;
+    bool operator==(BIPED_PART_MIGRATION) const;
+    bool operator==(unsigned int) const;
+    void MakeSubShapeFilter();
+    void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) const;
+    unsigned int uiFilter;
+};
+
+class bhkMigrationCollisionFilter : public hkpCollisionFilter, public BSTSingletonSDM<bhkMigrationCollisionFilter, BSTSingletonSDMOpStaticBuffer> {
+public:
+    bhkMigrationCollisionFilter();
+    unsigned int GetNewSystemGroup();
+    unsigned int GetCurSystemGroup() const;
+    unsigned int GetLayerGroup(COL_LAYER_MIGRATION) const;
+    void SetLayerGroup(COL_LAYER_MIGRATION aeLayer, SYSTEMGROUPSMIGRATION aeGroup);
+    virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, const hkpShapeContainer &, unsigned int, unsigned int) const;
+    virtual hkBool isCollisionEnabled(const hkpWorldRayCastInput &arColA, const hkpCollidable &arColB) const;
+    virtual hkBool isCollisionEnabled(const hkpShapeRayCastInput &arInput, const hkpShapeContainer &arCollection, unsigned int aKey) const;
+    virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, unsigned int) const;
+    virtual hkBool isCollisionEnabled(const hkpCollidable &arColA, const hkpCollidable &arColB) const;
+    bool IsCollisionEnabled(CMigrationFilter aInfoA, CMigrationFilter aInfoB) const;
+    void GetDebugColor(CMigrationFilter aiFilter, NiColor &arColor) const;
+    void SetPartCollision(BIPED_PART_MIGRATION aeA, BIPED_PART_MIGRATION aeB, bool abSet);
+    void SetLayerCollision(COL_LAYER_MIGRATION aeA, COL_LAYER_MIGRATION aeB, bool abSet);
+    void SetMultiLayerCollision(COL_LAYER_MIGRATION aeA, unsigned __int64 auiLayerBits);
+    void SetCollisionFlags(COL_LAYER_MIGRATION, unsigned __int64);
+    unsigned __int64 GetCollisionFlags(COL_LAYER_MIGRATION) const;
+    const char *GetLayerName(COL_LAYER_MIGRATION aeLayer) const;
+    const char *GetPartName(BIPED_PART_MIGRATION aePart) const;
+    unsigned int RequestCustomQuery(unsigned __int64);
+    void SetLayerData(unsigned int, unsigned __int64, unsigned int, const BSFixedString &);
+    void SetTriggerField(unsigned __int64);
+    void SetSensorField(unsigned __int64);
+    bool QIsTriggerVolume(COL_LAYER_MIGRATION aeLayer) const;
+    bool QIsSensor(COL_LAYER_MIGRATION) const;
+    bool FindLayerByName(const BSFixedString &arName, COL_LAYER_MIGRATION &areLayerValue) const;
+protected:
+    void InitFlags();
+    static const unsigned int uiMaxNumLayersS;
+    unsigned int uiNextGroup;
+    unsigned int uiNextQuery;
+    unsigned int uiPartFlagA[32];
+    unsigned int uiLayerGroupA[64];
+    unsigned __int64 iLayerFlagA[64];
+    unsigned __int64 ullQueryFlagA[64];
+    unsigned __int64 ulTriggerVolume;
+    unsigned __int64 ulSensor;
+    BSFixedString LayerNameA[64];
+    unsigned int uiLayerDebugColorA[64];
+    BSFixedString BipPartNameA[32];
+};

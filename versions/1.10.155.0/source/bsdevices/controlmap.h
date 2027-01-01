@@ -86,3 +86,10 @@ protected:
     bool bIgnoreActivateDisabledEvents;  // 0x142
     PC_GAMEPAD_TYPE pcGamePadMapType;  // 0x144
 };
+
+#ifdef BETAVERSION
+struct ContentStackEvent {
+    ContentStackEvent(BSTArray<UserEvents::INPUT_CONTEXT_ID> &arStack);
+    BSTArray<UserEvents::INPUT_CONTEXT_ID> *pContextPriorityStack;
+};
+#endif

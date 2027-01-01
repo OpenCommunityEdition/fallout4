@@ -8,6 +8,7 @@ namespace hkbInternal {
 namespace hks {
 
 class CallStack {
+    friend class Visitor;
 public:
     struct ActivationRecord {
         hkbInternal::HksObject * m_base;  // 0x0
@@ -40,7 +41,7 @@ public:
     int getLevel() const { return static_cast<int>(m_current - m_records); }
     hkbInternal::hks::CallStack::ActivationRecord * getFirstRecord() const { return m_records; }
 
-    unsigned __int64 getAllocatedSize() const {
+    __forceinline unsigned __int64 getAllocatedSize() const {
         if (!m_records)
             return 0;
         return (m_lastrecord - m_records) * sizeof(ActivationRecord);

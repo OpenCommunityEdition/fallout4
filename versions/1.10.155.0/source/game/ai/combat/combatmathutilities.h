@@ -266,7 +266,7 @@ class AABB : public ShapeT<AABB> {
 public:
     AABB() : Min(NiPoint3::ZERO), Max(NiPoint3::ZERO) {}
     AABB(const NiPoint3 &arMin, const NiPoint3 &arMax) : Min(arMin), Max(arMax) {
-        BSASSERT(258, Min.x <= Max.x && Min.y <= Max.y && Min.z <= Max.z, "Invalid AABB created");
+        BSASSERT(258, Max.x >= Min.x && Max.y >= Min.y && Max.z >= Min.z, "Invalid AABB created");
     }
 
     const NiPoint3 &QMin() const { return Min; }
@@ -288,7 +288,11 @@ class Box : public ShapeT<Box> {
 public:
     Box() : Orientation(NiMatrix3::IDENTITY), Center(NiPoint3::ZERO), HalfExtents(NiPoint3::ZERO) {}
     Box(const AABB &arAABB, const NiMatrix3 &arOrientation)
-        : Orientation(arOrientation), Center((arAABB.QMin() + arAABB.QMax()) * 0.5f), HalfExtents((arAABB.QMax() - arAABB.QMin()) * 0.5f) {}
+        : Orientation(arOrientation) {
+        Center = (arAABB.QMin() + arAABB.QMax()) * 0.5f;
+        HalfExtents = (arAABB.QMax() - arAABB.QMin()) * 0.5f;
+    }
+
     Box(const NiPoint3 &arCenter, const NiPoint3 &arHalfExtents, const NiMatrix3 &arOrientation)
         : Orientation(arOrientation), Center(arCenter), HalfExtents(arHalfExtents) {}
     Box(const NiPoint3 &arPoint1, const NiPoint3 &arPoint2, float afWidth, float afHeight);

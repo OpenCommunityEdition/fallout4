@@ -1,0 +1,51 @@
+#pragma once
+#include "bshavokmigration/bhkshapephantom.h"
+#include "havok/physics2012/dynamics/phantom/hkpcachingshapephantom.h"
+
+class NiCloningProcess;
+class NiObject;
+class NiRTTI;
+class hkSerializableCinfo;
+class hkTransformf;
+class hkpRayHitCollector;
+class hkpShape;
+class hkpWorldObject;
+struct hkContainerHeapAllocator;
+struct hkpWorldRayCastInput;
+struct hkpWorldRayCastOutput;
+template <class T, class U> class hkArray;
+template <class T> class NiTPrimitiveArray;
+
+class hkCachingShapePhantomCinfo : public hkShapePhantomCinfo {
+public:
+    hkCachingShapePhantomCinfo();
+};
+
+class bhkCachingShapePhantom : public bhkShapePhantom {
+public:
+    virtual const NiRTTI *GetRTTI() const;
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
+    bhkCachingShapePhantom(const hkCachingShapePhantomCinfo &);
+    bhkCachingShapePhantom();
+    virtual ~bhkCachingShapePhantom();
+    hkpCachingShapePhantom *Gethk() const;
+    hkpCachingShapePhantom *operator*() const;
+    hkCachingShapePhantomCinfo &GetCinfo();
+    static NiObject *CreateObject();
+    virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
+    hkArray<hkpCachingShapePhantom::CollisionDetail, hkContainerHeapAllocator> &GetCollisionDetails();
+    virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
+    virtual void KillCinfo(bool abCreated);
+    virtual void Init(const hkSerializableCinfo &arInfo);
+    virtual unsigned int QCinfoSize() const;
+    static bhkCachingShapePhantom *Getbhk(const hkpWorldObject *);
+    static const NiRTTI ms_RTTI;
+    static unsigned int iCount;
+};
+
+class hkpCachingShapePhantomRay : public hkpCachingShapePhantom {
+public:
+    hkpCachingShapePhantomRay(const hkpShape *, const hkTransformf &, unsigned int);
+    void castRay(const hkpWorldRayCastInput &arInput, hkpWorldRayCastOutput &arCollector);
+    void castRay(const hkpWorldRayCastInput &arInput, hkpRayHitCollector &arCollector);
+};

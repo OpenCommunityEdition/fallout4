@@ -37,6 +37,11 @@ struct DBTraits {
     static bool IsReleasable(const BSResource::ID &, const BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData, BSTSmartPointerIntrusiveRefCount> &);
 };
 
+typedef BSResource::EntryDB<DBTraits> DB;
+
+BSResource::ErrorCode Demand(const BSResource::ID &arNameID, DB::HandleType &arResult);
+BSResource::ErrorCode Demand(const char *apNameText, DB::HandleType &arResult);
+
 }  // namespace BSVisDB
 
 }  // namespace BSPrecomputedVisibility

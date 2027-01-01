@@ -532,10 +532,10 @@ struct CommandBufferHeader {
 };
 
 struct TextureStreamData {
-    BSTextureStreamer::ChunkDesc * QChunkA();
-    const BSTextureStreamer::ChunkDesc * QChunkA() const;
+    BSTextureStreamer::ChunkDesc * QChunkA() { return reinterpret_cast<BSTextureStreamer::ChunkDesc *>(this + 1); }
+    const BSTextureStreamer::ChunkDesc * QChunkA() const { return reinterpret_cast<const BSTextureStreamer::ChunkDesc *>(this + 1); }
     unsigned int * QUncompressedSizesA() { return reinterpret_cast<unsigned int *>(QChunkA() + ucChunkCount); }
-    const unsigned int * QUncompressedSizesA() const;
+    const unsigned int * QUncompressedSizesA() const { return reinterpret_cast<const unsigned int *>(QChunkA() + ucChunkCount); }
     unsigned int uiRefCount;  // 0x0
     unsigned char ucDataFileIndex;  // 0x4
     unsigned char ucChunkCount;  // 0x5
@@ -559,3 +559,23 @@ struct ViewData {
 };
 
 }  // namespace BSGraphics
+
+#ifdef BETAVERSION
+namespace BSGraphics {
+
+enum RenderStatsGroup {
+    RENDER_STATS_GROUP_WATER_UPDATE,
+    RENDER_STATS_GROUP_UPDATE_OFFSCREEN_BUFFERS,
+    RENDER_STATS_GROUP_DEFERRED_PREPASS,
+    RENDER_STATS_GROUP_DEFERRED_DECALS,
+    RENDER_STATS_GROUP_DEFERRED_LIGHTS,
+    RENDER_STATS_GROUP_DEFERRED_COMPOSITE,
+    RENDER_STATS_GROUP_FORWARD,
+    RENDER_STATS_GROUP_REFRACTION,
+    RENDER_STATS_GROUP_IGNORE,
+    RENDER_STATS_GROUP_TOTAL,
+    RENDER_STATS_GROUP_COUNT,
+};
+
+}  // namespace BSGraphics
+#endif

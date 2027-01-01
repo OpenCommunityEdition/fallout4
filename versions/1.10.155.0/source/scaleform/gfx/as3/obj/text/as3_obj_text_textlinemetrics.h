@@ -24,6 +24,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::TextLineMetrics SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::TextLineMetrics ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::TextLineMetrics TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_text::TextLineMetrics;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     TextLineMetrics(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -49,8 +50,12 @@ class TextLineMetrics : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::TextLineMetrics InstanceType;
     TextLineMetrics(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_text::TextLineMetrics> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_text::TextLineMetrics &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::TextLineMetrics> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_text::TextLineMetrics &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_text::TextLineMetrics> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_text::TextLineMetrics &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::TextLineMetrics> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_text::TextLineMetrics &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[6];
 };

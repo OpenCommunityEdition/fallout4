@@ -25,6 +25,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::URLRequestHeader SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::URLRequestHeader ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequestHeader TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequestHeader;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     URLRequestHeader(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -46,8 +47,12 @@ class URLRequestHeader : public Scaleform::GFx::AS3::InstanceTraits::fl::Object 
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::URLRequestHeader InstanceType;
     URLRequestHeader(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::URLRequestHeader> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequestHeader &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLRequestHeader> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequestHeader &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::URLRequestHeader> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequestHeader &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLRequestHeader> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::URLRequestHeader &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[2];
 };

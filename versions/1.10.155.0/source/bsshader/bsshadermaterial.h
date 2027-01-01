@@ -10,6 +10,12 @@ class NiRTTI;
 
 class BSShaderMaterial : public BSIntrusiveRefCounted {
 public:
+#ifdef BETAVERSION
+    enum MATERIAL_DIFFERENCES {
+        MD_TYPE,
+        MD_END,
+    };
+#endif
     virtual ~BSShaderMaterial();
     virtual BSShaderMaterial * Create() const;
     virtual void CopyMembers(const BSShaderMaterial * apSource);

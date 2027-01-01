@@ -103,7 +103,7 @@ public:
     }
 
     unsigned int QFlags() const { return uiFlags; }
-    bool QEmpty() const { return Map.QSize() == 0; }
+    bool QEmpty() const { return Map.QSize() == 0 && uiFlags == 0; }
 
     void Merge(const CombatBlackboard &arBlackboard);
     void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;

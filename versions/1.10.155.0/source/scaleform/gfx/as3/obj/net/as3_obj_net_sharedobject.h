@@ -48,6 +48,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::SharedObject SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::SharedObject ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     SharedObject(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -106,8 +107,12 @@ class SharedObject : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Even
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::SharedObject InstanceType;
     SharedObject(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::SharedObject> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::SharedObject> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::SharedObject> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::SharedObject> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::SharedObject &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[15];
     static const Scaleform::GFx::AS3::TypeInfo * tit[25];

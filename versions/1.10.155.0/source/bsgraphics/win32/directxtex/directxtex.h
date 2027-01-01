@@ -2,6 +2,11 @@
 #include <dxgiformat.h>
 #include "bsgraphics/bsgraphicsenums.h"
 
+struct _GUID;
+struct ID3D11Device;
+struct ID3D11DeviceContext;
+struct ID3D11Resource;
+struct ID3D11ShaderResourceView;
 namespace DirectX { class Blob; class ScratchImage; struct Image; struct TexMetadata; }
 
 namespace DirectX {
@@ -157,9 +162,30 @@ bool IsPacked(DXGI_FORMAT fmt);
 bool IsVideo(DXGI_FORMAT fmt);
 bool IsSRGB(DXGI_FORMAT fmt);
 bool IsTypeless(DXGI_FORMAT fmt);
+DXGI_FORMAT MakeSRGB(DXGI_FORMAT fmt);
 unsigned __int64 ComputeScanlines(DXGI_FORMAT fmt, unsigned __int64 height);
 long SaveToDDSFile(const Image &image, unsigned long flags, const wchar_t *szFile);
 long SaveToDDSFile(const Image *images, unsigned __int64 nimages, const TexMetadata &metadata, unsigned long flags, const wchar_t *szFile);
+long SaveToTGAFile(const Image &image, const wchar_t *szFile);
+long SaveToWICFile(const Image &image, unsigned long flags, const _GUID &guidContainerFormat, const wchar_t *szFile);
+const _GUID &GetWICCodec(WICCodecs codec);
+
+long GetMetadataFromDDSFile(const wchar_t *szFile, unsigned long flags, TexMetadata &metadata);
+long GetMetadataFromTGAFile(const wchar_t *szFile, TexMetadata &metadata);
+long GetMetadataFromWICFile(const wchar_t *szFile, unsigned long flags, TexMetadata &metadata);
+long LoadFromDDSFile(const wchar_t *szFile, unsigned long flags, TexMetadata *metadata, ScratchImage &image);
+long LoadFromTGAFile(const wchar_t *szFile, TexMetadata *metadata, ScratchImage &image);
+long LoadFromWICFile(const wchar_t *szFile, unsigned long flags, TexMetadata *metadata, ScratchImage &image);
+
+long Convert(const Image &srcImage, DXGI_FORMAT format, unsigned long filter, float threshold, ScratchImage &image);
+long CopyRectangle(const Image &srcImage, const Rect &srcRect, const Image &dstImage, unsigned long filter, unsigned __int64 xOffset,
+                   unsigned __int64 yOffset);
+
+long CreateTexture(ID3D11Device *pDevice, const Image *srcImages, unsigned __int64 nimages, const TexMetadata &metadata,
+                   ID3D11Resource **ppResource);
+long CreateShaderResourceView(ID3D11Device *pDevice, const Image *srcImages, unsigned __int64 nimages, const TexMetadata &metadata,
+                              ID3D11ShaderResourceView **ppSRV);
+long CaptureTexture(ID3D11Device *pDevice, ID3D11DeviceContext *pContext, ID3D11Resource *pSource, ScratchImage &result);
 
 }  // namespace DirectX
 

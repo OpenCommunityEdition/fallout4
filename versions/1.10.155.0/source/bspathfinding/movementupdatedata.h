@@ -20,7 +20,7 @@ public:
     MovementPlannerUpdateDataSmallDelta & QPlannerUpdateData() { return PlannerUpdateData; }
     const MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() const;
     MovementHandlerUpdateDataSmallDelta & QHandlerUpdateData() { return HandlerUpdateData; }
-    const MovementHandlerOutputDataSmallDelta & QHandlerOutputData() const;
+    const MovementHandlerOutputDataSmallDelta & QHandlerOutputData() const { return HandlerOutputData; }
     MovementHandlerOutputDataSmallDelta & QHandlerOutputData();
     const MovementTweenerOutputData & QTweenerOutputData() const;
     MovementTweenerOutputData & QTweenerOutputData() { return TweenerOutputData; }

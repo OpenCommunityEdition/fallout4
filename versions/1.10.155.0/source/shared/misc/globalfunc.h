@@ -4,6 +4,13 @@
 #include "bscore/scrapheap.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "gamebryo/gamebryoenums.h"
+#include "bscore/bsscraparray.h"
+#endif
+#ifdef BETAVERSION
+#include "bscore/bscoretypes.h"
+#endif
 
 class BSFadeNode;
 class BSShaderProperty;
@@ -516,3 +523,25 @@ void ReplaceTagsWithText(BSStringT<char, -1, DynamicMemoryManagementPol> &aInOut
         MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);
     }
 }
+
+#ifdef BETAVERSION
+class NiTexture;
+
+struct TextureCollectorFunctor {
+    TextureCollectorFunctor();
+    BSVisit::BSVisitControl operator()(NiAVObject *apObject);
+    BSScrapArray<NiTexture *> TexturesA;
+};
+#endif
+
+#ifdef BETAVERSION
+class TESObjectREFR;
+
+struct FindRefsWithTexturesFunctor {
+    FindRefsWithTexturesFunctor(BSScrapArray<TESObjectREFR *> &arRefsA, const BSScrapArray<NiTexture *> &arTexturesA);
+    void operator=(FindRefsWithTexturesFunctor &);
+    BSContainer::ForEachResult operator()(TESObjectREFR *apRef) const;
+    BSScrapArray<TESObjectREFR *> &rRefsA;
+    const BSScrapArray<NiTexture *> &rTexturesA;
+};
+#endif

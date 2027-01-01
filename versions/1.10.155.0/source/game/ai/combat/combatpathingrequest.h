@@ -219,7 +219,7 @@ class CombatPathingRequestAdapter : public CombatPathingRequest {
 public:
     CombatPathingRequestAdapter() {}
     CombatPathingRequestAdapter(BSPathingRequest *apRequest) {
-        spRequest = apRequest;
+        spRequest = BSTSmartPointer<BSPathingRequest>(apRequest);
         spRequest->BSPathingRequest::CopyTo(this);
     }
     BSPathingRequest *GetAdaptedRequest() { return spRequest.GetPtr(); }
@@ -309,8 +309,8 @@ public:
 #ifdef BETAVERSION
     void AddPathData();
     void AddNode(const AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &arNode, unsigned int auiResult);
-    void SetTrianglePath(const BSTArray<CombatNavmeshSearchNode> &arNodeArray);
-    void SetInvalidEdgeArray(const BSTArray<BSFastNavmeshEdgeHandle> &arEdgeArray);
+    void SetTrianglePath(const BSTArray<CombatNavmeshSearchNode> &arTriangleArray);
+    void SetInvalidEdgeArray(const BSTArray<BSFastNavmeshEdgeHandle> &arLinkArray);
     void SetPath(const BSTSmartPointer<BSPathingSolution> &arspPath, const BSPathingRequest *apRequest);
     void SetRequest(CombatPathingRequest &arRequest);
     void Clear();

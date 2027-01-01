@@ -86,29 +86,32 @@ public:
     // Calls arFunctor(mod, data) for the mods that are attached.
     template <class Functor>
     void ForEachMod(const Functor &arFunctor) const {
-        ForEachModIndexData([&](const ModIndexData &arData) -> BSContainer::ForEachResult {
+        ForEachModIndexData([&](ModIndexData &arData) -> BSContainer::ForEachResult {
+            BSContainer::ForEachResult eresult = BSContainer::Continue;
             BGSMod::Attachment::Mod *pmod = GetModFromID(arData.uiObjectID);
             if (pmod)
-                return arFunctor(*pmod, arData);
-            return BSContainer::Continue;
+                eresult = arFunctor(*pmod, arData);
+            return eresult;
         });
     }
 
     template <class Functor>
     void ForEachAttachmentAndIndex(const Functor &arFunctor, bool abIgnoreCollections) const {
-        ForEachMod([&](const BGSMod::Attachment::Mod &arMod, const ModIndexData &arData) -> BSContainer::ForEachResult {
+        ForEachMod([&](BGSMod::Attachment::Mod &arMod, ModIndexData &arData) -> BSContainer::ForEachResult {
+            BSContainer::ForEachResult eresult = BSContainer::Continue;
             if (!arData.bDisabled && !(abIgnoreCollections && arMod.QModCollection()))
-                return arFunctor(arMod, arData.ucIndex);
-            return BSContainer::Continue;
+                eresult = arFunctor(arMod, arData.ucIndex);
+            return eresult;
         });
     }
 
     template <class Functor>
     void ForEachAttachmentIndexAndRank(const Functor &arFunctor, bool abIgnoreCollections) const {
-        ForEachMod([&](const BGSMod::Attachment::Mod &arMod, const ModIndexData &arData) -> BSContainer::ForEachResult {
+        ForEachMod([&](BGSMod::Attachment::Mod &arMod, ModIndexData &arData) -> BSContainer::ForEachResult {
+            BSContainer::ForEachResult eresult = BSContainer::Continue;
             if (!arData.bDisabled && !(abIgnoreCollections && arMod.QModCollection()))
-                return arFunctor(arMod, arData.ucIndex, arData.ucRank);
-            return BSContainer::Continue;
+                eresult = arFunctor(arMod, arData.ucIndex, arData.ucRank);
+            return eresult;
         });
     }
 private:

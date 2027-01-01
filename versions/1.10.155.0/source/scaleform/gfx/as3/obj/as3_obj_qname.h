@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/gfx/gfx_asstring.h"
 
@@ -35,6 +36,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::QName SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::QName ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::QName TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::QName;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     QName(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace *);
@@ -74,8 +76,12 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::QName InstanceType;
     QName(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace *);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::QName &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::QName &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::QName &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::QName &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[4];
     static const Scaleform::GFx::AS3::TypeInfo * tit[4];

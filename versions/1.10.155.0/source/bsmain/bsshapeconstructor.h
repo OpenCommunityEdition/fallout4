@@ -197,3 +197,29 @@ protected:
     float fHeight;
     float fAngle;
 };
+
+#ifdef BETAVERSION
+template <class T>
+class BSSupported2DShapeConstructor : public BSShapeConstructor {
+    // TODO BSSupported2DShapeConstructor: DEPENDENT BSSupported2DShapeConstructor(const T &)
+    // TODO CreateTriangleData: DEPENDENT CreateTriangleData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<DEPENDENT> &)
+    // TODO CreateWireData: DEPENDENT CreateWireData(BSScrapArray<NiPoint3> &, BSScrapArray<NiColorA> &, BSScrapArray<DEPENDENT> &)
+    // TODO operator=: DEPENDENT operator=(const BSSupported2DShapeConstructor<T> &)
+protected:
+    const T &rFunctor;
+};
+#endif
+
+#ifdef BETAVERSION
+template <class T, class U>
+class BSModifiedShapeConstructor : public BSShapeConstructor {
+public:
+    BSModifiedShapeConstructor(T &arShapeConstructor, const U &arFunctor);
+    virtual bool CreateTriangleData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned short> &arIndicesArray);
+    virtual bool CreateWireData(BSScrapArray<NiPoint3> &arVertexArray, BSScrapArray<NiColorA> &arColorArray, BSScrapArray<unsigned char> &arBoolArray);
+protected:
+    void operator=(const BSModifiedShapeConstructor<T, U> &);
+    BSShapeConstructor &rShapeConstructor;
+    const U &rFunctor;
+};
+#endif

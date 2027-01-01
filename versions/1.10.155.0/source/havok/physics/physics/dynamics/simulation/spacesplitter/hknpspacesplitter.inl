@@ -3,45 +3,33 @@
 
 inline int hknpSpaceSplitter::getCellIdx(const hkVector4f &pos) const {
     int res = 0;
-    switch (m_type.val()) {
-        case TYPE_SINGLE:
-            static_cast<const hknpSingleCellSpaceSplitter *>(this)->getCellIdxImpl(pos, &res);
-            break;
-        case TYPE_DYNAMIC:
-            static_cast<const hknpDynamicSpaceSplitter *>(this)->getCellIdxImpl(pos, &res);
-            break;
-        case TYPE_GRID:
-            static_cast<const hknpGridSpaceSplitter *>(this)->getCellIdxImpl(pos, &res);
-            break;
+    if (m_type.val() == TYPE_SINGLE) {
+        static_cast<const hknpSingleCellSpaceSplitter *>(this)->getCellIdxImpl(pos, &res);
+    } else if (m_type.val() == TYPE_DYNAMIC) {
+        static_cast<const hknpDynamicSpaceSplitter *>(this)->getCellIdxImpl(pos, &res);
+    } else if (m_type.val() == TYPE_GRID) {
+        static_cast<const hknpGridSpaceSplitter *>(this)->getCellIdxImpl(pos, &res);
     }
     return res;
 }
 
 inline void hknpSpaceSplitter::applyThreadData(const hknpSpaceSplitterData *threadData, int numThreadData, const hkIntSpaceUtil *intSpaceUtil) {
-    switch (m_type.val()) {
-        case TYPE_SINGLE:
-            static_cast<hknpSingleCellSpaceSplitter *>(this)->applyThreadDataImpl(threadData, numThreadData, intSpaceUtil);
-            break;
-        case TYPE_DYNAMIC:
-            static_cast<hknpDynamicSpaceSplitter *>(this)->applyThreadDataImpl(threadData, numThreadData, intSpaceUtil);
-            break;
-        case TYPE_GRID:
-            static_cast<hknpGridSpaceSplitter *>(this)->applyThreadDataImpl(threadData, numThreadData, intSpaceUtil);
-            break;
+    if (m_type.val() == TYPE_SINGLE) {
+        static_cast<hknpSingleCellSpaceSplitter *>(this)->applyThreadDataImpl(threadData, numThreadData, intSpaceUtil);
+    } else if (m_type.val() == TYPE_DYNAMIC) {
+        static_cast<hknpDynamicSpaceSplitter *>(this)->applyThreadDataImpl(threadData, numThreadData, intSpaceUtil);
+    } else if (m_type.val() == TYPE_GRID) {
+        static_cast<hknpGridSpaceSplitter *>(this)->applyThreadDataImpl(threadData, numThreadData, intSpaceUtil);
     }
 }
 
 inline void hknpSpaceSplitter::islandActivated(int numBodies, const hkAabb &aabb) {
-    switch (m_type.val()) {
-        case TYPE_SINGLE:
-            static_cast<hknpSingleCellSpaceSplitter *>(this)->islandActivatedImpl(numBodies, aabb);
-            break;
-        case TYPE_DYNAMIC:
-            static_cast<hknpDynamicSpaceSplitter *>(this)->islandActivatedImpl(numBodies, aabb);
-            break;
-        case TYPE_GRID:
-            static_cast<hknpGridSpaceSplitter *>(this)->islandActivatedImpl(numBodies, aabb);
-            break;
+    if (m_type.val() == TYPE_SINGLE) {
+        static_cast<hknpSingleCellSpaceSplitter *>(this)->islandActivatedImpl(numBodies, aabb);
+    } else if (m_type.val() == TYPE_DYNAMIC) {
+        static_cast<hknpDynamicSpaceSplitter *>(this)->islandActivatedImpl(numBodies, aabb);
+    } else if (m_type.val() == TYPE_GRID) {
+        static_cast<hknpGridSpaceSplitter *>(this)->islandActivatedImpl(numBodies, aabb);
     }
 }
 
@@ -52,16 +40,20 @@ inline int hknpSpaceSplitter::getLinkIdxUnchecked(int cellIdx0, int cellIdx1) {
 
 // Cell -1 is that of the bodies that do not move.
 inline int hknpSpaceSplitter::getLinkIdx(int cellIdx0, int cellIdx1) {
-    const int i0 = static_cast<unsigned char>(cellIdx0 + 1);
-    const int i1 = static_cast<unsigned char>(cellIdx1 + 1);
+    const int i0 = (cellIdx0 + 1) & 0xFF;
+    const int i1 = (cellIdx1 + 1) & 0xFF;
     return s_cellPairToLinkIdlookup[i0 + i1 * 17];
 }
 
 inline void hknpSpaceSplitterData::Int64Vector4::add(const Int64Vector4 &v) {
-    m_values[0] += v.m_values[0];
-    m_values[1] += v.m_values[1];
-    m_values[2] += v.m_values[2];
-    m_values[3] += v.m_values[3];
+    const __int64 v0 = v.m_values[0];
+    const __int64 v1 = v.m_values[1];
+    const __int64 v2 = v.m_values[2];
+    const __int64 v3 = v.m_values[3];
+    m_values[0] += v0;
+    m_values[1] += v1;
+    m_values[2] += v2;
+    m_values[3] += v3;
 }
 
 inline void hknpSpaceSplitterData::Int64Vector4::addMul(const hkIntVector &a, int b) {

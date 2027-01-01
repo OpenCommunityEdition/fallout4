@@ -1328,6 +1328,10 @@ inline void VMFile::RemoveClassTraitValue(ClassTraits::Traits *ctr) { GetAppDoma
 inline XMLSupport::XMLSupport(Scaleform::GFx::AS3::VM & vm, bool enabled) : GASRefCountBase(&vm.GetGC()), Enabled(enabled) {
 }
 
+inline StringManager &Object::GetStringManager() const { return GetVM().GetStringManager(); }
+
+inline StringManager &Traits::GetStringManager() const { return GetVM().GetStringManager(); }
+
 }  // namespace AS3
 
 }  // namespace GFx

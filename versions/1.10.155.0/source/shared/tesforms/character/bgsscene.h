@@ -13,6 +13,9 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/testopicdef.h"
+#ifdef BETAVERSION
+class IDebugText;
+#endif
 
 class Actor;
 class BGSKeyword;
@@ -64,6 +67,24 @@ extern SettingT<GameSettingCollection> fAIInDialogueModeWithPlayerDistance;
 
 class BGSScene : public TESForm, public IKeywordFormBase {
 public:
+#ifdef BETAVERSION
+    class PrintActorInfoFunctor {
+    public:
+        PrintActorInfoFunctor();
+        BSContainer::ForEachResult operator()(unsigned int auiAliasID);
+        BGSScene *pScene;
+    };
+#endif
+#ifdef BETAVERSION
+    class PrintActiveActionsFunctor {
+    public:
+        PrintActiveActionsFunctor(BGSScene *apParent);
+        BSContainer::ForEachResult operator()(BGSSceneAction *apAction);
+        BGSScene *pParentScene;
+        TESObjectREFR *pRef;
+        IDebugText *pDebugText;
+    };
+#endif
     enum Flag {
         BeginOnQuestStart,
         StopQuestOnEnd,
@@ -499,4 +520,9 @@ protected:
     float fMaxREFDistanceCenter;
     BSPointerHandle<TESObjectREFR> hTargetRef;
     bool bShouldNotRotateToTrack;
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    void PrintActiveActionsForActor(TESObjectREFR *, IDebugText *);
+    static BGSScene *pDebugScene;
+#endif
 };

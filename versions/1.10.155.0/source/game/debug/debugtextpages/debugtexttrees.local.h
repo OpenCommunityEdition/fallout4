@@ -1,0 +1,7 @@
+#pragma once
+
+enum SUB_PAGES_TREES {
+    SUB_PAGE_TREES_MAIN,
+    SUB_PAGE_TREES_SELECTED,
+    SUB_PAGE_TREES_COUNT,
+};

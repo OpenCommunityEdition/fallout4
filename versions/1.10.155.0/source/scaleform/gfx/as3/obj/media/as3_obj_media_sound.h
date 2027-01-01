@@ -38,6 +38,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::Sound SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::Sound ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     Sound(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -74,8 +75,12 @@ class Sound : public Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispat
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::Sound InstanceType;
     Sound(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::Sound> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::Sound> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::Sound> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::Sound> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_media::Sound &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[9];
     static const Scaleform::GFx::AS3::TypeInfo * tit[14];

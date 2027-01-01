@@ -171,6 +171,21 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatMeleeDebugData");
         return uiclassType;
     }
+
+#ifdef BETAVERSION
+    void AddResult(const CombatMeleeDebugData::AttackData &arAttackData) { ResultArray.Add(arAttackData); }
+    void AddResult(const CombatAttackData &arAttackData, MELEE_ATTACK_RESULT aeResult);
+    void AddResult(const CombatAttackData &arAttackData, MELEE_ATTACK_RESULT aeResult, const NiPoint3 &arAttackEndLocation,
+                   const NiPoint3 &arAnticipatedAttackerLocation, const NiPoint3 &arAnticipatedAttackerRotation,
+                   const NiPoint3 &arAnticipatedTargetLocation, float afMaxDistance, float afReach);
+
+    unsigned int QAttackCount() const { return ResultArray.QSize(); }
+    BSPointerHandle<Actor> QTarget() const { return hTarget; }
+    const NiPoint3 &QAttackerLocation() const { return AttackerLocation; }
+    const NiPoint3 QAttackerRotation() const { return AttackerRotation; }
+    const NiPoint3 &QTargetLocation() const { return TargetLocation; }
+#endif
+
 protected:
     NiPoint3 AttackerLocation;  // 0x10
     NiPoint3 AttackerRotation;  // 0x1c

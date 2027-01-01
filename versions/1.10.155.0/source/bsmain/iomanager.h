@@ -300,7 +300,7 @@ public:
     }
 
     unsigned int GetRefCount() const { return iRefCount; }
-    static unsigned int GetTotalIOTaskCount();
+    static unsigned int GetTotalIOTaskCount() { return iTotalIOTaskCount; }
     unsigned char GetPriority() const { return GetPriorityFromKey(iKey); }
     void SetPriority(unsigned char acPriority) {
         iKey = (iKey & 0x00ffffffffffffffull) + (static_cast<unsigned __int64>(acPriority) << 56);

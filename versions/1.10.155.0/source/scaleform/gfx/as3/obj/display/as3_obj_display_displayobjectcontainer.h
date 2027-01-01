@@ -57,6 +57,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::DisplayObjectContainer ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_display::DisplayObjectContainerTI; }
 protected:
     DisplayObjectContainer(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -117,8 +118,12 @@ class DisplayObjectContainer : public Scaleform::GFx::AS3::InstanceTraits::fl_di
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer InstanceType;
     DisplayObjectContainer(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObjectContainer> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObjectContainer &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[20];
     static const Scaleform::GFx::AS3::TypeInfo * tit[40];

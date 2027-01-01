@@ -28,6 +28,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::Catch SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::Catch ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::Catch TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::Catch;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     Catch(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -46,8 +47,12 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::Catch InstanceType;
     Catch(Scaleform::GFx::AS3::VMAbcFile &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo &);
     Catch(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::Catch &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::Catch &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::Catch &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::Catch &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };
 

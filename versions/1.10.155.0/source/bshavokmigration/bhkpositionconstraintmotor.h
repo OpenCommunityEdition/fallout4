@@ -1,0 +1,72 @@
+#pragma once
+#include "havok/physics/constraint/motor/position/hkppositionconstraintmotor.h"
+
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
+template <class T> class NiTPrimitiveArray;
+
+class bhkPositionConstraintMotor : public hkpPositionConstraintMotor {
+public:
+    virtual const NiRTTI *GetRTTI() const;
+    virtual NiNode *IsNode();
+    virtual const NiNode *IsNode() const;
+    virtual NiSwitchNode *IsSwitchNode();
+    virtual BSFadeNode *IsFadeNode();
+    virtual BSMultiBoundNode *IsMultiBoundNode();
+    virtual BSGeometry *IsGeometry();
+    virtual NiTriStrips *IsTriStrips();
+    virtual BSTriShape *IsTriShape();
+    virtual BSDynamicTriShape *IsDynamicTriShape();
+    virtual BSSegmentedTriShape *IsSegmentedTriShape();
+    virtual BSSubIndexTriShape *IsSubIndexTriShape();
+    virtual NiGeometry *IsNiGeometry();
+    virtual NiTriBasedGeom *IsNiTriBasedGeom();
+    virtual NiTriShape *IsNiTriShape();
+    virtual NiParticles *IsParticlesGeom();
+    virtual NiParticleSystem *IsParticleSystem();
+    virtual BSLines *IsLinesGeom();
+    virtual NiLight *IsLight();
+    virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
+    virtual bhkRigidBody *IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
+    virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
+    bool IsExactKindOf(const NiRTTI *) const;
+    static bool IsExactKindOf(const NiRTTI *, const bhkPositionConstraintMotor *);
+    bool IsKindOf(const NiRTTI *) const;
+    static bool IsKindOf(const NiRTTI *, const bhkPositionConstraintMotor *);
+    bool IsFinalKindOf(const NiRTTI *) const;
+    static bool IsFinalKindOf(const NiRTTI *, const bhkPositionConstraintMotor *);
+    bhkPositionConstraintMotor *DynamicCast(const NiRTTI *) const;
+    static bhkPositionConstraintMotor *DynamicCast(const NiRTTI *, const bhkPositionConstraintMotor *);
+    bhkPositionConstraintMotor *DynamicCastFinal(const NiRTTI *) const;
+    static bhkPositionConstraintMotor *DynamicCastFinal(const NiRTTI *, const bhkPositionConstraintMotor *);
+    bhkPositionConstraintMotor();
+    virtual ~bhkPositionConstraintMotor();
+    void LoadBinary(NiStream &arStream);
+    void SaveBinary(NiStream &arStream);
+    static const NiRTTI ms_RTTI;
+};

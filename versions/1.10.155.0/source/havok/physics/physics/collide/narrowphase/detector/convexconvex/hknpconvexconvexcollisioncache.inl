@@ -47,17 +47,17 @@ inline void hknpGskCollisionCache::setQuality(const hknpSolverInfo &solverInfo, 
     m_qualityFlagsOrTriggerFlags = static_cast<unsigned short>(flags);
 
     if (bodyA.m_flags.get() & bodyB.m_flags.get() & hknpCollisionFlags::TEMP_DROP_NEW_CVX_CVX_COLLISIONS) {
-        hkSimdFloat32 timA;
-        timA.setFromUint16(bodyA.m_maxTimDistance);
-        hkSimdFloat32 timB;
-        timB.setFromUint16(bodyB.m_maxTimDistance);
+        hkSimdFloat32 contactDistanceA;
+        contactDistanceA.setFromUint16(bodyA.m_maxContactDistance);
+        hkSimdFloat32 contactDistanceB;
+        contactDistanceB.setFromUint16(bodyB.m_maxContactDistance);
         hkSimdFloat32 distanceA;
         distanceA.load<1>(&materialA.m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance);
         hkSimdFloat32 distanceB;
         distanceB.load<1>(&materialB.m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance);
         hkSimdFloat32 tim;
         tim.setMax(distanceA, distanceB);
-        tim = tim * solverInfo.m_distanceToLinearTim + (timA + timB);
+        tim = tim * solverInfo.m_distanceToLinearTim + (contactDistanceA + contactDistanceB);
         tim.storeSaturateUint16(&m_linearTim);
     }
 }

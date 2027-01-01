@@ -34,6 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::StatusEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::StatusEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     StatusEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -74,8 +75,12 @@ class StatusEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Event
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::StatusEvent InstanceType;
     StatusEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::StatusEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::StatusEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::StatusEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::StatusEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[6];
     static const Scaleform::GFx::AS3::TypeInfo * tit[8];

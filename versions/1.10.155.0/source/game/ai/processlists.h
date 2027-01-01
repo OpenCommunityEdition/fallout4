@@ -199,8 +199,7 @@ public:
     Crime *GetCrimeByIndex(PackageNS::CRIME_TYPE aeType, unsigned short aiCrimeIndex);
     void UpdateTheCrimeList();
     int GetCrimeNumber() {
-        iCrimeNumber = iCrimeNumber + 1;
-        return iCrimeNumber;
+        return iCrimeNumber++;
     }
     void RemoveCrimeFactionCrime(TESFaction *apFaction);
     void RemoveActorInCombatFollowerFleeTargetLists(Actor *apActor);

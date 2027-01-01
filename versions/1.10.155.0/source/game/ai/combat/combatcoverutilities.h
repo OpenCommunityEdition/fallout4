@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstset.h"
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -16,6 +17,7 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actordefshared.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
 #ifdef BETAVERSION
 class CombatCoverSearchDebugData;
 #endif
@@ -133,7 +135,7 @@ public:
     const BSNavmesh *QNavmesh() const { return hEdge.pNavMesh; }
     unsigned int QCoverKey() const { return uiCoverKey; }
     unsigned short QCoverEdgeIndex() const { return usCoverEdgeIndex; }
-    float GetLength() const { return (VertexArray[1] - VertexArray[0]).Length(); }
+    float GetLength() const { return (VertexArray[0] - VertexArray[1]).Length(); }
 protected:
     NiPoint3 VertexArray[2];  // 0x0
     BSFastNavmeshEdgeHandle hEdge;  // 0x18
@@ -195,7 +197,8 @@ public:
     CombatCoverEdgeSegment() {}
 
     bool operator==(const CombatCoverEdgeSegment &arCoverEdgeSegment) const {
-        return arCoverEdgeSegment.eCoverType == eCoverType && fOffsetArray[0] == arCoverEdgeSegment.fOffsetArray[0] && fOffsetArray[1] == arCoverEdgeSegment.fOffsetArray[1];
+        return arCoverEdgeSegment.eCoverType == eCoverType && arCoverEdgeSegment.fOffsetArray[0] == fOffsetArray[0] &&
+               arCoverEdgeSegment.fOffsetArray[1] == fOffsetArray[1];
     }
 
     bool operator!=(const CombatCoverEdgeSegment &arCoverEdgeSegment) const { return !(*this == arCoverEdgeSegment); }
@@ -363,10 +366,14 @@ public:
     void SetCoverLocation(const NiPointer<CombatCoverLocation> & arspCoverLocation);
     void ClearDebugData();
     const CombatCoverEdgeLocation & AddCoverEdgeLocation(const CombatCoverEdge & arCoverEdge, const CombatCoverEdgeSegment & arCoverEdgeSegment, float afCoverOffset);
-    const CombatCoverEdge &QCoverEdge(unsigned int auiIndex) const { return CoverEdgeArray[auiIndex]; }
-    const CombatCoverEdgeSegment &QCoverEdgeSegment(unsigned int auiIndex) const { return CoverEdgeSegmentArray[auiIndex]; }
-    const CombatCoverEdgeLocation &QCoverEdgeLocation(unsigned int auiIndex) const { return CoverEdgeLocationArray[auiIndex]; }
+    const CombatCoverEdge &QCoverEdge(unsigned int auiIndex) const { return CoverEdgeArray.GetAt(auiIndex); }
+    const CombatCoverEdgeSegment &QCoverEdgeSegment(unsigned int auiIndex) const { return CoverEdgeSegmentArray.GetAt(auiIndex); }
+    const CombatCoverEdgeLocation &QCoverEdgeLocation(unsigned int auiIndex) const { return CoverEdgeLocationArray.GetAt(auiIndex); }
     unsigned int QCoverEdgeLocationCount() const { return CoverEdgeLocationArray.QSize(); }
+#ifdef BETAVERSION
+    const NiPointer<CombatCoverSearchDebugData> &QDebugData() const { return spDebugData; }
+    void SetDebugData(CombatCoverSearchDebugData *apCoverSearchDebugData) { spDebugData = apCoverSearchDebugData; }
+#endif
     unsigned int CalculateCoverRank(const CombatCoverEdgeLocation & arCoverEdgeLocation) const;
     bool CheckCoverKey(unsigned int auiCoverKey) const { return CoverKeySet.GetIsElement(auiCoverKey); }
     void AddCoverKey(unsigned int auiCoverKey) { CoverKeySet.AddElement(auiCoverKey); }
@@ -505,8 +512,8 @@ public:
     float QAttackOffset() const { return fAttackOffset; }
     ACTOR_STANCE QActorStance() const { return eActorStance; }
     bool QActive() const { return QFlag(ACTIVE); }
-    bool HasCoverStance() const { return eActorStance - 2u <= 3u; }
-    bool QHasAttackLocation() const { return AttackLocation != CoverLocation; }
+    bool HasCoverStance() const { return IsCoverStance(eActorStance); }
+    bool QHasAttackLocation() const { return CoverLocation != AttackLocation; }
     bool QNarrowCover() const { return CoverEdgeSegment.QNarrowCover(); }
     bool QPartialCover() const { return QFlag(PARTIAL_COVER); }
     bool QPartialNarrowCover() const { return QFlag(PARTIAL_COVER) && QNarrowCover(); }
@@ -523,7 +530,7 @@ public:
     unsigned char QMinHeight() const;
     unsigned char QMaxHeight() const;
     unsigned char GetCoverHeight() const { return CoverEdge.GetCoverHeight(fCoverOffset); }
-    float GetCoverWorldHeight() const { return CoverEdge.GetLocation(0.0f).z + CoverEdge.GetCoverHeight(fCoverOffset); }
+    float GetCoverWorldHeight() const { return GetCoverEdgeLocation(fCoverOffset).z + CoverEdge.GetCoverHeight(fCoverOffset); }
     float GetHeadingDelta(const NiPoint3 &arLocation) const { return CoverEdge.GetHeadingDelta(QCurrentCoverLocation(), arLocation); }
     void Initialize(const CombatCoverSearchData & arSearchData, const NiPoint3 & arCoverLocation, const NiPoint3 & arAttackLocation, float afAttackOffset, ACTOR_STANCE aeActorStance);
     void SetCoverLocation(const NiPoint3 & arCoverLocation, float afCoverOffset) {
@@ -634,7 +641,11 @@ public:
     float GetHeuristic(const CombatNavmeshSearchNode & arNode) const;
     bool GetGoalLocation(NiPoint3 &arGoalLocation) const { return spCoverSearch->GetCoverLocation(arGoalLocation); }
     void StartSearch(CombatNavmeshSearch *) { spCoverSearch->StartedSearch(); }
+#ifdef BETAVERSION
+    void FinishSearch(CombatNavmeshSearch *) { spCoverSearch->FinishedSearch(); }
+#else
     void FinishSearch(CombatNavmeshSearch *) {}
+#endif
     void FinishPath(CombatPathBuilder *) { spCoverSearch->FinishedPath(); }
     static unsigned int GetClassType() {
         static unsigned int uiclassType = GenerateClassType("CombatPathingGoalPolicyFindCover");
@@ -704,6 +715,7 @@ public:
         COVER_RESULT eResult;  // 0x20
     };
 #ifdef BETAVERSION
+    CombatCoverSearchDebugData();
     virtual ~CombatCoverSearchDebugData();
 #endif
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
@@ -713,6 +725,30 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatCoverSearchDebugData");
         return uiclassType;
     }
+
+#ifdef BETAVERSION
+    void AddResult(const CombatNavmeshCoverEdge &arNavmeshEdge, COVER_RESULT aeResult);
+    void AddResult(const CombatCoverEdge &arCoverEdge, const CombatCoverEdgeSegment &arCoverEdgeSegment, COVER_RESULT aeResult);
+    void AddResult(const CombatCoverEdge &arCoverEdge, const CombatCoverEdgeSegment &arCoverEdgeSegment, float afCoverOffset,
+                   float afCoverOffsetSize, COVER_RESULT aeResult);
+
+    unsigned int QEdgeCount() const { return ResultArray.QSize(); }
+    const CombatCoverSearchDebugData::EdgeData &QEdgeData(unsigned int auiIndex) const { return ResultArray.GetAt(auiIndex); }
+    CombatCoverSearchDebugData::EdgeData &QEdgeData(unsigned int auiIndex) { return ResultArray[auiIndex]; }
+    void RemoveEdgeData(unsigned int auiIndex) { ResultArray.Remove(auiIndex); }
+
+    const NiPointer<CombatCoverSearch> &QCoverSearch() const { return spCoverSearch; }
+    const NiPointer<CombatPathingDebugData> &QPathingDebugData() const { return spPathingDebugData; }
+    void SetPathingDebugData(CombatPathingDebugData *apPathingDebugData);
+    const BSFixedString &QName() const;
+
+    // True if no edge was selected.
+    bool GetFailed() const {
+        return !IsInArray(ResultArray, COVER_RESULT_SELECTED,
+                          [](const CombatCoverSearchDebugData::EdgeData &arEdgeData, COVER_RESULT aeResult) { return arEdgeData.eResult == aeResult; });
+    }
+#endif
+
 protected:
     NiPointer<CombatCoverSearch> spCoverSearch;  // 0x10
     NiPointer<CombatPathingDebugData> spPathingDebugData;  // 0x18

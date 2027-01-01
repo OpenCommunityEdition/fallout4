@@ -26,6 +26,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::TextEventEx ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     TextEventEx(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -50,8 +51,12 @@ class TextEventEx : public Scaleform::GFx::AS3::InstanceTraits::fl_events::TextE
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx InstanceType;
     TextEventEx(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::TextEventEx &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[2];
 };

@@ -1,11 +1,25 @@
 #pragma once
 #include "bscore/memorydefs.h"
+#ifdef BETAVERSION
+class IMemoryStoreBase;
+#endif
 
 class IMemoryTracker;
 struct MemoryStats;
 
 class IMemoryStoreBase {
 public:
+#ifdef BETAVERSION
+    class IBlockWalker {
+    public:
+        virtual ~IBlockWalker();
+        virtual void OnWalkBegin() = 0;
+        virtual void WalkingRange(unsigned __int64, unsigned __int64) = 0;
+        virtual void WalkAllocated(IMemoryStoreBase *, const void *, unsigned __int64, unsigned __int64, bool, MEM_CONTEXT, unsigned int, unsigned int) = 0;
+        virtual void WalkFree(IMemoryStoreBase *, const void *, unsigned __int64, unsigned __int64, bool, MEM_CONTEXT, unsigned int, unsigned int, MEM_CONTEXT, unsigned int, unsigned int) = 0;
+        virtual void OnWalkEnd() = 0;
+    };
+#endif
     struct IBlockWalker;
 
     virtual ~IMemoryStoreBase();

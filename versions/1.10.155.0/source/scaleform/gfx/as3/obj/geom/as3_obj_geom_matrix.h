@@ -47,6 +47,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Matrix SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Matrix ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::MatrixTI; }
 protected:
     Matrix(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -100,8 +101,12 @@ class Matrix : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Matrix InstanceType;
     Matrix(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Matrix> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Matrix &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[6];
     static const Scaleform::GFx::AS3::ThunkInfo ti[12];

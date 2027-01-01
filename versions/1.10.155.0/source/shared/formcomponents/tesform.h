@@ -93,6 +93,17 @@ public:
 
 class TESForm : public BaseFormComponent {
 public:
+#ifdef BETAVERSION
+    class AutoWarningScope {
+        AutoWarningScope(const TESForm::AutoWarningScope &apScopeForm);
+    public:
+        AutoWarningScope(const TESForm *apScopeForm);
+        ~AutoWarningScope();
+    private:
+        TESForm::AutoWarningScope &operator=(const TESForm::AutoWarningScope &);
+        const TESForm *pLastScope;
+    };
+#endif
     struct FormSortFunc {
         int operator()(const TESForm *ap1, const TESForm *ap2) const {
             int iretval = 0;
@@ -557,3 +568,21 @@ struct SortedFormEntry {
 };
 
 }  // namespace TESFormUtils
+
+#ifdef BETAVERSION
+namespace TESFormUtils {
+
+class FormListStringBuilder {
+public:
+    FormListStringBuilder(char *apBuffer, unsigned __int64 auiBufferSize);
+    BSContainer::ForEachResult operator()(const TESForm *apForm) const;
+    void CloseString();
+    bool QFull() const;
+private:
+    char *pBuffer;
+    unsigned __int64 uiBufferSize;
+    bool bFull;
+};
+
+}  // namespace TESFormUtils
+#endif

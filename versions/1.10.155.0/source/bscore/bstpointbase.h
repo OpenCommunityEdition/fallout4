@@ -71,3 +71,18 @@ public:
 };
 
 #include "bscore/bstpointbase.inl"
+
+#ifdef BETAVERSION
+template <class T>
+class BSTPoint4Base {
+    // TODO BSTPoint4Base: DEPENDENT BSTPoint4Base(const BSTPoint4Base<T> &)
+    // TODO BSTPoint4Base: DEPENDENT BSTPoint4Base(T, T, T, T)
+    // TODO BSTPoint4Base: DEPENDENT BSTPoint4Base()
+public:
+    BSTPoint4Base<T> &operator=(const BSTPoint4Base<T> &);
+    T x;
+    T y;
+    T z;
+    T w;
+};
+#endif

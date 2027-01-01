@@ -60,6 +60,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::EventDispatcher ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher;
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener, 2, Scaleform::ArrayDefaultPolicy> ListenersArray;
     typedef Scaleform::ArrayStaticBuff<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject>, 32, 2> EventFlowArrayType;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
@@ -124,8 +125,12 @@ class EventDispatcher : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher InstanceType;
     EventDispatcher(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispatcher &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[5];
     static const Scaleform::GFx::AS3::TypeInfo * tit[16];

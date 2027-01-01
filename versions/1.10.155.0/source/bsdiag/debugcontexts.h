@@ -29,7 +29,7 @@ struct DebugContext {
 
 class DebugContextTracker {
 public:
-    static DebugContextTracker & Instance();
+    static DebugContextTracker & Instance() { return s_Instance; }
     int GetThreadIndexByThreadID(unsigned int aiThreadID) const;
     int GetCurrentThreadIndex() const;
     void SetDebugContext(unsigned int aiThreadID, DEBUG_CONTEXT context);
@@ -37,7 +37,11 @@ public:
     void SetDebugContextByThreadIndex(unsigned int auiThreadIndex, DEBUG_CONTEXT aeContext);
     DEBUG_CONTEXT GetDebugContext(unsigned int aiThreadID) const;
     DEBUG_CONTEXT GetDebugContext() const;
-    DEBUG_CONTEXT GetDebugContextByThreadIndex(unsigned int auiThreadIndex) const;
+    DEBUG_CONTEXT GetDebugContextByThreadIndex(unsigned int auiThreadIndex) const {
+        if (auiThreadIndex < 32)
+            return pDebugContextA[auiThreadIndex];
+        return DEBUG_CONTEXT_NONE;
+    }
     static DebugContext GetContextInfo(DEBUG_CONTEXT);
     static DebugContext GetInternalContextInfo(DEBUG_CONTEXT);
     static DebugContext GetUserContextInfo(DEBUG_CONTEXT aeUserContext);
@@ -51,3 +55,17 @@ private:
     DEBUG_CONTEXT pDebugContextA[32];  // 0x0
     unsigned int pThreadMapA[32];  // 0x80
 };
+
+#ifdef BETAVERSION
+class AutoDebugContext {
+public:
+    AutoDebugContext(DEBUG_CONTEXT aeContext);
+    ~AutoDebugContext();
+    void Enter(DEBUG_CONTEXT aeContext);
+    void Leave();
+private:
+    DEBUG_CONTEXT eOldContext;
+    DEBUG_CONTEXT eNewContext;
+    unsigned int iThreadIndex;
+};
+#endif

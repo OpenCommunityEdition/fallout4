@@ -4,14 +4,35 @@
 
 class hkBool;
 
-template <class T, int N>
+template <class T, T POLYNOMIAL>
 class hkCrcStreamWriter : public hkStreamWriter {
 public:
-    hkCrcStreamWriter(T);
+    hkCrcStreamWriter(T startCrc) : m_crc(~startCrc) {}
     virtual hkBool isOk() const;
-    virtual int write(const void *, int);
-    T getCrc() const;
-    static T calcPermute(T);
+
+    virtual int write(const void *buffer, int numBytes) {
+        const unsigned char *bytes = static_cast<const unsigned char *>(buffer);
+        T crc = m_crc;
+        for (int i = 0; i < numBytes; ++i) {
+            crc = calcPermute((crc ^ bytes[i]) & 0xff) ^ (crc >> 8);
+        }
+        m_crc = crc;
+        return numBytes;
+    }
+
+    T getCrc() const { return ~m_crc; }
+
+    __forceinline static T calcPermute(T value) {
+        for (int i = 0; i < 8; ++i) {
+            if (value & 1) {
+                value = (value >> 1) ^ POLYNOMIAL;
+            } else {
+                value >>= 1;
+            }
+        }
+        return value;
+    }
+
 protected:
     T m_crc;
 };
@@ -19,7 +40,7 @@ protected:
 class hkCrc32StreamWriter : public hkCrcStreamWriter<unsigned int, 3988292384> {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkCrc32StreamWriter);
-    hkCrc32StreamWriter(unsigned int);
+    hkCrc32StreamWriter(unsigned int startCrc) : hkCrcStreamWriter<unsigned int, 3988292384>(startCrc) {}
 };
 
 class hkCrc64StreamWriter : public hkCrcStreamWriter<unsigned __int64, -3932672073523589310> {

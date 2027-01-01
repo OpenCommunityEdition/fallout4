@@ -225,10 +225,7 @@ public:
     typedef ASString FROM;
 
     ConvertUnsafe(TO &to, const FROM &from) {
-        if (from.IsNull())
-            to.SetNullUnsafe();
-        else
-            to.AssignUnsafe(from);
+        to.AssignUnsafe(from);
     }
 };
 
@@ -344,7 +341,7 @@ inline void ConvertUnsafe(To &to, const From &from) {
 }
 
 template <class To, class From>
-inline void Convert(VM &vm, To &to, const From &from) {
+__forceinline void Convert(VM &vm, To &to, const From &from) {
     Impl::Coerce<From, To> tmp(vm, to, from);
 }
 
@@ -413,7 +410,7 @@ struct DefArgs6 : public DefArgs5<A0, A1, A2, A3, A4> {
 template <class R>
 class UnboxArgV0 {
 public:
-    UnboxArgV0(VM &vm, Value &result) : Vm(vm), Result(result), r(DefaultValue<R>(vm.GetStringManager())) { }
+    UnboxArgV0(VM &vm, Value &result) : Vm(vm), Result(result), r(DefaultValue<R>(GetStringManager())) { }
 
     ~UnboxArgV0() {
         if (!Vm.IsException())

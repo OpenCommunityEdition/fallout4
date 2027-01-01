@@ -5,10 +5,17 @@ inline hknpShape::hknpShape(hknpCollisionDispatchType::Enum dispatchType) {
     init(dispatchType);
 }
 
-inline hknpShape::MassConfig::MassConfig() : m_quality(QUALITY_HIGH), m_inertiaFactor(1.5f), m_massOrNegativeDensity(-1.0f) {}
+inline hknpShape::MassConfig::MassConfig() {
+    m_massOrNegativeDensity = -1.0f;
+    m_inertiaFactor = 1.5f;
+    m_quality = QUALITY_HIGH;
+}
 
-inline hknpShape::MassConfig::MassConfig(float massOrNegativeDensity, float inertiaFactor, Quality quality)
-    : m_quality(quality), m_inertiaFactor(inertiaFactor), m_massOrNegativeDensity(massOrNegativeDensity) {}
+inline hknpShape::MassConfig::MassConfig(float massOrNegativeDensity, float inertiaFactor, Quality quality) {
+    m_massOrNegativeDensity = massOrNegativeDensity;
+    m_inertiaFactor = inertiaFactor;
+    m_quality = quality;
+}
 
 inline hknpShape::MassConfig hknpShape::MassConfig::fromMass(float mass, float inertiaFactor, Quality quality) {
     return MassConfig(mass, inertiaFactor, quality);
@@ -19,10 +26,7 @@ inline hknpShape::MassConfig hknpShape::MassConfig::fromDensity(float density, f
 }
 
 inline float hknpShape::MassConfig::calcMassFromVolume(float volume) const {
-    if (m_massOrNegativeDensity < 0.0f) {
-        return -(m_massOrNegativeDensity * volume);
-    }
-    return m_massOrNegativeDensity;
+    return m_massOrNegativeDensity >= 0.0f ? m_massOrNegativeDensity : -m_massOrNegativeDensity * volume;
 }
 
 inline void hknpShape::init(hknpCollisionDispatchType::Enum dispatchType) {
@@ -81,7 +85,10 @@ inline hkResult hknpShape::getMassProperties(hkMassProperties &massPropertiesOut
 }
 
 inline hkReferencedObject *hknpShape::getProperty(unsigned short propertyKey) const {
-    return m_properties ? m_properties->accessProperty(propertyKey) : 0;
+    if (!m_properties) {
+        return 0;
+    }
+    return m_properties->accessProperty(propertyKey);
 }
 
 inline bool hknpShape::isMutable() const {

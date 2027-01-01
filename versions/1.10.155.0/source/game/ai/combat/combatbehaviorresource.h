@@ -34,8 +34,8 @@ public:
     void ForceReleaseResource(CombatBehaviorThread * apThread);
     bool ResetResource(CombatBehaviorThread * apThread);
     void FinishReset(CombatBehaviorThread * apThread);
-    CombatBehaviorThread *QCurrentThread() const { return ThreadArray.QSize() ? ThreadArray[ThreadArray.QSize() - 1].Second : 0; }
-    unsigned int QCurrentPriority() const { return ThreadArray.QSize() ? ThreadArray[ThreadArray.QSize() - 1].First : 0; }
+    CombatBehaviorThread *QCurrentThread() const { return !ThreadArray.QEmpty() ? ThreadArray.GetLast().Second : 0; }
+    unsigned int QCurrentPriority() const { return !ThreadArray.QEmpty() ? ThreadArray.GetLast().First : 0; }
     unsigned int ChangePriority(const CombatBehaviorThread & arThread, unsigned int auiPriority);
     CombatBehaviorThread * QOwner() const { return pOwner; }
     void SetOwner(CombatBehaviorThread * apThread);

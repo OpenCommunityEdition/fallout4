@@ -207,7 +207,7 @@ public:
     bool QMeshLODUseBoundScale() const { return ((static_cast<unsigned __int64>(m_uFlags) >> 32) & 1) != 0; }
     void SetMeshLODLevelChanged(bool abTF) { m_uFlags.SetBit(abTF, 0x80000000); }
     bool QMeshLODLevelChanged() const;
-    bool QMandatoryUpdate() const;
+    bool QMandatoryUpdate() const { return (QFlags() & MANDATORY_UPDATE) != 0; }
     void SetMandatoryUpdate(bool abVal) { m_uFlags.SetBit(abVal, 0x10000000); }
     bool QFirstPersonHiRes() const { return ((static_cast<unsigned __int64>(m_uFlags) >> 50) & 1) != 0; }
     void SetFirstPersonHiRes(bool abVal) { m_uFlags.SetBit(abVal, 0x4000000000000); }

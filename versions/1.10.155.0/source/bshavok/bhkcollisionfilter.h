@@ -85,8 +85,8 @@ public:
     unsigned __int64 GetCollisionFlags(COL_LAYER aeLayer) const { return iLayerFlagA[aeLayer]; }
     bool QIsTriggerVolume(COL_LAYER aeLayer) const { return (ulTriggerVolume & (1ULL << aeLayer)) != 0; }
     bool QIsSensor(COL_LAYER) const;
-    const char *GetLayerName(COL_LAYER aeLayer) const;
-    const char *GetPartName(BIPED_PART aePart) const;
+    const char *GetLayerName(COL_LAYER aeLayer) const { return LayerNameA[aeLayer].QString(); }
+    const char *GetPartName(BIPED_PART aePart) const { return BipPartNameA[aePart].QString(); }
     bool FindLayerByName(const BSFixedString &arName, COL_LAYER &areLayerValue) const;
     virtual int filterBodyPairs(const hknpWorld &world, hknpBodyIdPair *pairs, int numPairs) const;
     virtual bool isCollisionEnabled(hknpCollisionQueryType::Enum, bool, const hknpCollisionFilter::FilterInput &, const hknpCollisionFilter::FilterInput &) const;

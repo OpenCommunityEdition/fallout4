@@ -36,6 +36,9 @@ class NiAVObject;
 class NiColorA;
 class Projectile;
 #endif
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdefs.h"
+#endif
 
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
@@ -205,5 +208,31 @@ public:
     void ToggleDebug(const char * apInput, TESObjectREFR * apRef) {}
     void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const {}
     void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer) {}
+};
+#endif
+
+#ifdef BETAVERSION
+class CombatPath;
+
+class CombatDebugTaskPath : public CombatDebugTask {
+public:
+    enum FLAGS {
+        REPEAT = 1,
+        AIM,
+    };
+    bool QFlag(int aFlags) const;
+    bool QFlags(int) const;
+    void SetFlag(int, bool);
+    CombatDebugTaskPath(Actor &arActor, const NiPoint3 arLocation, unsigned int auiSpeed, const CombatFlagsT<int> &arFlags);
+    CombatDebugTaskPath();
+    virtual bool Update(TESObjectREFR &arRef);
+    virtual unsigned int GetObjectType() const;
+    static unsigned int GetClassType();
+    virtual void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer);
+protected:
+    NiPointer<CombatPath> spPath;
+    NiPoint3 PreviousLocation;
+    CombatFlagsT<int> Flags;
 };
 #endif

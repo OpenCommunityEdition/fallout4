@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
+#include "scaleform/gfx/as3/obj/as3_obj_string.h"
 #include "scaleform/gfx/as3/obj/vec/as3_obj_vec_vectorbase.h"
 
 namespace Scaleform { struct ArrayDefaultPolicy; template <class T, int U, class V> class ArrayDH; template <class T> class Pickable; template <class T> class Ptr; }
@@ -54,6 +55,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_vec::Vector_String SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_vec::Vector_String ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     Vector_String(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -64,13 +66,13 @@ public:
     void Append(const Scaleform::GFx::AS3::Instances::fl::Array &);
     void Append(unsigned int, const Scaleform::GFx::AS3::Value * const);
     void Append(const Scaleform::GFx::AS3::Instances::fl_vec::Vector_String &arVector_String) { V.Append(arVector_String.V); }
-    bool AppendCoerce(const Scaleform::GFx::AS3::Value &);
+    bool AppendCoerce(const Scaleform::GFx::AS3::Value & v) { return V.AppendCoerce(v, GetEnclosedClassTraits()); }
     void AppendCoerce(const Scaleform::GFx::AS3::Instances::fl::Array &);
-    void PushBack(Scaleform::GFx::ASStringNode *);
-    const Scaleform::GFx::AS3::ClassTraits::Traits & GetEnclosedClassTraits() const;
+    void PushBack(Scaleform::GFx::ASStringNode * v) { V.PushBack(v); }
+    const Scaleform::GFx::AS3::ClassTraits::Traits & GetEnclosedClassTraits() const { return GetVM().GetClassTraitsString(); }
     const Scaleform::GFx::AS3::ArrayBase & GetArrayBase() const { return V; }
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex) const;
+    Scaleform::GFx::AS3::AbsoluteIndex GetNextArrayIndex(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return V.GetNextArrayIndex(ind); }
     void GetNextValue(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     Scaleform::GFx::AS3::CheckResult Set(unsigned long aiValue, const Scaleform::GFx::AS3::Value &arValue, const Scaleform::GFx::AS3::ClassTraits::Traits &arTraits) {
         return V.Set(aiValue, arValue, arTraits);
@@ -141,8 +143,12 @@ class Vector_String : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_vec::Vector_String InstanceType;
     Vector_String(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_vec::Vector_String> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_vec::Vector_String &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[23];
     static const Scaleform::GFx::AS3::TypeInfo * tit[43];

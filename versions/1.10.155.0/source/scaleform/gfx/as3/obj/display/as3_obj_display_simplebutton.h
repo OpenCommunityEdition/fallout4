@@ -45,6 +45,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::SimpleButton SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::SimpleButton ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     SimpleButton(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -103,8 +104,12 @@ class SimpleButton : public Scaleform::GFx::AS3::InstanceTraits::fl_display::Int
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::SimpleButton InstanceType;
     SimpleButton(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::SimpleButton> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::SimpleButton> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::SimpleButton> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::SimpleButton> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::SimpleButton &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[16];
     static const Scaleform::GFx::AS3::TypeInfo * tit[24];

@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bspointerhandle.h"
@@ -15,6 +16,9 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/character/bgsequipindex.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\combat\\CombatAimController.h"
 #ifdef BETAVERSION
 class BSGeometryConstructor;
 class CombatDebugText;
@@ -165,9 +169,9 @@ public:
     }
 
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetTargetHandle() const {
-        if (hTarget)
-            return hTarget;
-        return pCombatController ? pCombatController->QTargetHandle() : BSPointerHandle<Actor>(BSUntypedPointerHandle<>::hNull);
+        return hTarget ? hTarget
+                       : BSPointerHandle<TESObjectREFR>(pCombatController ? pCombatController->QTargetHandle()
+                                                                          : BSPointerHandle<Actor>(BSUntypedPointerHandle<>::hNull));
     }
 
     bool IsCombatTarget() const { return !hTarget || (pCombatController && pCombatController->QTargetHandle() == hTarget); }
@@ -197,7 +201,10 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAimController");
         return uiclassType;
     }
-    static unsigned int CalculateOwnerID(TESForm *apForm, unsigned int auiID) { return (apForm ? apForm->GetFormID() << 8 : 0) | auiID; }
+    static unsigned int CalculateOwnerID(TESForm *apForm, unsigned int auiID) {
+        BSASSERT(142, auiID < 255, "Invalid ID calculating for CombatAimController");
+        return (apForm ? apForm->GetFormID() << 8 : 0) | auiID;
+    }
 protected:
     CombatController * pCombatController;  // 0x10
     NiPoint3 AimLocation;  // 0x18
@@ -403,6 +410,35 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatProjectileDebugData");
         return uiclassType;
     }
+
+#ifdef BETAVERSION
+    void AddProjectile(Actor *apAttacker, Projectile *apProjectile);
+    float GetHitPercent() const;
+
+    unsigned int QProjectileCount() const { return ProjectileArray.QSize(); }
+    const CombatProjectileDebugData::ProjectileData *QProjectileData(unsigned int auiIndex) const { return ProjectileArray.GetAt(auiIndex); }
+    BSPointerHandle<TESObjectREFR> QTarget() const { return hTarget; }
+    const NiPoint3 &QAttackerLocation() const { return AttackerLocation; }
+    const NiPoint3 &QAttackerRotation() const { return AttackerRotation; }
+    const NiPoint2 &QAttackerAimAngles() const { return AttackerAimAngles; }
+    const NiPoint3 &QAnticipatedAttackerLocation() const { return AnticipatedAttackerLocation; }
+    const NiPoint3 &QAnticipatedFireLocation() const { return AnticipatedFireLocation; }
+    const NiPoint3 &QAnticipatedAttackerRotation() const { return AnticipatedAttackerRotation; }
+    const NiPoint2 &QAnticipatedAttackerAimAngles() const { return AnticipatedAttackerAimAngles; }
+    const NiPoint3 &QActualAttackerLocation() const { return ActualAttackerLocation; }
+    const NiPoint3 &QActualFireLocation() const { return ActualFireLocation; }
+    const NiPoint3 &QActualAttackerRotation() const { return ActualAttackerRotation; }
+    const NiPoint2 &QActualAttackerAimAngles() const { return ActualAttackerAimAngles; }
+    const NiPoint3 &QTargetLocation() const { return TargetLocation; }
+    const NiPoint3 &QAnticipatedTargetLocation() const { return AnticipatedTargetLocation; }
+    const NiPoint3 &QActualTargetLocation() const { return ActualTargetLocation; }
+    float QAnticipatedFireTime() const { return fAnticipatedFireTime; }
+    float QAnticipatedImpactTime() const { return fAnticipatedImpactTime; }
+    float QActualFireTime() const { return fActualFireTime; }
+    float QActualImpactTime() const { return fActualImpactTime; }
+    AITimeStamp QTimeStamp() const { return fTimeStamp; }
+#endif
+
 protected:
     BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator> ProjectileArray;  // 0x10
     NiPoint3 AttackerLocation;  // 0x28

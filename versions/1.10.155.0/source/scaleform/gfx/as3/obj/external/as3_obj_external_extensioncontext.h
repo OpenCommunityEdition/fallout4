@@ -34,6 +34,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_external::ExtensionContext ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     ExtensionContext(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -62,8 +63,12 @@ class ExtensionContext : public Scaleform::GFx::AS3::InstanceTraits::fl_events::
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext InstanceType;
     ExtensionContext(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_external::ExtensionContext> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_external::ExtensionContext &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[4];
     static const Scaleform::GFx::AS3::TypeInfo * tit[6];

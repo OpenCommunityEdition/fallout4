@@ -371,9 +371,15 @@ private:
 
 }  // namespace ClassTraits
 
+inline VM &Object::GetVM() const { return GetTraits().GetVM(); }
+
 inline const Scaleform::GFx::AS3::SlotInfo * Object::FindFixedSlot(const Scaleform::GFx::AS3::Multiname & mn, unsigned __int64 & index) {
     return AS3::FindFixedSlot(GetTraits().GetVM(), GetTraits(), mn, index, this);
 }
+
+inline const ClassTraits::Traits &Class::GetClassTraits() const { return static_cast<const ClassTraits::Traits &>(GetTraits()); }
+
+inline ClassTraits::Traits &Class::GetClassTraits() { return static_cast<ClassTraits::Traits &>(GetTraits()); }
 
 }  // namespace AS3
 

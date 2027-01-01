@@ -35,6 +35,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::Font SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::Font ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::Font TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_text::Font;
 protected:
     virtual bool CreateLibraryObject();
 public:
@@ -70,8 +71,12 @@ class Font : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::Font InstanceType;
     Font(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_text::Font> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_text::Font &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::Font> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_text::Font &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_text::Font> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_text::Font &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::Font> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_text::Font &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[4];
     static const Scaleform::GFx::AS3::TypeInfo * tit[5];

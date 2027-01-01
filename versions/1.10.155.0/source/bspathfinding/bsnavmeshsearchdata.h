@@ -59,3 +59,13 @@ struct BSPathSmootherPOVDebugData {
     BSTArray<BSPathSmootherPOVDebugArcTest, BSTArrayHeapAllocator> Arcs;
 };
 #endif
+
+#ifdef BETAVERSION
+class BSNavmeshInfo;
+
+struct BSNavmeshInfoSearchDebugData {
+    const BSNavmeshInfo *pInfo;
+    float fCost;
+    float fHeuristic;
+};
+#endif

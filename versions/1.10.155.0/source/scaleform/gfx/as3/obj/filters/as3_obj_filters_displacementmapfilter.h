@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.h"
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.h"
 
 namespace Scaleform { template <class T> class Pickable; }
@@ -50,6 +51,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::DisplacementMapFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     DisplacementMapFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -109,8 +111,12 @@ class DisplacementMapFilter : public Scaleform::GFx::AS3::InstanceTraits::fl_fil
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter InstanceType;
     DisplacementMapFilter(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::DisplacementMapFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::DisplacementMapFilter &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[19];
     static const Scaleform::GFx::AS3::TypeInfo * tit[28];

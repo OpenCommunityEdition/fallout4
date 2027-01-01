@@ -33,6 +33,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::StageOrientationEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     StageOrientationEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -65,8 +66,12 @@ class StageOrientationEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_eve
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent InstanceType;
     StageOrientationEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::StageOrientationEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[4];
     static const Scaleform::GFx::AS3::TypeInfo * tit[4];

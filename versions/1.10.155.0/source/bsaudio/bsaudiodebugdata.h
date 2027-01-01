@@ -42,9 +42,9 @@ public:
     void Reset();
     void SetReady();
     void AddSound(BSGameSound &arSnd);
-    const BSTArray<BSAudioDebugDataEntry, BSTArrayHeapAllocator> &QSoundArray() const;
-    BSAudioDebug::DATA_COLLECT_TYPE QDataType() const;
-    void SetDataType(BSAudioDebug::DATA_COLLECT_TYPE aeType);
+    const BSTArray<BSAudioDebugDataEntry, BSTArrayHeapAllocator> &QSoundArray() const { return SoundArray; }
+    BSAudioDebug::DATA_COLLECT_TYPE QDataType() const { return eDataType; }
+    void SetDataType(BSAudioDebug::DATA_COLLECT_TYPE aeType) { eDataType = aeType; }
 protected:
     BSTArray<BSAudioDebugDataEntry, BSTArrayHeapAllocator> SoundArray;
     BSSpinLock DataReadyLock;
@@ -54,7 +54,7 @@ protected:
 
 class DebugDataCollector {
 public:
-    DebugDataCollector(BSAudioDebugData *apData);
+    DebugDataCollector(BSAudioDebugData *apData) : pDebugData(apData) {}
     BSContainer::ForEachResult operator()(BSGameSound *apSnd);
     BSContainer::ForEachResult operator()(unsigned int, BSGameSound *);
 protected:

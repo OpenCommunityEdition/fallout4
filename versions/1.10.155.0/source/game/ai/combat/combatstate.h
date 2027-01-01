@@ -142,7 +142,7 @@ public:
     const BGSWorldLocation & GetUnreachableTargetLocation(Actor * apTarget) const;
     float GetUnreachableTargetTime(Actor * apTarget) const;
     unsigned int QUnreachableTargetCount() const { return UnreachableTargetArray.QSize(); }
-    const CombatUnreachableTarget &QUnreachableTarget(unsigned int auiIndex) const { return UnreachableTargetArray[auiIndex]; }
+    const CombatUnreachableTarget &QUnreachableTarget(unsigned int auiIndex) const { return UnreachableTargetArray.GetAt(auiIndex); }
     void RemoveUnreachableTarget(unsigned int auiIndex) { UnreachableTargetArray.Remove(auiIndex); }
 
     void AddUnreachableTarget(Actor *apTarget, const BGSWorldLocation &arTargetWorldLoc, float afDistance) {

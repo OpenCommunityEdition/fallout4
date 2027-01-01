@@ -51,3 +51,38 @@ protected:
 //
 //     UI_DEBUG_CALCULATION(spPickRef, [&]() { return TESObjectREFRPtr(hPickRef()); });
 #define UI_DEBUG_CALCULATION(name, ...) auto name = ConstructCachedCalculation(__VA_ARGS__)
+
+#ifdef BETAVERSION
+namespace nsUIDebug {
+
+template <class T>
+class DebugStringMaker : public BSStaticStringT<384> {
+public:
+    DebugStringMaker(const T &arVar);
+private:
+    void ValueToString(const T &arVar);
+};
+
+}  // namespace nsUIDebug
+#endif
+
+#ifdef BETAVERSION
+struct BSTObjectArenaHeapAlloc;
+
+namespace nsUIDebug {
+
+template <class T, class U>
+class CalculationLogger {
+    // TODO typedef DEPENDENT ValueType
+public:
+    CalculationLogger(const T &aFunctor, const char *apVarName, BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> &arLogStrings);
+    // TODO operator(): DEPENDENT &operator()()
+private:
+    BSTCachedCalculation<T> EvaluatorInstance;
+    BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> *pLogger;
+    const char *pVarName;
+    const char *pExpression;
+};
+
+}  // namespace nsUIDebug
+#endif

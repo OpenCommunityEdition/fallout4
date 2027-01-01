@@ -18,7 +18,7 @@ public:
     ~BSPSysDebugTextManager();
     static void Initialize();
     static void Shutdown();
-    static BSPSysDebugTextManager *GetManager();
+    static BSPSysDebugTextManager *GetManager() { return pInstance; }
     void RegisterParticleSystem(NiParticleSystem *);
     void ClearActiveParticleSystems();
     void GetDebugInfo(BSPSysDebugTextManager::DebugInfo &apInfo);

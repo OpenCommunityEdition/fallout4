@@ -24,6 +24,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::AVM1Movie ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     AVM1Movie(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -41,8 +42,12 @@ class AVM1Movie : public Scaleform::GFx::AS3::InstanceTraits::fl_display::Displa
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie InstanceType;
     AVM1Movie(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::AVM1Movie> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::AVM1Movie &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
 };
 

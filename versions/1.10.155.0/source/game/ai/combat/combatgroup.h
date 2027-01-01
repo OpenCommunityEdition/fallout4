@@ -53,9 +53,9 @@ public:
         UPDATE_DPS = 1,
     };
     CombatActor() : Flags(0) {}
-    CombatActor(Actor *apActor)
-        : hActor(BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(apActor)), fWeightedDPS(-1.0f), fCombatStrength(-1.0f),
-                 Flags(0) {}
+    CombatActor(Actor *apActor) : fWeightedDPS(-1.0f), fCombatStrength(-1.0f), Flags(0) {
+        hActor = BSPointerHandleManagerInterface<Actor, HandleManager>::GetHandle(apActor);
+    }
     bool QFlag(int aFlags) const { return Flags.Check(aFlags); }
     bool QFlags(int aFlags) const { return Flags.CheckAll(aFlags); }
     void SetFlag(int aFlags, bool abValue) { Flags.Set(aFlags, abValue); }
@@ -129,8 +129,8 @@ public:
     void SetLost(bool abValue);
     // A target that is lost or hides well is not detected, whatever its level.
     int GetDetectionLevel() const {
-        int ilevel = DetectionLevel.QVisualDetectionLevel();
-        return ilevel > 0 && (fStealthPoints > 0.0f || QFlag(LOST)) ? 0 : ilevel;
+        short slevel = DetectionLevel.QVisualDetectionLevel();
+        return slevel > 0 && (fStealthPoints > 0.0f || QFlag(LOST)) ? 0 : slevel;
     }
     bool QIdentified() const { return fLastDetectedTimeStamp != -FLT_MAX; }
     bool QHostile() const { return fLastAttackTimeStamp != -FLT_MAX; }
@@ -221,7 +221,7 @@ public:
     CombatSearchLocation::PRIORITY GetPriority() const;
     // The time of an investigated location is the end of time, and that of an invalid one its beginning.
     void SetInvestigated() { fTimeStamp = FLT_MAX; }
-    bool QInvestigated() const { return fTimeStamp >= FLT_MAX; }
+    bool QInvestigated() const { return fTimeStamp == FLT_MAX; }
     void SetInvalid() { fTimeStamp = -FLT_MAX; }
     bool QValid() const { return fTimeStamp > -FLT_MAX && fTimeStamp < FLT_MAX; }
     void DisplayDebugText(const CombatDebugText &arDebugText) const;
@@ -411,7 +411,7 @@ public:
     const CombatTarget *GetCombatTargetForActor(Actor *apActor) const;
     CombatTarget *GetCombatTargetForActor(BSPointerHandle<Actor> apActor);
     CombatTarget *GetCombatTargetForActor(Actor *apActor);
-    const CombatTarget *GetCombatTarget(unsigned int auiIndex) const { return &TargetArray.GetAt(auiIndex); }
+    const CombatTarget *GetCombatTarget(unsigned int auiIndex) const { return &TargetArray[auiIndex]; }
     CombatTarget *GetCombatTarget(unsigned int auiIndex) { return &TargetArray[auiIndex]; }
     const BSTSmartPointer<BSPathingLOSGridMap> &GetSearchLOSGridMap() const {
         return spPathingLOSGridMap;
@@ -426,7 +426,7 @@ public:
     void ClearSearch();
     void SetSearchingMember(Actor *apMember);
     BSPointerHandle<Actor> GetSearchingMember() const;
-    bool IsMemberSearching() const { return hSearchingMember; }
+    bool IsMemberSearching() const { return hSearchingMember != 0; }
     bool IsSearching() const { return uiSearchCount > 0; }
     bool FindSearchLocation(Actor *apMember, unsigned int auiMinPriority, CombatSearchLocation &arSearchLocation, float afMinTime,
                             float afMaxTime) const;
@@ -535,7 +535,7 @@ private:
     const CombatMember *GetCombatMemberForActor(Actor *apActor) const;
     CombatMember *GetCombatMemberForActor(BSPointerHandle<Actor> apActor);
     CombatMember *GetCombatMemberForActor(Actor *apActor);
-    const CombatMember *GetCombatMember(unsigned int auiIndex) const { return &MemberArray.GetAt(auiIndex); }
+    const CombatMember *GetCombatMember(unsigned int auiIndex) const { return &MemberArray[auiIndex]; }
     CombatMember *GetCombatMember(unsigned int auiIndex) { return &MemberArray[auiIndex]; }
     bool CheckRemoveCombatTarget(CombatTarget *apCombatTarget) const;
     bool IsTargetValid(Actor *apTarget) const;

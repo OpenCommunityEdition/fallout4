@@ -256,3 +256,20 @@ inline MemoryManager &MemoryManager::Instance() {
 
 #include "bscore/newoverloads.h"
 #include "bscore/win32/bsmemoryutility_win32.inl"
+
+#ifdef BETAVERSION
+class IMemoryStoreBase;
+
+namespace MemoryManagement {
+
+struct TrackExternalStoreEntry {
+    TrackExternalStoreEntry(IMemoryStoreBase *apStore);
+    TrackExternalStoreEntry();
+    ~TrackExternalStoreEntry();
+    IMemoryStoreBase *pStore;
+private:
+    MemoryManagement::TrackExternalStoreEntry *pNext;
+};
+
+}  // namespace MemoryManagement
+#endif

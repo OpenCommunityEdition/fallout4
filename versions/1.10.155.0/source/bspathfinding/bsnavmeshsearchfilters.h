@@ -55,7 +55,9 @@ private:
 public:
     NavmeshSearchDistFromCenterFilter(const NiPoint3 &arCenter, float afRadius) : rCenter(arCenter), fSqrRadius(afRadius * afRadius) {}
     bool CanCrossEdge(const NavmeshSearchTraversalData &arTraversalData, float &) {
-        return fSqrRadius > 0.0f ? (arTraversalData.ToNodeCenter - rCenter).SqrLength() <= fSqrRadius : true;
+        if (fSqrRadius > 0.0f)
+            return (arTraversalData.ToNodeCenter - rCenter).SqrLength() <= fSqrRadius;
+        return true;
     }
 private:
     const NavmeshSearchDistFromCenterFilter & operator=(const NavmeshSearchDistFromCenterFilter &);

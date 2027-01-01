@@ -1,10 +1,14 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bspathfinding/imovementstate.h"
 #include "game/ai/actordef.h"
 #include "game/gameenums.h"
 #include "shared/ai/actordefshared.h"
 #include "shared/misc/enums.h"
 #include "shared/sharedenums.h"
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\ai\\ActorState.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -48,6 +52,7 @@ public:
     KNOCK_STATE_ENUM GetKnockState() const { return static_cast<KNOCK_STATE_ENUM>(nKnockState); }
 
     bool SetMeleeAttackState(ATTACK_STATE_ENUM aeState) {
+        BSASSERT(55, nMeleeAttackState <= ATTACK_STATE_MELEE_END, "Setting invalid melee attack state");
         nMeleeAttackState = aeState;
         return true;
     }

@@ -31,6 +31,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_accessibility::AccessibilityProperties ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_accessibility::AccessibilityPropertiesTI; }
 protected:
     AccessibilityProperties(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -55,8 +56,12 @@ class AccessibilityProperties : public Scaleform::GFx::AS3::InstanceTraits::fl::
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties InstanceType;
     AccessibilityProperties(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_accessibility::AccessibilityProperties> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[6];
 };

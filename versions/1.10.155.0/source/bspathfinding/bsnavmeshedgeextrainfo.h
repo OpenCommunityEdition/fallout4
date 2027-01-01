@@ -10,7 +10,7 @@ struct BSNavmeshEdgeExtraInfo;
 
 struct BSNavmeshEdgeExtraInfo {
     BSNavmeshEdgeExtraInfo(const BSNavmeshEdgeExtraInfo & aInfo) : eType(aInfo.eType), Portal(aInfo.Portal) {}
-    BSNavmeshEdgeExtraInfo() : eType(static_cast<EDGE_EXTRA_INFO_TYPE>(-1)) {}
+    BSNavmeshEdgeExtraInfo() { eType = static_cast<EDGE_EXTRA_INFO_TYPE>(-1); }
     BSNavmeshEdgeExtraInfo & operator=(const BSNavmeshEdgeExtraInfo & aInfo) {
         eType = aInfo.eType;
         Portal.OtherMeshID = aInfo.Portal.OtherMeshID;

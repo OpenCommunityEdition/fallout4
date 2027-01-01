@@ -38,10 +38,11 @@ inline void hknpConvexShape::calcAabbNoRadius(hkAabb &aabbOut) const {
     const hkcdVertex *verts = m_vertices.begin();
     const int numVertices = m_vertices.getSize();
     for (int i = 0; i < numVertices; i += 4) {
-        aabb.includePoint(verts[i]);
-        aabb.includePoint(verts[i + 1]);
-        aabb.includePoint(verts[i + 2]);
-        aabb.includePoint(verts[i + 3]);
+        aabb.includePoint(verts[0]);
+        aabb.includePoint(verts[1]);
+        aabb.includePoint(verts[2]);
+        aabb.includePoint(verts[3]);
+        verts += 4;
     }
     aabbOut = aabb;
 }
@@ -53,7 +54,8 @@ inline void hknpConvexShape::calcAabbNoRadius(const hkTransformf &transform, hkA
     const int numVertices = m_vertices.getSize();
     for (int i = 0; i < numVertices; i += 4) {
         hkMxVectorf<4> vertsMx;
-        vertsMx.moveLoad(verts + i);
+        vertsMx.moveLoad(verts);
+        verts += 4;
         hkMxVectorf<4> positions;
         hkMxVectorUtil::rotateDirection(reinterpret_cast<const hkMxVectorf<4> &>(transform), vertsMx, positions);
         aabb.includePoint(positions.getVector<0>());
@@ -68,12 +70,9 @@ inline void hknpConvexShape::calcAabbNoRadius(const hkTransformf &transform, hkA
 
 // At most three vertices; where there are fewer, the others are the vertex 0.
 inline void hknpConvexShape::convertVertexIdsToVertices(const unsigned char *ids, int numIds, hkcdVertex *verticesOut) const {
-    static const unsigned char masks[] = {0, 0, 0, 0xFF, 0xFF, 0xFF};
+    static const unsigned char mask[] = {0, 0, 0, 0xFF, 0xFF, 0xFF};
     const hkcdVertex *vertices = m_vertices.begin();
-    const int id0 = ids[0];
-    const int id1 = ids[1] & masks[numIds + 1];
-    const int id2 = ids[2] & masks[numIds];
-    verticesOut[0] = vertices[id0];
-    verticesOut[1] = vertices[id1];
-    verticesOut[2] = vertices[id2];
+    verticesOut[0].assign(vertices[ids[0]]);
+    verticesOut[1].assign(vertices[ids[1] & mask[numIds + 1]]);
+    verticesOut[2].assign(vertices[ids[2] & mask[numIds]]);
 }

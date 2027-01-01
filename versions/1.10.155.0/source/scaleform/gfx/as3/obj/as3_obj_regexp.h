@@ -40,6 +40,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::RegExp SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::RegExp ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::RegExp TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::RegExp;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     RegExp(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -96,8 +97,12 @@ class RegExp : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl::RegExp InstanceType;
     RegExp(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::RegExp> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::RegExp &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::RegExp> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::RegExp &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::RegExp> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::RegExp &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::RegExp> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::RegExp &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[10];
     static const Scaleform::GFx::AS3::TypeInfo * tit[13];

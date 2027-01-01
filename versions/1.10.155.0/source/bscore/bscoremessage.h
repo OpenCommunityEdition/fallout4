@@ -71,14 +71,20 @@ struct Event {
 private:
     Event(const BSCoreMessage::Event &);
 public:
-    Event(BSCoreMessage::MessageEventType aeType, const char *apMessage);
+    Event(BSCoreMessage::MessageEventType aeType, const char *apMessage) :
+        eType(aeType),
+        pMessage(apMessage) {
+        ParamA[0].ui = 0;
+        ParamA[1].ui = 0;
+        ParamA[2].ui = 0;
+    }
     void SetParam(unsigned int auiIndex, const void *apValue);
-    void SetParam(unsigned int auiIndex, unsigned __int64 apValue);
+    void SetParam(unsigned int auiIndex, unsigned __int64 apValue) { ParamA[auiIndex].ui = apValue; }
     BSCoreMessage::MessageEventType QType() const { return eType; }
     const char *QMessage() const { return pMessage; }
-    void SetMessage(const char *apMessage);
-    unsigned __int64 QParam(unsigned int auiIndex) const;
-    const void *QParamAsVP(unsigned int auiIndex) const;
+    void SetMessage(const char *apMessage) { pMessage = apMessage; }
+    unsigned __int64 QParam(unsigned int auiIndex) const { return ParamA[auiIndex].ui; }
+    const void *QParamAsVP(unsigned int auiIndex) const { return reinterpret_cast<const void *>(ParamA[auiIndex].ui); }
 private:
     BSCoreMessage::Event &operator=(const BSCoreMessage::Event &);
     const BSCoreMessage::MessageEventType eType;

@@ -14,7 +14,7 @@ struct MovementHandlerAgentUpdateDataSmallDelta;
 class MovementHandlerAgentStorePlannerOutput : public MovementHandlerAgent, public IMovementQueryDesiredDeltas {
 public:
     struct StateData {
-        StateData();
+        StateData() : Angle(NiPoint3::ZERO) {}
         MovementVector Translation;  // 0x0
         NiPoint3 Angle;  // 0x20
     };

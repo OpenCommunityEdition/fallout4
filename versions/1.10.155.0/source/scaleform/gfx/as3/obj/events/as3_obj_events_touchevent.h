@@ -63,6 +63,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::TouchEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_events::TouchEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     TouchEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -168,8 +169,12 @@ class TouchEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Event 
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_events::TouchEvent InstanceType;
     TouchEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::TouchEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TouchEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_events::TouchEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TouchEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[33];
     static const Scaleform::GFx::AS3::TypeInfo * tit[47];

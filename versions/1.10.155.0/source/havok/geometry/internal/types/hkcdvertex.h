@@ -10,7 +10,7 @@ public:
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkcdVertex);
     char operator==(const hkTrait::TraitBool<1> &) const;
     const hkcdVertex &operator=(const hkcdVertex &p) {
-        m_quad = p.m_quad;
+        assign(p);
         return *this;
     }
     void assign(const hkVector4f &p) { m_quad = p.m_quad; }

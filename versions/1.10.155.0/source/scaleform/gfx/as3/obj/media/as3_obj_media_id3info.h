@@ -25,6 +25,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::ID3Info SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_media::ID3Info ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     ID3Info(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -50,8 +51,12 @@ class ID3Info : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_media::ID3Info InstanceType;
     ID3Info(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::ID3Info> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::ID3Info> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_media::ID3Info> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_media::ID3Info> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_media::ID3Info &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[7];
 };

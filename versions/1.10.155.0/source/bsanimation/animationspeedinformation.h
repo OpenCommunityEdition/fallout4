@@ -121,7 +121,7 @@ public:
         return GetOptimalSpeedsForDirectionImpl(afDirectionC, arOptimalSpeedA);
     }
 
-    const BSFixedString & GetContourType() const;
+    const BSFixedString & GetContourType() const { return GetContourTypeImpl(); }
     const BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & QDirectionMin() const { return DirectionMinA; }
     const BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> & QDirectionMax() const { return DirectionMaxA; }
     float QMoveStopDistanceSpeedFactor() const { return fMoveStopDistanceSpeedFactor; }

@@ -11,7 +11,7 @@ namespace BSNodeVisualization {
 
 class Devisualizer {
 public:
-    Devisualizer();
+    Devisualizer() {}
     static void Run(NiAVObject *apObject);
     BSVisit::BSVisitControl operator()(NiAVObject *apObj);
 };
@@ -63,7 +63,7 @@ private:
 class MatchingNodeVisualizer : public BSNodeVisualization::Visualizer {
 public:
     MatchingNodeVisualizer(const char *apString, float afScale);
-    unsigned int QCount() const;
+    unsigned int QCount() const { return uiCount; }
 private:
     virtual bool TestNode(NiNode *apNode) const;
     const char *pString;

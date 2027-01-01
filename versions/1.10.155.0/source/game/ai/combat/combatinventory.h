@@ -154,7 +154,7 @@ public:
     CombatInventoryItem * GetItem(const BGSObjectInstance & arItem) const;
 
     CombatInventoryItem *GetItem(CombatInventoryItem::CATEGORY aeCategory, unsigned int auiIndex) const {
-        return auiIndex < InventoryArray[aeCategory].QSize() ? InventoryArray[aeCategory][auiIndex] : NiPointer<CombatInventoryItem>();
+        return InventoryArray[aeCategory].QSize() > auiIndex ? InventoryArray[aeCategory][auiIndex] : NiPointer<CombatInventoryItem>();
     }
 
     bool HasItem(const BGSObjectInstance & arItem) const;

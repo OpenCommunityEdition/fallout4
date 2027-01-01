@@ -43,7 +43,7 @@ public:
     }
 
     AITimeStamp QShouldAttackTargetTimeStamp() const { return fShouldAttackTargetTimeStamp; }
-    bool QShouldAttackTarget() const { return (iFlags >> 2) & 1; }
+    bool QShouldAttackTarget() const { return (iFlags & 4) ? true : false; }
 
     void SetShouldAttackTarget(bool abValue) {
         fShouldAttackTargetTimeStamp = AITimer::QTimer();

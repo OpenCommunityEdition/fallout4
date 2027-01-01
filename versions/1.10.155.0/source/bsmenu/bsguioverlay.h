@@ -23,39 +23,39 @@ public:
         BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > Dimensions;  // 0x8
     };
     virtual ~BSGUIOverlay();
-    virtual void Update();
-    virtual void ProcessInput(const IDEvent &);
-    virtual void ProcessInput(const BSFixedString &);
-    virtual void ProcessInput(char);
-    virtual void NotifyMenuMode(bool);
-    virtual void SetUserData(void *);
+    virtual void Update() {}
+    virtual void ProcessInput(const IDEvent &) {}
+    virtual void ProcessInput(const BSFixedString &) {}
+    virtual void ProcessInput(char) {}
+    virtual void NotifyMenuMode(bool) {}
+    virtual void SetUserData(void *) {}
 protected:
-    virtual void DoSetPosition();
-    virtual void DoSetDimensions();
-    virtual void DoSetFocus(bool);
+    virtual void DoSetPosition() {}
+    virtual void DoSetDimensions() {}
+    virtual void DoSetFocus(bool) {}
 public:
-    const BSOverlayRenderInfo * QRenderInfo() const;
+    const BSOverlayRenderInfo * QRenderInfo() const { return pRenderInfo; }
     bool Show(BSOverlayRenderInfo & arRenderInfo);
-    bool QShown() const;
+    bool QShown() const { return bShown; }
     bool UpdateVisibility();
-    bool QRequiresVisibilityUpdate() const;
+    bool QRequiresVisibilityUpdate() const { return bUpdateVisibility; }
     bool Hide();
     void SetShowInstanceName(bool abTF);
     bool GetOverlayObj(Scaleform::GFx::Value & arOverlayObj) const;
     bool IsOverlayObjectValid() const;
     void SetOverlayObj(Scaleform::GFx::Value & arOverlayObj);
-    const BSGUIOverlay::Info & QInfo() const;
+    const BSGUIOverlay::Info & QInfo() const { return OverlayInfo; }
     void SetInfo(const BSGUIOverlay::Info & arInfo);
     void SetPosition(const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arPosition);
     void SetDimensions(const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arDimensions);
-    const char * QName() const;
-    const char * QType() const;
+    const char * QName() const { return Name.QString(); }
+    const char * QType() const { return pType; }
     void SetID(unsigned int auiInstance);
     BSGUIWidget * AddWidget(const BSFixedString & arWidgetType, const BSGUIWidget::Info & arInfo);
     void RemoveWidget(BSGUIWidget * apWidget);
     void RemoveAllWidgets();
     void SetFocus(bool abHasFocus);
-    bool QHasFocus() const;
+    bool QHasFocus() const { return bHasFocus; }
 protected:
     BSGUIOverlay(const char * apType);
 private:

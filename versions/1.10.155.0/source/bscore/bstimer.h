@@ -10,7 +10,7 @@ public:
     float QDeltaSeconds() const { return fDelta; }
     float GetTimeSeconds() const { return uiLastTime * 0.001f; }
     unsigned __int64 QTimeMS() const { return uiLastTime; }
-    unsigned __int64 QStartTimeMS() const;
+    unsigned __int64 QStartTimeMS() const { return uiFirstTime; }
     void ClampAt(unsigned int aiClamp) { fClamp = aiClamp ? 1000.0f / aiClamp : 0.0f; }
     bool QEnabled() const { return uiDisableCounter == 0; }
     void SetGlobalTimeMultiplier(float afMult, bool abNow);

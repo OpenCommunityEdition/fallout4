@@ -187,4 +187,17 @@ protected:
     bool bKeptBones;
 };
 
+template <class Functor>
+bool ForEachParent(NiAVObject *apObject, const Functor &arFunc) {
+    bool bresult = false;
+    const Parents *pparents = Parents::Find(apObject);
+    if (pparents) {
+        pparents->ForEach([=](const BSTSmartPointer<Parent, BSTSmartPointerIntrusiveRefCount> &aspParent) -> BSContainer::ForEachResult {
+            return arFunc(aspParent);
+        });
+        bresult = true;
+    }
+    return bresult;
+}
+
 }  // namespace BSConnectPoint

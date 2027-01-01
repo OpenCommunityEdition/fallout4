@@ -24,13 +24,11 @@
         new BSScript::NativeLatentFunction##N<BSScript::StaticFunctionTag, __VA_ARGS__>(#NAME, #OBJECT, latentST_##OBJECT##_##NAME, apVM))
 
 #define BIND_INLINE_IMPL(N, KIND, CLASS, SELF, OBJECT, NAME, TYPES, PARAMS, ...)                                                           \
-    {                                                                                                                                      \
-        struct KIND##_##OBJECT##_##NAME {                                                                                                  \
-            static BIND_FIRST TYPES OBJECT##_##NAME(BSScript::IVirtualMachine *, unsigned int, SELF BIND_UNWRAP PARAMS) { __VA_ARGS__; }   \
-        };                                                                                                                                 \
-        apVM->BindNativeMethod(                                                                                                            \
-            new BSScript::NativeFunction##N<CLASS, BIND_UNWRAP TYPES>(#NAME, #OBJECT, KIND##_##OBJECT##_##NAME::OBJECT##_##NAME, apVM));   \
-    }
+    struct KIND##_##OBJECT##_##NAME {                                                                                                      \
+        static BIND_FIRST TYPES OBJECT##_##NAME(BSScript::IVirtualMachine *, unsigned int, SELF BIND_UNWRAP PARAMS) { __VA_ARGS__; }       \
+    };                                                                                                                                     \
+    apVM->BindNativeMethod(                                                                                                                \
+        new BSScript::NativeFunction##N<CLASS, BIND_UNWRAP TYPES>(#NAME, #OBJECT, KIND##_##OBJECT##_##NAME::OBJECT##_##NAME, apVM))
 
 #define BIND_UNWRAP(...) __VA_ARGS__
 #define BIND_FIRST(FIRST, ...) FIRST

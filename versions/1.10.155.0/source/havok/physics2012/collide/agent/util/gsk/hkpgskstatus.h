@@ -1,0 +1,9 @@
+#pragma once
+
+enum hkpGskStatus {
+    HK_GSK_OK,
+    HK_GSK_PD_HEURISTIC_SAMPLING,
+    HK_GSK_PD_OUT_OF_MEMORY,
+    HK_GSK_PD_UNSOLVABLE,
+    HK_GSK_PENETRATING,
+};

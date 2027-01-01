@@ -79,6 +79,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::Socket SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::Socket ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     Socket(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -201,8 +202,12 @@ class Socket : public Scaleform::GFx::AS3::InstanceTraits::fl_events::EventDispa
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::Socket InstanceType;
     Socket(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::Socket> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::Socket> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::Socket> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::Socket> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::Socket &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[42];
     static const Scaleform::GFx::AS3::TypeInfo * tit[68];

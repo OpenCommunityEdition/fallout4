@@ -5,6 +5,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bspathfinding/bsnavmeshedgeextrainfo.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingnodegenerator.h"
 #include "bspathfinding/imovementparameters.h"
@@ -220,7 +221,7 @@ BSFastNavmeshTriLocation * apReturnLocation, BSPathing::CheckLineOfSightFilter *
     NiPoint3 ComputeInitialTangentForActor(float afHeading, const BSPathingLocation & aLocation, const BSPathingLocation & aNextLocation,
                                            float afRadius);
     NiPoint3 ComputeFinalTangentForActor(float afHeading, const BSPathingLocation & aLocation, float afRadius);
-    FindTriangleForLocationFilter & QDefaultTriangleFilter();
+    FindTriangleForLocationFilter & QDefaultTriangleFilter() { return DefaultTriangleFilter; }
     bool CheckSphere(BSPathingLocation & arLocation, float afRadius, const unsigned char aucActorTraversalFlags) const;
     bool CheckSphereNoWater(BSPathingLocation & arLocation, float afRadius, const unsigned char aucActorTraversalFlags) const;
     bool MakeSimplePathFromPoints(const BSScrapArray<BSPathingLocation> & arPoints, BSTSmartPointer<BSPathingSolution,

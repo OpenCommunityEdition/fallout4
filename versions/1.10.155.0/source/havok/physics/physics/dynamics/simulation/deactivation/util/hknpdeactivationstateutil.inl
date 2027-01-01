@@ -71,36 +71,40 @@ inline void hknpDeactivationStateUtil::positionAfterCompression(const hkVector4f
 
 // A byte for each component.
 inline void hknpDeactivationStateUtil::storeReferenceOrientation(const hkQuaternionf &orientation, unsigned int &compressedOrientation) {
-    static const __declspec(align(16)) float maxComponent[4] = {1.1f, 1.1f, 1.1f, 1.1f};
-    static const __declspec(align(16)) float maxInteger[4] = {128.0f, 128.0f, 128.0f, 128.0f};
-    static const __declspec(align(16)) unsigned int offset[4] = {127, 127, 127, 127};
+    hkVector4f maxComponent;
+    maxComponent.setAll(1.1f);
+    hkVector4f maxInteger;
+    maxInteger.setAll(128.0f);
+    static const __declspec(align(16)) unsigned int offset0x80[4] = {127, 127, 127, 127};
     hkVector4f scale;
-    scale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(*reinterpret_cast<const hkVector4f *>(maxComponent));
-    scale.mul(*reinterpret_cast<const hkVector4f *>(maxInteger));
+    scale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(maxComponent);
+    scale.mul(maxInteger);
     hkVector4f scaled;
     scaled.setMul(orientation.m_vec, scale);
     hkIntVector iv;
     iv.setConvertF32toS32(scaled);
-    iv.setAddS32(iv, *reinterpret_cast<const hkIntVector *>(offset));
+    iv.setAddS32(iv, *reinterpret_cast<const hkIntVector *>(offset0x80));
     iv.setConvertSaturateS32ToS16(iv, iv);
     iv.setConvertSaturateS16ToU8(iv, iv);
     iv.store<1>(&compressedOrientation);
 }
 
 inline void hknpDeactivationStateUtil::extractReferenceOrientation(hkQuaternionf &orientation, unsigned int &compressedOrientation) {
-    static const __declspec(align(16)) float maxComponent[4] = {1.1f, 1.1f, 1.1f, 1.1f};
-    static const __declspec(align(16)) float maxInteger[4] = {128.0f, 128.0f, 128.0f, 128.0f};
-    static const __declspec(align(16)) unsigned int offset[4] = {127, 127, 127, 127};
+    hkVector4f maxComponent;
+    maxComponent.setAll(1.1f);
+    hkVector4f maxInteger;
+    maxInteger.setAll(128.0f);
+    static const __declspec(align(16)) unsigned int offset0x80[4] = {127, 127, 127, 127};
     hkVector4f scale;
-    scale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(*reinterpret_cast<const hkVector4f *>(maxInteger));
-    scale.mul(*reinterpret_cast<const hkVector4f *>(maxComponent));
+    scale.setReciprocal<HK_ACC_23_BIT, HK_DIV_IGNORE>(maxInteger);
+    scale.mul(maxComponent);
     hkIntVector iv;
     iv.load<1>(&compressedOrientation);
     hkIntVector zero;
     zero.setZero();
-    iv.setCombineHead8To16(iv, zero);
-    iv.setCombineHead16To32(iv, zero);
-    iv.setSubS32(iv, *reinterpret_cast<const hkIntVector *>(offset));
+    iv.setCombineHead8To16(zero, iv);
+    iv.setCombineHead16To32(zero, iv);
+    iv.setSubS32(iv, *reinterpret_cast<const hkIntVector *>(offset0x80));
     hkVector4f v;
     iv.convertS32ToF32(v);
     orientation.m_vec.setMul(v, scale);

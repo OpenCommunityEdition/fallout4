@@ -100,6 +100,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::XML SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl::XML ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl::XML TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::XML;
     typedef Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> NamespaceH;
     virtual const Scaleform::ArrayLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 2, Scaleform::ArrayDefaultPolicy> * GetInScopeNamespaces() const;
     virtual void AddInScopeNamespace(const Scaleform::GFx::AS3::Instances::fl::Namespace &);
@@ -259,8 +260,12 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl::XML InstanceType;
     XML(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::XML *);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::XML &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::XML &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::XML &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl::XML &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static void toStringProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     static void PropertyIsEnumerableProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);

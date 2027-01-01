@@ -35,7 +35,7 @@ inline void hknpSetShapeKeyACollisionCache::init(unsigned int shapeKey) {
 }
 
 inline int hknpCollisionShapeKeyArrayCache::calcCacheSizeInBytes(int numKeys) {
-    const int numExtraKeys = hkMath::clamp(numKeys - 1, 0, maxPossibleCapacity() - 1);
+    const int numExtraKeys = hkMath::max2(0, hkMath::min2(numKeys - 1, maxPossibleCapacity() - 1));
     const unsigned __int64 size = offsetof(hknpCollisionShapeKeyArrayCache, m_firstKey) + sizeof(unsigned int) + numExtraKeys * sizeof(unsigned int);
     return static_cast<int>((size & ~15U) + 16);
 }

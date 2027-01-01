@@ -214,11 +214,10 @@ public:
     BSContainer::ForEachResult ForEach(const Functor &arFunctor) const {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
         const Page *pPage = pHead;
-        unsigned int uiLeft = Size;
         T *pPos = reinterpret_cast<T *>(pCurrHeadPos);
         const T *pEnd = PageEndT(pPage);
-        while (uiLeft && eResult == BSContainer::Continue) {
-            --uiLeft;
+        unsigned int uiLeft = Size;
+        while (uiLeft-- && eResult == BSContainer::Continue) {
             BSASSERT(411, pPage, "Object count is out of sync.");
             eResult = arFunctor(*pPos);
             ++pPos;
@@ -237,11 +236,10 @@ public:
     BSContainer::ForEachResult ForEach(Functor &arFunctor) const {
         BSContainer::ForEachResult eResult = BSContainer::Continue;
         const Page *pPage = pHead;
-        unsigned int uiLeft = Size;
         T *pPos = reinterpret_cast<T *>(pCurrHeadPos);
         const T *pEnd = PageEndT(pPage);
-        while (uiLeft && eResult == BSContainer::Continue) {
-            --uiLeft;
+        unsigned int uiLeft = Size;
+        while (uiLeft-- && eResult == BSContainer::Continue) {
             BSASSERT(443, pPage, "Object count is out of sync.");
             eResult = arFunctor(*pPos);
             ++pPos;

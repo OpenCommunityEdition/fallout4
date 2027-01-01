@@ -36,8 +36,10 @@ public:
     bool QRenderingOverlays() const;
     bool SetOverlayPosition(const char * apOverlay, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arPosition);
     bool SetOverlayDimensions(const char * apOverlay, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & arDimensions);
-    bool QShowingOverlays();
-    const BSTArray<BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> & QOverlays() const;
+    bool QShowingOverlays() { return bShowingOverlays; }
+    const BSTArray<BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> & QOverlays() const {
+        return Overlays;
+    }
     bool GetFocusedOverlay(BSTSmartPointer<BSGUIOverlay, BSTSmartPointerIntrusiveRefCount> & aspFocusedOverlay) const;
     bool ChangeOverlayFocus(bool abNext);
     void RestoreOverlayFocus();

@@ -59,6 +59,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Vector3D SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_geom::Vector3D ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_geom::Vector3DTI; }
 protected:
     Vector3D(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -134,8 +135,12 @@ class Vector3D : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_geom::Vector3D InstanceType;
     Vector3D(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_geom::Vector3D &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[24];
     static const Scaleform::GFx::AS3::TypeInfo * tit[40];

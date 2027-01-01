@@ -49,9 +49,9 @@ public:
     hkRelocationInfo(const hkRelocationInfo &);
     hkRelocationInfo() : m_pool(0) {}
     ~hkRelocationInfo();
-    void addLocal(int, int);
-    void addGlobal(int, void *, const hkClass *, unsigned int);
-    void addFinish(int, const char *);
+    void addLocal(int from, int to) { m_local.pushBack(Local(from, to)); }
+    void addGlobal(int from, void *to, const hkClass *klass, unsigned int related) { m_global.pushBack(Global(from, to, klass, related)); }
+    void addFinish(int from, const char *name) { m_finish.pushBack(Finish(from, name)); }
     void addImport(int, const char *);
     void applyLocalAndGlobal(void *);
     void clear();

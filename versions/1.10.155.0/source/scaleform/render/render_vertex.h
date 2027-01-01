@@ -55,8 +55,12 @@ enum VertexElementType {
 };
 
 struct VertexElement {
-    unsigned int CompSize() const;
-    unsigned int Size() const;
+    // The size of one component, and of all.
+    unsigned CompSize() const {
+        static const unsigned compSizes[] = { 1, 1, 2, 2, 4, 4, 1, 2 };
+        return compSizes[((Attribute & VET_CompType_Mask) >> VET_CompType_Shift) - 1];
+    }
+    unsigned Size() const { return CompSize() * (Attribute & VET_Components_Mask); }
     bool operator==(const VertexElement &other) const { return Offset == other.Offset && Attribute == other.Attribute; }
     bool operator!=(const VertexElement &other) const { return !(*this == other); }
     unsigned int Offset;  // 0x0
@@ -99,7 +103,7 @@ struct VertexFormat {
         }
         return 0;
     }
-    bool HasUsage(Scaleform::Render::VertexElementType) const;
+    bool HasUsage(VertexElementType usage) const { return GetElement(usage, VET_Usage_Mask) != 0; }
     unsigned int Size;  // 0x0
     Scaleform::Render::VertexElement * pElements;  // 0x8
     Scaleform::Ptr<Scaleform::Render::SystemVertexFormat> pSysFormat;  // 0x10

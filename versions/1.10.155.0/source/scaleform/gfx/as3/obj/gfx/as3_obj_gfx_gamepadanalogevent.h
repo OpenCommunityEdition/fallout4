@@ -38,6 +38,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_gfx::GamePadAnalogEvent ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     GamePadAnalogEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -83,8 +84,12 @@ class GamePadAnalogEvent : public Scaleform::GFx::AS3::InstanceTraits::fl_events
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent InstanceType;
     GamePadAnalogEvent(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::GamePadAnalogEvent> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_gfx::GamePadAnalogEvent &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[10];
     static const Scaleform::GFx::AS3::TypeInfo * tit[14];

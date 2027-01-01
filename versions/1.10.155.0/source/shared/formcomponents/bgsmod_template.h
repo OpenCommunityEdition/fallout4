@@ -236,3 +236,18 @@ private:
 }  // namespace Template
 
 }  // namespace BGSMod
+
+#ifdef BETAVERSION
+namespace BGSMod { namespace Attachment { class Mod; }}
+
+namespace BGSMod { namespace Template { namespace Utility {
+
+class OutputModsFunctor {
+public:
+    virtual void OutputTemplateItem(const char *) = 0;
+    virtual void OutputMod(const BGSMod::Attachment::Mod &, unsigned char) = 0;
+    virtual void OutputPropertyMod(const char *) = 0;
+};
+
+}}}  // namespace BGSMod::Template::Utility
+#endif

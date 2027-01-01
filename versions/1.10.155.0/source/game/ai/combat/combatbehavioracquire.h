@@ -89,7 +89,7 @@ public:
 
     bool IsFurniture() {
         ENUM_FORM_ID eformType = GetObjectType();
-        return eformType == FURN_ID || eformType == IDLM_ID;
+        return eformType == FURN_ID || eformType == TERM_ID;
     }
 
     bool QHasSecondaryObject() const { return SecondaryObject.IsSet(); }
@@ -233,6 +233,17 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatAcquireSearchDebugData");
         return uiclassType;
     }
+
+#ifdef BETAVERSION
+    void AddObject(const CombatAcquireObject &arObject, const CombatAcquireObject &arSecondaryObject, float afScore, ACQUIRE_RESULT aeResult);
+    void SetObjectResult(const CombatAcquireObject &arObject, ACQUIRE_RESULT aeResult);
+    unsigned int QObjectCount() const { return ObjectDataArray.QSize(); }
+    const CombatAcquireSearchDebugData::ObjectData &QObjectData(unsigned int auiIndex) const { return ObjectDataArray.GetAt(auiIndex); }
+    const NiPoint3 &QAttackerLocation() const { return AttackerLocation; }
+    const NiPoint3 &QTargetLocation() const { return TargetLocation; }
+    const CombatRange &QAcquireRange() const { return AcquireRange; }
+#endif
+
 protected:
     BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAllocator> ObjectDataArray;  // 0x10
     NiPoint3 AttackerLocation;  // 0x28

@@ -26,6 +26,12 @@ public:
         SetInstance(0);
         BSTSingletonSDM::KillSDM();
     }
+#ifdef BETAVERSION
+    void UpdateDebugGeometry();
+    const NiPointer<NiNode> &QDebugGeometry() const { return spDebugGeometry; }
+    void SetShowDebugGeometry(bool aShowDebugGeometry);
+    bool QShowDebugGeometry() const { return ShowDebugGeometry; }
+#endif
 private:
     virtual void GetTargetInfoImpl(const hkbContext & arContextC, hkBool & arHasTarget, hkVector4f & arTargetLocation);
     virtual void TransformTargetLocationToCharacterWorldSpaceImpl(const hkbContext & arContext, hkVector4f & arLocation);

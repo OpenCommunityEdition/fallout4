@@ -30,6 +30,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_ui::ContextMenuBuiltInItems ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_ui::ContextMenuBuiltInItemsTI; }
 protected:
     ContextMenuBuiltInItems(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -56,8 +57,12 @@ class ContextMenuBuiltInItems : public Scaleform::GFx::AS3::InstanceTraits::fl::
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems InstanceType;
     ContextMenuBuiltInItems(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_ui::ContextMenuBuiltInItems> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_ui::ContextMenuBuiltInItems &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::MemberInfo mi[8];
 };

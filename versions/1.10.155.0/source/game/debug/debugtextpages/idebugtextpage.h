@@ -1,14 +1,14 @@
 #pragma once
-#include "game/debug/debugtextmanager.h"
-
-class IDebugText;
-
 #include "bscore/win32/bsstring_win32.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmenu/idebugtext.h"
 #define BS_ALT_DEBUGTEXTMANAGER   // the pages found that header by another path
 #include "game/debug/debugtextmanager.h"
 
 class TESObjectREFR;
+
+typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > TESObjectREFRPtr;
 
 // A page of the debug text. Each one registers itself with the DebugTextManager under a name, through the factory that these two macros make.
 #define DECLARE_DEBUG_TEXT_PAGE()                                       \

@@ -570,7 +570,7 @@ inline void hksi_lua_settable(lua_State * state, int index) {
 
 inline void lua_settable(lua_State * state, int index) { hksi_lua_settable(state, index); }
 
-inline void hksi_lua_rawget(lua_State * state, int index) {
+__forceinline void hksi_lua_rawget(lua_State * state, int index) {
     HksObject * object = hks::indexToHksObjectFast(state, index);
     hks_obj_rawget(state, object, state->m_apistack.top - 1, state->m_apistack.top - 1);
 }

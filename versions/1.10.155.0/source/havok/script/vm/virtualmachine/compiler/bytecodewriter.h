@@ -9,6 +9,7 @@ namespace hkbInternal {
 namespace hks {
 
 class BytecodeWriter {
+    friend class StructProto;
 public:
     BytecodeWriter(hkbInternal::lua_State *, int (*)(hkbInternal::lua_State *, const void *, unsigned __int64, void *), void *, hkbInternal::HksBytecodeStrippingLevel, hkbInternal::hks::BytecodeWriter *);
     int dumpFunction(const hkbInternal::hks::Method *);

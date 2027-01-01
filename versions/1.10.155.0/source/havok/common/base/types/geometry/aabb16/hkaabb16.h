@@ -5,7 +5,7 @@
 class hkClass;
 struct hkInternalClassMember;
 
-struct hkAabb16 {
+struct __declspec(align(16)) hkAabb16 {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkAabb16);
     static const hkClass &staticClass();
     void getKey(unsigned short &key) const;

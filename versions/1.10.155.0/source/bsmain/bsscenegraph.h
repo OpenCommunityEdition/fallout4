@@ -17,7 +17,11 @@ public:
     virtual const NiRTTI * GetRTTI() const { return &ms_RTTI; }
     BSSceneGraph(const char *apSceneGraphName, bool abMenuSceneGraph, NiCamera *apCamera);
     virtual ~BSSceneGraph();
-    NiNode *GetCameraRoot() { return GetArrayCount() > 0 ? static_cast<NiNode *>(GetAt(0)) : 0; }
+    NiNode *GetCameraRoot() {
+        if (GetArrayCount() <= 0)
+            return 0;
+        return static_cast<NiNode *>(GetAt(0));
+    }
     NiCamera *GetCamera() { return spCamera; }
     void SetCameraScene();
     float GetCameraFOV() { return fCurrentFOV; }

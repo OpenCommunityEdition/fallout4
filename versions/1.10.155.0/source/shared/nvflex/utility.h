@@ -2,6 +2,9 @@
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+#endif
 
 class NiQuaternion;
 namespace NVFlex { struct Quaternion; struct Triangle; }
@@ -48,3 +51,28 @@ inline Quaternion operator-(const Quaternion &a, const Quaternion &b) { return Q
 inline Quaternion operator*(const Quaternion &q, float s) { return Quaternion(q.x * s, q.y * s, q.z * s, q.w * s); }
 
 }  // namespace NVFlex
+
+#ifdef BETAVERSION
+class BSTArrayHeapAllocator;
+class NiColorA;
+class NiPoint3;
+class hkAabb;
+struct hkAabb16;
+
+namespace NVFlex {
+
+struct FlexDebugDraw {
+    FlexDebugDraw(float duration);
+    void flush();
+    void drawBounds(const NiPoint3 &l, const NiPoint3 &u, const NiColorA &color);
+    void drawHkAabb(const hkAabb &b, const NiColorA &color);
+    void drawHkAabb16(const hkAabb16 &b16, const NiColorA &color);
+    void drawTriangle(const NiPoint3 &a, const NiPoint3 &b, const NiPoint3 &c, const NiColorA &color);
+    BSTArray<NiPoint3> vertices;
+    BSTArray<NiColorA> colors;
+    BSTArray<unsigned short> indices;
+    float drawTime;
+};
+
+}  // namespace NVFlex
+#endif

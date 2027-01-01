@@ -50,7 +50,7 @@ public:
     bool GetSupportsMonitor(unsigned int auiMonitorID) const { return DoGetSupportsMonitor(auiMonitorID); }
     unsigned short GetStaticAttenuation() const { return DoGetStaticAttenuation(); }
     const BSIAudioEffectChain * GetEffectChain() const { return DoGetEffectChain(); }
-    const char * GetDebugID() const;
+    const char * GetDebugID() const { return DoGetDebugID(); }
     bool GetTryPlayThroughController() const;
     static const unsigned int uiSpeakerIndexFL;
     static const unsigned int uiSpeakerIndexFR;

@@ -46,6 +46,7 @@ class AITimeStamp;
 class ActiveEffect;
 class ActiveEffectList;
 class Actor;
+struct BSAnimationGraphEvent;
 class ActorPackageData;
 class ActorStance;
 class ActorValueInfo;
@@ -173,7 +174,13 @@ enum class ArchetypePendingChangeType : unsigned char {
 };
 
 struct DetectionEvent {
-    DetectionEvent() : iActionValue(0), Location(NiPoint3::ZERO), fTimeStamp(-FLT_MAX), hRef(BSUntypedPointerHandle<>::hNull) {}
+    DetectionEvent() {
+        iActionValue = 0;
+        Location = NiPoint3::ZERO;
+        fTimeStamp = -FLT_MAX;
+        hRef = BSUntypedPointerHandle<>::hNull;
+    }
+
     int iActionValue;  // 0x0
     NiPoint3 Location;  // 0x4
     AITimeStamp fTimeStamp;  // 0x10
@@ -328,6 +335,14 @@ public:
     };
     AIProcess();
     ~AIProcess();
+#ifdef BETAVERSION
+    const char *GetDebugLastIdleEventPlayed() const;
+    const char *GetDebugLastIdleFilePlayed() const;
+    void Notify(const BSAnimationGraphEvent &arEvent);
+    void RegisterGraphEventSink(BSTEventSink<BSAnimationGraphEvent> *apSink);
+    void UnregisterGraphEventSink(BSTEventSink<BSAnimationGraphEvent> *apSink);
+    BSTEventSource<BSAnimationGraphEvent> *GetGraphEventSource();
+#endif
     void MoveToHigh(Actor &);
     void MoveToMiddleHigh();
     void MoveToMiddleLow();

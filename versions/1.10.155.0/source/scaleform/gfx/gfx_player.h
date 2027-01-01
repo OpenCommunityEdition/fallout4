@@ -442,14 +442,32 @@ public:
     double GetNumber() const { return mValue.NValue; }
     const char * GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
     const wchar_t * GetStringW() const { return reinterpret_cast<const wchar_t *>(mValue.pString); }
-    void SetUndefined();
-    void SetNull();
-    void SetBoolean(bool v);
-    void SetInt(long v);
-    void SetUInt(unsigned long v);
-    void SetNumber(double v);
-    void SetString(const char * p);
-    void SetStringW(const wchar_t *);
+    void SetUndefined() { ChangeType(VT_Undefined); }
+    void SetNull() { ChangeType(VT_Null); }
+    void SetBoolean(bool v) {
+        ChangeType(VT_Boolean);
+        mValue.BValue = v;
+    }
+    void SetInt(long v) {
+        ChangeType(VT_Int);
+        mValue.IValue = v;
+    }
+    void SetUInt(unsigned long v) {
+        ChangeType(VT_UInt);
+        mValue.IValue = v;
+    }
+    void SetNumber(double v) {
+        ChangeType(VT_Number);
+        mValue.NValue = v;
+    }
+    void SetString(const char * p) {
+        ChangeType(VT_String);
+        mValue.pString = p;
+    }
+    void SetStringW(const wchar_t * p) {
+        ChangeType(VT_StringW);
+        mValue.pStringW = p;
+    }
     void SetConvertBoolean();
     void SetConvertNumber();
     void SetConvertString();
@@ -539,7 +557,11 @@ public:
     Scaleform::GFx::Movie * GetMovie() const;
 protected:
     bool IsManagedValue() const { return (static_cast<unsigned>(Type) >> 6) & 1; }
-    void ChangeType(Scaleform::GFx::Value::ValueType type);
+    void ChangeType(Scaleform::GFx::Value::ValueType type) {
+        if (IsManagedValue())
+            ReleaseManagedValue();
+        Type = type;
+    }
     void AcquireManagedValue(const Scaleform::GFx::Value & src) {
         pObjectInterface = src.pObjectInterface;
         pObjectInterface->ObjectAddRef(this, mValue.pData);
@@ -790,7 +812,7 @@ public:
     bool IsAvailable(const char *) const;
     void CreateString(Scaleform::GFx::Value *, const char *);
     void CreateStringW(Scaleform::GFx::Value *, const wchar_t *);
-    void CreateObject(Scaleform::GFx::Value *, const char *, const Scaleform::GFx::Value *, unsigned int);
+    void CreateObject(Scaleform::GFx::Value * pvalue, const char * className = NULL, const Scaleform::GFx::Value * pargs = NULL, unsigned int nargs = 0);
     void CreateArray(Scaleform::GFx::Value *);
     void CreateFunction(Scaleform::GFx::Value *, Scaleform::GFx::FunctionHandler *, void *);
     bool SetVariable(const char *, const wchar_t *, Scaleform::GFx::Movie::SetVarType);

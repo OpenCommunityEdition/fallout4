@@ -46,11 +46,17 @@ public:
         AxisAlignedBoundingBox(const NiPoint3 & arMin, const NiPoint3 & arMax) : Min(arMin), Max(arMax) {}
         AxisAlignedBoundingBox() {}
         bool IsOverlapping(const BSNavmeshMath::AxisAlignedBoundingBox & arOtherAABB) const {
-            return Max.x >= arOtherAABB.Min.x && Min.x <= arOtherAABB.Max.x && Max.y >= arOtherAABB.Min.y && Min.y <= arOtherAABB.Max.y && Max.z >= arOtherAABB.Min.z &&
-                   Min.z <= arOtherAABB.Max.z;
+            bool bResult = false;
+            if (Max.x >= arOtherAABB.Min.x && Min.x <= arOtherAABB.Max.x && Max.y >= arOtherAABB.Min.y && Min.y <= arOtherAABB.Max.y &&
+                Max.z >= arOtherAABB.Min.z && Min.z <= arOtherAABB.Max.z)
+                bResult = true;
+            return bResult;
         }
         bool IsOverlapping2D(const BSNavmeshMath::AxisAlignedBoundingBox & arOtherAABB) const {
-            return Max.x >= arOtherAABB.Min.x && Min.x <= arOtherAABB.Max.x && Max.y >= arOtherAABB.Min.y && Min.y <= arOtherAABB.Max.y;
+            bool bResult = false;
+            if (Max.x >= arOtherAABB.Min.x && Min.x <= arOtherAABB.Max.x && Max.y >= arOtherAABB.Min.y && Min.y <= arOtherAABB.Max.y)
+                bResult = true;
+            return bResult;
         }
         bool Contains(const NiPoint3 & arPoint) const {
             bool bResult = false;

@@ -115,6 +115,14 @@ struct BSTScatterTableDefaultHashPolicy<const TESQuest *> {
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
+#ifdef BETAVERSION
+    class PrintSceneInfoFunctor {
+    public:
+        PrintSceneInfoFunctor();
+        BSContainer::ForEachResult operator()(BGSScene *apScene);
+        TESQuest *pQuest;
+    };
+#endif
     class HasHellosFunctor {
     public:
         HasHellosFunctor() : bHello(false) {}

@@ -51,7 +51,12 @@ public:
     const BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount> & QCell() const;
     bool IsLoaded() const;
     bool IsAttached() const;
-    bool ContainsAdjacentMesh(unsigned int auiID) const;
+    bool ContainsAdjacentMesh(unsigned int auiID) const {
+        bool bFound = false;
+        for (unsigned short i = 0; i < QAdjacentMeshCount() && !bFound; ++i)
+            bFound = QAdjacentMesh(i) == auiID;
+        return bFound;
+    }
     unsigned short QAdjacentMeshCount() const { return usAdjacentMeshCount + AdjacentDynamicMeshesA.QSize(); }
     unsigned int QAdjacentMesh(const unsigned short aIndex) const;
     unsigned short QConnectedDoorCount() const;

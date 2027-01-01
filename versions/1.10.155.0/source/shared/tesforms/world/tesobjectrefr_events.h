@@ -1498,6 +1498,7 @@ void UnregisterForTerminalMenuItemRun(BSTEventSink<TerminalMenuItemRunEvent> *ap
 void UnregisterForTopicInfo(BSTEventSink<TESTopicInfoEvent> *apSink);
 void UnregisterForTrackedStatsEvent(BSTEventSink<TESTrackedStatsEvent> *apSink);
 void UnregisterForTranslationEvent(BSTEventSink<TESObjectREFRTranslationEvent> *apSink);
+void SendTranslationEvent(const NiPointer<TESObjectREFR> &aspRef, TESObjectREFRTranslationEvent::REFR_TRANSLATION_EVENT_TYPE aeType);
 void UnregisterForTrapHit(BSTEventSink<TESTrapHitEvent> *apSink);
 void UnregisterForTrigger(BSTEventSink<TESTriggerEvent> *apSink);
 void UnregisterForTriggerEnter(BSTEventSink<TESTriggerEnterEvent> *apSink);

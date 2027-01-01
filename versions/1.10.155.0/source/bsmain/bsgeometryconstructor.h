@@ -53,7 +53,7 @@ public:
     void AddLine(const NiPoint3 &arStart, const NiPoint3 &arEnd, const NiColorA &arColor);
     void AddAxisArrows(const NiPoint3 &arStart, float afScale);
     void Flush();
-    NiNode *QParentNode();
+    NiNode *QParentNode() { return spParentNode; }
     bool IsEmpty() const;
     void SetParentNode(NiNode *apParent);
 protected:

@@ -40,8 +40,8 @@ public:
     void SetKeepPages();
     void ClearKeepPages();
     void Clean();
-    unsigned __int64 QTotalAllocated() const;
-    unsigned int QTotalAllocations() const;
+    unsigned __int64 QTotalAllocated() const { return TotalAllocated; }
+    unsigned int QTotalAllocations() const { return TotalAllocatedBlocks; }
     static unsigned int QMaxMemory();
     static void SetMaxMemory(unsigned int auiMaxMemory);
 private:
@@ -72,3 +72,15 @@ private:
     unsigned int TotalAllocatedBlocks;  // 0x84
     unsigned int PMPBarrier;  // 0x88
 };
+
+#ifdef BETAVERSION
+class ScrapHeapLeakChecker {
+public:
+    ScrapHeapLeakChecker();
+    ~ScrapHeapLeakChecker();
+private:
+    ScrapHeap *pStartingHeap;
+    unsigned __int64 StartingBytes;
+    unsigned int StartingAllocations;
+};
+#endif

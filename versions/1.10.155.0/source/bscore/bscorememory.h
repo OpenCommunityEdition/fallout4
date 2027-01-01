@@ -1,4 +1,8 @@
 #pragma once
+#ifdef BETAVERSION
+#include "bscore/bstscattertable.h"
+#include "bscore/bststatichashmap.h"
+#endif
 
 class AddressSpaceInfo {
 public:
@@ -24,3 +28,24 @@ public:
     unsigned __int64 uiPageSize;  // 0x58
     bool bPagingEnabled;  // 0x60
 };
+
+#ifdef BETAVERSION
+class BSSpinLock;
+
+class PlatformVirtualAllocLog {
+public:
+    PlatformVirtualAllocLog(const char *apNameC, unsigned __int64 auiReservedSize);
+    PlatformVirtualAllocLog();
+    const char *QName() const;
+    unsigned __int64 QReservedSize() const;
+    static void AddLog(const char *apNameC, const void *apStartAddrC, unsigned __int64 auiReserveSize);
+    static void RemoveLog(const void *apStartAddrC);
+    static const unsigned __int64 uiMaxLogItemsSC;
+    static BSTStaticHashMap<const void *, PlatformVirtualAllocLog, 4096, BSTScatterTableDefaultHashPolicy> *pLogS;
+    static BSSpinLock *pLockS;
+private:
+    static const unsigned __int64 uiMaxNameLenSC;
+    char NameA[64];
+    unsigned __int64 uiReservedSize;
+};
+#endif

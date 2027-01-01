@@ -19,8 +19,8 @@ public:
     BSPathingLOSMap(NiPoint3 aCenter, float afRadius);
     ~BSPathingLOSMap();
     bool Setup(const BSTObjectArena<BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32> & aNavMeshes);
-    char GetAt(unsigned int aNavMeshID, unsigned short ausTriangle) const { return pTriangleScores[aNavMeshID]; }
-    char GetAt(unsigned int aiOffset) const;
+    char GetAt(unsigned int aNavMeshID, unsigned short ausTriangle) const;
+    char GetAt(unsigned int aiOffset) const { return pTriangleScores[aiOffset]; }
     void SetAt(unsigned int, unsigned short, char);
     void SetAt(unsigned int aiOffset, char acValue) { pTriangleScores[aiOffset] = acValue; }
     unsigned int GetNavMeshCount() const { return NavMeshes.QSize(); }
@@ -34,9 +34,9 @@ public:
     unsigned int GetTriangleCount() const { return iTotalTriangleCount; }
     float GetSeenPercent() const {
         unsigned int iTotal = iTotalTrianglesSeen + iTotalTrianglesUnseen;
-        if (iTotal == 0)
-            return 1.0f;
-        return static_cast<float>(iTotalTrianglesSeen) / static_cast<float>(iTotal);
+        if (iTotal)
+            return static_cast<float>(iTotalTrianglesSeen) / static_cast<float>(iTotal);
+        return 1.0f;
     }
     void SetTrianglesSeen(unsigned int aiTrianglesSeen) { iTotalTrianglesSeen = aiTrianglesSeen; }
     void SetTrianglesUnseen(unsigned int aiTrianglesUnseen) { iTotalTrianglesUnseen = aiTrianglesUnseen; }

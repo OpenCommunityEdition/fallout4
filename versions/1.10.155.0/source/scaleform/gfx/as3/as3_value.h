@@ -678,7 +678,7 @@ public:
     bool IsClosure() const { return IsClosure(GetKind()); }
     static bool IsClosure(const KindType kind) { return kind > kThunkFunction; }
     bool IsCallable() const { return IsCallable(GetKind()); }
-    static bool IsCallable(const KindType kind) { return !(kind <= kNumber || (kind >= kInstanceTraits && kind <= kNamespace)); }
+    static bool IsCallable(const KindType kind) { return kind > kNamespace || (kind > kNumber && kind < kInstanceTraits); }
     bool IsNumeric() const { return IsNumeric(GetKind()); }
     static bool IsNumeric(const KindType kind) { return kind >= kInt && kind <= kNumber; }
     bool IsPrimitive() const { return IsPrimitive(GetKind()); }
@@ -732,8 +732,7 @@ private:
     static unsigned long GetFlags(KindType kind) { return kind; }
     void SetFlags(unsigned long v) { Flags = v; }
     void SetKind(KindType kind) {
-        Flags &= ~kindMask;
-        Flags |= kind;
+        Flags = (Flags & ~kindMask) | kind;
     }
     CheckResult Convert2NumberInternal(double &, Value::KindType) const;
     unsigned long Flags;

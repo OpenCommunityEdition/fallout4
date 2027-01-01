@@ -17,7 +17,10 @@ protected:
     CombatDebugText(CombatDebugText &);
 public:
     CombatDebugText(IDebugText *apDebugText, CombatDebugText::LOCATION aeLocation, CombatDebugText::LOCATION aeJustify);
-    void SetLocation(CombatDebugText::LOCATION aeLocation) { eLocation = eJustify = aeLocation; }
+    void SetLocation(CombatDebugText::LOCATION aeLocation) {
+        eLocation = aeLocation;
+        eJustify = aeLocation;
+    }
     void SetLocation(CombatDebugText::LOCATION aeLocation, CombatDebugText::LOCATION aeJustify) {
         eLocation = aeLocation;
         eJustify = aeJustify;

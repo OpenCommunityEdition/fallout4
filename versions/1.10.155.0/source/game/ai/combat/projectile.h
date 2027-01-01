@@ -395,7 +395,7 @@ public:
     bhkNPCollisionObject * QCollisionController() const;
     virtual void SetActorCause(ActorCause * apActorCause);
     virtual ActorCause * GetActorCause() const;
-    const Projectile::ImpactData *GetImpactData() const { return ImpactsA.QSize() ? &ImpactsA[0] : 0; }
+    const Projectile::ImpactData *GetImpactData() const { return ImpactsA.QEmpty() ? 0 : &ImpactsA.GetFirst(); }
     Projectile::ImpactData * GetImpactData(TESObjectREFR * apRef);
     const BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator> & GetImpacts() const { return ImpactsA; }
     bool IsFlagSet(unsigned __int64 aeFlag) const { return (uiFlags & aeFlag) != 0; }
@@ -407,7 +407,7 @@ public:
             uiFlags &= ~aeFlag;
     }
 
-    bool GetImpactProcessed() const { return (uiFlags & 0x400000) != 0; }
+    bool GetImpactProcessed() const { return (uiFlags & 0x400000) ? true : false; }
     void SetImpactProcessed(bool abValue) { SetFlag(0x400000, abValue); }
     void AttachLight();
     void UpdateLight();

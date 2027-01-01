@@ -31,6 +31,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::ColorMatrixFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     ColorMatrixFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -58,8 +59,12 @@ class ColorMatrixFilter : public Scaleform::GFx::AS3::InstanceTraits::fl_filters
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter InstanceType;
     ColorMatrixFilter(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::ColorMatrixFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::ColorMatrixFilter &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[3];
     static const Scaleform::GFx::AS3::TypeInfo * tit[4];

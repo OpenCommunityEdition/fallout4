@@ -23,7 +23,7 @@ inline hknpCollisionFlags _getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, c
 }  // namespace
 
 inline hknpCollisionFlags hknpModifierManager::getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const {
-    return hknpCollisionFlags(_getCombinedBodyFlags<0>(cdBodyA, cdBodyB).get() | m_globalBodyFlags.get());
+    return hknpCollisionFlags(cdBodyA.m_material->m_flags.get() | cdBodyB.m_material->m_flags.get() | cdBodyA.m_body->m_flags.get() | cdBodyB.m_body->m_flags.get() | m_globalBodyFlags.get());
 }
 
 inline hknpCollisionFlags hknpModifierManager::getCombinedBodyFlagsSafe(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB) const {
@@ -41,7 +41,7 @@ inline hknpCollisionFlags hknpModifierManager::getCombinedBodyRootFlags(const hk
 
 inline hknpCollisionFlags hknpModifierManager::getCombinedBodyFlags(const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpMotionProperties *motionProperties) const {
     const int motionFlags = motionProperties[cdBodyA.m_motion->m_motionPropertiesId.value()].m_flags.get() | motionProperties[cdBodyB.m_motion->m_motionPropertiesId.value()].m_flags.get();
-    return hknpCollisionFlags(motionFlags | _getCombinedBodyFlags<0>(cdBodyA, cdBodyB).get() | m_globalBodyFlags.get());
+    return hknpCollisionFlags(motionFlags | cdBodyA.m_material->m_flags.get() | cdBodyB.m_material->m_flags.get() | cdBodyA.m_body->m_flags.get() | cdBodyB.m_body->m_flags.get() | m_globalBodyFlags.get());
 }
 
 inline hknpCollisionFlags hknpModifierManager::getCombinedBodyRootFlags(const hknpMaterial *materials, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, const hknpMotionProperties *motionProperties) const {

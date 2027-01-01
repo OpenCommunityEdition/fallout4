@@ -29,6 +29,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::Shape SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_display::Shape ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_display::Shape TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_display::Shape;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     Shape(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -54,8 +55,12 @@ class Shape : public Scaleform::GFx::AS3::InstanceTraits::fl_display::DisplayObj
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_display::Shape InstanceType;
     Shape(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::Shape> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::Shape &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Shape> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::Shape &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_display::Shape> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_display::Shape &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Shape> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_display::Shape &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[1];
     static const Scaleform::GFx::AS3::TypeInfo * tit[1];

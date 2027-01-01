@@ -41,8 +41,7 @@ public:
     };
     struct LeafData {
         AABB &expandOne() {
-            m_numAabbs++;
-            return m_aabbs[m_numAabbs - 1];
+            return m_aabbs[m_numAabbs++];
         }
         void clear() {
             m_numAabbs = 0;

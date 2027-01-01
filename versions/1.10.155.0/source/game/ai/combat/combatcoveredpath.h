@@ -188,6 +188,17 @@ public:
         static unsigned int uiclassType = CombatObjectBase::GenerateClassType("CombatCoveredPathDebugData");
         return uiclassType;
     }
+
+#ifdef BETAVERSION
+    void AddCoverSearchData(unsigned int auiPathIndex, CombatCoverSearchDebugData *apCoverSearchDebugData);
+    bool GetFailed() const;
+    void SetPath(const BSTSmartPointer<BSPathingSolution> &arspPath) { spPath = arspPath; }
+    unsigned int QCoverSearchDataCount() const { return CoverSearchDataArray.QSize(); }
+    const NiPointer<CombatCoverSearchDebugData> &QCoverSearchDebugData(unsigned int auiIndex) const { return CoverSearchDataArray.GetAt(auiIndex).Second; }
+    unsigned int QCoverSearchDataPathIndex(unsigned int auiIndex) const { return CoverSearchDataArray.GetAt(auiIndex).First; }
+    const BSFixedString &QName() const { return Name; }
+#endif
+
 protected:
     BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spPath;  // 0x10
     BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> >, BSTArrayHeapAllocator> CoverSearchDataArray;  // 0x18

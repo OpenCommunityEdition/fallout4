@@ -35,6 +35,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_filters::BitmapFilter ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_filters::BitmapFilterTI; }
 protected:
     BitmapFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -59,8 +60,12 @@ class BitmapFilter : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter InstanceType;
     BitmapFilter(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_filters::BitmapFilter &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[1];
     static const Scaleform::GFx::AS3::TypeInfo * tit[1];

@@ -31,8 +31,8 @@ public:
     CompactingStore::Accessor & operator=(CompactingStore::Accessor & aRhs);
     void Replicate(CompactingStore::Accessor & arDest) const;
     unsigned int QAccessorCount() const;
-    bool operator==(const CompactingStore::Accessor & aRhs) const;
-    bool operator!=(const CompactingStore::Accessor & aRhs) const;
+    bool operator==(const CompactingStore::Accessor & aRhs) const { return pStoreBlock == aRhs.pStoreBlock; }
+    bool operator!=(const CompactingStore::Accessor & aRhs) const { return pStoreBlock != aRhs.pStoreBlock; }
     operator void *() const { return pAddress; }
 private:
     static void * BeginStoreBlockAccess(volatile CompactingStore::StoreBlock * apStoreBlock);

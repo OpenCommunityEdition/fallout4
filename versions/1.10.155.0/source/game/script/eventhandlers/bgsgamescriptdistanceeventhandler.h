@@ -57,7 +57,7 @@ private:
     void RegisterForDistanceEventImpl(const BSTSmartPointer<BSScript::Object> &apObject, unsigned __int64 ahObj1, unsigned __int64 ahObj2,
                                       unsigned char aeType, float afDistance);
     BSTSmartPointer<BSScript::IVirtualMachine> pVM;
-    BSSpinLock DistanceLock;
+    mutable BSSpinLock DistanceLock;
     BSTArray<BSTSmartPointer<Internal::DistanceEventData>> DistanceEventA;
 };
 

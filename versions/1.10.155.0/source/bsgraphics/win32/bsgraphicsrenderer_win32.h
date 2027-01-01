@@ -232,7 +232,7 @@ public:
         uiRefCount(aInitialRefcount) {
     }
     TriShape() : uiVertexDesc(0), pVB(0), pIB(0), uiRefCount(0) {}
-    BSGraphics::VertexBuffer * QVertexBuffer() const;
+    BSGraphics::VertexBuffer * QVertexBuffer() const { return pVB; }
     unsigned __int64 uiVertexDesc;  // 0x0
     BSGraphics::VertexBuffer * pVB;  // 0x8
     BSGraphics::IndexBuffer * pIB;  // 0x10

@@ -18,6 +18,9 @@ public:
     virtual void InitLoadGame(ActorPackageLoadFormBuffer * apCustomLoadGameBuffer);
     virtual void ResetPackData(TESPackage * apPack);
     BGSPackageDataList & QPackageData() { return PackageData; }
+#ifdef BETAVERSION
+    void RenderDebugInfo(IDebugText *apDebugText, Actor *apActor, TESForm *apParentForm, const BSTSmartPointer<BGSPackageDataNameMap> &arspNameMap) const;
+#endif
     virtual IProcedureTreeExecState * GetProcedureExecState();
     virtual void SetProcedureExecState(IProcedureTreeExecState & apProcedureExecState);
     virtual void ClearProcedureExecState();

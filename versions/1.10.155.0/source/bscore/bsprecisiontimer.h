@@ -1,5 +1,8 @@
 #pragma once
 #include "bscore/bscoretypes.h"
+#ifdef BETAVERSION
+#include "bscore/bsspinlock.h"
+#endif
 
 // Measures time with the performance counter. The times that go in and out are in milliseconds.
 class BSPrecisionTimer {
@@ -70,3 +73,31 @@ private:
     unsigned int uiUpdateCount;
     bool bStopped;
 };
+
+#ifdef BETAVERSION
+class BSDebugPrecisionTimer {
+public:
+    BSDebugPrecisionTimer(const char *);
+    void AddTime(float);
+    const char *pName;
+    unsigned int uiCount;
+    float fMin;
+    float fMax;
+    float fTotal;
+    BSSpinLock Lock;
+};
+#endif
+
+#ifdef BETAVERSION
+class BSDebugPrecisionTimer;
+
+class BSAutoDebugPrecisionTimer {
+public:
+    BSAutoDebugPrecisionTimer(const BSAutoDebugPrecisionTimer &);
+    BSAutoDebugPrecisionTimer(BSDebugPrecisionTimer &);
+    ~BSAutoDebugPrecisionTimer();
+    BSAutoDebugPrecisionTimer &operator=(const BSAutoDebugPrecisionTimer &);
+    BSDebugPrecisionTimer &rTimer;
+    BSPrecisionTimeStamp TimeStamp;
+};
+#endif

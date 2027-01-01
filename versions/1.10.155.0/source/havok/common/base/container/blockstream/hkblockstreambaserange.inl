@@ -13,13 +13,13 @@ __forceinline bool hkBlockStreamBase::Range::isEmpty() const {
 
 // Until the end point is known, the number of elements is that of those before the range, negative.
 __forceinline void hkBlockStreamBase::Range::setStartPoint(const Writer *__restrict writer) {
-    const int startByteLocation = writer->m_currentByteLocation;
-    const int startBlockNumElements = writer->m_currentBlockNumElems;
+    const unsigned short startBlockNumElements = static_cast<unsigned short>(writer->m_currentBlockNumElems);
+    const unsigned short startByteLocation = static_cast<unsigned short>(writer->m_currentByteLocation);
     int numElements = writer->m_blockStream->getTotalNumElems();
     numElements += writer->m_currentBlockNumElems;
     m_startBlock = writer->m_currentBlock;
-    m_startByteLocation = static_cast<unsigned short>(startByteLocation);
-    m_startBlockNumElements = static_cast<unsigned short>(startBlockNumElements);
+    m_startByteLocation = startByteLocation;
+    m_startBlockNumElements = startBlockNumElements;
     m_numElements = -numElements;
 }
 

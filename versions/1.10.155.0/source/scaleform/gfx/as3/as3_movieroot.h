@@ -122,6 +122,11 @@ public:
         Scaleform::Ptr<Scaleform::GFx::AS3::AbcDataBuffer> pAbcData;  // 0x178
     };
 private:
+    template <class T>
+    bool ConstructInstance(SPtr<T> &result, Object *pclass, unsigned argc, const Value *argv) {
+        return _constructInstance(reinterpret_cast<SPtr<Object> &>(result), pclass, argc, argv);
+    }
+
     bool _constructInstance(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Object> &, Scaleform::GFx::AS3::Object *, unsigned int, const Scaleform::GFx::AS3::Value *);
 public:
     ASVM(Scaleform::GFx::AS3::MovieRoot *, Scaleform::GFx::AS3::FlashUI &, Scaleform::GFx::AS3::StringManager &, Scaleform::GFx::AS3::ASRefCountCollector &);

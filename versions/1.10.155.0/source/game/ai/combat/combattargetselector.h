@@ -77,6 +77,7 @@ public:
     virtual void ClearCombatController();
 #ifdef BETAVERSION
     virtual void DisplayDebugText(const CombatDebugText & arDebugText) const;
+    void DisplayTargetScores(const CombatDebugText &arDebugText) const;
 #endif
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

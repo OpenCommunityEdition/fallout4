@@ -44,8 +44,8 @@ public:
     template <class Functor>
     void ForEachRef(const Functor &arFunctor) const {
         ForEach([&](unsigned int, const BSPointerHandle<TESObjectREFR> &ahRef) -> BSContainer::ForEachResult {
-            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR> > spref(ahRef);
-            return spref ? arFunctor(spref) : BSContainer::Continue;
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahRef);
+            return spref ? arFunctor(*spref) : BSContainer::Continue;
         });
     }
 

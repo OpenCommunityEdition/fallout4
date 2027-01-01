@@ -41,6 +41,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::StyleSheet SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_text::StyleSheet ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_text::StyleSheetTI; }
 protected:
     StyleSheet(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -74,8 +75,12 @@ class StyleSheet : public Scaleform::GFx::AS3::InstanceTraits::fl_events::EventD
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_text::StyleSheet InstanceType;
     StyleSheet(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_text::StyleSheet> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_text::StyleSheet &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[6];
     static const Scaleform::GFx::AS3::TypeInfo * tit[11];

@@ -151,12 +151,18 @@ public:
 
     void Unitize() { *this = NormalizeXM(*this); }
     float UnitizeGetLength() {
-        __m128 xmLength = DirectX::XMVectorSqrt(DirectX::XMVector3Dot(*this, *this));
-        __m128 xmFinite = _mm_cmpneq_ps(DirectX::g_XMInfinity, xmLength);
-        __m128 xmResult = _mm_div_ps(*this, xmLength);
-        xmResult = _mm_and_ps(xmResult, _mm_cmpneq_ps(xmLength, _mm_setzero_ps()));
-        *this = _mm_and_ps(xmResult, xmFinite);
-        return DirectX::XMVectorGetX(_mm_and_ps(xmLength, xmFinite));
+        __m128 v3 = DirectX::g_XMInfinity;
+        __m128 v0 = *this;
+        __m128 v1 = DirectX::XMVector3Dot(v0, v0);
+        v1 = DirectX::XMVectorSqrt(v1);
+        __m128 v2 = DirectX::XMVectorNotEqual(v1, DirectX::XMVectorZero());
+        v3 = DirectX::XMVectorNotEqual(v3, v1);
+        v0 = DirectX::XMVectorDivide(v0, v1);
+        v0 = DirectX::XMVectorAndInt(v0, v2);
+        v0 = DirectX::XMVectorAndInt(v0, v3);
+        *this = v0;
+        v1 = DirectX::XMVectorAndInt(v1, v3);
+        return DirectX::XMVectorGetX(v1);
     }
     
     NiPoint3A Cross(const NiPoint3A &pt) const { return DirectX::XMVector3Cross(*this, pt); }

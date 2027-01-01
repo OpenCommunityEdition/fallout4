@@ -10,6 +10,13 @@ struct hkGeometry;
 struct hkStridedVertices;
 template <class T, class Allocator> class hkArray;
 
+enum hkGeomConvexHullMode {
+    HK_GEOM_CONVEXHULL_MODE_INVALID,
+    HK_GEOM_CONVEXHULL_MODE_FAST,
+    HK_GEOM_CONVEXHULL_MODE_ACCURATE_BUT_SLOW,
+    HK_GEOM_CONVEXHULL_MODE_MAX_ID,
+};
+
 enum hkGeomObbMode {
     HK_GEOM_OBB_MODE_INVALID,
     HK_GEOM_OBB_MODE_DEFAULT,

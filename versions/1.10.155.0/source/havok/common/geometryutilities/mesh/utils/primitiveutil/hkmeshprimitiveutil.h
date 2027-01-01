@@ -18,9 +18,31 @@ public:
     };
     struct PrimitiveProvider {
         HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(PrimitiveProvider);
-        PrimitiveProvider(const void *, hkMeshSection::PrimitiveType, hkMeshSection::MeshSectionIndexType);
-        int readIndex();
-        void writeIndex(int);
+        PrimitiveProvider(const void *indices, hkMeshSection::PrimitiveType primitiveType, hkMeshSection::MeshSectionIndexType indexType) : m_a(-1), m_b(-1), m_c(-1), m_primitiveType(primitiveType), m_indexType(indexType), m_bufferIdx(0), m_primitiveIdx(0), m_ptr(static_cast<unsigned char *>(const_cast<void *>(indices))) {
+
+        }
+
+        int readIndex() {
+            if (!m_ptr) {
+                return m_bufferIdx++;
+            }
+            if (m_indexType == hkMeshSection::INDEX_TYPE_UINT16) {
+                return reinterpret_cast<const unsigned short *>(m_ptr)[m_bufferIdx++];
+            }
+            return reinterpret_cast<const unsigned int *>(m_ptr)[m_bufferIdx++];
+        }
+
+        void writeIndex(int index) {
+            if (m_ptr) {
+                if (m_indexType == hkMeshSection::INDEX_TYPE_UINT16) {
+                    reinterpret_cast<unsigned short *>(m_ptr)[m_bufferIdx] = static_cast<unsigned short>(index);
+                } else {
+                    reinterpret_cast<unsigned int *>(m_ptr)[m_bufferIdx] = index;
+                }
+            }
+            m_bufferIdx++;
+        }
+
         void readPrimitive();
         void writePrimitive(int, int, int);
         int m_a;

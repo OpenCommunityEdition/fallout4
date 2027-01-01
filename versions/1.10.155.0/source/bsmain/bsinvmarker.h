@@ -21,10 +21,10 @@ public:
         fScale = aMark.fScale;
         return *this;
     }
-    float QXRot() const;
-    float QYRot() const;
-    float QZRot() const;
-    float QScale() const;
+    float QXRot() const { return static_cast<float>(usXRot) * 0.001f; }
+    float QYRot() const { return static_cast<float>(usYRot) * 0.001f; }
+    float QZRot() const { return static_cast<float>(usZRot) * 0.001f; }
+    float QScale() const { return fScale; }
     unsigned short ClampRotation(float afRot);
     void SetXRot(float afRot);
     void SetYRot(float afRot);

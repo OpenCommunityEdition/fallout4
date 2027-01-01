@@ -49,6 +49,7 @@ public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::NetConnection SelfType;
     typedef Scaleform::GFx::AS3::Classes::fl_net::NetConnection ClassType;
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_net::NetConnection TraitsType;
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl_net::NetConnection;
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo() { return Scaleform::GFx::AS3::fl_net::NetConnectionTI; }
 protected:
     NetConnection(Scaleform::GFx::AS3::InstanceTraits::Traits &);
@@ -95,8 +96,12 @@ class NetConnection : public Scaleform::GFx::AS3::InstanceTraits::fl_events::Eve
 public:
     typedef Scaleform::GFx::AS3::Instances::fl_net::NetConnection InstanceType;
     NetConnection(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::NetConnection> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::NetConnection &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::NetConnection> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::NetConnection &);
+    static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl_net::NetConnection> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl_net::NetConnection &t) {
+        InstanceType *pinst = new (t.Alloc()) InstanceType(t);
+        return Scaleform::Pickable<InstanceType>(pinst);
+    }
+
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::NetConnection> MakeInstanceS(Scaleform::GFx::AS3::InstanceTraits::fl_net::NetConnection &t) { return MakeInstance(t); }
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[15];
     static const Scaleform::GFx::AS3::TypeInfo * tit[25];
