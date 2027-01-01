@@ -66,7 +66,7 @@ private:
 
 template <class T>
 struct CallFunctorForEachDragonMarkerInRefPtrArray {
-    // TODO CallFunctorForEachDragonMarkerInRefPtrArray: DEPENDENT CallFunctorForEachDragonMarkerInRefPtrArray(T &)
+    CallFunctorForEachDragonMarkerInRefPtrArray(T &arFunctor) : Functor(arFunctor) {}
     CallFunctorForEachDragonMarkerInRefPtrArray<T> &operator=(CallFunctorForEachDragonMarkerInRefPtrArray<T> &);
     // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>,
     // BSTArrayHeapAllocator> *)
@@ -92,7 +92,7 @@ protected:
 
 template <class T>
 struct CallFunctorForEachPerchInRefPtrArray {
-    // TODO CallFunctorForEachPerchInRefPtrArray: DEPENDENT CallFunctorForEachPerchInRefPtrArray(T &)
+    CallFunctorForEachPerchInRefPtrArray(T &arFunctor) : Functor(arFunctor) {}
     CallFunctorForEachPerchInRefPtrArray<T> &operator=(CallFunctorForEachPerchInRefPtrArray<T> &);
     // TODO operator(): BSContainer::ForEachResult operator()(const DEPENDENT, const BSTArray<NiPointer<TESObjectREFR>,
     // BSTArrayHeapAllocator> *)

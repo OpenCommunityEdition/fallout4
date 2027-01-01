@@ -5,7 +5,7 @@ class hkpWorld;
 
 class hkpWorldPostSimulationListener {
 public:
-    virtual ~hkpWorldPostSimulationListener();
+    virtual ~hkpWorldPostSimulationListener() {}
     virtual void postSimulationCallback(hkpWorld *) = 0;
-    virtual void inactiveEntityMovedCallback(hkpEntity *);
+    virtual void inactiveEntityMovedCallback(hkpEntity *) {}
 };

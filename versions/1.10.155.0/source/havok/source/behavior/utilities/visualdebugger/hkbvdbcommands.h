@@ -260,7 +260,7 @@ public:
     hkbCharacterSteppedInfo(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag), m_poseModelSpace(flag), m_rigidAttachmentTransforms(flag) {}
 
-    hkbCharacterSteppedInfo();
+    hkbCharacterSteppedInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     float m_deltaTime;  // 0x18
@@ -274,7 +274,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterSkinInfo);
     hkbCharacterSkinInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_deformableSkins(flag), m_rigidSkins(flag) {}
-    hkbCharacterSkinInfo();
+    hkbCharacterSkinInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkArray<unsigned __int64, hkContainerHeapAllocator> m_deformableSkins;  // 0x18
@@ -310,7 +310,7 @@ public:
     static const hkClass & staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorEventsInfo);
     hkbBehaviorEventsInfo(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag), m_externalEventIds(flag) {}
-    hkbBehaviorEventsInfo();
+    hkbBehaviorEventsInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkArray<short, hkContainerHeapAllocator> m_externalEventIds;  // 0x18
@@ -376,7 +376,7 @@ public:
     hkbBehaviorGraphInternalStateInfo(hkFinishLoadedObjectFlag flag)
         : hkReferencedObject(flag), m_internalState(flag), m_auxiliaryNodeInfo(flag), m_activeEventIds(flag), m_activeVariableIds(flag) {}
 
-    hkbBehaviorGraphInternalStateInfo();
+    hkbBehaviorGraphInternalStateInfo() {}
     static const hkInternalClassMember Members[0];
     unsigned __int64 m_characterId;  // 0x10
     hkRefPtr<hkbBehaviorGraphInternalState> m_internalState;  // 0x18

@@ -48,7 +48,10 @@ public:
     Boolean(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
     static Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::Traits> MakeClassTraits(Scaleform::GFx::AS3::VM &);
     virtual bool Coerce(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
-    bool CoerceValue(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
+    bool CoerceValue(const Scaleform::GFx::AS3::Value & v, Scaleform::GFx::AS3::Value & result) const {
+        result.SetBool(v.Convert2Boolean());
+        return true;
+    }
 };
 
 }  // namespace fl

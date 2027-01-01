@@ -33,9 +33,8 @@ public:
     }
     bool ValidBounds() const { return XMin < XMax && YMin < YMax; }
     void SetSpaceBounds(unsigned advance) {
-        XMin = YMin = 0;
+        XMin = YMin = YMax = 0;
         XMax = short(advance);
-        YMax = 0;
     }
     void StartGlyph(unsigned pos) {
         ReadBounds(pos);
@@ -43,10 +42,7 @@ public:
         readPathHeader();
     }
     Render::Rect<float> &GetBounds(Render::Rect<float> *bounds) const {
-        bounds->x1 = XMin;
-        bounds->y1 = YMin;
-        bounds->x2 = XMax;
-        bounds->y2 = YMax;
+        *bounds = Render::Rect<float>(XMin, YMin, XMax, YMax);
         return *bounds;
     }
     int GetWidth() const { return XMax - XMin; }
@@ -135,11 +131,45 @@ private:
     CompactedFont(const CompactedFont<ContainerType> &);
 public:
     CompactedFont(const ContainerType &data) : Decoder(data) { }
-    unsigned AcquireFont(unsigned);
+    unsigned AcquireFont(unsigned startPos) {
+        if (Decoder.GetSize() < startPos + 15)
+            return 0;
+
+        unsigned length = 0;
+        while (Decoder.ReadChar(startPos + length))
+            ++length;
+        ++length;
+        Name.Resize(length);
+        for (unsigned i = 0; i < Name.GetSize(); ++i)
+            Name[i] = Decoder.ReadChar(startPos + i);
+
+        unsigned pos = startPos + unsigned(Name.GetSize());
+        Flags = Decoder.ReadUInt16fixlen(pos);
+        pos += 2;
+        NominalSize = Decoder.ReadUInt16fixlen(pos);
+        pos += 2;
+        Ascent = float(Decoder.ReadSInt16fixlen(pos));
+        pos += 2;
+        Descent = float(Decoder.ReadSInt16fixlen(pos));
+        pos += 2;
+        Leading = float(Decoder.ReadSInt16fixlen(pos));
+        pos += 2;
+        NumGlyphs = Decoder.ReadUInt32fixlen(pos);
+        pos += 4;
+        const unsigned tablePos = Decoder.ReadUInt32fixlen(pos);
+        pos += 4;
+        GlyphInfoTablePos = tablePos + pos;
+
+        pos = GlyphInfoTablePos + NumGlyphs * 8;
+        pos += Decoder.ReadUInt30(pos, &KerningTableSize);
+        KerningTablePos = pos;
+        return pos + KerningTableSize * 6 - startPos;
+    }
+
     unsigned GetNumGlyphs() const { return NumGlyphs; }
     int GetGlyphIndex(unsigned short code) const {
-        int beg = 0;
         int end = int(NumGlyphs) - 1;
+        int beg = 0;
         while (beg <= end) {
             const int mid = (beg + end) / 2;
             const unsigned glyphCode = GetGlyphCode(mid);
@@ -156,16 +186,17 @@ public:
     unsigned GetAdvanceInt(unsigned glyphIndex) const { return Decoder.ReadSInt16fixlen(GlyphInfoTablePos + glyphIndex * 8 + 2); }
     float GetAdvance(unsigned glyphIndex) const { return float(GetAdvanceInt(glyphIndex)); }
     float GetKerningAdjustment(unsigned char1, unsigned char2) const {
-        int beg = 0;
         int end = int(KerningTableSize) - 1;
+        int beg = 0;
         while (beg <= end) {
             const int mid = (beg + end) / 2;
             const unsigned pos = KerningTablePos + mid * 6;
             const unsigned c1 = Decoder.ReadUInt16fixlen(pos);
             const unsigned c2 = Decoder.ReadUInt16fixlen(pos + 2);
-            if (char1 == c1 && char2 == c2)
+            if (char1 == c1 && c2 == char2)
                 return float(Decoder.ReadSInt16fixlen(pos + 4));
-            if (char1 != c1 ? char1 < c1 : char2 < c2)
+            const bool less = char1 == c1 ? char2 < c2 : char1 < c1;
+            if (less)
                 end = mid - 1;
             else
                 beg = mid + 1;
@@ -304,7 +335,12 @@ public:
 private:
     const FontCompactor &operator=(FontCompactor &);
     static bool cmpGlyphCodes(const FontCompactor::GlyphInfoType &, const FontCompactor::GlyphInfoType &);
-    static bool cmpKerningPairs(const FontCompactor::KerningPairType &, const FontCompactor::KerningPairType &);
+    static bool cmpKerningPairs(const FontCompactor::KerningPairType & a, const FontCompactor::KerningPairType & b) {
+        if (a.Char1 != b.Char1)
+            return a.Char1 < b.Char1;
+        return a.Char2 < b.Char2;
+    }
+
     void normalizeLastContour();
     static void extendBounds(int *, int *, int *, int *, int, int);
     void computeBounds(int *, int *, int *, int *) const;

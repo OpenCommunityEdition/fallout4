@@ -32,7 +32,7 @@ protected:
     MouseCursorEvent(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
     void SetControllerIdx(unsigned long value) { mouseIdx = value; }
-    void SetCursor(const Scaleform::GFx::ASString &);
+    void SetCursor(const Scaleform::GFx::ASString & value) { cursor = value; }
     Scaleform::GFx::ASString cursor;  // 0x60
     unsigned long mouseIdx;  // 0x68
 };

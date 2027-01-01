@@ -7,7 +7,7 @@ namespace StackTrace {
 class StackTraceRecorder : public BSTSingletonExplicit<StackTrace::StackTraceRecorder> {
 public:
     struct StackEntryRecord {
-        bool IsContinuation() const;
+        bool IsContinuation() const { return Trace < 0x400000; }
         void SetTrace(unsigned __int64 aTrace);
         void SetContinuation(unsigned int auiContinuedIndex);
         unsigned __int64 GetTrace() const;

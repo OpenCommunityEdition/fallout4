@@ -12,7 +12,7 @@ struct hkHeightFieldShapeCinfo : public hkShapeCinfo {
 
 class bhkHeightFieldShape : public bhkShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkHeightFieldShape();
     virtual ~bhkHeightFieldShape();

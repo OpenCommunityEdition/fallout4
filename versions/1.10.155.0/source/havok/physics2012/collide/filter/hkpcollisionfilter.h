@@ -32,7 +32,7 @@ public:
         HK_FILTER_PAIR,
         HK_FILTER_CONSTRAINT,
     };
-    virtual void init(hkpWorld *);
+    virtual void init(hkpWorld *) {}
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpCollisionFilter);
     hkpCollisionFilter(hkFinishLoadedObjectFlag);

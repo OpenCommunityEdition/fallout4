@@ -19,7 +19,7 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpConvexListFilter);
 protected:
-    hkpConvexListFilter();
+    hkpConvexListFilter() {}
 public:
     hkpConvexListFilter(hkFinishLoadedObjectFlag);
     static const hkInternalClassMember Members[];

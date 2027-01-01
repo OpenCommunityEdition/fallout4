@@ -400,6 +400,7 @@ private:
 };
 
 class ActorValueInfo : public TESForm, public TESFullName, public TESDescription {
+    friend class ActorValue;
     ActorValueInfo(const ActorValueInfo &);
 public:
     ActorValueInfo();

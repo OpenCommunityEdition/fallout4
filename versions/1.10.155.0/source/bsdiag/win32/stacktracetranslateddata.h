@@ -9,7 +9,7 @@ struct TranslatedData {
 protected:
     int CaptureImpl(_CONTEXT *apContext, StackTrace::StackFrameDatum &apTrace, int aiSkipCount);
     void WriteImpl(StackTrace::StackFrameDatum arCallStack);
-    ~TranslatedData();
+    ~TranslatedData() {}
 };
 
 }  // namespace StackTrace

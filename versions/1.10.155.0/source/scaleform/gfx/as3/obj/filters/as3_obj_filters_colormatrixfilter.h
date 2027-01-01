@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.h"
+#include "scaleform/render/render_filters.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { namespace AS3 { class Class; class VM; class Value; struct ClassInfo; struct ThunkInfo; struct TypeInfo; template <class T> class SPtr; }}}
@@ -37,7 +38,10 @@ protected:
     ColorMatrixFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
     bool IsValidArrayObject(const Scaleform::GFx::AS3::Value &) const;
-    Scaleform::Render::ColorMatrixFilter * GetColorMatrixFilterData() const;
+    Scaleform::Render::ColorMatrixFilter * GetColorMatrixFilterData() const {
+        return static_cast<Render::ColorMatrixFilter *>(FilterData.GetPtr());
+    }
+
 public:
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array> matrixGet();
     void matrixGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array> &);

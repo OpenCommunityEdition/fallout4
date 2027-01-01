@@ -18,23 +18,36 @@ template <class T> struct BSTSingletonSDMOpStaticBuffer;
 class CMigrationFilter {
 public:
     CMigrationFilter(COL_LAYER_MIGRATION, unsigned int, BIPED_PART_MIGRATION);
-    CMigrationFilter(unsigned int iV);
+    CMigrationFilter(unsigned int iV) : uiFilter(iV) {}
     bool QLinkedGroup() const;
     void SetLinkedGroup(bool);
     bool QNoCollision() const;
-    void SetNoCollision(bool abTF);
+    void SetNoCollision(bool abTF) {
+        if (abTF)
+            uiFilter |= 0x4000;
+        else
+            uiFilter &= ~0x4000;
+    }
     bool QMoppScaled() const;
-    void SetMoppScaled(bool abTF);
-    bool QBipLayer() const;
+    void SetMoppScaled(bool abTF) {
+        if (abTF)
+            uiFilter |= 0x2000;
+        else
+            uiFilter &= ~0x2000;
+    }
+    bool QBipLayer() const { return (uiFilter & 0x7F) == 8 || ((uiFilter & 0x7F) >= 32 && (uiFilter & 0x7F) <= 33); }
     bool QCCBumper() const;
     void SetCCTriggerOnly(bool);
     bool GetCCTriggerOnly() const;
-    COL_LAYER_MIGRATION GetLayer() const;
+    COL_LAYER_MIGRATION GetLayer() const { return static_cast<COL_LAYER_MIGRATION>(uiFilter & 0x7F); }
     void SetLayer(COL_LAYER_MIGRATION);
     void SetQueryLayer(unsigned int);
-    BIPED_PART_MIGRATION GetBipedPart() const;
-    unsigned int GetPart() const;
-    void SetPart(unsigned int aiPart);
+    BIPED_PART_MIGRATION GetBipedPart() const { return static_cast<BIPED_PART_MIGRATION>((uiFilter >> 8) & 0x1F); }
+    unsigned int GetPart() const { return (uiFilter >> 8) & 0x1F; }
+    void SetPart(unsigned int aiPart) {
+        uiFilter &= ~0x1F00;
+        uiFilter |= aiPart << 8;
+    }
     unsigned int GetGroup() const;
     void SetGroup(unsigned int aiGroup);
     void Init(COL_LAYER_MIGRATION, unsigned int, BIPED_PART_MIGRATION);
@@ -56,7 +69,7 @@ public:
     unsigned int GetNewSystemGroup();
     unsigned int GetCurSystemGroup() const;
     unsigned int GetLayerGroup(COL_LAYER_MIGRATION) const;
-    void SetLayerGroup(COL_LAYER_MIGRATION aeLayer, SYSTEMGROUPSMIGRATION aeGroup);
+    void SetLayerGroup(COL_LAYER_MIGRATION aeLayer, SYSTEMGROUPSMIGRATION aeGroup) { uiLayerGroupA[aeLayer] = aeGroup; }
     virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, const hkpShapeContainer &, unsigned int, unsigned int) const;
     virtual hkBool isCollisionEnabled(const hkpWorldRayCastInput &arColA, const hkpCollidable &arColB) const;
     virtual hkBool isCollisionEnabled(const hkpShapeRayCastInput &arInput, const hkpShapeContainer &arCollection, unsigned int aKey) const;
@@ -69,8 +82,8 @@ public:
     void SetMultiLayerCollision(COL_LAYER_MIGRATION aeA, unsigned __int64 auiLayerBits);
     void SetCollisionFlags(COL_LAYER_MIGRATION, unsigned __int64);
     unsigned __int64 GetCollisionFlags(COL_LAYER_MIGRATION) const;
-    const char *GetLayerName(COL_LAYER_MIGRATION aeLayer) const;
-    const char *GetPartName(BIPED_PART_MIGRATION aePart) const;
+    const char *GetLayerName(COL_LAYER_MIGRATION aeLayer) const { return LayerNameA[aeLayer].QString(); }
+    const char *GetPartName(BIPED_PART_MIGRATION aePart) const { return BipPartNameA[aePart].QString(); }
     unsigned int RequestCustomQuery(unsigned __int64);
     void SetLayerData(unsigned int, unsigned __int64, unsigned int, const BSFixedString &);
     void SetTriggerField(unsigned __int64);

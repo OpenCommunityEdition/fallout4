@@ -1,6 +1,7 @@
 #pragma once
 #include "bscore/bscoretypes.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathingstreamhelper.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class BSPathingStreamRead;

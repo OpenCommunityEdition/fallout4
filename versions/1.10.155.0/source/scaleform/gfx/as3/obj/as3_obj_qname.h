@@ -44,7 +44,7 @@ protected:
 public:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::AS3::Instances::fl::Namespace * GetNamespace() const;
+    Scaleform::GFx::AS3::Instances::fl::Namespace * GetNamespace() const { return Ns; }
     bool IsAnyNamespace() const;
     const Scaleform::GFx::ASString & GetLocalName() const { return LocalName; }
     virtual void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
@@ -75,7 +75,11 @@ class QName : public Scaleform::GFx::AS3::InstanceTraits::fl::Object {
 public:
     typedef Scaleform::GFx::AS3::Instances::fl::QName InstanceType;
     QName(Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::ClassInfo &);
-    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits &, const Scaleform::GFx::ASString &, Scaleform::GFx::AS3::Instances::fl::Namespace *);
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits & t,
+        const Scaleform::GFx::ASString & name, Scaleform::GFx::AS3::Instances::fl::Namespace * ns) {
+        return Pickable<Instances::fl::QName>(new (t.Alloc()) Instances::fl::QName(t, name, ns));
+    }
+
     static Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::QName> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::fl::QName &t) {
         InstanceType *pinst = new (t.Alloc()) InstanceType(t);
         return Scaleform::Pickable<InstanceType>(pinst);

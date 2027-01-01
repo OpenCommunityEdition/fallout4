@@ -10,8 +10,11 @@ namespace hks {
 
 class BytecodeReader {
     friend class GarbageCollector;
+    friend class StructProto;
 public:
     class Reader {
+        friend class BytecodeReader;
+        friend class StructProto;
     public:
         enum StreamState {
             STREAM_OK,
@@ -20,6 +23,8 @@ public:
     protected:
         Reader(hkbInternal::lua_State *, const char * (*)(hkbInternal::lua_State *, void *, unsigned __int64 *), void *, const char *, unsigned __int64);
         ~Reader();
+        template <int READ>
+        int readBytes(char *, unsigned __int64);
         int readVars(char *, unsigned __int64, unsigned __int64);
         int readInt(int &);
         int readUint64(unsigned __int64 &);

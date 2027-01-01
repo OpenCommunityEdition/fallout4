@@ -59,11 +59,11 @@ public:
         virtual BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR> &, const BSPointerHandle<TESObjectREFR> &) = 0;
         ForEachRefVisitor();
     };
-    BGSTextureSearch(NiTexture *apTexture);
-    virtual ~BGSTextureSearch();
+    BGSTextureSearch(NiTexture *apTexture) : spTexture(apTexture) {}
+    virtual ~BGSTextureSearch() {}
     virtual int operator()(NiTexture *apObject);
     BSVisit::BSVisitControl operator()(NiAVObject *apObject);
-    void ForEach(BGSTextureSearch::ForEachRefVisitor &arFunctor);
+    void ForEach(BGSTextureSearch::ForEachRefVisitor &arFunctor) { ObjectMap.ForEach(arFunctor); }
     unsigned int Run(NiAVObject *apObject);
     unsigned int QCount() const;
     const bool QObject(BSPointerHandle<TESObjectREFR> aObject) const;

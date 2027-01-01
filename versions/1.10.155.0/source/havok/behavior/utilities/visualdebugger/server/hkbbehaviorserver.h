@@ -47,7 +47,7 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBehaviorServer);
     hkbBehaviorServer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbBehaviorServer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return m_tag; }
     virtual void worldAddedCallback(hkbWorld *);
     virtual void showCharacter(hkbCharacter *);
     virtual void hideCharacter(hkbCharacter *);
@@ -62,7 +62,7 @@ public:
     virtual void receiveObjectCallback(hkReferencedObject *, const hkClass *);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerProcess();
-    static const char *getName();
+    static const char *getName() { return "BehaviorServer"; }
 protected:
     void handleSimulationControlCommand(hkbSimulationControlCommand &);
     void handleRaiseEventCommand(hkbRaiseEventCommand &);

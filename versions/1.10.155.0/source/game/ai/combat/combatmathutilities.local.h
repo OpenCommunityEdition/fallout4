@@ -2,6 +2,10 @@
 #include <float.h>
 #include <string.h>
 #include "bscore/bscrc32.h"
+#ifdef BETAVERSION
+#include "bsmain/bsgeometryconstructor.h"
+#include "bsmain/bsshapeconstructor.h"
+#endif
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
@@ -15,7 +19,7 @@ inline float CalculateDistanceSquared(const NiPoint3 &arPoint1, const NiPoint3 &
 }
 
 inline bool CheckIntersection(const Sphere &arSphere, const Point &arPoint) {
-    float fDistanceSquared = CalculateDistanceSquared(arSphere.QCenter(), arPoint.QPoint());
+    float fDistanceSquared = CalculateDistanceSquared(arPoint.QPoint(), arSphere.QCenter());
     return fDistanceSquared <= arSphere.QRadius() * arSphere.QRadius();
 }
 
@@ -26,20 +30,18 @@ inline bool CheckIntersection(const Sphere &arSphere1, const Sphere &arSphere2) 
 }
 
 inline bool CheckIntersection(const Capsule &arCapsule, const Point &arPoint) {
-    float fDistanceSquared = CalculateDistanceSquared(arCapsule.QSegment(), arPoint.QPoint());
-    return fDistanceSquared <= arCapsule.QRadius() * arCapsule.QRadius();
+    float fRadius = arCapsule.QRadius();
+    return CalculateDistanceSquared(arCapsule.QSegment(), arPoint.QPoint()) <= fRadius * fRadius;
 }
 
 inline bool CheckIntersection(const Capsule &arCapsule, const Sphere &arSphere) {
-    float fDistanceSquared = CalculateDistanceSquared(arCapsule.QSegment(), arSphere.QCenter());
     float fRadiusSum = arCapsule.QRadius() + arSphere.QRadius();
-    return fDistanceSquared <= fRadiusSum * fRadiusSum;
+    return CalculateDistanceSquared(arCapsule.QSegment(), arSphere.QCenter()) <= fRadiusSum * fRadiusSum;
 }
 
 inline bool CheckIntersection(const Capsule &arCapsule1, const Capsule &arCapsule2) {
-    float fDistanceSquared = CalculateDistanceSquared(arCapsule1.QSegment(), arCapsule2.QSegment());
     float fRadiusSum = arCapsule1.QRadius() + arCapsule2.QRadius();
-    return fDistanceSquared <= fRadiusSum * fRadiusSum;
+    return CalculateDistanceSquared(arCapsule1.QSegment(), arCapsule2.QSegment()) <= fRadiusSum * fRadiusSum;
 }
 
 inline bool CheckIntersection(const SweptShape<Capsule> &arSweptCapsule, const Capsule &arCapsule) {
@@ -74,13 +76,13 @@ inline bool CheckIntersection(const AABB &arAABB, const Point &arPoint) {
 }
 
 inline bool CheckIntersection(const AABB &arAABB, const Sphere &arSphere) {
-    float fDistanceSquared = CalculateDistanceSquared(arAABB, arSphere.QCenter());
-    return fDistanceSquared <= arSphere.QRadius() * arSphere.QRadius();
+    float fRadius = arSphere.QRadius();
+    return CalculateDistanceSquared(arAABB, arSphere.QCenter()) <= fRadius * fRadius;
 }
 
 inline bool CheckIntersection(const AABB &arAABB1, const AABB &arAABB2) {
-    return arAABB1.QMin().x <= arAABB2.QMax().x && arAABB1.QMax().x >= arAABB2.QMin().x && arAABB1.QMin().y <= arAABB2.QMax().y &&
-           arAABB1.QMax().y >= arAABB2.QMin().y && arAABB1.QMin().z <= arAABB2.QMax().z && arAABB1.QMax().z >= arAABB2.QMin().z;
+    return arAABB1.QMax().x >= arAABB2.QMin().x && arAABB1.QMin().x <= arAABB2.QMax().x && arAABB1.QMax().y >= arAABB2.QMin().y &&
+           arAABB1.QMin().y <= arAABB2.QMax().y && arAABB1.QMax().z >= arAABB2.QMin().z && arAABB1.QMin().z <= arAABB2.QMax().z;
 }
 
 inline bool CheckIntersection(const Box &arBox, const Point &arPoint) {
@@ -105,72 +107,72 @@ inline bool CheckIntersection(const HalfSpace &arHalfSpace, const Sphere &arSphe
 
 inline float CalculateDistance(const Sphere &arSphere, const Point &arPoint) {
     float fDistanceSquared = CalculateDistanceSquared(arSphere.QCenter(), arPoint.QPoint());
-    return fDistanceSquared > arSphere.QRadius() * arSphere.QRadius() ? BSSqrt(fDistanceSquared) - arSphere.QRadius() : 0.0f;
+    return fDistanceSquared <= arSphere.QRadius() * arSphere.QRadius() ? 0.0f : BSSqrt(fDistanceSquared) - arSphere.QRadius();
 }
 
 inline float CalculateDistance(const Sphere &arSphere1, const Sphere &arSphere2) {
     float fDistanceSquared = CalculateDistanceSquared(arSphere1.QCenter(), arSphere2.QCenter());
     float fRadiusSum = arSphere1.QRadius() + arSphere2.QRadius();
-    return fDistanceSquared > fRadiusSum * fRadiusSum ? BSSqrt(fDistanceSquared) - fRadiusSum : 0.0f;
+    return fDistanceSquared <= fRadiusSum * fRadiusSum ? 0.0f : BSSqrt(fDistanceSquared) - fRadiusSum;
 }
 
 inline float CalculateDistance(const Capsule &arCapsule, const Point &arPoint) {
     float fDistanceSquared = CalculateDistanceSquared(arCapsule.QSegment(), arPoint.QPoint());
-    return fDistanceSquared > arCapsule.QRadius() * arCapsule.QRadius() ? BSSqrt(fDistanceSquared) - arCapsule.QRadius() : 0.0f;
+    return fDistanceSquared <= arCapsule.QRadius() * arCapsule.QRadius() ? 0.0f : BSSqrt(fDistanceSquared) - arCapsule.QRadius();
 }
 
 inline float CalculateDistance(const Capsule &arCapsule, const Sphere &arSphere) {
     float fDistanceSquared = CalculateDistanceSquared(arCapsule.QSegment(), arSphere.QCenter());
     float fRadiusSum = arCapsule.QRadius() + arSphere.QRadius();
-    return fDistanceSquared > fRadiusSum * fRadiusSum ? BSSqrt(fDistanceSquared) - fRadiusSum : 0.0f;
+    return fDistanceSquared <= fRadiusSum * fRadiusSum ? 0.0f : BSSqrt(fDistanceSquared) - fRadiusSum;
 }
 
 inline float CalculateDistance(const Capsule &arCapsule1, const Capsule &arCapsule2) {
     float fDistanceSquared = CalculateDistanceSquared(arCapsule1.QSegment(), arCapsule2.QSegment());
     float fRadiusSum = arCapsule1.QRadius() + arCapsule2.QRadius();
-    return fDistanceSquared > fRadiusSum * fRadiusSum ? BSSqrt(fDistanceSquared) - fRadiusSum : 0.0f;
+    return fDistanceSquared <= fRadiusSum * fRadiusSum ? 0.0f : BSSqrt(fDistanceSquared) - fRadiusSum;
 }
 
 inline float CalculateDistance(const SweptShape<Capsule> &arSweptCapsule, const Capsule &arCapsule) {
     Parallelogram parallelogram(arSweptCapsule.QShape().QSegment(), arSweptCapsule.QTranslation());
     float fDistanceSquared = CalculateDistanceSquared(parallelogram, arCapsule.QSegment());
     float fRadiusSum = arSweptCapsule.QShape().QRadius() + arCapsule.QRadius();
-    return fDistanceSquared > fRadiusSum * fRadiusSum ? BSSqrt(fDistanceSquared) - fRadiusSum : 0.0f;
+    return fDistanceSquared <= fRadiusSum * fRadiusSum ? 0.0f : BSSqrt(fDistanceSquared) - fRadiusSum;
 }
 
 inline float CalculateDistance(const Cone &arCone, const Point &arPoint) {
     float fDistanceSquared = CalculateDistanceSquared(arCone, arPoint.QPoint());
-    return fDistanceSquared > 0.0f ? BSSqrt(fDistanceSquared) : 0.0f;
+    return fDistanceSquared <= 0.0f ? 0.0f : BSSqrt(fDistanceSquared);
 }
 
 inline float CalculateDistance(const Cone &arCone, const Sphere &arSphere) {
     float fDistanceSquared = CalculateDistanceSquared(arCone, arSphere.QCenter());
-    return fDistanceSquared > arSphere.QRadius() * arSphere.QRadius() ? BSSqrt(fDistanceSquared) - arSphere.QRadius() : 0.0f;
+    return fDistanceSquared <= arSphere.QRadius() * arSphere.QRadius() ? 0.0f : BSSqrt(fDistanceSquared) - arSphere.QRadius();
 }
 
 inline float CalculateDistance(const AABB &arAABB, const Point &arPoint) {
     float fDistanceSquared = CalculateDistanceSquared(arAABB, arPoint.QPoint());
-    return fDistanceSquared > 0.0f ? BSSqrt(fDistanceSquared) : 0.0f;
+    return fDistanceSquared <= 0.0f ? 0.0f : BSSqrt(fDistanceSquared);
 }
 
 inline float CalculateDistance(const AABB &arAABB, const Sphere &arSphere) {
     float fDistanceSquared = CalculateDistanceSquared(arAABB, arSphere.QCenter());
-    return fDistanceSquared > arSphere.QRadius() * arSphere.QRadius() ? BSSqrt(fDistanceSquared) - arSphere.QRadius() : 0.0f;
+    return fDistanceSquared <= arSphere.QRadius() * arSphere.QRadius() ? 0.0f : BSSqrt(fDistanceSquared) - arSphere.QRadius();
 }
 
 inline float CalculateDistance(const AABB &arAABB1, const AABB &arAABB2) {
     float fDistanceSquared = CalculateDistanceSquared(arAABB1, arAABB2);
-    return fDistanceSquared > 0.0f ? BSSqrt(fDistanceSquared) : 0.0f;
+    return fDistanceSquared <= 0.0f ? 0.0f : BSSqrt(fDistanceSquared);
 }
 
 inline float CalculateDistance(const Box &arBox, const Point &arPoint) {
     float fDistanceSquared = CalculateDistanceSquared(arBox, arPoint.QPoint());
-    return fDistanceSquared > 0.0f ? BSSqrt(fDistanceSquared) : 0.0f;
+    return fDistanceSquared <= 0.0f ? 0.0f : BSSqrt(fDistanceSquared);
 }
 
 inline float CalculateDistance(const Box &arBox, const Sphere &arSphere) {
     float fDistanceSquared = CalculateDistanceSquared(arBox, arSphere.QCenter());
-    return fDistanceSquared > arSphere.QRadius() * arSphere.QRadius() ? BSSqrt(fDistanceSquared) - arSphere.QRadius() : 0.0f;
+    return fDistanceSquared <= arSphere.QRadius() * arSphere.QRadius() ? 0.0f : BSSqrt(fDistanceSquared) - arSphere.QRadius();
 }
 
 inline float CalculateDistance(const HalfSpace &arHalfSpace, const Point &arPoint) {
@@ -402,7 +404,12 @@ float CalculateDistance(const T &arShape1, const U &arShape2) {
     float fCurrentDistance = FLT_MAX;
     while (cResult == -1 && uiIterations < uiMaxIterations) {
         // The next point is the one farthest in the direction of the origin.
+#ifdef BETAVERSION
+        // The same as below; the order in which the coordinates are used first decides the order of the sum in Length().
+        simplex.Add(CalculateSupport(arShape1, arShape2, NiPoint3(-currentPoint.x, -currentPoint.y, -currentPoint.z)));
+#else
         simplex.Add(CalculateSupport(arShape1, arShape2, -currentPoint));
+#endif
 
         // No point of the difference is nearer to the origin than the plane through the new one.
         fCurrentDistance = currentPoint.Length();
@@ -590,6 +597,26 @@ void InitDispatchTable() {
         CalculateDistanceDispatcher<T, SweptShape<SweptShape<U> > >::CalculateDistance;
 }
 
+#ifdef BETAVERSION
+// Moves a point of a sphere to the surface of the shape.
+template <class T>
+struct ShapeSupportFunctor {
+    ShapeSupportFunctor(const T &arShape) : Shape(arShape) {}
+    void operator()(NiPoint3 &arDirection) const { arDirection = CalculateSupport(Shape, arDirection); }
+    const T &Shape;
+};
+
+template <class T>
+void CreateDebugGeometry(BSGeometryConstructor &arConstructor, const Shape &arShape, const NiColorA &arColor, bool abWireframe) {
+    ShapeSupportFunctor<T> functor(static_cast<const T &>(arShape));
+    BSSupportedShapeConstructor<ShapeSupportFunctor<T> > shapeConstructor(functor);
+    if (abWireframe)
+        arConstructor.AddWireShape(shapeConstructor, NiPoint3::ZERO, arColor, NiMatrix3::IDENTITY);
+    else
+        arConstructor.AddShape(shapeConstructor, NiPoint3::ZERO, arColor, NiMatrix3::IDENTITY);
+}
+#endif
+
 template <class T>
 void SaveShape(BGSSaveGameBuffer *apSaveGameBuffer, const Shape &arShape);
 template <class T>
@@ -613,6 +640,9 @@ void InitializeShape(const char *apName) {
     shapeData.pCalculateSegmentIntersectionFunction = CalculateSegmentIntersection<T>;
     shapeData.pSaveFunction = SaveShape<T>;
     shapeData.pLoadFunction = LoadShape<T>;
+#ifdef BETAVERSION
+    shapeData.pCreateDebugGeometryFunction = CreateDebugGeometry<T>;
+#endif
 }
 
 template <class T>

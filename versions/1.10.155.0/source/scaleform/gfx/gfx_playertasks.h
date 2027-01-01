@@ -48,7 +48,19 @@ public:
         QuietOpen = abValue;
         Canceled = false;
     }
-    LoadQueueEntry(const Scaleform::String &, Scaleform::GFx::LoadQueueEntry::LoadMethod, bool, bool);
+    LoadQueueEntry(const Scaleform::String & url, Scaleform::GFx::LoadQueueEntry::LoadMethod method, bool loadingVars, bool quietOpen) {
+        if (loadingVars)
+            Type = LT_LoadText;
+        else
+            Type = *url.ToCStr() == 0 ? LT_UnloadMovie : LT_LoadMovie;
+        Method = method;
+        pNext = NULL;
+        URL = url;
+        QuietOpen = quietOpen;
+        EntryTime = ~0u;
+        Canceled = false;
+    }
+
     Scaleform::GFx::LoadQueueEntry * GetNext() const { return pNext; }
 private:
     Scaleform::GFx::LoadQueueEntry * pNext;  // 0x8

@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.h"
+#include "scaleform/render/render_filters.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { class ASString; }}
@@ -55,7 +56,7 @@ public:
     typedef Scaleform::GFx::AS3::InstanceTraits::fl_filters::BevelFilter TraitsType;
     friend class Scaleform::GFx::AS3::InstanceTraits::fl_filters::BevelFilter;
 protected:
-    virtual Scaleform::Render::BevelFilter * GetBevelFilterData() const;
+    virtual Scaleform::Render::BevelFilter * GetBevelFilterData() const { return static_cast<Render::BevelFilter *>(FilterData.GetPtr()); }
 public:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:

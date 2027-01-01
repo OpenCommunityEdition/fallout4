@@ -2,14 +2,13 @@
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/physics/physics/dynamics/material/hknpmaterial.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
 class hknpMaterialPaletteEntryIdDiscriminant;
-class hknpRefMaterial;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
-struct hknpMaterialDescriptor;
 struct hknpMaterialId;
 template <class T, T U, class V> struct hkHandle;
 

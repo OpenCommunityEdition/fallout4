@@ -44,4 +44,8 @@ protected:
     Scaleform::Ptr<Scaleform::GFx::DrawTextManager> spTextManager;  // 0x20
     Scaleform::Ptr<BSScaleformImageLoader> spImageLoader;  // 0x28
     BSStringT<char, -1, DynamicMemoryManagementPol> ValidNameChars;  // 0x30
+#ifdef BETAVERSION   // only for the debug pages
+public:
+    void SetTextManagerToThisThread();
+#endif
 };

@@ -7,7 +7,7 @@ class hkpRayShapeCollectionFilter;
 
 struct hkpShapeRayCastInput {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpShapeRayCastInput);
-    hkpShapeRayCastInput();
+    hkpShapeRayCastInput() : m_filterInfo(0), m_rayShapeCollectionFilter(0), m_collidable(0), m_userData(0) {}
     hkVector4f m_from;
     hkVector4f m_to;
     unsigned int m_filterInfo;

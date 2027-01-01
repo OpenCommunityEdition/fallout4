@@ -15,10 +15,10 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_CLASS_ALLOCATOR(hkpConvexVerticesConnectivity);
     hkpConvexVerticesConnectivity(hkFinishLoadedObjectFlag);
-    hkpConvexVerticesConnectivity();
+    hkpConvexVerticesConnectivity() {}
     hkBool isClosed() const;
     void addFace(int *, int);
-    int getNumFaces() const;
+    int getNumFaces() const { return m_numVerticesPerFace.getSize(); }
     static const hkInternalClassMember Members[];
     hkArray<unsigned short, hkContainerHeapAllocator> m_vertexIndices;
     hkArray<unsigned char, hkContainerHeapAllocator> m_numVerticesPerFace;

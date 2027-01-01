@@ -10,13 +10,13 @@ template <class T, class U> class hkArray;
 
 class hknpMassPropertiesViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Mass Properties"; }
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer(hkProcessFactory &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpMassPropertiesViewer);
     virtual ~hknpMassPropertiesViewer();
     void setBufferSize(int);
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void step(float);
 protected:
     hknpMassPropertiesViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);

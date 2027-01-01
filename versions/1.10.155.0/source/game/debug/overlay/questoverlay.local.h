@@ -20,8 +20,8 @@ public:
     iSelectedQuestData(unsigned int auiWidgets) : pWidgetA(auiWidgets) {}
     virtual ~iSelectedQuestData() {}
     virtual void AddToTab(BSGUIOverlay &, WidgetTabGroup::Tab &, BSGUIWidget::Info &) = 0;
-    virtual void Update(const BGSStoryEvent *) {}
     virtual void Update(const TESQuest *) {}
+    virtual void Update(const BGSStoryEvent *) {}
     IBSTextWidget *QWidget(unsigned int auiIndex) { return pWidgetA[auiIndex]; }
 protected:
     unsigned int AddTextWidget(BSGUIOverlay &arOverlay, WidgetTabGroup::Tab &arTab, BSGUIWidget::Info &arInfo);
@@ -41,8 +41,8 @@ public:
     virtual void AddToTab(BSGUIOverlay &, WidgetTabGroup::Tab &, BSGUIWidget::Info &);
     void ClearAll();
     void CheckNew(const void *apObject);
-    virtual void Update(const BGSStoryEvent *);
     virtual void Update(const TESQuest *);
+    virtual void Update(const BGSStoryEvent *);
 protected:
     const void *pOld;
     bool bDirty;

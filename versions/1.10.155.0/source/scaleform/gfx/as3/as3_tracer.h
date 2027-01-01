@@ -117,7 +117,10 @@ public:
         OpStack.PushBack(Value(tr, type));
     }
 
-    void PushOp(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
+    void PushOp(Scaleform::GFx::AS3::InstanceTraits::Traits & tr, Scaleform::GFx::AS3::Value::TraceNullType type) {
+        OpStack.PushBack(Value(tr, type));
+    }
+
     void PushOp(const Scaleform::GFx::AS3::Value & v) { OpStack.PushBack(v); }
     void ConvertOpTo(Scaleform::GFx::AS3::InstanceTraits::Traits &, Scaleform::GFx::AS3::Value::TraceNullType);
     void SwapOp();

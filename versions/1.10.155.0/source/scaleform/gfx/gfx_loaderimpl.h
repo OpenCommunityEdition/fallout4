@@ -24,6 +24,10 @@ namespace Scaleform {
 
 namespace GFx {
 
+// The functions that load the tags of a file: those of SWF, and those of GFx, whose numbers begin with 1000.
+extern void (*SWF_TagLoaderTable[92])(LoadProcess *, const TagInfo &);
+extern void (*GFx_GFX_TagLoaderTable[10])(LoadProcess *, const TagInfo &);
+
 class ExporterInfoImpl {
 public:
     ExporterInfoImpl(const Scaleform::GFx::ExporterInfoImpl &);
@@ -215,8 +219,21 @@ public:
     static Scaleform::GFx::MovieDefImpl * CreateMovie_LoadState(Scaleform::GFx::LoadStates *, const Scaleform::GFx::URLBuilder::LocationInfo &, unsigned int, Scaleform::GFx::LoaderImpl::LoadStackItem *, unsigned __int64);
     static Scaleform::GFx::MovieDefImpl * BindMovieAndWait(Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::MovieBindProcess *, Scaleform::GFx::LoadStates *, unsigned int, Scaleform::GFx::LoaderImpl::LoadStackItem *);
     static Scaleform::GFx::FileTypeConstants::FileFormatType DetectFileFormat(Scaleform::File *);
-    static bool GetTagLoader(unsigned int, void (**)(Scaleform::GFx::LoadProcess *, const Scaleform::GFx::TagInfo &));
-    bool CheckTagLoader(unsigned int) const;
+    static bool GetTagLoader(unsigned int tag, void (**ploader)(Scaleform::GFx::LoadProcess *, const Scaleform::GFx::TagInfo &)) {
+        if (tag < 92)
+            *ploader = SWF_TagLoaderTable[tag];
+        else if (tag >= 1000 && tag <= 1009)
+            *ploader = GFx_GFX_TagLoaderTable[tag - 1000];
+        else
+            *ploader = NULL;
+        return *ploader != NULL;
+    }
+
+    bool CheckTagLoader(unsigned int tag) const {
+        void (*ploader)(LoadProcess *, const TagInfo &);
+        return GetTagLoader(tag, &ploader);
+    }
+
     Scaleform::GFx::ResourceWeakLib * GetWeakLib() const { return pWeakResourceLib; }
     void RegisterLoadProcess(Scaleform::GFx::LoaderTask *);
     void UnRegisterLoadProcess(Scaleform::GFx::LoaderTask *);

@@ -19,12 +19,12 @@ public:
     struct ExpandableGeometry : public hkGeometry {
         hkArray<hkVector4f, hkContainerHeapAllocator> m_vertexNormals;
     };
-    static const char *getName();
+    static const char *getName() { return "NP Expanded Shapes"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpCollisionSkinViewer);
     virtual ~hknpCollisionSkinViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void step(float);
     void addBody(hknpWorld *, hknpBodyId);
     void removeBody(const hknpWorld *, hknpBodyId);

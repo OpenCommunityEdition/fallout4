@@ -2,6 +2,7 @@
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.h"
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.h"
+#include "scaleform/render/render_filters.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { class ASString; }}
@@ -56,7 +57,10 @@ public:
 protected:
     DisplacementMapFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::Render::DisplacementMapFilter * GetDisplacementMapFilterData() const;
+    Scaleform::Render::DisplacementMapFilter * GetDisplacementMapFilterData() const {
+        return static_cast<Render::DisplacementMapFilter *>(FilterData.GetPtr());
+    }
+
 public:
     double alphaGet();
     void alphaGet(double &);

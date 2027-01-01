@@ -26,4 +26,8 @@ struct BSSpeedSampleStateData {
     float fDirectionMax;  // 0x20
     float fInputSpeedMin;  // 0x24
     float fInputSpeedMax;  // 0x28
+#ifdef BETAVERSION
+public:
+    void SaveBinary(NiBinaryStream &arStream) const;
+#endif
 };

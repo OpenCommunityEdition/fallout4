@@ -16,7 +16,7 @@ public:
     hkUFloat8(const double);
     hkUFloat8(const float);
     hkUFloat8() {}
-    bool isZero() const;
+    bool isZero() const { return m_value == 0; }
     void setZero();
     bool isMax() const;
     void setMax();

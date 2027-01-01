@@ -17,7 +17,7 @@ public:
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
     virtual int getProcessTag();
-    static const char *getName();
+    static const char *getName() { return "Scene Data"; }
     hkxSceneViewer(hkxSceneDataContext *);
     virtual ~hkxSceneViewer();
     virtual void sceneAddedCallback(hkxScene *);

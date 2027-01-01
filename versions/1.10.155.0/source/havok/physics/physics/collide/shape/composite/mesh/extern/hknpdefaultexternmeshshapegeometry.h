@@ -1,12 +1,12 @@
 #pragma once
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
 
 class hkClass;
 class hkFinishLoadedObjectFlag;
 class hkVector4f;
-struct hkGeometry;
 struct hkInternalClassMember;
 
 class __declspec(align(16)) hknpDefaultExternMeshShapeGeometry : public hknpExternMeshShapeGeometry {

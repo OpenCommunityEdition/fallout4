@@ -4,7 +4,7 @@ class hkpWorld;
 
 class hkpWorldDeletionListener {
 public:
-    virtual ~hkpWorldDeletionListener();
+    virtual ~hkpWorldDeletionListener() {}
     virtual void worldDeletedCallback(hkpWorld *) = 0;
-    virtual void worldRemoveAllCallback(hkpWorld *);
+    virtual void worldRemoveAllCallback(hkpWorld *) {}
 };

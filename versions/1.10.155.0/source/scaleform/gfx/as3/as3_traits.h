@@ -13,9 +13,9 @@ namespace Scaleform { class String; struct ArrayDefaultPolicy; template <class T
 namespace Scaleform { namespace GFx { class ASString; struct ASStringNode; }}
 namespace Scaleform { namespace GFx { namespace AS3 { class ASStringNodePtrHashFunc; class CheckResult; class Class; class GC; class GlobalSlotIndex; class Multiname; class Object; class RelativeIndex; class Slots; class StringManager; class Traits; class VM; class VMAbcFile; class VMAppDomain; class VTable; class Value; struct ClassInfo; struct MemberInfo; struct ThunkInfo; template <int T> class RefCountBaseGC; template <int T> class RefCountCollector; }}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class HasTraits; class Multiname; class TraitInfo; }}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; }}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class ClassClass; class Traits; }}}}
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; }}}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class GlobalObjectScript; class Namespace; }}}}}
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class GlobalObjectCPP; class GlobalObjectScript; class Namespace; }}}}}
 
 namespace Scaleform {
 
@@ -143,6 +143,9 @@ struct MemberInfo {
 };
 
 class Traits : public Scaleform::GFx::AS3::GASRefCountBase, public Scaleform::GFx::AS3::Slots {
+    friend class Scaleform::GFx::AS3::ClassTraits::ClassClass;
+    friend class Scaleform::GFx::AS3::Instances::fl::GlobalObjectCPP;
+
 private:
     enum {
         ArrayLikeOffset = 0,

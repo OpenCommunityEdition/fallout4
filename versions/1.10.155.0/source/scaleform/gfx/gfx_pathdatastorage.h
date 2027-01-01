@@ -271,23 +271,23 @@ private:
 template <class ContainerType>
 unsigned PathDataDecoder<ContainerType>::ReadUInt15(unsigned pos, unsigned *v) const {
     unsigned t = (*Data)[pos];
-    if (t & 1) {
-        *v = (t >> 1) | (unsigned((*Data)[pos + 1]) << 7);
-        return 2;
+    if ((t & 1) == 0) {
+        *v = t >> 1;
+        return 1;
     }
-    *v = t >> 1;
-    return 1;
+    *v = (t >> 1) | (unsigned((*Data)[pos + 1]) << 7);
+    return 2;
 }
 
 template <class ContainerType>
 unsigned PathDataDecoder<ContainerType>::ReadSInt15(unsigned pos, int *v) const {
     int t = static_cast<signed char>((*Data)[pos]);
-    if (t & 1) {
-        *v = ((t >> 1) & 0x7F) | (int(static_cast<signed char>((*Data)[pos + 1])) << 7);
-        return 2;
+    if ((t & 1) == 0) {
+        *v = t >> 1;
+        return 1;
     }
-    *v = t >> 1;
-    return 1;
+    *v = ((t >> 1) & 0x7F) | (int(static_cast<signed char>((*Data)[pos + 1])) << 7);
+    return 2;
 }
 
 template <class ContainerType>

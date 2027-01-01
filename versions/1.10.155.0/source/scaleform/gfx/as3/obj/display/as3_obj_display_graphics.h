@@ -63,7 +63,10 @@ public:
     void beginGradientFill(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);
     void clear();
     void clear(const Scaleform::GFx::AS3::Value &);
-    void curveTo(double, double, double, double);
+    void curveTo(double controlX, double controlY, double anchorX, double anchorY) {
+        curveTo(Value::GetUndefined(), controlX, controlY, anchorX, anchorY);
+    }
+
     void curveTo(const Scaleform::GFx::AS3::Value &, double, double, double, double);
     void drawCircle(double, double, double);
     void drawCircle(const Scaleform::GFx::AS3::Value &, double, double, double);
@@ -82,9 +85,9 @@ public:
     void endFill(const Scaleform::GFx::AS3::Value &);
     void lineGradientStyle(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);
     void lineStyle(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);
-    void lineTo(double, double);
+    void lineTo(double x, double y) { lineTo(Value::GetUndefined(), x, y); }
     void lineTo(const Scaleform::GFx::AS3::Value &, double, double);
-    void moveTo(double, double);
+    void moveTo(double x, double y) { moveTo(Value::GetUndefined(), x, y); }
     void moveTo(const Scaleform::GFx::AS3::Value &, double, double);
     Scaleform::Ptr<Scaleform::GFx::DrawingContext> pDrawing;  // 0x40
     Scaleform::GFx::DisplayObject * pDispObj;  // 0x48

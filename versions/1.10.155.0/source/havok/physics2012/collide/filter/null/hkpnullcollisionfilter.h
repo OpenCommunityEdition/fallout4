@@ -20,10 +20,14 @@ public:
     hkpNullCollisionFilter(hkFinishLoadedObjectFlag);
     hkpNullCollisionFilter();
     virtual ~hkpNullCollisionFilter();
-    virtual hkBool isCollisionEnabled(const hkpWorldRayCastInput &, const hkpCollidable &) const;
-    virtual hkBool isCollisionEnabled(const hkpShapeRayCastInput &, const hkpShapeContainer &, unsigned int) const;
-    virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, const hkpShapeContainer &, unsigned int, unsigned int) const;
-    virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, unsigned int) const;
-    virtual hkBool isCollisionEnabled(const hkpCollidable &, const hkpCollidable &) const;
+    virtual hkBool isCollisionEnabled(const hkpWorldRayCastInput &, const hkpCollidable &) const { return hkBool(true); }
+    virtual hkBool isCollisionEnabled(const hkpShapeRayCastInput &, const hkpShapeContainer &, unsigned int) const { return hkBool(true); }
+    virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, const hkpShapeContainer &, unsigned int, unsigned int) const {
+        return hkBool(true);
+    }
+    virtual hkBool isCollisionEnabled(const hkpCollisionInput &, const hkpCdBody &, const hkpCdBody &, const hkpShapeContainer &, unsigned int) const {
+        return hkBool(true);
+    }
+    virtual hkBool isCollisionEnabled(const hkpCollidable &, const hkpCollidable &) const { return hkBool(true); }
     static const hkInternalClassMember Members[];
 };

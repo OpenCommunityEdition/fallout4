@@ -14,6 +14,10 @@
 #ifdef BETAVERSION
 #include "bscore/bscoretypes.h"
 #endif
+#ifdef BETAVERSION
+#include "bscore/bstobjectarena.h"
+struct BSTObjectArenaScrapAlloc;
+#endif
 
 class AnimationClipDataSingleton;
 class BSFixedString;
@@ -50,8 +54,10 @@ public:
         virtual BSContainer::ForEachResult SubgraphClipDataOperator(const BSFixedString &, const BSFixedString &) const = 0;
         ISubgraphClipDataForEachFunctor(const AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor &);
     public:
-        ISubgraphClipDataForEachFunctor();
-        BSContainer::ForEachResult operator()(const BSFixedString &arAnimationFileNameC, const BSFixedString &arAnimationFilePathC) const;
+        ISubgraphClipDataForEachFunctor() {}
+        BSContainer::ForEachResult operator()(const BSFixedString &arAnimationFileNameC, const BSFixedString &arAnimationFilePathC) const {
+            return SubgraphClipDataOperator(arAnimationFileNameC, arAnimationFilePathC);
+        }
     private:
         AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor &operator=(const AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor &);
     };
@@ -64,23 +70,37 @@ public:
         virtual BSContainer::ForEachResult ClipGeneratorDataOperator(const BSFixedString &, const ClipGeneratorData &) const = 0;
         IClipGeneratorForEachFunctor(const AnimationClipDataSingleton::IClipGeneratorForEachFunctor &);
     public:
-        IClipGeneratorForEachFunctor();
-        BSContainer::ForEachResult operator()(const BSFixedString &arClipGeneratorNameC, const ClipGeneratorData &arClipGeneratorDataC) const;
+        IClipGeneratorForEachFunctor() {}
+        BSContainer::ForEachResult operator()(const BSFixedString &arClipGeneratorNameC, const ClipGeneratorData &arClipGeneratorDataC) const {
+            return ClipGeneratorDataOperator(arClipGeneratorNameC, arClipGeneratorDataC);
+        }
     private:
         AnimationClipDataSingleton::IClipGeneratorForEachFunctor &operator=(const AnimationClipDataSingleton::IClipGeneratorForEachFunctor &);
     };
 #endif
 #ifdef BETAVERSION
     struct ClipGeneratorOutputData {
-        ClipGeneratorOutputData(const AnimationClipDataSingleton::ClipGeneratorOutputData &arCopy);
-        ClipGeneratorOutputData(const char *apClipGeneratorName, const BSFixedString &arBoundAnimationName, const bool aDynamicC);
-        const BSFixedString &QBoundAnimation() const;
-        float QSpeed() const;
-        float QCropStartTime() const;
-        float QCropEndTime() const;
-        bool QMirrored() const;
-        bool QDynamicallyLoadedClip() const;
-        unsigned int QNumEvents() const;
+        ClipGeneratorOutputData(const char *apClipGeneratorName, const BSFixedString &arBoundAnimationName, const bool aDynamicC)
+            : ClipGeneratorName(apClipGeneratorName), BoundAnimationName(arBoundAnimationName), Mirrored(false), Dynamic(aDynamicC) {}
+
+        ClipGeneratorOutputData(const AnimationClipDataSingleton::ClipGeneratorOutputData &arCopy)
+            : EventA(arCopy.EventA), ClipGeneratorName(arCopy.ClipGeneratorName), BoundAnimationName(arCopy.BoundAnimationName),
+              fPlaybackSpeed(arCopy.fPlaybackSpeed), fCropStartTime(arCopy.fCropStartTime), fCropEndTime(arCopy.fCropEndTime),
+              Mirrored(arCopy.Mirrored), Dynamic(arCopy.Dynamic) {}
+
+        const BSFixedString &QBoundAnimation() const { return BoundAnimationName; }
+        float QSpeed() const { return fPlaybackSpeed; }
+        float QCropStartTime() const { return fCropStartTime; }
+        float QCropEndTime() const { return fCropEndTime; }
+        bool QMirrored() const { return Mirrored; }
+        bool QDynamicallyLoadedClip() const { return Dynamic; }
+        unsigned int QNumEvents() const { return EventA.QSize(); }
+
+        template <class Functor>
+        void ForEachEvent(const Functor &arFunctor) const {
+            EventA.ForEach(arFunctor);
+        }
+
         AnimationClipDataSingleton::ClipGeneratorOutputData &operator=(const AnimationClipDataSingleton::ClipGeneratorOutputData &);
         BSTScrapHashMap<BSFixedString, BSTTuple<float, bool> > EventA;
         BSFixedString ClipGeneratorName;
@@ -138,6 +158,17 @@ private:
     BSTHashMap<BSFixedString, BoundAnimationData *, BSTDefaultScatterTable> mAnimationOffsetData;  // 0x48
     BSTHashMap<SubgraphIdentifier, SubgraphClipData *, BSTDefaultScatterTable> mSubgraphData;  // 0x78
     BSReadWriteLock ClipDataSingletonLock;  // 0xa8
+#ifdef BETAVERSION
+public:
+    void AddClipGeneratorData(const BSFixedString &arBehaviorNameC, const _FILETIME &arSavedTime, const BSTObjectArena<AnimationClipDataSingleton::ClipGeneratorOutputData, BSTObjectArenaScrapAlloc, 32> &arData);
+    bool ReadClipGeneratorData(BSResourceNiBinaryStream &arFileToReadFrom, const _FILETIME &arSavedTime, const bool abShouldStoreC);
+    bool AddBoundAnimationData(const BSFixedString &arAnimationPathC, const float aDurationC, const BSScrapArray<BSTTuple<float, NiPoint3> > &arTranslationDataC, const BSScrapArray<BSTTuple<float, NiQuaternion> > &arRotationDataC, const BSScrapArray<BSTTuple<float, BSFixedString> > &arEventAC, const bool aReplaceOldBindingsC, BSTSmartPointer<BoundAnimationData> &aspStoredBinding);
+    void AddSubgraphData(const SubgraphIdentifier &arIdentifierC, const BSFixedString &arRootGraphNameC, BSTHashMap<BSFixedString, BSFixedString> &arOutputSubgraphFileToFilepath, BSTArray<BSTSmartPointer<BoundAnimationData>> &arBoundAnimationA, const _FILETIME &arSavedTimeC);
+    bool GetBehaviorDataModifiedTime(const BSFixedString &arBehaviorFilenameC, _FILETIME &arOut) const;
+    bool GetSubgraphDataModifiedTime(const SubgraphIdentifier &arIdentifierC, _FILETIME &arOut) const;
+    void ForEachClipGeneratorData(const BSFixedString &arGraphFilepathC, const AnimationClipDataSingleton::IClipGeneratorForEachFunctor &arFunctor) const;
+    void ForSubgraphMapping(const SubgraphIdentifier &arIdentifierC, const AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor &arFunctorC) const;
+#endif
 };
 
 namespace AnimationClipDataTypes {
@@ -227,5 +258,10 @@ private:
     bool bBindingsAddedToSingleton;  // 0x35
 #ifdef BETAVERSION
     bool bGeneratedAtRuntime;
+#endif
+#ifdef BETAVERSION
+public:
+    void SetGeneratedAtRuntime();
+    bool QGeneratedAtRuntime() const;
 #endif
 };

@@ -22,15 +22,15 @@ class hkpSphereShape : public hkpConvexShape {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpSphereShape);
     static const hkClass &staticClass();
-    virtual int getSize() const;
-    virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;
+    virtual int getSize() const { return 56; }
+    virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const { return 56; }
     hkpSphereShape(hkFinishLoadedObjectFlag);
     hkpSphereShape(float);
     hkpSphereShape();
     virtual void getSupportingVertex(const hkVector4f &, hkcdVertex &) const;
     virtual void convertVertexIdsToVertices(const unsigned short *, int, hkcdVertex *) const;
     virtual void getCentre(hkVector4f &) const;
-    virtual int getNumCollisionSpheres() const;
+    virtual int getNumCollisionSpheres() const { return 1; }
     virtual const hkSphere *getCollisionSpheres(hkSphere *) const;
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;

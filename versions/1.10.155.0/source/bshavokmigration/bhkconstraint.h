@@ -19,23 +19,26 @@ class hkpWorld;
 template <class T> class NiTPrimitiveArray;
 
 struct hkConstraintCinfo : public hkSerializableCinfo {
-    virtual ~hkConstraintCinfo();
+    virtual ~hkConstraintCinfo() { SetData(0); }
     virtual void CloneData(hkpConstraintData *, NiCloningProcess &);
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
-    virtual unsigned int CreateData();
+    virtual unsigned int CreateData() { return 0; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     hkConstraintCinfo();
     void SetData(hkpConstraintData *apData);
-    hkpConstraintData *GetData() const;
+    hkpConstraintData *GetData() const { return pData; }
     void SetEntities(bhkEntity *apEntityA, bhkEntity *apEntityB);
-    void SetEntities(hkpEntity *apEntityA, hkpEntity *apEntityB);
+    void SetEntities(hkpEntity *apEntityA, hkpEntity *apEntityB) {
+        pEntityA = apEntityA;
+        pEntityB = apEntityB;
+    }
     void SetEntityA(bhkEntity *apEntity);
-    void SetEntityA(hkpEntity *apEntity);
+    void SetEntityA(hkpEntity *apEntity) { pEntityA = apEntity; }
     void SetEntityB(bhkEntity *apEntity);
-    void SetEntityB(hkpEntity *apEntity);
-    hkpEntity *GetEntityA() const;
-    hkpEntity *GetEntityB() const;
+    void SetEntityB(hkpEntity *apEntity) { pEntityB = apEntity; }
+    hkpEntity *GetEntityA() const { return pEntityA; }
+    hkpEntity *GetEntityB() const { return pEntityB; }
     static hkConstraintCinfo *CopyCinfo(hkpConstraintData *);
     hkpConstraintMotor *LoadMotor(NiStream &arStream);
     void SaveMotor(hkpConstraintMotor *apMotor, NiStream &arStream);
@@ -59,17 +62,20 @@ public:
     virtual hkpEntity *GethkEntityA() const;
     virtual hkpEntity *GethkEntityB() const;
     virtual bool ProcessEntityB(bhkMigrationWorld *apWorld, bool abAdd);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    bhkConstraint(const hkConstraintCinfo &arInfo);
-    bhkConstraint();
-    hkpConstraintInstance *Gethk() const;
-    hkpConstraintInstance *operator*() const;
+    bhkConstraint(const hkConstraintCinfo &arInfo) {
+        bhkConstraint::Init(arInfo);
+        ++iCount;
+    }
+    bhkConstraint() { ++iCount; }
+    hkpConstraintInstance *Gethk() const { return static_cast<hkpConstraintInstance *>(phkObject); }
+    hkpConstraintInstance *operator*() const { return static_cast<hkpConstraintInstance *>(phkObject); }
     virtual ~bhkConstraint();
     void ReleasehkConstraint();
     hkConstraintCinfo &GetCinfo();

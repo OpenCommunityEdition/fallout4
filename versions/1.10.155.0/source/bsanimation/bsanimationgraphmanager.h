@@ -130,4 +130,9 @@ private:
     mutable BSSpinLock slDependentManagerLock;  // 0xd0
     unsigned int uiActiveGraph;  // 0xd8
     unsigned int uiGenerateDepth;  // 0xdc
+#ifdef BETAVERSION
+public:
+    void ResetBoundChannels();
+    const BSTArray<BSAnimationGraphManager::DependentManagerSmartPtr> &QSubGraphManagers() const;
+#endif
 };

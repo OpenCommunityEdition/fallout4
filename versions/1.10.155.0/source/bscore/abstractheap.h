@@ -91,4 +91,12 @@ protected:
     bool bSupportsSwapping;  // 0xa5
     HeapBlock * SmallFreeListsA[32];  // 0xa8
     HeapBlockFreeHead * LargeFreeTreeA[32];  // 0x1a8
+#ifdef BETAVERSION
+public:
+    void CheckBlockList();
+    void TogglePoolAllocations();
+protected:
+    void RecursiveCheckFreeTree(HeapBlockFreeHead *apNode);
+    void CheckFreeBlock(HeapBlock *apBlock);
+#endif
 };

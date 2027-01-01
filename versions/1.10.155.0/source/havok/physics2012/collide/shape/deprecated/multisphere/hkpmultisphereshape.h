@@ -21,8 +21,8 @@ public:
     static const hkClass &staticClass();
     hkpMultiSphereShape(hkFinishLoadedObjectFlag);
     hkpMultiSphereShape(const hkVector4f *, int);
-    const hkVector4f *getSpheres() const;
-    int getNumSpheres() const;
+    const hkVector4f *getSpheres() const { return m_spheres; }
+    int getNumSpheres() const { return m_numSpheres; }
     virtual int getNumCollisionSpheres() const;
     virtual const hkSphere *getCollisionSpheres(hkSphere *) const;
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;

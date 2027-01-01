@@ -11,7 +11,7 @@ template <class T> class NiTPrimitiveArray;
 
 class bhkGroupConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkGroupConstraint(const hkConstraintCinfo &arInfo);
     bhkGroupConstraint();
@@ -21,7 +21,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static bhkGroupConstraint *Getbhk(const hkpConstraintInstance *);
     void SetEntityBOriginalGroup(unsigned int);
     unsigned int QEntityBOriginalGroup() const;

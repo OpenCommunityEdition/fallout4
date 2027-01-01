@@ -35,8 +35,8 @@ public:
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;
     virtual void castRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &) const;
-    const hkVector4f &getTranslation() const;
-    hkVector4f &getTranslation();
+    const hkVector4f &getTranslation() const { return m_translation; }
+    hkVector4f &getTranslation() { return m_translation; }
     virtual void getFirstVertex(hkVector4f &) const;
     virtual float getMaximumProjection(const hkVector4f &) const;
     virtual const hkpShapeContainer *getContainer() const;

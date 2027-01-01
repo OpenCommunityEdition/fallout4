@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
+#include "scaleform/gfx/gfx_interactiveobject.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { class InteractiveObject; }}
@@ -53,7 +54,7 @@ protected:
     InteractiveObject(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
 public:
-    Scaleform::GFx::InteractiveObject * GetIntObj();
+    Scaleform::GFx::InteractiveObject * GetIntObj() { return static_cast<GFx::InteractiveObject *>(pDispObj.GetPtr()); }
     virtual ~InteractiveObject();
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> contextMenuGet();
     void contextMenuGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> &);

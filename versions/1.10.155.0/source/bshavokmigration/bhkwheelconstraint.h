@@ -27,7 +27,7 @@ struct hkWheelConstraintCinfo : public hkConstraintCinfo {
 
 class bhkWheelConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkWheelConstraint(const hkWheelConstraintCinfo &);
     bhkWheelConstraint();
     virtual ~bhkWheelConstraint();
@@ -36,7 +36,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static bhkWheelConstraint *Getbhk(const hkpConstraintInstance *);
     static const NiRTTI ms_RTTI;
     static unsigned int iCount;

@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_types.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -78,7 +79,10 @@ public:
     virtual Scaleform::GFx::MemoryContext * GetMemoryContext() const = 0;
     virtual Scaleform::GFx::ASStringManager * GetStringManager() const = 0;
     virtual Scaleform::Render::Text::Allocator * GetTextAllocator() = 0;
-    ASMovieRootBase(Scaleform::GFx::ASSupport *);
+    ASMovieRootBase(Scaleform::GFx::ASSupport * pasSupport) :
+        pMovieImpl(NULL), pASSupport(pasSupport) {
+        AVMVersion = pasSupport->GetAVMVersion();
+    }
     virtual ~ASMovieRootBase() {}
     int GetAVMVersion() const { return AVMVersion; }
     Scaleform::GFx::ASSupport * GetASSupport() const { return pASSupport; }

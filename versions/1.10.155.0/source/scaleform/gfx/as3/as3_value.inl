@@ -54,6 +54,32 @@ inline void Value::AssignUnsafe(const Value &v) {
     }
 }
 
+inline CheckResult Value::ToNumberValue() {
+    CheckResult result(true);
+    double r;
+    if (Convert2NumberInline(r))
+        SetNumber(r);
+    else
+        result = false;
+    return result;
+}
+
+inline CheckResult Value::ToInt32Value() {
+    SInt32 r;
+    if (!Convert2Int32(r))
+        return false;
+    SetSInt32(r);
+    return true;
+}
+
+inline CheckResult Value::ToUInt32Value() {
+    UInt32 r;
+    if (!Convert2UInt32(r))
+        return false;
+    SetUInt32(r);
+    return true;
+}
+
 inline void Value::AssignUnsafe(const ASString &v) {
     if (v.IsNull())
         SetNullUnsafe();

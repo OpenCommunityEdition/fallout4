@@ -85,7 +85,11 @@ public:
     void SetValueArray(Scaleform::GFx::AS3::AbsoluteIndex ind, const Scaleform::GFx::AS3::Value &v) { Values[ind.Get()].Assign(v); }
     const Scaleform::GFx::AS3::SlotInfo & AddFixedSlotValuePair(const Scaleform::GFx::ASString &, Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace>, const Scaleform::GFx::AS3::ClassTraits::Traits *, const Scaleform::GFx::AS3::Value &, unsigned __int64 &);
     void AddFixedSlot(Scaleform::GFx::AS3::Class &);
-    const Scaleform::GFx::AS3::SlotInfo & AddFixedSlot(Scaleform::GFx::AS3::Class &, Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace>, unsigned __int64 &);
+    const Scaleform::GFx::AS3::SlotInfo & AddFixedSlot(Scaleform::GFx::AS3::Class & cls,
+        Scaleform::Pickable<const Scaleform::GFx::AS3::Instances::fl::Namespace> ns, unsigned __int64 & index) {
+        return AddFixedSlotValuePair(cls.GetClassTraits().GetName(), ns, &cls.GetClassTraits(), Value(&cls), index);
+    }
+
     virtual const Scaleform::GFx::AS3::SlotInfo * InitializeOnDemand(const Scaleform::GFx::AS3::SlotInfo *, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &, unsigned __int64 &);
     Scaleform::GFx::AS3::ClassTraits::Traits * GetClassTraits(const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Instances::fl::Namespace &);
     void RegisterClassInfoTable(const Scaleform::GFx::AS3::ClassInfo **);
@@ -140,7 +144,7 @@ public:
     Scaleform::GFx::ASString unescapeMultiByte(const Scaleform::GFx::ASString &);
     void unescapeMultiByte(Scaleform::GFx::ASString &, const Scaleform::GFx::ASString &);
 private:
-    void Add2VT(const Scaleform::GFx::AS3::ClassInfo &, const Scaleform::GFx::AS3::ThunkInfo &);
+    void Add2VT(const Scaleform::GFx::AS3::ClassInfo & ci, const Scaleform::GFx::AS3::ThunkInfo & ti) { GetTraits().Add2VT(ci, ti); }
 public:
     static long Ints[5];
     static unsigned long UInts[8];

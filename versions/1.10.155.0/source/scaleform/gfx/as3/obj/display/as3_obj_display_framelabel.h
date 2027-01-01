@@ -35,8 +35,16 @@ public:
 protected:
     FrameLabel(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void Set(unsigned long, const Scaleform::GFx::ASString &);
-    void Set(unsigned long, const Scaleform::GFx::MovieDataDef::FrameLabelInfo *);
+    void Set(unsigned long frameNum, const Scaleform::GFx::ASString & name) {
+        FrameNumber = frameNum;
+        FrameName = name;
+    }
+
+    void Set(unsigned long firstFrame, const Scaleform::GFx::MovieDataDef::FrameLabelInfo * plabelInfo) {
+        FrameNumber = plabelInfo->Number - firstFrame + 1;
+        FrameName = plabelInfo->Name;
+    }
+
     long frameGet();
     void frameGet(long &);
     Scaleform::GFx::ASString nameGet();

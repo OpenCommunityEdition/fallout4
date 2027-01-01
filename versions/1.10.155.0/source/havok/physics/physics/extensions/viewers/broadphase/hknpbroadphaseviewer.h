@@ -11,14 +11,14 @@ template <class T, class U> class hkArray;
 
 class hknpBroadPhaseViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Broad Phase"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpBroadPhaseViewer);
     virtual ~hknpBroadPhaseViewer();
     void setPreviousAabbsEnabled(bool);
     void setBufferSize(int);
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void step(float);
 protected:
     hknpBroadPhaseViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);

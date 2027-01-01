@@ -1,6 +1,9 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_stringmanager.h"
 #include "scaleform/gfx/as3/as3_value.h"
+#include "scaleform/gfx/as3/as3_vm.h"
+#include "scaleform/gfx/as3/obj/as3_obj_array.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/gfx/gfx_asstring.h"
 
@@ -96,7 +99,12 @@ public:
     void manageCookiesGet(bool &);
     void manageCookiesSet(bool);
     void manageCookiesSet(const Scaleform::GFx::AS3::Value &, bool);
-    Scaleform::GFx::ASString methodGet();
+    Scaleform::GFx::ASString methodGet() {
+        ASString result(GetStringManager().CreateEmptyString());
+        methodGet(result);
+        return result;
+    }
+
     void methodGet(Scaleform::GFx::ASString &);
     void methodSet(const Scaleform::GFx::ASString &);
     void methodSet(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &);
@@ -104,7 +112,12 @@ public:
     void requestHeadersGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array> &);
     void requestHeadersSet(Scaleform::GFx::AS3::Instances::fl::Array *);
     void requestHeadersSet(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Instances::fl::Array *);
-    Scaleform::GFx::ASString urlGet();
+    Scaleform::GFx::ASString urlGet() {
+        ASString result(GetStringManager().CreateEmptyString());
+        urlGet(result);
+        return result;
+    }
+
     void urlGet(Scaleform::GFx::ASString &);
     void urlSet(const Scaleform::GFx::ASString &);
     void urlSet(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &);

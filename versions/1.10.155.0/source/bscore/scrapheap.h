@@ -71,6 +71,12 @@ private:
     unsigned int FreeSmallBlocks;  // 0x80
     unsigned int TotalAllocatedBlocks;  // 0x84
     unsigned int PMPBarrier;  // 0x88
+#ifdef BETAVERSION
+public:
+    void CheckReset();
+private:
+    void Validate();
+#endif
 };
 
 #ifdef BETAVERSION

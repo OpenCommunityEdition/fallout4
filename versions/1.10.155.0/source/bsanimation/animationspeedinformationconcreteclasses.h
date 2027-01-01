@@ -5,6 +5,11 @@
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+class AnimationSpeedContour;
+class NiPoint3;
+struct BSSpeedSampleStateData;
+#endif
 
 class BSFixedString;
 class BSTArrayHeapAllocator;
@@ -36,6 +41,10 @@ private:
     NiPoint3 MovementDirection;  // 0x58
     BSFixedString PlaybackSpeedVariable;  // 0x68
     float fSpeed;  // 0x70
+#ifdef BETAVERSION
+public:
+    bool InitializeContour(const BSFixedString &arEventToReachNodeC, const BSFixedString &arStateVariableToSetC, const int aiStateToSetC, const NiPoint3 &arMovementVector, const float afDurationC, const BSFixedString &arPlaybackSpeedVariable);
+#endif
 };
 
 class SpeedSampledAnimationSpeedContour : public AnimationSpeedContour {
@@ -56,6 +65,11 @@ private:
     BSSpeedSampleStateData StoredSpeedData;  // 0x58
     BSTArray<BSTTuple<float, float>, BSTArrayHeapAllocator> OptimalDirectionAndSpeedA;  // 0x88
     bool DataZeroCentered;  // 0xa0
+#ifdef BETAVERSION
+public:
+    bool InitializeContour(const BSFixedString &arEventToReachNodeC, const BSFixedString &arStateVariableToSetC, const int aiStateToSetC, const BSSpeedSampleStateData &arSpeedSampleDataC, const BSScrapArray<BSTTuple<float, float> > &arOptimalDirectionAndSpeedAC, const bool aDataZeroCenteredC);
+    const BSSpeedSampleStateData &QSpeedData() const;
+#endif
 };
 
 class CollectionAnimationSpeedContour : public AnimationSpeedContour {
@@ -78,4 +92,8 @@ private:
     AnimationSpeedInformationTypes::GraphSpeedInputResponse GetGraphSpeedForRequestedSpeedAndDirectionForDirectionContourHelper(const AnimationSpeedInformationTypes::RequestedSpeed & arRequestedSpeedC, const float afDirectionC, const BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arLastStateAdjustementMadeAC, AnimationSpeedInformationTypes::GraphSpeedInput & arGraphSpeedInput, BSTObjectArena<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTObjectArenaScrapAlloc, 16> & arStateAdjustementToMakeA) const;
     BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> ContourA;  // 0x58
     bool bDirectionCollection;  // 0x70
+#ifdef BETAVERSION
+public:
+    bool InitializeContour(const BSFixedString &arEventToReachNodeC, const BSFixedString &arStateVariableToSetC, const int aiStateToSetC, const BSScrapArray<BSTSmartPointer<AnimationSpeedContour> > &arContourA, const bool abDirectionCollectionC);
+#endif
 };

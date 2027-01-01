@@ -13,9 +13,9 @@ template <class T> class NiTPrimitiveArray;
 
 class ahkpMalleableConstraintData : public hkpMalleableConstraintData {
 public:
-    ahkpMalleableConstraintData();
+    ahkpMalleableConstraintData() {}
     void SetChild(hkpConstraintData *apData);
-    hkpConstraintData *GetChild();
+    hkpConstraintData *GetChild() { return m_constraintData; }
 };
 
 struct hkMalleableConstraintCinfo : public hkConstraintCinfo {
@@ -34,7 +34,7 @@ struct hkMalleableConstraintCinfo : public hkConstraintCinfo {
 
 class bhkMalleableConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkMalleableConstraint(const hkMalleableConstraintCinfo &arInfo);
     bhkMalleableConstraint();
     virtual ~bhkMalleableConstraint();
@@ -42,7 +42,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static NiObject *CreateObject();
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);

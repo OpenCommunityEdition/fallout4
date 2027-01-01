@@ -23,7 +23,7 @@ namespace GFx {
 
 class Viewport : public Scaleform::Render::Viewport {
 public:
-    Viewport(const Scaleform::GFx::Viewport &);
+    Viewport(const Scaleform::GFx::Viewport & vp) : Render::Viewport(vp), Scale(vp.Scale), AspectRatio(vp.AspectRatio) { }
     Viewport(int bw, int bh, int left, int top, int w, int h, unsigned int flags);
     Viewport(int, int, int, int, int, int, int, int, int, int, float, float, unsigned int);
     Viewport();

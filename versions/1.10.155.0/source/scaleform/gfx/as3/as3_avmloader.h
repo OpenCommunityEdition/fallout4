@@ -19,7 +19,11 @@ public:
     AvmLoader(Scaleform::GFx::ASMovieRootBase *, Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::InteractiveObject *, Scaleform::GFx::ResourceId);
     virtual ~AvmLoader();
     virtual const char * GetDefaultASClassName() const { return "flash.display.Loader"; }
-    virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
+    virtual Scaleform::String & GetASClassName(Scaleform::String * pstr) const {
+        *pstr = "flash.display.Loader";
+        return *pstr;
+    }
+
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
     SF_MEMORY_REDEFINE_NEW(AvmLoader, 2)
 };

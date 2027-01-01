@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.h"
+#include "scaleform/gfx/gfx_displayobjcontainer.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { class ASString; class DisplayObjContainer; }}
@@ -103,7 +104,7 @@ public:
     void swapChildren(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *, Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
     void swapChildrenAt(long, long);
     void swapChildrenAt(const Scaleform::GFx::AS3::Value &, long, long);
-    Scaleform::GFx::DisplayObjContainer * GetDisplayObjContainer() const;
+    Scaleform::GFx::DisplayObjContainer * GetDisplayObjContainer() const { return static_cast<DisplayObjContainer *>(pDispObj.GetPtr()); }
 };
 
 }  // namespace fl_display

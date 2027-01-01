@@ -51,7 +51,7 @@ protected:
 
 class CombatChangePositionPathController : public CombatPathController {
 public:
-    CombatChangePositionPathController(unsigned int auiDirection);
+    CombatChangePositionPathController(unsigned int auiDirection = 0);
     virtual void Update(CombatPath * apPath);
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);

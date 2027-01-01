@@ -32,24 +32,32 @@ protected:
 public:
     VMBase(const char *apName);
     virtual ~VMBase();
-    void SetActive(bool abTF);
-    bool QActive() const;
-    void SetIdle(bool abTF);
-    bool QIdle() const;
+    void SetActive(bool abTF) { bActive = abTF; }
+    bool QActive() const { return bActive; }
+    void SetIdle(bool abTF) { bIdle = abTF; }
+    bool QIdle() const { return bIdle; }
     void SetOutputFunc(void (*apFunc)(const char *));
-    void OutputString(const char *apString) const;
+    void OutputString(const char *apString) const {
+        if (pOutputFunc)
+            pOutputFunc(apString);
+    }
     void ClearInputBuffer();
     void AddChar(unsigned int auiValue);
     unsigned char GetChar();
     void Start(void (*apFunc)(const char *), BSThread::StackSize aeStackSize, int aiPriority);
     void AddCommand(const char *apCommand);
-    void SetShutDown();
-    bool QShutDown() const;
-    unsigned int QRows() const;
-    unsigned int QCols() const;
-    unsigned int GetScreenSize() const;
-    bool QDirty() const;
-    void SetDirty();
+    void SetShutDown() {
+        bShutDown = true;
+        ExeEvent.Signal();
+        while (bRunning)
+            Sleep(0);
+    }
+    bool QShutDown() const { return bShutDown; }
+    unsigned int QRows() const { return Rows; }
+    unsigned int QCols() const { return Cols; }
+    unsigned int GetScreenSize() const { return Cols * Rows; }
+    bool QDirty() const { return bDirty; }
+    void SetDirty() { bDirty = true; }
     char GetTerminalChar(unsigned int auiCol, unsigned int auiRow) const;
     void SetTerminalChar(unsigned int auiCol, unsigned int auiRow, char aChar) const;
     char *GetTerminalRow(unsigned int auiRow) const;

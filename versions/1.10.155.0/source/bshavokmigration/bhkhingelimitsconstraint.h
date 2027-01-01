@@ -27,7 +27,7 @@ struct hkHingeLimitsConstraintCinfo : public hkConstraintCinfo {
 
 class bhkHingeLimitsConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkHingeLimitsConstraint(const hkHingeLimitsConstraintCinfo &);
     bhkHingeLimitsConstraint();
     virtual ~bhkHingeLimitsConstraint();
@@ -36,7 +36,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     void SetMaxAngularLimit(float);
     void SetMinAngularLimit(float);
     float GetMaxAngularLimit();

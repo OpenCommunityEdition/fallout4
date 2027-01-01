@@ -14,10 +14,10 @@ public:
     hkpClosestCdPointCollector();
     virtual void reset();
     virtual ~hkpClosestCdPointCollector();
-    hkBool hasHit() const;
-    const hkpRootCdPoint &getHit() const;
-    const hkContactPoint &getHitContact() const;
-    const hkVector4f &getUnweldedNormal() const;
+    hkBool hasHit() const { return hkBool(m_hitPoint.m_rootCollidableA != 0); }
+    const hkpRootCdPoint &getHit() const { return m_hitPoint; }
+    const hkContactPoint &getHitContact() const { return m_hitPoint.m_contact; }
+    const hkVector4f &getUnweldedNormal() const { return m_unweldedNormal; }
 protected:
     virtual void addCdPoint(const hkpCdPoint &);
     hkpRootCdPoint m_hitPoint;

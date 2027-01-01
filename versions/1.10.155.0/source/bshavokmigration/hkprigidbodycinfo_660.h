@@ -64,31 +64,31 @@ public:
 
 struct bhkRigidBody660Cinfo : public hkEntityCinfo {
     BHK_DECLARE_ALIGNED_ALLOCATOR();
-    int GetCollisionFilter() const;
-    const hkpShape *GetShape() const;
+    int GetCollisionFilter() const { return m_collisionFilterInfo; }
+    const hkpShape *GetShape() const { return hk.m_shape; }
     hkpMaterial::ResponseType GetCollisionResponse() const;
-    unsigned short GetProcessContactCallbackDelay() const;
-    const hkVector4f &GetPosition() const;
-    const hkQuaternionf &GetRotation() const;
-    const hkVector4f &GetLinearVelocity() const;
-    const hkVector4f &GetAngularVelocity() const;
-    const hkMatrix3f &GetInertiaTensor() const;
-    const hkVector4f &GetCenterOfMass() const;
-    float GetMass() const;
-    float GetLinearDamping() const;
-    float GetAngularDamping() const;
-    float GetFriction() const;
-    float GetRestitution() const;
-    float GetMaxLinearVelocity() const;
-    float GetMaxAngularVelocity() const;
-    float GetAllowedPenetrationDepth() const;
+    unsigned short GetProcessContactCallbackDelay() const { return hk.m_processContactCallbackDelay; }
+    const hkVector4f &GetPosition() const { return hk.m_position; }
+    const hkQuaternionf &GetRotation() const { return hk.m_rotation; }
+    const hkVector4f &GetLinearVelocity() const { return hk.m_linearVelocity; }
+    const hkVector4f &GetAngularVelocity() const { return hk.m_angularVelocity; }
+    const hkMatrix3f &GetInertiaTensor() const { return hk.m_inertiaTensor; }
+    const hkVector4f &GetCenterOfMass() const { return hk.m_centerOfMass; }
+    float GetMass() const { return hk.m_mass; }
+    float GetLinearDamping() const { return hk.m_linearDamping; }
+    float GetAngularDamping() const { return hk.m_angularDamping; }
+    float GetFriction() const { return hk.m_friction; }
+    float GetRestitution() const { return hk.m_restitution; }
+    float GetMaxLinearVelocity() const { return hk.m_maxLinearVelocity; }
+    float GetMaxAngularVelocity() const { return hk.m_maxAngularVelocity; }
+    float GetAllowedPenetrationDepth() const { return hk.m_allowedPenetrationDepth; }
     hkpMotion::MotionType GetMotionType() const;
-    hkBool GetEnableDeactivation() const;
+    hkBool GetEnableDeactivation() const { return hk.m_enableDeactivation; }
     hkpRigidBodyCinfo_660::SolverDeactivation GetSolverDeactivation() const;
-    signed char GetAutoRemoveLevel() const;
+    signed char GetAutoRemoveLevel() const { return hk.m_autoRemoveLevel; }
     hkpCollidableQualityType GetQualityType() const;
-    hkLocalFrame *GetLocalFrame() const;
-    float GetGravityFactor() const;
+    hkLocalFrame *GetLocalFrame() const { return hk.m_localFrame; }
+    float GetGravityFactor() const { return hk.m_gravityFactor; }
     const char *GetQualityTypeString();
 protected:
     hkpRigidBodyCinfo_660 hk;

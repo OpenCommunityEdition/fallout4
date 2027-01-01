@@ -14,7 +14,7 @@ public:
     hkRefVariant(const hkRefVariant &v);
     hkRefVariant(const hkVariant &v);
     hkRefVariant(void *o, const hkClass *k);
-    hkRefVariant(hkFinishLoadedObjectFlag flag) : hkRefPtr<hkReferencedObject>(flag) {}
+    hkRefVariant(hkFinishLoadedObjectFlag f);
     void operator=(const hkRefVariant &v);
     void operator=(const hkReferencedObject *o);
     void set(void *o, const hkClass *k);

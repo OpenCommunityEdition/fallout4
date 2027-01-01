@@ -18,7 +18,7 @@ public:
 
 class ToggleSceneGeometryVisibility {
 public:
-    ToggleSceneGeometryVisibility(bool abHide);
+    ToggleSceneGeometryVisibility(bool abHide) : bHide(abHide) {}
     static void Run(NiAVObject *apObject, bool abHide);
     BSVisit::BSVisitControl operator()(BSGeometry *apGeom);
     bool bHide;

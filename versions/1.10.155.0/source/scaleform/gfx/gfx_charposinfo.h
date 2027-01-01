@@ -40,8 +40,32 @@ struct CharPosInfoFlags {
 
 class CharPosInfo {
 public:
-    CharPosInfo(Scaleform::GFx::ResourceId, int, bool, const Scaleform::Render::Cxform &, bool, const Scaleform::Render::Matrix2x4<float> &, const char *, float, unsigned short, bool, Scaleform::Render::BlendMode);
-    CharPosInfo();
+    CharPosInfo(Scaleform::GFx::ResourceId characterId, int depth, bool hasCxform, const Scaleform::Render::Cxform & cxform,
+        bool hasMatrix, const Scaleform::Render::Matrix2x4<float> & matrix, const char * pclassName, float ratio,
+        unsigned short clipDepth, bool hasBlendMode, Scaleform::Render::BlendMode blendMode) :
+        ColorTransform(cxform), Matrix_1(matrix), Ratio(ratio), CharacterId(characterId) {
+
+        if (hasMatrix)
+            Flags.SetMatrixFlag();
+        if (hasCxform)
+            Flags.SetCxFormFlag();
+        if (hasBlendMode)
+            Flags.SetBlendModeFlag();
+        Depth = depth;
+        CharacterId = characterId;
+        ClipDepth = clipDepth;
+        Visible = 1;
+        BlendMode = static_cast<UByte>(blendMode);
+        ClassName = pclassName;
+    }
+
+    CharPosInfo() : ClipDepth(0) {
+        Ratio = 0;
+        Depth = 0;
+        ClassName = NULL;
+        BlendMode = 0;
+        Visible = 1;
+    }
     void SetMatrixFlag() { Flags.Flags |= 4; }
     void SetCxFormFlag() { Flags.Flags |= 8; }
     void SetBlendModeFlag() { Flags.Flags |= 0x80; }

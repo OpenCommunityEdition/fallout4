@@ -10,12 +10,12 @@ template <class T> class NiTPrimitiveArray;
 
 struct hkSphereRepShapeCinfo : public hkShapeCinfo {
     hkSphereRepShapeCinfo();
-    void WriteCInfo(NiStream &arStream) const;
+    void WriteCInfo(NiStream &arStream) const { hkShapeCinfo::WriteCInfo(arStream); }
 };
 
 class bhkSphereRepShape : public bhkShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkSphereRepShape();
     virtual ~bhkSphereRepShape();

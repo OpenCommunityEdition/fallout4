@@ -12,7 +12,7 @@ public:
     hkpSimpleClosestContactCollector();
     virtual void reset();
     virtual ~hkpSimpleClosestContactCollector();
-    hkBool hasHit() const;
+    hkBool hasHit() const { return m_hasHit; }
     const hkContactPoint &getHitContact() const;
 protected:
     virtual void addCdPoint(const hkpCdPoint &);

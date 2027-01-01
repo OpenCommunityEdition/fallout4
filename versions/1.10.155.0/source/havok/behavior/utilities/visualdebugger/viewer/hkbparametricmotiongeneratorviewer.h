@@ -15,8 +15,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbParametricMotionGeneratorViewer);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
-    virtual int getProcessTag();
-    static const char *getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char *getName() { return "Parametric Motion Generators"; }
     hkbParametricMotionGeneratorViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbParametricMotionGeneratorViewer();
     virtual void postGenerateCallback(hkbCharacter *, float);

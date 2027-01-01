@@ -258,14 +258,37 @@ public:
     };
     TraitInfo() : name_ind(-1), SlotId(-1), Ind(-1) {}
     Scaleform::GFx::AS3::Abc::TraitInfo::Type GetType() const { return Scaleform::GFx::AS3::Abc::TraitInfo::Type(kind & 0xF); }
-    bool IsData() const;
+    bool IsData() const {
+        switch (GetType()) {
+        case tSlot:
+        case tClass:
+        case tFunction:
+        case tConst:
+            return true;
+        default:
+            return false;
+        }
+    }
+
     bool IsCode() const;
-    bool IsSlotOrConst() const;
+    bool IsSlotOrConst() const { const Type type = GetType();
+        return type == tSlot || type == tConst; }
     bool HasMethodInd() const {
         int iValue = kind & 0xF;
         return iValue >= 1 && iValue <= 3;
     }
-    bool HasSlotID() const;
+    bool HasSlotID() const {
+        switch (GetType()) {
+        case tSlot:
+        case tClass:
+        case tFunction:
+        case tConst:
+            return true;
+        default:
+            return false;
+        }
+    }
+
     long GetSlotID() const { return SlotId; }
     Scaleform::GFx::AS3::Abc::MiInd GetMethodInd() const { return Scaleform::GFx::AS3::Abc::MiInd(Ind); }
     const Scaleform::GFx::AS3::Abc::Multiname & GetTypeName(const Scaleform::GFx::AS3::Abc::File &) const;
@@ -277,7 +300,10 @@ public:
     bool HasMetaData() const { return (kind >> 6) & 1; }
     const Scaleform::GFx::AS3::Abc::TraitInfo::MetaInfo & GetMetaInfo() const { return meta_info; }
     unsigned char GetKind() const { return kind >> 4; }
-    const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
+    const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool & cp) const {
+        return cp.GetMultiname(name_ind);
+    }
+
 private:
     static bool IsFinal(unsigned char);
     static bool IsOverride(unsigned char);
@@ -349,8 +375,14 @@ public:
     Instance() : name_ind(-1), super_name_ind(-1), protected_namespace_ind(-1) {}
     bool HasSuperClass() const { return super_name_ind != 0; }
     long GetNameInd() const { return name_ind; }
-    const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
-    const Scaleform::GFx::AS3::Abc::Multiname & GetSuperClassName(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
+    const Scaleform::GFx::AS3::Abc::Multiname & GetName(const Scaleform::GFx::AS3::Abc::ConstPool & cp) const {
+        return cp.GetMultiname(name_ind);
+    }
+
+    const Scaleform::GFx::AS3::Abc::Multiname & GetSuperClassName(const Scaleform::GFx::AS3::Abc::ConstPool & cp) const {
+        return cp.GetMultiname(super_name_ind);
+    }
+
     const Scaleform::GFx::AS3::Abc::NamespaceInfo & GetProtectedNamespace(const Scaleform::GFx::AS3::Abc::ConstPool &) const;
     const Scaleform::GFx::AS3::Abc::Instance::Interfaces & GetInterfaces() const { return implemented_interfaces; }
     bool IsSealed() const { return flags & 1; }
@@ -642,7 +674,10 @@ public:
     virtual ~Code() {}
     Code() {}
     Scaleform::GFx::AS3::Abc::StringView GetCode() const { return code; }
-    static const Scaleform::GFx::AS3::Abc::Code::OpCodeInfo & GetOpCodeInfo(const Scaleform::GFx::AS3::Abc::Code::OpCode);
+    static const Scaleform::GFx::AS3::Abc::Code::OpCodeInfo & GetOpCodeInfo(const Scaleform::GFx::AS3::Abc::Code::OpCode code) {
+        return opcode_info[code];
+    }
+
     void Clear() {}
 private:
     static const Scaleform::GFx::AS3::Abc::Code::OpCodeInfo opcode_info[256];
@@ -678,7 +713,10 @@ public:
     MethodBodyInfo();
     ~MethodBodyInfo();
     Scaleform::GFx::AS3::Abc::MiInd GetMethodInfoInd() const { return Scaleform::GFx::AS3::Abc::MiInd(method_info_ind); }
-    const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(const Scaleform::GFx::AS3::Abc::MethodTable &) const;
+    const Scaleform::GFx::AS3::Abc::MethodInfo & GetMethodInfo(const Scaleform::GFx::AS3::Abc::MethodTable & mt) const {
+        return mt.Get(MiInd(method_info_ind));
+    }
+
     const Scaleform::GFx::AS3::Abc::Code & GetCode() const { return code; }
     const Scaleform::GFx::AS3::Abc::MethodBodyInfo::Exception & GetException() const;
     long GetMaxStackSize() const { return max_stack; }
@@ -805,6 +843,12 @@ inline const MetadataInfo &TraitInfo::MetaInfo::Get(const MetadataTable &mt, Abs
 
 inline const Multiname &Instance::Interfaces::GetName(const ConstPool &cp, AbsoluteIndex ind) const {
     return cp.GetMultiname(info[ind.Get()]);
+}
+
+inline const Multiname &TraitInfo::GetTypeName(const File &file) const {
+    if (IsSlotOrConst())
+        return file.GetConstPool().GetMultiname(Ind);
+    return file.GetClasses().Get(Ind).GetName(file.GetConstPool());
 }
 
 }  // namespace Abc

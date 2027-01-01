@@ -28,7 +28,7 @@ struct hkFixedConstraintCinfo : public hkGenericConstraintCinfo {
 
 class bhkFixedConstraint : public bhkGenericConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkFixedConstraint(const hkFixedConstraintCinfo &arInfo);
     bhkFixedConstraint();
     virtual ~bhkFixedConstraint();
@@ -38,7 +38,7 @@ public:
     static bhkConstraint *FixConstraint(bhkConstraint *apConstraint, float afStrength, bool abConstrainAngularDOF);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 56; }
     static bhkFixedConstraint *Getbhk(const hkpConstraintInstance *);
     static const NiRTTI ms_RTTI;
     static unsigned int iCount;

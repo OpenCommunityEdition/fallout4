@@ -30,7 +30,7 @@ struct hkRagdollLimitsConstraintCinfo : public hkConstraintCinfo {
 
 class bhkRagdollLimitsConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkRagdollLimitsConstraint(const hkRagdollLimitsConstraintCinfo &);
     bhkRagdollLimitsConstraint();
     virtual ~bhkRagdollLimitsConstraint();
@@ -39,7 +39,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static bhkRagdollLimitsConstraint *Getbhk(const hkpConstraintInstance *);
     static const NiRTTI ms_RTTI;
     static unsigned int iCount;

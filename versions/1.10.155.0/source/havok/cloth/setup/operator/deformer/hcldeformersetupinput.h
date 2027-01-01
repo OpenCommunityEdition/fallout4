@@ -15,7 +15,7 @@ public:
         unsigned short m_transformIndex;
         float m_weight;
     };
-    virtual ~hclDeformerSetupInput();
+    virtual ~hclDeformerSetupInput() {}
     virtual void getVertexTransformInfluences(unsigned short, hkArray<Influence, hkContainerHeapAllocator> &) const = 0;
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hclDeformerSetupInput);
     hclDeformerSetupInput(hclClothSetupExecution &);

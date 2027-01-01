@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_array.h"
 #include "scaleform/render/text/text_styledtext.h"
 
 namespace Scaleform { class String; }
@@ -61,10 +62,12 @@ private:
 
 template <class T>
 class CSSHandler {
-    // TODO ~CSSHandler: DEPENDENT ~CSSHandler()
-    // TODO OpenCSSSelectorBlock: DEPENDENT OpenCSSSelectorBlock(const Scaleform::GFx::Text::CSSToken<T> &, DEPENDENT *)
-    // TODO CloseCSSSelectorBlock: DEPENDENT CloseCSSSelectorBlock(DEPENDENT *)
-    // TODO PushCSSSelectorProperty: DEPENDENT PushCSSSelectorProperty(const Scaleform::GFx::Text::CSSToken<T> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, DEPENDENT *)
+public:
+    virtual ~CSSHandler() { }
+    virtual void OpenCSSSelectorBlock(const Scaleform::GFx::Text::CSSToken<T> &, void *) = 0;
+    virtual void CloseCSSSelectorBlock(void *) = 0;
+    virtual void PushCSSSelectorProperty(const Scaleform::GFx::Text::CSSToken<T> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &, void *) = 0;
 };
 
 template <class T>
@@ -77,16 +80,16 @@ public:
         PS_Success,
         PS_Error,
     };
-    // TODO CSSParser: DEPENDENT CSSParser()
-    // TODO Parse: DEPENDENT Parse(const T *, DEPENDENT, Scaleform::GFx::Text::CSSHandler<T> *, DEPENDENT *)
-    // TODO PropertyValue: its type differs between instantiations, such as ?
-    // TODO bPseudoClass: its type differs between instantiations, such as bool
-    // TODO bPropValSpool: its type differs between instantiations, such as bool
-    // TODO PropValLinePos: its type differs between instantiations, such as unsigned __int64
-    // TODO PropValColPos: its type differs between instantiations, such as unsigned __int64
+    CSSParser();
+    bool Parse(const T *, unsigned __int64, Scaleform::GFx::Text::CSSHandler<T> *, void *);
 private:
     Scaleform::GFx::Text::CSSToken<T> SelectorName;
     Scaleform::GFx::Text::CSSToken<T> PropertyName;
+    Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > PropertyValue;
+    bool bPseudoClass;
+    bool bPropValSpool;
+    unsigned __int64 PropValLinePos;
+    unsigned __int64 PropValColPos;
 };
 
 class TextStyleParserHandlerBase {
@@ -102,26 +105,44 @@ private:
 
 template <class T>
 class TextStyleParserHandler : public Scaleform::GFx::Text::CSSHandler<T>, public Scaleform::GFx::Text::TextStyleParserHandlerBase {
-    // TODO TextStyleParserHandler: DEPENDENT TextStyleParserHandler(Scaleform::GFx::Text::StyleManager *)
-    // TODO ~TextStyleParserHandler: DEPENDENT ~TextStyleParserHandler()
-    // TODO OpenCSSSelectorBlock: DEPENDENT OpenCSSSelectorBlock(const Scaleform::GFx::Text::CSSToken<T> &, DEPENDENT *)
-    // TODO CloseCSSSelectorBlock: DEPENDENT CloseCSSSelectorBlock(DEPENDENT *)
-    // TODO PushCSSSelectorProperty: DEPENDENT PushCSSSelectorProperty(const Scaleform::GFx::Text::CSSToken<T> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, DEPENDENT *)
-    // TODO HandleColor: DEPENDENT HandleColor(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleDisplay: DEPENDENT HandleDisplay(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleFontFamily: DEPENDENT HandleFontFamily(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleFontSize: DEPENDENT HandleFontSize(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleFontStyle: DEPENDENT HandleFontStyle(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleFontWeight: DEPENDENT HandleFontWeight(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleKerning: DEPENDENT HandleKerning(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleLeading: DEPENDENT HandleLeading(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleLetterSpacing: DEPENDENT HandleLetterSpacing(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleMarginLeft: DEPENDENT HandleMarginLeft(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleMarginRight: DEPENDENT HandleMarginRight(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleTextAlign: DEPENDENT HandleTextAlign(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleTextDecoration: DEPENDENT HandleTextDecoration(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO HandleTextIndent: DEPENDENT HandleTextIndent(const Scaleform::Array<Scaleform::Render::Text::Style *, DEPENDENT, Scaleform::ArrayDefaultPolicy> &, const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T>, DEPENDENT, Scaleform::ArrayDefaultPolicy> &)
-    // TODO StrNCmpChar: DEPENDENT StrNCmpChar(const DEPENDENT *, const T *, DEPENDENT)
+public:
+    TextStyleParserHandler(Scaleform::GFx::Text::StyleManager *);
+    virtual ~TextStyleParserHandler();
+    virtual void OpenCSSSelectorBlock(const Scaleform::GFx::Text::CSSToken<T> &, void *);
+    virtual void CloseCSSSelectorBlock(void *);
+    virtual void PushCSSSelectorProperty(const Scaleform::GFx::Text::CSSToken<T> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &, void *);
+
+private:
+    void HandleColor(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleDisplay(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleFontFamily(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleFontSize(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleFontStyle(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleFontWeight(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleKerning(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleLeading(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleLetterSpacing(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleMarginLeft(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleMarginRight(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleTextAlign(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleTextDecoration(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    void HandleTextIndent(const Scaleform::Array<Scaleform::Render::Text::Style *> &,
+        const Scaleform::Array<Scaleform::GFx::Text::CSSToken<T> > &);
+    int StrNCmpChar(const char *, const T *, unsigned __int64);
 };
 
 }  // namespace Text

@@ -30,12 +30,20 @@ protected:
     virtual void SetDirection(IBSButtonBar::BarDirection aeDirection);
     virtual void SetButtonWidth(unsigned int auiWidth);
     virtual void SetButtonHeight(unsigned int auiHeight);
-    virtual const char *GetButtonName(unsigned int auiIndex);
-    virtual unsigned int GetButtonValue(unsigned int auiIndex);
+    virtual const char *GetButtonName(unsigned int auiIndex) {
+        if (auiIndex < Buttons.QSize())
+            return Buttons[auiIndex].pButtonName;
+        return 0;
+    }
+    virtual unsigned int GetButtonValue(unsigned int auiIndex) {
+        if (auiIndex < Buttons.QSize())
+            return Buttons[auiIndex].uiCallbackValue;
+        return 0xFFFFFFFF;
+    }
     virtual void OnButtonBarCallback(const Scaleform::GFx::FunctionHandler::Params &arParams);
     void ShowButtons();
 private:
-    BSScaleformButtonBar *GetThis();
+    BSScaleformButtonBar *GetThis() { return this; }
 public:
     static const unsigned int MaxNumButtonsC;
 protected:

@@ -25,7 +25,7 @@ struct hkBallSocketChainCinfo : public hkConstraintChainCinfo {
 
 class bhkBallSocketConstraintChain : public bhkConstraintChain {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkBallSocketConstraintChain(const hkBallSocketChainCinfo &);
     bhkBallSocketConstraintChain();
     virtual ~bhkBallSocketConstraintChain();
@@ -34,7 +34,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 72; }
     static bhkBallSocketConstraintChain *Getbhk(const hkpConstraintInstance *);
 protected:
     void CopyCinfo(hkConstraintCinfo &arInfo);

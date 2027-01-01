@@ -14,7 +14,7 @@ public:
     virtual void TriggerUnknownMemoryContextEmail(const char *);
     virtual void DeleteOldTempUnknownMemoryContextFiles();
 protected:
-    virtual void AppShuttingDownImpl();
+    virtual void AppShuttingDownImpl() {}
 public:
     virtual ~BSExceptionHandler();
     static BSExceptionHandler &QInstance();
@@ -22,11 +22,14 @@ public:
     void SetPostMortemBufferFillCallback(void (*)(char *, unsigned int));
     virtual BSEventNotifyControl ProcessEvent(const UnknownMemory::UnknownMemoryEvent &, BSTEventSource<UnknownMemory::UnknownMemoryEvent> *);
     virtual BSEventNotifyControl ProcessEvent(const MemoryTrashing::TrashEvent &, BSTEventSource<MemoryTrashing::TrashEvent> *);
-    bool QAppShuttingDown() const;
-    void AppShuttingDown();
-    bool QHandlingAssert() const;
+    bool QAppShuttingDown() const { return bShuttingDown; }
+    void AppShuttingDown() {
+        bShuttingDown = true;
+        AppShuttingDownImpl();
+    }
+    bool QHandlingAssert() const { return bHandlingAssert; }
     void SetHandlingAssert(const bool abHandlingAssert);
-    bool QCrashAlreadyReported() const;
+    bool QCrashAlreadyReported() const { return bCrashReported; }
     void SetCrashReported(const bool abCrashReported);
 protected:
     BSExceptionHandler();

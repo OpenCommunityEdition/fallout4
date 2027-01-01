@@ -16,5 +16,5 @@ public:
     virtual void getEntities(hkArray<hkpEntity *, hkContainerHeapAllocator> &);
     virtual void entityRemovedCallback(hkpEntity *);
     virtual hkpAction *clone(const hkArray<hkpEntity *, hkContainerHeapAllocator> &, const hkArray<hkpPhantom *, hkContainerHeapAllocator> &) const;
-    static hkpNullAction *getNullAction();
+    static hkpNullAction *getNullAction() { return 0; }
 };

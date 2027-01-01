@@ -39,6 +39,6 @@ public:
     };
     virtual hkpMoppTreeNode *buildTree(hkpMoppMediator *, hkpMoppCostFunction *, hkpMoppAssembler *, const hkpMoppSplitParams &, hkpMoppScratchArea &) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpMoppSplitter);
-    hkpMoppSplitter();
-    virtual ~hkpMoppSplitter();
+    hkpMoppSplitter() {}
+    virtual ~hkpMoppSplitter() {}
 };

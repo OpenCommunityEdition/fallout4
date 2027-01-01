@@ -383,6 +383,10 @@ protected:
 #ifdef BETAVERSION
     bool bDebugDisplay;
 #endif
+#ifdef BETAVERSION
+public:
+    bool QDebugDisplay() const;
+#endif
 };
 
 class bhkPickData {

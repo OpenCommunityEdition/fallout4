@@ -342,15 +342,12 @@ inline const NiMatrix3 &BSFlattenedBoneRef::GetWorldRotate() const {
 
 inline const NiTransform &BSFlattenedBoneRef::GetWorldTransform() const {
     BSASSERT(800, spBaseObj != 0, "Accessing a BSFlattenedBoneRef that doesn't point to anything.");
-    NiAVObject *pObj = spBaseObj;
-    const NiTransform *pResult;
-    if (pObj) {
+    const NiTransform *pResult = &NiTransform::IDENTITY;
+    if (spBaseObj != 0) {
         if (iBone >= 0)
-            pResult = &NiAssertCast(BSFlattenedBoneTree, pObj)->GetBoneWorldTransform(iBone);
+            pResult = &NiAssertCast(BSFlattenedBoneTree, QBaseObject())->GetBoneWorldTransform(iBone);
         else
-            pResult = &pObj->GetWorldTransform();
-    } else {
-        pResult = &NiTransform::IDENTITY;
+            pResult = &spBaseObj->GetWorldTransform();
     }
     return *pResult;
 }

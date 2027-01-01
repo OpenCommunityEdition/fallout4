@@ -63,7 +63,12 @@ struct hkpBuildJacobianTaskCollection {
         hkpBuildJacobianTask::AtomInfo *m_atomInfo;
     };
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBuildJacobianTaskCollection);
-    hkpBuildJacobianTaskCollection();
+    hkpBuildJacobianTaskCollection() :
+        m_buildJacobianTasks(0),
+        m_numBuildJacobianTasks(0),
+        m_callbackConstraints(0),
+        m_numCallbackConstraints(0) {
+    }
     hkpBuildJacobianTask *m_buildJacobianTasks;
     int m_numBuildJacobianTasks;
     CallbackPair *m_callbackConstraints;
@@ -72,7 +77,7 @@ struct hkpBuildJacobianTaskCollection {
 
 struct hkpSolveJacobiansTaskCollection {
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSolveJacobiansTaskCollection);
-    hkpSolveJacobiansTaskCollection();
+    hkpSolveJacobiansTaskCollection() : m_firstSolveJacobiansTask(0), m_firstBatchSize(0) {}
     hkpSolveConstraintBatchTask *m_firstSolveJacobiansTask;
     unsigned short m_firstBatchSize;
 };

@@ -91,7 +91,11 @@ private:
     Scaleform::GFx::AS3::Classes::fl::Catch & GetSelf();
 public:
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::fl::Catch> MakeInstanceTraits(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo &);
-    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstance(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo &);
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Catch> MakeInstance(Scaleform::GFx::AS3::VMAbcFile & file,
+        const Scaleform::GFx::AS3::Abc::MethodBodyInfo::ExceptionInfo & e) {
+        SPtr<InstanceTraits::fl::Catch> tr = MakeInstanceTraits(file, e);
+        return InstanceTraits::fl::Catch::MakeInstance(*tr);
+    }
 };
 
 }  // namespace fl

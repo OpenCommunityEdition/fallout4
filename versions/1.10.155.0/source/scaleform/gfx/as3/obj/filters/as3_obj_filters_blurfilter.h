@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/filters/as3_obj_filters_bitmapfilter.h"
+#include "scaleform/render/render_filters.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { namespace AS3 { class Class; class VM; class Value; struct ClassInfo; struct ThunkInfo; struct TypeInfo; template <class T> class SPtr; }}}
@@ -39,7 +40,7 @@ public:
 protected:
     BlurFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::Render::BlurFilter * GetBlurFilterData() const;
+    Scaleform::Render::BlurFilter * GetBlurFilterData() const { return static_cast<Render::BlurFilter *>(FilterData.GetPtr()); }
 public:
     double blurXGet();
     void blurXGet(double &);

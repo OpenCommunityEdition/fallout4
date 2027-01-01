@@ -12,7 +12,7 @@ public:
     bool Show(const char *apSymbolName);
     bool Hide();
     bool GetOverlayObj(Scaleform::GFx::Value &arOverlayObj) const;
-    Scaleform::GFx::Value &GetWidgetObj();
+    Scaleform::GFx::Value &GetWidgetObj() { return WidgetObj; }
     bool GetWidgetObj(Scaleform::GFx::Value &arWidgetObj) const;
     bool GetOverlayMovie(Scaleform::Ptr<Scaleform::GFx::Movie> &aspMovie) const;
     bool IsValid() const;

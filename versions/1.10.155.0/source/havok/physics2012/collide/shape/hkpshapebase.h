@@ -22,7 +22,7 @@ struct hkpShapeRayCastOutput;
 
 class hkpShapeBase : public hkcdShape {
 public:
-    virtual bool isConvex() const;
+    virtual bool isConvex() const { return false; }
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;
     virtual void castRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &) const;

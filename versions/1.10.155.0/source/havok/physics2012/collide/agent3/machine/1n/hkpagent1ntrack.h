@@ -10,13 +10,13 @@ struct hkInternalClassMember;
 struct hkpAgent1nSector {
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAgent1nSector);
-    void *getBegin();
+    void *getBegin() { return m_data; }
     void *getEnd();
     void *getEndOfCapacity();
-    int getCapacity();
+    int getCapacity() { return 496; }
     int getFreeBytes();
     hkpAgent1nSector(hkFinishLoadedObjectFlag);
-    hkpAgent1nSector();
+    hkpAgent1nSector() : m_bytesAllocated(0) {}
     static const hkInternalClassMember Members[];
     unsigned int m_bytesAllocated;
     unsigned int m_pad0;

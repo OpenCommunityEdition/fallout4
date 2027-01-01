@@ -13,8 +13,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbWorldFromModelViewer);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
-    virtual int getProcessTag();
-    static const char *getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char *getName() { return "Behavior World From Model"; }
     hkbWorldFromModelViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbWorldFromModelViewer();
     virtual void postGenerateCallback(hkbCharacter *, float);

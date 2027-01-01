@@ -10,6 +10,8 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
+#include "bsmain/xinisetting.h"
+#include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
@@ -114,7 +116,7 @@ public:
     typedef void (*pCustomizationCallbackFn)(void *);
     BSFaceGenManager();
     ~BSFaceGenManager();
-    bool QUseFaceGenPreprocessedHeads() const;
+    bool QUseFaceGenPreprocessedHeads() const { return bUseFaceGenPreprocessedHeads.Bool(); }
     bool QUseEmotions() const { return bEmotions; }
     void SetUseEmotions(bool abUseEmotions) { bEmotions = abUseEmotions; }
     float QLodDistance() const { return 5e+02f; }

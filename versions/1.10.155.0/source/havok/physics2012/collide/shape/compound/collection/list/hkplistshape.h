@@ -55,9 +55,13 @@ public:
     void disableChild(unsigned int);
     void enableChild(unsigned int);
     void setEnabledChildren(const hkBitField &);
-    unsigned int isChildEnabled(unsigned int index) const;
+    unsigned int isChildEnabled(unsigned int index) const {
+        if (index < 256)
+            return (1 << (index & 0x1F)) & m_enabledChildren[static_cast<unsigned __int64>(index) >> 5];
+        return 1;
+    }
     void setCollisionFilterInfo(unsigned int, unsigned int);
-    virtual int getNumChildShapes() const;
+    virtual int getNumChildShapes() const { return m_childInfo.getSize() - m_numDisabledChildren; }
     virtual unsigned int getFirstKey() const;
     virtual unsigned int getNextKey(unsigned int) const;
     virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;

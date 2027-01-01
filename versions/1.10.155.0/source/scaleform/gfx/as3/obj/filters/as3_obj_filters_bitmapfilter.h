@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_filters.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { namespace AS3 { class Class; class VM; class Value; struct ClassInfo; struct ThunkInfo; struct TypeInfo; template <class T> class SPtr; }}}
@@ -40,8 +41,8 @@ public:
 protected:
     BitmapFilter(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    Scaleform::Render::Filter * GetFilterData() const;
-    void SetFilterData(Scaleform::Render::Filter *);
+    Scaleform::Render::Filter * GetFilterData() const { return FilterData; }
+    void SetFilterData(Scaleform::Render::Filter * pfilter) { FilterData = pfilter; }
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> clone();
     void clone(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter> &);
 protected:

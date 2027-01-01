@@ -18,7 +18,7 @@ struct hkSphereShapeCinfo : public hkConvexShapeCinfo {
 
 class bhkSphereShape : public bhkConvexShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkSphereShape(float, bool);
     bhkSphereShape(const hkSphereShapeCinfo &arInfo);
@@ -26,7 +26,10 @@ public:
     virtual ~bhkSphereShape();
     hkpSphereShape *Gethk() const;
     hkpSphereShape *operator*() const;
-    hkSphereShapeCinfo &GetCinfo();
+    hkSphereShapeCinfo &GetCinfo() {
+        bool bResult;
+        return static_cast<hkSphereShapeCinfo &>(CreateCinfo(bResult));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
@@ -34,7 +37,7 @@ public:
     virtual void KillCinfo(bool abCreated);
     void Init(float arInfo);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 8; }
     virtual void BuildDisplayGeometry(NiNode *, const NiColor &);
     static bhkSphereShape *Getbhk(const hkpShape *);
     static const NiRTTI ms_RTTI;

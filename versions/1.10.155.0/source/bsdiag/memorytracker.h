@@ -9,7 +9,7 @@ namespace StackTrace { class MemoryTracker; }
 namespace StackTrace {
 
 struct WatchedAddress {
-    WatchedAddress();
+    WatchedAddress() : pHead(0), pTail(0) {}
     WatchedAddress(char *apMem, unsigned int auiRange);
     char *pHead;
     char *pTail;

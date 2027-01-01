@@ -46,14 +46,17 @@ struct hkStickyContactActionCinfo : public hkUnaryActionCinfo {
 
 class bhkStickyContactAction : public bhkUnaryAction {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkStickyContactAction(const hkStickyContactActionCinfo &arInfo);
     bhkStickyContactAction();
     virtual ~bhkStickyContactAction();
     hkpStickyContactAction *Gethk() const;
     hkpStickyContactAction *operator*() const;
-    hkStickyContactActionCinfo &GetCinfo();
+    hkStickyContactActionCinfo &GetCinfo() {
+        bool bResult;
+        return static_cast<hkStickyContactActionCinfo &>(CreateCinfo(bResult));
+    }
     static bhkStickyContactAction *Getbhk(const hkpAction *);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);

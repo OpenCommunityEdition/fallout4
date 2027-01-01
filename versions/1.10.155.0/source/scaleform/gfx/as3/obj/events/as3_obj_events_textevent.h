@@ -39,7 +39,7 @@ protected:
     virtual Scaleform::GFx::AS3::Object * GetEventClass() const;
     virtual Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event> Clone() const;
 public:
-    void SetText(const wchar_t *);
+    void SetText(const wchar_t * value) { Text = value; }
     void SetText(wchar_t);
     void SetText(const Scaleform::GFx::ASString &);
     Scaleform::GFx::ASString textGet();

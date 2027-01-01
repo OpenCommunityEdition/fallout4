@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
+#include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_array.h"
 
 namespace Scaleform { struct ArrayDefaultPolicy; template <class T> class Pickable; }
@@ -97,7 +98,7 @@ protected:
     void Resize(unsigned long);
     static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetNativeEndian() { return endianLittle; }
     static Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetDefaultEndian() { return endianBig; }
-    Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetEndian() const;
+    Scaleform::GFx::AS3::Instances::fl_utils::ByteArray::EndianType GetEndian() const { return Endian; }
     static bool IsUTF8BOM(const char *apString) { return *apString == -17 && apString[1] == -69 && apString[2] == -65; }
     static bool IsUTF16BE(const char *apString) { return *apString == -2 && apString[1] == -1; }
     static bool IsUTF16LE(const char *apString) { return *apString == -1 && apString[1] == -2; }
@@ -106,13 +107,31 @@ protected:
         return Scaleform::GFx::AS3::CheckResult(Position + aiValue <= Data.GetSize());
     }
     void Write(short);
-    void Write(unsigned short);
+    void Write(unsigned short v) {
+        if (GetEndian() != GetNativeEndian())
+            v = Alg::ByteUtil::SwapOrder(v);
+        Write(&v, sizeof(v));
+    }
+
     void Write(char);
     void Write(unsigned char);
     void Write(bool);
     void Write(const void *, unsigned long);
     unsigned short ReadU16();
-    short ReadS16();
+    short ReadS16() {
+        SInt16 v;
+        const UInt32 end = Position + sizeof(v);
+        if (end > Data.GetSize())
+            ThrowEOFError();
+        else {
+            v = *reinterpret_cast<const SInt16 *>(Data.GetDataPtr() + Position);
+            Position = end;
+            if (GetEndian() != GetNativeEndian())
+                v = Alg::ByteUtil::SwapOrder(v);
+        }
+        return v;
+    }
+
     Scaleform::GFx::AS3::CheckResult ReadUTFBytes(Scaleform::GFx::ASString &, unsigned long);
 public:
     void Get(void *, unsigned __int64);
@@ -134,7 +153,7 @@ public:
     void endianSet(const Scaleform::GFx::AS3::Value &, const Scaleform::GFx::ASString &);
     unsigned long lengthGet();
     void lengthGet(unsigned long &);
-    void lengthSet(unsigned long);
+    void lengthSet(unsigned long value) { lengthSet(Value::GetUndefined(), value); }
     void lengthSet(const Scaleform::GFx::AS3::Value &, unsigned long);
     unsigned long objectEncodingGet();
     void objectEncodingGet(unsigned long &);

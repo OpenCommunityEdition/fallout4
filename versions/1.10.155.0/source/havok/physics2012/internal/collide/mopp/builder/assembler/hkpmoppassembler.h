@@ -26,6 +26,6 @@ public:
     virtual void assemble(hkpMoppTreeNode *, hkpMoppNodeMgr *, int) = 0;
     virtual void getScaleInfo(hkpMoppTreeNode *, hkpMoppCode::CodeInfo *) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpMoppAssembler);
-    hkpMoppAssembler();
-    virtual ~hkpMoppAssembler();
+    hkpMoppAssembler() {}
+    virtual ~hkpMoppAssembler() {}
 };

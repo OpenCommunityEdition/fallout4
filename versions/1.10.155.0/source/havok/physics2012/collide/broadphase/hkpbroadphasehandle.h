@@ -10,7 +10,7 @@ public:
     static const hkClass &staticClass();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpBroadPhaseHandle);
     hkpBroadPhaseHandle(hkFinishLoadedObjectFlag) {}
-    hkpBroadPhaseHandle();
+    hkpBroadPhaseHandle() : m_id(0) {}
     static const hkInternalClassMember Members[];
     unsigned int m_id;
 };

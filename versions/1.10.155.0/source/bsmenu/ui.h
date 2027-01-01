@@ -95,6 +95,9 @@ public:
     virtual ~UI();
     UI();
     void PreShutdown_ForceCloseAllMenus();
+#ifdef BETAVERSION
+    BSTEventSource<DebugOverlayUpdateEvent> & QOverlayUpdateSink() { return OverlayUpdateSource; }
+#endif
     bool QMenuMode() const { return uiMenuMode > 0; }
     bool QItemMenuOpen() const;
     void OnEnterExitItemMenu(bool aEntered);

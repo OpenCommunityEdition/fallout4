@@ -7,10 +7,10 @@ class hkpConstraintInstance;
 
 class hkpConstraintOwner : public hkReferencedObject {
 public:
-    virtual void addConstraintToCriticalLockedIsland(hkpConstraintInstance *);
-    virtual void removeConstraintFromCriticalLockedIsland(hkpConstraintInstance *);
-    virtual void addCallbackRequest(hkpConstraintInstance *, int);
-    virtual void checkAccessRw();
+    virtual void addConstraintToCriticalLockedIsland(hkpConstraintInstance *) {}
+    virtual void removeConstraintFromCriticalLockedIsland(hkpConstraintInstance *) {}
+    virtual void addCallbackRequest(hkpConstraintInstance *, int) {}
+    virtual void checkAccessRw() {}
     HK_DECLARE_CLASS_ALLOCATOR(hkpConstraintOwner);
     void addConstraintInfo(hkpConstraintInstance *, hkpConstraintInfo &);
     void subConstraintInfo(hkpConstraintInstance *, hkpConstraintInfo &);

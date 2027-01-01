@@ -45,17 +45,12 @@ public:
     void ClearStageItemList();
     void RemoveStageItem(TESQuestStageItem *apItem);
     bool HasJournalEntry() const;
-    void SetDone(bool abDone) {
-        if (abDone)
-            m_Data.ucFlags |= 0x1;
-        else
-            m_Data.ucFlags &= ~0x1;
-    }
+    void SetDone(bool abDone) { m_Data.SetFlag(QUEST_STAGE_DATA::DONE, abDone); }
     bool SetDone(TESQuest *apQuest, bool abAllItems);
-    bool GetDone() const { return m_Data.ucFlags & 1; }
-    bool GetStartUpStage() const { return (m_Data.ucFlags >> 1) & 1; }
-    bool GetShutDownStage() const { return (m_Data.ucFlags >> 2) & 1; }
-    bool GetKeepInstance() const { return (m_Data.ucFlags >> 3) & 1; }
+    bool GetDone() const { return m_Data.QFlag(QUEST_STAGE_DATA::DONE); }
+    bool GetStartUpStage() const { return m_Data.QFlag(QUEST_STAGE_DATA::START_UP); }
+    bool GetShutDownStage() const { return m_Data.QFlag(QUEST_STAGE_DATA::SHUT_DOWN); }
+    bool GetKeepInstance() const { return m_Data.QFlag(QUEST_STAGE_DATA::KEEP_INSTANCE); }
     void SetIndex(unsigned short);
     unsigned short GetIndex() const { return m_Data.usIndex; }
 protected:

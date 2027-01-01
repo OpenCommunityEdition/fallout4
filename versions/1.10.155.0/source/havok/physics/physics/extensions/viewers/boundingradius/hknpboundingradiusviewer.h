@@ -10,12 +10,12 @@ template <class T, class U> class hkArray;
 
 class hknpBoundingRadiusViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Bounding Radii"; }
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer(hkProcessFactory &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpBoundingRadiusViewer);
     virtual ~hknpBoundingRadiusViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void step(float);
 protected:
     hknpBoundingRadiusViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);

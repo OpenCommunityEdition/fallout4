@@ -1,5 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/as3_stringmanager.h"
+#include "scaleform/gfx/as3/as3_vm.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/kernel/sf_string.h"
 
@@ -54,7 +56,12 @@ public:
     Scaleform::GFx::ASString ToString();
     virtual ~RegExp();
     static void toStringProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::ASString sourceGet();
+    Scaleform::GFx::ASString sourceGet() {
+        ASString result(GetStringManager().CreateEmptyString());
+        sourceGet(result);
+        return result;
+    }
+
     void sourceGet(Scaleform::GFx::ASString &);
     bool globalGet() { return IsGlobal; }
     void globalGet(bool &);
@@ -70,7 +77,12 @@ public:
     void dotallGet(bool &);
     bool extendedGet() { return ((static_cast<unsigned int>(OptionFlags) >> 3) & 1) != 0; }
     void extendedGet(bool &);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> AS3exec(const Scaleform::GFx::ASString &);
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> AS3exec(const Scaleform::GFx::ASString & str) {
+        SPtr<Instances::fl::Object> result;
+        AS3exec(result, str);
+        return result;
+    }
+
     void AS3exec(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> &, const Scaleform::GFx::ASString &);
     bool AS3test(const Scaleform::GFx::ASString &);
     void AS3test(bool &, const Scaleform::GFx::ASString &);

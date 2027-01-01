@@ -16,7 +16,7 @@ namespace WorldCameraStates { class Exit; class Transition; class World; }
 struct IWorldCameraCallbacks {
     virtual void OnWorldStateEnter() = 0;
     virtual void OnExitStateEnter() = 0;
-    virtual ~IWorldCameraCallbacks();
+    virtual ~IWorldCameraCallbacks() {}
 };
 
 class WorldCamera : public TESCamera {
@@ -26,13 +26,13 @@ public:
     WorldCamera();
     void Init();
     virtual ~WorldCamera();
-    void SetWorldSpace(TESWorldSpace *apWorldSpace);
-    TESWorldSpace *QWorldSpace() const;
-    IWorldCameraCallbacks &QCallbacks() const;
+    void SetWorldSpace(TESWorldSpace *apWorldSpace) { pWorldSpace = apWorldSpace; }
+    TESWorldSpace *QWorldSpace() const { return pWorldSpace; }
+    IWorldCameraCallbacks &QCallbacks() const { return rCallbacks; }
     void SetAppliedRotation(float, float);
     const BSTPoint2<float, BSTPointDefaultOps<float> > &QAppliedRotation() const;
-    void SetInitialPosition(const NiPoint3 &arInitialPos);
-    const NiPoint3 &QInitialPosition() const;
+    void SetInitialPosition(const NiPoint3 &arInitialPos) { InitialPosition = arInitialPos; }
+    const NiPoint3 &QInitialPosition() const { return InitialPosition; }
     virtual void SetCameraRoot(NiNode *apCameraRoot);
     bool QIsInWorldState() const;
     void Exit();
@@ -40,7 +40,7 @@ public:
     NiPoint3 GetMapPosition(BSPointerHandle<TESObjectREFR> ahPositionRef);
     void TransitionToTarget(const NiPoint3 &arTarget, float afTransitionTime);
 protected:
-    BSTSmartPointer<WorldCameraStates::World> &QWorldState();
+    BSTSmartPointer<WorldCameraStates::World> &QWorldState() { return WorldState[uiWorldStateIndex]; }
 private:
     const WorldCamera &operator=(const WorldCamera &);
 protected:

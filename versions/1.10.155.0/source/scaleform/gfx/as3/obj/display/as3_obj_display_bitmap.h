@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
+#include "scaleform/gfx/as3/as3_avmbitmap.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
 
 namespace Scaleform { template <class T> class Pickable; }
@@ -49,12 +50,12 @@ protected:
     virtual Scaleform::GFx::DisplayObject * CreateStageObject();
     Scaleform::GFx::AS3::Instances::fl_display::Bitmap::PixelSnappingType String2PixelSnapping(const char *);
 public:
-    Scaleform::GFx::AS3::Instances::fl_display::BitmapData * GetBitmapData() const;
-    void SetBitmapData(Scaleform::GFx::AS3::Instances::fl_display::BitmapData *);
+    Scaleform::GFx::AS3::Instances::fl_display::BitmapData * GetBitmapData() const { return pBitmapData; }
+    void SetBitmapData(Scaleform::GFx::AS3::Instances::fl_display::BitmapData * pbitmapData) { bitmapDataSet(Value(), pbitmapData); }
     void NotifyBitmapDataChanged();
     Scaleform::GFx::ImageResource * GetImageResource() const;
     bool IsSmoothed() const;
-    Scaleform::GFx::AS3::AvmBitmap * GetAvmBitmap() const;
+    Scaleform::GFx::AS3::AvmBitmap * GetAvmBitmap() const { return static_cast<AvmBitmap *>(pDispObj.GetPtr()); }
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> bitmapDataGet();
     void bitmapDataGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> &);
     void bitmapDataSet(Scaleform::GFx::AS3::Instances::fl_display::BitmapData *);

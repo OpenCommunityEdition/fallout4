@@ -15,7 +15,7 @@ public:
     virtual void performAttachments(hkpWorld *) = 0;
     virtual void performDetachments(hkpWorld *) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpWorldExtension);
-    int getId() const;
+    int getId() const { return m_id; }
     hkpWorld *getWorld() const;
 protected:
     hkpWorldExtension(int);

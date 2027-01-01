@@ -8,7 +8,7 @@ class hkScaledMoppBvTreeShape : public hkpMoppBvTreeShape {
 public:
     hkScaledMoppBvTreeShape(const hkpShapeCollection *apCollection, const hkpMoppCode *apCode, const hkpMoppCode *apOriginal);
     virtual ~hkScaledMoppBvTreeShape();
-    const hkpMoppCode *QOriginalCode() const;
+    const hkpMoppCode *QOriginalCode() const { return pOriginalCode; }
 protected:
     const hkpMoppCode *pOriginalCode;
 };

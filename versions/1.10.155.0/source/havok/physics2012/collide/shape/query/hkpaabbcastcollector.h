@@ -4,7 +4,7 @@
 
 struct hkpAabbCastCollector {
     virtual void addHit(unsigned int) = 0;
-    virtual ~hkpAabbCastCollector();
+    virtual ~hkpAabbCastCollector() {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpAabbCastCollector);
     hkpAabbCastCollector();
     hkSimdFloat32 m_earlyOutFraction;

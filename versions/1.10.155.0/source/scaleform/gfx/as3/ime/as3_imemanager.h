@@ -24,10 +24,40 @@ public:
     void OnMouseDown(Scaleform::GFx::Movie *, int, Scaleform::GFx::InteractiveObject *);
     void OnMouseUp(Scaleform::GFx::Movie *, int, Scaleform::GFx::InteractiveObject *);
     IMEManager();
-    virtual ~IMEManager();
-    virtual void ShutDown();
+    virtual ~IMEManager() { }
+    virtual void ShutDown() {
+        CandListVal.SetUndefined();
+        pMovie = NULL;
+    }
+
     void Reset();
-    virtual bool Invoke(const char *, Scaleform::GFx::Value *, const Scaleform::GFx::Value *, unsigned int);
+    virtual bool Invoke(const char * pmethodName, Scaleform::GFx::Value * presult, const Scaleform::GFx::Value * pargs,
+        unsigned int numArgs) {
+        if (!pMovie || CandListVal.IsUndefined() || CandListVal.IsNull())
+            return false;
+
+        const int length = static_cast<int>(strlen(pmethodName));
+        char *pname = static_cast<char *>(Memory::Alloc(length + 1));
+        char *pcontext = NULL;
+        memcpy(pname, pmethodName, length);
+        pname[length] = 0;
+        const char *ptoken = strtok_s(pname, ".", &pcontext);
+        const char *pmethod = NULL;
+
+        GFx::Value object(CandListVal);
+        GFx::Value member(CandListVal);
+        while (!object.IsNull() && ptoken) {
+            object = member;
+            pmethod = ptoken;
+            object.GetMember(ptoken, &member);
+            ptoken = strtok_s(NULL, ".", &pcontext);
+        }
+        if (!object.IsNull())
+            object.Invoke(pmethod, presult, pargs, numArgs);
+        Memory::Free(pname);
+        return false;
+    }
+
     bool IsTextFieldFocused(Scaleform::GFx::InteractiveObject *) const;
     virtual bool IsTextFieldFocused() const;
     virtual bool IsCandidateListLoaded() const;

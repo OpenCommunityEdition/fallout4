@@ -36,7 +36,7 @@ struct hkRagdollConstraintCinfo : public hkConstraintCinfo {
 
 class bhkRagdollConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkRagdollConstraint(const hkRagdollConstraintCinfo &arInfo);
     bhkRagdollConstraint();
     virtual ~bhkRagdollConstraint();
@@ -45,7 +45,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static bhkRagdollConstraint *Getbhk(const hkpConstraintInstance *);
     void SetTargetFromRelativeFrame(const hkRotationf &);
     void GetTarget(hkMatrix3f &);

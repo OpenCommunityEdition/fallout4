@@ -20,13 +20,13 @@ protected:
     void drawPivots(int, int);
     void drawBodyFrames(int, int);
     void updateCommonParameters(const hkTransformf &, const hkTransformf &);
-    float getLineLengthForDraw();
-    float getArrowSizeForDraw();
-    float getConeSizeForDraw();
-    float getPlaneSizeForDraw();
-    float getPivotSizeForDraw();
-    float getArcRadiusForDraw();
-    int getNumArcSegmentsForDraw();
+    float getLineLengthForDraw() { return m_scale * m_lineLength; }
+    float getArrowSizeForDraw() { return m_scale * m_arrowSize; }
+    float getConeSizeForDraw() { return m_scale * m_coneSize; }
+    float getPlaneSizeForDraw() { return m_scale * m_planeSize; }
+    float getPivotSizeForDraw() { return m_scale * m_pivotSize; }
+    float getArcRadiusForDraw() { return m_scale * m_arcRadius; }
+    int getNumArcSegmentsForDraw() { return m_numArcSegments; }
 private:
     float m_lineLength;
     float m_arcRadius;

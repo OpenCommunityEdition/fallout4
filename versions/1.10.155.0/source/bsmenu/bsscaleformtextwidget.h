@@ -8,7 +8,7 @@ class BSScaleformTextWidget;
 class BSScaleformTextWidget : public IBSTextWidget {
 public:
     BSScaleformTextWidget();
-    virtual ~BSScaleformTextWidget();
+    virtual ~BSScaleformTextWidget() {}
 protected:
     virtual void UpdateVisible(bool abVisible);
     virtual void SetSize(unsigned int auiWidth, unsigned int auiHeight);
@@ -21,7 +21,7 @@ protected:
     virtual void SetWordWrap(bool aWordWrap);
     virtual void SetMultiline(bool aMultiline);
 private:
-    BSScaleformTextWidget *GetThis();
+    BSScaleformTextWidget *GetThis() { return this; }
 protected:
     BSScaleformWidget ScaleformWidget;
     BSStringT<char, -1, DynamicMemoryManagementPol> Text;

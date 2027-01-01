@@ -41,10 +41,15 @@ public:
     void SetHasMouseCursorEventFlag() { ++MouseCursorEventCnt; }
     void ClearHasMouseCursorEventFlag() { --MouseCursorEventCnt; }
     bool HasMouseCursorEvent() const { return MouseCursorEventCnt != 0; }
-    Scaleform::GFx::DisplayObjContainer * GetRoot() const;
-    void SetRoot(Scaleform::GFx::DisplayObjContainer *);
+    Scaleform::GFx::DisplayObjContainer * GetRoot() const { return pRoot; }
+    void SetRoot(Scaleform::GFx::DisplayObjContainer * proot) { pRoot = proot; }
     virtual void ForceShutdown();
-    virtual Scaleform::GFx::InteractiveObject * GetTopParent(bool) const;
+    virtual Scaleform::GFx::InteractiveObject * GetTopParent(bool ignoreLockRoot) const {
+        if (!pParent)
+            return const_cast<Stage *>(this);
+        return pParent->GetTopParent(ignoreLockRoot);
+    }
+
     void QueueFrameActions();
     const Scaleform::GFx::ASString & GetCurrentStageOrientation() const { return CurrentStageOrientation; }
     void SetOrientation(const Scaleform::GFx::ASString &);
@@ -60,7 +65,7 @@ private:
 
 class AvmStage : public Scaleform::GFx::AS3::AvmDisplayObjContainer {
 public:
-    AvmStage(Scaleform::GFx::DisplayObjContainer *);
+    AvmStage(Scaleform::GFx::DisplayObjContainer * pdispObj) : AvmDisplayObjContainer(pdispObj) { }
     virtual ~AvmStage();
     virtual void OnEventLoad();
     virtual void OnEventUnload();

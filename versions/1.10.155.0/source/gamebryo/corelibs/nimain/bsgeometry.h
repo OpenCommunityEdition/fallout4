@@ -101,11 +101,13 @@ public:
             return (auiVertexDesc & STREAM0_MASK) ? 0 : 1;
         }
 
-        if (auiVertexDesc & (1ULL << (aiAttrib + 44))) {
+        if (auiVertexDesc & (STREAM0_MASK << aiAttrib)) {
             return 0;
+        } else if (auiVertexDesc & (STREAM1_MASK << aiAttrib)) {
+            return 1;
         }
 
-        return (auiVertexDesc & (1ULL << (aiAttrib + 54))) ? 1 : -1;
+        return 0xFFFFFFFF;
     }
 
     static unsigned int CalculateVertexAttributeStreamExt(unsigned __int64 auiVertexDesc, int aiAttrib) {

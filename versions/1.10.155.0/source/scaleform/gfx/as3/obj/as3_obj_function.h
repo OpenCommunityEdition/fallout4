@@ -25,6 +25,8 @@ namespace AS3 {
 namespace Instances {
 
 class FunctionBase : public Scaleform::GFx::AS3::Instances::fl::Object {
+    friend class Scaleform::GFx::AS3::InstanceTraits::Function;
+
 public:
     typedef Scaleform::GFx::AS3::Instances::FunctionBase SelfType;
     typedef Scaleform::GFx::AS3::Classes::Function ClassType;
@@ -171,7 +173,10 @@ protected:
 public:
     Function(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::ClassInfo &, const unsigned long, Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript &);
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
-    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::FunctionBase> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits &);
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::FunctionBase> MakeInstance(Scaleform::GFx::AS3::InstanceTraits::Traits & t) {
+        return Pickable<Instances::FunctionBase>(new (t.Alloc()) Instances::FunctionBase(t));
+    }
+
     virtual void MakeObject(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual unsigned int GetFixedMemSize() const;
     Scaleform::GFx::ASString GetFunctionName(const Scaleform::GFx::AS3::Value &) const;

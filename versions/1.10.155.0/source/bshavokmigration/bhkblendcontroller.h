@@ -10,7 +10,7 @@ template <class T> class NiTPrimitiveArray;
 
 class bhkBlendController : public NiTimeController {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkBlendController *pDest, NiCloningProcess &arCloneData);
     virtual void LoadBinary(NiStream &arStream);

@@ -1,7 +1,9 @@
 #pragma once
-#include "scaleform/kernel/sf_memory.h"
 #include "scaleform/gfx/as3/as3_avmdisplayobj.h"
 #include "scaleform/gfx/gfx_displayobject.h"
+#include "scaleform/gfx/gfx_imageresource.h"
+#include "scaleform/gfx/gfx_moviedef.h"
+#include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 
 namespace Scaleform { class MemoryHeap; class String; struct MemAddressStub; }
@@ -24,18 +26,22 @@ public:
     virtual ~AvmBitmap();
     virtual unsigned int CreateASInstance(bool);
     virtual const char * GetDefaultASClassName() const { return "flash.display.Bitmap"; }
-    virtual Scaleform::String & GetASClassName(Scaleform::String *) const;
-    virtual Scaleform::GFx::MovieDefImpl * GetResourceMovieDef() const;
+    virtual Scaleform::String & GetASClassName(Scaleform::String * pstr) const {
+        *pstr = "flash.display.Bitmap";
+        return *pstr;
+    }
+
+    virtual Scaleform::GFx::MovieDefImpl * GetResourceMovieDef() const { return pDefImpl; }
     virtual Scaleform::GFx::CharacterDef * GetCharacterDef() const { return 0; }
     virtual Scaleform::Render::Rect<float> GetBounds(const Scaleform::Render::Matrix2x4<float> &) const;
-    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> &) const;
+    virtual Scaleform::Render::Rect<float> GetRectBounds(const Scaleform::Render::Matrix2x4<float> & m) const { return GetBounds(m); }
     virtual bool PointTestLocal(const Scaleform::Render::Point<float> &, unsigned char) const;
     virtual void ForceShutdown();
     virtual Scaleform::GFx::DisplayObjectBase::TopMostResult GetTopMostMouseEntity(const Scaleform::Render::Point<float> &, Scaleform::GFx::DisplayObjectBase::TopMostDescr *);
     void SetResourceMovieDef(Scaleform::GFx::MovieDefImpl *);
     Scaleform::GFx::AS3::Instances::fl_display::Bitmap * GetAS3Bitmap() const;
     Scaleform::GFx::AS3::Instances::fl_display::BitmapData * GetBitmapData() const;
-    void SetImage(Scaleform::GFx::ImageResource *);
+    void SetImage(Scaleform::GFx::ImageResource * pimage) { pImage = pimage; }
     Scaleform::Render::TreeNode * RecreateRenderNode() const;
     SF_MEMORY_REDEFINE_NEW(AvmBitmap, 2)
 protected:

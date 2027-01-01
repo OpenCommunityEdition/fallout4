@@ -39,18 +39,22 @@ public:
         mid_willTrigger,
     };
     struct Listener {
-        Listener(unsigned int, const Scaleform::GFx::AS3::Value &);
+        Listener(unsigned int priority, const Scaleform::GFx::AS3::Value & function) : Priority(priority), mFunction(function) { }
         Listener() : Priority(0) {}
         ~Listener() {}
         unsigned int Priority;  // 0x0
         Scaleform::GFx::AS3::Value mFunction;  // 0x8
     };
     struct ListenersHash : public Scaleform::GFx::ASStringHash<Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener, 2, Scaleform::ArrayDefaultPolicy> *> {
-        ~ListenersHash();
+        ~ListenersHash() {
+            for (Iterator it = Begin(); !it.IsEnd(); ++it)
+                delete it->Second;
+        }
+
         void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **), const Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher &, bool) const;
     };
     struct EventDispatcherImpl : public Scaleform::NewOverrideBase<323> {
-        EventDispatcherImpl();
+        EventDispatcherImpl() : Flags(0), CaptureButtonHandlersCnt(0), ButtonHandlersCnt(0) { }
         Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::ListenersHash CaptureListeners;  // 0x0
         Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::ListenersHash Listeners;  // 0x8
         unsigned short Flags;  // 0x10

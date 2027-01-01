@@ -25,8 +25,8 @@ public:
     hkpTransformShape(const hkpShape *, const hkTransformf &);
     hkpTransformShape();
     const hkpShape *getChildShape() const;
-    const hkTransformf &getTransform() const;
-    const hkQuaternionf &getRotation() const;
+    const hkTransformf &getTransform() const { return m_transform; }
+    const hkQuaternionf &getRotation() const { return m_rotation; }
     void setTransform(const hkTransformf &);
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;

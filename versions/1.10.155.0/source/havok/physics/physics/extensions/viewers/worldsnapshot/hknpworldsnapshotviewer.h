@@ -19,11 +19,11 @@ public:
     static hkProcess *createXmlTagfile(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static hkProcess *createBinaryTagfile(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer(hkProcessFactory &);
-    static const char *getNameXmlTagfile();
-    static const char *getNameBinaryTagfile();
+    static const char *getNameXmlTagfile() { return "* Grab NP World Snapshot (Xml Tagfile)"; }
+    static const char *getNameBinaryTagfile() { return "* Grab NP World Snapshot (Binary Tagfile)"; }
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hknpWorldSnapshotViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tags[m_type]; }
     virtual void step(float);
 protected:
     hknpWorldSnapshotViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &, Type);

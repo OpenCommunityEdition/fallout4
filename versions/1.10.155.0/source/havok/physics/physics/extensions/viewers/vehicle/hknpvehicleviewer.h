@@ -13,12 +13,12 @@ struct hkContainerHeapAllocator;
 
 class hknpVehicleViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Vehicles"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpVehicleViewer);
     virtual ~hknpVehicleViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void worldAddedCallback(hknpWorld *);
     virtual void worldRemovedCallback(hknpWorld *);
     virtual void step(float);

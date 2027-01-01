@@ -33,6 +33,17 @@ enum TEXTURE_COLS {
 
 struct InfoStrings;
 
+namespace {
+
+int InsertSortName(const NiTexture *apSource, const NiTexture *apDest);
+int InsertSortFormat(const NiTexture *apSource, const NiTexture *apDest);
+int InsertSortDims(const NiTexture *apSource, const NiTexture *apDest);
+int InsertSortSize(const NiTexture *apSource, const NiTexture *apDest);
+int InsertSortLevel(const NiTexture *apSource, const NiTexture *apDest);
+int InsertSortRefs(const NiTexture *apSource, const NiTexture *apDest);
+
+}  // namespace
+
 class TextureInfo {
 public:
     TextureInfo(unsigned int auiMaxTextures, unsigned int auiMaxDisplay);

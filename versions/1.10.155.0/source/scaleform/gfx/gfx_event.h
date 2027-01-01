@@ -167,7 +167,7 @@ public:
 
 class ClippingEvent : public Scaleform::GFx::Event {
 public:
-    ClippingEvent(Scaleform::GFx::Event::EventType);
+    ClippingEvent(Scaleform::GFx::Event::EventType type) : Event(type) { }
     ClippingEvent();
 };
 
@@ -179,8 +179,14 @@ public:
         IBEAM,
         BUTTON,
     };
-    MouseCursorEvent(Scaleform::GFx::Event::EventType, unsigned int);
-    MouseCursorEvent(Scaleform::GFx::MouseCursorEvent::CursorShapeType, unsigned int);
+    MouseCursorEvent(Scaleform::GFx::Event::EventType type, unsigned int mouseIndex) :
+        Event(type), mCursorShape(0), MouseIndex(mouseIndex) {
+    }
+
+    MouseCursorEvent(Scaleform::GFx::MouseCursorEvent::CursorShapeType cursorShape, unsigned int mouseIndex) :
+        Event(Event::DoSetMouseCursor), mCursorShape(cursorShape), MouseIndex(mouseIndex) {
+    }
+
     MouseCursorEvent();
     Scaleform::GFx::MouseCursorEvent::CursorShapeType GetCursorShape() const;
     unsigned int mCursorShape;  // 0x8
@@ -217,7 +223,7 @@ class KeyboardState : public Scaleform::RefCountBase<Scaleform::GFx::KeyboardSta
 public:
     class IListener {
     public:
-        virtual ~IListener();
+        virtual ~IListener() { }
         virtual void OnKeyDown(Scaleform::GFx::InteractiveObject *, const Scaleform::GFx::EventId &, int) = 0;
         virtual void OnKeyUp(Scaleform::GFx::InteractiveObject *, const Scaleform::GFx::EventId &, int) = 0;
         virtual void Update(const Scaleform::GFx::EventId &) = 0;

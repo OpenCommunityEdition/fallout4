@@ -1,4 +1,5 @@
 #pragma once
+#include "havok/common/base/math/matrix/hkmatrix4f.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"

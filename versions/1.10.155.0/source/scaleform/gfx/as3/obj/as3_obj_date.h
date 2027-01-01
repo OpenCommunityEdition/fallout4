@@ -1,4 +1,5 @@
 #pragma once
+#include <math.h>
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 
@@ -144,8 +145,13 @@ public:
     private:
         static const char * skipWhitespace(const char *);
         static const char * scanUnsignedInt(const char *, int *);
-        static bool isDigit(char);
-        static const char * scanTextString(const char *);
+        static bool isDigit(char c) { return c >= '0' && c <= '9'; }
+        static const char * scanTextString(const char * str) {
+            while (*str > ' ' && *str != ',' && *str != '-')
+                ++str;
+            return str;
+        }
+
         static Scaleform::GFx::AS3::Instances::fl::Date::Parser::StringType interpretDateString(const char *, __int64, int *);
     public:
         bool Valid;  // 0x0
@@ -310,13 +316,20 @@ public:
     void dayGet(double &);
     double dayUTCGet();
     void dayUTCGet(double &);
-    static double DayOfTime(double);
-    static double TimeWithinDay(double);
+    static double DayOfTime(double time) { return floor(time / 86400000.0); }
+    static double TimeWithinDay(double time) {
+        const double result = fmod(time, 86400000.0);
+        return result < 0 ? result + 86400000.0 : result;
+    }
+
     static int WeekDay(double);
     static bool IsLeapYear(int);
     static int DaysInYear(int);
     static double DayFromYear(double);
-    static double TimeFromYear(double);
+    static double TimeFromYear(double year) {
+        return (floor((year - 1969) / 4) + (year - 1970) * 365 - floor((year - 1901) / 100)) * 86400000.0 + floor((year - 1601) / 400) * 86400000.0;
+    }
+
     static double YearFromTime(double);
     static double DayWithinYear(double);
     static int MonthFromTime(double);

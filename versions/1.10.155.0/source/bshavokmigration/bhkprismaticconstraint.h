@@ -29,7 +29,7 @@ struct hkPrismaticConstraintCinfo : public hkConstraintCinfo {
 
 class bhkPrismaticConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkPrismaticConstraint(const hkPrismaticConstraintCinfo &);
     bhkPrismaticConstraint();
     virtual ~bhkPrismaticConstraint();
@@ -38,7 +38,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     virtual void Init(const hkSerializableCinfo &arInfo);
     static bhkPrismaticConstraint *Getbhk(const hkpConstraintInstance *);
     void SetMotor(hkpConstraintMotor *);

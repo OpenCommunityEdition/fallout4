@@ -29,7 +29,9 @@ class DrawingContext : public Scaleform::RefCountBaseNTS<Scaleform::GFx::Drawing
 public:
     class PackedShape : public Scaleform::Render::ShapeDataPacked<Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> > {
     public:
-        PackedShape(Scaleform::MemoryHeap *);
+        PackedShape(Scaleform::MemoryHeap * pheap) :
+            Render::ShapeDataPacked<ArrayDH<unsigned char, 2> >(&Container, 0, 1.0f), Container(pheap) {
+        }
     private:
         Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> * getContainerPtr() { return &Container; }
         Scaleform::ArrayDH<unsigned char, 2, Scaleform::ArrayDefaultPolicy> Container;  // 0x60

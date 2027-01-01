@@ -9,7 +9,7 @@ struct hkpShapeRayCastInput;
 class hkpRayShapeCollectionFilter {
 public:
     virtual hkBool isCollisionEnabled(const hkpShapeRayCastInput &, const hkpShapeContainer &, unsigned int) const = 0;
-    virtual ~hkpRayShapeCollectionFilter();
+    virtual ~hkpRayShapeCollectionFilter() {}
     static const hkClass &staticClass();
     static const hkInternalClassMember Members[];
 };

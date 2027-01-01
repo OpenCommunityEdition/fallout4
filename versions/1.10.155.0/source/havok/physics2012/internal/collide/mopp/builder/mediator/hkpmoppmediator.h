@@ -16,5 +16,5 @@ public:
     virtual void splitPrimitive(const hkpMoppCompilerPrimitive &, const hkVector4f &, float, int, hkpMoppCompilerPrimitive *) = 0;
     virtual int getPrimitiveProperties(const hkpMoppCompilerPrimitive &, unsigned int *) = 0;
     HK_DECLARE_CLASS_ALLOCATOR(hkpMoppMediator);
-    virtual ~hkpMoppMediator();
+    virtual ~hkpMoppMediator() {}
 };

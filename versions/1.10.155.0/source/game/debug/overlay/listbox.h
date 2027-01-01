@@ -10,6 +10,7 @@ class BasicOverlay;
 class ListBox {
 public:
     struct ColumnInfo : public BSGUIWidget::Info {
+        ColumnInfo() : pOwner(nullptr), pName(""), CallbackValue(0xFFFFFFFF), Callback(nullptr), uiFontSize(10), Alignment(IBSTextWidget::ALIGNMENT_LEFT) {}
         ColumnInfo(BasicOverlay *apOwner, const BSTPoint2<unsigned int> &arPosition, const BSTPoint2<unsigned int> &arDimensions)
             : BSGUIWidget::Info(arPosition, arDimensions),
               pOwner(apOwner),

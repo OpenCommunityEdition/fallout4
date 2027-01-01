@@ -130,15 +130,15 @@ struct hknpCompoundShapeInternals : public IMPL {
         hknpCollisionQueryCollector *m_childCollector;
     };
     template <int N, class U>
-    static void queryAabbImpl(hknpCollisionQueryContext *, const hknpAabbQuery &, const hknpShapeQueryInfo &, const hknpDynamicCompoundShape &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, U *, hkAabb *);
+    static void queryAabbImpl(hknpCollisionQueryContext *, const hknpAabbQuery &, const hknpShapeQueryInfo &, const typename IMPL::ShapeType &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, U *, hkAabb *);
     template <int N>
-    static void getClosestPointsImpl(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpDynamicCompoundShape &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *);
+    static void getClosestPointsImpl(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const typename IMPL::ShapeType &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *);
     template <int N>
-    static void castShapeImpl(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpDynamicCompoundShape &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *);
+    static void castShapeImpl(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const typename IMPL::ShapeType &, const hknpQueryFilterData &, const hknpShapeQueryInfo &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *);
     template <int N>
-    static void castRayImpl(hknpCollisionQueryContext *, const hknpRayCastQuery &, const hknpDynamicCompoundShape &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, hknpCollisionQueryCollector *);
+    static void castRayImpl(hknpCollisionQueryContext *, const hknpRayCastQuery &, const typename IMPL::ShapeType &, const hknpShapeQueryInfo &, const hknpQueryFilterData &, hknpCollisionQueryCollector *);
     template <class T>
-    static void calcAabbImpl(const hknpDynamicCompoundShape *, hkAabb &);
+    static void calcAabbImpl(const typename IMPL::ShapeType *, hkAabb &);
     template <int MODE>
     struct Accessor {
         const hknpShapeInstance &getInstance(int index, signed char *buffer) const {

@@ -80,6 +80,11 @@ private:
     unsigned int uiSize;
     bool bFromALooseFile;
 #endif
+#ifdef BETAVERSION
+public:
+    bool QFromLooseFile() const;
+    unsigned int QDataSize() const;
+#endif
 };
 
 struct DBTraits {

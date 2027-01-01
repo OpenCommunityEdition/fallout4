@@ -17,12 +17,12 @@ public:
         RH_Index,
     };
     ResourceHandle(const ResourceHandle &other) {
-        if (other.HType == RH_Pointer && other.pResource)
-            other.pResource->AddRef();
         HType = other.HType;
         pResource = other.pResource;
+        if (HType == RH_Pointer && pResource)
+            pResource->AddRef();
     }
-    ResourceHandle(HandleType type, unsigned index) : HType(type), pResource(0) { BindIndex = index; }
+    ResourceHandle(HandleType, unsigned index) : HType(RH_Index), BindIndex(index) { }
     ResourceHandle(Resource *resource) : HType(RH_Pointer), pResource(resource) {
         if (pResource)
             pResource->AddRef();
@@ -86,7 +86,10 @@ public:
 };
 
 struct ResourceBindData {
-    ResourceBindData(const ResourceBindData &other) : pResource(other.pResource), pBinding(other.pBinding) { }
+    ResourceBindData(const ResourceBindData &other) {
+        pResource = other.pResource;
+        pBinding = other.pBinding;
+    }
     ResourceBindData() : pBinding(0) { }
     ResourceBindData &operator=(const ResourceBindData &other) {
         pResource = other.pResource;

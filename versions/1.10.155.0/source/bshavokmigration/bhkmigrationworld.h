@@ -42,10 +42,10 @@ namespace bhkMigrationWorldNS { struct ObjectRecData; }
 class ahkpWorld : public hkpWorld {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(ahkpWorld);
-    ahkpWorld(const hkpWorldCinfo &arInfo, unsigned int aiVersion);
-    virtual ~ahkpWorld();
-    void *getUserData();
-    void setUserData(void *apData);
+    ahkpWorld(const hkpWorldCinfo &arInfo, unsigned int aiVersion) : hkpWorld(arInfo, aiVersion), m_userData(0) {}
+    virtual ~ahkpWorld() {}
+    void *getUserData() { return m_userData; }
+    void setUserData(void *apData) { m_userData = apData; }
 protected:
     void *m_userData;
 };
@@ -75,13 +75,13 @@ public:
     typedef void (*POBJECTRECFUNC)(bhkNiCollisionObject *, bhkMigrationWorldNS::ObjectRecData &);
     virtual bool Update(unsigned int);
     virtual void SetDebugDisplay(NiAVObject *, bool);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     bhkMigrationWorld(const bhkWorldCinfo &arInfo);
     virtual ~bhkMigrationWorld();
-    ahkpWorld *GetahkpWorld() const;
-    ahkpWorld *operator*() const;
+    ahkpWorld *GetahkpWorld() const { return (ahkpWorld *)GethkWorld(); }
+    ahkpWorld *operator*() const { return (ahkpWorld *)GethkWorld(); }
     bhkWorldCinfo &GetCinfo();
     virtual void SethkObject(hkReferencedObject *aphkObject);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
@@ -99,10 +99,10 @@ public:
     void RegisterAllAgents();
     virtual const hkpWorld *GethkWorld() const;
     virtual hkpWorld *GethkWorldRw() const;
-    bool QEnabled() const;
+    bool QEnabled() const { return bEnabled; }
     void SetEnabled(bool);
     const hkpRigidBody *GetFixedhkpRigidBody() const;
-    const hkArray<bhkEntityListener *, hkContainerHeapAllocator> &GetEntityListeners();
+    const hkArray<bhkEntityListener *, hkContainerHeapAllocator> &GetEntityListeners() { return pEntityListenerA; }
     static void InitSystem();
     static void QuitSystem();
     static void GarbageCollectHavokThreadMemory();
@@ -118,10 +118,10 @@ public:
     static bool SetFriction(NiAVObject *, float, bool, bool);
     static bool SetDisabled(NiAVObject *, bool, bool, bool);
     static bhkMigrationWorld *Getbhk(const hkpWorld *apWorld);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 256; }
     virtual void Init(const hkSerializableCinfo &arInfo);
-    static float QDeltaTime();
-    static float QBSInvDeltaTime();
+    static float QDeltaTime() { return fDeltaTime; }
+    static float QBSInvDeltaTime() { return fBSInvDeltaTimeS; }
     bool QDebugDisplay() const;
     static void (*GetRecFunction(bhkMigrationWorldNS::OBJECTACTION aeAction))(bhkNiCollisionObject *, bhkMigrationWorldNS::ObjectRecData &);
 protected:
@@ -137,11 +137,11 @@ public:
     static void SetInitGroupDuringAdd(bool);
     static bool QInitGroupDuringAdd();
     static void SetAddBipedWhenKeyframed(bool);
-    static bool QAddBipedWhenKeyframed();
+    static bool QAddBipedWhenKeyframed() { return bAddBipedWhenKeyframed; }
     static void SetDebrisMaxVelocity(float);
-    static float QDebrisMaxVelocity();
+    static float QDebrisMaxVelocity() { return fDebrisMaxVelocity; }
     static void SetDebrisMinExtent(float);
-    static float QDebrisMinExtent();
+    static float QDebrisMinExtent() { return fDebrisMinExtent; }
     static float QMaxPickTime();
     static void SetMaxPickTimeNormal(float);
     static float QMaxPickTimeNormal();

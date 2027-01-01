@@ -381,4 +381,9 @@ protected:
 #ifdef BETAVERSION
     BSFixedString DebugIdentifier;  // 0xc8
 #endif
+#ifdef BETAVERSION
+public:
+    void SetDebugID(const BSFixedString &arDebugID);
+    float GetEmitterAngle() const;
+#endif
 };

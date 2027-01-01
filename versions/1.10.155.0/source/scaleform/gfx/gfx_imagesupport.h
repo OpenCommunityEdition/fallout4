@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/imagefiles/render_imagefileutil.h"
 #include "scaleform/render/render_image.h"
@@ -21,7 +22,7 @@ public:
         RGBA,
     };
     ZlibImageSource(Scaleform::GFx::ZlibSupportBase *, Scaleform::File *, const Scaleform::Render::Size<unsigned long> &, Scaleform::GFx::ZlibImageSource::SourceBitmapDataFormat, Scaleform::Render::ImageFormat, unsigned short, unsigned __int64);
-    virtual ~ZlibImageSource();
+    virtual ~ZlibImageSource() { }
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
     virtual Scaleform::Render::Image * CreateCompatibleImage(const Scaleform::Render::ImageCreateArgs &);
     virtual unsigned int GetMipmapCount() const { return 1; }
@@ -33,7 +34,10 @@ protected:
 
 class MemoryBufferZlibImage : public Scaleform::Render::MemoryBufferImage {
 public:
-    MemoryBufferZlibImage(Scaleform::GFx::ZlibSupportBase *, Scaleform::Render::ImageFormat, const Scaleform::Render::Size<unsigned long> &, Scaleform::GFx::ZlibImageSource::SourceBitmapDataFormat, unsigned short, unsigned int, Scaleform::Render::ImageUpdateSync *, Scaleform::File *, __int64, unsigned __int64);
+    MemoryBufferZlibImage(Scaleform::GFx::ZlibSupportBase * pzlib, Scaleform::Render::ImageFormat format, const Scaleform::Render::Size<unsigned long> & size, Scaleform::GFx::ZlibImageSource::SourceBitmapDataFormat bitmapFormat, unsigned short colorTableSize, unsigned int use, Scaleform::Render::ImageUpdateSync * psync, Scaleform::File * pfile, __int64 filePos, unsigned __int64 length) : Render::MemoryBufferImage(format, size, use, psync, pfile, filePos, length)
+        , Zlib(pzlib), ColorTableSize(colorTableSize), BitmapFormatId(bitmapFormat) {
+    }
+
     virtual bool Decode(Scaleform::Render::ImageData *, void (*)(unsigned char *, const unsigned char *, unsigned __int64, Scaleform::Render::Palette *, void *), void *) const;
 protected:
     Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> Zlib;  // 0x58

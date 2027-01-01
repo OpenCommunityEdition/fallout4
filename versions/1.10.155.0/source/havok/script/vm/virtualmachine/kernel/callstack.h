@@ -8,6 +8,7 @@ namespace hkbInternal {
 namespace hks {
 
 class CallStack {
+    friend class Serializer;
     friend class Visitor;
 public:
     struct ActivationRecord {

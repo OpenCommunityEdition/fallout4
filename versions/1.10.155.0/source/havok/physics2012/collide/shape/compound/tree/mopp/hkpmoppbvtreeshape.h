@@ -55,7 +55,7 @@ public:
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;
     virtual void castRayWithCollector(const hkpShapeRayCastInput &, const hkpCdBody &, hkpRayHitCollector &) const;
     virtual hkVector4fComparison castRayBundle(const hkpShapeRayBundleCastInput &, hkpShapeRayBundleCastOutput &, const hkVector4fComparison &) const;
-    const hkpMoppCode *getMoppCode() const;
+    const hkpMoppCode *getMoppCode() const { return m_code; }
     void setMoppCode(const hkpMoppCode *);
     const hkpShapeCollection *getShapeCollection() const;
     virtual const hkpShapeContainer *getContainer() const;

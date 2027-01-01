@@ -26,6 +26,11 @@ public:
 private:
     BSTHashMap<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> StanceDataMap;  // 0x8
     BSReadWriteLock InternalsLock;  // 0x38
+#ifdef BETAVERSION
+public:
+    bool GetDataModifiedTime(const SubgraphIdentifier &arIdentifierC, _FILETIME &arOut) const;
+    void SetStanceDataForSubgraph(const SubgraphIdentifier &arIdentifierC, BSTSmartPointer<IAnimationStanceData> &arspStanceData);
+#endif
 };
 
 class AnimationStanceDataSingletonDBData : public BSAnimationDBData {

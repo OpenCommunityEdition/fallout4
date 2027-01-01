@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_interactiveobject.h"
+#include "scaleform/gfx/gfx_textfield.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { class ASString; class DisplayObject; class TextField; }}
@@ -128,7 +129,7 @@ protected:
     virtual Scaleform::GFx::DisplayObject * CreateStageObject();
     void UpdateAutosizeSettings();
 public:
-    Scaleform::GFx::TextField * GetTextField() const;
+    Scaleform::GFx::TextField * GetTextField() const { return static_cast<GFx::TextField *>(pDispObj.GetPtr()); }
     bool alwaysShowSelectionGet();
     void alwaysShowSelectionGet(bool &);
     void alwaysShowSelectionSet(bool);

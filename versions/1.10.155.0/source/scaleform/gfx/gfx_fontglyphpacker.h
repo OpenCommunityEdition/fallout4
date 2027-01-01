@@ -14,6 +14,8 @@ namespace Scaleform {
 
 namespace GFx {
 
+bool IsEqualGeometry(const Render::ShapeDataInterface &a, const Render::ShapeDataInterface &b);
+
 class FontGlyphPacker : public Scaleform::RefCountBaseNTS<Scaleform::GFx::FontGlyphPacker, 2> {
 public:
     struct GlyphInfo {
@@ -31,8 +33,14 @@ public:
             Hash(aiValue) {
         }
         GlyphGeometryKey() : pFont(0), pShape(0), Hash(0) {}
-        unsigned __int64 operator()(const Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey &) const;
-        bool operator==(const Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey &) const;
+        unsigned __int64 operator()(const Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey & key) const {
+            return (reinterpret_cast<UPInt>(key.pFont) >> 6) ^ reinterpret_cast<UPInt>(key.pFont) ^ key.Hash;
+        }
+
+        bool operator==(const Scaleform::GFx::FontGlyphPacker::GlyphGeometryKey & key) const {
+            return pFont == key.pFont && GFx::IsEqualGeometry(*pShape, *key.pShape);
+        }
+
         const Scaleform::GFx::FontResource * pFont;  // 0x0
         const Scaleform::Render::ShapeDataInterface * pShape;  // 0x8
         unsigned long Hash;  // 0x10

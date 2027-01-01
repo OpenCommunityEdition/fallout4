@@ -10,12 +10,12 @@ template <class T, class U> class hkArray;
 
 class hknpDeactivationViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Deactivation"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpDeactivationViewer);
     virtual ~hknpDeactivationViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void step(float);
 protected:
     hknpDeactivationViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);

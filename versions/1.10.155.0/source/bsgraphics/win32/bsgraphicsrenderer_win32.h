@@ -679,7 +679,23 @@ struct RendererWindow {
 };
 
 struct RendererData {
-    RendererData();
+    RendererData() :
+        D3DResourceCreator(nullptr),
+        uiAdapter(0),
+        ScaleMode(DXGI_MODE_SCALING_UNSPECIFIED),
+        ScanlineMode(DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED),
+        bFullScreen(FALSE),
+        bAppFullScreen(false),
+        bBorderlessWindow(false),
+        bVSync(false),
+        bInitialized(false),
+        bRequestWindowSizeChange(false),
+        pDevice(nullptr),
+        pContext(nullptr),
+        bNVAPIEnabled(false) {
+        BSmemset(pRenderTargetsA, 0, sizeof(pRenderTargetsA));
+        BSmemset(pDepthStencilTargetsA, 0, sizeof(pDepthStencilTargetsA));
+    }
     BSGraphics::RendererShadowState * pShadowState;  // 0x0
     BSD3DResourceCreator * D3DResourceCreator;  // 0x8
     unsigned int uiAdapter;  // 0x10

@@ -22,8 +22,8 @@ public:
     void endMeshSection();
     void setVertexBuffer(hkMeshVertexBuffer *);
     void setMaterial(hkMeshMaterial *);
-    const hkMeshSectionCinfo *getSections() const;
-    int getNumSections() const;
+    const hkMeshSectionCinfo *getSections() const { return &m_sections[0]; }
+    int getNumSections() const { return m_sections.getSize(); }
     static bool canConcatPrimitives(hkMeshSection::PrimitiveType, hkMeshSection::PrimitiveType);
 protected:
     unsigned int *_addIndices32(int);

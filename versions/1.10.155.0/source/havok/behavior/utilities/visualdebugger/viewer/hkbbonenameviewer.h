@@ -13,8 +13,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbBoneNameViewer);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
-    virtual int getProcessTag();
-    static const char *getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char *getName() { return "Behavior Bone Names"; }
     hkbBoneNameViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbBoneNameViewer();
     virtual void postGenerateCallback(hkbCharacter *, float);

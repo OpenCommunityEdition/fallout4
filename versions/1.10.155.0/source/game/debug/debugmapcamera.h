@@ -12,12 +12,12 @@ public:
     private:
         InputHandler(const InputHandler &);
     public:
-        InputHandler();
+        InputHandler() : pCamera(0) {}
         virtual bool ShouldHandleEvent(const InputEvent *apEvent);
         virtual void HandleEvent(const ButtonEvent *apEvent);
         virtual void HandleEvent(const ThumbstickEvent *apEvent);
         virtual void HandleEvent(const MouseMoveEvent *apEvent);
-        void SetCamera(WorldCamera *apCamera);
+        void SetCamera(WorldCamera *apCamera) { pCamera = apCamera; }
     private:
         const InputHandler &operator=(const InputHandler &);
         WorldCamera *pCamera;
@@ -26,7 +26,7 @@ public:
     ~DebugMapCamera();
     void Activate();
     void Deactivate();
-    bool QIsActive() const;
+    bool QIsActive() const { return bIsActive; }
     void Update();
 private:
     InputHandler Handler;

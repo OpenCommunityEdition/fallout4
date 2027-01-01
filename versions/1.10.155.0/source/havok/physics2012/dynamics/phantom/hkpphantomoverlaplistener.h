@@ -28,6 +28,6 @@ class hkpPhantomOverlapListener {
 public:
     virtual void collidableAddedCallback(const hkpCollidableAddedEvent &) = 0;
     virtual void collidableRemovedCallback(const hkpCollidableRemovedEvent &) = 0;
-    virtual ~hkpPhantomOverlapListener();
+    virtual ~hkpPhantomOverlapListener() {}
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpPhantomOverlapListener);
 };

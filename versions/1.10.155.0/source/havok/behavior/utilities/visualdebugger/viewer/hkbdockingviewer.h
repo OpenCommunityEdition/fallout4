@@ -18,8 +18,8 @@ public:
     virtual void postGenerateCallback(hkbCharacter *, float);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
-    virtual int getProcessTag();
-    static const char *getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char *getName() { return "Behavior Docking"; }
 protected:
     void displayTarget(const hkQsTransformf &, const char *, float, unsigned int);
     static int m_tag;

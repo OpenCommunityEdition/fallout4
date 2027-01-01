@@ -8,7 +8,7 @@ class hkpTypedBroadPhaseHandlePair;
 class hkpPhantomBroadPhaseListener : public hkReferencedObject, public hkpBroadPhaseListener {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpPhantomBroadPhaseListener);
-    hkpPhantomBroadPhaseListener();
+    hkpPhantomBroadPhaseListener() {}
     virtual void addCollisionPair(hkpTypedBroadPhaseHandlePair &);
     virtual void removeCollisionPair(hkpTypedBroadPhaseHandlePair &);
 };

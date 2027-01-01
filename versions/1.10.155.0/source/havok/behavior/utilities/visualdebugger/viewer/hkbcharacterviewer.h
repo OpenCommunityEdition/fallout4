@@ -15,8 +15,8 @@ public:
     HK_DECLARE_CLASS_ALLOCATOR(hkbCharacterViewer);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
-    virtual int getProcessTag();
-    static const char *getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char *getName() { return "Behavior Characters"; }
     hkbCharacterViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     virtual ~hkbCharacterViewer();
     virtual void showCharacter(hkbCharacter *);

@@ -13,13 +13,13 @@ public:
         REFERENCE_POLICY_IGNORE,
         REFERENCE_POLICY_INCREMENT,
     };
-    virtual ~hkpShapeContainer();
+    virtual ~hkpShapeContainer() {}
     virtual int getNumChildShapes() const;
     virtual unsigned int getFirstKey() const = 0;
     virtual unsigned int getNextKey(unsigned int) const = 0;
     virtual unsigned int getCollisionFilterInfo(unsigned int) const;
     virtual const hkpShape *getChildShape(unsigned int, hkpShapeBufferStorage &) const = 0;
-    virtual bool isWeldingEnabled() const;
+    virtual bool isWeldingEnabled() const { return true; }
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpShapeContainer);
     static const hkClass &staticClass();
     static const hkInternalClassMember Members[];
@@ -33,12 +33,12 @@ public:
     hkpSingleShapeContainer();
     HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR(hkpSingleShapeContainer);
     virtual ~hkpSingleShapeContainer();
-    virtual int getNumChildShapes() const;
-    virtual unsigned int getFirstKey() const;
-    virtual unsigned int getNextKey(unsigned int) const;
+    virtual int getNumChildShapes() const { return 1; }
+    virtual unsigned int getFirstKey() const { return 0; }
+    virtual unsigned int getNextKey(unsigned int) const { return 0xFFFFFFFF; }
     virtual const hkpShape *getChildShape(unsigned int, hkpShapeBufferStorage &) const;
-    const hkpShape *getChild() const;
-    const hkpShape *operator->() const;
+    const hkpShape *getChild() const { return m_childShape; }
+    const hkpShape *operator->() const { return m_childShape; }
     static const hkInternalClassMember Members[];
 protected:
     const hkpShape *m_childShape;

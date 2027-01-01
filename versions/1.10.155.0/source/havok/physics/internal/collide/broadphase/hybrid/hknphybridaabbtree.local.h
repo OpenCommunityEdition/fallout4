@@ -1,5 +1,7 @@
 #pragma once
 
+#define HKNP_HYBRID_AABB_TREE_OPTIMIZE_STRUCT
+
 class hknpHybridAabbTreeUtil {
 public:
     template <class T>

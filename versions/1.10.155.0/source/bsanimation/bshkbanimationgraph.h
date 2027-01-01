@@ -18,6 +18,9 @@
 #include "havok/source/behavior/behavior/event/hkbeventpayload.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
+#ifdef BETAVERSION
+class BSFixedString;
+#endif
 
 class BSAnimationDBData;
 class BSAnimationGraphChannel;
@@ -305,6 +308,11 @@ private:
     bool bControlsGamebryoAnimation;  // 0x3c8
     bool bFootIKEnabled;  // 0x3c9
     bool bQueuedRelinkGlobalTransitions;  // 0x3ca
+#ifdef BETAVERSION
+public:
+    void GetFloatTrackData(BSScrapArray<BSTTuple<BSFixedString, float> > &arFloatTrackData) const;
+    const BSTArray<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *, BSResource::EntryDBTraits<BShkbHkxDB::DBTraits, BSResource::EntryDB<BShkbHkxDB::DBTraits> >::CArgs>, BSResource::EntryDB<BShkbHkxDB::DBTraits> >, BSTArrayHeapAllocator> *QGraphHandles() const;
+#endif
 };
 
 #include "bsanimation/bsanimationgraphpublicfunctions.inl"

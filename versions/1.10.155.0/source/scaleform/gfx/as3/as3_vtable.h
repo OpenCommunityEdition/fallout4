@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/as3_slot.h"
+#include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_memory.h"
 
@@ -22,7 +23,7 @@ public:
     VTable(Scaleform::GFx::AS3::Traits &, const Scaleform::GFx::AS3::VTable &);
     VTable(Scaleform::GFx::AS3::Traits &);
     void GetMethod(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::AbsoluteIndex, Scaleform::GFx::AS3::Object &, bool) const;
-    const Scaleform::GFx::AS3::Value & GetRaw(Scaleform::GFx::AS3::AbsoluteIndex) const;
+    const Scaleform::GFx::AS3::Value & GetRaw(Scaleform::GFx::AS3::AbsoluteIndex ind) const { return VTMethods[ind.Get()]; }
     Scaleform::GFx::AS3::Value GetValue(Scaleform::GFx::AS3::AbsoluteIndex) const;
     Scaleform::GFx::AS3::Traits & GetTraits() const { return *pTraits; }
     Scaleform::GFx::AS3::VMAbcFile * GetFilePtr() const;

@@ -49,7 +49,7 @@ public:
     ClassClass(Scaleform::GFx::AS3::VM &);
     Scaleform::GFx::AS3::ClassTraits::ClassClass & GetSelf();
     virtual bool Coerce(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &) const;
-    void SetParentTraits(const Scaleform::GFx::AS3::ClassTraits::Traits *);
+    void SetParentTraits(const Scaleform::GFx::AS3::ClassTraits::Traits * ptraits) { pParent = ptraits; }
     static Scaleform::GFx::AS3::ClassInfo Info;
 };
 

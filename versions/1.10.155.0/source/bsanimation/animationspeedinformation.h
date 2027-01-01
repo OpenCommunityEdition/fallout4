@@ -137,6 +137,15 @@ private:
     BSFixedString StateVariableToSet;  // 0x48
     int iStateToSet;  // 0x50
     float fMoveStopDistanceSpeedFactor;  // 0x54
+#ifdef BETAVERSION
+public:
+    void GetDebugInfoString(BSStaticStringT<260> &arDebugInfo, const unsigned int auiIndentC) const;
+    void SetMoveStopDistanceSpeedFactor(const float afMoveStopDistanceSpeedFactorC);
+    void SaveBinary(NiBinaryStream &arStream) const;
+    void PrintDebugInfo(const unsigned int auiIndentC) const;
+protected:
+    void SetBaseContourInformation(const BSFixedString &arEventToReachNodeC, const BSFixedString &arStateVariableToSetC, const int aiStateToSetC);
+#endif
 };
 
 class AnimationSpeedInformation {
@@ -151,5 +160,12 @@ private:
     BSTHashMap<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable> SpeedCountours;  // 0x0
 #ifdef BETAVERSION
     _FILETIME ModifyTime;
+#endif
+#ifdef BETAVERSION
+public:
+    void SaveBinary(NiBinaryStream &arStream) const;
+    bool AddSpeedContour(const BSFixedString &arContourNameC, BSTSmartPointer<AnimationSpeedContour> &aspSpeedContour);
+    void SetModifyTime(const _FILETIME &arModifyTime);
+    const _FILETIME &QModifyTime() const;
 #endif
 };

@@ -8,7 +8,7 @@ class IDebugVariableCollectionManager;
 
 class IDebugVariableCollection {
 public:
-    virtual ~IDebugVariableCollection();
+    virtual ~IDebugVariableCollection() {}
     virtual void SetName(const BSFixedString &) = 0;
     virtual const BSFixedString &QName() const = 0;
     virtual void Expand() = 0;
@@ -27,15 +27,15 @@ private:
     virtual void DoIncRef() = 0;
     virtual unsigned int DoDecRef() = 0;
 protected:
-    IDebugVariableCollection();
+    IDebugVariableCollection() {}
 public:
-    void IncRef();
-    unsigned int DecRef();
+    void IncRef() { DoIncRef(); }
+    unsigned int DecRef() { return DoDecRef(); }
 };
 
 class IDebugVariableCollectionManager : public BSTSingletonExplicit<IDebugVariableCollectionManager> {
 public:
-    virtual ~IDebugVariableCollectionManager();
+    virtual ~IDebugVariableCollectionManager() {}
     virtual bool AddCollection(BSTSmartPointer<IDebugVariableCollection> &) = 0;
     virtual void RemoveCollection(const BSTSmartPointer<IDebugVariableCollection> &) = 0;
 };

@@ -16,8 +16,8 @@ public:
     virtual void postGenerateCallback(hkbCharacter *, float);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     static void registerViewer();
-    virtual int getProcessTag();
-    static const char *getName();
+    virtual int getProcessTag() { return m_tag; }
+    static const char *getName() { return "Character Model Vectors"; }
 protected:
     static int m_tag;
 };

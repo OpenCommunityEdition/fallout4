@@ -73,6 +73,10 @@ public:
     bool operator==(unsigned int aeRef) const;
     void MakeSubShapeFilter();
     unsigned int uiFilter;
+#ifdef BETAVERSION
+public:
+    void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) const;
+#endif
 };
 
 class bhkCollisionFilter : public hknpCollisionFilter, public BSTSingletonSDM<bhkCollisionFilter, BSTSingletonSDMOpStaticBuffer> {

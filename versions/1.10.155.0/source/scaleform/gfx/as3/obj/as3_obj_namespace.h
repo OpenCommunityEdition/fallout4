@@ -27,6 +27,8 @@ namespace Instances {
 namespace fl {
 
 class Namespace : public Scaleform::GFx::AS3::GASRefCountBase {
+    friend class Scaleform::GFx::AS3::InstanceTraits::fl::Namespace;
+
 public:
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
 protected:
@@ -50,7 +52,7 @@ public:
     static unsigned int CalcHash(Scaleform::GFx::AS3::Abc::NamespaceKind kind, const Scaleform::GFx::ASString & uri) { return (uri.GetHash() << 2) ^ kind; }
     unsigned int GetHash() const { return CalcHash(GetKind(), Uri); }
     Scaleform::GFx::AS3::VM & GetVM() const { return VMRef; }
-    bool GetIsInterface() const { return IsInterface == 1; }
+    bool GetIsInterface() const { return IsInterface ? true : false; }
     void SetIsInterface(bool value) { IsInterface = value; }
     void GetNextPropertyName(Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::GlobalSlotIndex) const;
     Scaleform::GFx::AS3::GlobalSlotIndex GetNextPropIndex(Scaleform::GFx::AS3::GlobalSlotIndex) const;
@@ -86,7 +88,11 @@ public:
     static void valueOfProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     static void toStringProto(const Scaleform::GFx::AS3::ThunkInfo &, Scaleform::GFx::AS3::VM &, const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *);
     virtual ~Namespace();
-    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInstance(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &);
+    Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInstance(Scaleform::GFx::AS3::Abc::NamespaceKind kind,
+        const Scaleform::GFx::ASString & uri, const Scaleform::GFx::AS3::Value & prefix) {
+        return Pickable<Instances::fl::Namespace>(SF_HEAP_AUTO_NEW(this) Instances::fl::Namespace(GetVM(), pNamespaceFactory, kind, uri, prefix));
+    }
+
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Namespace> MakeInternedInstance(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &);
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetInternedInstance(Scaleform::GFx::AS3::Abc::NamespaceKind, const Scaleform::GFx::ASString &, const Scaleform::GFx::AS3::Value &);
     static const Scaleform::GFx::AS3::ThunkInfo ti[4];

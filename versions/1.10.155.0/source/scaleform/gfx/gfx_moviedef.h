@@ -37,7 +37,7 @@ public:
         unsigned int BindIndex;
     };
     ImportData(const char *, unsigned int);
-    ImportData();
+    ImportData() : Frame(0), ImportIndex(0) { }
     void AddSymbol(const char * name, int characterId, unsigned int bindIndex) {
         Symbol symbol;
         symbol.SymbolName = name;
@@ -54,14 +54,14 @@ public:
 };
 
 struct ResourceDataNode {
-    ResourceDataNode() : BindIndex(0), pNext(0) { }
+    ResourceDataNode() { }
     Scaleform::GFx::ResourceData Data;
     unsigned int BindIndex;
     Scaleform::AtomicPtr<Scaleform::GFx::ResourceDataNode> pNext;
 };
 
 struct FontDataUseNode {
-    FontDataUseNode() : BindIndex(0), pNext(0) { }
+    FontDataUseNode() : BindIndex(0) { }
     Scaleform::GFx::ResourceId Id;
     Scaleform::Ptr<Scaleform::Render::Font> pFontData;
     unsigned int BindIndex;
@@ -69,7 +69,8 @@ struct FontDataUseNode {
 };
 
 struct FrameBindData {
-    FrameBindData() : Frame(0), BytesLoaded(0), FontCount(0), ImportCount(0), ResourceCount(0), pImportData(0), pFontData(0), pResourceData(0), pNextFrame(0) {
+    FrameBindData() :
+        Frame(0), BytesLoaded(0), FontCount(0), ImportCount(0), ResourceCount(0), pImportData(0), pFontData(0), pResourceData(0) {
     }
 
     unsigned int Frame;
@@ -149,8 +150,7 @@ public:
         MT_Image,
     };
     struct DefBindingData {
-        DefBindingData() : pFrameData(0), pFrameDataLast(0), pImports(0), pImportsLast(0), pFonts(0), pFontsLast(0), pResourceNodes(0), pResourceNodesLast(0) {
-        }
+        DefBindingData() : pFrameDataLast(0), pImportsLast(0), pFontsLast(0), pResourceNodesLast(0) { }
 
         ~DefBindingData();
         Scaleform::AtomicPtr<Scaleform::GFx::FrameBindData> pFrameData;
@@ -241,7 +241,7 @@ public:
         unsigned int GetMetadata(char * pbuff, unsigned int buffSize) const {
             if (!pbuff)
                 return MetadataSize;
-            const unsigned size = MetadataSize < buffSize ? MetadataSize : buffSize;
+            const unsigned size = buffSize < MetadataSize ? buffSize : MetadataSize;
             if (pMetadata)
                 memcpy(pbuff, pMetadata, size);
             return size;
@@ -395,7 +395,16 @@ public:
 
 class MovieDefBindStates : public Scaleform::RefCountBase<Scaleform::GFx::MovieDefBindStates, 2> {
 public:
-    MovieDefBindStates(Scaleform::GFx::MovieDefBindStates *);
+    MovieDefBindStates(Scaleform::GFx::MovieDefBindStates * pother) {
+        pFileOpener = pother->pFileOpener;
+        pURLBulider = pother->pURLBulider;
+        pImageCreator = pother->pImageCreator;
+        pImportVisitor = pother->pImportVisitor;
+        pFontPackParams = pother->pFontPackParams;
+        pFontCompactorParams = pother->pFontCompactorParams;
+        pImagePackParams = pother->pImagePackParams;
+    }
+
     MovieDefBindStates(Scaleform::GFx::StateBag * psharedState) {
         static const State::StateType stateQuery[7] = {
             State::State_FileOpener, State::State_URLBuilder, State::State_ImageCreator, State::State_ImportVisitor,
@@ -622,7 +631,9 @@ public:
     Scaleform::GFx::MovieDefImpl::BindStateType GetBindStateType() const { return pBindData->GetBindStateType(); }
     unsigned int GetBindStateFlags() const { return pBindData->GetBindStateFlags(); }
     Scaleform::GFx::FrameBindData * GetNextFrameBindData() {
-        return pFrameBindData ? pFrameBindData->pNextFrame : pDataDef->pData->GetFirstFrameBindData();
+        if (pFrameBindData)
+            return pFrameBindData->pNextFrame;
+        return pDataDef->pData->GetFirstFrameBindData();
     }
 
     void FinishBinding();

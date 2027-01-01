@@ -26,27 +26,30 @@ struct hkPlaneShapeCinfo : public hkHeightFieldShapeCinfo {
 class ahkpPlaneShape : public hkpPlaneShape {
 public:
     ahkpPlaneShape(const hkVector4f &, const hkAabb &);
-    const hkVector4f &getAabbCenter() const;
-    const hkVector4f &getAabbHalfExtents() const;
+    const hkVector4f &getAabbCenter() const { return m_aabbCenter; }
+    const hkVector4f &getAabbHalfExtents() const { return m_aabbHalfExtents; }
 };
 
 class bhkPlaneShape : public bhkHeightFieldShape {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkPlaneShape(const hkPlaneShapeCinfo &);
     bhkPlaneShape();
     virtual ~bhkPlaneShape();
-    ahkpPlaneShape *Gethk() const;
-    ahkpPlaneShape *operator*() const;
-    hkPlaneShapeCinfo &GetCinfo();
+    ahkpPlaneShape *Gethk() const { return static_cast<ahkpPlaneShape *>(phkObject); }
+    ahkpPlaneShape *operator*() const { return static_cast<ahkpPlaneShape *>(phkObject); }
+    hkPlaneShapeCinfo &GetCinfo() {
+        bool bResult;
+        return static_cast<hkPlaneShapeCinfo &>(CreateCinfo(bResult));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 64; }
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool WriteCInfo(NiStream &arStream);

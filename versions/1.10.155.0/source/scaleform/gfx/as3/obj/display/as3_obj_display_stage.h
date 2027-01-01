@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/gfx/as3/as3_avmstage.h"
 #include "scaleform/gfx/as3/as3_object.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.h"
 
@@ -89,7 +90,7 @@ protected:
     Stage(Scaleform::GFx::AS3::InstanceTraits::Traits &);
     virtual ~Stage();
 public:
-    Scaleform::GFx::AS3::Stage * GetStageObj();
+    Scaleform::GFx::AS3::Stage * GetStageObj() { return static_cast<AS3::Stage *>(pDispObj.GetPtr()); }
     Scaleform::GFx::ASString alignGet();
     void alignGet(Scaleform::GFx::ASString &);
     void alignSet(const Scaleform::GFx::ASString &);

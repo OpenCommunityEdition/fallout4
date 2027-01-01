@@ -7,6 +7,7 @@ template <class T> class BSTPointDefaultOps;
 class BSGUIWidget {
 public:
     struct Info {
+        Info() {}
         Info(const BSTPoint2<unsigned int> &arPosition, const BSTPoint2<unsigned int> &arDimensions)
             : Position(arPosition), Dimensions(arDimensions) {}
         BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > Position;  // 0x0

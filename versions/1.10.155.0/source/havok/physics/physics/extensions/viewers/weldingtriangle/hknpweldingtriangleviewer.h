@@ -13,13 +13,13 @@ template <class T, class U> class hkArray;
 
 class hknpWeldingTriangleViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Welded Triangles"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpWeldingTriangleViewer);
     virtual ~hknpWeldingTriangleViewer();
     void onManifoldProcessedEvent(const hknpEventHandlerInput &, const hknpEvent &);
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void worldAddedCallback(hknpWorld *);
     virtual void worldRemovedCallback(hknpWorld *);
 protected:

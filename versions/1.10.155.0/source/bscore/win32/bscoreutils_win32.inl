@@ -171,3 +171,8 @@ struct BSCPUFeatures {
 };
 
 }  // namespace BSCoreUtils
+
+inline bool operator<(const FILETIME &arLeft, const FILETIME &arRight) {
+    return arLeft.dwHighDateTime < arRight.dwHighDateTime ||
+        (arLeft.dwHighDateTime == arRight.dwHighDateTime && arLeft.dwLowDateTime < arRight.dwLowDateTime);
+}

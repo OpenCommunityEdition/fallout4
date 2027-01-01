@@ -31,10 +31,10 @@ public:
     virtual Scaleform::GFx::AS3::CheckResult SetupSlotValues(Scaleform::GFx::AS3::Object &) const;
     virtual void InitOnDemand() const;
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
-    bool HasScriptSetUp() const;
+    bool HasScriptSetUp() const { return Script.GetPtr() != NULL; }
     Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript & GetScript() const;
     virtual Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObjectScript() const;
-    const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const;
+    const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const { return class_info; }
 private:
     virtual void ForEachChild_GC(Scaleform::GFx::AS3::RefCountCollector<328> *, void (*)(Scaleform::GFx::AS3::RefCountCollector<328> *, const Scaleform::GFx::AS3::RefCountBaseGC<328> **)) const;
     void SetScript(Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript &);
@@ -61,7 +61,7 @@ public:
     virtual Scaleform::GFx::AS3::CheckResult SetupSlotValues(Scaleform::GFx::AS3::Object &) const;
     virtual Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript * GetGlobalObjectScript() const;
     Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return *File; }
-    const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const;
+    const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const { return class_info; }
     Scaleform::GFx::AS3::CheckResult Initialize();
 private:
     static const Scaleform::GFx::AS3::ClassTraits::Traits * GetSuperClassTraits(Scaleform::GFx::AS3::VMAbcFile &, const Scaleform::GFx::AS3::Abc::ClassInfo &);
@@ -82,8 +82,11 @@ public:
     static void * operator new(unsigned __int64 value, void * ptr) { return ptr; }
     static void operator delete(void *apBuffer) { Scaleform::Memory::pGlobalHeap->Free(apBuffer); }
     static void operator delete(void *, void *);
-    Scaleform::GFx::AS3::VMAbcFile & GetFile() const;
-    const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const;
+    Scaleform::GFx::AS3::VMAbcFile & GetFile() const { return static_cast<const ClassTraits::UserDefined &>(GetTraits()).GetFile(); }
+    const Scaleform::GFx::AS3::Abc::ClassInfo & GetClassInfo() const {
+        return static_cast<const ClassTraits::UserDefined &>(GetTraits()).GetClassInfo();
+    }
+
     virtual void PostInit(const Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value *) const;
 private:
     Scaleform::GFx::AS3::Classes::UserDefined & GetSelf();

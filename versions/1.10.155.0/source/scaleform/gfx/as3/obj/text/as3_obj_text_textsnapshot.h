@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
+#include "scaleform/gfx/gfx_sprite.h"
 #include "scaleform/gfx/gfx_statictext.h"
 
 namespace Scaleform { template <class T> class Pickable; }
@@ -44,7 +45,7 @@ public:
 protected:
     TextSnapshot(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
-    void ProcessSnapshot(Scaleform::GFx::Sprite *);
+    void ProcessSnapshot(Scaleform::GFx::Sprite * psprite) { psprite->GetTextSnapshot(&SnapshotData); }
     Scaleform::GFx::StaticTextSnapshotData & GetSnapshotData() { return SnapshotData; }
     long charCountGet();
     void charCountGet(long &);

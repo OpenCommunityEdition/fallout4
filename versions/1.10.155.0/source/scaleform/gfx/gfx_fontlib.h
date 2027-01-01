@@ -39,7 +39,7 @@ class DefaultFontLibNameState : public Scaleform::GFx::State {
 public:
     DefaultFontLibNameState() : Scaleform::GFx::State(Scaleform::GFx::State::State_DefaultFontLibName) {}
     virtual ~DefaultFontLibNameState() {}
-    void SetName(const char *);
+    void SetName(const char * pname) { Name = pname; }
     const Scaleform::StringLH & GetName() const { return Name; }
 private:
     Scaleform::StringLH Name;  // 0x18

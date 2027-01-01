@@ -244,6 +244,34 @@ protected:
     unsigned int iNumMemoryProblemPassesRun;
     unsigned __int64 iTimeOfLastMemoryProblemPass;
     IMemoryHeap *pDefaultHeap;
+#ifdef BETAVERSION
+public:
+    bool IsCompactableLocked(const CompactingStore::HandleType &arHandle) const;
+    void ModSizeForLoadedModules();
+    void WalkBlocks(IMemoryStoreBase::IBlockWalker &arBlockWalker);
+    void Install(IMemoryTracker *apT);
+    void Uninstall();
+    bool GetBlockContext(const void *apMem, MEM_CONTEXT &arContext);
+    MemoryUsageTracker *GetUsageTracker();
+    void RegisterExternalTrackingEntry(MemoryManagement::TrackExternalStoreEntry *apEntry);
+    void CheckMemoryIntegrity(bool);
+    static void CheckDelayedFreeBlocks();
+    static void EnableDelayedFree();
+    static void DisableDelayedFree();
+    static void SetCheckMemOnFree(bool abVal);
+    static bool QDelayedFreeEnabled();
+    static bool QCheckMemOnFree();
+    static void SetHeapThreadTrackOverRideEnableAndMode(MemoryManager::ThreadTrackOverRideMode aeMode);
+    static void SetPoolThreadTrackOverRideEnableAndMode(MemoryManager::ThreadTrackOverRideMode aeMode);
+    static void SetHeapTracking(bool abheapTracking);
+    static void SetPoolTracking(bool abpoolTracking);
+protected:
+    void InitializeStackTrace();
+    int OutputModuleInfoToFile(IMemoryManagerFile *apFile);
+    int OutputPoolInfoToFile(IMemoryManagerFile *apFile);
+    int OutputHeapInfoToFile(IMemoryManagerFile *apFile, bool abOutputWalk);
+    void InitializeTrackers();
+#endif
 };
 
 inline MemoryManager &MemoryManager::Instance() {

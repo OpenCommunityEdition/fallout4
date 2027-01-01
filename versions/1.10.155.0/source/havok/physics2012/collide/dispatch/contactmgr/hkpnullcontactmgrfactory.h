@@ -11,6 +11,8 @@ class hkpNullContactMgrFactory : public hkpContactMgrFactory {
 public:
     HK_DECLARE_CLASS_ALLOCATOR(hkpNullContactMgrFactory);
     hkpNullContactMgrFactory();
-    virtual hkpContactMgr *createContactMgr(const hkpCollidable &, const hkpCollidable &, const hkpCollisionInput &);
+    virtual hkpContactMgr *createContactMgr(const hkpCollidable &, const hkpCollidable &, const hkpCollisionInput &) {
+        return &m_contactMgr;
+    }
     hkpNullContactMgr m_contactMgr;
 };

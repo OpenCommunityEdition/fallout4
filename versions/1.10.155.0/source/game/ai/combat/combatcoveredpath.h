@@ -180,7 +180,7 @@ protected:
 class CombatCoveredPathDebugData : public CombatObject {
 public:
     typedef BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData> > CoverSearchData;
-    CombatCoveredPathDebugData(const BSFixedString & arName);
+    CombatCoveredPathDebugData(const BSFixedString & arName = BSFixedString::QEmptyString());
     virtual void SaveGame(BGSSaveGameBuffer * apSaveGameBuffer) const;
     virtual void LoadGame(BGSLoadGameBuffer * apLoadGameBuffer);
     virtual unsigned int GetObjectType() const;

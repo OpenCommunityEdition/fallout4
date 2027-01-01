@@ -1,11 +1,12 @@
 #pragma once
+#include "havok/cloth/setup/cloth/hclclothsetupobject.h"
+#include "havok/cloth/setup/setupmesh/named/hclnamedsetupmesh.h"
+#include "havok/cloth/setup/transformset/named/hclnamedtransformsetsetupobject.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/common/base/types/hkrefptr.h"
 
-class hclClothSetupObject;
-class hclNamedSetupMesh;
-class hclNamedTransformSetSetupObject;
 class hkClass;
 class hkFinishLoadedObjectFlag;
 struct hkContainerHeapAllocator;

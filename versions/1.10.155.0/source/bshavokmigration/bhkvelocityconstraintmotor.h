@@ -29,30 +29,30 @@ template <class T> class NiTPrimitiveArray;
 
 class bhkVelocityConstraintMotor : public hkpVelocityConstraintMotor {
 public:
-    virtual const NiRTTI *GetRTTI() const;
-    virtual NiNode *IsNode();
-    virtual const NiNode *IsNode() const;
-    virtual NiSwitchNode *IsSwitchNode();
-    virtual BSFadeNode *IsFadeNode();
-    virtual BSMultiBoundNode *IsMultiBoundNode();
-    virtual BSGeometry *IsGeometry();
-    virtual NiTriStrips *IsTriStrips();
-    virtual BSTriShape *IsTriShape();
-    virtual BSDynamicTriShape *IsDynamicTriShape();
-    virtual BSSegmentedTriShape *IsSegmentedTriShape();
-    virtual BSSubIndexTriShape *IsSubIndexTriShape();
-    virtual NiGeometry *IsNiGeometry();
-    virtual NiTriBasedGeom *IsNiTriBasedGeom();
-    virtual NiTriShape *IsNiTriShape();
-    virtual NiParticles *IsParticlesGeom();
-    virtual NiParticleSystem *IsParticleSystem();
-    virtual BSLines *IsLinesGeom();
-    virtual NiLight *IsLight();
-    virtual bhkNiCollisionObject *IsBhkNiCollisionObject();
-    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject();
-    virtual bhkRigidBody *IsBhkRigidBody() const;
-    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
-    virtual bhkNPCollisionObject *IsbhkNPCollisionObject();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    virtual NiNode *IsNode() { return 0; }
+    virtual const NiNode *IsNode() const { return 0; }
+    virtual NiSwitchNode *IsSwitchNode() { return 0; }
+    virtual BSFadeNode *IsFadeNode() { return 0; }
+    virtual BSMultiBoundNode *IsMultiBoundNode() { return 0; }
+    virtual BSGeometry *IsGeometry() { return 0; }
+    virtual NiTriStrips *IsTriStrips() { return 0; }
+    virtual BSTriShape *IsTriShape() { return 0; }
+    virtual BSDynamicTriShape *IsDynamicTriShape() { return 0; }
+    virtual BSSegmentedTriShape *IsSegmentedTriShape() { return 0; }
+    virtual BSSubIndexTriShape *IsSubIndexTriShape() { return 0; }
+    virtual NiGeometry *IsNiGeometry() { return 0; }
+    virtual NiTriBasedGeom *IsNiTriBasedGeom() { return 0; }
+    virtual NiTriShape *IsNiTriShape() { return 0; }
+    virtual NiParticles *IsParticlesGeom() { return 0; }
+    virtual NiParticleSystem *IsParticleSystem() { return 0; }
+    virtual BSLines *IsLinesGeom() { return 0; }
+    virtual NiLight *IsLight() { return 0; }
+    virtual bhkNiCollisionObject *IsBhkNiCollisionObject() { return 0; }
+    virtual bhkBlendCollisionObject *IsBhkBlendCollisionObject() { return 0; }
+    virtual bhkRigidBody *IsBhkRigidBody() const { return 0; }
+    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint() { return 0; }
+    virtual bhkNPCollisionObject *IsbhkNPCollisionObject() { return 0; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings);
     bool IsExactKindOf(const NiRTTI *) const;
     static bool IsExactKindOf(const NiRTTI *, const bhkVelocityConstraintMotor *);

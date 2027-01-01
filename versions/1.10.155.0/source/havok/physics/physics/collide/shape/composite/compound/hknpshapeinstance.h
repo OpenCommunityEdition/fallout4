@@ -3,6 +3,7 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/container/string/hkstring.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
+#include "havok/common/base/types/hkhandle.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/shape/hknpshape.h"
 
@@ -87,3 +88,5 @@ protected:
 
 struct hknpShapeInstanceIdDiscriminant {
 };
+
+typedef hkHandle<short, 32767, hknpShapeInstanceIdDiscriminant> hknpShapeInstanceId;

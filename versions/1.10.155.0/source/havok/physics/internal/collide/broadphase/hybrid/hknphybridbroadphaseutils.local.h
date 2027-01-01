@@ -140,6 +140,8 @@ public:
     const hknpHybridAabbTree<KEY, KEY, AABB> *m_tree;
 };
 
+// hknpHybridAabbTree.cpp has a template of the same name.
+#ifndef HKNP_HYBRID_AABB_TREE_OPTIMIZE_STRUCT
 struct OptimizeStruct {
     hkAabb16 m_centerSpace;
     int m_leafStartIdx;
@@ -147,6 +149,7 @@ struct OptimizeStruct {
     unsigned int m_internalNodeIdx;
     int m_childIdx;
 };
+#endif
 
 class Less {
 public:

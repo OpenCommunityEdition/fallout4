@@ -34,6 +34,14 @@ public:
     BSGFxDisplayObject(const Scaleform::GFx::Value & arParentObject, const char * arObjectInit);
     BSGFxDisplayObject(const Scaleform::GFx::Value & arFlashObject);
     BSGFxDisplayObject();
+
+    // Makes a child of this object, and adds it to an array of std::unique_ptr.
+    template <class ArrayType, class InitType>
+    typename ArrayType::value_type::element_type & AddChild(ArrayType & arArray, const InitType & arInit) {
+        arArray.Add(new typename ArrayType::value_type::element_type(*this, arInit));
+        return *arArray.GetLast();
+    }
+
     void RemoveChild(const BSGFxDisplayObject & arChildDisplayObject);
 private:
     static Scaleform::GFx::Value CreateChildDisplayObject(Scaleform::GFx::Value & arParentObject, const BSGFxDisplayObject::DisplayObjectInit & arObjectInit);

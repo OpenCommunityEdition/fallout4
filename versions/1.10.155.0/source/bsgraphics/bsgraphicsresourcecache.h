@@ -12,7 +12,7 @@ namespace BSGraphics {
 
 struct ResourceCacheAllocator {
     static void *Allocate(unsigned __int64 aiSize) { return ourMalloc(aiSize); }
-    static void Deallocate(void *apPtr) { ourFree(apPtr); }
+    static void Deallocate(void *apPtr) { MemoryManager::Instance().Deallocate(apPtr); }
 };
 
 // Memory for the resources of a class, which any thread may take and give back.

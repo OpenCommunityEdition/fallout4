@@ -19,14 +19,17 @@ struct __declspec(align(16)) hkSimpleShapePhantomCinfo : public hkShapePhantomCi
 
 class bhkSimpleShapePhantom : public bhkShapePhantom {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkSimpleShapePhantom(const hkSimpleShapePhantomCinfo &);
     bhkSimpleShapePhantom();
     virtual ~bhkSimpleShapePhantom();
-    hkpSimpleShapePhantom *Gethk() const;
-    hkpSimpleShapePhantom *operator*() const;
-    hkSimpleShapePhantomCinfo &GetCinfo();
+    hkpSimpleShapePhantom *Gethk() const { return static_cast<hkpSimpleShapePhantom *>(phkObject); }
+    hkpSimpleShapePhantom *operator*() const { return static_cast<hkpSimpleShapePhantom *>(phkObject); }
+    hkSimpleShapePhantomCinfo &GetCinfo() {
+        bool bResult;
+        return static_cast<hkSimpleShapePhantomCinfo &>(CreateCinfo(bResult));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     hkArray<hkpSimpleShapePhantom::CollisionDetail, hkContainerHeapAllocator> &GetCollisionDetails();
@@ -34,7 +37,7 @@ public:
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 112; }
     virtual int LoadCInfo(NiStream &arStream);
     virtual void LoadBinary(NiStream &arStream);
     static bhkSimpleShapePhantom *Getbhk(const hkpWorldObject *);

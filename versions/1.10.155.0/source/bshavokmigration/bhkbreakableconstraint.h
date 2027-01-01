@@ -15,7 +15,7 @@ class ahkpBreakableConstraintData : public hkpBreakableConstraintData {
 public:
     ahkpBreakableConstraintData();
     void SetChild(hkpConstraintData *apData);
-    hkpConstraintData *GetChild();
+    hkpConstraintData *GetChild() { return m_constraintData; }
 };
 
 struct hkBreakableConstraintCinfo : public hkConstraintCinfo {
@@ -35,7 +35,7 @@ struct hkBreakableConstraintCinfo : public hkConstraintCinfo {
 
 class bhkBreakableConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkBreakableConstraint(const hkBreakableConstraintCinfo &);
     bhkBreakableConstraint();
     virtual ~bhkBreakableConstraint();
@@ -43,7 +43,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static NiObject *CreateObject();
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);

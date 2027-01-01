@@ -23,7 +23,7 @@ public:
 
 class bhkCachingShapePhantom : public bhkShapePhantom {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkCachingShapePhantom(const hkCachingShapePhantomCinfo &);
     bhkCachingShapePhantom();
@@ -37,7 +37,7 @@ public:
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
     virtual void Init(const hkSerializableCinfo &arInfo);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 112; }
     static bhkCachingShapePhantom *Getbhk(const hkpWorldObject *);
     static const NiRTTI ms_RTTI;
     static unsigned int iCount;

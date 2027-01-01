@@ -39,8 +39,16 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
-    virtual const NiRTTI *GetRTTI() const;
-    hkPackedNiTriStripsData();
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
+    hkPackedNiTriStripsData() :
+        uiKeyCount(0),
+        uiVertCount(0),
+        usPartCount(0),
+        paTriData(0),
+        paVertData(0),
+        paCompressedVertData(0),
+        paSubPartData(0) {
+    }
     virtual ~hkPackedNiTriStripsData();
     static const NiRTTI ms_RTTI;
     unsigned int uiKeyCount;
@@ -56,7 +64,7 @@ class hkPackedNiTriStripsShapeCinfo : public hkShapeCollectionCinfo {
 public:
     BHK_DECLARE_ALIGNED_ALLOCATOR();
     hkPackedNiTriStripsShapeCinfo();
-    ~hkPackedNiTriStripsShapeCinfo();
+    ~hkPackedNiTriStripsShapeCinfo() { spData = 0; }
     void WriteCInfo(NiStream &arStream) const;
     NiPointer<hkPackedNiTriStripsData> spData;
     float fRadius;
@@ -70,12 +78,12 @@ public:
     hkPackedNiTriStripsShape(const hkPackedNiTriStripsShapeCinfo &arInfo);
     hkPackedNiTriStripsShape(const hkNiTriStripsShapeCinfo &arInfo);
     virtual ~hkPackedNiTriStripsShape();
-    float getRadius() const;
+    float getRadius() const { return fRadius; }
     void setRadius(float);
-    const hkVector4f &getScale();
+    const hkVector4f &getScale() { return vScale; }
     void setScale(float);
     void setScale(const hkVector4f &);
-    hkPackedNiTriStripsData *getDataPtr();
+    hkPackedNiTriStripsData *getDataPtr() { return spTriStripsData; }
     virtual unsigned int getFirstKey() const;
     virtual unsigned int getNextKey(unsigned int aOldKey) const;
     virtual const hkpShape *getChildShape(unsigned int aKey, hkpShapeBufferStorage &arBuffer) const;

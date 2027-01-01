@@ -32,10 +32,10 @@ extern const Scaleform::GFx::AS3::TypeInfo ArrayTI;
 namespace Impl {
 
 template <class T, class U, class V>
-struct Triple : public Scaleform::Pair<T, const Scaleform::GFx::AS3::Value *> {
-    typedef unsigned long ThirdType;
-    // TODO Triple: its parameters differ between instantiations
-    unsigned long Third;
+struct Triple : public Scaleform::Pair<T, U> {
+    typedef V ThirdType;
+    Triple(const T &first, const U &second, const V &third) : Pair<T, U>(first, second), Third(third) { }
+    V Third;
 };
 
 class CompareAsNumber {

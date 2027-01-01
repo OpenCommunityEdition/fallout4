@@ -259,4 +259,13 @@ public:
 protected:
     void UpdateDebugData(BSAudioDebug::DATA_COLLECT_TYPE);
 #endif
+#ifdef BETAVERSION
+public:
+    void DumpSoundMap();
+    static unsigned int GetIOUsageKBytes();
+protected:
+    void InitDebugData();
+    void KillDebugData();
+    void DumpSoundMapImpl();
+#endif
 };

@@ -19,7 +19,7 @@ public:
     hkLiquidAction(hkFinishLoadedObjectFlag);
     hkLiquidAction(hkpRigidBody *entityA, unsigned __int64 userData);
     const hkVector4f &GetLastForce();
-    void SetForce(const hkVector4f &apObject);
+    void SetForce(const hkVector4f &apObject) { Force = apObject; }
     virtual void applyAction(const hkStepInfo &stepInfo);
     virtual hkpAction *clone(const hkArray<hkpEntity *, hkContainerHeapAllocator> &newEntities, const hkArray<hkpPhantom *, hkContainerHeapAllocator> &newPhantoms) const;
     static const hkInternalClassMember Members[];

@@ -231,7 +231,7 @@ public:
     static int GetCPUCount();
     int GetExitCode() const;
     void * GetOSHandle() const;
-    void * GetThreadId() const;
+    void * GetThreadId() const { return IdValue; }
     static int GetOSPriority(Scaleform::Thread::ThreadPriority);
     static bool Sleep(unsigned int);
     static bool MSleep(unsigned int);

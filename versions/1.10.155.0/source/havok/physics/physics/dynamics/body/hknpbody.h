@@ -6,6 +6,7 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/geometry/aabb16/hkaabb16.h"
+#include "havok/common/base/types/geometry/localframe/hklocalframe.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/physics/physics/collide/hknpcollisionflags.h"

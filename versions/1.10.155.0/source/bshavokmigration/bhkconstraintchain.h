@@ -18,7 +18,7 @@ template <class T> class NiTPrimitiveArray;
 struct hkConstraintChainCinfo : public hkConstraintCinfo {
     virtual void LoadBinary(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
-    virtual unsigned int CreateData();
+    virtual unsigned int CreateData() { return 0; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     hkArray<hkpEntity *, hkContainerHeapAllocator> EntitiesA;
 };
@@ -26,7 +26,7 @@ struct hkConstraintChainCinfo : public hkConstraintCinfo {
 class bhkConstraintChain : public bhkConstraint {
 public:
     virtual bool ProcessEntities(bhkMigrationWorld *apWorld, bool abAdd);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void LoadBinary(NiStream &arStream);
     virtual void LinkObject(NiStream &arStream);
     virtual bool RegisterStreamables(NiStream &arStream);
@@ -37,7 +37,7 @@ public:
     virtual ~bhkConstraintChain();
     hkConstraintChainCinfo &GetCinfo();
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 56; }
     virtual void Init(const hkSerializableCinfo &arInfo);
     void CopyMembers(bhkSerializable *pDest, NiCloningProcess &arCloneData);
     virtual bool Add(bhkMigrationWorld *apWorld);

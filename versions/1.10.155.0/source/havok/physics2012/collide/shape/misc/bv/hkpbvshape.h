@@ -23,7 +23,7 @@ public:
     hkpBvShape(const hkpShape *, const hkpShape *);
     virtual ~hkpBvShape();
     virtual const hkpShapeContainer *getContainer() const;
-    const hkpShape *getBoundingVolumeShape() const;
+    const hkpShape *getBoundingVolumeShape() const { return m_boundingVolumeShape; }
     const hkpShape *getChildShape() const;
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;

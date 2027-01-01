@@ -41,7 +41,9 @@ private:
 namespace nsUIDebug {
 
 struct UIMessageQueueEvent {
-    UIMessageQueueEvent(const BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> &arMessageArray);
+    UIMessageQueueEvent(const BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> &arMessageArray) :
+        pMessageArray(&arMessageArray) {
+    }
     const BSTSmallArray<std::unique_ptr<UIMessage, std::default_delete<UIMessage> >, 64> *pMessageArray;
 };
 

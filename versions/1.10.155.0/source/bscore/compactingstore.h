@@ -3,6 +3,10 @@
 #include "bscore/bstobjectarena.h"
 #include "bscore/compactingstorecommon.h"
 #include "bscore/imemorystore.h"
+#ifdef BETAVERSION
+class IMemoryManagerFile;
+class IMemoryStoreBase;
+#endif
 
 class IMemoryTracker;
 struct BSTObjectArenaScrapAlloc;
@@ -110,6 +114,19 @@ private:
     unsigned int uiNumFreeBlocks;  // 0x290
     unsigned int uiCompacted;  // 0x294
     unsigned int uiBatchDeallocateTlsSlot;  // 0x298
+#ifdef BETAVERSION
+public:
+    bool IsHandleLocked(const CompactingStore::HandleType &arHandle) const;
+    virtual void WalkBlocks(IMemoryStoreBase::IBlockWalker &arBlockWalker);
+    int OutputBucketInfo(IMemoryManagerFile *apFile);
+    int OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk);
+    virtual void SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext);
+    virtual bool GetBlockAllocContext(const void *apBlock, MEM_CONTEXT &arContext) const;
+    virtual void SetBlockAllocCheckPoint(const void *apBlock, unsigned int auiCheckPoint);
+    virtual unsigned int GetBlockAllocCheckPoint(const void *apBlock) const;
+    virtual void SetBlockAllocStackTrace(const void *apBlock, unsigned int auiCallStackRecord);
+    virtual unsigned int GetBlockAllocStackTrace(const void *apBlock) const;
+#endif
 };
 
 class BatchDeallocateOperation {

@@ -26,8 +26,8 @@ public:
     };
     HK_DECLARE_CLASS_ALLOCATOR(hkpCylinderShape);
     static const hkClass &staticClass();
-    virtual int getSize() const;
-    virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const;
+    virtual int getSize() const { return 112; }
+    virtual int calcSizeForSpu(const hkpShape::CalcSizeForSpuInput &, int) const { return 112; }
     hkpCylinderShape(hkFinishLoadedObjectFlag);
     hkpCylinderShape(const hkVector4f &, const hkVector4f &, float, float);
     hkpCylinderShape();
@@ -35,11 +35,11 @@ public:
     virtual void getSupportingVertex(const hkVector4f &, hkcdVertex &) const;
     virtual void convertVertexIdsToVertices(const unsigned short *, int, hkcdVertex *) const;
     virtual void getCentre(hkVector4f &) const;
-    virtual int getNumCollisionSpheres() const;
+    virtual int getNumCollisionSpheres() const { return 18; }
     virtual const hkSphere *getCollisionSpheres(hkSphere *) const;
     virtual void getAabb(const hkTransformf &, float, hkAabb &) const;
     virtual hkBool castRay(const hkpShapeRayCastInput &, hkpShapeRayCastOutput &) const;
-    const hkVector4f *getVertices() const;
+    const hkVector4f *getVertices() const { return &m_vertexA; }
     const hkVector4f &getVertex(int) const;
     void setVertex(int, const hkVector4f &);
     float getCylinderRadius() const;

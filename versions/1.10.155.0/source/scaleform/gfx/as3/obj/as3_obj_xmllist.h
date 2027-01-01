@@ -1,7 +1,9 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_object.h"
-#include "scaleform/gfx/as3/obj/as3_obj_namespace.h"
+#include "scaleform/gfx/as3/as3_stringmanager.h"
+#include "scaleform/gfx/as3/as3_vm.h"
+#include "scaleform/gfx/as3/obj/as3_obj_xml.h"namespace.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 #include "scaleform/kernel/sf_array.h"
 
@@ -71,9 +73,9 @@ public:
     };
     class CallBack {
     public:
-        virtual ~CallBack();
+        virtual ~CallBack() { }
         virtual void Call(unsigned __int64, unsigned __int64) = 0;
-        CallBack(Scaleform::GFx::AS3::Instances::fl::XMLList &);
+        CallBack(Scaleform::GFx::AS3::Instances::fl::XMLList & list) : List(list) { }
     private:
         Scaleform::GFx::AS3::Instances::fl::XMLList::CallBack & operator=(const Scaleform::GFx::AS3::Instances::fl::XMLList::CallBack &);
     protected:
@@ -90,7 +92,7 @@ public:
     virtual ~XMLList();
     Scaleform::GFx::AS3::CheckResult Equals(bool &, const Scaleform::GFx::AS3::Value &);
     void Apppend(Scaleform::GFx::AS3::Instances::fl::XMLList &);
-    void Apppend(Scaleform::GFx::AS3::Instances::fl::XML &);
+    void Apppend(Scaleform::GFx::AS3::Instances::fl::XML & xml) { List.PushBack(SPtr<XML>(&xml)); }
     Scaleform::GFx::AS3::CheckResult HasOneItem() const;
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> DeepCopy(Scaleform::GFx::AS3::Instances::fl::XML *);
     Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XMLList> ShallowCopy();
@@ -104,7 +106,7 @@ public:
     Scaleform::GFx::ASStringNode * GetTargetProperty() const { return TargetProperty; }
     void SetTargetProperty(Scaleform::GFx::ASStringNode *);
     Scaleform::GFx::AS3::Instances::fl::Namespace & GetTargetNamespace() const;
-    void SetTargetNamespace(Scaleform::GFx::AS3::Instances::fl::Namespace &);
+    void SetTargetNamespace(Scaleform::GFx::AS3::Instances::fl::Namespace & ns) { TargetNamespace = &ns; }
     Scaleform::GFx::AS3::CheckResult ResolveValue(Scaleform::GFx::AS3::Instances::fl::XML *&);
     virtual bool HasProperty(const Scaleform::GFx::AS3::Multiname &, bool);
     virtual Scaleform::GFx::AS3::CheckResult GetProperty(const Scaleform::GFx::AS3::Multiname &, Scaleform::GFx::AS3::Value &);
@@ -160,7 +162,12 @@ public:
     void AS3processingInstructions(Scaleform::GFx::AS3::Value &, unsigned int, const Scaleform::GFx::AS3::Value * const);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList> AS3text();
     void AS3text(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XMLList> &);
-    Scaleform::GFx::ASString AS3toXMLString();
+    Scaleform::GFx::ASString AS3toXMLString() {
+        ASString result(GetStringManager().CreateEmptyString());
+        AS3toXMLString(result);
+        return result;
+    }
+
     void AS3toXMLString(Scaleform::GFx::ASString &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> AS3addNamespace(const Scaleform::GFx::AS3::Value &);
     void AS3addNamespace(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> &, const Scaleform::GFx::AS3::Value &);

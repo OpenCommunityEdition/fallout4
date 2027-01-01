@@ -22,7 +22,7 @@ enum MAX_TRACE {
 
 struct StackFrameDatum {
     typedef unsigned __int64 TraceEntryType;
-    StackFrameDatum();
+    StackFrameDatum() : uiDepth(0), eMemOp(StackTrace::Allocate) { memset(this, 0, 800); }
     unsigned __int64 Trace[100];
     unsigned int uiDepth;
     StackTrace::MemOp eMemOp;
@@ -41,7 +41,7 @@ struct PCPolicy {
 protected:
     int CaptureCallStackToBufferImpl(StackTrace::StackFrameDatum &, _CONTEXT *, int, unsigned int, _tagSTACKFRAME64 *, StackTrace::StackTraceInternal *);
     StackTrace::StackFrameDatum GetStackFrame();
-    ~PCPolicy();
+    ~PCPolicy() {}
 private:
     bool InitContext(void *, _CONTEXT &);
     void InitStackFrame(_tagSTACKFRAME64 &, const _CONTEXT &);

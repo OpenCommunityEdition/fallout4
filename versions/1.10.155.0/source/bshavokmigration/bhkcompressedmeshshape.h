@@ -48,7 +48,7 @@ public:
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
     static NiObject *CreateObject();
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     BHK_DECLARE_ALIGNED_ALLOCATOR();
 private:
     bhkCompressedMeshShapeData(const bhkCompressedMeshShapeData &);
@@ -57,8 +57,8 @@ public:
     virtual ~bhkCompressedMeshShapeData();
     void CopyFrom(const hkpCompressedMeshShape &arCompressedMeshShape);
     void CopyTo(hkpCompressedMeshShape &arCompressedMeshShape);
-    hkArray<hkpBSMaterial, hkContainerHeapAllocator> &QMatA();
-    void SetWeldingType(hkpWeldingUtility::WeldingType aeType);
+    hkArray<hkpBSMaterial, hkContainerHeapAllocator> &QMatA() { return MatA; }
+    void SetWeldingType(hkpWeldingUtility::WeldingType aeType) { ucWeldingType = static_cast<unsigned char>(aeType); }
     void CacheWeldingInfo(hkpCompressedMeshShape *apMesh);
 private:
     bhkCompressedMeshShapeData &operator=(const bhkCompressedMeshShapeData &);
@@ -94,7 +94,7 @@ private:
 public:
     hkpCompressedMeshShapeCinfo(bhkCompressedMeshShapeData *);
     hkpCompressedMeshShapeCinfo();
-    ~hkpCompressedMeshShapeCinfo();
+    ~hkpCompressedMeshShapeCinfo() { spData = 0; }
     void WriteCInfo(NiStream &arStream) const;
 private:
     hkpCompressedMeshShapeCinfo &operator=(const hkpCompressedMeshShapeCinfo &);
@@ -111,18 +111,25 @@ public:
     virtual bool RegisterStreamables(NiStream &arStream);
     virtual void SaveBinary(NiStream &arStream);
     virtual bool IsEqual(NiObject *apObject);
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     virtual void GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings);
     bhkCompressedMeshShape(const hkpCompressedMeshShapeCinfo &);
     bhkCompressedMeshShape(NiAVObject &, unsigned int);
     bhkCompressedMeshShape();
     virtual ~bhkCompressedMeshShape();
-    hkpCompressedMeshShape *Gethk() const;
-    hkpCompressedMeshShape *operator*() const;
-    hkpCompressedMeshShapeCinfo &GetCinfo();
+    hkpCompressedMeshShape *Gethk() const { return static_cast<hkpCompressedMeshShape *>(phkObject); }
+    hkpCompressedMeshShape *operator*() const { return static_cast<hkpCompressedMeshShape *>(phkObject); }
+    hkpCompressedMeshShapeCinfo &GetCinfo() {
+        bool bResult;
+        return static_cast<hkpCompressedMeshShapeCinfo &>(CreateCinfo(bResult));
+    }
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
-    static bhkCompressedMeshShape *Getbhk(const hkpShape *apShape);
+    static bhkCompressedMeshShape *Getbhk(const hkpShape *apShape) {
+        if (apShape)
+            return reinterpret_cast<bhkCompressedMeshShape *>(apShape->m_userData);
+        return 0;
+    }
     virtual void Init(const hkSerializableCinfo &arInfo);
     void Init(NiAVObject &arScene, unsigned int auiFilterInfo);
     void Init(const hkNiTriStripsShapeCinfo &arInfo);
@@ -130,7 +137,7 @@ public:
     void CacheWeldingInfo();
     virtual void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 48; }
     virtual int LoadCInfo(NiStream &arStream);
     virtual void KillCinfo(bool abCreated);
     virtual bool WriteCInfo(NiStream &arStream);

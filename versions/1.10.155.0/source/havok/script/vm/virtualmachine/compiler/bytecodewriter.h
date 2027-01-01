@@ -21,6 +21,8 @@ protected:
     void dumpUint64(unsigned __int64);
     void dumpNumber(float);
     void dumpSize(unsigned __int64);
+    template <class T>
+    void dumpVector(const T *, unsigned __int64, int);
     void dumpString(hkbInternal::hks::InternString *);
     void dumpInstructions(const hkbInternal::hks::Method *);
     void dumpConstants(const hkbInternal::hks::Method *);

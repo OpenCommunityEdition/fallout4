@@ -62,13 +62,13 @@ public:
     bool QAnimated() const { return (m_iValue & ANIMATED) != 0; }
     bool QNeedsTransformUpdates() const { return ((static_cast<unsigned int>(m_iValue) >> 8) & 1) != 0; }
     bool QMagicShaderParticles() const { return ((static_cast<unsigned int>(m_iValue) >> 10) & 1) != 0; }
-    bool QHavok() const;
-    bool QRagDoll() const;
-    bool QComplex() const;
+    bool QHavok() const { return ((static_cast<unsigned int>(m_iValue) >> 1) & 1) != 0; }
+    bool QRagDoll() const { return ((static_cast<unsigned int>(m_iValue) >> 2) & 1) != 0; }
+    bool QComplex() const { return ((static_cast<unsigned int>(m_iValue) >> 3) & 1) != 0; }
     bool QAddon() const { return ((static_cast<unsigned int>(m_iValue) >> 4) & 1) != 0; }
     bool QEditorMarker() const { return ((static_cast<unsigned int>(m_iValue) >> 5) & 1) != 0; }
     bool QDynamic() const { return ((static_cast<unsigned int>(m_iValue) >> 6) & 1) != 0; }
-    bool QArticulated() const;
+    bool QArticulated() const { return ((static_cast<unsigned int>(m_iValue) >> 7) & 1) != 0; }
     bool QExternalEmit() const;
     bool QLights() const { return ((static_cast<unsigned int>(m_iValue) >> 11) & 1) != 0; }
     bool QBreakable() const;

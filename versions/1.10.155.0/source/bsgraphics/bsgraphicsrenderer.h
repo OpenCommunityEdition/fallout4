@@ -3,9 +3,14 @@
 #define D3D11_IGNORE_SDK_LAYERS // only the debug layer; the compiler stops in it under wibo
 #endif
 #include <d3d11.h>
+#undef small // rpcndr.h defines it, Havok has variables of this name
 #include <directxmath.h>
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#ifdef BETAVERSION
+namespace BSGraphics { struct RenderStatsEntry; }
+namespace BSGraphics { struct ShaderMacro; }
+#endif
 
 class BSDynamicTriShape;
 class BSFixedString;
@@ -440,6 +445,32 @@ public:
     void (*ResetRenderTargets)();  // 0x8
 private:
     BSGraphics::RendererData Data;  // 0x10
+#ifdef BETAVERSION
+public:
+    void SynchronizeCPUGPUData(BSGraphics::TriShape *apShape);
+    BSGraphics::VertexShader *CompileVertexShaderFromBuffer(const char *apBuffer, unsigned __int64 auiBufferSize);
+    BSGraphics::VertexShader *CompileVertexShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
+    BSGraphics::HullShader *CompileHullShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
+    BSGraphics::DomainShader *CompileDomainShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
+    BSGraphics::PixelShader *CompilePixelShaderFromBuffer(const char *apBuffer, unsigned __int64 auiBufferSize);
+    BSGraphics::PixelShader *CompilePixelShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
+    BSGraphics::ComputeShader *CompileComputeShaderFromBuffer(const char *apBuffer, unsigned int auiBufferSize, const char *apFilename, const char *apShaderName, const BSGraphics::ShaderMacro *apMacros, unsigned int auiID, unsigned int auiConstantCount, const char * (*apConstantNameFunc)(unsigned int));
+    void SetCurrentRenderStatsGroup(unsigned int aRSG);
+    unsigned int QCurrentRenderStatsGroup() const;
+    void SetRenderStatsGroup(BSGraphics::RenderStatsGroup aeRSG);
+    void ClearRenderStats();
+    void ClearRenderStats(BSGraphics::RenderStatsEntry *apRenderStatsA);
+    BSGraphics::RenderStatsEntry *GetRenderStatsTotal();
+    BSGraphics::RenderStatsEntry *GetRenderStatsTotal(BSGraphics::RenderStatsEntry *apRenderStatsA);
+    void AddRenderStats(unsigned int aTriCount);
+    void AddRenderStats(BSGraphics::RenderStatsEntry *apRenderStatsA, unsigned int aTriCount);
+    void SetRenderStatsTextureMemory(unsigned __int64);
+    void SetRenderStatsTextureMemory(BSGraphics::RenderStatsEntry *, unsigned __int64);
+    void AppendRenderStats(const BSGraphics::RenderStatsEntry *);
+    void AppendRenderStats(const BSGraphics::RenderStatsEntry *, BSGraphics::RenderStatsEntry *);
+    BSGraphics::RenderStatsEntry *QRenderStats(BSGraphics::RenderStatsGroup aRSG);
+    void SetPresentInterval(unsigned int aInterval);
+#endif
 };
 
 }  // namespace BSGraphics

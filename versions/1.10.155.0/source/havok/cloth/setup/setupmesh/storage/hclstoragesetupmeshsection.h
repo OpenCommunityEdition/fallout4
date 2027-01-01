@@ -1,6 +1,7 @@
 #pragma once
 #include "havok/cloth/setup/setupmesh/hclsetupmeshsection.h"
 #include "havok/common/base/container/array/hkarray.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 
@@ -9,7 +10,6 @@ class hkBool;
 class hkClass;
 class hkFinishLoadedObjectFlag;
 class hkMemoryAllocator;
-class hkVector4f;
 struct hkContainerHeapAllocator;
 struct hkInternalClassMember;
 struct hkResult;

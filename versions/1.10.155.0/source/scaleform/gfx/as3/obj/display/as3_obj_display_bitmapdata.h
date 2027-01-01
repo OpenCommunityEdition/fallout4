@@ -99,7 +99,12 @@ public:
     void widthGet(long &);
     void applyFilter(Scaleform::GFx::AS3::Instances::fl_display::BitmapData *, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle *, Scaleform::GFx::AS3::Instances::fl_geom::Point *, Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter *);
     void applyFilter(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Instances::fl_display::BitmapData *, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle *, Scaleform::GFx::AS3::Instances::fl_geom::Point *, Scaleform::GFx::AS3::Instances::fl_filters::BitmapFilter *);
-    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> clone();
+    Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> clone() {
+        SPtr<Instances::fl_display::BitmapData> result;
+        clone(result);
+        return result;
+    }
+
     void clone(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> &);
     void colorTransform(Scaleform::GFx::AS3::Instances::fl_geom::Rectangle *, Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform *);
     void colorTransform(const Scaleform::GFx::AS3::Value &, Scaleform::GFx::AS3::Instances::fl_geom::Rectangle *, Scaleform::GFx::AS3::Instances::fl_geom::ColorTransform *);

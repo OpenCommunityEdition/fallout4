@@ -19,24 +19,33 @@ private:
     T StackA[U];
 };
 
-template <int T>
+enum TOK_RESULTS {
+    TR_NEXT,
+    TR_DONE,
+    TR_ERROR,
+};
+
+template <int iBufferSize>
 class Compiler {
-    // TODO Compiler: DEPENDENT Compiler()
-    // TODO Run: const BGSMod::Filter::Data * Run(const DEPENDENT *)
-    // TODO Reset: DEPENDENT Reset()
-    // TODO Push: DEPENDENT Push(DEPENDENT)
-    // TODO Push: DEPENDENT Push(DEPENDENT)
-    // TODO Push: DEPENDENT Push(const DEPENDENT *)
-    // TODO Push: DEPENDENT Push(BGSMod::Filter::OP)
-    // TODO Push: DEPENDENT Push(BGSMod::Filter::OP, const DEPENDENT *)
-    // TODO _Push: DEPENDENT _Push(DEPENDENT)
-    // TODO _Alloc: DEPENDENT * _Alloc(DEPENDENT)
-    // TODO ScanAndType: const DEPENDENT * ScanAndType(const DEPENDENT *, DEPENDENT *, BGSMod::Filter::OP &)
-    // TODO GetToken: const DEPENDENT * GetToken(const DEPENDENT *, DEPENDENT *, BGSMod::Filter::TOK_RESULTS &)
-    // TODO GetLogic: BGSMod::Filter::OP GetLogic(const DEPENDENT *)
-    // TODO GetOp: BGSMod::Filter::OP GetOp(const DEPENDENT *)
-    // TODO pBuffer: its type differs between instantiations, such as ?
-    // TODO uiLength: its type differs between instantiations, such as unsigned int
+public:
+    Compiler();
+    const BGSMod::Filter::Data *Run(const char *apString);
+private:
+    void Reset();
+    bool Push(int aiValue);
+    bool Push(float afValue);
+    bool Push(const char *apValue);
+    void Push(BGSMod::Filter::OP aeValue);
+    bool Push(BGSMod::Filter::OP aeType, const char *apValue);
+    bool _Push(short asValue);
+    char *_Alloc(unsigned int auiSize);
+    const char *ScanAndType(const char *apString, char *apDest, BGSMod::Filter::OP &arType);
+    const char *GetToken(const char *apString, char *apToken, BGSMod::Filter::TOK_RESULTS &arResult);
+    BGSMod::Filter::OP GetLogic(const char *apString);
+    BGSMod::Filter::OP GetOp(const char *apString);
+
+    char pBuffer[iBufferSize];
+    unsigned int uiLength;
 };
 
 class Reader {

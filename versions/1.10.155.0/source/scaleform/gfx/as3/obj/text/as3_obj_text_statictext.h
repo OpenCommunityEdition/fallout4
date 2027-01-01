@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
+#include "scaleform/gfx/gfx_statictext.h"
 
 namespace Scaleform { template <class T> class Pickable; }
 namespace Scaleform { namespace GFx { class ASString; class StaticTextCharacter; }}
@@ -32,7 +33,7 @@ public:
     static const Scaleform::GFx::AS3::TypeInfo & GetTypeInfo();
 protected:
     StaticText(Scaleform::GFx::AS3::InstanceTraits::Traits &);
-    Scaleform::GFx::StaticTextCharacter * GetStaticTextChar() const;
+    Scaleform::GFx::StaticTextCharacter * GetStaticTextChar() const { return static_cast<StaticTextCharacter *>(pDispObj.GetPtr()); }
 public:
     Scaleform::GFx::ASString textGet();
     void textGet(Scaleform::GFx::ASString &);

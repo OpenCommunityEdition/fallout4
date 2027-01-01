@@ -11,12 +11,12 @@ struct hkContainerHeapAllocator;
 
 class hknpCellViewer : public hknpViewer {
 public:
-    static const char *getName();
+    static const char *getName() { return "NP Cells"; }
     static void registerViewer(hkProcessFactory &);
     static hkProcess *create(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);
     HK_DECLARE_CLASS_ALLOCATOR(hknpCellViewer);
     virtual ~hknpCellViewer();
-    virtual int getProcessTag();
+    virtual int getProcessTag() { return s_tag; }
     virtual void step(float);
 protected:
     hknpCellViewer(const hkArray<hkProcessContext *, hkContainerHeapAllocator> &);

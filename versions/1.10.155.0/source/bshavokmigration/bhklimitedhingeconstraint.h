@@ -33,18 +33,18 @@ struct hkLimitedHingeConstraintCinfo : public hkConstraintCinfo {
 
 class bhkLimitedHingeConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkLimitedHingeConstraint(const hkLimitedHingeConstraintCinfo &arInfo);
     bhkLimitedHingeConstraint();
     virtual ~bhkLimitedHingeConstraint();
-    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint();
+    virtual bhkLimitedHingeConstraint *IsBhkLimitedHingeConstraint() { return this; }
     hkLimitedHingeConstraintCinfo &GetCinfo();
     static NiObject *CreateObject();
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     void CopyMembers(bhkSerializable *apDest, NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     void SetMaxFrictionTorque(float);
     void SetMaxAngularLimit(float);
     void SetMinAngularLimit(float);

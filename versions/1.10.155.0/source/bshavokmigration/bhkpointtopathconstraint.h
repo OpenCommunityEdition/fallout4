@@ -20,7 +20,7 @@ struct hkPointToPathConstraintCinfo : public hkConstraintCinfo {
 
 class bhkPointToPathConstraint : public bhkConstraint {
 public:
-    virtual const NiRTTI *GetRTTI() const;
+    virtual const NiRTTI *GetRTTI() const { return &ms_RTTI; }
     bhkPointToPathConstraint(const hkPointToPathConstraintCinfo &);
     bhkPointToPathConstraint();
     virtual ~bhkPointToPathConstraint();
@@ -29,7 +29,7 @@ public:
     virtual NiObject *CreateClone(NiCloningProcess &arCloneData);
     virtual hkSerializableCinfo &CreateCinfo(bool &arCreated);
     virtual void KillCinfo(bool abCreated);
-    virtual unsigned int QCinfoSize() const;
+    virtual unsigned int QCinfoSize() const { return 40; }
     static bhkPointToPathConstraint *Getbhk(const hkpConstraintInstance *);
 protected:
     void CopyCinfo(hkPointToPathConstraintCinfo &arInfo);

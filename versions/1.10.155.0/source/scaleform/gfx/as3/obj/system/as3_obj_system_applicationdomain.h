@@ -1,6 +1,7 @@
 #pragma once
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/as3_vm.h"
 #include "scaleform/gfx/as3/obj/as3_obj_object.h"
 
 namespace Scaleform { template <class T> class Pickable; }
@@ -38,7 +39,7 @@ protected:
     ApplicationDomain(Scaleform::GFx::AS3::InstanceTraits::Traits &);
 public:
     virtual void AS3Constructor(unsigned int, const Scaleform::GFx::AS3::Value *);
-    Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const;
+    Scaleform::GFx::AS3::VMAppDomain & GetAppDomain() const { return *VMDomain; }
     void SetAppDomain(Scaleform::GFx::AS3::VMAppDomain &);
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain> parentDomainGet();
     void parentDomainGet(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain> &);

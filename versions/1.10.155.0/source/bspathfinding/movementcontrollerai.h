@@ -91,6 +91,8 @@ public:
     virtual bool RegisterInterface(const BSFixedString & arInterfaceType, IMovementInterface & arInterface);
     virtual const IMovementInterface * GetInterface(const BSFixedString & arInterfaceType) const;
     virtual IMovementInterface * GetInterface(const BSFixedString & arInterfaceType);
+    template <class T>
+    T *GetInterface() { return static_cast<T *>(GetInterface(T::TypeString)); }
     virtual void UnregisterInterface(const BSFixedString & arInterfaceType);
     void SetDataTracker(IMovementControllerDataTracker & arTracker);
     bool LoadSet(const MovementControllerLoadedSetDescription & arSetDescription);

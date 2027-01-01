@@ -1,5 +1,6 @@
 #pragma once
 #include "scaleform/gfx/gfx_player.h"
+#include "scaleform/gfx/gfx_sprite.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
 
@@ -13,12 +14,12 @@ class ASIMEManager : public Scaleform::RefCountBase<Scaleform::GFx::ASIMEManager
 public:
     class IMEFuncHandler : public Scaleform::GFx::FunctionHandler {
     public:
-        IMEFuncHandler(Scaleform::GFx::IMEManagerBase *);
+        IMEFuncHandler(Scaleform::GFx::IMEManagerBase * pmanager) : pimeManager(pmanager) { }
         virtual void Call(const Scaleform::GFx::FunctionHandler::Params &);
         Scaleform::GFx::IMEManagerBase * pimeManager;  // 0x10
     };
     virtual void ShutDown() { pMovie = 0; }
-    virtual void ASRootMovieCreated(Scaleform::Ptr<Scaleform::GFx::Sprite>);
+    virtual void ASRootMovieCreated(Scaleform::Ptr<Scaleform::GFx::Sprite> psprite) { }
     virtual void IMECommand(Scaleform::GFx::Movie *, const char *, const char *) {}
     virtual void BroadcastIMEConversion(const wchar_t *) {}
     virtual void BroadcastSwitchLanguage(const char *) {}
@@ -40,8 +41,14 @@ public:
     virtual void SetIMEMoviePath(const char *) { }
     virtual void SetActiveMovie(Scaleform::GFx::Movie * pmovie) { pMovie = pmovie; }
     virtual void SetIMEManager(Scaleform::GFx::IMEManagerBase * value) { pimeManager = value; }
-    ASIMEManager();
-    virtual ~ASIMEManager();
+    ASIMEManager() {
+        pMovie = NULL;
+        pTextField = NULL;
+        pLangContext2 = NULL;
+        pStatusContext2 = NULL;
+    }
+
+    virtual ~ASIMEManager() { }
     bool IsTextFieldFocused(Scaleform::GFx::InteractiveObject *) const { return false; }
     void SetTextFieldPtr(Scaleform::GFx::TextField * ptextField) { pTextField = ptextField; }
     Scaleform::GFx::IMEManagerBase * GetIMEManager() { return pimeManager; }
