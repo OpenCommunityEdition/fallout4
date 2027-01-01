@@ -240,7 +240,7 @@ public:
     unsigned int QVisibleShadowLightCount() { return uiVisibleShadowLights; }
     unsigned int QVisibleAmbientLightCount() { return uiVisibleAmbientLights; }
     void FindAndCullLight(NiNode * apNode, bool abCull, bool abRemove);
-    bool GetDisableLightUpdate();
+    bool GetDisableLightUpdate() { return bDisableLightUpdate; }
     void SetDisableLightUpdate(bool abDisableLightUpdate);
     bool QAlwaysUpdateLights();
     void SetAlwaysUpdateLights(bool abValue) { bAlwaysUpdateLights = abValue; }
@@ -251,8 +251,8 @@ public:
     void UpdateOcclusionPlaneVisibility(NiCamera * apCamera);
     void UpdateMultiboundVisibility(BSMultiBoundShape * apMultibound, const NiPoint3 & akViewPoint, BSCullingProcess & akCuller);
     void UpdateMultiboundVisibility(BSMultiBoundNode * apMultibound, const NiPoint3 & akViewPoint, BSCullingProcess & akCuller);
-    bool QWireframe() const;
-    void SetWireframe(bool abTF);
+    bool QWireframe() const { return bWireframe; }
+    void SetWireframe(bool abTF) { bWireframe = abTF; }
     bool QOpaqueWireframe() const;
     void SetOpaqueWireframe(bool abTF) { bOpaqueWireframe = abTF; }
     void ToggleWireframe();

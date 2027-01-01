@@ -199,7 +199,8 @@ inline T NiTArray<T, TAlloc>::RemoveEnd() {
     if (m_usSize == 0)
         return T(0);
 
-    T element = m_pBase[--m_usSize];
+    --m_usSize;
+    T element = m_pBase[m_usSize];
     m_pBase[m_usSize] = T(0);
     if (element != T(0))
         m_usESize--;

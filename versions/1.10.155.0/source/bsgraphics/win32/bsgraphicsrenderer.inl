@@ -16,6 +16,7 @@ enum {
     DIRTY_RASTER_STATE = 3,
     DIRTY_ALPHA_BLEND_STATE = 4,
     DIRTY_VERTEX_DESC = 5,
+    DIRTY_TOPOLOGY = 6,
 };
 
 inline ID3D11Buffer *&GetShaderConstantBuffer(unsigned int auiIndex) { return pCurContext->ShaderConstantBuffer[auiIndex]; }

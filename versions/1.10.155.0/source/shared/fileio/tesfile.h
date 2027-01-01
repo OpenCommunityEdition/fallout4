@@ -49,10 +49,12 @@ struct FORM {
     unsigned short sVCVersion;
 };
 
+#pragma pack(push, 1)
 struct CHUNK {
     unsigned int chunk;
     unsigned short length;
 };
+#pragma pack(pop)
 
 struct FILE_HEADER {
     float fVersion;

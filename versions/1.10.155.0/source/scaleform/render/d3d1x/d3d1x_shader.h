@@ -20,7 +20,7 @@ namespace D3D1x {
 
 struct VertexShader {
     VertexShader() : pDesc(0) { pProg = 0; }
-    ~VertexShader();
+    ~VertexShader() { Shutdown(); }
     bool Init(ID3D11Device *, const Scaleform::Render::D3D1x::VertexShaderDesc *);
     void Shutdown();
     const Scaleform::Render::D3D1x::VertexShaderDesc * pDesc;  // 0x0
@@ -33,7 +33,7 @@ struct FragShader {
         pProg = 0;
         Offset = 0;
     }
-    ~FragShader();
+    ~FragShader() { Shutdown(); }
     bool Init(ID3D11Device *, const Scaleform::Render::D3D1x::FragShaderDesc *);
     void Shutdown();
     const Scaleform::Render::D3D1x::FragShaderDesc * pDesc;  // 0x0
@@ -45,7 +45,7 @@ struct FragShader {
 struct ShaderPair {
     ShaderPair() : pVS(0), pVDesc(0), pFS(0), pFDesc(0), pVFormat(0) {}
     const Scaleform::Render::D3D1x::ShaderPair * operator->() const { return this; }
-    operator bool() const;
+    operator bool() const { return pVS && pFS && pVS->pProg && pFS->pProg && pVFormat; }
     const Scaleform::Render::D3D1x::VertexShader * pVS;  // 0x0
     const Scaleform::Render::D3D1x::VertexShaderDesc * pVDesc;  // 0x8
     const Scaleform::Render::D3D1x::FragShader * pFS;  // 0x10
@@ -68,7 +68,7 @@ public:
 private:
     Scaleform::Render::D3D1x::HAL * GetHAL() const;
 public:
-    ShaderInterface(Scaleform::Render::HAL *);
+    ShaderInterface(Render::HAL *phal) : pHal((HAL *)phal), pLastVS(0), pLastFS(0), pLastDecl(0) { }
     void BeginScene();
     const Scaleform::Render::D3D1x::ShaderPair & GetCurrentShaders() const { return CurShaders; }
     bool SetStaticShader(Scaleform::Render::D3D1x::ShaderDesc::ShaderType, const Scaleform::Render::VertexFormat *);

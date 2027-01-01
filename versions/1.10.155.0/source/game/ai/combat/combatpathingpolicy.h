@@ -1,8 +1,8 @@
 #pragma once
-#include <float.h>
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
 class Actor;
@@ -29,7 +29,7 @@ public:
     };
     CombatPathingGoalPolicy() : pSearch(0) {}
     bool IsGoal(const CombatNavmeshSearchNode &) const;
-    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const { return FLT_MAX; }
+    float GetGoalHeuristic(const CombatNavmeshSearchNode &) const { return NI_INFINITY; }
     float GetHeuristic(const CombatNavmeshSearchNode &) const { return 0.0f; }
     bool GetGoalLocation(NiPoint3 &) const { return false; }
     void Update(CombatPathingRequest *) {}

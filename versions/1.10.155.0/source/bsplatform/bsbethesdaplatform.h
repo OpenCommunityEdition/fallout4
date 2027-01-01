@@ -25,6 +25,7 @@ namespace BSPlatform {
 
 class BSBethesdaPlatform : public BSTSingletonSDM<BSPlatform::BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer> {
     friend class BSBNetAccountManager;
+    friend class BSBNetLogger;
     friend class BSCoreServicesManager;
     friend class BSCreationClubManager;
     friend class BSModsManager;

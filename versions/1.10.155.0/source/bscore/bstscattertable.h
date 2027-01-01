@@ -840,7 +840,7 @@ struct BSTScatterTableHeapAllocator {
     T *Allocate(unsigned int auiCount) const { return static_cast<T *>(ourMalloc(sizeof(T) * auiCount)); }
     void Deallocate(T *apBlock) const { ourFree(apBlock); }
 
-    static const bool bAllocatorFreeMemoryOnClearC = true;
+    static const bool bAllocatorFreeMemoryOnClearC = false;
 };
 
 template <class T, class U>

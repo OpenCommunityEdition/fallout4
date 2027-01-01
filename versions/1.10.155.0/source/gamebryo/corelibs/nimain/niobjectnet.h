@@ -4,6 +4,7 @@
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include <intrin.h>
 
 class NiCloningProcess;
 class NiObjectNET;
@@ -45,7 +46,7 @@ public:
         AutoMemContext context(MC_GB_EXTRADATA, false, __FILE__, __LINE__);
         if (!pExtra) {
             NiExtraDataContainer *pNew = new NiExtraDataContainer(1);
-            if (InterlockedCompareExchangePointer((void *volatile *)&pExtra, pNew, nullptr) != nullptr)
+            if (_InterlockedCompareExchangePointer((void *volatile *)&pExtra, pNew, nullptr) != nullptr)
                 delete pNew;
         }
         return pExtra->GetOrCreate(arKey, aCreate);

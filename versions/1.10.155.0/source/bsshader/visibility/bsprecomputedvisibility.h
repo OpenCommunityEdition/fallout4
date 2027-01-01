@@ -1,4 +1,5 @@
 #pragma once
+#include "bscore/bsassert.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bseventflags.h"
 #include "bscore/bsnonreentrantspinlock.h"
@@ -167,5 +168,21 @@ private:
     BSPrecomputedVisibility::BackgroundShadowQuery * pBackgroundShadowQueriesA;  // 0x110
     Umbra::OcclusionBuffer * pUmbraOcclusionBuffer;  // 0x118
 };
+
+#undef BS_FILE
+#define BS_FILE "g:\\_f4\\code\\gamesln\\bsshader\\visibility\\BSPrecomputedVisibility.h"
+// Combined objects have no form: their IDs are those of an unused file, with the cell and the number of the object in it.
+inline unsigned int GetCombinedInstanceID(int aiCellX, int aiCellY, unsigned int auiCombinedObjectIndex) {
+    BSASSERT(345, auiCombinedObjectIndex < 0x4000,
+             "ERROR: too many precombined meshes in this cell to index properly in the precomputed visibilty data.");
+    unsigned int uiinstanceIndex = (auiCombinedObjectIndex & 0x3fff) | 0xfd000000;
+    int ishiftedCellX = aiCellX % 32;
+    int ishiftedCellY = aiCellY % 32;
+    if (ishiftedCellX < 0)
+        ishiftedCellX += 32;
+    if (ishiftedCellY < 0)
+        ishiftedCellY += 32;
+    return (((ishiftedCellX << 5) | ishiftedCellY) << 14) | uiinstanceIndex;
+}
 
 }  // namespace BSPrecomputedVisibility

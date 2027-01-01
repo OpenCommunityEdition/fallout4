@@ -11,16 +11,20 @@ inline unsigned int AlignSize(unsigned int auiSize) {
     return (auiSize + 3) & ~3;
 }
 
+template <class T>
+struct IsContext {
+    static const bool bValue = std::is_base_of<CombatBehaviorContextBase, T>::value && !std::is_same<CombatBehaviorContextBase, T>::value;
+};
+
 // The members of its blackboard follow a context.
 template <class T>
-typename std::enable_if<std::is_base_of<CombatBehaviorContextBase, T>::value, unsigned int>::type GetObjectSize() {
+typename std::enable_if<IsContext<T>::bValue, unsigned int>::type GetObjectSize() {
     unsigned int uiSize = AlignSize(sizeof(T));
     return uiSize + T::GetObjectExtraSize();
 }
 
 template <class T>
-typename std::enable_if<!std::is_base_of<CombatBehaviorContextBase, T>::value && !std::is_void<T>::value, unsigned int>::type
-GetObjectSize() {
+typename std::enable_if<!IsContext<T>::bValue && !std::is_void<T>::value, unsigned int>::type GetObjectSize() {
     return AlignSize(sizeof(T));
 }
 

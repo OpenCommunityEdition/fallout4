@@ -356,11 +356,11 @@ public:
         BSTLocklessQueue::PtrMultiProdCons<BGSDismembermentManager::DismemberState, 256, 0> Free;  // 0x0
         BGSDismembermentManager::DismemberStateRing::Buffer BufferA[128];  // 0xa00
         BGSDismembermentManager::DismemberState * PendingA[256];  // 0x7a00
-        BSTAtomicValue<unsigned __int64> Claimed;  // 0x8200
-        volatile unsigned __int64 Committed;  // 0x8240
-        unsigned __int64 ProcessCursor;  // 0x8280
-        volatile unsigned __int64 PostProcessCursor;  // 0x82c0
-        BSTAtomicValue<unsigned __int64> ConsumptionBarrier;  // 0x8300
+        __declspec(align(64)) BSTAtomicValue<unsigned __int64> Claimed;
+        __declspec(align(64)) volatile unsigned __int64 Committed;
+        __declspec(align(64)) unsigned __int64 ProcessCursor;
+        __declspec(align(64)) volatile unsigned __int64 PostProcessCursor;
+        __declspec(align(64)) BSTAtomicValue<unsigned __int64> ConsumptionBarrier;
     };
     BGSDismembermentManager();
     ~BGSDismembermentManager();

@@ -81,9 +81,7 @@ public:
     template <class GoalPolicy, class SearchPolicy>
     static CombatPath *CreateGenericPath(Actor *apActor, const GoalPolicy &arGoalPolicy, const SearchPolicy &arSearchPolicy,
                                          CombatFlagsT<__int64> aParameters) {
-        return CreateCombatPath<CombatPathRequestGeneric<GoalPolicy, SearchPolicy>, CombatPathDestinationNone>(
-            apActor, CombatPathRequestGeneric<GoalPolicy, SearchPolicy>(arGoalPolicy, arSearchPolicy),
-            CombatPathDestinationNone(), aParameters);
+        return CreateGenericPath(apActor, arGoalPolicy, arSearchPolicy, CombatPathDestinationNone(), aParameters);
     }
 
     template <class GoalPolicy, class SearchPolicy, class Destination>

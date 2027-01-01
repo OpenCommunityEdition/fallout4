@@ -10,7 +10,7 @@ public:
         T m_element;
     };
 
-    void *Allocate() { return MemoryManager::Instance().Allocate(sizeof(T)); }
+    void *Allocate() { return new AllocNode; }
 
-    void Deallocate(void *p) { MemoryManager::Instance().Deallocate(p); }
+    void Deallocate(void *p) { delete (AllocNode *)p; }
 };

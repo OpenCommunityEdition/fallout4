@@ -35,9 +35,9 @@ public:
     };
 
     StringPinner(hkbInternal::lua_State * state, hkbInternal::hks::StringPinner * prev) : m_state(state), m_prev(prev) {
+        m_firstNode.m_prev = 0;
         m_currentNode = &m_firstNode;
         m_nextStringsPlace = m_firstNode.m_strings;
-        m_firstNode.m_prev = 0;
     }
 
     void pin(hkbInternal::hks::InternString * string) {

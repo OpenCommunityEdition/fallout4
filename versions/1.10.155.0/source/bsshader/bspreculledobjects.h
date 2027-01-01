@@ -9,4 +9,6 @@ struct ObjectRecord {
     unsigned int Flags;  // 0x8
 };
 
+void UpdateIDto3DMap(unsigned int auiID, NiAVObject *ap3D);
+
 }  // namespace BSPreCulledObjects

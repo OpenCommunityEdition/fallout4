@@ -11,7 +11,7 @@ template <class T> class BSScrapArray;
 struct BSNavmeshGrid {
     BSNavmeshGrid();
     void Clear();
-    bool IsValid() const;
+    bool IsValid() const { return iGridSize != 0 || FLT_MAX != GridBoundsMin.x; }
     void GetGridRowAndColumn(const NiPoint3 & aLoc, unsigned int * apRetRow, unsigned int * apRetCol) const;
     unsigned int GetGridIndex(const NiPoint3 & aLoc) const;
     void GetTriangleData(const NiPoint3 & aLoc, const BSTArray<unsigned short, BSTArrayHeapAllocator> *& apArray) const;

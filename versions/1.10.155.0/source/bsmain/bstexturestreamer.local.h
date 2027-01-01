@@ -171,48 +171,20 @@ public:
         unsigned __int64 uiParentAndBlack;
     };
     struct FreeBlockAccess {
-        static bool IsBlack(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return (apBlock->uiParentAndBlack & uiBlackBitMaskC) != 0;
-        }
-        static bool IsRed(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return (apBlock->uiParentAndBlack & uiBlackBitMaskC) == 0;
-        }
-        static void SetBlack(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, bool abBlack) {
-            if (abBlack)
-                apBlock->uiParentAndBlack |= uiBlackBitMaskC;
-            else
-                apBlock->uiParentAndBlack &= ~uiBlackBitMaskC;
-        }
-        static void SetRed(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, bool abRed) { SetBlack(apBlock, !abRed); }
-        static BSTextureStreamer::LocalHeap::FreeBlock *QParent(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return reinterpret_cast<BSTextureStreamer::LocalHeap::FreeBlock *>(apBlock->uiParentAndBlack & ~uiBlackBitMaskC);
-        }
-        static void SetParent(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock *apParent) {
-            apBlock->uiParentAndBlack &= uiBlackBitMaskC;
-            apBlock->uiParentAndBlack |= reinterpret_cast<unsigned __int64>(apParent);
-        }
-        static BSTextureStreamer::LocalHeap::FreeBlock *QLeftChild(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return apBlock->pLeft;
-        }
-        static BSTextureStreamer::LocalHeap::FreeBlock *QRightChild(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return apBlock->pRight;
-        }
-        static void SetLeftChild(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock *apChild) {
-            apBlock->pLeft = apChild;
-        }
-        static void SetRightChild(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock *apChild) {
-            apBlock->pRight = apChild;
-        }
-        static BSTextureStreamer::LocalHeap::FreeBlock **QRootPtr(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return apBlock->ppRoot;
-        }
-        static void SetRootPtr(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock **appRoot) {
-            apBlock->ppRoot = appRoot;
-        }
-        static unsigned __int64 QMaxKeyValue() { return 0xFFFFFFFFFFFFFFFF; }
-        static const unsigned __int64 QKey(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock) {
-            return apBlock->uiSizeFlags & 0x3FFFFFFFFFFFFFFF;
-        }
+        static bool IsBlack(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
+        static bool IsRed(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
+        static void SetBlack(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, bool abBlack);
+        static void SetRed(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, bool abRed);
+        static BSTextureStreamer::LocalHeap::FreeBlock *QParent(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
+        static void SetParent(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock *apParent);
+        static BSTextureStreamer::LocalHeap::FreeBlock *QLeftChild(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
+        static BSTextureStreamer::LocalHeap::FreeBlock *QRightChild(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
+        static void SetLeftChild(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock *apChild);
+        static void SetRightChild(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock *apChild);
+        static BSTextureStreamer::LocalHeap::FreeBlock **QRootPtr(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
+        static void SetRootPtr(BSTextureStreamer::LocalHeap::FreeBlock *apBlock, BSTextureStreamer::LocalHeap::FreeBlock **appRoot);
+        static unsigned __int64 QMaxKeyValue();
+        static const unsigned __int64 QKey(const BSTextureStreamer::LocalHeap::FreeBlock *apBlock);
         static const unsigned __int64 uiBlackBitMaskC = 1;
     };
     typedef BSTIntrusiveRBTree<BSTextureStreamer::LocalHeap::FreeBlock, unsigned __int64, BSTextureStreamer::LocalHeap::FreeBlockAccess> FreeBlockTree;

@@ -90,7 +90,12 @@ public:
             uiData &= ~0x800;
     }
     bool QStaticPathing() const { return (uiData >> 11) & 1; }
-    void SetSkipRepathRestrictions(bool abSkip);
+    void SetSkipRepathRestrictions(bool abSkip) {
+        if (abSkip)
+            uiData |= 0x200;
+        else
+            uiData &= ~0x200;
+    }
     bool QSkipRepathRestrictions() const { return (uiData >> 9) & 1; }
     void SetAllowWarpOnConsecutiveFailure(bool abAllow) {
         if (abAllow)

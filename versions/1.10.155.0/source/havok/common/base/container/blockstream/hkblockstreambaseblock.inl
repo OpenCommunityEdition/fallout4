@@ -2,8 +2,9 @@
 
 __forceinline void hkBlockStreamBase::Block::setHeaderToZero() {
     hkVector4f *header = reinterpret_cast<hkVector4f *>(this);
-    header[0] = hkVector4f::getConstant<HK_QUADREAL_0>();
-    header[1] = hkVector4f::getConstant<HK_QUADREAL_0>();
+    hkVector4f zero = hkVector4f::getZero();
+    header[0] = zero;
+    header[1] = zero;
 }
 
 __forceinline void *hkBlockStreamBase::Block::begin() {

@@ -27,7 +27,7 @@ void CombatBlackboard::Set(const CombatBlackboardKey<T> &arKey, const T &arData)
             uiOffset &= ~REMOVED_FLAG;
         else
             uiOffset = Stack.AllocateObject(arKey.GetObjectSize()).QPosition();
-        arKey.CreateObject(Stack.GetObjectA<void>(uiOffset));
+        arKey.CreateObject(Stack.GetObjectA<T>(uiOffset));
         Map.SetAt(&arKey, uiOffset);
     }
 
@@ -36,8 +36,8 @@ void CombatBlackboard::Set(const CombatBlackboardKey<T> &arKey, const T &arData)
 
 template <class T>
 bool CombatBlackboard::Get(const CombatBlackboardKey<T> &arKey, T &arData) const {
-    unsigned int uiOffset = static_cast<unsigned int>(-1);
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
+    unsigned int uiOffset = static_cast<unsigned int>(-1);
     if (Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset))
         arData = *Stack.GetObjectA<T>(uiOffset);
     return IsOffsetValid(uiOffset);
@@ -45,9 +45,9 @@ bool CombatBlackboard::Get(const CombatBlackboardKey<T> &arKey, T &arData) const
 
 template <class T>
 T *CombatBlackboard::Get(const CombatBlackboardKey<T> &arKey) const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     unsigned int uiOffset;
     T *pData = 0;
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
     if (Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset))
         pData = Stack.GetObjectA<T>(uiOffset);
     return pData;
@@ -57,20 +57,22 @@ template <class T>
 T CombatBlackboard::GetValue(const CombatBlackboardKey<T> &arKey) const {
     unsigned int uiOffset;
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(Lock);
-    return Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset) ? *Stack.GetObjectA<T>(uiOffset) : T();
+    char pBuffer[sizeof(T)];
+    memset(pBuffer, 0, sizeof(T));
+    return Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset) ? *Stack.GetObjectA<T>(uiOffset) : *new (pBuffer) T;
 }
 
 template <class T>
 T &CombatBlackboard::GetData(const CombatBlackboardKey<T> &arKey) {
-    unsigned int uiOffset = 0;
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    unsigned int uiOffset = 0;
     if (!Map.GetAt(&arKey, uiOffset) || !IsOffsetValid(uiOffset)) {
         unsigned int uiObjectSize = arKey.GetObjectSize();
         CombatBehaviorStack::ObjectPtr objectPtr = IsOffsetValid(uiOffset)
                                                        ? Stack.AllocateObject(uiObjectSize)
                                                        : CombatBehaviorStack::ObjectPtr(&Stack, uiOffset & ~REMOVED_FLAG);
         uiOffset = objectPtr.QPosition();
-        void *pObject = objectPtr.GetObjectA<void>();
+        T *pObject = objectPtr.GetObjectA<T>();
         memset(pObject, 0, uiObjectSize);
         arKey.CreateObject(pObject);
         Map.SetAt(&arKey, uiOffset);
@@ -84,7 +86,7 @@ void CombatBlackboard::Remove(const CombatBlackboardKey<T> &arKey) {
     unsigned int uiOffset;
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
     if (Map.GetAt(&arKey, uiOffset) && IsOffsetValid(uiOffset)) {
-        arKey.DestroyObject(Stack.GetObjectA<void>(uiOffset));
+        arKey.DestroyObject(Stack.GetObjectA<T>(uiOffset));
         Map.SetAt(&arKey, uiOffset | REMOVED_FLAG);
     }
 }
@@ -99,7 +101,7 @@ bool CombatBlackboard::HasData(const CombatBlackboardKey<T> &arKey) const {
 template <class T, class U>
 void CombatBlackboard::Add(const CombatBlackboardKey<BSTSet<T> > &arKey, const U &arData) {
     BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
-    GetData(arKey).SetElement(arData);
+    GetData(arKey).AddElement(arData);
 }
 
 template <class T, class U>
@@ -337,7 +339,7 @@ void CombatBlackboardMember<T, U>::LoadObject(BGSLoadGameBuffer *apLoadGameBuffe
 
 template <class T>
 CombatBlackboardKey<T>::CombatBlackboardKey(const char *apName) : CombatBlackboardMember<CombatBlackboardMemberBase, T>(apName) {
-    AutoMemContext tempMemContext(MC_AI_COMBAT, false, BS_FILE, __LINE__);
+    AutoMemContext tempMemContext(MC_AI_COMBAT, true, BS_FILE, 514);
     CombatBlackboardManager::QInstance().AddMember(this);
 }
 
@@ -372,7 +374,7 @@ const CombatStaticBlackboardMemberBase *CombatStaticBlackboardMemberArray<T>::Fi
 template <class T>
 CombatStaticBlackboard<T>::CombatStaticBlackboard() {
     const CombatStaticBlackboardMemberArray<T> &memberArray = CombatStaticBlackboardMemberArray<T>::QInstance();
-    if (memberArray.QMemberCount() > 0) {
+    if (memberArray.QMemberCount()) {
         AllocateBuffer(memberArray.QMemberSize());
         for (unsigned int i = 0; i < memberArray.QMemberCount(); i++) {
             const CombatStaticBlackboardMemberBase *pMember = memberArray.QMember(i);
@@ -384,7 +386,7 @@ CombatStaticBlackboard<T>::CombatStaticBlackboard() {
 template <class T>
 CombatStaticBlackboard<T>::~CombatStaticBlackboard() {
     const CombatStaticBlackboardMemberArray<T> &memberArray = CombatStaticBlackboardMemberArray<T>::QInstance();
-    if (memberArray.QMemberCount() > 0) {
+    if (memberArray.QMemberCount()) {
         for (unsigned int i = 0; i < memberArray.QMemberCount(); i++) {
             const CombatStaticBlackboardMemberBase *pMember = memberArray.QMember(i);
             pMember->DestroyObject(GetBuffer() + pMember->QOffset());
@@ -421,7 +423,7 @@ void CombatStaticBlackboard<T>::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
         if (pMember)
             pMember->LoadObject(apLoadGameBuffer, GetBuffer() + pMember->QOffset());
         if (apLoadGameBuffer->QBufferPosition() < uiStartPosition + uiSize)
-            apLoadGameBuffer->AdvanceBuffer(uiStartPosition + uiSize - apLoadGameBuffer->QBufferPosition());
+            apLoadGameBuffer->AdvanceBuffer(uiStartPosition, uiSize);
     }
 }
 

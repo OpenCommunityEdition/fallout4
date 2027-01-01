@@ -440,7 +440,7 @@ public:
     long GetInt() const { return mValue.IValue; }
     unsigned long GetUInt() const { return mValue.IValue; }
     double GetNumber() const { return mValue.NValue; }
-    const char * GetString() const;
+    const char * GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
     const wchar_t * GetStringW() const { return reinterpret_cast<const wchar_t *>(mValue.pString); }
     void SetUndefined();
     void SetNull();
@@ -541,9 +541,8 @@ protected:
     bool IsManagedValue() const { return (static_cast<unsigned>(Type) >> 6) & 1; }
     void ChangeType(Scaleform::GFx::Value::ValueType type);
     void AcquireManagedValue(const Scaleform::GFx::Value & src) {
-        Scaleform::GFx::Value::ObjectInterface * pObjectInterface2 = src.pObjectInterface;
-        pObjectInterface = pObjectInterface2;
-        pObjectInterface2->ObjectAddRef(this, const_cast<char *>(mValue.pString));
+        pObjectInterface = src.pObjectInterface;
+        pObjectInterface->ObjectAddRef(this, mValue.pData);
     }
     void ReleaseManagedValue() {
         pObjectInterface->ObjectRelease(this, const_cast<char *>(mValue.pString));

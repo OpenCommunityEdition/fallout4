@@ -9,6 +9,11 @@
 // What lua_resume returns for a coroutine that has yielded.
 #define LUA_YIELD (-2)
 
+#define LUA_HOOKLINE 2
+#define LUA_HOOKCOUNT 3
+#define LUA_MASKLINE (1 << LUA_HOOKLINE)
+#define LUA_MASKCOUNT (1 << LUA_HOOKCOUNT)
+
 namespace hkbInternal {
 
 struct lua_State;

@@ -40,11 +40,7 @@ struct BSErrorLogInfo {
         eBdkErrorCode(aParam2),
         eBdkResult(aParam3),
         uBdkOperationId(aParam4) {
-        clientParamArray[0] = 0;
-        clientParamArray[1] = 0;
-        clientParamArray[2] = 0;
-        clientParamArray[3] = 0;
-        clientParamArray[4] = 0;
+        BSmemset(clientParamArray, 0, sizeof(clientParamArray));
     }
     BSErrorLogInfo();
     static const unsigned int uClientParamCount;
@@ -87,6 +83,8 @@ private:
     static bool ShouldLogBNetResult(BSPlatform::BNetResult aeResult);
 };
 
+void LogErrorToBNet(const BSErrorLogInfo &aErrorInfo, const char *apLocalOnlyMessage);
+void LogEventToBNet(const BSEventLogInfo &aEventInfo, const char *apLocalOnlyMessage);
 void LogLocalOnlyMessage(const char *apFormat, ...);
 
 }  // namespace BSPlatform

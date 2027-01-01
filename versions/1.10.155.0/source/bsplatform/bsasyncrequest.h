@@ -17,6 +17,8 @@ namespace bnet { class AsyncOperationProxy; }
 namespace BSPlatform {
 
 class BSAsyncRequestBase {
+    friend class BSBNetLogger;
+
 public:
     virtual ~BSAsyncRequestBase() {}
 private:

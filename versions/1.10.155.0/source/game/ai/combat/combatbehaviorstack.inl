@@ -40,28 +40,32 @@ inline void CombatBehaviorStack::DeallocateObject(unsigned int auiSize) {
 
 template <class T>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate() {
-    ObjectPtr objectPtr = AllocateObject(GetObjectSize<T>());
+    unsigned int uiObjectSize = GetObjectSize<T>();
+    ObjectPtr objectPtr = AllocateObject(uiObjectSize);
     new (pBuffer + objectPtr.QPosition()) T;
     return objectPtr;
 }
 
 template <class T, class U>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate(const U &arData1) {
-    ObjectPtr objectPtr = AllocateObject(GetObjectSize<T>());
+    unsigned int uiObjectSize = GetObjectSize<T>();
+    ObjectPtr objectPtr = AllocateObject(uiObjectSize);
     new (pBuffer + objectPtr.QPosition()) T(arData1);
     return objectPtr;
 }
 
 template <class T, class U, class V>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate(const U &arData1, const V &arData2) {
-    ObjectPtr objectPtr = AllocateObject(GetObjectSize<T>());
+    unsigned int uiObjectSize = GetObjectSize<T>();
+    ObjectPtr objectPtr = AllocateObject(uiObjectSize);
     new (pBuffer + objectPtr.QPosition()) T(arData1, arData2);
     return objectPtr;
 }
 
 template <class T, class U, class V, class W>
 CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate(const U &arData1, const V &arData2, const W &arData3) {
-    ObjectPtr objectPtr = AllocateObject(GetObjectSize<T>());
+    unsigned int uiObjectSize = GetObjectSize<T>();
+    ObjectPtr objectPtr = AllocateObject(uiObjectSize);
     new (pBuffer + objectPtr.QPosition()) T(arData1, arData2, arData3);
     return objectPtr;
 }

@@ -18,8 +18,8 @@ class CombatBlackboardMemberBase {
 public:
     virtual ~CombatBlackboardMemberBase();
     virtual unsigned int GetObjectSize() const = 0;
-    virtual void CreateObject(void *apObject, void *apCopyObject) const = 0;
     virtual void CreateObject(void *apObject) const = 0;
+    virtual void CreateObject(void *apObject, void *apCopyObject) const = 0;
     virtual void DestroyObject(void *apObject) const = 0;
     virtual void MergeObjects(void *apObject1, const void *apObject2) const = 0;
 #ifdef BETAVERSION
@@ -42,8 +42,8 @@ public:
     CombatBlackboardMember(const char *apName) : T(apName) {}
 
     virtual unsigned int GetObjectSize() const { return sizeof(U); }
-    virtual void CreateObject(void *apObject, void *apCopyObject) const { new (apObject) U(*static_cast<U *>(apCopyObject)); }
     virtual void CreateObject(void *apObject) const { new (apObject) U(); }
+    virtual void CreateObject(void *apObject, void *apCopyObject) const { new (apObject) U(*static_cast<U *>(apCopyObject)); }
     virtual void DestroyObject(void *apObject) const { static_cast<U *>(apObject)->~U(); }
     virtual void MergeObjects(void *apObject1, const void *apObject2) const;
 #ifdef BETAVERSION

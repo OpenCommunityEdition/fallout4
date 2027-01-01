@@ -14,7 +14,7 @@ public:
         fZAngle(arAvoidBoxQuery.fZAngle) {
     }
     MovementAvoidBoxQuery(const BSPathingLocation &, float, float, float);
-    MovementAvoidBoxQuery();
+    MovementAvoidBoxQuery() : fRadius(FLT_MAX), fHeightOffset(FLT_MAX), fZAngle(FLT_MAX) {}
     ~MovementAvoidBoxQuery() {}
     const MovementAvoidBoxQuery & operator=(const MovementAvoidBoxQuery &);
     void Write(BSPathingStreamWrite & arStream) const;

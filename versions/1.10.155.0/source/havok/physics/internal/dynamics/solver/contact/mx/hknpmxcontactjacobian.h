@@ -30,7 +30,7 @@ struct hknpContactJacobianTypes {
     };
     template <int T>
     struct ContactPointData {
-        hkHalf m_angular[1][8];
+        __declspec(align(16)) hkHalf m_angular[1][8];
         float m_effectiveMass[1];
         float m_rhs[1];
     };
@@ -69,7 +69,7 @@ struct hknpMxContactJacobianBase {
     unsigned char m_maxNumContactPoints;
     unsigned char m_executeLastIterationOnly;
     float m_maxImpulsePerStep[1];
-    float m_massChangerData[1];
+    __declspec(align(16)) float m_massChangerData[1];
     hkVector4f m_linear0[1];
     hknpContactJacobianTypes::ContactPointData<SIZE> m_contactPointData[4];
     hknpContactFrictionJacobian m_friction[1];

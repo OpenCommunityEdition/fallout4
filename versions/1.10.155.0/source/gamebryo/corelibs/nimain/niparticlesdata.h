@@ -15,7 +15,7 @@ public:
     public:
         SortData(unsigned int auiVerts, const NiPoint3 &arDir);
         void Sort(unsigned int auiActive, const NiPoint3 *apVerts);
-        const BSScrapArray<unsigned short> &QRenderOrder() const;
+        const BSScrapArray<unsigned short> &QRenderOrder() const { return usRenderOrderA; }
     protected:
         void QuickSort(int aiLeft, int aiRight);
         NiPoint3 SortDir;

@@ -881,6 +881,12 @@ inline unsigned Texture::GetPlaneCount() const { return GetMipmapCount() * Image
 
 inline ImageFormat Texture::GetImageFormat() const { return pFormat ? pFormat->GetImageFormat() : Image_None; }
 
+// Bethesda's record of the textures that the renderer asks for; empty in the final program.
+namespace BGSTextureUseDebug {
+void LogTextureUse(const char *pname, const Size<UInt32> &size);
+void LogTextureUse(const char *pname, const Texture &texture);
+}
+
 }  // namespace Render
 
 }  // namespace Scaleform

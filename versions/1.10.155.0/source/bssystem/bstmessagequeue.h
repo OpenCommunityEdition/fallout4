@@ -245,15 +245,15 @@ void BSTCommonLLMessageQueue<T>::ForEach(Functor &aFunctor) const {
 template <class T>
 bool BSTCommonLLMessageQueue<T>::DoTryPush(const T &aMessage) {
     ElemType *pElem = nullptr;
-    bool bPushed = pFreeList && pFreeList->Allocate(pElem, aMessage);
-    if (bPushed) {
+    if (pFreeList && pFreeList->Allocate(pElem, aMessage)) {
         if (!pHead)
             ppTail = &pHead;
         *ppTail = pElem;
+        pElem->pNext = nullptr;
         ppTail = &pElem->pNext;
-        *ppTail = nullptr;
+        return true;
     }
-    return bPushed;
+    return false;
 }
 
 template <class T>
@@ -325,8 +325,8 @@ bool BSTCommonScrapHeapMessageQueue<T>::DoTryPush(const T &aMessage) {
     if (!pHead)
         ppTail = &pHead;
     *ppTail = pElem;
+    pElem->pNext = nullptr;
     ppTail = &pElem->pNext;
-    *ppTail = nullptr;
     return true;
 }
 

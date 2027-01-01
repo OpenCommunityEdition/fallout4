@@ -27,16 +27,16 @@ namespace hkBlockStreamBase { struct Block; }
 
 struct hknpGskCollisionCache : public hknpCollisionCache {
     template <class T>
-    T *promoteTo(int);
+    T *promoteTo(int sizeOfT);
     static void construct(const hknpWorld &, const hknpBody &, const hknpBody &, hknpCollisionCacheWriter *);
     void init();
-    void _destructCollisionCacheImpl(const hknpSimulationThreadContext &, const hknpModifierSharedData &, hknpJacobianConsumer *, const hknpCdBodyBase &, const hknpCdBodyBase &, hknpCollisionCacheDestructReason::Enum) const;
+    void _destructCollisionCacheImpl(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, hknpJacobianConsumer *jacConsumer, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, hknpCollisionCacheDestructReason::Enum reason) const;
     void resetCollisionCacheImpl();
     bool hasManifoldData() const { return m_sizeDiv16 > 2; }
-    void getLeafShapeKeysImpl(unsigned int *, unsigned int *) const;
+    void getLeafShapeKeysImpl(unsigned int *shapeKeyA, unsigned int *shapeKeyB) const;
     unsigned char getEdgeWeldingInfo() const;
     void setEdgeWeldingInfo(unsigned char);
-    void setQuality(const hknpSolverInfo &, const hknpBody &, const hknpBodyQuality *, const hknpMaterial &, const hknpShape &, const hknpBody &, const hknpBodyQuality *, const hknpMaterial &, const hknpShape &);
+    void setQuality(const hknpSolverInfo &solverInfo, const hknpBody &bodyA, const hknpBodyQuality *qualityA, const hknpMaterial &materialA, const hknpShape &shapeA, const hknpBody &bodyB, const hknpBodyQuality *qualityB, const hknpMaterial &materialB, const hknpShape &shapeB);
     unsigned char getPropertiesStartOffset() const;
     void setPropertiesStartOffset(unsigned char);
 protected:
@@ -84,7 +84,7 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache {
     T *accessProperty(PropertyKey) const;
     bool isNew() const { return m_propertyOffsets == 0xAAA00; }
     int getNumContactPoints() const { return m_numContactPoints; }
-    void setNumContactPoints(int, bool);
+    void setNumContactPoints(int numContactPoints, bool keepImpulses);
     void setNumContactPointsAssumingSameCacheSize(int numContactPoints) { m_numContactPoints = numContactPoints; }
     float *getImpulsesApplied() const;
     float *getDistanceOffsets() const;
@@ -94,7 +94,7 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache {
     hknpContactJacobian *getContactJacobian() const;
     void setContactJacobian(hknpCsContactJacWriter *jacobianWriter, void *jacobianStart);
     void fireManifoldDestroyed(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBodyBase &, const hknpCdBodyBase &, hknpCollisionCacheDestructReason::Enum);
-    void _fireManifoldDestroyed(const hknpSimulationThreadContext &, const hknpModifierSharedData &, const hknpCdBodyBase &, const hknpCdBodyBase &, hknpCollisionCacheDestructReason::Enum);
+    void _fireManifoldDestroyed(const hknpSimulationThreadContext &tl, const hknpModifierSharedData &sharedData, const hknpCdBodyBase &cdBodyA, const hknpCdBodyBase &cdBodyB, hknpCollisionCacheDestructReason::Enum reason);
     void demoteToCvxCvxCache();
     int getSolverPropertiesSize() const;
     int getModifierPropertiesSize() const;
@@ -102,13 +102,15 @@ struct hknpManifoldCollisionCache : public hknpGskCollisionCache {
     void copySolverProperties(void *dst);
     void getPointIds(unsigned int *) const;
     void *allocateProperty(PropertyKey, unsigned int, unsigned int);
+    template <class T>
+    T *allocateProperty(PropertyKey key, unsigned int alignment);
 protected:
     hknpManifoldCollisionCache();
     int getPropertiesBufferOffset() const;
     int getModifierPropertiesOffset() const;
     int getSolverPropertiesBufferOffset() const;
     int getPropertyOffset(unsigned char key) const;
-    void setPropertyOffset(unsigned char, unsigned int);
+    void setPropertyOffset(unsigned char key, unsigned int offset);
     hknpContactPointSolverProperties *getSolverProperties() const;
 public:
     hknpManifoldSolverInfo m_manifoldSolverInfo;
@@ -138,8 +140,8 @@ struct hknpConvexConvexManifoldCollisionCache : public hknpManifoldCollisionCach
 private:
     hknpConvexConvexManifoldCollisionCache();
 public:
-    int *getVertexMask();
-    void setFaceIndices(int faceA, int faceB);
+    int *getVertexMask() { return reinterpret_cast<int *>(m_bestQuad); }
+    void setFaceIndices(int faceA, int faceB) { m_faceIndices = static_cast<unsigned short>((faceA << 8) | faceB); }
     void getPointIds(unsigned int *) const;
     hkPackedUnitVector<3> m_normal;
     unsigned short m_faceIndices;
@@ -157,15 +159,17 @@ struct hknpConvexConvexManifoldCollisionCacheWithFaceIndex : public hknpConvexCo
 };
 
 struct hknpContactPointSolverProperties {
-    static int getTotalSize(int);
+    static int getTotalSize(int numContactPoints);
     static int getSizeOfBuffer(int numContactPoints);
     float *getImpulsesApplied() { return m_impulsesAppliedBuffer; }
     float *getDistanceOffsets(int numContactPoints);
     float *getPrevFrameRhs(int numContactPoints);
-    void clear(int);
+    void clear(int numContactPoints);
     void relocate(int, int);
 protected:
     float m_impulsesAppliedBuffer[4];
     float m_distanceOffset[4];
     float m_prevFrameRhs[4];
 };
+
+#include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.inl"

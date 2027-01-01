@@ -49,7 +49,7 @@ public:
         eSenderID(aeSenderID) {
     }
     int QOtherEventFlag() const;
-    int QOldOtherEventFlag() const;
+    int QOldOtherEventFlag() const { return iOldOtherEventFlag; }
     UserEvents::SENDER_ID QSenderID() const;
 private:
     OtherEventEnabledEvent & operator=(const OtherEventEnabledEvent &);
@@ -235,7 +235,7 @@ public:
         BSInputEnableManager::QInstance().EnableOtherEvent(uiLayerID, auiOtherEventFlags, abEnable, aeSenderID);
     }
     void GetDebugName(BSFixedString & arsDebugName) const { BSInputEnableManager::QInstance().GetLayerDebugName(uiLayerID, arsDebugName); }
-    void Reset() const;
+    void Reset() const { BSInputEnableManager::QInstance().ResetLayer(uiLayerID); }
     void IncRef() { BSAtomicIncrement(uiRefCount); }
     unsigned int DecRef();
     bool QInUse() const { return uiRefCount > 1; }

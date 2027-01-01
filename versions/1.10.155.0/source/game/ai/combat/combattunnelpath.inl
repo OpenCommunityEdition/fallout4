@@ -18,7 +18,7 @@ bool CombatPathingSearchPolicyTunnel<T>::GetNodeConnections(const AStarNode<Comb
         BSScrapArray<BSTTuple<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> > &arConnectionArray) {
     enum { TUNNEL_TRIANGLE = 0x40 };
 
-    if (!bTunneled && fTunnelCost < FLT_MAX && BSNavmesh::GetTriangle(apNode->QNodeData())->GetFlag(TUNNEL_TRIANGLE)) {
+    if (!bTunneled && fTunnelCost < NI_INFINITY && BSNavmesh::GetTriangle(apNode->QNodeData())->GetFlag(TUNNEL_TRIANGLE)) {
         CombatPathingRequest *prequest = T::QRequest();
         if (!prequest->QRequiresHavok() || !prequest->GetDestination().QUnused()) {
             BSTObjectArena<BSTSmartPointer<BSNavmesh>, BSTObjectArenaScrapAlloc, 32> navmeshArray;
@@ -74,9 +74,9 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<T, U>::Search() {
         });
         if (uiindex < UINT_MAX) {
             NiPoint3 tunnelLocation = BSNavmesh::GetCenter(nodeArray[uiindex]);
-            if (uiindex == 0 && tunnelLocation != nodeArray[0].Location) {
-                nodeArray.Insert(0, CombatNavmeshSearchNode(nodeArray[0]));
-                linkArray.Insert(0, BSFastNavmeshEdgeHandle(nodeArray[0].pNavMesh, USHRT_MAX, USHRT_MAX));
+            if (uiindex == 0 && tunnelLocation != nodeArray.GetFirst().Location) {
+                nodeArray.Insert(0, CombatNavmeshSearchNode(nodeArray.GetFirst()));
+                linkArray.Insert(0, BSFastNavmeshEdgeHandle(nodeArray.GetFirst().pNavMesh, USHRT_MAX, USHRT_MAX));
                 waypointArray.Add(nodeArray[0]);
                 uiindex = 1;
             }

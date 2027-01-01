@@ -50,7 +50,8 @@ public:
 
 class CombatPathingGoalPolicyFindValidLocation : public CombatPathingGoalPolicy {
 public:
-    CombatPathingGoalPolicyFindValidLocation(unsigned char aucTraversalFlags = 0) : ucTraversalFlags(aucTraversalFlags) {}
+    CombatPathingGoalPolicyFindValidLocation(unsigned char aucTraversalFlags = 0)
+        : GoalLocation(NiPoint3::ZERO), ucTraversalFlags(aucTraversalFlags) {}
     bool IsGoal(const CombatNavmeshSearchNode & arNode);
     bool GetGoalLocation(NiPoint3 & arLocation) const;
     static unsigned int GetClassType() {

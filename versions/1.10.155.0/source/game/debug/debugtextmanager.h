@@ -4,7 +4,11 @@
 #include "gamebryo/corelibs/nimain/nitmap.h"
 
 #undef BS_FILE
+#ifdef BS_ALT_DEBUGTEXTMANAGER   // the debug pages found this header by another path
+#define BS_FILE "g:\\_f4\\code\\gamesln\\game\\debug\\debugtextpages\\../DebugTextManager.h"
+#else
 #define BS_FILE "g:\\_F4\\Code\\GameSln\\Game/Debug/DebugTextManager.h"
+#endif
 
 class DebugTextManager;
 class IDebugText;

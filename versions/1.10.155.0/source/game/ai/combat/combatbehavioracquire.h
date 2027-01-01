@@ -39,7 +39,13 @@ template <int T, int U> class BSUntypedPointerHandle;
 
 class CombatAcquireObject {
 public:
-    CombatAcquireObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance & arObject, float afRadius, const NiPoint3 & arLocation, float afAngle);
+    CombatAcquireObject(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef, const BGSObjectInstance & arObject, float afRadius, const NiPoint3 & arLocation, float afAngle) :
+        hRef(ahRef),
+        Object(arObject),
+        fRadius(afRadius),
+        Location(arLocation),
+        fAngle(afAngle) {
+    }
     CombatAcquireObject() : Object(0, 0), fRadius(-1.0f), Location(NiPoint3::ZERO), fAngle(-FLT_MAX) {}
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QRef() const { return hRef; }
     const BGSObjectInstance & QObject() const { return Object; }

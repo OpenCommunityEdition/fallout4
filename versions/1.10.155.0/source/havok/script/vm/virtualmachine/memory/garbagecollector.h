@@ -135,6 +135,7 @@ enum GCPhase {
 
 class GarbageCollector {
     friend class MemoryAllocationsByType;
+    friend class StringTable;
 public:
     struct WeakStack {
         hkbInternal::hks::WeakStack_Entry * m_storage;  // 0x0

@@ -74,7 +74,7 @@ class BSNavmeshObstacleCoverDataArray : public BSTArrayRefCounted<NiPointer<BSNa
 class BSNavmeshReferenceObstacleArray : public NiRefObject {
 public:
     BSNavmeshReferenceObstacleArray() : SourceFormID(0xFFFFFFFF), SourceScale(1.0f) {}
-    virtual ~BSNavmeshReferenceObstacleArray();
+    virtual ~BSNavmeshReferenceObstacleArray() {}
     unsigned int SourceFormID;  // 0x10
     float SourceScale;  // 0x14
     BSTArray<NiPointer<BSNavmeshObstacleData>, BSTArrayHeapAllocator> Obstacles;  // 0x18

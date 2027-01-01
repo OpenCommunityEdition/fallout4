@@ -54,7 +54,11 @@ public:
             DataSize = arRequest.DataSize;
             bBypassHeap = arRequest.bBypassHeap;
         }
-        void Setup(BSD3DResourceCreator::ResourceType aTypeToCreate, unsigned int aDataSize);
+        void Setup(BSD3DResourceCreator::ResourceType aTypeToCreate, unsigned int aDataSize) {
+            TypeToCreate = aTypeToCreate;
+            DataSize = aDataSize;
+            bBypassHeap = bCreateBypassHeap;
+        }
         union {
             BSGraphics::Buffer * pBufferToProcess;  // 0x0
             BSGraphics::ImmutableConstantBuffer * pImmutableConstantBufferToProcess;  // 0x0
@@ -177,7 +181,7 @@ private:
     static void ReleaseUAVRequested(BSGraphics::Texture * apBuffer);
     static void ReleaseUAVRequested(BSGraphics::Buffer * apBuffer);
 public:
-    static bool bCreateBypassHeap;
+    static __declspec(thread) bool bCreateBypassHeap;
 private:
     static const unsigned __int64 MAX_RESOURCE_CREATION_REQUEST_QUEUE_SIZE;
     static const unsigned int MAX_DEFERRED_TEXTURE_COPY_QUEUE_SIZE;

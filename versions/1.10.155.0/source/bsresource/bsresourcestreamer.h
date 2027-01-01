@@ -193,7 +193,7 @@ private:
     StreamRequest *pTableA[TableSizeC];
     QueueType Queue;
     ArgsType CArgsA[QUEUE_SIZE];
-    __declspec(align(64)) BSNonReentrantSpinLock SchedProtect;
+    __declspec(align(128)) BSNonReentrantSpinLock SchedProtect;
     __declspec(align(64)) StreamRequest RescheduleSearchRequest;
     BSTAtomicValue<unsigned int> IDGen;
     StreamRequest *pRoot;

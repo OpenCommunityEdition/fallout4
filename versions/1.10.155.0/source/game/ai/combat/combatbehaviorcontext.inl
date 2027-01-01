@@ -3,7 +3,7 @@
 
 template <class T, class U>
 T *CombatBehaviorContextChild<T, U>::GetContext() const {
-    return CombatBehaviorController::GetClass<T>();
+    return CombatBehaviorContext<T>::GetContext();
 }
 
 template <class T>
@@ -17,7 +17,7 @@ void CombatBehaviorContext<T>::Abort() {
 template <class T>
 void CombatBehaviorContext<T>::Fail() {
     CombatBehaviorThread *pThread = GetThread();
-    if (pThread->QCurrentObject().template GetObjectA<T>() == this)
+    if (pThread->QCurrentObject().template GetObjectA<CombatBehaviorContextBase>() == this)
         CombatBehaviorAccessors::Fail();
     else
         pThread->Abort();

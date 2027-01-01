@@ -1,5 +1,6 @@
 #pragma once
 #include <xmmintrin.h>
+#include "havok/common/base/math/vector/hkvector4f.h"
 
 inline void hkString::memCpy4(void *dst, const void *src, int numWords) {
     const unsigned int *s = static_cast<const unsigned int *>(src);
@@ -68,11 +69,10 @@ inline void hkString::memSet4(void *dst, int value, int numWords) {
 }
 
 inline void hkString::memClear16(void *dst, int numQuads) {
-    float *d = static_cast<float *>(dst);
-    const __m128 zero = _mm_setzero_ps();
-    for (int i = numQuads - 1; i >= 0; --i) {
-        _mm_store_ps(d, zero);
-        d += 4;
+    hkVector4f zero = hkVector4f::getZero();
+    hkVector4f *dstQuad = static_cast<hkVector4f *>(dst);
+    for (int i = numQuads - 1; i >= 0; i--) {
+        *(dstQuad++) = zero;
     }
 }
 

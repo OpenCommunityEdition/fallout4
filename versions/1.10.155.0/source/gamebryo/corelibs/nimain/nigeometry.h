@@ -66,14 +66,14 @@ public:
     void SetActiveVertexCount(unsigned short);
     unsigned short GetActiveVertexCount() const;
     void CreateNormals(bool);
-    const NiGeometryData::TPtrAllocation<NiPoint3> &GetNormals() const;
+    const NiGeometryData::TPtrAllocation<NiPoint3> &GetNormals() const { return m_spModelData->GetNormals(); }
     NiGeometryData::DataFlags GetNormalBinormalTangentMethod() const;
     void StoreNormalBinormalTangent(NiGeometryData::DataFlags);
     bool HasNormals() const;
     void SetModelBound(const NiBound &);
     NiBound &GetModelBound() const;
     void CreateColors(bool);
-    const NiGeometryData::TPtrAllocation<NiColorA> &GetColors() const;
+    const NiGeometryData::TPtrAllocation<NiColorA> &GetColors() const { return m_spModelData->GetColors(); }
     bool HasColors() const;
     void CreateTextures(bool, unsigned short);
     unsigned short GetTextureSets() const;

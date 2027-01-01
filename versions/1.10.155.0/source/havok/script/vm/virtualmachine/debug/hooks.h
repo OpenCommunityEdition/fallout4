@@ -15,17 +15,17 @@ inline void UNLOCKHOOK(lua_State * state) { state->m_debugHook.m_inuse = false; 
 
 inline bool isInMethod(const hksInstruction * pc, const hksInstruction * first, const hksInstruction * end) { return pc && pc >= first && pc <= end; }
 
-inline bool sameLine(const Method * method, const hksInstruction * previous, const hksInstruction * current) {
-    const Method::DebugInfo * debug = method->m_debug;
-    if (!debug || debug->lineInfo.size == 0)
+// The instructions of an unknown line count as the same line.
+__forceinline bool sameLine(const Method * method, const hksInstruction * previous, const hksInstruction * current) {
+    if (!method->m_debug || method->m_debug->lineInfo.size == 0)
         return true;
     if (current < previous)
         return false;
     const hksInstruction * first = method->instructions.data;
     const hksInstruction * end = first + method->instructions.size;
-    if (!previous || previous < first || previous > end || !current || current < first || current > end)
+    if (!isInMethod(previous, first, end) || !isInMethod(current, first, end))
         return false;
-    return debug->lineInfo.data[previous - first] == debug->lineInfo.data[current - first];
+    return method->m_debug->lineInfo.data[previous - first] == method->m_debug->lineInfo.data[current - first];
 }
 
 inline void debug_hook(lua_State *, int, const hksInstruction *, HksObject *&) {}

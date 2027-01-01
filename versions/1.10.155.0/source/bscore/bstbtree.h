@@ -247,7 +247,11 @@ private:
             pRoot = NewNode();
             pRoot->SetLeftEntryNode(0, nullptr);
         }
-        return InsertEntry(pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
+        bool bResult;
+        do {  // the loop makes the compiler inline InsertEntry here, and so keeps SetAtImpl a call in its callers
+            bResult = InsertEntry(pRoot, arKey, arValue, arPreviousValue, abRequireUnique);
+        } while (0);
+        return bResult;
     }
 
     template <class PreviousValue>

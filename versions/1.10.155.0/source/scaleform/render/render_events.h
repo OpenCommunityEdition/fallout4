@@ -1,4 +1,5 @@
 #pragma once
+#include "scaleform/kernel/sf_string.h"
 
 namespace Scaleform { class String; }
 namespace Scaleform { namespace Render { class RenderEvent; class ScopedRenderEvent; }}

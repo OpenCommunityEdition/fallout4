@@ -73,7 +73,7 @@ public:
     template <class TargetTraits>
     void CopyTo(BSTHashMapBase<TargetTraits> &arTarget) const {
         if (static_cast<const void *>(this) != &arTarget) {
-            arTarget.Clear(false);
+            arTarget.Clear();
             ForEach(CopyKV<TargetTraits>(&arTarget));
         }
     }

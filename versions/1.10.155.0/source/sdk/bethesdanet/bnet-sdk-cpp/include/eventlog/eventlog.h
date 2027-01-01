@@ -1,5 +1,7 @@
 #pragma once
 
+namespace bnet { class AsyncOperationProxy; }
+
 namespace bnet {
 
 namespace EventLogType {
@@ -22,6 +24,20 @@ enum GameStopReason : unsigned __int64 {
     GameSuspended,
 };
 
+enum Environment {
+    DEV,
+    LIVE,
+};
+
+const char *EnvironmentEnumToString(Environment environment);
+
 }  // namespace EventLogType
+
+namespace EventLog {
+
+AsyncOperationProxy CollectErrorData(const char *data);
+AsyncOperationProxy CollectLogData(const char *eventType, EventLogType::Environment environment, const char *header, const char *payload);
+
+}  // namespace EventLog
 
 }  // namespace bnet

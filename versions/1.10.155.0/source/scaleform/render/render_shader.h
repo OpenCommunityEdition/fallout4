@@ -271,9 +271,10 @@ protected:
     ProfileViews *Profiler;
     HashLH<SourceFormatHash, ResultFormat> VertexFormatComputedHash;
 
+public:
     static const unsigned MaximumBlurKernel;
     static const unsigned MaximumQuality;
-    static const unsigned MaximumFilterPasses;
+    static const unsigned MaximumFilterPasses = 120;
 };
 
 // The number of a shader is that of its kind plus the values of its options.

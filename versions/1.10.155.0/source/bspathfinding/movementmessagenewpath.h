@@ -19,7 +19,7 @@ public:
     const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & QRequest() const { return spRequest; }
 protected:
     MovementMessagePathEvent(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & aspRequest);
-    MovementMessagePathEvent() {}
+    MovementMessagePathEvent();
     BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;  // 0x10
 };
 

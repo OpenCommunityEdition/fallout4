@@ -352,7 +352,7 @@ public:
     T CheckedWidth() const { return (x1 > x2) ? T(0) : Width(); }
     T CheckedHeight() const { return (y1 > y2) ? T(0) : Height(); }
 
-    Size<T> GetSize() const { return Size<T>(Width(), Height()); }
+    Size<T> GetSize() const { return Size<T>(x2 - x1, y2 - y1); }
     Size<T> CheckedSize() const { return Size<T>(CheckedWidth(), CheckedHeight()); }
 
     void SetSize(T w, T h) { SetWidth(w); SetHeight(h); }

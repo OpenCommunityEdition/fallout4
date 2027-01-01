@@ -65,7 +65,7 @@ public:
     template <class TargetTraits>
     void CopyTo(BSTSetBase<TargetTraits> &arTarget) const {
         if (static_cast<const void *>(this) != &arTarget) {
-            arTarget.Clear(false);
+            arTarget.Clear();
             ForEach(CopyValues<TargetTraits>(arTarget));
         }
     }
