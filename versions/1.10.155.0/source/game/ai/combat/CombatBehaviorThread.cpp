@@ -10,6 +10,10 @@
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/tesforms/gameplay/genericstack.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#include "game/ai/combat/combatdefs.h"
+#endif
 
 extern char pstring[100];
 
@@ -101,3 +105,11 @@ void CombatBehaviorThread::Load(BGSLoadFormBuffer *apLoadGameBuffer, CombatBehav
     if (apLoadGameBuffer->QBufferPosition() < total)
         apLoadGameBuffer->AdvanceBuffer(uisaveGameSubBufferSize, uisaveGameBufferPosition);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorThread::DisplaySimpleDebugText(const CombatDebugText &arDebugText) const {
+    const char *pValue = pCurrentNode ? pCurrentNode->GetName().QString() : 0;
+    if ((Flags.QFlags() & 3) == 0 && pValue && *pValue != 0 && *pValue != 33 && eState != DESCENDING)
+        pCurrentNode->DisplayDebugText(this, arDebugText);
+}
+#endif

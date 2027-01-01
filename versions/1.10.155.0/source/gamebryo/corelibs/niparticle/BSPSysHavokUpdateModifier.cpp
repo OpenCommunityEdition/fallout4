@@ -8,9 +8,7 @@
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
 BSPSysHavokUpdateModifier::BSPSysHavokUpdateModifier() : NiPSysMeshUpdateModifier(HavokUpdateModTagS.QString()),
-                                                     pCollisionObjectHandler(0) {
-    spRotationModifier = 0;
-}
+                                                     pCollisionObjectHandler(0) {}
 
 void BSPSysHavokUpdateModifier::SetCollisionObjectHandler(BSPSysHavokUpdateModifier::ICollisionObjectHandler *apHandler) {
     BSPSysHavokUpdateModifier::ICollisionObjectHandler *pICollisionObjectHandler = pCollisionObjectHandler;

@@ -3,57 +3,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x14032d4c0
-// TESObjectANIO::TESObjectANIO   tesobjectanio.cpp:29
-namespace f4m_14032d4d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x12];
-    unsigned char m1a; // +0x1a
-    uint8_t pad1b[0x5];
-    void* m20; // +0x20
-    uint8_t pad28[0x38];
-    unsigned char m60; // +0x60
-    uint8_t pad61[0x7];
-    unsigned char m68; // +0x68
-};
-
-extern int DAT_1458d4178;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_142c7ade8[];
-extern unsigned char DAT_142c7b048[];
-extern unsigned char DAT_1458d4170[];
-void* BGSModelMaterialSwap_ctor(void*);
-void* TESForm_ctor(void*);
-void* BSFixedString_ctor(void*);
-void* BSFixedString_ctor_2(void*, void*);
-void* BSFixedString_op_assign(void*, void*);
-void* atexit_f(void (*)());
-void QEmptyString_2_destroy_empty();
-
-void* TESObjectANIO_ctor(Object* apArg1)
-{
-    TESForm_ctor(apArg1);
-    BGSModelMaterialSwap_ctor(&apArg1->m20);
-    apArg1->m0 = DAT_142c7ade8;
-    apArg1->m20 = DAT_142c7b048;
-    BSFixedString_ctor(&apArg1->m60);
-    BSFixedString_ctor(&apArg1->m68);
-    apArg1->m1a = 0x56;
-    if ((DAT_1458d4178 & 1) == 0)
-    {
-        DAT_1458d4178 = DAT_1458d4178 | 1;
-        BSFixedString_ctor_2(DAT_1458d4170, DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    BSFixedString_op_assign(&apArg1->m68, DAT_1458d4170);
-    return apArg1;
-}
-}   // namespace f4m_14032d4d0
-
 // @f4 0x14032d8f0
 // TESObjectANIO::InitItemImpl   tesobjectanio.cpp:42
 namespace f4m_14032d900 {

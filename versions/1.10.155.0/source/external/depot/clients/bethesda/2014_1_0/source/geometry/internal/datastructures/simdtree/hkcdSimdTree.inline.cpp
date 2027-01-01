@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hkcdFourAabb;
 class __declspec(dllexport) hkIntVector;
 
+#include <new>
 #include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/datastructures/simdtree/hkcdsimdtree.inl"
 #include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/datastructures/simdtree/hkcdsimdtree.local.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -57,3 +58,9 @@ template int hkArrayBase<hkcdDynamicSimdTree::Location>::getSize() const;
 template hkResult hkArray<hkcdDynamicSimdTree::Location, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkcdSimdTree::Node, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<bool, hkContainerHeapAllocator>::setSize(int, bool const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkcdSimdTree::TransposedAabb(); }
+void EmitCall2(hkcdSimdTree::IParallelBuild::IRunnable *p) { p->hkcdSimdTree::IParallelBuild::IRunnable::~IRunnable(); }
+#pragma inline_depth()

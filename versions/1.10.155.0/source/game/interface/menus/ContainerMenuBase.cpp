@@ -1,22 +1,31 @@
 #include <float.h>
+#include <math.h>
 #include "bscore/bstevent.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/imenu.h"
+#include "bsmenu/swftocodefunctionhandler.h"
 #include "bsmenu/ui.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/inventory3dmanager.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/containermenubase.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+extern SettingT<INISettingCollection> fContainerMenu_MaxZoomDistance;
+extern SettingT<INISettingCollection> fContainerMenu_MinZoomDistance;
+extern SettingT<INISettingCollection> fContainerMenu_ThumbstickAxisMin;
+extern SettingT<INISettingCollection> fContainerMenu_ThumbstickToZoomSpeed;
+namespace nsContainerMenuBase { extern float CurrentZoom; }
+namespace nsContainerMenuBase { extern float FrameTimeDelta; }
 namespace nsContainerMenuUtils { extern unsigned int ContainerFilterTabCount_G; }
 namespace nsContainerMenuUtils { extern const char *ppSortButtonLabelsA[7]; }
 extern SettingT<INISettingCollection> fPipboyItemRotateSpeed;
-namespace nsContainerMenuBase { extern float FrameTimeDelta; }
-namespace nsContainerMenuBase { extern float CurrentZoom; }
 namespace InterfaceStrings { const BSFixedString &QExamineMenu(); }
 
 SettingT<INISettingCollection> fContainer3DItemScreenPosX("fContainer3DItemScreenPosX:Interface", 0.5f);
@@ -53,6 +62,25 @@ const char *ContainerMenuBase::ItemSorter::GetSortButtonLabel() {
     return nsContainerMenuUtils::ppSortButtonLabelsA[CurrentSortA[CurrentTab]];
 }
 
+bool ContainerMenuBase::ItemSorter::GetIsSortFieldValidForFilter(SORT_ON_FIELD aField, unsigned int aFilter) {
+    unsigned int validFilters = 0;
+    switch (aField) {
+    case SOF_ALPHABETICALLY:
+    case SOF_VALUE:
+    case SOF_WEIGHT:
+        validFilters = 0xFFFFFFFF;
+        break;
+    case SOF_DAMAGE:
+        validFilters = 6;  // weapons and armor
+        break;
+    case SOF_ROF:
+    case SOF_ACCURACY:
+        validFilters = 2;  // weapons
+        break;
+    }
+    return (aFilter & validFilters) > 0;
+}
+
 void ContainerMenuBase::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
     float fFloat = fPipboyItemRotateSpeed.Float();
@@ -65,10 +93,49 @@ void ContainerMenuBase::PreDisplay() {
     _3DModelManager.Display();
 }
 
+void ContainerMenuBase::MapCodeObjectFunctions() {
+    MapCodeMethodToASFunction("PlaySound", 0);
+    MapCodeMethodToASFunction("transferItem", 1);
+    MapCodeMethodToASFunction("onIntroAnimComplete", 2);
+    MapCodeMethodToASFunction("show3D", 3);
+    MapCodeMethodToASFunction("exitMenu", 4);
+    MapCodeMethodToASFunction("takeAllItems", 5);
+    MapCodeMethodToASFunction("getItemValue", 6);
+    MapCodeMethodToASFunction("updateItemPickpocketInfo", 7);
+    MapCodeMethodToASFunction("getSelectedItemEquippable", 8);
+    MapCodeMethodToASFunction("getSelectedItemEquipped", 9);
+    MapCodeMethodToASFunction("toggleSelectedItemEquipped", 10);
+    MapCodeMethodToASFunction("confirmInvest", 11);
+    MapCodeMethodToASFunction("sendXButton", 12);
+    MapCodeMethodToASFunction("sendYButton", 13);
+    MapCodeMethodToASFunction("updateSortButtonLabel", 15);
+    MapCodeMethodToASFunction("sortItems", 16);
+    MapCodeMethodToASFunction("inspectItem", 17);
+}
+
 SettingT<INISettingCollection> fContainerMenu_ThumbstickToZoomSpeed("fContainerMenu_ThumbstickToZoomSpeed:Interface", 35.0f);
 SettingT<INISettingCollection> fContainerMenu_MaxZoomDistance("fContainerMenu_MaxZoomDistance:Interface", 40.0f);
 SettingT<INISettingCollection> fContainerMenu_MinZoomDistance("fContainerMenu_MinZoomDistance:Interface", -40.0f);
 SettingT<INISettingCollection> fContainerMenu_ThumbstickAxisMin("fContainerMenu_ThumbstickMin:Interface", 0.35f);
+
+void ContainerMenuBase::HandleEvent(const ThumbstickEvent *apEvent) {
+    if (apEvent->QIDCode() == 12 && _3DModelManager.GetModelAvailable()) {
+        float dy = apEvent->QYValue();
+        if (fabsf(dy) > fContainerMenu_ThumbstickAxisMin.uValue.f) {
+            float delta = nsContainerMenuBase::CurrentZoom - nsContainerMenuBase::FrameTimeDelta * dy * fContainerMenu_ThumbstickToZoomSpeed.uValue.f;
+            if (delta > fContainerMenu_MaxZoomDistance.uValue.f) {
+                delta = fContainerMenu_MaxZoomDistance.uValue.f;
+            } else if (delta < fContainerMenu_MinZoomDistance.uValue.f)
+                delta = fContainerMenu_MinZoomDistance.uValue.f;
+            float realDelta = delta - nsContainerMenuBase::CurrentZoom;
+            if (fabsf(realDelta) > 0.0f) {
+                nsContainerMenuBase::CurrentZoom = delta;
+                _3DModelManager.Zoom(realDelta);
+            }
+            apEvent->SetHandled_Stop();
+        }
+    }
+}
 
 bool ContainerMenuBase::ClampItemAmountByWeight(const BGSInventoryItem &arItem, unsigned int auiStackID, unsigned int auiAmount,
                                                 unsigned int &auiValidAmount, bool abIsDestPlayer) const {
@@ -101,6 +168,16 @@ bool ContainerMenuBase::GetIsItemEquipped(int aiValue, bool abValue) {
 }
 
 void ContainerMenuBase::ToggleItemEquipped(int aiValue, bool abValue) {}
+
+bool ContainerMenuBase::GetPlayerOwnsItem(const BGSInventoryItem &arTestItem) {
+    bool bplayerOwned = false;
+    pPlayer->ForEachInventoryItem([&](const BGSInventoryItem &arItem) -> BSContainer::ForEachResult {
+        if (&arItem == &arTestItem)
+            bplayerOwned = true;
+        return bplayerOwned ? BSContainer::Stop : BSContainer::Continue;
+    });
+    return bplayerOwned;
+}
 
 BSEventNotifyControl ContainerMenuBase::ProcessEvent(const MenuOpenCloseEvent &arEvent, BSTEventSource<MenuOpenCloseEvent> *apSource) {
     if (arEvent.QMenuName() == InterfaceStrings::QExamineMenu() && !arEvent.QMenuOpening())

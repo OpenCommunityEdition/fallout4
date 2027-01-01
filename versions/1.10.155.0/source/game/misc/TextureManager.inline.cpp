@@ -26,6 +26,7 @@ class __declspec(dllexport) MemoryLevelManager;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "game/misc/main.h"
 #include "game/misc/memorylevelmanager.h"
@@ -59,6 +60,7 @@ template NiBound const & BSTArray<NiBound, BSTAlignedHeapArrayAllocator<16>::All
 template bool ArrayEqualFunctor<BSTEventSink<BSResource::CacheEvent> *, BSTEventSink<BSResource::CacheEvent> *>::operator()(BSTEventSink<BSResource::CacheEvent> *const &, BSTEventSink<BSResource::CacheEvent> *const &) const;
 template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSResource::CacheEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void (*)(unsigned int &, unsigned int, unsigned int), &BSWrap>;
 template void BSTSingletonSDMOpStaticBuffer<ArchiveCacheEvent>::Destroy(ArchiveCacheEvent *);
 template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTSingletonSDM<ArchiveCacheEvent, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -76,3 +78,8 @@ template ArchiveCacheEvent * BSTSingletonSDMOpStaticBuffer<ArchiveCacheEvent>::C
 template void BSTSingletonSDM<ArchiveCacheEvent, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<ArchiveCacheEvent, BSTSingletonSDMOpStaticBuffer<ArchiveCacheEvent>>>::InitSDM();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(BSShaderProperty::ForEachVisitor *p) { p->BSShaderProperty::ForEachVisitor::~ForEachVisitor(); }
+#pragma inline_depth()

@@ -142,7 +142,6 @@
 "?ProcessEvent@BSGFxShaderFXTarget@f4m_1420f1fd0@@UEAAHAEBUShaderFXEvent@2@PEAVBSTEventSource@2@@Z": "?ProcessEvent@BSGFxShaderFXTarget@@EEAA?AW4BSEventNotifyControl@@AEBUApplyColorUpdateEvent@@PEAV?$BSTEventSource@UApplyColorUpdateEvent@@@@@Z",
 "?Render_Matrix3x4_Identity@f4m_142b15270@@3PAY03MA": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Reserve@?$BSTObjectArena@UShaderFXBounds@BSGFxShaderFXTarget@f4m_1420f20d0@@UBSTObjectArenaScrapAlloc@3@$0CA@@f4m_1420f20d0@@AEAAPEAXXZ": "?Reserve@?$BSTObjectArena@UShaderFXBounds@BSGFxShaderFXTarget@@UBSTObjectArenaScrapAlloc@@$0CA@@@AEAAPEAXXZ",
-"?ShaderFXUtils_TransformQuad@f4m_1420f2d90@@YA?AUNiRectF_1420f2d90@1@AEBU21@MMMM@Z": "?TransformQuad@ShaderFXUtils@@YA?AV?$NiRect@M@@AEBV2@MMMM@Z",
 "?ShouldProvideQuads@BSGFxShaderFXTarget@f4m_1420f20d0@@QEBA_NXZ": "?ShouldProvideQuads@BSGFxShaderFXTarget@@QEBA_NXZ",
 "?ShouldProvideQuads@BSGFxShaderFXTarget@f4m_1420f2720@@QEBA_NXZ": "?ShouldProvideQuads@BSGFxShaderFXTarget@@QEBA_NXZ",
 "?UnregisterSink@?$BSTEventSource@UApplyColorUpdateEvent@f4m_1420f16d0@@@f4m_1420f16d0@@QEAAXPEAV?$BSTEventSink@UApplyColorUpdateEvent@f4m_1420f16d0@@@2@@Z": "?UnregisterSink@?$BSTEventSource@UApplyColorUpdateEvent@@@@QEAAXPEAV?$BSTEventSink@UApplyColorUpdateEvent@@@@@Z",

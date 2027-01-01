@@ -13,11 +13,7 @@
 namespace InterfaceStrings { const BSFixedString &QTopMenu(); }
 namespace { extern BSSpinLock GFxStateChangeLock; }
 
-UIMenuEntry::UIMenuEntry() {
-    spMenu = 0;
-    pfCreate = 0;
-    pfStaticUpdate = 0;
-}
+UIMenuEntry::UIMenuEntry() : pfCreate(0), pfStaticUpdate(0) {}
 
 const UIMenuEntry &UIMenuEntry::operator=(const UIMenuEntry &aMenuEntry) {
     spMenu = aMenuEntry.spMenu;

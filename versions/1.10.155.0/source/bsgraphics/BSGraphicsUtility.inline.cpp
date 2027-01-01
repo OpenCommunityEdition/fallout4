@@ -20,6 +20,7 @@ class __declspec(dllexport) BSLODTriShape;
 
 #include <directxmath.h>
 #include <xmmintrin.h>
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstalignedheaparrayallocator.h"
@@ -112,6 +113,9 @@ template unsigned int BSTArray<BSTriShape *, BSScrapArrayAllocator>::Add(BSTriSh
 template unsigned int BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Add(BSTriShape *const &);
 template unsigned int BSTArray<NiAVObject const *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 10>::Allocate(unsigned __int64, char *&);
+template struct Emit<__m128 (*)(const __m128 &, const __m128 &), &BSVectorPermute0127>;
+template struct Emit<__m128 (*)(const __m128 &, const __m128 &), &BSVectorPermute0163>;
+template struct Emit<__m128 (*)(const __m128 &, const __m128 &), &BSVectorPermute0563>;
 template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSStringT<char, 10, ::FixedLengthMemoryManagementPol>::CopyFrom(unsigned __int64, char const *, unsigned __int64);
@@ -147,5 +151,6 @@ template BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::Iterator BS
 template NiDefaultAVObjectPalette * BSBetaDyncast<NiDefaultAVObjectPalette *, NiAVObjectPalette *>(NiAVObjectPalette *);
 template void BSTObjectArena<BSTriShape *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template struct Emit<const NiGeometryData::TPtrAllocation<NiColorA> & (NiGeometry::*)() const, &NiGeometry::GetColors>;
+template struct Emit<const NiGeometryData::TPtrAllocation<NiPoint2> & (NiGeometry::*)() const, &NiGeometry::GetTextures>;
 template NiGeometryData * NiPointer<NiGeometryData>::getPtr() const;
 #endif

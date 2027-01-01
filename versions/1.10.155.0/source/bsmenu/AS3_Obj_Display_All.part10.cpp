@@ -1,62 +1,259 @@
 #include "f4_common.h"
-#include <new>
-#include <cstdint>
-#include <stdint.h>
-#include <algorithm>
 #include <string.h>
+#include <stdint.h>
+#include <new>
+#include <intrin.h>
+#include <windows.h>
 
-// @f4 0x142240ea0
-// Scaleform::GFx::AS3::Impl::Coerce<Scaleform::GFx::AS3::Value,Scaleform::GFx::AS3::Instances::fl::Object *>::Coerce<Scaleform::GFx::AS3::Value,Scaleform::GFx::AS3::Instances::fl::Object *>   as3_marshalling.h:937
-namespace f4m_142240eb0 {
-struct Variant_142245810;
+// @f4 0x14224a950
+// Scaleform::GFx::AS3::ClassTraits::fl_display::CapsStyle::~CapsStyle
+namespace f4m_14224a960 {
+// src: PC_PDB_2019 0x14224a960
+// Scaleform::GFx::AS3::ClassTraits::fl_display::CapsStyle::~CapsStyle
 
-struct ResultHolder_142240eb0 {
-    uint32_t flags;      
-    uint32_t unk04;
-    uint64_t value;      
-    uint64_t unk10;
-};
+namespace Scaleform { namespace GFx { namespace AS3 {
 
-struct Provider_142240eb0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual bool unk58(void* arg, ResultHolder_142240eb0* result);
-};
+class RefCountCollector;
 
-struct Owner_142240eb0 {
-    uint8_t unk000[0x1d8];
-    Provider_142240eb0* provider;   
-};
-void AS3_Value_ReleaseWeakRef(Variant_142245810*);
-void AS3_Value_ReleaseInternal(Variant_142245810*);
+template <int STAT>
+class SPtr;
 
-Owner_142240eb0* Impl_Coerce_ctor(Owner_142240eb0* owner, Owner_142240eb0* source, uint64_t* outValue, void* arg)
+// Base of the garbage-collected AS3 objects: a virtual table, the collector
+// link and the packed reference count. The release path is inline in the
+// header, so the destructor of a class holding one of these carries it.
+template <int STAT>
+class RefCountBaseGC
 {
-    ResultHolder_142240eb0 result;
-    result.flags = 0;
-    result.value = 0;
+public:
+    typedef void (*GcOp)(RefCountCollector* collector, const RefCountBaseGC** child);
+    enum { Mask_RefCount = 0x03FFFFF };
 
-    if (source->provider->unk58(arg, &result))
-        *outValue = result.unk10;
+    template <int OTHER>
+    friend class SPtr;
 
-    uint32_t flags = result.flags;
-    if ((int32_t)(flags & 0x1f) > 9)
+    virtual void ForEachChild_GC(RefCountCollector* collector, GcOp op) const = 0;
+
+protected:
+    virtual ~RefCountBaseGC() {}
+
+private:
+    void Release() const
     {
-        if ((uint8_t)((flags >> 9) & 1))
-            AS3_Value_ReleaseWeakRef((Variant_142245810*)&result);
-        else
-            AS3_Value_ReleaseInternal((Variant_142245810*)&result);
+        if ((RefCount & Mask_RefCount) == 0)
+            return;
+        Decrement();
+        ReleaseInternal();
     }
 
-    return owner;
+    unsigned Decrement() const
+    {
+        return --RefCount & Mask_RefCount;
+    }
+
+    void ReleaseInternal() const;
+
+    void* pRCC;                     // 0x08: collector, two low bits carry the generation
+    const RefCountBaseGC* pNext;    // 0x10
+    const RefCountBaseGC* pPrev;    // 0x18
+    mutable unsigned RefCount;      // 0x20: count in the low bits, flags above it
+};
+
+// A reference-counted AS3 object pointer. A pointer with the low bit set does
+// not point at a collectable object; the bit is cleared when it is dropped.
+template <int STAT>
+class SPtr
+{
+public:
+    typedef RefCountBaseGC<STAT> ObjType;
+
+    ~SPtr() { Release(); }
+
+private:
+    void Release() const
+    {
+        if (!pObject)
+            return;
+        if ((uintptr_t)pObject & 1)
+            pObject = (ObjType*)((uintptr_t)pObject - 1);
+        else
+            pObject->Release();
+    }
+
+    mutable ObjType* pObject;
+};
+
+// The rest of a traits object; a class-traits destructor never reads it, so
+// only the size of this part matters here.
+class Traits
+{
+public:
+    virtual ~Traits();
+
+private:
+    uint64_t sharedState[24];   // 0xC0
+};
+
+namespace ClassTraits {
+
+class Traits : public AS3::Traits
+{
+};
+
+namespace fl {
+
+class Object : public Traits
+{
+};
+
+} // namespace fl
+} // namespace ClassTraits
+
+namespace ClassTraits { namespace fl_display {
+
+// The class-traits object keeps a reference to the instance traits it was
+// built with; it is the only member a destructor has to release.
+class CapsStyle : public Scaleform::GFx::AS3::ClassTraits::fl::Object
+{
+    SPtr<328> ITraits;
+};
+
+} } // namespace ClassTraits::fl_display
+
+// Constructing the class makes the compiler emit its destructor, the way the
+// original translation unit did.
+template <class T>
+T* MakeClassTraitsInstance()
+{
+    return new T;
 }
-}   // namespace f4m_142240eb0
+
+template Scaleform::GFx::AS3::ClassTraits::fl_display::CapsStyle* MakeClassTraitsInstance<
+    Scaleform::GFx::AS3::ClassTraits::fl_display::CapsStyle>();
+
+} } } // namespace Scaleform::GFx::AS3
+}   // namespace f4m_14224a960
+
+// @f4 0x14224b6c0
+// Scaleform::GFx::AS3::ClassTraits::fl_display::SWFVersion::~SWFVersion
+namespace f4m_14224b6d0 {
+// src: PC_PDB_2019 0x14224b6d0
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+
+// Scaleform::GFx::AS3::Traits::~Traits: the class-trait base destructor the
+// destructor below chains to (the class trait base has no shared header yet).
+extern void AS3_Traits_dtor(void* pThis);
+
+// A reference-counted AVM2 object. The collector flags and the count share the
+// 32-bit field at 0x20; the count occupies its low 22 bits.
+template <unsigned Stat>
+class RefCountBaseGC
+{
+public:
+    void Release() const
+    {
+        if ((RefCount & 0x3FFFFF) != 0)
+        {
+            --RefCount;
+            ReleaseInternal();
+        }
+    }
+
+private:
+    void ReleaseInternal() const;
+
+    unsigned char reserved_00[0x20]; // 0x00: collector state
+    mutable unsigned RefCount;       // 0x20
+};
+
+// A reference to an AVM2 object. The low bit of the stored pointer marks a
+// reference that does not own the object.
+class Ref
+{
+public:
+    Ref() : pObject(0) {}
+
+    ~Ref()
+    {
+        RefCountBaseGC<328>* p = pObject;
+        if (p)
+        {
+            if (reinterpret_cast<uintptr_t>(p) & 1)
+                pObject = reinterpret_cast<RefCountBaseGC<328>*>(reinterpret_cast<uintptr_t>(p) - 1);
+            else
+                p->Release();
+        }
+    }
+
+private:
+    RefCountBaseGC<328>* pObject;
+};
+
+} // namespace AS3
+} // namespace GFx
+} // namespace Scaleform
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace ClassTraits
+{
+namespace fl
+{
+
+// Base of the class traits of a package: its destructor is the trait base
+// destroyer above.
+class Traits
+{
+public:
+    ~Traits() { AS3_Traits_dtor(this); }
+};
+
+// Base of every AVM2 class trait of a package.
+class Object : public Traits
+{
+public:
+    unsigned char reserved_00[0xc8]; // 0x00: class-trait bookkeeping
+    Ref pClass;                      // 0xc8
+};
+
+} // namespace fl
+} // namespace ClassTraits
+} // namespace AS3
+} // namespace GFx
+} // namespace Scaleform
+
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace ClassTraits
+{
+namespace fl_display
+{
+
+class SWFVersion : public fl::Object
+{
+public:
+    ~SWFVersion();
+};
+
+SWFVersion::~SWFVersion()
+{
+}
+
+} // namespace fl_display
+} // namespace ClassTraits
+} // namespace AS3
+} // namespace GFx
+} // namespace Scaleform
+}   // namespace f4m_14224b6d0

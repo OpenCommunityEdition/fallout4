@@ -10,30 +10,6 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 
-// @f4 0x1401b2ce0
-// BGSLocalizedString::BGSLocalizedString   bgslocalizedstring.cpp:2334
-namespace f4m_1401b2cf0 {
-extern int DAT_1458d0688;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d0680[];
-void BSFixedStringCS_ctor(void*, void*);
-void BSFixedStringCS_ctor_2(void*, void*);
-void atexit_f(void (*)());
-void QEmptyString_2_destroy_empty();
-
-void* BGSLocalizedString_ctor(void* apArg1)
-{
-    if ((DAT_1458d0688 & 1) == 0)
-    {
-        DAT_1458d0688 = DAT_1458d0688 | 1;
-        BSFixedStringCS_ctor(DAT_1458d0680, DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    BSFixedStringCS_ctor_2(apArg1, DAT_1458d0680);
-    return apArg1;
-}
-}   // namespace f4m_1401b2cf0
-
 // @f4 0x1401b2d40
 // BGSLocalizedString::BGSLocalizedString   bgslocalizedstring.cpp:2338
 namespace f4m_1401b2d50 {
@@ -207,34 +183,6 @@ bool BGSLocalizedString_GetEquals(const FixedString& lhs, const FixedString& rhs
     return equal;
 }
 }   // namespace f4m_1401b2f70
-
-// @f4 0x1401b3020
-// BGSLocalizedString::GetEquals   bgslocalizedstring.cpp:2397
-namespace f4m_1401b3030 {
-// src: PC_PDB_2019 0x1401b3030
-class BSFixedStringCS {
-public:
-    const char* QString() const;
-    const char* pData;
-};
-class BGSLocalizedString {
-public:
-    BSFixedStringCS StringData;
-    bool GetEquals(const char* apOtherString) const;
-};
-bool BGSLocalizedString::GetEquals(const char* apOtherString) const
-{
-    bool bEqual = false;
-    if (apOtherString) {
-        const char* pcThis = StringData.QString();
-        bool bHasID = false;
-        if (pcThis) bHasID = strncmp(pcThis, "<ID=", 4) == 0;
-        if (bHasID) pcThis += 13;
-        bEqual = strcmp(pcThis, apOtherString) == 0;
-    }
-    return bEqual;
-}
-}   // namespace f4m_1401b3030
 
 // @f4 0x1401b30a0
 // BGSLocalizedString::LoadChunk   bgslocalizedstring.cpp:2406
@@ -725,36 +673,6 @@ extern "C" Cls_1401b42e0* EmptyScrapString_f(Cls_1401b42e0* self)
 }
 }   // namespace f4m_1401b42e0
 
-// @f4 0x1401b45d0
-// `anonymous namespace'::GetStringsFilePath   bgslocalizedstring.cpp:1404
-namespace f4m_1401b45e0 {
-int BSsprintf(char* buffer, size_t size, const char* format, ...);
-
-extern const char* DAT_1436d4b40;
-extern const char* DAT_1436d9520;
-
-// Writes "<root>/<name without extension>_<middle><last>" into the buffer, optionally under Data/.
-void GetStringsFilePath_f(char* buffer, uint32_t size, const char* fileName, const char* last, const char* middle, bool underData)
-{
-    char baseName[0x104];
-    if (!middle)
-        middle = DAT_1436d4b40;
-    const char* dot = strrchr(fileName, '.');
-    const char* name = fileName;
-    if (dot)
-    {
-        size_t length = dot - fileName;
-        strncpy_s(baseName, length + 1, fileName, length);
-        baseName[length] = 0;
-        name = baseName;
-    }
-    if (underData)
-        BSsprintf(buffer, size, "Data/%s/%s_%s%s", DAT_1436d9520, name, middle, last);
-    else
-        BSsprintf(buffer, size, "%s/%s_%s%s", DAT_1436d9520, name, middle, last);
-}
-}   // namespace f4m_1401b45e0
-
 // @f4 0x1401b46a0
 // `anonymous namespace'::LoadTextFromTESFile   bgslocalizedstring.cpp:2277
 namespace f4m_1401b46b0 {
@@ -925,37 +843,6 @@ void Owner_1401b65e0::StringFileInfo_dtor()
     }
 }
 }   // namespace f4m_1401b65e0
-
-// @f4 0x1401b6d20
-// `anonymous namespace'::ExtractID   bgslocalizedstring.cpp:1346
-namespace f4m_1401b6d30 {
-extern "C" __declspec(dllimport) int __stdcall strncmp(const char* str1, const char* str2, size_t count);
-extern "C" __declspec(dllimport) unsigned long long __stdcall _strtoui64(const char* nptr, char** endptr, int base);
-
-unsigned int ExtractID_f(const char* apString)
-{
-    unsigned int result = (unsigned int)-1;
-    bool same = false;
-    if (apString != nullptr)
-    {
-        same = strncmp(apString, "<ID=", 4) == 0;
-    }
-    if (same)
-    {
-        char* pstop = nullptr;
-        unsigned long long value = _strtoui64(apString + 4, &pstop, 16);
-        if (*pstop != '>')
-        {
-            result = (unsigned int)-1;
-        }
-        else
-        {
-            result = (unsigned int)value;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1401b6d30
 
 // @f4 0x1401b70d0
 // `anonymous namespace'::StringFileInfo::GetIndexForID   bgslocalizedstring.cpp:1723

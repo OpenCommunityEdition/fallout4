@@ -27,3 +27,4 @@ template void hkArray<hkRadixSort::SortData32, hkContainerTempAllocator>::clearA
 template hkKeyPair & hkArray<hkKeyPair, hkContainerHeapAllocator>::expandOne();
 template int hkArrayBase<hkKeyPair>::getCapacity() const;
 template struct Emit<const unsigned int & (hk1AxisSweep::AabbInt::*)() const, &hk1AxisSweep::AabbInt::getKey>;
+template struct Emit<unsigned int (*)(const hk1AxisSweep::AabbInt &, const hk1AxisSweep::AabbInt &), &hk1AxisSweep::AabbInt::yzDisjoint>;

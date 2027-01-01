@@ -4975,25 +4975,6 @@ static_assert(sizeof(hkcdSimdTreeUtils::Build::GetLeafAabbFromSpheres) == 8,
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 #pragma pop_macro("HK_DISABLE_OLD_VECTOR4_INTERFACE")
 
-// @f4 0x141844d40
-// hkcdSimdTree::IParallelBuild::IRunnable::operator delete   hkcdsimdtree.h:152
-namespace f4m_141844d50 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void IParallelBuild_IRunnable_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return;
-}
-}   // namespace f4m_141844d50
-
 // @f4 0x141844df0
 // hkcdSimdTreeUtils::Build::IRefit::GetClusterAabb<hkcdSimdTreeUtils::Build::GetLeafAabbFromAabbs16>::operator()   hkcdsimdtree.cpp:331
 #pragma push_macro("IREFIT_GET_INLINE")
@@ -5425,27 +5406,6 @@ void* Build_IRefit_scalar_deleting_destructor(Object* apArg1, unsigned char apAr
     return apArg1;
 }
 }   // namespace f4m_141845280
-
-// @f4 0x1418452a0
-// hkcdSimdTree::IParallelBuild::IRunnable::`scalar deleting destructor'
-namespace f4m_1418452b0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142dcba98[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * IParallelBuild_IRunnable_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dcba98);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_1418452b0
 
 // @f4 0x1418452e0
 // hkcdSimdTreeUtils::Build::Task::`scalar deleting destructor'

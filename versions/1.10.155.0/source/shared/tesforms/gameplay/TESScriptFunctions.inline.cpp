@@ -65,6 +65,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsnodevisitation.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -88,6 +89,7 @@ class __declspec(dllexport) BSAwardsSystemUtility;
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
 #include "game/audio/tesaudio.h"
 #include "game/interface/helpmessagemanager.h"
 #include "game/interface/menus/bartermenu.h"
@@ -274,6 +276,7 @@ template void BSTArray<TESNPC *, BSScrapArrayAllocator>::DestructItems(unsigned 
 template void BSTArray<BSNavmeshInfo const *, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<TESForm *, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+template struct Emit<const BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> * (ProcessLists::*)() const, &ProcessLists::QAllProcessArrays>;
 template bool BSTSingletonSDMBase<BSTSDMTraits<UI, BSTSingletonSDMOpStaticBuffer<UI>>>::QInitialized();
 template BGSImpactManager & BSTSingletonSDM<BGSImpactManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template HelpMessageManager & BSTSingletonSDM<HelpMessageManager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
@@ -291,6 +294,7 @@ template struct Emit<void (HitData::*)(HitData::Flag, bool), &HitData::SetFlag>;
 template bool std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
+template struct Emit<float (*)(float), &asin>;
 template BSTArrayConstIterator<BGSQuestObjective *> BSTArray<BGSQuestObjective *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<TESFaction *> BSTArray<TESFaction *, BSTSmallArrayHeapAllocator<1024>>::begin();
 template BSTArrayConstIterator<TESQuestStage *> BSTArray<TESQuestStage *, BSTArrayHeapAllocator>::begin() const;
@@ -300,6 +304,8 @@ template BSTArrayIterator<TESFaction *> BSTArray<TESFaction *, BSTSmallArrayHeap
 template BSTArrayConstIterator<TESQuestStage *> BSTArray<TESQuestStage *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BGSInstancedQuestObjective> BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::end();
 template int hkArrayBase<hkStringPtr>::getSize() const;
+template struct Emit<float (*)(float), &log>;
+template struct Emit<float (*)(float), &tan>;
 template hkbBehaviorGraphData * hkRefPtr<hkbBehaviorGraphData>::val() const;
 template hkbBehaviorGraphStringData * hkRefPtr<hkbBehaviorGraphStringData>::val() const;
 
@@ -307,5 +313,23 @@ template hkbBehaviorGraphStringData * hkRefPtr<hkbBehaviorGraphStringData>::val(
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingRequest *);
 template BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<DisplayInventoryFunctor>(DisplayInventoryFunctor &) const;
 template BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSPathingSolution *);
+#ifndef BETAVERSION
+template NiPointer<PathingDebugGeometryData>::NiPointer(PathingDebugGeometryData *);
+#endif
+#ifndef BETAVERSION
+template NiPointer<PathingDebugGeometryData>::~NiPointer();
+#endif
+#ifndef BETAVERSION
+template PathingDebugGeometryData * NiPointer<PathingDebugGeometryData>::operator->() const;
+#endif
 template PathingRequest * BSTSmartPointerIntrusiveRefCount<PathingRequest>::Acquire(PathingRequest *);
+#ifndef BETAVERSION
+template PathingDebugGeometryData * NiPointer<PathingDebugGeometryData>::Acquire(PathingDebugGeometryData *);
+#endif
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetNoRumors>;
+#ifndef BETAVERSION
+template void NiPointer<PathingDebugGeometryData>::Release(PathingDebugGeometryData *);
+#endif
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetEssential>;
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetMatchesPCLevel>;
 #endif

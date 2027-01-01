@@ -78,8 +78,6 @@
 "?queryTreeCollision@?$hknpHybridAabbTree@IIUhkAabb16@f4m_14191b820@@@f4m_14191b820@@SAXAEBVhknpSimulationThreadContext@2@PEBVhknpCollisionFilter@2@PEBV12@2PEAVWriter@?$hkBlockStream@UhknpBodyIdPair@f4m_14191b820@@@2@PEBUhkAabb16@2@@Z": "?queryTreeCollision@?$hknpHybridAabbTree@IIUhkAabb16@@@@SAXAEBVhknpSimulationThreadContext@@PEBVhknpCollisionFilter@@PEBV1@2PEAVWriter@?$hkBlockStream@UhknpBodyIdPair@@@@PEBUhkAabb16@@@Z",
 "?reserve@?$hkArray@UElem_14191cb20@f4m_14191cb20@@UAlloc_14191cb20@2@@f4m_14191cb20@@QEAA?AUhkResult@2@H@Z": "?reserve@?$hkArray@UTreePairState@?A0x4099e6ab@@UhkContainerTempAllocator@@@@QEAA?AUhkResult@@H@Z",
 "?setToEndOfStream@Writer@hkBlockStreamBase@f4m_14191b820@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@3@PEAVStream@23@@Z": "?setToEndOfStream@Writer@hkBlockStreamBase@@QEAAXPEAVhkThreadLocalBlockStreamAllocator@@PEAVStream@2@@Z",
-"?target_14191c4d0@f4m_14191c4d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpHBPFinishUpdateTask@@UEAAPEAXI@Z",
-"?target_14191c5d0@f4m_14191c5d0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpHBPUpdateDirtyBodiesTask@@UEAAPEAXI@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "hkContainerTempAllocator_s_alloc": "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/pathfinding/pathing/teleportpath.h"
 
@@ -26,4 +27,10 @@ TeleportPath &TeleportPath::operator=(const TeleportPath &aPath) {
     End = aPath.End;
     bWorldMapOnly = aPath.bWorldMapOnly;
     return *this;
+}
+
+void TeleportPath::Clear() {
+    Spaces.Clear(true);
+    Doors.Clear(true);
+    bWorldMapOnly = false;
 }

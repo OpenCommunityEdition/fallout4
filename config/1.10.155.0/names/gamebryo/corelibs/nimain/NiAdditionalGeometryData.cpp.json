@@ -32,7 +32,6 @@
 "?MemoryManager_UpdateInitState@f4m_141bd9280@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiAdditionalGeometryData_NiAGDDataStream_LoadBinary@f4m_141bd9800@@YA_K_K0@Z": "?LoadBinary@NiAGDDataStream@NiAdditionalGeometryData@@QEAAXAEAVNiStream@@@Z",
 "?NiAdditionalGeometryData_ms_RTTI@f4m_142af02f0@@3UTypeRegistration@1@A": "?ms_RTTI@NiAdditionalGeometryData@@2VNiRTTI@@B",
-"?NiBinaryStreamSave_2@f4m_141bda430@@YAXPEAUStream_141bda430@1@PEAXIPEBII@Z": "?NiBinaryStreamSave@@YAXAEAVNiBinaryStream@@PEBXIPEAII@Z",
 "?NiFree@f4m_141bd9280@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
 "?NiFree@f4m_141bd9440@@YAXPEAX@Z": "?_NiFree@@YAXPEAX@Z",
 "?NiMalloc@f4m_141bd9bd0@@YAPEAX_K@Z": "?_NiMalloc@@YAPEAX_K@Z",

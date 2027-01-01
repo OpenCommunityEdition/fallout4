@@ -740,28 +740,3 @@ hkObj* target_141f58ff0(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141f58ff0
-
-// @f4 0x141f59840
-// hkSkinnedMeshShape::Part::less   hkskinnedmeshshape.h:72
-namespace f4m_141f59850 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned short m10; // +0x10
-};
-
-
-bool hkSkinnedMeshShape_Part_less(Object2* apArg1, Object* apArg2)
-{
-    return (apArg1->m10 < apArg2->m10);
-}
-}   // namespace f4m_141f59850

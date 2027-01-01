@@ -10,11 +10,9 @@
 "?Scaleform_Memory_pGlobalHeap@f4m_1420414c0@@3PEAVMemoryHeap@Scaleform@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "3": {
-"??0LoaderConfig@Loader@GFx@Scaleform@f4m_142040b90@@QEAA@IAEBV?$Ptr@VFileOpenerBase@GFx@Scaleform@f4m_142040b90@@@34@AEBV?$Ptr@VZlibSupportBase@GFx@Scaleform@f4m_142040b90@@@34@@Z": "??0LoaderConfig@Loader@GFx@Scaleform@@QEAA@IAEBV?$Ptr@VFileOpenerBase@GFx@Scaleform@@@3@AEBV?$Ptr@VZlibSupportBase@GFx@Scaleform@@@3@@Z",
 "??0System@GFx@Scaleform@f4m_142040c90@@QEAA@PEAVSysAllocBase@23@@Z": "??0System@GFx@Scaleform@@QEAA@PEAVSysAllocBase@2@@Z",
 "?AddRef@RefCountVImpl@Scaleform@f4m_142041860@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?CheckTagLoader@Loader@GFx@Scaleform@f4m_142041060@@MEBA_NH@Z": "?CheckTagLoader@Loader@GFx@Scaleform@@MEBA_NH@Z",
-"?CheckTagLoader@LoaderImpl@GFx@Scaleform@f4m_1420410c0@@QEBA_NI@Z": "?CheckTagLoader@LoaderImpl@GFx@Scaleform@@QEBA_NI@Z",
 "?DAT_142eae710@f4m_142040a90@@3PEAXEA": "??_7Loader@GFx@Scaleform@@6B@",
 "?DAT_142eae710@f4m_142040b00@@3PEAXEA": "??_7Loader@GFx@Scaleform@@6B@",
 "?DecodeNextChar_Advance0@UTF8Util@Scaleform@f4m_1420415e0@@YAKPEAPEBD@Z": "?DecodeNextChar_Advance0@UTF8Util@Scaleform@@YAKPEAPEBD@Z",
@@ -41,7 +39,6 @@
 "?Scaleform_Memory_pGlobalHeap@Memory@Scaleform@f4m_142041670@@2PEAVMemoryHeap@23@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_142040a90@@3PEAXEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_142041230@@3_KA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_RefCountImpl_AddRef@RefCountVImpl@Scaleform@f4m_142040b90@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_142040a90@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_AddRef@f4m_142040b00@@YAXPEAX@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_142040b00@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",

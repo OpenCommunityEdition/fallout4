@@ -21,6 +21,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) UserDataSta
 namespace Scaleform { namespace Render { class __declspec(dllexport) ViewMatrix3DState; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeContainer; } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
@@ -136,3 +137,9 @@ template struct Emit<void (Scaleform::Render::TreeNode::NodeData::*)(const Scale
 template struct Emit<void (Scaleform::Render::TreeNode::NodeData::*)(const Scaleform::Render::Matrix2x4<float> &), &Scaleform::Render::TreeNode::NodeData::SetMatrix>;
 template struct Emit<void (Scaleform::Render::TreeNode::NodeData::*)(bool), &Scaleform::Render::TreeNode::NodeData::SetVisible>;
 template Scaleform::Render::Rect<float> & Scaleform::Render::Rect<float>::VExpand(float, float);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Render::UserDataState::Data(); }
+void EmitCall2(void *p, Scaleform::Render::ContextImpl::NonlocalCloneArg<Scaleform::Render::TreeContainer::NodeData> a0) { ::new (p) Scaleform::Render::TreeContainer::NodeData(a0); }
+#pragma inline_depth()

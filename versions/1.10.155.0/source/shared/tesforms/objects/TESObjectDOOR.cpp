@@ -1,4 +1,7 @@
+#include "bscore/bsassert.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/memorycontexttracker.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -6,9 +9,19 @@
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/uimessagedata.h"
+#include "game/savegame/bgssaveloadgame.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/audio/bgsaudio.h"
+#include "shared/extradata/extradatalist.h"
 #include "shared/extradata/teleportdata.h"
+#include "shared/fileio/tes.h"
+#include "shared/formcomponents/bgsdestructibleobjectform.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/bgsmodelmaterialswap.h"
+#include "shared/formcomponents/bgsnativeterminalform.h"
 #include "shared/formcomponents/bgsopencloseform.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgslocalizedstring.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/doorlock.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -17,6 +30,7 @@
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+extern BGSSaveLoadGame *pSaveLoadGame;
 extern SettingT<GameSettingCollection> fAutoDoorDisplayDistance;
 extern SettingT<GameSettingCollection> fAutoDoorActivateDistance;
 namespace DoorLockpick { namespace { BSTEventSource<Event> &QEventSource(); } }
@@ -40,11 +54,45 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 }  // namespace DoorLockpick
 
+TESObjectDOOR::TESObjectDOOR() {
+    pOpenSound = 0;
+    pCloseSound = 0;
+    pLoopSound = 0;
+    cFlags = 0;
+    SetFormType(DOOR_ID);
+}
+
 void TESObjectDOOR::InitializeData() {
     pOpenSound = 0;
     pCloseSound = 0;
     pLoopSound = 0;
     cFlags = 0;
+}
+
+void TESObjectDOOR::InitItemImpl() {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\TESForms\\Objects\\TESObjectDOOR.cpp", 240);
+    if (!GetInitialized()) {
+        unsigned int uitempint = 0;
+        RandomTeleports.ConditionalRemove(
+            [this, &uitempint](TESForm *&pform, bool &abRemove) -> BSContainer::ForEachResult {
+                if (!InitItemT(pform, uitempint, this)) {
+                    BSWARNING(WARN_MASTERFILE, "Could not find random teleport (%08X) for door '%s' (%08X).", uitempint, GetFormEditorID(),
+                              GetFormID());
+                    abRemove = true;
+                }
+                return BSContainer::Continue;
+            },
+            true);
+
+        if (!InitItemTT<BGSSoundDescriptorForm, BGSAudio::SoundResolver>(pOpenSound, uitempint, this))
+            BSWARNING(WARN_MASTERFILE, "Could not find open-sound (%08X) for door '%s' (%08X).", uitempint, GetFormEditorID(), GetFormID());
+        if (!InitItemTT<BGSSoundDescriptorForm, BGSAudio::SoundResolver>(pCloseSound, uitempint, this))
+            BSWARNING(WARN_MASTERFILE, "Could not find close-sound (%08X) for door '%s' (%08X).", uitempint, GetFormEditorID(), GetFormID());
+        if (!InitItemTT<BGSSoundDescriptorForm, BGSAudio::SoundResolver>(pLoopSound, uitempint, this))
+            BSWARNING(WARN_MASTERFILE, "Could not find looping-sound (%08X) for door '%s' (%08X).", uitempint, GetFormEditorID(),
+                      GetFormID());
+        SetInitialized(true);
+    }
 }
 
 namespace {
@@ -60,6 +108,20 @@ void DetachTransitionCell(TESObjectREFR &arLinkedDoor) {
         }
     }
 }
+
+}  // namespace
+
+void TESObjectDOOR::RequestTransitionCell(TESObjectCELL &arCell) {
+    if (!arCell.QExtra().IncTransCellCount())
+        tes->PreloadInterior(&arCell);
+}
+
+void TESObjectDOOR::ReleaseTransitionCell(TESObjectCELL &arCell) {
+    if (!arCell.QExtra().DecTransCellCount() && !pSaveLoadGame->GetSaveGameLoading())
+        tes->RemoveCellFromInteriorBuffer(&arCell);
+}
+
+namespace {
 
 NormalDoorFadeCallback::NormalDoorFadeCallback(TESObjectDOOR *apDoor,
                                                BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &arDoorHandle) :
@@ -77,6 +139,11 @@ void TESObjectDOOR::HandleCloseStart(TESObjectREFR *apREFR, TESObjectREFR *apREF
         apREFR->PlayOneShotSoundAtRef(*pCloseSound);
 }
 
+bool TESObjectDOOR::CanActorIgnoreLock(TESObjectREFR *apDoorRef, Actor *apActor, bool abactivate, bool abmovement) {
+    DoorLock theLock(apDoorRef);
+    return CanActorIgnoreLock(&theLock, apActor, apDoorRef, abactivate, abmovement);
+}
+
 bool TESObjectDOOR::CanActorOpenDoor(DoorLock *apDoorLock, TESObjectREFR *apDoorRef, Actor *apActor, bool &abOutMustPick) {
     return apDoorLock->CanActorUnlockDoorLock(apActor, apDoorRef, abOutMustPick);
 }
@@ -90,4 +157,20 @@ AutoDoorFadeCallback::AutoDoorFadeCallback(BSPointerHandle<TESObjectREFR, BSUnty
 
 float TESObjectDOOR::GetNotifySphereSize(float afRefScale) {
     return fAutoDoorDisplayDistance.Float() - fAutoDoorActivateDistance.Float() + fAutoDoorActivateDistance.Float() * afRefScale;
+}
+
+bool TESObjectDOOR::CanBeRandomTeleport(TESForm *apForm) {
+    bool bretval = false;
+    if (apForm) {
+        switch (apForm->GetFormType()) {
+        case CELL_ID:
+            if (static_cast<TESObjectCELL *>(apForm)->GetInterior())
+                bretval = true;
+            break;
+        case WRLD_ID:
+            bretval = true;
+            break;
+        }
+    }
+    return bretval;
 }

@@ -577,36 +577,6 @@ void BGSGrassManager_CreateCellGrassDirectory()
 }
 }   // namespace f4m_140191dc0
 
-// @f4 0x140192820
-// BGSGrassManager::CheckCreateFromDensity   bgsgrassmanager.cpp:442
-namespace f4m_140192830 {
-namespace BSRandom { int Int(int aMin, int aMax); }
-
-class BGSGrassManager
-{
-public:
-    bool CheckCreateFromDensity(float fgrassSizeInv, const float* apfDensityA, float afX, float afY);
-};
-
-// src: PC_PDB_2019 0x140192830
-bool BGSGrassManager::CheckCreateFromDensity(float fgrassSizeInv, const float* apfDensityA, float afX, float afY)
-{
-    float fx = afX * 2.0f * fgrassSizeInv;
-    float fy = afY * 2.0f * fgrassSizeInv;
-    int ix = (int)fx;
-    int iy = (int)fy;
-    fx -= (float)ix;
-    fy -= (float)iy;
-    float d00 = apfDensityA[iy * 3 + ix];
-    float d01 = apfDensityA[iy * 3 + ix + 1];
-    float d10 = apfDensityA[(iy + 1) * 3 + ix];
-    float d11 = apfDensityA[(iy + 1) * 3 + ix + 1];
-    float density = ((1.0f - fx) * d00 + fx * d01) * (1.0f - fy) + ((1.0f - fx) * d10 + fx * d11) * fy;
-    int threshold = (int)(__int64)(density * 32768.0f);
-    return threshold != 0 && BSRandom::Int(0, 0x7fff) < threshold;
-}
-}   // namespace f4m_140192830
-
 // @f4 0x140193140
 // `anonymous namespace'::ReadFromBuffer   bgsgrassmanager.cpp:713
 namespace f4m_140193150 {
@@ -1268,28 +1238,6 @@ Owner::~Owner()
 {
 }
 }   // namespace f4m_1401955a0
-
-// @f4 0x140195660
-// BSResource::LooseFileLocation::~LooseFileLocation   bsresourceloosefiles.h:47
-namespace f4m_140195670 {
-uint64_t BSFixedString_dtor(uint64_t);
-extern uint64_t (*DAT_142c5bb78)(uint64_t);
-
-extern unsigned char DAT_142c5bbd8[];
-extern unsigned char DAT_142c5bb68[];
-
-uint64_t BSResource_LooseFileLocation_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = reinterpret_cast<uintptr_t>(DAT_142c5bbd8);
-    BSFixedString_dtor((arg1 + 16));
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c5bb68);
-    if (value3 == 0) {
-        return reinterpret_cast<uintptr_t>(DAT_142c5bb68);
-    }
-    return DAT_142c5bb78(arg1);
-}
-}   // namespace f4m_140195670
 
 // @f4 0x140195d20
 // BGSQueuedGrassModelHandles::`scalar deleting destructor'

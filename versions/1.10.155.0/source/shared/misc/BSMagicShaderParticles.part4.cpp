@@ -9,53 +9,6 @@
 #include <new>
 #include "BSSpinLock.h"
 
-// @f4 0x1401cc640
-// BSMagicShaderParticles::Load   bsmagicshaderparticles.cpp:135
-namespace f4m_1401cc650 {
-namespace BSModelDB {
-struct DBTraits
-{
-    struct ArgsType
-    {
-        ArgsType() : pLODFade(), bPostProcess(1), bOnlyIfLoaded(0), bFaceGen(1), bLoadTextures(1), bBlockUntilLoaded(0), bKeepUV(1) {}
-        struct LODFade { void* p; } pLODFade;
-        uint8_t bPostProcess : 1;
-        uint8_t bOnlyIfLoaded : 1;
-        uint8_t bFaceGen : 1;
-        uint8_t bLoadTextures : 1;
-        uint8_t bBlockUntilLoaded : 1;
-        uint8_t bKeepUV : 1;
-        uint8_t uiRest : 2;
-    };
-};
-}
-
-struct ModelHandle { void* pEntry; };
-
-int BSModelDB_Request(const char* apName, ModelHandle& arHandle, const BSModelDB::DBTraits::ArgsType& arArgs, uint32_t auiPriority);
-int BSModelDB_Demand(const char* apName, ModelHandle& arHandle, const BSModelDB::DBTraits::ArgsType& arArgs);
-
-class BSMagicShaderParticles
-{
-public:
-    void Load(const char* apSourceNIF, bool abForce);
-
-    ModelHandle kModel;
-    char pad8[8];
-    bool bFailed;
-};
-
-// src: PC_PDB_2019 0x1401cc650
-void BSMagicShaderParticles::Load(const char* apSourceNIF, bool abForce)
-{
-    BSModelDB::DBTraits::ArgsType kArgs;
-    if (!abForce)
-        bFailed = BSModelDB_Request(apSourceNIF, kModel, kArgs, 1) != 1;
-    else
-        bFailed = BSModelDB_Demand(apSourceNIF, kModel, kArgs) != 1;
-}
-}   // namespace f4m_1401cc650
-
 // @f4 0x1401cc6b0
 // BSMagicShaderParticles::QReady   bsmagicshaderparticles.cpp:148
 namespace f4m_1401cc6c0 {

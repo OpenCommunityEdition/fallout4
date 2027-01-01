@@ -15,11 +15,14 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -38,6 +41,13 @@ struct __declspec(dllexport) BSNavmeshTriangle;
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 template unsigned int BSCRC32::CRC<NavMesh *>(NavMesh *const &, unsigned int);
@@ -101,6 +111,15 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShade
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NavMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+#ifndef BETAVERSION
+template BSTSingletonSDM<NavMeshRender, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMBase<BSTSDMTraits<NavMeshRender, BSTSingletonSDMOpStaticBuffer<NavMeshRender>>>::BSTSingletonSDMBase();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMOpStaticBuffer<NavMeshRender>::BSTSingletonSDMOpStaticBuffer();
+#endif
 template NiPointer<BSLines>::NiPointer(BSLines *);
 template NiPointer<NiAlphaProperty>::NiPointer();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
@@ -140,6 +159,15 @@ template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShade
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NavMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::~BSTScatterTableKernel();
+#ifndef BETAVERSION
+template BSTSingletonSDM<NavMeshRender, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMBase<BSTSDMTraits<NavMeshRender, BSTSingletonSDMOpStaticBuffer<NavMeshRender>>>::~BSTSingletonSDMBase();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMOpStaticBuffer<NavMeshRender>::~BSTSingletonSDMOpStaticBuffer();
+#endif
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::~ConstIterator();
 template BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount> &&);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor::operator=(BSEffectShaderMaterial *const &);
@@ -197,6 +225,7 @@ template BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDef
 template BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> const *);
 template NavMesh * BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template struct Emit<const BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> & (BSNavmesh::*)() const, &BSNavmesh::GetTriangleArray>;
 template unsigned int BSTScatterTableDefaultHashPolicy<NavMesh *>::Hash(NavMesh *const &) const;
 template BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -218,6 +247,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffect
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NavMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectCELL *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<unsigned int (*)(unsigned int, unsigned int, unsigned int, unsigned int), &MakeRGBA>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, BSEffectShaderMaterial *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, NiPointer<BSTriShape> const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NavMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(NavMesh *const &, NiPointer<NiNode> const &);
@@ -230,6 +260,7 @@ template unsigned int const & BSTScatterTableEntry<unsigned int, BSEffectShaderM
 template unsigned int const & BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template NavMesh *const & BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template TESObjectCELL *const & BSTScatterTableEntry<TESObjectCELL *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<const BSTHashMap<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator> *, BSTDefaultScatterTable> & (BSNavmesh::*)() const, &BSNavmesh::QPrecuts>;
 template BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSEffectShaderMaterial *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NiPointer<BSTriShape>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NavMesh *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NavMesh *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();

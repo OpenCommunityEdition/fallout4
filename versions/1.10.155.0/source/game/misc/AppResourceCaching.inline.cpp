@@ -28,6 +28,13 @@ namespace BSResource { class __declspec(dllexport) Stream; }
 #include "game/misc/appresourcecaching.local.h"
 #include "shared/fileio/tesdatahandler.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(AppResourceCaching::CacheESMOp *);
 template unsigned int BSCRC32::CRC<BSResource::ID>(BSResource::ID const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSResource::ID, BSIntToType<12>>(BSResource::ID const &, unsigned int, BSIntToType<12>);
@@ -123,6 +130,7 @@ template bool BSTSetBase<BSTSetTraits<BSResource::ID, ::BSTScatterTableDefaultHa
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, AppResourceCaching::Internal::HPol<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSResource::ID, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, unsigned int, ::BSTScatterTableDefaultKVStorage, AppResourceCaching::Internal::HPol<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSResource::ID, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSResource::ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSResource::ID, BSResource::ID, ::BSTSetKeyValuePolicy> *);
+template struct Emit<BSResource::ICacheDriveOp * (*)(const BSTSmartPointer<BSResource::ICacheDriveOp, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template unsigned int BSTScatterTableDefaultHashPolicy<BSResource::ID>::Hash(BSResource::ID const &) const;
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, AppResourceCaching::Internal::HPol<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, AppResourceCaching::Internal::HPol<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;

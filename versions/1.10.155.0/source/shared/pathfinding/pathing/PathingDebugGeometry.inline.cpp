@@ -4,6 +4,7 @@
 struct __declspec(dllexport) AngleSinCos;
 struct __declspec(dllexport) AngleSinCosArc;
 class __declspec(dllexport) BSPathingSolution;
+class __declspec(dllexport) BSPathingAvoidNode;
 class __declspec(dllexport) BSPathingRequest;
 #endif
 
@@ -18,15 +19,7 @@ class __declspec(dllexport) BSPathingRequest;
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #endif
-
-template <class Function, Function pFunction>
-struct Emit {
-    static Function pAddress;
-};
-template <class Function, Function pFunction>
-Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 template BSNavmeshSearchDebugData & BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::operator[](unsigned int);
@@ -34,5 +27,4 @@ template BSPathSmootherPOVDebugArcTest & BSTArray<BSPathSmootherPOVDebugArcTest,
 template BSPathSmootherPOVDebugPOV & BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSPathSmootherPOVDebugRayTest & BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSVirtualPathingNode & BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::operator[](unsigned int);
-template struct Emit<NiPointer<BSPathingAvoidNodeArray> & (BSPathingRequest::*)(), &BSPathingRequest::GetAvoidNodeArray>;
 #endif

@@ -24,17 +24,29 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 int (*phkMath_countBitsSet)(unsigned int) = &hkMath::countBitsSet;
+
+
+
+
 template void hkIntVector::setComponent<3>(int);
 template void hkIntVector::setPermutation<(hkVectorPermutation::Permutation)4131>(hkIntVector const &);
 template void hkIntVector::store<1, (hkMathIoMode)1>(unsigned int *) const;
 template hkFixedArray<hkAabbUint32>::hkFixedArray();
+
 template hkLocalBuffer<hkAabbUint32>::hkLocalBuffer(int, char const *);
+
 template hkPadSpu<hkAabbUint32 *>::hkPadSpu();
+
 template hkPadSpu<hkMotionState const *>::hkPadSpu();
 template hkLocalBuffer<hkAabbUint32>::~hkLocalBuffer();
+
 template void hkPadSpu<hkAabbUint32 *>::operator=(hkAabbUint32 *);
+
 template struct EmitConversion<hkPadSpu<hkAabbUint32 *>, hkAabbUint32 *>;
+
 template hkMotionState const * hkPadSpu<hkMotionState const *>::operator->() const;
 template unsigned int * hkFixedArray<unsigned int>::begin();
 template hkAabbUint32 * hkFixedArray<hkAabbUint32>::begin();
+
 template hkAabbUint32 * hkPadSpu<hkAabbUint32 *>::val() const;
+

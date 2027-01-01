@@ -10,5 +10,15 @@
 #include "bsmain/setting.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+template struct Emit<hkVector4f & (*)(hkVector4f &, const NiPoint3A &), &NI2HKNS>;

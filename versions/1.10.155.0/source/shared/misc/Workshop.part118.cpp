@@ -602,69 +602,6 @@ uint32_t Workshop_GetDefaultWaterMaterialID()
 }
 }   // namespace f4m_140216e90
 
-// @f4 0x140218200
-// Workshop::UpdateItemZRot   workshop.cpp:12379
-namespace f4m_140218210 {
-extern int BSUntypedPointerHandle_hNull;
-extern int Workshop_hSnappedReference;
-extern unsigned int Workshop_SnapCandidateCount;
-extern int Workshop_CurrentSnapCandidate;
-extern bool Workshop_bRotateOutsideUpdate;
-extern bool Workshop_bSnapMode;
-extern float DAT_1436dbea0;
-extern float DEG_TO_RAD;
-extern float Workshop_fItemZRotation;
-extern float Workshop_fItemZRotDelta;
-extern float DEG_360;
-
-float fmodf(float value, float divisor);
-
-// Steps the selection index when a list is active, otherwise rotates the angle by the
-// scaled input amount and wraps it into [0, DEG_360).
-void Workshop_UpdateItemZRot(bool positive, float amount, bool stepped)
-{
-    if (Workshop_hSnappedReference != BSUntypedPointerHandle_hNull) {
-        unsigned int count = Workshop_SnapCandidateCount;
-        if (count > 1) {
-            if (stepped) {
-                int index = Workshop_CurrentSnapCandidate + (positive ? 1 : -1);
-                if (index < 0) {
-                    Workshop_bRotateOutsideUpdate = false;
-                    Workshop_CurrentSnapCandidate = count - 1;
-                    return;
-                }
-                Workshop_CurrentSnapCandidate = index < (int)count ? index : 0;
-            }
-            Workshop_bRotateOutsideUpdate = false;
-            return;
-        }
-    }
-
-    if (amount > 1.0f) {
-        amount = 1.0f;
-    } else if (!(amount >= 0.0f)) {
-        amount = 0.0f;
-    }
-    if (Workshop_bSnapMode) {
-        amount = 1.0f;
-    }
-
-    float speed = DEG_TO_RAD * DAT_1436dbea0;
-    if (!positive) {
-        speed = -speed;
-    }
-    float delta = speed * amount;
-    Workshop_fItemZRotDelta = delta;
-
-    float angle = fmodf(Workshop_fItemZRotation + delta, DEG_360);
-    if (!(angle >= 0.0f)) {
-        angle += DEG_360;
-    }
-    Workshop_fItemZRotation = angle;
-    Workshop_bRotateOutsideUpdate = true;
-}
-}   // namespace f4m_140218210
-
 // @f4 0x1402186c0
 // <lambda_de8d0b3865768fee91b4c3947348a755>::operator()   workshop.cpp:12424
 namespace f4m_1402186d0 {
@@ -1493,18 +1430,6 @@ void Workshop_init_WorkshopWallMaterialTypes()
     atexit_f(Workshop_destroy_WorkshopWallMaterialTypes);
 }
 }   // namespace f4m_1429babd0
-
-// @f4 0x1429bb1e0
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429bb1f0 {
-extern float DEG_15;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15;
-}
-}   // namespace f4m_1429bb1f0
 
 // @f4 0x142b5eff0
 // Workshop::`dynamic atexit destructor for 'WorkshopContainerLinkKeyword''

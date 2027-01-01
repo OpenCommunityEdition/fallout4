@@ -24,6 +24,7 @@ class __declspec(dllexport) ActorState;
 class __declspec(dllexport) ImageSpaceModifierInstance;
 
 #include <memory>
+#include <new>
 #include <xmemory0>
 #include <xmmintrin.h>
 #include "bsanimation/animationspeedinformation.h"
@@ -56,6 +57,7 @@ class __declspec(dllexport) ImageSpaceModifierInstance;
 #include "bsmain/setting.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
@@ -72,6 +74,7 @@ class __declspec(dllexport) ImageSpaceModifierInstance;
 #include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/camera/playercamera.h"
@@ -113,6 +116,13 @@ class __declspec(dllexport) ImageSpaceModifierInstance;
 #include "shared/ai/actionpoints.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template std::_Unique_ptr_base<UIMessage, std::default_delete<UIMessage>, 1>::_Unique_ptr_base(HUDActionPointData *, std::default_delete<HUDActionPointData>);
 template std::default_delete<UIMessage>::default_delete(std::default_delete<HUDActionPointData> const &, void **);
@@ -127,6 +137,7 @@ template unsigned int BSTArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXP
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<VATSMenuPrivate::VatsMenuObj *>(VATSMenuPrivate::VatsMenuObj *);
 template unsigned int BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896>>::Add<BGSBodyPart const *, NiAVObject *>(BGSBodyPart const *, NiAVObject *);
 template unsigned int BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator>::Add<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>);
+template VATSMenuPrivate::VatsMenuObj::FXPartInfo & BSGFxDisplayObject::AddChild<BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>, 16>, VATSMenuPrivate::VatsMenuObj::FXPartInfo::PartInfoInit>(BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>, 16> &, VATSMenuPrivate::VatsMenuObj::FXPartInfo::PartInfoInit const &);
 template void UsesBSGFXFunctionHandler::AddFunction<VATSMenuPrivate::VatsMenuObj>(VATSMenuPrivate::VatsMenuObj &, void (VATSMenuPrivate::VatsMenuObj::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &, Scaleform::GFx::Value const &);
 template void UIMessageQueue::AddMessage<HUDActionPointData>(BSFixedString const &, UI_MESSAGE_TYPE, std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>> &);
 template unsigned int ArrayPartitionRecursive<VATSMenuPrivate::TargetHeading, int (VATSMenuPrivate::TargetHeading const &, VATSMenuPrivate::TargetHeading const &), BSTArrayHeapAllocator>(BSTArray<VATSMenuPrivate::TargetHeading, BSTArrayHeapAllocator> &, int (&)(VATSMenuPrivate::TargetHeading const &, VATSMenuPrivate::TargetHeading const &), unsigned int, unsigned int);
@@ -366,6 +377,7 @@ template bool BSTSmallArrayHeapAllocator<26>::Allocate(unsigned int, unsigned in
 template bool BSTSmallArrayHeapAllocator<896>::Allocate(unsigned int, unsigned int);
 template bool BSTSmallArrayHeapAllocator<168>::Allocate(unsigned int, unsigned int);
 template bool BSTSmallArrayHeapAllocator<2944>::Allocate(unsigned int, unsigned int);
+template struct Emit<void (*)(int &, int, int), &BSWrap>;
 template void BSTValueEventSource<ShowingVATSCritAnim>::BroadcastEvent();
 template void BSTFunction<VATSMenuPrivate::VatsMenuObj>::CallFlashFunction(Scaleform::GFx::FunctionHandler::Params const &);
 template void BSTArray<float, BSTSmallArrayHeapAllocator<64>>::Clear(bool);
@@ -518,3 +530,8 @@ template BSTArrayIterator<BSTSmallArray<unsigned int, 2>> BSTArray<BSTSmallArray
 template VATSMenuPrivate::VatsMenuObj::FXPartInfo * std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo, std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo>>::get() const;
 template HUDActionPointData * std::unique_ptr<HUDActionPointData, std::default_delete<HUDActionPointData>>::get() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const NiPointer<Actor> & a0, const VATSCamera::StateOutput & a1) { ::new (p) VATSCamera::ActorLookCameraState::Data(a0, a1); }
+#pragma inline_depth()

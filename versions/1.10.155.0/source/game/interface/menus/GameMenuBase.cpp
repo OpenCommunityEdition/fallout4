@@ -1,5 +1,7 @@
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bstalignedheaparrayallocator.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstoptional.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/imenu.h"
@@ -21,6 +23,14 @@ void GameMenuBase::TransferCachedShaderFXQuadsForRenderer(const BSFixedString &a
         BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(CachedQuadsLock);
         pByName->TransferCachedShaderFXQuadsForRenderer(CachedColorFXInfosA, CachedBackgroundFXInfosA);
     }
+}
+
+bool GameMenuBase::CacheShaderFXQuadsForRenderer_Impl() {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> quadLock(CachedQuadsLock);
+    CachedColorFXInfosA.Clear();
+    CachedBackgroundFXInfosA.Clear();
+    AppendShaderFXInfos(CachedColorFXInfosA, CachedBackgroundFXInfosA);
+    return CachedColorFXInfosA.QSize() || CachedBackgroundFXInfosA.QSize();
 }
 
 void GameMenuBase::SetViewportRect(const NiRect<float> &arViewportRect) {

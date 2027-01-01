@@ -29,7 +29,6 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?BGSDirectionalAmbientLightingColors_ctor@f4m_140379840@@YAXPEAX@Z": "??0BGSDirectionalAmbientLightingColors@@QEAA@XZ",
 "?BGSLightingTemplate_GetDataAmbientColor@f4m_140378c50@@YAXPEBUColorSource_140378c50@1@PEAUColorFloat_140378c50@1@@Z": "?GetDataAmbientColor@BGSLightingTemplate@@QEAAXAEAVNiColor@@@Z",
-"?BGSLightingTemplate_GetDataDirectionalAmbientColor@Object_1403791c0@f4m_1403791c0@@QEBAIH@Z": "?GetDataDirectionalAmbientColor@BGSLightingTemplate@@QEBAIW4ColorIndex@BGSDirectionalAmbientLightingColors@@@Z",
 "?BGSLightingTemplate_GetDataDirectionalColor@f4m_140378cd0@@YAXPEAUColorSource_140378cd0@1@PEAUColorFloat_140378cd0@1@@Z": "?GetDataDirectionalColor@BGSLightingTemplate@@QEAAXAEAVNiColor@@@Z",
 "?BGSLightingTemplate_GetDataFogColorFar@f4m_140378e60@@YAXPEBUPackedColourSource@1@PEAM@Z": "?GetDataFogColorFar@BGSLightingTemplate@@QEAAXAEAVNiColor@@@Z",
 "?BGSLightingTemplate_GetDataFogColorHighFar@f4m_140378f20@@YAXPEBXPEAM@Z": "?GetDataFogColorHighFar@BGSLightingTemplate@@QEAAXAEAVNiColor@@@Z",

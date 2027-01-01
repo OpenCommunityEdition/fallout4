@@ -14,16 +14,20 @@
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
-#include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/processlists.h"
+#include "game/misc/bsgamehtmlserver.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/gamebryoenums.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/fileio/tesdatahandler.h"
@@ -33,6 +37,10 @@
 
 #ifdef BETAVERSION
 template void BSTArray<BSFaceGenNiNode *, BSScrapArrayAllocator>::ConstructItems<BSFaceGenNiNode *const &>(unsigned int, unsigned int, BSFaceGenNiNode *const &);
+template void ProcessLists::ForHighProcessArray<HighActorPrinters>(HighActorPrinters &) const;
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphAVObjects<CollectFaceGenNodes>(NiAVObject *, CollectFaceGenNodes &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<GeometryAndTextureCounter>(NiAVObject *, GeometryAndTextureCounter &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<OutputFaceGenNodes>(NiAVObject *, OutputFaceGenNodes &);
 template BSScrapArray<BSFaceGenNiNode *>::BSScrapArray();
 template BSTArray<BSFaceGenNiNode *, BSScrapArrayAllocator>::BSTArray();
 template std::basic_istringstream<char, std::char_traits<char>, std::allocator<char>>::basic_istringstream(std::basic_string<char, std::char_traits<char>, std::allocator<char>> const &, int);

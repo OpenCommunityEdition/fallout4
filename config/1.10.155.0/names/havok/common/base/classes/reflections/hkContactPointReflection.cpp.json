@@ -1,9 +1,0 @@
-{
-"2": {
-"?cleanupLoadedObjecthkContactPoint_f@f4m_141de7170@@YAXXZ": "cleanupLoadedObjecthkContactPoint",
-"?hkClass_ctor@f4m_142aff400@@YAXPEAXPEBDHI_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkContactPointClass_f@f4m_142aff400@@3PAEA": "?hkContactPointClass@@3VhkClass@@B",
-"?hkContactPoint_Members@f4m_142aff400@@3PAEA": "?Members@hkContactPoint@@2QBUhkInternalClassMember@@B",
-"?init_hkContactPointClass@f4m_142aff400@@YAXXZ": "`dynamic initializer for 'hkContactPointClass''"
-}
-}

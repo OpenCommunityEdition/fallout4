@@ -12,6 +12,7 @@ class __declspec(dllexport) BSGeometry;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmaterialdb.h"
@@ -72,6 +73,7 @@ template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialD
 template BGSMaterialSwap *& BSTArrayIterator<BGSMaterialSwap *>::operator*() const;
 template BSTArrayIterator<BGSMaterialSwap *> & BSTArrayIterator<BGSMaterialSwap *>::operator++();
 template BGSMaterialSwap * TESForm::DefaultFormIDResolver<BGSMaterialSwap>::operator()(unsigned int &);
+template struct Emit<const char * (*)(const char *, const char *), &BSstristr>;
 template struct Emit<bool (TESDataHandler::*)(), &TESDataHandler::GetSaveLoad>;
 template void BSResource::EntryBucketQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>, 32>::Push(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, unsigned int);
 template void BSResource::EntryQueue<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs>>::Push(BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *);

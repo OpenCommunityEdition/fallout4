@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSInputDevice.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsdevices/bsinputdevice.h"
@@ -64,3 +65,8 @@ template void BSTScatterTableDefaultKVStorage<unsigned int, BSInputDevice::Input
 template void BSTScatterTableDefaultKVStorage<BSFixedStringCS, unsigned int>::SetValue(unsigned int const &);
 template void BSTScatterTableEntry<unsigned int, BSInputDevice::InputButton *, ::BSTScatterTableDefaultKVStorage>::SetValue(BSInputDevice::InputButton *const &);
 template void BSTScatterTableEntry<BSFixedStringCS, unsigned int, ::BSTScatterTableDefaultKVStorage>::SetValue(unsigned int const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSInputDevice::InputButton(); }
+#pragma inline_depth()

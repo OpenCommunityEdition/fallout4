@@ -506,27 +506,6 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float t
 }
 }   // namespace f4m_141c1b0b0
 
-// @f4 0x141c1b450
-// BSMultiTargetTreadTransfController::LinkAVObj::LinkAVObj   bsmultitargettreadtransfcontroller.h:88
-namespace f4m_141c1b460 {
-struct Object
-{
-	unsigned short u0;
-	char pad02[0x6];
-	unsigned __int64 u8;
-	unsigned __int64 u10;
-};
-
-
-Object* BSMultiTargetTreadTransfController_LinkAVObj_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	return apThis;
-}
-}   // namespace f4m_141c1b460
-
 // @f4 0x141c1b470
 // BSBlendTreadTransfInterpolator::`vector deleting destructor'
 namespace f4m_141c1b480 {

@@ -2,13 +2,9 @@
 "2": {
 "?AddCompileIndex@TESForm@f4m_1400499a0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?BGSAudio_GetSoundDescriptor@f4m_1400499a0@@YAPEAVTESForm@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
-"?BGSAudio_GetSoundDescriptor@f4m_140049a40@@YAPEAUFormData@1@I@Z": "?GetSoundDescriptor@BGSAudio@@YAPEAVBGSSoundDescriptorForm@@I@Z",
 "?BGSCraftingUseSound_GetCraftingUseSound@f4m_1400499f0@@YAPEAXPEAX@Z": "?GetCraftingUseSound@BGSCraftingUseSound@@SAPEAVBGSSoundDescriptorForm@@PEAVTESForm@@@Z",
 "?BGSCraftingUseSound_InitComponent@BGSCraftingUseSound@f4m_1400499a0@@QEAAXPEAVTESForm@2@@Z": "?InitComponent@BGSCraftingUseSound@@UEAAXPEAVTESForm@@@Z",
 "?GetFile@TESForm@f4m_1400499a0@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
-"?TESForm_AddCompileIndex@f4m_140049a40@@YAXPEAIPEBUPluginFile@1@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
-"?TESForm_GetFile@f4m_140049a40@@YAPEAUPluginFile@1@PEBUFileList@1@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
-"?TESForm_InitItemTT@f4m_140049a40@@YA_NPEATSavedFormReference@1@AEAIPEBUFileList@1@@Z": "??$InitItemTT@VBGSSoundDescriptorForm@@USoundResolver@BGSAudio@@@TESForm@@SA_NAEAPEAVBGSSoundDescriptorForm@@AEAIPEAV0@@Z",
 "TESForm_GetFormComponent": "?GetFormComponent@TESForm@@AEAAPEAVBaseFormComponent@@I@Z"
 }
 }

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkXmlParser;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -69,3 +70,11 @@ template void hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator>::pushBac
 template void hkTree<hkRefPtr<hkXmlParser::Node>>::remove(hkTree<hkRefPtr<hkXmlParser::Node>>::Node *);
 template void hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator>::swap(hkArray<hkXmlParser::Attribute, hkContainerHeapAllocator> &);
 template hkXmlParser::Node * hkRefPtr<hkXmlParser::Node>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const char * a0, int a1) { ::new (p) hkXmlParser::Characters(a0, a1); }
+void EmitCall2(void *p, const char * a0) { ::new (p) hkXmlParser::EndElement(a0); }
+void EmitCall3(void *p, hkXmlParser::NodeType a0) { ::new (p) hkXmlParser::Node(a0); }
+void EmitCall4(void *p, const char * a0) { ::new (p) hkXmlParser::StartElement(a0); }
+#pragma inline_depth()

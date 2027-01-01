@@ -14,3 +14,7 @@ void hkDefaultError::setMinimumMessageLevel(hkError::Message aeMessage) {
 hkError::Message hkDefaultError::getMinimumMessageLevel() {
     return m_minimumMessageLevel;
 }
+
+void hkDefaultError::sectionBegin(int aiValue, const char *apString) {
+    m_sectionIds.pushBack(aiValue);
+}

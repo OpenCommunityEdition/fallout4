@@ -1010,28 +1010,6 @@ void ImageSpaceEffectScalableAmbientObscuranceCS_ActivateFullResolution(ImageEff
 }
 }   // namespace f4m_14286d3b0
 
-// @f4 0x14286d8a0
-// ImageSpaceEffect::EffectDesc::EffectDesc   imagespaceeffect.h:51
-namespace f4m_14286d8b0 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
-
-extern "C" TargetStruct* ImageSpaceEffect_EffectDesc_ctor(TargetStruct* self)
-{
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-
-    return self;
-}
-}   // namespace f4m_14286d8b0
-
 // @f4 0x14286d8c0
 // ImageSpaceEffectScalableAmbientObscuranceCS::`scalar deleting destructor'
 namespace f4m_14286d8d0 {

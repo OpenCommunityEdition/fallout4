@@ -1,5 +1,7 @@
 #include "bscore/bsstring.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 #include "shared/ai/tescondition.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
@@ -58,6 +60,12 @@ void EffectItem::InitItem(TESForm *apForm) {
 void EffectItem::SetEffect(EffectSetting *apEffectSetting) {
     pEffectSetting = apEffectSetting;
     RecalculateRawCost();
+}
+
+void EffectItemData::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&fMagnitude, 4, 0);
+    apSaveGameBuffer->SaveData(&iDuration, 4, 0);
+    apSaveGameBuffer->SaveData(&iArea, 4, 0);
 }
 
 void EffectItemData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {

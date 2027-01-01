@@ -693,49 +693,6 @@ bool lambda_32e2ed41_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_141189950
 
-// @f4 0x141189ec0
-// CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow,Comb   combatblackboard.inl:580
-namespace f4m_141189ed0 {
-struct QueryResult {
-    void** entries;
-    uint64_t unk08;
-    uint32_t count;
-    uint32_t unk14;
-    uint32_t byteCount;
-};
-
-struct QueryItem {
-    virtual void fn0() {}
-    virtual void fn1() {}
-    virtual void fn2() {}
-    virtual void apply(void* base) {}
-    uint64_t unk08;
-    uint32_t offset;
-};
-
-struct Target {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint8_t buffer;
-};
-
-QueryResult* BSTSingletonImplicit_QInstance(Target* self);
-
-
-Target* CombatStaticBlackboard_ctor(Target* self)
-{
-    QueryResult* result = BSTSingletonImplicit_QInstance(self);
-    if (result->count != 0) {
-        memset(&self->buffer, 0, result->byteCount);
-        for (uint32_t i = 0; i < result->count; ++i) {
-            QueryItem* item = static_cast<QueryItem*>(result->entries[i]);
-            item->apply(reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(self) + item->offset));
-        }
-    }
-    return self;
-}
-}   // namespace f4m_141189ed0
-
 // @f4 0x14118a760
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::Exit   combatbehaviortreenode.inl:25
 namespace f4m_14118a770 {

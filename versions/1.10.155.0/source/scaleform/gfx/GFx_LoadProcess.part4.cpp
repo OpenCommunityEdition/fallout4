@@ -293,127 +293,6 @@ template ResourceDataNode* LoadTaskData::AllocMovieDefClass<ResourceDataNode>();
 } // namespace Scaleform
 }   // namespace f4m_1421ffe90
 
-// @f4 0x1422008f0
-// Scaleform::GFx::MovieDefBindStates::MovieDefBindStates   gfx_moviedef.h:1011
-namespace f4m_142200900 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* volatile m0;
-    int m8;
-    uint8_t padc[0x4];
-    void* m10;
-    void* m18;
-    void* m20;
-    void* m28;
-    void* m30;
-    void* m38;
-    void* m40;
-    void* m48;
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    void* m10;
-    void* m18;
-    void* m20;
-    uint8_t pad28[0x8];
-    void* m30;
-    void* m38;
-    void* m40;
-    void* m48;
-};
-
-extern unsigned char DAT_142d274a0[];
-extern unsigned char DAT_142ecaa30[];
-void Scaleform_RefCountImpl_AddRef(void*);
-void Scaleform_RefCountImpl_Release(void*);
-
-void* GFx_MovieDefBindStates_ctor(Object* apArg1, Object2* apArg2)
-{
-    Object2* src = apArg2;
-    Object* pThis = apArg1;
-    pThis->m0 = DAT_142d274a0;
-    (&pThis->m8)[0] = 1;
-    pThis->m0 = DAT_142ecaa30;
-    pThis->m10 = 0;
-    pThis->m18 = 0;
-    pThis->m20 = 0;
-    pThis->m28 = 0;
-    pThis->m30 = 0;
-    pThis->m38 = 0;
-    pThis->m40 = 0;
-    pThis->m48 = 0;
-    if (src->m10 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m10);
-    }
-    if (pThis->m10 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m10);
-    }
-    pThis->m10 = src->m10;
-    if (src->m18 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m18);
-    }
-    if (pThis->m18 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m18);
-    }
-    pThis->m18 = src->m18;
-    if (src->m20 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m20);
-    }
-    if (pThis->m20 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m20);
-    }
-    pThis->m20 = src->m20;
-    if (src->m30 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m30);
-    }
-    if (pThis->m30 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m30);
-    }
-    pThis->m30 = src->m30;
-    if (src->m38 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m38);
-    }
-    if (pThis->m38 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m38);
-    }
-    pThis->m38 = src->m38;
-    if (src->m40 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m40);
-    }
-    if (pThis->m40 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m40);
-    }
-    pThis->m40 = src->m40;
-    if (src->m48 != 0)
-    {
-        Scaleform_RefCountImpl_AddRef(src->m48);
-    }
-    if (pThis->m48 != 0)
-    {
-        Scaleform_RefCountImpl_Release(pThis->m48);
-    }
-    pThis->m48 = src->m48;
-    return apArg1;
-}
-}   // namespace f4m_142200900
-
 // @f4 0x142201060
 // Scaleform::GFx::ImageCreator::~ImageCreator
 namespace f4m_142201070 {
@@ -706,30 +585,6 @@ void GFx_LoadStates_dtor(Object* apArg1)
 }
 }   // namespace f4m_142201230
 
-// @f4 0x142201cd0
-// Scaleform::GFx::ResourceData::DataInterface::`scalar deleting destructor'
-namespace f4m_142201ce0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142eca9d8[];
-void op_delete(Object*, unsigned char);
-
-void* ResourceData_DataInterface_scalar_deleting_destructor(Object* apArg1, unsigned char apArg2)
-{
-    apArg1->m0 = DAT_142eca9d8;
-    if ((apArg2 & 1) != 0)
-    {
-        op_delete(apArg1, apArg2);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142201ce0
-
 // @f4 0x142201d00
 // Scaleform::GFx::FontResourceCreator::`scalar deleting destructor'
 namespace f4m_142201d10 {
@@ -825,17 +680,6 @@ void* GFx_SubImageResourceCreator_scalar_deleting_destructor(Object* apArg1, uns
     return apArg1;
 }
 }   // namespace f4m_142201ee0
-
-// @f4 0x1422024a0
-// Scaleform::GFx::ResourceData::DataInterface::AddRef   gfx_resourcehandle.h:380
-namespace f4m_1422024b0 {
-void Scaleform_RefCountImpl_AddRef(void*, void*);
-
-void ResourceData_DataInterface_AddRef(void* apArg1, void* apArg2)
-{
-    Scaleform_RefCountImpl_AddRef(apArg2, apArg2);
-}
-}   // namespace f4m_1422024b0
 
 // @f4 0x142202540
 // Scaleform::GFx::LoadProcess::CleanupFrameTags   gfx_loadprocess.cpp:355
@@ -1816,17 +1660,6 @@ void LoadProcess::ReadRgbaTag(Render::Color* pc, TagType tagType)
 
 }} // Scaleform::GFx
 }   // namespace f4m_142203b00
-
-// @f4 0x142203b20
-// Scaleform::GFx::ResourceData::DataInterface::Release   gfx_resourcehandle.h:382
-namespace f4m_142203b30 {
-void Scaleform_RefCountImpl_Release(void*, void*);
-
-void ResourceData_DataInterface_Release(void* apArg1, void* apArg2)
-{
-    Scaleform_RefCountImpl_Release(apArg2, apArg2);
-}
-}   // namespace f4m_142203b30
 
 // @f4 0x142203bb0
 // Scaleform::GFx::LoadStates::SetRelativePathForDataDef   gfx_loadprocess.cpp:109

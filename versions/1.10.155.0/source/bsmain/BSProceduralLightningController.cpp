@@ -16,6 +16,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 
+#undef BS_FILE
+#define BS_FILE "BSProceduralLightningController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 void BSProceduralLightningTasklet::GetShape(NiPointer<BSDynamicTriShape> &aspShape) const {
@@ -73,14 +75,14 @@ void BSProceduralLightningController::SendGeomEvent() {
 }
 
 NiObject *BSProceduralLightningController::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 498);
     BSProceduralLightningController *pProceduralLightningController = new BSProceduralLightningController;
     CopyMembers(pProceduralLightningController, kCloning);
     return pProceduralLightningController;
 }
 
 NiObject *BSProceduralLightningController::CreateObject() {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 544);
     return new BSProceduralLightningController;
 }
 

@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSSaveLoadGlobalData;
 struct __declspec(dllexport) SavedFormData;
 struct __declspec(dllexport) MiscSaveStat;
 
+#include <windows.h>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -18,6 +19,7 @@ struct __declspec(dllexport) MiscSaveStat;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -151,6 +153,7 @@ template unsigned int BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator
 template BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void * DFALL<NiTMapItem<ENUM_FORM_ID, BSSimpleList<SavedFormData *> *>>::Allocate();
+template struct Emit<HINSTANCE__ * (*)(HWND__ *, const char *, const char *, const char *, const char *, int), &BSShellExecute>;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<unsigned int, BGSFormChanges, BSTDefaultScrapScatterTable<unsigned int, BGSFormChanges>>>::Begin();
 template BSTScatterTableBase<BSTScatterTableTraits<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESForm *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, BGSSaveLoadBaseObjectStats, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<TESForm *, BGSSaveLoadBaseObjectStats, BSTDefaultScatterTable<TESForm *, BGSSaveLoadBaseObjectStats>>>::Begin();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl();

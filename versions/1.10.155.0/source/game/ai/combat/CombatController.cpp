@@ -23,6 +23,9 @@
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 SettingT<INISettingCollection> bDebugCombatArea("bDebugCombatArea:Combat", false);
 SettingT<INISettingCollection> bDebugCombatUnreachableLocations("bDebugCombatUnreachableLocations:Combat", false);
@@ -58,6 +61,13 @@ bool CombatController::IsActoraCombatTarget(Actor *apActor) const {
         return pCombatGroup->IsTarget(apActor);
     return false;
 }
+
+#ifdef BETAVERSION
+void CombatController::DisplayBehaviorDebugText(CombatDebugText &arDebugText) {
+    if (pBehaviorController)
+        pBehaviorController->DisplayDebugText(arDebugText);
+}
+#endif
 
 int SortTargetSelectors(const CombatTargetSelector *apSelector1, const CombatTargetSelector *apSelector2) {
     if (static_cast<unsigned int>(apSelector1->QPriority()) < apSelector2->QPriority())

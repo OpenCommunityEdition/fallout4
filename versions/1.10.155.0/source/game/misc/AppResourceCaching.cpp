@@ -4,8 +4,19 @@
 #include "bssystem/bsfixedstring.h"
 #include "game/misc/appresourcecaching.local.h"
 #include "shared/fileio/tesdatahandler.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#endif
 
 namespace BSResource { void GetCacheDrive(CacheDrive *&); }
+
+namespace AppResourceCaching {
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bAppShowFileCachingOutput("bShowFileCachingOutput:General", false);
+#endif
+
+}  // namespace AppResourceCaching
 
 namespace AppResourceCaching { namespace {
 

@@ -55,6 +55,12 @@ bool AnimationClipDataSingleton::ReadSubgraphAndOffsetData(BSResourceNiBinaryStr
     return ReadSubgraphDataHelper(arFileToReadFrom, arIdentifierC, k_FILETIME, true, false, abShouldBoundAnimationsLinkC);
 }
 
+#ifdef BETAVERSION
+AnimationClipDataSingleton::IClipGeneratorForEachFunctor::~IClipGeneratorForEachFunctor() {}
+
+AnimationClipDataSingleton::ISubgraphClipDataForEachFunctor::~ISubgraphClipDataForEachFunctor() {}
+#endif
+
 const BSFixedString &SubgraphAndOffsetDBData::GetDBDataTypeImpl() const {
     return SubgraphClipDataDBDataNameSC;
 }

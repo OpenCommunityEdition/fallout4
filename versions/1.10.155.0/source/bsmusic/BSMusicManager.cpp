@@ -3,9 +3,47 @@
 #include "bsmusic/bsimusictype.h"
 #include "bsmusic/bsmusicevent.h"
 #include "bsmusic/bsmusicmanager.local.h"
+#ifdef BETAVERSION
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#endif
 
 namespace { extern BSIMusicType *pCurrent; }
 namespace { extern BSTEventSource<BSMusicEvent> MESource; }
+
+#ifdef BETAVERSION
+namespace MusicLog { extern SettingT<INISettingCollection> bMusicLoggingEnabled; }
+#endif
+
+namespace MusicLog {
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bMusicLogEchoToDebugWindow("bMusicLogEchoToDebugWindow:Audio", true);
+
+SettingT<INISettingCollection> bMusicLoggingEnabled("bMusicLoggingEnabled:Audio", false);
+
+bool QEnabled() {
+    return bMusicLoggingEnabled.Bool();
+}
+
+const char *GetMusicMessageName(BSMusicEvent::MUSIC_MESSAGE_TYPE aeMsg) {
+    switch (aeMsg) {
+    case BSMusicEvent::MMT_UNPAUSE:
+        return "MMT_UNPAUSE";
+    case BSMusicEvent::MMT_PAUSE:
+        return "MMT_PAUSE";
+    case BSMusicEvent::MMT_REMOVE_IMMEDIATE:
+        return "MMT_REMOVE_IMMEDIATE";
+    case BSMusicEvent::MMT_REMOVE:
+        return "MMT_REMOVE";
+    case BSMusicEvent::MMT_ADD:
+        return "MMT_ADD";
+    }
+    return "InvalidMessage?";
+}
+#endif
+
+}  // namespace MusicLog
 
 namespace {
 

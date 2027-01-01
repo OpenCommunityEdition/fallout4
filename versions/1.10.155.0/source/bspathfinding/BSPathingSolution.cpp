@@ -1,4 +1,5 @@
 #include <float.h>
+#include <math.h>
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bsmain/xinisetting.h"
@@ -6,6 +7,9 @@
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingsolution.local.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+
+namespace MovementUtils { float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float aCurrentRotationSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC, float aDistanceC, float aYawDifferenceC); }
 
 SettingT<INISettingCollection> iFindMaxSpeedMinIterationCountSC("iFindMaxSpeedMinIterationCount:Pathfinding", 10);
 SettingT<INISettingCollection> fFindMaxSpeedMinParamIncrementPercentSC("fFindMaxSpeedMinParamIncrementPercent:Pathfinding", 0.1f);
@@ -35,6 +39,23 @@ namespace {
 FindMinimumTurnRadiusFunctor::FindMinimumTurnRadiusFunctor() : fOutRadius(FLT_MAX) {}
 
 }  // namespace
+
+float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC,
+    float aCurrentRotSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC) {
+    float outSpeed = FLT_MAX;
+    NiPoint3 tangentOnPath = NiPoint3::ZERO;
+    if (FindTangentOnPath(aParameterC, tangentOnPath) && tangentOnPath.ValidZAngle()) {
+        float yawOfTangentC = tangentOnPath.GetZAngleFromVector() - aCurrentYawAngleC;
+        float difference;
+        if (yawOfTangentC > 3.1415927f)
+            difference = fmodf(yawOfTangentC - -3.1415927f, 6.2831855f) - 3.1415927f;
+        else
+            difference = yawOfTangentC < -3.1415927f ? fmodf(yawOfTangentC - -3.1415927f, 6.2831855f) + 3.1415927f : yawOfTangentC;
+        outSpeed = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(aCurrentRotSpeedC, aRotationAccelerationC,
+            aMaxRotationSpeedC, aParameterDistanceC, difference);
+    }
+    return outSpeed;
+}
 
 float BSPathingSolution::ComputeTotalPathLength() const {
     if (VirtualPathingNodes.QSize() != 0) {

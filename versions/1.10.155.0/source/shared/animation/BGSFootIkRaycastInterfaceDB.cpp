@@ -12,10 +12,25 @@
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#endif
+
+namespace {
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bDisplayFootIKDebug("bDisplayFootIKDebug:Animation", false);
+#endif
+
+}  // namespace
 
 void *CachedRaycastData::operator new(unsigned __int64 aiValue, void *apBuffer) {
     return apBuffer;
 }
+
+#ifdef BETAVERSION
+void CachedRaycastData::operator delete(void *apBuffer, void *apBuffer2) {}
+#endif
 
 CachedRaycastData::CachedRaycastData() : hRefr(BSUntypedPointerHandle<21, 5>::hNull), pWorld(0), uiGroup(0), bUseWorldRaycast(true),
                                      bFree(true), bGraphSynced(false), bGraphCastResults(false), bGraphFootIKEnable(false) {}

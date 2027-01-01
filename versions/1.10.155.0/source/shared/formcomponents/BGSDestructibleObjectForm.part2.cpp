@@ -1277,16 +1277,3 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* apRef)
     }
 }
 }   // namespace f4m_14013d230
-
-// @f4 0x14013e920
-// FloatCeil   bsutilities.h:125
-namespace f4m_14013e930 {
-// src: rounds a fractional value up from its integer part.
-float RoundUpToWholeFloat(float value)
-{
-    float whole = static_cast<float>(static_cast<int>(value));
-    if (whole - value < 0.0f)
-        whole += 1.0f;
-    return whole;
-}
-}   // namespace f4m_14013e930

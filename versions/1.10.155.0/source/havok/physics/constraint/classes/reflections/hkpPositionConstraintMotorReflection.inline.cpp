@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpPositionConstraintMotorReflection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hkpPositionConstraintMotor;
 class __declspec(dllexport) hkpConstraintMotor;
 class __declspec(dllexport) hkpLimitedForceConstraintMotor;
+class __declspec(dllexport) hkpPositionConstraintMotor;
 
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/motor/hkpconstraintmotor.h"

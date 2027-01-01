@@ -15,12 +15,14 @@ class __declspec(dllexport) hclCompressibleLinkConstraintSetMx;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hclCompressibleLinkConstraintSetMx::Batch>(hclCompressibleLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclCompressibleLinkConstraintSet::Link>(hclCompressibleLinkConstraintSet::Link *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclCompressibleLinkConstraintSetMx::Single>(hclCompressibleLinkConstraintSetMx::Single *, int, hkTrait::TraitBool<0>);
 template void hkMemUtil::memCpyOneAligned<4, 2>(void *, void const *);
+
 template hclCompressibleLinkConstraintSetMx::Batch & hkArrayBase<hclCompressibleLinkConstraintSetMx::Batch>::operator[](int);
 template hclCompressibleLinkConstraintSet::Link & hkArrayBase<hclCompressibleLinkConstraintSet::Link>::operator[](int);
 template hclCompressibleLinkConstraintSetMx::Single & hkArrayBase<hclCompressibleLinkConstraintSetMx::Single>::operator[](int);
@@ -31,6 +33,7 @@ template void hkArrayBase<hclCompressibleLinkConstraintSetMx::Batch>::_setSize(h
 template void hkArrayBase<hclCompressibleLinkConstraintSet::Link>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hclCompressibleLinkConstraintSetMx::Single>::_setSize(hkMemoryAllocator &, int);
 template hkBool hkArrayBase<hkBool>::isEmpty() const;
+
 template void hkArray<hclCompressibleLinkConstraintSetMx::Batch, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclCompressibleLinkConstraintSet::Link, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclCompressibleLinkConstraintSetMx::Single, hkContainerHeapAllocator>::setSize(int);

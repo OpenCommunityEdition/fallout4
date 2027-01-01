@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_FontCompactor.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) FontCompactor; } }
+
+#include <new>
 #include "scaleform/gfx/gfx_fontcompactor.h"
 #include "scaleform/gfx/gfx_pathdatastorage.h"
 #include "scaleform/kernel/sf_alg.h"
@@ -176,3 +179,11 @@ template void Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::KerningPa
 template void Scaleform::ArrayPagedBase<Scaleform::GFx::FontCompactor::VertexType, 6, 64, Scaleform::AllocatorPagedGH_POD<Scaleform::GFx::FontCompactor::VertexType, 261>>::allocatePage(unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::ContourKeyType, Scaleform::GFx::FontCompactor::ContourKeyType>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::AllocatorGH<Scaleform::GFx::FontCompactor::ContourKeyType, 261>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontCompactor::GlyphKeyType, Scaleform::GFx::FontCompactor::GlyphKeyType>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const Scaleform::GFx::FontCompactor * a0, unsigned long a1, unsigned int a2) { ::new (p) Scaleform::GFx::FontCompactor::ContourKeyType(a0, a1, a2); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::FontCompactor::ContourKeyType(); }
+void EmitCall3(void *p, const Scaleform::GFx::FontCompactor * a0, unsigned long a1, unsigned int a2) { ::new (p) Scaleform::GFx::FontCompactor::GlyphKeyType(a0, a1, a2); }
+void EmitCall4(void *p) { ::new (p) Scaleform::GFx::FontCompactor::GlyphKeyType(); }
+#pragma inline_depth()

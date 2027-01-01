@@ -22,10 +22,18 @@
 #include "shared/misc/enums.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremath.h"
+#include "bscore/bstobjectarena.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmenu/uidebug.h"
 #include "bspathfinding/movementdefines.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -415,6 +423,7 @@ template void BSStringT<char, 64, ::FixedLengthMemoryManagementPol>::Init();
 template bool BSTOptional<unsigned int>::IsEqualValue(unsigned int const &) const;
 template bool BSTOptional<CrosshairMode>::IsEqualValue(CrosshairMode const &) const;
 template bool BSTOptional<WEAPON_STATE>::IsEqualValue(WEAPON_STATE const &) const;
+template struct Emit<bool (*)(CrosshairMode), &IsWeaponReticle>;
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDExplosiveAmmoCounterData>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerAmmoCountEvent>>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<PlayerCrosshairModeEvent>>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
@@ -608,3 +617,69 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerAmmoCountEvent
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerCrosshairModeEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerSetWeaponStateEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerWeaponReloadEvent>> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<unsigned int> nsUIDebug::ConstructDebugStringMaker<unsigned int>(unsigned int const &);
+template nsUIDebug::DebugStringMaker<PlayerAmmoCounts> nsUIDebug::ConstructDebugStringMaker<PlayerAmmoCounts>(PlayerAmmoCounts const &);
+template nsUIDebug::DebugStringMaker<CrosshairMode> nsUIDebug::ConstructDebugStringMaker<CrosshairMode>(CrosshairMode const &);
+template nsUIDebug::DebugStringMaker<WEAPON_STATE> nsUIDebug::ConstructDebugStringMaker<WEAPON_STATE>(WEAPON_STATE const &);
+#ifndef BETAVERSION
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>(nsUIDebug::OverlayEventT<HUDAmmoCountOverlay> const &);
+#endif
+#ifndef BETAVERSION
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *const *);
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> **);
+#endif
+template nsUIDebug::DebugStringMaker<unsigned int>::DebugStringMaker(unsigned int const &);
+template nsUIDebug::DebugStringMaker<PlayerAmmoCounts>::DebugStringMaker(PlayerAmmoCounts const &);
+template nsUIDebug::DebugStringMaker<CrosshairMode>::DebugStringMaker(CrosshairMode const &);
+template nsUIDebug::DebugStringMaker<WEAPON_STATE>::DebugStringMaker(WEAPON_STATE const &);
+#ifndef BETAVERSION
+template nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+#endif
+#ifndef BETAVERSION
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::UIDebugLoggerT();
+#endif
+#ifndef BETAVERSION
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::~BSTArrayConstIterator();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::~BSTArrayIterator();
+#endif
+template nsUIDebug::DebugStringMaker<unsigned int>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<PlayerAmmoCounts>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerCrosshairModeEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerSetWeaponStateEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<CrosshairMode>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<WEAPON_STATE>::~DebugStringMaker();
+#ifndef BETAVERSION
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::~UIDebugLoggerT();
+#endif
+#ifndef BETAVERSION
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *> const &) const;
+#endif
+#ifndef BETAVERSION
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::operator*() const;
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *>::operator++();
+#endif
+#ifndef BETAVERSION
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::ClearLogStrings();
+#endif
+#ifndef BETAVERSION
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDAmmoCountOverlay> const &);
+#endif
+#ifndef BETAVERSION
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::SendDebugLogEvent();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *, BSTArrayHeapAllocator>::begin();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *, BSTArrayHeapAllocator>::end();
+#endif
+#endif

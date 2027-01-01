@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSAnimNote;
 
+#include <new>
 #include "gamebryo/corelibs/nianimation/bsanimnote.h"
 #include "gamebryo/corelibs/nianimation/bsanimnotelistener.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -18,6 +19,12 @@ template void NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>::Deal
 template BSAnimNoteListener::BSAnimReceiverType *const & NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::GetAt(unsigned int) const;
 template unsigned int NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::GetSize() const;
 template BSAnimNoteListener::BSAnimReceiverType * NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::RemoveAt(unsigned int);
+template BSAnimNoteListener::BSAnimReceiverType * NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::RemoveEnd();
 template void NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::SetAt(unsigned int, BSAnimNoteListener::BSAnimReceiverType *const &);
 template unsigned int NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::SetAtGrow(unsigned int, BSAnimNoteListener::BSAnimReceiverType *const &);
 template void NiTArray<BSAnimNoteListener::BSAnimReceiverType *, NiTMallocInterface<BSAnimNoteListener::BSAnimReceiverType *>>::SetSize(unsigned int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, BSAnimNote::AnimNoteType a0, IBSAnimNoteReceiver * a1) { ::new (p) BSAnimNoteListener::BSAnimReceiverType(a0, a1); }
+#pragma inline_depth()

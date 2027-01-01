@@ -1,19 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x142547b40
-// MovementHandlerAgentSpeedPassThrough::UpdateSmallDelta   movementhandleragentspeedpassthrough.cpp:65
-namespace f4m_142547b50 {
-class MovementHandlerAgentSpeedPassThrough;
-
-// src: RTTI (slot 2 of MovementHandlerAgentSpeedPassThrough's vtable); the function's name is not known. Copies the
-// 32-bit value at +0x90 of the context's first record into +0x20 of its second record.
-void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** context)
-{
-    *reinterpret_cast<unsigned int*>(context[1] + 0x20) = *reinterpret_cast<unsigned int*>(context[0] + 0x90);
-}
-}   // namespace f4m_142547b50
-
 // @f4 0x142547e90
 // BSTDerivedCreator<MovementHandlerAgentSpeedPassThrough,MovementAgent>::Create   bstcreatefactory.h:110
 namespace f4m_142547ea0 {

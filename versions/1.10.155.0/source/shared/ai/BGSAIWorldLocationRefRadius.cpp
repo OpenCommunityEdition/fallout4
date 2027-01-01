@@ -19,5 +19,13 @@ void BGSAIWorldLocationRefRadius::SetRadius(float afRadius) {
     fRadius = afRadius;
 }
 
+void BGSAIWorldLocationRefRadius::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadFormID(hRef);
+    apLoadGameBuffer->LoadDataEndian(&fRadius, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fHeight, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fAngleTolerance, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&bPreferSoftPathing, 1, 1);
+}
+
 void BGSAIWorldLocationRefRadius::InitLoadGame(BGSLoadFormBuffer *) {
 }

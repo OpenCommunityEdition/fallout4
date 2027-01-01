@@ -334,27 +334,6 @@ extern "C" void Text_StyleManager_dtor(Cls_142454380* self)
 }
 }   // namespace f4m_142454380
 
-// @f4 0x142454560
-// Scaleform::GFx::Text::CSSHandler<wchar_t>::`scalar deleting destructor'
-namespace f4m_142454570 {
-void op_delete(void *object);
-
-extern void *DAT_143029e80;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *Text_CSSHandler_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_143029e80;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_142454570
-
 // @f4 0x142454590
 // Scaleform::GFx::Text::TextStyleParserHandler<wchar_t>::`scalar deleting destructor'
 namespace f4m_1424545a0 {

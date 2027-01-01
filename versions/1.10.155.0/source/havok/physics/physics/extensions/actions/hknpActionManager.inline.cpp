@@ -39,6 +39,13 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -77,6 +84,7 @@ template void hkSignal2<hknpWorld *, hkVector4f const &>::Slot::operator delete(
 template hkRefPtr<hknpAction> & hkArrayBase<hkRefPtr<hknpAction>>::operator[](int);
 template struct EmitConversion<hkRefPtr<hknpAction>, hknpAction *>;
 template hknpAction * hkRefPtr<hknpAction>::operator->() const;
+template unsigned int hkAlgorithm::less<unsigned int>::operator()(unsigned int const &, unsigned int const &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkSignal1<hknpAction *>::_fire(hknpAction *);
 template void hkArrayBase<hkRefPtr<hknpAction>>::_pushBack(hkMemoryAllocator &, hkRefPtr<hknpAction> const &);
@@ -86,7 +94,10 @@ template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::clearAndD
 template void hkSignal1<hknpAction *>::fire(hknpAction *);
 template int hkArrayBase<hkRefPtr<hknpAction>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hknpAction>>::getSize() const;
+template int hkArrayBase<hkRefPtr<hknpAction>>::indexOf(hkRefPtr<hknpAction> const &, int, int) const;
 template void hkArray<hkRefPtr<hknpAction>, hkContainerHeapAllocator>::pushBack(hkRefPtr<hknpAction> const &);
 template void hkArrayBase<hkRefPtr<hknpAction>>::removeAt(int);
 template void hkArrayBase<hkRefPtr<hknpAction>>::removeAtAndCopy(int);
 template hknpAction * hkRefPtr<hknpAction>::val() const;
+
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getBodyCapacity>;

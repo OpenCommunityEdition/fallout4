@@ -1325,53 +1325,6 @@ skipA:
 }
 }   // namespace f4m_140f455e0
 
-// @f4 0x140f45d00
-// SpellAttack::`anonymous namespace'::QEventSource   playercontrols.cpp:194
-namespace f4m_140f45d10 {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-struct EventSource
-{
-	volatile BSSpinLock kLock;
-	Array kSinks;
-	Array kPendingRegister;
-	Array kPendingUnregister;
-	uint8_t ucNotifying;
-};
-extern unsigned int DAT_145ad43a8;
-extern EventSource evtSource_f;
-void QEventSource_2_destroy_evtSource();
-int atexit_f(void (*apFunc)());
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
-void BSTArrayBase_ctor(BSTArrayBase* apThis);
-
-inline void InitArray(Array* apArray)
-{
-	BSTArrayHeapAllocator_ctor(&apArray->kAlloc);
-	BSTArrayBase_ctor(&apArray->kBase);
-}
-
-EventSource* SpellAttack_QEventSource()
-{
-	if (!(DAT_145ad43a8 & 1))
-	{
-		DAT_145ad43a8 |= 1;
-		evtSource_f.kLock.owningThread = 0;
-		evtSource_f.kLock.lockCount = 0;
-		(void)evtSource_f.kLock;
-		InitArray(&evtSource_f.kSinks);
-		InitArray(&evtSource_f.kPendingRegister);
-		InitArray(&evtSource_f.kPendingUnregister);
-		evtSource_f.ucNotifying = 0;
-		atexit_f(QEventSource_2_destroy_evtSource);
-	}
-	return &evtSource_f;
-}
-}   // namespace f4m_140f45d10
-
 // @f4 0x140f461a0
 // <lambda_165fdcca00383b30d544801a28d244a4>::operator()   playercontrols.cpp:1162
 namespace f4m_140f461b0 {
@@ -2512,58 +2465,6 @@ Object* ToggleRunHandler_ctor(Object* apThis, unsigned __int64 auiArg1)
 }
 }   // namespace f4m_140f47ad0
 
-// @f4 0x140f47c20
-// BSTEventSource<SpellAttack::Event>::~BSTEventSource<SpellAttack::Event>
-namespace f4m_140f47c30 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_140f47c30
-
 // @f4 0x140f47cf0
 // ActivateHandler::~ActivateHandler
 namespace f4m_140f47d00 {
@@ -2823,37 +2724,6 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
     return this;
 }
 }   // namespace f4m_140f481a0
-
-// @f4 0x140f481e0
-// HeldStateHandler::`scalar deleting destructor'
-namespace f4m_140f481f0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
-class BSInputEventUser
-{
-public:
-	virtual ~BSInputEventUser() {}
-
-	void* HeldStateHandler_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* BSInputEventUser::HeldStateHandler_scalar_deleting_destructor(unsigned int flags)
-{
-	this->BSInputEventUser::~BSInputEventUser();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_140f481f0
 
 // @f4 0x140f48230
 // IMovementPlayerControls::`scalar deleting destructor'
@@ -5372,41 +5242,6 @@ void BSFixedString_dtor(void *object);
 
 void QToggleAlwaysRun_2_destroy_ToggleAlwaysRunStr() { BSFixedString_dtor(&DAT_145ad4340); }
 }   // namespace f4m_142be59d0
-
-// @f4 0x142be5ad0
-// `SpellAttack::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''
-namespace f4m_142be5ae0 {
-struct ElementArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArray_DestructItems(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-extern ElementArray DAT_145ad4388;
-extern ElementArray DAT_145ad4370;
-extern ElementArray DAT_145ad4358;
-
-// Releases the elements and storage of an array, then runs its member destructors.
-inline void DestroyArray(ElementArray* array) {
-    if (array->allocator.data) {
-        BSTArray_DestructItems(&array->allocator, 0, array->base.size);
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-// Exit-time teardown of three static arrays.
-void QEventSource_2_destroy_evtSource() {
-    DestroyArray(&DAT_145ad4388);
-    DestroyArray(&DAT_145ad4370);
-    DestroyArray(&DAT_145ad4358);
-}
-}   // namespace f4m_142be5ae0
 
 // @f4 0x142be64c0
 // `AttackBlockHandler::CheckForDualAttackInput'::`2'::`dynamic atexit destructor for 'strFirstButtonEvent''

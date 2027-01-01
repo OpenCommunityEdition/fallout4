@@ -44,8 +44,17 @@
 "?GFx_ImageCreator_CreateImage@f4m_1422e5ab0@@YAIXZ": "?CreateImage@ImageCreator@GFx@Scaleform@@UEAAPEAVImage@Render@3@AEBVImageCreateInfo@23@PEAVImageSource@53@@Z"
 },
 "7": {
-"?BSCRC32_GenerateCRC@f4m_1422e6240@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
 "?BSScaleformExternalTexture_QRenderTarget@f4m_1422e6d00@@YAIPEBUObject_1422e6d00@1@@Z": "?QRenderTarget@BSScaleformExternalTexture@@QEBAIXZ",
+"BSTScatterTableDefaultKVStorage_SetValue": "?SetValue@?$BSTScatterTableDefaultKVStorage@IVTextureEntry@BSScaleformImageLoader@@@@QEAAXAEBVTextureEntry@BSScaleformImageLoader@@@Z",
+"BSTScatterTableEntry_SetValue": "?SetValue@?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@QEAAXAEBVTextureEntry@BSScaleformImageLoader@@@Z",
+"BSTScatterTableKernel_ConstructEntry": "?ConstructEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@SAXPEAU?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@0AEBIAEBVTextureEntry@BSScaleformImageLoader@@@Z",
+"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
+"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"Scaleform_RefCountImpl_AddRef": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
+"Scaleform_RefCountImpl_Release": "?Release@RefCountImpl@Scaleform@@QEAAXXZ"
+},
+"4": {
+"?BSCRC32_GenerateCRC@f4m_1422e6240@@YAXPEAIII@Z": "?GenerateCRC@BSCRC32@@YAXAEAIII@Z",
 "?BSTScatterTableKernel_GetNewEntry@f4m_1422e6240@@YAPEAUScatterEntry_1422e6240@1@PEAUScatterTable_1422e6240@1@PEAU21@@Z": "?GetNewEntry@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAAPEAU?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@PEAU2@@Z",
 "?SetAt@ScatterTable_1422e6240@f4m_1422e6240@@QEAA_NPEAUScatterEntry_1422e6240@2@IPEBIPEBUTexEntry_1422e6240@2@@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IVTextureEntry@BSScaleformImageLoader@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEBVTextureEntry@BSScaleformImageLoader@@AEAUNoOpPreviousValueFunctor@0@@Z",
 "BSTScatterTableDefaultKVStorage_SetValue": "?SetValue@?$BSTScatterTableDefaultKVStorage@IVTextureEntry@BSScaleformImageLoader@@@@QEAAXAEBVTextureEntry@BSScaleformImageLoader@@@Z",

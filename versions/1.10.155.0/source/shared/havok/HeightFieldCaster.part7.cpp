@@ -11,69 +11,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 
-// @f4 0x140060f20
-// `anonymous namespace'::notImplementedClosestPoints   hknpcollisionquerydispatcher.inl:151
-namespace f4m_140060f20 {
-// src: PC_PDB_2019 0x140060f20
-extern "C" void notImplementedClosestPoints_f()
-{
-}
-}   // namespace f4m_140060f20
-
-// @f4 0x140060f30
-// `anonymous namespace'::nopClosestPoints   hknpcollisionquerydispatcher.inl:162
-namespace f4m_140060f30 {
-struct hknpCollisionQueryContext;
-struct hknpClosestPointsQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
-class hkTransformf;
-class hknpCollisionQueryCollector;
-
-void nopClosestPoints_f(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
-    const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
-{
-}
-}   // namespace f4m_140060f30
-
-// @f4 0x140060f40
-// `anonymous namespace'::notImplementedShapeCast   hknpcollisionquerydispatcher.inl:173
-namespace f4m_140060f40 {
-struct hknpCollisionQueryContext;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
-class hkTransformf;
-class hknpCollisionQueryCollector;
-
-void notImplementedShapeCast_f(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
-    const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector)
-{
-}
-}   // namespace f4m_140060f40
-
-// @f4 0x140060f50
-// `anonymous namespace'::nopShapeCast   hknpcollisionquerydispatcher.inl:184
-namespace f4m_140060f50 {
-struct hknpCollisionQueryContext;
-struct hknpShapeCastQuery;
-struct hknpShapeQueryInfo;
-class hknpShape;
-struct hknpQueryFilterData;
-class hkTransformf;
-class hknpCollisionQueryCollector;
-
-void nopShapeCast_f(hknpCollisionQueryContext* queryContext, const hknpShapeCastQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
-    const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo,
-    const hkTransformf& queryToTarget, bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector, hknpCollisionQueryCollector* startCollector)
-{
-}
-}   // namespace f4m_140060f50
-
 // @f4 0x140060f60
 // `anonymous namespace'::hknpClosestPointFuncs::convexVsConvex   hknpcollisionquerydispatcher.inl:450
 namespace f4m_140060f60 {
@@ -1248,69 +1185,6 @@ BSContainer::ForEachResult CollectCellsMarkedHiRes(TESObjectCELL* apCell)
 } // namespace
 }   // namespace f4m_1400630a0
 
-// @f4 0x140063280
-// <lambda_f505e3606b021daa746af9ca727f2abb>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140063280 {
-// src: PC_PDB_2019 0x140063280 -- <lambda_f505e3606b021daa746af9ca727f2abb>::operator()
-// (Shared/Havok/HeightFieldCaster.cpp): reschedules the stream entry a handle still holds.
-
-// Streamer entry reschedule: takes the streamer, the entry and the id to move it to.
-extern "C" void BSResource_Streamer_RescheduleEntry_2(void* aStreamer, void* aEntry, unsigned int aId);
-extern "C" void* DAT_1438ccfd8;
-
-// A stream handle: its first member is the entry it currently holds.
-struct HFC_Handle
-{
-    void* entry;
-};
-
-// The lambda's capture: the id the entry is rescheduled to.
-struct HFC_Reschedule
-{
-    unsigned int m_id;
-
-    bool lambda_f505e360_op_call(HFC_Handle& aHandle) const;
-};
-
-bool HFC_Reschedule::lambda_f505e360_op_call(HFC_Handle& aHandle) const
-{
-    if (aHandle.entry)
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, aHandle.entry, m_id);
-    return false;
-}
-}   // namespace f4m_140063280
-
-// @f4 0x140063420
-// <lambda_9a0403343f086a9dd896ce4a6556c90a>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140063420 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_9a040334_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140063420
-
-// @f4 0x140063440
-// <lambda_9a0403343f086a9dd896ce4a6556c90a>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140063440 {
-// The engine-wide object the registration is sent to.
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* registry, void* item);
-
-// Registers the caller's object with the engine-wide registry and reports success.
-bool lambda_9a040334(void* item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140063440
-
 // @f4 0x140063740
 // BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::InsertEntry<BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR   bstbtree.h:531
 namespace f4m_140063740 {
@@ -1847,103 +1721,6 @@ hknpAllHitsCollector_140066250* hknpAllHitsCollector_140066250::hknpAllHitsColle
 }
 }   // namespace f4m_140066250
 
-// @f4 0x1400674e0
-// BSTBTreePolicy<TESObjectREFR *,TESObjectREFR *,BSTScrapSet<TESObjectREFR *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl   bstbtree.h:259
-namespace f4m_1400674e0 {
-struct TESObjectREFR;
-
-// B-tree node: entry elements at 0x00, child links at 0x30, used count at 0x68.
-struct Node {
-    TESObjectREFR* Entries[6];
-    Node* pNodes[7];
-    unsigned int uiUsedEntries;
-};
-
-// Batched set of entries accumulated during insertion.
-struct EntryAccum {
-    TESObjectREFR* EntryElem;
-    Node* pNode;
-};
-
-struct NoOpFunctor {};
-
-// Tracks whether the previous-value functor was actually invoked.
-struct PreviousValueInvokedDetect {
-    NoOpFunctor* rHandler;
-    unsigned int uiUniqueKey;
-};
-
-struct BSTBTreePolicy {
-    char pad0[8];
-    unsigned int uiActiveEntry;
-    unsigned int uiAllocatedSize;
-    Node* pRoot;
-    Node* pAvailNodes;
-};
-
-extern "C" bool BSTBTreePolicy_InsertEntry(BSTBTreePolicy*, Node*, unsigned int*, EntryAccum*,
-                              TESObjectREFR* const&, TESObjectREFR* const&,
-                              PreviousValueInvokedDetect*, bool);
-extern "C" Node* BSTObjectArenaScrapAlloc_Allocate(BSTBTreePolicy*, unsigned int);
-
-// src: PC_PDB_2019 0x1400674e0
-bool BSTBTreePolicy_SetAtImpl_2(BSTBTreePolicy* thisPtr, TESObjectREFR* const& arKey,
-                   TESObjectREFR* const& arValue)
-{
-    Node* pAvailNodes;
-    if (thisPtr->pRoot == nullptr)
-    {
-        pAvailNodes = thisPtr->pAvailNodes;
-        if (pAvailNodes != nullptr)
-        {
-            thisPtr->pAvailNodes = pAvailNodes->pNodes[0];
-        }
-        else
-        {
-            pAvailNodes = BSTObjectArenaScrapAlloc_Allocate(thisPtr, 0x80);
-            thisPtr->uiAllocatedSize += 6;
-        }
-        pAvailNodes->uiUsedEntries = 0;
-        thisPtr->pRoot = pAvailNodes;
-        pAvailNodes->pNodes[0] = nullptr;
-    }
-    Node* pRoot = thisPtr->pRoot;
-
-    EntryAccum arAccum;
-    PreviousValueInvokedDetect arPreviousValue;
-    NoOpFunctor functor;
-    unsigned int aruiHeightModified;
-
-    arPreviousValue.rHandler = &functor;
-    arAccum.pNode = nullptr;
-    aruiHeightModified = 0;
-    arPreviousValue.uiUniqueKey = 1;
-
-    bool inserted = BSTBTreePolicy_InsertEntry(thisPtr, pRoot, &aruiHeightModified, &arAccum,
-                                  arKey, arValue, &arPreviousValue, false);
-    if (aruiHeightModified != 0)
-    {
-        Node* v10 = thisPtr->pAvailNodes;
-        if (v10 != nullptr)
-        {
-            thisPtr->pAvailNodes = v10->pNodes[0];
-        }
-        else
-        {
-            v10 = BSTObjectArenaScrapAlloc_Allocate(thisPtr, 0x80);
-            thisPtr->uiAllocatedSize += 6;
-        }
-        v10->uiUsedEntries = 1;
-        v10->pNodes[0] = pRoot;
-        v10->Entries[0] = arAccum.EntryElem;
-        v10->pNodes[1] = arAccum.pNode;
-        thisPtr->pRoot = v10;
-    }
-    thisPtr->uiActiveEntry += arPreviousValue.uiUniqueKey;
-    return inserted;
-}
-}   // namespace f4m_1400674e0
-
 // @f4 0x140067af0
 // hknpFlippedGetClosestPointsQueryCollector::addHit   hknpflippedgetclosestpointsquerycollector.inl:38
 namespace f4m_140067af0 {
@@ -2026,66 +1803,6 @@ void hknpFlippedGetClosestPointsQueryCollector::addHit(hknpCollisionResult const
 	m_earlyOutThreshold = m_childCollector->m_earlyOutThreshold;
 }
 }   // namespace f4m_140067af0
-
-// @f4 0x140067ee0
-// hknpWorld::getBody   hknpworld.inl:107
-namespace f4m_140067ee0 {
-// addr: 0x14005b500
-// src: PC_PDB_2019 0x14005b500
-// src: public symbol name, PC_PDB_2019 0x14005b500
-// hknpWorld::getBodyUnchecked(bodyId): read-locked body lookup by body id
-
-struct hknpBody_14005b500 {
-    char pad[0x90];
-};
-
-struct hknpBodyId_14005b500 {
-    int32_t value;
-};
-
-struct hknpThreadSafetyCheck_14005b500 {
-    char pad[1];
-};
-
-extern "C" {
-// acquireReadAccess
-void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck_14005b500* check) throw();
-// releaseReadAccess
-void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck_14005b500* check) throw();
-}
-
-struct ReadAccessGuard_14005b500 {
-    hknpThreadSafetyCheck_14005b500& check;
-
-    ReadAccessGuard_14005b500(hknpThreadSafetyCheck_14005b500& c) : check(c)
-    {
-        hknpThreadSafetyCheck_acquireReadAccess(&check);
-    }
-
-    ~ReadAccessGuard_14005b500()
-    {
-        hknpThreadSafetyCheck_releaseReadAccess(&check);
-    }
-
-private:
-    ReadAccessGuard_14005b500& operator=(const ReadAccessGuard_14005b500&);
-};
-
-struct hknpWorld_14005b500 {
-    char pad000[0x20];
-    hknpBody_14005b500* bodies;
-    char pad028[0x690 - 0x28];
-    mutable hknpThreadSafetyCheck_14005b500 safetyCheck;
-
-    const hknpBody_14005b500& hknpWorld_getBody(hknpBodyId_14005b500 bodyId) const;
-};
-
-const hknpBody_14005b500& hknpWorld_14005b500::hknpWorld_getBody(hknpBodyId_14005b500 bodyId) const
-{
-    ReadAccessGuard_14005b500 guard(safetyCheck);
-    return bodies[bodyId.value];
-}
-}   // namespace f4m_140067ee0
 
 // @f4 0x140068530
 // hknpConvexShapeUtil::getClosestPointsWithScale   hknpconvexshapeutil.inl:328
@@ -2839,19 +2556,6 @@ void hknpFlippedGetClosestPointsQueryCollector_reset(Object* apArg1)
 }
 }   // namespace f4m_140069640
 
-// @f4 0x1429a2ea0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429a2eb0 {
-void destroy_MaxKeyValue_3();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_3()
-{
-    return atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429a2eb0
-
 // @f4 0x1429a2eb0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429a2ec0 {
@@ -2878,19 +2582,6 @@ int init_CellsWithHiRes()
 }
 }   // namespace f4m_1429a2ed0
 
-// @f4 0x1429a2ee0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a2ef0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a2ef0
-
 // @f4 0x1429a2f00
 // `dynamic initializer for 'fsphereRadC''   heightfieldcaster.cpp:52
 namespace f4m_1429a2f10 {
@@ -2903,52 +2594,6 @@ void init_fsphereRadC()
     fsphereRadC_f = fstepC * 0.5f;
 }
 }   // namespace f4m_1429a2f10
-
-// @f4 0x1429a2f20
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a2f30 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cf1c4;
-extern "C" float DAT_1458cf1c8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cf1c4 = v;
-    DAT_1458cf1c8 = v;
-}
-}   // namespace f4m_1429a2f30
-
-// @f4 0x1429a2f50
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a2f60 {
-extern "C" float fHk2BSScaleSC;
-extern "C" float vHk2BSScaleSC_f;
-extern "C" float DAT_1458cf1b4;
-extern "C" float DAT_1458cf1b8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float v = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = v;
-    DAT_1458cf1b4 = v;
-    DAT_1458cf1b8 = v;
-}
-}   // namespace f4m_1429a2f60
-
-// @f4 0x142b52a20
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b52a30 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_7()
-{
-}
-}   // namespace f4m_142b52a30
 
 // @f4 0x142b52a30
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

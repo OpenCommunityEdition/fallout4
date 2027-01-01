@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
 #include "game/magic/activeeffect.h"
@@ -13,6 +16,7 @@
 #include "shared/magic/magicsystemdefs.h"
 
 extern NiPointer<PlayerCharacter> pPlayer;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 LightEffect::LightEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ActiveEffect(apCaster, apSpell, apEffect) {
     spPointLight = 0;
@@ -44,6 +48,11 @@ bool AttachLightHitEffectVisitor::QAllAttached() const {
 }
 
 }  // namespace
+
+ActiveEffect *LightEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    return new LightEffect(apCaster, apSpell, apEffect);
+}
 
 void LightEffect::FinishLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     ActiveEffect::FinishLoadGame(apLoadGameBuffer);

@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nicolordata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsyscolormodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysColorModifier::NiPSysColorModifier() {
     m_spColorData = 0;
@@ -18,6 +23,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysColorModifier
+
+NiObject *NiPSysColorModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysColorModifier;
+}
 
 void NiPSysColorModifier::LoadBinary(NiStream &kStream) {
     NiPSysModifier::LoadBinary(kStream);

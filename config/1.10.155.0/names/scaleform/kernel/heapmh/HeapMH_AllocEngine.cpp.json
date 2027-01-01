@@ -62,7 +62,6 @@
 "?HeapMH_AllocEngineMH_freePage@AllocEngineMH@f4m_14211fd80@@QEAAXPEAUPageMH@2@_N@Z": "?freePage@AllocEngineMH@HeapMH@Scaleform@@AEAAXPEAUPageMH@23@_N@Z",
 "?HeapMH_NodeMH_GetAlign@Obj_14211f1b0@f4m_14211f1b0@@QEAA_KXZ": "?GetAlign@NodeMH@HeapMH@Scaleform@@QEBA_KXZ",
 "?HeapMH_RootMH_FreePage@f4m_14211fd80@@YAXPEAX0@Z": "?FreePage@RootMH@HeapMH@Scaleform@@QEAAXPEAUPageMH@23@@Z",
-"?LockSafe_TmpUnlocker_ctor@UnlockScope@f4m_14211ec50@@QEAAPEAU12@PEAU_RTL_CRITICAL_SECTION@@@Z": "??0TmpUnlocker@LockSafe@Scaleform@@QEAA@PEAV12@@Z",
 "?ReallocInPage@AllocEngineMH_11f650@HeapMH@Scaleform@f4m_14211f650@@QEAAPEAXPEAUPageMH@234@PEAX_KPEAUPageInfoMH_11f650@234@_N@Z": "?ReallocInPage@AllocEngineMH@HeapMH@Scaleform@@QEAAPEAXPEAUPageMH@23@PEAX_KPEAUPageInfoMH@23@_N@Z",
 "?Remove@?$RadixTree@UNodeMH@HeapMH@Scaleform@f4m_14211ef80@@UTreeNodeAccessor@234@@Scaleform@f4m_14211ef80@@QEAAXPEAUNodeMH@HeapMH@23@@Z": "?Remove@?$RadixTree@UNodeMH@HeapMH@Scaleform@@UTreeNodeAccessor@23@@Scaleform@@QEAAXPEAUNodeMH@HeapMH@2@@Z",
 "?ReserveBlock@f4m_14211f9a0@@YAPEAXPEAUObject@1@_KPEAXPEAUOutcome@1@_N@Z": "?allocFromPage@AllocEngineMH@HeapMH@Scaleform@@AEAAPEAX_K0PEAUPageInfoMH@23@_N@Z",

@@ -52,6 +52,9 @@ class __declspec(dllexport) hkVector4f;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/tesfurniture.h"
+#ifdef BETAVERSION
+#include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
+#endif
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

@@ -1,3 +1,4 @@
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/memorydefs.h"
@@ -15,6 +16,10 @@ QueuedChildren::~QueuedChildren() {}
 unsigned int QueuedChildren::QSize() const {
     return pChildrenA.QSize();
 }
+
+QueuedFile *QueuedChildren::GetAt(unsigned int i) const { return pChildrenA.GetAt(i); }
+
+void QueuedChildren::AddFinishedChild() { BSAtomicIncrement(iNumChildrenFinished); }
 
 unsigned int QueuedChildren::GetChildCountFinished() const {
     return iNumChildrenFinished;

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESTrapListener.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) TrapEntry;
 class __declspec(dllexport) bhkTrapListener;
 class __declspec(dllexport) BSPrecisionTimeStamp;
 class __declspec(dllexport) bhkCollisionFilter;
@@ -41,6 +42,7 @@ class __declspec(dllexport) bhkWorld;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
 #include "shared/havok/bgszonetargetlistener.h"
+#include "shared/havok/testraplistener.h"
 #include "shared/havok/testraplistener.local.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"

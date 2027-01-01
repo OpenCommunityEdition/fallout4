@@ -34,18 +34,6 @@ uint8_t* hkPackfileHeader_getSectionHeader(uint8_t* self, uint8_t* a1, int32_t a
 }
 }   // namespace f4m_1417f4bf0
 
-// @f4 0x1417f4c40
-// hkPackfileHeader::getSectionHeader   hkpackfileheader.cpp:90
-namespace f4m_1417f4c50 {
-void hkPackfileHeader_getSectionHeader();
-
-void hkPackfileHeader_getSectionHeader_2(void)
-{
-    hkPackfileHeader_getSectionHeader();
-    return;
-}
-}   // namespace f4m_1417f4c50
-
 // @f4 0x1417f4c50
 // hkPackfileHeader::readPredicates   hkpackfileheader.cpp:95
 namespace f4m_1417f4c60 {

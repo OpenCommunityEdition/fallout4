@@ -4,21 +4,29 @@ class __declspec(dllexport) bhkPickData;
 class __declspec(dllexport) BSPathingRequest;
 
 #include <xmmintrin.h>
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bspathfinding/bsnavmeshhandles.h"
+#include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingnode.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessagejump.h"
 #include "bssystem/bstsmartpointer.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 template BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(MovementMessageJump *);
+template unsigned int BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::Add<BSPathingLocation>(BSPathingLocation);
+template unsigned int BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::Add<BSPathingLocation, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>(BSPathingLocation, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>);
 template void ArrayReverse<BSPathingNode, BSTSmallArrayHeapAllocator<576>>(BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>> &, unsigned int, unsigned int);
+template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::ConstructItems<BSPathingLocation>(unsigned int, unsigned int, BSPathingLocation);
+template void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::ConstructItems<BSPathingLocation, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>>(unsigned int, unsigned int, BSPathingLocation, BSTSmartPointer<MovementMessage, ::BSTSmartPointerIntrusiveRefCount>);
 template void Reverse<BSPathingNode, BSTSmallArrayHeapAllocator<576>>(BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>> &);
 template BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576>>::BSTArray();
 template BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<576>>::BSTArrayAllocatorFunctor(BSTSmallArrayHeapAllocator<576> *);

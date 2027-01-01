@@ -43,12 +43,9 @@ MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls() : LastS
                                                                        DelayRunToWalkTime(0.0f), DampenOutput(false),
                                                                        DampenAccelerationMultiplier(1.0f), StartMovementDelayTime(0.0f),
                                                                        DampenTimeReducedTime(0.0f), LastFrozenTime(0.0f),
-                                                                       TimeUntilRun(fLockToWalkTimeSC.Float()) {
-    float fFloat = fLockCooldownFromRunTimeSC.Float();
-    WaitingForAnimation = false;
-    LargeDeltaAnimFailed = false;
-    TimeSinceRun = fFloat;
-}
+                                                                       TimeUntilRun(fLockToWalkTimeSC.Float()),
+                                                                       TimeSinceRun(fLockCooldownFromRunTimeSC.Float()),
+                                                                       WaitingForAnimation(false), LargeDeltaAnimFailed(false) {}
 
 MovementHandlerAgentPlayerControls::~MovementHandlerAgentPlayerControls() {
     if (pRegisterInterface) {

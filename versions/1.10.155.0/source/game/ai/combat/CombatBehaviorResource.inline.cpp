@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorResource.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) CombatBehaviorAcquireResource;
 class __declspec(dllexport) CombatBehaviorResource;
+class __declspec(dllexport) CombatBehaviorAcquireResource;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"

@@ -7,6 +7,8 @@ class __declspec(dllexport) BGSShaderParticleGeometryData;
 class __declspec(dllexport) BSParticleShaderCubeEmitter;
 class __declspec(dllexport) BSEffectShaderProperty;
 
+#include <new>
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -26,6 +28,13 @@ class __declspec(dllexport) BSEffectShaderProperty;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/bgsshaderparticlegeometrydata.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template bool TESFile::GetChunkDataArray<SETTING_VALUE>(SETTING_VALUE *, unsigned int);
 template BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::BSTArray();
 template ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::ConcreteFormFactory(char const *);
@@ -41,6 +50,7 @@ template ConcreteObjectFormFactory<BGSShaderParticleGeometryData, 59, 88, 7>::~C
 template NiPointer<BSGeometry> & NiPointer<BSGeometry>::operator=(BSGeometry *);
 template SETTING_VALUE & BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::operator[](unsigned int);
 template SETTING_VALUE const & BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct Emit<float (*)(float), &BSSin>;
 template void BSTArray<BSEffectShaderPropertyColorController *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSEffectShaderPropertyFloatController *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSLightingShaderPropertyColorController *, BSTArrayHeapAllocator>::Clear(bool);
@@ -64,3 +74,8 @@ template bool BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::SetSize(unsigned i
 #ifdef BETAVERSION
 template TESForm * ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::Create();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSParticleShaderEmitter::ParticleData(); }
+#pragma inline_depth()

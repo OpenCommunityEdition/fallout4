@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkVariableTweakingHelper.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "havok/behavior/utilities/variables/hkvariabletweakinghelper.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -77,3 +78,11 @@ template void hkArray<hkVariableTweakingHelper::BoolVariableInfo, hkContainerHea
 template void hkArray<hkVariableTweakingHelper::IntVariableInfo, hkContainerHeapAllocator>::pushBack(hkVariableTweakingHelper::IntVariableInfo const &);
 template void hkArray<hkVariableTweakingHelper::RealVariableInfo, hkContainerHeapAllocator>::pushBack(hkVariableTweakingHelper::RealVariableInfo const &);
 template void hkArray<hkVariableTweakingHelper::Vector4VariableInfo, hkContainerHeapAllocator>::pushBack(hkVariableTweakingHelper::Vector4VariableInfo const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkVariableTweakingHelper::BoolVariableInfo(); }
+void EmitCall2(void *p) { ::new (p) hkVariableTweakingHelper::IntVariableInfo(); }
+void EmitCall3(void *p) { ::new (p) hkVariableTweakingHelper::RealVariableInfo(); }
+void EmitCall4(void *p) { ::new (p) hkVariableTweakingHelper::Vector4VariableInfo(); }
+#pragma inline_depth()

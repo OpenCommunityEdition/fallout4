@@ -7,6 +7,47 @@
 #include "shared/tesforms/gameplay/bgstextureset.h"
 #include "shared/tesforms/objects/bgsdebris.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
+
+namespace {
+
+#ifdef BETAVERSION
+BSFixedString lightTag("pLight");
+
+BSFixedString snd1Tag("pSound1");
+
+BSFixedString snd2Tag("pSound2");
+
+BSFixedString impactSetTag("pImpactDataSet");
+
+BSFixedString placedObjectTag("pImpactPlacedObject");
+
+BSFixedString spawnProjTag("pSpawnProjectile");
+
+BSFixedString spawnProjVector("ProjectileVector");
+
+BSFixedString spawnProjSpread("fProjectileSpread");
+
+BSFixedString spawnProjCount("uiProjectileCount");
+
+BSFixedString forceTag("fForce");
+
+BSFixedString damageTag("fDamage");
+
+BSFixedString radiusTag("fRadius");
+
+BSFixedString imageSpaceRadiusTag("fImageSpaceRadius");
+
+BSFixedString vertOffsetTag("fVerticalOffsetMult");
+
+BSFixedString expFlagsTag("uiFlags");
+
+BSFixedString soundLevelTag("eSoundLevel");
+#endif
+
+}  // namespace
 
 BGSExplosionData::BGSExplosionData() {
     eSoundLevel = SOUND_LEVEL_NORMAL;

@@ -1815,56 +1815,6 @@ bool BGSTerrainNode::CheckBoxOnPositiveSideOfLine(const NiPoint2& start, const N
 }
 }   // namespace f4m_1407c75e0
 
-// @f4 0x1407c78c0
-// <lambda_f20c04a7fb27dc32ffc1c0f1547da143>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1407c78d0 {
-// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
-struct OwnerStandIn {
-    char field_0000[0x200];
-    char field_0200;
-};
-
-extern OwnerStandIn* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry(void* queue, uint64_t value, uint32_t key);
-
-// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
-bool lambda_f20c04a7_op_call(uint32_t* key, uint64_t* value) {
-    if (*value != 0) {
-        BSResource_Streamer_RescheduleEntry(&DAT_1438ccfd8->field_0200, *value, *key);
-    }
-    return false;
-}
-}   // namespace f4m_1407c78d0
-
-// @f4 0x1407c79b0
-// <lambda_0db21b3860582abac0cb8fc09fc29aba>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_1407c79c0 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_0db21b38_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_1407c79c0
-
-// @f4 0x1407c79d0
-// <lambda_0db21b3860582abac0cb8fc09fc29aba>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_1407c79e0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_0db21b38(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_1407c79e0
-
 // @f4 0x1407c7a70
 // BSResource::EntryBucketQueue<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits> >::CArgs>,128>::Process<<lambda_43a7d6e3fa5da8   bsresourceentryqueue.h:275
 namespace f4m_1407c7a80 {

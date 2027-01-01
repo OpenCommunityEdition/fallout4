@@ -1,9 +1,11 @@
 #include "bscore/bscoremessage.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/ui.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/interface/menus/gamemenubase.h"
 #include "game/interface/menus/messageboxmenu.h"
 #include "game/interface/uimessagedata.h"
 
@@ -43,6 +45,10 @@ void MessageMenuManager::DisableMessageContext(WARNING_TYPES aWarningContext) {
 void MessageMenuManager::DisableCurrentWarningContext() {
     if (QInstance().CurrentWarningContext != MAX_WARNING_TYPES)
         DisabledWarningsA[QInstance().CurrentWarningContext] = true;
+}
+
+MessageBoxMenu::~MessageBoxMenu() {
+    UI::QInstance().BSTEventSource<MenuModeChangeEvent>::UnregisterSink(this);
 }
 
 void MessageBoxMenu::MapCodeObjectFunctions() {

@@ -14,6 +14,10 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatLowMaxAttackDistance;
 
@@ -50,3 +54,11 @@ void CombatBehaviorPursueTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
         BGSLoadGameBuffer>::Load(apLoadGameBuffer);
     spPath = static_cast<CombatPath *>(pLoad);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorPursueTarget::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif

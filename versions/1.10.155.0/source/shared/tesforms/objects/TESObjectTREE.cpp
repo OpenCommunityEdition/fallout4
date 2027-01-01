@@ -1,9 +1,38 @@
+#include "bscore/memorymanager.h"
+#include "bsdevices/xprefsettings.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "shared/formcomponents/bgsmodelmaterialswap.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesproduceform.h"
+#include "shared/misc/bgslocalizedstring.h"
 #include "shared/speedtree/bstreemanager.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjecttree.h"
 #include "shared/tesforms/objects/tesobjecttree_defs.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+TESObjectTREE::TESObjectTREE() : pBaseData(0) {
+    SetFormType(TREE_ID);
+    Data.fTrunkFlexibility = 1.0f;
+    Data.fBranchFlexibility = 1.0f;
+    Data.fTrunkAmplitude = 0.03f;
+    Data.fFrontAmplitude = 0.6f;
+    Data.fBackAmplitude = 0.2f;
+    Data.fSideAmplitude = 0.4f;
+    Data.fFrontFrequency = 0.075f;
+    Data.fBackFrequency = 0.025f;
+    Data.fSideFrequency = 0.035f;
+    Data.fLeafFlexibility = 1.0f;
+    Data.fLeafAmplitude = 1.0f;
+    Data.fLeafFrequency = 1.0f;
+    eType = TREE_TYPE_TALL_AND_THIN;
+}
+
+TESObjectTREE::~TESObjectTREE() {
+    TESForm::ClearData();
+    delete pBaseData;
+}
 
 void TESObjectTREE::InitializeData() {
     Data.fTrunkFlexibility = 1.0f;

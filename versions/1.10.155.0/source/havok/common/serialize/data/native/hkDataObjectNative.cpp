@@ -1,3 +1,4 @@
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/reflection/hkclassmember.h"
 #include "havok/common/base/reflection/hkclassmemberaccessor.h"
@@ -179,6 +180,9 @@ void hkDataArrayNative::setAll(const hkHalf *apHalf, int aiValue) {
 
 void hkDataArrayNative::setArray(int aiValue, hkDataArrayImpl *apDataArrayImpl) {}
 
+hkDataObjectNative::hkDataObjectNative(const hkVariant &arVariant, hkDataWorldNative *apDataWorldNative, hkBool aBool) :
+                                       m_object(*const_cast<hkVariant *>(&arVariant)), m_world(apDataWorldNative), m_hasOwnedRef(aBool) {}
+
 unsigned int hkDataObjectNative::isSet(const _hkDataObject_MemberHandle *ap_hkDataObject_MemberHandle) {
     hkClassMemberAccessor kClassMemberAccessor(m_object.getAddress(),
         reinterpret_cast<const hkClassMember *>(ap_hkDataObject_MemberHandle));
@@ -217,6 +221,14 @@ void hkDataObjectNative::destroyMember(const char *apString) {}
 hkTypeManager::Type *hkDataWorldNative::getTypeFromMemberType(hkClassMember::Type aeType, hkClassMember::Type aeType2,
                                                               const hkClass *apClass, int aiValue) {
     return hkDataObjectUtil::getTypeFromMemberType(m_typeManager, aeType, aeType2, apClass, aiValue);
+}
+
+void hkDataWorldNative::setClassRegistry(const hkClassNameRegistry *apClassNameRegistry) {
+    m_reg = apClassNameRegistry;
+}
+
+void hkDataWorldNative::setVtableRegistry(const hkVtableClassRegistry *apVtableClassRegistry) {
+    m_vtable = apVtableClassRegistry;
 }
 
 void hkDataWorldNative::setContents(void *apBuffer, const hkClass &arClass) {

@@ -22,11 +22,9 @@
 "3": {
 "??1Iterator@hkFileSystem@f4m_1416ded10@@QEAA@XZ": "??1Iterator@hkFileSystem@@QEAA@XZ",
 "?advance@Iterator@hkFileSystem@f4m_1416de6a0@@QEAA_NXZ": "?advance@Iterator@hkFileSystem@@QEAA_NXZ",
-"?hkFileSystem_Entry_ctor_2@f4m_1416debf0@@YAPEAUContainer_1416debf0@1@PEAU21@@Z": "??0Entry@hkFileSystem@@QEAA@XZ",
 "?hkFileSystem_Entry_getName@f4m_1416de480@@YAPEBDPEAUPathHolder_1416de480@1@@Z": "?getName@Entry@hkFileSystem@@QEBAPEBDXZ",
 "?hkFileSystem_Entry_openReader@f4m_1416de540@@YA_KPEA_K_KI@Z": "?openReader@Entry@hkFileSystem@@QEBA?AV?$hkRefNew@VhkStreamReader@@@@W4OpenFlags@2@@Z",
 "?hkFileSystem_Entry_openWriter@f4m_1416de570@@YA_KPEA_K_KI@Z": "?openWriter@Entry@hkFileSystem@@QEBA?AV?$hkRefNew@VhkStreamWriter@@@@W4OpenFlags@2@@Z",
-"?hkStringPtr_ctor_2@f4m_1416debf0@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@XZ",
 "?hkString_strRchr@f4m_1416de480@@YAPEBDPEBDH@Z": "?strRchr@hkString@@YAPEBDPEBDH@Z",
 "?init_hkSingletonRegisterhkFileSystem@f4m_142ae0c60@@YAXXZ": "`dynamic initializer for 'hkSingletonRegisterhkFileSystem''",
 "?nameAcceptable@Iterator@hkFileSystem@f4m_1416de7d0@@SA_NPEBD0@Z": "?nameAcceptable@Iterator@hkFileSystem@@SA_NPEBD0@Z",

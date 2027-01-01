@@ -4,6 +4,7 @@ struct __declspec(dllexport) hkMonitorStreamColorTable;
 struct __declspec(dllexport) hkMonitorStreamFrameInfo;
 struct __declspec(dllexport) hkMonitorStreamStringMap;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -23,3 +24,8 @@ template hkArrayBase<hkMonitorStreamColorTable::ColorPair>::~hkArrayBase();
 template void hkArrayBase<hkMonitorStreamColorTable::ColorPair>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkMonitorStreamColorTable::ColorPair>::clear();
 template void hkArray<hkMonitorStreamColorTable::ColorPair, hkContainerHeapAllocator>::clearAndDeallocate();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkMonitorStreamColorTable::ColorPair(a0); }
+#pragma inline_depth()

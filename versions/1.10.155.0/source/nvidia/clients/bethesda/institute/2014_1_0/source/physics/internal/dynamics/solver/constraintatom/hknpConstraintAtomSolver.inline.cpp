@@ -6,11 +6,14 @@ class __declspec(dllexport) hknpConstraintManager;
 namespace hkBlockStreamBase { class __declspec(dllexport) Modifier; }
 class __declspec(dllexport) hknpSimulationThreadContext;
 class __declspec(dllexport) hkp2AngJacobian;
+class __declspec(dllexport) hkpDeformableLinSchema;
+class __declspec(dllexport) hkpStableBallSocketSchema;
+class __declspec(dllexport) hkpStableStiffSpringSchema;
+class __declspec(dllexport) hkpDeformableAngSchema;
 class __declspec(dllexport) hkp2Lin2AngJacobian;
+class __declspec(dllexport) hkpStableAngularSchema3d;
 class __declspec(dllexport) hknpSolverVelocity;
 class __declspec(dllexport) hkpJacobianShiftSolverResultsPointerSchema;
-class __declspec(dllexport) hkpDeformableAngSchema;
-class __declspec(dllexport) hkpDeformableLinSchema;
 class __declspec(dllexport) hkp1Lin2AngJacobian;
 class __declspec(dllexport) hkMatrix4f;
 class __declspec(dllexport) hkQTransformf;

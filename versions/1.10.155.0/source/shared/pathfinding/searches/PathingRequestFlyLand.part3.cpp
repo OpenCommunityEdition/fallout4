@@ -26,22 +26,6 @@ int PathingRequestFlyLand_GetType()
 }
 }   // namespace f4m_140795100
 
-// @f4 0x140795130
-// PathingRequestFlyLand::GetClassType   pathingrequestflyland.cpp:78
-namespace f4m_140795140 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestFlyLand_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestFlyLand", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140795140
-
 // @f4 0x140795170
 // PathingRequestFlyLand::Write   pathingrequestflyland.cpp:88
 namespace f4m_140795180 {

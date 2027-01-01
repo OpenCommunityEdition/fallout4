@@ -12,85 +12,6 @@
 #include <stdlib.h>
 #include <atomic>
 
-// @f4 0x1412a7ae0
-// MenuControls::MenuControls   menucontrols.cpp:81
-namespace f4m_1412a7af0 {
-extern const void* const DAT_142d1d1d8;
-
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-void BSTArrayBase_ctor(BSTArrayBase* arrayBase);
-
-class MenuControls;
-extern MenuControls* DAT_1458d0ad8;
-
-class BSInputEventUser;
-
-struct HandlerArray
-{
-    HandlerArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-class BSInputEventReceiver
-{
-public:
-    BSInputEventReceiver() : uiCurrInputTimeCount(-1) {}
-    virtual ~BSInputEventReceiver();
-
-    int32_t uiCurrInputTimeCount;
-};
-
-class BSTSingletonMenuControls
-{
-public:
-    BSTSingletonMenuControls();
-    uint64_t singletonStorage;
-};
-
-class MenuControls : public BSInputEventReceiver, public BSTSingletonMenuControls
-{
-public:
-    MenuControls() throw();
-    virtual ~MenuControls();
-    void RegisterHandlers();
-
-    HandlerArray HandlersA;
-    void* pConvertHandler;
-    void* pDisconnectHandler;
-    void* pClickHandler;
-    void* pQuickSaveLoadHandler;
-    void* pMenuOpenHandler;
-    void* pScreenshotHandler;
-    void* pCameraZoomHandler;
-    void* pPipboyHandler;
-};
-
-inline BSTSingletonMenuControls::BSTSingletonMenuControls()
-{
-    DAT_1458d0ad8 = static_cast<MenuControls*>(this);
-}
-
-// src: PC_PDB_2019 0x1412a7af0
-MenuControls::MenuControls() throw()
-{
-    pConvertHandler = nullptr;
-    pDisconnectHandler = nullptr;
-    pClickHandler = nullptr;
-    pQuickSaveLoadHandler = nullptr;
-    pMenuOpenHandler = nullptr;
-    pScreenshotHandler = nullptr;
-    pCameraZoomHandler = nullptr;
-    pPipboyHandler = nullptr;
-    RegisterHandlers();
-}
-}   // namespace f4m_1412a7af0
-
 // @f4 0x1412a7c40
 // MenuControls::ForcePauseGame   menucontrols.cpp:792
 namespace f4m_1412a7c50 {
@@ -275,63 +196,6 @@ __int64 MenuControls_ForcePauseGame(__int64 a0)
     return (__int64)(v1003);
 }
 }   // namespace f4m_1412a7c50
-
-// @f4 0x1412a7f90
-// MenuControls::RegisterHandler   menucontrols.cpp:102
-namespace f4m_1412a7fa0 {
-extern void* DAT_142c4a948;
-uint32_t BSTArrayBase_AddUninitialized(void* pBase, void* pFunctor, uint32_t uiCount, uint32_t uiElemSize);
-
-struct Functor_1412a7fa0
-{
-	void* m_o0;
-	void* m_o8;
-};
-
-struct Elem_1412a7fa0
-{
-	uint8_t m_o0[8];
-	uint8_t m_o8;
-};
-
-struct Array_1412a7fa0
-{
-	Elem_1412a7fa0** m_o0;
-	uint32_t m_o8;
-	uint32_t m_oc;
-	uint8_t m_o10[1];
-};
-
-struct Outer_1412a7fa0
-{
-	uint8_t m_o0[0x18];
-	Array_1412a7fa0 m_o18;
-};
-
-void MenuControls_RegisterHandler(Outer_1412a7fa0* pThis, Elem_1412a7fa0* pElem)
-{
-	if (!pElem)
-	{
-		return;
-	}
-
-	pElem->m_o8 = 1;
-	Array_1412a7fa0* pArr = &pThis->m_o18;
-	Functor_1412a7fa0 functor;
-	functor.m_o0 = &DAT_142c4a948;
-	functor.m_o8 = pArr;
-
-	uint32_t idx = BSTArrayBase_AddUninitialized(pArr->m_o10, &functor, pArr->m_o8, 8);
-	if (idx != (uint32_t)-1)
-	{
-		Elem_1412a7fa0** pSlot = &pArr->m_o0[idx];
-		if (pSlot)
-		{
-			*pSlot = pElem;
-		}
-	}
-}
-}   // namespace f4m_1412a7fa0
 
 // @f4 0x1412a8000
 // MenuControls::UnregisterHandler   menucontrols.cpp:115
@@ -783,100 +647,6 @@ void Object_1412a9120::DeleteAndClear_8()
 }
 }   // namespace f4m_1412a9120
 
-// @f4 0x1412a9900
-// PipboyHandler::PipboyHandler   menucontrols.cpp:413
-namespace f4m_1412a9910 {
-// PipboyHandler vtable.  src: RTTI (class key)
-extern "C" char DAT_142d8bb58[];
-// Initialises the handler sub-object at +0x18.  src: reasoned name
-extern "C" void BSTValueEventSink_ctor(void* sub);
-
-// Pipboy handler object.  src: RTTI
-struct PipboyHandler {
-    char** vtbl;        // +0
-    uint8_t field8;     // +8
-    char pad009[7];
-    uint8_t field10;    // +0x10
-    uint8_t field11;    // +0x11
-    char pad012[6];
-    char member18[1];   // +0x18
-};
-
-// Constructs a Pipboy handler.  src: reasoned name
-PipboyHandler* PipboyHandler_ctor(PipboyHandler* self)
-{
-    self->field8 = 1;
-    self->field10 = 0;
-    self->field11 = 0;
-    self->vtbl = (char**)DAT_142d8bb58;
-    BSTValueEventSink_ctor(self->member18);
-    return self;
-}
-}   // namespace f4m_1412a9910
-
-// @f4 0x1412a9cb0
-// PipboyHandler::~PipboyHandler
-namespace f4m_1412a9cc0 {
-class BlockPipboyOpeningEvent { public: uint8_t value; };
-
-// src: RTTI (??_7?$BSTEventSink@...@@6B@)
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const Event* event, void* source);
-};
-
-void BSTEventSource_UnregisterSink(void* source, void* sink) throw();
-
-struct ValueEventSourceSingleton {
-    void* pad00[2];
-    char source[1];     // BSTEventSource<...> at +0x10
-};
-
-extern ValueEventSourceSingleton* DAT_145a65b40;
-
-inline void UnregisterValueSink(BSTEventSink<BlockPipboyOpeningEvent>* sink) {
-    if (DAT_145a65b40)
-        BSTEventSource_UnregisterSink(DAT_145a65b40->source, sink);
-}
-
-// src: RTTI (??_7?$BSTValueEventSink@...@@6B@)
-template <class Event>
-class BSTValueEventSink : public BSTEventSink<Event> {
-public:
-    struct Optional {
-        Event value;
-        bool hasValue;
-        ~Optional() throw() {
-            if (hasValue)
-                hasValue = false;
-        }
-    };
-
-    virtual ~BSTValueEventSink() throw() { UnregisterValueSink(this); }
-    virtual int ProcessEvent(const Event* event, void* source);
-
-    Optional value;
-};
-
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser() throw() {}
-    void* inputState;
-};
-
-class __declspec(novtable) PipboyOpeningUser_FUN_1412a9cc0 : public BSInputEventUser {
-public:
-    ~PipboyOpeningUser_FUN_1412a9cc0() throw();
-    void* pad10;
-    BSTValueEventSink<BlockPipboyOpeningEvent> sink;    // 0x18
-};
-
-PipboyOpeningUser_FUN_1412a9cc0::~PipboyOpeningUser_FUN_1412a9cc0() throw() {
-}
-}   // namespace f4m_1412a9cc0
-
 // @f4 0x1412a9fb0
 // ClickHandler::`scalar deleting destructor'
 namespace f4m_1412a9fc0 {
@@ -1001,62 +771,6 @@ void* BSInputEventUser::MenuOpenHandler_scalar_deleting_destructor(unsigned int 
 }
 }   // namespace f4m_1412aa0b0
 
-// @f4 0x1412aa0f0
-// PipboyHandler::`scalar deleting destructor'
-namespace f4m_1412aa100 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x10];
-    void* m18; // +0x18
-    uint8_t pad20[0x1];
-    unsigned char m21; // +0x21
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-extern Object2* DAT_145a65b40;
-extern int DAT_1438cce00;
-extern unsigned char DAT_142c5fba8[];
-extern unsigned char DAT_142d8bb28[];
-extern unsigned char DAT_142d8bb40[];
-extern unsigned char DAT_1438cc980[];
-void* BSTEventSource_UnregisterSink(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-
-void* PipboyHandler_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    apArg1->m18 = DAT_142d8bb40;
-    if (DAT_145a65b40 != 0)
-    {
-        BSTEventSource_UnregisterSink(&DAT_145a65b40->m10, &apArg1->m18);
-    }
-    if (apArg1->m21 != 0)
-    {
-        apArg1->m21 = 0;
-    }
-    apArg1->m18 = DAT_142d8bb28;
-    apArg1->m0 = DAT_142c5fba8;
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1412aa100
-
 // @f4 0x1412aa190
 // QuickSaveLoadHandler::`scalar deleting destructor'
 namespace f4m_1412aa1a0 {
@@ -1087,100 +801,6 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_destructor(unsigned
 	return this;
 }
 }   // namespace f4m_1412aa1a0
-
-// @f4 0x1412aa9a0
-// DisconnectHandler::HandleEvent   menucontrols.cpp:318
-namespace f4m_1412aa9b0 {
-extern "C" void UI_UpdateControllerType(void* self);
-extern "C" void UIUtils_UpdateGamepadDependentButtonCodes(uint8_t value);
-extern "C" void* DAT_1458d0898;
-extern "C" void* DAT_1459da210;
-
-extern "C" void DisconnectHandler_HandleEvent(void* unused, uint8_t* obj)
-{
-    UI_UpdateControllerType(DAT_1458d0898);
-    uint8_t value = obj[0x28];
-    UIUtils_UpdateGamepadDependentButtonCodes(value);
-    uint8_t* target = reinterpret_cast<uint8_t*>(DAT_1459da210);
-    target[0x141] = value;
-    *reinterpret_cast<uint32_t*>(obj + 0x24) = 1;
-}
-}   // namespace f4m_1412aa9b0
-
-// @f4 0x1412aaf40
-// GFxConvertHandler::HandleEvent   menucontrols.cpp:141
-namespace f4m_1412aaf50 {
-class BSFixedString;
-
-namespace Scaleform {
-namespace GFx {
-class Event {};
-class CharEvent : public Event {};
-}
-}
-
-namespace InterfaceStrings {
-const BSFixedString& QTopMenu();
-}
-
-class BSUIScaleformData {
-public:
-    static void SendUIScaleformEvent(const BSFixedString& menuName, Scaleform::GFx::Event* event);
-};
-
-class BSGFxEventBuffer {
-public:
-    Scaleform::GFx::CharEvent* GetCharEvent(unsigned long charCode, unsigned char flags);
-};
-
-class InputEvent {
-public:
-    void* vtable;
-    uint32_t deviceType;
-    uint32_t eventType;
-    InputEvent* next;
-    uint64_t reserved18;
-    uint32_t reserved20;
-    mutable uint32_t handled;
-};
-
-class CharacterEvent : public InputEvent {
-public:
-    unsigned int uiChar;
-};
-
-struct GFxConvertHandler {
-    virtual void HandleEvent(const CharacterEvent* apEvent);
-};
-
-extern __declspec(thread) int32_t etMemContextS;
-extern BSGFxEventBuffer* DAT_145aa46f8;
-
-struct AllocationContextScope {
-    int32_t previous;
-
-    void Enter(int32_t context) {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave() {
-        etMemContextS = previous;
-    }
-};
-
-// src: PC_PDB_2019 0x1412aaf50
-void GFxConvertHandler::HandleEvent(const CharacterEvent* apEvent) {
-    AllocationContextScope scope;
-    scope.Enter(0x42);
-    Scaleform::GFx::CharEvent* charEvent = DAT_145aa46f8->GetCharEvent(apEvent->uiChar, 0);
-    if (charEvent) {
-        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(), charEvent);
-    }
-    apEvent->handled = 1;
-    scope.Leave();
-}
-}   // namespace f4m_1412aaf50
 
 // @f4 0x1412aafd0
 // GFxConvertHandler::HandleEvent   menucontrols.cpp:173
@@ -1293,69 +913,6 @@ void GFxConvertHandler::HandleEvent(ThumbstickEvent const* apEvent)
     etMemContextS = saved.v;
 }
 }   // namespace f4m_1412aafe0
-
-// @f4 0x1412ab8b0
-// PipboyHandler::IsValidPipboyOpenEvent   menucontrols.cpp:417
-namespace f4m_1412ab8c0 {
-extern const char DAT_142d16ecc[];     // "Pipboy"
-extern const char DAT_142d22ae0[];     // "QuickStats"
-extern unsigned __int64 DAT_145a67390; // PipboyStr.pData
-extern unsigned DAT_145a67398;         // PipboyStr init guard
-extern unsigned __int64 DAT_145a68310; // QuickStatsStr.pData
-extern unsigned DAT_145a68318;         // QuickStatsStr init guard
-
-extern "C" {
-    // src: PDB 1.10.155 BSFixedString::BSFixedString
-    void BSFixedString_ctor(unsigned __int64* str, const char* text);
-    // Register a cleanup callback to run at process exit.
-    int atexit_f(void (*cleanup)());
-    // src: PDB 1.10.155 dynamic atexit destructors
-    void QPipboy_2_destroy_PipboyStr();
-    void QQuickStats_2_destroy_QuickStatsStr();
-    // src: PDB 1.10.155 UserEvents::QQuick* accessors
-    unsigned __int64* UserEvents_QQuickInventory();
-    unsigned __int64* UserEvents_QQuickData();
-    unsigned __int64* UserEvents_QQuickMap();
-    unsigned __int64* UserEvents_QQuickRadio();
-}
-
-// src: PDB 1.10.155 PipboyHandler::IsValidPipboyOpenEvent
-bool IsValidPipboyOpenEvent(void* thisPtr, const unsigned __int64* arEventName)
-{
-    int guard = DAT_145a67398;
-    if ((guard & 1) == 0)
-    {
-        DAT_145a67398 = guard | 1;
-        BSFixedString_ctor(&DAT_145a67390, DAT_142d16ecc);
-        atexit_f(QPipboy_2_destroy_PipboyStr);
-    }
-    if (*arEventName != DAT_145a67390)
-    {
-        int guard2 = DAT_145a68318;
-        if ((guard2 & 1) == 0)
-        {
-            DAT_145a68318 = guard2 | 1;
-            BSFixedString_ctor(&DAT_145a68310, DAT_142d22ae0);
-            atexit_f(QQuickStats_2_destroy_QuickStatsStr);
-        }
-        if (*arEventName != DAT_145a68310)
-        {
-            if (*arEventName != *UserEvents_QQuickInventory())
-            {
-                if (*arEventName != *UserEvents_QQuickData())
-                {
-                    if (*arEventName != *UserEvents_QQuickMap())
-                    {
-                        if (*arEventName != *UserEvents_QQuickRadio())
-                            return false;
-                    }
-                }
-            }
-        }
-    }
-    return true;
-}
-}   // namespace f4m_1412ab8c0
 
 // @f4 0x1412ac140
 // UserEvents::QCameraPath   usereventdefines.h:106
@@ -1545,27 +1102,6 @@ void* UserEvents_QQuicksave()
     return DAT_145adc2b0;
 }
 }   // namespace f4m_1412ac500
-
-// @f4 0x1412ac550
-// UserEvents::QScreenshot   usereventdefines.h:198
-namespace f4m_1412ac560 {
-extern int DAT_145adc2c8;
-extern unsigned char DAT_145adc2c0[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QScreenshot_2_destroy_ScreenshotStr();
-
-void* UserEvents_QScreenshot()
-{
-    if ((DAT_145adc2c8 & 1) == 0)
-    {
-        DAT_145adc2c8 = DAT_145adc2c8 | 1;
-        BSFixedString_ctor(DAT_145adc2c0, "Screenshot");
-        atexit_f(QScreenshot_2_destroy_ScreenshotStr);
-    }
-    return DAT_145adc2c0;
-}
-}   // namespace f4m_1412ac560
 
 // @f4 0x1412ac840
 // CameraZoomHandler::ShouldHandleEvent   menucontrols.cpp:386
@@ -2027,18 +1563,6 @@ bool ScreenshotHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
 }
 }   // namespace f4m_1412acc50
 
-// @f4 0x142ace430
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142ace440 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142ace440
-
 // @f4 0x142ace440
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138
 namespace f4m_142ace450 {
@@ -2055,19 +1579,6 @@ void InitIdentityMatrix_142ace450()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142ace450
-
-// @f4 0x142ace4e0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ace4f0 {
-void destroy_MaxKeyValue_6();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_6()
-{
-    atexit_f(destroy_MaxKeyValue_6);
-}
-}   // namespace f4m_142ace4f0
 
 // @f4 0x142bf4fc0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureD
@@ -2177,17 +1688,6 @@ void BSFixedString_dtor(void *object);
 
 void QQuicksave_2_destroy_QuicksaveStr() { BSFixedString_dtor(&DAT_145adc2b0); }
 }   // namespace f4m_142bf5060
-
-// @f4 0x142bf5060
-// `UserEvents::QScreenshot'::`2'::`dynamic atexit destructor for 'ScreenshotStr''
-namespace f4m_142bf5070 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145adc2c0;
-void BSFixedString_dtor(void *object);
-
-void QScreenshot_2_destroy_ScreenshotStr() { BSFixedString_dtor(&DAT_145adc2c0); }
-}   // namespace f4m_142bf5070
 
 // @f4 0x142bf5070
 // `<lambda_d145360e10301832dca671df64083795>::operator()'::`5'::`dynamic atexit destructor for 'blockPipboy''

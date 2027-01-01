@@ -1,5 +1,9 @@
 #include "bscompanion/bscompanionthread.h"
+#include "bscore/bsassert.h"
 #include "bscore/bsthread.h"
+
+#undef BS_FILE
+#define BS_FILE "BSCompanionThread.cpp"
 
 BSCompanionThread::BSCompanionThread() : pThreadFuncCb(0), pThreadFuncArg(0) {}
 
@@ -15,4 +19,6 @@ void BSCompanionThread::Close() {
     m_ParentID = 0;
 }
 
-void BSCompanionThread::Join() {}
+void BSCompanionThread::Join() {
+    BSASSERT(50, false, "false");
+}

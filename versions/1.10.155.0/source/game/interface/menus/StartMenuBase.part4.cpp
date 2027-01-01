@@ -124,82 +124,6 @@ void StartMenuBase::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime)
 }
 }   // namespace f4m_140bbbf90
 
-// @f4 0x140bbc040
-// StartMenuBase::MapCodeObjectFunctions   startmenubase.cpp:253
-namespace f4m_140bbc050 {
-// Registers the start menu's script callbacks by name, each with its own index, then hands the menu on to one more
-// setup step.
-
-class StartMenuBase;
-
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(StartMenuBase* menu, const char* name, uint32_t index);
-void StartMenuBase_ModManager_MapCodeObjectFunctions(StartMenuBase* menu);
-
-// src: RTTI (class name; this is its virtual function slot 2)
-class StartMenuBase
-{
-public:
-    void StartMenuBase_MapCodeObjectFunctions();
-};
-
-void StartMenuBase::StartMenuBase_MapCodeObjectFunctions()
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onContinuePress", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onNewPress", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "ContinueGame", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "StartNewGame", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "RegisterSaveLoadPanel", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PopulateSaveList", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PopulateLoadList", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "InitialPopulateLoadList", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "FinishSaveGame", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "ShowContinueSecondPanel", 10);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "FinishLoadGame", 11);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PrepSaveGameScreenshot", 12);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onDisabledLoadPress", 14);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "requestLoadGame", 13);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onQuitPress", 15);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PlayOKSound", 16);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PlayCancelSound", 17);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PlayFocusSound", 18);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "DeleteSave", 19);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "SetBackgroundVisible", 20);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "RequestGameplayOptions", 21);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "RequestDisplayOptions", 22);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "RequestAudioOptions", 23);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "RequestInputMappings", 24);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "ResetControlsToDefaults", 25);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "StartRemapMode", 26);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "SaveSettings", 27);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onSettingsValueChange", 28);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onHUDColorUpdate", 29);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onPipboyColorUpdate", 30);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetShowBethesdaNetOption", 31);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetShowCreationClubOption", 32);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "SetToMenu", 33);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PopulateCharacterList", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "SetCurrentCharacter", 34);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "IsMainMenuReady", 35);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetHasSavedGames", 36);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "GetCurrentCharacter", 37);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "HasMoreThanOneCharacter", 38);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onFinishInit", 39);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "endModMusic", 40);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "AreModsLoaded", 41);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "UseMinimalModMenu", 42);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "EnterCreationClub", 43);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onLoginScreenOpen", 44);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "onLoginScreenClose", 45);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "startEditText", 48);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "endEditText", 49);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "attemptLogin", 46);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "PopulateEULA", 47);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "createQuickAccount", 50);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(this, "AcceptLegalDoc", 51);
-    StartMenuBase_ModManager_MapCodeObjectFunctions(this);
-}
-}   // namespace f4m_140bbc050
-
 // @f4 0x140bbcd40
 // StartMenuBase::OnSaveLoadPress   startmenubase.cpp:548
 namespace f4m_140bbcd50 {
@@ -219,29 +143,6 @@ void StartMenuBase_OnSaveLoadPress(char* arg0, char* arg1, char* arg2, uint8_t a
     UISaveLoadManager_PerformSaveValidityChecks(value3, value4, 0);
 }
 }   // namespace f4m_140bbcd50
-
-// @f4 0x140bbcdf0
-// StartMenuBase::PrepSaveGameScreenshot   startmenubase.cpp:644
-namespace f4m_140bbce00 {
-uint8_t UISaveLoadManager_PrepSaveGameScreenshot(char*, char*, char*, uint32_t);
-void Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
-extern char* DAT_1459da208;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void StartMenuBase_PrepSaveGameScreenshot(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = DAT_1459da208;
-    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, arg1, arg2, 0);
-    if (result2 != 0) {
-        uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 + 0x208));
-        char* value4 = *reinterpret_cast<char**>((arg0 + 0x210));
-        char* value5 = *reinterpret_cast<char**>((arg0 + 0x200));
-        uint32_t value6 = value3 & 0x8f;
-        bool value7 = value6 == 0xA;
-        Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, value7);
-    }
-}
-}   // namespace f4m_140bbce00
 
 // @f4 0x140bbce60
 // StartMenuBase::CheckForValidSavedGame   startmenubase.cpp:569
@@ -322,32 +223,6 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, Object* apArg2)
     return true;
 }
 }   // namespace f4m_140bbcf10
-
-// @f4 0x140bbcf70
-// StartMenuBase::HandleEvent   startmenubase.cpp:775
-namespace f4m_140bbcf80 {
-extern "C" void StartMenuBase_OnRightStickInput(void* self, float xmm1, float xmm2);
-
-struct FUN_140b46d10_Struct {
-    uint8_t unk00[0x24];
-    uint32_t unk24;
-    uint8_t unk28[0x08];
-    uint32_t unk30;
-    uint8_t unk34[0x04];
-    float unk38;
-    float unk3c;
-};
-
-extern "C" void StartMenuBase_HandleEvent(void* self, FUN_140b46d10_Struct* obj)
-{
-    if (obj->unk30 == 0xC) {
-        float f1 = obj->unk38;
-        float f2 = obj->unk3c;
-        StartMenuBase_OnRightStickInput(reinterpret_cast<uint8_t*>(self) - 0x10, f1, f2);
-    }
-    obj->unk24 = 2;
-}
-}   // namespace f4m_140bbcf80
 
 // @f4 0x140bbd0f0
 // StartMenuBase::SaveSettings   startmenubase.cpp:651
@@ -645,47 +520,6 @@ void ClipRegistry::StartMenuBase_SetUpPanelBackground(MovieClip* a_clip)
     a_clip->BSGFxShaderFXTarget_SetBackgroundEnabled(false);
 }
 }   // namespace f4m_140bbe220
-
-// @f4 0x140bbf290
-// StartMenuBase::`scalar deleting destructor'
-namespace f4m_140bbf2a0 {
-extern "C" void StartMenuBase_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *StartMenuBase_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::StartMenuBase_scalar_deleting_destructor(unsigned int flag)
-{
-    StartMenuBase_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_140bbf2a0
 
 // @f4 0x142a8aa80
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

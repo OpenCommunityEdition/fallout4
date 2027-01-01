@@ -3,11 +3,13 @@
 namespace BGSLocalizedStrings { struct __declspec(dllexport) ScrapStringBuffer; }
 namespace BSResource { class __declspec(dllexport) Stream; }
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsresource/bsresourcestream.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -104,6 +106,7 @@ template BSContainer::ForEachResult BSContainer::HashMapDeleter<BSFixedString, S
 template BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, PersistentStringInfo *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PersistentStringInfo *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, StringFileInfo *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, StringFileInfo *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template struct Emit<unsigned __int64 (*)(const char *, char **, int), &BSstrtoul>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, BSFixedStringCS const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, PersistentStringInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, PersistentStringInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, PersistentStringInfo *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, PersistentStringInfo *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, PersistentStringInfo *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, StringFileInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, StringFileInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, StringFileInfo *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, StringFileInfo *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, StringFileInfo *const &);
@@ -187,3 +190,8 @@ template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedStringCS, BST
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(unsigned int const &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, MemoryManager::AutoScrapBuffer && a0) { ::new (p) MemoryManager::AutoScrapBuffer(static_cast<MemoryManager::AutoScrapBuffer &&>(a0)); }
+#pragma inline_depth()

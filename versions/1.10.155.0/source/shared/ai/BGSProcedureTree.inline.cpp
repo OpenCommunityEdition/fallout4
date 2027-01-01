@@ -14,6 +14,7 @@ class __declspec(dllexport) BGSProcedureTreeStackedExecState;
 class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
 #endif
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -111,3 +112,8 @@ template BSTArrayIterator<IProcedureTreeItem *> BSTArray<IProcedureTreeItem *, B
 #ifdef BETAVERSION
 template BGSProcedureTreeOneChildExecState * BSBetaDyncast<BGSProcedureTreeOneChildExecState *, IProcedureTreeExecState *>(IProcedureTreeExecState *);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSProcedureTreeSimultaneousExecState::ChildInfo(); }
+#pragma inline_depth()

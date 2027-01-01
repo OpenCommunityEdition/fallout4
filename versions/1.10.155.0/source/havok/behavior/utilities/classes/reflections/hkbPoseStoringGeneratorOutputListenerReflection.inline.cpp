@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbGeneratorOutputListener;
 class __declspec(dllexport) hkbPoseStoringGeneratorOutputListener;
 
+#include <new>
 #include "havok/behavior/behavior/generator/hkbgeneratoroutputlistener.h"
 #include "havok/behavior/utilities/generator/listener/hkbposestoringgeneratoroutputlistener.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -26,3 +27,8 @@ template void hkArrayBase<hkbPoseStoringGeneratorOutputListener::StoredPose *>::
 template void hkArrayBase<hkbPoseStoringGeneratorOutputListener::StoredPose *>::clear();
 template void hkArray<hkbPoseStoringGeneratorOutputListener::StoredPose *, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkbPoseStoringGeneratorOutputListener::StoredPose *>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbPoseStoringGeneratorOutputListener::StoredPose(a0); }
+#pragma inline_depth()

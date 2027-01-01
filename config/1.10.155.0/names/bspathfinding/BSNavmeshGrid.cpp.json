@@ -32,9 +32,6 @@
 "??$HeapSort@GVBSScrapArrayAllocator@@@f4m_14250d130@@YAXAEAV?$BSTArray@GVBSScrapArrayAllocator@@@@@Z": "??$HeapSort@GVBSScrapArrayAllocator@@@@YAXAEAV?$BSTArray@GVBSScrapArrayAllocator@@@@@Z",
 "??$HeapSort@GVBSTArrayHeapAllocator@@@f4m_14250d510@@YAXAEAV?$BSTArray@GVBSTArrayHeapAllocator@@@@@Z": "??$HeapSort@GVBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@GVBSTArrayHeapAllocator@@@@@Z"
 },
-"4": {
-"?GetTriangleData@BSNavmeshGrid@f4m_14250c420@@QEBAXAEBVNiPoint3@@AEAPEBV?$BSTArray@GVBSTArrayHeapAllocator@@@2@@Z": "?GetTriangleData@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@AEAPEBV?$BSTArray@GVBSTArrayHeapAllocator@@@@@Z"
-},
 "5": {
 "?GetAllTriangleDataSorted@BSNavmeshGrid@f4m_14250c530@@QEBAXAEBVNiPoint3@@PEAV?$BSTArray@PEBV?$BSTArray@GVBSTArrayHeapAllocator@@@@VBSTArrayHeapAllocator@@@@@Z": "?GetAllTriangleDataSorted@BSNavmeshGrid@@QEBAXAEBVNiPoint3@@PEAV?$BSTArray@PEBV?$BSTArray@GVBSTArrayHeapAllocator@@@@VBSTArrayHeapAllocator@@@@@Z"
 },

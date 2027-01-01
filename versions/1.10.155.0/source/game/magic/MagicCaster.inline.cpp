@@ -17,6 +17,7 @@ class __declspec(dllexport) Projectile;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) ActiveEffect;
 
+#include <new>
 #include <xmmintrin.h>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -39,10 +40,12 @@ class __declspec(dllexport) ActiveEffect;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/combat/vats.h"
+#include "game/ai/processlists.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magiccaster.h"
 #include "game/magic/magictarget.h"
@@ -84,3 +87,10 @@ template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (MagicCaster::*)(), &MagicCaster::QDesiredTarget>;
 template bool BSTArray<BSSoundHandle, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template Projectile * NiPointer<Projectile>::getPtr() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Projectile::FindMatchingProjectileFunctor(); }
+void EmitCall2(void *p, MagicTarget * a0, Actor * a1, MagicItem * a2) { ::new (p) MagicTarget::ResultsCollector(a0, a1, a2); }
+void EmitCall3(ProcessLists::GetActorsFilter *p) { p->ProcessLists::GetActorsFilter::~GetActorsFilter(); }
+#pragma inline_depth()

@@ -381,7 +381,6 @@
 "?GetAStarNode@?$AStarSearch@VCombatNavmeshSearchNode@f4m_1411e7380@@UBSFastNavmeshEdgeHandle@2@$02@f4m_1411e7380@@IEAAPEAV?$AStarNode@VCombatNavmeshSearchNode@f4m_1411e7380@@UBSFastNavmeshEdgeHandle@2@@2@_K@Z": "?GetAStarNode@?$AStarSearch@VCombatNavmeshSearchNode@@UBSFastNavmeshEdgeHandle@@$02@@IEAAPEAV?$AStarNode@VCombatNavmeshSearchNode@@UBSFastNavmeshEdgeHandle@@@@_K@Z",
 "?GetEdgeVertices@BSNavmesh@f4m_1411e7d30@@QEAA_NGHPEAVNiPoint3@2@0@Z": "?GetEdgeVertices@BSNavmesh@@QEAA_NGHPEAVNiPoint3@@0@Z",
 "?GetFastNavMeshTriLocation@BSPathingLocation@f4m_1411e4d50@@QEBA_NAEAUBSFastNavmeshTriLocation@2@@Z": "?GetFastNavMeshTriLocation@BSPathingLocation@@QEBA_NAEAUBSFastNavmeshTriLocation@@@Z",
-"?GetPtr_f@f4m_1411ebba0@@YA_JPEB_J@Z": "?GetPtr@@YAPEAVCombatNavmeshSearch@@AEBV?$BSTSmartPointer@VCombatNavmeshSearch@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?GetRayCastPath@BSPathManager@f4m_1411e3310@@QEAA?AW4RAYCASTPATH_RESULT@2@AEBV?$BSTSmartPointer@VBSPathingRequest@f4m_1411e3310@@UBSTSmartPointerIntrusiveRefCount@2@@2@AEBVBSPathingLocation@2@1AEAV?$BSScrapArray@VBSPathingNode@f4m_1411e3310@@@2@@Z": "?GetRayCastPath@BSPathManager@@QEAA?AW4RAYCASTPATH_RESULT@@AEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBVBSPathingLocation@@1AEAV?$BSScrapArray@VBSPathingNode@@@@@Z",
 "?GetResult@CombatRayCastPath@f4m_1411e3310@@QEAA_NXZ": "?GetResult@CombatRayCastPath@@QEAA_NXZ",
 "?GetResult@CombatRayCastPath@f4m_1411e59d0@@QEAA_NXZ": "?GetResult@CombatRayCastPath@@QEAA_NXZ",

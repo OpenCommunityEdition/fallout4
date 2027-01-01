@@ -34,6 +34,13 @@ class __declspec(dllexport) AITimeStamp;
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesidleform.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template bool BGSLoadGameBuffer::LoadFormID<TESIdleForm>(TESIdleForm *&);
 template AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
@@ -47,6 +54,8 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>:
 template BSTArray<TESIdleForm *, BSScrapArrayAllocator>::~BSTArray();
 template BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>::~BSTDerivedCreator();
 template TESIdleForm *& BSTArray<TESIdleForm *, BSScrapArrayAllocator>::operator[](unsigned int);
+template struct Emit<float (*)(float), &BSAngleWrap>;
+template struct Emit<float (*)(float), &BSAngleWrapAndAbs>;
 template void BSTArray<TESIdleForm *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<TESIdleForm *, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IProcedure * BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>::Create() const;

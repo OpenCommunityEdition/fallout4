@@ -445,45 +445,6 @@ bool BGSLensFlare::Load(TESFile* apFile)
 }
 }   // namespace f4m_1402ef830
 
-// @f4 0x1402efb40
-// BGSLensFlare::InitItemImpl   bgslensflare.cpp:56
-namespace f4m_1402efb50 {
-extern "C" uint32_t _tls_index;
-// The allocation context of the current thread.  src: reasoned
-extern __declspec(thread) int32_t etMemContextS;
-
-// Sets a flag bit on the form's flags word.  src: reasoned
-void SetDwordBitAt10Mask8(uint32_t* form, bool value);
-
-// Sets the thread's allocation context until it is restored.  src: reasoned
-struct MemoryContextScope {
-    MemoryContextScope(int32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-
-    int32_t saved;
-};
-
-// A form with a flags word.  src: reasoned
-class BGSLensFlare {
-public:
-    virtual void InitItemImpl();
-
-    uint8_t unknown08[8];
-    uint32_t flags;
-
-    bool IsInitialized() const { return (flags >> 3) & 1; }
-};
-
-// src: PC_PDB_2019 0x1402efb50
-void BGSLensFlare::InitItemImpl()
-{
-    MemoryContextScope scope(0x62);
-    if (!IsInitialized()) {
-        SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(this), true);
-    }
-}
-}   // namespace f4m_1402efb50
-
 // @f4 0x142b62d00
 // `anonymous namespace'::`dynamic atexit destructor for 'sLensFlareFactory''
 namespace f4m_142b62d10 {

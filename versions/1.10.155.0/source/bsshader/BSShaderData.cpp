@@ -6,10 +6,11 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSShaderData.cpp"
 
 void BSShaderData::Convert(NiAVObject *apTarget, unsigned int auiProperties) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 275);
     if ((static_cast<unsigned char>(auiProperties) & 1) != 0)
         AddShaderProperty(apTarget, false);
     if ((static_cast<unsigned char>(auiProperties) & 4) != 0)

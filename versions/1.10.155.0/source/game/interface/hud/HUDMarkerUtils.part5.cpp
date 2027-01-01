@@ -88,42 +88,6 @@ float HUDMarkerUtils::GetHostileEnemyMaxDistance()
 }
 }   // namespace f4m_140a3bdb0
 
-// @f4 0x140a3bfe0
-// CalculateCompassMarkersFunctor::CalculateCompassMarkersFunctor   hudmarkerutils.cpp:57
-namespace f4m_140a3bff0 {
-class BSTArrayHeapAllocator_FUN_141b10fd0 : public BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator_FUN_141b10fd0() throw();
-};
-
-struct BSTArrayBase_FUN_141b10d00 : public BSTArrayBase
-{
-    BSTArrayBase_FUN_141b10d00() throw();
-};
-
-class Array_140a3bff0 : public BSTArrayHeapAllocator_FUN_141b10fd0, public BSTArrayBase_FUN_141b10d00 {};
-
-struct Node_140a3bff0
-{
-	Node_140a3bff0();
-
-	void* head;			// 0x00
-	void* self;			// 0x08
-	void* f10;
-	void* f18;
-	void* f20;
-	void* f28;
-	uint32_t f30;
-	Array_140a3bff0 arr;
-	uint32_t size;
-};
-
-Node_140a3bff0::Node_140a3bff0() : head(0), self(this), f10(0), f18(0), f20(0), f28(0), f30(0), size(0)
-{
-}
-}   // namespace f4m_140a3bff0
-
 // @f4 0x140a3c140
 // CalculateCompassMarkersFunctor::operator()   hudmarkerutils.cpp:76
 namespace f4m_140a3c150 {

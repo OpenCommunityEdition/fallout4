@@ -233,26 +233,6 @@ Object* UnitTestMemoryHeap_ctor(Object* apThis, unsigned __int64 auiArg1, unsign
 }
 }   // namespace f4m_141b1a590
 
-// @f4 0x141b1a5e0
-// UnitTestMemoryHeap::~UnitTestMemoryHeap   memoryheap.cpp:323
-namespace f4m_141b1a5f0 {
-extern "C" {
-    void AbstractHeap_DeleteHeap(void* param);
-    void AbstractHeap_dtor(void* param);
-}
-
-extern "C" {
-    const void* DAT_142e0b068[];
-}
-
-void UnitTestMemoryHeap_dtor(void* param) {
-    *(const void**)param = DAT_142e0b068;
-    AbstractHeap_DeleteHeap(param);
-    ((uint8_t*)param)[0x2a8] = 1;
-    AbstractHeap_dtor(param);
-}
-}   // namespace f4m_141b1a5f0
-
 // @f4 0x141b1a620
 // UnitTestMemoryHeap::TestMergeFreeBlocks   memoryheap.cpp:327
 namespace f4m_141b1a630 {

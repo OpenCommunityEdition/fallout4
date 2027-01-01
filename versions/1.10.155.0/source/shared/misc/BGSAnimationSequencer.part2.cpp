@@ -444,34 +444,3 @@ BGSActionData* BGSAnimationSequencer::TriggerNextAnim(const BSAnimationGraphEven
     return pResult;
 }
 }   // namespace f4m_14016af20
-
-// @f4 0x14016b090
-// BGSAnimationSequencer::AnimNameFromEndEvent   bgsanimationsequencer.cpp:148
-namespace f4m_14016b0a0 {
-// The engine's pooled string.  src: RTTI
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-
-    const char* data;
-};
-
-const char* BSFixedString_QString(void* object);
-void BSFixedString_op_assign(BSFixedString* out, const BSFixedString& name);
-
-// Gives the name without its "_End" suffix, when it has one.  src: reasoned
-bool BGSAnimationSequencer_AnimNameFromEndEvent(void* object, BSFixedString* out)
-{
-    const char* name = BSFixedString_QString(object);
-    size_t length = strlen(name);
-    if (length > 4 && _stricmp(name + length - 4, "_End") == 0) {
-        char buffer[260];
-        size_t count = length - 4;
-        strncpy_s(buffer, count + 1, name, count);
-        BSFixedString_op_assign(out, BSFixedString(buffer));
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14016b0a0

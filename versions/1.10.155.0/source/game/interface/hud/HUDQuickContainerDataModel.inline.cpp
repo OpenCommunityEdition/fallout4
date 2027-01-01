@@ -824,16 +824,36 @@ template std::default_delete<OpenContainerMenuMessage> & std::_Unique_ptr_base<O
 template OpenContainerMenuMessage * std::unique_ptr<OpenContainerMenuMessage, std::default_delete<OpenContainerMenuMessage>>::release();
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<int> nsUIDebug::ConstructDebugStringMaker<int>(int const &);
+template nsUIDebug::DebugStringMaker<char const *> nsUIDebug::ConstructDebugStringMaker<char const *>(char const *const &);
+template nsUIDebug::DebugStringMaker<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>> nsUIDebug::ConstructDebugStringMaker<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template nsUIDebug::DebugStringMaker<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>> nsUIDebug::ConstructDebugStringMaker<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &);
+template nsUIDebug::DebugStringMaker<BSFixedStringCS> nsUIDebug::ConstructDebugStringMaker<BSFixedStringCS>(BSFixedStringCS const &);
 template bool IsSorted<unsigned short, BSTSmallArrayHeapAllocator<8>>(BSTArray<unsigned short, BSTSmallArrayHeapAllocator<8>> const &);
 template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>(nsUIDebug::OverlayEventT<HUDQuickContainerOverlay> const &);
 template OpenContainerMenuMessage & mustDerefHelper::mustDerefT<OpenContainerMenuMessage>(OpenContainerMenuMessage *, char const *);
 template TESFurniture & mustDerefHelper::mustDerefT<TESFurniture>(TESFurniture *, char const *);
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *const *);
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> **);
+template nsUIDebug::DebugStringMaker<int>::DebugStringMaker(int const &);
+template nsUIDebug::DebugStringMaker<char const *>::DebugStringMaker(char const *const &);
+template nsUIDebug::DebugStringMaker<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::DebugStringMaker(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template nsUIDebug::DebugStringMaker<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>::DebugStringMaker(BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>> const &);
+template nsUIDebug::DebugStringMaker<BSFixedStringCS>::DebugStringMaker(BSFixedStringCS const &);
 template nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::UIDebugLoggerT();
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::DebugStringMaker<int>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<char const *>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<MultiActivateManager::ButtonInfo>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<QuickContainerStateData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSUntypedPointerHandle<21, 5>>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSFixedStringCS>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<ENUM_FORM_ID>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<QuickContainerMode>::~DebugStringMaker();
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>>::~UIDebugLoggerT();
 template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *> const &) const;
 template BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDQuickContainerOverlay>> *>::operator*() const;

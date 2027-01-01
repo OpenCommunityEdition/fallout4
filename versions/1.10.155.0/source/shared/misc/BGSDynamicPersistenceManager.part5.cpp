@@ -42,18 +42,6 @@ void QueuedPromoteReferencesTask_Run(Owner_14018b710* owner)
 }
 }   // namespace f4m_14018b710
 
-// @f4 0x14018b780
-// QueuedPromoteReferencesTask::QueueMe   bgsdynamicpersistencemanager.cpp:88
-namespace f4m_14018b790 {
-extern void* DAT_1458d0888;
-void BGSDynamicPersistenceManager_QueueTask(void*, void*);
-
-void QueuedPromoteReferencesTask_QueueMe(void* apArg1)
-{
-    BGSDynamicPersistenceManager_QueueTask(DAT_1458d0888, apArg1);
-}
-}   // namespace f4m_14018b790
-
 // @f4 0x14018b7a0
 // QueuedPromoteReferencesTask::Finish   bgsdynamicpersistencemanager.cpp:61
 namespace f4m_14018b7b0 {
@@ -425,26 +413,6 @@ void LockedPointerArray::BGSDynamicPersistenceManager_RemoveTask(void* a_item)
 }
 }   // namespace f4m_14018c510
 
-// @f4 0x14018c880
-// BGSDynamicPersistenceManager::Resume   bgsdynamicpersistencemanager.cpp:563
-namespace f4m_14018c890 {
-// Reasoned: drops a reference (count at 0x20) and destroys the object with the last one.
-struct FUN_14018c890_Object
-{
-    void BGSDynamicPersistenceManager_QueuePausedTasks(); // destroys
-    void BGSDynamicPersistenceManager_Resume();
-
-    uint8_t       unk00[0x20];
-    volatile long refCount; // 0x20
-};
-
-void FUN_14018c890_Object::BGSDynamicPersistenceManager_Resume()
-{
-    if (_InterlockedDecrement(&refCount) == 0)
-        BGSDynamicPersistenceManager_QueuePausedTasks();
-}
-}   // namespace f4m_14018c890
-
 // @f4 0x14018c960
 // BGSDynamicPersistenceManager::RunQueuedTasks   bgsdynamicpersistencemanager.cpp:586
 namespace f4m_14018c970 {
@@ -810,120 +778,6 @@ void SlotPool::BSTObjectArena_ClearFront(bool releaseBlock)
     --count;
 }
 }   // namespace f4m_14018eca0
-
-// @f4 0x14018f3a0
-// BSTBTreePolicy<unsigned int,unsigned int,BSTScrapSet<unsigned int>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
-namespace f4m_14018f3b0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
-    void* m10; // +0x10
-    Object2* m18; // +0x18
-};
-
-struct Object2
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-};
-
-struct Object3
-{
-    uint8_t pad0[0x20];
-    void* m20; // +0x20
-    uint8_t pad28[0x40];
-    int m68; // +0x68
-};
-
-struct Object4
-{
-    int m0; // +0x0
-    uint8_t pad4[0x1c];
-    void* m20; // +0x20
-    void* m28; // +0x28
-    uint8_t pad30[0x38];
-    int m68; // +0x68
-};
-
-struct StackObj40
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-};
-
-struct StackObj50
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-};
-
-unsigned char BSTBTreePolicy_InsertEntry(void*, void*, void*, void*, void*, void*, void*, unsigned char);
-void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
-
-int BSTBTreePolicy_SetAtIfNotPresentImpl_2(Object* arKey, void* arValue, void* apArg1)
-{
-    char tmp;
-    StackObj50 tmp2;
-    StackObj40 tmp3;
-    int tmp4;
-    if (arKey->m10 == 0)
-    {
-        Object3* value4;
-        if (arKey->m18 != 0)
-        {
-            void* value = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
-            value4 = (Object3*)value;
-        }
-        else
-        {
-            void* result = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
-            value4 = (Object3*)result;
-        }
-        value4->m68 = 0;
-        arKey->m10 = value4;
-        value4->m20 = 0;
-    }
-    void* value5 = arKey->m10;
-    tmp2.m0 = &tmp;
-    tmp3.m8 = 0;
-    tmp4 = 0;
-    tmp2.m8 = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 1);
-    if (tmp4 != 0)
-    {
-        Object4* value9;
-        if (arKey->m18 != 0)
-        {
-            void* value7 = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
-            value9 = (Object4*)value7;
-        }
-        else
-        {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
-            value9 = (Object4*)result3;
-        }
-        value9->m68 = 1;
-        value9->m20 = value5;
-        value9->m0 = tmp3.m0;
-        value9->m28 = tmp3.m8;
-        arKey->m10 = value9;
-    }
-    arKey->m8 += tmp2.m8;
-    return result2;
-}
-}   // namespace f4m_14018f3b0
 
 // @f4 0x1429ae150
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162

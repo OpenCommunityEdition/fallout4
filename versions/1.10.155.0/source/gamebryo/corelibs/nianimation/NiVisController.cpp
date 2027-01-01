@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niboolinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niviscontroller.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -6,6 +9,8 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiVisController::NiVisController() {
 }
@@ -22,6 +27,13 @@ bool NiVisController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) const {
         pkTmp = pkTmp->GetBaseRTTI();
     } while (pkTmp);
     return false;
+}
+
+NiObject *NiVisController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiVisController *pVisController = new NiVisController;
+    NiBoolInterpController::CopyMembers(pVisController, kCloning);
+    return pVisController;
 }
 
 void NiVisController::CopyMembers(NiVisController *pDest, NiCloningProcess &kCloning) {

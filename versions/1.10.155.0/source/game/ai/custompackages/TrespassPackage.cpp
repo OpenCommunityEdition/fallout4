@@ -1,4 +1,3 @@
-#include "bscore/bstevent.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/custompackages/trespasspackage.h"
@@ -13,7 +12,14 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
-namespace Trespass { namespace { BSTEventSource<Trespass::Event> &QEventSource(); } }
+namespace Trespass { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace Trespass
 
 namespace Trespass {
 
@@ -26,8 +32,7 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 void NotifyOfTrespass(const Actor *apTrespasser) {
-    const Actor *pValue = apTrespasser;
-    QEventSource().Notify(*reinterpret_cast<const Event *>(&pValue));
+    QEventSource().Notify(Event(apTrespasser));
 }
 
 }  // namespace Trespass

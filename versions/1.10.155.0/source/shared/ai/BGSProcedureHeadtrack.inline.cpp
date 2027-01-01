@@ -25,17 +25,21 @@ class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
 #endif
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoreutils.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bscore/memorymanager.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -78,6 +82,13 @@ class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template float BSAbs<float>(float);
 template BGSPackageDataBool * BSBetaDyncast<BGSPackageDataBool *, IPackageData *>(IPackageData *);
@@ -148,6 +159,8 @@ template unsigned int BSTArray<EquippedItem, BSScrapArrayAllocator>::AddUninitia
 template unsigned int BSTArray<EquippedWeapon, BSScrapArrayAllocator>::AddUninitialized();
 template bool BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::Allocate(unsigned int, unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>, 256>::Allocate(unsigned int) const;
+template struct Emit<unsigned int (*)(), &BSGetCurrentThreadID>;
+template struct Emit<void (*)(void *, unsigned __int64, const void *, unsigned __int64), &BSmemcpy>;
 template void BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, IBSTCreator<IProcedure> const *const &);
 template IProcedure * BSTCreateFactoryManager<BSFixedString, IProcedure, 256>::Create(BSFixedString const &);
@@ -197,6 +210,7 @@ template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureHea
 template bool BGSNamedPackageData<IPackageData>::QUserFlag() const;
 template IBSTCreator<IProcedure> const *const & BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedure> const *>::QValue() const;
 template IBSTCreator<IProcedure> const *const & BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template struct Emit<float (*)(float, float), &RandomFloat>;
 template bool BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<IProcedure> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::Rehash();
@@ -211,3 +225,10 @@ template void NiTFlags<unsigned int, Actor>::SetBit(bool, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedure> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<IProcedure> const *>::SetValue(IBSTCreator<IProcedure> const *const &);
 template void BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedure> const *, ::BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<IProcedure> const *const &);
+template struct Emit<float (*)(float), &abs>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSProcedureBase::ParameterArray(); }
+void EmitCall2(BSTArrayBase::IAllocatorFunctor *p) { p->BSTArrayBase::IAllocatorFunctor::~IAllocatorFunctor(); }
+#pragma inline_depth()

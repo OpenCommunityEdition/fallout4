@@ -10,6 +10,8 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiBlendAccumTransformInterpolator.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiBlendAccumTransformInterpolator::~NiBlendAccumTransformInterpolator() {
@@ -26,7 +28,7 @@ bool NiBlendAccumTransformInterpolator::InterpolatorIsCorrectType(NiInterpolator
 }
 
 NiObject *NiBlendAccumTransformInterpolator::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 625);
     NiBlendAccumTransformInterpolator *pBlendAccumTransformInterpolator = new NiBlendAccumTransformInterpolator;
     CopyMembers(pBlendAccumTransformInterpolator, kCloning);
     return pBlendAccumTransformInterpolator;

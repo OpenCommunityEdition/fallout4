@@ -28,37 +28,6 @@ void finishLoadedObjecthclSphereShape_f(Object_141e01860* apArg1)
 }
 }   // namespace f4m_141e01860
 
-// @f4 0x141e01870
-// cleanupLoadedObjecthclSphereShape   hclsphereshapereflection.cpp:76
-namespace f4m_141e01880 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclSphereShape_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e01880
-
-// @f4 0x141e01880
-// getVtablehclSphereShape   hclsphereshapereflection.cpp:80
-namespace f4m_141e01890 {
-// src: reasoned name
-
-extern unsigned char DAT_142e8cbc8[];
-
-void* getVtablehclSphereShape_f()
-{
-    return DAT_142e8cbc8;
-}
-}   // namespace f4m_141e01890
-
 // @f4 0x141e01890
 // hclSphereShape::hclSphereShape   hclsphereshape.h:66
 namespace f4m_141e018a0 {
@@ -662,43 +631,3 @@ void hclSphereShape::getClosestPointVirtual(
 }   // namespace f4m_141e02060
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x142b0e9a0
-// `dynamic initializer for 'hclSphereShapeClass''   hclsphereshapereflection.cpp:60
-namespace f4m_142b0e9b0 {
-extern unsigned char hclSphereShape_Members[];
-extern unsigned char hclSphereShapeClass_f[];
-extern unsigned char hclShapeClass[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclSphereShapeClass()
-{
-    hkClass_ctor(hclSphereShapeClass_f, "hclSphereShape", hclShapeClass, 48, 0, 0, 0, 0, hclSphereShape_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0e9b0
-
-// @f4 0x142b0ea10
-// `dynamic initializer for 'hclSphereShapeTypeInfo''   hclsphereshapereflection.cpp:102
-namespace f4m_142b0ea20 {
-extern const char* hclSphereShapeTypeInfo_f;
-extern const char* DAT_1465733c8;
-extern void* DAT_1465733d0;
-extern void* DAT_1465733d8;
-extern void* DAT_1465733e0;
-extern unsigned __int64 DAT_1465733e8;
-void* getVtablehclSphereShape_f();
-void finishLoadedObjecthclSphereShape_f(void* apObject);
-void cleanupLoadedObjecthclSphereShape_f(void* apObject);
-
-void init_hclSphereShapeTypeInfo()
-{
-	void* pType = getVtablehclSphereShape_f();
-	hclSphereShapeTypeInfo_f = "hclSphereShape";
-	DAT_1465733c8 = "!hclSphereShape";
-	DAT_1465733d0 = finishLoadedObjecthclSphereShape_f;
-	DAT_1465733d8 = cleanupLoadedObjecthclSphereShape_f;
-	DAT_1465733e0 = pType;
-	DAT_1465733e8 = 0x30;
-}
-}   // namespace f4m_142b0ea20

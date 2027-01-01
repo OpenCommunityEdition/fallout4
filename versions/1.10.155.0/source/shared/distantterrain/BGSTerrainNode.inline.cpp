@@ -5,19 +5,29 @@ class __declspec(dllexport) BGSTerrainManager;
 class __declspec(dllexport) BGSDistantTreeBlock;
 class __declspec(dllexport) BGSTerrainNode;
 class __declspec(dllexport) TESWorldSpace;
+class __declspec(dllexport) BGSTerrainChunk;
+class __declspec(dllexport) PlayerRegionState;
 
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/scrapheap.h"
+#include "bsmain/bsmultiboundnode.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourceentryqueue.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsresource/bsresourceutil.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/playerregionstate.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/distantterrain/bgsterrainnode.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesworldspace.h"
 

@@ -1,3 +1,5 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/niblendcolorinterpolator.h"
@@ -8,6 +10,8 @@
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiColorExtraDataController::NiColorExtraDataController(const BSFixedString &kColorExtraDataName) : NiExtraDataController(kColorExtraDataName) {
 }
@@ -23,6 +27,13 @@ NiBlendInterpolator *NiColorExtraDataController::CreateBlendInterpolator(unsigne
 
 bool NiColorExtraDataController::InterpolatorIsCorrectType(NiInterpolator *pkInterpolator, unsigned short usIndex) const {
     return pkInterpolator->IsColorAValueSupported();
+}
+
+NiObject *NiColorExtraDataController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiColorExtraDataController *pColorExtraDataController = new NiColorExtraDataController;
+    NiExtraDataController::CopyMembers(pColorExtraDataController, kCloning);
+    return pColorExtraDataController;
 }
 
 void NiColorExtraDataController::CopyMembers(NiColorExtraDataController *pkDest, NiCloningProcess &kCloning) {

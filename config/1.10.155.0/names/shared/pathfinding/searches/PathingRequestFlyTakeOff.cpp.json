@@ -3,7 +3,6 @@
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?AutoRegisterSmartPtrDerivedPathingType_ctor@f4m_142a66410@@YAXPEAXH@Z": "??0?$AutoRegisterSmartPtrDerivedPathingType@VPathingRequestFlyTakeOff@@VBSPathingRequest@@$0EA@@@QEAA@I@Z",
 "?BSCRC32_GenerateCRC@f4m_140796140@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
-"?BSCRC32_GenerateCRC@f4m_140796180@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSCRC32_GenerateCRC@f4m_142a66410@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSTDerivedCreator_Create@f4m_140796540@@YAPEAUResult1@1@XZ": "?Create@?$BSTDerivedCreator@VPathingRequestFlyTakeOff@@VBSPathingRequest@@@@UEBAPEAVBSPathingRequest@@XZ",
 "?DAT_142c69d18@f4m_142bbe580@@3DA": "??_7?$IBSTCreator@VBSPathingRequest@@@@6B@",
@@ -13,14 +12,12 @@
 "?DAT_145a075c0@f4m_142a66410@@3PAEA": "?autoRegisterPathingRequestFlyTakeOff@?A0x418c8500@@3U?$AutoRegisterSmartPtrDerivedPathingType@VPathingRequestFlyTakeOff@@VBSPathingRequest@@$0EA@@@A",
 "?DAT_145a075c0@f4m_142bbe580@@3PEAXEA": "?autoRegisterPathingRequestFlyTakeOff@?A0x418c8500@@3U?$AutoRegisterSmartPtrDerivedPathingType@VPathingRequestFlyTakeOff@@VBSPathingRequest@@$0EA@@@A",
 "?MemoryManager_UpdateInitState@f4m_140796540@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PathingRequestFlyTakeOff_GetClassType@f4m_140796180@@YAHXZ": "?GetClassType@PathingRequestFlyTakeOff@@SAIXZ",
 "?PathingRequestFlyTakeOff_GetType@f4m_140796140@@YAHXZ": "?GetType@PathingRequestFlyTakeOff@@UEBAIXZ",
 "?PathingRequestFly_ctor@f4m_140796540@@YAXPEAUResult1@1@@Z": "??0PathingRequestFly@@QEAA@XZ",
 "?atexit_f@f4m_142a66410@@YAXP6AXXZ@Z": "atexit",
 "?destroy_autoRegisterPathingRequestFlyTakeOff@f4m_142a66410@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathingRequestFlyTakeOff''",
 "?destroy_autoRegisterPathingRequestFlyTakeOff@f4m_142bbe580@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathingRequestFlyTakeOff''",
 "?icrc@f4m_140796140@@3HA": "icrc",
-"?icrc@f4m_140796180@@3HA": "icrc",
 "?icrc@f4m_142a66410@@3HA": "icrc",
 "?init_autoRegisterPathingRequestFlyTakeOff@f4m_142a66410@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'autoRegisterPathingRequestFlyTakeOff''"
 }

@@ -8,44 +8,6 @@
 #include <new>
 #include "BSFixedString.h"
 
-// @f4 0x141cf7a50
-// BSBezierCurve::BSBezierCurve   bsbeziercurve.cpp:48
-namespace f4m_141cf7a60 {
-// addr: 0x141cf7a60
-// src: reasoned from BSTArray pair layout and callee store widths;
-//      byte-identical twin of verified 0x140124340
-
-extern void BSTArrayBase_ctor(BSTArrayBase* self);
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
-
-struct ArrayPairMember141cf7a60
-{
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase          base;
-
-    void Init()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-struct PairedArrays141cf7a60
-{
-    ArrayPairMember141cf7a60 first;
-    ArrayPairMember141cf7a60 second;
-
-    PairedArrays141cf7a60* BSBezierCurve_ctor();
-};
-
-PairedArrays141cf7a60* PairedArrays141cf7a60::BSBezierCurve_ctor()
-{
-    first.Init();
-    second.Init();
-    return this;
-}
-}   // namespace f4m_141cf7a60
-
 // @f4 0x141cf7aa0
 // BSBezierCurve::GenerateCurve   bsbeziercurve.cpp:147
 namespace f4m_141cf7ab0 {

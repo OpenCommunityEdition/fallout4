@@ -1,5 +1,6 @@
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bstarray.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementquerypathingstate.h"
@@ -12,6 +13,9 @@
 #include "bspathfinding/movementupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
 
 void IMovementPathManagerAgent::AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest,
                                                          BSTSmartPointerIntrusiveRefCount> &arTSmartPointer) {}
@@ -66,6 +70,14 @@ void MovementPathManagerArbiter::UnregisterWithController() {
     }
 }
 
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementPathManagerArbiter::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
+
 void MovementPathManagerArbiter::UpdateSmallDelta(MovementUpdateDataSmallDelta &arUpdateData) {
     Update(arUpdateData.QPathManagerUpdateData());
 }
@@ -76,6 +88,13 @@ void MovementPathManagerArbiter::UpdateLargeDelta(MovementUpdateDataLargeDelta &
 
 void MovementPathManagerArbiter::ForcePathFailure() {
     ClearPath(true);
+}
+
+void MovementPathManagerArbiter::RemoveAllAgents() {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(Lock);
+    pAgentsA.Clear();
+    if (&Lock)
+        ;
 }
 
 IMovementQueryPathingState::PATHING_STATE MovementPathManagerArbiter::GetCurrentPathingState() const {

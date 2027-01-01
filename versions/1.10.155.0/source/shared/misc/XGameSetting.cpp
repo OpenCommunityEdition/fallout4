@@ -18,6 +18,10 @@ bool GameSettingCollection::ReadSetting(Setting &arSetting) {
     return RWPolicy.pRead(static_cast<TESFile *>(pHandle), arSetting);
 }
 
+bool GameSettingCollection::Open(bool abValue) {
+    return pHandle != 0;
+}
+
 bool GameSettingCollection::Close() {
     pHandle = 0;
     return true;

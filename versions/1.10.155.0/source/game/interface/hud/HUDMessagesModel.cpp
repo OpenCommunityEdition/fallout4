@@ -1,5 +1,6 @@
 #include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
 #include "bscore/bstobjectarena.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/ui.h"
@@ -7,10 +8,26 @@
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmessagesmodel.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/hud/scopedhudinventorychangemessagehelper.h"
 
 namespace InterfaceStrings { const BSFixedString &QConsole(); }
 
 SettingT<INISettingCollection> bShowHUDMessages("bShowHUDMessages:Interface", true);
+
+HUDMessagesModel::~HUDMessagesModel() {
+    BSTGlobalEvent::EventSource<HUDModeEvent> *source = &BSTGlobalEvent::EventSource<HUDModeEvent>::QInstance();
+    if (source)
+        source->UnregisterSink(this);
+    BSTGlobalEvent::EventSource<ClearHUDMessagesEvent> *pEventSource = &BSTGlobalEvent::EventSource<ClearHUDMessagesEvent>::QInstance();
+    if (pEventSource)
+        pEventSource->UnregisterSink(this);
+    BSTGlobalEvent::EventSource<ShowHUDMessageEvent> *otherSource = &BSTGlobalEvent::EventSource<ShowHUDMessageEvent>::QInstance();
+    if (otherSource)
+        otherSource->UnregisterSink(this);
+    BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent> *newSource = &BSTGlobalEvent::EventSource<HUDInventoryChangeMessageEvent>::QInstance();
+    if (newSource)
+        newSource->UnregisterSink(this);
+}
 
 void HUDMessagesModel::UpdateHUDModel() {
     const bool showingQuestVaultBoy = QuestVaultBoySwfName.CopyEventData(CopyEventDataAction::CLEAR_EVENT_RECEIVED_FLAG).QHasValue();

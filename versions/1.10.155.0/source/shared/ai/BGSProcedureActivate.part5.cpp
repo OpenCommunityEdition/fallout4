@@ -2049,32 +2049,6 @@ void Object_1406c7f50::BSPathingSolution_MakeSplineForNodes(uint32_t index, void
 }
 }   // namespace f4m_1406c7f50
 
-// @f4 0x1406c8050
-// QValidLocation   iaiworldlocation.h:74
-namespace f4m_1406c8060 {
-// src: reasoned name - null-checked virtual predicate dispatch at vtable slot 0x98
-
-struct CBlkPredicate;
-
-struct CBlkPredicateVtbl
-{
-    char pad_0x00[0x98];
-    bool (__fastcall *test)(CBlkPredicate *);
-};
-
-struct CBlkPredicate
-{
-    CBlkPredicateVtbl *vtable;
-};
-
-bool QValidLocation_f(CBlkPredicate *obj)
-{
-    if (obj != nullptr && obj->vtable->test(obj))
-        return true;
-    return false;
-}
-}   // namespace f4m_1406c8060
-
 // @f4 0x1406c8140
 // BSPathingRequest::SetGoalHeightFixed   bspathingrequest.h:207
 namespace f4m_1406c8150 {

@@ -3,68 +3,6 @@
 #include "BSFixedString.h"
 #include <cstring>
 
-// @f4 0x140be9ca0
-// VignetteMenu::VignetteMenu   vignettemenu.cpp:30
-namespace f4m_140be9cb0 {
-class __declspec(novtable) SWFToCodeFunctionHandler {
-public:
-    virtual void RegisterFunctions() = 0;
-private:
-    void* handler;
-};
-
-class __declspec(novtable) BSInputEventUser {
-public:
-    virtual void ProcessInput() = 0;
-private:
-    void* inputControl;
-};
-
-class Movie;
-class DisplayObject;
-
-class __declspec(novtable) MenuBase_FUN_140b324e0 : public SWFToCodeFunctionHandler, public BSInputEventUser {
-protected:
-    MenuBase_FUN_140b324e0() throw();
-
-    unsigned char inheritedState[0x20];
-    Movie* movie;                       // 0x40
-    unsigned char movieState[0x10];
-    uint32_t menuFlags;                 // 0x58
-    unsigned char pad5c[8];
-    uint8_t field64;                    // 0x64
-    unsigned char pad65[3];
-    uint32_t field68;                   // 0x68
-    unsigned char pad6c[4];
-    BSTArrayHeapAllocator displaysStorage;
-    BSTArrayBase displaysEntries;
-    DisplayObject* root;
-    unsigned char rootState[0x50];
-};
-
-extern void* DAT_1458de410;
-void BSScaleformManager_LoadMovie(void* manager, MenuBase_FUN_140b324e0*, Movie**, const char*, const char*, int, float);
-
-class VignetteMenu : public MenuBase_FUN_140b324e0 {
-public:
-    VignetteMenu();
-    virtual void RegisterFunctions();
-    virtual void ProcessInput();
-
-private:
-    uint8_t active;                     // 0xe0
-};
-
-VignetteMenu::VignetteMenu()
-    : active(0)
-{
-    menuFlags |= 0x800;
-    field68 = 0x22;
-    field64 = 3;
-    BSScaleformManager_LoadMovie(DAT_1458de410, this, &movie, "VignetteMenu", "root1.VignetteClipInstance", 2, 0.0f);
-}
-}   // namespace f4m_140be9cb0
-
 // @f4 0x140be9d50
 // VignetteMenu::ProcessMessage   vignettemenu.cpp:45
 namespace f4m_140be9d60 {

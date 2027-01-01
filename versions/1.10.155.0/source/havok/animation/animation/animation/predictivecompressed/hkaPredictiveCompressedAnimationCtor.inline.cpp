@@ -80,6 +80,7 @@ template int hkArrayBase<hkArray<short, hkContainerTempAllocator>>::getCapacity(
 template int hkArrayBase<hkEnum<hkaPredictiveCompressedAnimation::StorageClass, int>>::getCapacity() const;
 template struct Emit<unsigned int (hkaPredictiveCompressedAnimation::CompressionParams::*)(int) const, &hkaPredictiveCompressedAnimation::CompressionParams::getFloatTrackPaletteIndex>;
 template struct Emit<unsigned int (hkaPredictiveCompressedAnimation::CompressionParams::*)(int) const, &hkaPredictiveCompressedAnimation::CompressionParams::getTransformTrackPaletteIndex>;
+template struct Emit<unsigned int (*)(int), &hkBitmask>;
 template void hkArray<float, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
 template void hkArray<short, hkContainerTempAllocator>::pushBack(short const &);
 template void hkArray<hkArray<short, hkContainerTempAllocator>, hkContainerTempAllocator>::setSize(int);

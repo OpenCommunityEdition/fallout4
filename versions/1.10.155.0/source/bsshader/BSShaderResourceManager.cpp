@@ -27,6 +27,10 @@ namespace BSGraphics { namespace Utility { BSLines *CreateLineShape(unsigned int
 namespace BSGraphics { namespace Utility { BSDynamicLines *CreateDynamicLineShape(unsigned int, unsigned int, unsigned short *, unsigned int, NiPoint3 *, NiPoint2 *, NiColorA *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, unsigned char *, NiColorA *, NiColorA *, float *); } }
 namespace BSGraphics { namespace Utility { bool FindIntersectionsTriShapeFastPath(const NiPoint3 &, const NiPoint3 &, NiPick &, BSTriShape *); } }
 
+#ifdef BETAVERSION
+namespace BSGraphics { namespace Utility { void ConvertNiGeometryToBSGeometry(NiAVObject *, bool); } }
+#endif
+
 void *BSShaderResourceManager::CreateTriShape(NiStream &kStream, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount,
                                               unsigned int auiIndexCount, char *&apDynData) {
     return BSGraphics::gRenderer.CreateTriShape(kStream, auiVertexDesc, auiVertexCount, auiIndexCount, apDynData);
@@ -77,6 +81,12 @@ void BSShaderResourceManager::IncRefDynamicTriShape(void *apRendererData) {
 void BSShaderResourceManager::DecRefDynamicTriShape(void *apRendererData) {
     BSGraphics::gRenderer.DecRef(static_cast<BSGraphics::DynamicTriShape *>(apRendererData));
 }
+
+#ifdef BETAVERSION
+void BSShaderResourceManager::ConvertNiGeometry(NiAVObject *apRoot, bool abFacegen) {
+    BSGraphics::Utility::ConvertNiGeometryToBSGeometry(apRoot, abFacegen);
+}
+#endif
 
 void BSShaderResourceManager::ApplyMaterials(NiAVObject *apRoot) {
     BSShaderData::ApplyMaterials(apRoot);

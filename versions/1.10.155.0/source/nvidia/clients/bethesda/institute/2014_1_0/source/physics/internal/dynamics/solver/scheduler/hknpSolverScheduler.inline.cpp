@@ -24,6 +24,7 @@ class __declspec(dllexport) hknpCsJacGridSchedulerInfo;
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/common/base/types/hkhandle.h"
+#include "havok/physics/physics/dynamics/solver/hknpsolverutil.h"
 #include "havok/source/common/base/types/hkhandle.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.

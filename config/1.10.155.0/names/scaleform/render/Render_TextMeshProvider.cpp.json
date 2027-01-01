@@ -263,7 +263,6 @@
 "?Scaleform_RefCountImpl_AddRef@f4m_14246f020@@YAXPEAVFont@Render@Scaleform@1@@Z": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountImpl_Release@f4m_142c01c00@@YAXPEAX@Z": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_Render_calcMiter@f4m_142469040@@YAXUCornerVertex@Render@Scaleform@1@00MPEAM1@Z": "Scaleform::Render::calcMiter<Scaleform::Render::CornerVertex>",
-"?TextMeshProvider_VertexCountType_ctor@ValuePair_1424697b0@f4m_1424697b0@@QEAAPEAU12@XZ": "??0VertexCountType@TextMeshProvider@Render@Scaleform@@QEAA@XZ",
 "?addLayer@TextMeshProvider@Render@Scaleform@f4m_14246e2c0@@AEAAXAEAUTmpTextStorage@234@W4TextLayerType@234@II@Z": "?addLayer@TextMeshProvider@Render@Scaleform@@AEAAXAEAUTmpTextStorage@23@W4TextLayerType@23@II@Z",
 "?addMask@TextMeshProvider@Render@Scaleform@f4m_14246e690@@QEAAXAEAUTmpTextStorage@234@@Z": "?addMask@TextMeshProvider@Render@Scaleform@@AEAAXAEAUTmpTextStorage@23@@Z",
 "?addRasterGlyph@TextMeshProvider@Render@Scaleform@f4m_14246e780@@QEAAXAEAUTmpTextStorage@234@W4TextLayerType@234@AEAUGlyphRunData@234@IPEAUGlyphNode@234@M_NM@Z": "?addRasterGlyph@TextMeshProvider@Render@Scaleform@@AEAAXAEAUTmpTextStorage@23@W4TextLayerType@23@AEAUGlyphRunData@23@KPEAUGlyphNode@23@M_NM@Z",

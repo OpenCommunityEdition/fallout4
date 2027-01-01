@@ -219,7 +219,6 @@
 "?QInstanceS_2_destroy_Instance@f4m_142a60180@@YAXXZ": "??__FInstance@?1??QInstanceS@?$BGSPackageDataTypeCheck@VIPackageDataAIWorldLocationHandle@@VBGSPackageDataLocation@@@@SAPEBV1@XZ@YAXXZ",
 "?QInstanceS_2_destroy_Instance_2@f4m_142a60180@@YAXXZ": "??__FInstance@?1??QInstanceS@?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@SAPEBV1@XZ@YAXXZ",
 "?RegisterProcedureTravelFactory@f4m_140702510@@YAXXZ": "?InitSDM@BGSProcedureTravel@@SAXXZ",
-"?ResetTravel@BGSProcedureTravelExecState@f4m_1407026c0@@QEAAXXZ": "?RecycleChildren@BGSProcedureTravelExecState@@UEAAXXZ",
 "?SaveGame@BGSProcedureTravelExecState@f4m_140702830@@UEAAXPEAVBGSSaveFormBuffer@2@PEAVCustomActorPackageData@2@@Z": "?SaveGame@BGSProcedureTravelExecState@@UEAAXPEAVBGSSaveFormBuffer@@PEAVCustomActorPackageData@@@Z",
 "?SaveString@BGSSaveGameBuffer@f4m_140702830@@QEAAXPEBDI@Z": "?SaveString@BGSSaveGameBuffer@@QEAAXPEBDI@Z",
 "?SetInitialLocation@BGSVisitProceduresInitActorLocation@f4m_140702380@@QEAAXPEBVIAIWorldLocation@2@@Z": "?SetInitialLocation@BGSVisitProceduresInitActorLocation@@QEAAXPEBVIAIWorldLocation@@@Z",

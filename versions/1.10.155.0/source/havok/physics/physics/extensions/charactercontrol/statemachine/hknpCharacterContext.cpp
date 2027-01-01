@@ -1,8 +1,13 @@
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharactercontext.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstate.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/statemachine/hknpcharacterstatemanager.h"
+
+hknpCharacterContext::~hknpCharacterContext() {
+    m_stateManager->removeReference();
+}
 
 hknpCharacterState::hknpCharacterStateType hknpCharacterContext::getState() const {
     return m_currentState;

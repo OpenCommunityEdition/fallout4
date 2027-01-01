@@ -156,31 +156,6 @@ bool hkFileSystem::Iterator::nameAcceptable(const char* name, const char* wildca
 }
 }   // namespace f4m_1416de7d0
 
-// @f4 0x1416debe0
-// hkFileSystem::Entry::Entry   hkfilesystem.h:98
-namespace f4m_1416debf0 {
-struct Container_1416debf0
-{
-    void* unk00;                     
-    uint64_t unk08;                  
-    void* unk10;                     
-    int64_t unk18;                   
-    uint32_t unk20;                  
-};
-
-void hkStringPtr_ctor_2(void* self);
-
-Container_1416debf0* hkFileSystem_Entry_ctor_2(Container_1416debf0* self)
-{
-    self->unk00 = 0;
-    hkStringPtr_ctor_2(&self->unk08);
-    self->unk10 = 0;
-    self->unk18 = -1;
-    self->unk20 = 0;
-    return self;
-}
-}   // namespace f4m_1416debf0
-
 // @f4 0x1416ded00
 // hkFileSystem::Iterator::~Iterator
 namespace f4m_1416ded10 {

@@ -27,7 +27,6 @@
 "?BSMultiTargetTreadTransfController_AddInterpolatorTarget@Pool_141c1abc0@f4m_141c1abc0@@QEAAGPEAUTarget_141c1abc0@2@G_K@Z": "?AddInterpolatorTarget@BSMultiTargetTreadTransfController@@QEAAGPEAVNiAVObject@@GPEAULinkInfo@BSTreadTransfInterpolator@@@Z",
 "?BSMultiTargetTreadTransfController_CreateClone@f4m_141c1a840@@YAPEAVBSMultiTargetTreadTransfController@1@PEAV21@PEAVNiObjectCopyInfo@1@@Z": "?CreateClone@BSMultiTargetTreadTransfController@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?BSMultiTargetTreadTransfController_GetInterpolatorIndex@NamedObjectTable@f4m_141c1af60@@QEBAGPEBD@Z": "?GetInterpolatorIndex@BSMultiTargetTreadTransfController@@UEBAGPEBD@Z",
-"?BSMultiTargetTreadTransfController_LinkAVObj_ctor@f4m_141c1b460@@YAPEAUObject@1@PEAU21@@Z": "??0LinkAVObj@BSMultiTargetTreadTransfController@@QEAA@XZ",
 "?BSMultiTargetTreadTransfController_SetInterpolatorTarget@f4m_141c1ab00@@YAXPEAUObject@1@GPEAUSource@1@GPEAX@Z": "?SetInterpolatorTarget@BSMultiTargetTreadTransfController@@QEAAXGPEAVNiAVObject@@GPEAULinkInfo@BSTreadTransfInterpolator@@@Z",
 "?BSMultiTargetTreadTransfController_SetInterpolatorTarget_2@f4m_141c1ab50@@YAX_K00@Z": "?SetInterpolatorTarget@BSMultiTargetTreadTransfController@@QEAAXGPEAVNiAVObject@@@Z",
 "?BSMultiTargetTreadTransfController_Update@BSMultiTargetTreadTransfController@f4m_141c1ac70@@QEAAXAEBM@Z": "?Update@BSMultiTargetTreadTransfController@@UEAAXAEAVNiUpdateData@@@Z",

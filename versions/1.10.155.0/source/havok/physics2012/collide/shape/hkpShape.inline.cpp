@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpShapeRayCastInput;
 class __declspec(dllexport) hkFourTransposedPointsf;
 class __declspec(dllexport) hkVector4fComparison;
 class __declspec(dllexport) hkVector4f;

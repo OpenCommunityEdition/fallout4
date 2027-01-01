@@ -13,6 +13,7 @@ class __declspec(dllexport) TESHealthForm;
 class __declspec(dllexport) TESWeightForm;
 
 #include <memory>
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -145,6 +146,7 @@ template unsigned int BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::Shared
 template unsigned int BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm *, TESForm *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template struct Emit<unsigned short (*)(unsigned short, unsigned short), &BSMIN>;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
 template void BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, TESForm *, BSTDefaultScatterTable<BSFixedString, TESForm *>>>::Clear(bool);
@@ -257,3 +259,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, TESForm
 template void BSTScatterTableDefaultKVStorage<BSFixedString, TESForm *>::SetValue(TESForm *const &);
 template void BSTScatterTableEntry<BSFixedString, TESForm *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESForm *const &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0) { ::new (p) TESForm::AllFormsByEditorID(a0); }
+void EmitCall2(TESForm::AllFormsByEditorID *p) { p->TESForm::AllFormsByEditorID::~AllFormsByEditorID(); }
+#pragma inline_depth()

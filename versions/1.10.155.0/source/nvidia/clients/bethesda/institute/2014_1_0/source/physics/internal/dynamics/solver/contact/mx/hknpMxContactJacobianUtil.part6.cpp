@@ -39,22 +39,6 @@ void hknpMxContactJacobianUtil_disableContacts(int64_t argument1,int argument2)
 }
 }   // namespace f4m_141997cb0
 
-// @f4 0x141997ce0
-// hknpMxContactJacobianUtil::setMaxFrictionImpulse   hknpmxcontactjacobianutil.cpp:120
-namespace f4m_141997cf0 {
-struct Object_141997cf0
-{
-    uint8_t unk00[0xfc];   
-    float value;           
-};
-
-void hknpMxContactJacobianUtil_setMaxFrictionImpulse(uint8_t* base, int index, float value)
-{
-    Object_141997cf0* entry = (Object_141997cf0*)(base + (int64_t)index * 0x70);
-    entry->value = value;
-}
-}   // namespace f4m_141997cf0
-
 // @f4 0x141997d00
 // hknpMxContactJacobianUtil::scaleEffectiveMass   hknpmxcontactjacobianutil.cpp:29
 namespace f4m_141997d10 {

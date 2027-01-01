@@ -228,47 +228,6 @@ ConstructedObject* CombatBehaviorTreeRootNode_ctor(ConstructedObject* object)
 }
 }   // namespace f4m_1410c9bf0
 
-// @f4 0x1410c9c10
-// CombatBehaviorTree::TreeBuilder::TreeBuilder   combatbehaviortree.h:33
-namespace f4m_1410c9c20 {
-struct Object;
-struct Elem1_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Elem1_0
-{
-	unsigned __int64 u0;
-};
-
-void BSTArrayHeapAllocator_ctor();
-void BSTArrayBase_ctor(void*);
-
-Object* CombatBehaviorTree_TreeBuilder_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	BSTArrayHeapAllocator_ctor();
-	BSTArrayBase_ctor(&apThis->k10);
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r2 = apThis->k10.AddUninitialized(kLocalm18, v0, 8);
-	if ((unsigned int)r2 != 0xffffffff)
-	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r2)];
-	if (!v1)
-	{
-	return apThis;
-	}
-	v1->u0 = auiArg1;
-	return apThis;
-	}
-	return apThis;
-}
-}   // namespace f4m_1410c9c20
-
 // @f4 0x1410c9d50
 // CombatBehaviorTreeRootNode::`scalar deleting destructor'
 namespace f4m_1410c9d60 {

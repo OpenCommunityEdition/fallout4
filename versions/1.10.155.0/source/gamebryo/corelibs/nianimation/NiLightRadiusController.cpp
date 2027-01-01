@@ -1,4 +1,7 @@
 #include <intrin.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilightradiuscontroller.h"
@@ -13,6 +16,15 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiObject *NiLightRadiusController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiLightRadiusController *pLightRadiusController = new NiLightRadiusController;
+    NiFloatInterpController::CopyMembers(pLightRadiusController, kCloning);
+    return pLightRadiusController;
+}
 
 namespace CreateNS_NiLightRadiusController {
 

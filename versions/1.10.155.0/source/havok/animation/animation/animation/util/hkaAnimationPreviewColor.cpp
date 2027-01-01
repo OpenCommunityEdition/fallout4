@@ -5,3 +5,7 @@
 hkaAnimationPreviewColorContainer::hkaAnimationPreviewColorContainer() {}
 
 hkaAnimationPreviewColorContainer::~hkaAnimationPreviewColorContainer() {}
+
+void hkaAnimationPreviewColorContainer::newPreviewColor(unsigned int auiValue) {
+    m_previewColor.pushBack(auiValue);
+}

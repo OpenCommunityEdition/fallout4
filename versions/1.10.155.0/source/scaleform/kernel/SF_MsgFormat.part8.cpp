@@ -4,28 +4,6 @@
 #include <stdlib.h>
 #include <stddef.h>
 
-// @f4 0x1421b5360
-// Scaleform::FormatterFactory::Args::Args   sf_msgformat.h:874
-namespace f4m_1421b5370 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-
-Object* FormatterFactory_Args_ctor(Object* apArg1, void* apArg2, void* apArg3, void* apArg4)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3;
-    apArg1->m10 = apArg4;
-    return apArg1;
-}
-}   // namespace f4m_1421b5370
-
 // @f4 0x1421b5370
 // Scaleform::BoolFormatter::BoolFormatter   sf_msgformat.cpp:319
 namespace f4m_1421b5380 {
@@ -1680,27 +1658,6 @@ Object1421b5e20_1421b5e20* Scaleform_SwitchFormatter_ctor(Object1421b5e20_1421b5
 }
 }   // namespace f4m_1421b5e20
 
-// @f4 0x1421b5e50
-// Scaleform::FmtResource::TAttrs::TAttrs   sf_msgformat.h:67
-namespace f4m_1421b5e60 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-};
-
-
-Object* FmtResource_TAttrs_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    apArg1->m8 = 0;
-    return apArg1;
-}
-}   // namespace f4m_1421b5e60
-
 // @f4 0x1421b5e60
 // Scaleform::ResourceFormatter::ValueType::ValueType   sf_msgformat.cpp:1416
 namespace f4m_1421b5e70 {
@@ -1770,36 +1727,6 @@ Scaleform::ResourceFormatter::ValueType::ValueType(int rc, Scaleform::ResoucePro
     Resource.unk00 = (uint64_t)rc;
 }
 }   // namespace f4m_1421b5e90
-
-// @f4 0x1421b5f10
-// Scaleform::MsgFormat::fmt_record::fmt_record   sf_msgformat.h:1080
-namespace f4m_1421b5f20 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    int m0; // +0x0
-    uint8_t pad4[0x4];
-    void* m8; // +0x8
-    void* m10; // +0x10
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-
-Object* MsgFormat_fmt_record_ctor(Object* apArg1, int apArg2, Object2* apArg3)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m8 = apArg3->m0;
-    apArg1->m10 = apArg3->m8;
-    return apArg1;
-}
-}   // namespace f4m_1421b5f20
 
 // @f4 0x1421b6230
 // Scaleform::SwitchFormatter::~SwitchFormatter

@@ -88,24 +88,3 @@ float BGSAIWorldLocationPrimitive::GetOuterBoundRadius() const
     return 0.0f;
 }
 }   // namespace f4m_140008ff0
-
-// @f4 0x14000afa0
-// NiSqrt   nimath.inl:122
-namespace f4m_14000afa0 {
-// Square root of a float.
-float NiSqrt(float value)
-{
-    return sqrtf(value);
-}
-}   // namespace f4m_14000afa0
-
-// @f4 0x14000b210
-// sqrt   math.h:541
-namespace f4m_14000b210 {
-// sqrt_f: square root of a single-precision value (src: reasoned from sqrtss in disasm).
-// Plain leaf: sqrtss xmm0, xmm0; ret.
-float sqrt_f(float value)
-{
-    return sqrtf(value);
-}
-}   // namespace f4m_14000b210

@@ -1,29 +1,33 @@
+#include <intrin.h>
+#include "bscore/bsassert.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstsmallindexscattertable.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
+#include "bscore/win32/bscoremath_win32.inl"
 #include "bsresource/bsresourcearchive2.h"
 #include "bsresource/bsresourcearchive2.local.h"
 #include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcesdirectory.h"
 #include "bsresource/bsresourcestream.h"
+#include "bsresource/bsresourcestreambase.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
+#include "sdk/zlib/zlib127/zlib.h"
 
+#undef BS_FILE
+#define BS_FILE "BSResourceArchive2.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSResource { namespace Archive2 {
 
-DataReader::DataLoader::DataLoader(unsigned __int64 aInitialPosition) : Buffer(0x100000, 8) {
-    spStream = 0;
-    InitialPosition = aInitialPosition;
-    Position = aInitialPosition;
-    IOBufferPos = 0;
-    IOBufferEnd = 0;
-}
+DataReader::DataLoader::DataLoader(unsigned __int64 aInitialPosition) : Buffer(0x100000, 8), InitialPosition(aInitialPosition),
+                                   Position(aInitialPosition), IOBufferPos(0), IOBufferEnd(0) {}
 
 DataReader::DataLoader::~DataLoader() {}
 
@@ -42,6 +46,30 @@ unsigned int DataReader::StringLoader::QTotalStrings() const {
     return TotalStrings;
 }
 
+}}  // namespace BSResource::Archive2
+
+BSResource::ErrorCode BSResource::Archive2::DataReader::StringLoader::NextString(const BSTSmartPointer<BSResource::Stream> &arspStream) {
+    ErrorCode eresult = EC_NONE;
+    unsigned short zero = 0;
+    if (NextStringIndex < TotalStrings) {
+        eresult = GetData(arspStream, &CurrentStringLength, 2);
+        if (!eresult) {
+            eresult = GetData(arspStream, CurrentString, CurrentStringLength);
+            if (eresult)
+                CurrentStringLength = zero;
+        } else {
+            CurrentStringLength = zero;
+        }
+        ++NextStringIndex;
+    } else {
+        CurrentStringLength = zero;
+    }
+    CurrentString[CurrentStringLength] = zero;
+    return eresult;
+}
+
+namespace BSResource { namespace Archive2 {
+
 unsigned int DataReader::StringLoader::QCurrentStringLength() const {
     return CurrentStringLength;
 }
@@ -55,6 +83,7 @@ BSALoader::~BSALoader() {}
 DataReader::~DataReader() {}
 
 ErrorCode DataReader::GetData(void *apBuffer, unsigned __int64 aSize) const {
+    BSASSERT(387, pDataLoader != 0, "Should have data loader.");
     return pDataLoader->GetData(spStream, apBuffer, aSize);
 }
 
@@ -107,10 +136,25 @@ Index::Pager::Pager(unsigned int aPageCount) : BSBTreeFile::MemoryPager(aPageCou
 
 Index::Pager::~Pager() {}
 
+}}  // namespace BSResource::Archive2
+
+BSResource::Archive2::Index::Index(BSResource::Archive2::Index::Pager *apPager) : NameTable(512), DataFileCount(0), Tr(apPager) {
+}
+
+namespace BSResource { namespace Archive2 {
+
 bool Index::CursorGoto(BSBTreeFile::BPTree<Index::Pager, BSBTreeFile::PGFSEDL<Index::Entry, ID, 4096>, 16>::Cursor &arCursor,
                        const ID &arID) const {
     return Tr.CursorGoto(arCursor, arID);
 }
+
+}}  // namespace BSResource::Archive2
+
+bool BSResource::Archive2::Index::CursorGetAt(BSResource::Archive2::Index::CursorWithEntry &arCursor) const {
+    return Tr.CursorGetAt(arCursor, arCursor.E);
+}
+
+namespace BSResource { namespace Archive2 {
 
 bool Index::CursorNext(Index::CursorWithEntry &arCursor) const {
     return Tr.CursorNext(arCursor, arCursor.E);
@@ -131,6 +175,30 @@ void Index::CursorRelease(Index::CursorWithEntry &arCursor) {
 unsigned int Index::QDataFileCount() const {
     return DataFileCount;
 }
+
+}}  // namespace BSResource::Archive2
+
+unsigned int BSResource::Archive2::Index::GetDataFileIndex(const BSResource::ID &aID) {
+    unsigned int result = NameTable.GetFirst(aID.QFile());
+    unsigned int chain = DataFileCount;
+    if (BSTSmallIndexScatterTableUtil::QValidIndex(result)) {
+        unsigned int index = result >> 16;
+        if (DataFileNameIDA[index] == aID) {
+            chain = index;
+        } else {
+            unsigned int uiNotFound = DataFileCount;
+            while (chain == uiNotFound && BSTSmallIndexScatterTableUtil::QValidNext(result)) {
+                result = NameTable.GetNext(result);
+                unsigned int uiFile = result >> 16;
+                if (DataFileNameIDA[uiFile] == aID)
+                    chain = uiFile;
+            }
+        }
+    }
+    return chain;
+}
+
+namespace BSResource { namespace Archive2 {
 
 void Index::LockForRead() {
     Lock.LockForRead();
@@ -159,7 +227,7 @@ Manager::MemoryCacheLocation::~MemoryCacheLocation() {}
 AsyncReaderStream::~AsyncReaderStream() {}
 
 void AsyncReaderStream::DoClone(BSTSmartPointer<AsyncStream, BSTSmartPointerIntrusiveRefCount> &arspResult) const {
-    AutoMemContext memContext(MC_FILE_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_FILE_SYSTEM, true, BS_FILE, 1236);
     arspResult = new AsyncReaderStream(*this);
 }
 
@@ -171,6 +239,23 @@ ErrorCode AsyncReaderStream::DoTruncate(unsigned __int64 aiValue) const {
     return EC_UNSUPPORTED;
 }
 
+}}  // namespace BSResource::Archive2
+
+BSResource::ErrorCode BSResource::Archive2::AsyncReaderStream::DoWait(unsigned __int64 &arTransferred, bool abBlock) {
+    ErrorCode eerror = spSource->Wait(arTransferred, abBlock);
+    if (!eerror && pCurrentBuffer)
+        pCurrentBuffer->uiResultOffset -= StartOffset;
+    pCurrentBuffer = 0;
+    return eerror;
+}
+
+void BSResource::Archive2::AsyncReaderStream::DoClose() {
+    AsyncStream *stream = spSource.GetPtr();
+    stream->Close();
+}
+
+namespace BSResource { namespace Archive2 {
+
 void *scrapAlloc(void *apBuffer, unsigned int auiValue, unsigned int auiValue2) {
     return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(auiValue * auiValue2, 8);
 }
@@ -179,7 +264,53 @@ void scrapFree(void *apBuffer, void *apBuffer2) {
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apBuffer2);
 }
 
-ReaderStream::~ReaderStream() {}
+}}  // namespace BSResource::Archive2
+
+BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardContext::UpdateInput(const BSTSmartPointer<BSResource::Stream> &arspSource, unsigned __int64 aStartOffset, unsigned int &arPos, unsigned int aMultiplexedFlag) {
+    ErrorCode eresult = EC_NONE;
+    if (!ZStream.avail_in) {
+        if (aMultiplexedFlag) {
+            if (RemainFetch) {
+                unsigned int tofetch = BSMIN(RemainFetch, InputSize);
+                WhichFetch ^= 1;
+                TagVals[WhichFetch] = 0;
+                Tags[WhichFetch] = 0;
+                eresult = arspSource->StartTaggedPrioritizedRead(pInputBufferA[WhichFetch], tofetch, aStartOffset + arPos, 0,
+                    &Tags[WhichFetch], TagVals[WhichFetch], pEventFlag);
+                RemainFetch -= tofetch;
+                arPos += tofetch;
+            }
+            if (RemainIn) {
+                eresult = arspSource->WaitTags(&Tags[WhichWait], TagVals[WhichWait], pEventFlag);
+                TagVals[WhichWait] = 0;
+                Tags[WhichWait] = 0;
+                unsigned int toread = RemainIn;
+                unsigned int uiIn = BSMIN(toread, InputSize);
+                RemainIn = toread - uiIn;
+                ZStream.avail_in = uiIn;
+                ZStream.next_in = static_cast<unsigned char *>(pInputBufferA[WhichWait]);
+                WhichWait ^= 1;
+            }
+        } else if (RemainFetch) {
+            unsigned int uiFetch = BSMIN(RemainFetch, InputSize);
+            unsigned __int64 fetched = 0;
+            eresult = arspSource->ReadAt(pInputBufferA[0], uiFetch, aStartOffset + arPos, fetched);
+            if (!eresult) {
+                ZStream.avail_in = uiFetch;
+                ZStream.next_in = static_cast<unsigned char *>(pInputBufferA[0]);
+                RemainFetch -= uiFetch;
+                arPos += uiFetch;
+            }
+        }
+    }
+    return eresult;
+}
+
+namespace BSResource { namespace Archive2 {
+
+ReaderStream::~ReaderStream() {
+    BSASSERT(1459, !pStandardCtx, "Stream destructing without being closed.");
+}
 
 void ReaderStream::DoClone(BSTSmartPointer<Stream, BSTSmartPointerIntrusiveRefCount> &arspResult) const {
     arspResult = new ReaderStream(*this);
@@ -193,6 +324,18 @@ void ReaderStream::DoClose() {
     Flags &= ~0x300;
 }
 
+}}  // namespace BSResource::Archive2
+
+BSResource::ErrorCode BSResource::Archive2::ReaderStream::StandardSeek(unsigned __int64 aBytes, unsigned __int64 &arPos) const {
+    unsigned __int64 readb = 0;
+    ErrorCode eresult = const_cast<ReaderStream *>(this)->StandardRead(0, aBytes, readb);
+    pStandardCtx->OffsetInDecompressed += static_cast<unsigned int>(readb);
+    arPos = pStandardCtx->OffsetInDecompressed;
+    return eresult;
+}
+
+namespace BSResource { namespace Archive2 {
+
 ErrorCode ReaderStream::DoWrite(const void *apBuffer, unsigned __int64 aiValue, unsigned __int64 &arValue) const {
     arValue = 0;
     return EC_UNSUPPORTED;
@@ -203,6 +346,14 @@ bool ReaderStream::DoGetName(BSFixedString &arResult) const {
     return Name.QLength() != 0;
 }
 
+}}  // namespace BSResource::Archive2
+
+unsigned __int64 BSResource::Archive2::ReaderStream::DoGetKey() const {
+    return spSource->GetKey() | StartOffset;
+}
+
+namespace BSResource { namespace Archive2 {
+
 bool ReaderStream::DoGetIsFromArchive() const {
     return true;
 }
@@ -212,6 +363,19 @@ StreamOpenedEvent::~StreamOpenedEvent() {}
 }}  // namespace BSResource::Archive2
 
 namespace BSResource { namespace SDirectory2 {
+
+void KillSDM() {
+    ThreadCursor::KillSDM();
+}
+
+bool Next(Cursor &arCursor, BSResource::ID &arID, BSTSmartPointer<BSResource::Stream> &arspStream) {
+    bool bresult = arCursor.pIndex->CursorNext(arCursor);
+    if (bresult) {
+        arID = arCursor.E.NameID;
+        Retrieve(arCursor, arspStream);
+    }
+    return bresult;
+}
 
 const ID &QID(Cursor &arCursor) {
     return arCursor.E.NameID;
@@ -230,7 +394,7 @@ void UnregisterArchive2RegisteredEvent(BSTEventSink<Archive2::RegisteredEvent> *
 }
 
 void RegisterArchiveRegisteredEventSink(BSTEventSink<ArchiveRegisteredEvent> *apSink) {
-    AutoMemContext memContext(MC_FILE_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_FILE_SYSTEM, true, BS_FILE, 2395);
     Archive2::Manager::QInstance().BSARegisteredEventSource.RegisterSink(apSink);
 }
 

@@ -3,33 +3,6 @@
 #include <limits.h>
 #include <xmmintrin.h>
 
-// @f4 0x141dfa390
-// cleanupLoadedObjecthclCompressibleLinkConstraintSetLink   hclcompressiblelinkconstraintsetreflection.cpp:71
-namespace f4m_141dfa3a0 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthclCompressibleLinkConstraintSetLink_f()
-{
-}
-}   // namespace f4m_141dfa3a0
-
-// @f4 0x141dfa3e0
-// cleanupLoadedObjecthclCompressibleLinkConstraintSet   hclcompressiblelinkconstraintsetreflection.cpp:125
-namespace f4m_141dfa3f0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclCompressibleLinkConstraintSet_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141dfa3f0
-
 // @f4 0x141dfa450
 // hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet   hclcompressiblelinkconstraintset.h:91
 namespace f4m_141dfa460 {
@@ -69,57 +42,3 @@ hclCompressibleLinkConstraintSet::hclCompressibleLinkConstraintSet()
     type = 20;
 }
 }   // namespace f4m_141dfa460
-
-// @f4 0x142b0c020
-// `dynamic initializer for 'hclCompressibleLinkConstraintSetClass''   hclcompressiblelinkconstraintsetreflection.cpp:109
-namespace f4m_142b0c030 {
-extern unsigned char hclCompressibleLinkConstraintSetClass_Members[];
-extern unsigned char hclCompressibleLinkConstraintSetClass_f[];
-extern unsigned char hclConstraintSetClass[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclCompressibleLinkConstraintSetClass()
-{
-    hkClass_ctor(hclCompressibleLinkConstraintSetClass_f, "hclCompressibleLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclCompressibleLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0c030
-
-// @f4 0x142b0c090
-// `dynamic initializer for 'hclCompressibleLinkConstraintSetLinkClass''   hclcompressiblelinkconstraintsetreflection.cpp:61
-namespace f4m_142b0c0a0 {
-extern unsigned char hclCompressibleLinkConstraintSet_LinkClass_Members[];
-extern unsigned char hclCompressibleLinkConstraintSetLinkClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclCompressibleLinkConstraintSetLinkClass()
-{
-    hkClass_ctor(hclCompressibleLinkConstraintSetLinkClass_f, "hclCompressibleLinkConstraintSetLink", 0, 16, 0, 0, 0, 0, hclCompressibleLinkConstraintSet_LinkClass_Members, 5, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0c0a0
-
-// @f4 0x142b0c0f0
-// `dynamic initializer for 'hclCompressibleLinkConstraintSetTypeInfo''   hclcompressiblelinkconstraintsetreflection.cpp:151
-namespace f4m_142b0c100 {
-extern const char* hclCompressibleLinkConstraintSetTypeInfo_f;
-extern const char* DAT_146571878;
-extern void* DAT_146571880;
-extern void* DAT_146571888;
-extern void* DAT_146571890;
-extern unsigned __int64 DAT_146571898;
-void* getVtablehclCompressibleLinkConstraintSet();
-void finishLoadedObjecthclCompressibleLinkConstraintSet(void* apObject);
-void cleanupLoadedObjecthclCompressibleLinkConstraintSet_f(void* apObject);
-
-void init_hclCompressibleLinkConstraintSetTypeInfo()
-{
-	void* pType = getVtablehclCompressibleLinkConstraintSet();
-	hclCompressibleLinkConstraintSetTypeInfo_f = "hclCompressibleLinkConstraintSet";
-	DAT_146571878 = "!hclCompressibleLinkConstraintSet";
-	DAT_146571880 = finishLoadedObjecthclCompressibleLinkConstraintSet;
-	DAT_146571888 = cleanupLoadedObjecthclCompressibleLinkConstraintSet_f;
-	DAT_146571890 = pType;
-	DAT_146571898 = 0x30;
-}
-}   // namespace f4m_142b0c100

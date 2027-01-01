@@ -26,7 +26,6 @@ class __declspec(dllexport) BGSCollisionLayer;
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #ifdef BETAVERSION
-#include "shared/misc/bgsjsonutil.h"
 #include "shared/tesforms/objects/bgsprojectile.local.h"
 #endif
 

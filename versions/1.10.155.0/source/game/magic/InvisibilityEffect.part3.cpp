@@ -9,47 +9,6 @@
 #include "ActorValue.h"
 #include "BSIntrusiveRefCounted.h"
 
-// @f4 0x140c5fef0
-// InvisibilityEffect::Instantiate   invisibilityeffect.cpp:112
-namespace f4m_140c5ff00 {
-extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS;
-    extern uint32_t DAT_1438cce00;
-    extern uint8_t DAT_1438cc980[];
-    extern void* DAT_142d2f8a8[];
-    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-    void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-    void* ValueModifierEffect_ctor(void* mem, void* a, void* b, void* c);
-}
-
-struct _140c5ff00_Tls {
-    uint32_t prev;
-    _140c5ff00_Tls(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
-    ~_140c5ff00_Tls() { etMemContextS = prev; }
-};
-
-struct _140c5ff00_Obj {
-    void* vtbl;
-};
-
-// Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect_140c5ff00(void* a, void* b, void* c) {
-    _140c5ff00_Tls guard(0x5c);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _140c5ff00_Obj* obj = (_140c5ff00_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0xa8, 0, false);
-    if (obj) {
-        ValueModifierEffect_ctor(obj, a, b, c);
-        obj->vtbl = DAT_142d2f8a8;
-    } else {
-        obj = 0;
-    }
-    return obj;
-}
-}   // namespace f4m_140c5ff00
-
 // @f4 0x140c5ffb0
 // InvisibilityEffect::FinishLoadGame   invisibilityeffect.cpp:122
 namespace f4m_140c5ffc0 {

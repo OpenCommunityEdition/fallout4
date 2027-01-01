@@ -1,5 +1,6 @@
 #include <float.h>
 #include <math.h>
+#include "bscore/win32/bscoremath_win32.inl"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/detection/detectiondefs.h"
@@ -34,6 +35,19 @@ extern SettingT<GameSettingCollection> fWaterKnockdownSizeLarge;
 extern SettingT<GameSettingCollection> fWaterKnockdownSizeNormal;
 extern SettingT<GameSettingCollection> fWaterKnockdownSizeSmall;
 extern SettingT<GameSettingCollection> fWaterKnockdownSizeVeryLarge;
+extern SettingT<GameSettingCollection> fDetectEventMaxDistanceMult;
+extern SettingT<GameSettingCollection> fDetectionSneakLightMod;
+extern SettingT<GameSettingCollection> fSneakActionMult;
+extern SettingT<GameSettingCollection> fSneakAlertMod;
+extern SettingT<GameSettingCollection> fSneakCombatMod;
+extern SettingT<GameSettingCollection> fSneakLightExteriorMult;
+extern SettingT<GameSettingCollection> fSneakLightMult;
+extern SettingT<GameSettingCollection> fSneakPerceptionSkillMax;
+extern SettingT<GameSettingCollection> fSneakPerceptionSkillMin;
+extern SettingT<GameSettingCollection> fSneakSkillMult;
+extern SettingT<GameSettingCollection> fSneakSleepMod;
+extern SettingT<GameSettingCollection> fSneakSoundLosMult;
+extern SettingT<GameSettingCollection> fSneakSoundsMult;
 extern SettingT<GameSettingCollection> fBleedoutRate;
 extern SettingT<GameSettingCollection> fSpeechcraftFavorMin;
 extern SettingT<GameSettingCollection> fSpeechcraftFavorMax;
@@ -673,6 +687,35 @@ float AiFormulas::GetDetectionDistance(RACE_SIZE aeTargetSize, bool abExterior, 
     if (fvalue > 1.0f)
         fdistance *= fSneakLargeActorDistanceMult.uValue.f * fvalue;
     return fdistance;
+}
+
+void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectionData) {
+    arDetectionData.fBasePerception = fSneakPerceptionSkillMin.uValue.f + (fSneakPerceptionSkillMax.uValue.f - fSneakPerceptionSkillMin.uValue.f) * (arDetectionData.fPerception * 0.1f);
+    float fmodPerception = arDetectionData.bAlert ? fSneakAlertMod.uValue.f : 0.0f;
+    float ftargetActionValue = arDetectionData.bSleeping ? fSneakSleepMod.uValue.f : 0.0f;
+    float fdetectionDistance = arDetectionData.bAlert && !arDetectionData.bCombatTarget ? fSneakCombatMod.uValue.f : 0.0f;
+    float fsoundDistanceAttenuation = (1.0f + fmodPerception + ftargetActionValue + fdetectionDistance) * arDetectionData.fBasePerception;
+    float fdeaf = arDetectionData.bExterior ? fSneakExteriorDistanceMult.uValue.f : 1.0f;
+    float factorVisualSkill = arDetectionData.fSoundDetectionDistance * fDetectEventMaxDistanceMult.uValue.f;
+    factorVisualSkill = BSMIN(factorVisualSkill, fSneakMaxDistance.uValue.f);
+    float fbaseVisual = factorVisualSkill * fdeaf;
+    float flightMult = (fbaseVisual - arDetectionData.fTargetDistance) / fbaseVisual;
+    float fblind = powf(BSMAX(flightMult, 0.0f), fSneakDistanceAttenuationExponent.uValue.f);
+    float flight = arDetectionData.iTargetActionSound * fSneakActionMult.uValue.f;
+    arDetectionData.fSoundDetectionLevel = fSneakSoundBaseValue.uValue.f;
+    if (arDetectionData.fDeafness < 100.0f) {
+        float fdistanceAttenuation = (100.0f - arDetectionData.fDeafness) / 100.0f;
+        float los = arDetectionData.b360LOS ? 1.0f : fSneakSoundLosMult.uValue.f;
+        float sound = los * fblind * fSneakSoundsMult.uValue.f * flight * fdistanceAttenuation;
+        arDetectionData.fSoundDetectionLevel += BSMAX(sound, 0.0f);
+    }
+    arDetectionData.fVisualDetectionLevel = fSneakVisualBaseValue.uValue.f;
+    if (arDetectionData.bLOS && !arDetectionData.bSleeping) {
+        float lightMult = arDetectionData.bExterior ? fSneakLightExteriorMult.uValue.f : fSneakLightMult.uValue.f;
+        float visibility = arDetectionData.fModifiedLightLevel * lightMult + fDetectionSneakLightMod.uValue.f;
+        float vision = (100.0f - arDetectionData.fBlindness) / 100.0f;
+        arDetectionData.fVisualDetectionLevel += fblind * fsoundDistanceAttenuation * fSneakSkillMult.uValue.f + fblind * visibility * vision;
+    }
 }
 
 float AiFormulas::CalculateDetectionRange(const DetectionFormulaData &arDetectionData, float afDesiredDetectionLevel) {

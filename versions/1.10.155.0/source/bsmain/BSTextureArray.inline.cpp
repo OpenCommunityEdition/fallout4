@@ -2,16 +2,29 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstsingleton.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturearray.h"
 #include "bsmain/bstexturearray.local.h"
+#include "bsmain/bstexturedb.h"
+#include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstbtreefile.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -107,6 +120,7 @@ template unsigned int BSTArray<BSTextureArray::MasterTexture *, BSScrapArrayAllo
 template unsigned int BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<BSTextureArray::MasterTexture>, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<unsigned int (*)(unsigned int *, unsigned int), &BSAtomicAdd>;
 template void BSTArray<BSTextureArray::MasterTexture *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTextureArray::MasterTexture *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTextureArray::MasterTexture::VirtualToPhysicalEntry, BSTArrayHeapAllocator>::Clear(bool);

@@ -47,6 +47,10 @@ namespace { BSTEventSource<VATSEvents::ModeChange> &QModeChangeSource(); }
 extern SettingT<GameSettingCollection> fVATSCriticalChargeLimit;
 extern SettingT<GameSettingCollection> fVATSCameraMinTime;
 
+#ifdef BETAVERSION
+extern float fDebugPlayerTimeMultiplier;
+#endif
+
 SettingT<INISettingCollection> fVATSPathGenTimeMax("fVATSPathGenTimeMax:VATS", 1.0f);
 SettingT<INISettingCollection> bVATSDisable("bVATSDisable:VATS", true);
 SettingT<INISettingCollection> bVATSForceRanged("bVATSForceRanged:VATS", false);
@@ -433,6 +437,12 @@ float VATS::GetPlayerUpdateMult() const {
     return fplayerUpdateMult;
 }
 
+#ifdef BETAVERSION
+void VATS::SetDebugPlayerTimeMultiplier(float afMultiplier) const {
+    fDebugPlayerTimeMultiplier = afMultiplier;
+}
+#endif
+
 void VATS::ClearCurrentCamera() {
     rCameraContext.ClearContext();
     spFirstProjectile = 0;
@@ -483,3 +493,13 @@ void VATS::ClearVATSActors() {
     spVATSAttacker = 0;
     spVATSTarget = 0;
 }
+
+#ifdef BETAVERSION
+float VATS::GetDynamicCamCutTime() const {
+    return rCameraContext.fDynamicCamCutTime;
+}
+
+float VATS::GetDynamicCamShotTimer() const {
+    return rCameraContext.fDynamicCamShotTimer;
+}
+#endif

@@ -16,8 +16,6 @@
 },
 "4": {
 "??$ForEach@UCountActorValueEffects@?A0x@f4m_140c743b0@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@f4m_140c743b0@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_140c743b0@@VBSTArrayHeapAllocator@@@f4m_140c743b0@@QEAA?AW4ForEachResult@BSContainer@1@AEAUCountActorValueEffects@?A0x@1@@Z": "??$ForEach@UCountActorValueEffects@?A0xf6c2a324@@@?$BSTArray@V?$BSTSmartPointer@VActiveEffect@@UBSTSmartPointerIntrusiveRefCount@@@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUCountActorValueEffects@?A0xf6c2a324@@@Z",
-"??0MagicItemDataCollector@f4m_140c73c90@@QEAA@AEAVMagicItem@1@@Z": "??0MagicItemDataCollector@@QEAA@AEAVMagicItem@@@Z",
-"??_7MagicItemDataCollector@f4m_140c73c90@@6B@": "??_7MagicItemDataCollector@@6B@",
 "?ActiveEffect_QEffectSetting@f4m_140c74660@@YA_K_K@Z": "?QEffectSetting@ActiveEffect@@QEBAPEAVEffectSetting@@XZ",
 "?ActorValue_ForEachActorValue@f4m_140c744e0@@YAXAEBULambda_140bb2c10@1@H@Z": "??$ForEachActorValue@V<lambda_676bdbe26358cb721b8ba65552e2eb11>@@@ActorValue@@SAXAEBV<lambda_676bdbe26358cb721b8ba65552e2eb11>@@W4AVType@0@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",

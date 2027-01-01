@@ -1,5 +1,14 @@
+#include <new>
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/bgsaimmodel.h"
+#ifdef BETAVERSION
+#include "sdk/jsoncpp/include/json/json.h"
+#include "shared/tesforms/objects/bgsaimmodel.local.h"
+
+namespace BGSAimModelJSON { void ApplyValues(BGSAimModel *, const Json::Value &); }
+namespace BGSAimModelJSON { void CollectValues(const BGSAimModel *, Json::Value &); }
+namespace BGSAimModelJSON { void BGSAimModel_MetaData(Json::Value &); }
+#endif
 
 BGSAimModel::Data::Data() : fAimModelMinConeDegrees(2.0f), fAimModelMaxConeDegrees(8.0f), fAimModelConeIncreasePerShot(0.3f),
                         fAimModelConeDecreasePerSec(2.0f), uAimModelConeDecreaseDelayMs(60), fAimModelConeSneakMultiplier(0.8f),
@@ -45,6 +54,10 @@ BGSAimModel::Data &BGSAimModel::Data::operator=(const BGSAimModel::Data &arCopy)
     return *this;
 }
 
+void BGSAimModel::ClearData() {
+    new (&AimModelData) BGSAimModel::Data;
+}
+
 void BGSAimModel::Copy(TESForm *apCopy) {
     if (apCopy) {
         AimModelData.fAimModelMinConeDegrees = static_cast<BGSAimModel *>(apCopy)->AimModelData.fAimModelMinConeDegrees;
@@ -67,3 +80,21 @@ void BGSAimModel::Copy(TESForm *apCopy) {
         CopyAllComponents(apCopy);
     }
 }
+
+namespace {
+
+#ifdef BETAVERSION
+void BGSAimModelSerializer::DoApplyValues(BGSAimModel *apAimModel, const Json::Value &arRoot) {
+    BGSAimModelJSON::ApplyValues(apAimModel, arRoot);
+}
+
+void BGSAimModelSerializer::DoCollectValues(const BGSAimModel *apAimModel, Json::Value &arRoot) {
+    BGSAimModelJSON::CollectValues(apAimModel, arRoot);
+}
+
+void BGSAimModelSerializer::CollectMetaData(Json::Value &arRoot) {
+    BGSAimModelJSON::BGSAimModel_MetaData(arRoot);
+}
+#endif
+
+}  // namespace

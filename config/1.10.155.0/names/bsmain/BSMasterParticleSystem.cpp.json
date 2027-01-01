@@ -22,7 +22,6 @@
 },
 "5": {
 "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@f4m_141cfab20@@@f4m_141cfab20@@USortFunctor@?A0x@2@VBSTArrayHeapAllocator@@@f4m_141cfab20@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@f4m_141cfab20@@@f4m_141cfab20@@VBSTArrayHeapAllocator@@@0@AEBUSortFunctor@?A0x@0@II@Z": "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",
-"??RFindNiParticlesFunctor@?A0x@f4m_141cfb0a0@@QEAA?AW4BSVisitControl@BSVisit@2@PEAVNiAVObject@2@@Z": "??RFindNiParticlesFunctor@?A0x009b7354@@QEAA?AW4BSVisitControl@BSVisit@@PEAVNiAVObject@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?ArrayPartitionRecursive_f@ObjectArray@f4m_141cfa5a0@@QEAAIAEBUNiPoint3@2@II@Z": "??$ArrayPartitionRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAIAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",
 "?ArrayQuickSortRecursive_f@ObjectArray@f4m_141cfa5a0@@QEAAXAEBUNiPoint3@2@II@Z": "??$ArrayQuickSortRecursive@V?$NiPointer@VNiAVObject@@@@USortFunctor@?A0x009b7354@@VBSTArrayHeapAllocator@@@@YAXAEAV?$BSTArray@V?$NiPointer@VNiAVObject@@@@VBSTArrayHeapAllocator@@@@AEBUSortFunctor@?A0x009b7354@@II@Z",

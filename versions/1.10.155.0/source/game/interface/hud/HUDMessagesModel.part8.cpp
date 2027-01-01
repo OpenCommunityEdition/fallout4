@@ -446,30 +446,6 @@ uint32_t BSTObjectArena_ForEach(Queue_140a49a70* queue, SearchContext_140a49a70*
 }
 }   // namespace f4m_140a49a70
 
-// @f4 0x140a4b470
-// HUDMessagesModel::`scalar deleting destructor'
-namespace f4m_140a4b480 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDMessagesModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDMessagesModel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDMessagesModel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a4b480
-
 // @f4 0x142a7ab90
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a7aba0 {

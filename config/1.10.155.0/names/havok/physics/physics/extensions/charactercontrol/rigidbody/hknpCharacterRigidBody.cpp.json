@@ -125,7 +125,6 @@
 "?setBodyVelocity@hknpWorld@f4m_141a721f0@@QEAAXUhknpBodyId@2@AEBVhkVector4f@@1@Z": "?setBodyVelocity@hknpWorld@@QEAAXUhknpBodyId@@AEBVhkVector4f@@1@Z",
 "?setLinearAccelerationToMassModifier@hknpCharacterRigidBody@f4m_141a721f0@@QEAAXAEBVhkVector4f@@@Z": "?setLinearAccelerationToMassModifier@hknpCharacterRigidBody@@QEAAXAEBVhkVector4f@@@Z",
 "?setLinearVelocity@hknpCharacterRigidBody@f4m_141a721f0@@QEAAXAEBVhkVector4f@@AEBVhkSimdFloat32@@VhkBool@@@Z": "?setLinearVelocity@hknpCharacterRigidBody@@QEAAXAEBVhkVector4f@@AEBVhkSimdFloat32@@VhkBool@@@Z",
-"?setListener@hknpCharacterRigidBody@f4m_141a71f90@@QEAAXPEAVhknpCharacterRigidBodyListener@2@@Z": "?setListener@hknpCharacterRigidBody@@QEAAXPEAVhknpCharacterRigidBodyListener@@@Z",
 "?target_141a73fc0@f4m_141a73fc0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpCharacterRigidBody@@UEAAPEAXI@Z",
 "DAT_143828470": "?g_vectorfConstants@@3QBT__m128@@B+0x20",
 "DAT_143828480": "?g_vectorfConstants@@3QBT__m128@@B+0x30",

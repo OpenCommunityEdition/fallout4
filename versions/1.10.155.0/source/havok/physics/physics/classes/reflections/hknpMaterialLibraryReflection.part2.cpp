@@ -33,24 +33,6 @@ void finishLoadedObjecthknpMaterialLibrary_f(Object_141e06660* apArg1)
 }
 }   // namespace f4m_141e06660
 
-// @f4 0x141e06680
-// cleanupLoadedObjecthknpMaterialLibrary   hknpmateriallibraryreflection.cpp:83
-namespace f4m_141e06690 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthknpMaterialLibrary_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e06690
-
 // @f4 0x141e06690
 // getVtablehknpMaterialLibrary   hknpmateriallibraryreflection.cpp:87
 namespace f4m_141e066a0 {
@@ -87,48 +69,3 @@ Object* hknpMaterialLibrary_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141e066b0
-
-// @f4 0x142b113c0
-// `dynamic initializer for 'hknpMaterialLibraryClass''   hknpmateriallibraryreflection.cpp:67
-namespace f4m_142b113d0 {
-extern unsigned char hknpMaterialLibrary_Members[];
-extern unsigned char hkReferencedObjectClass_f[];
-extern unsigned char hknpMaterialLibraryClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hknpMaterialLibraryClass()
-{
-    hkClass_ctor(hknpMaterialLibraryClass_f, "hknpMaterialLibrary", hkReferencedObjectClass_f, 64, 0, 0, 0, 0, hknpMaterialLibrary_Members, 4, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b113d0
-
-// @f4 0x142b11430
-// `dynamic initializer for 'hknpMaterialLibraryTypeInfo''   hknpmateriallibraryreflection.cpp:109
-namespace f4m_142b11440 {
-extern const char DAT_142e91898[];  // "hknpMaterialLibrary"
-extern const char DAT_142e918b0[];  // "!hknpMaterialLibrary"
-extern unsigned __int64 hknpMaterialLibraryTypeInfo_f;
-extern unsigned __int64 DAT_146575038;
-extern unsigned __int64 DAT_146575040;
-extern unsigned __int64 DAT_146575048;
-extern unsigned __int64 DAT_146575050;
-extern unsigned __int64 DAT_146575058;
-
-void* getVtablehknpMaterialLibrary_f(void);          // getVtablehknpMaterialLibrary
-void finishLoadedObjecthknpMaterialLibrary_f(void*, int);     // finishLoadedObjecthknpMaterialLibrary
-void cleanupLoadedObjecthknpMaterialLibrary_f(void*);          // cleanupLoadedObjecthknpMaterialLibrary
-
-// dynamic initializer for 'hknpMaterialLibraryTypeInfo'  // src: PDB 1.10.155
-void* init_hknpMaterialLibraryTypeInfo()
-{
-    void* vtable = getVtablehknpMaterialLibrary_f();
-    DAT_146575058 = 0x40;
-    hknpMaterialLibraryTypeInfo_f = (unsigned __int64)DAT_142e91898;
-    DAT_146575050 = (unsigned __int64)vtable;
-    DAT_146575038 = (unsigned __int64)DAT_142e918b0;
-    DAT_146575040 = (unsigned __int64)finishLoadedObjecthknpMaterialLibrary_f;
-    DAT_146575048 = (unsigned __int64)cleanupLoadedObjecthknpMaterialLibrary_f;
-    return vtable;
-}
-}   // namespace f4m_142b11440

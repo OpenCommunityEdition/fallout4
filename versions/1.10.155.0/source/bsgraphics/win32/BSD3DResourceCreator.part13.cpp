@@ -3,30 +3,6 @@
 #include "MemoryManager.h"
 #include <d3d11.h>
 
-// @f4 0x141d4c9f0
-// BSTLocklessQueue::ObjMultiProdCons<BSD3DResourceCreator::Request,4096,1>::ObjMultiProdCons<BSD3DResourceCreator::Request,4096,1>
-namespace f4m_141d4ca00 {
-void BSTLocklessQueue_ObjQueueBase_ctor(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor(apThis);
-	return apThis;
-}
-}   // namespace f4m_141d4ca00
-
-// @f4 0x141d4ca10
-// BSTLocklessQueue::ObjMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority,32,1>::ObjMultiProdCons<BSD3DResourceCreator::ResourceToEscalatePriority,32,1>
-namespace f4m_141d4ca20 {
-void BSTLocklessQueue_ObjQueueBase_ctor_2(void* apThis);
-
-void* BSTLocklessQueue_ObjMultiProdCons_ctor_2(void* apThis)
-{
-	BSTLocklessQueue_ObjQueueBase_ctor_2(apThis);
-	return apThis;
-}
-}   // namespace f4m_141d4ca20
-
 // @f4 0x141d4ca30
 // BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DResourceCreator::Request,8192,1>,BSD3DResourceCreator::Request,4096,1>::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSD3DReso   bstlocklessqueue.h:386
 namespace f4m_141d4ca40 {

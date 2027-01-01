@@ -105,41 +105,6 @@ void* GFx_Loader_ctor_3(void* self, RefPtr_142040b00* a, RefPtr_142040b00* b)
 }
 }   // namespace f4m_142040b00
 
-// @f4 0x142040b80
-// Scaleform::GFx::Loader::LoaderConfig::LoaderConfig   gfx_loader.h:1599
-namespace f4m_142040b90 {
-namespace Scaleform {
-class RefCountVImpl { public: virtual ~RefCountVImpl(); void Scaleform_RefCountImpl_AddRef(); /* AddRef */ };
-template <class C>
-class Ptr {
-public:
-    Ptr(const Ptr& src) {
-        if (src.pObject)
-            src.pObject->Scaleform_RefCountImpl_AddRef();
-        pObject = src.pObject;
-    }
-    C* pObject;
-};
-namespace GFx {
-class FileOpenerBase : public RefCountVImpl {};
-class ZlibSupportBase : public RefCountVImpl {};
-class Loader {
-public:
-    struct LoaderConfig {
-        LoaderConfig(unsigned loadFlags, const Ptr<FileOpenerBase>& pfileOpener, const Ptr<ZlibSupportBase>& zlib);
-        unsigned DefLoadFlags;              // 00
-        Ptr<FileOpenerBase> pFileOpener;    // 08
-        Ptr<ZlibSupportBase> pZLibSupport;  // 10
-    };
-};
-}}
-
-// src: PC_PDB_2019 0x142040b90
-Scaleform::GFx::Loader::LoaderConfig::LoaderConfig(unsigned loadFlags, const Ptr<FileOpenerBase>& pfileOpener, const Ptr<ZlibSupportBase>& zlib)
-    : DefLoadFlags(loadFlags), pFileOpener(pfileOpener), pZLibSupport(zlib) {
-}
-}   // namespace f4m_142040b90
-
 // @f4 0x142040c60
 // Scaleform::GFx::System::System   gfx_loader.cpp:436
 namespace f4m_142040c70 {
@@ -262,34 +227,6 @@ bool Loader::CheckTagLoader(int tag) const
 }
 }}
 }   // namespace f4m_142041060
-
-// @f4 0x1420410b0
-// Scaleform::GFx::LoaderImpl::CheckTagLoader   gfx_loaderimpl.h:514
-namespace f4m_1420410c0 {
-namespace Scaleform { namespace GFx {
-class LoadProcess;
-struct TagInfo;
-typedef void (*TagLoader)(LoadProcess*, const TagInfo&);
-extern "C" TagLoader Scaleform_GFx_SWF_TagLoaderTable[92], Scaleform_GFx_GFx_GFX_TagLoaderTable[10];
-class LoaderImpl {
-    static TagLoader FindTagLoader(unsigned tag) {
-        if (tag < 92)
-            return Scaleform_GFx_SWF_TagLoaderTable[tag];
-        if (tag >= 1000 && tag < 1010)
-            return Scaleform_GFx_GFx_GFX_TagLoaderTable[tag - 1000];
-        return 0;
-    }
-public:
-    bool CheckTagLoader(unsigned tag) const;
-};
-
-// src: PC_PDB_2019 0x1420410c0
-bool LoaderImpl::CheckTagLoader(unsigned tag) const
-{
-    return FindTagLoader(tag) != 0;
-}
-}}
-}   // namespace f4m_1420410c0
 
 // @f4 0x142041140
 // Scaleform::GFx::URLBuilder::DefaultBuildURL   gfx_loader.cpp:54

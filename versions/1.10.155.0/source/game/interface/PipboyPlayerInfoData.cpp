@@ -4,14 +4,26 @@
 #include "game/ai/actorequipmanager.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudevents.h"
+#include "game/interface/pipboydatagroup.h"
 #include "game/interface/pipboyobject.h"
 #include "game/interface/pipboyplayerinfodata.h"
+#include "game/interface/pipboythrottlemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryinterface.h"
+#include "shared/misc/bgsinventoryitem.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+extern BSPointerHandle<Actor> hPlayer;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hPlayer;
+
+PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyThrottleManager &arThrottleManager,
+    PipboyObject &arPlayerInfoObject) : PipboyDataGroup(arThrottleManager, arPlayerInfoObject), rPlayerInfoObject(arPlayerInfoObject) {
+}
 
 void PipboyPlayerInfoData::DoClearData() {
     rPlayerInfoObject.Clear();
@@ -19,6 +31,26 @@ void PipboyPlayerInfoData::DoClearData() {
 
 const PipboyObject &PipboyPlayerInfoData::QDataObject() const {
     return rPlayerInfoObject;
+}
+
+BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const BGSInventoryItemEvent::Event &arEvent,
+    BSTEventSource<BGSInventoryItemEvent::Event> *) {
+    if (arEvent.hOwner == hPlayer) {
+        const BGSInventoryItem *pitem = BGSInventoryInterface::QInstance().RequestInventoryItem(arEvent.hItem);
+        if (pitem) {
+            if (TESContainer::IsGold(pitem->QObject())) {
+                UpdateGoldData();
+            } else {
+                unsigned char type = pitem->QObject()->GetFormTypeAsChar();
+                if (type == 43) {
+                    FillWeaponData();
+                } else if (type == 29)
+                    FillArmorData();
+            }
+        }
+        UpdateCarryWeightData();
+    }
+    return Continue;
 }
 
 BSEventNotifyControl PipboyPlayerInfoData::ProcessEvent(const ActorEquipManagerEvent::Event &arEvent,

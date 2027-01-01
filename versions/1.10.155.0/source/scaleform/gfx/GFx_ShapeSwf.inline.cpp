@@ -1,15 +1,15 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_ShapeSwf.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ComplexFill; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeBaseCharacterDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ImageShapeCharacterDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) SwfShapeCharacterDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceId; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) GradientData; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) StreamContext; } }
 
+#include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_log.h"
 #include "scaleform/gfx/gfx_moviedef.h"
@@ -20,9 +20,9 @@ namespace Scaleform { namespace GFx { struct __declspec(dllexport) StreamContext
 #include "scaleform/gfx/gfx_streamcontext.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_color.h"
 #include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_scale9grid.h"
 #include "scaleform/render/render_shapedatadefs.h"
@@ -91,3 +91,9 @@ template void Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform
 template void Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 259>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 259>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::HashsetCachedEntry<unsigned int, Scaleform::FixedSizeHash<unsigned int>>::SetCachedHash(unsigned __int64);
+template struct Emit<Scaleform::GFx::ParseControl * (Scaleform::GFx::Stream::*)() const, &Scaleform::GFx::Stream::GetParseControl>;
+template struct Emit<Scaleform::GFx::PathAllocator * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetPathAllocator>;
+template struct Emit<Scaleform::GFx::TempBindData * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetTempBindData>;
+template struct Emit<void (Scaleform::GFx::Stream::*)(Scaleform::Render::Color), &Scaleform::GFx::Stream::LogParseClass>;
+template struct Emit<short (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::ReadS16>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::Stream *), &Scaleform::GFx::LoadProcess::SetAltStream>;

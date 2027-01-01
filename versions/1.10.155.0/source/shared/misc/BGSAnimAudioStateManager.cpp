@@ -15,6 +15,8 @@
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace BGSAudio { BGSSoundDescriptorForm *GetSoundDescriptor(unsigned int auiFormID); }
+namespace { void PlayAnimSound(TESObjectREFR &arRef, const BSFixedString &arSoundKey, const BSFixedString &arNodeName, NiAVObject &arToFollow, BGSSoundDescriptorForm &arDescriptor, bool aIsPlayer); }
 extern BSFixedString PlayTagC;
 extern BSFixedString PlayAtTagC;
 extern BSFixedString StopTagC;
@@ -83,6 +85,16 @@ void StopAllAnimSounds() {
 }  // namespace
 
 namespace BGSAnimSoundStateManager {
+
+void StartSavedSound(TESObjectREFR &arSourceRef, const BSFixedString &arSoundKey, const BSFixedString &arNodeName,
+    unsigned int aDescriptorID) {
+    BGSSoundDescriptorForm *psound = BGSAudio::GetSoundDescriptor(aDescriptorID);
+    NiAVObject *ptoFollow = arSourceRef.Get3D();
+    if (arNodeName.QLength() && ptoFollow)
+        ptoFollow = BSUtilities::GetObjectByName(ptoFollow, arNodeName);
+    if (psound && ptoFollow)
+        PlayAnimSound(arSourceRef, arSoundKey, arNodeName, *ptoFollow, *psound, arSourceRef.QIsPlayer());
+}
 
 const BSFixedString &QPlayTag() {
     return PlayTagC;

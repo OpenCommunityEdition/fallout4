@@ -22,22 +22,6 @@ int PathingRequestClosestGoal_GetType()
 }
 }   // namespace f4m_14078eff0
 
-// @f4 0x14078f020
-// PathingRequestClosestGoal::GetClassType   pathingrequestclosestgoal.cpp:74
-namespace f4m_14078f030 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestClosestGoal_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestClosestGoal", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_14078f030
-
 // @f4 0x14078f060
 // PathingRequestClosestGoal::Write   pathingrequestclosestgoal.cpp:85
 namespace f4m_14078f070 {

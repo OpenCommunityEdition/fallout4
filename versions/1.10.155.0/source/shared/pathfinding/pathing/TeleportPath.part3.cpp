@@ -9,35 +9,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x140780100
-// TeleportPath::Clear   teleportpath.cpp:53
-namespace f4m_140780110 {
-// A BSTArray: allocator then base.
-struct Array_140780110
-{
-    void Free() { if (allocator.data) { allocator.Deallocate(); base.size = 0; } }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase          base;
-};
-
-struct Object_140780110
-{
-    void TeleportPath_Clear(); // clear
-
-    Array_140780110 first;  // 0x00
-    Array_140780110 second; // 0x18
-    uint8_t         unk30[0x18];
-    bool            unk48;  // 0x48
-};
-
-void Object_140780110::TeleportPath_Clear()
-{
-    first.Free();
-    second.Free();
-    unk48 = false;
-}
-}   // namespace f4m_140780110
-
 // @f4 0x140780520
 // BSTArray<ParentSpaceNode,BSTArrayHeapAllocator>::CopyTo<ParentSpaceNode,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_140780530 {

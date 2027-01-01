@@ -183,69 +183,6 @@ void hkbBindable::copyVariableToEnable(hkbSyncVariableSetup& syncVariableSetup, 
 }
 }   // namespace f4m_1418bad00
 
-// @f4 0x1418bae20
-// hkbBindable::setVariableBindings   hkbbindable.cpp:85
-namespace f4m_1418bae30 {
-class hkBaseObject { public: virtual ~hkBaseObject() {} };
-class __declspec(novtable) hkReferencedObject : public hkBaseObject {
-public:
-    virtual ~hkReferencedObject() {}
-    virtual void v1();
-    virtual void v2();
-    virtual void deleteThisReferencedObject() const;   // 18
-    void addReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld + 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-        }
-    }
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            long lOld, lNew;
-            do {
-                lOld = m_refCountWord;
-                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
-            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
-            if (static_cast<uint16_t>(lNew) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-    union {
-        mutable long m_refCountWord;
-        struct { uint16_t m_referenceCount; uint16_t m_memSizeAndFlags; };
-    };
-};
-template <class T>
-class hkRefPtr {
-public:
-    __forceinline hkRefPtr& operator=(T* e) {
-        if (e)
-            e->addReference();
-        if (m_pntr)
-            m_pntr->removeReference();
-        m_pntr = e;
-        return *this;
-    }
-    T* m_pntr;
-};
-class hkbVariableBindingSet : public hkReferencedObject {};
-class hkbBindable {
-public:
-    void setVariableBindings(hkbVariableBindingSet* bindings);
-    uint64_t unk00;
-    uint64_t unk08;
-    hkRefPtr<hkbVariableBindingSet> m_variableBindingSet;   // 10
-};
-
-// src: PC_PDB_2019 0x1418bae30
-void hkbBindable::setVariableBindings(hkbVariableBindingSet* bindings) {
-    m_variableBindingSet = bindings;
-}
-}   // namespace f4m_1418bae30
-
 // @f4 0x1418baeb0
 // hkbBindable::cacheBindables   hkbbindable.cpp:90
 namespace f4m_1418baec0 {
@@ -289,28 +226,6 @@ void hkbBindable::cacheBindables()
     m_areBindablesCached = true;
 }
 }   // namespace f4m_1418baec0
-
-// @f4 0x1418baf10
-// hkbBindable::CacheBindablesCollector::collectBindable   hkbbindable.cpp:24
-namespace f4m_1418baf20 {
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
-
-void hkbBindable_CacheBindablesCollector_collectBindable(int64_t argument1,int64_t argument2)
-{
-  int64_t value1;
-
-  value1 = *(int64_t *)(argument1 + 8);
-  if ((argument2 != value1) && (*(int64_t *)(argument2 + 0x10) != 0)) {
-    if (*(uint32_t *)(value1 + 0x20) == (*(uint32_t *)(value1 + 0x24) & 0x3fffffff)) {
-      hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(value1 + 0x18), (uint64_t)(8));
-    }
-    *(int64_t *)(*(int64_t *)(value1 + 0x18) + (int64_t)*(int *)(value1 + 0x20) * 8) = argument2;
-    *(int *)(value1 + 0x20) = *(int *)(value1 + 0x20) + 1;
-  }
-  return;
-}
-}   // namespace f4m_1418baf20
 
 // @f4 0x1418bafe0
 // hkbBindable::CacheBindablesCollector::operator delete   hkbbindable.h:108

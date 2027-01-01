@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkNiTriStripsShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+#include "bshavokmigration/bhkmigrationconvert.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #endif

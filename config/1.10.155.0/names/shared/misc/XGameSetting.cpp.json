@@ -7,7 +7,6 @@
 },
 "5": {
 "?DefaultReadSetting@f4m_140254d60@@YA_NPEAVTESFile@@AEAVSetting@@@Z": "?DefaultReadSetting@?A0x6e083596@@YA_NPEAVTESFile@@AEAVSetting@@@Z",
-"?GameSettingCollection_Open@f4m_140254bd0@@YA_NPEAUObj@1@@Z": "?Open@GameSettingCollection@@UEAA_N_N@Z",
 "BGSLocalizedString_LoadChunk": "?LoadChunk@BGSLocalizedString@@QEAAXAEAVTESFile@@@Z",
 "BGSLocalizedString_QString": "?QString@BGSLocalizedString@@QEBAPEBDXZ",
 "BGSLocalizedString_ctor": "??0BGSLocalizedString@@QEAA@XZ",

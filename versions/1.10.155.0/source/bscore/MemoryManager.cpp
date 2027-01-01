@@ -10,26 +10,64 @@
 #include "bscore/compactingstorecommon.h"
 #include "bscore/imemoryheap.h"
 #include "bscore/imemorymanagerfile.h"
+#include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bscore/memorymanager.local.h"
 #include "bscore/memoryreportingstructs.h"
 #include "bscore/scrapheap.h"
+#ifdef BETAVERSION
+#include "bscore/imemorystore.h"
+#include "bscore/memoryusagetracker.h"
+#include "bscore/nullmemorytracker.h"
+#endif
 
 namespace { extern void *pZeroAddress; }
 extern char zeroReturns[32];
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "MemoryManager.cpp"
 namespace { extern __declspec(thread) unsigned int uiinPMPCount; }
 namespace ThreadLocalSettings { extern __declspec(thread) bool bAllowCleanCompactingStoreST; }
 namespace ThreadLocalSettings { extern __declspec(thread) bool bReallocOnCrossPageBoundaryST; }
 namespace ThreadLocalSettings { extern __declspec(thread) unsigned int uiReallocOnCrossPageBoundaryPaddingST; }
 namespace ThreadLocalSettings { extern __declspec(thread) bool bEnableFailedAllocST; }
 
+#ifdef BETAVERSION
+namespace ThreadLocalSettings { extern __declspec(thread) unsigned int ThreadHeapTrackOverRideMode; }
+namespace ThreadLocalSettings { extern __declspec(thread) unsigned int ThreadPoolTrackOverRideMode; }
+#endif
+
 IMemoryManagerFile::~IMemoryManagerFile() {}
 
 IMemoryManagerFileFactory::~IMemoryManagerFileFactory() {}
 
+#ifdef BETAVERSION
+void NullMemoryTracker::OnAllocate(IMemoryStoreBase *apIMemoryStoreBase, void *apBuffer, unsigned __int64 aiValue,
+                                   MEM_CATEGORY aeMEM_CATEGORY) {}
+
+void NullMemoryTracker::OnDeallocate(IMemoryStoreBase *apIMemoryStoreBase, void *apBuffer, unsigned __int64 aiValue,
+                                     MEM_CATEGORY aeMEM_CATEGORY) {}
+
+void NullMemoryTracker::OnCommit(IMemoryStoreBase *apIMemoryStoreBase, void *apBuffer, unsigned __int64 aiValue) {}
+
+void NullMemoryTracker::OnDecommit(IMemoryStoreBase *apIMemoryStoreBase, void *apBuffer, unsigned __int64 aiValue) {}
+
+bool NullMemoryTracker::IsBeingWatched(char *apString, unsigned int auiValue) {
+    return false;
+}
+
+void NullMemoryTracker::AddWatchedAddress(char *apString, unsigned int auiValue) {}
+
+void NullMemoryTracker::RemoveWatchedAddress(char *apString) {}
+#endif
+
 namespace MemoryManagement {
+
+#ifdef BETAVERSION
+TrackExternalStoreEntry::TrackExternalStoreEntry() : pStore(0), pNext(0) {}
+
+TrackExternalStoreEntry::~TrackExternalStoreEntry() {}
+#endif
 
 PMPEventSource::PMPEventSource() {}
 
@@ -63,10 +101,17 @@ void SetupZeroReturns() {
 
 }  // namespace
 
+#ifdef BETAVERSION
+void MemoryManager::InitializeTrackers() {
+    AutoMemContext memContext(MC_DEBUG_DATA, true, BS_FILE, 467);
+    static MemoryUsageTracker tracker;
+    pUsageTracker = &tracker;
+}
+#endif
+
 void MemoryManager::InitializeStandard() {
-    MEM_CONTEXT eEtMemContext = etMemContextS;
+    AutoMemContext memContext(MC_CORE_STATICVARS, true, BS_FILE, 519);
     bInitialized = true;
-    etMemContextS = eEtMemContext;
 }
 
 void MemoryManager::SetExternalHavokAllocator(IMemoryHeap *apAllocator) {
@@ -140,6 +185,18 @@ void MemoryManager::DoSystemDeallocation(void *apMem, bool abAlignmentRequired) 
     else
         free(apMem);
 }
+
+#ifdef BETAVERSION
+void MemoryManager::CheckDelayedFreeBlocks() {}
+
+void MemoryManager::SetCheckMemOnFree(bool abVal) {
+    bCheckFreeBlocksOnFree = abVal;
+}
+
+bool MemoryManager::QCheckMemOnFree() {
+    return bCheckFreeBlocksOnFree;
+}
+#endif
 
 IMemoryHeap *MemoryManager::GetHeapByIndex(unsigned int aiIndex) const {
     if (aiIndex < iNumHeaps)
@@ -228,3 +285,13 @@ bool MemoryManager::EnableFailedAlloc(bool abEnable) {
     ThreadLocalSettings::bEnableFailedAllocST = abEnable;
     return bEnableFailedAllocST;
 }
+
+#ifdef BETAVERSION
+void MemoryManager::SetHeapThreadTrackOverRideEnableAndMode(MemoryManager::ThreadTrackOverRideMode aeMode) {
+    ThreadLocalSettings::ThreadHeapTrackOverRideMode = aeMode;
+}
+
+void MemoryManager::SetPoolThreadTrackOverRideEnableAndMode(MemoryManager::ThreadTrackOverRideMode aeMode) {
+    ThreadLocalSettings::ThreadPoolTrackOverRideMode = aeMode;
+}
+#endif

@@ -10,6 +10,7 @@ class __declspec(dllexport) BGSDualCastData;
 class __declspec(dllexport) BGSReferenceEffect;
 class __declspec(dllexport) BGSDamageType;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -138,3 +139,9 @@ template void BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::MoveIte
 template struct Emit<const BSSimpleList<EffectSetting *> & (EffectSetting::*)() const, &EffectSetting::QCounterEffects>;
 template void BSTArray<EffectSetting::SoundPair, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSSimpleList<EffectSetting *>::RemoveAll(void (*)(BSSimpleList<EffectSetting *> *, void *), void *);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) EffectSetting::EffectSettingData(); }
+void EmitCall2(void *p, MagicSystem::SoundID a0, BGSSoundDescriptorForm * a1) { ::new (p) EffectSetting::SoundPair(a0, a1); }
+#pragma inline_depth()

@@ -13,6 +13,10 @@
 
 namespace { float CalculatePickHitFraction(const NiPoint3 &, const NiPoint3 &, bool); }
 
+#ifdef BETAVERSION
+namespace PlayerMagnetismUtil { extern float fDebugMagnetismStrength; }
+#endif
+
 SettingT<INISettingCollection> bIronSightsZoomEnable("bIronSightsZoomEnable:Combat", true);
 SettingT<INISettingCollection> fIronSightsZoomDefault("fIronSightsZoomDefault:Combat", 50.0f);
 SettingT<INISettingCollection> bShowGunTarget("bShowGunTarget:General", false);
@@ -91,6 +95,12 @@ SettingT<INISettingCollection> fDialogueMagnetismInputRotationLimit("fDialogueMa
 SettingT<INISettingCollection> fDialogueMagnetismFalloffBorder("fDialogueMagnetismFalloffBorder:Dialogue", 135.0f);
 
 namespace PlayerMagnetismUtil {
+
+#ifdef BETAVERSION
+float QDebugMagnetismStrength() {
+    return fDebugMagnetismStrength;
+}
+#endif
 
 bool ActorTargetFinder::QIsValid() const {
     return bIsValid;

@@ -24,6 +24,10 @@ void hkbBehaviorClient::rebuildScriptsAll() {
         rebuildScripts(getCharacterStateByIndex(i)->m_characterId);
 }
 
+void hkbBehaviorClient::addListener(hkbBehaviorClientListener *apHkbBehaviorClientListener) {
+    m_listeners.pushBack(apHkbBehaviorClientListener);
+}
+
 int hkbBehaviorClient::getNumCharacters() const {
     return m_characters.getSize();
 }

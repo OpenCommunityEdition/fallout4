@@ -614,24 +614,6 @@ void Owner_141bcd5b0::NiSkinData_FreeBoneVertData()
 }
 }   // namespace f4m_141bcd5b0
 
-// @f4 0x141bcda80
-// NiMessageBox   nimessagebox.inl:37
-namespace f4m_141bcda90 {
-typedef uint64_t (*HelperCallback141bcda90_e)();
-
-extern uint64_t NiMessageBox_ms_pfnMessageBox;
-
-uint64_t NiMessageBox_f()
-{
-    const uint64_t value1 = NiMessageBox_ms_pfnMessageBox;
-    if (!(value1 != 0)) {
-        return value1;
-    } else {
-        return reinterpret_cast<HelperCallback141bcda90_e>(value1)();
-    }
-}
-}   // namespace f4m_141bcda90
-
 // @f4 0x142aefc30
 // `dynamic initializer for 'NiSkinData::ms_RTTI''   niskindata.cpp:24
 namespace f4m_142aefc40 {

@@ -1,3 +1,4 @@
+#include <math.h>
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bssystem/bstsmartpointer.h"
@@ -10,6 +11,7 @@
 #include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/pathfinding/searches/pathingrequestflytakeoff.h"
 
+namespace PathBuilderFlight { bool ValidateFlightPathLocation(const PathingRequestFly &arRequest, NiPoint3 &arLocation, float afRadius); }
 namespace PathBuilderFlight { bool BuildFlightActionPath(const BSTSmartPointer<PathingRequestFlyAction, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &); }
 namespace PathBuilderFlight { bool BuildFlightHoverPath(const BSTSmartPointer<PathingRequestFlyHover, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &); }
 namespace PathBuilderFlight { bool BuildFlightLandPath(const BSTSmartPointer<PathingRequestFlyLand, BSTSmartPointerIntrusiveRefCount> &, const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &); }
@@ -69,6 +71,37 @@ unsigned int GetNextOrbitPoint(PathingRequestFlyOrbit::DIRECTION aeDirectionC, u
         return auiCurPointC - 1;
     }
     return (auiCurPointC + 1) % auiNumPointsC;
+}
+
+bool ValidateVector(const PathingRequestFly &arRequest, const NiPoint3 &arOrigin, const NiPoint3 &arDest, float afRadius) {
+    NiPoint3 destValidated = arDest;
+    ValidateFlightPathLocation(arRequest, destValidated, afRadius);
+    bool btenable = arDest == destValidated;
+    if (btenable) {
+        NiPoint3 vec = arDest - arOrigin;
+        float fnewHeight = vec.Length();
+        if (fnewHeight > 1e-06f) {
+            float fLength = 1.0f / fnewHeight;
+            vec.x *= fLength;
+            vec.y *= fLength;
+            vec.z *= fLength;
+        } else {
+            vec.x = 0.0f;
+            vec.y = 0.0f;
+            vec.z = 0.0f;
+            fnewHeight = 0.0f;
+        }
+        float fRecip = fnewHeight;
+        unsigned int i = static_cast<unsigned int>(fRecip / afRadius);
+        for (unsigned int j = 0; j <= i && btenable; ++j) {
+            float scalar = j * afRadius;
+            NiPoint3 samplePosCorrected = arOrigin + NiPoint3(vec.x * scalar, vec.y * scalar, vec.z * scalar);
+            NiPoint3 samplePos = samplePosCorrected;
+            ValidateFlightPathLocation(arRequest, samplePos, afRadius);
+            btenable = samplePosCorrected == samplePos;
+        }
+    }
+    return btenable;
 }
 
 }  // namespace PathBuilderFlight

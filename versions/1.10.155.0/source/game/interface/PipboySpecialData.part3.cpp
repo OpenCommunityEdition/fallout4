@@ -8,66 +8,6 @@
 #include <windows.h>
 #include <atomic>
 
-// @f4 0x140c3fc30
-// PipboySpecialData::DoClearSink   pipboyspecialdata.cpp:112
-namespace f4m_140c3fc40 {
-// src: PC_PDB_2019 0x140c3fc40 (declaration types; members are read and written at byte offsets)
-
-namespace ActorValueEvents {
-    struct ActorValueChangedEvent;
-}
-
-template <class Event>
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink();
-};
-
-template <class Event>
-class BSTEventSource {
-public:
-    void UnregisterSink(BSTEventSink<Event>* sink);
-
-    uint8_t unk00[0x58];
-};
-
-class PlayerCharacter140c3fc40 {
-public:
-    uint8_t unk000[0x60];
-    BSTEventSource<ActorValueEvents::ActorValueChangedEvent> actorValueChangedSource;  // 60
-};
-
-template <class T>
-class NiPointer {
-public:
-    operator T*() const { return m_pObject; }
-    T* operator->() const { return m_pObject; }
-
-    T* m_pObject;
-};
-
-extern NiPointer<PlayerCharacter140c3fc40> pPlayer;  // the player
-
-class PipboyDataGroup140c3fc40 {
-public:
-    virtual ~PipboyDataGroup140c3fc40();
-    uint8_t unk008[0x98 - 0x8];
-};
-
-// src: RTTI
-class PipboySpecialData : public PipboyDataGroup140c3fc40, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {
-public:
-    virtual void DoClearSink();
-};
-
-void PipboySpecialData::DoClearSink()
-{
-    if (pPlayer) {
-        pPlayer->actorValueChangedSource.UnregisterSink(this);
-    }
-}
-}   // namespace f4m_140c3fc40
-
 // @f4 0x140c3fc70
 // PipboySpecialData::ProcessEvent   pipboyspecialdata.cpp:155
 namespace f4m_140c3fc80 {
@@ -472,39 +412,6 @@ int MainStatusHandler_ProcessEvent(void* object, const uint32_t& value)
 }
 }   // namespace f4m_140c40480
 
-// @f4 0x142a92d90
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a92da0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a92da0
-
-// @f4 0x142a92dc0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a92dd0 {
-extern unsigned char BSPointerHandleManager_HandleManagerLock[];
-void BSReadWriteLock_ctor(void*);
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a92dd0
-
 // @f4 0x142a92e00
 // `dynamic initializer for 'PipboySpecialData::SpecialDescriptionKeySC''   pipboyspecialdata.cpp:89
 namespace f4m_142a92e10 {
@@ -619,42 +526,6 @@ void init_StatusHandler()
     atexit_f(destroy_StatusHandler);
 }
 }   // namespace f4m_142a92fb0
-
-// @f4 0x142bd4090
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bd40a0 {
-// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
-struct HandleRefObject {
-    virtual void Slot0();
-    virtual void DeleteThis();
-    long refCount;  // 08
-};
-
-// One entry of the global handle table.
-struct HandleEntry {
-    HandleRefObject* object;  // 00
-    uint64_t data;            // 08
-};
-
-// The handle table: 0x200000 entries ending at 0x1458cd038.
-extern HandleEntry DAT_1438cd038[0x200000];
-
-// At exit: release every entry of the handle table, last to first.
-void destroy_HandleEntries()
-{
-    int32_t i = 0x200000 - 1;
-    HandleEntry* entry = DAT_1438cd038 + 0x200000;
-    for (; i >= 0; --i)
-    {
-        --entry;
-        HandleRefObject* object = entry->object;
-        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
-        {
-            object->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bd40a0
 
 // @f4 0x142bd4120
 // `dynamic atexit destructor for 'PipboySpecialData::SpecialDescriptionKeySC''

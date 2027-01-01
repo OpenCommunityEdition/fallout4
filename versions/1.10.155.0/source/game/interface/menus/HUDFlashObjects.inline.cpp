@@ -14,6 +14,7 @@ namespace nsStatsMenuUtils { class __declspec(dllexport) ConditionBoyFunctor; }
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -39,6 +40,8 @@ template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Ad
 template unsigned int BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>::Add<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *>(FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *);
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<FlashExplosiveIndicators::SingleExplosiveIndicator *>(FlashExplosiveIndicators::SingleExplosiveIndicator *);
 template unsigned int BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>::Add<FlashExplosiveIndicators::SingleExplosiveIndicator *>(FlashExplosiveIndicators::SingleExplosiveIndicator *);
+template FlashDirectionalHitIndicators::SingleDirectionalHitIndicator & BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator>, BSGFxDisplayObject::DisplayObjectInit>(BSTArray<std::unique_ptr<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator, std::default_delete<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator>>, BSTArrayHeapAllocator> &, BSGFxDisplayObject::DisplayObjectInit const &);
+template FlashExplosiveIndicators::SingleExplosiveIndicator & BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator>, BSGFxDisplayObject::DisplayObjectInit>(BSTArray<std::unique_ptr<FlashExplosiveIndicators::SingleExplosiveIndicator, std::default_delete<FlashExplosiveIndicators::SingleExplosiveIndicator>>, BSTArrayHeapAllocator> &, BSGFxDisplayObject::DisplayObjectInit const &);
 template void UsesBSGFXFunctionHandler::AddFunction<FlashHitIndicator>(FlashHitIndicator &, void (FlashHitIndicator::*)(Scaleform::GFx::FunctionHandler::Params const &), BSFixedStringCS const &);
 template void BSTArray<std::unique_ptr<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>>, BSTArrayHeapAllocator>::ConstructItems<BSTFunction<FlashHitIndicator> *>(unsigned int, unsigned int, BSTFunction<FlashHitIndicator> *);
 template void BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::ConstructItems<FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *>(unsigned int, unsigned int, FlashDirectionalHitIndicators::SingleDirectionalHitIndicator *);

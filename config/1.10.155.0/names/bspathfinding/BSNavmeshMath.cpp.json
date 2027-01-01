@@ -1,6 +1,5 @@
 {
 "2": {
-"?DistanceFromSegment2D@BSNavmeshMath@f4m_1424c4ca0@@SAMAEBVNiPoint3@@00@Z": "?DistanceFromSegment2D@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
 "?GetInnerAngle@BSNavmeshMath@f4m_1424c4df0@@SAMAEBVNiPoint3@@00@Z": "?GetInnerAngle@BSNavmeshMath@@SAMAEBVNiPoint3@@00@Z",
 "?RAD_TO_DEG_f@f4m_1424c4df0@@3MB": "RAD_TO_DEG"
 },
@@ -61,7 +60,6 @@
 "?ClosestPointsOnNavLines@f4m_1424c69e0@@YAXAEBUNavPoint3@1@000AEAU21@1@Z": "?ClosestPointsBetweenLines@BSNavmeshMath@@SAXAEBVNiPoint3@@000PEAV2@1@Z",
 "?ClosestPointsOnNavSegments@f4m_1424c7ba0@@YAXAEBUNavPoint3@1@000AEAMAEAU21@12@Z": "?ClosestPointBetweenSegments@BSNavmeshMath@@SAXAEBVNiPoint3@@000AEAMAEAV2@12@Z",
 "?ComputeIntervalIntersectionLine@BSNavmeshMath@f4m_1424ca750@@SA_NQEBM00MMMMMMMMPEAM1QEAM2@Z": "?ComputeIntervalIntersectionLine@BSNavmeshMath@@SA_NQEBM00MMMMMMMMPEAM1QEAM2@Z",
-"?ComputeNormalAngleToTangentsFromPoint@BSNavmeshMath@f4m_1424c81f0@@SA_NAEBUSphere@2@AEBVNiPoint3@@AEAUAngleSinCos@2@2@Z": "?ComputeNormalAngleToTangentsFromPoint@BSNavmeshMath@@SA_NAEBUSphere@@AEBVNiPoint3@@AEAUAngleSinCos@@2@Z",
 "?ComputeWorldBoxBounds@f4m_1424c4760@@YAAEAUAxisBounds@1@AEAU21@AEBUTransformedBounds@1@@Z": "??0AxisAlignedBoundingBox@BSNavmeshMath@@QEAA@AEBVOrientedBoundingBox@1@@Z",
 "?Contains2D@OrientedBoundingBox@BSNavmeshMath@f4m_1424c4570@@QEBA_NAEBVNiPoint3@@@Z": "?Contains2D@OrientedBoundingBox@BSNavmeshMath@@QEBA_NAEBVNiPoint3@@@Z",
 "?Contains@OrientedBoundingBox@BSNavmeshMath@f4m_1424c4370@@QEBA_NAEBVNiPoint3@@@Z": "?Contains@OrientedBoundingBox@BSNavmeshMath@@QEBA_NAEBVNiPoint3@@@Z",
@@ -89,7 +87,6 @@
 "?RandomPointOnTriangle@BSNavmeshMath@f4m_1424c9220@@SAXAEBVNiPoint3@2@00AEAV32@@Z": "?RandomPointOnTriangle@BSNavmeshMath@@SAXAEBVNiPoint3@@00AEAV2@@Z",
 "?RaySphereIntersection@BSNavmeshMath@f4m_1424c93a0@@SAIAEBVNiPoint3@@00MAEAM1@Z": "?RaySphereIntersection@BSNavmeshMath@@SAIAEBVNiPoint3@@00MAEAM1@Z",
 "?SegmentCircleIntersection@BSNavmeshMath@f4m_1424c82c0@@SA_NAEBVNiPoint3@2@00M@Z": "?SegmentCircleIntersection@BSNavmeshMath@@SA_NAEBVNiPoint3@@00M@Z",
-"?SegmentPlaneIntersection@BSNavmeshMath@f4m_1424c6880@@SAHAEBVNiPoint3@2@000PEAV32@@Z": "?SegmentPlaneIntersection@BSNavmeshMath@@SAHAEBVNiPoint3@@000PEAV2@@Z",
 "?SnapPointToPlane@BSNavmeshMath@f4m_1424c9620@@SA_NAEBVNiPoint3@2@00AEAM@Z": "?SnapPointToPlane@BSNavmeshMath@@SA_NAEBVNiPoint3@@00AEAM@Z",
 "?SqrDistanceFromLine@BSNavmeshMath@f4m_1424c4a60@@SAMAEBVNiPoint3A@2@00@Z": "?SqrDistanceFromLine@BSNavmeshMath@@SAMAEBVNiPoint3A@@00@Z",
 "?UnitizeGetLength@NiPoint3@f4m_1424ca620@@QEAAMXZ": "?UnitizeGetLength@NiPoint3@@QEAAMXZ",

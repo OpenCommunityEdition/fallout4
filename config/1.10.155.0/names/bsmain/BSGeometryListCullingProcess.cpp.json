@@ -6,7 +6,6 @@
 "?AppendVirtual@BSGeometryListCullingProcess@f4m_142977c50@@UEAAXAEAVBSGeometry@2@@Z": "?AppendVirtual@BSGeometryListCullingProcess@@UEAAXAEAVBSGeometry@@@Z",
 "?BSCullingProcess_dtor@f4m_142977b10@@YAXPEAUObject@1@@Z": "??1BSCullingProcess@@UEAA@XZ",
 "?BSCullingProcess_ms_RTTI@f4m_142b51570@@3UTypeInfo@1@A": "?ms_RTTI@BSCullingProcess@@2VNiRTTI@@B",
-"?BSGeometryListCullingProcess_AppendNonAccum@GeometryListCullingView@f4m_142977df0@@QEAAXPEAVCulledObject@2@@Z": "?AppendNonAccum@BSGeometryListCullingProcess@@UEAAXAEAVNiAVObject@@@Z",
 "?BSGeometryListCullingProcess_ClearCollectedGeometry@f4m_142977e80@@YAXPEAUObject_142977e80@1@@Z": "?ClearCollectedGeometry@BSGeometryListCullingProcess@@QEAAXXZ",
 "?BSGeometryListCullingProcess_RegisterCollectedGeometry@f4m_142977ee0@@YAXPEAUGroupedItemList@1@PEAVGroupedItemVisitor@1@@Z": "?RegisterCollectedGeometry@BSGeometryListCullingProcess@@QEBAXPEAVNiAccumulator@@@Z",
 "?BSGeometryListCullingProcess_dtor@f4m_142977b10@@YAXPEAUObject@1@@Z": "??1BSGeometryListCullingProcess@@UEAA@XZ",

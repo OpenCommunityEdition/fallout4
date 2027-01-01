@@ -6,6 +6,8 @@
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+BGSSaveFormBuffer::BGSSaveFormBuffer() : pForm(0) {}
+
 void BGSSaveFormBuffer::SetHeader(unsigned int aiFormID, BGSChangeFlags aiChangeFlags, ENUM_FORM_ID aeFormType, unsigned char acVersion) {
     Header.FormIDIndex.SetNumericID(aiFormID);
     Header.iChangeFlags = aiChangeFlags;

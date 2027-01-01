@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysgrowfademodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysGrowFadeModifier::NiPSysGrowFadeModifier() {
     m_fGrowTime = 0.0f;
@@ -29,6 +34,20 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysGrowFadeModifier
+
+NiObject *NiPSysGrowFadeModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysGrowFadeModifier;
+}
+
+void NiPSysGrowFadeModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fGrowTime);
+    NiStreamLoadBinary(kStream, m_usGrowGeneration);
+    NiStreamLoadBinary(kStream, m_fFadeTime);
+    NiStreamLoadBinary(kStream, m_usFadeGeneration);
+    NiStreamLoadBinary(kStream, m_fBaseScale);
+}
 
 void NiPSysGrowFadeModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);

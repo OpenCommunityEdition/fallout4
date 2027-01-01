@@ -5,69 +5,6 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x1424cc930
-// BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch   bspathsmootherpov.cpp:92
-namespace f4m_1424cc940 {
-class ScrapHeap;
-
-extern "C" void BSTArrayBase_dtor(BSTArrayBase* array); // BSTArrayBase destructor.
-
-template <class T>
-class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
-public:
-    ~BSScrapArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-        BSTArrayBase_dtor(this);
-    }
-};
-
-struct BSPathSmootherPOVNode;
-struct BSPathSmootherPOVLink;
-struct BSPathSmootherPOV;
-struct BSFastNavmeshEdgeHandle;
-struct BSFastNavmeshVertHandle;
-
-template <class Node, class Link> class AStarNode;
-template <class T, unsigned int Count> class BSTSmallArray;
-
-template <class Node, class Link, unsigned int Count>
-class AStarSearch {
-public:
-    virtual ~AStarSearch();
-    virtual bool GetNodeConnections(const AStarNode<Node, Link>* node,
-                                    BSTSmallArray<AStarNode<Node, Link>*, Count>& connections) = 0;
-
-protected:
-    uint64_t searchState[0x210 / sizeof(uint64_t)];
-};
-
-class BSPathSmootherPOVSearch : public AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12> {
-public:
-    virtual ~BSPathSmootherPOVSearch();
-    virtual bool GetNodeConnections(
-        const AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>* node,
-        BSTSmallArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>*, 12>& connections);
-
-private:
-    uint64_t smootherState[2];
-    BSScrapArray<BSPathSmootherPOV> pointsOfView;
-    BSScrapArray<BSPathSmootherPOV*> pointLinks;
-    BSScrapArray<BSFastNavmeshEdgeHandle> crossedEdges;
-    BSScrapArray<BSFastNavmeshVertHandle> edgeVertices;
-    BSScrapArray<BSPathSmootherPOV*> avoidPoints;
-    BSScrapArray<BSPathSmootherPOV*> goalPoints;
-};
-
-// src: PC_PDB_2019 0x1424cc940
-BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch()
-{
-}
-}   // namespace f4m_1424cc940
-
 // @f4 0x1424ce170
 // BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes   bspathsmootherpov.cpp:516
 namespace f4m_1424ce180 {

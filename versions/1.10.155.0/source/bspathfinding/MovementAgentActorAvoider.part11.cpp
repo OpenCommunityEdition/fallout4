@@ -322,19 +322,6 @@ void MovementAgentActorAvoider::PathManagerUpdate(const MovementPathManagerUpdat
 }
 }   // namespace f4m_142544060
 
-// @f4 0x142544600
-// MovementAgentActorAvoider::OnPathComplete   movementagentactoravoider.cpp:597
-namespace f4m_142544610 {
-struct Obj {
-    char m_pad_0x0[0x28];
-    void* m_guard;
-    char m_pad_0x30[0x8];
-    int m_value;
-};
-
-void MovementAgentActorAvoider_OnPathComplete(Obj* self) { if (self->m_guard) self->m_value = 0; }
-}   // namespace f4m_142544610
-
 // @f4 0x142544620
 // MovementAgentActorAvoider::ClearPath   movementagentactoravoider.cpp:610
 namespace f4m_142544630 {
@@ -608,30 +595,6 @@ void AllocatorArray::BSScrapArray_dtor()
     BSTArrayBase_dtor(&count);
 }
 }   // namespace f4m_142546120
-
-// @f4 0x1425464d0
-// MovementAgentActorAvoider::`scalar deleting destructor'
-namespace f4m_1425464e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementAgentActorAvoider_dtor(void*, int);
-
-void* MovementAgentActorAvoider_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementAgentActorAvoider_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1425464e0
 
 // @f4 0x142546610
 // BSTArray<AvoidActorInfo,BSTArrayHeapAllocator>::Add   bstarray.inl:616

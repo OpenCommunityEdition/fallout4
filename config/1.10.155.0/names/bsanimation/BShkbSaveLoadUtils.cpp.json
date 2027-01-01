@@ -138,8 +138,6 @@
 "?getUniqueIdForTransitionEffect@hkbBehaviorGraph@f4m_141730330@@QEAAGXZ": "?getUniqueIdForTransitionEffect@hkbBehaviorGraph@@QEAAGXZ",
 "?hkbClipGenerator_resetInternalStateAfterLoad@f4m_141734970@@YAXPEAUObject@1@@Z": "?resetInternalStateAfterLoad@hkbClipGenerator@@QEAAXXZ",
 "?hkbStateMachine_getStateIndex@f4m_14172fc80@@YAHPEAUObject_14172fc80@1@H@Z": "?getStateIndex@hkbStateMachine@@QEBAHH@Z",
-"?hkbStateMachine_getStateIndex@f4m_1417348c0@@YA_KXZ": "?getStateIndex@hkbStateMachine@@QEBAHH@Z",
-"?hkbStateMachine_getStateInfoById@f4m_1417348c0@@YA_K_J@Z": "?getStateInfoById@hkbStateMachine@@QEBAAEBVStateInfo@1@H@Z",
 "?op_equals@f4m_14172f570@@YA_NPEBUNameKey@1@_K@Z": "??8@YA_NAEBVBSFixedString@@PEBD@Z",
 "?op_equals@f4m_14172f700@@YA_NPEAEPEAD@Z": "??8@YA_NAEBVBSFixedString@@PEBD@Z",
 "?requestUpdateActiveNodes@hkbBehaviorGraph@f4m_141730330@@QEAAXAEBVhkbContext@2@PEAVhkbNode@2@_N@Z": "?requestUpdateActiveNodes@hkbBehaviorGraph@@QEAAXAEBVhkbContext@@PEAVhkbNode@@_N@Z",

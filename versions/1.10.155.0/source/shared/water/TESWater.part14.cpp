@@ -1053,32 +1053,6 @@ void TESWaterSystem::UpdateWaterDisplacementSimulation()
 }
 }   // namespace f4m_1407de210
 
-// @f4 0x1407de520
-// TESWaterSystem::ResetWaterDisplacementSimulation   teswater.cpp:2449
-namespace f4m_1407de530 {
-struct Object;
-
-struct Memberd0_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0xcc];
-	unsigned int ucc;
-	Memberd0_Object kd0;
-};
-
-void NiTMapBase_RemoveAll(void*);
-
-void TESWaterSystem_ResetWaterDisplacementSimulation(Object* apThis)
-{
-	apThis->ucc = 0x41200000;
-	NiTMapBase_RemoveAll(&apThis->kd0);
-}
-}   // namespace f4m_1407de530
-
 // @f4 0x1407de540
 // TESWaterSystem::AddWaterRecurse   teswater.cpp:1005
 namespace f4m_1407de550 {
@@ -2523,41 +2497,6 @@ extern "C" void TESWaterSystem_HideAllDisplacementWater(Cls_1407e0980* self)
     }
 }
 }   // namespace f4m_1407e0980
-
-// @f4 0x1407e09d0
-// TESWaterSystem::ResetAllStencilBits   teswater.cpp:2303
-namespace f4m_1407e09e0 {
-struct Item
-{
-    uint8_t unknown000[0x24];
-    uint32_t unknown024;
-};
-
-struct Container
-{
-    uint8_t unknown000[0x60];
-    Item** items;
-    uint8_t unknown068[0x8];
-    uint32_t count;
-};
-
-extern uint32_t TESWaterDisplacement_uiCurrentStencilBit;
-
-void TESWaterSystem_ResetAllStencilBits(Container* object)
-{
-    uint32_t index = 0;
-    TESWaterDisplacement_uiCurrentStencilBit = 0;
-    if (object->count > index)
-    {
-        do
-        {
-            Item* item = object->items[index];
-            item->unknown024 = 0;
-            ++index;
-        } while (index < object->count);
-    }
-}
-}   // namespace f4m_1407e09e0
 
 // @f4 0x1407e0b60
 // TESWaterSystem::CreateDisplacementGeometry   teswater.cpp:2099

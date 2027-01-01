@@ -2043,20 +2043,6 @@ QueryResult_141733bb0 IAnimationClipLoaderSingleton_CheckLoadingClip(void* arg2,
 }
 }   // namespace f4m_141733bb0
 
-// @f4 0x1417348b0
-// hkbStateMachine::getStateInfoById   hkbstatemachine.inl:258
-namespace f4m_1417348c0 {
-extern uint64_t hkbStateMachine_getStateIndex(void);
-
-uint64_t hkbStateMachine_getStateInfoById(int64_t argument1)
-{
-  int value1;
-
-  value1 = (int)hkbStateMachine_getStateIndex();
-  return *(uint64_t *)(*(int64_t *)(argument1 + 0xd0) + (int64_t)value1 * 8);
-}
-}   // namespace f4m_1417348c0
-
 // @f4 0x141734960
 // hkbClipGenerator::resetInternalStateAfterLoad   hkbclipgenerator.h:250
 namespace f4m_141734970 {

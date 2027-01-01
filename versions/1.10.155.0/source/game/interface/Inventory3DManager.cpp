@@ -1,17 +1,46 @@
+#include <intrin.h>
 #include "bscore/bstarray.h"
+#include "bscore/bstimer.h"
+#include "bscore/bstscattertable.h"
+#include "bscore/bstset.h"
+#include "bsdevices/bsinputevent.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/bstinterpolator.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/ai/movement/playercontrols.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/interface3drenderer.h"
 #include "game/interface/inventory3dmanager.h"
 #include "game/interface/inventory3dmanager.local.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/globalfunc.h"
+#include "shared/misc/vatseffectcontrol.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+extern SettingT<INIPrefSettingCollection> bInvertYValues_G;
+extern SettingT<INISettingCollection> fInventory3DItemRotMouseSpeed;
+extern SettingT<INISettingCollection> fInventory3DTransitionTime;
 namespace DeferredDeleter { void Add(const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > &); }
+extern SettingT<INISettingCollection> fInspectModeMinZoomDistance;
+extern SettingT<INISettingCollection> fInventory3DMaxScreenThreshold;
+extern SettingT<INISettingCollection> fInventory3DMinScreenThreshold;
+namespace nsInventory3DManager { void CalcWorldBound(NiAVObject *apObject, NiBound &arBound); }
 
 SettingT<INISettingCollection> bShowInventory3D("bShowInventory3D:Interface", true);
 SettingT<INISettingCollection> fModOffset("fModOffset:Interface", 5.0f);
@@ -94,7 +123,20 @@ ModelSearchFunctor::ModelSearchFunctor(unsigned __int64 aHash) {
     ItemHash = aHash;
 }
 
+bool ModelSearchFunctor::operator()(const LoadedInventoryModel &arEntry, TESBoundObject *apSearchObj) const {
+    if (apSearchObj->GetFormType() == WEAP_ID || apSearchObj->GetFormType() == ARMO_ID
+        || (apSearchObj->GetFormType() == STAT_ID && apSearchObj->GetTemporary()) || apSearchObj->GetFormType() == AMMO_ID)
+        return arEntry.ItemHash == ItemHash;
+    return arEntry.pModelObj == apSearchObj;
+}
+
 }  // namespace
+
+void Inventory3DManager::UpdateRenderingEnable() {
+    Interface3D::Renderer *p3DRenderer = Interface3D::Renderer::GetByName(str3DRendererName);
+    if (p3DRenderer)
+        p3DRenderer->Offscreen_Enable3D(!AllRenderingDisabled && !DisableRendererUsers.QSize());
+}
 
 void Inventory3DManager::StartMouseRotation() {
     bMouseRotation = true;
@@ -109,6 +151,32 @@ SettingT<INISettingCollection> fInventory3DBoundRadiusMult("fInventory3DBoundRad
 void Inventory3DManager::UpdateItemTransition() {
     for (unsigned int i = 0; i < LoadedModelsA.QSize(); ++i)
         LoadedModelsA[i].Update();
+}
+
+void Inventory3DManager::HandleEvent(const MouseMoveEvent *apEvent) {
+    NiPoint2 input(static_cast<float>(apEvent->QMouseInputX()), static_cast<float>(apEvent->QMouseInputY()));
+    if (input != NiPoint2::ZERO && PreviousInput == NiPoint2::ZERO)
+        bRotating = true;
+    if (PreviousInput != NiPoint2::ZERO && input == NiPoint2::ZERO)
+        bRotating = false;
+    PreviousInput = input;
+    if (bMouseRotation) {
+        input.x = -input.x;
+        float frotationMultiplier = appTimer.QRealTimeDeltaSeconds() * fInventory3DItemRotMouseSpeed.uValue.f;
+        input *= frotationMultiplier;
+        PlayerControls::QInstance().ProcessLookInput(input, 0);
+        if (bInvertYValues_G.uValue.b)
+            input.y *= -1.0f;
+        RotateModel(input);
+        apEvent->SetHandled_Stop();
+    }
+}
+
+void Inventory3DManager::HighlightPart(NiAVObject *pWeaponPart) {
+    VatsEffectControl::ClearTargets();
+    VatsEffectControl::Enable(false, false);
+    BSTSmartPointer<VatsEffectTarget> sptarget(new VatsEffectTarget(pWeaponPart));
+    VatsEffectControl::AddTarget(sptarget);
 }
 
 void Inventory3DManager::ClearModel() {
@@ -129,6 +197,77 @@ void Inventory3DManager::RotateStoredAmount() {
     }
 }
 
+bool Inventory3DManager::GetPositionAnimating() {
+    bool animating = false;
+    if (LoadedModelsA.QSize() > 0) {
+        const LoadedInventoryModel &rmodel = LoadedModelsA.GetLast();
+        animating = !rmodel.LocationRotationInterp.QFinished();
+    }
+    return animating || bRotating;
+}
+
+void Inventory3DManager::GetModelInitialRotation(NiMatrix3 &arMatrix) {
+    arMatrix = InitialRotation;
+}
+
+void Inventory3DManager::StartItemInterpolation(LoadedInventoryModel &arModel, RotationPositionInfo start, RotationPositionInfo finish) {
+    if (start.Position.y < 0.0f)
+        start.Position.y = -start.Position.y;
+    if (finish.Position.y < 0.0f)
+        finish.Position.y = -finish.Position.y;
+    if (NiQuaternion::Dot(start.Rotation, finish.Rotation) < 0.0f)
+        finish.Rotation = -finish.Rotation;
+    arModel.LocationRotationInterp.StartInterpolation(start, finish, fInventory3DTransitionTime.uValue.f, 0.0f);
+}
+
+void Inventory3DManager::CenterOnBoundCenter() {
+    if (bCenterOnBoundCenter) {
+        NiAVObject *pmodel = LoadedModelsA.GetLast().spModel;
+        NiUpdateData updateData;
+        NiBound bound;
+        bound.SetCenterAndRadius(NiPoint3::ZERO, 0.0f);
+        nsInventory3DManager::CalcWorldBound(pmodel, bound);
+        NiPoint3 translate = pmodel->GetTranslate();
+        translate.x = -(bound.GetCenter().x - translate.x);
+        pmodel->SetTranslate(translate);
+        pmodel->Update(updateData);
+        if (!bUseStoredModelPosition) {
+            InitialPosition = pmodel->GetTranslate();
+            InitialRotation = pmodel->GetRotate();
+        }
+
+        // How far the model can be moved before it leaves the screen.
+        LoadedInventoryModel &rmodel = LoadedModelsA.GetLast();
+        NiPoint3 testPt = rmodel.spModel->GetTranslate();
+        testPt.y += fInspectModeMinZoomDistance.Float() * MaxZoomModifier;
+        NiCamera *pcamera = Interface3D::Renderer::GetByName(str3DRendererName)->QNativeAspectCamera();
+        rmodel.PanMaxima.x = BinarySearch(0.0f, 2048.0f, 1.0f, [&](float aDelta) -> int {
+            NiPoint3 extentTest(aDelta - rmodel.HorizontalBound + testPt.x, testPt.y, testPt.z);
+            float screenX = 0.0f, screenY = 0.0f;
+            pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, 0.00001f);
+            return screenX < fInventory3DMaxScreenThreshold.Float() ? -1 : screenX > fInventory3DMaxScreenThreshold.Float();
+        }) + rmodel.spModel->GetTranslate().x;
+        rmodel.PanMinima.x = BinarySearch(-2048.0f, 0.0f, 1.0f, [&](float aDelta) -> int {
+            NiPoint3 extentTest(aDelta + rmodel.HorizontalBound + testPt.x, testPt.y, testPt.z);
+            float screenX = 0.0f, screenY = 0.0f;
+            pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, 0.00001f);
+            return screenX < fInventory3DMinScreenThreshold.Float() ? -1 : screenX > fInventory3DMinScreenThreshold.Float();
+        }) + rmodel.spModel->GetTranslate().x;
+        rmodel.PanMaxima.y = BinarySearch(0.0f, 2048.0f, 1.0f, [&](float aDelta) -> int {
+            NiPoint3 extentTest(testPt.x, testPt.y, aDelta - rmodel.VerticalBound + rmodel.VerticalBoundOffset + testPt.z);
+            float screenX = 0.0f, screenY = 0.0f;
+            pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, 0.00001f);
+            return screenY < fInventory3DMaxScreenThreshold.Float() ? -1 : screenY > fInventory3DMaxScreenThreshold.Float();
+        }) + rmodel.spModel->GetTranslate().z;
+        rmodel.PanMinima.y = BinarySearch(-2048.0f, 0.0f, 1.0f, [&](float aDelta) -> int {
+            NiPoint3 extentTest(testPt.x, testPt.y, aDelta + rmodel.VerticalBound + rmodel.VerticalBoundOffset + testPt.z);
+            float screenX = 0.0f, screenY = 0.0f;
+            pcamera->WorldPtToScreenPtNoClip(extentTest, screenX, screenY, 0.00001f);
+            return screenY < fInventory3DMinScreenThreshold.Float() ? -1 : screenY > fInventory3DMinScreenThreshold.Float();
+        }) + rmodel.spModel->GetTranslate().z;
+    }
+}
+
 void Inventory3DManager::QueueLoad3D(const BGSInventoryItem &arItem, unsigned int auiItemExtraIndex, TESForm *apItemBaseOverride) {
     arItem.ShareWith(QueuedDisplayItem);
     uiItemExtraIndex = auiItemExtraIndex;
@@ -137,4 +276,19 @@ void Inventory3DManager::QueueLoad3D(const BGSInventoryItem &arItem, unsigned in
     else
         pItemBase = arItem.QObject();
     bQueueShowItem = true;
+}
+
+void BaseLoadedInventoryModel::SetModelTranslate(NiPoint3 aLocation) {
+    spModel->SetTranslate(aLocation);
+}
+
+void LoadedInventoryModel::SetModelTranslate(NiPoint3 aLocation) {
+    BaseLoadedInventoryModel::SetModelTranslate(aLocation);
+    pLightOffsetNode->SetTranslate(aLocation);
+}
+
+LoadedInventoryModel::LoadedInventoryModel(TESForm *apItemBase, TESBoundObject *apModelObj, NiPointer<NiAVObject> &aspModel,
+    float afBoundRadius, unsigned __int64 hash, NiCamera *apRenderCamera) : BaseLoadedInventoryModel(apItemBase, apModelObj, aspModel,
+    afBoundRadius), ItemHash(hash), pRenderCamera(apRenderCamera) {
+    pLightOffsetNode = new NiNode(0);
 }

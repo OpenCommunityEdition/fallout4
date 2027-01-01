@@ -138,28 +138,6 @@ Object* hkaDefaultAnimatedReferenceFrame_ctor(Object* apArg1, void* apArg2, unsi
 }
 }   // namespace f4m_141e128a0
 
-// @f4 0x142b13dd0
-// `dynamic initializer for 'hkaDefaultAnimatedReferenceFrameClass''   hkadefaultanimatedreferenceframereflection.cpp:63
-namespace f4m_142b13de0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char hkaDefaultAnimatedReferenceFrameClass_Members[];
-extern unsigned char hkaAnimatedReferenceFrameClass[];
-extern unsigned char hkaDefaultAnimatedReferenceFrameClass_f[];
-
-void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
-                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
-                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
-                   int auxiliaryFlags, int contextFlags);
-
-void init_hkaDefaultAnimatedReferenceFrameClass()
-{
-    hkClass_ctor(hkaDefaultAnimatedReferenceFrameClass_f, "hkaDefaultAnimatedReferenceFrame", hkaAnimatedReferenceFrameClass, 96,
-                  0, 0, 0, 0, hkaDefaultAnimatedReferenceFrameClass_Members, 4, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b13de0
-
 // @f4 0x142b13e40
 // `dynamic initializer for 'hkaDefaultAnimatedReferenceFrameTypeInfo''   hkadefaultanimatedreferenceframereflection.cpp:105
 namespace f4m_142b13e50 {

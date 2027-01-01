@@ -16,6 +16,7 @@ class __declspec(dllexport) ShadowSceneNode;
 class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiCullingProcess;
 
+#include <new>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
@@ -30,6 +31,7 @@ class __declspec(dllexport) NiCullingProcess;
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsdecalstructuredbuffermanager.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshaderaccumulator.h"
@@ -112,3 +114,8 @@ template BSTArrayConstIterator<NiPointer<NiAVObject>> BSTArray<NiPointer<NiAVObj
 template BSTArrayIterator<BSCullingGroup> BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::begin();
 template BSTArrayConstIterator<NiPointer<NiAVObject>> BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BSCullingGroup> BSTArray<BSCullingGroup, BSTAlignedHeapArrayAllocator<16>::Allocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, unsigned int a1, unsigned int a2, const void * a3) { ::new (p) BSDecalStructuredBufferManager::DecalBuffersDesc(a0, a1, a2, a3); }
+#pragma inline_depth()

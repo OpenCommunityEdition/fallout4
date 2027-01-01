@@ -65,12 +65,9 @@ template BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk co
 template BGSPerk const *const & BSTScrapSet<BGSPerk const *>::Entry::QValue() const;
 template void BSTScrapSet<BGSPerk const *>::Entry::Set(BGSPerk const *const &, BGSPerk const *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSPerk const *, BGSPerk const *, BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(BGSPerk const *const &, BGSPerk const *const &);
+template bool BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(BGSPerk const *const &, BGSPerk const *const &);
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<BGSPerk const *>::Entry::SetValue(BGSPerk const *const &);
 template void BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
-
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<BGSPerk const *, BGSPerk const *, BSTScrapSet<BGSPerk const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(BGSPerk const *const &, BGSPerk const *const &);
-#endif

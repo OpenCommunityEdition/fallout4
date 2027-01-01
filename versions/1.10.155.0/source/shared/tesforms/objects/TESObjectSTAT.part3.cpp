@@ -58,75 +58,6 @@ void TESObjectSTATData::LoadFrom(const BSStreamer::ScrapStreamer& arStreamer)
 }
 }   // namespace f4m_140346230
 
-// @f4 0x140346340
-// TESObjectSTAT::TESObjectSTAT   tesobjectstat.cpp:64
-namespace f4m_140346350 {
-class TESBoundObject
-{
-public:
-    TESBoundObject() throw();
-    virtual ~TESBoundObject();
-    unsigned char pad08[0x12];
-    unsigned char formType;       // 0x1a
-    unsigned char pad1b[0x4d];
-};
-
-class BGSModelMaterialSwap
-{
-public:
-    BGSModelMaterialSwap() throw();
-    virtual ~BGSModelMaterialSwap();
-    unsigned char pad08[0x38];
-};
-
-class BGSPropertySheet
-{
-public:
-    BGSPropertySheet() throw() : pProperties(0) {}
-    virtual ~BGSPropertySheet();
-    void* pProperties;
-};
-
-class BGSForcedLocRefType
-{
-public:
-    BGSForcedLocRefType() throw();
-    virtual ~BGSForcedLocRefType();
-    unsigned char pad08[8];
-};
-
-class BGSNavmeshableObject
-{
-public:
-    BGSNavmeshableObject() throw() : pNavmesh(0) {}
-    void* pNavmesh;
-};
-
-struct TESObjectSTATData
-{
-    TESObjectSTATData() throw() : field0(0), field8(90.0f), fieldC(1.0f), field10(1.0f) {}
-    void* field0;
-    float field8;
-    float fieldC;
-    float field10;
-    unsigned int pad;
-};
-
-// src: PC_PDB_2019 0x140346350
-class TESObjectSTAT : public TESBoundObject, public BGSModelMaterialSwap, public BGSPropertySheet, public BGSForcedLocRefType, public BGSNavmeshableObject
-{
-public:
-    TESObjectSTAT() throw();
-    virtual ~TESObjectSTAT();
-    TESObjectSTATData data;
-};
-
-TESObjectSTAT::TESObjectSTAT() throw()
-{
-    formType = 0x24;
-}
-}   // namespace f4m_140346350
-
 // @f4 0x140346410
 // TESObjectSTAT::~TESObjectSTAT   tesobjectstat.cpp:75
 namespace f4m_140346420 {
@@ -591,22 +522,6 @@ void LinkedForm::TESObjectSTAT_InitItemImpl() {
 }
 }   // namespace f4m_140346830
 
-// @f4 0x1403468e0
-// TESObjectSTAT::QIsSkyObject   tesobjectstat.cpp:186
-namespace f4m_1403468f0 {
-struct Flags
-{
-	char pad00[0x18];
-	unsigned char ucLow : 5;
-	unsigned char ucField : 1;
-};
-
-bool TESObjectSTAT_QIsSkyObject(const Flags* apThis)
-{
-	return apThis->ucField;
-}
-}   // namespace f4m_1403468f0
-
 // @f4 0x140346960
 // GetComponentsTESObjectSTAT   tesobjectstat.cpp:36
 namespace f4m_140346970 {
@@ -640,31 +555,6 @@ BaseFormComponent* __fastcall GetComponentsTESObjectSTAT_f(TESForm* apForm, unsi
     return nullptr;
 }
 }   // namespace f4m_140346970
-
-// @f4 0x140346e60
-// TESObjectSTAT::`scalar deleting destructor'
-namespace f4m_140346e70 {
-// candidate for TESObjectSTAT_scalar_deleting_destructor (0x140346e70, 85 bytes) - TESObjectSTAT scalar deleting destructor
-
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-void TESObjectSTAT_dtor(__int64);
-void MemoryManager_Deallocate(__int64, __int64, int);
-void MemoryManager_UpdateInitState(__int64, __int64);
-
-void* TESObjectSTAT_scalar_deleting_destructor(void* self, int flags)
-{
-    TESObjectSTAT_dtor((__int64)self);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState((__int64)DAT_1438cc980, (__int64)&DAT_1438cce00);
-        MemoryManager_Deallocate((__int64)DAT_1438cc980, (__int64)self, 0);
-    }
-    return self;
-}
-}   // namespace f4m_140346e70
 
 // @f4 0x1429c64a0
 // `anonymous namespace'::`dynamic initializer for 'STATregister''   tesobjectstat.cpp:59

@@ -15,7 +15,15 @@
 #include "bspathfinding/astarsearch.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bspathingactorattributes.h"
 #include "bssystem/bstsmartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template AStarNode<BSFastNavmeshTriLocation, void *> * BSTObjectArena<AStarNode<BSFastNavmeshTriLocation, void *>, BSTObjectArenaHeapAlloc, 512>::Allocate<BSFastNavmeshTriLocation>(BSFastNavmeshTriLocation const &);
 template void AllocateSufficient<void *, BSTArrayHeapAllocator>(BSTArray<void *, BSTArrayHeapAllocator> &, unsigned int);
@@ -148,6 +156,7 @@ template void AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry::Set(un
 template bool BSTArray<void *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::SetAt(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, void *> *const &);
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, void *> *const &);
 template void AStarNode<BSFastNavmeshTriLocation, void *>::SetCost(float);
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const &);
 template void AStarNode<BSFastNavmeshTriLocation, void *>::SetHeuristic(float);
@@ -160,7 +169,4 @@ template void BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocatio
 template void BSTArray<void *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArrayInternal::SwapItems<void *, 8>::Swap(void **, void **);
-
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSFastNavmeshTriLocation, void *> *, AStarSearch<BSFastNavmeshTriLocation, void *, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSFastNavmeshTriLocation, void *> *const &);
-#endif
+template struct Emit<bool (*)(unsigned char, unsigned char), &TraversalFlagsAreCompatible>;

@@ -813,22 +813,3 @@ Object* hknpMaskedShape_MaskWrapper_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141e14870
-
-// @f4 0x141e14880
-// hknpMaskedShape::MaskWrapper::MaskWrapper   hknpmaskedshape.cpp:272
-namespace f4m_141e14890 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142e99eb0[];
-
-Object* hknpMaskedShape_MaskWrapper_ctor_2(Object* apArg1)
-{
-    apArg1->m0 = DAT_142e99eb0;
-    return apArg1;
-}
-}   // namespace f4m_141e14890

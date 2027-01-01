@@ -256,19 +256,6 @@ bool lambda_680ea244_op_call(void* context, ManagedObject* const& object)
 }
 }   // namespace f4m_141461800
 
-// @f4 0x14146b360
-// std::_Func_impl<std::_Callable_obj<<lambda_ebb4163806b7c3891829b7867c6fae15>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
-namespace f4m_14146b370 {
-// src: reasoned name
-
-extern unsigned char DAT_143823ae0[];
-
-void* std_Func_impl_Target_type_15()
-{
-    return DAT_143823ae0;
-}
-}   // namespace f4m_14146b370
-
 // @f4 0x14146b370
 // std::_Func_impl<std::_Callable_obj<<lambda_ebeec7fcb09a1d6d16a3aa7dfd103a48>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_N   functional:239
 namespace f4m_14146b380 {

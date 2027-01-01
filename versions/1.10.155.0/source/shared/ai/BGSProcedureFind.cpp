@@ -1,4 +1,8 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bstsingleton.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "game/ai/actor.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/ai/bgspackagedataobjectlist.h"
@@ -55,4 +59,16 @@ void BGSProcedureFindExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer
 
 BGSProcedureFindExecState::~BGSProcedureFindExecState() {
     BGSProcedureFindExecState::RecycleChildren();
+}
+
+void BGSProcedureFindExecState::RecycleChildren() {
+    const IAIWorldLocation *pLocation2 = pLocation;
+    if (pLocation2) {
+        const BSFixedString &kType = pLocation2->QType();
+        const IBSTCreator<IAIWorldLocation> *pFactory = BSTSingletonImplicit<BSTFactoryManager<BSFixedString,
+            IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> >::QInstance().GetFactory(kType);
+        if (pFactory)
+            pFactory->Destroy(pLocation2);
+    }
+    pLocation = 0;
 }

@@ -824,55 +824,6 @@ void BGSListForm::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_1404b0e40
 
-// @f4 0x1404b0fe0
-// BGSListForm::Revert   bgslistform.cpp:418
-namespace f4m_1404b0ff0 {
-// Reverts the form list as any form; when the added-form change is reverted, the forms added in game are cleared.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-// src: RTTI (BGSLoadFormBuffer); the two change-flag fields are named in our own words
-class BGSLoadFormBuffer
-{
-public:
-    unsigned char unknown000[0x40];
-    uint32_t changeFlags;           // 040: the changes this load restores
-    uint32_t revertedChangeFlags;   // 044: the changes a revert undoes
-};
-
-// src: RTTI (TESForm)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    void TESForm_Revert(BGSLoadFormBuffer* buffer);   // TESForm's Revert (src: CommonLibF4 TESForms.h)
-
-    unsigned char unknown008[0x18];
-};
-
-// src: RTTI (BGSListForm); the change type after CommonLibF4 TESForms.h
-class BGSListForm : public TESForm
-{
-public:
-    enum
-    {
-        kFormListAddedForm = 1u << 31   // CHANGE_TYPE
-    };
-
-    void BGSListForm_Revert(BGSLoadFormBuffer* buffer);   // Revert
-    void BGSListForm_RemoveAllScriptAddedForms();   // clears the forms added in game
-};
-
-void BGSListForm::BGSListForm_Revert(BGSLoadFormBuffer* buffer)
-{
-    TESForm::TESForm_Revert(buffer);
-    if (buffer->revertedChangeFlags & kFormListAddedForm)
-        BGSListForm_RemoveAllScriptAddedForms();
-}
-}   // namespace f4m_1404b0ff0
-
 // @f4 0x1404b1020
 // BGSListForm::FindItemAtIndex   bgslistform.cpp:188
 namespace f4m_1404b1030 {

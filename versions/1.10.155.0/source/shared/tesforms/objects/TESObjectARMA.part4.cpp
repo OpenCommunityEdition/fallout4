@@ -954,71 +954,6 @@ ModelSlot* ModelOwner::TESObjectARMA_GetBipedTESModel1stPerson(int32_t index)
 }
 }   // namespace f4m_14032f0e0
 
-// @f4 0x14032f120
-// TESObjectARMA::GetBipedModel   tesobjectarma.cpp:522
-namespace f4m_14032f130 {
-enum SEX
-{
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
-
-extern "C" uint32_t BSFixedString_QLength(const void* str);
-extern const char DAT_142c4bb83[];
-
-struct BGSModelMaterialSwapVtbl
-{
-    char pad00[0x38];
-    const char* (*getModel)(void*);
-};
-
-struct BGSModelMaterialSwap
-{
-    BGSModelMaterialSwapVtbl* vtbl;
-    char pad08[0x38];
-};
-
-struct TESObject
-{
-    char pad00[0x20];
-};
-
-struct TESRaceForm
-{
-    char pad00[0x10];
-};
-
-struct BGSBipedObjectForm
-{
-    char pad00[0x10];
-};
-
-struct TESObjectARMA : TESObject, TESRaceForm, BGSBipedObjectForm
-{
-    char pad40[0x10];
-    BGSModelMaterialSwap bipedModel[3];
-
-    const char* GetBipedModel(SEX aeSex);
-};
-
-// src: PC_PDB_2019 0x14032f130
-const char* TESObjectARMA::GetBipedModel(SEX aeSex)
-{
-    int index = (int)aeSex;
-    if (aeSex == SEX_FEMALE)
-    {
-        uint32_t length = BSFixedString_QLength((const uint8_t*)this + 0x98);
-        if (length == 0)
-            index = 0;
-    }
-
-    BGSModelMaterialSwap* model = (BGSModelMaterialSwap*)((uint8_t*)this + 0x50 + ((uint64_t)index << 6));
-    if (model != 0)
-        return model->vtbl->getModel(model);
-    return DAT_142c4bb83;
-}
-}   // namespace f4m_14032f130
-
 // @f4 0x14032f180
 // TESObjectARMA::GetFacebonesTESModel   tesobjectarma.cpp:532
 namespace f4m_14032f190 {
@@ -1043,39 +978,6 @@ void* TESObjectARMA_GetFacebonesTESModel(uint8_t* base, int index)
     return result;
 }
 }   // namespace f4m_14032f190
-
-// @f4 0x14032f200
-// TESObjectARMA::SetBipedModel   tesobjectarma.cpp:553
-namespace f4m_14032f210 {
-// The element's vtable; slot 8 is at +0x40.  src: reasoned name
-struct ElementVtbl {
-    void* m_pad000[8];
-    void (*Apply)(void* pSelf, void* pArg);   // +0x40
-};
-
-// One 64-byte element.  src: reasoned name
-struct Element {
-    ElementVtbl* m_pVTable;   // +0x00
-    uint8_t m_pad008[0x38];
-};
-
-// The object holding the element array at +0x50.  src: reasoned name
-struct ElementOwner {
-    uint8_t m_pad000[0x50];
-    Element m_elements[1];
-};
-
-// The follow-up call.  src: traced callee
-extern "C" void TESObjectARMA_UpdateBipedFacebonesModel(void* pSelf, int index, bool bFlag);
-
-// Applies the element handler and then the follow-up.  src: reasoned name
-void TESObjectARMA_SetBipedModel(ElementOwner* self, int index, void* pArg)
-{
-    Element* pElement = &self->m_elements[index];
-    pElement->m_pVTable->Apply(pElement, pArg);
-    TESObjectARMA_UpdateBipedFacebonesModel(self, index, true);
-}
-}   // namespace f4m_14032f210
 
 // @f4 0x14032f250
 // TESObjectARMA::UpdateBipedFacebonesModel   tesobjectarma.cpp:562

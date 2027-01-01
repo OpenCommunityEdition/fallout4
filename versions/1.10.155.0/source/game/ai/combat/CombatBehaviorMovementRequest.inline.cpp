@@ -137,6 +137,7 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForMovementRequest>:
 template CombatBehaviorWaitForEventBase<CombatBehaviorWaitForMovementRequest, CombatMovementRequestEvent>::CombatBehaviorWaitForEventBase(CombatFlagsT<int>);
 template CombatDelegate<void (CombatMovementRequestEvent const &)>::CombatDelegate(CombatBehaviorThread *, void const *, void (*)(CombatPtr const &, CombatMovementRequestEvent const &));
 template CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::CombatObjectT();
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMovementRequest, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMovementRequest, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template NiPointer<CombatPath>::NiPointer(CombatPath *);
 template AutoRegisterCombatObject<CombatMovementRequestFollowActor>::~AutoRegisterCombatObject();

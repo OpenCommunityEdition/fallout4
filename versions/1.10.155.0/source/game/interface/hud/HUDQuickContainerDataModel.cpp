@@ -4,6 +4,7 @@
 #include "bscore/bstglobalevent.h"
 #include "bscore/bstoptional.h"
 #include "bscore/memorycontexttracker.h"
+#include "bscore/newoverloads.inl"
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/controlmap.h"
 #include "bsdevices/usereventdefines.h"
@@ -14,6 +15,7 @@
 #include "bsmenu/uimessagequeue.h"
 #include "game/ai/actor.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/powerarmor.h"
 #include "game/ai/processlists.h"
 #include "game/ai/viewcaster.h"
 #include "game/interface/hud/hudevents.h"
@@ -25,7 +27,6 @@
 #include "game/interface/menus/containermenubase.h"
 #include "game/interface/menus/multiactivatemenu.h"
 #include "game/interface/uiutils.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/bgsopencloseform.h"
@@ -41,9 +42,10 @@
 
 extern SettingT<INISettingCollection> fKeyboardRepeatRate_G;
 extern SettingT<INISettingCollection> fKeyboardRepeatDelay_G;
-extern NiPointer<PlayerCharacter> pPlayer;
 extern BGSDefaultObject CompanionDisableMenuTradeDO_SC;
 extern SettingT<INISettingCollection> uQCInventorySortThreshold;
+namespace ChestLooted { void NotifyOfChestLooted(BSPointerHandle<TESObjectREFR> ahContainer); }
+namespace ItemSteal { void NotifyOfItemSteal(unsigned int auiCount); }
 namespace HUDMode { const HUDModeType &QActivateTypeMode(); }
 namespace InterfaceStrings { const BSFixedString &QContainerMenu(); }
 namespace InterfaceStrings { const BSFixedString &QCookingMenu(); }
@@ -64,6 +66,7 @@ namespace TESObjectREFR_Events { void RegisterForContainerChanged(BSTEventSink<T
 namespace TESObjectREFR_Events { void UnregisterForContainerChanged(BSTEventSink<TESContainerChangedEvent> *apSink); }
 namespace UIUtils { void PlayMenuSound(const BGSSoundDescriptorForm *apSound, bool abPlay); }
 namespace UIUtils { bool HasRequiredInventoryForCraftingMenu(TESObjectREFR *apWorkbench); }
+namespace InventoryUserUIUtils { bool FindDroppedItemReference(TESObjectREFR &arContainer, const InventoryUserUIInterfaceEntry &arEntry, NiPointer<TESObjectREFR> &aspDroppedRef); }
 namespace InventoryUserUIUtils { bool IsValidItem(const BGSInventoryItem &arItem, unsigned int auiStackID); }
 namespace Workshop { TESObjectREFR *GetWorkshop(TESObjectREFR &arRef); }
 namespace Workshop { void ToggleWorkshopMode(const Workshop::ContextData &arContext, TESObjectREFR *apWorkshop); }
@@ -210,7 +213,35 @@ void CloseContainer(TESObjectREFR &arContainer) {
     }
 }
 
-HealthiestBatteryCollector::HealthiestBatteryCollector() : pBestObj(0), uiBestStackID(0), pCurrItem(0), fBestHealth(0.0f), uiStackID(0) {}
+// Looks for the battery with the most charge, and stops when it has found a full one.
+HealthiestBatteryCollector::HealthiestBatteryCollector()
+    : pBestObj(nullptr), uiBestStackID(0), pCurrItem(nullptr), fBestHealth(0.0f), uiStackID(0) {}
+
+BSContainer::ForEachResult HealthiestBatteryCollector::operator()(const BGSInventoryItem &arItem) {
+    pCurrItem = &arItem;
+    uiStackID = 0;
+    arItem.ForEachStack(*this);
+    if (fBestHealth < PowerArmor::fNewBatteryCapacity.Float())
+        return BSContainer::Continue;
+    return BSContainer::Stop;
+}
+
+BSContainer::ForEachResult HealthiestBatteryCollector::operator()(const BGSInventoryItem::Stack &arStack) {
+    if (PowerArmor::IsPowerArmorBattery(pCurrItem->QObject())) {
+        float fcurHealth = arStack.QExtra().GetHealthPerc();
+        if (fcurHealth < 0.0f)
+            fcurHealth = PowerArmor::fNewBatteryCapacity.Float();
+        if (fcurHealth > fBestHealth) {
+            pBestObj = pCurrItem->QObject();
+            fBestHealth = fcurHealth;
+            uiBestStackID = uiStackID;
+        }
+    }
+    ++uiStackID;
+    if (fBestHealth < PowerArmor::fNewBatteryCapacity.Float())
+        return BSContainer::Continue;
+    return BSContainer::Stop;
+}
 
 }  // namespace
 
@@ -251,7 +282,7 @@ HUDQuickContainerDataModel::~HUDQuickContainerDataModel() {
 }
 
 void HUDQuickContainerDataModel::UpdateHUDModel() {
-    AutoMemContext tempMemContext35(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext tempMemContext35(MC_UI_SYSTEM, true, BS_FILE, 883);
 
     UI_DEBUG_CALCULATION(userEventActivationEnabled, [&]() {
         return BSInputEnableManager::QInstance().UserEventEnabled(UserEvents::UEF_ACTIVATE | UserEvents::UEF_MENU);
@@ -539,6 +570,20 @@ BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const HUDModeEvent
     return Continue;
 }
 
+BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const OpenContainerMenuEventData &arEvent,
+                                                              BSTEventSource<OpenContainerMenuEventData> *) {
+    const bool canOpenMenu = !GetPipboyActive() && !GetContainerMenuSuppressed(arEvent.hContainerRef) &&
+                             !UIMessageQueue::QInstance().HasMessage(InterfaceStrings::QContainerMenu(), UIMT_SHOW);
+    if (canOpenMenu) {
+        AutoMemContext tempMemContext37(MC_UI_SYSTEM, true, BS_FILE, 883);
+        if (UIMessageQueue::QInitialized()) {
+            std::unique_ptr<OpenContainerMenuMessage> pdata(new OpenContainerMenuMessage(arEvent));
+            UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QContainerMenu(), UIMT_SHOW, pdata);
+        }
+    }
+    return Continue;
+}
+
 BSEventNotifyControl HUDQuickContainerDataModel::ProcessEvent(const TESContainerChangedEvent &arEvent, BSTEventSource<TESContainerChangedEvent> *) {
     BSAutoLock<BSSpinLock> lock(QuickContainerState.QDataLock());
     if (QuickContainerState.QHasValue()) {
@@ -640,8 +685,95 @@ bool HUDQuickContainerDataModel::ShouldOpenQuickContainer(BSPointerHandle<TESObj
     return showQuickContainer();
 }
 
+void HUDQuickContainerDataModel::TakeSelectedItem() {
+    PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
+
+    const QuickContainerStateData &rstate = QuickContainerState.QValue();
+    TESObjectREFRPtr spcontainer(rstate.hContainerRef);
+    if (spcontainer && InvInterface.QNumEntries() > 0 && SelectedItemIndex >= 0) {
+        const bool isStealingMode = rstate.IsStealingMode();
+        Actor *pcontActor = spcontainer->IsActor();
+        TESForm *powner = pcontActor ? spcontainer->GetObjectReference() : spcontainer->GetOwner();
+        InventoryUserUIInterfaceEntry &rselItem = InvInterface.GetEntry(SelectedItemIndex);
+        TESBoundObject *pobj = BGSInventoryInterface::QInstance().GetObjectA(rselItem.QInvHandle());
+
+        if (!rstate.ContainerActivated && !NextContainerActivated) {
+            pPlayer->ActivateReference(spcontainer);
+            NextContainerActivated = true;
+        }
+
+        if (pobj) {
+            const bool isFeaturedItem = rselItem.GetIsFeaturedItem();
+            unsigned int uiValueStolenFromContainer = 0;
+            NiPointer<TESObjectREFR> spdroppedRef;
+            if (rstate.AddedDroppedItems && InventoryUserUIUtils::FindDroppedItemReference(*spcontainer, rselItem, spdroppedRef)) {
+                TESObjectREFR::RemoveItemData data(pobj, 1, IRR_NONE, UINT_MAX, nullptr, nullptr, nullptr);
+                unsigned int uicount = 0;
+                rselItem.ForEachEntryStack([&](const BGSInventoryItem::Stack &arStack, unsigned int auiStackID) -> BSContainer::ForEachResult {
+                    uicount += arStack.QCount();
+                    data.StackDataA.Add(auiStackID);
+                    return BSContainer::Continue;
+                });
+                if (uicount) {
+                    pPlayer->PickUpObject(spdroppedRef, uicount, true);
+                    data.iNumber = uicount;
+                    spcontainer->RemoveItem(data);
+                }
+            } else {
+                AQUIRE_TYPE etype = AQUIRE_TYPE_CONTAINER;
+                if (isStealingMode)
+                    etype = AQUIRE_TYPE_STEAL;
+                else if (pcontActor)
+                    etype = AQUIRE_TYPE_DEADBODY;
+                pPlayer->AddPlayerAddItemEvent(pobj, powner, spcontainer, etype);
+                ChestLooted::NotifyOfChestLooted(spcontainer->GetHandle());
+
+                TESObjectREFR::RemoveItemData data(pobj, rselItem.GetEntryCount(), IRR_STORE_IN_CONTAINER, UINT_MAX, pPlayer, nullptr, nullptr);
+                rselItem.ForEachEntryStack([&](const BGSInventoryItem::Stack &, unsigned int auiStackID) -> BSContainer::ForEachResult {
+                    data.StackDataA.Add(auiStackID);
+                    return BSContainer::Continue;
+                });
+                if (isStealingMode) {
+                    uiValueStolenFromContainer =
+                        BSMAX(BGSInventoryInterface::QInstance().GetStealValue(rselItem.QInvHandle(), rselItem.QStackID(0), spcontainer,
+                                                                               data.iNumber, pcontActor != nullptr), 1u);
+                    ItemSteal::NotifyOfItemSteal(data.iNumber);
+                }
+                spcontainer->RemoveItem(data);
+                pobj->HandleRemoveItemFromContainer(spcontainer);
+                pPlayer->PlayPickUpSound(pobj, true, false);
+            }
+
+            if (isStealingMode && uiValueStolenFromContainer)
+                pPlayer->StealAlarm(spcontainer, nullptr, 0, uiValueStolenFromContainer, spcontainer->GetOwner(), true);
+        }
+
+        if (InvInterface.QNumEntries() <= 1)
+            CloseContainer(*spcontainer);
+    }
+}
+
 void DisablePlayerInputForPowerArmor() {
-    pPlayer->DisableInputForPlayer("PowerArmorQuickContainerMenu", 2340);
+    pPlayer->DisableInputForPlayer("PowerArmorQuickContainerMenu", 0x924);
+}
+
+void HUDQuickContainerDataModel::TransferBestPowerArmorBattery(TESObjectREFR &arContainer) {
+    PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext(true, false);
+
+    HealthiestBatteryCollector collectBatteries;
+    pPlayer->ForEachInventoryItem(collectBatteries, true);
+    if (collectBatteries.pBestObj) {
+        pPlayer->AddPlayerRemoveItemEvent(collectBatteries.pBestObj, pPlayer, &arContainer, REMOVE_TYPE_PUT_IN_CONTAINER);
+
+        TESObjectREFR::RemoveItemData data(collectBatteries.pBestObj, 1, IRR_STORE_IN_CONTAINER, collectBatteries.uiBestStackID, &arContainer,
+                                           nullptr, nullptr);
+        pPlayer->RemoveItem(data);
+        collectBatteries.pBestObj->HandleRemoveItemFromContainer(pPlayer);
+
+        BSTSmartPointer<const ExtraDataList> spemptyExtra;
+        PowerArmor::HandleItemTransfer(arContainer, *collectBatteries.pBestObj, false, spemptyExtra);
+        DisablePlayerInputForPowerArmor();
+    }
 }
 
 void HUDQuickContainerDataModel::ProcessInputEventQueue(const InputEvent *apQueueHead) {
@@ -658,6 +790,57 @@ bool HUDQuickContainerDataModel::ShouldHandleEvent(const InputEvent *apEvent) {
             (QuickContainerState.QValue().CanNavigateList() && apEvent->QUserEvent() == UserEvents::QQuickContainerUp()) ||
             (QuickContainerState.QValue().CanNavigateList() && apEvent->QUserEvent() == UserEvents::QQuickContainerDown()) ||
             apEvent->QUserEvent() == UserEvents::QQuickContainerPerk());
+}
+
+void HUDQuickContainerDataModel::HandleEvent(const ButtonEvent *apEvent) {
+    if (apEvent->QUserEvent() == UserEvents::QQCTakeItem()) {
+        if (pPlayer->QGrabType() != PlayerCharacter::GRAB_NONE) {
+            ReceivedActivatePress = false;
+            apEvent->SetHandled_Continue();
+        } else if (apEvent->QJustPressed()) {
+            ReceivedActivatePress = true;
+            apEvent->SetHandled_Continue();
+        } else if (ReceivedActivatePress && apEvent->QReleased(0.0f)) {
+            if (BSInputEnableManager::QInstance().OtherEventEnabled(OtherInputEvents::OEF_ACTIVATION))
+                OnActivate();
+            ReceivedActivatePress = false;
+            apEvent->SetHandled_Continue();
+        }
+    } else if (apEvent->QUserEvent() == UserEvents::QQuickContainerUp()) {
+        if (apEvent->QJustPressed()) {
+            LastRepeatTime.ClearValue();
+        } else if (apEvent->QHeldDown(GetHoldDownTime())) {
+            NavigateUp();
+            LastRepeatTime.SetValue(apEvent->QHeldDownSecs());
+        } else if (apEvent->QReleased(0.0f)) {
+            if (!LastRepeatTime.QHasValue())
+                NavigateUp();
+            LastRepeatTime.ClearValue();
+        }
+        apEvent->SetHandled_Continue();
+    } else if (apEvent->QUserEvent() == UserEvents::QQuickContainerDown()) {
+        if (apEvent->QJustPressed())
+            LastRepeatTime.ClearValue();
+        if (apEvent->QHeldDown(GetHoldDownTime())) {
+            NavigateDown();
+            LastRepeatTime.SetValue(apEvent->QHeldDownSecs());
+        } else if (apEvent->QReleased(0.0f)) {
+            if (!LastRepeatTime.QHasValue())
+                NavigateDown();
+            LastRepeatTime.ClearValue();
+        }
+        apEvent->SetHandled_Continue();
+    } else if (apEvent->QUserEvent() == UserEvents::QQCOpenTransferMenu()) {
+        if (apEvent->QReleased(0.0f))
+            OnTransfer();
+        apEvent->SetHandled_Continue();
+    } else if (apEvent->QUserEvent() == UserEvents::QQuickContainerPerk()) {
+        if (apEvent->QReleased(0.0f)) {
+            MultiActivateManager::QInstance().OnButtonRelease(MultiActivateManager::BTN_SECONDARYACTIVATE);
+            BSTGlobalEvent::Notify(QuickContainerStateRequiresUpdate());
+        }
+        apEvent->SetHandled_Continue();
+    }
 }
 
 float HUDQuickContainerDataModel::GetHoldDownTime() const {

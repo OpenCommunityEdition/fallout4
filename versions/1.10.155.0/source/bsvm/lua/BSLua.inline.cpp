@@ -1,6 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSLua.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace BSVM { class __declspec(dllexport) VMBase; }
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"

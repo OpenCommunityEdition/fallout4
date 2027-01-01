@@ -1,54 +1,81 @@
 #include <float.h>
+#include <intrin.h>
 #include <math.h>
+#include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscrapset.h"
 #include "bscore/bstset.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
+#include "bsdevices/bsinputenablemanager.h"
+#include "bsdevices/usereventdefines.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/combat/projectile.h"
 #include "game/ai/playercharacter.h"
+#include "game/interface/menus/messageboxmenu.h"
 #include "game/interface/uimessagedata.h"
+#include "game/misc/main.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/bgschangeflags.h"
 #include "game/savegame/bgssaveloadgame.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
-#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
-#include "gamebryo/corelibs/nimain/niquaternion.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/physics/collide/query/collector/hknpallhitscollector.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpanyhitcollector.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpclosesthitcollector.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/ai/actorvalueowner.h"
+#include "shared/ai/tescondition.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/baseformcomponent.h"
+#include "shared/formcomponents/bgsdestructibleobjectform.h"
+#include "shared/formcomponents/bgsnativeterminalform.h"
 #include "shared/formcomponents/bgsopencloseform.h"
+#include "shared/formcomponents/ikeywordformbase.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formcomponents/tesfullname.h"
+#include "shared/formcomponents/tesproduceform.h"
+#include "shared/formcomponents/tesvalueform.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/enums.h"
 #include "shared/misc/globalfunc.h"
@@ -58,6 +85,7 @@
 #include "shared/misc/workshop.local.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
@@ -65,6 +93,7 @@
 #include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/objects/bgsconstructibleobject.h"
 #include "shared/tesforms/objects/bgsnavmeshableobject.h"
+#include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
@@ -76,10 +105,70 @@
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 #include "shared/tesforms/world/tesworldspace.h"
 
+namespace Workshop { extern BSPointerHandle<TESObjectREFR> hPlacementItem; }
+namespace Workshop { extern Workshop::PlacementStatusValue ExternalPlacementStatus; }
+namespace Workshop { extern const TESForm *ppAssignmentCategoryActorValueFormsA[12]; }
+namespace { extern SettingT<GameSettingCollection> fWorkshopExperienceBase; }
+namespace { extern SettingT<GameSettingCollection> fWorkshopExperienceMax; }
+namespace { extern SettingT<GameSettingCollection> fWorkshopExperienceMult; }
+namespace Workshop { extern SettingT<INISettingCollection> fDropModeCastDist; }
+namespace Workshop { extern SettingT<INISettingCollection> fPointInFrustumRadius; }
+namespace PowerUtils { extern BGSDefaultObject PowerConnectionKeyword; }
+namespace Workshop { extern BSPointerHandle<TESObjectREFR> hCurrentWorkshop; }
+namespace Workshop { extern BSPointerHandle<TESObjectREFR> hFirstPowerConnection; }
+namespace Workshop { extern BSPointerHandle<TESObjectREFR> hSnappedReference; }
+namespace Workshop { extern SettingT<INISettingCollection> fItemRotationSpeed; }
+namespace Workshop { extern bool bRotateOutsideUpdate; }
+namespace Workshop { extern bool bSnapMode; }
+namespace Workshop { extern float fItemZRotDelta; }
+namespace Workshop { extern float fItemZRotation; }
+namespace Workshop { extern unsigned int CurrentSnapCandidate; }
+namespace Workshop { extern unsigned int SnapCandidateCount; }
+namespace Workshop { extern BGSDefaultObject WorkshopAllowFreeBuild_DO; }
+namespace Workshop { bool CanStoreRef(TESObjectREFR &arRef); }
+namespace Workshop { extern SettingT<GameSettingCollection> sWorkshopStoreItemPrompt; }
+namespace Workshop { extern SettingT<GameSettingCollection> sWorkshopWire; }
+namespace Workshop { bool IsWorkshopItem(const TESObjectREFR &arRefr); }
+namespace Workshop { bool WorkshopCanCreateRef(const TESObjectREFR *apWorkshop, const TESObjectREFR &arRef); }
+namespace Workshop { bool ItemNeedsRepair(const TESObjectREFR *apItem); }
+namespace Workshop { extern BGSDefaultObject WorkshopItemKeyword; }
+namespace Workshop { extern BSPointerHandle<TESObjectREFR> hLastWorkshop; }
+namespace Workshop { extern bool bEnabled; }
+namespace Workshop { extern SettingT<INISettingCollection> uWorkshopBudgetDrawCount; }
+namespace Workshop { extern SettingT<INISettingCollection> uWorkshopBudgetTriangleCount; }
+namespace Workshop { namespace Budget { extern unsigned int DrawCount; } }
+namespace Workshop { namespace Budget { extern unsigned int MaxDraws; } }
+namespace Workshop { namespace Budget { extern unsigned int MaxTriangles; } }
+namespace Workshop { namespace Budget { extern unsigned int TriangleCount; } }
+namespace Workshop { bool WorkshopCanSelectRef(const TESObjectREFR &arRef); }
+namespace Workshop { extern BSPointerHandle<TESObjectREFR> hSharedWorkshopContainer; }
+namespace Workshop { void RefillSharedWorkshopContainer(); }
+namespace Workshop { extern BSReadWriteLock RecalculateResourcesALock; }
+namespace Workshop { extern BSTArray<BSPointerHandle<TESObjectREFR>> RecalculateResourcesA; }
+namespace Workshop { extern SettingT<INISettingCollection> fRecalculateResourcesMaxTime; }
+namespace Workshop { extern float RecalculateResourcesTimer; }
+namespace Workshop { bool IsInventoryItem(const TESObjectREFR &arRefr); }
+namespace Workshop { bool IsReferenceWithinBuildableArea(const TESObjectREFR &arWorkshop, const TESObjectREFR &arRef); }
+namespace Workshop { bool WorkshopCanScrapRef(const TESObjectREFR &arRef, bool aIgnoreInventory); }
+namespace Workshop { Actor *GetAshpileActor(TESObjectREFR *apItem); }
+namespace Workshop { const Actor *IsTurret(const TESObjectREFR *apItem); }
+namespace Workshop { extern bool PerformBedChecksG; }
+namespace Workshop { void RecalculateResources(TESObjectREFR &arWorkshop); }
+namespace Workshop { extern BSTSmartPointer<BSInputEnableLayer> spInputLayer; }
+namespace Workshop { BGSConstructibleObject *GetRecipe(unsigned int aFormID); }
+namespace Workshop { unsigned int GetStoredItemCount(const TESForm &arItem); }
+namespace Workshop { extern BSTArray<Workshop::MovingStackedItem> MovingStackedItemsA; }
+namespace Workshop { Workshop::WorkshopMenuNode *GetSelectedWorkshopMenuNode(unsigned int auiRow, unsigned int &auiColumn); }
+namespace Workshop { bool CanScrapPlacementRef(bool aExcludeSelectableItems); }
+namespace Workshop { bool GetAvailableCount(unsigned int &auiTotalAvailable, unsigned int auiRow, unsigned int auiColumn); }
+namespace Workshop { extern Workshop::PlacementItemData CurrentPlacementItemData; }
+namespace Workshop { extern bool bEditMode; }
+namespace Workshop { extern unsigned short uiCurrentRow; }
+namespace Workshop { void ChangeVATSShaderBasedOnNewSelection(TESObjectCELL *apCell); }
+namespace Workshop { void CreateNewReference(const Workshop::ContextData &arContext, bool abWire); }
 namespace Workshop { void ClearItemRecipeMaps(); }
 namespace Workshop { extern bool bMenuModeFlag; }
 namespace Workshop { extern float BuildTimer; }
-namespace Workshop { extern bool bSnapMode; }
 namespace Workshop { extern bool bConfirmingExit; }
 namespace Workshop { extern bool bCurrentItemFloating; }
 namespace Workshop { extern bool bCurrentItemIntersecting; }
@@ -87,11 +176,9 @@ namespace Workshop { extern bool bAllAttachedSplinesValid; }
 extern BGSDefaultObject WorkshopEditorPowerGridKeywordObject;
 namespace Workshop { extern WorkshopMenuNode RootNode; }
 extern BGSDefaultObject WorkshopStackedItemParentObject;
-namespace Workshop { extern bool bEnabled; }
 namespace Workshop { void ProcessResourceRecalculations(); }
 extern TESObjectSTAT *pSplineEndpointMarker;
 extern SettingT<GameSettingCollection> sWireDisplayName;
-namespace Workshop { extern BGSDefaultObject WorkshopItemKeyword; }
 namespace Workshop { extern bool ExitSignaled; }
 namespace Workshop { extern bool AllowReentryOnExit; }
 namespace Workshop { extern NiPoint3 PlacementItemTranslLS; }
@@ -119,10 +206,8 @@ namespace MainStatus { void UnregisterForStageEvents(BSTEventSink<StageEvent> *)
 namespace Workshop { void HandleTurretLifeStateChange(TESObjectREFR &); }
 namespace Workshop { extern SettingT<INISettingCollection> fItemHoldDistantSpeed; }
 namespace Workshop { bool CheckFreeMovePosition(const ContextData &); }
-namespace Workshop { extern unsigned short uiCurrentRow; }
 namespace Workshop { WorkshopMenuNode *GetSelectedWorkshopMenuNode(unsigned int, unsigned int &); }
 namespace Workshop { extern bool bActiveEdit; }
-namespace Workshop { extern bool bEditMode; }
 extern BGSDefaultObject WorkshopIconWire;
 extern BGSDefaultObject WorkshopPopulation_DO;
 extern BGSDefaultObject WorkshopHappiness_DO;
@@ -137,23 +222,10 @@ namespace TESHarvestEvent { void RegisterSink(BSTEventSink<ItemHarvested> *); }
 namespace LocationLinked { void RegisterSink(BSTEventSink<Event> *); }
 namespace Bleedout { void RegisterSink(BSTEventSink<Event> *); }
 namespace Workshop { extern BGSDefaultObject WorkshopHideHappinessBarAVObject; }
-namespace FixedStrings { extern const BSFixedString strOriginPointString; }
-namespace FixedStrings { extern const BSFixedString strRotationPointString; }
-namespace FixedStrings { extern const BSFixedString strSinkMaxPointString; }
-namespace FixedStrings { extern const BSFixedString strForwardCastPointString; }
-namespace FixedStrings { extern const BSFixedString strWorkshopSnapPointString; }
-namespace FixedStrings { extern const BSFixedString strAttachLight; }
-namespace { bool IsValidSnapPoint(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &arspItemConnectPoint); }
-namespace { bool ConnectPointNamesMatch(const BSFixedString *apParentName, const BSFixedString *apChildName); }
 namespace { bool HasSnapPoints(const TESObjectREFR *apRefr); }
-namespace { TESObjectREFR *GetSnappedReference(const TESObjectREFR &arRefr, const NiPoint3 &arConnectPointWS, const bhkWorld &arPhysicsWorld, SnappedReferencePointStatus &arStatus, float aRadius); }
-namespace { TESObjectREFR *GetSnappedReference(const TESObjectREFR &arRefr, const NiPoint3 &arConnectPointWS, const bhkWorld &arPhysicsWorld, float aRadius); }
-namespace { bool WouldSnap(const TESObjectREFR &arTarget, const TESObjectREFR &arItem, const TESObjectREFR *apSnappedItem, const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &arspSnappedToPoint); }
 namespace SplineUtils { void AddPowerLink(TESObjectREFR &arParent, TESObjectREFR &arChild, unsigned int aLinkType); }
 namespace SplineUtils { float GetSplineSlack(float afLengthSquared); }
 namespace SplineUtils { void RebuildBendableSpline(TESObjectREFR &arSpline, bool aCreatePhysics, NiAVObject *apChildNode); }
-namespace FixedStrings { extern const BSFixedString strWorkshopPowerInputString; }
-namespace FixedStrings { extern const BSFixedString strWorkshopPowerOutputString; }
 namespace SplineUtils { bool GetLinkTypeForSnapPoint(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &arSnapPoint, unsigned int &arLinkType); }
 namespace SplineUtils { bool SnapPointMatchesLinkType(const BSTSmartPointer<BSConnectPoint::Parent, BSTSmartPointerIntrusiveRefCount> &arSnapPoint, unsigned int aLinkType); }
 namespace SplineUtils { void GetSplineSnapPointLocation(const TESObjectREFR &arRefr, unsigned int aLinkType, NiPoint3 &arSnapLocationWS); }
@@ -177,7 +249,6 @@ namespace PowerUtils { void SetInitialState(TESObjectREFR &arRefr, bool aPowered
 extern BGSDefaultObject CanBePowered;
 extern BGSDefaultObject CanBePoweredAV;
 namespace PowerUtils { bool ItemCanBePowered(const TESObjectREFR &arRefr); }
-namespace PowerUtils { extern BGSDefaultObject PowerConnectionKeyword; }
 namespace PowerUtils { bool ItemIsPowerConnection(const TESObjectREFR &arRefr); }
 namespace PowerUtils { bool ItemGeneratesPower(const TESObjectREFR &arRefr); }
 namespace PowerUtils { bool ItemRadiatesPower(const TESObjectREFR &arRefr); }
@@ -201,13 +272,8 @@ namespace PowerUtils { void GatherPotentialConnectionsAroundRadiator(TESObjectRE
 namespace PowerUtils { void UpdateMovingWirelessItem(TESObjectREFR &arItem, Workshop::ExtraData &arExtra); }
 namespace PowerUtils { unsigned int CheckLogicGate(LOGIC_OPERATION_VALUE aOp, unsigned int aInputCount, unsigned int aPoweredCount); }
 namespace PowerUtils { bool CheckConnectionType(unsigned int aProposedLinkType, unsigned int aPreviousLinkType); }
-namespace Workshop { namespace Budget { extern unsigned int DrawCount; } }
 namespace Workshop { namespace Budget { float GetFraction(); } }
-namespace Workshop { namespace Budget { extern unsigned int MaxDraws; } }
-namespace Workshop { namespace Budget { extern unsigned int MaxTriangles; } }
-namespace Workshop { namespace Budget { extern unsigned int TriangleCount; } }
 namespace Workshop { void CollectLinkedWorkshopContainers(BSScrapArray<NiPointer<TESObjectREFR> > &arOutContainersA, bool aSkipPlayer); }
-namespace Workshop { void RefillSharedWorkshopContainer(); }
 namespace Workshop { void CalculatePowerRating(const TESObjectREFR &arWorkshop); }
 namespace Workshop { bool WorkshopCanShowRecipe(BGSConstructibleObject *apRecipe, BGSKeyword *apFilter); }
 namespace Workshop { void GetWorkshopContainer(TESObjectREFR &arWorkShop, NiPointer<TESObjectREFR> &arspOutWorkshopCont); }
@@ -215,9 +281,7 @@ namespace Workshop { extern BGSDefaultObject WorkshopContainerLinkKeyword; }
 namespace Workshop { void EnumerateLoadedWorkshops(BSTObjectArena<TESObjectREFR *> &arOUTWorkshopsA); }
 namespace Workshop { bool IsWorkshopActi(const TESObjectREFR &arRefr); }
 namespace Workshop { TESObjectREFR *FindNearestValidWorkshop(const TESObjectREFR &arRef); }
-namespace Workshop { bool IsReferenceWithinBuildableArea(const TESObjectREFR &arWorkshop, const TESObjectREFR &arRef); }
 namespace Workshop { void FindAndRemoveHolotapeFromTerminal(TESObjectREFR &arRef); }
-namespace Workshop { unsigned int GetStoredItemCount(const TESForm &arItem); }
 namespace Workshop { extern BGSDefaultObject WorkshopSplineObject; }
 namespace Workshop { extern BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hCurrentWorkshop; }
 extern TESObjectSTAT * pSplineEndpointMarker;
@@ -233,11 +297,9 @@ namespace Workshop { namespace { extern BSTArray<NiPointer<bhkNPCollisionObject>
 namespace Workshop { namespace { void RemovePhysicsForScrappableWorkshopReferences(); } }
 namespace Workshop { void CopyLinkedContainerContents(TESObjectREFR &arRefr); }
 namespace Workshop { TESObjectREFR *FindNearbyWorkshop(Workshop::StartWorkshopStatus &arStatus); }
-namespace Workshop { bool CanStoreRef(TESObjectREFR &arRef); }
 namespace Workshop { void DestroyItem(const Workshop::ContextData &arContext, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &arspRefr, bool aPreExisting, bool aRemovingAttachedWire, bool aBatch); }
 namespace Workshop { void ScrapAll(unsigned int &arScrapped, unsigned int &arStored); }
 namespace Workshop { void ScrapReference(const Workshop::ContextData &arContext, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > &arspScrapRef, BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator> *apRewardsA); }
-namespace Workshop { bool WorkshopCanScrapRef(const TESObjectREFR &arRef, bool aIgnoreInventory); }
 namespace Workshop { extern BGSDefaultObject WorkshopKeyword; }
 namespace Workshop { unsigned int GetObjectCount(const TESForm &apForm); }
 namespace Workshop { BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetMapMarkerFromWorkshop(const TESObjectREFR &arRefr); }
@@ -259,6 +321,14 @@ namespace Workshop {
 
 SettingT<GameSettingCollection> fWorkshopRepairComponentMult("fWorkshopRepairComponentMult", 0.1f);
 
+bool IsDeadActor(const TESObjectREFR *apItem) {
+    bool result = apItem && (apItem->GetFormTypeAsChar() == ACHR_ID ? apItem : 0) && const_cast<TESObjectREFR *>(apItem)->IsDead(true)
+        && !IsTurret(apItem) && !apItem->QExtra().HasAlias() && !const_cast<TESObjectREFR *>(apItem)->HasAliasedObject();
+    if (!result && apItem)
+        result = GetAshpileActor(const_cast<TESObjectREFR *>(apItem)) != 0;
+    return result;
+}
+
 void GetEmbeddedNavmesh(TESObjectREFR *apRef, BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> &arspOUTEmbeddedNavmesh) {
     if (apRef && apRef->GetObjectReference()) {
         BGSNavmeshableObject *pAsNavmeshableObject = BGSNavmeshableObject::GetAsNavmeshableObject(apRef->GetObjectReference());
@@ -274,6 +344,19 @@ namespace {
 SettingT<GameSettingCollection> fWorkshopExperienceMult("fWorkshopExperienceMult", 0.5f);
 SettingT<GameSettingCollection> fWorkshopExperienceBase("fWorkshopExperienceBase", 0.0f);
 SettingT<GameSettingCollection> fWorkshopExperienceMax("fWorkshopExperienceMax", 200.0f);
+
+void RewardWorkshopExperience(BGSConstructibleObject &arObject) {
+    float fxp = fWorkshopExperienceMult.Float();
+    float fBase = fWorkshopExperienceBase.Float();
+    float fExperience = floorf(TESValueForm::GetFormValue(&arObject, 0) * fxp + fBase);
+    float fReward = 0.0f;
+    if (fExperience >= 0.0f)
+        fReward = fExperience;
+    float fCap = fWorkshopExperienceMax.Float();
+    if (fReward >= fCap)
+        fReward = fCap;
+    pPlayer->RewardExperience(fReward, false, 0, 0);
+}
 
 void RemoveHavok(TESObjectREFR &arRefr, bool aDeleting) {
     bhkWorld::RemoveObjects(arRefr.Get3D(), true, aDeleting);
@@ -376,9 +459,7 @@ void ForEachConnectPoint(const TESObjectREFR *apReference, const Functor &arVisi
     }
 }
 
-SnappedReferencePointStatus::SnappedReferencePointStatus() : Status(SRPS_COUNT) {
-    spFoundSnapPoint = 0;
-}
+SnappedReferencePointStatus::SnappedReferencePointStatus() : Status(SRPS_COUNT) {}
 
 bool HasSnapPoints(const TESObjectREFR *apRefr) {
     bool bresult = false;
@@ -391,60 +472,6 @@ bool HasSnapPoints(const TESObjectREFR *apRefr) {
 }
 
 SettingT<INISettingCollection> fWorkshopItemWouldBeSnappedDistance("fWorkshopItemWouldBeSnappedDistance:Workshop", 8.0f);
-
-bool WouldSnap(const TESObjectREFR &arTarget, const TESObjectREFR &arItem, const TESObjectREFR *apSnappedItem,
-               const BSTSmartPointer<BSConnectPoint::Parent> &arspSnappedToPoint) {
-    bool bresult = false;
-    bhkWorld *pphysicsWorld = arItem.GetParentCell() ? arItem.GetParentCell()->GetbhkWorld() : nullptr;
-    bool bfoundTargetPoint = false;
-    unsigned int uiMatchingPoints = 0;
-    unsigned int uiRejectedPoints = 0;
-    if (pphysicsWorld) {
-        float fradiusSquared = fWorkshopItemWouldBeSnappedDistance;
-        fradiusSquared *= fradiusSquared;
-        NiPoint3 kitemRotate = arItem.GetAngleOnReference();
-        NiMatrix3 ktargetRotateM;
-        ktargetRotateM.FromEulerAnglesZXY(arTarget.GetAngleOnReference().z, arTarget.GetAngleOnReference().x, arTarget.GetAngleOnReference().y);
-
-        ForEachConnectPoint(&arItem, [&](const BSTSmartPointer<BSConnectPoint::Parent> &arspItemSnapPoint) -> BSContainer::ForEachResult {
-            if (IsValidSnapPoint(arspItemSnapPoint)) {
-                ForEachConnectPoint(&arTarget, [&](const BSTSmartPointer<BSConnectPoint::Parent> &arspTargetSnapPoint) -> BSContainer::ForEachResult {
-                    if (&arTarget == apSnappedItem && arspTargetSnapPoint == arspSnappedToPoint) {
-                        bfoundTargetPoint = true;
-                    } else if (ConnectPointNamesMatch(&arspItemSnapPoint->QName(), &arspTargetSnapPoint->QName())) {
-                        ++uiMatchingPoints;
-                        NiPoint3 kdistance = arspItemSnapPoint->QPos() - arspTargetSnapPoint->QPos();
-                        NiPoint3 targetPointWS = arTarget.Get3D()->GetWorldTransform() * arspTargetSnapPoint->QPos();
-
-                        NiMatrix3 targetPointRotLS;
-                        arspTargetSnapPoint->QRot().ToRotation(targetPointRotLS);
-                        NiMatrix3 targetPointRotateWS = ktargetRotateM * targetPointRotLS;
-
-                        NiMatrix3 itemRotInv;
-                        targetPointRotateWS.Inverse(itemRotInv);
-                        NiMatrix3 diffRot;
-                        diffRot = itemRotInv * ktargetRotateM;
-                        NiPoint3 eulerDiff;
-                        diffRot.ToEulerAnglesZXY(eulerDiff.z, eulerDiff.x, eulerDiff.y);
-
-                        float fnewZRotation = eulerDiff.z - DEG_180;
-                        fnewZRotation = BSAbs(fnewZRotation - kitemRotate.z);
-                        bresult = kdistance.SqrLength() <= fradiusSquared && fnewZRotation < 0.01f &&
-                                  !GetSnappedReference(arTarget, targetPointWS, *pphysicsWorld, 4.0f);
-                        if (!bresult)
-                            ++uiRejectedPoints;
-                    }
-                    return bresult ? BSContainer::Stop : BSContainer::Continue;
-                });
-            }
-            return bresult ? BSContainer::Stop : BSContainer::Continue;
-        });
-
-        if (bfoundTargetPoint && uiMatchingPoints == uiRejectedPoints)
-            bresult = true;
-    }
-    return bresult;
-}
 
 const char *GetFilterDisplayString(const BGSKeyword *apKeyword) {
     if (apKeyword)
@@ -1063,6 +1090,45 @@ void PowerGrid::CollectGridSaveArray(BSTObjectArena<GridSaveLoadData, BSTObjectA
     });
 }
 
+}  // namespace PowerUtils
+
+void PowerUtils::PowerGrid::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    unsigned int uiedgeASize = 0;
+    apLoadGameBuffer->LoadData(&uiedgeASize, 4);
+    LoadGameDataA.SetSize(uiedgeASize);
+    for (unsigned int ui = 0; ui < uiedgeASize; ++ui) {
+        apLoadGameBuffer->LoadFormID((&LoadGameDataA.GetFirst())[ui].uiNode);
+        apLoadGameBuffer->LoadFormID((&LoadGameDataA.GetFirst())[ui].kConnection.uiConnection);
+        apLoadGameBuffer->LoadFormID((&LoadGameDataA.GetFirst())[ui].kConnection.uiConnector);
+    }
+    apLoadGameBuffer->LoadData(&fCapacity, 4);
+    apLoadGameBuffer->LoadData(&fLoad, 4);
+    if (apLoadGameBuffer->GetVersion() >= 55) {
+        unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+        CurrentlyPoweredA.SetSize(saveGameArrayCount);
+        for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+            apLoadGameBuffer->LoadFormID((&CurrentlyPoweredA.GetFirst())[arrayLoop]);
+    }
+}
+
+void PowerUtils::PowerGrid::LoadGrid(TESFile *apFile) {
+    unsigned int edgeCount = 0;
+    apFile->GetChunkData(&edgeCount, 4);
+    LoadGameDataA.Clear(true);
+    if (edgeCount)
+        LoadGameDataA.SetSize(edgeCount);
+    LoadElement = 0;
+}
+
+void PowerUtils::PowerGrid::LoadNode(TESFile *apFile) {
+    unsigned int index = LoadElement;
+    GridSaveLoadData *slot = &(&LoadGameDataA.GetFirst())[index];
+    apFile->GetChunkData(slot, 12);
+    ++LoadElement;
+}
+
+namespace PowerUtils {
+
 bool PowerGrid::CollectNodesExcludingEdge(TESObjectREFR *apNode, BSScrapArray<TESObjectREFR *> &arCollectedNodeA, TESObjectREFR *apEdgeNode0,
                                           TESObjectREFR *apEdgeNode1, bool abStopOnNode1Add) const {
     bool bfoundNode1 = false;
@@ -1210,6 +1276,15 @@ SettingT<GameSettingCollection> sTerminalLinkKeywordPrefix("sTerminalLinkKeyword
 
 namespace TerminalUtils {
 
+bool IsTerminalLink(const TESObjectREFR &arRefr) {
+    BGSNativeTerminalForm *pcomponent = arRefr.GetObjectReference()->GetFormComponentT<BGSNativeTerminalForm>();
+    if (pcomponent) {
+        if (pcomponent->QTerminal())
+            return true;
+    }
+    return false;
+}
+
 bool IsTerminal(const TESObjectREFR &arRefr) {
     return arRefr.GetObjectReference()->GetFormTypeAsChar() == 55;
 }
@@ -1301,6 +1376,19 @@ namespace Workshop { namespace Budget {
 
 SettingT<INISettingCollection> fEffectShaderDrawCountPerGeometry("fEffectShaderDrawCountPerGeometry:Workshop", 0.75f);
 
+void Initialize(TESObjectREFR &arWorkshop) {
+    unsigned int first = static_cast<unsigned int>(arWorkshop.GetActorValue(ActorValue::QWORKSHOP_MAX_DRAWS()));
+    if (!first)
+        first = Workshop::uWorkshopBudgetDrawCount.uValue.i;
+    MaxDraws = first;
+    unsigned int second = static_cast<unsigned int>(arWorkshop.GetActorValue(ActorValue::QWORKSHOP_MAX_TRIANGLES()));
+    if (!second)
+        second = Workshop::uWorkshopBudgetTriangleCount.uValue.i;
+    MaxTriangles = second;
+    DrawCount = static_cast<unsigned int>(arWorkshop.GetActorValue(ActorValue::QWORKSHOP_CURRENT_DRAWS()));
+    TriangleCount = static_cast<unsigned int>(arWorkshop.GetActorValue(ActorValue::QWORKSHOP_CURRENT_TRIANGLES()));
+}
+
 float GetFraction() {
     return BSMAX(static_cast<float>(DrawCount) / static_cast<float>(MaxDraws), static_cast<float>(TriangleCount) / static_cast<float>(MaxTriangles));
 }
@@ -1353,6 +1441,38 @@ void GroundInfo::CorrectZLocation(const PlacementItemData &arItemData, float &ar
             arfZLocation = arItemData.ZOffset + GroundHeight;
     }
 }
+
+}  // namespace Workshop
+
+bool Workshop::GroundInfo::ClampToGround(const Workshop::PlacementItemData &arItemData, NiPoint3 &arLocation, bool aAlwaysDrop) {
+    static const float fHk2BSScaleSC = 69.99125f;
+    if (arItemData.ClampUp) {
+        if (arLocation.z - arItemData.ZOffset >= GroundHeight)
+            return false;
+        arLocation.z = GroundHeight + arItemData.ZOffset;
+        return false;
+    }
+    if (arItemData.SinkDepth != 0.0f && SinkValid)
+        return false;
+    if (GroundHeight > -FLT_MAX) {
+        if (!aAlwaysDrop && arLocation.z - arItemData.ZOffset - GroundHeight > fHk2BSScaleSC * Workshop::fDropModeCastDist.uValue.f)
+            return false;
+        NiPoint3 newLocation;
+        newLocation.z = GroundHeight + arItemData.ZOffset;
+        newLocation.x = arLocation.x;
+        newLocation.y = arLocation.y;
+        if (aAlwaysDrop || fabsf(arLocation.z - newLocation.z) < 10.0f || PointInFrustum(newLocation, Main::WorldRootCamera(),
+            Workshop::fPointInFrustumRadius.uValue.f)) {
+            if (!arItemData.ForwardCast || newLocation.z > arLocation.z) {
+                arLocation.z = newLocation.z;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+namespace Workshop {
 
 bool GroundInfo::AtGroundHeight(const PlacementItemData &arItemData, const NiPoint3 &arLocation) {
     return fabsf(arLocation.z - arItemData.ZOffset - GroundHeight) < 0.1f;
@@ -1409,6 +1529,12 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetWorkshopPickRe
     return hPlacementItem;
 }
 
+bool FreeBuild() {
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spworkshop(hCurrentWorkshop);
+    return WorkshopAllowFreeBuild_DO.QForm() && spworkshop
+        && spworkshop->HasKeywordDirect(static_cast<const BGSKeyword *>(WorkshopAllowFreeBuild_DO.QForm()));
+}
+
 void RefillSharedWorkshopContainer() {
     TESObjectREFRPtr spsharedContainer(hSharedWorkshopContainer);
     if (spsharedContainer) {
@@ -1426,15 +1552,35 @@ void RefillSharedWorkshopContainer() {
     }
 }
 
+void CreateSharedWorkshopContainer(const TESObjectREFR &arWorkshop) {
+    TESObjectREFR *pcontainer = new TESObjectREFR;
+    pcontainer->SetTemporary();
+    pcontainer->SetObjectReference(arWorkshop.GetObjectReference());
+    hSharedWorkshopContainer = pcontainer->GetHandle();
+    RefillSharedWorkshopContainer();
+}
+
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > QSharedWorkshopContainer() {
     return hSharedWorkshopContainer;
 }
 
 SettingT<INISettingCollection> fRecalculateResourcesMaxTime("fRecalculateResourcesMaxTime:Workshop", 0.5f);
 
+void QueueResourceRecalculation(TESObjectREFR &arWorkshop) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> lock(RecalculateResourcesALock);
+    if (RecalculateResourcesA.QEmpty())
+        RecalculateResourcesTimer = fRecalculateResourcesMaxTime.uValue.f;
+    AddUnique<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<>>, BSTArrayHeapAllocator>(RecalculateResourcesA,
+        arWorkshop.GetHandle());
+}
+
 bool IsMovingStackedItemVisitor::operator()(const MovingStackedItem &arEditItem,
                                           BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) const {
     return arEditItem.hRef == ahRef;
+}
+
+void ClearMovingStackedItems() {
+    MovingStackedItemsA.Clear(true);
 }
 
 bool IsMovingItem(TESObjectREFR &arItem) {
@@ -1490,9 +1636,48 @@ void CalculatePowerRating(const TESObjectREFR &arWorkshop) {
     }
 }
 
+}  // namespace Workshop
+
+void Workshop::hknpCheckShelterHitsCollector::addHit(const hknpCollisionResult &arHit) {
+    hkPadSpu<unsigned int> hitKey = arHit.m_queryBodyInfo.m_shapeKey;
+    if (VisitedKeys.GetIsElement(hitKey.val()))
+        return;
+    VisitedKeys.AddElement(hitKey.val());
+    hknpAllHitsCollector::addHit(arHit);
+}
+
+namespace Workshop {
+
 SettingT<INISettingCollection> fWorkshopShelterCheckHeight("fWorkshopShelterCheckHeight:Workshop", 500.0f);
 
 RunBedChecksLinkedRefChildVisitor::RunBedChecksLinkedRefChildVisitor() {}
+
+void RunBedChecks(TESObjectREFR *apWorkshop) {
+    if (apWorkshop) {
+        if (PerformBedChecksG) {
+            RunBedChecksLinkedRefChildVisitor kLocal;
+            apWorkshop->QExtra().ForEachLinkedRefChild(kLocal, static_cast<BGSKeyword *>(WorkshopItemKeyword.QForm()));
+            RecalculateResources(*apWorkshop);
+            PerformBedChecksG = false;
+        }
+    }
+}
+
+}  // namespace Workshop
+
+void Workshop::WorkshopMenuNode::Clear() {
+    pFilterKeyword = 0;
+    pParent = 0;
+    pRecipe = 0;
+    uiRow = 0;
+    uiColumn = 0;
+    bSelected = false;
+    if (ChildA.QSize() <= 0)
+        return;
+    ClearArray(ChildA, true);
+}
+
+namespace Workshop {
 
 void WorkshopMenuNode::RenumberWorkshopNodes(unsigned short auiRow) {
     for (unsigned short i = 0; i < ChildA.QSize(); ++i) {
@@ -1530,6 +1715,23 @@ bool WorkshopMenuNode::CheckForValidChildren(BGSListForm *apList) {
     });
     return bretVal;
 }
+
+}  // namespace Workshop
+
+bool Workshop::WorkshopMenuNode::FindLocation(unsigned int aUniqueID, unsigned short &aOUTRow, unsigned short &aOUTColumn) {
+    bool found = false;
+    if (uiUniqueID == aUniqueID) {
+        aOUTRow = uiRow;
+        aOUTColumn = uiColumn;
+        found = true;
+    } else {
+        for (unsigned short uiindex = 0; !found && uiindex < ChildA.QSize(); ++uiindex)
+            found = (&ChildA.GetFirst())[uiindex]->FindLocation(aUniqueID, aOUTRow, aOUTColumn);
+    }
+    return found;
+}
+
+namespace Workshop {
 
 const WorkshopMenuNode &GetRootMenuNode() {
     return RootNode;
@@ -1616,10 +1818,73 @@ unsigned int AdjustScrapComponentCount(const TESObjectREFR &arRef, const TESForm
         arRef.GetObjectReference(), arRewardItem, aCount);
 }
 
+bool HasRecipe(const TESObjectREFR &arRef) {
+    return ((arRef.GetFormTypeAsChar() == ACHR_ID ? &arRef : 0) ? arRef.GetOriginalObjectReference() : arRef.GetObjectReference())->CheckInGameFormFlags(1);
+}
+
+bool CanSelectPlacementRef() {
+    NiPointer<TESObjectREFR> reference;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hPlacementItem, reference);
+    const TESObjectREFR *resolved = reference;
+    return resolved && WorkshopCanSelectRef(*resolved);
+}
+
+bool WorkshopCanCreateRef(const TESObjectREFR *apWorkshop, const TESObjectREFR &arRef) {
+    bool bvalid = false;
+    bool projectileCheck = !arRef.IsProjectile();
+    if (!TESContainer::ContainerCanHoldForm(arRef.GetObjectReference()) || !projectileCheck) {
+        TESBoundObject *pbase = (arRef.GetFormTypeAsChar() == ACHR_ID ? &arRef : 0) ? arRef.GetOriginalObjectReference() : arRef.GetObjectReference();
+        if (pbase) {
+            BGSConstructibleObject *precipe = GetRecipe(((arRef.GetFormTypeAsChar() == ACHR_ID ? &arRef : 0) ? arRef.GetOriginalObjectReference() : arRef.GetObjectReference())->GetFormID());
+            if (precipe && !precipe->CheckFormFlags(0x20) && precipe->QCreatedItem() && (!apWorkshop
+                || apWorkshop->HasKeyword(precipe->QBenchKeyword(), 0)) && (GetStoredItemCount(*pbase)
+                || precipe->QConditions().IsTrue(pPlayer, pPlayer))) {
+                TESForm *createdItem = precipe->QCreatedItem();
+                bvalid = pbase == createdItem;
+                if (!bvalid && createdItem && createdItem->GetFormTypeAsChar() == FLST_ID)
+                    bvalid = static_cast<BGSListForm *>(createdItem)->ContainsItem(pbase);
+            }
+        }
+    }
+    return bvalid;
+}
+
+bool IsActiveExplosive(TESObjectREFR &arRef) {
+    bool isExploding = false;
+    Projectile *pactivatedProjectile = arRef.IsProjectile();
+    if (pactivatedProjectile) {
+        float timer = !pactivatedProjectile->GetProjectileBase()->GetExplosion() ? 0.0f : pactivatedProjectile->GetExplosionTimer();
+        if (timer > 0.0f && timer < FLT_MAX)
+            isExploding = true;
+    }
+    if (!isExploding) {
+        BGSDestructibleObjectForm *pdof = BGSDestructibleObjectForm::GetDestructionForm(arRef.GetObjectReference());
+        if (pdof && pdof->GetData()) {
+            float healthPerc = arRef.QExtra().GetObjectHealth();
+            if (pdof->CalculateDangerousExplosionTerminalTime(static_cast<int>(healthPerc / pdof->GetMaxHealth(&arRef) * 100.0f), 0.0f,
+                0.0f, 0, 0) > 0.0f)
+                isExploding = true;
+        }
+    }
+    return isExploding;
+}
+
 SettingT<GameSettingCollection> sWorkshopScrapItemPrompt("sWorkshopScrapItemPrompt", "Scrap %s?");
 SettingT<GameSettingCollection> sWorkshopScrapPrompt("sWorkshopScrapPrompt", "Scrap?");
 SettingT<GameSettingCollection> sWorkshopStoreItemPrompt("sWorkshopStoreItemPrompt", "Store %s in the Workshop?");
 SettingT<GameSettingCollection> sWorkshopWire("sWorkshopWire", "Wire");
+
+void RequestStorePlacementItem(const ContextData &arContext) {
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spitem(hPlacementItem);
+    if (spitem && CanStoreRef(*spitem)) {
+        char cmessage[256];
+        BSsprintf(cmessage, 256, sWorkshopStoreItemPrompt.String(),
+            spitem->IsSpline() ? sWorkshopWire.String() : spitem->GetDisplayFullName());
+        MessageMenuManager::QInstance().CreateYesNoMessage("", cmessage, new RequestStoreCallback(*spitem, arContext),
+            WARN_INGAME_MESSAGE, false, false);
+    }
+}
+
 SettingT<INISettingCollection> bWorkshopShowItemsUsedMessage("bWorkshopShowItemsUsedMessage:Workshop", false);
 
 RequestRepairCallback::RequestRepairCallback(TESObjectREFR &arRepairRef, BGSConstructibleObject *apRecipe) {
@@ -1632,15 +1897,72 @@ SettingT<GameSettingCollection> sWorkshopRepairItemPrompt("sWorkshopRepairItemPr
 SettingT<GameSettingCollection> sWorkshopCannotRepairItemPrompt("sWorkshopCannotRepairItemPrompt",
     "You do not have components to repair %s:");
 
+}  // namespace Workshop
+
+bool Workshop::FindWorkshopEditItem::IsValid(TESObjectREFR &arRefr) const {
+    NiPointer<TESObjectREFR> raw;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop::hCurrentWorkshop, raw);
+    bool result = Workshop::IsWorkshopItem(arRefr);
+    const TESObjectREFR *spworkshop = raw;
+    bool bResult;
+    if ((result || (arRefr.IsWorkshopNPC() && !arRefr.IsDead(true)) || ((Workshop::WorkshopCanScrapRef(arRefr, false)
+        || Workshop::WorkshopCanCreateRef(spworkshop, arRefr) || Workshop::CanStoreRef(arRefr) || Workshop::IsInventoryItem(arRefr))
+        && Workshop::IsReferenceWithinBuildableArea(*spworkshop, arRefr))) && !arRefr.HasUsedMarker())
+        bResult = true;
+    else
+        bResult = false;
+    return bResult;
+}
+
+namespace Workshop {
+
 float FindWorkshopEditItem::QCastDistance() const {
     return 600.0f;
 }
+
+}  // namespace Workshop
+
+bool Workshop::FindCurrentPowerGenerator::IsValid(TESObjectREFR &arRefr) const {
+    bool result = arRefr.GetActorValue(ActorValue::QWORKSHOP_POWER_CONNECTION()) != 0.0f
+        || arRefr.HasKeyword(static_cast<const BGSKeyword *>(PowerUtils::PowerConnectionKeyword.QForm()), 0);
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spplacementItem(Workshop::hPlacementItem);
+    if (result && spplacementItem && spplacementItem->IsSpline()) {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
+            HandleManager> > spotherEnd(Workshop::hFirstPowerConnection);
+        if (spotherEnd && spotherEnd != &arRefr) {
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
+                HandleManager> > spworkshop(Workshop::hCurrentWorkshop);
+            if (spworkshop) {
+                ExtraData *pextra = static_cast<ExtraData *>(spworkshop->GetExtraData(191));
+                if (pextra && pextra->AreDirectlyConnected(arRefr, *spotherEnd))
+                    result = false;
+            }
+        }
+    }
+    return result;
+}
+
+namespace Workshop {
 
 float FindCurrentPowerGenerator::QCastDistance() const {
     return 600.0f;
 }
 
 FindMagnetismRefrenceAlongLook::FindMagnetismRefrenceAlongLook() : hMagRefr(BSUntypedPointerHandle<21, 5>::hNull) {}
+
+}  // namespace Workshop
+
+bool Workshop::FindMagnetismRefrenceAlongLook::IsValid(TESObjectREFR &arRefr) const {
+    bool bvalid = false;
+    if (arRefr.GetHandle() != Workshop::hPlacementItem) {
+        NiPointer<TESObjectREFR> spWorkshop;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(Workshop::hCurrentWorkshop, spWorkshop);
+        bvalid = Workshop::IsWorkshopItem(arRefr) || Workshop::WorkshopCanCreateRef(spWorkshop, arRefr);
+    }
+    return bvalid;
+}
+
+namespace Workshop {
 
 void FindMagnetismRefrenceAlongLook::operator()(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > aPointerHandle,
                                               const NiPoint3 &arPoint3) {
@@ -1782,6 +2104,11 @@ SettingT<INISettingCollection> fWorkshopSupportedItemRayCastLength("fWorkshopSup
 SettingT<INISettingCollection> fWorkshopSupportedItemBoundsMult("fWorkshopSupportedItemBoundsMult:Workshop", 0.9f);
 SettingT<INISettingCollection> fWorkshopThinItemCeilingCheckHeight("fWorkshopThinItemCeilingCheckHeight:Workshop", 16.0f);
 
+void InitAssignmentCategoryActorValuePointers() {
+    ppAssignmentCategoryActorValueFormsA[1] = &ActorValue::QRESOURCE_FOOD();
+    ppAssignmentCategoryActorValueFormsA[2] = &ActorValue::QRESOURCE_SAFETY();
+}
+
 MainStatusHandler::MainStatusHandler() {
     MainStatus::RegisterForStageEvents(this);
 }
@@ -1832,6 +2159,35 @@ WorkshopReferenceEventSink::WorkshopReferenceEventSink() {}
 
 WorkshopReferenceEventSink::~WorkshopReferenceEventSink() {}
 
+}  // namespace Workshop
+
+BSEventNotifyControl Workshop::WorkshopReferenceEventSink::ProcessEvent(const TESHarvestEvent::ItemHarvested &arEvt,
+    BSTEventSource<TESHarvestEvent::ItemHarvested> *) {
+    TESObjectREFR *pworkshop = arEvt.pReferenceHarvested;
+    if (!pworkshop)
+        return Continue;
+    if (!pworkshop->QExtra().GetLinkedRef(static_cast<BGSKeyword *>(Workshop::WorkshopItemKeyword.QForm()), true))
+        return Continue;
+    if (!Workshop::bEnabled)
+        return Continue;
+    VatsEffectControl::Disable(true);
+    return Continue;
+}
+
+BSEventNotifyControl Workshop::WorkshopReferenceEventSink::ProcessEvent(const TESOpenCloseEvent &arEvt,
+    BSTEventSource<TESOpenCloseEvent> *) {
+    NiPointer<TESObjectREFR> spactivated = arEvt.pRef;
+    if (arEvt.pRef) {
+        TESObjectREFR *pworkshop = arEvt.pRef->QExtra().GetLinkedRef(static_cast<BGSKeyword *>(Workshop::WorkshopItemKeyword.QForm()),
+            true);
+        if (pworkshop && TESObjectACTI::IsSwitch(arEvt.pRef->GetObjectReference()) && !Workshop::ItemNeedsRepair(arEvt.pRef))
+            TaskQueueInterface::GetInstance()->QueueProcessWorkshopSwitchEvent(*pworkshop, *spactivated, arEvt.bOpened);
+    }
+    return Continue;
+}
+
+namespace Workshop {
+
 BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const Bleedout::Event &arEvent,
                                                               BSTEventSource<Bleedout::Event> *apTEventSource) {
     if (arEvent.pActorBleedingOut)
@@ -1840,6 +2196,21 @@ BSEventNotifyControl WorkshopReferenceEventSink::ProcessEvent(const Bleedout::Ev
 }
 
 }  // namespace Workshop
+
+BSEventNotifyControl Workshop::WorkshopReferenceEventSink::ProcessEvent(const TESDestructionStageChangedEvent &arEvt,
+    BSTEventSource<TESDestructionStageChangedEvent> *) {
+    NiPointer<TESObjectREFR> spdamaged = arEvt.hObject;
+    if (spdamaged) {
+        TESObjectREFR *pworkshop = spdamaged->QExtra().GetLinkedRef(static_cast<BGSKeyword *>(Workshop::WorkshopItemKeyword.QForm()), true);
+        if (pworkshop) {
+            bool brepaired = Workshop::ItemNeedsRepair(spdamaged);
+            bool bdestroyed = !arEvt.uiEndingStage && arEvt.uiStartingStage > 0;
+            if (brepaired || bdestroyed)
+                TaskQueueInterface::GetInstance()->QueueProcessWorkshopDestructionEvent(*pworkshop, *spdamaged, brepaired, bdestroyed);
+        }
+    }
+    return Continue;
+}
 
 namespace Workshop { namespace {
 
@@ -1864,6 +2235,55 @@ namespace Workshop {
 void RequestExitWorkshop(bool aAllowReentry) {
     ExitSignaled = true;
     AllowReentryOnExit = aAllowReentry;
+}
+
+void UpdateItemZRot(bool abClockwiseRotation, float afGain, bool aJump) {
+    if (hSnappedReference != BSUntypedPointerHandle<>::hNull) {
+        unsigned int count = SnapCandidateCount;
+        if (count > 1) {
+            if (aJump) {
+                unsigned int index = CurrentSnapCandidate + (abClockwiseRotation ? 1 : -1);
+                if (static_cast<int>(index) < 0) {
+                    bRotateOutsideUpdate = false;
+                    CurrentSnapCandidate = count - 1;
+                    return;
+                }
+                CurrentSnapCandidate = static_cast<int>(index) < static_cast<int>(count) ? index : 0;
+            }
+            bRotateOutsideUpdate = false;
+            return;
+        }
+    }
+    if (afGain > 1.0f) {
+        afGain = 1.0f;
+    } else if (afGain < 0.0f)
+        afGain = 0.0f;
+    if (bSnapMode)
+        afGain = 1.0f;
+    float fRotMod = DEG_TO_RAD * fItemRotationSpeed.uValue.f;
+    if (!abClockwiseRotation)
+        fRotMod = -fRotMod;
+    float fangle = fRotMod * afGain;
+    fItemZRotDelta = fangle;
+    float angle = fmodf(fItemZRotation + fangle, DEG_360);
+    if (angle < 0.0f)
+        angle += DEG_360;
+    fItemZRotation = angle;
+    bRotateOutsideUpdate = true;
+}
+
+void SetFurnitureUsed(TESObjectREFR &arFurniture, bool aUsed) {
+    if (!arFurniture.IsFurniture())
+        return;
+    arFurniture.FreeUpAllMarkers();
+    TESObjectREFR *resolved = arFurniture.GetFormTypeAsChar() == ACHR_ID ? &arFurniture : 0;
+    TESBoundObject *sub;
+    if (resolved)
+        sub = arFurniture.GetOriginalObjectReference();
+    else
+        sub = arFurniture.GetObjectReference();
+    for (unsigned int i = 0; i < static_cast<TESFurniture *>(sub)->QNumMarkers(); ++i)
+        arFurniture.SetMarkerUsed(i, *pPlayer, aUsed, true);
 }
 
 void ExpandActiveEdit() {
@@ -1907,6 +2327,28 @@ bool CanGoRight() {
     return pSelectedWorkshopMenuNode && uiValue < pSelectedWorkshopMenuNode->pParent->ChildA.QSize() - 1;
 }
 
+bool ChangeFocusedRowSelection(bool aRight, const ContextData &arContext) {
+    bool canBuild = false;
+    unsigned int column = 0;
+    WorkshopMenuNode *pnode = GetSelectedWorkshopMenuNode(uiCurrentRow, column);
+    if (pnode) {
+        if ((!aRight && column < pnode->pParent->ChildA.QSize() - 1) || (aRight && column)) {
+            canBuild = true;
+            unsigned int total = column + (aRight ? -1 : 1);
+            pnode->bSelected = false;
+            (&pnode->pParent->ChildA.GetFirst())[total]->bSelected = true;
+            CurrentPlacementItemData.Clear();
+            column = 0;
+            bool bHasAvailable = GetAvailableCount(column, uiCurrentRow, total) && column > 0;
+            if (!bEditMode && bHasAvailable)
+                CreateNewReference(arContext, false);
+            if (hPlacementItem != BSUntypedPointerHandle<>::hNull && (bHasAvailable || !CanScrapPlacementRef(true)))
+                ChangeVATSShaderBasedOnNewSelection(arContext.pParentCell);
+        }
+    }
+    return canBuild;
+}
+
 bool HasActiveEditItem() {
     return hPlacementItem != BSUntypedPointerHandle<21, 5>::hNull && bActiveEdit;
 }
@@ -1942,6 +2384,15 @@ bool GetIsWireArt(BGSArtObject *apArtObj) {
     return false;
 }
 
+bool CanPlaceItem() {
+    NiPointer<TESObjectREFR> kPointer;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hPlacementItem, kPointer);
+    bool bvalidPlacement = false;
+    if (kPointer)
+        bvalidPlacement = ExternalPlacementStatus == VALID_PLACEMENT;
+    return bvalidPlacement;
+}
+
 unsigned int GetPopulation(const TESObjectREFR &arWorkshop) {
     if (WorkshopPopulation_DO.QForm())
         return static_cast<int>(arWorkshop.GetBaseActorValue(*static_cast<const ActorValueInfo *>(WorkshopPopulation_DO.QForm())));
@@ -1958,6 +2409,14 @@ unsigned int GetHappinessRatingTarget(const TESObjectREFR &arWorkshop) {
     if (WorkshopRatingHappinessTarget_DO.QForm())
         return static_cast<int>(arWorkshop.GetActorValue(*static_cast<const ActorValueInfo *>(WorkshopRatingHappinessTarget_DO.QForm())));
     return 0;
+}
+
+int GetPowerRating(const TESObjectREFR &arWorkshop) {
+    BSExtraData *pExtra = 0;
+    {
+        pExtra = arWorkshop.QExtra().GetExtraData(EXTRA_WORKSHOP);
+    }
+    return pExtra ? static_cast<ExtraData *>(pExtra)->QPowerRating() : 0;
 }
 
 BGSConstructibleObject *GetRecipe(const TESObjectREFR &arItem) {
@@ -2049,6 +2508,12 @@ void ToggleWorkshopMode(const ContextData &arContext, TESObjectREFR *apWorkshopR
         ExitSignaled = true;
         AllowReentryOnExit = true;
     }
+}
+
+void SetWorkshopAdjustInputMode(bool abFlag) {
+    bool disabled = !abFlag;
+    spInputLayer->EnableUserEvent(1, disabled, UserEvents::SENDER_MENU);
+    spInputLayer->EnableUserEvent(2, disabled, UserEvents::SENDER_MENU);
 }
 
 bool QEnabled() {
@@ -2248,3 +2713,9 @@ void ExtraData::AddDeletedItem(const TESObjectREFR &arRefr) {
 }
 
 }  // namespace Workshop
+
+void Workshop::ExtraData::Revert() {
+    Workshop::hLastWorkshop = BSUntypedPointerHandle<>::hNull;
+    ClearArray(PowerGridA, true);
+    ClearArray(DeletedItemA, true);
+}

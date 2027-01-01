@@ -55,117 +55,6 @@ extern "C" void bhkThreadMemorySource_dtor(Cls_141e21cd0* self)
 }
 }   // namespace f4m_141e21cd0
 
-// @f4 0x141e21d80
-// bhkThreadMemorySource::blockAlloc   bhkthreadmemorysource.cpp:1504
-namespace f4m_141e21d90 {
-class bhkThreadMemorySource;
-
-void bhkThreadMemorySource_bufAlloc(bhkThreadMemorySource* object, const uint32_t* value);
-
-// src: RTTI (slot 1 of bhkThreadMemorySource's vtable); the function's name is not known. Hands the 32-bit value it is
-// given, by address, to bhkThreadMemorySource_bufAlloc.
-void bhkThreadMemorySource_blockAlloc(bhkThreadMemorySource* object, uint32_t value)
-{
-    bhkThreadMemorySource_bufAlloc(object, &value);
-}
-}   // namespace f4m_141e21d90
-
-// @f4 0x141e21da0
-// bhkThreadMemorySource::blockFree   bhkthreadmemorysource.cpp:1511
-namespace f4m_141e21db0 {
-extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141e21db0 {
-    uint8_t unk00[0x78];
-    void* begin;
-    uint8_t unk80[0x20];
-    void* end;
-};
-
-extern "C" void bhkThreadMemorySource_blockFree(Cls_141e21db0* self, void* ptr, uint32_t index)
-{
-    if (ptr >= self->begin && ptr < self->end) {
-        bhkThreadMemorySource_BaseFree(self, ptr, static_cast<int64_t>(static_cast<int32_t>(index)));
-        return;
-    }
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, ptr, true);
-}
-}   // namespace f4m_141e21db0
-
-// @f4 0x141e21f60
-// bhkThreadMemorySource::bufFree   bhkthreadmemorysource.cpp:1552
-namespace f4m_141e21f70 {
-extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141e21db0 {
-    uint8_t unk00[0x78];
-    void* begin;
-    uint8_t unk80[0x20];
-    void* end;
-};
-
-extern "C" void bhkThreadMemorySource_bufFree(Cls_141e21db0* self, void* ptr, uint32_t index)
-{
-    if (ptr >= self->begin && ptr < self->end) {
-        bhkThreadMemorySource_BaseFree(self, ptr, static_cast<int64_t>(static_cast<int32_t>(index)));
-        return;
-    }
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, ptr, true);
-}
-}   // namespace f4m_141e21f70
-
-// @f4 0x141e21fc0
-// bhkThreadMemorySource::bufRealloc   bhkthreadmemorysource.cpp:1561
-namespace f4m_141e21fd0 {
-extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
-extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t size);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct Cls_141e21fd0 {
-    uint8_t unk00[0x78];
-    void* unk78;
-    uint8_t unk80[0x20];
-    void* unka0;
-};
-
-extern "C" void* bhkThreadMemorySource_bufRealloc(Cls_141e21fd0* self, void* dst, int32_t size, int32_t* srcLen)
-{
-    void** vtbl = *reinterpret_cast<void***>(self);
-    void* buf = reinterpret_cast<void*(*)(void*, int32_t*)>(vtbl[3])(self, srcLen);
-    int32_t n = *srcLen;
-    if (size < n) {
-        n = size;
-    }
-    memcpy_s(buf, static_cast<size_t>(n), dst, static_cast<size_t>(n));
-    if (dst >= self->unk78 && dst < self->unka0) {
-        bhkThreadMemorySource_BaseFree(self, dst, static_cast<int64_t>(size));
-    } else {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, dst, true);
-    }
-    return buf;
-}
-}   // namespace f4m_141e21fd0
-
 // @f4 0x141e224b0
 // bhkThreadMemorySource::AttemptMergeAndDecommit   bhkthreadmemorysource.cpp:1735
 namespace f4m_141e224c0 {
@@ -228,16 +117,6 @@ void Manager_141e224c0::bhkThreadMemorySource_AttemptMergeAndDecommit()
     bhkThreadMemorySource_CleanEndBlocks(this);
 }
 }   // namespace f4m_141e224c0
-
-// @f4 0x141e22590
-// bhkThreadMemorySource::Size   bhkthreadmemorysource.cpp:1762
-namespace f4m_141e225a0 {
-uint64_t bhkThreadMemorySource_Size(void *, const void *object) {
-  const char *bytes = static_cast<const char *>(object);
-  return *reinterpret_cast<const uint64_t *>(bytes - 0x20) &
-         0x1fffffffffffffffULL;
-}
-}   // namespace f4m_141e225a0
 
 // @f4 0x141e225b0
 // bhkThreadMemorySource::GetMemoryStats   bhkthreadmemorysource.cpp:1871
@@ -1991,78 +1870,6 @@ PageDescriptor* PageAllocator::bhkThreadMemorySource_AllocBlockPage(void** page,
 }
 }   // namespace f4m_141e24230
 
-// @f4 0x141e24540
-// bhkThreadMemorySource::FreeBlockPage   bhkthreadmemorysource.cpp:1320
-namespace f4m_141e24550 {
-struct PageFreeBlock {
-    void* unk00;
-    PageFreeBlock* next;
-};
-
-// A 2 MB page of equal blocks; its bookkeeping sits at the end of the page.
-struct BlockPage {
-    char blocks[0x1fffe0];
-    BlockPage* prev;
-    BlockPage* next;
-    PageFreeBlock* freeList;
-    unsigned short freeCount;
-};
-
-struct BlockPageAllocator {
-    char pad00[0x98];
-    BlockPage* decommitPage;
-    char pad0a0[0x8];
-    BlockPage* currentPage;
-    BlockPage* firstFreePage;
-    char pad0b8[0x4];
-    int freeBlocks;
-    char pad0c0[0x4];
-    unsigned int committedBytes;
-    char pad0c8[0x8];
-    bool decommitEmptyPages;
-};
-
-// src: reasoned name (returns a block to its 2 MB page: free-list push, re-links a page that was full, decommits an emptied page)
-void BlockPageAllocator_FreeBlock(BlockPageAllocator* allocator, PageFreeBlock* block, BlockPage* page)
-{
-    block->next = page->freeList;
-    ++page->freeCount;
-    page->freeList = block;
-    ++allocator->freeBlocks;
-    if (page->freeCount == 1) {
-        BlockPage* next = page->next;
-        if (next != page && page != allocator->currentPage) {
-            next->prev = page->prev;
-            page->prev->next = next;
-            page->next = allocator->currentPage;
-            page->prev = allocator->currentPage->prev;
-            allocator->currentPage->prev->next = page;
-            allocator->currentPage->prev = page;
-            allocator->currentPage = page;
-        }
-        if (allocator->firstFreePage == 0) {
-            allocator->firstFreePage = page;
-        }
-    } else if (page->freeCount == 0xff && allocator->decommitEmptyPages) {
-        BlockPage* next = page->next;
-        if (next != page && allocator->freeBlocks - 0xff > 0 && page == allocator->decommitPage) {
-            if (page == allocator->firstFreePage) {
-                allocator->firstFreePage = 0;
-            }
-            if (page == allocator->currentPage) {
-                allocator->currentPage = next;
-            }
-            next->prev = page->prev;
-            page->prev->next = next;
-            allocator->decommitPage = (BlockPage*)((char*)allocator->decommitPage + 0x200000);
-            VirtualFree(page, 0x200000, MEM_DECOMMIT);
-            allocator->freeBlocks -= 0xff;
-            allocator->committedBytes -= 0x200000;
-        }
-    }
-}
-}   // namespace f4m_141e24550
-
 // @f4 0x141e246e0
 // bhkThreadMemorySource::ClearFullPages   bhkthreadmemorysource.cpp:1695
 namespace f4m_141e246f0 {
@@ -2136,23 +1943,6 @@ void bhkThreadMemorySource_ClearFullPages(BlockPageAllocator* alloc, PageList_14
     } while (cur && cur != first);
 }
 }   // namespace f4m_141e246f0
-
-// @f4 0x141e24870
-// MemoryManager::AutoEnableFailedAlloc::AutoEnableFailedAlloc   memorymanager.h:405
-namespace f4m_141e24880 {
-struct Bool_141e24880 {
-    char value;
-    Bool_141e24880(bool b) : value(b) {}
-};
-
-bool MemoryManager_EnableFailedAlloc(bool flag);
-
-// Returns MemoryManager_EnableFailedAlloc's answer for `true` as a one-byte boolean returned by value.
-Bool_141e24880 MemoryManager_AutoEnableFailedAlloc_ctor()
-{
-    return Bool_141e24880(MemoryManager_EnableFailedAlloc(true));
-}
-}   // namespace f4m_141e24880
 
 // @f4 0x141e248b0
 // bhkThreadMemorySource::`scalar deleting destructor'

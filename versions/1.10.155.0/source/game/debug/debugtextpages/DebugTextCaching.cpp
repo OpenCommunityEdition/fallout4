@@ -20,10 +20,18 @@ BSTArray<CachedFileData> CachedFileDataA;
 BSSpinLock CachedFileDataLock;
 bool bCachingPaused;
 DebugTextCacheEventSink CacheEventSink;
+namespace BSResource { BSTEventSource<CacheEvent> *QCacheEventSource(); }
 
 namespace {
 
+CachedFileData::CachedFileData(const BSFixedString &arFileName, float afPercent, const BSFixedString &arCacheDrive) : FileName(arFileName),
+                               CacheDrive(arCacheDrive), fPercent(afPercent) {}
+
 DebugTextCacheEventSink::DebugTextCacheEventSink() {
+}
+
+DebugTextCacheEventSink::~DebugTextCacheEventSink() {
+    BSResource::QCacheEventSource()->UnregisterSink(this);
 }
 
 }  // namespace

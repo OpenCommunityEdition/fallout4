@@ -994,27 +994,6 @@ void BSTScatterTableBase_ForEachImpl(Table* table, void* visitor)
 }
 }   // namespace f4m_1402df520
 
-// @f4 0x1402dfc60
-// BGSSoundTagSet::TagMapTESFileHelper::TagMapTESFileHelper   bgssoundtagset.h:77
-namespace f4m_1402dfc70 {
-extern "C" {
-    void BSFixedString_ctor(void* param);
-}
-
-struct TargetObject {
-    uint64_t unk_field_1;
-    uint32_t unk_field_2;
-    uint32_t unk_field_3;
-    uint64_t unk_field_4;
-};
-
-void* BGSSoundTagSet_TagMapTESFileHelper_ctor_2(void* self) {
-    BSFixedString_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = 0;
-    return self;
-}
-}   // namespace f4m_1402dfc70
-
 // @f4 0x1402e0150
 // ConcreteFormFactory<BGSSoundTagSet,153>::Create   tesform.h:210
 namespace f4m_1402e0160 {

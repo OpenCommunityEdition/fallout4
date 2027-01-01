@@ -1,15 +1,4 @@
 {
-"2": {
-"??0BSIdleInputWatcher@f4m_1409e5f40@@QEAA@XZ": "??0BSIdleInputWatcher@@QEAA@XZ",
-"??_7?$BSTEventSink@VMenuOpenCloseEvent@f4m_1409e5f40@@@f4m_1409e5f40@@6B@": "??_7?$BSTEventSink@VMenuOpenCloseEvent@@@@6B@",
-"??_7BSIdleInputWatcher@f4m_1409e5f40@@6B?$BSTEventSink@VMenuOpenCloseEvent@f4m_1409e5f40@@@1@@": "??_7BSIdleInputWatcher@@6B?$BSTEventSink@VMenuOpenCloseEvent@@@@@",
-"??_7BSIdleInputWatcher@f4m_1409e5f40@@6BBSInputEventReceiver@1@@": "??_7BSIdleInputWatcher@@6BBSInputEventReceiver@@@",
-"??_7BSInputEventReceiver@f4m_1409e5f40@@6B@": "??_7BSInputEventReceiver@@6B@",
-"?BSTArrayBase_ctor@f4m_1409e5f40@@YAXPEAUBSTArrayBase@@@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_1409e5f40@@YAXPEAVBSTArrayHeapAllocator@@@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?DAT_145a59238@f4m_1409e5f40@@3PEAVBSIdleInputWatcher@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSIdleInputWatcher@@U?$BSTSingletonSDMOpStaticBuffer@VBSIdleInputWatcher@@@@@@@@CAAEAPEAVBSIdleInputWatcher@@XZ@4PEAV3@EA",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSIdleInputWatcher_ProcessEvent@f4m_1409e6010@@YAHPEAUState_1409e6010@1@PEAUKey_1409e6010@1@@Z": "?ProcessEvent@BSIdleInputWatcher@@UEAA?AW4BSEventNotifyControl@@AEBVMenuOpenCloseEvent@@PEAV?$BSTEventSource@VMenuOpenCloseEvent@@@@@Z",

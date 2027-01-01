@@ -16,8 +16,6 @@
 "?_lexWhiteSpace@hkXmlLexAnalyzer@f4m_1419ec0e0@@IEAA?AW4Token@12@XZ": "?_lexWhiteSpace@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_matchInBrackets@hkXmlLexAnalyzer@f4m_1419ebb10@@IEAA?AW4Token@12@XZ": "?_matchInBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
 "?_matchOutsideBrackets@hkXmlLexAnalyzer@f4m_1419ebe30@@IEAA?AW4Token@12@XZ": "?_matchOutsideBrackets@hkXmlLexAnalyzer@@IEAA?AW4Token@1@XZ",
-"?hkParserBuffer_nextChar@f4m_1419ec2c0@@YAEPEAUReader_1419ec2c0@1@@Z": "?nextChar@hkParserBuffer@@QEAADXZ",
-"?hkParserBuffer_read@f4m_1419ec2c0@@YAXPEAUReader_1419ec2c0@1@H@Z": "?read@hkParserBuffer@@QEAAHH@Z",
 "?lexemeCommit@hkParserBuffer@f4m_1419ebb10@@QEAAXXZ": "?lexemeCommit@hkParserBuffer@@QEAAXXZ",
 "?matchAndConsume@hkParserBuffer@f4m_1419ebe30@@QEAA?AVhkBool@@PEBD@Z": "?matchAndConsume@hkParserBuffer@@QEAA?AVhkBool@@PEBD@Z",
 "?read@hkParserBuffer@f4m_1419eba60@@QEAAHH@Z": "?read@hkParserBuffer@@QEAAHH@Z",

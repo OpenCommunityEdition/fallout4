@@ -1,5 +1,6 @@
 #include "bshavok/bhkcollisionfilterdefs.h"
 #include "bsmain/setting.h"
+#include "shared/formcomponents/tesmodel.h"
 #include "shared/formulas/aiformulas.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/bgscollisionlayer.h"
@@ -9,35 +10,79 @@
 #include "shared/tesforms/objects/bgsprojectile.local.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 
 extern SettingT<GameSettingCollection> fDefaultRelaunchInterval;
 extern BGSDefaultObject DefaultRicochetSound_DO;
+
+namespace {
+
+#ifdef BETAVERSION
+BSFixedString gravTag("fGravity");
+
+BSFixedString speedTag("fSpeed");
+
+BSFixedString rangeTag("fRange");
+
+BSFixedString projForceTag("fForce");
+
+BSFixedString expProxTag("fExplosionProximity");
+
+BSFixedString expTimerTag("fExplosionTimer");
+
+BSFixedString launchIntTag("fRelaunchInterval");
+
+BSFixedString flagTag("iFlags");
+
+BSFixedString expTypeTag("pExplosionType");
+
+BSFixedString projLightTag("pLight");
+
+BSFixedString muzFlashTag("pMuzzleFlashLight");
+
+BSFixedString muzFlashDurTag("fMuzzleFlashDuration");
+
+BSFixedString countSoundTag("pCountdownSound");
+
+BSFixedString deactivateSoundTag("pDeactivateSound");
+
+BSFixedString coneSpreadTag("fConeSpread");
+
+BSFixedString colRadiusTag("fCollisionRadius");
+
+BSFixedString lifetimeTag("fLifetime");
+
+BSFixedString decalDataTag("pDecalData");
+#endif
+
+}  // namespace
 
 BGSProjectileData::BGSProjectileData() {
     iFlags = 0x10000;
     fGravity = 0.0f;
     fSpeed = 1000.0f;
+    fRange = 4000.0f;
     fExplosionProximity = 0.0f;
     fExplosionTimer = 0.0f;
-    pLight = 0;
-    pMuzzleFlashLight = 0;
-    pExplosionType = 0;
-    pActiveSoundLoop = 0;
+    pLight = nullptr;
+    pMuzzleFlashLight = nullptr;
+    pExplosionType = nullptr;
+    pActiveSoundLoop = nullptr;
     fMuzzleFlashDuration = 0.0f;
     fFadeOutTime = 0.0f;
     fForce = 0.0f;
-    pCountdownSound = 0;
-    pDeactivateSound = 0;
-    pDefaultWeaponSource = 0;
+    pCountdownSound = nullptr;
+    pDeactivateSound = nullptr;
+    pDefaultWeaponSource = nullptr;
     fConeSpread = 0.0f;
-    fRange = 4000.0f;
     fCollisionRadius = 10.0f;
     fLifetime = 0.0f;
-    float fFloat = fDefaultRelaunchInterval.Float();
-    pDecalData = 0;
-    pCollisionLayer = 0;
-    fRelaunchInterval = fFloat;
-    pVATSProjectile = 0;
+    fRelaunchInterval = fDefaultRelaunchInterval.Float();
+    pDecalData = nullptr;
+    pCollisionLayer = nullptr;
+    pVATSProjectile = nullptr;
     ucTracerFrequency = 0;
 }
 
@@ -52,27 +97,34 @@ void BGSProjectileData::Initialize() {
     fGravity = 0.0f;
     fSpeed = 1000.0f;
     fRange = 4000.0f;
-    fCollisionRadius = 10.0f;
-    fLifetime = 0.0f;
     fExplosionProximity = 0.0f;
     fExplosionTimer = 0.0f;
-    pLight = 0;
-    pMuzzleFlashLight = 0;
-    pExplosionType = 0;
-    pActiveSoundLoop = 0;
+    pLight = nullptr;
+    pMuzzleFlashLight = nullptr;
+    pExplosionType = nullptr;
+    pActiveSoundLoop = nullptr;
     fMuzzleFlashDuration = 0.0f;
     fFadeOutTime = 0.0f;
     fForce = 0.0f;
-    pCountdownSound = 0;
-    pDeactivateSound = 0;
-    pDefaultWeaponSource = 0;
+    pCountdownSound = nullptr;
+    pDeactivateSound = nullptr;
+    pDefaultWeaponSource = nullptr;
     fConeSpread = 0.0f;
-    float fFloat = fDefaultRelaunchInterval.Float();
-    pDecalData = 0;
-    pCollisionLayer = 0;
-    fRelaunchInterval = fFloat;
-    pVATSProjectile = 0;
+    fCollisionRadius = 10.0f;
+    fLifetime = 0.0f;
+    fRelaunchInterval = fDefaultRelaunchInterval.Float();
+    pDecalData = nullptr;
+    pCollisionLayer = nullptr;
+    pVATSProjectile = nullptr;
     ucTracerFrequency = 0;
+}
+
+BGSProjectile::~BGSProjectile() {
+    MuzzleFlashModel.ClearDataComponent();
+}
+
+void BGSProjectile::ClearData() {
+    MuzzleFlashModel.ClearDataComponent();
 }
 
 bool BGSProjectile::UsesCollisionRadius(BGSProjectile::BGSProjectileFlags aeMotionFlag) {

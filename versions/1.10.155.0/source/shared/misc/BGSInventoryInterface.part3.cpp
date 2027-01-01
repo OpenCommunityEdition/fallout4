@@ -94,23 +94,6 @@ void TableId_Lookup(TableId* self)
 }
 }   // namespace f4m_1401a3530
 
-// @f4 0x1401a3840
-// BGSInventoryInterface::GetFirstExtra   bgsinventoryinterface.cpp:269
-namespace f4m_1401a3850 {
-uint64_t BGSInventoryInterface_RequestInventoryItem();
-
-uint64_t BGSInventoryInterface_GetFirstExtra()
-{
-    const uint64_t callResult1 = BGSInventoryInterface_RequestInventoryItem();
-    if (!(callResult1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
-        return value3;
-    }
-    return callResult1;
-}
-}   // namespace f4m_1401a3850
-
 // @f4 0x1401a38e0
 // BGSInventoryInterface::GetStealValue   bgsinventoryinterface.cpp:295
 namespace f4m_1401a38f0 {
@@ -388,23 +371,6 @@ void BGSInventoryInterface_GetEquippedItemData(void* a, void* b, uint32_t id, Re
 }
 }   // namespace f4m_1401a3b70
 
-// @f4 0x1401a3c20
-// BGSInventoryInterface::EquipItem   bgsinventoryinterface.cpp:454
-namespace f4m_1401a3c30 {
-extern void *BGSInventoryInterface_RequestInventoryItem(void *owner, const void *key);
-extern void BGSInventoryItem_SetEquipState(void *item, bool enabled, void *context, void *extra,
-                          uint32_t value, bool reserved, bool alternate);
-// src: reasoned — resolves an item and forwards the requested state and
-// context.
-void UpdateResolvedItemState(void *owner, const void *key, uint32_t value,
-                             void *context, bool enabled, void *extra,
-                             bool alternate) {
-  void *item = BGSInventoryInterface_RequestInventoryItem(owner, key);
-  if (item)
-    BGSInventoryItem_SetEquipState(item, enabled, context, extra, value, false, alternate);
-}
-}   // namespace f4m_1401a3c30
-
 // @f4 0x1401a3c80
 // BGSInventoryInterface::RemoveItemExtra   bgsinventoryinterface.cpp:493
 namespace f4m_1401a3c90 {
@@ -566,73 +532,6 @@ void BGSInventoryInterface_ModItemCount(InventoryList* inventory, const FormID& 
 }
 }   // namespace f4m_1401a3dd0
 
-// @f4 0x1401a3e40
-// BGSInventoryInterface::SetQuickkeyIndex   bgsinventoryinterface.cpp:519
-namespace f4m_1401a3e50 {
-extern "C" void* BGSInventoryInterface_RequestInventoryItem(void* self);
-extern "C" void BGSInventoryItem_SetQuickkeyIndex(void* self, uint32_t a, uint8_t b);
-extern "C" void BSTEventSource_Notify(void* self, void** item);
-
-struct Cls_1401a3e50 {
-    uint8_t unk00[0x60];
-    uint8_t unk60[0x10];
-};
-
-extern "C" void BGSInventoryInterface_SetQuickkeyIndex(Cls_1401a3e50* self, uint32_t a, uint32_t b, uint8_t c)
-{
-    void* rbx = BGSInventoryInterface_RequestInventoryItem(self);
-    if (rbx != nullptr) {
-        BGSInventoryItem_SetQuickkeyIndex(rbx, b, c);
-        void* tmp = rbx;
-        BSTEventSource_Notify(&self->unk60, &tmp);
-    }
-}
-}   // namespace f4m_1401a3e50
-
-// @f4 0x1401a3eb0
-// BGSInventoryInterface::ToggleFavorite   bgsinventoryinterface.cpp:532
-namespace f4m_1401a3ec0 {
-struct Obj { uint8_t unknown0[0x60]; void* f60; };
-void* BGSInventoryInterface_RequestInventoryItem(Obj* a);
-void BGSInventoryItem_ToggleFavorite(void* p, int c);
-void BSTEventSource_Notify(void* slot, void** value);
-
-// Resolves a child, configures it, and links it into the object's slot.
-void BGSInventoryInterface_ToggleFavorite(Obj* a, void* b, int c)
-{
-    void* p = BGSInventoryInterface_RequestInventoryItem(a);
-    if (p) {
-        BGSInventoryItem_ToggleFavorite(p, c);
-        void* slot = p;
-        BSTEventSource_Notify(&a->f60, &slot);
-    }
-}
-}   // namespace f4m_1401a3ec0
-
-// @f4 0x1401a3f10
-// BGSInventoryInterface::ForceMergeStacks   bgsinventoryinterface.cpp:547
-namespace f4m_1401a3f20 {
-struct Inventory;
-struct InventoryEntry;
-struct InventoryHandle;
-
-InventoryEntry* BGSInventoryInterface_RequestInventoryItem(Inventory* inventory, const InventoryHandle& handle);
-uint32_t BGSInventoryItem_GetStackCount(const InventoryEntry* entry);
-void BGSInventoryItem_MergeStacks(InventoryEntry* entry);
-
-bool BGSInventoryInterface_ForceMergeStacks(Inventory* inventory, const InventoryHandle& handle)
-{
-    InventoryEntry* entry = BGSInventoryInterface_RequestInventoryItem(inventory, handle);
-    if (entry)
-    {
-        const uint32_t previousCount = BGSInventoryItem_GetStackCount(entry);
-        BGSInventoryItem_MergeStacks(entry);
-        return BGSInventoryItem_GetStackCount(entry) != previousCount;
-    }
-    return false;
-}
-}   // namespace f4m_1401a3f20
-
 // @f4 0x1401a3f60
 // BGSInventoryInterface::RemoveAllAgents   bgsinventoryinterface.cpp:581
 namespace f4m_1401a3f70 {
@@ -780,107 +679,6 @@ void BGSInventoryInterface::HandleItemRemoval(BSPointerHandle<TESObjectREFR> own
     LeaveCriticalSection(&AgentLock_cs);
 }
 }   // namespace f4m_1401a4050
-
-// @f4 0x1401a4160
-// BGSInventoryInterface::IncRefCount   bgsinventoryinterface.cpp:169
-namespace f4m_1401a4170 {
-// Under the global lock (AgentLock_cs), looks the key up in the table at +0xb8 (FindFirstGreaterEqualSorted_f, which reports
-// whether it found the entry) and, when found, increments that entry's use count (16 bits at +0xa of the 12-byte
-// entries). Real names unknown.
-
-struct _RTL_CRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION* section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* section);
-
-extern _RTL_CRITICAL_SECTION AgentLock_cs;
-
-struct Entry1401a4170
-{
-    char unk00[0x0a];
-    uint16_t useCount;   // 0a
-};
-
-struct Cache1401a4170;
-
-struct Table1401a4170
-{
-    uint32_t FindFirstGreaterEqualSorted_f(void* key, Cache1401a4170* owner, bool* found);
-
-    Entry1401a4170* entries;   // 00
-};
-
-struct Cache1401a4170
-{
-    void AddUse(void* key);
-
-    char unk00[0xb8];
-    Table1401a4170 table;   // b8
-};
-
-void Cache1401a4170::AddUse(void* key)
-{
-    EnterCriticalSection(&AgentLock_cs);
-    {
-        bool found = false;
-        uint32_t index = table.FindFirstGreaterEqualSorted_f(key, this, &found);
-        if (found)
-            ++table.entries[index].useCount;
-    }
-    LeaveCriticalSection(&AgentLock_cs);
-}
-}   // namespace f4m_1401a4170
-
-// @f4 0x1401a41e0
-// BGSInventoryInterface::DecRefCount   bgsinventoryinterface.cpp:183
-namespace f4m_1401a41f0 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-
-extern uint8_t AgentLock_cs;
-
-struct Entry {
-    uint32_t a;
-    uint32_t b;
-    uint16_t c;
-    uint16_t count;
-};
-
-struct Array {
-    Entry* data;
-};
-
-struct Object {
-    uint8_t data[0xb8];
-    Array entries;
-};
-
-uint32_t FindFirstGreaterEqualSorted_f(Array*, void*, Object*, bool*);
-void BSTArray_Remove(Array*, uint32_t, uint32_t);
-
-static inline void RemoveEntry(Array* arr, void* arg, Object* self)
-{
-    bool found = false;
-    uint32_t idx = FindFirstGreaterEqualSorted_f(arr, arg, self, &found);
-    if (found)
-    {
-        if (arr->data[idx].count != 0)
-        {
-            arr->data[idx].count--;
-        }
-        if (arr->data[idx].count == 0)
-        {
-            BSTArray_Remove(arr, idx, 1);
-        }
-    }
-}
-
-void BGSInventoryInterface_DecRefCount(Object* self, void* arg)
-{
-    EnterCriticalSection(&AgentLock_cs);
-    RemoveEntry(&self->entries, arg, self);
-    LeaveCriticalSection(&AgentLock_cs);
-}
-}   // namespace f4m_1401a41f0
 
 // @f4 0x1401a42c0
 // <lambda_e2efda42fa69be78306f2e30543833c9>::operator()   bgsinventoryinterface.cpp:345
@@ -1063,101 +861,6 @@ uint32_t FormList::BGSInventoryItem_ForEachStack(SearchContext* context) {
     return result;
 }
 }   // namespace f4m_1401a4990
-
-// @f4 0x1401a5400
-// BGSInventoryItem::StackDataCompareFunctor::UseDefaultStackIfNoMatch   bgsinventoryitem.h:299
-namespace f4m_1401a5410 {
-// Always false (a trivial override).
-bool BGSInventoryItem_StackDataCompareFunctor_UseDefaultStackIfNoMatch()
-{
-    return false;
-}
-}   // namespace f4m_1401a5410
-
-// @f4 0x1401a5410
-// RemoveExtraFunctor::WriteDataImpl   bgsinventoryinterface.cpp:470
-namespace f4m_1401a5420 {
-struct BSReadWriteLock {
-    void UnlockWrite();
-    uint32_t threadId;
-    volatile uint32_t lockCount;
-};
-
-extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
-
-struct AutoWriteLock {
-    explicit AutoWriteLock(BSReadWriteLock* l) : target(l) {
-        BSReadWriteLock_LockForWrite(target);
-    }
-    ~AutoWriteLock() {
-        if (target) {
-            target->UnlockWrite();
-        }
-    }
-    BSReadWriteLock* target;
-};
-
-struct Obj_1401a5420 {
-    uint8_t unk00[0x10];
-    uint8_t flag10;
-};
-
-struct LockTarget_1401a5420 {
-    uint8_t unk00[8];
-    uint8_t data08[0x18];
-    BSReadWriteLock lock20;
-};
-
-struct Arg3_1401a5420 {
-    uint8_t unk00[0x18];
-    LockTarget_1401a5420* target18;
-};
-
-extern "C" void BaseExtraList_RemoveExtra(void* p, uint8_t flag);
-
-void RemoveExtraFunctor_WriteDataImpl(Obj_1401a5420* self, void*, Arg3_1401a5420* arg3) {
-    LockTarget_1401a5420* t = arg3->target18;
-    uint8_t flag = self->flag10;
-    AutoWriteLock guard(&t->lock20);
-    BaseExtraList_RemoveExtra(t->data08, flag);
-}
-}   // namespace f4m_1401a5420
-
-// @f4 0x1401a5460
-// SetPlayerHasTakenStackFunctor::WriteDataImpl   bgsinventoryinterface.cpp:409
-namespace f4m_1401a5470 {
-class ExtraDataList;
-class TESBoundObject;
-struct InventoryStack
-{
-    virtual ~InventoryStack();
-    uint32_t refCount;
-    InventoryStack* nextStack;
-    ExtraDataList* extra;
-};
-
-class StackDataWriteFunctor
-{
-public:
-    virtual void WriteDataImpl(TESBoundObject& baseObject, InventoryStack& stack) = 0;
-private:
-    bool shouldSplitStacks;
-    bool transferEquippedToSplitStack;
-};
-
-extern void ExtraDataList_SetExtraFlag(ExtraDataList* extra, uint32_t flag, bool enabled);
-
-class SetPlayerHasTakenStackFunctor : public StackDataWriteFunctor
-{
-public:
-    void SetPlayerHasTakenStackFunctor_WriteDataImpl(TESBoundObject&, InventoryStack& stack);
-};
-
-void SetPlayerHasTakenStackFunctor::SetPlayerHasTakenStackFunctor_WriteDataImpl(TESBoundObject&, InventoryStack& stack)
-{
-    ExtraDataList_SetExtraFlag(stack.extra, 0x20, true);
-}
-}   // namespace f4m_1401a5470
 
 // @f4 0x1429aee40
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

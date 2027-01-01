@@ -7,13 +7,6 @@
 "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAV?$BSTArray@UREF_CELL_DATA@BGSLargeRefData@f4m_1403749a0@@VBSTArrayHeapAllocator@@@f4m_1403749a0@@UBSTScatterTableDefaultKVStorage@2@U?$BSTScatterTableDefaultHashPolicy@I@2@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAV?$BSTArray@UREF_CELL_DATA@BGSLargeRefData@f4m_1403749a0@@VBSTArrayHeapAllocator@@@f4m_1403749a0@@UBSTScatterTableDefaultKVStorage@2@@f4m_1403749a0@@@2@$07@f4m_1403749a0@@@f4m_1403749a0@@AEAAXXZ": "?Rehash@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAV?$BSTArray@UREF_CELL_DATA@BGSLargeRefData@@VBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAV?$BSTArray@UREF_CELL_DATA@BGSLargeRefData@@VBSTArrayHeapAllocator@@@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@AEAAXXZ",
 "?etMemContextS@f4m_1403749a0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"4": {
-"?GetBoundSize@TESBoundObject@f4m_140374f70@@QEBAMXZ": "?GetBoundSize@TESBoundObject@@QEBAMXZ",
-"?GetPrimitive@ExtraDataList@f4m_140374f70@@QEBAPEAVBGSPrimitive@2@XZ": "?GetPrimitive@ExtraDataList@@QEBAPEAVBGSPrimitive@@XZ",
-"?GetScale@TESObjectREFR@f4m_140374f70@@QEBAMXZ": "?GetScale@TESObjectREFR@@QEBAMXZ",
-"?IsLargeRef@BGSLargeRefData@f4m_140374f70@@SA_NPEAVTESObjectREFR@2@@Z": "?IsLargeRef@BGSLargeRefData@@SA_NPEAVTESObjectREFR@@@Z",
-"?fLargeRefMinSize@f4m_140374f70@@3V?$SettingT@VGameSettingCollection@@@@A": "?fLargeRefMinSize@@3V?$SettingT@VGameSettingCollection@@@@A"
-},
 "5": {
 "?AllocateDefaultAlignedBytes@@YAPEAX_K@Z": "??2@YAPEAX_K@Z",
 "?TESForm_AddCompileIndex@@YAXAEAIPEAVTESFile@@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",

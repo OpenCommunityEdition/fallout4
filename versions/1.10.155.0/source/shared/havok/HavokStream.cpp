@@ -10,6 +10,10 @@ namespace BSHavok { void SetHavokStackSize(const BSThread *, unsigned int, unsig
 
 SettingT<INISettingCollection> bDisableHavokAsserts("bDisableHavokAsserts:HAVOK", false);
 
+#ifdef BETAVERSION
+SettingT<INISettingCollection> sDisableHavokAssertList("sDisableHavokAssertList:HAVOK", "");
+#endif
+
 namespace HavokSystem {
 
 void SetupEventSinks() {}

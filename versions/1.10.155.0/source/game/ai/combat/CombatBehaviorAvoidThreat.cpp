@@ -25,6 +25,10 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern BSFixedString CombatMovementResource;
 
@@ -88,6 +92,14 @@ void CombatBehaviorContextAvoidThreat::SaveGame(BGSSaveFormBuffer *apSaveGameBuf
 void CombatBehaviorEvadeThreat::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatBehaviorAvoidThreatBase::LoadGame(apLoadGameBuffer);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorEvadeThreat::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 CombatPathingGoalPolicyAvoidThreat::CombatPathingGoalPolicyAvoidThreat(Actor *apActor,
     float afCurrentThreatScore) : fCurrentThreatScore(afCurrentThreatScore), fActorHealth(apActor->GetHealth()) {

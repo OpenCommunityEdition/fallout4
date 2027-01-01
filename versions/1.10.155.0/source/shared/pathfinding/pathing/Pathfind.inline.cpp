@@ -11,6 +11,7 @@ class __declspec(dllexport) NavMeshSearchSLPoint;
 class __declspec(dllexport) PathingRequestClosePoint;
 class __declspec(dllexport) BGSWorldLocation;
 class __declspec(dllexport) BSNavmeshCoverEdge;
+class __declspec(dllexport) BSPathing;
 class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BSPathingGoal;
 

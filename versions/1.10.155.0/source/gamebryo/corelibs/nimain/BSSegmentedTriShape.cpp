@@ -19,12 +19,22 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSSegmentedTriShape
 
+void BSSegmentedTriShape::LoadBinary(NiStream &kStream) {
+    NiTriShape::LoadBinary(kStream);
+    SegmentData.LoadBinary(kStream);
+}
+
 void BSSegmentedTriShape::LinkObject(NiStream &kStream) {
     NiTriShape::LinkObject(kStream);
 }
 
 bool BSSegmentedTriShape::RegisterStreamables(NiStream &kStream) {
     return NiTriShape::RegisterStreamables(kStream);
+}
+
+void BSSegmentedTriShape::SaveBinary(NiStream &kStream) {
+    NiTriShape::SaveBinary(kStream);
+    SegmentData.SaveBinary(kStream);
 }
 
 bool BSSegmentedTriShape::IsEqual(NiObject *pkObject) {

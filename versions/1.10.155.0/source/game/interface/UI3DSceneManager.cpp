@@ -1,7 +1,12 @@
+#include <math.h>
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsstate.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsshaderutil.h"
@@ -12,12 +17,20 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nifrustum.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#include "shared/tesforms/world/imagespacemodifierinstance.h"
 
+extern SettingT<INISettingCollection> fUICameraFarDistance;
+extern SettingT<INISettingCollection> fUICameraNearDistance;
+extern SettingT<INIPrefSettingCollection> uPipboyTargetHeight;
+extern SettingT<INIPrefSettingCollection> uPipboyTargetWidth;
+extern SettingT<INISettingCollection> fDefaultFOV;
 namespace BSGraphics { extern State gState; }
 
 SettingT<INISettingCollection> UI3DSceneManager::fBookLightX("fBookLightX:Interface", 100.0f);
@@ -94,10 +107,53 @@ void UI3DSceneManager::GetScreenPointFromWorldPoint(NiPoint3 &arOutPoint, NiPoin
     spUICamera->WorldPtToScreenPt3(arWorldLocation, arOutPoint.x, arOutPoint.y, arOutPoint.z, 1e-05f);
 }
 
+void UI3DSceneManager::RemoveImageSpaceMod(NiPointer<ImageSpaceModifierInstance> &aspMod) {
+    if (aspMod) {
+        unsigned int uiindex = Find(ImageSpaceMods, aspMod);
+        if (uiindex != 0xFFFFFFFF)
+            ImageSpaceMods.Remove(uiindex);
+    }
+}
+
 void UI3DSceneManager::RefreshSchemeLights(INTERFACE_LIGHT_SCHEME aeScheme) {
     if (eLightScheme != ILS_NONE && LightingSchemes[eLightScheme])
         LightingSchemes[eLightScheme]->ClearLights();
     pShadowNode->ProcessQueuedLights(p3dInterfaceCullingProcess);
+}
+
+void UI3DSceneManager::SetCameraFOV(float afFOV) {
+    if (spUICamera) {
+        NiFrustum fr(false);
+        NiCamera *pCamera = spUICamera;
+        fr.m_fFar = fUICameraFarDistance.uValue.f;
+        fr.m_fNear = fUICameraNearDistance.uValue.f;
+        pCamera->SetMaxFarNearRatio(fr.m_fFar / fr.m_fNear);
+        float theta = static_cast<float>(BSGraphics::gState.uiBackBufferHeight) / BSGraphics::gState.uiBackBufferWidth;
+        float fTan = tanf(afFOV * DEG_TO_RAD * 0.15f);
+        fr.m_bOrtho = false;
+        fr.m_fLeft = -(fTan * 0.75f);
+        fr.m_fRight = fTan * 0.75f;
+        fr.m_fBottom = -(fTan * theta * 0.75f);
+        fr.m_fTop = fTan * theta * 0.75f;
+        pCamera->SetViewFrustum(fr);
+    }
+}
+
+void UI3DSceneManager::SetCameraFrustumForPipboy() {
+    if (spUICamera) {
+        NiFrustum fr(false);
+        fr.m_fFar = fUICameraFarDistance.uValue.f;
+        fr.m_fNear = fUICameraNearDistance.uValue.f;
+        spUICamera->SetMaxFarNearRatio(fr.m_fFar / fr.m_fNear);
+        float theta = static_cast<float>(static_cast<unsigned int>(uPipboyTargetHeight.uValue.i)) / static_cast<unsigned int>(uPipboyTargetWidth.uValue.i);
+        float fTan = tanf(fDefaultFOV.uValue.f * DEG_TO_RAD * 0.15f);
+        fr.m_bOrtho = false;
+        fr.m_fLeft = -(fTan * 0.75f);
+        fr.m_fRight = fTan * 0.75f;
+        fr.m_fBottom = -(fTan * theta * 0.75f);
+        fr.m_fTop = fTan * theta * 0.75f;
+        spUICamera->SetViewFrustum(fr);
+    }
 }
 
 void UI3DSceneManager::AttachChild(NiAVObject *apNewChild, INTERFACE_LIGHT_SCHEME aeLightScheme) {
@@ -127,12 +183,7 @@ void UI3DSceneManager::AttachLightingToNode(NiNode *apNode) {
 }
 
 MenuLight::MenuLight(const NiColor &arColor, const NiPoint3 &arPosition, float afRadius, float afDimmer) : Color(arColor),
-                     Location(arPosition), fRadius(afRadius), fDimmerValue(afDimmer) {
-    spLight = 0;
-    pNext = 0;
-    pNode = 0;
-    bAttachedToNode = false;
-}
+                     Location(arPosition), fRadius(afRadius), fDimmerValue(afDimmer), pNext(0), pNode(0), bAttachedToNode(false) {}
 
 void MenuLight::UpdateLights() {
     for (MenuLight *pNext2 = pNext; pNext2; pNext2 = pNext2->pNext)
@@ -150,4 +201,9 @@ void MenuLight::SetLast(MenuLight *apNext) {
 void UI3DSceneManager::QCameraPosition(NiPoint3 &akPos) const {
     if (spUICamera)
         akPos = spUICamera->GetWorldTransform().m_Translate;
+}
+
+void UI3DSceneManager::QCameraRotate(NiMatrix3 &akRot) const {
+    if (spUICamera)
+        akRot = spUICamera->GetWorldRotate();
 }

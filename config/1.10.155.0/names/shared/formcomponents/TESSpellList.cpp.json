@@ -21,14 +21,6 @@
 "?op_delete_array@@YAXPEAX@Z": "??_V@YAXPEAX@Z",
 "?op_new_array@@YAPEAX_K@Z": "??_U@YAPEAX_K@Z"
 },
-"4": {
-"?DAT_1438cc980@@3USpellMemory@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@SpellMemory@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Deallocate@SpellMemory@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@SpellMemory@@QEAAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?TESSpellList_AddSpell@@YA_NPEAUTESSpellList@@PEAVSpellItem@@@Z": "?AddSpell@TESSpellList@@QEAA_NPEAVSpellItem@@@Z"
-},
 "5": {
 "?BGSLoadGameBuffer_LoadFormID@@YA_NPEAVBGSLoadGameBuffer@@AEAI@Z": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
 "?BGSLoadGameBuffer_LoadVariableSizedValue@@YAIPEAVBGSLoadGameBuffer@@@Z": "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",

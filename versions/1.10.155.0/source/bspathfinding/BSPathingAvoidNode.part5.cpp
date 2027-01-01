@@ -90,53 +90,6 @@ void BSPathingAvoidNode::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace f4m_1425196a0
 
-// @f4 0x142519740
-// BSPathingAvoidNodeArray::GetCostForPoint   bspathingavoidnode.cpp:60
-namespace f4m_142519750 {
-// src: PC_PDB_2019 0x142519750
-// BSPathingAvoidNodeArray::GetCostForPoint (BSPathfinding/BSPathingAvoidNode.cpp): the avoidance cost of a point
-// is the sum of the costs every avoid node in the array gives it.
-
-// src: PC_PDB_2019 (BSPathingAvoidNode, 0x24 bytes; reduced)
-class BSPathingAvoidNode
-{
-public:
-    float GetCostForPoint(const NiPoint3& arPoint) const;
-
-    NiPoint3 Center;           // 00
-    char unk0C[0x24 - 0x0C];
-};
-
-// src: PC_PDB_2019 (BSTArrayRefCounted<T, Allocator>: a BSTArray with a reference count; reduced)
-template <class T, class Allocator>
-class BSTArrayRefCounted : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t index) const { return ((const T*)data)[index]; }
-    const T* begin() const { return (const T*)data; }
-    const T* end() const { return (const T*)data + size; }
-};
-
-class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>
-{
-public:
-    float GetCostForPoint(const NiPoint3& arPoint) const;
-};
-
-float BSPathingAvoidNodeArray::GetCostForPoint(const NiPoint3& arPoint) const
-{
-    float fCost = 0.0f;
-    uint32_t uiCount = GetSize();
-    if (uiCount == 0)
-        return fCost;
-    const BSPathingAvoidNode* pNodes = begin();
-    for (uint32_t i = 0; i < uiCount; ++i)
-        fCost += pNodes[i].GetCostForPoint(arPoint);
-    return fCost;
-}
-}   // namespace f4m_142519750
-
 // @f4 0x142519b00
 // BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::CopyTo<BSPathingAvoidNode,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_142519b10 {

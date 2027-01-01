@@ -17,3 +17,11 @@ bool SubtitleManager::GetGeneralSubtitlesEnabled() const {
 bool SubtitleManager::GetDialogueSubtitlesEnabled() const {
     return bDialogueSubtitles_G.Bool();
 }
+
+void SubtitleManager::SetGeneralSubtitlesEnabled(bool abFlag) {
+    bGeneralSubtitles_G = abFlag;
+}
+
+void SubtitleManager::SetDialogueSubtitlesEnabled(bool abFlag) {
+    bDialogueSubtitles_G = abFlag;
+}

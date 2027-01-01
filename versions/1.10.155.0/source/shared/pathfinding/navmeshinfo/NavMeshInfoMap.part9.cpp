@@ -410,47 +410,6 @@ bool LockedMapOwner::NavMeshInfoMap_GetNavmeshInfo_2(uint32_t key, void* result)
 }
 }   // namespace f4m_14074ede0
 
-// @f4 0x14074fa30
-// NavMeshInfoMap::OnNavmeshDeleted   navmeshinfomap.cpp:1848
-namespace f4m_14074fa40 {
-// Handles the object returned by the sub-object's accessor.
-// src: reasoned name
-extern "C" void NavMeshInfoMap_RemoveNavMeshInfo(void* object, int32_t type);
-
-// Adds a value to the set stored at 0x80.
-// src: reasoned name
-extern "C" void AddUnique_f(void* set, void** value);
-
-// The embedded sub-object whose vtable lives at 0x20.
-// src: reasoned name
-class SubObject {
-public:
-    virtual void unknown00();
-    virtual void unknown08();
-    virtual void* Acquire(int32_t type);  // 0x10
-};
-
-// The owner: a sub-object at 0x20 and a collection at 0x80.
-// src: reasoned name
-struct Owner {
-    uint8_t pad00[0x20];
-    SubObject sub;      // 0x20
-    uint8_t pad28[0x58];
-    uint8_t set80[1];   // 0x80
-};
-
-// Acquires a value from the sub-object and registers it with the collection.
-// src: reasoned name
-void Owner_AcquireAndRegister(Owner* self, int32_t type)
-{
-    void* value = self->sub.Acquire(type);
-    if (value != NULL) {
-        NavMeshInfoMap_RemoveNavMeshInfo(self, type);
-        AddUnique_f(self->set80, &value);
-    }
-}
-}   // namespace f4m_14074fa40
-
 // @f4 0x140750920
 // NavMeshInfoMap::CheckAllNavmeshBoundingBoxes   navmeshinfomap.cpp:1298
 namespace f4m_140750930 {
@@ -1060,40 +1019,6 @@ void* ClearPrecomputedPathFlag_scalar_deleting_destructor(PolymorphicObject* obj
 }
 }   // namespace f4m_140752f70
 
-// @f4 0x140752fb0
-// BSNavmeshInfoMap::IVisitor::`scalar deleting destructor'
-namespace f4m_140752fc0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cfeb28;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSNavmeshInfoMap_IVisitor_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cfeb28;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_140752fc0
-
 // @f4 0x140753000
 // NavMeshInfo::`scalar deleting destructor'
 namespace f4m_140753010 {
@@ -1117,30 +1042,6 @@ void* NavMeshInfo_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140753010
-
-// @f4 0x140753060
-// NavMeshInfoMap::`scalar deleting destructor'
-namespace f4m_140753070 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void NavMeshInfoMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* NavMeshInfoMap_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    NavMeshInfoMap_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140753070
 
 // @f4 0x140753b90
 // `anonymous namespace'::GetKeyForNavMeshInfo   navmeshinfomap.cpp:73

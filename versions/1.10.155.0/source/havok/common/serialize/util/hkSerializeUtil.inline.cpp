@@ -3,10 +3,10 @@
 class __declspec(dllexport) hkDataClass;
 class __declspec(dllexport) hkDataObject;
 class __declspec(dllexport) hkPackfileHeader;
+class __declspec(dllexport) hkTypeInfoRegistry;
 class __declspec(dllexport) hkBinaryTagfileWriter;
 class __declspec(dllexport) hkTagfileReader;
 class __declspec(dllexport) hkTagfileWriter;
-class __declspec(dllexport) hkTypeInfoRegistry;
 class __declspec(dllexport) hkXmlTagfileReader;
 class __declspec(dllexport) hkXmlTagfileWriter;
 class __declspec(dllexport) hkDataRefCounted;
@@ -20,6 +20,7 @@ namespace hkSerializeUtil { struct __declspec(dllexport) FormatDetails; }
 namespace hkBinaryTagfile { struct __declspec(dllexport) Header; }
 namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -42,6 +43,7 @@ namespace hkXmlTagfile { struct __declspec(dllexport) Header; }
 #include "havok/common/serialize/data/hkdataobjectimpl.h"
 #include "havok/common/serialize/packfile/binary/hkpackfileheader.h"
 #include "havok/common/serialize/packfile/binary/hkpackfilesectionheader.h"
+#include "havok/common/serialize/packfile/hkpackfilewriter.h"
 #include "havok/common/serialize/serialize/hkcontentpredicate.h"
 #include "havok/common/serialize/tagfile/binary/hkbinarytagfilecommon.h"
 #include "havok/common/serialize/tagfile/binary/hkbinarytagfilewriter.h"
@@ -170,3 +172,8 @@ template struct Emit<hkTagfileWriter::Options & (hkTagfileWriter::Options::*)(hk
 template struct Emit<hkTagfileWriter::Options & (hkTagfileWriter::Options::*)(hkBool), &hkTagfileWriter::Options::useVerbose>;
 template hkResource * hkRefPtr<hkResource>::val() const;
 template hkStreamReader * hkRefPtr<hkStreamReader>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkTagfileWriter::Options(); }
+#pragma inline_depth()

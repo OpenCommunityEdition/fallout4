@@ -49,12 +49,9 @@ template BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>
 template Json::Value *const & BSTScrapSet<Json::Value *>::Entry::QValue() const;
 template void BSTScrapSet<Json::Value *>::Entry::Set(Json::Value *const &, Json::Value *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<Json::Value *, Json::Value *, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(Json::Value *const &, Json::Value *const &);
+template bool BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(Json::Value *const &, Json::Value *const &);
 template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<Json::Value *>::Entry::SetValue(Json::Value *const &);
 template void BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
-
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<Json::Value *, Json::Value *, BSTScrapSet<Json::Value *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(Json::Value *const &, Json::Value *const &);
-#endif

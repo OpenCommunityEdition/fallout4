@@ -9,9 +9,16 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#endif
 
 NiObject::NiObject() {
 }
+
+#ifdef BETAVERSION
+void NiObject::AddViewerStrings(NiTPrimitiveArray<const char *> *apTPrimitiveArray) {}
+#endif
 
 unsigned int NiObject::GetBlockAllocationSize() const {
     return 0;

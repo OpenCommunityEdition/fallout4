@@ -1,12 +1,5 @@
 {
-"2": {
-"?BSNavmeshCoverEdgeBase_HEIGHT_GRANULARITY_INVERSE@f4m_1424f9d90@@3MA": "?HEIGHT_GRANULARITY_INVERSE@BSNavmeshCoverEdgeBase@@2MB",
-"?BSNavmeshCoverEdgeBase_HEIGHT_MAX@f4m_1424f9d90@@3EA": "?HEIGHT_MAX@BSNavmeshCoverEdgeBase@@2EB",
-"?DAT_1438a55d0@f4m_1424f9d90@@3IA": "?HEIGHT_MASK@BSNavmeshCoverEdgeBase@@2UBitMask@1@B+0x8",
-"?GetCoverHeight@BSNavmeshCoverEdge@f4m_1424f9d90@@SAEM_N0@Z": "?GetCoverHeight@BSNavmeshCoverEdge@@SAEM_N0@Z"
-},
 "3": {
-"?BSMIN_f@f4m_1424fada0@@YAIIE@Z": "?BSMIN@@YAIIE@Z",
 "?BSNavmeshCoverEdgeBase_CONNECTED_HEIGHT_MAX@f4m_142b3a570@@3EA": "?CONNECTED_HEIGHT_MAX@BSNavmeshCoverEdgeBase@@2EB",
 "?BSNavmeshCoverEdgeBase_CONNECTED_MASK@f4m_1424f9f60@@3IA": "?CONNECTED_MASK@BSNavmeshCoverEdgeBase@@2QBUBitMask@1@B",
 "?BSNavmeshCoverEdgeBase_CONNECTED_MASK@f4m_1424fa130@@3QBUBitMask@BSNavmeshCoverEdgeBase@1@B": "?CONNECTED_MASK@BSNavmeshCoverEdgeBase@@2QBUBitMask@1@B",

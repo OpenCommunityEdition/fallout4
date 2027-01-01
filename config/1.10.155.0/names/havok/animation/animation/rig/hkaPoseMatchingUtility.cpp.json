@@ -16,7 +16,6 @@
 "?computeOrientation@hkaPoseMatchingUtility@f4m_1418a5980@@AEBAXPEBVhkQsTransformf@@AEAVhkQuaternionf@@@Z": "?computeOrientation@hkaPoseMatchingUtility@@AEBAXPEBVhkQsTransformf@@AEAVhkQuaternionf@@@Z",
 "?computeOrientation@hkaPoseMatchingUtility@f4m_1418a5b60@@AEBAXPEBVhkQsTransformf@@AEAVhkQuaternionf@@@Z": "?computeOrientation@hkaPoseMatchingUtility@@AEBAXPEBVhkQsTransformf@@AEAVhkQuaternionf@@@Z",
 "?findBestCandidatePoseIndex@hkaPoseMatchingUtility@f4m_1418a53f0@@QEBAHPEBVhkQsTransformf@@AEAM@Z": "?findBestCandidatePoseIndex@hkaPoseMatchingUtility@@QEBAHPEBVhkQsTransformf@@AEAM@Z",
-"?hkaPoseMatchingUtility_ctor@f4m_1418a53b0@@YAPEAUObject@1@PEAU21@GGGPEAUObject2@1@@Z": "??0hkaPoseMatchingUtility@@QEAA@FFFAEBVhkVector4f@@@Z",
 "__ImageBase": "_sub_140000000",
 "hkVector4fComparison_maskToComparison_3": "hkVector4fComparison_maskToComparison"
 }

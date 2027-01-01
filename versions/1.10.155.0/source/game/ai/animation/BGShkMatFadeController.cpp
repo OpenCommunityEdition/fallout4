@@ -6,6 +6,8 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+BGShkMatFadeController::BGShkMatFadeController() : fLastFade(3.40282e+38f) {}
+
 void BGShkMatFadeController::Reset() {
     fLastFade = 3.40282e+38f;
 }

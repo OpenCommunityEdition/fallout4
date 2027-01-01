@@ -3,6 +3,11 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesclass.h"
 
+TESClass::TESClass() {
+    SetFormType(CLAS_ID);
+    TESClass::InitializeData();
+}
+
 TESClass::~TESClass() {}
 
 void TESClass::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {

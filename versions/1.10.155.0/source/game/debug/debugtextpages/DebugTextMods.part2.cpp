@@ -61,15 +61,3 @@ bool lambda_30ffdf90_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_1409e57d0
-
-// @f4 0x142a75300
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a75310 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a75310

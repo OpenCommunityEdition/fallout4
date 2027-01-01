@@ -2000,36 +2000,6 @@ bool BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>::CopyTo<
 }
 }   // namespace f4m_1411f05b0
 
-// @f4 0x1411f0cb0
-// Find<CombatMathUtilities::GenericShape,<lambda_092256a22e860fc2d79892e3de959eaa>,BSTSmallArrayHeapAllocator<320>,unsigned short>   bstarrayalg.h:197
-namespace f4m_1411f0cc0 {
-struct Entry_1411f0cc0 {
-    uint16_t id;
-    char pad[0xa0 - 2];
-};
-
-struct Holder_1411f0cc0 {
-    uint32_t capacity;     // 0x00: high bit = inline storage
-    uint32_t pad04;
-    Entry_1411f0cc0* heap; // 0x08
-    char pad10[0x148 - 0x10];
-    uint32_t size;         // 0x148
-
-    int Find_f(const uint16_t* key, uint32_t start);
-};
-
-int Holder_1411f0cc0::Find_f(const uint16_t* key, uint32_t start)
-{
-    int result = -1;
-    for (uint32_t i = start; i < size && result == -1; ++i) {
-        Entry_1411f0cc0* data = (capacity & 0x80000000) ? (Entry_1411f0cc0*)&heap : heap;
-        if (data[i].id == *key)
-            result = i;
-    }
-    return result;
-}
-}   // namespace f4m_1411f0cc0
-
 // @f4 0x1411f1000
 // BSTHashMapBase<BSTHashMapTraits<BSNavmeshInfo const *,StaticAvoidNodeArray *,BSTDefaultScatterTable<BSNavmeshInfo const *,StaticAvoidNodeArray *> > >::ForEach<<lambda_e605f7e88eeafd74738f9b7dda47583c>   bsthashmap.h:332
 namespace f4m_1411f1010 {

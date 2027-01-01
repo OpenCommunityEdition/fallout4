@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/bscullingprocess.h"
@@ -54,11 +56,15 @@ BSLightingShaderProperty *BGSTerrainChunk::GetShadeProperty() {
 }
 
 void BGSTerrainChunk::AllocateStaticData() {
-    if (!NoiseTextureHandle)
-        BSTextureDB::Request(BGSTerrainUtils::GetLandNoiseTextureFileName(), NoiseTextureHandle, true, false, 0, 0, false, false, true);
-    if (!DetailNormalTextureHandle)
-        BSTextureDB::Request(BGSTerrainUtils::GetLandDetailNormalTextureFileName(), DetailNormalTextureHandle, true, false, 0, 0, false,
-            false, true);
+    if (!NoiseTextureHandle && BSTextureDB::Request(BGSTerrainUtils::GetLandNoiseTextureFileName(), NoiseTextureHandle, true, false, 0, 0,
+        false, false, true) == BSResource::EC_NOT_EXIST)
+        BSWARNING(WARN_TEXTURES, "LOD noise texture missing");
+    if (!DetailNormalTextureHandle) {
+        BSResource::ErrorCode eRequest = BSTextureDB::Request(BGSTerrainUtils::GetLandDetailNormalTextureFileName(),
+            DetailNormalTextureHandle, true, false, 0, 0, false, false, true);
+        if (eRequest == BSResource::EC_NOT_EXIST)
+            BSWARNING(static_cast<WARNING_TYPES>(eRequest + 11), "LOD detail normal map missing");
+    }
 }
 
 namespace BGSBtrDB { namespace {

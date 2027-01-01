@@ -23,6 +23,10 @@ void BSResourceFaceGenBinaryFile::close() {
     pStream = 0;
 }
 
+bool BSResourceFaceGenBinaryFile::valid() const {
+    return pStream != 0;
+}
+
 unsigned int BSResourceFaceGenBinaryFile::GetFileSize() {
     if (pStream && pStream->QResourceStream())
         return pStream->QResourceStream()->QTotalSize();

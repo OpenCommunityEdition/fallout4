@@ -5,6 +5,7 @@ class __declspec(dllexport) BSLightingShaderMaterialEnvmap;
 #ifdef BETAVERSION
 class __declspec(dllexport) BSLightingShaderMaterialDismemberment;
 class __declspec(dllexport) BSLightingShaderMaterialEye;
+class __declspec(dllexport) BSLightingShaderMaterialMultiLayerParallax;
 class __declspec(dllexport) BSLightingShaderMaterialParallax;
 class __declspec(dllexport) BSLightingShaderMaterialParallaxOcc;
 class __declspec(dllexport) BSLightingShaderMaterialLandscape;

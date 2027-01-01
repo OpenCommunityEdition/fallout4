@@ -16,6 +16,11 @@ void ErrorCommandDispatcher::print(const hkCommand &arCommand, hkOstream &arOstr
 
 hkPrimaryCommandDispatcher::~hkPrimaryCommandDispatcher() {}
 
+void hkPrimaryCommandDispatcher::registerDispatcher(hkCommand::PrimaryType aePrimaryType,
+                                                    hkSecondaryCommandDispatcher *apSecondaryCommandDispatcher) {
+    m_commandDispatcher[aePrimaryType] = apSecondaryCommandDispatcher;
+}
+
 void hkPrimaryCommandDispatcher::exec(const hkCommand &arCommand) {
     m_commandDispatcher[arCommand.m_primaryType]->exec(arCommand);
 }

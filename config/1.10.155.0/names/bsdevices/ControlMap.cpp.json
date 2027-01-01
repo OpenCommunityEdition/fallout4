@@ -148,7 +148,6 @@
 "?ControlMap_RefreshLinkedMappings@f4m_141b28080@@YAXPEAUControlMap@1@@Z": "?RefreshLinkedMappings@ControlMap@@QEAAXXZ",
 "?ControlMap_RemapButton@Owner_141b27d50@f4m_141b27d50@@QEAA_NPEAUSource_141b27d50@2@II@Z": "?RemapButton@ControlMap@@QEAA_NAEBVBSFixedString@@W4INPUT_DEVICE@@H@Z",
 "?ControlMap_SetMappings@f4m_141b28080@@YAXPEAUControlMap@1@HPEBEI@Z": "?SetMappings@ControlMap@@IEAAXW4INPUT_DEVICE@@PEBEI@Z",
-"?ControlMap_UserEventMapping_ctor_2@f4m_141b2af80@@YAPEAUSelf@1@PEAU21@@Z": "??0UserEventMapping@ControlMap@@QEAA@XZ",
 "?ControlMap_UserEventMapping_op_assign@f4m_141b2b210@@YAPEAUObject@1@PEAU21@PEAUArg1@1@@Z": "??4UserEventMapping@ControlMap@@QEAAAEAU01@AEBU01@@Z",
 "?DAT_142d27534@f4m_141b29a90@@3QBDB": "??_C@_06OIIFPIKD@Cursor?$AA@",
 "?DAT_143846328@f4m_141b28080@@3PEBDEB": "?sControlsRemapFile@@3V?$SettingT@VINISettingCollection@@@@A+0x8",

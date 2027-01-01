@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSInventoryInterface;
 namespace InventoryInterface { class __declspec(dllexport) Handle; }
 class __declspec(dllexport) BGSInventoryItem;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
@@ -87,3 +88,12 @@ template BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent>
 template BSTArrayIterator<BGSInventoryInterface::Agent> BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *> BSTArray<BSTEventSink<InventoryInterface::FavoriteChangedEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BGSInventoryInterface::Agent> BSTArray<BGSInventoryInterface::Agent, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const unsigned int & a0, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a1, unsigned int a2) { ::new (p) BGSInventoryInterface::Agent(a0, a1, a2); }
+void EmitCall2(void *p, const ExtraDataList * a0) { ::new (p) BGSInventoryItem::CheckExtraDataFunctor(a0); }
+void EmitCall3(void *p, unsigned int a0) { ::new (p) BGSInventoryItem::CheckStackIDFunctor(a0); }
+void EmitCall4(void *p, int a0) { ::new (p) BGSInventoryItem::ModCountFunctor(a0); }
+void EmitCall5(const BGSInventoryItem::StackDataCompareFunctor *p) { p->BGSInventoryItem::StackDataCompareFunctor::UseDefaultStackIfNoMatch(); }
+#pragma inline_depth()

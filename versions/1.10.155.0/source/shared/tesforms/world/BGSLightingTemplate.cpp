@@ -192,6 +192,10 @@ void BGSLightingTemplate::SetDataClipDist(float afVal) {
     Data.fClipDist = afVal;
 }
 
+unsigned int BGSLightingTemplate::GetDataDirectionalAmbientColor(BGSDirectionalAmbientLightingColors::ColorIndex aeAxis) const {
+    return DirectionalAmbientLightingColors.QColor(aeAxis);
+}
+
 float BGSLightingTemplate::GetDataAmbientFresnel() const {
     return DirectionalAmbientLightingColors.QFresnel();
 }

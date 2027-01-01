@@ -7,10 +7,11 @@
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Magic\\SpawnHazardEffect.cpp"
 
 ActiveEffect *SpawnHazardEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
-    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, BS_FILE, 46);
     return new SpawnHazardEffect(apCaster, apSpell, apEffect);
 }
 

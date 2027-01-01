@@ -18,6 +18,8 @@ class __declspec(dllexport) hkVector4fComparison;
 #include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/math/vector/hkvector4util.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/physics/internal/collide/agent/processcollision2dfast/hknpcollision2dfastprocessutil.h"
+#include "havok/physics/internal/collide/fullmanifoldutil/hknpfullmanifoldutil.h"
 #include "havok/physics/internal/collide/gsk/hknpgskutil.h"
 #include "havok/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/physics/physics/collide/shape/convex/hknpconvexshapeutil.h"
@@ -46,6 +48,7 @@ template unsigned int hkVector4f::allLess<4>(hkVector4f const &) const;
 template void hkVector4f::broadcast<0>();
 template hkVector4fComparison const * hkAddByteOffsetConst<hkVector4fComparison>(hkVector4fComparison const *, __int64);
 template void hkString::memCpy16<16>(void *, void const *);
+template hknpConvexConvexManifoldCollisionCache * hknpGskCollisionCache::promoteTo<hknpConvexConvexManifoldCollisionCache>(int);
 template void hkVector4f::setConstant<35>();
 template void hk4xVector2f::setPermutation<(hkVectorPermutation::Permutation)4656>(hk4xVector2f const &);
 template void hkIntVector::setPermutation<(hkVectorPermutation::Permutation)8995>(hkIntVector const &);

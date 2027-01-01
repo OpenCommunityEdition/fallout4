@@ -7,6 +7,7 @@ namespace hkcdDynamicTree { struct __declspec(dllexport) DynamicStorageInt16; }
 namespace hkcdDynamicTree { struct __declspec(dllexport) DynamicStoragePtr; }
 namespace hkcdDynamicTree { class __declspec(dllexport) DefaultTree32Storage; }
 
+#include <new>
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -50,3 +51,8 @@ template void hkArrayBase<hkcdDynamicTree::CodecInt16>::_clearAndDeallocate(hkMe
 template void hkArrayBase<hkcdDynamicTree::CodecInt16>::clear();
 template void hkArray<hkcdDynamicTree::CodecInt16, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkcdDynamicTree::CodecInt16>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkcdDynamicTree::DefaultTreeInt16Storage(a0); }
+#pragma inline_depth()

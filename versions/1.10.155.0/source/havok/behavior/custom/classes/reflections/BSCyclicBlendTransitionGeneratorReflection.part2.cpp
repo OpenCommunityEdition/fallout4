@@ -54,19 +54,6 @@ void* getVtableBSCyclicBlendTransitionGenerator_f()
 }
 }   // namespace f4m_141df0f90
 
-// @f4 0x142b069b0
-// `dynamic initializer for 'BSCyclicBlendTransitionGenerator::Members''   bscyclicblendtransitiongeneratorreflection.cpp:163
-namespace f4m_142b069c0 {
-extern void* hkbBlendCurveUtilsBlendCurveEnum;
-extern void* DAT_14385d128;
-
-void* init_Members()
-{
-    DAT_14385d128 = hkbBlendCurveUtilsBlendCurveEnum;
-    return hkbBlendCurveUtilsBlendCurveEnum;
-}
-}   // namespace f4m_142b069c0
-
 // @f4 0x142b069c0
 // `dynamic initializer for 'BSCyclicBlendTransitionGeneratorClass''   bscyclicblendtransitiongeneratorreflection.cpp:206
 namespace f4m_142b069d0 {

@@ -3,6 +3,19 @@
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
 #include "game/magic/valuemodifiereffect.h"
+#include "shared/ai/actorvalue.h"
+#include "shared/magic/effectsetting.h"
+
+void ValueModifierEffect::OnAdd(MagicTarget *apOriginalTarget) {
+    const ActorValueInfo *pWhichActorValue2 = pWhichActorValue;
+    EffectSetting *pEffectSetting = QEffectSetting();
+    bool bShouldNegateMagnitude = pEffectSetting->ShouldNegateMagnitude(*pWhichActorValue2);
+    if (bShouldNegateMagnitude) {
+        float fMagnitude2 = GetMagnitude();
+        SetMagnitude(-fMagnitude2);
+    }
+    ActiveEffect::OnAdd(apOriginalTarget);
+}
 
 void ValueModifierEffect::Start() {
     if (ShouldModifyOnStart())

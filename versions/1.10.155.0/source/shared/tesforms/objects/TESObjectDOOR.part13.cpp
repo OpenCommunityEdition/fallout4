@@ -15,60 +15,6 @@
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
 
-// @f4 0x14033ae60
-// TESObjectDOOR::TESObjectDOOR   tesobjectdoor.cpp:183
-namespace f4m_14033ae70 {
-uint64_t TESBoundAnimObject_ctor();
-uint64_t BGSLocalizedString_ctor(uint64_t);
-uint64_t BGSModelMaterialSwap_ctor(uint64_t);
-uint64_t BGSDestructibleObjectForm_ctor(uint64_t);
-uint64_t BGSKeywordForm_ctor(uint64_t);
-uint64_t BGSNativeTerminalForm_ctor(uint64_t);
-uint64_t BSTArrayHeapAllocator_ctor(uint64_t);
-uint64_t BSTArrayBase_ctor(uint64_t);
-
-extern unsigned char DAT_142c4c1b8[];
-extern unsigned char DAT_142c790c8[];
-extern unsigned char DAT_142c7d5c8[];
-extern unsigned char DAT_142c7d908[];
-extern unsigned char DAT_142c7d958[];
-extern unsigned char DAT_142c7d9b8[];
-extern unsigned char DAT_142c7d9f8[];
-extern unsigned char DAT_142c7da28[];
-extern unsigned char DAT_142c7da70[];
-extern unsigned char DAT_142c7da98[];
-
-uint64_t TESObjectDOOR_ctor(uint64_t arg1)
-{
-    TESBoundAnimObject_ctor();
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4c1b8);
-    BGSLocalizedString_ctor(arg1 + 0x70);
-    BGSModelMaterialSwap_ctor(arg1 + 0x78);
-    BGSDestructibleObjectForm_ctor(arg1 + 0xb8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(DAT_142c790c8);
-    BGSKeywordForm_ctor(arg1 + 0xd0);
-    BGSNativeTerminalForm_ctor(arg1 + 0xf0);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c7d5c8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c7d908);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(DAT_142c7d958);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(DAT_142c7d9b8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(DAT_142c7d9f8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(DAT_142c7da28);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(DAT_142c7da70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(DAT_142c7da98);
-    BGSLocalizedString_ctor(arg1 + 0x108);
-    BGSLocalizedString_ctor(arg1 + 0x110);
-    BSTArrayHeapAllocator_ctor(arg1 + 0x138);
-    BSTArrayBase_ctor(arg1 + 0x148);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x118) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x120) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x130) = static_cast<uint8_t>(0);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x20;
-    return arg1;
-}
-}   // namespace f4m_14033ae70
-
 // @f4 0x14033afb0
 // TESObjectDOOR::~TESObjectDOOR   tesobjectdoor.cpp:192
 namespace f4m_14033afc0 {
@@ -1204,29 +1150,6 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, Arg1* apArg1, void*, unsigned
 }
 }   // namespace f4m_14033d280
 
-// @f4 0x14033ded0
-// TESObjectDOOR::CanActorIgnoreLock   tesobjectdoor.cpp:1621
-namespace f4m_14033dee0 {
-struct ObjectReference;
-struct Actor;
-typedef std::aligned_storage<0x40, 8>::type InteractionContext;
-
-void DoorLock_ctor(InteractionContext* context, ObjectReference* object);
-bool TESObjectDOOR_CanActorIgnoreLock_2(InteractionContext* context, Actor* actor, ObjectReference* object,
-                   bool allowInteraction, bool notify);
-
-struct ObjectReference {
-    bool TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify);
-};
-
-bool ObjectReference::TESObjectDOOR_CanActorIgnoreLock(Actor* actor, bool allowInteraction, bool notify)
-{
-    InteractionContext context;
-    DoorLock_ctor(&context, this);
-    return TESObjectDOOR_CanActorIgnoreLock_2(&context, actor, this, allowInteraction, notify);
-}
-}   // namespace f4m_14033dee0
-
 // @f4 0x14033df60
 // TESObjectDOOR::CanActorOpenDoor   tesobjectdoor.cpp:1645
 namespace f4m_14033df70 {
@@ -1437,64 +1360,6 @@ void TESObjectDOOR::AutoDoorCallback(NiAVObject *apDoor3D,
   door->Release();
 }
 }   // namespace f4m_14033dfc0
-
-// @f4 0x14033eca0
-// TESObjectDOOR::RequestTransitionCell   tesobjectdoor.cpp:844
-namespace f4m_14033ecb0 {
-extern uint32_t ExtraDataList_IncTransCellCount(void *data);
-extern void TES_PreloadInterior(void *manager, void *object);
-extern void *tes_f;
-// src: reasoned — sends objects without a data count to the current manager.
-void DispatchObjectWithoutData(void *object) {
-  void *data =
-      *reinterpret_cast<void **>(static_cast<uint8_t *>(object) + 0x48);
-  if (!ExtraDataList_IncTransCellCount(data))
-    TES_PreloadInterior(tes_f, object);
-}
-}   // namespace f4m_14033ecb0
-
-// @f4 0x14033ece0
-// TESObjectDOOR::ReleaseTransitionCell   tesobjectdoor.cpp:853
-namespace f4m_14033ecf0 {
-// TESObjectDOOR_ReleaseTransitionCell: unless the object's handle is already in use or the global flags have bit 1
-// set, hands the object to the second manager.
-
-struct HandleOwner;
-
-int ExtraDataList_DecTransCellCount(HandleOwner* a_owner);
-
-struct GlobalState
-{
-    unsigned char pad000[0x360];
-    unsigned int flags;
-};
-
-extern GlobalState* pSaveLoadGame;
-
-struct QueuedObject;
-
-struct ObjectProcessor
-{
-    void TES_RemoveCellFromInteriorBuffer(QueuedObject* a_object);
-};
-
-extern ObjectProcessor* tes_f;
-
-struct QueuedObject
-{
-    void TESObjectDOOR_ReleaseTransitionCell();
-
-    unsigned char pad00[0x48];
-    HandleOwner* owner;
-};
-
-void QueuedObject::TESObjectDOOR_ReleaseTransitionCell()
-{
-    if (ExtraDataList_DecTransCellCount(owner) == 0 && !(static_cast<unsigned char>(pSaveLoadGame->flags >> 1) & 1)) {
-        tes_f->TES_RemoveCellFromInteriorBuffer(this);
-    }
-}
-}   // namespace f4m_14033ecf0
 
 // @f4 0x14033ef20
 // TESObjectDOOR::IsRandomDoor   tesobjectdoor.cpp:1909
@@ -2717,97 +2582,6 @@ BSXFlags* lambda_8cce1953()
 }
 }   // namespace f4m_140340930
 
-// @f4 0x1403409e0
-// BSTArray<TESForm *,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_2be1e6d6480fd45953c88bcb23b35e28> >   bstarray.h:614
-namespace f4m_1403409f0 {
-extern "C" void* TESForm_GetFile(void* obj, int32_t idx);
-extern "C" void TESForm_AddCompileIndex(uint32_t* outId, void* res);
-extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
-
-union Elem_1403409f0 { uint32_t id; void* ptr; };
-struct Ctx_1403409f0 { void* obj; uint32_t* outId; };
-
-struct Array_1403409f0 : public BSTArrayHeapAllocator, public BSTArrayBase {
-    Elem_1403409f0* Data() const { return static_cast<Elem_1403409f0*>(data); }
-
-    Elem_1403409f0* RemoveFastAt(uint32_t idx) {
-        uint32_t count = 1;
-        uint32_t remain = size - idx - 1;
-        if (remain < count) {
-            count = remain;
-        }
-        MoveItems(data, idx, size - count, count, sizeof(Elem_1403409f0));
-        if (--size == 0) {
-            return 0;
-        }
-        return Data() + idx;
-    }
-
-    Elem_1403409f0* RemoveOrderedAt(uint32_t idx) {
-        if (size == 1) {
-            if (data) {
-                size = 0;
-                return 0;
-            }
-        } else {
-            MoveItems(data, idx, idx + 1, size - idx - 1, sizeof(Elem_1403409f0));
-            --size;
-        }
-        if (size == 0) {
-            return 0;
-        }
-        return Data() + idx;
-    }
-
-    void ForEachRemovable(Ctx_1403409f0* ctx, bool fastRemove);
-};
-
-struct EndIter_1403409f0 {
-    Elem_1403409f0* ptr;
-    EndIter_1403409f0(const Array_1403409f0* arr)
-        : ptr(!arr->size ? 0 : (arr->Data() + arr->size)) {}
-    ~EndIter_1403409f0() {}
-};
-
-// Resolves stored handle entries and removes entries that fail to resolve.
-// src: PC_PDB_2019 0x1403409f0
-void Array_1403409f0::ForEachRemovable(Ctx_1403409f0* ctx, bool fastRemove) {
-    Elem_1403409f0* it;
-    if (size == 0) {
-        it = 0;
-    } else {
-        it = Data();
-    }
-    int result = 1;
-    while (it != EndIter_1403409f0(this).ptr && result == 1) {
-        uint32_t val = it->id;
-        uint32_t* outId = ctx->outId;
-        void* obj = ctx->obj;
-        *outId = val;
-        bool removeItem = false;
-        if (val != 0 && obj != 0) {
-            void* tmp = TESForm_GetFile(obj, -1);
-            TESForm_AddCompileIndex(outId, tmp);
-            void* resolved = TESForm_GetFormByNumericID(*outId);
-            it->ptr = resolved;
-            if (!resolved) {
-                removeItem = true;
-            }
-        }
-        if (removeItem) {
-            uint32_t idx = static_cast<uint32_t>(it - Data());
-            if (fastRemove) {
-                it = RemoveFastAt(idx);
-            } else {
-                it = RemoveOrderedAt(idx);
-            }
-        } else {
-            ++it;
-        }
-    }
-}
-}   // namespace f4m_1403409f0
-
 // @f4 0x140340e00
 // BSTArray<NiPointer<NiNode>,BSTArrayHeapAllocator>::ForEach<<lambda_3b9fe944f3e7d7dbcf6f51c182a6dabc> >   bstarray.h:700
 namespace f4m_140340e10 {
@@ -3327,31 +3101,6 @@ void DoorLockpick_EventSource::BSTEventSource_dtor_3()
     sinks.Destroy();
 }
 }   // namespace f4m_1403421f0
-
-// @f4 0x140342910
-// TESObjectDOOR::`scalar deleting destructor'
-namespace f4m_140342920 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESObjectDOOR_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESObjectDOOR_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESObjectDOOR_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_140342920
 
 // @f4 0x1429c5d70
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

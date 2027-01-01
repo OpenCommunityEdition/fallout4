@@ -1,6 +1,9 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmodeldb.local.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
@@ -16,6 +19,7 @@
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+bool operator!=(const BSFixedString &, const char *);
 int BSsprintf(char *, unsigned __int64, const char *, ...);
 namespace BSModelDB { namespace { extern __declspec(thread) bool bForceRelease; } }
 
@@ -87,6 +91,9 @@ QueuedHandles::~QueuedHandles() {}
 void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,
                                 BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
                                 BSResource::EntryDB<DBTraits> > &arRHandleType, const BSFixedString &arFixedString,
-                                BSResource::ErrorCode aeErrorCode) {}
+                                BSResource::ErrorCode aeErrorCode) {
+    if (bWarnOnError)
+        BSWARNING(WARN_MODELS, "Could not load model %s\n", arFixedString != 0 ? arFixedString.QString() : "(null)");
+}
 
 }  // namespace BSModelDB

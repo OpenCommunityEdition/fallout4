@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMeshSectionUtil.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkxBoneIndicesInt8Data;
 class __declspec(dllexport) hkxIndexBuffer;
 class __declspec(dllexport) hkxVertexBuffer;
 
@@ -31,6 +32,8 @@ template void hkRefPtr<hkxVertexBuffer>::operator=(hkxVertexBuffer *);
 template void hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::_pushBack(hkMemoryAllocator &, hkArray<short, hkContainerHeapAllocator> *const &);
 template hkResult hkArrayBase<hkArray<short, hkContainerHeapAllocator> *>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkxVertexDescription::ElementDecl>::_reserve(hkMemoryAllocator &, int);
+template void hkArrayBase<hkxVertexDescription::ElementDecl>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::pushBack(hkArray<short, hkContainerHeapAllocator> *const &);
 template hkResult hkArray<hkArray<short, hkContainerHeapAllocator> *, hkContainerHeapAllocator>::reserve(int);
+template void hkArray<hkxVertexDescription::ElementDecl, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator>::swap(hkArray<hkRefPtr<hkxIndexBuffer>, hkContainerHeapAllocator> &);

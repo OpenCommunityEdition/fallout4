@@ -12,52 +12,6 @@
 #include "BSSimpleList.h"
 #include <intrin.h>
 
-// @f4 0x14006cb60
-// EffectItemData::SaveGame   effectitem.cpp:232
-namespace f4m_14006cb60 {
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
-
-struct Src_14006cb60 {
-    float f00;
-    uint32_t u04;
-    uint32_t u08;
-};
-
-struct Dst_14006cb60 {
-    uint8_t unk00[8];
-    uint8_t* data;
-    uint32_t capacity;
-    uint32_t size;
-};
-
-extern "C" void EffectItemData_SaveGame(Src_14006cb60* src, Dst_14006cb60* dst)
-{
-    uint32_t idx = dst->size + 4;
-    float f = src->f00;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *reinterpret_cast<float*>(dst->data + dst->size) = f;
-    dst->size = idx;
-
-    uint32_t v1 = src->u08;
-    idx += 4;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v1;
-    dst->size = idx;
-
-    uint32_t v2 = src->u04;
-    idx += 4;
-    if (idx > dst->capacity) {
-        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
-    }
-    *reinterpret_cast<uint32_t*>(dst->data + dst->size) = v2;
-    dst->size = idx;
-}
-}   // namespace f4m_14006cb60
-
 // @f4 0x14006cd60
 // EffectItem::EffectItem   effectitem.cpp:123
 namespace f4m_14006cd60 {
@@ -692,13 +646,6 @@ void HeapBlockPointer::EffectItemReplaceTagsFunc_dtor()
     }
 }
 }   // namespace f4m_14006dee0
-
-// @f4 0x14006e5a0
-// ourMemset   newoverloads.inl:44
-namespace f4m_14006e5a0 {
-extern "C" void* memset(void*, int, size_t);
-void* ourMemset(void* p, int v, size_t n) { void* q = memset(p, v, n); return p; }
-}   // namespace f4m_14006e5a0
 
 // @f4 0x142b52b60
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

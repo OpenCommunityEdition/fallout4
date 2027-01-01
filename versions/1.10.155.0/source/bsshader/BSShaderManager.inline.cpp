@@ -31,6 +31,9 @@ class __declspec(dllexport) BSLightingShaderProperty;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/gamebryoenums.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/bstrishape.h"
+#endif
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>

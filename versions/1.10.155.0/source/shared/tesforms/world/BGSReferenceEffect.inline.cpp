@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSReferenceEffect;
 
+#include <new>
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -26,3 +27,8 @@ template OBJECT_TYPE ConcreteObjectFormFactory<BGSReferenceEffect, 60, 89, 7>::G
 #ifdef BETAVERSION
 template bool TESFile::GetChunkDataStructStream<BGSReferenceEffect::Data>(BGSReferenceEffect::Data &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSReferenceEffect::Data(); }
+#pragma inline_depth()

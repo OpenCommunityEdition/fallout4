@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSSceneActionPackage;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) Actor;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -41,3 +42,8 @@ template unsigned int BSTArray<TESPackage *, BSTArrayHeapAllocator>::QAllocSize(
 template bool BSTArray<TESPackage *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template BSTArrayIterator<TESPackage *> BSTArray<TESPackage *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<TESPackage *> BSTArray<TESPackage *, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSSceneActionPackage::CalculateCurrentScenePackageFunctor(); }
+#pragma inline_depth()

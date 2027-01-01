@@ -23,12 +23,7 @@
 "?etMemContextS@f4m_142531fc0@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {
-"??0?$BSTSingletonSDM@VMovementNavmeshBoundsManager@f4m_142531d60@@$1?DAT_145a6bdb0@2@3PEAV12@EA@f4m_142531d60@@QEAA@XZ": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VMovementNavmeshBoundsManager@@U?$BSTSingletonSDMOpStaticBuffer@VMovementNavmeshBoundsManager@@@@@@@@CAAEAPEAVMovementNavmeshBoundsManager@@XZ@4PEAV3@EA",
-"??0MovementNavmeshBoundsManager@f4m_142531d60@@QEAA@XZ": "??0MovementNavmeshBoundsManager@@QEAA@XZ",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BSTArrayBase_ctor@f4m_142531d60@@YAXPEAX@Z": "??0BSTArrayBase@@QEAA@XZ",
-"?BSTArrayHeapAllocator_ctor@f4m_142531d60@@YAXPEAX@Z": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"?DAT_145a6bdb0@f4m_142531d60@@3PEAVMovementNavmeshBoundsManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VMovementNavmeshBoundsManager@@U?$BSTSingletonSDMOpStaticBuffer@VMovementNavmeshBoundsManager@@@@@@@@CAAEAPEAVMovementNavmeshBoundsManager@@XZ@4PEAV3@EA",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?target@Obj@f4m_142531eb0@@QEAAXXZ": "?RemoveAllPendingOperations@MovementNavmeshBoundsManager@@QEAAXXZ",
 "BSPathingLocation_dtor": "??1BSPathingLocation@@QEAA@XZ",

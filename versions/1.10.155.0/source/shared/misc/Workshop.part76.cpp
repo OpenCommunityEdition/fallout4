@@ -3,22 +3,6 @@
 #include "Setting.h"
 #include "havok_base.h"
 
-// @f4 0x1401ef1f0
-// Workshop::SetWorkshopAdjustInputMode   workshop.cpp:15323
-namespace f4m_1401ef200 {
-extern void* DAT_1458d0780;
-extern uint32_t* Workshop_spInputLayer;
-
-void BSInputEnableManager_EnableUserEvent(void* target, uint32_t value, int mode, uint8_t flag, int priority);
-
-void Workshop_SetWorkshopAdjustInputMode(uint8_t enable)
-{
-    uint8_t disabled = (enable == 0);
-    BSInputEnableManager_EnableUserEvent(DAT_1458d0780, *Workshop_spInputLayer, 1, disabled, 2);
-    BSInputEnableManager_EnableUserEvent(DAT_1458d0780, *Workshop_spInputLayer, 2, disabled, 2);
-}
-}   // namespace f4m_1401ef200
-
 // @f4 0x1401ef2c0
 // Workshop::KillSDM   workshop.cpp:16527
 namespace f4m_1401ef2d0 {

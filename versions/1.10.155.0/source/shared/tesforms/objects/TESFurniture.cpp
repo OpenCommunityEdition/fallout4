@@ -4,15 +4,20 @@
 #include "game/ai/playercharacter.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/objects/bgsnavmeshableobject.h"
 #include "shared/tesforms/objects/tesfurniture.h"
 #include "shared/tesforms/objects/tesfurniture.local.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/teswaterform.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 
 namespace { extern BGSDefaultObject IsSleepFurnitureKeyword_S; }
 extern NiPointer<PlayerCharacter> pPlayer;
@@ -37,11 +42,27 @@ const BGSKeyword *GetSleepKeyword() {
 
 OLD_WorkbenchData::OLD_WorkbenchData() : cType(0), cSkill(0) {}
 
+bool TESFurniture::Load(TESFile *apFile) {
+    LoadForm(apFile);
+    SetInitialized(false);
+    while (apFile->GetTESChunk()) {
+        LoadFurnitureData(apFile);
+        LoadEmbeddedNavmesh(apFile);
+        if (!apFile->NextChunk())
+            break;
+    }
+    return true;
+}
+
 void TESFurniture::VerifyMarkers(bool abOnModelChanged) {}
 
 void TESFurniture::Clone3D(TESObjectREFR *apRequester, NiPointer<NiAVObject> &arsp3d) {
     TESBoundObject::Clone3D(apRequester, arsp3d);
 }
+
+#ifdef BETAVERSION
+static BSFixedString FurnitureMarkerVis("FurnitureMarkerVis");
+#endif
 
 bool TESFurniture::CanSitOn() const {
     return (iFurnFlags & 0x40000000) > 0;
@@ -147,6 +168,10 @@ BGSKeyword *TESFurniture::GetMarkerActorMustHaveKeyword(unsigned int auiMarkerIn
     if (auiMarkerIndex < MarkersArray.QSize())
         return MarkersArray[auiMarkerIndex].QActorMustHaveKeyword();
     return 0;
+}
+
+void TESFurniture::SetMarkerActorMustHaveKeyword(unsigned int auiMarkerIndex, BGSKeyword *apKeyword) {
+    (&MarkersArray.GetFirst())[auiMarkerIndex].SetActorMustHaveKeyword(apKeyword);
 }
 
 void TESFurniture::SetDropStaticAvoidNode(bool aFlagValue) {

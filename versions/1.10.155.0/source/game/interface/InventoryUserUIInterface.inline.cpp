@@ -5,6 +5,7 @@ class __declspec(dllexport) TESAmmo;
 class __declspec(dllexport) TESWaterForm;
 class __declspec(dllexport) ActorValue;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -37,6 +38,7 @@ class __declspec(dllexport) ActorValue;
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
+#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
 #include "shared/misc/bgsinventorylist.h"
 #include "shared/misc/lipsynchanimdb.h"
@@ -171,3 +173,8 @@ template BSTArrayIterator<BSTTuple<BGSInventoryItem const *, unsigned int>> BSTA
 template void BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template BSTArrayIterator<InventoryUserUIInterfaceEntry> BSTArray<InventoryUserUIInterfaceEntry, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<InventoryUserUIInterfaceEntry>);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSInventoryInterface::EquippedItemData(); }
+#pragma inline_depth()

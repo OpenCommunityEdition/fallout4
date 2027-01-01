@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bsnonreentrantspinlock.h"
 #include "bsresource/bsresourceentry.h"
 #include "bssystem/bsfixedstring.h"
@@ -7,6 +8,9 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "shared/facegen/bsfacegenmodel.h"
 #include "shared/facegen/bsfacegenmorphdata.h"
+
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\FaceGen\\BSFaceGenModel.cpp"
 
 BSFaceGenModelMeshData::BSFaceGenModelMeshData() {}
 
@@ -27,6 +31,7 @@ bool BSFaceGenModel::LoadModel(const char *apNIFFilename, const char *apTRIFilen
 }
 
 void BSFaceGenModelExtraData::SetBoneName(unsigned int auiBone, const BSFixedString &arBoneName) {
+    BSASSERT(296, auiBone < 128, "Can only have %u head bones!", 128);
     sBoneNames[auiBone] = arBoneName;
 }
 

@@ -40,3 +40,5 @@ bool hknpMaskedShape::MaskWrapper::isShapeKeyEnabled(unsigned int auiValue) cons
 int hknpMaskedShape::MaskWrapper::calcSize() const {
     return 16;
 }
+
+hknpMaskedShape::MaskWrapper::MaskWrapper(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hknpShapeKeyMask(aFinishLoadedObjectFlag) {}

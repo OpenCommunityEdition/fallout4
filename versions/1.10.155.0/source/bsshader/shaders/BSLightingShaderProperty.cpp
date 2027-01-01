@@ -14,7 +14,8 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Shaders\\BSLightingShaderProperty.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<INISettingCollection> fDefaultSpecularLODFadeStart("fSpecularLODFadeStart:LightingShader", 0.09f);
@@ -38,7 +39,7 @@ SettingT<INISettingCollection> fHairSecSpecPow("fHairSecSpecPow:HairLighting", 1
 SettingT<INISettingCollection> fHairSecSpecShift("fHairSecSpecShift:HairLighting", -0.4f);
 
 NiObject *BSLightingShaderProperty::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 202);
     return new BSLightingShaderProperty;
 }
 
@@ -55,7 +56,7 @@ bool BSLightingShaderProperty::IsEqual(NiObject *apObject) {
 }
 
 void BSLightingShaderProperty::PostLinkObject(NiStream &kStream) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 311);
     BSShaderProperty::PostLinkObject(kStream);
 }
 
@@ -68,7 +69,7 @@ const BSFixedString &BSLightingShaderProperty::GetRootName() const {
 }
 
 NiObject *BSLightingShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 697);
     BSLightingShaderProperty *pShaderProperty = new BSLightingShaderProperty;
     CopyMembers(pShaderProperty, arCloneData);
     return pShaderProperty;

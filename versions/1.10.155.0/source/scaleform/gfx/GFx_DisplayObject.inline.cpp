@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) CharacterHandl
 namespace Scaleform { namespace Render { class __declspec(dllexport) ScreenToWorld; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
 #include "scaleform/gfx/gfx_log.h"
@@ -88,3 +89,8 @@ template struct Emit<bool (Scaleform::GFx::DisplayObjectBase::PerspectiveDataTyp
 template double Scaleform::Render::Rect<double>::Width() const;
 template float Scaleform::Render::Matrix2x4<float>::_cos(float);
 template float Scaleform::Render::Matrix2x4<float>::_sin(float);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::GFx::DisplayObjectBase::PerspectiveDataType(); }
+#pragma inline_depth()

@@ -12,6 +12,7 @@ class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingActorAttributes;
 class __declspec(dllexport) BSPathingGoal;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -20,6 +21,7 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bscore/bstevent.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -44,12 +46,21 @@ class __declspec(dllexport) BSPathingGoal;
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsprocedureactivate.h"
 #include "shared/ai/bgstypeditem.h"
+#include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/package.h"
 #include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template AutoRegisterCreator<BGSProcedureActivate, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureActivate, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
@@ -71,3 +82,10 @@ template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureAct
 template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QType() const;
 template BSFixedString const & BGSTypedItem<BGSProcedureActivateExecState, IProcedureTreeExecState>::QType() const;
 template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedureActivateParamTypes>::QTypeS();
+template struct Emit<bool (*)(const IAIWorldLocation *), &QValidLocation>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a0, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a1, BGSProcedureActivateExecState::ActivationCompletionInfo::TYPE a2) { ::new (p) BGSProcedureActivateExecState::ActivationCompletionInfo(a0, a1, a2); }
+void EmitCall2(void *p) { ::new (p) BGSProcedureActivateExecState::ActivationCompletionInfo(); }
+#pragma inline_depth()

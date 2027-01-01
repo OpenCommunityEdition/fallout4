@@ -9,6 +9,7 @@ namespace Scaleform { class __declspec(dllexport) NumericBase; }
 namespace Scaleform { class __declspec(dllexport) DoubleFormatter; }
 namespace Scaleform { class __declspec(dllexport) LongFormatter; }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -100,3 +101,10 @@ template void Scaleform::ArrayDataBase<Scaleform::MsgFormat::fmt_record, Scalefo
 template unsigned __int64 Scaleform::FixedSizeHash<int>::SDBM_Hash(void const *, unsigned __int64, unsigned __int64);
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>, Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::NodeHashF>::SetCachedHash(unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>, Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::NodeHashF, Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::NodeAltHashF, Scaleform::AllocatorGH<int, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>, Scaleform::HashNode<int, Scaleform::StringDataPtr, Scaleform::FixedSizeHash<int>>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::MsgFormat & a0, const Scaleform::StringDataPtr & a1, const Scaleform::ResourceFormatter::ValueType & a2) { ::new (p) Scaleform::FormatterFactory::Args(a0, a1, a2); }
+void EmitCall2(void *p) { ::new (p) Scaleform::FmtResource::TAttrs(); }
+void EmitCall3(void *p, Scaleform::MsgFormat::ERecType a0, const Scaleform::MsgFormat::fmt_value & a1) { ::new (p) Scaleform::MsgFormat::fmt_record(a0, a1); }
+#pragma inline_depth()

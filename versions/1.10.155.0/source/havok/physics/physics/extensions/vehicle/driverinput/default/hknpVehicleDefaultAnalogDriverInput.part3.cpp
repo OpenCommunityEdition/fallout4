@@ -6,45 +6,6 @@
 #include <emmintrin.h>
 #include "hknpSolverInfo.h"
 
-// @f4 0x141f95ad0
-// hknpVehicleDriverInputAnalogStatus::clone   hknpvehicledefaultanalogdriverinput.cpp:23
-namespace f4m_141f95ae0 {
-// src: PC_PDB_2019 0x141f95ae0 (declaration types; members are read and written at byte offsets)
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern uint8_t DAT_142e93200[];
-extern "C" __declspec(dllimport) uint64_t __stdcall TlsGetValue(uint32_t);
-
-uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
-{
-    uint64_t v0;
-    uint32_t t0;
-    uint64_t r1;
-    uint64_t t2;
-    uint64_t t3;
-    uint64_t r4;
-    uint8_t* t5;
-    t0 = hkMemoryRouter_s_memoryRouter;
-    r1 = TlsGetValue(t0);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
-    t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-    r4 = ((uint64_t (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8))(t2, 0x20);
-    t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8);
-    if ((r4 != (uint64_t)0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)r4 + 0x8) = 0xffff0001u;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r4) = (uint64_t)DAT_142e93200;
-        v0 = r4;
-    } else {
-        v0 = (uint64_t)0;
-    }
-    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = *(uint32_t*)(self + 0x10);
-    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = *(uint32_t*)(self + 0x14);
-    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x18) = (uint8_t)*(uint8_t*)(self + 0x18);
-    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x19) = (uint8_t)*(uint8_t*)(self + 0x19);
-    return (uint8_t*)v0;
-}
-}   // namespace f4m_141f95ae0
-
 // @f4 0x141f95b60
 // hknpVehicleDefaultAnalogDriverInput::calcDriverInput   hknpvehicledefaultanalogdriverinput.cpp:177
 namespace f4m_141f95b70 {

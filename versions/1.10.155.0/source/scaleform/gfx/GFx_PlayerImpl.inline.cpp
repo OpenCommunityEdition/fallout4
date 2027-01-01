@@ -2,18 +2,21 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) AccelerometerEventId; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Bool3W; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ClippingEvent; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) EventId; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) FocusGroupDescr; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontManagerStates; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) IMECandidateListStyle; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) Interfaces; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) MouseCursorEvent; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) ProcessFocusKeyInfo; } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) RTHandle; } } }
 namespace Scaleform { struct __declspec(dllexport) StatDesc; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBagImpl; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StatusEventId; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNodeArray; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Viewport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TabIndexSortFunctor; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieImpl; } }
@@ -40,6 +43,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) DisplayObject;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) KeyboardState; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ScreenToWorld; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_asimemanager.h"
 #include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/gfx/gfx_asstring.h"
@@ -680,3 +684,17 @@ template void Scaleform::Render::Matrix3x4<float>::ViewLH(Scaleform::Render::Poi
 template void Scaleform::Render::Matrix3x4<float>::ViewRH(Scaleform::Render::Point3<float> const &, Scaleform::Render::Point3<float> const &, Scaleform::Render::Point3<float> const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::GFx::StateBagImpl::StatePtrHashOp, Scaleform::AllocatorGH<Scaleform::GFx::StateBagImpl::StatePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::StateBagImpl::StatePtr, Scaleform::GFx::StateBagImpl::StatePtrHashOp>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::Font>, Scaleform::FixedSizeHash<Scaleform::Ptr<Scaleform::Render::Font>>, Scaleform::FixedSizeHash<Scaleform::Ptr<Scaleform::Render::Font>>, Scaleform::AllocatorGH<Scaleform::Ptr<Scaleform::Render::Font>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::Font>, Scaleform::FixedSizeHash<Scaleform::Ptr<Scaleform::Render::Font>>>>::setRawCapacity(void *, unsigned __int64);
+template struct Emit<bool (Scaleform::Render::DrawableImageContext::*)() const, &Scaleform::Render::DrawableImageContext::IsShutdownComplete>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::GFx::InteractiveObject::FillTabableParams(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::MovieImpl::IndirectTransPair(); }
+void EmitCall3(void *p) { ::new (p) Scaleform::Render::TreeContainer::NodeData(); }
+void EmitCall4(void *p) { ::new (p) Scaleform::Render::TreeRoot::NodeData(); }
+void EmitCall5(void *p, Scaleform::GFx::ASStringManager * a0) { ::new (p) Scaleform::GFx::MovieImpl::ReturnValueHolder(a0); }
+void EmitCall6(void *p, const Scaleform::GFx::StateBagImpl::StatePtr & a0) { ::new (p) Scaleform::GFx::StateBagImpl::StatePtr(a0); }
+void EmitCall7(void *p, Scaleform::GFx::State * a0) { ::new (p) Scaleform::GFx::StateBagImpl::StatePtr(a0); }
+void EmitCall8(void *p) { ::new (p) Scaleform::GFx::DisplayObjectBase::TopMostDescr(); }
+void EmitCall9(Scaleform::GFx::MovieImpl::ReturnValueHolder *p) { p->Scaleform::GFx::MovieImpl::ReturnValueHolder::~ReturnValueHolder(); }
+#pragma inline_depth()

@@ -16,6 +16,10 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/animation/ianimationgraphmanagerholder.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 CombatBehaviorTreeCloseMovement::CombatBehaviorTreeCloseMovement() : CombatBehaviorTree("CloseMovement") {}
 
@@ -97,6 +101,14 @@ void CombatBehaviorAdvance::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spTargetLocationSearchResult);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorAdvance::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorSurround::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
 }
@@ -104,6 +116,14 @@ void CombatBehaviorSurround::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const
 void CombatBehaviorSurround::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorSurround::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 void CombatBehaviorFallback::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CheckPathTimer.SaveGame(apSaveGameBuffer);
@@ -121,17 +141,41 @@ void CombatBehaviorFallbackToRanged::LoadGame(BGSLoadFormBuffer *apLoadGameBuffe
     CheckPathTimer.LoadGame(apLoadGameBuffer);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFallbackToRanged::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorCircle::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CheckPathTimer.SaveGame(apSaveGameBuffer);
     CombatPath *pCombatPath = spPath;
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, pCombatPath);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorCircle::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorBackoff::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CheckPathTimer.SaveGame(apSaveGameBuffer);
     CombatPath *pCombatPath = spPath;
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, pCombatPath);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorBackoff::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 void CombatBehaviorCircleDistant::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
@@ -140,3 +184,11 @@ void CombatBehaviorCircleDistant::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) 
 void CombatBehaviorCircleDistant::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorCircleDistant::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif

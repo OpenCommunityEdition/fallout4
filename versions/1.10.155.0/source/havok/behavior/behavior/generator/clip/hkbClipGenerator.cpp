@@ -1,5 +1,8 @@
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
+#include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"
+#include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbclipgenerator.h"
@@ -24,6 +27,11 @@ void hkbClipGenerator::deactivateInternal() {
 
 hkbNode *hkbClipGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
     return new hkbClipGenerator(*this);
+}
+
+void hkbClipGenerator::setAnimationControl(hkaDefaultAnimationControl *apHkaDefaultAnimationControl) {
+    m_animationControl = apHkaDefaultAnimationControl;
+    m_animationBindingIndex = -1;
 }
 
 hkbClipTrigger::hkbClipTrigger(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : m_event(aFinishLoadedObjectFlag) {}

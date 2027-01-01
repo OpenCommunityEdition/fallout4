@@ -23,6 +23,7 @@ class __declspec(dllexport) BSSubIndexTriShape;
 
 #include <directxmath.h>
 #include <functional>
+#include <new>
 #include <xmemory0>
 #include <xmmintrin.h>
 #include <xtr1common>
@@ -65,6 +66,16 @@ class __declspec(dllexport) BSSubIndexTriShape;
 #include "shared/tempeffects/bsdismemberutils.local.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
+#ifdef BETAVERSION
+#include "bshavokmigration/bhkmigrationconvert.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -141,6 +152,7 @@ template unsigned int BSTArray<BSDismember::ConnectedTRI, BSScrapArrayAllocator>
 template unsigned int BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::AddUninitialized();
 template void * BSTObjectArenaScrapAlignAlloc<16>::Allocate(unsigned int) const;
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 4096>::Allocate(unsigned __int64, char *&);
+template struct Emit<unsigned short (*)(unsigned short, unsigned short), &BSMAX>;
 template void BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::Clear(bool);
 template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
 template void BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Clear(bool);
@@ -151,6 +163,7 @@ template void BSTObjectArenaScrapAlignAlloc<16>::Deallocate(void *) const;
 template void FixedLengthMemoryManagementPol<char, 4096>::Deallocate(char *&);
 template void BSTArray<BSDismember::SortedBoneData, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSStringT<char, 4096, ::FixedLengthMemoryManagementPol>::Init();
+template struct Emit<__m128 (*)(const NiMatrix3 &, const __m128 &), &NiMatrix3ApplyToV4>;
 template char const * BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page const *);
 template char const * BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(BSTObjectArena<NiPointer<BSSubIndexTriShape>, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page const *);
 template char const * BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::PageEnd(BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Page const *);
@@ -192,3 +205,9 @@ template struct EmitConversion<NiPointer<BSSkin::BoneData>, BSSkin::BoneData *>;
 template void BSTObjectArena<BSDismember::DismembermentData, BSTObjectArenaScrapAlignAlloc<16>, 1>::Clear(bool);
 template void BSTObjectArena<unsigned int, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSDismember::MeatCapData::EdgeIntersect(); }
+void EmitCall2(BSDismember::MeatCapData::EdgeIntersect *p) { p->BSDismember::MeatCapData::EdgeIntersect::~EdgeIntersect(); }
+#pragma inline_depth()

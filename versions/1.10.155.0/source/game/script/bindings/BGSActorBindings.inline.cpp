@@ -24,9 +24,11 @@ class __declspec(dllexport) Actor;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsscript/bsscriptarraywrapper.h"
 #include "bsscript/bsscriptconstants.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternalvirtualmachine.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptnativefunctionimpl.inl"
+#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscripttypeinfo.h"
@@ -73,9 +75,6 @@ class __declspec(dllexport) Actor;
 #include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
-#ifdef BETAVERSION
-#include "bsscript/bsscriptnativelatentfunctionimpl.inl"
-#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -106,6 +105,35 @@ void (*pBSScript_Internal_BindCObject_TESRace)(const BSTSmartPointer<BSScript::O
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::AttachAshPileFunctor *);
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::MoveToPackLocFunctor *);
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(GameScript::ResurrectFunctor *);
+template void BSScript::IVirtualMachine::PostErrorToLogger<char[256]>(char const (&)[256], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[24]>(char const (&)[24], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[25]>(char const (&)[25], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[26]>(char const (&)[26], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[27]>(char const (&)[27], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[28]>(char const (&)[28], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[29]>(char const (&)[29], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[30]>(char const (&)[30], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[33]>(char const (&)[33], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[35]>(char const (&)[35], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[36]>(char const (&)[36], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[37]>(char const (&)[37], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[38]>(char const (&)[38], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[39]>(char const (&)[39], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[41]>(char const (&)[41], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[42]>(char const (&)[42], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[43]>(char const (&)[43], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[44]>(char const (&)[44], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[45]>(char const (&)[45], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[47]>(char const (&)[47], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[48]>(char const (&)[48], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[51]>(char const (&)[51], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[53]>(char const (&)[53], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[54]>(char const (&)[54], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[61]>(char const (&)[61], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char[1024]>(char const (&)[1024], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const[74]>(char const (&)[74], unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::IVirtualMachine::PostErrorToLogger<char const *>(char const *const &, unsigned int, BSScript::ErrorLogger::Severity) const;
+template void BSScript::ArrayWrapper<Actor *>::ReplaceArray<BSScrapArrayAllocator>(BSTArray<Actor *, BSScrapArrayAllocator> const &, BSScript::IVirtualMachine &);
 template BSScript::ArrayWrapper<Actor *>::ArrayWrapper(BSScript::IVirtualMachine &);
 template BSScript::ArrayWrapper<Actor *>::ArrayWrapper(BSScript::ArrayWrapper<Actor *> const &);
 template BSScrapArray<BGSEquipSlot const *>::BSScrapArray();
@@ -115,6 +143,74 @@ template BSTArrayIterator<BGSEquipSlot const *>::BSTArrayIterator(BGSEquipSlot c
 template GameScript::ConcreteDelayFunctorFactory<GameScript::AttachAshPileFunctor, 13>::ConcreteDelayFunctorFactory();
 template GameScript::ConcreteDelayFunctorFactory<GameScript::MoveToPackLocFunctor, 10>::ConcreteDelayFunctorFactory();
 template GameScript::ConcreteDelayFunctorFactory<GameScript::ResurrectFunctor, 20>::ConcreteDelayFunctorFactory();
+template BSScript::NativeFunction0<Actor, int>::NativeFunction0(char const *, char const *, int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, unsigned int>::NativeFunction0(char const *, char const *, unsigned int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, float>::NativeFunction0(char const *, char const *, float (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, Actor *>::NativeFunction0(char const *, char const *, Actor * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, TESFaction *>::NativeFunction0(char const *, char const *, TESFaction * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, TESNPC *>::NativeFunction0(char const *, char const *, TESNPC * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, TESObjectARMO *>::NativeFunction0(char const *, char const *, TESObjectARMO * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, TESObjectREFR *>::NativeFunction0(char const *, char const *, TESObjectREFR * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, TESPackage *>::NativeFunction0(char const *, char const *, TESPackage * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, TESRace *>::NativeFunction0(char const *, char const *, TESRace * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, BSScript::ArrayWrapper<Actor *>>::NativeFunction0(char const *, char const *, BSScript::ArrayWrapper<Actor *> (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, void>::NativeFunction0(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction0<Actor, bool>::NativeFunction0(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, int, unsigned int>::NativeFunction1(char const *, char const *, int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, int, Actor *>::NativeFunction1(char const *, char const *, int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, int, TESFaction *>::NativeFunction1(char const *, char const *, int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESFaction *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, unsigned int, Actor *>::NativeFunction1(char const *, char const *, unsigned int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, unsigned int, TESObjectREFR *>::NativeFunction1(char const *, char const *, unsigned int (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, SpellItem *, unsigned int>::NativeFunction1(char const *, char const *, SpellItem * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, TESObjectWEAP *, unsigned int>::NativeFunction1(char const *, char const *, TESObjectWEAP * (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, BSFixedString const &>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BSFixedString const &), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, unsigned int>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, unsigned int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, Actor *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, BGSKeyword *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSKeyword *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, BGSPerk *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSPerk *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, BGSTextureSet *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSTextureSet *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, BGSVoiceType *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSVoiceType *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, TESCombatStyle *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESCombatStyle *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, TESFaction *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESFaction *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, TESForm *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, TESObjectREFR *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, TESRace *>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESRace *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, void, bool>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, BSFixedString const &>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BSFixedString const &), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, Actor *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, BGSKeyword *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSKeyword *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, BGSPerk *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSPerk *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, EffectSetting *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, EffectSetting *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, SpellItem *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, TESFaction *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESFaction *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, TESForm *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, TESIdleForm *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESIdleForm *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, TESObjectREFR *>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction1<Actor, bool, bool>::NativeFunction1(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, SpellItem &, TESObjectREFR *>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem &, TESObjectREFR *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, BSFixedString const &, float>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BSFixedString const &, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, float, float>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, float, bool>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, Actor *, int>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *, int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, Actor *, bool>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, Actor *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, BGSOutfit *, bool>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSOutfit *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, BGSPerk *, bool>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSPerk *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, SpellItem *, unsigned int>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *, unsigned int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, TESFaction *, int>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESFaction *, int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, TESForm *, int>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *, int), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, TESObjectREFR *, bool>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, void, bool, bool>::NativeFunction2(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, bool, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, bool, BGSAction *, TESObjectREFR *>::NativeFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSAction *, TESObjectREFR *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, bool, BGSAssociationType *, Actor *>::NativeFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSAssociationType *, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, bool, SpellItem *, bool>::NativeFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, SpellItem *, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, bool, TESIdleForm *, TESObjectREFR *>::NativeFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESIdleForm *, TESObjectREFR *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction2<Actor, bool, TESObjectREFR *, float>::NativeFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction3<Actor, void, BGSHeadPart *, bool, bool>::NativeFunction3(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BGSHeadPart *, bool, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction3<Actor, void, TESForm *, bool, bool>::NativeFunction3(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESForm *, bool, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction3<Actor, void, bool, bool, bool>::NativeFunction3(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, bool, bool, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction4<Actor, void, BSFixedString const &, bool, bool, bool>::NativeFunction4(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, BSFixedString const &, bool, bool, bool), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeLatentFunction0<Actor, void>::NativeLatentFunction0(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeLatentFunction2<Actor, bool, TESObjectREFR *, float>::NativeLatentFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSScript::ArrayWrapper<Actor *>::~ArrayWrapper();
 template BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<BGSEquipSlot const *>::~BSTArrayConstIterator();
@@ -122,6 +218,74 @@ template BSTArrayIterator<BGSEquipSlot const *>::~BSTArrayIterator();
 template GameScript::ConcreteDelayFunctorFactory<GameScript::AttachAshPileFunctor, 13>::~ConcreteDelayFunctorFactory();
 template GameScript::ConcreteDelayFunctorFactory<GameScript::MoveToPackLocFunctor, 10>::~ConcreteDelayFunctorFactory();
 template GameScript::ConcreteDelayFunctorFactory<GameScript::ResurrectFunctor, 20>::~ConcreteDelayFunctorFactory();
+template BSScript::NativeFunction0<Actor, int>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, unsigned int>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, float>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, Actor *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, TESFaction *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, TESNPC *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, TESObjectARMO *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, TESObjectREFR *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, TESPackage *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, TESRace *>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, BSScript::ArrayWrapper<Actor *>>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, void>::~NativeFunction0();
+template BSScript::NativeFunction0<Actor, bool>::~NativeFunction0();
+template BSScript::NativeFunction1<Actor, int, unsigned int>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, int, Actor *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, int, TESFaction *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, unsigned int, Actor *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, unsigned int, TESObjectREFR *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, SpellItem *, unsigned int>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, TESObjectWEAP *, unsigned int>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, BSFixedString const &>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, unsigned int>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, Actor *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, BGSKeyword *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, BGSPerk *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, BGSTextureSet *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, BGSVoiceType *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, TESCombatStyle *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, TESFaction *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, TESForm *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, TESObjectREFR *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, TESRace *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, void, bool>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, BSFixedString const &>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, Actor *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, BGSKeyword *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, BGSPerk *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, EffectSetting *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, SpellItem *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, TESFaction *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, TESForm *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, TESIdleForm *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, TESObjectREFR *>::~NativeFunction1();
+template BSScript::NativeFunction1<Actor, bool, bool>::~NativeFunction1();
+template BSScript::NativeFunction2<Actor, void, SpellItem &, TESObjectREFR *>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, BSFixedString const &, float>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, float, float>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, float, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, Actor *, int>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, Actor *, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, BGSOutfit *, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, BGSPerk *, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, SpellItem *, unsigned int>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, TESFaction *, int>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, TESForm *, int>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, TESObjectREFR *, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, void, bool, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, bool, BGSAction *, TESObjectREFR *>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, bool, BGSAssociationType *, Actor *>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, bool, SpellItem *, bool>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, bool, TESIdleForm *, TESObjectREFR *>::~NativeFunction2();
+template BSScript::NativeFunction2<Actor, bool, TESObjectREFR *, float>::~NativeFunction2();
+template BSScript::NativeFunction3<Actor, void, BGSHeadPart *, bool, bool>::~NativeFunction3();
+template BSScript::NativeFunction3<Actor, void, TESForm *, bool, bool>::~NativeFunction3();
+template BSScript::NativeFunction3<Actor, void, bool, bool, bool>::~NativeFunction3();
+template BSScript::NativeFunction4<Actor, void, BSFixedString const &, bool, bool, bool>::~NativeFunction4();
+template BSScript::NativeLatentFunction0<Actor, void>::~NativeLatentFunction0();
+template BSScript::NativeLatentFunction2<Actor, bool, TESObjectREFR *, float>::~NativeLatentFunction2();
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> &&);
 template bool BSTArrayConstIterator<BGSEquipSlot const *>::operator!=(BSTArrayConstIterator<BGSEquipSlot const *> const &) const;
 template BGSEquipSlot const *& BSTArrayIterator<BGSEquipSlot const *>::operator*() const;
@@ -433,14 +597,12 @@ template BSTArrayIterator<BGSEquipSlot const *> BSTArray<BGSEquipSlot const *, B
 template BSTArrayIterator<BGSEquipSlot const *> BSTArray<BGSEquipSlot const *, BSScrapArrayAllocator>::end();
 
 #ifdef BETAVERSION
+template BSScript::NativeFunction1<Actor, void, float>::NativeFunction1(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSScript::NativeFunction3<Actor, void, float, float, float>::NativeFunction3(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float, float, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSScript::NativeFunction4<Actor, void, float, float, float, float>::NativeFunction4(char const *, char const *, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float, float, float, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
-template BSScript::NativeLatentFunction0<Actor, void>::NativeLatentFunction0(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
-template BSScript::NativeLatentFunction2<Actor, bool, TESObjectREFR *, float>::NativeLatentFunction2(char const *, char const *, bool (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, TESObjectREFR *, float), BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount> const &);
-template BSScript::NativeFunction0<Actor, bool>::~NativeFunction0();
-template BSScript::NativeFunction2<Actor, bool, TESObjectREFR *, float>::~NativeFunction2();
+template BSScript::NativeFunction1<Actor, void, float>::~NativeFunction1();
+template BSScript::NativeFunction3<Actor, void, float, float, float>::~NativeFunction3();
 template BSScript::NativeFunction4<Actor, void, float, float, float, float>::~NativeFunction4();
-template BSScript::NativeLatentFunction0<Actor, void>::~NativeLatentFunction0();
-template BSScript::NativeLatentFunction2<Actor, bool, TESObjectREFR *, float>::~NativeLatentFunction2();
 template bool BSScript::NativeFunction1<Actor, void, float>::StubHandler<void, float, 0, BSScript::NativeFunction1<Actor, void, float>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float), float, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
 template bool BSScript::NativeFunction3<Actor, void, float, float, float>::StubHandler<void, float, float, float, 0, BSScript::NativeFunction3<Actor, void, float, float, float>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float, float, float), float, float, float, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);
 template bool BSScript::NativeFunction4<Actor, void, float, float, float, float>::StubHandler<void, float, float, float, float, 0, BSScript::NativeFunction4<Actor, void, float, float, float, float>::DummyStruct>::CallStub(BSScript::Variable &, void (*)(BSScript::IVirtualMachine *, unsigned int, Actor *, float, float, float, float), float, float, float, float, BSScript::Internal::VirtualMachine *, unsigned int, BSScript::Variable &);

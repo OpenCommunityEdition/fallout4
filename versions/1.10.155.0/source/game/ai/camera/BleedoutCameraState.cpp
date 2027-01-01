@@ -49,6 +49,10 @@ void BleedoutCameraState::End() {
     SendHUDMessage::PopHudMode(HUDMode::QVATSPlayback());
 }
 
+void BleedoutCameraState::GetRotationMtx(NiMatrix3 &arRotation) const {
+    arRotation = RotationMtx;
+}
+
 void BleedoutCameraState::GetTargetPos(NiPoint3 &arTargetPos) const {
     NiPointer<Actor> spTarget;
     if (reinterpret_cast<PlayerCamera *>(&rCamera)->GetCameraTarget(spTarget)) {

@@ -107,19 +107,5 @@
 "?pPlayer@f4m_1402c31a0@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "?pPlayer@f4m_1402c3790@@3V?$NiPointer@VPlayerCharacter@f4m_1402c3790@@@1@A": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "?pPlayer@f4m_1402c3880@@3V?$NiPointer@VPlayerCharacter@f4m_1402c3880@@@1@A": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
-},
-"3": {
-"?BGSSceneActionConversationBase_LoadChunk@BGSSceneActionConversationBase@f4m_1402c2a70@@QEAA_NPEAVTESFile@2@@Z": "?LoadChunk@BGSSceneActionConversationBase@@QEAA_NPEAVTESFile@@@Z",
-"?BGSSceneAction_Load@BGSSceneAction@f4m_1402c2a70@@QEAA_NPEAVTESFile@2@@Z": "?Load@BGSSceneAction@@UEAA_NPEAVTESFile@@@Z",
-"?Load@BGSSceneActionNPCResponseDialogue@f4m_1402c2a70@@UEAA_NPEAVTESFile@2@@Z": "?Load@BGSSceneActionNPCResponseDialogue@@UEAA_NPEAVTESFile@@@Z",
-"?NextChunk@TESFile@f4m_1402c2a70@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
-"?TESFile_GetTESChunk@TESFile@f4m_1402c2a70@@QEAA?AW4ChunkID@2@XZ": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
-"DAT_1458e2ac4": "vHk2BSScaleSC+0x4",
-"DAT_1458e2ac8": "vHk2BSScaleSC+0x8",
-"DAT_1458e2ad4": "vBS2HkScaleSC+0x4",
-"DAT_1458e2ad8": "vBS2HkScaleSC+0x8",
-"fBS2HkScaleSC_f": "fBS2HkScaleSC",
-"vBS2HkScaleSC_f": "vBS2HkScaleSC",
-"vHk2BSScaleSC_f": "vHk2BSScaleSC"
 }
 }

@@ -1,10 +1,22 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsyspositionmodifier.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysPositionModifier::NiPSysPositionModifier() {
+}
+
+NiObject *NiPSysPositionModifier::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysPositionModifier *pPSysPositionModifier = new NiPSysPositionModifier;
+    NiPSysModifier::CopyMembers(pPSysPositionModifier, kCloning);
+    return pPSysPositionModifier;
 }
 
 void NiPSysPositionModifier::CopyMembers(NiPSysPositionModifier *pkDest, NiCloningProcess &kCloning) {

@@ -19,6 +19,7 @@ namespace Scaleform { namespace Render { namespace Text { class __declspec(dllex
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) TextFormat; } } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam; } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -218,6 +219,8 @@ template struct Emit<int (Scaleform::Render::Text::LineBuffer::Line::*)() const,
 template struct Emit<int (Scaleform::Render::Text::LineBuffer::LineData32::*)() const, &Scaleform::Render::Text::LineBuffer::LineData32::GetLeading>;
 template struct Emit<int (Scaleform::Render::Text::LineBuffer::LineData8::*)() const, &Scaleform::Render::Text::LineBuffer::LineData8::GetLeading>;
 template struct Emit<unsigned int (Scaleform::Render::Text::LineBuffer::GlyphEntry::*)() const, &Scaleform::Render::Text::LineBuffer::GlyphEntry::GetLength>;
+template struct Emit<unsigned int (*)(), &Scaleform::Render::Text::LineBuffer::LineData32::GetLineStructSize>;
+template struct Emit<unsigned int (*)(), &Scaleform::Render::Text::LineBuffer::LineData8::GetLineStructSize>;
 template struct Emit<unsigned int (Scaleform::Render::Text::LineBuffer::Line::*)() const, &Scaleform::Render::Text::LineBuffer::Line::GetMemSize>;
 template struct Emit<int (Scaleform::Render::Text::LineBuffer::Line::*)() const, &Scaleform::Render::Text::LineBuffer::Line::GetNonNegLeading>;
 template struct Emit<int (Scaleform::Render::Text::LineBuffer::LineData32::*)() const, &Scaleform::Render::Text::LineBuffer::LineData32::GetNonNegLeading>;
@@ -336,3 +339,18 @@ template struct Emit<void (Scaleform::Render::Text::LineBuffer::GlyphEntry::*)()
 template struct Emit<void (Scaleform::Render::Text::DocView::HighlightDescLoc::*)(), &Scaleform::Render::Text::DocView::HighlightDescLoc::Validate>;
 template struct Emit<void (Scaleform::Render::Text::DocView::FindFontInfo::*)(), &Scaleform::Render::Text::DocView::FindFontInfo::init>;
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeHashF, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeAltHashF, Scaleform::AllocatorDH<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, 74>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>, Scaleform::HashNode<Scaleform::Render::Text::TextFormat const *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, Scaleform::IdentityHash<Scaleform::Render::Text::TextFormat const *>>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::Text::DocView * a0, Scaleform::Render::Text::Allocator * a1) { ::new (p) Scaleform::Render::Text::DocView::DocumentText(a0, a1); }
+void EmitCall2(void *p, Scaleform::HashIdentityDH<const Scaleform::Render::Text::TextFormat *, Scaleform::Ptr<Scaleform::Render::Text::FontHandle>, 74, Scaleform::IdentityHash<const Scaleform::Render::Text::TextFormat *> > * a0) { ::new (p) Scaleform::Render::Text::DocView::FindFontInfo(a0); }
+void EmitCall3(void *p, int a0) { ::new (p) Scaleform::Render::Text::FontManagerBase::FontSearchPathInfo(a0); }
+void EmitCall4(void *p) { ::new (p) Scaleform::Render::Text::LineBuffer::GlyphEntry(); }
+void EmitCall5(void *p, const Scaleform::Render::Text::LineBuffer::GlyphInserter & a0) { ::new (p) Scaleform::Render::Text::LineBuffer::GlyphInserter(a0); }
+void EmitCall6(void *p, Scaleform::Render::Text::LineBuffer::GlyphEntry * a0, unsigned int a1, Scaleform::Render::Text::LineBuffer::FormatDataEntry * a2) { ::new (p) Scaleform::Render::Text::LineBuffer::GlyphInserter(a0, a1, a2); }
+void EmitCall7(void *p) { ::new (p) Scaleform::Render::Text::LineBuffer::GlyphInserter(); }
+void EmitCall8(void *p, void * a0, unsigned int a1, Scaleform::Render::Text::LineBuffer::FormatDataEntry * a2) { ::new (p) Scaleform::Render::Text::LineBuffer::GlyphIterator(a0, a1, a2); }
+void EmitCall9(void *p) { ::new (p) Scaleform::Render::Text::DocView::HighlightDescLoc(); }
+void EmitCall10(void *p, const Scaleform::Render::Text::LineBuffer::Iterator & a0) { ::new (p) Scaleform::Render::Text::LineBuffer::Iterator(a0); }
+void EmitCall11(void *p) { ::new (p) Scaleform::Render::Text::LineBuffer::Line(); }
+#pragma inline_depth()

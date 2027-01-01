@@ -4,34 +4,6 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 
-// @f4 0x140798080
-// PathingRequestRotate::PathingRequestRotate   pathingrequestrotate.cpp:24
-namespace f4m_140798090 {
-// Constructs the base request.  src: reasoned name
-extern "C" void* PathingRequest_ctor(void* aSelf);
-
-// The PathingRequestRotate virtual table.  src: symbol map
-extern "C" char DAT_142d01158[];
-
-// The object being constructed.  src: reasoned name
-struct Self
-{
-    void* m_pVtbl;              // 0x00
-    char pad008[0xd0];
-    unsigned int m_uFlagsD8;    // 0xD8
-};
-
-// Constructs the rotate pathing request.  src: reasoned name
-Self* PathingRequestRotate_ctor(Self* self)
-{
-    PathingRequest_ctor(self);
-    void** pVtbl = &self->m_pVtbl;
-    *pVtbl = DAT_142d01158;
-    self->m_uFlagsD8 |= 0x200;
-    return self;
-}
-}   // namespace f4m_140798090
-
 // @f4 0x140798130
 // PathingRequestRotate::GetType   pathingrequestrotate.cpp:46
 namespace f4m_140798140 {
@@ -47,22 +19,6 @@ int PathingRequestRotate_GetType()
     return icrc;
 }
 }   // namespace f4m_140798140
-
-// @f4 0x140798170
-// PathingRequestRotate::GetClassType   pathingrequestrotate.cpp:53
-namespace f4m_140798180 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestRotate_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestRotate", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140798180
 
 // @f4 0x140798510
 // BSTDerivedCreator<PathingRequestRotate,BSPathingRequest>::Create   bstcreatefactory.h:110

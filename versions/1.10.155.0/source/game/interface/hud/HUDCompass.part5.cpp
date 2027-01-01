@@ -533,53 +533,6 @@ Record140a1ed80::~Record140a1ed80()
 }
 }   // namespace f4m_140a1ed80
 
-// @f4 0x140a1ede0
-// HUDCompassBase::~HUDCompassBase
-namespace f4m_140a1edf0 {
-// src: reasoned name. The object being torn down, seen as the members its destructor visits.
-struct MemberChain_140a1edf0 {
-    char unk0[0xf8];  // 0
-    char partf8[8];    // f8
-    char unk100[0xa8];  // 100
-    char part1a8[8];    // 1a8
-    char unk1b0[0xa8];  // 1b0
-    char part258[8];    // 258
-    char unk260[0xa8];  // 260
-    char part308[8];    // 308
-    char unk310[0xa8];  // 310
-    char part3b8[8];    // 3b8
-    char unk3c0[0x10];  // 3c0
-    char part3d0[8];    // 3d0
-    char unk3d8[0xa8];  // 3d8
-    char part480[8];    // 480
-    char unk488[0xa8];  // 488
-    char part530[8];    // 530
-    char unk538[0x10];  // 538
-    char part548[8];    // 548
-};
-
-void BSTArray_dtor_5(void* part);  // destroys one member
-void BSTArray_dtor_6(void* part);  // destroys one member
-void BSGFxShaderFXTarget_dtor(void* part);  // destroys one member
-void HUDComponentBase_dtor(MemberChain_140a1edf0* object);  // the rest of the teardown (base part)
-
-// src: reasoned name (a destructor body, written out as a free function). Destroys the members in reverse order
-// of declaration, then runs the base part's teardown.
-void HUDCompassBase_dtor(MemberChain_140a1edf0* object)
-{
-    BSTArray_dtor_5(object->part548);
-    BSTArray_dtor_6(object->part530);
-    BSGFxShaderFXTarget_dtor(object->part480);
-    BSGFxShaderFXTarget_dtor(object->part3d0);
-    BSTArray_dtor_6(object->part3b8);
-    BSGFxShaderFXTarget_dtor(object->part308);
-    BSGFxShaderFXTarget_dtor(object->part258);
-    BSGFxShaderFXTarget_dtor(object->part1a8);
-    BSGFxShaderFXTarget_dtor(object->partf8);
-    HUDComponentBase_dtor(object);
-}
-}   // namespace f4m_140a1edf0
-
 // @f4 0x140a1f3d0
 // HUDCompass::`scalar deleting destructor'
 namespace f4m_140a1f3e0 {
@@ -603,30 +556,6 @@ void* HUDCompass_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140a1f3e0
-
-// @f4 0x140a1f430
-// HUDCompassBase::`scalar deleting destructor'
-namespace f4m_140a1f440 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDCompassBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDCompassBase_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDCompassBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a1f440
 
 // @f4 0x140a1f490
 // PowerArmorHUDCompass::`scalar deleting destructor'

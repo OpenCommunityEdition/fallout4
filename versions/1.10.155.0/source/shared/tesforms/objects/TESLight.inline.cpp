@@ -10,6 +10,7 @@ class __declspec(dllexport) NiLight;
 class __declspec(dllexport) BGSGodRays;
 class __declspec(dllexport) NiTexture;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -26,9 +27,11 @@ class __declspec(dllexport) NiTexture;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bslight.h"
+#include "bsshader/shadowscenenode.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipointlight.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
@@ -73,4 +76,11 @@ template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::GetNoWater
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESObjectLIGH, 34, 6, 3>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<TESObjectLIGH, 34, 6, 3>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESObjectLIGH, 34, 6, 3>::GetObjectType() const;
+template struct Emit<void (*)(float, float &, float &), &NiSinCosQ>;
+template struct Emit<float (*)(float), &NiSinQ>;
 template NiLight * NiPointer<NiLight>::getPtr() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) ShadowSceneNode::LIGHT_CREATE_PARAMS(); }
+#pragma inline_depth()

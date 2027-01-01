@@ -53,6 +53,7 @@ template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextBow, CombatBe
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextBow>::CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorBowAttack>::CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorBowAttack>::CombatBehaviorTreeNodeObjectBase();
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextBow, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
 template CombatBehaviorContext<CombatBehaviorContextBow>::~CombatBehaviorContext();

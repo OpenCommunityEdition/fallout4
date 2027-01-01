@@ -69,55 +69,6 @@ bool CombatBehaviorContextThrow140899cc0::CombatBehaviorContextThrow_CheckShould
 }
 }   // namespace f4m_140899cc0
 
-// @f4 0x14089b260
-// CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow,   combatblackboard.inl:580
-namespace f4m_14089b270 {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
-class LayoutField {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
-
-    char unk08[8];
-    uint32_t offset;  // 10
-};
-
-// src: reasoned name. A data layout: its fields and the size of the block they describe.
-struct DataLayout {
-    LayoutField** fields;  // 00
-    uint32_t capacity;     // 08
-    char unk0C[4];
-    uint32_t count;        // 10
-    char unk14[4];
-    uint32_t size;         // 18
-};
-
-// src: reasoned name. An object whose data block at +0x20 is described by a layout.
-struct LayoutData20 {
-    char unk00[0x20];
-    char block[1];  // 20
-};
-
-DataLayout* BSTSingletonImplicit_QInstance();  // the layout of the block
-
-// src: reasoned name (one instance of a template). Clears the block and lets every field of the layout construct
-// its part; returns the object.
-LayoutData20* CombatStaticBlackboard_ctor(LayoutData20* object)
-{
-    DataLayout* layout = BSTSingletonImplicit_QInstance();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
-        }
-    }
-    return object;
-}
-}   // namespace f4m_14089b270
-
 // @f4 0x14089bc10
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::Exit   combatbehaviortreenode.inl:25
 namespace f4m_14089bc20 {

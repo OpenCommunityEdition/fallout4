@@ -5,6 +5,9 @@ class __declspec(dllexport) CombatPathingGoalPolicyFindAttackLocation;
 class __declspec(dllexport) CombatUtilities;
 class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) BSPathingRequest;
+#ifdef BETAVERSION
+class __declspec(dllexport) CombatRange;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -60,6 +63,7 @@ class __declspec(dllexport) BSPathingRequest;
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatpathutilities.h"
 #include "game/ai/combat/combatsharedpath.h"
+#include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
@@ -216,6 +220,7 @@ template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolic
 template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CombatPathT();
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CombatPathingRequestGeneric(CombatPathingGoalPolicyFindAttackLocation const &, CombatPathingSearchPolicyStandard const &);
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CombatPathingRequestGeneric();
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFindAttackLocation, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatNavmeshSearchNode, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>>>::CopyKV<BSTHashMapTraits<unsigned int, CombatNavmeshSearchNode, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<unsigned int, CombatNavmeshSearchNode, BSTDefaultScatterTable<unsigned int, CombatNavmeshSearchNode>>> *);
 template NiPointer<CombatAimController>::NiPointer(CombatAimController *);
@@ -323,6 +328,8 @@ template CombatObjectBase * BSTDerivedCreator<CombatPathT<CombatPath, CombatPath
 template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, BSPathingRequest>::Create() const;
 template CombatPathBuilder * CombatPathingRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CreateBuilder(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CreateNavmeshSearch();
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 template CombatPathingRequest * CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CreateRequest();
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CreateRequest();
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::CreateRequest();
@@ -513,8 +520,6 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardData>:
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, CombatNavmeshSearchNode, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAllyAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindHoldPositionAttackLocation>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
@@ -529,4 +534,5 @@ template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneri
 template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::DisplayRequestDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>::DisplayRequestDebugText(CombatDebugText const &) const;
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::GetRequestType();
+template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>::Search();
 #endif

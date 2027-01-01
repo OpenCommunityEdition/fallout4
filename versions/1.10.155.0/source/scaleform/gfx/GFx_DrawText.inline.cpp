@@ -1,10 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_DrawText.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { class __declspec(dllexport) MemoryHeap; }
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) DocView; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 #ifndef SF_BUILD_SHIPPING
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) ParagraphFormat; } } }
-namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) DocView; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNode; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoaderImpl; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDefImpl; } }
@@ -109,7 +109,6 @@ template Scaleform::Render::Text::FontHandle * Scaleform::Ptr<Scaleform::Render:
 template Scaleform::Render::TreeText * Scaleform::Ptr<Scaleform::Render::TreeText>::operator->() const;
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::HTMLImageTagInfo>::DestructArray(Scaleform::Render::Text::StyledText::HTMLImageTagInfo *, unsigned __int64);
 template unsigned __int64 Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, Scaleform::AllocatorDH<Scaleform::Render::Text::StyledText::HTMLImageTagInfo, 2>, Scaleform::ArrayDefaultPolicy>>::GetSize() const;
-template struct Emit<Scaleform::Ptr<Scaleform::GFx::Translator> (Scaleform::GFx::StateBag::*)() const, &Scaleform::GFx::StateBag::GetTranslator>;
 template struct Emit<bool (Scaleform::Render::TreeNode::NodeData::*)() const, &Scaleform::Render::TreeNode::NodeData::IsVisible>;
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::PrependScaling(float);
 #endif

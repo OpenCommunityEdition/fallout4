@@ -282,27 +282,6 @@ BlockPool::BlockPool(MemoryHeap* heap)
 }
 }   // namespace f4m_142469760
 
-// @f4 0x1424697a0
-// Scaleform::Render::TextMeshProvider::VertexCountType::VertexCountType   render_textmeshprovider.h:498
-namespace f4m_1424697b0 {
-// A pair of 32-bit values at +0x0 and +0x4.
-struct ValuePair_1424697b0
-{
-	int m_first;   // 00
-	int m_second;  // 04
-
-	ValuePair_1424697b0* TextMeshProvider_VertexCountType_ctor();
-};
-
-// Clears both values and returns the pair.
-ValuePair_1424697b0* ValuePair_1424697b0::TextMeshProvider_VertexCountType_ctor()
-{
-	m_first = 0;
-	m_second = 0;
-	return this;
-}
-}   // namespace f4m_1424697b0
-
 // @f4 0x142469a70
 // Scaleform::Render::TextMeshProvider::~TextMeshProvider   render_textmeshprovider.cpp:317
 namespace f4m_142469a80 {

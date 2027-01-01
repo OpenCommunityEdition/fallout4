@@ -5,6 +5,7 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
 #include "bsscript/bsscriptbytecode.h"
 #include "bsscript/bsscriptunlinkedtypes.h"
 #include "bsscript/bsscriptunlinkedtypes.local.h"
@@ -91,6 +92,34 @@ BSContainer::ForEachResult CollectStringsFunctor::operator()(ByteCode::Opcode ae
 namespace BSScript { namespace UnlinkedTypes {
 
 InstructionStream::InstructionFunctor::~InstructionFunctor() {}
+
+}}  // namespace BSScript::UnlinkedTypes
+
+BSScript::UnlinkedTypes::InstructionStream::InstructionStream(unsigned int auiNumInstructions) : pScrapHeap(MemoryManager::Instance().GetThreadScrapHeap()), uiNumInstructions(auiNumInstructions), uiNumArguments(0), uiLocalVarBitCount(0), uiMemberVarBitCount(0), ScrapBuffer(static_cast<unsigned __int64>(auiNumInstructions) * 12, 8) {
+    BSScript::ByteCode::PackedInstructionStream::InstructionInfo *data = static_cast<BSScript::ByteCode::PackedInstructionStream::InstructionInfo *>(ScrapBuffer.QPtr());
+    pBaseIntruction = data;
+    pCurrentInstruction = data;
+    pCurrent = 0;
+    pHead = 0;
+    ppTail = &pHead;
+}
+
+BSScript::UnlinkedTypes::InstructionStream::InstructionStream(const BSTArray<BSScript::ByteCode::PackedInstructionStream::InstructionInfo> &akInstructions, const BSTArray<BSScript::ByteCode::Argument> &akArguments) : pScrapHeap(MemoryManager::Instance().GetThreadScrapHeap()), uiNumInstructions(akInstructions.QSize()), uiNumArguments(0), uiLocalVarBitCount(0), uiMemberVarBitCount(0), ScrapBuffer(static_cast<unsigned __int64>(akInstructions.QSize()) * 12, 8) {
+    BSScript::ByteCode::PackedInstructionStream::InstructionInfo *buffer = static_cast<BSScript::ByteCode::PackedInstructionStream::InstructionInfo *>(ScrapBuffer.QPtr());
+    pBaseIntruction = buffer;
+    pCurrentInstruction = buffer;
+    pHead = 0;
+    pCurrent = 0;
+    ppTail = &pHead;
+    for (unsigned int uicurInst = 0; uicurInst < akInstructions.QSize(); ++uicurInst) {
+        *pCurrentInstruction = (&akInstructions.GetFirst())[uicurInst];
+        ++pCurrentInstruction;
+    }
+    for (unsigned int uicurArg = 0; uicurArg < akArguments.QSize(); ++uicurArg)
+        AddArgument((&akArguments.GetFirst())[uicurArg]);
+}
+
+namespace BSScript { namespace UnlinkedTypes {
 
 void Function::GetArgument(unsigned int auiIndex, BSFixedString &arsName, BSFixedString &arsType) const {
     arsName = ArgumentNamesA[auiIndex];

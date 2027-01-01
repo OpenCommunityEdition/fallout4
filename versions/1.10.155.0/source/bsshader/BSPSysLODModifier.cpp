@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsshader/bspsyslodmodifier.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSPSysLODModifier::BSPSysLODModifier() : fBeginLODDist(1.0f), fEndLODDist(1.0f), fEndEmitScale(1.0f), fEndSizeScale(1.0f) {}
 
@@ -13,6 +18,11 @@ void BSPSysLODModifier::CopyMembers(BSPSysLODModifier *pkDest, NiCloningProcess 
     pkDest->fEndLODDist = fEndLODDist;
     pkDest->fEndEmitScale = fEndEmitScale;
     pkDest->fEndSizeScale = fEndSizeScale;
+}
+
+NiObject *BSPSysLODModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    return new BSPSysLODModifier;
 }
 
 namespace CreateNS_BSPSysLODModifier {

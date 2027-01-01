@@ -1,15 +1,22 @@
 #include <float.h>
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscraphashmap.h"
 #include "bssystem/bsbasicstreamer.h"
+#include "bssystem/bsfixedstring.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/ai/tescondition.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgslocalizedstring.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgscharactertintdef.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
 
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\TESForms\\Character\\BGSCharacterTint.cpp"
 namespace BGSCharacterTint { extern const char *ppSlotNamesA[26]; }
 namespace BGSCharacterTint {
 EntryType GetEntryType(EntrySlot aeSlot);
@@ -33,6 +40,7 @@ EntryType GetEntryType(EntrySlot aeSlot) {
 }
 
 bool CheckTypes(EntryType aeType1, EntryType aeType2) {
+    BSASSERT(85, aeType1 == aeType2, "ERROR: Tinting entry types do not match.");
     return aeType1 == aeType2;
 }
 
@@ -69,7 +77,7 @@ void Entries::Add(Entry *apEntry, const Template::Groups *apSortTemplate) {
     unsigned int uinumEntries = EntriesA.QSize();
     unsigned int uiinsertAt = EntriesA.QSize();
     if (apSortTemplate) {
-        apSortTemplate->ForEachGroup([&](const Template::Group *apGroup) -> BSContainer::ForEachResult {
+        apSortTemplate->ForEachGroup([&](Template::Group *apGroup) -> BSContainer::ForEachResult {
             BSContainer::ForEachResult eres = BSContainer::Continue;
             for (Template::Entry *ptemplate : apGroup->QEntriesA()) {
                 if (apEntry->QIDLink() == ptemplate->QID()) {
@@ -200,7 +208,7 @@ void Entries::Sort(const Template::Groups *apTemplate) {
         BSTScrapHashMap<Entry *, unsigned int> positionInTemplateMap;
         for (Entry *pentry : EntriesA) {
             unsigned int uicursor = 0;
-            apTemplate->ForEachGroup([&](const Template::Group *apGroup) -> BSContainer::ForEachResult {
+            apTemplate->ForEachGroup([&](Template::Group *apGroup) -> BSContainer::ForEachResult {
                 BSContainer::ForEachResult eres = BSContainer::Continue;
                 for (Template::Entry *ptemplate : apGroup->QEntriesA()) {
                     if (pentry->QIDLink() == ptemplate->QID()) {
@@ -250,6 +258,49 @@ float Entry::GetDefaultValue() const {
 void Entry::InitItem(TESForm *apOwner) {
     ChargenConditions.InitItem(apOwner);
 }
+
+}}  // namespace BGSCharacterTint::Template
+
+void BGSCharacterTint::Template::Entry::Load(TESFile *apFile) {
+    if (apFile->GetTESChunk() != TTGP_ID)
+        return;
+    Name.LoadChunk(*apFile);
+    if (!apFile->NextChunk())
+        return;
+    if (apFile->GetTESChunk() == TTEB_ID) {
+        if (!apFile->NextChunk())
+            return;
+    }
+    if (apFile->GetTESChunk() == TTEF_ID) {
+        unsigned short ussaveFlags = 0;
+        apFile->GetChunkData(&ussaveFlags, 2);
+        cFlags = ussaveFlags;
+        if (!apFile->NextChunk())
+            return;
+    }
+    while (apFile->GetTESChunk() == CIDA_ID) {
+        ChargenConditions.Load(apFile);
+        if (!apFile->NextChunk())
+            return;
+    }
+    LoadImpl(apFile);
+}
+
+void BGSCharacterTint::Template::Mask::LoadImpl(TESFile *apFile) {
+    if (apFile->GetTESChunk() == TTET_ID) {
+        char ctexture[260];
+        apFile->GetChunkData(ctexture);
+        cMaskTextureName << ctexture;
+        if (apFile->NextChunk() && apFile->GetTESChunk() == TTEB_ID) {
+            unsigned int uiop = 0;
+            apFile->GetChunkData(&uiop, 4);
+            eBlendOp = static_cast<BlendOp>(uiop >= 5 ? 0 : uiop);
+            apFile->NextChunk();
+        }
+    }
+}
+
+namespace BGSCharacterTint { namespace Template {
 
 void Palette::RemoveNullColorValues() {
     ColorValuesA.ConditionalRemove([](ColorValue &arValue, bool &arRemove) -> BSContainer::ForEachResult {

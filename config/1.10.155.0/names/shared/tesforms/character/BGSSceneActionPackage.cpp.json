@@ -47,7 +47,6 @@
 "?BGSSceneAction_SaveGame@f4m_14059c240@@YAXPEBUSceneActionPackage@1@PEAUSceneWriteBuffer@1@@Z": "?SaveGame@BGSSceneAction@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?BGSScene_IsScenePackageActionActive@f4m_14059c0e0@@YAEPEAX0PEAUObject4@1@@Z": "?IsScenePackageActionActive@BGSScene@@QEAA_NPEAVTESPackage@@PEAVActor@@@Z",
 "?BSPointerHandleManagerInterface_GetSmartPointer@f4m_14059c0e0@@YAPEAXPEAX0@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"?CalculateCurrentScenePackage@BGSSceneActionPackage@f4m_14059c370@@QEAAXPEAVBGSScene@2@PEAVActor@2@@Z": "?CalculateCurrentScenePackage@BGSSceneActionPackage@@QEAAXPEAVBGSScene@@PEAVActor@@@Z",
 "?ClearCurrentDataforProcess@AIProcess@f4m_14059c430@@QEAAXPEAVActor@2@@Z": "?ClearCurrentDataforProcess@AIProcess@@QEAAXPEAVActor@@@Z",
 "?EndInterruptPackage@Actor@f4m_14059c430@@QEAAX_N@Z": "?EndInterruptPackage@Actor@@QEAAX_N@Z",
 "?GetFile@TESForm@f4m_14059bb30@@QEAAPEAVTESFile@2@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",

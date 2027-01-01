@@ -42,7 +42,6 @@
 "?hkbNode_ctor@f4m_1418d3e00@@YAXPEAUHkbTransitionEffect_1418d3e00@1@@Z": "??0hkbNode@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkbTransitionEffect_applySelfTransitionMode@f4m_1418d3c60@@YAXPEAE00H@Z": "?applySelfTransitionMode@hkbTransitionEffect@@IEAAXAEBVhkbContext@@PEAVhkbGenerator@@W4SelfTransitionMode@1@@Z",
 "?hkbTransitionEffect_ctor@f4m_1418d3e00@@YAPEAUHkbTransitionEffect_1418d3e00@1@PEAU21@@Z": "??0hkbTransitionEffect@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?setTransitionGenerator@hkbGeneratorTransitionEffect@f4m_1418d3200@@QEAAXPEAVhkbGenerator@2@@Z": "?setTransitionGenerator@hkbGeneratorTransitionEffect@@QEAAXPEAVhkbGenerator@@@Z",
 "DAT_142dc2218": "??_7hkbGenerator@@6B@",
 "DAT_142dd1448": "??_7hkbTransitionEffect@@6B@",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

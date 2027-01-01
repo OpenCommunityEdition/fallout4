@@ -44,26 +44,6 @@ extern "C" Cls_1426fd2f0* BoundScript_SimpleValue_ctor(Cls_1426fd2f0* self, uint
 }
 }   // namespace f4m_1426fd2f0
 
-// @f4 0x1426fd5e0
-// BSScript::BoundScript::SimpleValue::operator=   bsscriptboundscript.cpp:216
-namespace f4m_1426fd5f0 {
-void BoundScript_SimpleValue_ctor_2(void*, void*);
-void BoundScript_SimpleValue_DestructValue(void*, void*);
-
-void* BoundScript_SimpleValue_op_assign(void* apArg1, void* apArg2)
-{
-    if (apArg2 != apArg1)
-    {
-        BoundScript_SimpleValue_DestructValue(apArg1, apArg2);
-        if (apArg1 != 0)
-        {
-            BoundScript_SimpleValue_ctor_2(apArg1, apArg2);
-        }
-    }
-    return apArg1;
-}
-}   // namespace f4m_1426fd5f0
-
 // @f4 0x1426fd670
 // BSScript::BoundScript::SimpleValue::FromNone   bsscriptboundscript.cpp:246
 namespace f4m_1426fd680 {
@@ -1083,22 +1063,6 @@ int32_t BSScript_MergedBoundScript_GetDiffType(Container* object)
 }
 }   // namespace f4m_1426ff600
 
-// @f4 0x1426ff650
-// BSScript::MergedBoundScript::GetProperties   bsscriptboundscript.cpp:1000
-namespace f4m_1426ff660 {
-struct Object_1426ff660 {
-    void* first;   // 00
-    void* second;  // 08
-};
-void BSScript_MergeScripts(void* first, void* second, void* argument);
-
-// Calls BSScript_MergeScripts with the object's two pointers and the argument.
-void BSScript_MergedBoundScript_GetProperties(Object_1426ff660* object, void* argument)
-{
-    BSScript_MergeScripts(object->first, object->second, argument);
-}
-}   // namespace f4m_1426ff660
-
 // @f4 0x1426ff670
 // BSScript::MergedBoundScript::GetPropertyCount   bsscriptboundscript.cpp:1007
 namespace f4m_1426ff680 {
@@ -1232,27 +1196,6 @@ uint32_t CountScriptEntryMatches(const ScriptEntryTables* tables)
     return count;
 }
 }   // namespace f4m_1426ff680
-
-// @f4 0x1426ff880
-// BSScript::MergedBoundScript::GetMaxPropertyCount   bsscriptboundscript.cpp:1025
-namespace f4m_1426ff890 {
-struct Part_1426ff890 {
-    char pad00[0x10];
-    uint32_t bits;  // 10
-};
-struct Pair_1426ff890 {
-    Part_1426ff890* first;
-    Part_1426ff890* second;
-};
-
-// The combined size in bytes (bits / 8) of both parts.
-uint32_t BSScript_MergedBoundScript_GetMaxPropertyCount(const Pair_1426ff890* pair)
-{
-    uint32_t first = pair->first ? pair->first->bits >> 3 : 0;
-    uint32_t second = pair->second ? pair->second->bits >> 3 : 0;
-    return second + first;
-}
-}   // namespace f4m_1426ff890
 
 // @f4 0x1426ffc90
 // <lambda_ed52ef639a81ab429eb20fc90f4a2884>::operator()   bsscriptboundscript.cpp:420

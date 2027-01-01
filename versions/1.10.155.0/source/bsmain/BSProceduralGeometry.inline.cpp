@@ -5,6 +5,7 @@ namespace BSProceduralGeometry { namespace Lightning { class __declspec(dllexpor
 class __declspec(dllexport) BSShaderProperty;
 
 #include <memory>
+#include <new>
 #include <xmemory0>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -75,3 +76,8 @@ template BSLightingShaderProperty * std::unique_ptr<BSLightingShaderProperty, st
 #ifdef BETAVERSION
 template bool BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>::CopyTo<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator>(BSTArray<BSProceduralGeometry::Lightning::Instance::BranchInfo, BSTArrayHeapAllocator> &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSProceduralGeometry::Lightning::Instance::BranchInfo(); }
+#pragma inline_depth()

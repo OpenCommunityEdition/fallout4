@@ -1855,63 +1855,6 @@ int hkbLuaBase::hklua_hkbSetVariable(hkbInternal::lua_State* L)
 }
 }   // namespace f4m_1419f9dc0
 
-// @f4 0x1419fa630
-// hkbLuaBase::hklua_hkbAssignNullDockingTarget   hkbluabase.cpp:2122
-namespace f4m_1419fa640 {
-// src: PC_PDB_2019 0x1419fa640 (hkbLuaBase::hklua_hkbAssignNullDockingTarget,
-// Havok/Behavior/Behavior/Generator/Script/Lua/hkbLuaBase.cpp)
-// Lua binding: clears the docking target of the current character's controller driver.
-
-namespace hkbInternal
-{
-    struct lua_State;
-}
-
-class hkbContext;
-
-// src: Havok (hkbCharacterControllerDriver, reduced)
-class hkbCharacterControllerDriver : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkReferencedObject> m_dockingTarget;   // 10 (reasoned name, from the error text)
-};
-
-// src: Havok (hkbCharacter, reduced)
-class hkbCharacter : public hkReferencedObject
-{
-public:
-    char m_unk10[0x68 - 0x10];
-    hkbCharacterControllerDriver* m_characterControllerDriver;   // 68
-};
-
-// src: PC_PDB_2019 (hkbLuaBase)
-class hkbLuaBase
-{
-public:
-    class LuaOptions;
-
-private:
-    static int hklua_hkbAssignNullDockingTarget(hkbInternal::lua_State* L);
-
-    static int hklua_error(hkbInternal::lua_State* L, bool condition, const char* format, ...);
-    static const LuaOptions* getOptions(hkbInternal::lua_State* L);
-    static const hkbCharacter* accessCharacter(hkbInternal::lua_State* L, const hkbContext* context);
-};
-
-// hkbLuaBase::accessBehavior overload taking the options (src: PC_PDB_2019); the shared map binds this address under
-// another overload's signature.
-const hkbContext* hkbLuaBase_accessContext(hkbInternal::lua_State* L, const hkbLuaBase::LuaOptions* options);
-
-int hkbLuaBase::hklua_hkbAssignNullDockingTarget(hkbInternal::lua_State* L)
-{
-    const hkbCharacter* character = accessCharacter(L, hkbLuaBase_accessContext(L, getOptions(L)));
-    hklua_error(L, character->m_characterControllerDriver != 0,
-        "Cannot set the docking target of a character that doesn't support a character controller.");
-    character->m_characterControllerDriver->m_dockingTarget = 0;
-    return 0;
-}
-}   // namespace f4m_1419fa640
-
 // @f4 0x1419fab30
 // hkbLuaBase::precompileFileContents   hkbluabase.cpp:490
 namespace f4m_1419fab40 {

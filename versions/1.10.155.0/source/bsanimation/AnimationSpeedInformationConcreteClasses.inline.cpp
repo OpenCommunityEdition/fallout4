@@ -4,6 +4,7 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Animatio
 namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) GraphSpeedInput; }
 namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) RequestedSpeed; }
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/animationspeedinformationconcreteclasses.h"
 #include "bsanimation/bsspeedsampledata.h"
@@ -170,3 +171,8 @@ template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmart
 template BSTArrayConstIterator<BSTTuple<float, float>> BSTArray<BSTTuple<float, float>, BSScrapArrayAllocator>::end() const;
 template BSTArrayConstIterator<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::end() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, float a0) { ::new (p) AnimationSpeedInformationTypes::AnimationStateAdjustment::Variable(a0); }
+#pragma inline_depth()

@@ -5,9 +5,11 @@
 #include "bsaudio/bsgamesound.h"
 #include "bsaudio/bsireverbtype.h"
 #include "bsaudio/bsisoundcategory.h"
+#include "bsaudio/bsisounddescriptor.h"
 #include "bsaudio/bsisoundoutputmodel.h"
 #include "bsaudio/bsmultisound.h"
 #include "bsaudio/bsnullimplaudio.h"
+#include "bsaudio/bssoundhandle.h"
 #include "bsaudio/bssoundinfo.h"
 #include "bsaudio/bssoundmessage.h"
 #include "bsaudio/bssoundmessagecontainers.h"
@@ -21,10 +23,17 @@
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/bsutilities.h"
 #include "bssystem/bstcreatefactory.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bsaudio/bsaudiodebugdata.h"
+#include "bscore/bsassert.h"
+#include "bsmain/setting.h"
+#include "bsmain/xinisetting.h"
+#endif
 
 namespace { extern BSAudio *_tPlatformInstanceS; }
 namespace BSAudioAPIInitializer {
@@ -41,6 +50,22 @@ volatile unsigned int uiRequestedKBytes = 0;
 volatile unsigned int uiNextID = 0;
 void OverrideCacheValues(const BSGameSound &arSourceSound, BSGameSound &arCacheSound);
 }
+
+#ifdef BETAVERSION
+namespace AudioLog { extern SettingT<INISettingCollection> bAudioLoggingEnabled; }
+#undef BS_FILE
+#define BS_FILE "BSAudioManager.cpp"
+#endif
+
+namespace AudioLog {
+
+#ifdef BETAVERSION
+bool QEnabled() {
+    return bAudioLoggingEnabled.Bool();
+}
+#endif
+
+}  // namespace AudioLog
 
 namespace {
 
@@ -529,6 +554,10 @@ void BSAudioManager::SetBeamEnd(unsigned int auiSoundID, const NiPoint3 &arPos) 
     ComposeMessage(MSET_BEAM_END, auiSoundID, 0, 0, 0, arPos);
 }
 
+void BSAudioManager::SetCompletionCallback(unsigned int auiSoundID, void (*apfnCallback)(void *, bool), void *apSoundContext) {
+    ComposeMessage(MSET_COMPLETION_CALLBACK, auiSoundID, reinterpret_cast<__int64>(apSoundContext), apfnCallback, 0, NiPoint3::ZERO);
+}
+
 void BSAudioManager::SetSoundCategory(unsigned int auiSoundID, const BSISoundCategory *apCategory, unsigned short ausTransitionOver) {
     if (apCategory)
         ComposeMessage(MSET_CATEGORY, auiSoundID, ausTransitionOver, const_cast<BSISoundCategory *>(apCategory), 0, NiPoint3::ZERO);
@@ -537,6 +566,14 @@ void BSAudioManager::SetSoundCategory(unsigned int auiSoundID, const BSISoundCat
 void BSAudioManager::SetSoundOutputModel(unsigned int auiSoundID, const BSISoundOutputModel *apOutputModel) {
     if (apOutputModel)
         ComposeMessage(MSET_OUTPUT_MODEL, auiSoundID, 0, const_cast<BSISoundOutputModel *>(apOutputModel), 0, NiPoint3::ZERO);
+}
+
+void BSAudioManager::Precache(const char *apToCache, float afDistance, unsigned int auiFlags) {
+    AutoMemContext tempMemContext(MC_AUDIO_SOUND, false, __FILE__, __LINE__);
+    const BSISoundDescriptor *pdescriptor = 0;
+    bool bResult = AudioCallbacks.pfnNameCallback && AudioCallbacks.pfnNameCallback(apToCache, pdescriptor) && pdescriptor;
+    if (bResult)
+        PrecacheDescriptor(*pdescriptor, afDistance, auiFlags, 0);
 }
 
 void BSAudioManager::PositionListener(const NiPoint3 &arNewPosition) {
@@ -585,11 +622,60 @@ void BSAudioManager::MasterVolumeChangedSinkRegistrar(bool aAdd, BSTEventSink<BS
 
 namespace {
 
+bool IsPossibleMultiMessage(SOUND_MSG aeMsg) {
+    bool bretval = false;
+    switch (aeMsg) {
+    case MMUTE:
+    case MPLAY:
+    case MPAUSE:
+    case MUNPAUSE:
+    case MSTOP:
+    case MPLAY_AFTER:
+    case MSET_VOLUME:
+    case MFADE_VOLUME:
+    case MSET_FREQUENCY:
+    case MSET_FREQUENCY_VARIANCE:
+    case MFADE_TO:
+    case MSET_POS:
+    case MSET_BEAM_END:
+    case MSET_STATIC_ATTENUATION:
+    case MRELEASE_SOUND_ID:
+    case MREGISTER_MOVING_SOUND:
+    case MUNREGISTER_MOVING_SOUND:
+    case MSEEK:
+    case MSET_AT_LISTENER:
+    case MSET_PRIORITY:
+    case MSET_CATEGORY:
+    case MSET_OUTPUT_MODEL:
+    case MSET_EFFECT_CHAIN:
+    case MSET_REVERB_INDEX:
+        bretval = true;
+        break;
+    default:
+        break;
+    }
+    return bretval;
+}
+
 bool GetSkipsOPMOverride(BSGameSound &arSound) {
     return arSound.QCategory() && arSound.QCategory()->GetSkipOPMOverrides();
 }
 
 }  // namespace
+
+void BSAudioManager::GetSoundHandleByName(BSSoundHandle &arHandle, const char *apSoundName, float afDistance,
+    unsigned int auiUsageFlags, BSISoundDescriptor::ExtraResolutionData *apData) {
+    const BSISoundDescriptor *pdescriptor;
+    bool (*pfncallback)(const char *, const BSISoundDescriptor *&) = AudioCallbacks.pfnNameCallback;
+    pdescriptor = 0;
+    if (pfncallback) {
+        if (pfncallback(apSoundName, pdescriptor)) {
+            GetSoundHandle(arHandle, *pdescriptor, afDistance, auiUsageFlags, apData);
+            return;
+        }
+    }
+    arHandle.Clear();
+}
 
 void BSAudioManager::SetAudioCacheSize(unsigned int auiNewSize) {
     if (auiNewSize == 0) {
@@ -615,6 +701,22 @@ void BSAudioManager::SetCacheEnabled(bool abEnableCache) {
 bool BSAudioManager::GetCacheEnabled() const {
     return ((uiStateFlags >> 3) & 1) != 0;
 }
+
+#ifdef BETAVERSION
+bool BSAudioManager::QDebugDataReady() {
+    return pDebugData && pDebugData->QReady();
+}
+
+BSAudioDebugData &BSAudioManager::QDebugData() {
+    BSASSERT(3849, pDebugData != 0, "BSAudioManager::QDebugData() called without checking QDebugDataReady() first.");
+    return *pDebugData;
+}
+
+void BSAudioManager::ResetDebugData() {
+    if (pDebugData)
+        pDebugData->Reset();
+}
+#endif
 
 namespace {
 

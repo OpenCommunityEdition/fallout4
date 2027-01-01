@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSTransform.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -21,3 +22,8 @@ template char const * ConcreteFormFactory<BGSTransform, 7>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSTransform, 7, 112, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSTransform, 7, 112, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSTransform, 7, 112, 4>::GetObjectType() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSTransform::TransformData(); }
+#pragma inline_depth()

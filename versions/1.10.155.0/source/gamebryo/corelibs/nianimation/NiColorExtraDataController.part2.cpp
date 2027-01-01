@@ -8,53 +8,6 @@
 #include <xmmintrin.h>
 #include <type_traits>
 
-// @f4 0x141c39d60
-// NiColorExtraDataController::CreateClone   nicolorextradatacontroller.cpp:110
-namespace f4m_141c39d70 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_142e21c28[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiExtraDataController_ctor(void* mem);
-void NiExtraDataController_CopyMembers(void* self, void* prop, void* arg);
-}
-
-struct _141c39d70_Tls {
-    uint32_t prev;
-    _141c39d70_Tls(uint32_t v) : prev(etMemContextS) {
-        etMemContextS = v;
-    }
-    ~_141c39d70_Tls() {
-        etMemContextS = prev;
-    }
-};
-
-struct _141c39d70_Obj {
-    void* vtbl;
-};
-
-// Allocates a property under guarded TLS mode and attaches it to the target object.
-// src: RTTI
-void* CreateGuardedProperty_141c39d70(void* self, void* arg) {
-    _141c39d70_Tls guard(0x74);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _141c39d70_Obj* obj = (_141c39d70_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x60, 0, false);
-    if (obj) {
-        NiExtraDataController_ctor(obj);
-        obj->vtbl = DAT_142e21c28;
-    } else {
-        obj = 0;
-    }
-    NiExtraDataController_CopyMembers(self, obj, arg);
-    return obj;
-}
-}   // namespace f4m_141c39d70
-
 // @f4 0x141c39e90
 // NiColorExtraDataController::CreateObject   nicolorextradatacontroller.cpp:122
 namespace f4m_141c39ea0 {

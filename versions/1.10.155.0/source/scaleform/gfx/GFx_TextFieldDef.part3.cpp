@@ -51,53 +51,6 @@ Clipboard* Clipboard::GFx_Clipboard_ctor()
 }
 }   // namespace f4m_1422f7370
 
-// @f4 0x1422f73a0
-// Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry   gfx_loader.h:1067
-namespace f4m_1422f73b0 {
-// src: PC_PDB_2019 0x1422f73b0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-namespace Scaleform { namespace GFx { namespace TextKeyMap { enum KeyAction : int; } } }
-namespace Scaleform { namespace GFx { namespace TextKeyMap { enum KeyState : int; } } }
-
-struct Scaleform_GFx_TextKeyMap_KeyAction
-{
-    Scaleform_GFx_TextKeyMap_KeyAction(uint32_t aunk00) : unk00(aunk00) {}
-
-    uint32_t unk00;   // 00
-};
-
-struct Scaleform_GFx_TextKeyMap_KeyState
-{
-    Scaleform_GFx_TextKeyMap_KeyState(uint32_t aunk00) : unk00(aunk00) {}
-
-    uint32_t unk00;   // 00
-};
-
-namespace Scaleform {
-namespace GFx {
-namespace TextKeyMap {
-class KeyMapEntry
-{
-public:
-    KeyMapEntry(Scaleform::GFx::TextKeyMap::KeyAction, unsigned int, unsigned char, Scaleform::GFx::TextKeyMap::KeyState);
-
-    Scaleform_GFx_TextKeyMap_KeyAction Action;   // 00 Scaleform::GFx::TextKeyMap::KeyAction
-    unsigned int KeyCode;   // 04
-    unsigned int SpecKeysPressed;   // 08
-    Scaleform_GFx_TextKeyMap_KeyState mState;   // 0C Scaleform::GFx::TextKeyMap::KeyState
-};
-}
-}
-}
-
-
-Scaleform::GFx::TextKeyMap::KeyMapEntry::KeyMapEntry(Scaleform::GFx::TextKeyMap::KeyAction ka, unsigned int kc, unsigned char specKeys, Scaleform::GFx::TextKeyMap::KeyState ks)
-    : Action((uint32_t)ka), KeyCode((unsigned int)kc), SpecKeysPressed((unsigned int)specKeys), mState((uint32_t)ks)
-{
-}
-}   // namespace f4m_1422f73b0
-
 // @f4 0x1422f73d0
 // Scaleform::GFx::TextFieldDef::TextFieldDef   gfx_textfielddef.cpp:45
 namespace f4m_1422f73e0 {

@@ -198,36 +198,6 @@ void HUDFloatingQuestMarkers::SetColor()
 }
 }   // namespace f4m_140a36db0
 
-// @f4 0x140a37510
-// HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerDataInvalid   hudfloatingquestmarkers.cpp:67
-namespace f4m_140a37520 {
-// src: reasoned name. A temporary view of a display object, built from a member (0x1d0 bytes on the stack).
-struct DisplayObjectView {
-    char unk[0x1d0];
-};
-
-void BSGFxDisplayObjectScopedUpdate_ctor(DisplayObjectView* view, void* member);  // builds the view
-void BSGFxDisplayObjectScopedUpdate_dtor(DisplayObjectView* view);                // destroys it
-
-void BSGFxDisplayObjectScopedUpdate_SetAlpha(DisplayObjectView* view, float alpha);  // sets its alpha
-
-// src: reasoned name. A display object with a fade counter at +0xd4.
-struct FadedDisplay {
-    char unk000[0xd4];
-    uint32_t fadeTicks;  // D4
-};
-
-// src: reasoned name. Resets the fade and makes the display fully transparent through a temporary view.
-void HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid(FadedDisplay* display)
-{
-    display->fadeTicks = 0;
-    DisplayObjectView view;
-    BSGFxDisplayObjectScopedUpdate_ctor(&view, display);
-    BSGFxDisplayObjectScopedUpdate_SetAlpha(&view, 0.0f);
-    BSGFxDisplayObjectScopedUpdate_dtor(&view);
-}
-}   // namespace f4m_140a37520
-
 // @f4 0x140a37880
 // BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker,std::default_delete<HUDFloatingQuestMarkers::QuestMarker> >,BSTArrayHeapAllocator>,BSGFxDisplayObject::Displa   bsgfxdisplayobject.h:72
 namespace f4m_140a37890 {

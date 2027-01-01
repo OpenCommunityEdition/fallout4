@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStaticCollection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSMeshCombiner;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) hkQuaternionf;
@@ -10,7 +11,10 @@ class __declspec(dllexport) bhkNPCollisionObject;
 class __declspec(dllexport) NiCloningProcess;
 
 #include <functional>
+#include <new>
 #include <xtr1common>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bscrc32.h"
@@ -22,25 +26,32 @@ class __declspec(dllexport) NiCloningProcess;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bshavok/bhkcollisionfilterdefs.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkphysicssystem.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrycache.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourceid.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
 #include "bsshader/bsmeshcombiner.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/string/hkstringptr.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
@@ -99,6 +110,8 @@ template COL_LAYER && std::move<COL_LAYER &>(COL_LAYER &);
 template void hkHalf::set<1>(float const &);
 template void hkHalf::setReal<1>(float const &);
 template BSAutoQueuedResourceCollection<QueuedBGSStaticCollection>::BSAutoQueuedResourceCollection(IO_TASK_PRIORITY, QueuedFile *);
+template BSSimpleList<BGSStaticCollection::REF_COL_DATA>::BSSimpleList(BGSStaticCollection::REF_COL_DATA const &);
+template BSSimpleList<BGSStaticCollection::REF_COL_DATA>::BSSimpleList();
 template BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -130,6 +143,7 @@ template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Pa
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSAutoQueuedResourceCollection<QueuedBGSStaticCollection>::~BSAutoQueuedResourceCollection();
+template BSSimpleList<BGSStaticCollection::REF_COL_DATA>::~BSSimpleList();
 template BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BSMeshCombiner::ShapeEntry, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::~BSTArray();
@@ -182,6 +196,7 @@ template unsigned int BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrap
 template unsigned int BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaScrapAlloc, 32>::Add(NiPointer<NiAVObject> const &);
 template unsigned int BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Add(NiPointer<NiNode> const &);
 template unsigned int BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::Add(COL_LAYER &&);
+template void BSSimpleList<BGSStaticCollection::REF_COL_DATA>::AddHead(BGSStaticCollection::REF_COL_DATA const &, BSSimpleList<BGSStaticCollection::REF_COL_DATA> * (*)(BGSStaticCollection::REF_COL_DATA, void *), void *);
 template unsigned int BSTArray<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>>, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject *, BSSimpleList<BGSStaticCollection::REF_COL_DATA> *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
@@ -267,6 +282,8 @@ template bool std::_Func_class<void, TESBoundObject *, BGSStaticCollection::REF_
 template void std::_Func_class<void, TESBoundObject *, BGSStaticCollection::REF_COL_DATA const &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 template BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiPointer<NiNode>, BSTObjectArenaScrapAlloc, 32>::end() const;
+template struct Emit<__int64 (*)(const void *, const void *), &hkGetByteOffset>;
+template struct Emit<int (*)(const void *, const void *), &hkGetByteOffsetInt>;
 template hkBool hkArrayBase<hknpBodyCinfo>::isEmpty() const;
 template hkBool hkLocalArray<hknpBodyCinfo>::wasReallocated() const;
 
@@ -276,3 +293,9 @@ template bool BSTSmartPointer<BGSStaticCollection::RootFacade::HandleArray, ::BS
 template void BSTObjectArena<COL_LAYER, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template TESForm * ConcreteFormFactory<BGSStaticCollection, 37>::Create();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0) { ::new (p) BGSStaticCollection::REF_COL_DATA(a0); }
+void EmitCall2(void *p) { ::new (p) BGSStaticCollection::REF_COL_DATA(); }
+#pragma inline_depth()

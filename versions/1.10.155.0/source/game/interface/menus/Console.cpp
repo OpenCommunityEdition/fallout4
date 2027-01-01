@@ -1,5 +1,9 @@
+#include <string.h>
 #include "bscore/bsstring.h"
+#include "bscore/bsstringutilities.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsdevices/bsinputdefines.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/bspointerhandle.h"
@@ -14,7 +18,14 @@
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace BSStringUtilities { bool IsWhitespace(char acTestChar); }
 namespace InterfaceStrings { const BSFixedString &QConsole(); }
+namespace {
+extern BSTArray<ConsoleHotkey> ConsoleHotkeyArray;
+}
+namespace {
+extern BSTArray<ConsoleMacro> ConsoleMacroArray;
+}
 
 namespace {
 
@@ -35,6 +46,25 @@ SettingT<INISettingCollection> sConsoleINIFile("sConsoleINI:Menu", "Fallout4Cons
 SettingT<INISettingCollection> sConsoleDefaultINIFile("sConsoleDefaultINI:Menu", "Fallout4ConsoleDefault.ini");
 SettingT<INISettingCollection> sConsoleNetworkPath("sConsoleNetworkPath:Menu", "\\\\bgs\\f4\\users\\");
 SettingT<INISettingCollection> bUseConsoleHotkeys("bUseConsoleHotkeys:Menu", false);
+
+bool GetNextWord(const char *&arpInput, char *apOutput, const char *apDelimiters, const char *apEnd, bool abSkipWhitespace) {
+    while (abSkipWhitespace && BSStringUtilities::IsWhitespace(*arpInput))
+        ++arpInput;
+    const char *pend = static_cast<const char *>(strpbrk(arpInput, apDelimiters));
+    if (apEnd && (apEnd < pend || !pend))
+        pend = apEnd;
+    int ilength;
+    if (pend)
+        ilength = pend - arpInput;
+    else
+        ilength = BSstrlen(arpInput);
+    int count = ilength > 1023 ? 1023 : ilength < 0 ? 0 : ilength;
+    __int64 n = count;
+    BSstrncpy(apOutput, arpInput, n);
+    apOutput[n] = '\0';
+    arpInput = pend ? &pend[1] : &arpInput[n];
+    return pend || count > 0;
+}
 
 ConsoleMacro::ConsoleMacro() : iArgumentCount(0), iLineCount(0) {}
 
@@ -92,7 +122,27 @@ bool ConsoleHotkey::QDefault() const {
     return bDefault;
 }
 
+ConsoleHotkeyManager::ConsoleHotkeyManager() {}
+
 ConsoleHotkeyManager::~ConsoleHotkeyManager() {}
+
+unsigned int FindMacro(const char *apMacro) {
+    return Find(ConsoleMacroArray, apMacro, 0, [](const ConsoleMacro &arMacro, const char *apMacro) {
+        return BSstricmp(arMacro.QMacro(), apMacro) == 0;
+    });
+}
+
+unsigned int FindMacro(const char *apMacro, bool abFindCommands) {
+    return Find(ConsoleMacroArray, apMacro, 0, [&](const ConsoleMacro &arMacro, const char *apMacro) {
+        return (abFindCommands || !arMacro.QCommand()) && BSstricmp(arMacro.QCommand() ? arMacro.QMacro() + 1 : arMacro.QMacro(), apMacro) == 0;
+    });
+}
+
+unsigned int FindHotkey(const char *apHotkey) {
+    return Find(ConsoleHotkeyArray, apHotkey, 0, [](const ConsoleHotkey &arHotkey, const char *apHotkey) {
+        return BSstricmp(arHotkey.QHotkey(), apHotkey) == 0;
+    });
+}
 
 }  // namespace
 

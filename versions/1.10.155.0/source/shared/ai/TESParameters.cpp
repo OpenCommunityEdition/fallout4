@@ -1,8 +1,22 @@
 #include "shared/ai/tesconditionitem.h"
 #include "shared/ai/tesparameters.h"
 #include "shared/tesforms/gameplay/tesscriptshared.h"
+#ifdef BETAVERSION
+#include "bsscript/bsscriptivirtualmachine.h"
+#include "bssystem/bsfixedstring.h"
+#include "shared/ai/tesparameters.local.h"
+#endif
 
 extern SCRIPT_FUNCTION scriptFunctions[819];
+
+namespace {
+
+#ifdef BETAVERSION
+VMConditionalVariableExistsFunc::VMConditionalVariableExistsFunc(BSFixedString &arVarName, BSScript::IVirtualMachine &arVM) : rVM(arVM),
+                                                                 sVarName(arVarName) {}
+#endif
+
+}  // namespace
 
 bool TESParameters::GetParamIsScriptVariable(const FUNCTION_DATA &arFuncData, unsigned int aiParam) {
     if (aiParam < scriptFunctions[arFuncData.iFunction].sParamCount

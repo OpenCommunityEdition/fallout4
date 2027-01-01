@@ -7,6 +7,7 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) DISourceIm
 namespace Scaleform { namespace Render { class __declspec(dllexport) DrawableImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) DICommandQueue; } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
@@ -54,3 +55,8 @@ template void Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render:
 template void Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage>::PushListToBack(Scaleform::List<Scaleform::Render::DIQueuePage, Scaleform::Render::DIQueuePage> &);
 template void Scaleform::ListNode<Scaleform::Render::DIQueuePage>::RemoveNode();
 template struct Emit<void (Scaleform::Render::DICommandQueue::ExecuteCommand::*)(), &Scaleform::Render::DICommandQueue::ExecuteCommand::WaitDoneAndReset>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::DICommandQueue * a0) { ::new (p) Scaleform::Render::DICommandQueue::ExecuteCommand(a0); }
+#pragma inline_depth()

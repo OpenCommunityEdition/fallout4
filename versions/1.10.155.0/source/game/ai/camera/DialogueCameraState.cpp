@@ -139,12 +139,12 @@ void DialogueCameraState::SetCameraTarget(const NiPointer<TESObjectREFR> &arpTar
 
 void DialogueCameraState::SetSpeaker(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
                                      HandleManager> > &arpSpeaker) {
-    spDialogueSpeaker = &*arpSpeaker;
+    spDialogueSpeaker = arpSpeaker;
 }
 
 void DialogueCameraState::SetListener(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,
                                       HandleManager> > &arpListener) {
-    spDialogueListener = &*arpListener;
+    spDialogueListener = arpListener;
 }
 
 void DialogueCameraState::SetPrimary(const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR,

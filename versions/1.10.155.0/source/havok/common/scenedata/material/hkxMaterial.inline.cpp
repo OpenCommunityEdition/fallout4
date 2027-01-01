@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMaterial.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -10,6 +11,7 @@
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/scenedata/material/hkxmaterial.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -43,3 +45,8 @@ template hkxMaterial::Property * hkArray<hkxMaterial::Property, hkContainerHeapA
 template int hkArrayBase<hkxMaterial::Property>::getSize() const;
 template int hkArrayBase<hkxMaterial::TextureStage>::getSize() const;
 template int hkArrayBase<hkRefPtr<hkxMaterial>>::getSize() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkxMaterial::Property(); }
+#pragma inline_depth()

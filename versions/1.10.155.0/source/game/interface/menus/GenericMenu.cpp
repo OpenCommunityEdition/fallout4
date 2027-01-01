@@ -4,11 +4,23 @@
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudmodes.h"
 #include "game/interface/menus/genericmenu.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "scaleform/gfx/gfx_player.h"
+#include "scaleform/kernel/sf_string.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/fileio/tes.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesscriptcompiler.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace UIUtils { void PlayMenuSound(const char *apSoundNameA); }
+#undef BS_FILE
+#define BS_FILE "Interface\\Menus\\GenericMenu.cpp"
 namespace InterfaceStrings { const BSFixedString &QGenericMenu(); }
 extern MEM_CONTEXT etMemContextS;
 namespace InterfaceStrings { const BSFixedString &QPipboyOpeningSequenceMenu(); }
@@ -29,9 +41,42 @@ void GenericMenu::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("PlaySound", 3);
 }
 
+void GenericMenu::Call(const Scaleform::GFx::FunctionHandler::Params &params) {
+    switch (static_cast<int>(reinterpret_cast<unsigned __int64>(params.pUserData))) {
+    case 0:
+        HideGenericMenu();
+        break;
+    case 1:
+        ExecuteCommand(params.pArgs->ToString().ToCStr());
+        break;
+    case 3:
+        if (params.ArgCount == 1 && params.pArgs->IsString())
+            UIUtils::PlayMenuSound(params.pArgs->GetString());
+        break;
+    }
+}
+
 void GenericMenu::PreDisplay() {
     if (bRendersOnGeometry && !bInitGeometry)
         bInitGeometry = true;
+}
+
+void GenericMenu::ExecuteCommand(const char *apCommand) {
+    Script command;
+    command.SetTemporary();
+    command.SetText(apCommand);
+    TESQuest *rax = pScopeQuest;
+    TESObjectREFR *r = spPickRef;
+    ScriptCompiler *rdx = pCompiler;
+    command.SetParentQuest(rax);
+    command.CompileAndRun(rdx, SYSTEM_WINDOW_COMPILER, r);
+}
+
+void GenericMenu::HideGenericMenu() {
+    AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 200);
+    UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QGenericMenu(), UIMT_HIDE);
+    if (operator!=(strAnimClose, BSFixedString::QEmptyString()))
+        pPlayer->NotifyAnimationGraph(strAnimClose);
 }
 
 void GenericMenu::ShowGenericMenu(const char *apFileName, const char *apAnimName) {
@@ -52,7 +97,7 @@ void GenericMenu::ProcessConsoleLog() {
 }
 
 void PipboyOpeningSequenceMenu::HideGenericMenu() {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SYSTEM, true, BS_FILE, 276);
     UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QPipboyOpeningSequenceMenu(), UIMT_HIDE);
 }
 

@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendtransforminterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
@@ -6,6 +9,8 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiBlendTransformInterpolator::NiBlendTransformInterpolator(bool bManagerControlled, float fWeightThreshold,
     unsigned char ucArraySize) : NiBlendInterpolator(bManagerControlled, fWeightThreshold, ucArraySize) {
@@ -32,6 +37,13 @@ bool NiBlendTransformInterpolator::Update(float fTime, NiObjectNET *pkInterpTarg
     }
     m_fLastTime = fTime;
     return bReturnValue;
+}
+
+NiObject *NiBlendTransformInterpolator::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiBlendTransformInterpolator *pBlendTransformInterpolator = new NiBlendTransformInterpolator;
+    NiBlendInterpolator::CopyMembers(pBlendTransformInterpolator, kCloning);
+    return pBlendTransformInterpolator;
 }
 
 void NiBlendTransformInterpolator::CreateCloneInPlace(NiBlendTransformInterpolator *pkClone, NiCloningProcess &kCloning) {

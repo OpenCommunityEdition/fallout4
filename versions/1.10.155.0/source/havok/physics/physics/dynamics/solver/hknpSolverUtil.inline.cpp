@@ -25,6 +25,7 @@ class __declspec(dllexport) hknpCsJacGridSchedulerInfo;
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/grid/hknpgrid.h"
+#include "havok/physics/physics/dynamics/solver/hknpsolverutil.h"
 
 template <class Function, Function pFunction>
 struct Emit {

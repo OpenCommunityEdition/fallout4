@@ -239,7 +239,6 @@
 "?WorkbenchMenuBase_InitParams_ctor@f4m_140bea090@@YAPEAIPEAI@Z": "??0InitParams@WorkbenchMenuBase@@QEAA@XZ",
 "?WorkbenchMenuBase_ModChoiceData_ctor@Record@f4m_140bebbc0@@QEAAPEAU12@AEBU12@@Z": "??0ModChoiceData@WorkbenchMenuBase@@QEAA@AEBU01@@Z",
 "?WorkbenchMenuBase_PlayCraftingUseSound@f4m_140bebe90@@YAXPEAVWorkbenchMenuBase@1@PEAVTESForm@1@_N@Z": "?PlayCraftingUseSound@WorkbenchMenuBase@@QEAAXPEAVTESForm@@_N@Z",
-"?WorkbenchMenuBase_QueueCraftingComponent@f4m_140beb060@@YAXPEAUFUN_140beb060_Owner@1@PEAX@Z": "?QueueCraftingComponent@WorkbenchMenuBase@@QEAAXPEAVTESForm@@@Z",
 "?WorkbenchMenuBase_SetHighlightMode@ModeOwner@f4m_140bec1c0@@QEAAXH@Z": "?SetHighlightMode@WorkbenchMenuBase@@IEAAXW4HighlightMode@1@@Z",
 "?WorkbenchMenuBase_ShouldHandleEvent@f4m_140bea920@@YA_NPEAUWorkbenchMenuBase@1@PEAUInputEvent@1@@Z": "?ShouldHandleEvent@WorkbenchMenuBase@@UEAA_NPEBVInputEvent@@@Z",
 "?WorkbenchMenuBase_ShutdownMenu@f4m_140bea2d0@@YAPEAXPEAUWorkbenchMenuBase@1@@Z": "?ShutdownMenu@WorkbenchMenuBase@@QEAAXXZ",

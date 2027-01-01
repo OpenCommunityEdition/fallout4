@@ -1,12 +1,17 @@
+#include <string.h>
 #include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/newoverloads.inl"
 #include "bsmain/setting.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/formcomponents/baseformcomponent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/spellitem.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/bgsperk.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/objects/tesobjectbook.h"
 #include "shared/tesforms/objects/tesobjectbook.local.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -33,6 +38,12 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 }  // namespace BooksRead
+
+void TESObjectBOOK::InitializeData() {
+    ourMemset(&Data, 0, 24);
+    pInventoryModel = 0;
+    TESForm::InitializeData();
+}
 
 void TESObjectBOOK::ClearData() {
     TESForm::ClearData();
@@ -76,3 +87,7 @@ bool CanActorValueBeAdvanced(const ActorValueInfo *apAv) {
 }
 
 }  // namespace
+
+BGSKeyword *TESObjectBOOK::GetDefaultKeyword() const {
+    return static_cast<BGSKeyword *>(BGSDefaultObjectManager::GetDefaultObject(DO_TYPEKEY_BOOK));
+}

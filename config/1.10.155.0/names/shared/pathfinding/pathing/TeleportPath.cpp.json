@@ -10,7 +10,6 @@
 "?Add@ParentSpaceNodeArray@f4m_140780530@@QEAAIAEBUParentSpaceNode@2@@Z": "?Add@?$BSTArray@UParentSpaceNode@@VBSTArrayHeapAllocator@@@@QEAAIAEBUParentSpaceNode@@@Z",
 "?SetSize@?$BSTArray@UTeleportLink@f4m_140780690@@VBSTArrayHeapAllocator@@@f4m_140780690@@QEAA_NI@Z": "?SetSize@?$BSTArray@UTeleportLink@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
 "?SetSize@ParentSpaceNodeArray@f4m_140780530@@QEAA_NI@Z": "?SetSize@?$BSTArray@UParentSpaceNode@@VBSTArrayHeapAllocator@@@@QEAA_NI@Z",
-"?TeleportPath_Clear@Object_140780110@f4m_140780110@@QEAAXXZ": "?Clear@TeleportPath@@QEAAXXZ",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArrayHeapAllocator_ctor": "??0BSTArrayHeapAllocator@@QEAA@XZ",
 "BSTArray_CopyTo": "??$CopyTo@UParentSpaceNode@@VBSTArrayHeapAllocator@@@?$BSTArray@UParentSpaceNode@@VBSTArrayHeapAllocator@@@@QEBA_NAEAV0@@Z",

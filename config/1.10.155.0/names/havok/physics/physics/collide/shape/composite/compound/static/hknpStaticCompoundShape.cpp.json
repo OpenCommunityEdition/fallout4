@@ -11,10 +11,5 @@
 "?hkMemoryRouter_s_memoryRouter@f4m_141e14020@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?pack@hkCompressedMassProperties@f4m_141e14020@@QEAAXAEBUhkDiagonalizedMassProperties@2@@Z": "?pack@hkCompressedMassProperties@@QEAAXAEBUhkDiagonalizedMassProperties@@@Z",
 "?updateAabb@hknpStaticCompoundShape@f4m_141e14020@@UEAA_NXZ": "?updateAabb@hknpStaticCompoundShape@@UEAA_NXZ"
-},
-"3": {
-"?DAT_142e99da8@f4m_141e141c0@@3PAEA": "??_7hknpStaticCompoundShape@@6B@",
-"?hknpCompoundShape_dtor@f4m_141e141c0@@YAXPEAX@Z": "??1hknpCompoundShape@@MEAA@XZ",
-"?hknpStaticCompoundShape_dtor@f4m_141e141c0@@YAXPEAUObject@1@@Z": "??1hknpStaticCompoundShape@@UEAA@XZ"
 }
 }

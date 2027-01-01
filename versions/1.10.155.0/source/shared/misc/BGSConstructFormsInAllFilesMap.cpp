@@ -1,4 +1,5 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
@@ -49,6 +50,35 @@ int OffsetDataSortFunction(const OffsetData &apData1, const OffsetData &apData2)
     return apData1.iOffset < apData2.iOffset ? -1 : 0;
 }
 
+namespace {
+
+#ifdef BETAVERSION
+VerifyFormsFunctor::VerifyFormsFunctor(BGSConstructedForms *apForms) : pForms(apForms), pMap(0) {}
+#endif
+
+}  // namespace
+
+void BGSConstructedForms::Clear() {
+    unsigned __int64 count = 3;
+    BGSConstructedForms *pConstructedForms = this;
+    do {
+        pConstructedForms->FormsArray[0].Clear(true);
+        pConstructedForms = reinterpret_cast<BGSConstructedForms *>(&pConstructedForms->FormsArray[1]);
+    } while (--count);
+}
+
+void BGSConstructedForms::AddFormData(ConstructFormData &arFormData) {
+    if (arFormData.pForm->IsReference()) {
+        FormsArray[2].Add(arFormData);
+        return;
+    }
+    unsigned char type = arFormData.pForm->GetFormTypeAsChar();
+    if (type == 63 || type == 74)
+        FormsArray[1].Add(arFormData);
+    else
+        FormsArray->Add(arFormData);
+}
+
 bool BGSConstructedForms::FindForm(TESForm *apForm) const {
     return FindForm(apForm->GetFormID());
 }
@@ -61,6 +91,14 @@ ConstructFormsFunctor::~ConstructFormsFunctor() {}
 
 BSContainer::ForEachResult ConstructFormsFunctor::operator()(TESFile *apFile, BGSConstructFormsInFileMap *apMap) const {
     apMap->ConstructForms(apFile->GetThreadSafeFile(0x4000), &rForms);
+    return BSContainer::Continue;
+}
+
+BSContainer::ForEachResult CallInitItem(const ConstructFormData &arFormData) {
+    TESForm *pForm = arFormData.pForm;
+    if (pForm->GetInitialized())
+        return BSContainer::Continue;
+    pForm->InitItem();
     return BSContainer::Continue;
 }
 

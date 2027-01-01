@@ -9,68 +9,6 @@
 #include <float.h>
 #include <locale>
 
-// @f4 0x142557b40
-// GroundPathRayValidator::GroundPathRayValidator   bspathingnodegenerator.cpp:506
-namespace f4m_142557b50 {
-struct Object
-{
-	void** pVtable;
-	unsigned int u8;
-};
-
-struct Source
-{
-	char pad00[0x88];
-	unsigned int u88;
-};
-
-extern void* DAT_1430361f8[];
-
-Object* GroundPathRayValidator_ctor(Object* apThis, Source* apOther)
-{
-	apThis->pVtable = DAT_1430361f8;
-	apThis->u8 = apOther->u88;
-	return apThis;
-}
-}   // namespace f4m_142557b50
-
-// @f4 0x142557b60
-// GroundPathRayValidator::ValidateZDelta   bspathingnodegenerator.cpp:517
-namespace f4m_142557b70 {
-extern float DAT_1438ad1b0;  // default maximum Z step
-
-struct BSPathSmootherPOV
-{
-	uint32_t eType;  // 00
-	float x;         // 04
-	float y;         // 08
-	float z;         // 0C
-};
-
-class GroundPathRayValidator
-{
-public:
-	virtual bool ValidateZDelta(const BSPathSmootherPOV& arParentPOV, const BSPathSmootherPOV& arThisPOV);
-
-	float fMaxZStep;  // 08
-};
-
-// src: PC_PDB_2019 0x142557b70
-bool GroundPathRayValidator::ValidateZDelta(const BSPathSmootherPOV& arParentPOV, const BSPathSmootherPOV& arThisPOV)
-{
-	const float dx = arThisPOV.x - arParentPOV.x;
-	const float dy = arThisPOV.y - arParentPOV.y;
-	const float dz = arThisPOV.z - arParentPOV.z;
-	const float horiz = dy * dy + dx * dx;
-	const float dzSq = dz * dz;
-	const float step = (arThisPOV.eType == 3) ? fMaxZStep : DAT_1438ad1b0;
-	const float slope = horiz * 2.0f * 2.0f;
-	const float stepSq = step * step;
-	const float allowed = (stepSq > slope) ? stepSq : slope;
-	return allowed >= dzSq;
-}
-}   // namespace f4m_142557b70
-
 // @f4 0x142557c40
 // PathSmootherAddNodeForLargeZDeltaFunctor::PathSmootherAddNodeForLargeZDeltaFunctor   bspathingnodegenerator.cpp:254
 namespace f4m_142557c50 {
@@ -1684,37 +1622,6 @@ void* IPathingNodeGenerator::GroundPathPathingNodeGenerator_scalar_deleting_dest
 	return this;
 }
 }   // namespace f4m_14255a7c0
-
-// @f4 0x14255a800
-// GroundPathRayValidator::`scalar deleting destructor'
-namespace f4m_14255a810 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// src: RTTI (ISmoothingRayValidator, vtable slot 0 is its scalar deleting destructor)
-class ISmoothingRayValidator
-{
-public:
-	virtual ~ISmoothingRayValidator() {}
-
-	void* GroundPathRayValidator_scalar_deleting_destructor(unsigned int flags);
-};
-
-void* ISmoothingRayValidator::GroundPathRayValidator_scalar_deleting_destructor(unsigned int flags)
-{
-	this->ISmoothingRayValidator::~ISmoothingRayValidator();
-	if (flags & 1) {
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-	}
-	return this;
-}
-}   // namespace f4m_14255a810
 
 // @f4 0x14255a8f0
 // WaterPathPathingNodeGenerator::`scalar deleting destructor'

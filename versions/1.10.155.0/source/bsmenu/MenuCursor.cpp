@@ -15,9 +15,7 @@ SettingT<INISettingCollection> fGamepadCursorDeadzone("fGamepadCursorDeadzone:In
 
 void MenuCursor::RegisterCursor() {
     ++uiRegisteredCursors;
-    if (uiRegisteredCursors != 0)
-        BSUIScaleformData::SendUIScaleformEvent(InterfaceStrings::QTopMenu(),
-            BSGFxEventBuffer::QInstance().GetMouseEvent(Scaleform::GFx::Event::MouseMove, 0, iCursorPosX, iCursorPosY, 0.0f, 0));
+    RefreshCursorPos();
 }
 
 void MenuCursor::SetCursorBounds(int aiMinX, int aiMinY, int aiMaxX, int aiMaxY) {

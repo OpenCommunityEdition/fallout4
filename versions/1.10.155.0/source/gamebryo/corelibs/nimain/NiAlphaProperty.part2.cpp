@@ -11,69 +11,6 @@
 #include "BSSpinLock.h"
 #include "Setting.h"
 
-// @f4 0x141baaf80
-// NiAlphaProperty::CreateClone   nialphaproperty.cpp:29
-namespace f4m_141baaf90 {
-struct MemoryManager;
-struct CloneContext;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
-
-class SceneProperty;
-void NiObjectNET_ctor(SceneProperty* property) throw();
-
-class __declspec(novtable) SceneProperty
-{
-public:
-    SceneProperty() throw() { NiObjectNET_ctor(this); }
-    virtual ~SceneProperty() throw() {}
-    uint32_t referenceCount;
-    const char* name;
-    void* controllers;
-    void* extraData;
-};
-
-struct NiAlphaProperty : SceneProperty
-{
-    struct BlendFlags
-    {
-        uint16_t bits;
-        BlendFlags() : bits(0xec) {}
-    } blendFlags;
-    uint8_t alphaThreshold;
-
-    NiAlphaProperty() throw()
-    {
-        alphaThreshold = 0;
-    }
-
-    NiAlphaProperty* NiAlphaProperty_CreateClone(CloneContext* context) const;
-};
-
-void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, CloneContext* context);
-
-inline void* AllocateProperty(uint32_t size)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-}
-
-NiAlphaProperty* NiAlphaProperty::NiAlphaProperty_CreateClone(CloneContext* context) const
-{
-    NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
-    NiProperty_CopyMembers(this, copy, context);
-    copy->blendFlags.bits = blendFlags.bits;
-    copy->alphaThreshold = alphaThreshold;
-    return copy;
-}
-}   // namespace f4m_141baaf90
-
 // @f4 0x141bab170
 // NiAlphaProperty::IsEqual   nialphaproperty.cpp:79
 namespace f4m_141bab180 {
@@ -179,68 +116,6 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
     return NULL;
 }
 }   // namespace f4m_141bab230
-
-// @f4 0x141bab2e0
-// NiAlphaProperty::_SDMInit   nialphaproperty.cpp:210
-namespace f4m_141bab2f0 {
-// src: PC_PDB_2019 0x141bab2f0 (declaration types; members are read and written at byte offsets)
-
-extern uint64_t NiAlphaProperty_ms_spDefault;
-extern uint8_t DAT_142c5e0f8[];
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_1438cce00[];
-uint8_t* MemoryManager_Allocate(uint8_t*, uint64_t, uint32_t, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
-void NiObjectNET_ctor(uint8_t*);
-
-void NiAlphaProperty_SDMInit()
-{
-    uint8_t* v0;
-    uint8_t* v1;
-    uint8_t* v2;
-    uint8_t* r0;
-    uint64_t t1;
-    int32_t r2;
-    if ((*(uint32_t*)DAT_1438cce00 != 2)) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, DAT_1438cce00);
-    }
-    r0 = MemoryManager_Allocate(DAT_1438cc980, (uint64_t)(0 + 0x30), 0, false);
-    if (((uint64_t)r0 != (uint64_t)0)) {
-        NiObjectNET_ctor(r0);
-        *(uint64_t*)(r0) = (uint64_t)DAT_142c5e0f8;
-        *(uint16_t*)(r0 + 0x28) = (uint16_t)0xec;
-        ((uint8_t*)(r0 + 0x2a))[0] = (uint8_t)0x0;
-        v0 = r0;
-        v1 = (uint8_t*)0xec;
-    } else {
-        v0 = 0;
-        v1 = 0;
-    }
-    t1 = NiAlphaProperty_ms_spDefault;
-    if ((t1 != (uint64_t)v0)) {
-        if (((uint64_t)v0 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)(v0 + 0x8));
-            v2 = v0;
-        } else {
-            v2 = 0;
-        }
-        NiAlphaProperty_ms_spDefault = (uint64_t)v2;
-        if ((t1 != (uint64_t)0)) {
-            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
-            if ((r2 == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
-                return;
-            } else {
-                return;
-            }
-        } else {
-            return;
-        }
-    } else {
-        return;
-    }
-}
-}   // namespace f4m_141bab2f0
 
 // @f4 0x142aeefb0
 // `dynamic initializer for 'NiAlphaProperty::ms_RTTI''   nialphaproperty.cpp:20

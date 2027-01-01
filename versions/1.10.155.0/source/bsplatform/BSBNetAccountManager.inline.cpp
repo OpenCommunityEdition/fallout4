@@ -19,8 +19,10 @@ namespace BSPlatform { class __declspec(dllexport) BSLegalDocument; }
 #include <xrefwrap>
 #include <xtr1common>
 #include <xutility>
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
+#include "bscore/bstarrayalg.inl"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbethesdaplatform.h"
@@ -839,6 +841,7 @@ template void bnet::UniquePtr<bnet::_impl::Vector<bnet::Entitlements::Item>>::sw
 template void bnet::UniquePtr<bnet::AccountLinkingResult>::swap(bnet::UniquePtr<bnet::AccountLinkingResult> &);
 template void bnet::UniquePtr<bnet::AccountResult>::swap(bnet::UniquePtr<bnet::AccountResult> &);
 template void bnet::UniquePtr<bnet::User>::swap(bnet::UniquePtr<bnet::User> &);
+template struct Emit<const char * (bnet::ExternalAccountInfo::*)() const, &bnet::ExternalAccountInfo::GetEmail>;
 
 #ifdef BETAVERSION
 template bool BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>::CopyTo<BSPlatform::BSEntitlement, BSTArrayHeapAllocator>(BSTArray<BSPlatform::BSEntitlement, BSTArrayHeapAllocator> &) const;

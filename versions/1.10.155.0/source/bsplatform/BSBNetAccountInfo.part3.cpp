@@ -10,57 +10,6 @@
 #include <string.h>
 #include "havok_base.h"
 
-// @f4 0x14256bdf0
-// BSPlatform::BSBNetAccountInfo::AcceptLegalDocument   bsbnetaccountinfo.cpp:41
-namespace f4m_14256be00 {
-// The array's allocator functor for the length of one call.
-template <class A> struct FunctorScope_14256be00
-{
-    FunctorScope_14256be00(A* apAllocator) : functor(apAllocator) {}
-    ~FunctorScope_14256be00() { functor.allocator = 0; }
-    BSTArrayAllocatorFunctor<A> functor;
-};
-
-// The element store is reserved while the functor lives; the item is written after it is gone.
-static __forceinline uint32_t Reserve(BSTArrayHeapAllocator* apAllocator, BSTArrayBase* apBase)
-{
-    FunctorScope_14256be00<BSTArrayHeapAllocator> scope(apAllocator);
-    return apBase->AddUninitialized(scope.functor, apAllocator->capacity, 4);
-}
-
-namespace BSPlatform {
-class BSBNetAccountInfo {
-public:
-    void AcceptLegalDocument(int aiDocumentId);
-    char pad0[0x28];
-    typedef struct {
-        void* data;
-        uint32_t capacity;
-        char pad_c[4];
-        BSTArrayBase base;
-    } Array;
-    Array AcceptedLegalDocuments;
-};
-}
-
-// src: PC_PDB_2019 0x14256be00
-void BSPlatform::BSBNetAccountInfo::AcceptLegalDocument(int aiDocumentId)
-{
-    typedef struct { uint32_t v; } I; I i; i.v = 0;
-    typedef struct { uint32_t v; } N; N n; n.v = AcceptedLegalDocuments.base.size;
-    if (n.v != 0) {
-        typedef struct { int* p; } P; P d; d.p = (int*)AcceptedLegalDocuments.data;
-        do { if (d.p[i.v] == aiDocumentId) return; ++i.v; } while (i.v < n.v);
-    }
-    BSPlatform::BSBNetAccountInfo::Array* a = &AcceptedLegalDocuments;
-    BSTArrayHeapAllocator* alloc = (BSTArrayHeapAllocator*)a;
-    uint32_t index = Reserve(alloc, &a->base);
-    if (index == 0xffffffff) return;
-    int* item = (int*)a->data + index;
-    if (item) *item = aiDocumentId;
-}
-}   // namespace f4m_14256be00
-
 // @f4 0x14256be90
 // BSPlatform::BSBNetAccountInfo::Clear   bsbnetaccountinfo.cpp:72
 namespace f4m_14256bea0 {

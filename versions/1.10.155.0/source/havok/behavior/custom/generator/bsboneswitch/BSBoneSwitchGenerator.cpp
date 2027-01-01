@@ -1,13 +1,29 @@
 #include "havok/behavior/behavior/generator/hkbgeneratoroutpututils.h"
 #include "havok/behavior/custom/generator/bsboneswitch/bsboneswitchgeneratorutils.h"
 #include "havok/common/base/container/string/hkstringptr.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
+#include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/custom/generator/bsboneswitch/bsboneswitchgenerator.h"
+#include "havok/source/common/base/container/array/hkarray.h"
+
+BSBoneSwitchGenerator::BSBoneSwitchGenerator() : hkbGenerator(static_cast<hkbNodeType>(17)), m_pDefaultGenerator(0) {
+    m_userData |= FLAG_ACTIVE_ONLY;
+}
 
 void BSBoneSwitchGenerator::activate(const hkbContext &arHkbContext) {
     hkStringPtr kStringPtr;
     isValid(arHkbContext.m_character, kStringPtr);
+}
+
+int BSBoneSwitchGenerator::getMaxNumChildren(int aiValue) {
+    return (m_pDefaultGenerator != 0) + m_ChildrenA.getSize();
+}
+
+hkbNode *BSBoneSwitchGenerator::cloneNode(hkbBehaviorGraph &arHkbBehaviorGraph) const {
+    return new BSBoneSwitchGenerator(*this);
 }
 
 void BSBoneSwitchGenerator::generate(const hkbContext &arHkbContext, const hkbGeneratorOutput **apHkbGeneratorOutput,

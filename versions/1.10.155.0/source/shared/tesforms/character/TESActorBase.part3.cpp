@@ -11,52 +11,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1405a2550
-// TESActorBase::GetSex   tesactorbase.cpp:45
-namespace f4m_1405a2560 {
-// An actor's sex.  src: Fallout 3 twin (SEX)
-enum SEX {
-    SEX_NONE = -1,
-    SEX_MALE = 0,
-    SEX_FEMALE = 1
-};
-
-// A non-player character form: form type at 0x1a, base data flags at 0x70.  src: modding community (F4SE TESNPC)
-class TESNPC {
-public:
-    SEX GetSex();
-
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t formFlags;
-    uint32_t formID;
-    uint16_t inGameFormFlags;
-    uint8_t formType;
-    uint8_t unk1B;
-    uint32_t unk1C;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint8_t actorBaseFlags;
-};
-
-// Female (1) or male (0) for an NPC form (type 0x2d), else none.  src: modding community (F4SE 0.6.23)
-SEX TESNPC::GetSex()
-{
-    if (formType == 0x2D) {
-        return static_cast<SEX>(actorBaseFlags & 1);
-    }
-    return SEX_NONE;
-}
-}   // namespace f4m_1405a2560
-
 // @f4 0x1405a2570
 // TESActorBase::IsAutoCalc   tesactorbase.cpp:56
 namespace f4m_1405a2580 {

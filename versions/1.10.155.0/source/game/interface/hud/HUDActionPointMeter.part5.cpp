@@ -196,27 +196,6 @@ void FaceAnimation::HUDActionPointMeter_SetColor() {
 }
 }   // namespace f4m_140a03900
 
-// @f4 0x140a03a10
-// HUDActionPointMeter::SetPercent   hudactionpointmeter.cpp:79
-namespace f4m_140a03a20 {
-struct ActionPointMeter;
-struct ActionPointSource {
-    void* owner;
-    void* values;
-};
-
-extern ActionPointSource* BSTSingletonImplicit_QInstance(ActionPointMeter*);
-extern float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
-extern void HUDMeter_SetPercent(ActionPointMeter*, bool);
-extern const float DAT_142c4b7a8;
-
-void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
-{
-    bool visible = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_QInstance(meter)->values) >= DAT_142c4b7a8);
-    HUDMeter_SetPercent(meter, visible);
-}
-}   // namespace f4m_140a03a20
-
 // @f4 0x140a04f40
 // HUDActorValueMeterBase::~HUDActorValueMeterBase
 namespace f4m_140a04f50 {

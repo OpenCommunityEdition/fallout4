@@ -234,49 +234,6 @@ void hkReferencedObject::initializeLock()
 }
 }   // namespace f4m_1414ba240
 
-// @f4 0x1414ba2c0
-// hkReferencedObject::deinitializeLock   hkreferencedobject.cpp:105
-namespace f4m_1414ba2d0 {
-extern void* hkSingleton_s_instance;
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void hkReferencedObject_deinitializeLock()
-{
-    if (hkSingleton_s_instance != 0)
-    {
-        HkRemoveReference(hkSingleton_s_instance);
-    }
-    hkSingleton_s_instance = 0;
-}
-}   // namespace f4m_1414ba2d0
-
 // @f4 0x1414ba350
 // finishLoadedObjecthkBaseObject   hkreferencedobject.cpp:12
 namespace f4m_1414ba360 {

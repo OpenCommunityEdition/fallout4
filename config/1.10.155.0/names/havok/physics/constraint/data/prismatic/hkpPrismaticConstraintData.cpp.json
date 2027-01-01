@@ -13,7 +13,6 @@
 "?hkpPrismaticConstraintData_Atoms_ctor_2@f4m_14192f800@@YAPEAUSlotRecord@1@PEAU21@@Z": "??0Atoms@hkpPrismaticConstraintData@@QEAA@XZ",
 "?hkpPrismaticConstraintData_dtor@f4m_14192f170@@YAXPEAUObject@1@@Z": "??1hkpPrismaticConstraintData@@UEAA@XZ",
 "?hkpPrismaticConstraintData_setInBodySpace@f4m_14192f490@@YAXPEAUPrismatic14192f490@1@PEBT__m128@@11111@Z": "?setInBodySpace@hkpPrismaticConstraintData@@QEAAXAEBVhkVector4f@@00000@Z",
-"?hkpPrismaticConstraintData_setMotor@f4m_14192f670@@YAXPEAUObject@1@PEAX@Z": "?setMotor@hkpPrismaticConstraintData@@QEAAXPEAVhkpConstraintMotor@@@Z",
 "?isOrthonormal@hkRotationf@f4m_14192f750@@QEBA_NM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
 "?isValid@hkpPrismaticConstraintData@f4m_14192f750@@UEBA?AUhkBool@2@XZ": "?isValid@hkpPrismaticConstraintData@@UEBA?AVhkBool@@XZ",
 "?setInWorldSpace@hkpPrismaticConstraintData@f4m_14192f1f0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@1@Z": "?setInWorldSpace@hkpPrismaticConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@1@Z",

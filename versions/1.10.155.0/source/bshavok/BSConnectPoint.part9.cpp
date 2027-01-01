@@ -23,34 +23,6 @@
 #include "Setting.h"
 #include <windows.h>
 
-// @f4 0x141d66830
-// BSConnectPoint::Children::LinkObject   bsconnectpoint.cpp:281
-namespace f4m_141d66840 {
-extern "C" void NiExtraData_LinkObject(void* self, void* arg);
-extern "C" void NiStream_GetObjectFromLinkID(void* self);
-
-struct Cls_141d66840 {
-    uint8_t unk00[0x28];
-    uint32_t count;
-};
-
-struct Arg_141d66840 {
-    uint8_t unk00[8];
-    uint32_t type;
-};
-
-extern "C" void BSConnectPoint_Children_LinkObject(Cls_141d66840* self, Arg_141d66840* arg)
-{
-    NiExtraData_LinkObject(self, arg);
-    uint32_t v = arg->type - 0x6a;
-    if (v <= 8) {
-        for (uint32_t i = 0; i < self->count; ++i) {
-            NiStream_GetObjectFromLinkID(arg);
-        }
-    }
-}
-}   // namespace f4m_141d66840
-
 // @f4 0x141d668a0
 // BSConnectPoint::Children::SaveBinary   bsconnectpoint.cpp:311
 namespace f4m_141d668b0 {
@@ -268,90 +240,6 @@ void Children::SaveBinary(NiStream& stream)
 }  // namespace BSConnectPoint
 }   // namespace f4m_141d668b0
 
-// @f4 0x141d66960
-// BSConnectPoint::Children::CreateObject   bsconnectpoint.cpp:342
-namespace f4m_141d66970 {
-extern char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-
-class MemoryManager {
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool aligned);   // 0x141b0efd0
-    static MemoryManager* GetInstance()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return (MemoryManager*)DAT_1438cc980;
-    }
-
-protected:
-    static void UpdateInitState(char* manager, unsigned int* state);                 // 0x141b0f450
-};
-
-class NiObject {
-public:
-    const void* const* vtable;
-    uint64_t unk08;
-};
-
-class NiExtraData : public NiObject {
-public:
-    uint64_t unk10;
-};
-
-struct ChildArray_141d66970 {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-extern BSFixedString BSConnectPoint_Children_TagS;
-extern unsigned int DAT_1458d4178;
-extern BSFixedString DAT_1458d4170;
-extern const void* const DAT_142e3cdf8[];
-extern void QEmptyString_2_destroy_empty();
-
-void NiExtraData_ctor(void* object, const BSFixedString* name);
-void BSFixedString_ctor(BSFixedString* self, const char* text);
-void BSTArrayHeapAllocator_ctor(void* allocator);
-void BSTArrayBase_ctor(void* base);
-void NiExtraData_SetName(NiObject* object, const BSFixedString* name);
-
-class BSConnectPoint {
-public:
-    class Children : public NiExtraData {
-    public:
-        static NiObject* CreateObject();
-
-        ChildArray_141d66970 ChildA;
-        bool bSkinned;
-    };
-};
-
-// src: PC_PDB_2019 0x141d66970
-NiObject* BSConnectPoint::Children::CreateObject()
-{
-    Children* node = (Children*)MemoryManager::GetInstance()->Allocate(sizeof(Children), 0, false);
-    if (node) {
-        NiExtraData_ctor(node, &BSConnectPoint_Children_TagS);
-        node->vtable = DAT_142e3cdf8;
-        ChildArray_141d66970* children = &node->ChildA;
-        BSTArrayHeapAllocator_ctor(&children->allocator);
-        BSTArrayBase_ctor(&children->base);
-        node->bSkinned = false;
-    } else {
-        node = 0;
-    }
-    unsigned int flags = DAT_1458d4178;
-    if (!(flags & 1)) {
-        DAT_1458d4178 = flags | 1;
-        BSFixedString_ctor(&DAT_1458d4170, "");
-        atexit(QEmptyString_2_destroy_empty);
-    }
-    NiExtraData_SetName(node, &DAT_1458d4170);
-    return node;
-}
-}   // namespace f4m_141d66970
-
 // @f4 0x141d66a30
 // BSConnectPoint::Children::Children   bsconnectpoint.cpp:199
 namespace f4m_141d66a40 {
@@ -462,45 +350,6 @@ uint64_t BSConnectPoint_Parent_SaveBinary(uint64_t arg1, uint64_t arg2)
     return callResult7;
 }
 }   // namespace f4m_141d66c80
-
-// @f4 0x141d66cf0
-// BSConnectPoint::Parent::LoadBinary   bsconnectpoint.cpp:716
-namespace f4m_141d66d00 {
-struct BinaryStream {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual __int64 Read(void* dst, unsigned __int64 size);
-    __int64 position;
-};
-struct NiStream {
-    char pad[8]; unsigned int version; char pad2[0x398 - 0xc]; BinaryStream* input;
-    void NiStream_ReadLinkID();
-    void NiStream_LoadCStringAsFixedString(void*);
-};
-struct Part1 { void NiQuaternion_LoadBinary(NiStream*); };
-struct Part2 { void NiPoint3_LoadBinary(NiStream*); };
-struct Obj {
-    char pad[8]; void* link1; void* link2; Part1 a; char pad2[0xf]; Part2 b; char pad3[0xb]; unsigned int value;
-    void BSConnectPoint_Parent_LoadBinary(NiStream* s);
-};
-void Obj::BSConnectPoint_Parent_LoadBinary(NiStream* s) {
-    if (s->version < 0x73) {
-        if (s->version >= 0x6a) s->NiStream_ReadLinkID();
-        s->NiStream_LoadCStringAsFixedString(&link2);
-        a.NiQuaternion_LoadBinary(s);
-        b.NiPoint3_LoadBinary(s);
-        BinaryStream* in = s->input;
-        in->position += in->Read(&value, 4);
-        s->NiStream_LoadCStringAsFixedString(&link1);
-    } else {
-        s->NiStream_LoadCStringAsFixedString(&link1);
-        s->NiStream_LoadCStringAsFixedString(&link2);
-        a.NiQuaternion_LoadBinary(s);
-        b.NiPoint3_LoadBinary(s);
-        BinaryStream* in = s->input;
-        in->position += in->Read(&value, 4);
-    }
-}
-}   // namespace f4m_141d66d00
 
 // @f4 0x141d670a0
 // BSConnectPoint::Parent::FindParent   bsconnectpoint.cpp:759
@@ -1847,51 +1696,6 @@ BSContainer::ForEachResult lambda_41e9f0a51d718a593bea3a839c7dfa1d::operator()(
     return BSContainer::Continue;
 }
 }   // namespace f4m_141d68690
-
-// @f4 0x141d68930
-// BSConnectPoint::`anonymous namespace'::FindRoot   bsconnectpoint.cpp:866
-namespace f4m_141d68940 {
-class NodeVTable
-{
-public:
-    virtual void* unknown000() = 0;
-    virtual void* unknown008() = 0;
-    virtual void* unknown010() = 0;
-    virtual void* unknown018() = 0;
-    virtual void* unknown020() = 0;
-    virtual void* unknown028() = 0;
-    virtual void* unknown030() = 0;
-};
-
-class Node : public NodeVTable
-{
-public:
-    uint8_t unknown008[0x20];
-    Node* next;
-};
-
-void* BSConnectPoint_FindRoot(Node* object)
-{
-    void* result = 0;
-    while (object != 0)
-    {
-        result = object->unknown030();
-        if (result != 0)
-            break;
-        Node* next = object->next;
-        if (next != 0)
-        {
-            object = next;
-            continue;
-        }
-        result = object->unknown020();
-        if (result == 0)
-            continue;
-        break;
-    }
-    return result;
-}
-}   // namespace f4m_141d68940
 
 // @f4 0x141d68a40
 // <lambda_9c565d6033f545bfc5fb666c013cc8fa>::operator()   bsconnectpoint.cpp:1177
@@ -3385,125 +3189,6 @@ bool bhkUtilFunctions_RecalcPhysicsSystem(__int64 a0)
 }
 }   // namespace f4m_141d6a2e0
 
-// @f4 0x141d6a410
-// BSTScatterTableKernel<BSTScatterTableTraits<NiPointer<NiAVObject>,BSFlattenedBoneRef,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<NiPointer<NiAVObject> >,BSTStaticHashMapBase<NiPoi   bstscattertable.h:438
-namespace f4m_141d6a420 {
-struct NiObj_141d6a420 {
-    virtual ~NiObj_141d6a420();
-    virtual void DeleteThis();
-    volatile long refCount;
-};
-
-struct NiPtr_141d6a420 {
-    NiObj_141d6a420* ptr;
-
-    __forceinline NiPtr_141d6a420(const NiPtr_141d6a420& o) : ptr(o.ptr) {
-        NiObj_141d6a420* p = o.ptr;
-        if (p) {
-            _InterlockedIncrement(&p->refCount);
-        }
-        ptr = p;
-    }
-
-    __forceinline NiPtr_141d6a420& operator=(const NiPtr_141d6a420& o) {
-        NiObj_141d6a420* old = ptr;
-        NiObj_141d6a420* p = o.ptr;
-        if (old != p) {
-            if (p) {
-                _InterlockedIncrement(&p->refCount);
-            }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                old->DeleteThis();
-            }
-        }
-        return *this;
-    }
-};
-
-struct BoneRef_141d6a420 {
-    NiPtr_141d6a420 obj;
-    uint32_t idx;
-
-    __forceinline BoneRef_141d6a420(const BoneRef_141d6a420& o) : obj(o.obj), idx(o.idx) {}
-    __forceinline BoneRef_141d6a420& operator=(const BoneRef_141d6a420& o) {
-        obj = o.obj;
-        idx = o.idx;
-        return *this;
-    }
-};
-
-struct ScatterEntry_141d6a420;
-struct ScatterTable_141d6a420;
-
-extern "C" void BSTScatterTableKernel_ConstructEntry(ScatterEntry_141d6a420* dst, ScatterEntry_141d6a420* next, const NiPtr_141d6a420* key, const BoneRef_141d6a420* value);
-extern ScatterEntry_141d6a420* BSTScatterTableKernel_GetNewEntry(ScatterTable_141d6a420* table, ScatterEntry_141d6a420* entries);
-extern void BSCRC32_GenerateCRC(uint32_t* outHash, const void* key, uint32_t seed);
-
-struct ScatterEntry_141d6a420 {
-    NiPtr_141d6a420 key;
-    BoneRef_141d6a420 value;
-    ScatterEntry_141d6a420* next;
-
-    __forceinline ScatterEntry_141d6a420(ScatterEntry_141d6a420* nextEntry, const NiPtr_141d6a420& newKey, const BoneRef_141d6a420& newValue)
-        : key(newKey), value(newValue), next(nextEntry) {}
-};
-
-struct ScatterTable_141d6a420 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_141d6a420* sentinel;
-
-    bool SetAt(ScatterEntry_141d6a420* entries, uint32_t hash, const NiPtr_141d6a420* key, const BoneRef_141d6a420* value);
-};
-
-// src: PC_PDB_2019 0x141d6a420
-bool ScatterTable_141d6a420::SetAt(ScatterEntry_141d6a420* entries, uint32_t hash, const NiPtr_141d6a420* key, const BoneRef_141d6a420* value) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_141d6a420* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_141d6a420(sentinel, *key, *value);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_141d6a420* cur = entry;
-            do {
-                if (cur->key.ptr == key->ptr) {
-                    cur->value = *value;
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-            if (!result) {
-                ScatterEntry_141d6a420* freeEntry = BSTScatterTableKernel_GetNewEntry(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC(&existingHash, entry->key.ptr, 0);
-                    ScatterEntry_141d6a420* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        BSTScatterTableKernel_ConstructEntry(freeEntry, entry->next, key, value);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_141d6a420), entry, sizeof(ScatterEntry_141d6a420));
-                        home->next = freeEntry;
-                        BSTScatterTableKernel_ConstructEntry(entry, sentinel, key, value);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_141d6a420
-
 // @f4 0x141d6a660
 // BSVisit::TraverseScenegraphAVObjects<<lambda_aef4d95e137e185518f3b3631f02e795> >   bsnodevisitation.h:431
 namespace f4m_141d6a670 {
@@ -3659,36 +3344,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_141d6a800
 
-// @f4 0x141d6ac50
-// BSConnectPoint::ConnectPointName::ConnectPointName   bsconnectpoint.cpp:56
-namespace f4m_141d6ac60 {
-struct Named_141d6ac60
-{
-    char pad00[0x80];
-    char name[0x80];            // 0x80
-};
-
-Named_141d6ac60* BSConnectPoint_ConnectPointName_Init(Named_141d6ac60* self, void* arg) throw();
-
-Named_141d6ac60* BSConnectPoint_ConnectPointName_ctor_2(Named_141d6ac60* self, void* arg, const char* src)
-{
-    BSConnectPoint_ConnectPointName_Init(self, arg);
-    if (src)
-    {
-        char* dst = self->name;
-        char* end = dst + sizeof(self->name);
-        const char* s = src;
-        while (*s && dst < end)
-        {
-            char c = *s++;
-            *dst++ = c;
-        }
-        *dst = 0;
-    }
-    return self;
-}
-}   // namespace f4m_141d6ac60
-
 // @f4 0x141d6ae30
 // BSScrapArray<BSGeometry *>::~BSScrapArray<BSGeometry *>
 namespace f4m_141d6ae40 {
@@ -3746,76 +3401,6 @@ uint64_t BSConnectPoint_SkinAttach_dtor(uint64_t arg1)
 }
 }   // namespace f4m_141d6b140
 
-// @f4 0x141d6b1b0
-// BSConnectPoint::ConnectPointName::operator==   bsconnectpoint.cpp:147
-namespace f4m_141d6b1c0 {
-struct Rec_141d6b1c0
-{
-    char name[0x80];
-    char key[1];
-};
-
-bool BSConnectPoint_ConnectPointName_op_equals(const Rec_141d6b1c0* a, const Rec_141d6b1c0* b)
-{
-    bool same = true;
-    if (a->key[0] && b->key[0])
-        same = _stricmp(a->key, b->key) == 0;
-    if (same && strcmp(a->name, b->name) == 0)
-        return true;
-    return false;
-}
-}   // namespace f4m_141d6b1c0
-
-// @f4 0x141d6b670
-// BSConnectPoint::ConnectPointName::GetFullName   bsconnectpoint.cpp:163
-namespace f4m_141d6b680 {
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-
-    const char* data;
-};
-
-extern const char DAT_142c4c160[];
-extern const char DAT_142c4bb83[];
-
-struct StringBuilder;
-void BSStringT_op_add(StringBuilder* builder, const char* text);
-
-struct StringBuilder {
-    StringBuilder() : data(0), length(0) {}
-
-    void Append(const char* text) { BSStringT_op_add(this, text); }
-    const char* c_str() const { return data ? data : DAT_142c4bb83; }
-
-    char buffer[0x100];
-    char* data;
-    uint32_t length;
-};
-
-struct ResourcePath {
-    BSFixedString BSConnectPoint_ConnectPointName_GetFullName(const char* prefix, const char* suffix);
-
-    char directory[0x80];
-    char name[0x80];
-};
-
-// prefix + directory + suffix + separator + name.
-BSFixedString ResourcePath::BSConnectPoint_ConnectPointName_GetFullName(const char* prefix, const char* suffix) {
-    StringBuilder builder;
-    if (prefix) {
-        builder.Append(prefix);
-    }
-    builder.Append(directory);
-    if (suffix) {
-        builder.Append(suffix);
-    }
-    builder.Append(DAT_142c4c160);
-    builder.Append(name);
-    return BSFixedString(builder.c_str());
-}
-}   // namespace f4m_141d6b680
-
 // @f4 0x141d6b800
 // BSConnectPoint::ConnectPointName::Init   bsconnectpoint.cpp:60
 namespace f4m_141d6b810 {
@@ -3864,16 +3449,6 @@ void BSConnectPoint_ConnectPointName_Init(SplitName* output, const FixedString* 
     *category = '\0';
 }
 }   // namespace f4m_141d6b810
-
-// @f4 0x141d6bb30
-// BSConnectPoint::ConnectPointName::QBaseName   bsconnectpoint.cpp:110
-namespace f4m_141d6bb40 {
-// Returns its argument unchanged.
-void* BSConnectPoint_ConnectPointName_QBaseName(void* object)
-{
-    return object;
-}
-}   // namespace f4m_141d6bb40
 
 // @f4 0x141d6bd60
 // BSConnectPoint::SkinAttach::SaveOriginData   bsconnectpoint.cpp:540

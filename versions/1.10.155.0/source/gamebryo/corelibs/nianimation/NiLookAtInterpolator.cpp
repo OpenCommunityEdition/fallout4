@@ -11,6 +11,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiLookAtInterpolator.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 bool NiLookAtInterpolator::IsTransformValueSupported() const {
@@ -52,7 +54,7 @@ bool NiLookAtInterpolator::AlwaysUpdate() const {
 }
 
 NiObject *NiLookAtInterpolator::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 311);
     NiLookAtInterpolator *pLookAtInterpolator = new NiLookAtInterpolator(0, X, false);
     CopyMembers(pLookAtInterpolator, kCloning);
     return pLookAtInterpolator;

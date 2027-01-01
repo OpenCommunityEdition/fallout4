@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSMusicSingleTrack;
 
+#include <new>
 #include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
@@ -33,3 +34,8 @@ template bool BSTArray<float, BSTArrayHeapAllocator>::InitialReserve(unsigned in
 template bool BSTArray<float, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);
 template void BSTArray<float, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArrayInternal::SwapItems<float, 4>::Swap(float *, float *);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSMusicSingleTrack::LoopData(); }
+#pragma inline_depth()

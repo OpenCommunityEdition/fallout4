@@ -22,6 +22,13 @@ class __declspec(dllexport) TESClimate;
 #include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesweatherlist.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSSimpleList<WeatherEntry *>::BSSimpleList(WeatherEntry *const &);
 template ConcreteFormFactory<TESClimate, 58>::ConcreteFormFactory(char const *);
 template ConcreteObjectFormFactory<TESClimate, 58, 56, 7>::ConcreteObjectFormFactory(char const *);
@@ -35,3 +42,8 @@ template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESClimate, 58, 56, 7>::
 template char const * ConcreteObjectFormFactory<TESClimate, 58, 56, 7>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESClimate, 58, 56, 7>::GetObjectType() const;
 template void BSSimpleList<WeatherEntry *>::RemoveAll(void (*)(BSSimpleList<WeatherEntry *> *, void *), void *);
+
+#ifdef BETAVERSION
+template struct Emit<TESClimate * (Sky::*)() const, &Sky::GetCurrentClimate>;
+template struct Emit<void (Sky::*)(), &Sky::InvalidateCachedValues>;
+#endif

@@ -20,7 +20,6 @@ class __declspec(dllexport) BGSLoadFormBuffer;
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
-#include "bscore/bstarrayalg.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstobjectarena.h"

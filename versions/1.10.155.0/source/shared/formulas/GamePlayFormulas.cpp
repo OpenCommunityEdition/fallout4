@@ -1,14 +1,23 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bstsingleton.h"
+#include "bscore/win32/bscoremath_win32.inl"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "game/ai/actor.h"
+#include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalueowner.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/bgsentrypoint.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
+#include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectarmo.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fMoveWeightFactorSpeedPercentageMin;
@@ -49,6 +58,12 @@ extern SettingT<GameSettingCollection> fLockpickBreakExpert;
 extern SettingT<GameSettingCollection> fLockpickBreakMaster;
 extern SettingT<GameSettingCollection> fLockpickBreakSkillBase;
 extern SettingT<GameSettingCollection> fLockpickBreakSkillMult;
+extern SettingT<GameSettingCollection> fRepairMax;
+extern SettingT<GameSettingCollection> fRepairMin;
+extern SettingT<GameSettingCollection> fRepairScavengeMult;
+extern SettingT<GameSettingCollection> fRepairSkillBase;
+extern SettingT<GameSettingCollection> fRepairSkillMax;
+extern SettingT<GameSettingCollection> fSmithingArmorMax;
 extern SettingT<GameSettingCollection> fRechargeGoldMult;
 extern SettingT<GameSettingCollection> fPotionMortPestleMult;
 extern SettingT<GameSettingCollection> fPickpocketSkillUsesCurve;
@@ -579,6 +594,32 @@ int CalcPCBaseHealth(int aiValue, int aiValue2) {
     return static_cast<int>(fPCBaseHealthMult.Float()) * aiValue2;
 }
 
+float GetRepairedCondition(int aiRepairSkill, float afCondition1, float afCondition2, int *apiMinSkillNeeded) {
+    float fskillCap = aiRepairSkill;
+    afCondition2 *= 0.1f;
+    afCondition1 *= 0.1f;
+    float fskillFactor = (fRepairMax.uValue.f - fRepairMin.uValue.f) * fskillCap * 0.01f;
+    float fresult = afCondition1 < afCondition2 ? afCondition1 : afCondition2;
+    fresult *= fRepairScavengeMult.uValue.f;
+    float fitemFactor = fRepairSkillMax.uValue.f - fRepairSkillBase.uValue.f;
+    float fbestCondition = fitemFactor * fskillCap * 0.01f + fRepairSkillBase.uValue.f;
+    float hi = BSMAX(afCondition1, afCondition2);
+    float fValue = fRepairMin.uValue.f + hi + fskillFactor + fresult;
+    if (fValue >= fbestCondition)
+        fValue = fbestCondition;
+    if (apiMinSkillNeeded) {
+        float f = hi * 100.0f;
+        int i = static_cast<int>(f);
+        int hh = static_cast<int>(static_cast<float>(i + (f - i >= 0.5f)));
+        float fOther = fValue * 100.0f;
+        int j = static_cast<int>(fOther);
+        int rr = static_cast<int>(static_cast<float>(j + (fOther - j >= 0.5f)));
+        if (rr <= hh)
+            *apiMinSkillNeeded = static_cast<int>((hi + 0.1f - fRepairSkillBase.uValue.f) * 100.0f / fitemFactor);
+    }
+    return fValue * 10.0f;
+}
+
 int BuyRecharge(float afMaxCharge, float afCurrentCharge) {
     return static_cast<int>((afMaxCharge - afCurrentCharge) * fRechargeGoldMult.Float());
 }
@@ -737,10 +778,27 @@ float GetForceLockChance(float afPlayerPerception, int aiLockLevel) {
     return fValue;
 }
 
+bool CanPickLockGateCheck(LOCK_LEVEL aeLockLevel) {
+    float fplayerLevel = -1.0f;
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_LOCKPICK, pPlayer, &fplayerLevel);
+    return fplayerLevel >= aeLockLevel;
+}
+
 }  // namespace GamePlayFormulas
 
 SettingT<GameSettingCollection> iHackingMinWords("iHackingMinWords", 6);
 SettingT<GameSettingCollection> iHackingMaxWords("iHackingMaxWords", 20);
+
+namespace GamePlayFormulas {
+
+bool CanHackGateCheck(LOCK_LEVEL aeLockLevel) {
+    float fplayerLevel = -1.0f;
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::GET_PLAYER_GATE_HACKING, pPlayer, &fplayerLevel);
+    return fplayerLevel >= aeLockLevel;
+}
+
+}  // namespace GamePlayFormulas
+
 SettingT<GameSettingCollection> fLockpickXPRewardEasy("fLockpickXPRewardEasy", 30.0f);
 SettingT<GameSettingCollection> fLockpickXPRewardAverage("fLockpickXPRewardAverage", 40.0f);
 SettingT<GameSettingCollection> fLockpickXPRewardHard("fLockpickXPRewardHard", 50.0f);
@@ -952,10 +1010,43 @@ float CalculateAlchemyPower(float afAlchemySkill) {
 
 }  // namespace GamePlayFormulas
 
+namespace {
+
+void GetItemHealthParams(float &afHealthBase, float &afHealthRange) {
+    if (ExtraHealth::HealthPrefixData[0].pHealthGS && ExtraHealth::HealthPrefixData[5].pHealthGS) {
+        *reinterpret_cast<unsigned int *>(&afHealthBase) = ExtraHealth::HealthPrefixData[0].pHealthGS->UInt();
+        afHealthRange = ExtraHealth::HealthPrefixData[5].pHealthGS->Float() - ExtraHealth::HealthPrefixData[0].pHealthGS->Float();
+    } else {
+        afHealthBase = 1.0f;
+        afHealthRange = 0.0f;
+    }
+}
+
+}  // namespace
+
 SettingT<GameSettingCollection> fSmithingWeaponMax("fSmithingWeaponMax", 10.0f);
 SettingT<GameSettingCollection> fSmithingArmorMax("fSmithingArmorMax", 10.0f);
 
 namespace GamePlayFormulas {
+
+float CalculateItemHealthArmorBonus(float afItemHealth, const TESObjectARMO *apArmor, const TBO_InstanceData *apData) {
+    float fhealthRange;
+    float fhealthBase;
+    if (ExtraHealth::HealthPrefixData[0].pHealthGS && ExtraHealth::HealthPrefixData[5].pHealthGS) {
+        fhealthRange = ExtraHealth::HealthPrefixData[0].pHealthGS->uValue.f;
+        fhealthBase = ExtraHealth::HealthPrefixData[5].pHealthGS->uValue.f - fhealthRange;
+        if (fhealthBase == 0.0f)
+            fhealthBase = 1.0f;
+    } else {
+        fhealthRange = 1.0f;
+        fhealthBase = 1.0f;
+    }
+    float fbonus = (afItemHealth - fhealthRange) / fhealthBase * (fSmithingArmorMax.uValue.f - 1.0f) + 1.0f;
+    const BGSKeyword *result = static_cast<const BGSKeyword *>(BGSDefaultObjectManager::GetDefaultObject(DO_CUIRASS_KEYWORD));
+    if (result && apArmor && apArmor->HasKeyword(result, apData))
+        fbonus *= 2.0f;
+    return BSMAX(fbonus, 0.0f);
+}
 
 void SetBarterRef(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahBarterRef) {
     nsCalculateItemValue::hBarterRef = ahBarterRef;

@@ -4,6 +4,9 @@
 #include "shared/formcomponents/tesfilecontainer.h"
 
 namespace { extern BSTArray<const TESFileArray *, BSTArrayHeapAllocator> ArrayA; }
+namespace  {
+extern BSTArray<const TESFileArray *> ArrayA;
+}
 
 const TESFileArray *TESFileArray::AddNew(TESFile *apFile) {
     return GetOrCreate(reinterpret_cast<TESFile *const *>(&apFile), 1);
@@ -13,6 +16,11 @@ const TESFileArray *TESFileArray::GetFileArrayByIndex(unsigned char aucIndex) {
     if (aucIndex < ArrayA.QSize())
         return ArrayA[aucIndex];
     return 0;
+}
+
+TESFileArray::TESFileArray(TESFile *const *appFileA, unsigned int auiSize) : BSStaticArray<TESFile *>(auiSize) {
+    for (unsigned int I = 0; I < uiNumElements; ++I)
+        (*this)[I] = appFileA[I];
 }
 
 TESFileArray::TESFileArray(const BSStaticArray<TESFile *> &arArray, TESFile *apEnd) {
@@ -35,6 +43,17 @@ unsigned int TESFileArray::IndexInArray(TESFile *apFile) const {
             break;
     }
     return I;
+}
+
+bool TESFileArray::Matches(const TESFile *const *appFileA, unsigned int auiSize) const {
+    bool bres = QNumElements() == auiSize;
+    for (unsigned int I = 0; bres && I < auiSize; ++I)
+        bres = (*this)[I] == appFileA[I];
+    return bres;
+}
+
+bool TESFileArray::operator==(const TESFileArray &arArray) const {
+    return Matches(arArray.QBase(), arArray.QNumElements());
 }
 
 bool TESFileArray::WouldEqual(const TESFileArray &arArray, TESFile *apLast) const {
@@ -62,6 +81,20 @@ bool TESFileArray::WouldEqualMinusEnd(const TESFileArray &arArray) const {
         bResult = pFile2 == pFile;
     }
     return bResult;
+}
+
+const TESFileArray *TESFileArray::GetOrCreate(TESFile *const *appFileA, unsigned int auiSize) {
+    const TESFileArray *parray = nullptr;
+    for (unsigned int I = 0; !parray && I < ArrayA.QSize(); ++I) {
+        const TESFileArray *pl = ArrayA[I];
+        if (pl->Matches(appFileA, auiSize))
+            parray = pl;
+    }
+    if (!parray) {
+        parray = new TESFileArray(appFileA, auiSize);
+        ArrayA.Add(parray);
+    }
+    return parray;
 }
 
 TESFile *TESFileContainer::GetMaster(bool abFirst) const {

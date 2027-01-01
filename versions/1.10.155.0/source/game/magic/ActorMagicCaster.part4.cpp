@@ -468,71 +468,6 @@ void Controller::ActorMagicCaster_StartCastImpl()
 }
 }   // namespace f4m_140c528f0
 
-// @f4 0x140c52b00
-// ActorMagicCaster::FinishCastImpl   actormagiccaster.cpp:1382
-namespace f4m_140c52b10 {
-// Finishes a cast: when the caster has an actor, tells it to stop casting from this caster's source and to stop
-// dual casting; then clears the two low flag bits and the value at +0xF0.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// src: RTTI (Actor)
-class Actor
-{
-public:
-    void Actor_SetWantCasting(uint32_t source, bool casting);   // sets whether the actor casts from a source
-    void Actor_SetDualCasting(bool dualCasting);                 // sets whether the actor dual casts
-};
-
-// src: RTTI (MagicCaster)
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();
-
-    unsigned char unknown008[0x40];
-};
-
-// src: RTTI (ActorMagicCaster; SimpleAnimationGraphManagerHolder at +0x48, BSTEventSink at +0x60)
-class ActorMagicCaster : public MagicCaster
-{
-public:
-    void ActorMagicCaster_FinishCastImpl();
-
-    unsigned char unknown048[0x70];
-    Actor* actor;           // 0B8
-    unsigned char unknown0C0[0x30];
-    float unknown0F0;       // 0F0
-    uint32_t source;        // 0F4
-    uint32_t flags;         // 0F8
-};
-
-void ActorMagicCaster::ActorMagicCaster_FinishCastImpl()
-{
-    if (actor)
-    {
-        actor->Actor_SetWantCasting(source, false);
-        actor->Actor_SetDualCasting(false);
-    }
-    flags &= ~3u;
-    unknown0F0 = 0.0f;
-}
-}   // namespace f4m_140c52b10
-
-// @f4 0x140c52b50
-// ActorMagicCaster::GetCasterAsActor   actormagiccaster.cpp:1400
-namespace f4m_140c52b60 {
-struct Object {
-    uint8_t pad0[0xb8];
-    void* field;
-};
-
-void* ActorMagicCaster_GetCasterAsActor(Object* obj)
-{
-    return obj->field;
-}
-}   // namespace f4m_140c52b60
-
 // @f4 0x140c52b60
 // ActorMagicCaster::GetMagicNode   actormagiccaster.cpp:520
 namespace f4m_140c52b70 {
@@ -732,47 +667,6 @@ NodeLike_140c52b70* ActorMagicCaster::ActorMagicCaster_GetMagicNode()
     return node;
 }
 }   // namespace f4m_140c52b70
-
-// @f4 0x140c52c30
-// ActorMagicCaster::ClearMagicNode   actormagiccaster.cpp:538
-namespace f4m_140c52c40 {
-// ActorMagicCaster_ClearMagicNode: clears the pointer at +0xC0.
-// src: reasoned (name unknown)
-struct Object_140c52c40 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    void*    value;  // C0
-
-    void ActorMagicCaster_ClearMagicNode();
-};
-
-void Object_140c52c40::ActorMagicCaster_ClearMagicNode()
-{
-    value = 0;
-}
-}   // namespace f4m_140c52c40
 
 // @f4 0x140c53100
 // ActorMagicCaster::SpellCast   actormagiccaster.cpp:1192
@@ -1090,83 +984,6 @@ void ActorMagicCaster::FailCast(MagicSystem::CannotCastReason)
     uiFlags &= ~(DUAL_CAST | SKIP_CHECK_CAST);
 }
 }   // namespace f4m_140c537d0
-
-// @f4 0x140c53830
-// ActorMagicCaster::GetCastingSource   actormagiccaster.cpp:1662
-namespace f4m_140c53840 {
-namespace MagicSystem {
-enum CastingSource : int;
-}
-
-class ActorMagicCaster
-{
-public:
-    virtual MagicSystem::CastingSource GetCastingSource() const;
-
-    char pad08[0xEC];
-    MagicSystem::CastingSource eCastingSource;   // 0xF4
-};
-
-// src: PC_PDB_2019 0x140c53840
-MagicSystem::CastingSource ActorMagicCaster::GetCastingSource() const
-{
-    return eCastingSource;
-}
-}   // namespace f4m_140c53840
-
-// @f4 0x140c53840
-// ActorMagicCaster::GetIsDualCasting   actormagiccaster.cpp:1669
-namespace f4m_140c53850 {
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-class ActorMagicCaster
-{
-public:
-    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
-
-    virtual bool GetIsDualCasting() const;
-
-    bool IsFlagSet(unsigned int auiFlag) const { return (uiFlags & auiFlag) != 0; }
-
-    char pad08[0xF0];
-    unsigned int uiFlags;   // 0xF8
-};
-
-// src: PC_PDB_2019 0x140c53850
-bool ActorMagicCaster::GetIsDualCasting() const
-{
-    return IsFlagSet(DUAL_CAST);
-}
-}   // namespace f4m_140c53850
-
-// @f4 0x140c53850
-// ActorMagicCaster::SetDualCasting   actormagiccaster.cpp:1675
-namespace f4m_140c53860 {
-class ActorMagicCaster
-{
-public:
-    enum Flags { DUAL_CAST = 0x1, SKIP_CHECK_CAST = 0x2, START_CLONE_TASK = 0x4, CASTING_ART_ATTACHED = 0x8, CHECK_DEFERRED_INTERRUPT = 0x10, DEFER_INTERRUPT = 0x20 };
-
-    virtual void SetDualCasting(bool abValue);
-
-    void SetFlag(Flags aeFlag, bool abValue)
-    {
-        if (abValue) {
-            uiFlags |= aeFlag;
-        } else {
-            uiFlags &= ~aeFlag;
-        }
-    }
-
-    char pad08[0xF0];
-    unsigned int uiFlags;   // 0xF8
-};
-
-// src: PC_PDB_2019 0x140c53860
-void ActorMagicCaster::SetDualCasting(bool abValue)
-{
-    SetFlag(DUAL_CAST, abValue);
-}
-}   // namespace f4m_140c53860
 
 // @f4 0x140c53870
 // ActorMagicCaster::AttachCastingArt   actormagiccaster.cpp:614
@@ -2082,57 +1899,6 @@ void ActorMagicCaster::SetCurrentSpellImpl(MagicItem* apSpell)
     }
 }
 }   // namespace f4m_140c53f30
-
-// @f4 0x140c54000
-// ActorMagicCaster::SetSkipCheckCast   actormagiccaster.cpp:1347
-namespace f4m_140c54010 {
-// ActorMagicCaster is not in the shared headers yet; declare only what this
-// function needs. The class name comes from the game's type information.
-// src: RTTI
-class ActorMagicCaster {
-public:
-    virtual void ActorMagicCaster_SetSkipCheckCast();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
-    uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
-    uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
-    uint64_t unkF0;
-    unsigned int flags;  // 0xF8
-};
-
-static_assert(offsetof(ActorMagicCaster, flags) == 0xF8, "flags offset");
-
-// Sets bit 1 of the caster flags.
-void ActorMagicCaster::ActorMagicCaster_SetSkipCheckCast() {
-    flags |= 2;
-}
-}   // namespace f4m_140c54010
 
 // @f4 0x140c54010
 // ActorMagicCaster::GetReleaseAction   actormagiccaster.cpp:1517
@@ -3215,20 +2981,6 @@ void ActorMagicCaster_AdjustActiveEffect(ActorMagicCaster* pCaster, ActiveEffect
     }
 }
 }   // namespace f4m_140c54690
-
-// @f4 0x140c54710
-// ActorMagicCaster::GetCasterStatsObject   actormagiccaster.cpp:1643
-namespace f4m_140c54720 {
-struct Object {
-    uint8_t pad0[0xb8];
-    void* field;
-};
-
-void* ActorMagicCaster_GetCasterStatsObject(Object* obj)
-{
-    return obj->field;
-}
-}   // namespace f4m_140c54720
 
 // @f4 0x140c54720
 // ActorMagicCaster::GetThirdPersonMagicNode   actormagiccaster.cpp:548

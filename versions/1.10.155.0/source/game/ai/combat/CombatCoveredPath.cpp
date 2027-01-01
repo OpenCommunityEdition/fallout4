@@ -1,5 +1,8 @@
 #include <intrin.h>
+#include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
@@ -9,15 +12,33 @@
 #include "game/ai/combat/combatcoveredpath.local.h"
 #include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
 #include "game/ai/combat/combatpathbuilder.h"
 #include "game/ai/combat/combatpathingpolicy.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combattacticalutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+
+#undef BS_FILE
+#define BS_FILE "AI\\Combat\\CombatCoveredPath.cpp"
+#endif
+
+namespace {
+
+AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestCovered, BSPathingRequest, 64> autoRegisterCombatPathingRequestCovered(CombatPathingRequestCovered::GetClassType());
+AutoRegisterPathBuilderFactory<CombatPathingRequestCovered, CombatPathingRequestBuilder> autoRegisterCombatPathingRequestCoveredBuilder(CombatPathingRequestCovered::GetClassType());
+AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestCovered, CombatPathDestinationNone> > registerCombatPath_Covered_None;
+AutoRegisterCombatObject<CombatCoveredPathDebugData> registerCombatCoveredPathDebugData;
+
+}  // namespace
 
 CombatCoveredPath::CombatCoveredPath() {
 }
@@ -75,11 +96,18 @@ void CombatCoveredPath::SetAccelerationDecelerationMult(float afAccelerationMult
         follower->SetAccelerationDecelerationMult(afAccelerationMult, afDecelerationMult);
 }
 
+void CombatCoveredPathParameters::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
+    apSaveGameBuffer->SaveData(&fAdvanceDistance, sizeof(fAdvanceDistance), 0);
+    apSaveGameBuffer->SaveData(&fStopDistance, sizeof(fStopDistance), 0);
+    apSaveGameBuffer->SaveData(&fActorHeading, sizeof(fActorHeading), 0);
+    apSaveGameBuffer->SaveData(&uiCoverKey, sizeof(uiCoverKey), 0);
+}
+
 void CombatCoveredPathParameters::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
-    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(this), 4);
-    apLoadGameBuffer->LoadData(&fStopDistance, 4);
-    apLoadGameBuffer->LoadData(&fActorHeading, 4);
-    apLoadGameBuffer->LoadData(&uiCoverKey, 4);
+    apLoadGameBuffer->LoadData(&fAdvanceDistance, sizeof(fAdvanceDistance));
+    apLoadGameBuffer->LoadData(&fStopDistance, sizeof(fStopDistance));
+    apLoadGameBuffer->LoadData(&fActorHeading, sizeof(fActorHeading));
+    apLoadGameBuffer->LoadData(&uiCoverKey, sizeof(uiCoverKey));
 }
 
 void CombatPathingGoalPolicyCovered::FinishSearch(CombatNavmeshSearch *apCombatNavmeshSearch) {}
@@ -115,3 +143,10 @@ CombatPathBuilderCovered::CombatPathBuilderCovered(const BSTSmartPointer<CombatP
 CombatNavmeshSearch *CombatPathBuilderCovered::CreateNavmeshSearch() {
     return 0;
 }
+
+#ifdef BETAVERSION
+void CombatCoveredPathDebugData::AddCoverSearchData(unsigned int auiPathIndex, CombatCoverSearchDebugData *apCoverSearchDebugData) {
+    AutoMemContext memContext(MC_DEBUG_DATA, true, BS_FILE, 1254);
+    CoverSearchDataArray.Add(auiPathIndex, apCoverSearchDebugData);
+}
+#endif

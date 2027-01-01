@@ -1,3 +1,4 @@
+#include "bscore/bscrc32.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "shared/pathfinding/searches/pathingrequestfly.h"
 #include "shared/pathfinding/searches/pathingrequestflyorbit.h"
@@ -19,4 +20,11 @@ void PathingRequestFlyOrbit::CopyTo(BSPathingRequest *apDest) const {
     static_cast<PathingRequestFlyOrbit *>(apDest)->fRadius = fRadius;
     static_cast<PathingRequestFlyOrbit *>(apDest)->eDirection = eDirection;
     PathingRequestFly::CopyTo(apDest);
+}
+
+unsigned int PathingRequestFlyOrbit::GetClassType() {
+    static unsigned int icrc = 0;
+    if (!icrc)
+        BSCRC32::GenerateCRC(icrc, "PathingRequestFlyOrbit", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }

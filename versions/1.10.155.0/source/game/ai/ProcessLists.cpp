@@ -208,11 +208,7 @@ BSEventNotifyControl ProcessLists::ProcessEvent(const PositionPlayerEvent &arEve
 
 namespace ProcessListJobs {
 
-ActorProcessData::ActorProcessData() {
-    spActor = 0;
-    fDelta = 0.0f;
-    bRunMovement = false;
-}
+ActorProcessData::ActorProcessData() : fDelta(0.0f), bRunMovement(false) {}
 
 void ActorProcessData::SGUpdate() {
     ProcessLists::UpdateActorAnimScenegraph(spActor);

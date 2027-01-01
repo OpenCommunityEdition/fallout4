@@ -2,32 +2,6 @@
 #include <stdint.h>
 #include <windows.h>
 
-// @f4 0x1420390d0
-// Scaleform::Lock::Locker::Locker   sf_atomic.h:1082
-namespace f4m_1420390e0 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-
-uint64_t * Lock_Locker_ctor(uint64_t *argument1,uint64_t argument2)
-{
-  *argument1 = argument2;
-  EnterCriticalSection((void *)(argument2));
-  return argument1;
-}
-}   // namespace f4m_1420390e0
-
-// @f4 0x1420390f0
-// Scaleform::LockSafe::Locker::Locker   sf_atomic.h:1130
-namespace f4m_142039100 {
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void *);
-
-uint64_t * LockSafe_Locker_ctor(uint64_t *argument1,uint64_t argument2)
-{
-  *argument1 = argument2;
-  EnterCriticalSection((void *)(argument2));
-  return argument1;
-}
-}   // namespace f4m_142039100
-
 // @f4 0x142039250
 // Scaleform::HeapMH::RootMH::`scalar deleting destructor'
 namespace f4m_142039260 {

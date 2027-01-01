@@ -3,6 +3,7 @@
 struct __declspec(dllexport) ReferenceCountedPerk;
 class __declspec(dllexport) Perks;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -17,6 +18,7 @@ class __declspec(dllexport) Perks;
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
+#include "game/ai/actor.h"
 #include "game/ai/perks.h"
 #include "game/ai/perks.local.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -103,3 +105,10 @@ template BSTArrayIterator<PerkRankData *> BSTArray<PerkRankData *, BSTArrayHeapA
 template BSTArrayIterator<ReferenceCountedPerk> BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<PerkRankData *> BSTArray<PerkRankData *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<ReferenceCountedPerk> BSTArray<ReferenceCountedPerk, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Actor * a0, BGSPerk * a1, unsigned char a2) { ::new (p) BGSPerk::AddPerkVisitor(a0, a1, a2); }
+void EmitCall2(void *p, Actor * a0) { ::new (p) BGSPerk::ApplyPerksVisitor(a0); }
+void EmitCall3(void *p, const BGSPerk * a0) { ::new (p) BGSPerk::FindPerkInRanksVisitor(a0); }
+#pragma inline_depth()

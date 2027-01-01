@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkgpIndexedMesh;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -189,3 +190,13 @@ template unsigned __int64 hkgpTopology::Edge<hkgpIndexedMeshDefinitions::Edge, h
 template hkgpIndexedMeshDefinitions::Vertex * hkgpAbstractMeshDefinitions::Triangle<hkgpIndexedMeshDefinitions::Triangle, hkgpIndexedMeshDefinitions::BaseTriangle, hkgpIndexedMeshDefinitions::Vertex *>::vertex(int) const;
 
 template unsigned __int64 hkGeometryProcessing::makeHash<unsigned __int64, unsigned __int64>(unsigned __int64, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkgpIndexedMeshDefinitions::Edge(); }
+void EmitCall2(void *p, const hkgpIndexedMeshDefinitions::Edge & a0) { ::new (p) hkgpIndexedMesh::EdgeMatch(a0); }
+void EmitCall3(void *p) { ::new (p) hkgpIndexedMesh::EdgeMatch(); }
+void EmitCall4(hkgpIndexedMesh::IEdgeCollapse *p) { p->hkgpIndexedMesh::IEdgeCollapse::~IEdgeCollapse(); }
+void EmitCall5(hkgpIndexedMesh::ITriangleRemoval *p) { p->hkgpIndexedMesh::ITriangleRemoval::~ITriangleRemoval(); }
+void EmitCall6(hkgpIndexedMesh::IVertexRemoval *p) { p->hkgpIndexedMesh::IVertexRemoval::~IVertexRemoval(); }
+#pragma inline_depth()

@@ -6,59 +6,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x141f5e630
-// BSBoneSwitchGenerator::BSBoneSwitchGenerator   bsboneswitchgenerator.cpp:31
-namespace f4m_141f5e640 {
-class hkbNode_FUN_1418bb520 {
-public:
-    explicit hkbNode_FUN_1418bb520(int nodeType) throw();
-    virtual void Update();
-protected:
-    unsigned char nodeState[0x28];
-    uint64_t flags;                 // 0x30
-    unsigned char nodeTail[0x18];
-};
-
-class GeneratorState_FUN_141872490 {
-public:
-    GeneratorState_FUN_141872490() throw();
-private:
-    unsigned char state[0x28];
-};
-
-// src: RTTI.
-class hkbGenerator : public hkbNode_FUN_1418bb520 {
-protected:
-    explicit hkbGenerator(int nodeType) throw() : hkbNode_FUN_1418bb520(nodeType), output(0) {}
-private:
-    GeneratorState_FUN_141872490 generatorState;
-    void* output;
-    unsigned char generatorPadding[0x10];
-};
-
-struct BoneArray_141f5e640 {
-    BoneArray_141f5e640() throw() : data(0), size(0), capacityFlags(0x80000000u) {}
-    void* data;
-    uint32_t size;
-    uint32_t capacityFlags;
-};
-
-// src: RTTI.
-class BSBoneSwitchGenerator : public hkbGenerator {
-public:
-    BSBoneSwitchGenerator();
-private:
-    void* defaultGenerator;
-    BoneArray_141f5e640 children;
-};
-
-BSBoneSwitchGenerator::BSBoneSwitchGenerator()
-    : hkbGenerator(0x11), defaultGenerator(0)
-{
-    flags |= 1;
-}
-}   // namespace f4m_141f5e640
-
 // @f4 0x141f5e6a0
 // BSBoneSwitchGenerator::BSBoneSwitchGenerator   bsboneswitchgenerator.cpp:39
 namespace f4m_141f5e6b0 {
@@ -165,20 +112,6 @@ void Accept(BSBoneSwitchGenerator* generator, NodeVisitor& visitor)
 }
 }   // namespace f4m_141f5e860
 
-// @f4 0x141f5e920
-// BSBoneSwitchGenerator::getMaxNumChildren   bsboneswitchgenerator.cpp:112
-namespace f4m_141f5e930 {
-class BSBoneSwitchGenerator;
-
-// src: RTTI (slot 11 of BSBoneSwitchGenerator's vtable); the function's name is not known. Returns the child count at
-// +0xA0, plus one when the default generator (+0x90) is set.
-int BSBoneSwitchGenerator_getMaxNumChildren(BSBoneSwitchGenerator* object)
-{
-    const char* bytes = reinterpret_cast<const char*>(object);
-    return (*reinterpret_cast<void* const*>(bytes + 0x90) != 0) + *reinterpret_cast<const int*>(bytes + 0xA0);
-}
-}   // namespace f4m_141f5e930
-
 // @f4 0x141f5e940
 // BSBoneSwitchGenerator::getChildren   bsboneswitchgenerator.cpp:119
 namespace f4m_141f5e950 {
@@ -263,35 +196,6 @@ void BSBoneSwitchGenerator::getChildren(int flags, ChildrenInfo &childrenInfo) {
 }
 }   // namespace f4m_141f5e950
 
-// @f4 0x141f5ed00
-// BSBoneSwitchGenerator::cloneNode   bsboneswitchgenerator.cpp:191
-namespace f4m_141f5ed10 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
-
-struct Allocator_141f5ed10 {
-    virtual void Unused0();
-    virtual void* BlockAlloc(int size);
-};
-
-struct BSBoneSwitchGenerator_141f5ed10;
-
-void* BSBoneSwitchGenerator_ctor(void* memory, const BSBoneSwitchGenerator_141f5ed10* source);
-
-// src: RTTI (slot 15 of BSBoneSwitchGenerator's vtable); the function's name is not known. Clones the generator: a
-// 0xB0-byte block from the thread's heap, copy-constructed with BSBoneSwitchGenerator_ctor (null when out of memory).
-void* BSBoneSwitchGenerator_cloneNode(const BSBoneSwitchGenerator_141f5ed10* object)
-{
-    char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<Allocator_141f5ed10**>(router + 0x58))->BlockAlloc(0xB0);
-    if (memory) {
-        return BSBoneSwitchGenerator_ctor(memory, object);
-    }
-    return 0;
-}
-}   // namespace f4m_141f5ed10
-
 // @f4 0x141f5edb0
 // BSBoneSwitchGenerator::updateSync   bsboneswitchgenerator.cpp:219
 namespace f4m_141f5edc0 {
@@ -331,54 +235,3 @@ void UpdateBoneSwitchGeneratorSync(void* generator, const GeneratorSyncContext* 
     }
 }
 }   // namespace f4m_141f5edc0
-
-// @f4 0x141f5f180
-// BSBoneSwitchGenerator::`scalar deleting destructor'
-namespace f4m_141f5f190 {
-// BSBoneSwitchGenerator_scalar_deleting_destructor: BSBoneSwitchGenerator, virtual function slot 0 (the deleting destructor).
-// Runs the destructor body, then frees the object to the thread's Havok heap, using the stored
-// allocation size unless it is the 0xffff marker (then the class size, 0xb0).
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class HavokHeap
-{
-public:
-    virtual void Unk_00();
-    virtual void Unk_01();
-    virtual void BlockFree(void* a_block, int a_bytes);
-};
-
-struct HavokMemoryRouter
-{
-    unsigned char pad00[0x58];
-    HavokHeap* heap;
-};
-
-class BSBoneSwitchGenerator
-{
-public:
-    virtual void Unk_00();
-
-    BSBoneSwitchGenerator* BSBoneSwitchGenerator_scalar_deleting_destructor(unsigned int a_flags);
-    void BSBoneSwitchGenerator_dtor();
-
-    uint16_t pad08;
-    uint16_t memSizeAndFlags;
-};
-
-BSBoneSwitchGenerator* BSBoneSwitchGenerator::BSBoneSwitchGenerator_scalar_deleting_destructor(unsigned int a_flags)
-{
-    BSBoneSwitchGenerator_dtor();
-    if (a_flags & 1) {
-        int size = 0xb0;
-        if (memSizeAndFlags != 0xffff) {
-            size = memSizeAndFlags;
-        }
-        static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(this, size);
-    }
-    return this;
-}
-}   // namespace f4m_141f5f190

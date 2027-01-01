@@ -19,10 +19,8 @@ void BGSProcedureUseIdleMarkerExecState::InitLoadGame(BGSLoadFormBuffer *) {
 
 BGSProcedureUseIdleMarkerExecState::BGSProcedureUseIdleMarkerExecState() : bNewPackage(true),
                                                                        hTarget(BSUntypedPointerHandle<21, 5>::hNull), pCurrentIdle(0),
-                                                                       iPackageIdleNumber(-1) {
-    spPathRequest = 0;
-    PathingFailedCounter = 0;
-    bSkipMovement = false;
+                                                                       iPackageIdleNumber(-1), PathingFailedCounter(0),
+                                                                       bSkipMovement(false) {
     TESObjectREFR_Events::RegisterForPickNewIdleEvent(this);
 }
 

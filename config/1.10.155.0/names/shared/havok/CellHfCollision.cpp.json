@@ -76,7 +76,6 @@
 "?MemoryManager_AutoScrapBuffer_ctor@f4m_14005cb90@@YAXPEAPEADII@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "?MemoryManager_AutoScrapBuffer_dtor@f4m_14005cb90@@YAXPEAPEAD@Z": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?NiRefObject_ms_uiObjects@f4m_14005b7a0@@3JC": "?ms_uiObjects@NiRefObject@@0IA",
-"?NiSinCos@f4m_14005f580@@YAXMAEAM0@Z": "?NiSinCos@@YAXMAEAM0@Z",
 "?Remove@CellHfCollision@f4m_14005c390@@QEAAXXZ": "?Remove@CellHfCollision@@QEAAXXZ",
 "?TESFile_GetChunkData@f4m_14005cb90@@YA_NPEAURecordReader_14005cb90@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
 "?bhkNPCollisionObject_GetBody@f4m_14005ce40@@YAPEAUNode_14005ce40@1@PEAX@Z": "?GetBody@bhkNPCollisionObject@@QEBAPEBVhknpBody@@XZ",

@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsshader/bsnialphapropertytestrefcontroller.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
@@ -6,6 +9,15 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+NiObject *BSNiAlphaPropertyTestRefController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    BSNiAlphaPropertyTestRefController *pNiAlphaPropertyTestRefController = new BSNiAlphaPropertyTestRefController;
+    NiFloatInterpController::CopyMembers(pNiAlphaPropertyTestRefController, kCloning);
+    return pNiAlphaPropertyTestRefController;
+}
 
 namespace CreateNS_BSNiAlphaPropertyTestRefController {
 

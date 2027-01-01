@@ -5,7 +5,6 @@ class __declspec(dllexport) SandBoxTarget;
 class __declspec(dllexport) BGSIdleMarker;
 class __declspec(dllexport) SandboxFurnitureInfo;
 class __declspec(dllexport) BSPathingRequest;
-class __declspec(dllexport) BGSProcedureSandboxExecState;
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) BSPathingLocation;
 class __declspec(dllexport) BGSProcessContext;
@@ -19,6 +18,7 @@ class __declspec(dllexport) BGSVisitProceduresInitActorLocation;
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstbinaryheap.h"
 #include "bscore/bstpriorityqueue.h"
@@ -32,9 +32,7 @@ class __declspec(dllexport) BGSVisitProceduresInitActorLocation;
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
-#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstart.h"
-#include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -63,6 +61,20 @@ class __declspec(dllexport) BGSVisitProceduresInitActorLocation;
 #include "bscore/bstscattertable.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &);
 template unsigned int BSTArray<int, BSScrapArrayAllocator>::Add<unsigned int>(unsigned int);
 template unsigned int AddUnique<SandBoxTarget, BSTArrayHeapAllocator>(BSTArray<SandBoxTarget, BSTArrayHeapAllocator> &, SandBoxTarget const &);
 template void BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<unsigned int, float> const &>(unsigned int, unsigned int, BSTTuple<unsigned int, float> const &);
@@ -74,7 +86,6 @@ template SandboxFurnitureInfo && std::move<SandboxFurnitureInfo &>(SandboxFurnit
 template AutoRegisterCreator<BGSProcedureSandbox, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSandbox, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::AutoRegisterFactory(BSFixedString const &);
 template BGSProcedureTyped<BGSProcedureBase, kProcedureSandboxParamTypes>::BGSProcedureTyped();
-template BGSTypedItem<BGSProcedureSandboxExecState, IProcedureTreeExecState>::BGSTypedItem();
 template BSScrapArray<int>::BSScrapArray(unsigned int);
 template BSTArray<int, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::BSTArray(unsigned int);
@@ -92,7 +103,6 @@ template TupleUtils::SecondObjectGreaterThanOperator<unsigned int, float>::Secon
 template AutoRegisterCreator<BGSProcedureSandbox, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterCreator();
 template AutoRegisterFactory<BSTDerivedCreator<BGSProcedureSandbox, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>::~AutoRegisterFactory();
 template BGSProcedureTyped<BGSProcedureBase, kProcedureSandboxParamTypes>::~BGSProcedureTyped();
-template BGSTypedItem<BGSProcedureSandboxExecState, IProcedureTreeExecState>::~BGSTypedItem();
 template BSTArray<int, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::~BSTArray();
@@ -155,3 +165,24 @@ template void BSTTuple<unsigned int, float>::Set(BSTTuple<unsigned int, float> c
 template bool BSTArray<SandBoxTarget, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<SandboxFurnitureInfo, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTArray<BSTTuple<unsigned int, float>, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
+template void BSTArrayInternal::SwapItems<BSTTuple<unsigned int, float>, 8>::Swap(BSTTuple<unsigned int, float> *, BSTTuple<unsigned int, float> *);
+template struct Emit<BGSSandbox::PROCEDURE (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::GetSandboxProcedure>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QAllowEating>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QAllowIdleMarkers>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QAllowOtherFurniture>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QAllowSitting>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QAllowSleeping>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QAllowWandering>;
+template struct Emit<bool (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::QUseOwnedOnly>;
+template struct Emit<void (BGSProcedureSandboxExecState::*)(bool), &BGSProcedureSandboxExecState::SetAllowEating>;
+template struct Emit<void (BGSProcedureSandboxExecState::*)(bool), &BGSProcedureSandboxExecState::SetAllowIdleMarkers>;
+template struct Emit<void (BGSProcedureSandboxExecState::*)(bool), &BGSProcedureSandboxExecState::SetAllowOtherFurniture>;
+template struct Emit<void (BGSProcedureSandboxExecState::*)(bool), &BGSProcedureSandboxExecState::SetAllowSitting>;
+template struct Emit<void (BGSProcedureSandboxExecState::*)(bool), &BGSProcedureSandboxExecState::SetAllowSleeping>;
+template struct Emit<void (BGSProcedureSandboxExecState::*)(bool), &BGSProcedureSandboxExecState::SetAllowWandering>;
+
+#ifdef BETAVERSION
+template struct Emit<BGSSandbox::ACTIVITY (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::GetSandboxActivity>;
+template struct Emit<float (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::GetSandboxActivityDuration>;
+template struct Emit<float (BGSProcedureSandboxExecState::*)() const, &BGSProcedureSandboxExecState::GetSandboxActivityStartTime>;
+#endif

@@ -11,6 +11,7 @@ class __declspec(dllexport) DialogueResponse;
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
@@ -39,6 +40,13 @@ class __declspec(dllexport) DialogueResponse;
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/testopic.h"
 #include "shared/tesforms/character/testopicinfo.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void ArrayBuildHeap<TESForm *, int (TESForm *, TESForm *), BSTArrayHeapAllocator>(BSTArray<TESForm *, BSTArrayHeapAllocator> &, unsigned int, unsigned int, int (&)(TESForm *, TESForm *));
 template unsigned int BSCRC32::CRC<TESTopic *>(TESTopic *const &, unsigned int);
@@ -148,6 +156,7 @@ template BSTScatterTableEntry<TESTopic *, unsigned int, ::BSTScatterTableDefault
 template BSTScatterTableEntry<TESTopic const *, BGSScene *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESTopic const *, BGSScene *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic const *, BGSScene *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template unsigned int const & BSTScatterTableDefaultKVStorage<TESTopic *, unsigned int>::QValue() const;
 template unsigned int const & BSTScatterTableEntry<TESTopic *, unsigned int, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template struct Emit<unsigned int (*)(unsigned int, unsigned int), &RandomUnsignedInt>;
 template void BSTScatterTableBase<BSTScatterTableTraits<TESTopic *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESTopic *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSSimpleList<TESTopic *>::Remove(TESTopic *const &, void (*)(BSSimpleList<TESTopic *> *, void *), void *);
 template bool BSTHashMapBase<BSTHashMapTraits<TESTopic *, unsigned int, BSTDefaultScatterTable<TESTopic *, unsigned int>>>::Remove(TESTopic *const &);

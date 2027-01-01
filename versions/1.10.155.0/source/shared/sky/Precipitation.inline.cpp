@@ -17,6 +17,7 @@ class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) NiFrustumPlanes;
 class __declspec(dllexport) Main;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstobjectarena.h"
@@ -46,6 +47,16 @@ class __declspec(dllexport) Main;
 #include "shared/tesforms/world/bgsshaderparticlegeometrydata.h"
 #include "shared/tesforms/world/tesweather.h"
 #include "shared/water/teswater.h"
+#ifdef BETAVERSION
+#include "shared/sky/precipitation.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::BSTObjectArena();
 template BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::BSTObjectArena();
@@ -67,3 +78,14 @@ template bool BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::QEm
 template void BSTObjectArena<CullingJob::SubGroup, BSCullingGroup::CullerArenaAlloc, 16>::RemoveHeadPage(bool);
 template void BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BSCuller, BSCullingGroup::CullerArenaAlloc, 1>::Reserve();
+
+#ifdef BETAVERSION
+template struct Emit<bool (Sky::*)() const, &Sky::GetIsUnderwater>;
+template struct Emit<Precipitation * (Sky::*)() const, &Sky::GetPrecip>;
+template struct Emit<bool (Sky::*)() const, &Sky::GetWindUpdateFlag>;
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSCuller::GeometryFlags(); }
+#pragma inline_depth()

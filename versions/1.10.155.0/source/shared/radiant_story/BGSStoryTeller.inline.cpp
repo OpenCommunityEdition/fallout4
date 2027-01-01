@@ -5,6 +5,7 @@ class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BGSRegisteredStoryEvent;
 class __declspec(dllexport) TESQuest;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -90,3 +91,8 @@ template BSTArrayIterator<TESQuest *> BSTArray<TESQuest *, BSTArrayHeapAllocator
 #ifdef BETAVERSION
 template void TESDataHandler::ForEachFormOfType<StartUpStartUpQuestsFunctor>(ENUM_FORM_ID, StartUpStartUpQuestsFunctor &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSStoryTeller::CompleteQuestSceneActionsforReferenceFunctor(); }
+#pragma inline_depth()

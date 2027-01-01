@@ -2,11 +2,7 @@
 "2": {
 "??0BGSObjectInstance@f4m_140560d00@@QEAA@PEAVTESForm@1@PEAVTBO_InstanceData@1@@Z": "??0BGSObjectInstance@@QEAA@PEAVTESForm@@PEAVTBO_InstanceData@@@Z",
 "?BGSEntryPointFunction_EntryPointFunctionTypeArgumentCount@f4m_140560d00@@3PAUEntryPointFunctionData@1@A": "?EntryPointFunctionTypeArgumentCount@BGSEntryPointFunction@@1PAIA",
-"?BGSEntryPoint_EntryPoints@f4m_140560f00@@3PAUEntryPointInfo@1@A": "?EntryPoints@BGSEntryPoint@@1PAUEntryPoint@1@A",
 "?BGSEntryPoint_EntryPoints@f4m_1429d2d30@@3PAUPerkEntryPoint@1@A": "?EntryPoints@BGSEntryPoint@@1PAUEntryPoint@1@A",
-"?CollectEntryPointArgumentForms@f4m_140560f00@@YAXHPEAUEntryPointFormList@1@PEBQEAPEAVTESForm@1@@Z": "?SetConditionParams@BGSEntryPoint@@SAXW4ENTRY_POINT@1@AEAUConditionCheckParams@@PEAPEAVBGSObjectInstance@@@Z",
-"?ConditionCheckParams_AddExtraForm@f4m_140560f00@@YAXPEAUEntryPointFormList@1@PEAVTESForm@1@@Z": "?AddExtraForm@ConditionCheckParams@@QEAAXPEBVTESForm@@@Z",
-"?ConditionCheckParams_ClearExtraForms@f4m_140560f00@@YAXPEAUEntryPointFormList@1@@Z": "?ClearExtraForms@ConditionCheckParams@@QEAAXXZ",
 "?DAT_142cb4050@f4m_140560d00@@3PAPEBXA": "??_7HandleEntryPointVisitor@?A0xf582e07d@@6B@",
 "?DAT_143711fc8@f4m_140560d00@@3PAUEntryPointData@1@A": "?EntryPoints@BGSEntryPoint@@1PAUEntryPoint@1@A+0x8",
 "?GetInstanceData@ExtraDataList@f4m_140560d00@@QEBAPEAVTBO_InstanceData@2@XZ": "?GetInstanceData@ExtraDataList@@QEBAPEAVTBO_InstanceData@@XZ",

@@ -165,6 +165,14 @@ void MagicCaster::FinishLoadGame(BGSLoadFormBuffer *apLoadFormBuffer) {
     }
 }
 
+#ifdef BETAVERSION
+const char *MagicCaster::GetLastSpellCastText() const {
+    if (pLastSpellCast)
+        return pLastSpellCast->GetFullName();
+    return "NONE";
+}
+#endif
+
 Actor *MagicCaster::GetCasterAsActor() const {
     return 0;
 }

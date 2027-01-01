@@ -9,7 +9,8 @@
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void _NiFree(void * pvMem);
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "NiParticlesData.cpp"
 
 void NiParticlesData::ReplaceRadii(float *pfRadii) {
     _NiFree(m_pfRadii);
@@ -52,7 +53,7 @@ NiObject *Create() {
 }  // namespace CreateNS_NiParticlesData
 
 NiObject *NiParticlesData::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 235);
     return new NiParticlesData;
 }
 

@@ -44,6 +44,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -183,8 +184,6 @@ template unsigned int hkIntVector::getU32<0>() const;
 template void hkMemUtil::memCpyOneAligned<4, 4>(void *, void const *);
 template int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<hknpExternMeshShapeInternals::RayCastQuery>::processChildren<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const *) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpExternMeshShapeInternals::ShapeCastQueryUnscaled>::processNode<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &) const;
-template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>>::processNode<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &);
-template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>>::processNode<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &);
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<hknpExternMeshShapeInternals::AabbOverlaps<hkArray<unsigned int, hkContainerHeapAllocator>>>::processNode<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<hknpExternMeshShapeInternals::AabbOverlaps<hknpCollisionQueryCollector>>::processNode<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<hknpExternMeshShapeInternals::RayCastQuery>::processNode<hkcdStaticTree::DefaultTreeStorage6, hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext>(hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage6>::NodeContext const &) const;
@@ -346,6 +345,7 @@ template hkResult hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocato
 template hkResult hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHTask, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hkcdDynamicTree::CodecRawUint, hkContainerHeapAllocator>::reserveExactly(int);
 template hkResult hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint>::reserveLeaves(int);
+template hkResult hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::CodecRawUint>::reserveNodes(int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::SAHBin::reset();
 template void hkcdDynamicTree::CodecRaw<unsigned int>::setAabb(hkAabb const &);
 template void hkcdDynamicTree::CodecRaw<unsigned int>::setChild(int, unsigned int);
@@ -358,3 +358,9 @@ template hkResult hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage3
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage32>::updateAabbFromChildren(unsigned int);
 
 template void hkVector4fComparison::set<7>();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkcdSimdTree::BuildContext *p) { p->hkcdSimdTree::BuildContext::~BuildContext(); }
+void EmitCall2(hkcdSimdTree::BuildContext *p, bool a0, int a1, int a2) { p->hkcdSimdTree::BuildContext::onBuildHierarchy(a0, a1, a2); }
+#pragma inline_depth()

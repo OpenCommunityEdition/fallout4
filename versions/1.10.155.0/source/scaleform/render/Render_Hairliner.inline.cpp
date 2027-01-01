@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) Hairliner; } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_hairliner.h"
@@ -112,3 +113,8 @@ template Scaleform::Render::Hairliner::PathType * Scaleform::Render::ArrayPaged<
 template Scaleform::Render::Hairliner::SrcEdgeType * Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcEdgeType, 4, 16>::dataPtr();
 template Scaleform::Render::Hairliner::SrcVertexType * Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16>::dataPtr();
 template Scaleform::Render::Hairliner::TriangleType * Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::TriangleType, 4, 16>::dataPtr();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const Scaleform::Render::ArrayPaged<Scaleform::Render::Hairliner::SrcVertexType, 4, 16> & a0) { ::new (p) Scaleform::Render::Hairliner::CmpScanbeams(a0); }
+#pragma inline_depth()

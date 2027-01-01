@@ -28,25 +28,6 @@ float MovementUtils_ComputeRotationFromDelta(float angle, float duration)
 }
 }   // namespace f4m_1424e9ac0
 
-// @f4 0x1424e9b40
-// MovementUtils::ComputeDirectionFromEulerAngles   movementutils.cpp:72
-namespace f4m_1424e9b50 {
-extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
-
-extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, float* dst)
-{
-    float x = src[2];
-    float y = src[0];
-    float z = src[1];
-    uint8_t out[0x30];
-    MovementUtils_ComputeRotationFromEulerAngles(x, y, z, out);
-    float* result = reinterpret_cast<float*>(out + 0x10);
-    dst[0] = result[0];
-    dst[1] = result[1];
-    dst[2] = result[2];
-}
-}   // namespace f4m_1424e9b50
-
 // @f4 0x1424ebe40
 // MovementUtils::ComputeTimeAndDistanceToStop   movementutils.cpp:914
 namespace f4m_1424ebe50 {

@@ -1,4 +1,4 @@
-/* Only the paths of the #include lines were changed: they start at the root of the source tree. Licence: see the end of bslua/lua.h. */
+/* Changed from the release: the buffer of luaL_loadfilex belongs to the thread, as in the game. The paths of the #include lines start at the root of the source tree. Licence: see the end of bslua/lua.h. */
 /*
 ** $Id: lauxlib.c,v 1.279 2014/12/14 18:32:26 roberto Exp $
 ** Auxiliary functions for building Lua libraries
@@ -641,7 +641,7 @@ static int skipcomment (LoadF *lf, int *cp) {
 
 LUALIB_API int luaL_loadfilex (lua_State *L, const char *filename,
                                              const char *mode) {
-  LoadF lf;
+  static __declspec(thread) LoadF lf;  /* too large for the stacks of the game's threads */
   int status, readstatus;
   int c;
   int fnameindex = lua_gettop(L) + 1;  /* index of filename on the stack */

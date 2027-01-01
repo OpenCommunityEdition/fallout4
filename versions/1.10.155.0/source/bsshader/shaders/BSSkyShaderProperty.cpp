@@ -11,9 +11,11 @@
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Shaders\\BSSkyShaderProperty.cpp"
 
 NiObject *BSSkyShaderProperty::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 19);
     return new BSSkyShaderProperty;
 }
 

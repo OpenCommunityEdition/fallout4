@@ -31,7 +31,6 @@ class __declspec(dllexport) hknpBodyQualityLibrary;
 class __declspec(dllexport) hknpCollisionCacheManager;
 class __declspec(dllexport) hknpCollisionDispatcher;
 class __declspec(dllexport) hknpCollisionQueryDispatcher;
-class __declspec(dllexport) hknpDeactivationManager;
 class __declspec(dllexport) hknpDefaultBroadPhaseConfig;
 class __declspec(dllexport) hknpDefaultModifierSet;
 class __declspec(dllexport) hknpDynamicSpaceSplitter;
@@ -41,6 +40,7 @@ class __declspec(dllexport) hknpHybridBroadPhase;
 class __declspec(dllexport) hknpMaterialLibrary;
 class __declspec(dllexport) hknpModifierManager;
 class __declspec(dllexport) hknpMotionPropertiesLibrary;
+class __declspec(dllexport) hknpMultithreadedSimulation;
 class __declspec(dllexport) hknpNullShapeTagCodec;
 class __declspec(dllexport) hknpSimulationContext;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
@@ -73,8 +73,10 @@ class __declspec(dllexport) hkMonitorStream;
 class __declspec(dllexport) hknpMotion;
 class __declspec(dllexport) hknpSpaceSplitter;
 struct __declspec(dllexport) hkSignal;
+class __declspec(dllexport) hknpDeactivationManager;
 struct __declspec(dllexport) hkAabb16;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -89,6 +91,7 @@ struct __declspec(dllexport) hkAabb16;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
@@ -146,6 +149,7 @@ struct __declspec(dllexport) hkAabb16;
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationcontext.h"
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationthreadcontext.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
+#include "havok/physics/physics/dynamics/simulation/multithreaded/hknpmultithreadedsimulation.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpnarrowphasetask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpprepare2ndroundnarrowphasetask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknppreparenarrowphasetask.h"
@@ -162,6 +166,7 @@ struct __declspec(dllexport) hkAabb16;
 #include "havok/physics/physics/dynamics/world/grid/hknpgrid.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.local.h"
+#include "havok/physics/physics/dynamics/world/hknpworldsignals.h"
 #include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/physics/physics/dynamics/world/shapemanager/hknpshapemanager.h"
 #include "havok/physics/physics/extensions/actions/hknpactionmanager.h"
@@ -190,8 +195,11 @@ struct __declspec(dllexport) hkAabb16;
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisioncache.h"
 #include "havok/source/physics/physics/collide/narrowphase/detector/hknpcollisiondetector.h"
+#include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
 #include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
@@ -222,6 +230,7 @@ struct __declspec(dllexport) hkAabb16;
 #include "havok/source/physics/physics/dynamics/world/hknpstepinput.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworldcinfo.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworldsignals.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/physics/physics/extensions/actions/hknpaction.h"
 #include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
@@ -246,6 +255,10 @@ __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+
+
+
+
 template hkSignal1<hknpBodyQualityId>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpWorldEx *, char const *);
 template hkSignal1<hknpMaterialId>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpWorldEx *, char const *);
 template hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Slot::Slot(hkPtrAndInt<hkSlot, unsigned int, 3> &, hknpWorldEx *, char const *);
@@ -489,6 +502,11 @@ template void hkSignal3<hknpWorld *, hknpMotionCinfo const *, hknpMotionId>::_fi
 template void hkSignal3<hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::_fire(hknpWorld *, hknpConstraintCinfo const *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
 template void hkSignal3<hknpWorld *, hknpBodyId, hknpBodyId>::_fire(hknpWorld *, hknpBodyId, hknpBodyId);
 template void hkSignal3<hknpWorld *, hknpBodyId, hknpMotionId>::_fire(hknpWorld *, hknpBodyId, hknpMotionId);
+
+
+
+
+
 template void hkArrayBase<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::_pushBack(hkMemoryAllocator &, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant> const &);
 template hkResult hkArrayBase<hknpDeactivationState>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hkBlockStreamBase::LinkedRange>::_reserve(hkMemoryAllocator &, int);
@@ -569,6 +587,7 @@ template int hkArrayBase<hkBlockStreamBase::LinkedRange>::getSize() const;
 template int hkArrayBase<hkBlockStreamBase::Range>::getSize() const;
 template int hkArrayBase<hknpBody>::getSize() const;
 template struct Emit<const hkArray<hkTaskGraph::TaskInfo, hkContainerHeapAllocator> & (hkTaskGraph::*)() const, &hkTaskGraph::getTasks>;
+template struct Emit<void (*)(hknpConstraint &), &hknpConstraintManager::ConstraintOps::invalidate>;
 template hkBool hkArrayBase<hknpBodyManager::ScheduledBodyChange>::isEmpty() const;
 template hkBool hkArrayBase<hkTaskGraph::TaskInfo>::isEmpty() const;
 template bool hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::isValid() const;
@@ -589,6 +608,7 @@ template hkResult hkArray<hknpSolverVelocity, hkContainerHeapAllocator>::reserve
 template void hkRefPtr<hknpBodyQualityLibrary>::setAndDontIncrementRefCount(hknpBodyQualityLibrary *);
 template void hkRefPtr<hknpMaterialLibrary>::setAndDontIncrementRefCount(hknpMaterialLibrary *);
 template void hkRefPtr<hknpMotionPropertiesLibrary>::setAndDontIncrementRefCount(hknpMotionPropertiesLibrary *);
+template struct Emit<void (*)(hknpConstraint &, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>), &hknpConstraintManager::ConstraintOps::setNextId>;
 template void hkArray<hknpDeactivationState, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkBlockStreamBase::LinkedRange, hkContainerHeapAllocator>::setSize(int);
 template void hknpGrid<hkBlockStreamBase::LinkedRange>::setSize(int);
@@ -599,3 +619,41 @@ template hknpBroadPhaseConfig * hkRefPtr<hknpBroadPhaseConfig>::val() const;
 template hknpEventDispatcher * hkRefPtr<hknpEventDispatcher>::val() const;
 template hknpShapeTagCodec * hkRefPtr<hknpShapeTagCodec>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>::value() const;
+
+template struct Emit<hknpConstraint & (hknpWorld::*)(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>), &hknpWorld::accessConstraint>;
+template struct Emit<hknpConstraintManager::Iterator (hknpWorld::*)() const, &hknpWorld::getConstraintIterator>;
+template struct Emit<hknpEventDispatcher * (hknpWorld::*)() const, &hknpWorld::getEventDispatcher>;
+template struct Emit<void (hknpWorld::*)(hknpMotionId, hknpMotionCinfo &) const, &hknpWorld::getMotionCinfo>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpWorldSignals::BodyAddedSignal(); }
+void EmitCall2(void *p) { ::new (p) hknpWorldSignals::BodyAttachToCompoundSignal(); }
+void EmitCall3(void *p) { ::new (p) hknpWorldSignals::BodyBufferChangedSignal(); }
+void EmitCall4(void *p) { ::new (p) hknpWorldSignals::BodyBufferFullSignal(); }
+void EmitCall5(void *p) { ::new (p) hknpWorldSignals::BodyChangedSignal(); }
+void EmitCall6(void *p) { ::new (p) hknpWorldSignals::BodyCreatedSignal(); }
+void EmitCall7(void *p) { ::new (p) hknpWorldSignals::BodyDestroyedSignal(); }
+void EmitCall8(void *p) { ::new (p) hknpWorldSignals::BodyDetachToCompoundSignal(); }
+void EmitCall9(void *p) { ::new (p) hknpWorldSignals::BodyRemovedSignal(); }
+void EmitCall10(void *p) { ::new (p) hknpWorldSignals::BodyShapeSetSignal(); }
+void EmitCall11(void *p) { ::new (p) hknpWorldSignals::BodySwitchStaticDynamicSignal(); }
+void EmitCall12(void *p) { ::new (p) hknpWorldSignals::ConstraintBufferChangedSignal(); }
+void EmitCall13(void *p) { ::new (p) hknpWorldSignals::ConstraintBufferFullSignal(); }
+void EmitCall14(void *p) { ::new (p) hknpWorldSignals::ConstraintCreatedSignal(); }
+void EmitCall15(void *p) { ::new (p) hknpWorldSignals::ConstraintDestroyedSignal(); }
+void EmitCall16(void *p) { ::new (p) hknpWorldSignals::ConstraintDisabledSignal(); }
+void EmitCall17(void *p) { ::new (p) hknpWorldSignals::ConstraintEnabledSignal(); }
+void EmitCall18(void *p) { ::new (p) hknpWorldSignals::ImmediateConstraintAddedSignal(); }
+void EmitCall19(void *p) { ::new (p) hknpWorldSignals::MotionBufferChangedSignal(); }
+void EmitCall20(void *p) { ::new (p) hknpWorldSignals::MotionBufferFullSignal(); }
+void EmitCall21(void *p) { ::new (p) hknpWorldSignals::MotionCreatedSignal(); }
+void EmitCall22(void *p) { ::new (p) hknpWorldSignals::MotionDestroyedSignal(); }
+void EmitCall23(void *p) { ::new (p) hknpWorldSignals::PostCollideSignal(); }
+void EmitCall24(void *p) { ::new (p) hknpWorldSignals::PostSolveSignal(); }
+void EmitCall25(void *p) { ::new (p) hknpWorldSignals::PreCollideSignal(); }
+void EmitCall26(void *p) { ::new (p) hknpWorldSignals::PreSolveSignal(); }
+void EmitCall27(void *p) { ::new (p) hknpWorldSignals::StaticBodyMovedSignal(); }
+void EmitCall28(void *p) { ::new (p) hknpWorldSignals::WorldDestroyedSignal(); }
+void EmitCall29(void *p) { ::new (p) hknpWorldSignals::WorldShiftedSignal(); }
+#pragma inline_depth()

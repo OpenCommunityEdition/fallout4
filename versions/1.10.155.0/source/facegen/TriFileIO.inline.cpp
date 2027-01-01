@@ -3,6 +3,7 @@
 struct __declspec(dllexport) FffTriHeaderS;
 struct __declspec(dllexport) FffTriMorphS;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "facegen/trifileio.hpp"
@@ -16,6 +17,8 @@ template BSTArray<char, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned 
 template BSTArray<short, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<ShortVert, BSScrapArrayAllocator>::BSTArray(unsigned int, unsigned int);
 template BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::BSTArray();
+template FR2Vect3TC<int>::FR2Vect3TC();
+template FR2Vect3TC<float>::FR2Vect3TC();
 template BSTArray<ShortVert, BSScrapArrayAllocator>::~BSTArray();
 template BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::~BSTArray();
 template FffTriDiffMorphS const & BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::operator[](unsigned int) const;
@@ -28,12 +31,16 @@ template void BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<char, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<short, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<ShortVert, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<FR2Vect3TC<float>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<ShortVert, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<char, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<ShortVert, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template bool BSTArray<short, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<FR2Vect3TC<float>, BSScrapArrayAllocator>::SetSize(unsigned int);
+template bool BSTArray<FR2Vect3TC<float>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 #ifdef BETAVERSION
 template bool BSTArray<FffTriDiffMorphS, BSTArrayHeapAllocator>::SetSize(unsigned int);

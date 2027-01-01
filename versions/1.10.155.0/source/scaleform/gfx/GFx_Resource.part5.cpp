@@ -184,76 +184,6 @@ template __int64 Table::findIndexCore<Scaleform::GFx::ResourceKey>(
     const Scaleform::GFx::ResourceKey&, unsigned __int64) const;
 }   // namespace f4m_142126cc0
 
-// @f4 0x142126ff0
-// Scaleform::GFx::ResourceFileInfo::ResourceFileInfo   gfx_resource.cpp:509
-namespace f4m_142127000 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    int m10; // +0x10
-    uint8_t pad14[0x4];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
-};
-
-struct Object2
-{
-    uint8_t pad0[0x10];
-    int m10; // +0x10
-    uint8_t pad14[0x4];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
-};
-
-extern unsigned char DAT_142eb9d80[];
-void Scaleform_String_ctor(void*, void*);
-
-void* GFx_ResourceFileInfo_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m8 = 1;
-    apArg1->m0 = DAT_142eb9d80;
-    Scaleform_String_ctor(&apArg1->m20, &apArg2->m20);
-    apArg1->m10 = apArg2->m10;
-    apArg1->m18 = apArg2->m18;
-    return apArg1;
-}
-}   // namespace f4m_142127000
-
-// @f4 0x142127040
-// Scaleform::GFx::ResourceFileInfo::ResourceFileInfo   gfx_resource.cpp:503
-namespace f4m_142127050 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    int m10; // +0x10
-    uint8_t pad14[0x4];
-    void* m18; // +0x18
-    unsigned char m20; // +0x20
-};
-
-extern unsigned char DAT_142eb9d80[];
-void Scaleform_String_ctor_2(void*);
-
-void* GFx_ResourceFileInfo_ctor_2(Object* apArg1)
-{
-    apArg1->m8 = 1;
-    apArg1->m0 = DAT_142eb9d80;
-    Scaleform_String_ctor_2(&apArg1->m20);
-    apArg1->m10 = 1;
-    apArg1->m18 = 0;
-    return apArg1;
-}
-}   // namespace f4m_142127050
-
 // @f4 0x142127120
 // Scaleform::GFx::ResourceLib::ResourceLib   gfx_resource.cpp:77
 namespace f4m_142127130 {
@@ -476,51 +406,6 @@ ResourceWeakLib::ResourceWeakLib(ResourceLib* pstrongLib) throw()
 } // namespace GFx
 } // namespace Scaleform
 }   // namespace f4m_1421272a0
-
-// @f4 0x1421275d0
-// Scaleform::GFx::ResourceFileInfo::~ResourceFileInfo
-namespace f4m_1421275e0 {
-struct RefCountedBlock_1421275e0
-{
-    uint64_t unk00;
-    long refCount;
-};
-
-struct Owner_1421275e0
-{
-    uint8_t unk00[0x20];
-    uintptr_t block;
-};
-
-struct Object_1421275e0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-
-extern Object_1421275e0* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountNTSImplCore_dtor(Owner_1421275e0* owner);
-
-void GFx_ResourceFileInfo_dtor(Owner_1421275e0* owner)
-{
-    RefCountedBlock_1421275e0* block = (RefCountedBlock_1421275e0*)(owner->block & 0xfffffffffffffffc);
-    if (_InterlockedDecrement(&block->refCount) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
-    Scaleform_RefCountNTSImplCore_dtor(owner);
-}
-}   // namespace f4m_1421275e0
 
 // @f4 0x142127610
 // Scaleform::GFx::ResourceLib::~ResourceLib   gfx_resource.cpp:82
@@ -1070,56 +955,6 @@ Object* Scaleform_Ptr_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_142127ea0
-
-// @f4 0x142128040
-// Scaleform::GFx::ResourceFileInfo::`scalar deleting destructor'
-namespace f4m_142128050 {
-struct Object_1421275e0;
-struct Owner_1421275e0;
-
-struct Allocator_142128050
-{
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
-    virtual void Unk40();
-    virtual void Unk48();
-    virtual void Unk50();
-    virtual void Unk58();
-    virtual void Free(void* block);
-};
-
-extern Object_1421275e0* Scaleform_Memory_pGlobalHeap;
-
-struct Object_142128050
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-void Scaleform_RefCountNTSImplCore_dtor(Owner_1421275e0*);
-
-Object_142128050* GFx_ResourceFileInfo_scalar_deleting_destructor(Object_142128050* object, int flags)
-{
-    uint32_t* refCount = (uint32_t*)(object->unk20 & ~(uint64_t)3);
-    if (_InterlockedDecrement((long*)(refCount + 2)) == 0)
-        (*reinterpret_cast<Allocator_142128050**>(&Scaleform_Memory_pGlobalHeap))->Free(refCount);
-
-    Scaleform_RefCountNTSImplCore_dtor(reinterpret_cast<Owner_1421275e0*>(object));
-
-    if (flags & 1)
-        (*reinterpret_cast<Allocator_142128050**>(&Scaleform_Memory_pGlobalHeap))->Free(object);
-
-    return object;
-}
-}   // namespace f4m_142128050
 
 // @f4 0x1421280a0
 // Scaleform::GFx::ResourceLib::`scalar deleting destructor'

@@ -1,14 +1,21 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScriptInternalEventRelay.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstset.h"
+#include "bsscript/bsscriptconstants.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptinternaleventrelay.h"
 #include "bsscript/bsscriptinternaleventrelay.local.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bsstorage.h"
 #include "bssystem/bstsmartpointer.h"
 
 template <class Function, Function pFunction>
@@ -96,3 +103,10 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartP
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::Internal::EventRelay::TargetList, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, BSScript::IVMSaveLoadInterface & a0) { ::new (p) BSScript::Internal::EventRelay::PreSaveRelayFunctor(a0); }
+void EmitCall2(void *p, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & a0) { ::new (p) BSScript::Internal::EventRelay::RemoveObjectFunctor(a0); }
+void EmitCall3(void *p, BSStorage & a0, const BSScript::IVMSaveLoadInterface & a1) { ::new (p) BSScript::Internal::EventRelay::SaveRelayFunctor(a0, a1); }
+#pragma inline_depth()

@@ -1,3 +1,4 @@
+#include "bscore/bscrc32.h"
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -27,4 +28,11 @@ void PathingRequestFlyLand::CopyTo(BSPathingRequest *apDest) const {
     static_cast<PathingRequestFlyLand *>(apDest)->MaxSearchAttempts = MaxSearchAttempts;
     static_cast<PathingRequestFlyLand *>(apDest)->bSearchOverrideGoalAngle = bSearchOverrideGoalAngle;
     PathingRequestFly::CopyTo(apDest);
+}
+
+unsigned int PathingRequestFlyLand::GetClassType() {
+    static unsigned int icrc = 0;
+    if (!icrc)
+        BSCRC32::GenerateCRC(icrc, "PathingRequestFlyLand", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }

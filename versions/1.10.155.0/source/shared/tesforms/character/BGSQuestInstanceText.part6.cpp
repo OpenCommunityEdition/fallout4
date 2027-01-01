@@ -293,73 +293,6 @@ void BGSQuestInstanceText::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 }
 }   // namespace f4m_140574a50
 
-// @f4 0x140574fb0
-// BGSQuestInstanceText::AddGlobal   bgsquestinstancetext.cpp:197
-namespace f4m_140574fc0 {
-// Adds an object and its value at +0x30 to the array at +0x20, with the thread's
-// memory context (TLS +0x9c0) set to 0x6c while it runs.
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct ValueSource_FUN_140574fc0
-{
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	void* unk20;
-	void* unk28;
-	float value;
-};
-
-struct ValueEntry_FUN_140574fc0
-{
-	ValueSource_FUN_140574fc0* source;
-	float value;
-};
-
-struct ValueArray_FUN_140574fc0 : BSTArrayHeapAllocator, BSTArrayBase
-{
-	void push_back(const ValueEntry_FUN_140574fc0& a_entry)
-	{
-		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-		uint32_t index = AddUninitialized(functor, capacity, sizeof(ValueEntry_FUN_140574fc0));
-		if (index != 0xFFFFFFFF) {
-			new (static_cast<ValueEntry_FUN_140574fc0*>(data) + index) ValueEntry_FUN_140574fc0(a_entry);
-		}
-	}
-};
-
-struct ContextSave_FUN_140574fc0
-{
-	explicit ContextSave_FUN_140574fc0(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct ValueList_FUN_140574fc0
-{
-	void BGSQuestInstanceText_AddGlobal(ValueSource_FUN_140574fc0* a_source);
-
-	void* unk00;
-	void* unk08;
-	void* unk10;
-	void* unk18;
-	ValueArray_FUN_140574fc0 entries;
-};
-
-void ValueList_FUN_140574fc0::BGSQuestInstanceText_AddGlobal(ValueSource_FUN_140574fc0* a_source)
-{
-	ContextSave_FUN_140574fc0 save(0x6c);
-	if (a_source) {
-		ValueEntry_FUN_140574fc0 entry;
-		entry.source = a_source;
-		entry.value = a_source->value;
-		entries.push_back(entry);
-	}
-	save.Restore();
-}
-}   // namespace f4m_140574fc0
-
 // @f4 0x140575160
 // BGSQuestInstanceText::GetFullNameFormIDForRef   bgsquestinstancetext.cpp:238
 namespace f4m_140575170 {
@@ -393,38 +326,6 @@ unsigned int BGSQuestInstanceText_GetFullNameFormIDForRef(__int64 arRef)
     return p != 0 ? *(uint32_t*)(p + 0x14) : 0;
 }
 }   // namespace f4m_140575170
-
-// @f4 0x1405752d0
-// BGSQuestInstanceText::UpdateValueForGlobal   bgsquestinstancetext.cpp:386
-namespace f4m_1405752e0 {
-struct Entry {
-    void* key;
-    uint32_t value;
-};
-
-struct Table {
-    uint8_t pad0[0x20];
-    Entry* entries;
-    uint8_t pad28[0x8];
-    uint32_t count;
-};
-
-bool BGSQuestInstanceText_UpdateValueForGlobal(Table* table, void* key)
-{
-    bool found = false;
-    Entry* it = table->count == 0 ? nullptr : table->entries;
-    Entry* end = table->count == 0 ? nullptr : table->entries + table->count;
-    while (it != end) {
-        if (it->key == key) {
-            it->value = *(uint32_t*)((char*)key + 0x30);
-            found = true;
-            break;
-        }
-        ++it;
-    }
-    return found;
-}
-}   // namespace f4m_1405752e0
 
 // @f4 0x140575320
 // BGSQuestInstanceText::UpdateValueForAlias   bgsquestinstancetext.cpp:177
@@ -552,63 +453,6 @@ void Owner_140575430::BGSQuestInstanceText_ParseString(void* source, uint32_t ar
     ReplaceTagsWithText_f(&request);
 }
 }   // namespace f4m_140575430
-
-// @f4 0x1405758e0
-// BSTArray<BGSQuestInstanceText::StringData,BSTArrayHeapAllocator>::ForEach<QuestInstanceTextFindFunc>   bstarray.h:688
-namespace f4m_1405758f0 {
-struct Pair_1405758f0
-{
-    uint32_t key;               // 0x00
-    uint32_t value;             // 0x04
-};
-
-struct PairList_1405758f0
-{
-    Pair_1405758f0* data;       // 0x00
-    uint32_t capacity;          // 0x08
-    uint32_t pad0c;
-    uint32_t size;              // 0x10
-
-    Pair_1405758f0* begin() { return size == 0 ? 0 : data; }
-    Pair_1405758f0* end() { return size == 0 ? 0 : data + size; }
-};
-
-struct Request_1405758f0
-{
-    uint32_t key;               // 0x00
-    char pad04[4];
-    void* result;               // 0x08
-
-    int Visit(const Pair_1405758f0* pair);
-};
-
-void* TESForm_GetFormByNumericID(uint32_t value) throw();
-
-inline int Request_1405758f0::Visit(const Pair_1405758f0* pair)
-{
-    int status = 1;
-    if (pair->key == key)
-    {
-        result = TESForm_GetFormByNumericID(pair->value);
-        status = 0;
-    }
-    return status;
-}
-
-int BSTArray_ForEach_3(PairList_1405758f0* list, Request_1405758f0* request)
-{
-    Pair_1405758f0* it = list->begin();
-    int result = 1;
-    Pair_1405758f0* last = list->end();
-    for (; it != last; ++it)
-    {
-        result = request->Visit(it);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_1405758f0
 
 // @f4 0x140575f20
 // InstanceDataParserFunc::InstanceDataParserFunc   bgsquestinstancetext.cpp:406

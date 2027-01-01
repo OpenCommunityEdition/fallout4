@@ -14,6 +14,7 @@ class __declspec(dllexport) TESEffectShader;
 #include "bssystem/bsbasicstreamer.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "sdk/directx/include/d3d9types.h"
@@ -22,6 +23,13 @@ class __declspec(dllexport) TESEffectShader;
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/teseffectshader.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><_D3DBLEND>(_D3DBLEND &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><_D3DBLENDOP>(_D3DBLENDOP &) const;
@@ -38,3 +46,5 @@ template char const * ConcreteFormFactory<TESEffectShader, 88>::GetFormName() co
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESEffectShader, 88, 31, 6>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<TESEffectShader, 88, 31, 6>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESEffectShader, 88, 31, 6>::GetObjectType() const;
+template struct Emit<float (*)(float, float), &NiMax>;
+template struct Emit<float (*)(float, float), &NiMin>;

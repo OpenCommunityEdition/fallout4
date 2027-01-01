@@ -285,69 +285,6 @@ void ContainerMenu_AddTempFusionCore(Object* apArg1)
 }
 }   // namespace f4m_141265b00
 
-// @f4 0x141265bf0
-// ContainerMenu::RemoveTempItems   containermenu.cpp:690
-namespace f4m_141265c00 {
-class BSHandleRefObject
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();  // 08
-
-	void DecRefCount()
-	{
-		if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3FF) == 0)
-			DeleteThis();
-	}
-
-	long refCount;  // 08 (low 10 bits)
-};
-
-class TESObjectREFR
-{
-public:
-	void TESObjectREFR_RemoveTemporaryInventoryItems();
-
-	uint64_t          unk00;      // 00
-	uint64_t          unk08;      // 08
-	uint64_t          unk10;      // 10
-	uint64_t          unk18;      // 18
-	BSHandleRefObject handleRef;  // 20
-};
-
-struct ObjectRefHandle
-{
-	void BSPointerHandleManagerInterface_GetSmartPointer(TESObjectREFR** a_out);  // resolve (adds a reference)
-
-	uint32_t handle;
-};
-
-// src: reasoned - runs the pending action on the stored reference once and clears the pending flag.
-struct PendingRefAction
-{
-	void ContainerMenu_RemoveTempItems();
-
-	uint8_t         unk000[0x428];
-	ObjectRefHandle target;   // 428
-	uint8_t         unk42C[0x11];
-	bool            pending;  // 43D
-};
-
-void PendingRefAction::ContainerMenu_RemoveTempItems()
-{
-	if (pending) {
-		TESObjectREFR* looked = 0;
-		target.BSPointerHandleManagerInterface_GetSmartPointer(&looked);
-		TESObjectREFR* ref = looked;
-		if (ref)
-			ref->TESObjectREFR_RemoveTemporaryInventoryItems();
-		pending = false;
-		if (ref)
-			ref->handleRef.DecRefCount();
-	}
-}
-}   // namespace f4m_141265c00
-
 // @f4 0x141265e60
 // ContainerMenu::GetIsItemEquipped   containermenu.cpp:1429
 namespace f4m_141265e70 {

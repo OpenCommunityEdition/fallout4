@@ -9,7 +9,8 @@
 #include "gamebryo/corelibs/nisystem/nifile.h"
 
 extern BGSSaveLoadManager *pSaveLoadManager;
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "SaveGame\\BGSSaveLoadFile.cpp"
 
 BGSSaveLoadFile::~BGSSaveLoadFile() {
     delete pFile;
@@ -42,8 +43,24 @@ void BGSSaveLoadFile::SeekCurrent(int aiPosition) {
 }
 
 BGSSaveLoadFile *BGSSaveLoadFile::CreateFileA(const char *apFileName, bool abWrite, unsigned int aiBufferSize) {
-    AutoMemContext memContext(MC_GAME_SAVELOAD, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_SAVELOAD, true, BS_FILE, 125);
     return new BGSSaveLoadFile(apFileName, abWrite, aiBufferSize);
+}
+
+bool BGSSaveLoadFileEntry::SaveGame() {
+    if (BGSSaveLoadManager::IsSaveFileNameGenerated(pFileName) || BGSSaveLoadManager::IsSaveFileNameAutosave(pFileName) ||
+        BGSSaveLoadManager::IsSaveFileNameQuicksave(pFileName) || BGSSaveLoadManager::IsSaveFileNameExitsave(pFileName)) {
+        if (!pSaveLoadManager->SaveGame(0, iDeviceID, 0, true))
+            return false;
+        pSaveLoadManager->DeleteSaveFile(pFileName, iDeviceID, false);
+        pSaveLoadManager->RemoveSaveGame(this);
+        return true;
+    }
+    if (pSaveLoadManager->SaveGame(pFileName, iDeviceID, 0, true)) {
+        pSaveLoadManager->RemoveSaveGame(this);
+        return true;
+    }
+    return false;
 }
 
 bool BGSSaveLoadFileEntry::LoadGame() {

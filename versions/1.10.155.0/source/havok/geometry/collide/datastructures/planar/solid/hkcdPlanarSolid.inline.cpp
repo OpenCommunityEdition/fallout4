@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkcdPlanarSolid;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -81,9 +82,11 @@ template hkRefPtr<hkcdPlanarSolid::NodeStorage>::hkRefPtr();
 template hkArray<hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkcdBspImpl::Job, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkcdBspImpl::MatPoly, hkContainerHeapAllocator>::~hkArray();
+template hkArray<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>>::~hkArrayBase();
 template hkArrayBase<hkcdBspImpl::Job>::~hkArrayBase();
 template hkArrayBase<hkcdBspImpl::MatPoly>::~hkArrayBase();
+template hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::~hkArrayBase();
 template hkRefPtr<hkcdPlanarGeometryPlanesCollection const>::~hkRefPtr();
 template hkRefPtr<hkcdPlanarSolid::NodeStorage>::~hkRefPtr();
 template void hkArrayBase<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>>::operator delete(void *, unsigned __int64);
@@ -97,6 +100,7 @@ template hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>
 template hkcdBspImpl::Job & hkArrayBase<hkcdBspImpl::Job>::operator[](int);
 template hkcdBspImpl::MatPoly & hkArrayBase<hkcdBspImpl::MatPoly>::operator[](int);
 template hkcdPlanarSolid::Node & hkArrayBase<hkcdPlanarSolid::Node>::operator[](int);
+template hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::operator[](int);
 template hkcdPlanarSolid::ArraySlot & hkFreeListArray<hkcdPlanarSolid::ArraySlot, hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, 128, hkDefaultFreeListArrayOperations<hkcdPlanarSolid::ArraySlot>>::operator[](hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>);
 template hkcdPlanarSolid::ArraySlot const & hkFreeListArray<hkcdPlanarSolid::ArraySlot, hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, 128, hkDefaultFreeListArrayOperations<hkcdPlanarSolid::ArraySlot>>::operator[](hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>) const;
 template hkcdPlanarGeometryPlanesCollection const * hkRefPtr<hkcdPlanarGeometryPlanesCollection const>::operator->() const;
@@ -109,9 +113,11 @@ template void hkArrayBase<hkcdPlanarSolid::Node>::_append(hkMemoryAllocator &, h
 template void hkArrayBase<hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkcdBspImpl::Job>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkcdBspImpl::MatPoly>::_clearAndDeallocate(hkMemoryAllocator &);
+template void hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template hkcdBspImpl::Job * hkArrayBase<hkcdBspImpl::Job>::_expandBy(hkMemoryAllocator &, int);
 template hkcdBspImpl::Job & hkArrayBase<hkcdBspImpl::Job>::_expandOne(hkMemoryAllocator &);
 template hkcdPlanarSolid::Node & hkArrayBase<hkcdPlanarSolid::Node>::_expandOne(hkMemoryAllocator &);
+template hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hkcdPlanarSolid::Node>::_optimizeCapacity(hkMemoryAllocator &, int, unsigned int);
 template void hkArrayBase<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>>::_pushBack(hkMemoryAllocator &, hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> const &);
 template void hkArrayBase<hkcdPlanarSolid::Node>::_pushBack(hkMemoryAllocator &, hkcdPlanarSolid::Node const &);
@@ -133,25 +139,30 @@ template hkcdPlanarSolid::Node const * hkArrayBase<hkcdPlanarSolid::Node>::begin
 template void hkArrayBase<hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>>::clear();
 template void hkArrayBase<hkcdBspImpl::Job>::clear();
 template void hkArrayBase<hkcdBspImpl::MatPoly>::clear();
+template void hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::clear();
 template struct Emit<void (hkcdPlanarSolid::Node::*)(), &hkcdPlanarSolid::Node::clear>;
 template void hkArray<hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkcdBspImpl::Job, hkContainerHeapAllocator>::clearAndDeallocate();
 template void hkArray<hkcdBspImpl::MatPoly, hkContainerHeapAllocator>::clearAndDeallocate();
+template void hkArray<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 template struct Emit<void (hkcdPlanarSolid::NodeStorage::*)(), &hkcdPlanarSolid::NodeStorage::compact>;
 template hkcdBspImpl::Job * hkArray<hkcdBspImpl::Job, hkContainerHeapAllocator>::expandBy(int);
 template hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot> * hkArrayBase<hkFreeListArrayElement<hkcdPlanarSolid::ArraySlot>>::expandByUnchecked(int);
 template hkcdBspImpl::Job & hkArray<hkcdBspImpl::Job, hkContainerHeapAllocator>::expandOne();
 template hkcdPlanarSolid::Node & hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::expandOne();
+template hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator> & hkArray<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>, hkContainerHeapAllocator>::expandOne();
 template struct Emit<void (hkcdPlanarSolid::ArrayMgr::*)(hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>), &hkcdPlanarSolid::ArrayMgr::freeArray>;
 template struct Emit<hkcdPlanarSolid::ArraySlot & (hkcdPlanarSolid::ArrayMgr::*)(hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>), &hkcdPlanarSolid::ArrayMgr::getArraySlot>;
 template int hkArrayBase<hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>>::getCapacity() const;
 template int hkArrayBase<hkcdBspImpl::Job>::getCapacity() const;
 template int hkArrayBase<hkcdBspImpl::MatPoly>::getCapacity() const;
+template int hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::getCapacity() const;
 template struct Emit<int (hkcdPlanarSolid::NodeStorage::*)() const, &hkcdPlanarSolid::NodeStorage::getCapacity>;
 template struct Emit<hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> (hkcdPlanarSolid::ArrayMgr::*)(hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>, int), &hkcdPlanarSolid::ArrayMgr::getPolygonId>;
 template int hkArrayBase<hkcdBspImpl::Job>::getSize() const;
 template int hkArrayBase<hkcdBspImpl::MatPoly>::getSize() const;
 template int hkArrayBase<hkcdPlanarSolid::Node>::getSize() const;
+template int hkArrayBase<hkArray<hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>, hkContainerHeapAllocator>>::getSize() const;
 template hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant> hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>::invalid();
 template struct Emit<bool (hkcdPlanarSolid::Node::*)() const, &hkcdPlanarSolid::Node::isAllocated>;
 template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::optimizeCapacity(int, unsigned int);
@@ -174,3 +185,11 @@ template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::swap(hkA
 template struct Emit<void (hkcdPlanarSolid::NodeStorage::*)(hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator> &), &hkcdPlanarSolid::NodeStorage::swapStorage>;
 template unsigned int hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::ArrayIdDiscriminant>::value() const;
 template unsigned int hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>::valueUnchecked() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkcdPlanarSolid::ArraySlot(); }
+void EmitCall2(void *p) { ::new (p) hkcdPlanarSolid::Node(); }
+void EmitCall3(void *p, const hkcdPlanarSolid::NodeStorage & a0) { ::new (p) hkcdPlanarSolid::NodeStorage(a0); }
+void EmitCall4(void *p) { ::new (p) hkcdPlanarSolid::NodeStorage(); }
+#pragma inline_depth()

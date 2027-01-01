@@ -74,6 +74,7 @@ template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextThrow, Combat
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextThrow>::CombatBehaviorTreeCreateContextNode();
 template CombatBehaviorTreeNodeObject<CombatBehaviorThrow>::CombatBehaviorTreeNodeObject();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorThrow>::CombatBehaviorTreeNodeObjectBase();
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextThrow, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
 template CombatBehaviorContext<CombatBehaviorContextThrow>::~CombatBehaviorContext();

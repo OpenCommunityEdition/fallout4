@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSAttractionRule;
 
+#include <new>
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -19,3 +20,9 @@ template char const * ConcreteFormFactory<BGSAttractionRule, 151>::GetFormName()
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSAttractionRule, 151, 120, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSAttractionRule, 151, 120, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSAttractionRule, 151, 120, 4>::GetObjectType() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSAttractionRule::ATTRACTION_RULE_DATA(); }
+void EmitCall2(void *p) { ::new (p) BGSAttractionRule::ATTRACTION_RULE_DATA_OLD(); }
+#pragma inline_depth()

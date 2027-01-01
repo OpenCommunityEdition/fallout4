@@ -2,9 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontHandle; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TimelineSnapshot; } }
+namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontHandle; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Sprite; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) FontResource; } }
-namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontHandle; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDataDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieImpl; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Bool3W; } }
@@ -95,3 +95,8 @@ template Scaleform::GFx::TimelineSnapshot::SnapshotElement * Scaleform::List<Sca
 template struct Emit<Scaleform::Render::Rect<float> (Scaleform::GFx::SpriteDef::*)() const, &Scaleform::GFx::SpriteDef::GetScale9Grid>;
 template bool Scaleform::List<Scaleform::GFx::TimelineSnapshot::SnapshotElement, Scaleform::GFx::TimelineSnapshot::SnapshotElement>::IsNull(Scaleform::GFx::TimelineSnapshot::SnapshotElement const *) const;
 template void Scaleform::ListAllocBase<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 50, Scaleform::AllocatorDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 2>>::freeMem();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(Scaleform::GFx::TimelineSnapshot::SnapshotElement *p) { p->Scaleform::GFx::TimelineSnapshot::SnapshotElement::~SnapshotElement(); }
+#pragma inline_depth()

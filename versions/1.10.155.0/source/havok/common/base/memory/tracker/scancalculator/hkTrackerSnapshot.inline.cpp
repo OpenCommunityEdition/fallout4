@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkTrackerSnapshot.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkArrayStreamWriter;
 class __declspec(dllexport) hkMemoryTracker;
 
 #include "havok/common/base/algorithm/sort/hksort.h"
@@ -10,6 +11,7 @@ class __declspec(dllexport) hkMemoryTracker;
 #include "havok/common/base/memory/system/util/hkmemorysnapshot.h"
 #include "havok/common/base/memory/tracker/default/hkdefaultmemorytracker.h"
 #include "havok/common/base/memory/tracker/hkmemorytracker.h"
+#include "havok/common/base/system/io/writer/array/hkarraystreamwriter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"

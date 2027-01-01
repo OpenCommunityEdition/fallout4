@@ -9,6 +9,7 @@ class __declspec(dllexport) BSXAudio2DataSrc;
 class __declspec(dllexport) BSAudioManager;
 class __declspec(dllexport) BSXAudio2StreamState;
 
+#include <new>
 #include "bsaudio/bsaudiodatasrc.h"
 #include "bsaudio/bsaudiomanager.h"
 #include "bsaudio/xaudio2/bsxaudio2datasrc.h"
@@ -157,6 +158,7 @@ template bool BSTArray<BSXAudio2DataSrc::StreamPacket *, BSScrapArrayAllocator>:
 template void BSTArray<BSTEventSink<BSXAudio2StreamEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSXAudio2DataSrc const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSXAudio2DataSrc const *, BSResource::AsyncStream::PacketAlignedBuffer *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSXAudio2DataSrc const *const &, BSResource::AsyncStream::PacketAlignedBuffer *const &);
 template void BSTEventSource<BSXAudio2StreamEvent>::Notify(BSXAudio2StreamEvent const &);
+template struct Emit<bool (BSXAudio2DataSrc::StreamPacket::*)(), &BSXAudio2DataSrc::StreamPacket::PerformRelease>;
 template unsigned int BSTSmallArrayHeapAllocator<36>::QAllocSize() const;
 template BSTSmallArray<BSResource::ID, 3> const & BSAudioDataSrc<BSXAudio2DataSrc>::QAudioExtensions();
 template BSTSmallArray<BSResource::ID, 3> & BSAudioDataSrc<BSXAudio2DataSrc>::QAudioExtensionsInstance();
@@ -196,3 +198,21 @@ template BSTArrayIterator<BSTEventSink<BSXAudio2StreamEvent> *> BSTArray<BSTEven
 template BSTArrayConstIterator<BSResource::ID> BSTArray<BSResource::ID, BSTSmallArrayHeapAllocator<36>>::begin() const;
 template BSTArrayIterator<BSTEventSink<BSXAudio2StreamEvent> *> BSTArray<BSTEventSink<BSXAudio2StreamEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSResource::ID> BSTArray<BSResource::ID, BSTSmallArrayHeapAllocator<36>>::end() const;
+
+#ifdef BETAVERSION
+template struct Emit<bool (BSAudioDataSrcBase::*)() const, &BSAudioDataSrcBase::QIsSample>;
+template struct Emit<bool (BSAudioDataSrcBase::*)() const, &BSAudioDataSrcBase::QIsStream>;
+template struct Emit<void (BSAudioDataSrcBase::*)(), &BSAudioDataSrcBase::SetAsSample>;
+template struct Emit<void (BSAudioDataSrcBase::*)(), &BSAudioDataSrcBase::SetAsStream>;
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, void * a0, unsigned int a1) { ::new (p) BSResource::AsyncStream::PacketAlignedBuffer(a0, a1); }
+void EmitCall2(void *p) { ::new (p) BSResource::AsyncStream::PacketAlignedBuffer(); }
+void EmitCall3(void *p) { ::new (p) BSXAudio2DataSrc::StreamPacket(); }
+void EmitCall4(void *p) { ::new (p) BSXAudio2DataSrc::XAud2SoundBuffer(); }
+#ifdef BETAVERSION
+void EmitCall5(BSAudioDataSrcBase *p) { p->BSAudioDataSrcBase::~BSAudioDataSrcBase(); }
+#endif
+#pragma inline_depth()

@@ -609,36 +609,6 @@ void hkbBehaviorClient::setNodeProperty(unsigned __int64 characterId, char const
 }
 }   // namespace f4m_141f449f0
 
-// @f4 0x141f44b00
-// hkbBehaviorClient::addListener   hkbbehaviorclient.cpp:347
-namespace f4m_141f44b10 {
-struct PtrArray_141f44b10 {
-    void** data;        
-    uint32_t size;      
-    uint32_t capacity;  
-};
-
-struct PtrArrayOwner_141f44b10 {
-    uint8_t unk00[0x30];
-    PtrArray_141f44b10 array;  
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, PtrArray_141f44b10* array, uint32_t allocatorTag);
-
-void hkbBehaviorClient_addListener(PtrArrayOwner_141f44b10* owner, void* value)
-{
-    PtrArray_141f44b10* array = &owner->array;
-
-    if (array->size == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
-
-    array->data[(int64_t)(int32_t)array->size] = value;
-    array->size++;
-}
-}   // namespace f4m_141f44b10
-
 // @f4 0x141f44bf0
 // hkbBehaviorClient::getCharacterStateById   hkbbehaviorclient.cpp:379
 namespace f4m_141f44c00 {

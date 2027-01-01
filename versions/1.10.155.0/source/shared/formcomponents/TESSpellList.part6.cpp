@@ -641,43 +641,6 @@ void TESShoutPtrArrayScrap::BSScrapArray_dtor_3()
 }
 }   // namespace f4m_140168a60
 
-// @f4 0x140168b10
-// TESSpellList::SpellData::~SpellData   tesspelllist.h:181
-namespace f4m_140168b20 {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" int DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct Cls_140168b20 {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-};
-
-extern "C" void TESSpellList_SpellData_dtor(Cls_140168b20* self)
-{
-    void* p0 = self->unk00;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p0, false);
-
-    void* p1 = self->unk08;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p1, false);
-
-    void* p2 = self->unk10;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, p2, false);
-}
-}   // namespace f4m_140168b20
-
 // @f4 0x140168bf0
 // TESSpellList::SpellData::`scalar deleting destructor'
 namespace f4m_140168c00 {

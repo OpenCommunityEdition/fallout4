@@ -37,6 +37,13 @@ class __declspec(dllexport) BSSkyShaderProperty;
 #include "shared/sky/sun.h"
 #include "shared/tesforms/world/tesclimate.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -60,3 +67,9 @@ template NiBillboardNode * NiPointer<NiBillboardNode>::operator->() const;
 template NiBillboardNode * NiPointer<NiBillboardNode>::Acquire(NiBillboardNode *);
 template void NiPointer<NiBillboardNode>::Release(NiBillboardNode *);
 template void NiTFlags<unsigned short, NiBillboardNode>::SetField(unsigned short, unsigned short, unsigned short);
+
+#ifdef BETAVERSION
+template struct Emit<float (Sky::*)() const, &Sky::GetCurrentGameHour>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetMoonglareColor>;
+template struct Emit<Stars * (Sky::*)() const, &Sky::GetStars>;
+#endif

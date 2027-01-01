@@ -16,7 +16,9 @@ class __declspec(dllexport) NiQuaternion;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkReferencedObject;
 
+#include <new>
 #include <xmmintrin.h>
+#include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -53,6 +55,7 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/relarray/hkrelarray.h"
+#include "havok/source/common/base/math/vector/mx/hkmxsinglef.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
@@ -253,6 +256,7 @@ template unsigned int BSTArray<InteractionUtils::InteractionCombatData, BSScrapA
 template unsigned int BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<InteractionUtils::MarkerData, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<SubgraphIdentifier, BSScrapArrayAllocator>::AddUninitialized();
+template struct Emit<float (*)(float), &BSCos>;
 template void BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSTTuple<IDLE_ANIM_ROOT *, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSBehaviorRootData, BSScrapArrayAllocator>::Clear(bool);
@@ -332,3 +336,9 @@ template void BSTArray<InteractionUtils::InteractionData, BSScrapArrayAllocator>
 template BSTArrayIterator<TESIdleForm const *> BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<TESIdleForm const *> BSTArray<TESIdleForm const *, BSScrapArrayAllocator>::end();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const AnimationClipDataSingleton::AnimationClipData & a0) { ::new (p) AnimationClipDataSingleton::AnimationClipData(a0); }
+void EmitCall2(void *p) { ::new (p) AnimationClipDataSingleton::AnimationClipData(); }
+#pragma inline_depth()

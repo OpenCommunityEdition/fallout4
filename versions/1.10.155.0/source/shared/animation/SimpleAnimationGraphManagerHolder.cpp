@@ -46,6 +46,12 @@ void SimpleAnimationGraphManagerHolder::ClearAnimationLoadingTask() {
     ClearLoadingTask();
 }
 
+bool SimpleAnimationGraphManagerHolder::GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager,
+                                                                     BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr) const {
+    arspAnimGraphMgr = spAnimationGraphManager;
+    return arspAnimGraphMgr != 0;
+}
+
 bool SimpleAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager,
                                                                      BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr) {
     spAnimationGraphManager = arspAnimGraphMgr;

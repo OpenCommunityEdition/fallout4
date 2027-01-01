@@ -9,53 +9,6 @@
 #include "Setting.h"
 #include <stdlib.h>
 
-// @f4 0x141cfd580
-// BSPSysStripUpdateModifier::CreateClone   bspsysstripupdatemodifier.cpp:94
-namespace f4m_141cfd590 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_142e34508[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiPSysModifier_ctor(void* mem);
-void NiPSysModifier_CopyMembers(void* self, void* prop, void* arg);
-}
-
-struct _141cfd590_Tls {
-    uint32_t prev;
-    _141cfd590_Tls(uint32_t v) : prev(etMemContextS) {
-        etMemContextS = v;
-    }
-    ~_141cfd590_Tls() {
-        etMemContextS = prev;
-    }
-};
-
-struct _141cfd590_Obj {
-    void* vtbl;
-};
-
-// Allocates a property under guarded TLS mode and attaches it to the target object.
-// src: RTTI
-void* CreateGuardedProperty_141cfd590(void* self, void* arg) {
-    _141cfd590_Tls guard(0x3b);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _141cfd590_Obj* obj = (_141cfd590_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x38, 0, false);
-    if (obj) {
-        NiPSysModifier_ctor(obj);
-        obj->vtbl = DAT_142e34508;
-    } else {
-        obj = 0;
-    }
-    NiPSysModifier_CopyMembers(self, obj, arg);
-    return obj;
-}
-}   // namespace f4m_141cfd590
-
 // @f4 0x141cfd770
 // BSPSysStripUpdateModifier::CreateObject   bspsysstripupdatemodifier.cpp:104
 namespace f4m_141cfd780 {

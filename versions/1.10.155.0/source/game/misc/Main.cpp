@@ -1,31 +1,189 @@
+#include <string.h>
 #include <windows.h>
+#include "bsaudio/bsaudiomanager.h"
 #include "bscompanion/bscompanionautodiscover.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bscore/bsthread.h"
+#include "bscore/bstimer.h"
+#include "bscore/bstsingleton.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/newoverloads.inl"
+#include "bsdevices/bsinputdefines.h"
+#include "bsdevices/bsinputdevicemanager.h"
+#include "bsdevices/bsinputevent.h"
+#include "bsdevices/controlmap.h"
 #include "bsdevices/xprefsettings.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
+#include "bshavok/bhkworld.h"
+#include "bsmain/bscullingprocess.h"
+#include "bsmain/bsgeometrylistcullingprocess.h"
+#include "bsmain/bsmultiboundnode.h"
+#include "bsmain/bsmultiboundroom.h"
+#include "bsmain/bsportalgraph.h"
+#include "bsmain/bsprocedurallightningcontroller.h"
+#include "bsmain/bsscenegraph.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmain/xregsetting.h"
 #include "bsmenu/bsscaleformmanager.h"
 #include "bsmenu/bsscaleformrenderer.h"
+#include "bsmenu/ui.h"
+#include "bspathfinding/movementavoidboxmanager.h"
+#include "bspathfinding/movementavoidboxresultsignal.h"
 #include "bsplatform/bsbethesdaplatform.h"
+#include "bsshader/bsfadenode.h"
+#include "bsshader/bsfogproperty.h"
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/bsshaderutil.h"
+#include "bsshader/visibility/bsprecomputedvisibility.h"
+#include "bssystem/archive.h"
+#include "bssystem/bsfile.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bsjobs.h"
 #include "bssystem/bssocket.h"
+#include "bssystem/bsthreadstages.h"
 #include "bssystemutilities/bsgamedatasystemutility.h"
 #include "bssystemutilities/bsmsgdialogsystemutility.h"
 #include "bssystemutilities/bssystemutility.h"
+#include "game/ai/bgsactorevents.h"
+#include "game/ai/bgsfootstepmanager.h"
+#include "game/ai/bgsplayerevents.h"
+#include "game/ai/combat/explosion.h"
+#include "game/ai/combat/hazard.h"
+#include "game/ai/combat/projectile.h"
+#include "game/ai/combat/vats.h"
 #include "game/ai/movement/movementcontrollernpc.h"
+#include "game/ai/movement/playercontrols.h"
+#include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
+#include "game/interface/bsidleinputwatcher.h"
 #include "game/interface/companionapp/pipboycompanionservice.h"
+#include "game/interface/hud/huddatamodel.h"
+#include "game/interface/menus/console.h"
 #include "game/interface/menus/messageboxmenu.h"
+#include "game/magic/nonactormagiccaster.h"
+#include "game/misc/bgsimpactmanager.h"
+#include "game/misc/calendar.h"
+#include "game/misc/joblistmanager.h"
 #include "game/misc/main.h"
 #include "game/misc/main.local.h"
+#include "game/misc/scenegraph.h"
+#include "game/misc/taskqueueinterface.h"
+#include "game/savegame/bgssaveloadmanager.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicamera.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobjectgarbage.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitimecontroller.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/fileio/tes.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/misc/bgsdynamicpersistencemanager.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sky/sky.h"
+#include "shared/speedtree/bstreemanager.h"
+#include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/gameplay/tesscript.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesworldspace.h"
+#ifdef BETAVERSION
+#include "bscore/bscoremessage.h"
+#endif
 
+namespace BGSAnimSoundStateManager { void KillSDM(); }
+namespace DrawWorld { void Shutdown(); }
+namespace PositionPlayerJob { extern BSJobs::JobList JList; }
+namespace PositionPlayerJob { void JobFn(void *apData); }
+extern SettingT<INISettingCollection> fLODFadeOutActorMultCity;
+extern SettingT<INISettingCollection> fLODFadeOutActorMultComplex;
+extern SettingT<INISettingCollection> fLODFadeOutActorMultInterior;
+extern SettingT<INISettingCollection> fLODFadeOutItemMultCity;
+extern SettingT<INISettingCollection> fLODFadeOutItemMultComplex;
+extern SettingT<INISettingCollection> fLODFadeOutItemMultInterior;
+extern SettingT<INISettingCollection> fLODFadeOutObjectMultCity;
+extern SettingT<INISettingCollection> fLODFadeOutObjectMultComplex;
+extern SettingT<INISettingCollection> fLODFadeOutObjectMultInterior;
+namespace PluginsFile { void CollectFiles(BSTArray<BSFixedString> &aFilesList, bool aCheckedOnly); }
+namespace { bool UpdateCurrentGridCell_PlayerOnFlyingMount(); }
+namespace { extern bool RecordRawInputFlag; }
+static unsigned int uiframeCount = 0;
+extern BGSSaveLoadManager *pSaveLoadManager;
 namespace SendHUDMessage { void ShowHUDMessage(const char *, const char *, bool, bool); }
 namespace { void CheckForNewlyInstalledDLC(); }
+extern SettingT<INISettingCollection> sStartingCell;
+extern SettingT<INISettingCollection> sStartingWorld;
+extern SettingT<INISettingCollection> sStartingCellX;
+extern SettingT<INISettingCollection> sStartingCellY;
+namespace BSGraphics { extern Renderer gRenderer; }
 namespace BSResource { void InitSDM(bool); }
 namespace BSResource { void RegisterGlobalPath(const char *); }
+extern SettingT<INISettingCollection> bEnableFileCaching;
+namespace AppResourceCaching { void Enable(bool); }
+extern SettingT<INISettingCollection> sEssentialFileCacheList;
+namespace AppResourceCaching { void RegisterFileList(const char *); }
+extern SettingT<INISettingCollection> sUnessentialFileCacheList;
 namespace { void Main_RegisterResourceArchives(); }
 namespace BSTextureStreamer { void RefreshFromSources(); }
+extern SettingT<INIPrefSettingCollection> bPipboyCompanionEnabled;
+extern MEM_CONTEXT etMemContextS;
+extern SettingT<INISettingCollection> bInvalidateOlderFiles;
+extern SettingT<INISettingCollection> sResourcePrefixList;
+namespace BSResource { void RegisterPrefix(const char *, const char *, Location *); }
+namespace BSResource { void RegisterPrefixList(const char *, const char *, Location *); }
+namespace { extern SettingT<INISettingCollection> sResourceDataDirsFinal; }
+extern BSTimer appTimer;
+namespace DrawWorld { BSGeometryListCullingProcess *QGeometryListCullingProcess(); }
+extern TES *tes;
+namespace BSMusicManager { void Update(); }
+namespace TESAudio { void DoUpdates(); }
+extern NiPointer<PlayerCharacter> pPlayer;
+namespace { extern SettingT<INISettingCollection> fAudioRumblePowerAttackAdj; }
+namespace BGSAudioMonitors { void Update(float); }
+namespace EyeTrackingService { void UpdateEyeTracking(float); }
+namespace PendingHeadTrackQueue { void Update(float); }
+namespace NonMorphFaceManagement { void Update(float); }
+extern SettingT<INISettingCollection> fTaskQueueBudgetMS;
+namespace JobListManager { void Reset(); }
+namespace JobListManager { bool CheckState(RUNNING_STATE); }
+namespace TESAudio { void ApplyAllCategoryPrefSettings(); }
+namespace TESAudio { SettingT<INIPrefSettingCollection> &QMasterAudioVolumeSetting(); }
+extern SettingT<INIPrefSettingCollection> bGamePadRumble_G;
+extern SettingT<INIPrefSettingCollection> bGamepadEnable_G;
+namespace Rumble { void SetRumble(bool); }
+extern SettingT<INISettingCollection> bInvertMovementThumbstick;
+namespace UserEvents { const BSFixedString &QMove(); }
+namespace DrawWorld { void Render_UI(); }
+
+#ifdef BETAVERSION
+extern Main *appMain;
+extern unsigned int uiCallCountS;
+namespace BGSMessageHandler { void SetAllWarningFileNames(const char *); }
+namespace BGSMessageHandler { void SetWarningFileName(WARNING_TYPES, const char *); }
+namespace BGSMessageHandler { void SetProgramFlowFileName(const char *); }
+namespace BGSMessageHandler { void SetProgrammerOutputFileName(const char *); }
+namespace BGSMessageHandler { void SetCrashTraceFileName(const char *); }
+namespace BGSMessageHandler { void Init(); }
+namespace BGSGameWarningsHandler { void Init(); }
+
+SettingT<INISettingCollection> bFakeStreamInstall("bFakeStreamInstall:StreamInstall", false);
+
+SettingT<INISettingCollection> uFakeStreamInstallETA("uFakeStreamInstallETA:StreamInstall", 600u);
+
+SettingT<INISettingCollection> bVerifyRotations("bVerifyRotations:Debug", true);
+
+SettingT<INISettingCollection> bCheckRenderUse("bCheckRenderUse:Debug", false);
+#endif
 
 SettingT<INISettingCollection> bAutoloadDLC("bAutoloadDLC:General", true);
 SettingT<INISettingCollection> bSkipStreamInstall("bSkipStreamInstall:StreamInstall", true);
@@ -40,7 +198,25 @@ SettingT<INISettingCollection> iMaxJobThreads("iMaxJobThreads:General", 32);
 SettingT<INISettingCollection> bAllowTextureFallback("bAllowTextureFallback:General", true);
 SettingT<INISettingCollection> fTaskQueueBudgetMS("fTaskQueueBudgetMS:General", 5.0f);
 
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bUseCameraPathFOV("bUseCameraPathFOV:CameraPath", true);
+
+SettingT<INISettingCollection> fMaxAllowedDrawTime("fMaxAllowedDrawTime:General", 1e+02f);
+
+SettingT<INISettingCollection> bPoliceSceneGraphChanges("bPoliceSceneGraphChanges:Debug", false);
+#endif
+
 namespace {
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> iLowMemoryWarningThresholdMB("iLowMemoryWarningThresholdMB:Memory", 5);
+
+SettingT<INISettingCollection> iLowMemoryWarningReactivateMB("iLowMemoryWarningReactivateMB:Memory", 1024);
+
+SettingT<INISettingCollection> bAssertsWithoutDebuggerS("bAssertsWithoutDebugger:Messages", false);
+
+SettingT<INISettingCollection> bNoBreaksForAssertsS("bNoBreaksForAsserts:Messages", false);
+#endif
 
 void HUDMessageWrapper(const char *apMessage) {
     SendHUDMessage::ShowHUDMessage(apMessage, 0, true, true);
@@ -48,7 +224,45 @@ void HUDMessageWrapper(const char *apMessage) {
 
 SettingT<INISettingCollection> fAudioRumblePowerAttackAdj("fAudioRumblePowerAttackAdj:audio", -0.15f);
 
+void WaitOnUIUpdate() {
+    BSGraphics::gRenderer.Unlock();
+    BSThreadStagesManager::WaitOnThreadStage(0, 1);
+    BSGraphics::gRenderer.Lock();
+}
+
 }  // namespace
+
+NiCamera *MainCullingCamera::GetCamera() const {
+    return Main::GetWorldSceneGraph()->GetCamera();
+}
+
+namespace {
+
+#ifdef BETAVERSION
+void UpdateLeakTest() {
+    if (appMain) {
+        ++uiCallCountS;
+        if (uiCallCountS > 100)
+            appMain->QuitGame();
+    }
+}
+#endif
+
+}  // namespace
+
+namespace MainStatus {
+
+void RegisterForStageEvents(BSTEventSink<StageEvent> *apSink) {
+    if (apSink)
+        BSTSingletonImplicit<StageEventSource>::QInstance().RegisterSink(apSink);
+}
+
+void UnregisterForStageEvents(BSTEventSink<StageEvent> *apSink) {
+    if (apSink)
+        BSTSingletonImplicit<StageEventSource>::QInstance().UnregisterSink(apSink);
+}
+
+}  // namespace MainStatus
 
 SettingT<INISettingCollection> bUseArchives("bUseArchives:Archive", true);
 SettingT<INISettingCollection> bAlwaysActive("bAlwaysActive:General", false);
@@ -151,6 +365,11 @@ SettingT<INISettingCollection> sCopyProtectionMessage("sCopyProtectionMessage:Co
 SettingT<INISettingCollection> sCopyProtectionTitle2("sCopyProtectionTitle2:CopyProtectionStrings", "Fallout4 Disc Not Found");
 SettingT<INISettingCollection> sCopyProtectionMessage2("sCopyProtectionMessage2:CopyProtectionStrings", "Insert the Fallout4 Disc.");
 SettingT<INISettingCollection> bUseBackgroundFileLoader("bUseBackgroundFileLoader:BackgroundLoad", false);
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bTriggerUnknownMemoryContextEmails("bTriggerUnknownMemoryContextEmails:General", false);
+#endif
+
 SettingT<INIPrefSettingCollection> iMaxDesiredParticles("iMaxDesired:Particles", 750);
 SettingT<INIPrefSettingCollection> fMaxFocusShadowMapDistance("fMaxFocusShadowMapDistance:Display", 450.0f);
 SettingT<INISettingCollection> bCheckRuntimeCollisions("bCheckRuntimeCollisions:Archive", false);
@@ -196,6 +415,14 @@ SettingT<INISettingCollection> bEnableLayerDebugging("bEnableLayerDebugging:Cont
 SettingT<RegSettingCollection> sBasePathS("sBasePath", ".\\");
 SettingT<INISettingCollection> iMultiplexDecompressionBufferSize("iMultiplexDecompressionBufferSize:Archive", 65536);
 
+BSEventNotifyControl MovementAvoidBoxEventAdapter::ProcessEvent(const PositionPlayerEvent &arPositionPlayerEvent,
+                                                                BSTEventSource<PositionPlayerEvent> *apTEventSource) {
+    AutoMemContext memContext(MC_NM_SYSTEM, true, __FILE__, __LINE__);
+    if (arPositionPlayerEvent.QType() == PositionPlayerEvent::POST_POSITION_PLAYER)
+        MovementAvoidBoxManager::QInstance().RemoveAllPendingOperations(MovementAvoidBoxResultSignal::RESULT_PASS);
+    return Continue;
+}
+
 PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor::~SwitchToUnloadedSetControllerFunctor() {}
 
 BSContainer::ForEachResult PlayerSleepWaitMovementControllerAdapter::SwitchToUnloadedSetControllerFunctor::operator()(MovementControllerNPC &arController) {
@@ -212,6 +439,40 @@ int MyAllocHook(int aiValue, void *apBuffer, unsigned __int64 aiValue2, int aiVa
                 int aiValue5) {
     return 1;
 }
+
+namespace {
+
+float ShaderTimer(int iDelta, bool abMenuMode) {
+    if (iDelta == 4)
+        return uiframeCount++;
+    if (iDelta == 3)
+        return appTimer.QRealTimeDeltaSeconds();
+    if (iDelta == 2) {
+        if (abMenuMode)
+            return 0.0f;
+        return appTimer.GetTimeSeconds();
+    }
+    if (iDelta == 1) {
+        if (abMenuMode)
+            return 0.0f;
+        return appTimer.QDeltaSeconds();
+    }
+    if (!iDelta) {
+        float fSeconds;
+        if (&Calendar::QInstance())
+            fSeconds = Calendar::QInstance().GetHour() * 60.0f * 60.0f;
+        else
+            fSeconds = 0.0f;
+        return fSeconds;
+    }
+    return 0.0f;
+}
+
+void ShaderGarbageCollectorAdd(NiAVObject *apObject) {
+    NiObjectGarbage::Add(apObject);
+}
+
+}  // namespace
 
 SettingT<GameSettingCollection> pYesText("sYesText", "Yes");
 SettingT<GameSettingCollection> pNoText("sNoText", "No");
@@ -238,6 +499,19 @@ SettingT<INISettingCollection> bAllowYesToAll("bAllowYesToAll:MESSAGES", true);
 
 namespace {
 
+#ifdef BETAVERSION
+void InitMessageHandler() {
+    BGSMessageHandler::SetAllWarningFileNames("Warnings.txt");
+    BGSMessageHandler::SetWarningFileName(WARN_QUESTS, "WarningsQuest.txt");
+    BGSMessageHandler::SetWarningFileName(WARN_PERFORMANCE, "ProgrammerOutput.txt");
+    BGSMessageHandler::SetProgramFlowFileName("ProgramFlow.txt");
+    BGSMessageHandler::SetProgrammerOutputFileName("ProgrammerOutput.txt");
+    BGSMessageHandler::SetCrashTraceFileName("StackTrace.txt");
+    BGSMessageHandler::Init();
+    BGSGameWarningsHandler::Init();
+}
+#endif
+
 long NoWin32FaultHandler(_EXCEPTION_POINTERS *ap_EXCEPTION_POINTERS) {
     return 1;
 }
@@ -249,19 +523,249 @@ void ResetScaleformRenderTargets() {
 
 }  // namespace
 
+Main::~Main() {
+    ArchiveManager::CloseAll();
+    pLandLOD = 0;
+    pObjectLOD = 0;
+    pWaterLOD = 0;
+    BGSFootstepManager::QInstance().UnregisterSink(&BGSImpactManager::QInstance());
+    BGSFootstepManager::KillSDM();
+    BGSImpactManager::KillSDM();
+    BGSAnimSoundStateManager::KillSDM();
+    spWorldRoot = 0;
+    spSkyRoot = 0;
+    spWeatherRoot = 0;
+    spFog = 0;
+    TaskQueueInterface::Shutdown();
+    DrawWorld::Shutdown();
+    delete pPageCache;
+}
+
+namespace {
+
+void UpdateSaveLoadQueue() {
+    BGSDynamicPersistenceManager::QInstance().DemoteQueuedActors();
+    pSaveLoadManager->UpdateQueuedTasks();
+}
+
+}  // namespace
+
 namespace PositionPlayerJob {
+
+void JobFn(void *apData) {
+    *static_cast<unsigned char *>(apData) = pPlayer->HandlePositionPlayerRequest();
+}
 
 void Init() {}
 
+bool Run() {
+    bool bres = false;
+    JList.AddJob(JobFn, &bres, 0);
+    JList.Submit(0, false);
+    while (!JList.TryWait()) {
+        tagMSG msg;
+        ourMemset(&msg, 0, 48);
+        while (PeekMessageA(&msg, 0, 0, 0, 1)) {
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+        }
+    }
+    JList.Reset();
+    return bres;
+}
+
 }  // namespace PositionPlayerJob
+
+void Main::OnIdle_GeneralUpdate() {
+    if (!bInMenuMode && !bFreezeTime) {
+        spWorldRoot->SetViewDistanceBasedOnFrameRate(appTimer.QDeltaSeconds());
+        Calendar::QInstance().Update(appTimer.QDeltaSeconds());
+        BGSImpactManager::QInstance().CleanCollisionSoundHistory(appTimer.QTimeMS());
+    }
+}
+
+void Main::OnIdle_TreeUpdate() {
+    BSTreeManager::QInstance().Update(DrawWorld::QGeometryListCullingProcess(), bInMenuMode || bFreezeTime);
+}
 
 void Main::OnIdle_ProfileUpdate() {}
 
 void Main::OnIdle_DisplayDebugText() {}
 
+void Main::OnIdle_AI() {
+    if (!bInMenuMode && !bFreezeTime) {
+        TESObjectCELL *pSkyCell = tes->GetSkyCell();
+        if (pSkyCell)
+            pSkyCell->CheckSkyCellActorsProcessLevel();
+        ProcessLists::QInstance().ChangeProcessLevelTempList();
+        ProcessLists::QInstance().UpdateFollowerTempList();
+        ProcessLists::QInstance().ProcessInitPackageLocationsQueue();
+        ProcessLists::QInstance().ProcessInitAnimPositionQueue();
+        ProcessLists::QInstance().ProcessSyncPositionQueue();
+        ProcessLists::QInstance().PopIdleChatterActorList();
+        ProcessLists::QInstance().PopRandomDialogueActorList();
+    }
+}
+
+void Main::OnIdle_ScaleLOD() {
+    if (GetSceneIsComplex()) {
+        BSFadeNode::fLODFadeOutObjectMult = fLODFadeOutObjectMultComplex.uValue.f;
+        BSFadeNode::fLODFadeOutItemMult = fLODFadeOutItemMultComplex.uValue.f;
+        BSFadeNode::fLODFadeOutActorMult = fLODFadeOutActorMultComplex.uValue.f;
+        return;
+    }
+    TESWorldSpace *pWorldSpace = tes->GetWorldSpace();
+    if (pWorldSpace) {
+        TESWorldSpace *pOtherWorldSpace = tes->GetWorldSpace();
+        TESWorldSpace *pNewWorldSpace = pOtherWorldSpace->GetParentWorld(TESWorldSpace::PU_LOD);
+        if (pNewWorldSpace) {
+            BSFadeNode::fLODFadeOutObjectMult = fLODFadeOutObjectMultCity.uValue.f;
+            BSFadeNode::fLODFadeOutItemMult = fLODFadeOutItemMultCity.uValue.f;
+            BSFadeNode::fLODFadeOutActorMult = fLODFadeOutActorMultCity.uValue.f;
+            return;
+        }
+    }
+    PlayerCharacter *g = pPlayer;
+    if (g) {
+        PlayerCharacter *obj = g;
+        void *c = obj->GetParentCell();
+        if (c) {
+            Main *pMain = static_cast<Main *>(c);
+            if (static_cast<unsigned char>(pMain->iThreadID) & 1) {
+                BSFadeNode::fLODFadeOutObjectMult = fLODFadeOutObjectMultInterior.uValue.f;
+                BSFadeNode::fLODFadeOutItemMult = fLODFadeOutItemMultInterior.uValue.f;
+                BSFadeNode::fLODFadeOutActorMult = fLODFadeOutActorMultInterior.uValue.f;
+                return;
+            }
+        }
+    }
+    BSFadeNode::fLODFadeOutObjectMult = 1.0f;
+    BSFadeNode::fLODFadeOutItemMult = 1.0f;
+    BSFadeNode::fLODFadeOutActorMult = 1.0f;
+}
+
+void Main::OnIdle_UpdateMessageBox() {}
+
+void Main::OnIdle_PollControls() {
+    BSInputDeviceManager::QInstance().PollInputDevices(appTimer.QRealTimeDeltaSeconds());
+    Console::ProcessHotkeyManagerInput();
+    GameUIModel::QInstance().OnIdle_PollControls();
+    BSInputEventQueue::QInstance().StartInputProcessing(PlayerControls::QInstance());
+    BSInputEventQueue::QInstance().StartInputProcessing(BSIdleInputWatcher::QInstance());
+}
+
+void Main::OnIdle_UpdateAudio() {
+    BSMusicManager::Update();
+    TESAudio::DoUpdates();
+    if (pPlayer && pPlayer->IsPowerAttacking())
+        BGSAudioMonitors::Update(fAudioRumblePowerAttackAdj.Float());
+    else
+        BGSAudioMonitors::Update(0.0f);
+}
+
+void Main::OnIdle_UpdateCurrentGridCell() {
+    if (bInMenuMode)
+        return;
+    if (bFreezeTime)
+        return;
+    if (UpdateCurrentGridCell_PlayerOnFlyingMount())
+        return;
+    TES *rcx = tes;
+    rcx->UpdateCurrentGridCell(pPlayer->GetLocationOnReference(), true, 0);
+}
+
+void Main::OnIdle_UpdateAnimationsAndEffects() {
+    BSProceduralLightningController::Flush();
+}
+
 void Main::OnIdle_UpdatePathingDebugDraws() {}
 
+void Main::RequestDeferredLocalMapRender(unsigned int auiNbFrameDelay) {
+    uiLocalMapRenderDelay = auiNbFrameDelay;
+}
+
+void Main::PostSwapProcess() {
+    if (!bInMenuMode && !bFreezeTime) {
+        float fDeltaSeconds = appTimer.QDeltaSeconds();
+        EyeTrackingService::UpdateEyeTracking(fDeltaSeconds);
+        PendingHeadTrackQueue::Update(fDeltaSeconds);
+        NonMorphFaceManagement::Update(fDeltaSeconds);
+    }
+}
+
+void Main::OnIdle_PostThreadsProcess() {
+    Script::RunDelayedScriptActionsOnReferences();
+    TaskQueueInterface::GetInstance()->ProcessQueues(fTaskQueueBudgetMS.Float() * 0.5f, 8);
+}
+
+void Main::CleanUpWorld() {
+    JobListManager::Reset();
+    if (BGSTerrainManager::GetActiveManager())
+        BGSTerrainManager::GetActiveManager()->UnloadAll(true, true);
+    Sky::GetInstance()->ResetWeather();
+    tes->UnloadAddonNodes();
+    tes->UnloadDefaultModels();
+    tes->UnPreloadForms();
+    TESQuest::DestroyAliasTestCharacter();
+    TESQuest::ClearUnneededChildData();
+    ResetTextureUpdate();
+    if (tes)
+        tes->PurgeBufferedCells();
+    Projectile::Manager::QInstance().ForceCleanup();
+    BSPrecomputedVisibility::MultiCellVisibilityData::QInstance().ClearCurrentVisibilityData();
+    BSPrecomputedVisibility::MultiCellVisibilityData::QInstance().Update(false);
+}
+
+void Main::BeginScaleformRender() {
+    if (JobListManager::CheckState(JobListManager::RS_JOBS)) {
+        BSGraphics::gRenderer.Unlock();
+        BSThreadStagesManager::WaitOnThreadStage(0, 1);
+        BSGraphics::gRenderer.Lock();
+    }
+    UI::QInstance().BeginRender();
+}
+
+void Main::EndScaleformRender() {
+    UI::QInstance().ScreenSpace_RenderMenus();
+    UI::QInstance().EndRender();
+}
+
+NiNode *Main::WorldRootNode() {
+    return spWorldRoot;
+}
+
+NiCamera *Main::WorldRootCamera() {
+    return spWorldRoot->GetCamera();
+}
+
+NiCamera *Main::MenuRootCamera3D() {
+    return sp3DMenuRoot->GetCamera();
+}
+
+NiCamera *Main::MenuRootCamera() {
+    return spMenuRoot->GetCamera();
+}
+
+void Main::CreateMenuRootNode3D() {
+    sp3DMenuRoot = new SceneGraph("3DMenu", false, 0);
+}
+
+void Main::FreeMenuRootNode3D() {
+    sp3DMenuRoot = 0;
+}
+
+void Main::FreeMenuRootNode() {
+    spMenuRoot = 0;
+}
+
 void Main::DisplayDebugText() {}
+
+void RegisterBSAsFromPluginFile() {
+    BSTArray<BSFixedString> filenameA(32);
+    PluginsFile::CollectFiles(filenameA, true);
+    for (BSFixedString &rFixedString : filenameA)
+        TESDataHandler::RegisterBaseArchivesForFile(rFixedString.QString());
+}
 
 namespace {
 
@@ -272,6 +776,27 @@ void Main_InitResourceSystem() {
 
 void Main_InitSystemUtilities() {
     BSSystemUtility::QInstance().Initialize(0, 0, 0, false, false, 0, 0);
+}
+
+void Main_InitFileCache() {
+    bool bBool = bEnableFileCaching.Bool();
+    if (!bEnableFileCaching.Bool()) {
+        Main::EnableTextureUpdate();
+        bBool = bEnableFileCaching.Bool();
+    }
+    AppResourceCaching::Enable(bBool);
+    AppResourceCaching::RegisterFileList(sEssentialFileCacheList.String());
+    AppResourceCaching::RegisterFileList(sUnessentialFileCacheList.String());
+}
+
+void Main_SweepForLoose() {
+    if (bInvalidateOlderFiles.Bool()) {
+        if (sResourcePrefixList.String() && *sResourcePrefixList.String() != 0)
+            BSResource::RegisterPrefixList(sResourcePrefixList.String(), "data\\", 0);
+        else
+            BSResource::RegisterPrefix("data\\", "data\\", 0);
+    } else if (sResourceDataDirsFinal.String() && *sResourceDataDirsFinal.String() != 0)
+        BSResource::RegisterPrefixList(sResourceDataDirsFinal.String(), "data\\", 0);
 }
 
 void Main_InstallNewDLC() {
@@ -289,8 +814,37 @@ void Main_InitRunCopyProtection() {}
 FindStartingWorld::FindStartingWorld(TESWorldSpace *apWorldSpace, const char *apString) : pFindWorld(apWorldSpace),
                                      cSearchString(apString) {}
 
+bool CheckUserWantsStartCell() {
+    if (sStartingCell.String()) {
+        if (*sStartingCell.String() == 0 && (!sStartingWorld.String() || *sStartingWorld.String() == 0 || !sStartingCellX.String() ||
+            *sStartingCellX.String() == 0 || !sStartingCellY.String() || *sStartingCellY.String() == 0))
+            return false;
+        return true;
+    }
+    if (sStartingWorld.String() && *sStartingWorld.String() != 0 && sStartingCellX.String() && *sStartingCellX.String() != 0 &&
+        sStartingCellY.String() && *sStartingCellY.String() != 0)
+        return true;
+    return false;
+}
+
+#ifdef BETAVERSION
+void Main_InitHotLoading() {}
+#endif
+
 void Main_InitBethesdaPlatform() {
     BSPlatform::BSBethesdaPlatform::InitSDM();
+}
+
+void Main_InitCompanion() {
+    if (bPipboyCompanionEnabled.Bool()) {
+        BSSocket::InitSDM();
+        if (bPipboyCompanionEnabled.Bool()) {
+            if (!&BSCompanionAutodiscover::QInstance())
+                BSCompanionAutodiscover::InitSDM();
+            if (!&PipboyCompanionService::QInstance())
+                PipboyCompanionService::InitSDM();
+        }
+    }
 }
 
 void Main_InitCompanionServices() {
@@ -309,14 +863,110 @@ void Main_ShutdownCompanionServices() {
     }
 }
 
+void Main_OnCompanionEnabledSettingChanged(const Setting &arSetting) {
+    if (!arSetting.Bool()) {
+        if (&BSCompanionAutodiscover::QInstance())
+            BSCompanionAutodiscover::KillSDM();
+        if (&PipboyCompanionService::QInstance()) {
+            BSSocket::KillSDM();
+            PipboyCompanionService::KillSDM();
+        }
+    }
+}
+
 void Main_ProcessSystemEvents() {
     CheckForNewlyInstalledDLC();
 }
 
 }  // namespace
 
+void Main::ForceFileCacheCallback(bool bPre) {
+    if (bPre)
+        BSAudioManager::QInstance().KillAll(false, 1000);
+}
+
+BSMultiBoundRoom *Main::GetCameraRootMultiBound() {
+    return DrawWorld::QGeometryListCullingProcess()->QPortalGraphEntry()->QRoomRoot();
+}
+
+BSPortalGraphEntry *Main::GetCameraPortalGraphEntry() {
+    return DrawWorld::QGeometryListCullingProcess()->QPortalGraphEntry();
+}
+
+void InitTESThread::WaitFinished() {
+    while (QIsThreadActive()) {
+        Sleep(0);
+        tagMSG msg;
+        ourMemset(&msg, 0, 48);
+        RecordRawInputFlag = false;
+        while (PeekMessageA(&msg, 0, 0, 0, 1)) {
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+        }
+        RecordRawInputFlag = true;
+    }
+}
+
+BSEventNotifyControl Main::ProcessEvent(const PositionPlayerEvent &arPositionPlayerEvent,
+                                        BSTEventSource<PositionPlayerEvent> *apTEventSource) {
+    return Continue;
+}
+
+void Main::SetCameraFOV(float afFOV) {
+    if (VATS::QInstance().GetMode() != VATS::VATS_PLAYBACK) {
+        BSShaderUtil::SetCameraFOV(spWorldRoot, afFOV, false, 0, true);
+        BSShaderManager::SetFOV(afFOV);
+    }
+}
+
+void Main::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {}
+
+void Main::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {}
+
+void Main::Revert(BGSLoadGameBuffer *apLoadGameBuffer) {}
+
+void Main::SendUptimeEvent(const char *apEventName) {}
+
+void Main::HandlePlayerWaitSleep(float afDelta) {
+    Explosion::Manager::QInstance().Update(afDelta);
+    Hazard::Manager::QInstance().Update(afDelta);
+    Projectile::Manager::QInstance().Update(afDelta);
+    NonActorMagicCaster::Manager::QInstance().Update(afDelta, 0);
+}
+
 void Main::StartLoadGameData() {
     InitGameDataThread::Start();
+}
+
+namespace {
+
+void ThreadEntryFunc(const BSThread *apThread) {
+    BSGraphics::gRenderer.SetContext(0);
+    hknpBSWorld::RegisterDeferredCommandThread();
+}
+
+}  // namespace
+
+void Main::OnSettingsLoaded() {
+    TESAudio::ApplyAllCategoryPrefSettings();
+    if (BSAudioManager::QInitialized()) {
+        SettingT<INIPrefSettingCollection> &kMasterAudioVolumeSetting = TESAudio::QMasterAudioVolumeSetting();
+        BSAudioManager::QInstance().SetMasterVolume(kMasterAudioVolumeSetting.Float());
+    }
+    Rumble::SetRumble(bGamePadRumble_G.Bool() && bGamepadEnable_G.Bool());
+    if (bInvertMovementThumbstick.Bool() && &ControlMap::QInstance())
+        ControlMap::QInstance().RemapButton(UserEvents::QMove(), ID_GAMEPAD, 12);
+}
+
+void Main::OnGameSettingsLoaded() {}
+
+void Main::ProcessWindowsMessages() {
+    tagMSG msg;
+    ourMemset(&msg, 0, 48);
+    while (PeekMessageA(&msg, 0, 0, 0, 1)) {
+        TranslateMessage(&msg);
+        DispatchMessageA(&msg);
+    }
 }
 
 void Main::RequestQuitGame() {
@@ -327,4 +977,14 @@ void Main::RequestQuitGame() {
 void Main::WaitUntilGameDataLoaded() {
     if (!bGameDataLoaded)
         InitGameDataThread::WaitFinished();
+}
+
+void Main::RenderUIFunc() {
+    if (JobListManager::CheckState(JobListManager::RS_JOBS)) {
+        BSGraphics::gRenderer.Unlock();
+        BSThreadStagesManager::WaitOnThreadStage(0, 1);
+        BSGraphics::gRenderer.Lock();
+    }
+    UI::QInstance().BeginRender();
+    DrawWorld::Render_UI();
 }

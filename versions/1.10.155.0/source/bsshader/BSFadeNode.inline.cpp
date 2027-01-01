@@ -8,6 +8,7 @@ class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSGeometryListCullingProcess;
 
+#include <new>
 #include "bscore/bstalignedheaparrayallocator.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bscullingprocess.h"
@@ -61,3 +62,9 @@ template struct Emit<void (BSFadeNode::FlattenedGeometryData::*)(unsigned int, b
 template bool BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSFadeNode::FlattenedGeometryData> BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, NiUpdateData & a0) { ::new (p) NiUpdateData::AutoFadeNodeDepth(a0); }
+void EmitCall2(NiUpdateData::AutoFadeNodeDepth *p) { p->NiUpdateData::AutoFadeNodeDepth::~AutoFadeNodeDepth(); }
+#pragma inline_depth()

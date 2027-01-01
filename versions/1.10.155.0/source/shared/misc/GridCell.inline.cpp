@@ -5,6 +5,7 @@ class __declspec(dllexport) GridArray;
 class __declspec(dllexport) BGSLocation;
 #endif
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
@@ -87,3 +88,9 @@ template BSTArrayIterator<GridCellArray::QueuedAttach> BSTArray<GridCellArray::Q
 template BSTArrayIterator<GridCellArray::QueuedDetach> BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<GridCellArray::QueuedAttach> BSTArray<GridCellArray::QueuedAttach, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<GridCellArray::QueuedDetach> BSTArray<GridCellArray::QueuedDetach, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, TESObjectCELL * a0) { ::new (p) GridCellArray::QueuedAttach(a0); }
+void EmitCall2(void *p, TESObjectCELL * a0) { ::new (p) GridCellArray::QueuedDetach(a0); }
+#pragma inline_depth()

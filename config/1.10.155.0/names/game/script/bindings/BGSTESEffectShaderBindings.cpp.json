@@ -11,16 +11,7 @@
 "?tes_f@@3PEAEEA": "?tes@@3PEAVTES@@EA"
 },
 "4": {
-"??0ErrorMessageBase_FUN_14270a120@BSScript@f4m_1413e9170@@QEAA@XZ": "??0ICachedErrorMessage@BSScript@@QEAA@XZ",
-"??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@f4m_1413e9170@@6B@": "??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@@6B@",
-"?BSFixedString_ctor@f4m_1413e9170@@YAXPEAUFixedString_1413e9170@1@@Z": "??0BSFixedString@@QEAA@XZ",
-"?BSFixedString_dtor@f4m_1413e9170@@YAXPEAUFixedString_1413e9170@1@@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSScript_ICachedErrorMessage_dtor@f4m_1413e9170@@YAXPEAX@Z": "??1ICachedErrorMessage@BSScript@@UEAA@XZ",
-"?DAT_142da3aa8@f4m_1413e9170@@3QBDB": "??_C@_0CO@EHCCJPJN@Cannot?5stop?5an?5effect?5shader?5on?5@",
 "?DAT_1438cd038@f4m_142bf9dc0@@3PAUHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
-"?DAT_1458cee98@f4m_1413e9170@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VProcessLists@@U?$BSTSingletonSDMOpStaticBuffer@VProcessLists@@@@@@@@CAAEAPEAVProcessLists@@XZ@4PEAV3@EA",
-"?GameScript_mem_EffectShader_Stop@Logger_1413e9170@BSScript@f4m_1413e9170@@QEAAXIPEAX0@Z": "?mem_EffectShader_Stop@?A0x30267588@GameScript@@YAXPEAVIVirtualMachine@BSScript@@IPEAVTESEffectShader@@PEAVTESObjectREFR@@@Z",
-"?ProcessLists_FinishShaderEffect@f4m_1413e9170@@YAXPEAX0@Z": "?FinishShaderEffect@ProcessLists@@QEAAXPEAVTESObjectREFR@@PEAVTESEffectShader@@@Z",
 "?destroy_HandleEntries@f4m_142bf9dc0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "BSScript_Object_GetHandle": "?GetHandle@Object@BSScript@@QEBA_KXZ",
 "BSScript_Object_pHandlePolicy": "?pHandlePolicy@Object@BSScript@@0PEAUIObjectHandlePolicy@2@EA",

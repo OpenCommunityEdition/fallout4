@@ -1,4 +1,5 @@
 #include <xmmintrin.h>
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcharacterrigidbody.h"
@@ -8,12 +9,22 @@
 #include "bsmain/xinisetting.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/base/types/physics/hkstepinfo.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/hknpcharactersurfaceinfo.h"
+#include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbody.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodycinfo.h"
+
+#undef BS_FILE
+#define BS_FILE "bhkCharRigidBodyController.cpp"
 
 bhkCharRigidBodyControllerCinfo::bhkCharRigidBodyControllerCinfo() : bhkCharacterControllerCinfo(true, true) {}
 
@@ -51,6 +62,12 @@ SettingT<INISettingCollection> bUseCharRBExtrapolation("bUseCharRBExtrapolation:
 
 }  // namespace
 
+void bhkCharRigidBodyController::SetLinearVelocityImpl(const hkVector4f &arLinVelC) {
+    if (GetWorld())
+        CharRigidBody.SetLinearVelocity(arLinVelC,
+            StepInfo.m_deltaTime.val() > 0.0f ? StepInfo.m_deltaTime.val() : bhkWorld::fInitialStepTimeSC);
+}
+
 bool bhkCharRigidBodyController::IntegrateStepImpl(BSTArray<NiPointer<bhkNPCollisionObject>,
                                                    BSTArrayHeapAllocator> *apDeferredReleaseColObjs) {
     SetLinearVelocityImpl(OutVelocity);
@@ -61,6 +78,10 @@ void bhkCharRigidBodyController::FinishMoveImpl(const MoveData &arMoveData) {
     bhkWorld *pWorldImpl = GetWorldImpl();
     if (pWorldImpl)
         pWorldImpl->RegisterCharacterForNextUpdate(*this);
+}
+
+void bhkCharRigidBodyController::GetTransformImpl(hkTransformf &arTransform) const {
+    arTransform = const_cast<bhkCharRigidBodyController *>(this)->GetBody()->getTransform();
 }
 
 hknpBodyId bhkCharRigidBodyController::GetBodyIdImpl() const {
@@ -83,6 +104,12 @@ float bhkCharRigidBodyController::GetVDBAlpha() const {
 
 void bhkCharRigidBodyController::UpdateWorldData(NiUpdateData &arUpdateData) {}
 
+void bhkCharRigidBodyController::SyncCharRB() {
+    CharRigidBody.Gethk()->setWorld(AccessWorld());
+    hknpBodyId kLocal = GetBodyId();
+    CharRigidBody.Gethk()->setBodyId(kLocal);
+}
+
 void bhkCharRigidBodyController::ClearPreviousStepCachedDataImpl() {}
 
 bool bhkCharRigidBodyController::AddPhysicsStepSubscriptionsImpl() {
@@ -101,7 +128,9 @@ bool bhkCharRigidBodyController::RemovePhysicsStepSubscriptionsImpl() {
     return false;
 }
 
-void bhkCharRigidBodyController::ApplyMoveImmediately() {}
+void bhkCharRigidBodyController::ApplyMoveImmediately() {
+    BSASSERT(1142, false, "Should never be called.");
+}
 
 void bhkCharRigidBodyController::ClearCollectorDataImpl() {
     PointCollector.ClearCollisionData();

@@ -10,8 +10,6 @@
 },
 "3": {
 "?AutoRegisterSmartPtrDerivedPathingType_ctor@f4m_142a665f0@@YAXPEAXH@Z": "??0?$AutoRegisterSmartPtrDerivedPathingType@VPathingRequestStopMoving@@VBSPathingRequest@@$0EA@@@QEAA@I@Z",
-"?BSCRC32_GenerateCRC@f4m_140798c10@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
-"?BSCRC32_GenerateCRC@f4m_140798c50@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSCRC32_GenerateCRC@f4m_142a665f0@@YAXPEAXPEBDHH@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
 "?BSPathingGoal_SetGoalRadius@f4m_1407990a0@@YAX_KM0@Z": "?SetGoalRadius@BSPathingGoal@@QEAAXMW4GOAL_RADIUS_TYPE@1@@Z",
 "?DAT_13f798bed@f4m_140798bc0@@3PAEA": "_sub_13F798BED",
@@ -23,8 +21,6 @@
 "?DAT_145a07620@f4m_142bbe5e0@@3PEAXEA": "?autoRegisterPathingRequestStopMoving@?A0xdc061caa@@3U?$AutoRegisterSmartPtrDerivedPathingType@VPathingRequestStopMoving@@VBSPathingRequest@@$0EA@@@A",
 "?MemoryManager_Deallocate@f4m_140798f90@@YAXPEAX0H@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140798f90@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?PathingRequestStopMoving_GetClassType@f4m_140798c50@@YAHXZ": "?GetClassType@PathingRequestStopMoving@@SAIXZ",
-"?PathingRequestStopMoving_GetType@f4m_140798c10@@YAHXZ": "?GetType@PathingRequestStopMoving@@UEBAIXZ",
 "?PathingRequestStopMoving_ctor@f4m_140798bc0@@YAPEA_KPEIA_K@Z": "??0PathingRequestStopMoving@@QEAA@XZ",
 "?PathingRequestStopMoving_scalar_deleting_destructor@f4m_140798f90@@YAPEAXPEAXH@Z": "??_EPathingRequestStopMoving@@UEAAPEAXI@Z",
 "?PathingRequest_ctor@f4m_140798bc0@@YAXXZ": "??0PathingRequest@@QEAA@XZ",
@@ -32,8 +28,6 @@
 "?atexit_f@f4m_142a665f0@@YAXP6AXXZ@Z": "atexit",
 "?destroy_autoRegisterPathingRequestStopMoving@f4m_142a665f0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathingRequestStopMoving''",
 "?destroy_autoRegisterPathingRequestStopMoving@f4m_142bbe5e0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathingRequestStopMoving''",
-"?icrc@f4m_140798c10@@3HA": "icrc",
-"?icrc@f4m_140798c50@@3HA": "icrc",
 "?icrc@f4m_142a665f0@@3HA": "icrc",
 "?init_autoRegisterPathingRequestStopMoving@f4m_142a665f0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'autoRegisterPathingRequestStopMoving''"
 }

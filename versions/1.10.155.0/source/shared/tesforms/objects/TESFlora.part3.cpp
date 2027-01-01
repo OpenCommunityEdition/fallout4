@@ -4,48 +4,6 @@
 #include "BSTArray.h"
 #include <new>
 
-// @f4 0x1403135f0
-// TESFlora::TESFlora   tesflora.cpp:59
-namespace f4m_140313600 {
-uint64_t TESObjectACTI_ctor();
-uint64_t TESProduceForm_ctor(uint64_t);
-uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
-uint64_t TESObjectACTI_InitializeData(uint64_t);
-
-extern unsigned char DAT_142c75ec8[];
-extern unsigned char DAT_142c76208[];
-extern unsigned char DAT_142c76258[];
-extern unsigned char DAT_142c762b8[];
-extern unsigned char DAT_142c762f8[];
-extern unsigned char DAT_142c76328[];
-extern unsigned char DAT_142c76370[];
-extern unsigned char DAT_142c76398[];
-extern unsigned char DAT_142c763d8[];
-extern unsigned char DAT_142c76418[];
-extern unsigned char DAT_142c76458[];
-
-uint64_t TESFlora_ctor(uint64_t arg1)
-{
-    TESObjectACTI_ctor();
-    TESProduceForm_ctor(arg1 + 0x148);
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c75ec8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c76208);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x29;
-    *reinterpret_cast<uint64_t*>(arg1 + 0x78) = reinterpret_cast<uintptr_t>(DAT_142c76258);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(DAT_142c762b8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xc8) = reinterpret_cast<uintptr_t>(DAT_142c762f8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(DAT_142c76328);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = reinterpret_cast<uintptr_t>(DAT_142c76370);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(DAT_142c76398);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x100) = reinterpret_cast<uintptr_t>(DAT_142c763d8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x110) = reinterpret_cast<uintptr_t>(DAT_142c76418);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x148) = reinterpret_cast<uintptr_t>(DAT_142c76458);
-    TESForm_SetInitialized(arg1, 1);
-    TESObjectACTI_InitializeData(arg1);
-    return arg1;
-}
-}   // namespace f4m_140313600
-
 // @f4 0x140313790
 // TESFlora::Load   tesflora.cpp:86
 namespace f4m_1403137a0 {
@@ -156,45 +114,6 @@ bool TESFlora::TESFlora_Load(PluginFile* file)
     return true;
 }
 }   // namespace f4m_1403137a0
-
-// @f4 0x140313890
-// TESFlora::InitItemImpl   tesflora.cpp:73
-namespace f4m_1403138a0 {
-extern void TESObjectACTI_InitActivatorData(void *flora);
-extern void TESForm_SetInitialized(void *form, bool initialized);
-inline bool IsFloraInitialized(const void *flora) {
-  return (*reinterpret_cast<const uint32_t *>(
-              static_cast<const uint8_t *>(flora) + 0x10) >>
-          3) &
-         1;
-}
-// src: RTTI for TESFlora, reasoned one-time initialization hook.
-void InitializeFloraOnce(void *flora) {
-  if (!IsFloraInitialized(flora)) {
-    TESObjectACTI_InitActivatorData(flora);
-    TESForm_SetInitialized(flora, true);
-  }
-}
-}   // namespace f4m_1403138a0
-
-// @f4 0x1403138d0
-// TESFlora::Activate   tesflora.cpp:186
-namespace f4m_1403138e0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x148];
-    unsigned char m8; // +0x8
-};
-
-void TESProduceForm_HandleActivate(void*);
-
-void TESFlora_Activate(Object* apArg1)
-{
-    TESProduceForm_HandleActivate(&apArg1->m8);
-}
-}   // namespace f4m_1403138e0
 
 // @f4 0x1403138f0
 // TESFlora::GetActivateText   tesflora.cpp:195

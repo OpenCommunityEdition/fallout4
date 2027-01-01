@@ -84,7 +84,6 @@ class __declspec(dllexport) TESRace;
 #include "shared/tesforms/objects/tesobjectweap.h"
 #ifdef BETAVERSION
 #include "shared/animation/animationsystemutils.h"
-#include "shared/misc/bgsjsonutil.h"
 #include "shared/tesforms/objects/tesobjectweap.local.h"
 #endif
 
@@ -242,6 +241,7 @@ template unsigned int BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>::Ad
 template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
 template BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template void BGSMod::Property::Bridge<TESObjectWEAP::InstanceData>::ApplyMods(void *, BGSObjectInstanceExtra const &, TESBoundObject const *) const;
+template struct Emit<float (*)(float), &BSATan>;
 template void BSTArray<BSTEventSink<WeaponFiredEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<Projectile>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<NiPoint2, BSScrapArrayAllocator>::Clear(bool);
@@ -335,6 +335,7 @@ template void BSTScrapSet<SubgraphIdentifier>::Entry::SetValue(SubgraphIdentifie
 template void BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 template void BSStreamer::BaseT<BSStreamer::StaticAllocator<32>>::Skip(unsigned int);
 template void BSTEventSource<WeaponFiredEvent>::UnregisterSink(BSTEventSink<WeaponFiredEvent> *);
+template struct Emit<float (*)(float), &atan>;
 template BSTArrayIterator<BSTEventSink<WeaponFiredEvent> *> BSTArray<BSTEventSink<WeaponFiredEvent> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayConstIterator<BGSMod::Template::Item *> BSTArray<BGSMod::Template::Item *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSTEventSink<WeaponFiredEvent> *> BSTArray<BSTEventSink<WeaponFiredEvent> *, BSTArrayHeapAllocator>::end();
@@ -342,5 +343,4 @@ template BSTArrayConstIterator<BGSMod::Template::Item *> BSTArray<BGSMod::Templa
 
 #ifdef BETAVERSION
 template AnimationSystemUtils::UtilsClipData & BSTArray<AnimationSystemUtils::UtilsClipData, BSScrapArrayAllocator>::GetFirst();
-template bool BSTBTreePolicy<SubgraphIdentifier, SubgraphIdentifier, BSTScrapSet<SubgraphIdentifier>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(SubgraphIdentifier const &, SubgraphIdentifier const &);
 #endif

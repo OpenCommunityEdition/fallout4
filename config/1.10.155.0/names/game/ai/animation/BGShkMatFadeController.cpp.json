@@ -17,19 +17,5 @@
 "?destroy_registerFadeController@f4m_142ab3df0@@YAXXZ": "`dynamic atexit destructor for 'registerFadeController''",
 "?init_registerFadeController@f4m_142ab3df0@@YAXXZ": "`dynamic initializer for 'registerFadeController''",
 "?registerFadeController_f@f4m_142ab3df0@@3PADA": "registerFadeController"
-},
-"4": {
-"??_7BGShkMatFadeController@f4m_140f9a920@@6B@": "??_7BGShkMatFadeController@@6B@",
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?BGShkMatFadeController_scalar_deleting_destructor@f4m_140f9a8b0@@YAPEAUObject@1@PEAU21@I@Z": "??_EBGShkMatFadeController@@UEAAPEAXI@Z",
-"?Create@?$BSTDerivedCreator@VBGShkMatFadeController@f4m_140f9a920@@VBShkNonTransformController@2@@f4m_140f9a920@@UEBAPEAVBShkNonTransformController@2@XZ": "?Create@?$BSTDerivedCreator@VBGShkMatFadeController@@VBShkNonTransformController@@@@UEBAPEAVBShkNonTransformController@@XZ",
-"?DAT_142ce9a18@f4m_140f9a8b0@@3PAPEAXA": "??_7BShkNonTransformController@@6B@",
-"?DAT_1438cc980@f4m_140f9a8b0@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_140f9a920@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_140f9a8b0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_140f9a920@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?MemoryManager_UpdateInitState@f4m_140f9a8b0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@f4m_140f9a920@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

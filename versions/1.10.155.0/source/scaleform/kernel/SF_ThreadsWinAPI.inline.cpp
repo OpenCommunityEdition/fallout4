@@ -3,6 +3,7 @@
 namespace Scaleform { class __declspec(dllexport) Thread; }
 namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_4ByteImpl; }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_atomic.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -54,3 +55,9 @@ template void Scaleform::AtomicOps<unsigned long>::Store_Release(unsigned long v
 template void Scaleform::AtomicOpsRaw_DefImpl<Scaleform::AtomicOpsRaw_4ByteImpl>::Store_Release(long volatile *, long);
 template void Scaleform::AtomicValueBase<long>::Store_Release(long);
 template void Scaleform::AtomicValueBase<unsigned long>::Store_Release(unsigned long);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::AtomicOpsRawBase::AcquireSync(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::AtomicOpsRawBase::ReleaseSync(); }
+#pragma inline_depth()

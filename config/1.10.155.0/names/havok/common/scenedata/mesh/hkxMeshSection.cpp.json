@@ -12,8 +12,6 @@
 },
 "3": {
 "?collectVertexPositions@hkxMeshSection@f4m_141a9a9f0@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z": "?collectVertexPositions@hkxMeshSection@@QEBAXAEAV?$hkArray@VhkVector4f@@UhkContainerHeapAllocator@@@@@Z",
-"?getElementDecl@hkxVertexDescription@f4m_141a9b340@@QEAAPEAUElementDecl@12@GH@Z": "?getElementDecl@hkxVertexDescription@@QEAAPEAUElementDecl@1@W4DataUsage@1@H@Z",
-"?getElementDecl@hkxVertexDescription@f4m_141a9b3a0@@QEBAPEBUElementDecl@12@W4DataUsage@12@H@Z": "?getElementDecl@hkxVertexDescription@@QEBAPEBUElementDecl@1@W4DataUsage@1@H@Z",
 "?getNumTriangles@hkxIndexBuffer@f4m_141a9a940@@QEBAHXZ": "?getNumTriangles@hkxIndexBuffer@@QEBAHXZ",
 "?getTriangleIndices@hkxIndexBuffer@f4m_141a9a940@@QEAA_NIAEAI00@Z": "?getTriangleIndices@hkxIndexBuffer@@QEAA_NIAEAI00@Z",
 "?getTriangleIndices@hkxMeshSection@f4m_141a9a940@@QEBAXIAEAI00@Z": "?getTriangleIndices@hkxMeshSection@@QEBAXIAEAI00@Z",

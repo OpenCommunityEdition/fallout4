@@ -6,6 +6,7 @@ class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) EffectSetting;
 class __declspec(dllexport) ReferenceEffect;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -27,6 +28,7 @@ class __declspec(dllexport) ReferenceEffect;
 #include "game/magic/magictarget.h"
 #include "game/magic/referenceeffect.h"
 #include "game/magic/referenceeffectcontrollers.h"
+#include "shared/magic/effectitem.h"
 #include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
 #include "shared/misc/globalfunc.h"
@@ -45,3 +47,9 @@ template void BSSimpleList<ReferenceEffect *>::AddHead(ReferenceEffect *const &,
 template BSSimpleList<ReferenceEffect *> * BSSimpleList<ReferenceEffect *>::GetNext() const;
 template bool BSTArray<unsigned short, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSSimpleList<ReferenceEffect *>::IsEmpty() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, EffectItem * a0) { ::new (p) MagicItem::SkillUsageData(a0); }
+void EmitCall2(ActiveEffect::ForEachHitEffectVisitor *p) { p->ActiveEffect::ForEachHitEffectVisitor::~ForEachHitEffectVisitor(); }
+#pragma inline_depth()

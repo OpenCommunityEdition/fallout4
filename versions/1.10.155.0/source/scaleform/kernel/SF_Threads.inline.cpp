@@ -3,6 +3,7 @@
 namespace Scaleform { struct __declspec(dllexport) AllocInfo; }
 namespace Scaleform { class __declspec(dllexport) Memory; }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_allocinfo.h"
 #include "scaleform/kernel/sf_array.h"
@@ -83,3 +84,14 @@ template void Scaleform::ArrayDataBase<Scaleform::Waitable::HandlerStruct, Scale
 template void Scaleform::ArrayData<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Waitable::HandlerStruct, Scaleform::AllocatorGH<Scaleform::Waitable::HandlerStruct, 2>, Scaleform::ArrayConstPolicy<0, 16, 1>>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayConstPolicy<0, 16, 1>::SetCapacity(unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Waitable::CallableHandlers(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::AtomicOpsRawBase::FullSync(); }
+void EmitCall3(void *p) { ::new (p) Scaleform::Waitable::HandlerArray(); }
+void EmitCall4(void *p, const Scaleform::Waitable::HandlerStruct & a0) { ::new (p) Scaleform::Waitable::HandlerStruct(a0); }
+void EmitCall5(void *p) { ::new (p) Scaleform::Waitable::HandlerStruct(); }
+void EmitCall6(void *p, Scaleform::Mutex * a0) { ::new (p) Scaleform::Mutex::Locker(a0); }
+void EmitCall7(Scaleform::Mutex::Locker *p) { p->Scaleform::Mutex::Locker::~Locker(); }
+#pragma inline_depth()

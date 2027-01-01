@@ -1,6 +1,10 @@
+#include "bscore/bsassert.h"
 #include "bsgraphics/bsgraphicstypes.h"
 #include "bsshader/imagespacetexture.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+
+#undef BS_FILE
+#define BS_FILE "ImageSpaceTexture.cpp"
 
 ImageSpaceTexture::ImageSpaceTexture(ImageSpaceTexture &aTex) : bForceAniso(aTex.bForceAniso), pTexture(aTex.pTexture),
                                      iRenderTarget(aTex.iRenderTarget), iDepthBuffer(aTex.iDepthBuffer),
@@ -12,14 +16,19 @@ ImageSpaceTexture::~ImageSpaceTexture() {
 }
 
 int ImageSpaceTexture::GetRenderTarget() const {
+    BSASSERT(49, iRenderTarget >= 0, "ImageSpaceTexture::GetRenderTarget(): This is not a render target.  Use QIsRenderTarget() first.");
     return iRenderTarget;
 }
 
 int ImageSpaceTexture::GetDepthBuffer() const {
+    BSASSERT(55, iDepthBuffer >= 0,
+        "ImageSpaceTexture::GetDepthStencilBuffer(): This is not depth stencil buffer.  Use QIsDepthStencilBuffer() first.");
     return iDepthBuffer;
 }
 
 int ImageSpaceTexture::GetStencilBuffer() const {
+    BSASSERT(61, iStencilBuffer >= 0,
+        "ImageSpaceTexture::GetDepthStencilBuffer(): This is not depth stencil buffer.  Use QIsDepthStencilBuffer() first.");
     return iStencilBuffer;
 }
 

@@ -1,7 +1,6 @@
 {
 "3": {
 "?Pack@RectPacker@Render@Scaleform@f4m_1424514c0@@QEAAXXZ": "?Pack@RectPacker@Render@Scaleform@@QEAAXXZ",
-"?RectGreater@Render@Scaleform@f4m_1424518f0@@YA_NAEBURectType@RectPacker@123@0@Z": "?cmpRects@RectPacker@Render@Scaleform@@CA_NAEBURectType@123@0@Z",
 "?Render_RectPacker_GetNumBytes@f4m_142451450@@YA_KPEAUSizedObject@1@@Z": "?GetNumBytes@RectPacker@Render@Scaleform@@QEBA_KXZ",
 "?allocatePage@?$ArrayPagedBase@UNodeType@RectPacker@Render@Scaleform@f4m_142451af0@@$07$0EA@U?$AllocatorPagedLH_POD@UNodeType@RectPacker@Render@Scaleform@f4m_142451af0@@$01@45@@Scaleform@f4m_142451af0@@AEAAX_K@Z": "?allocatePage@?$ArrayPagedBase@UNodeType@RectPacker@Render@Scaleform@@$07$0EA@U?$AllocatorPagedLH_POD@UNodeType@RectPacker@Render@Scaleform@@$01@4@@Scaleform@@AEAAX_K@Z",
 "?allocatePage@?$ArrayPagedBase@URectType@RectPacker@Render@Scaleform@f4m_142451910@@$07$0EA@U?$AllocatorPagedLH_POD@URectType@RectPacker@Render@Scaleform@f4m_142451910@@$01@45@@Scaleform@f4m_142451910@@AEAAX_K@Z": "?allocatePage@?$ArrayPagedBase@URectType@RectPacker@Render@Scaleform@@$07$0EA@U?$AllocatorPagedLH_POD@URectType@RectPacker@Render@Scaleform@@$01@4@@Scaleform@@AEAAX_K@Z",

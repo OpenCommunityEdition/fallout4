@@ -1,6 +1,7 @@
 #include "havok/behavior/behavior/attachment/hkbattachmentmanager.h"
 #include "havok/behavior/behavior/generator/hkbgeneratoroutputlistener.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/project/hkbprojectdata.h"
@@ -8,6 +9,12 @@
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 
 hkbContext::~hkbContext() {}
+
+void hkbContext::setPhysicsInterface(hkbPhysicsInterface *apHkbPhysicsInterface) {
+    m_physicsInterface = apHkbPhysicsInterface;
+    if (m_attachmentManager)
+        m_attachmentManager->setPhysicsInterface(apHkbPhysicsInterface);
+}
 
 hkbPhysicsInterface *hkbContext::getPhysicsInterface() const {
     if (!m_physicsInterface) {

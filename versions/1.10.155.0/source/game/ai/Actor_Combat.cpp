@@ -50,7 +50,6 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace { void CombatSpellApplySuccessCallback(MagicItem &arSpell, TESObjectREFR *apTarget, unsigned int __formal); }
-namespace Bleedout { namespace { BSTEventSource<Bleedout::Event> &QEventSource(); } }
 namespace PowerArmor { TESCombatStyle *GetCombatStyle(); }
 namespace ActorUtils { void ApplyActorRotation(const NiPoint3 &arActorRotation, NiPoint3 &arVector); }
 namespace Bleedout { namespace { BSTEventSource<Event> &QEventSource(); } }
@@ -81,6 +80,15 @@ void SetCachedOwnerIsInCombatantFaction(const Actor &arOwner, bool abVal) {
 
 }  // namespace CachedUtils
 
+namespace Bleedout { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace Bleedout
+
 namespace Bleedout {
 
 void RegisterSink(BSTEventSink<Event> *apSink) {
@@ -92,11 +100,19 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 void NotifyOfBleedout(Actor *apBleeder) {
-    Actor *pValue = apBleeder;
-    QEventSource().Notify(*reinterpret_cast<const Event *>(&pValue));
+    QEventSource().Notify(Event(apBleeder));
 }
 
 }  // namespace Bleedout
+
+namespace ContractedDisease { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace ContractedDisease
 
 namespace ContractedDisease {
 

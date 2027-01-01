@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) EquippedWeaponData;
+class __declspec(dllexport) AimModel;
 #endif
 
 #ifdef BETAVERSION
@@ -20,6 +21,7 @@ class __declspec(dllexport) EquippedWeaponData;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/combat/aimmodel.h"
 #include "game/ai/playercharacter.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/lipsynchanimdb.h"

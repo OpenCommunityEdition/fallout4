@@ -5,49 +5,6 @@
 #include <math.h>
 #include <new>
 
-// @f4 0x142563470
-// VelocityObstacle::Polygon::AddVertex   velocityobstacle.cpp:125
-namespace f4m_142563480 {
-template <unsigned N>
-class BSTSmallArrayHeapAllocator { char storage[N]; };
-
-template <class T, class Allocator>
-class BSTArray
-{
-public:
-    uint32_t Add(const T& item);
-    char data[0x98 - 0x18];
-};
-
-namespace VelocityObstacle {
-
-class Polygon
-{
-public:
-    void AddVertex(const NiPoint3& arVertex);
-
-    NiPoint3 BoundsMin;                                             // 0x00
-    NiPoint3 BoundsMax;                                             // 0x0c
-    BSTArray<NiPoint3, BSTSmallArrayHeapAllocator<120> > Vertices;  // 0x18
-};
-
-// src: PC_PDB_2019 0x142563480
-void Polygon::AddVertex(const NiPoint3& arVertex)
-{
-    float minX = BoundsMin.x;
-    BoundsMin.x = (arVertex.x < minX) ? arVertex.x : minX;
-    float maxX = BoundsMax.x;
-    BoundsMax.x = (arVertex.x > maxX) ? arVertex.x : maxX;
-    BoundsMin.y = (arVertex.y < BoundsMin.y) ? arVertex.y : BoundsMin.y;
-    BoundsMax.y = (arVertex.y > BoundsMax.y) ? arVertex.y : BoundsMax.y;
-    BoundsMin.z = (arVertex.z < BoundsMin.z) ? arVertex.z : BoundsMin.z;
-    BoundsMax.z = (arVertex.z > BoundsMax.z) ? arVertex.z : BoundsMax.z;
-    Vertices.Add(arVertex);
-}
-
-}
-}   // namespace f4m_142563480
-
 // @f4 0x142563510
 // VelocityObstacle::Polygon::GetSide   velocityobstacle.cpp:143
 namespace f4m_142563520 {

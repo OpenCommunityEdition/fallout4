@@ -58,3 +58,8 @@ template unsigned int const & BSTScatterTableDefaultKVStorage<TESBoundObject *, 
 template unsigned int const & BSTScatterTableEntry<TESBoundObject *, unsigned int, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSTTuple<TESBoundObject *, unsigned int>> BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSTArrayHeapAllocator>::end() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(ExamineConfirmMenu::InitData *p) { p->ExamineConfirmMenu::InitData::~InitData(); }
+#pragma inline_depth()

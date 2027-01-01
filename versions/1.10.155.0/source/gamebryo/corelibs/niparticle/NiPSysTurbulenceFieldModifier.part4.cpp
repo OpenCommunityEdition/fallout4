@@ -77,65 +77,6 @@ NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifie
 }
 }   // namespace f4m_141c7ad10
 
-// @f4 0x141c7afc0
-// NiPSysTurbulenceFieldModifier::CreateObject   nipsysturbulencefieldmodifier.cpp:236
-namespace f4m_141c7afd0 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-extern const void* DAT_142e2ca58[];
-
-struct SavedContext
-{
-    uint32_t value;
-};
-
-// Particle-system turbulence field modifier (RTTI NiPSysTurbulenceFieldModifier).
-struct NiPSysTurbulenceFieldModifier
-{
-    const void* const* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint32_t unk50;
-    float unk54;
-    float unk58;
-    uint32_t unk5C;
-
-    NiPSysTurbulenceFieldModifier* NiPSysFieldModifier_ctor();
-};
-
-// Creates a turbulence field modifier in the particle-system memory context.
-NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
-{
-    SavedContext saved = { etMemContextS };
-    etMemContextS = 0x3e;
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    void* memory = DAT_1438cc980.Allocate(0x60, 0, false);
-    NiPSysTurbulenceFieldModifier* object = static_cast<NiPSysTurbulenceFieldModifier*>(memory);
-    if (object)
-    {
-        object->NiPSysFieldModifier_ctor();
-        object->unk50 = 0;
-        object->vtable = DAT_142e2ca58;
-        object->unk58 = -FLT_MAX;
-        object->unk54 = 10000.0f;
-    }
-    etMemContextS = saved.value;
-    return object;
-}
-}   // namespace f4m_141c7afd0
-
 // @f4 0x141c7b480
 // NiPSysTurbulenceFieldModifier::ProcessClone   nipsysturbulencefieldmodifier.cpp:208
 namespace f4m_141c7b490 {

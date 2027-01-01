@@ -17,15 +17,6 @@ void finishLoadedObjecthkpBridgeAtoms_f(char* atom, int count)
 }
 }   // namespace f4m_141df4320
 
-// @f4 0x141df4330
-// cleanupLoadedObjecthkpBridgeAtoms   hkpbridgeconstraintatomreflection.cpp:75
-namespace f4m_141df4340 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthkpBridgeAtoms_f()
-{
-}
-}   // namespace f4m_141df4340
-
 // @f4 0x141df4340
 // finishLoadedObjecthkpBridgeConstraintAtom   hkpbridgeconstraintatomreflection.cpp:124
 namespace f4m_141df4350 {
@@ -39,41 +30,3 @@ void finishLoadedObjecthkpBridgeConstraintAtom_f(char* atom, int count)
     }
 }
 }   // namespace f4m_141df4350
-
-// @f4 0x141df4360
-// cleanupLoadedObjecthkpBridgeConstraintAtom   hkpbridgeconstraintatomreflection.cpp:130
-namespace f4m_141df4370 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthkpBridgeConstraintAtom_f()
-{
-}
-}   // namespace f4m_141df4370
-
-// @f4 0x142b0ab10
-// `dynamic initializer for 'hkpBridgeAtomsClass''   hkpbridgeconstraintatomreflection.cpp:59
-namespace f4m_142b0ab20 {
-extern unsigned char hkpBridgeAtomsClass_Members[];
-extern unsigned char hkpBridgeAtomsClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkpBridgeAtomsClass()
-{
-    hkClass_ctor(hkpBridgeAtomsClass_f, "hkpBridgeAtoms", 0, 32, 0, 0, 0, 0, hkpBridgeAtomsClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0ab20
-
-// @f4 0x142b0ab70
-// `dynamic initializer for 'hkpBridgeConstraintAtomClass''   hkpbridgeconstraintatomreflection.cpp:114
-namespace f4m_142b0ab80 {
-extern unsigned char hkpBridgeConstraintAtomClass_Members[];
-extern unsigned char hkpConstraintAtomClass[];
-extern unsigned char hkpBridgeConstraintAtomClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkpBridgeConstraintAtomClass()
-{
-    hkClass_ctor(hkpBridgeConstraintAtomClass_f, "hkpBridgeConstraintAtom", hkpConstraintAtomClass, 32, 0, 0, 0, 0, hkpBridgeConstraintAtomClass_Members, 3, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0ab80

@@ -485,25 +485,3 @@ void ExtraRefrPath_SetupSpline(PathSegment* segment, const PathPoint& startPosit
     segment->state = 1;
 }
 }   // namespace f4m_1400c2ac0
-
-// @f4 0x1400d8970
-// BSWrap   bscoremath.inl:118
-namespace f4m_1400d8970 {
-// BSWrap_f: wraps *a_value into the range [a_min, a_max] using the floating-point
-// remainder of its distance from a_min. Leaves it alone when the range is inverted.
-
-float fmodf_f(float a_x, float a_y);
-
-void BSWrap_f(float* a_value, float a_min, float a_max)
-{
-    if (a_min > a_max) {
-        return;
-    }
-    float value = *a_value;
-    if (value > a_max) {
-        *a_value = fmodf_f(value - a_min, a_max - a_min) + a_min;
-    } else if (value < a_min) {
-        *a_value = fmodf_f(value - a_min, a_max - a_min) + a_max;
-    }
-}
-}   // namespace f4m_1400d8970

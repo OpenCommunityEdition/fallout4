@@ -4,6 +4,7 @@ struct __declspec(dllexport) hkJob;
 class __declspec(dllexport) hkSemaphore;
 class __declspec(dllexport) hkHardwareInfo;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -67,3 +68,8 @@ template hkBool hkQueue<hkJobQueue::JobQueueEntry>::isEmpty() const;
 template void hkQueue<hkJobQueue::JobQueueEntry>::releaseMemory();
 template void hkQueue<hkJobQueue::JobQueueEntry>::setCapacity(int);
 template void hkThreadLocalData<int>::setData(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkJobQueue::JobQueueEntry(); }
+#pragma inline_depth()

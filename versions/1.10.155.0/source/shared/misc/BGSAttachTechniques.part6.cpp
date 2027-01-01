@@ -11,131 +11,6 @@
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 
-// @f4 0x140171370
-// RefAttachTechniqueInput::Clear   bgsattachtechniques.cpp:312
-namespace f4m_140171380 {
-struct SceneObject;
-
-struct FixedString
-{
-    const char* text;
-};
-
-struct RefAttachTechniqueInput
-{
-    const void* methods;
-    SceneObject* source;
-    SceneObject* target;
-    uint32_t state;
-    void* attachment;
-    void* attachmentNode;
-    void* attachmentState;
-    uint32_t attachmentFlags;
-    FixedString attachPoint;
-};
-
-extern FixedString DAT_1458d4170;
-extern uint32_t DAT_1458d4178;
-
-void BSFixedString_ctor(FixedString* target, const char* text);
-void BSFixedString_op_assign(FixedString* target, const FixedString* source);
-void BSAttachTechniques_AttachTechniqueInput_Clear(RefAttachTechniqueInput* input);
-void QEmptyString_2_destroy_empty();
-int atexit_f(void (*cleanup)());
-
-void RefAttachTechniqueInput_Clear(RefAttachTechniqueInput* input)
-{
-    input->attachment = 0;
-    input->attachmentNode = 0;
-    input->attachmentState = 0;
-    input->attachmentFlags = 0;
-
-    if (!(DAT_1458d4178 & 1))
-    {
-        DAT_1458d4178 |= 1;
-        BSFixedString_ctor(&DAT_1458d4170, "");
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-
-    BSFixedString_op_assign(&input->attachPoint, &DAT_1458d4170);
-    BSAttachTechniques_AttachTechniqueInput_Clear(input);
-}
-}   // namespace f4m_140171380
-
-// @f4 0x140171540
-// BGSAttachTechniques::DetachItem   bgsattachtechniques.cpp:421
-namespace f4m_140171550 {
-extern "C" bool BGSAttachTechniquesUtil_ProcessAttachTechniques(void* input, void* functor);
-extern "C" void ShadowSceneNode_RemoveObject(void* scene, void* node, bool b1, bool b2);
-extern "C" bool BSFadeNode_AtomicUpdateGeomArray(void* node, bool force);
-
-extern "C" char DAT_142c5a9b0;
-extern "C" void* BSShaderManager_St;
-
-struct Node
-{
-    void* vptr;
-    char gap08[0x20];
-    void* f28;
-    char gap30[0xd4];
-    unsigned __int64 flags108;
-};
-
-struct Holder
-{
-    char gap00[8];
-    Node* f08;
-    Node* f10;
-};
-
-struct IObj
-{
-    void** vptr;
-};
-
-inline void Call1e8(IObj* obj, void* arg)
-{
-    typedef void (__cdecl* Fn)(IObj*, void*);
-    ((Fn)obj->vptr[0x1e8 / 8])(obj, arg);
-}
-
-inline void* Call30(IObj* obj)
-{
-    typedef void* (__cdecl* Fn)(IObj*);
-    return ((Fn)obj->vptr[0x30 / 8])(obj);
-}
-
-inline bool Beam(Node* node)
-{
-    unsigned char low = (unsigned char)(node->flags108 >> 0xe);
-    return (low & 1) != 0;
-}
-
-bool BGSAttachTechniques_DetachItem(Holder* holder)
-{
-    struct Functor { void* vptr; } functor;
-    functor.vptr = &DAT_142c5a9b0;
-    BGSAttachTechniquesUtil_ProcessAttachTechniques(holder, &functor);
-
-    if (holder->f08 && holder->f10 && holder->f10->f28)
-        Call1e8((IObj*)holder->f08, holder->f10);
-
-    void* fade = (holder->f10 && Beam(holder->f10)) ? Call30((IObj*)holder->f10) : 0;
-
-    void* scene = BSShaderManager_St;
-    if (scene && fade)
-        ShadowSceneNode_RemoveObject(scene, fade, true, true);
-
-    if (holder->f08 && Beam(holder->f08))
-    {
-        void* node = Call30((IObj*)holder->f08);
-        if (node)
-            BSFadeNode_AtomicUpdateGeomArray(node, false);
-    }
-    return true;
-}
-}   // namespace f4m_140171550
-
 // @f4 0x140171600
 // BGSAttachTechniques::AddLightsAndAddonNodes   bgsattachtechniques.cpp:358
 namespace f4m_140171610 {
@@ -885,30 +760,6 @@ BSVisit::BSVisitControl BGSParticleArrayAttach::AttachNodeVisitor::operator()(Ni
 }
 }   // namespace f4m_140173f40
 
-// @f4 0x140173fd0
-// BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder::operator()   bgsattachtechniques.cpp:144
-namespace f4m_140173fe0 {
-typedef uint64_t (*MemberCallback140173fe0_13)(uint64_t);
-
-uint32_t BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg2);
-    const uint64_t callResult191 = (*reinterpret_cast<const MemberCallback140173fe0_13*>(value101 + 0x1d0))(arg2);
-    if (!(callResult191 == 0)) {
-        const uint32_t value331 = *reinterpret_cast<const uint32_t*>(arg1 + 0x108);
-        const uint32_t callResult461 = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(callResult191), reinterpret_cast<const char*>(arg1), static_cast<size_t>(value331)));
-        if (!(callResult461 != 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x100) = callResult191;
-            return callResult461;
-        } else {
-            return 1;
-        }
-    } else {
-        return 1;
-    }
-}
-}   // namespace f4m_140173fe0
-
 // @f4 0x140174070
 // BGSParticleArrayAttach::EmitterVisitor::operator()   bgsattachtechniques.cpp:555
 namespace f4m_140174080 {
@@ -1093,47 +944,6 @@ void* BGSNamedNodeAttach_AttachPolicy_scalar_deleting_destructor(PolymorphicObje
     return object;
 }
 }   // namespace f4m_140174480
-
-// @f4 0x1401744c0
-// BGSAttachTechniquesUtil::AttachTechniquesFunctor::`scalar deleting destructor'
-namespace f4m_1401744d0 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-class BGSAttachTechniquesUtil
-{
-public:
-    class ProcessTechniquesFunctor
-    {
-    public:
-        virtual ~ProcessTechniquesFunctor() {}
-        virtual bool Process();
-    };
-
-    class AttachTechniquesFunctor : public ProcessTechniquesFunctor
-    {
-    };
-};
-
-BGSAttachTechniquesUtil::AttachTechniquesFunctor* BGSAttachTechniquesUtil_AttachTechniquesFunctor_scalar_deleting_destructor(
-    BGSAttachTechniquesUtil::AttachTechniquesFunctor* functor, unsigned int flags)
-{
-    functor->BGSAttachTechniquesUtil::ProcessTechniquesFunctor::~ProcessTechniquesFunctor();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-        MemoryManager_Deallocate(&DAT_1438cc980, functor, false);
-    }
-    return functor;
-}
-}   // namespace f4m_1401744d0
 
 // @f4 0x140174510
 // BGSHavokGeometryAttach::`scalar deleting destructor'
@@ -1409,40 +1219,6 @@ void* BGSNamedNodeAttach_DetachPolicy_scalar_deleting_destructor(PolymorphicObje
 }
 }   // namespace f4m_140174860
 
-// @f4 0x1401748a0
-// BGSAttachTechniquesUtil::DetachTechniquesFunctor::`scalar deleting destructor'
-namespace f4m_1401748b0 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142c5a980;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BGSAttachTechniquesUtil_DetachTechniquesFunctor_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142c5a980;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_1401748b0
-
 // @f4 0x140174bc0
 // BGSMultiTechniqueAttach::AttachUnmoved   bgsattachtechniques.cpp:1027
 namespace f4m_140174bd0 {
@@ -1580,120 +1356,6 @@ void BGSMultiTechniqueAttach_Instantiate()
 }
 }   // namespace f4m_1401751c0
 
-// @f4 0x140175220
-// BGSMultiTechniqueAttach::IsValidMultiAttach   bgsattachtechniques.cpp:979
-namespace f4m_140175230 {
-// src: PC_PDB_2019 0x140175230
-// BGSMultiTechniqueAttach::IsValidMultiAttach
-//
-// A multi attach is valid when the parent node of the object being attached
-// carries the attach tag with value 1 and every child under that parent also
-// carries the tag.
-
-class BSFixedString;
-class NiNode;
-
-class NiObjectNET {
-public:
-    virtual void unk00();
-    virtual void unk08();
-    NiExtraData* GetExtraData(const BSFixedString& arName) const;
-};
-
-class NiAVObject : public NiObjectNET {
-public:
-    virtual void unk10();
-    virtual void unk18();
-    virtual NiNode* GetNiNode();   // +0x20
-};
-
-class NiIntegerExtraData : public NiExtraData {
-public:
-    int value;   // +0x18
-};
-
-class NiNode : public NiAVObject {
-public:
-    void* unk008;
-    void* unk010;
-    void* unk018;
-    void* unk020;
-    NiNode* parent;      // +0x28
-    void* unk030;
-    void* unk038;
-    void* unk040;
-    void* unk048;
-    void* unk050;
-    void* unk058;
-    void* unk060;
-    void* unk068;
-    void* unk070;
-    void* unk078;
-    void* unk080;
-    void* unk088;
-    void* unk090;
-    void* unk098;
-    void* unk0a0;
-    void* unk0a8;
-    void* unk0b0;
-    void* unk0b8;
-    void* unk0c0;
-    void* unk0c8;
-    void* unk0d0;
-    void* unk0d8;
-    void* unk0e0;
-    void* unk0e8;
-    void* unk0f0;
-    void* unk0f8;
-    void* unk100;
-    void* unk108;
-    void* unk110;
-    void* unk118;
-    void* unk120;
-    NiAVObject** children;   // +0x128
-    uint16_t maxChildren;    // +0x130
-    uint16_t childCount;     // +0x132
-};
-
-struct RefAttachTechniqueInput {
-    void* unk00;             // +0x00
-    void* unk08;             // +0x08
-    NiAVObject* object;      // +0x10
-    uint32_t attach;         // +0x18
-    uint32_t unk1c;          // +0x1c
-};
-
-extern BSFixedString attachTag_f;
-
-class BGSMultiTechniqueAttach {
-public:
-    static bool IsValidMultiAttach(RefAttachTechniqueInput& arData);
-};
-
-bool BGSMultiTechniqueAttach::IsValidMultiAttach(RefAttachTechniqueInput& arData)
-{
-    NiAVObject* pObject = arData.object;
-    NiNode* pParent = pObject ? pObject->GetNiNode() : nullptr;
-    bool bValid = pParent != nullptr;
-    if (pParent)
-    {
-        NiIntegerExtraData* pExtra = (NiIntegerExtraData*)pParent->GetExtraData(attachTag_f);
-        if (pExtra->value != 1)
-            bValid = false;
-        for (uint32_t i = 0; bValid && i < pParent->childCount; ++i)
-        {
-            NiAVObject* pChild = pParent->children[i];
-            if (pChild)
-            {
-                if (!pChild->GetExtraData(attachTag_f))
-                    bValid = false;
-            }
-        }
-    }
-    return bValid;
-}
-}   // namespace f4m_140175230
-
 // @f4 0x140175650
 // BGSMultiTechniqueAttach::AttachPolicy::Process   bgsattachtechniques.cpp:1084
 namespace f4m_140175660 {
@@ -1738,40 +1400,6 @@ bool BGSMultiTechniqueAttach_AttachPolicy_Process(void* ctx, void** out, SourceT
     return *(uint16_t*)((char*)info + 0x134) == 0;
 }
 }   // namespace f4m_140175660
-
-// @f4 0x1401757a0
-// BGSParticleArrayAttach::CollectEmitterPolicy::Process   bgsattachtechniques.cpp:514
-namespace f4m_1401757b0 {
-struct ParticleEmitter;
-
-template <class T>
-struct EmitterArray_1401757b0 : public BSTArrayHeapAllocator
-{
-    uint32_t push_back(const T& value)
-    {
-        uint32_t capacity = this->capacity;
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t index = base.AddUninitialized(functor, capacity, sizeof(T));
-        if (index != 0xffffffff)
-            new ((T*)data + index) T(value);
-        return index;
-    }
-
-    BSTArrayBase base;      // 0x10
-};
-
-// BGSParticleArrayAttach::CollectEmitterPolicy, virtual function slot 1 (src: vtable).
-struct CollectEmitterPolicy_1401757b0
-{
-    void* vtable;                                       // 0x00
-    EmitterArray_1401757b0<ParticleEmitter*> emitters;  // 0x08
-};
-
-void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy_1401757b0* policy, ParticleEmitter* emitter)
-{
-    policy->emitters.push_back(emitter);
-}
-}   // namespace f4m_1401757b0
 
 // @f4 0x140175e00
 // BGSParticleArrayAttach::CollectEmitterPolicy::Reset   bgsattachtechniques.cpp:493
@@ -1827,38 +1455,6 @@ void BGSParticleArrayAttach::CollectEmitterPolicy::Reset()
     EmittersA.Clear(true);
 }
 }   // namespace f4m_140175e10
-
-// @f4 0x140176100
-// BGSAttachTechniquesUtil::AttachTechniqueKeywordFinder::SetName   bgsattachtechniques.cpp:118
-namespace f4m_140176110 {
-struct FixedString;
-
-struct NameBuffer
-{
-    char text[256];
-    char* heapBuffer;
-    uint32_t length;
-};
-
-extern FixedString AttachPrefix_f;
-const char* BSFixedString_QString(const FixedString& text);
-void BGSAttachTechniquesUtil_ConvertSpecialCharacters(const char* name, char* escapedName);
-
-void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(NameBuffer* buffer, const char* name)
-{
-    strcpy_s(buffer->text, sizeof(buffer->text), BSFixedString_QString(AttachPrefix_f));
-    buffer->length = static_cast<uint32_t>(strlen(buffer->text));
-    buffer->text[buffer->length] = '_';
-    ++buffer->length;
-    buffer->text[buffer->length] = '\0';
-
-    char escapedName[256];
-    BGSAttachTechniquesUtil_ConvertSpecialCharacters(name, escapedName);
-    strcat_s(buffer->text, sizeof(buffer->text), escapedName);
-    buffer->length = static_cast<uint32_t>(strlen(buffer->text));
-    buffer->heapBuffer = 0;
-}
-}   // namespace f4m_140176110
 
 // @f4 0x140176220
 // BGSMultiTechniqueAttach::Shutdown   bgsattachtechniques.cpp:964
@@ -2112,28 +1708,6 @@ void destroy_ExcludeListA()
     BSTArrayHeapAllocator_dtor(&BGSParticleArrayAttach_ExcludeListA);
 }
 }   // namespace f4m_142b586e0
-
-// @f4 0x142b587b0
-// BGSAttachTechniquesUtil::`dynamic atexit destructor for 'AttachPrefix''
-namespace f4m_142b587c0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char AttachPrefix_f;
-void BSFixedString_dtor(void *object);
-
-void BGSAttachTechniquesUtil_destroy_AttachPrefix() { BSFixedString_dtor(&AttachPrefix_f); }
-}   // namespace f4m_142b587c0
-
-// @f4 0x142b587d0
-// BGSAttachTechniquesUtil::`dynamic atexit destructor for 'attachTag''
-namespace f4m_142b587e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char attachTag_f;
-void BSFixedString_dtor(void *object);
-
-void BGSAttachTechniquesUtil_destroy_attachTag() { BSFixedString_dtor(&attachTag_f); }
-}   // namespace f4m_142b587e0
 
 // @f4 0x142b587e0
 // `dynamic atexit destructor for 'kBGSMultiTechniqueAttachTag''

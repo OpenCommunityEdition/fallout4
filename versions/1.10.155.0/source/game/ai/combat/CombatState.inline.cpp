@@ -8,21 +8,34 @@ class __declspec(dllexport) AITimer;
 class __declspec(dllexport) CombatThreatMap;
 class __declspec(dllexport) CombatThreat;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/ai/actor.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/combat/combatbehaviorstack.h"
+#include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatdelegate.h"
 #include "game/ai/combat/combatevent.h"
 #include "game/ai/combat/combatevents.h"
 #include "game/ai/combat/combatgroup.h"
 #include "game/ai/combat/combatinventory.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatthreatmap.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
@@ -62,6 +75,7 @@ template bool CombatEventSource::Notify<CombatNewThreatEvent>(CombatNewThreatEve
 template bool CombatEventSource::Notify<CombatUnreachableTargetAddedEvent>(CombatUnreachableTargetAddedEvent const &);
 template bool CombatEventSource::NotifyInternal<CombatNewThreatEvent const>(CombatNewThreatEvent const &);
 template bool CombatEventSource::NotifyInternal<CombatUnreachableTargetAddedEvent const>(CombatUnreachableTargetAddedEvent const &);
+template void CombatBlackboard::Set<BSTTuple<TESObjectREFR *, AITimeStamp>>(CombatBlackboardKey<BSTTuple<TESObjectREFR *, AITimeStamp>> const &, BSTTuple<TESObjectREFR *, AITimeStamp> const &);
 template BSScrapArray<NiPointer<CombatThreat>>::BSScrapArray();
 template BSTArray<NiPointer<CombatThreat>, BSScrapArrayAllocator>::BSTArray();
 template BSTArray<NiPointer<CombatThreat>, BSTArrayHeapAllocator>::BSTArray();

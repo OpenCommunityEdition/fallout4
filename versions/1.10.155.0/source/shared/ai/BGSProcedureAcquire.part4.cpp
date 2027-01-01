@@ -556,58 +556,6 @@ void BGSProcedureAcquireExecState_CleanUp(void*, Arg1* apArg1)
 }
 }   // namespace f4m_1406c25a0
 
-// @f4 0x1406c25b0
-// BGSProcedureAcquireExecState::RecycleChildren   bgsprocedureacquire.cpp:645
-namespace f4m_1406c25c0 {
-struct Object_1406c25c0;
-struct Object2_1406c25c0;
-struct Object3_1406c25c0;
-
-struct Object_1406c25c0
-{
-    uint8_t pad0[0x18];
-    void* m18; // +0x18
-    Object2_1406c25c0* m20; // +0x20
-};
-
-struct Object2_1406c25c0
-{
-    virtual void unk0();
-    virtual void unk8();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void* unk28();
-};
-
-struct Object3_1406c25c0
-{
-    virtual void unk0();
-    virtual void unk8();
-    virtual void* unk10(void*);
-};
-
-Object3_1406c25c0* BSTFactoryManager_GetFactory(void*, void*);
-void* BSTSingletonImplicit_QInstance_2();
-
-void BGSProcedureAcquireExecState_RecycleChildren(Object_1406c25c0* apArg1)
-{
-    Object2_1406c25c0* value = apArg1->m20;
-    apArg1->m18 = 0;
-    if (value != 0)
-    {
-        void* result = value->unk28();
-        void* result2 = BSTSingletonImplicit_QInstance_2();
-        Object3_1406c25c0* result3 = (Object3_1406c25c0*)(BSTFactoryManager_GetFactory(result2, result));
-        if (result3 != 0)
-        {
-            result3->unk10(value);
-        }
-    }
-    apArg1->m20 = 0;
-}
-}   // namespace f4m_1406c25c0
-
 // @f4 0x1406c2a50
 // BGSProcedureAcquireExecState::SaveGame   bgsprocedureacquire.cpp:565
 namespace f4m_1406c2a60 {

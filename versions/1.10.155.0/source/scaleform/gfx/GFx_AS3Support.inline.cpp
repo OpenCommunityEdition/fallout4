@@ -11,6 +11,7 @@ namespace Scaleform { class __declspec(dllexport) StringDH; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) AS3Support; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 
+#include <new>
 #include "scaleform/gfx/as3/as3_abcdatabuffer.h"
 #include "scaleform/gfx/as3/as3_avmbitmap.h"
 #include "scaleform/gfx/as3/as3_avmdisplayobj.h"
@@ -22,7 +23,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 #include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/gfx/gfx_drawingcontext.h"
-#include "scaleform/gfx/gfx_imageresource.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_player.h"
@@ -32,6 +32,13 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; }
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/kernel/sf_string.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -70,4 +77,12 @@ template Scaleform::GFx::AS3::AbcDataBuffer * Scaleform::Ptr<Scaleform::GFx::AS3
 #ifndef SF_BUILD_SHIPPING
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::~Ptr();
 template Scaleform::GFx::ASIMEManager * Scaleform::Ptr<Scaleform::GFx::ASIMEManager>::operator->() const;
+template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetASInitActionTagsNum>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::IncASInitActionTagsNum>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::GFx::AS3::MemoryContextImpl::HeapLimit(); }
+void EmitCall2(Scaleform::MemoryHeap::LimitHandler *p) { p->Scaleform::MemoryHeap::LimitHandler::~LimitHandler(); }
+#pragma inline_depth()

@@ -10,7 +10,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSLightingShaderPropertyFloatController.cpp"
 
 namespace CreateNS_BSLightingShaderPropertyFloatController {
 
@@ -31,7 +32,7 @@ void BSLightingShaderPropertyFloatController::LoadBinary(NiStream &kStream) {
 }
 
 void BSLightingShaderPropertyFloatController::LinkObject(NiStream &kStream) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 57);
     NiFloatInterpController::LinkObject(kStream);
 }
 

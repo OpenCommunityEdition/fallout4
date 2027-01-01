@@ -99,36 +99,6 @@ bool WeaponAnimationGraphManagerHolder_ConstructAnimationGraph(WeaponAnimationGr
 }
 }   // namespace f4m_140822710
 
-// @f4 0x1408227a0
-// WeaponAnimationGraphManagerHolder::SetupAnimEventSinks   weaponanimationgraphmanagerholder.cpp:123
-namespace f4m_1408227b0 {
-struct GraphUpdateState {
-    char reserved[8];
-};
-
-struct AnimationGraph {
-    char reserved[0x68];
-    GraphUpdateState update;
-};
-
-struct WeaponAnimationGraphManagerHolder {
-    char reserved[8];
-    GraphUpdateState update;
-    char reserved10[0x10];
-    unsigned int context;
-};
-
-extern unsigned int BSUntypedPointerHandle_hNull;
-void BSTEventSource_RegisterSink(GraphUpdateState* graphState, GraphUpdateState* managerState);
-
-bool WeaponAnimationGraphManagerHolder_SetupAnimEventSinks(WeaponAnimationGraphManagerHolder* holder, AnimationGraph* const* graph) {
-    if (*graph && holder->context != BSUntypedPointerHandle_hNull) {
-        BSTEventSource_RegisterSink(&(*graph)->update, &holder->update);
-    }
-    return *graph != 0;
-}
-}   // namespace f4m_1408227b0
-
 // @f4 0x1408227e0
 // WeaponAnimationGraphManagerHolder::SetManagerAsDependent   weaponanimationgraphmanagerholder.cpp:132
 namespace f4m_1408227f0 {
@@ -174,48 +144,6 @@ void WeaponAnimationGraphManagerHolder_SetManagerAsDependent(Obj1408227f0* p1, O
     }
 }
 }   // namespace f4m_1408227f0
-
-// @f4 0x140822870
-// WeaponAnimationGraphManagerHolder::DetachWeaponManagerImpl   weaponanimationgraphmanagerholder.cpp:140
-namespace f4m_140822880 {
-extern "C" void BSAnimationGraphManager_RemoveDependentManager(void* a, void** b);
-
-struct Cls_140822880 {
-    void** vtbl;
-};
-
-struct RefCounted_140822880 {
-    void** vtbl;
-    volatile long refCount;
-};
-
-extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls_140822880* self, Cls_140822880* other)
-{
-    void* local40 = nullptr;
-    void* local38 = nullptr;
-    void** vtbl = other->vtbl;
-    if (reinterpret_cast<bool(*)(void*, void**)>(vtbl[4])(other, &local40)) {
-        void** vtbl2 = self->vtbl;
-        if (reinterpret_cast<bool(*)(void*, void**)>(vtbl2[4])(self, &local38)) {
-            BSAnimationGraphManager_RemoveDependentManager(local40, &local38);
-        }
-    }
-    if (local38 != nullptr) {
-        RefCounted_140822880* rc = reinterpret_cast<RefCounted_140822880*>(local38);
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** v = rc->vtbl;
-            reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
-        }
-    }
-    if (local40 != nullptr) {
-        RefCounted_140822880* rc = reinterpret_cast<RefCounted_140822880*>(local40);
-        if (_InterlockedDecrement(&rc->refCount) == 0) {
-            void** v = rc->vtbl;
-            reinterpret_cast<void(*)(void*, int)>(v[0])(rc, 1);
-        }
-    }
-}
-}   // namespace f4m_140822880
 
 // @f4 0x142a6cab0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

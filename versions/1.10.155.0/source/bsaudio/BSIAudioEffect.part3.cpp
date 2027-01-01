@@ -236,60 +236,6 @@ namespace BSAudioEffects
 }
 }   // namespace f4m_141aebb30
 
-// @f4 0x141aebcb0
-// BSAudioEffects::BSOverdriveParams::QSerializationSize   bsiaudioeffect.cpp:101
-namespace f4m_141aebcc0 {
-struct BSIntrusiveRefCounted
-{
-	BSIntrusiveRefCounted() : refCount(0) {}
-	uint32_t refCount;     // 0x08
-};
-
-class BSStorage : public BSIntrusiveRefCounted
-{
-public:
-	BSStorage() : info(0) {}
-	virtual void v0();
-
-	void* info;         // 0x10
-};
-
-class BSCounterStorage : public BSStorage
-{
-public:
-	BSCounterStorage() : flag(0), b(0), c(0) {}
-	virtual void v0();
-
-	uint8_t flag;       // 0x18
-	uint64_t b;         // 0x20
-	uint64_t c;         // 0x28
-};
-
-class Target_141aebcc0
-{
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void Run(BSCounterStorage* storage);
-};
-
-uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
-void BSStorage_dtor(BSCounterStorage* storage) throw();
-
-uint32_t BSAudioEffects_BSOverdriveParams_QSerializationSize(Target_141aebcc0* self)
-{
-	BSCounterStorage storage;
-	self->Run(&storage);
-	uint64_t result = BSCounterStorage_GetPosition(&storage);
-	BSStorage_dtor(&storage);
-	return (uint32_t)result;
-}
-}   // namespace f4m_141aebcc0
-
 // @f4 0x141aebd10
 // BSAudioEffects::BSOverdriveParams::Serialize   bsiaudioeffect.cpp:111
 namespace f4m_141aebd20 {
@@ -603,60 +549,6 @@ BSIAudioEffectParameters* BSAudioEffects::BSStateVariableFilterParams::Clone() c
     return pClone;
 }
 }   // namespace f4m_141aec1b0
-
-// @f4 0x141aec320
-// BSAudioEffects::BSStateVariableFilterParams::QSerializationSize   bsiaudioeffect.cpp:205
-namespace f4m_141aec330 {
-struct BSIntrusiveRefCounted
-{
-	BSIntrusiveRefCounted() : refCount(0) {}
-	uint32_t refCount;     // 0x08
-};
-
-class BSStorage : public BSIntrusiveRefCounted
-{
-public:
-	BSStorage() : info(0) {}
-	virtual void v0();
-
-	void* info;         // 0x10
-};
-
-class BSCounterStorage : public BSStorage
-{
-public:
-	BSCounterStorage() : flag(0), b(0), c(0) {}
-	virtual void v0();
-
-	uint8_t flag;       // 0x18
-	uint64_t b;         // 0x20
-	uint64_t c;         // 0x28
-};
-
-class Target_141aec330
-{
-public:
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void Run(BSCounterStorage* storage);
-};
-
-uint64_t BSCounterStorage_GetPosition(BSCounterStorage* storage) throw();
-void BSStorage_dtor(BSCounterStorage* storage) throw();
-
-uint32_t BSAudioEffects_BSStateVariableFilterParams_QSerializationSize(Target_141aec330* self)
-{
-	BSCounterStorage storage;
-	self->Run(&storage);
-	uint64_t result = BSCounterStorage_GetPosition(&storage);
-	BSStorage_dtor(&storage);
-	return (uint32_t)result;
-}
-}   // namespace f4m_141aec330
 
 // @f4 0x141aec380
 // BSAudioEffects::BSStateVariableFilterParams::Serialize   bsiaudioeffect.cpp:215
@@ -1039,71 +931,6 @@ BSIAudioEffectParameters* BSAudioEffects::BSDelayEffectParams::Clone() const {
     return result;
 }
 }   // namespace f4m_141aec740
-
-// @f4 0x141aec8b0
-// BSAudioEffects::BSDelayEffectParams::QSerializationSize   bsiaudioeffect.cpp:298
-namespace f4m_141aec8c0 {
-class BSCounterStorage;
-
-extern "C" uint64_t BSCounterStorage_GetPosition(BSCounterStorage* aStorage);
-extern "C" void BSStorage_dtor(BSCounterStorage* aStorage);
-
-class BSStorage
-{
-public:
-    BSStorage() : field08(0), field10(0), field18(0) {}
-    virtual void vf0();
-
-    uint32_t field08;
-    void* field10;
-    uint8_t field18;
-};
-
-class BSCounterStorage : public BSStorage
-{
-public:
-    BSCounterStorage() : field20(0), field28(0) {}
-
-    void* field20;
-    void* field28;
-};
-
-namespace BSAudioEffects
-{
-class BSIAudioEffectParameters
-{
-public:
-    virtual ~BSIAudioEffectParameters();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void Serialize(BSCounterStorage& aStorage) const;
-    virtual unsigned int QSerializationSize() const;
-};
-
-class BSDelayEffectParams : public BSIAudioEffectParameters
-{
-public:
-    virtual unsigned int QSerializationSize() const;
-
-    float WetPct;
-    float FeedbackPct;
-    unsigned int DelayMS;
-};
-}
-
-// src: PC_PDB_2019 0x141aec8c0
-unsigned int BSAudioEffects::BSDelayEffectParams::QSerializationSize() const
-{
-    BSCounterStorage storage;
-    Serialize(storage);
-    uint64_t size = BSCounterStorage_GetPosition(&storage);
-    BSStorage_dtor(&storage);
-    return static_cast<unsigned int>(size);
-}
-}   // namespace f4m_141aec8c0
 
 // @f4 0x141aec910
 // BSAudioEffects::BSDelayEffectParams::Serialize   bsiaudioeffect.cpp:309

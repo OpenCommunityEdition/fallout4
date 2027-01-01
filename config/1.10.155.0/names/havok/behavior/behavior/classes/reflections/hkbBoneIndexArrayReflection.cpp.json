@@ -1,26 +1,8 @@
 {
 "3": {
 "?DAT_142e49748@f4m_141de0790@@3PAEA": "??_7hkbBoneIndexArray@@6B@",
-"?DAT_142e49748@f4m_141de07d0@@3PAEA": "??_7hkbBoneIndexArray@@6B@",
 "?DAT_142e49748@f4m_141de07e0@@3PAEA": "??_7hkbBoneIndexArray@@6B@",
-"?DAT_146565e38@f4m_142afa0c0@@3PEBDEB": "?hkbBoneIndexArrayTypeInfo@@3VhkTypeInfo@@B+0x8",
-"?DAT_146565e40@f4m_142afa0c0@@3PEAXEA": "?hkbBoneIndexArrayTypeInfo@@3VhkTypeInfo@@B+0x10",
-"?DAT_146565e48@f4m_142afa0c0@@3PEAXEA": "?hkbBoneIndexArrayTypeInfo@@3VhkTypeInfo@@B+0x18",
-"?DAT_146565e50@f4m_142afa0c0@@3PEAXEA": "?hkbBoneIndexArrayTypeInfo@@3VhkTypeInfo@@B+0x20",
-"?DAT_146565e58@f4m_142afa0c0@@3_KA": "?hkbBoneIndexArrayTypeInfo@@3VhkTypeInfo@@B+0x28",
-"?cleanupLoadedObjecthkbBoneIndexArray_f@f4m_141de07c0@@YAXPEAUObject@1@@Z": "cleanupLoadedObjecthkbBoneIndexArray",
-"?cleanupLoadedObjecthkbBoneIndexArray_f@f4m_142afa0c0@@YAXPEAX@Z": "cleanupLoadedObjecthkbBoneIndexArray",
 "?finishLoadedObjecthkbBoneIndexArray_f@f4m_141de0790@@YAXPEA_K@Z": "finishLoadedObjecthkbBoneIndexArray",
-"?finishLoadedObjecthkbBoneIndexArray_f@f4m_142afa0c0@@YAXPEAX@Z": "finishLoadedObjecthkbBoneIndexArray",
-"?getVtablehkbBoneIndexArray_f@f4m_141de07d0@@YAPEAXXZ": "getVtablehkbBoneIndexArray",
-"?getVtablehkbBoneIndexArray_f@f4m_142afa0c0@@YAPEAXXZ": "getVtablehkbBoneIndexArray",
-"?hkClass_ctor@f4m_142afa050@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkbBindableClass@f4m_142afa050@@3PAEA": "?hkbBindableClass@@3VhkClass@@B",
-"?hkbBoneIndexArrayClass_Members@f4m_142afa050@@3PAEA": "hkbBoneIndexArrayClass_Members",
-"?hkbBoneIndexArrayClass_f@f4m_142afa050@@3PAEA": "?hkbBoneIndexArrayClass@@3VhkClass@@B",
-"?hkbBoneIndexArrayTypeInfo_f@f4m_142afa0c0@@3PEBDEB": "?hkbBoneIndexArrayTypeInfo@@3VhkTypeInfo@@B",
-"?hkbBoneIndexArray_ctor@f4m_141de07e0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbBoneIndexArray@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"?init_hkbBoneIndexArrayClass@f4m_142afa050@@YAXXZ": "`dynamic initializer for 'hkbBoneIndexArrayClass''",
-"?init_hkbBoneIndexArrayTypeInfo@f4m_142afa0c0@@YAXXZ": "`dynamic initializer for 'hkbBoneIndexArrayTypeInfo''"
+"?hkbBoneIndexArray_ctor@f4m_141de07e0@@YAPEAUObject@1@PEAU21@@Z": "??0hkbBoneIndexArray@@QEAA@VhkFinishLoadedObjectFlag@@@Z"
 }
 }

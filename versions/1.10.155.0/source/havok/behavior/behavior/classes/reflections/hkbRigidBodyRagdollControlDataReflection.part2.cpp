@@ -5,53 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9690
-// finishLoadedObjecthkbKeyFrameControlData   hkbrigidbodyragdollcontroldatareflection.cpp:264
-namespace f4m_141de96a0 {
-// Empty stub: returns immediately without touching any state.
-void finishLoadedObjecthkbKeyFrameControlData_f() {
-}
-}   // namespace f4m_141de96a0
-
-// @f4 0x141de96a0
-// cleanupLoadedObjecthkbKeyFrameControlData   hkbrigidbodyragdollcontroldatareflection.cpp:270
-namespace f4m_141de96b0 {
-// Empty stub: returns immediately without touching any state.
-void cleanupLoadedObjecthkbKeyFrameControlData_f() {
-}
-}   // namespace f4m_141de96b0
-
-// @f4 0x141de96b0
-// finishLoadedObjecthkbRigidBodyRagdollControlData   hkbrigidbodyragdollcontroldatareflection.cpp:363
-namespace f4m_141de96c0 {
-// Empty stub: returns immediately without touching any state.
-void finishLoadedObjecthkbRigidBodyRagdollControlData_f() {
-}
-}   // namespace f4m_141de96c0
-
-// @f4 0x141de96c0
-// cleanupLoadedObjecthkbRigidBodyRagdollControlData   hkbrigidbodyragdollcontroldatareflection.cpp:369
-namespace f4m_141de96d0 {
-// Empty stub: returns immediately without touching any state.
-void cleanupLoadedObjecthkbRigidBodyRagdollControlData_f() {
-}
-}   // namespace f4m_141de96d0
-
-// @f4 0x142b015a0
-// `dynamic initializer for 'hkbKeyFrameControlDataClass''   hkbrigidbodyragdollcontroldatareflection.cpp:254
-namespace f4m_142b015b0 {
-extern unsigned char hkbKeyFrameControlDataClass_Members[];
-extern const char hkbKeyFrameControlData_Default[];
-extern unsigned char hkbKeyFrameControlDataClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, const char*, int64_t, int, int);
-
-void init_hkbKeyFrameControlDataClass()
-{
-    hkClass_ctor(hkbKeyFrameControlDataClass_f, "hkbKeyFrameControlData", 0, 48, 0, 0, 0, 0, hkbKeyFrameControlDataClass_Members, 12, hkbKeyFrameControlData_Default, 0, 0, 0);
-}
-}   // namespace f4m_142b015b0
-
 // @f4 0x142b01610
 // `dynamic initializer for 'hkbRigidBodyRagdollControlDataClass''   hkbrigidbodyragdollcontroldatareflection.cpp:353
 namespace f4m_142b01620 {

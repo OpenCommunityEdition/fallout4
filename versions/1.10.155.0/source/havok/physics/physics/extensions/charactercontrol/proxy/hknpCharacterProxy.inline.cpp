@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpCharacterProxy;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -22,6 +23,7 @@ struct __declspec(dllexport) hknpShapeCastQueryResult;
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/physics/physics/dynamics/world/hknpworldsignals.h"
 #include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
+#include "havok/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxyinternals.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasedefs.h"
@@ -176,3 +178,11 @@ template void hkArrayBase<hkSurfaceConstraintInteraction>::setSizeUnchecked(int)
 template hkBool hkLocalArray<hknpCharacterProxy::TriggerShape>::wasReallocated() const;
 template hkBool hkLocalArray<hkSurfaceConstraintInfo>::wasReallocated() const;
 template hkBool hkLocalArray<hkSurfaceConstraintInteraction>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hknpBodyId a0, unsigned int a1, float a2) { ::new (p) hknpCharacterProxyInternals::TriggerHit(a0, a1, a2); }
+void EmitCall2(void *p) { ::new (p) hknpCharacterProxyInternals::TriggerHit(); }
+void EmitCall3(void *p, hknpBodyId a0, unsigned int a1) { ::new (p) hknpCharacterProxy::TriggerShape(a0, a1); }
+void EmitCall4(void *p) { ::new (p) hknpCharacterProxy::TriggerShape(); }
+#pragma inline_depth()

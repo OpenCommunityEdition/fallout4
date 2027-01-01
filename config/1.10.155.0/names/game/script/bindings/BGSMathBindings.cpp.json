@@ -42,9 +42,7 @@
 "?GameScript_st_Math_sin@f4m_1413d5140@@YAMPEAXI0M@Z": "?st_Math_sin@?A0xe92701e9@GameScript@@YAMPEAVIVirtualMachine@BSScript@@IPEAXM@Z",
 "?GameScript_st_Math_tan@f4m_1413d51f0@@YAMPEAXI0M@Z": "?st_Math_tan@?A0xe92701e9@GameScript@@YAMPEAVIVirtualMachine@BSScript@@IPEAXM@Z",
 "?RAD_TO_DEG@f4m_1413d4de0@@3MA": "RAD_TO_DEG",
-"?RAD_TO_DEG@f4m_1413d4e90@@3MA": "RAD_TO_DEG",
-"?st_Math_Ceiling@GameScript@f4m_1413d4f60@@YAHPEAVIVirtualMachine@BSScript@2@IPEAXM@Z": "?st_Math_Ceiling@?A0xe92701e9@GameScript@@YAHPEAVIVirtualMachine@BSScript@@IPEAXM@Z",
-"?st_Math_Floor@GameScript@f4m_1413d5070@@YAHPEAVIVirtualMachine@BSScript@2@IPEAXM@Z": "?st_Math_Floor@?A0xe92701e9@GameScript@@YAHPEAVIVirtualMachine@BSScript@@IPEAXM@Z"
+"?RAD_TO_DEG@f4m_1413d4e90@@3MA": "RAD_TO_DEG"
 },
 "4": {
 "?DEG_TO_RAD@f4m_1413d5050@@3MB": "DEG_TO_RAD",

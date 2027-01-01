@@ -7,6 +7,7 @@ namespace BSGraphics { class __declspec(dllexport) Renderer; }
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstlist.h"
@@ -87,3 +88,8 @@ template BSTArrayIterator<BSGraphics::RenderTargetManager::TTargetHandles<BSGrap
 template BSTArrayIterator<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties> *> BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::DepthStencilTargetProperties> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties> *> BSTArray<BSGraphics::RenderTargetManager::TTargetHandles<BSGraphics::RenderTargetProperties> *, BSTArrayHeapAllocator>::end();
 template BSTListConstIterator<BSGraphics::RenderTargetManager::TargetHandle *> BSTList<BSGraphics::RenderTargetManager::TargetHandle *, ::BSTListHeapAllocator>::end() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSGraphics::RenderTargetManager::TargetHandle(); }
+#pragma inline_depth()

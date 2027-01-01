@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsyssphereemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysSphereEmitter::NiPSysSphereEmitter() : m_fEmitterRadius(0.0f) {}
 
@@ -23,6 +28,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysSphereEmitter
+
+NiObject *NiPSysSphereEmitter::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysSphereEmitter;
+}
 
 void NiPSysSphereEmitter::LoadBinary(NiStream &kStream) {
     NiPSysVolumeEmitter::LoadBinary(kStream);

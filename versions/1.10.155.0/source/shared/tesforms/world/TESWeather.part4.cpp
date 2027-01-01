@@ -846,23 +846,6 @@ void TESWeather_MakeDefault(TESWeather* weather)
 }
 }   // namespace f4m_14048d9f0
 
-// @f4 0x14048ddd0
-// AverageDataColors   tesweather.cpp:395
-namespace f4m_14048dde0 {
-// src: the weather loader interpolates two time-of-day color slots in each row.
-void BlendWeatherColorRows(uint32_t* row, uint32_t rows, uint32_t stride,
-                           uint32_t destination, uint32_t first, uint32_t second) {
-    for (uint32_t i = 0; i < rows; ++i, row += stride) {
-        row[destination] = 0;
-        uint32_t shift = 24;
-        for (uint32_t mask = 0xff000000; mask; mask >>= 8, shift -= 8) {
-            row[destination] <<= 8;
-            row[destination] |= (((row[first] & mask) >> shift) + ((row[second] & mask) >> shift)) >> 1;
-        }
-    }
-}
-}   // namespace f4m_14048dde0
-
 // @f4 0x14048e160
 // AverageData<float>   tesweather.cpp:386
 namespace f4m_14048e170 {

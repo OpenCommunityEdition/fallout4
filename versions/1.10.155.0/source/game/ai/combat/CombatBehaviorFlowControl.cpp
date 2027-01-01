@@ -13,6 +13,9 @@
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "game/savegame/buffers/bgssaveloadbuffer.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 void CombatBehaviorSequence::Enter() {
     CombatBehaviorController::QCurrentThread()->Descend(uiCurrentChild);
@@ -107,6 +110,13 @@ void CombatBehaviorLoop::Update() {
         CombatBehaviorController::QCurrentThread()->Descend(uiCurrentChild);
     }
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorParallel::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    DisplayDebugTextHeader(arDebugText);
+    arDebugText.PrintLine(" (%u children)", ChildThreadArray.QSize());
+}
+#endif
 
 void CombatBehaviorParallel::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     Flags.SaveGame(apSaveGameBuffer);

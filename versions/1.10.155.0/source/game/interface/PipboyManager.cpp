@@ -1,26 +1,67 @@
+#include <math.h>
 #include "bsanimation/bsanimationgraphevent.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstimer.h"
+#include "bscore/bstpoint2.h"
+#include "bscore/bstpointbase.h"
 #include "bscore/bstvalueevent.h"
+#include "bscore/memorymanager.h"
+#include "bsdevices/bsgamepaddevice.h"
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/menucursor.h"
+#include "bsmenu/ui.h"
+#include "bsmenu/uimessagequeue.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/actor.h"
 #include "game/ai/camera/playercamera.h"
+#include "game/ai/movement/playercontrols.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/interface3drenderer.h"
+#include "game/interface/inventory3dmanager.h"
+#include "game/interface/menus/holotapemenu.h"
+#include "game/interface/menus/holotapemenu.local.h"
+#include "game/interface/menus/workbenchmenubase.h"
 #include "game/interface/pipboymanager.h"
 #include "game/interface/pipboymanager.local.h"
 #include "game/misc/taskqueueinterface.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
+#include "shared/misc/bgsactiondata.h"
+#include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgsnote.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
+#include "shared/tesforms/gameplay/genericstack.h"
 #include "shared/tesforms/objects/bgsterminal.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace InterfaceStrings { const BSFixedString &QOnPipboyOpening(); }
+namespace InterfaceStrings { const BSFixedString &QPipboyHolotapeMenu(); }
 namespace InterfaceStrings { const BSFixedString &QPipboyMenu(); }
+namespace InterfaceStrings { const BSFixedString &QVoiceHolotape(); }
+namespace InterfaceStrings { const BSFixedString &QExamineMenu(); }
+extern SettingT<INISettingCollection> uPipboyConstraintHeight;
+extern SettingT<INISettingCollection> uPipboyConstraintHeight_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintTLX;
+extern SettingT<INISettingCollection> uPipboyConstraintTLX_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintTLY;
+extern SettingT<INISettingCollection> uPipboyConstraintTLY_PowerArmor;
+extern SettingT<INISettingCollection> uPipboyConstraintWidth;
+extern SettingT<INISettingCollection> uPipboyConstraintWidth_PowerArmor;
+extern SettingT<GameSettingCollection> iPipboyCategoryVariationChance;
+extern SettingT<GameSettingCollection> iPipboyTabVariationChance;
+namespace UIUtils { void PlayPipboySound(const char *apSoundNameA); }
+static BSFixedString strLowerPipboy_S;
+extern SettingT<INISettingCollection> fPipboyRotateFollowSpeed;
+extern SettingT<INISettingCollection> fPipboyRotateSpeed;
 namespace InterfaceStrings { const BSFixedString &QTerminalMenu(); }
 extern NiPointer<PlayerCharacter> pPlayer;
 namespace PowerArmor { bool QActorInPowerArmor(const Actor &); }
@@ -32,14 +73,6 @@ extern SettingT<INISettingCollection> fPipboyShudderIntensity;
 extern SettingT<INISettingCollection> fPipboyShudderDuration;
 extern SettingT<INISettingCollection> fPipboyVerticalHoldCount;
 extern SettingT<INISettingCollection> fPipboyVerticalHoldRate;
-extern SettingT<INISettingCollection> uPipboyConstraintHeight_PowerArmor;
-extern SettingT<INISettingCollection> uPipboyConstraintWidth_PowerArmor;
-extern SettingT<INISettingCollection> uPipboyConstraintTLY_PowerArmor;
-extern SettingT<INISettingCollection> uPipboyConstraintTLX_PowerArmor;
-extern SettingT<INISettingCollection> uPipboyConstraintHeight;
-extern SettingT<INISettingCollection> uPipboyConstraintWidth;
-extern SettingT<INISettingCollection> uPipboyConstraintTLY;
-extern SettingT<INISettingCollection> uPipboyConstraintTLX;
 
 SettingT<INISettingCollection> fPipboyLoopFadeTimeSeconds("fPipboyLoopFadeTimeSeconds:Pipboy", 0.5f);
 SettingT<INISettingCollection> fPipboyScanlineFrequency("fScanlineFrequency:Pipboy", 200.0f);
@@ -114,6 +147,20 @@ void PipboyManager::PlayPipboyOpenTerminalAnim(BGSTerminal *apTerminalRef) {
     PlayPipboyOpenAnim(InterfaceStrings::QTerminalMenu());
 }
 
+void PipboyManager::PlayPipboyGenericOpenAnim(const BSFixedString &astrMenuToOpen, const BSFixedString &astrAnimType, bool abNoAnim) {
+    bool bnoAnim = abNoAnim || PowerArmor::QActorInPowerArmor(*pPlayer);
+    if (!bPipboyOpening) {
+        bPipboyOpening = !bnoAnim;
+        strMenuToOpen = astrMenuToOpen;
+        strOpenAnimEvent = BSFixedString::QEmptyString();
+        PlayerCamera::QInstance().StartPipboyMode(false);
+        StartAnimationGraphListening();
+        if (!bnoAnim)
+            pPlayer->NotifyAnimationGraph(astrAnimType);
+        OnPipboyOpenAnim();
+    }
+}
+
 bool PipboyManager::GetLoadMenuImmediate(const BSFixedString &arMenuName) const {
     return arMenuName == InterfaceStrings::QPipboyMenu();
 }
@@ -122,14 +169,124 @@ bool PipboyManager::GetAnimationsAllowed() const {
     return !PowerArmor::QActorInPowerArmor(*pPlayer);
 }
 
+void PipboyManager::OnPipboyOpened() {
+    bPipboyOpening = false;
+    if (operator==(strMenuToOpen, InterfaceStrings::QVoiceHolotape())) {
+        UI *ui = &UI::QInstance();
+        if (!ui->GetMenuOpen(InterfaceStrings::QPipboyMenu())) {
+            PlayPipboyCloseAnim(false);
+        } else if (operator==(strOpenAnimEvent, BSFixedString::QEmptyString()))
+            pPlayer->PlayHolotape(pHolotapeToLoad);
+    } else if (operator==(strMenuToOpen, InterfaceStrings::QPipboyHolotapeMenu())) {
+        HolotapeMenu::ShowHolotapeInPipboy(pHolotapeToLoad->GetNoteProgram());
+    } else if (operator==(strMenuToOpen, InterfaceStrings::QTerminalMenu()) && pTerminalToLoad) {
+        pTerminalToLoad->Show(0);
+    } else if (operator!=(strMenuToOpen, InterfaceStrings::QPipboyMenu()))
+        UIMessageQueue::QInstance().AddMessage(strMenuToOpen, UIMT_SHOW);
+    else
+        BSUIMessageData::SendUIStringMessage(strMenuToOpen, UIMT_UPDATE, InterfaceStrings::QOnPipboyOpening());
+    if (BSInputDeviceManager::QInstance().QGamepad() && BSInputDeviceManager::QInstance().QGamepad()->IsRemoteController()
+        && !bPipboyZoomedIn)
+        bPipboyZoomedIn = PlayerControls::QInstance().DoAction(DO_ACTION_PIPBOY_ZOOM, ActionInput::AP_QUEUE) && !bPipboyZoomedIn;
+}
+
+BSEventNotifyControl PipboyManager::ProcessEvent(const BSAnimationGraphEvent &arEventC, BSTEventSource<BSAnimationGraphEvent> *) {
+    static BSFixedString strLowerPipboy_S("pipboyLowered");
+    if (bPipboyOpening && operator==(arEventC.TagC, strOpenAnimEvent)) {
+        OnPipboyOpened();
+        return Continue;
+    }
+    if (operator==(arEventC.TagC, strCloseAnimEvent)) {
+        OnPipboyClosed();
+        return Continue;
+    }
+    if (eLoweringReason && operator==(arEventC.TagC, strLowerPipboy_S)) {
+        ProcessLoweringReason();
+        return Continue;
+    }
+    if (_PipboyRaising) {
+        if (arEventC.TagC == "pipboyExamineStop") {
+            eLoweringReason = LR_NONE;
+            _PipboyRaising = false;
+        }
+    }
+    return Continue;
+}
+
+void PipboyManager::OnPipboyCloseAnimFailed() {
+    pHolotapeToLoad = 0;
+    pTerminalToLoad = 0;
+    strMenuToOpen = BSFixedString::QEmptyString();
+    strOpenAnimEvent = BSFixedString::QEmptyString();
+    strCloseAnimEvent = BSFixedString::QEmptyString();
+    bPipboyOpening = false;
+    bPipboyClosing = false;
+}
+
 bool PipboyManager::QPipboyActive() const {
     BSAutoLock<BSSpinLock> autoLock(bPipboyActive.QDataLock());
     return bPipboyActive.QValue();
 }
 
+void PipboyManager::LowerPipboy(PipboyManager::LOWER_REASON aeReason) {
+    if (!eLoweringReason) {
+        eLoweringReason = aeReason;
+        MenuCursor::QInstance().ClearConstraints();
+        bool ableToLower = true;
+        if (eLoweringReason != LR_PERK_GRID && !PowerArmor::QActorInPowerArmor(*pPlayer))
+            ableToLower = PlayerControls::QInstance().DoAction(DO_ACTION_PIPBOY_INSPECT, ActionInput::AP_TRY);
+        else
+            ProcessLoweringReason();
+        if (aeReason == LR_INSPECT) {
+            if (ableToLower) {
+                WorkbenchMenuBase::InitParams *pparams;
+                pparams = new WorkbenchMenuBase::InitParams;
+                pparams->hItem = hInspectRequestItem;
+                unsigned int uiValue = InspectRequestStack;
+                pparams->InspectMode = true;
+                pparams->Stack = uiValue;
+                BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineMenu(), UIMT_SHOW, pparams);
+            } else {
+                eLoweringReason = LR_NONE;
+                UpdateCursorConstraint(true);
+            }
+        }
+    }
+}
+
+void PipboyManager::RaisePipboy() {
+    if (!eLoweringReason)
+        return;
+    _PipboyRaising = true;
+    Interface3D::Renderer *prenderer = Interface3D::Renderer::GetByName(InterfaceStrings::QPipboyMenu());
+    if (prenderer)
+        prenderer->Enable(false);
+    if (BSInputDeviceManager::QInstance().QUsingGamepad()) {
+        if (PowerArmor::QActorInPowerArmor(*pPlayer))
+            MenuCursor::QInstance().SetCursorConstraintsRaw(uPipboyConstraintTLX_PowerArmor.uValue.i,
+                uPipboyConstraintTLY_PowerArmor.uValue.i, uPipboyConstraintWidth_PowerArmor.uValue.i,
+                uPipboyConstraintHeight_PowerArmor.uValue.i);
+        else
+            MenuCursor::QInstance().SetCursorConstraintsRaw(uPipboyConstraintTLX.uValue.i, uPipboyConstraintTLY.uValue.i,
+                uPipboyConstraintWidth.uValue.i, uPipboyConstraintHeight.uValue.i);
+    } else {
+        MenuCursor::QInstance().ClearConstraints();
+    }
+    if (eLoweringReason != LR_PERK_GRID && !PowerArmor::QActorInPowerArmor(*pPlayer)) {
+        PlayerControls::QInstance().DoAction(DO_ACTION_PIPBOY, ActionInput::AP_TRY);
+        return;
+    }
+    eLoweringReason = LR_NONE;
+    _PipboyRaising = false;
+}
+
 void PipboyManager::ProcessRaise() {
     eLoweringReason = LR_NONE;
     _PipboyRaising = false;
+}
+
+void PipboyManager::SetPipboyActive(bool aActive) {
+    bPipboyActive.SetValueIfDifferent(aActive);
 }
 
 void PipboyManager::EnableRenderer(bool abEnable) {
@@ -139,6 +296,37 @@ void PipboyManager::EnableRenderer(bool abEnable) {
             pByName->Enable(false);
         else
             pByName->Disable();
+    }
+}
+
+void PipboyManager::TriggerScreenEffect(PipboyManager::PipboyScreenEffectTriggerType aeType) {
+    int rand = RandomInt(0, 100);
+    switch (aeType) {
+    case PSETT_PIPBOY_OPEN:
+        TriggerVHold();
+        break;
+    case PSETT_TAB_CHANGE:
+        if (rand < iPipboyTabVariationChance.uValue.i)
+            TriggerShudder();
+        else
+            TriggerSmallBurst();
+        UIUtils::PlayPipboySound("UIPipBoyScreenBurstStatic");
+        break;
+    case PSETT_CATEGORY_CHANGE:
+        if (rand < iPipboyCategoryVariationChance.uValue.i)
+            TriggerVHold();
+        else
+            TriggerLargeBurst();
+        UIUtils::PlayPipboySound("UIPipBoyScreenBurstStatic");
+        break;
+    case PSETT_SMALL_TRANSITION:
+        if (rand < iPipboyTabVariationChance.uValue.i)
+            TriggerShudder();
+        break;
+    case PSETT_MAP_CHANGE:
+        TriggerVHold();
+        UIUtils::PlayPipboySound("UIPipBoyScreenBurstStatic");
+        break;
     }
 }
 
@@ -180,6 +368,25 @@ void PipboyManager::TriggerVHold() {
         OldScreenEffectControl &kOffscreen_QPipboyEffectControl = pByName->Offscreen_QPipboyEffectControl();
         kOffscreen_QPipboyEffectControl.TriggerVerticalHold(fFloat2, fFloat);
     }
+}
+
+void PipboyManager::SmoothInput() {
+    float fsmoothingMultRemainder = fPipboyRotateSpeed.uValue.f * appTimer.QRealTimeDeltaSeconds();
+    float fsmoothingMult = fPipboyRotateFollowSpeed.uValue.f;
+    float fsmoothingMultFloor = floorf(fsmoothingMult);
+    float fspeedMult = fsmoothingMultFloor * fsmoothingMultRemainder;
+    float newWeight = (fsmoothingMult - fsmoothingMultFloor) * fsmoothingMultRemainder;
+    float totalWeight = fsmoothingMult * fsmoothingMultRemainder;
+    BSTPoint2<float, BSTPointDefaultOps<float> > weighted(InputVector.x * fspeedMult, InputVector.y * fspeedMult);
+    weighted.x += BSTPoint2<float, BSTPointDefaultOps<float> >(NewInput.x * newWeight, NewInput.y * newWeight).x;
+    weighted.y += BSTPoint2<float, BSTPointDefaultOps<float> >(NewInput.x * newWeight, NewInput.y * newWeight).y;
+    float scale = 1.0f / totalWeight;
+    InputVector = BSTPoint2<float, BSTPointDefaultOps<float> >(weighted.x * scale, weighted.y * scale);
+}
+
+bool PipboyManager::ShouldHandleEvent(const InputEvent *apEvent) {
+    bool bShouldHandleEvent = _3DModelManager.ShouldHandleEvent(apEvent);
+    return bShouldHandleEvent || bPipboyExamineMode != bShouldHandleEvent;
 }
 
 void PipboyManager::UpdateCursorConstraint(bool abEnable) {

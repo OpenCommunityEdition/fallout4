@@ -3040,60 +3040,6 @@ int Ref_140745cb0::Transformer_op_call(Vec3_140745cb0* v)
 }
 }   // namespace f4m_140745cb0
 
-// @f4 0x140746ea0
-// BSTArray<BSNavmeshEdgeExtraInfo,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
-namespace f4m_140746eb0 {
-void BSTArray_ConstructDefaultItems_2(int64_t *argument1,uint64_t argument2,uint32_t argument3)
-
-
-
-{
-
-  uint8_t *destination1;
-
-  uint32_t *destination2;
-
-  uint64_t value3;
-
-  
-
-  destination2 = (uint32_t *)(*argument1 + (argument2 & 0xffffffff) * 0xc);
-
-  if (argument3 != 0) {
-
-    value3 = (uint64_t)argument3;
-
-    destination1 = (uint8_t *)((int64_t)destination2 + 10);
-
-    do {
-
-      if (destination2 != (uint32_t *)0x0) {
-
-        *(uint32_t *)(destination1 + -6) = 0;
-
-        *(uint16_t *)(destination1 + -2) = 0xffff;
-
-        *destination1 = 3;
-
-        *destination2 = 0xffffffff;
-
-      }
-
-      destination2 = destination2 + 3;
-
-      destination1 = destination1 + 0xc;
-
-      value3 = value3 - 1;
-
-    } while (value3 != 0);
-
-  }
-
-  return;
-
-}
-}   // namespace f4m_140746eb0
-
 // @f4 0x140747020
 // ConcreteFormFactory<NavMesh,76>::Create   tesform.h:210
 namespace f4m_140747030 {

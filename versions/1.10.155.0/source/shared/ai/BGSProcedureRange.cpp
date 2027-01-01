@@ -1,6 +1,7 @@
 #include "bsmain/xinisetting.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/dialogue/menutopic.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/ai/bgsprocedurerange.h"
 #include "shared/ai/bgsprocesscontext.h"
 #include "shared/misc/xgamesetting.h"
@@ -59,3 +60,11 @@ void BGSProcedureRangeExecState::CleanUp(BGSProcedureCleanUpContext &arContext) 
 }
 
 void BGSProcedureRangeExecState::UpdateDebugRender() {}
+
+void RangeFollowerInfo::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    fExpiration.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&iGroup, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fRelativeRowSpacing, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fAbsoluteRowSpacing, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fNormalizedSideOffset, 4, 4);
+}

@@ -7,14 +7,7 @@
 "__ImageBase": "_sub_140000000"
 },
 "3": {
-"?CExpression_GetNextToken@f4m_1404c4a30@@YAIPEAVCExpression@1@PEAPEADPEADAEAW4EXPRESSION_OPERATORS@1@_N1@Z": "?GetNextToken@CExpression@@QEAAIPEAPEADPEADAEAW4EXPRESSION_OPERATORS@@_N0@Z",
-"?CExpression_GetOperator@f4m_1404c5090@@YAHPEAXPEBD@Z": "?GetOperator@CExpression@@QEAA?AW4EXPRESSION_OPERATORS@@PEAD@Z",
-"?CExpression_ctor@f4m_1404c49f0@@YAPEAUObject@1@PEAU21@@Z": "??0CExpression@@QEAA@XZ",
 "?GetNextToken@CExpression@f4m_1404c4d40@@QEAAIPEAPEADPEADAEAW4EXPRESSION_OPERATORS@2@_N0@Z": "?GetNextToken@CExpression@@QEAAIPEAPEADPEADAEAW4EXPRESSION_OPERATORS@@_N0@Z",
-"?InfixToPostfix@CExpression@f4m_1404c4a30@@QEAAPEADPEADAEAI@Z": "?InfixToPostfix@CExpression@@QEAAPEADPEADAEAI@Z",
-"?IsAFloat@TESScript@f4m_1404c5d20@@YA_NPEAD@Z": "?IsAFloat@TESScript@@YA_NPEAD@Z",
-"?IsAnInteger@TESScript@f4m_1404c5cc0@@YA_NPEAD@Z": "?IsAnInteger@TESScript@@YA_NPEAD@Z",
-"?scriptOperators@f4m_1404c4a30@@3PAUExpressionOperator@1@A": "?scriptOperators@@3PAUSCRIPT_OPERATOR@@A",
 "?scriptOperators@f4m_1404c4d40@@3PAUExpressionOperator@1@A": "?scriptOperators@@3PAUSCRIPT_OPERATOR@@A",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DAT_1436f3145": "?scriptOperators@@3PAUSCRIPT_OPERATOR@@A+0x5",

@@ -3,6 +3,7 @@
 class __declspec(dllexport) MovementAvoidBoxQuery;
 class __declspec(dllexport) MovementAvoidBoxResultSignal;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
@@ -15,6 +16,7 @@ class __declspec(dllexport) MovementAvoidBoxResultSignal;
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementavoidboxquery.h"
 #include "bspathfinding/movementavoidboxresultsignal.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessageactivatedoor.h"
 #include "bspathfinding/movementpathmanageragentavoidbox.h"

@@ -6,6 +6,7 @@ class __declspec(dllexport) NiColor;
 class __declspec(dllexport) BGSSaveLoadBuffer;
 class __declspec(dllexport) BGSSaveLoadScrapBuffer;
 class __declspec(dllexport) ImageSpaceEffectHDR;
+class __declspec(dllexport) PlayerRegionState;
 class __declspec(dllexport) BGSLoadGameBuffer;
 class __declspec(dllexport) SkySound;
 class __declspec(dllexport) TESWeather;
@@ -18,9 +19,14 @@ class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) ImageSpaceManager;
 class __declspec(dllexport) BGSGodRays;
 class __declspec(dllexport) BGSTerrainManager;
+class __declspec(dllexport) Precipitation;
 class __declspec(dllexport) ReferenceEffect;
 class __declspec(dllexport) BSImagespaceShaderLensFlare;
 
+#include <new>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bssimplelist.h"
@@ -28,14 +34,28 @@ class __declspec(dllexport) BSImagespaceShaderLensFlare;
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsattachtechniques.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bsmultiboundnode.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/imagespaceeffecthdr.h"
 #include "bsshader/imagespacemanager.h"
 #include "bsshader/shaders/bsimagespaceshaderlensflare.h"
 #include "bsshader/shaders/bsskyshaderproperty.h"
+#include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/playerregionstate.h"
 #include "game/magic/referenceeffect.h"
 #include "game/magic/referenceeffectcontrollers.h"
 #include "game/savegame/bgssaveloadgame.h"
@@ -48,9 +68,11 @@ class __declspec(dllexport) BSImagespaceShaderLensFlare;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/regions/tesregion.h"
 #include "shared/sky/clouds.h"
+#include "shared/sky/precipitation.h"
 #include "shared/sky/sky.h"
 #include "shared/sky/sun.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
@@ -58,6 +80,9 @@ class __declspec(dllexport) BSImagespaceShaderLensFlare;
 #include "shared/tesforms/world/tesclimate.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesweather.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -149,5 +174,22 @@ template BSTArrayConstIterator<TESObjectSTAT *> BSTArray<TESObjectSTAT *, BSTArr
 template BSTArrayConstIterator<TESObjectSTAT *> BSTArray<TESObjectSTAT *, BSTArrayHeapAllocator>::end() const;
 
 #ifdef BETAVERSION
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetAmbientLightColor>;
+template struct Emit<Clouds * (Sky::*)() const, &Sky::GetClouds>;
+template struct Emit<bool (Sky::*)() const, &Sky::GetHideSky>;
+template struct Emit<NiNode * (Sky::*)() const, &Sky::GetMoonsRoot>;
 template BSSimpleList<ReferenceEffect *> * BSSimpleList<ReferenceEffect *>::GetNext() const;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetSunLightColor>;
+template struct Emit<bool (Sky::*)() const, &Sky::GetUseCachedSkyStaticData>;
+template struct Emit<bool (Sky::*)() const, &Sky::QIsSkyBlending>;
+template struct Emit<void (Sky::*)(), &Sky::RestoreSavedWeatherState>;
+template struct Emit<void (Sky::*)(), &Sky::SaveWeatherState>;
+template struct Emit<void (Sky::*)(bool), &Sky::SetUseCachedSkyStaticData>;
+template struct Emit<void (Sky::*)(bool), &Sky::UpdateMoonPhase>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) PlayerRegionState::Data(); }
+void EmitCall2(void *p, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a0) { ::new (p) Sky::SkyStaticRefData(a0); }
+#pragma inline_depth()

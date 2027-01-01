@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSSoundOutput;
 
+#include <new>
 #include "bsaudio/bsisoundoutputmodel.h"
 #include "bscore/bstobjectarena.h"
 #include "shared/fileio/tesfile.h"
@@ -60,3 +61,9 @@ template void * BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BST
 #ifdef BETAVERSION
 template void BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, float a0, float a1) { ::new (p) BSISoundOutputModel::BSAttenuationCurvePoint(a0, a1); }
+void EmitCall2(void *p) { ::new (p) BGSSoundOutput::SpeakerArrays(); }
+#pragma inline_depth()

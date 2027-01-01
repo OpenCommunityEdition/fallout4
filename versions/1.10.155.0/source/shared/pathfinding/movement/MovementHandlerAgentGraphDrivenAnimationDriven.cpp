@@ -1,4 +1,6 @@
 #include "bsmain/bspointerhandle.h"
+#include "bspathfinding/imovementinterface.h"
+#include "bspathfinding/imovementmotiondrivencontrol.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bssystem/bsfixedstring.h"
@@ -8,6 +10,17 @@ MovementHandlerAgentGraphDrivenAnimationDriven::MovementHandlerAgentGraphDrivenA
 
 MovementHandlerAgentGraphDrivenAnimationDriven::~MovementHandlerAgentGraphDrivenAnimationDriven() {
     pRegisterInterface = 0;
+}
+
+void MovementHandlerAgentGraphDrivenAnimationDriven::Deactivate() {
+    if (State.eTransitionState == StateData::TS_IN_FIRST_TRANSITION) {
+        if (pRegisterInterface) {
+            IMovementMotionDrivenControl *pmotionControl = static_cast<IMovementMotionDrivenControl *>(pRegisterInterface->GetInterface(IMovementMotionDrivenControl::TypeString));
+            if (pmotionControl)
+                pmotionControl->SetAnimationDrivenMotionFeedbackAllowed(true);
+        }
+    }
+    State.eTransitionState = StateData::TS_IDLE;
 }
 
 void MovementHandlerAgentGraphDrivenAnimationDriven::RegisterWithController(IMovementControllerRegisterInterface &arRegisterInterface) {

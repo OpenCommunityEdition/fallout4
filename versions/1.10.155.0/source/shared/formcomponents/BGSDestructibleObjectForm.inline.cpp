@@ -40,6 +40,7 @@ class __declspec(dllexport) BSFadeNode;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsrangenode.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bsutilities.h"
 #include "bsmain/queuedfiles.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -95,6 +96,8 @@ template BSTTuple<BGSExplosion *, float>::BSTTuple(BGSExplosion *const &, float 
 template BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>::BSTTuple(BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal> const &);
 template NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::NiTMap(unsigned int);
 template NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::NiTMapBase(unsigned int);
+template NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::NiTMapItem();
+template DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>::AllocNode::AllocNode();
 template BSAutoLock<BSCriticalSection, ::BSAutoLockDefaultPolicy>::~BSAutoLock();
 template BSAutoLockDefaultPolicy<BSCriticalSection>::~BSAutoLockDefaultPolicy();
 template BSTArray<NiNode *, BSTArrayHeapAllocator>::~BSTArray();
@@ -109,11 +112,13 @@ template BSTArrayConstIterator<BSTTuple<TESForm *, BGSTypedFormValuePair::Shared
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::Add(NiNode *const &);
 template unsigned int BSTArray<NiNode *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<BGSExplosion *, float>, BSScrapArrayAllocator>::AddUninitialized();
+template void * DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>::Allocate();
 template void BSTArray<NiNode *, BSTArrayHeapAllocator>::Clear(bool);
 template void NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::ClearValue(NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> *);
 template void DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>::Deallocate(void *);
 template void NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::DeleteItem(NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> *);
 template void BSTArray<NiNode *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<float (*)(float), &FloatCeil>;
 template NiNode *const & BSTArray<NiNode *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, NiControllerSequence *, BSTDefaultScatterTable<BSFixedString, NiControllerSequence *>>>::GetAt(BSFixedString const &, NiControllerSequence *&) const;
 template BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<BSFixedString, NiControllerSequence *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &) const;
@@ -126,6 +131,7 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,
 template bool NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::IsKeysEqual(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>) const;
 template unsigned int NiTMapBase<DFALL<NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::KeyToHashIndex(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>) const;
 template void BSAutoLockDefaultPolicy<BSCriticalSection>::Lock(BSCriticalSection &);
+template NiTMapItem<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int> * NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, unsigned int>::NewItem();
 template CombatThreatMap & BSTSingletonSDM<CombatThreatMap, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template CombatThreatMap & BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::QInstance();
 template CombatThreatMap *& BSTSingletonSDMBase<BSTSDMTraits<CombatThreatMap, BSTSingletonSDMOpStaticBuffer<CombatThreatMap>>>::QInstancePtr();

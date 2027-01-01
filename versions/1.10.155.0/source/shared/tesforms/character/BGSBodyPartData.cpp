@@ -6,6 +6,8 @@
 #include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "shared/animation/animationsystemfileloadutils.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/bgsbodypart.h"
 #include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
@@ -34,6 +36,26 @@ void BGSBodyPartData::ClearParts() {
         BGSBodyPart *pBodyPart = pPartArray[i];
         delete pBodyPart;
         pPartArray[i] = 0;
+    }
+}
+
+void BGSBodyPartData::GenerateDefaultBodyPartData() {
+    pDefaultBodyPartData = dynamic_cast<BGSBodyPartData *>(GetFormByNumericID(29));
+    if (!pDefaultBodyPartData) {
+        pDefaultBodyPartData = new BGSBodyPartData;
+        pDefaultBodyPartData->SetFormID(29, true);
+        pDefaultBodyPartData->SetFormEditorID("DefaultBodyPartData");
+        TESDataHandler::QInstance().AddFormToDataHandler(pDefaultBodyPartData);
+        pDefaultBodyPartData->SetAltered(false);
+    }
+    pPlayerBodyPartData = dynamic_cast<BGSBodyPartData *>(GetFormByNumericID(28));
+    if (!pPlayerBodyPartData) {
+        pPlayerBodyPartData = new BGSBodyPartData;
+        pPlayerBodyPartData->SetFormID(28, true);
+        pPlayerBodyPartData->SetFormEditorID("PlayerBodyPartData");
+        TESDataHandler::QInstance().AddFormToDataHandler(pPlayerBodyPartData);
+        pPlayerBodyPartData->SetAltered(false);
+        pPlayerBodyPartData = 0;
     }
 }
 

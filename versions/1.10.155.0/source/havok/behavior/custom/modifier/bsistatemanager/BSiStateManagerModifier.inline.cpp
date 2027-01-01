@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSIStateManagerModifier;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -38,3 +39,8 @@ template void hkArrayBase<BSIStateManagerModifier::BSiStateData>::copy(BSIStateM
 template hkArrayBase<BSIStateManagerModifier::BSiStateData> & hkArrayBase<BSIStateManagerModifier::BSiStateData>::copyFromArray(hkMemoryAllocator &, hkArrayBase<BSIStateManagerModifier::BSiStateData> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<BSIStateManagerModifier::BSiStateData>::getCapacity() const;
 template int hkArrayBase<BSIStateManagerModifier::BSiStateData>::getSize() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSIStateManagerModifier::BSIStateManagerStateListener(); }
+#pragma inline_depth()

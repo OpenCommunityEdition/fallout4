@@ -80,6 +80,7 @@ struct __declspec(dllexport) hknpRayCastQueryResult;
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/gamebryoenums.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/bgsdecalmanager.h"
@@ -243,6 +244,9 @@ template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointer
 template unsigned int BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BGSDecalEmitter *>);
 template unsigned int BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<BGSDecalNode>>);
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<NiPointer<BSTempEffect>>);
+template struct Emit<__m128 (*)(const __m128 &), &HK2NI>;
+template struct Emit<NiPoint3A & (*)(NiPoint3A &, const hkVector4f &), &HK2NI>;
+template struct Emit<NiPoint3A & (*)(NiPoint3A &, const hkVector4f &), &HK2NINS>;
 template void BSTArray<BGSDecalEmitter *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<BGSDecalNode>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);

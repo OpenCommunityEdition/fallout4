@@ -431,108 +431,6 @@ float MovementTweenerArbiter::GetTweenerTimeRemaining() const
 }
 }   // namespace f4m_1424f6ac0
 
-// @f4 0x1424f6b20
-// MovementTweenerArbiter::AddAgent   movementtweenerarbiter.cpp:426
-namespace f4m_1424f6b30 {
-// src: PC_PDB_2019 0x1424f6b30
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefCountPolicy>
-class BSTSmartPointer {
-public:
-    operator bool() const { return pPtr != nullptr; }
-    T* operator->() const { return pPtr; }
-
-private:
-    T* pPtr;
-};
-
-struct IMovementTweenerAgent;
-
-// src: RTTI for MovementAgent. The interface lookup uses the arbiter type as its key.
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    virtual const BSFixedString& GetAgentType() const;
-    virtual const BSFixedString& GetAgentSaveType() const;
-    virtual IMovementTweenerAgent* GetAgentInterface(const BSFixedString& arbiterType);
-};
-
-// src: PC_PDB_2019 0x1424f6b30
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-    virtual const BSFixedString& GetArbiterType() const;
-
-private:
-    std::aligned_storage<16, 8>::type arbiterData;
-};
-
-struct IMovementSetTweener {
-    virtual ~IMovementSetTweener();
-};
-
-struct IMovementQueryTweener {
-    virtual ~IMovementQueryTweener();
-};
-
-class MovementCorrection {
-    std::aligned_storage<144, 8>::type correctionData;
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    void PushBack(const T& item)
-    {
-        BSTArrayAllocatorFunctor<Allocator> allocator(this);
-        const uint32_t index = AddUninitialized(allocator, this->capacity, sizeof(T));
-        if (index != UINT32_MAX) {
-            ::new (static_cast<T*>(this->data) + index) T(item);
-        }
-    }
-};
-
-struct IMovementControllerRegisterInterface;
-struct MovementTweenerAgentOutputData;
-template <class Agent, class Output> class IMovementAgentDataTracker;
-
-// src: PC_PDB_2019 0x1424f6b30
-class MovementTweenerArbiter : public MovementArbiter,
-                              public IMovementSetTweener,
-                              public IMovementQueryTweener {
-public:
-    virtual bool AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
-
-private:
-    struct StateData {
-        std::aligned_storage<40, 8>::type stateData;
-    };
-
-    StateData State;
-    MovementCorrection ErrorCorrection;
-    unsigned int MyID;
-    BSTArray<IMovementTweenerAgent*, BSTArrayHeapAllocator> pAgentsA;
-    IMovementControllerRegisterInterface* pRegisterInterface;
-    IMovementAgentDataTracker<IMovementTweenerAgent, MovementTweenerAgentOutputData>* pDataTracker;
-};
-
-// src: PC_PDB_2019 0x1424f6b30
-bool MovementTweenerArbiter::AddAgent(
-    const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent)
-{
-    bool added = false;
-    if (aspAgent) {
-        IMovementTweenerAgent* tweener = aspAgent->GetAgentInterface(GetArbiterType());
-        added = tweener != nullptr;
-        if (added) {
-            pAgentsA.PushBack(tweener);
-        }
-    }
-    return added;
-}
-}   // namespace f4m_1424f6b30
-
 // @f4 0x1424f6be0
 // MovementTweenerArbiter::RemoveAgent   movementtweenerarbiter.cpp:453
 namespace f4m_1424f6bf0 {
@@ -617,22 +515,6 @@ bool MovementTweenerArbiter::RemoveAgent(const BSTSmartPointer<MovementAgent, BS
     return false;
 }
 }   // namespace f4m_1424f6bf0
-
-// @f4 0x1424f6cc0
-// MovementTweenerArbiter::RemoveAllAgents   movementtweenerarbiter.cpp:478
-namespace f4m_1424f6cd0 {
-class MovementTweenerArbiter;
-
-// src: RTTI (slot 17 of MovementTweenerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
-// +0xF8 when the pointer at +0xE8 is set.
-void MovementTweenerArbiter_RemoveAllAgents(MovementTweenerArbiter* object)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0xE8)) {
-        *reinterpret_cast<unsigned int*>(bytes + 0xF8) = 0;
-    }
-}
-}   // namespace f4m_1424f6cd0
 
 // @f4 0x1424f6ce0
 // MovementTweenerArbiter::SaveGame   movementtweenerarbiter.cpp:488

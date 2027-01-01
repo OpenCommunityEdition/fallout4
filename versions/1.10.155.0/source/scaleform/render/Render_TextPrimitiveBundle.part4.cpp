@@ -148,27 +148,6 @@ void Render_TextPrimitiveBundle_dtor(Object* apArg1)
 }
 }   // namespace f4m_142477c60
 
-// @f4 0x142477df0
-// Scaleform::Render::SKI_TextPrimitive::`scalar deleting destructor'
-namespace f4m_142477e00 {
-void op_delete(void *object);
-
-extern void *DAT_142f008a0;
-
-struct UnkObject {
-    void *vftable;   // 00
-};
-
-// Releases the object when the delete flag is set.
-UnkObject *Render_SKI_TextPrimitive_scalar_deleting_destructor(UnkObject *object, unsigned char flags)
-{
-    object->vftable = &DAT_142f008a0;
-    if (flags & 1)
-        op_delete(object);
-    return object;
-}
-}   // namespace f4m_142477e00
-
 // @f4 0x142477e70
 // Scaleform::Render::TextPrimitiveBundle::`scalar deleting destructor'
 namespace f4m_142477e80 {

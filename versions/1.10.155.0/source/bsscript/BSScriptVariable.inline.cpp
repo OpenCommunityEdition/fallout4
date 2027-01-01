@@ -10,7 +10,9 @@ namespace BSScript { class __declspec(dllexport) TypeInfo; }
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscrapset.h"
 #include "bsscript/bsscriptarray.h"
+#include "bsscript/bsscriptconstants.h"
 #include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptstruct.h"
 #include "bsscript/bsscriptstructtypeinfo.h"
@@ -74,12 +76,9 @@ template BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned
 template unsigned __int64 const & BSTScrapSet<unsigned __int64>::Entry::QValue() const;
 template void BSTScrapSet<unsigned __int64>::Entry::Set(unsigned __int64 const &, unsigned __int64 const &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, unsigned __int64, BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(unsigned __int64 const &, unsigned __int64 const &);
+template bool BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(unsigned __int64 const &, unsigned __int64 const &);
 template void BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<unsigned __int64>::Entry::SetValue(unsigned __int64 const &);
 template void BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
-
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<unsigned __int64, unsigned __int64, BSTScrapSet<unsigned __int64>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(unsigned __int64 const &, unsigned __int64 const &);
-#endif

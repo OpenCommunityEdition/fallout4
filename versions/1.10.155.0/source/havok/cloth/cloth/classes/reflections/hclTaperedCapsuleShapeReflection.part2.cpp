@@ -30,37 +30,6 @@ void finishLoadedObjecthclTaperedCapsuleShape_f(Object_141e03870* apArg1)
 }
 }   // namespace f4m_141e03870
 
-// @f4 0x141e03880
-// cleanupLoadedObjecthclTaperedCapsuleShape   hcltaperedcapsuleshapereflection.cpp:90
-namespace f4m_141e03890 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclTaperedCapsuleShape_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e03890
-
-// @f4 0x141e03890
-// getVtablehclTaperedCapsuleShape   hcltaperedcapsuleshapereflection.cpp:94
-namespace f4m_141e038a0 {
-// src: reasoned name
-
-extern unsigned char DAT_142e8e998[];
-
-void* getVtablehclTaperedCapsuleShape_f()
-{
-    return DAT_142e8e998;
-}
-}   // namespace f4m_141e038a0
-
 // @f4 0x141e038a0
 // hclTaperedCapsuleShape::hclTaperedCapsuleShape   hcltaperedcapsuleshape.h:107
 namespace f4m_141e038b0 {
@@ -137,57 +106,3 @@ void hclTaperedCapsuleShape_getClosestPointVirtual(void)
     return;
 }
 }   // namespace f4m_141e039c0
-
-// @f4 0x142b0f680
-// `dynamic initializer for 'hclTaperedCapsuleShapeClass''   hcltaperedcapsuleshapereflection.cpp:74
-namespace f4m_142b0f690 {
-extern unsigned char hclTaperedCapsuleShape_Members[];
-extern unsigned char hclShapeClass[];
-extern unsigned char hclTaperedCapsuleShapeClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclTaperedCapsuleShapeClass()
-{
-    hkClass_ctor(hclTaperedCapsuleShapeClass_f, "hclTaperedCapsuleShape", hclShapeClass, 176, 0, 0, 0, 0, hclTaperedCapsuleShape_Members, 15, 0, 0, 0, 2);
-}
-}   // namespace f4m_142b0f690
-
-// @f4 0x142b0f6f0
-// `dynamic initializer for 'hclTaperedCapsuleShapeTypeInfo''   hcltaperedcapsuleshapereflection.cpp:116
-namespace f4m_142b0f700 {
-typedef void (*FinishObject)(void*, int);
-typedef void (*CleanupObject)(void*);
-
-struct ClothTypeInfo
-{
-    const char* name;
-    const char* scopedName;
-    FinishObject finish;
-    CleanupObject cleanup;
-    const void* vtable;
-    size_t size;
-
-    void Initialize(const char* typeName, const char* scopedTypeName, FinishObject finishObject,
-                    CleanupObject cleanupObject, const void* virtualTable, size_t objectSize)
-    {
-        name = typeName;
-        scopedName = scopedTypeName;
-        finish = finishObject;
-        cleanup = cleanupObject;
-        vtable = virtualTable;
-        size = objectSize;
-    }
-};
-
-extern ClothTypeInfo hclTaperedCapsuleShapeTypeInfo_f;
-void finishLoadedObjecthclTaperedCapsuleShape_2(void* object, int finishing);
-void cleanupLoadedObjecthclTaperedCapsuleShape_2(void* object);
-const void* getVtablehclTaperedCapsuleShape_f();
-
-void init_hclTaperedCapsuleShapeTypeInfo()
-{
-    hclTaperedCapsuleShapeTypeInfo_f.Initialize("hclTaperedCapsuleShape", "!hclTaperedCapsuleShape",
-                             finishLoadedObjecthclTaperedCapsuleShape_2, cleanupLoadedObjecthclTaperedCapsuleShape_2, getVtablehclTaperedCapsuleShape_f(), 0xb0);
-}
-}   // namespace f4m_142b0f700

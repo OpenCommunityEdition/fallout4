@@ -32,6 +32,10 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatFleePanicChance;
 TESObjectREFR *GetPlayer();
@@ -116,6 +120,14 @@ void CombatBehaviorFleeBase::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     spAimController = static_cast<CombatAimController *>(pLoad2);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFleeBase::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorFleeToCover::Exit() {
     if (spPath && CombatBehaviorController::QCurrentThread()->QStatus() == CombatBehaviorThread::FAILED)
         spPath->Fail();
@@ -142,6 +154,18 @@ void CombatBehaviorFleeToCover::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
         BGSLoadGameBuffer>::Load(apLoadGameBuffer);
     spCoverSearchResult = static_cast<CombatCoverSearchResult *>(pLoad3);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorFleeToCover::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+    if (spCoverLocation) {
+        arDebugText.Print("  ");
+        spCoverLocation->DisplayDebugText(arDebugText);
+    }
+}
+#endif
 
 AutoRegisterCombatPathingRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard, CombatPathDestinationNone> autoRegisterCombatPathingRequestFlee;
 

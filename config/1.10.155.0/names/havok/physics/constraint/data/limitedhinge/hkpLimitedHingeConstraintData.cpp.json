@@ -19,7 +19,6 @@
 "?hkpBallSocketConstraintAtom_ctor@f4m_14192b150@@YAPEAUObject_14192b150@1@PEAU21@@Z": "??0hkpBallSocketConstraintAtom@@QEAA@XZ",
 "?hkpLimitedHingeConstraintData_Atoms_ctor@f4m_14192a6c0@@YAPEAUGridLayout_14192a6c0@1@PEAU21@H@Z": "??0Atoms@hkpLimitedHingeConstraintData@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkpLimitedHingeConstraintData_getInertiaStabilizationFactor@f4m_14192aec0@@YAPEAUObject2@1@PEAUObject@1@PEAU21@PEAUObject3@1@@Z": "?getInertiaStabilizationFactor@hkpLimitedHingeConstraintData@@UEBA?AUhkResult@@AEAM@Z",
-"?hkpLimitedHingeConstraintData_setMotor@f4m_14192aca0@@YAXPEAUObject@1@PEAX@Z": "?setMotor@hkpLimitedHingeConstraintData@@QEAAXPEAVhkpConstraintMotor@@@Z",
 "?hkpLimitedHingeConstraintData_setMotorEnabled@f4m_14192ad30@@YAX_JPEA_KD@Z": "?setMotorEnabled@hkpLimitedHingeConstraintData@@QEAAXPEAUhkpConstraintRuntime@@VhkBool@@@Z",
 "?isOrthonormal@hkRotationf@f4m_14192ad80@@QEBA_NM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
 "?isValid@hkpLimitedHingeConstraintData@f4m_14192ad80@@UEBA?AVhkBool@2@XZ": "?isValid@hkpLimitedHingeConstraintData@@UEBA?AVhkBool@@XZ",

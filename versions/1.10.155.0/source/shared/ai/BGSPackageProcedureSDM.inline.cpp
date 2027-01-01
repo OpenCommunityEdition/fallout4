@@ -23,14 +23,27 @@ class __declspec(dllexport) BGSAIWorldLocationPointRadius;
 class __declspec(dllexport) BGSAIWorldLocationPrimitive;
 class __declspec(dllexport) BGSAIWorldLocationRefRadius;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
+#include "game/ai/aiprocess.h"
 #include "shared/ai/bgsaiworldlocation.h"
 #include "shared/ai/bgsaiworldlocationcell.h"
 #include "shared/ai/bgsaiworldlocationpointradius.h"
@@ -71,6 +84,14 @@ class __declspec(dllexport) BGSAIWorldLocationRefRadius;
 #include "shared/ai/bgstypeditem.h"
 #include "shared/ai/iaiworldlocation.h"
 #include "shared/ai/iproceduretreeitem.h"
+#include "shared/misc/lipsynchanimdb.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<IProcedureTreeItem *, BSTArrayHeapAllocator>::ConstructItems<IProcedureTreeItem *const &>(unsigned int, unsigned int, IProcedureTreeItem *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedureTreeExecState> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedureTreeExecState> const *, 256, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt<IBSTCreator<IProcedureTreeExecState> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeExecState> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<IProcedureTreeExecState> const *&) const;
@@ -713,6 +734,7 @@ template BSTArrayIterator<BGSProcedureTreeSimultaneousExecState::ChildInfo> BSTA
 template BSTArrayConstIterator<BGSProcedureTreeSimultaneousExecState::ChildInfo> BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BGSProcedureTreeSimultaneousExecState::ChildInfo> BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSProcedureTreeSimultaneousExecState::ChildInfo> BSTArray<BGSProcedureTreeSimultaneousExecState::ChildInfo, BSTArrayHeapAllocator>::end() const;
+template struct Emit<void (*)(IProcedureTreeExecState *), &BGSProcedureTreeExecStateFactory::DestroySafe>;
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IProcedureTreeItem> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IProcedureTreeItem> const *, 32, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeItem> const *, ::BSTScatterTableDefaultKVStorage>>, 32>>::GetAt<IBSTCreator<IProcedureTreeItem> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<IProcedureTreeItem> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<IProcedureTreeItem> const *&) const;

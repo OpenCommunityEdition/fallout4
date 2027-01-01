@@ -99,26 +99,6 @@ void InteractiveObject::ModifyOptimizedPlayListLocal<TextField>()
 }}
 }   // namespace f4m_14228e950
 
-// @f4 0x14228f600
-// Scaleform::Render::TreeText::Filter::Filter   render_treetext.h:269
-namespace f4m_14228f610 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-};
-
-void TreeText_Filter_InitByDefaultValues(Object*);
-
-void* TreeText_Filter_ctor(Object* apArg1)
-{
-    apArg1->m0 = 0;
-    TreeText_Filter_InitByDefaultValues(apArg1);
-    return apArg1;
-}
-}   // namespace f4m_14228f610
-
 // @f4 0x14228f620
 // Scaleform::Render::GlowFilter::GlowFilter   render_filters.h:206
 namespace f4m_14228f630 {

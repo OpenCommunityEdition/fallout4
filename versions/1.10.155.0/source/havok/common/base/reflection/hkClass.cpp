@@ -73,6 +73,10 @@ int hkClass::getNumDeclaredEnums() const {
     return m_numDeclaredEnums;
 }
 
+hkClassMember &hkClass::getMember(int aiValue) {
+    return *const_cast<hkClassMember *>(&const_cast<const hkClass *>(this)->getMember(aiValue));
+}
+
 int hkClass::getNumDeclaredMembers() const {
     return m_numDeclaredMembers;
 }

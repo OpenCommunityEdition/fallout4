@@ -1,4 +1,5 @@
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bsmain/setting.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/gameenums.h"
@@ -10,6 +11,7 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
 
+static BSTArray<const char * (*)()> EffectNoCastReasonsA;
 namespace { extern bool bShowMagicStats; }
 extern SettingT<GameSettingCollection> fInvisibilityMaxRefraction;
 extern SettingT<GameSettingCollection> fInvisibilityMinRefraction;
@@ -149,6 +151,10 @@ namespace MagicSystem {
 
 float GetMagicCasterTargetUpdateInterval() {
     return fMagicCasterTargetUpdateInterval.Float();
+}
+
+unsigned int RegisterNoCastReason(const char * (*apNoCastStringFunction)()) {
+    return EffectNoCastReasonsA.Add(apNoCastStringFunction) + 100;
 }
 
 }  // namespace MagicSystem

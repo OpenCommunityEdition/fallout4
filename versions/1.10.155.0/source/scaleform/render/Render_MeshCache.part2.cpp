@@ -110,24 +110,6 @@ MeshCache::MeshCache(MemoryHeap* pheap, const MeshCacheParams& params)
 } }
 }   // namespace f4m_14243bf90
 
-// @f4 0x14243c040
-// Scaleform::Render::MeshCache::MeshResult::MeshResult   render_meshcache.h:604
-namespace f4m_14243c050 {
-// Copies the tracked counter into this cell and returns the cell.
-unsigned int* MeshCache_MeshResult_ctor(unsigned int* self, const unsigned int* source)
-{
-    *self = *source;
-    return self;
-}
-}   // namespace f4m_14243c050
-
-// @f4 0x14243c050
-// Scaleform::Render::MeshCache::MeshResult::MeshResult   render_meshcache.h:603
-namespace f4m_14243c060 {
-struct S14243c060 { int value00; };
-S14243c060* MeshCache_MeshResult_ctor_2(S14243c060* self, int value) { self->value00 = value; return self; }
-}   // namespace f4m_14243c060
-
 // @f4 0x14243c060
 // Scaleform::Render::MeshStagingBuffer::MeshStagingBuffer   render_meshcache.cpp:557
 namespace f4m_14243c070 {

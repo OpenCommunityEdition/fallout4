@@ -11,6 +11,9 @@
 #include "shared/tesforms/character/bgsattractionrule.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/character/bgskeyword.local.h"
+#endif
 
 template unsigned int AddUnique<BGSKeyword *, BSTArrayHeapAllocator>(BSTArray<BGSKeyword *, BSTArrayHeapAllocator> &, BGSKeyword *const &);
 template unsigned int BSCRC32::CRC<BGSKeyword const *>(BGSKeyword const *const &, unsigned int);

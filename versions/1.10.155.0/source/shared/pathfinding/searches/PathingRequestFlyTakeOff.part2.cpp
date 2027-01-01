@@ -22,22 +22,6 @@ int PathingRequestFlyTakeOff_GetType()
 }
 }   // namespace f4m_140796140
 
-// @f4 0x140796170
-// PathingRequestFlyTakeOff::GetClassType   pathingrequestflytakeoff.cpp:55
-namespace f4m_140796180 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestFlyTakeOff_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestFlyTakeOff", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140796180
-
 // @f4 0x140796530
 // BSTDerivedCreator<PathingRequestFlyTakeOff,BSPathingRequest>::Create   bstcreatefactory.h:110
 namespace f4m_140796540 {

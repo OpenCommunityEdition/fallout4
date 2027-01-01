@@ -7,6 +7,7 @@ class __declspec(dllexport) BSTreeManager;
 #ifdef BETAVERSION
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bsdevices/xprefsettings.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"

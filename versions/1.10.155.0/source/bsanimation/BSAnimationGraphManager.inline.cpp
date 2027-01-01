@@ -6,6 +6,7 @@ class __declspec(dllexport) BSAnimationGraphChannel;
 class __declspec(dllexport) IPostAnimationChannelUpdateFunctor;
 class __declspec(dllexport) BSAnimationGraphLoadScrapper;
 
+#include <new>
 #include "bsanimation/bsanimationgraph.h"
 #include "bsanimation/bsanimationgraphchannel.h"
 #include "bsanimation/bsanimationgraphevent.h"
@@ -218,3 +219,8 @@ template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointer
 template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<8>>::begin();
 template BSTArrayIterator<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BShkbAnimationGraph, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<8>>::end();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount> & a0, bool a1) { ::new (p) BSAnimationGraphManager::DependentManagerSmartPtr(a0, a1); }
+#pragma inline_depth()

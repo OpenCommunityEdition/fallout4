@@ -1,15 +1,29 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bsmultiboundshape.h"
 #include "bsmain/bsmultiboundsphere.h"
 #include "gamebryo/corelibs/nimain/nibound.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#endif
 
 BSMultiBoundSphere::BSMultiBoundSphere() {}
 
 void BSMultiBoundSphere::SetCenter(const NiPoint3 &arCenter) {
     Center = arCenter;
+}
+
+NiObject *BSMultiBoundSphere::CreateClone(NiCloningProcess &arCloneData) {
+    BSMultiBoundSphere *pMultiBoundSphere = new BSMultiBoundSphere;
+    BSMultiBoundShape::CopyMembers(pMultiBoundSphere, arCloneData);
+    pMultiBoundSphere->SetCenter(Center);
+    pMultiBoundSphere->Radius = Radius;
+    return pMultiBoundSphere;
 }
 
 void BSMultiBoundSphere::CopyMembers(BSMultiBoundSphere *pDest, NiCloningProcess &arCloneData) {
@@ -43,3 +57,15 @@ void BSMultiBoundSphere::GetNiBound(NiBound &aBound) const {
     aBound.m_kCenter = Center;
     aBound.m_fRadius = fRadius;
 }
+
+#ifdef BETAVERSION
+int BSMultiBoundSphere::QDebugGeomLineSize() const {
+    return 2;
+}
+
+int BSMultiBoundSphere::QDebugGeomShapeSize() const {
+    return 3;
+}
+
+void BSMultiBoundSphere::MakeDebugGeom(NiNode *apNode, const NiColorA &arColorA) const {}
+#endif

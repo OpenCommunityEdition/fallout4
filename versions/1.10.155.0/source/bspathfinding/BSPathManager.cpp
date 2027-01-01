@@ -1,8 +1,10 @@
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bseventflags.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsspinlock.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthread.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/memorycontexttracker.h"
@@ -20,10 +22,14 @@
 #include "bspathfinding/bspathmanager.local.h"
 #include "bspathfinding/ipathbuilder.h"
 #include "bssystem/bsjobs.h"
+#include "bssystem/bstmessagequeue.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+#undef BS_FILE
+#define BS_FILE "BSPathManager.cpp"
 extern MEM_CONTEXT etMemContextS;
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern unsigned int ActivePathingTaskDatas;
 
 SettingT<INISettingCollection> bBackgroundPathing("bBackgroundPathing:Pathfinding", true);
@@ -52,6 +58,16 @@ bool BSActorPathingMessageQueue::Push(const BSActorPathingMessage &arMessage) {
     BSAutoLock<BSSpinLock> autoLock(MessagesALock);
     MessagesA.Add(arMessage);
     return true;
+}
+
+bool BSActorPathingMessageQueue::Pop(BSActorPathingMessage &arMessage) {
+    BSAutoLock<BSSpinLock> lock(MessagesALock);
+    bool bret = MessagesA.QSize() ? true : false;
+    if (bret) {
+        arMessage = MessagesA[0];
+        MessagesA.RemoveFirst();
+    }
+    return bret;
 }
 
 void PathingTaskData::SetWaitingForRayCasts(bool abWait) {
@@ -120,7 +136,9 @@ void PathingTaskData::TaskYield() {
 
 PathManagerMessage::PathManagerMessage(PATHING_MESSAGE_TYPE aType,
                                        const BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount> &aspTaskData) :
-                                       spTaskData(aspTaskData), msgType(aType) {}
+                                       spTaskData(aspTaskData), msgType(aType) {
+    BSASSERT(911, aspTaskData != 0, "Null task");
+}
 
 PathManagerMessage::PathManagerMessage(const PathManagerMessage &aMsg) : spTaskData(aMsg.spTaskData), msgType(aMsg.msgType) {}
 
@@ -128,6 +146,17 @@ PathManagerMessage &PathManagerMessage::operator=(const PathManagerMessage &aMsg
     spTaskData = aMsg.spTaskData;
     msgType = aMsg.msgType;
     return *this;
+}
+
+bool PathManagerImpl::DrawPath(NiPointer<NiAVObject> &aspNode, bool abDraw) {
+    PathManagerImpl *pPathManagerImpl = this;
+    BSTCommonStaticMessageQueue<NiPointer<NiAVObject>, 256> *obj;
+    if (abDraw)
+        obj = &pPathManagerImpl->PathsToDraw;
+    else
+        obj = &pPathManagerImpl->PathsToRemove;
+    obj->Push(aspNode);
+    return true;
 }
 
 void PathManagerImpl::RequestPause() {
@@ -164,9 +193,14 @@ void PathManagerImpl::SendMessageTo(const PathManagerMessage &aMsg) {
     TaskletsCompleteQueue.Add(aMsg);
 }
 
+#ifdef BETAVERSION
+BSPathManager::PathBuiltDebugStruct::PathBuiltDebugStruct() : iLastTime(0), iPathCount(1), eState(BSPathManager::PRS_PENDING) {}
+#endif
+
 BSPathManager::~BSPathManager() {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
-    delete pImpl;
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1750);
+    PathManagerImpl *pImpl2 = pImpl;
+    delete pImpl2;
 }
 
 RAYCASTPATH_RESULT BSPathManager::GetRayCastPathToNavMesh(const BSTSmartPointer<BSPathingRequest,
@@ -174,14 +208,14 @@ RAYCASTPATH_RESULT BSPathManager::GetRayCastPathToNavMesh(const BSTSmartPointer<
                                                           const BSScrapArray<BSNavmeshEdgeLocation> &aEdges,
                                                           const BSPathingLocation &aGoalLocation, BSScrapArray<BSPathingNode> &aRetPath,
                                                           bool abStart) {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1864);
     return pImpl->GetRayCastPathToNavmesh(aspRequest, aEdges, aGoalLocation, aRetPath, abStart);
 }
 
 RAYCASTPATH_RESULT BSPathManager::GetRayCastPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &aspRequest,
                                                  const BSPathingLocation &aStartLocation, const BSPathingLocation &aGoalLocation,
                                                  BSScrapArray<BSPathingNode> &aRetPath) {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1871);
     return pImpl->GetRayCastPath(aspRequest, aStartLocation, aGoalLocation, aRetPath);
 }
 
@@ -190,17 +224,17 @@ bool BSPathManager::QueueHavokPathRequest(const BSTSmartPointer<BSPathingRequest
 }
 
 void BSPathManager::Update(BSJobs::JobList *apPhysicsPathingJobList) {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1887);
     pImpl->Update(apPhysicsPathingJobList);
 }
 
 void BSPathManager::RequestPause() {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1895);
     pImpl->RequestPause();
 }
 
 void BSPathManager::Pause() {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1903);
     pImpl->Pause();
 }
 
@@ -213,17 +247,17 @@ bool BSPathManager::QIdle() {
 }
 
 bool BSPathManager::Resume() {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1922);
     return pImpl->Resume();
 }
 
 void BSPathManager::CancelCurrentPathsAndPause() {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1929);
     pImpl->CancelCurrentPathsAndPause();
 }
 
 void BSPathManager::CompleteAllBackgroundPaths() {
-    AutoMemContext memContext(MC_NM_PATH, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_NM_PATH, true, BS_FILE, 1939);
     pImpl->CompleteAllBackgroundPaths();
 }
 
@@ -236,3 +270,7 @@ IPathBuilder *BSPathManager::GetRequestPathBuilder(const BSTSmartPointer<BSPathi
                                                    BSTSmartPointerIntrusiveRefCount> &aspRequest) const {
     return pImpl->GetRequestPathBuilder(aspRequest);
 }
+
+#ifdef BETAVERSION
+BSPathManager::IPendingRequestVisitor::~IPendingRequestVisitor() {}
+#endif

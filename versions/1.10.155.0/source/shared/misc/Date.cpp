@@ -21,6 +21,10 @@ FullDate Date::GetFullDate() const {
     return CalculateFullDate(sDate);
 }
 
+unsigned short Date::GetDayOfTheWeek() const {
+    return sDate % 7;
+}
+
 int Date::operator-(const Date &asDays) const {
     return (sYear - asDays.sYear) * sDaysInYear - asDays.sDate + sDate;
 }
@@ -28,6 +32,21 @@ int Date::operator-(const Date &asDays) const {
 Date &Date::operator=(const Date &aDate) {
     sDate = aDate.sDate;
     sYear = aDate.sYear;
+    return *this;
+}
+
+Date &Date::operator-=(short asDays) {
+    unsigned short uiValue = sDate;
+    unsigned short diff = uiValue - static_cast<unsigned short>(asDays);
+    while (static_cast<short>(diff) < 0) {
+        unsigned short count = sYear;
+        if (!count)
+            break;
+        diff += sDaysInYear;
+        --count;
+        sYear = count;
+    }
+    sDate = uiValue - diff;
     return *this;
 }
 
@@ -53,4 +72,19 @@ unsigned short Date::GetDaysBeforeMonth(CALENDAR_MONTH aIndex) {
 
 unsigned short Date::GetDaysInYear() {
     return sDaysInYear;
+}
+
+FullDate Date::CalculateFullDate(unsigned short aDate) {
+    unsigned int adjustedMonth = 1;
+    unsigned short adjustedDate = sDaysInYear - 1;
+    if (aDate < adjustedDate)
+        adjustedDate = aDate;
+    for (; adjustedMonth < 13; ++adjustedMonth) {
+        if (adjustedDate < DaysBeforeMonth[adjustedMonth + 1])
+            break;
+    }
+    FullDate fulldateReturn;
+    fulldateReturn.month = static_cast<CALENDAR_MONTH>(adjustedMonth);
+    fulldateReturn.sDay = adjustedDate - DaysBeforeMonth[adjustedMonth];
+    return fulldateReturn;
 }

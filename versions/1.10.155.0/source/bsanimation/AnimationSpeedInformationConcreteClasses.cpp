@@ -15,6 +15,10 @@ extern BSFixedString SpeedSampledAnimationSpeedContourNameSC;
 extern BSFixedString CollectionAnimationSpeedContourNameSC;
 namespace SaveLoadBinaryHelpers { bool LoadContourArray(NiBinaryStream &, unsigned int, BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &); }
 
+#ifdef BETAVERSION
+namespace SaveLoadBinaryHelpers { void SaveContourArray(NiBinaryStream &, const BSTArray<BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> &); }
+#endif
+
 namespace {
 
 SettingT<INISettingCollection> fMaxSpeedAdjustmentPercentS("fMaxSpeedAdjustmentPercent:Animation", 2.0f);
@@ -70,3 +74,10 @@ void CollectionAnimationSpeedContour::LoadBinaryImpl(NiBinaryStream &arStream, u
     if (auiStreamVersionC >= 2)
         NiStreamLoadBinary(arStream, bDirectionCollection);
 }
+
+#ifdef BETAVERSION
+void CollectionAnimationSpeedContour::SaveBinaryImpl(NiBinaryStream &arStream) const {
+    SaveLoadBinaryHelpers::SaveContourArray(arStream, ContourA);
+    NiStreamSaveBinary(arStream, bDirectionCollection);
+}
+#endif

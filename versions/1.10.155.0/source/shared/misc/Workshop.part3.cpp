@@ -763,55 +763,6 @@ extern "C" bool Workshop_IsInventoryItem(Cls_1401f2e80* self)
 }
 }   // namespace f4m_1401f2e80
 
-// @f4 0x14020cc60
-// Workshop::CanPlaceItem   workshop.cpp:14149
-namespace f4m_14020cc70 {
-class RefObject_14020cc70
-{
-public:
-    virtual void v0();
-    virtual void Destroy();
-
-    uint32_t refCount;      // 0x08
-};
-
-struct Entry_14020cc70
-{
-    char pad[0x20];
-    RefObject_14020cc70 object;     // 0x20
-};
-
-extern char Workshop_hPlacementItem;
-extern uint8_t Workshop_ExternalPlacementStatus;
-
-void BSPointerHandleManagerInterface_GetSmartPointer(void* table, Entry_14020cc70** result) throw();
-
-struct Ptr_14020cc70
-{
-    Ptr_14020cc70() throw() : entry(0) {}
-    ~Ptr_14020cc70() throw()
-    {
-        if (entry)
-        {
-            RefObject_14020cc70* object = &entry->object;
-            if (((_InterlockedExchangeAdd((long*)&object->refCount, -1) - 1) & 0x3ff) == 0)
-                object->Destroy();
-        }
-    }
-    Entry_14020cc70* entry;
-};
-
-bool Workshop_CanPlaceItem()
-{
-    Ptr_14020cc70 p;
-    BSPointerHandleManagerInterface_GetSmartPointer(&Workshop_hPlacementItem, &p.entry);
-    bool result = false;
-    if (p.entry)
-        result = Workshop_ExternalPlacementStatus == 1;
-    return result;
-}
-}   // namespace f4m_14020cc70
-
 // @f4 0x14020ccd0
 // Workshop::DestroyCurrentItem   workshop.cpp:12989
 namespace f4m_14020cce0 {
@@ -981,75 +932,6 @@ bool Workshop_UpdateAttachedSplines(Owner* owner, Source_14020d930* source)
     return pack.result;
 }
 }   // namespace f4m_14020d930
-
-// @f4 0x14020d980
-// Workshop::SetFurnitureUsed   workshop.cpp:13011
-namespace f4m_14020d990 {
-extern "C" bool TESObjectREFR_IsFurniture(void* self);
-extern "C" void TESObjectREFR_FreeUpAllMarkers(void* self);
-extern "C" void* TESObjectREFR_GetOriginalObjectReference(const void* self);
-extern "C" void TESObjectREFR_SetMarkerUsed(void* self, uint32_t index, void* a, uint8_t b, uint8_t c);
-extern "C" void* pPlayer_f;
-
-struct Cls_14020d990 {
-    uint8_t unk00[0x1a];
-    uint8_t unk1a;
-    uint8_t unk1b[0xc5];
-    void* unk_e0;
-};
-
-struct Sub_14020d990 {
-    uint8_t unk00[0x198];
-    uint32_t unk198;
-};
-
-extern "C" void Workshop_SetFurnitureUsed(Cls_14020d990* self, uint8_t flag)
-{
-    if (!TESObjectREFR_IsFurniture(self)) {
-        return;
-    }
-    TESObjectREFR_FreeUpAllMarkers(self);
-    uint32_t i = 0;
-    void* resolved = (self->unk1a == 0x41) ? static_cast<void*>(self) : nullptr;
-    Sub_14020d990* sub;
-    if (resolved != nullptr) {
-        sub = static_cast<Sub_14020d990*>(TESObjectREFR_GetOriginalObjectReference(self));
-    } else {
-        sub = static_cast<Sub_14020d990*>(self->unk_e0);
-    }
-    if (sub->unk198 > 0) {
-        do {
-            void* r8 = pPlayer_f;
-            TESObjectREFR_SetMarkerUsed(self, i, r8, flag, 1);
-            ++i;
-        } while (i < sub->unk198);
-    }
-}
-}   // namespace f4m_14020d990
-
-// @f4 0x140217240
-// Workshop::InitAssignmentCategoryActorValuePointers   workshop.cpp:11532
-namespace f4m_140217250 {
-struct Singleton_140217250
-{
-    char pad000[0x358];
-    void* first;                // 0x358
-    char pad360[0x368 - 0x360];
-    void* second;               // 0x368
-};
-
-Singleton_140217250* BSTSingletonImplicit_QInstance();
-
-extern void* DAT_1458e0a28;
-extern void* DAT_1458e0a30;
-
-// Caches two pointers from the singleton in globals.
-void Workshop_InitAssignmentCategoryActorValuePointers()
-{
-    DAT_1458e0a28 = BSTSingletonImplicit_QInstance()->first;
-    DAT_1458e0a30 = BSTSingletonImplicit_QInstance()->second;
-}
-}   // namespace f4m_140217250
 
 // @f4 0x140217540
 // Workshop::SetBuildableAreaVisible   workshop.cpp:11898

@@ -586,25 +586,3 @@ void hkTaskScheduler::setDepthFirstExecOrderRec(hkTaskGraph::TaskId taskId, int&
     }
 }
 }   // namespace f4m_1418e5c40
-
-// @f4 0x1418e6fe0
-// hkTaskScheduler::TaskDepth::lessBreadthFirst   hktaskscheduler.h:111
-namespace f4m_1418e6ff0 {
-struct Entry_1418e6ff0 { unsigned char unknown[4]; int key; };
-
-bool hkTaskScheduler_TaskDepth_lessBreadthFirst(const Entry_1418e6ff0* left, const Entry_1418e6ff0* right)
-{
-    return left->key < right->key;
-}
-}   // namespace f4m_1418e6ff0
-
-// @f4 0x1418e6ff0
-// hkTaskScheduler::TaskDepth::lessDepthFirst   hktaskscheduler.h:109
-namespace f4m_1418e7000 {
-struct Entry_1418e7000 { unsigned char unknown[4]; int key; };
-
-bool hkTaskScheduler_TaskDepth_lessDepthFirst(const Entry_1418e7000* left, const Entry_1418e7000* right)
-{
-    return right->key < left->key;
-}
-}   // namespace f4m_1418e7000

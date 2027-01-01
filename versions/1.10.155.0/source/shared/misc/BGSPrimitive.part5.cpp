@@ -138,113 +138,6 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3_1401bbc00
 }
 }   // namespace f4m_1401bbc00
 
-// @f4 0x1401bbd30
-// BGSPrimitive::CreatePlane   bgsprimitive.cpp:134
-namespace f4m_1401bbd40 {
-extern MemoryManager DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
-
-// Thread's memory-context id.
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct SavedContext {
-    uint32_t value;
-};
-
-class NiPoint2 {
-public:
-    float x;
-    float y;
-};
-
-class NiColorA {
-public:
-    float r;
-    float g;
-    float b;
-    float a;
-};
-
-class BSFadeNode;
-class BGSPrimitivePlane;
-
-class BGSPrimitive {
-public:
-    enum PRIMITIVE_TYPE {
-        NONE = 0,
-        PLANE = 3
-    };
-
-    BGSPrimitive() : spNode(0) {}
-
-    virtual ~BGSPrimitive();
-    virtual void SetColor(const NiColorA& aColor);
-
-    static void* operator new(size_t auiSize)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return DAT_1438cc980.Allocate(auiSize, 0, false);
-    }
-    static void operator delete(void* apMemory);
-
-    static BGSPrimitivePlane* CreatePlane(const NiPoint2& aSize, const NiColorA& aColor);
-
-    PRIMITIVE_TYPE eType;  // 08
-    NiPoint3 Radii;        // 0C
-    BSFadeNode* spNode;    // 18
-};
-
-class BGSPrimitivePlane : public BGSPrimitive {
-public:
-    BGSPrimitivePlane() { eType = PLANE; }
-
-    virtual ~BGSPrimitivePlane();
-};
-
-// Creates a plane primitive of the given size (half extents in x and z) and colour.
-// src: PC_PDB_2019 0x1401bbd40
-BGSPrimitivePlane* BGSPrimitive::CreatePlane(const NiPoint2& aSize, const NiColorA& aColor)
-{
-    SavedContext saved = { etMemContextS };
-    etMemContextS = 0x1d;
-    BGSPrimitivePlane* pPlane = new BGSPrimitivePlane();
-    pPlane->Radii.x = aSize.x * 0.5f;
-    pPlane->Radii.y = 1.0f;
-    pPlane->Radii.z = aSize.y * 0.5f;
-    pPlane->SetColor(aColor);
-    pPlane->eType = PLANE;
-    etMemContextS = saved.value;
-    return pPlane;
-}
-}   // namespace f4m_1401bbd40
-
-// @f4 0x1401bc330
-// BGSPrimitivePlane::SetColor   bgsprimitive.cpp:278
-namespace f4m_1401bc340 {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
-
-extern NiColorA BGSPrimitive_Color;
-
-class BGSPrimitiveSphere
-{
-public:
-    void BGSPrimitivePlane_SetColor(const NiColorA& color);
-};
-
-void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& color)
-{
-    BGSPrimitive_Color = color;
-}
-}   // namespace f4m_1401bc340
-
 // @f4 0x1401bc410
 // BGSPrimitivePlane::MakeOcclusionPlane   bgsprimitive.cpp:315
 namespace f4m_1401bc420 {
@@ -312,31 +205,6 @@ OcclusionPlane* BGSPrimitivePlane_MakeOcclusionPlane(const OcclusionPlaneDescrip
     return plane;
 }
 }   // namespace f4m_1401bc420
-
-// @f4 0x1401bc620
-// BGSPrimitiveBox::SetColor   bgsprimitive.cpp:381
-namespace f4m_1401bc630 {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
-
-extern NiColorA BGSPrimitive_Color;
-
-class BGSPrimitiveSphere
-{
-public:
-    void BGSPrimitiveBox_SetColor(const NiColorA& color);
-};
-
-void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& color)
-{
-    BGSPrimitive_Color = color;
-}
-}   // namespace f4m_1401bc630
 
 // @f4 0x1401bc9c0
 // BGSPrimitiveBox::MakeOcclusionBox   bgsprimitive.cpp:434
@@ -406,31 +274,6 @@ BSOcclusionBox* BGSPrimitiveBox::MakeOcclusionBox(const NiPoint3& akAngle) const
 	return box;
 }
 }   // namespace f4m_1401bc9d0
-
-// @f4 0x1401bcb30
-// BGSPrimitiveSphere::SetColor   bgsprimitive.cpp:659
-namespace f4m_1401bcb40 {
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
-};
-
-extern NiColorA BGSPrimitive_Color;
-
-class BGSPrimitiveSphere
-{
-public:
-    void BGSPrimitiveSphere_SetColor(const NiColorA& color);
-};
-
-void BGSPrimitiveSphere::BGSPrimitiveSphere_SetColor(const NiColorA& color)
-{
-    BGSPrimitive_Color = color;
-}
-}   // namespace f4m_1401bcb40
 
 // @f4 0x1401bcbc0
 // BGSPrimitiveSphere::MakeMultiBoundShape   bgsprimitive.cpp:679

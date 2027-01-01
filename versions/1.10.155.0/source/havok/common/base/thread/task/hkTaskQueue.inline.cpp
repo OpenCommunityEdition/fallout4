@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkTaskQueue;
 class __declspec(dllexport) hkTaskScheduler;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/freelistarray/hkfreelistarray.h"
@@ -103,6 +104,7 @@ template int hkArrayBase<hkTaskScheduler::TaskInfo>::getCapacity() const;
 template hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator> & hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::getContents();
 template hkTaskQueue::PrioritizedTask & hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::getEntry(int);
 template int hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::getLeftChild(int);
+template struct Emit<unsigned int (*)(const hkTaskQueue::GraphInfo &), &hkTaskQueue::GraphInfo::FreeListArrayOperations::getNext>;
 template int hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::getParent(int);
 template int hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::getRightChild(int);
 template int hkArrayBase<hkFreeListArrayElement<hkTaskQueue::GraphInfo>>::getSize() const;
@@ -112,6 +114,7 @@ template hkTaskQueue::PrioritizedTask const & hkMinHeap<hkTaskQueue::Prioritized
 template hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant> hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::invalid();
 template unsigned int hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::isAllocated(hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>) const;
 template unsigned int hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::isEmpty() const;
+template struct Emit<unsigned int (*)(const hkTaskQueue::GraphInfo &), &hkTaskQueue::GraphInfo::FreeListArrayOperations::isEmpty>;
 template unsigned int hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>::lessThan(hkTaskQueue::PrioritizedTask const &, hkTaskQueue::PrioritizedTask const &);
 template void hkArrayBase<hkTaskQueue::PrioritizedTask>::popBack(int);
 template void hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::popTop();
@@ -119,7 +122,15 @@ template void hkArray<hkTaskQueue::PrioritizedTask, hkContainerHeapAllocator>::p
 template void hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>, 8, hkTaskQueue::GraphInfo::FreeListArrayOperations>::release(hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>);
 template void hkMinHeap<hkTaskQueue::PrioritizedTask, hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>>::removeEntry(int);
 template hkResult hkArray<hkFreeListArrayElement<hkTaskQueue::GraphInfo>, hkContainerHeapAllocator>::reserveExactly(int);
+template struct Emit<void (*)(hkTaskQueue::GraphInfo &, unsigned int), &hkTaskQueue::GraphInfo::FreeListArrayOperations::setEmpty>;
 template void hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask>::setIndex(hkTaskQueue::PrioritizedTask const &, int);
 template struct Emit<void (hkTaskQueue::PrioritizedTask::*)(unsigned char, hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>), &hkTaskQueue::PrioritizedTask::setPriorityAndTaskId>;
 template unsigned char hkHandle<unsigned char, 255, hkTaskQueue::GraphIdDiscriminant>::value() const;
 template unsigned short hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>::value() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkTaskQueue::GraphInfo(); }
+void EmitCall2(void *p) { ::new (p) hkTaskQueue::PrioritizedTask(); }
+void EmitCall3(hkTaskQueue::EmptyTask *p) { p->hkTaskQueue::EmptyTask::process(); }
+#pragma inline_depth()

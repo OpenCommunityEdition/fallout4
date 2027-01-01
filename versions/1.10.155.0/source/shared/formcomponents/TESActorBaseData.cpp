@@ -1,5 +1,6 @@
 #include <intrin.h>
 #include "bsmain/setting.h"
+#include "gamebryo/corelibs/nimain/nitmap.h"
 #include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
@@ -146,6 +147,36 @@ bool TESActorBaseData::IsTemplateLeveled(unsigned int aCheckFlags) const {
     return false;
 }
 
+bool TESActorBaseData::HasCircularTemplateHierarchy(TESActorBase *apBase) {
+    static NiTMap<TESForm *, bool> checkedmap(37);
+    static int idepth = 0;
+    bool bretval = false;
+    if (apBase->pBaseTemplateForm || apBase->ppTemplateFormA) {
+        ++idepth;
+        checkedmap.SetAt(apBase, true);
+        auto checktemplatefunc = [&](TESForm *apTemplate) {
+            bool bchecked = false;
+            if (checkedmap.GetAt(apTemplate, bchecked) && bchecked)
+                bretval = true;
+            else
+                bretval = HasCircularTemplateHierarchy(static_cast<TESActorBase *>(apTemplate));
+        };
+        if (apBase->pBaseTemplateForm)
+            checktemplatefunc(apBase->pBaseTemplateForm);
+        if (apBase->ppTemplateFormA) {
+            for (unsigned int i = 0; i < 13; ++i) {
+                TESActorBase *ptestbase = static_cast<TESActorBase *>(apBase->ppTemplateFormA[i]);
+                if (ptestbase)
+                    checktemplatefunc(ptestbase);
+            }
+        }
+        --idepth;
+        if (idepth == 0)
+            checkedmap.RemoveAll();
+    }
+    return bretval;
+}
+
 bool TESActorBaseData::IsActorBaseInTemplateHierarchy(TESActorBase *apCheckBase, TESActorBase *apBase) {
     bool bretval = false;
     TESForm *child = apBase->pBaseTemplateForm;
@@ -167,6 +198,16 @@ bool TESActorBaseData::IsActorBaseInTemplateHierarchy(TESActorBase *apCheckBase,
                     bretval = IsActorBaseInTemplateHierarchy(apCheckBase, static_cast<TESActorBase *>(slot));
             }
         }
+    }
+    return bretval;
+}
+
+bool TESActorBaseData::IsInCombatantFaction() const {
+    bool bretval = false;
+    for (const FACTION_RANK &rank : GetFactionRanks()) {
+        bretval = rank.pFaction->GetSpecialCombat();
+        if (bretval)
+            break;
     }
     return bretval;
 }

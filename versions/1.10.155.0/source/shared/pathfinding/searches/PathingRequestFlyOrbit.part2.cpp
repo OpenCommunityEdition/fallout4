@@ -26,22 +26,6 @@ int PathingRequestFlyOrbit_GetType()
 }
 }   // namespace f4m_140795b90
 
-// @f4 0x140795bc0
-// PathingRequestFlyOrbit::GetClassType   pathingrequestflyorbit.cpp:71
-namespace f4m_140795bd0 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestFlyOrbit_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestFlyOrbit", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140795bd0
-
 // @f4 0x140795c00
 // PathingRequestFlyOrbit::Write   pathingrequestflyorbit.cpp:81
 namespace f4m_140795c10 {

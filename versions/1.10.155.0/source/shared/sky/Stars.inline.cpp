@@ -19,3 +19,13 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/sky/sky.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetStarsColor>;
+#endif

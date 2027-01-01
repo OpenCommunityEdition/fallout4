@@ -53,35 +53,6 @@ void StringHolder::BGSDebrisData_SetFileName( const char* str )
 }
 }   // namespace f4m_1402eac40
 
-// @f4 0x1402ead40
-// BGSDebris::BGSDebris   bgsdebris.cpp:41
-namespace f4m_1402ead50 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x12];
-	volatile unsigned char u1a;
-	char pad1b[0x5];
-	void** pVtable20;
-	volatile unsigned __int64 u28;
-	volatile unsigned __int64 u30;
-};
-extern void* DAT_142c6fda8[];
-void TESForm_ctor(Object* apThis);
-extern void* DAT_142c70008[];
-
-Object* BGSDebris_ctor(Object* apThis)
-{
-	TESForm_ctor(apThis);
-	apThis->pVtable = DAT_142c6fda8;
-	apThis->pVtable20 = DAT_142c70008;
-	apThis->u28 = 0;
-	apThis->u30 = 0;
-	apThis->u1a = 0x5b;
-	return apThis;
-}
-}   // namespace f4m_1402ead50
-
 // @f4 0x1402eb1f0
 // BGSDebris::TestHavokLayer   bgsdebris.cpp:328
 namespace f4m_1402eb200 {
@@ -642,60 +613,6 @@ void BGSDebris::QueueModelsImpl(
     }
 }
 }   // namespace f4m_1402eb690
-
-// @f4 0x1402eb700
-// BGSDebris::AddDebrisData   bgsdebris.cpp:176
-namespace f4m_1402eb710 {
-extern char DAT_1438cc980;      // the memory manager
-extern int DAT_1438cce00;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-class Node_FUN_1402ebea0
-{
-public:
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(&DAT_1438cc980, size, 0, false);
-    }
-
-    void BGSDebrisData_SetFileName(const char* name) throw();
-
-    uint8_t pad[0x51];
-    uint8_t flagA;              // 0x51
-    uint8_t flagB;              // 0x52
-    uint8_t pad2[5];
-};
-
-Node_FUN_1402ebea0* BGSDebrisData_ctor(void* memory) throw();
-
-class Owner_1402eb710
-{
-public:
-    Node_FUN_1402ebea0* BGSDebris_AddDebrisData(uint8_t flagA, const char* name, uint8_t flagB);
-    void BGSDebris_AddDebrisData_2(Node_FUN_1402ebea0* node) throw();
-};
-
-Node_FUN_1402ebea0* Owner_1402eb710::BGSDebris_AddDebrisData(uint8_t flagA, const char* name, uint8_t flagB)
-{
-    if (name && flagA) {
-        size_t length = strlen(name);
-        if (length) {
-            void* memory = Node_FUN_1402ebea0::operator new(sizeof(Node_FUN_1402ebea0));
-            Node_FUN_1402ebea0* node = memory ? BGSDebrisData_ctor(memory) : 0;
-            node->flagA = flagA;
-            node->BGSDebrisData_SetFileName(name);
-            node->flagB = flagB;
-            BGSDebris_AddDebrisData_2(node);
-            return node;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_1402eb710
 
 // @f4 0x1402eb7e0
 // BGSDebris::AddDebrisData   bgsdebris.cpp:198

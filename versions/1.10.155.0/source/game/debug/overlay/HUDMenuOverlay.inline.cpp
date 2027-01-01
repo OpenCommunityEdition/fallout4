@@ -3,13 +3,20 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) CountdownTimer;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
+class __declspec(dllexport) BSScaleformTextWidget;
 class __declspec(dllexport) BSGFxObject;
+class __declspec(dllexport) BSScaleformWidget;
 struct __declspec(dllexport) PlayerActiveEffectData;
 class __declspec(dllexport) HUDModeType;
+class __declspec(dllexport) HUDMenuOverlayBase;
 #endif
 
 #ifdef BETAVERSION
 #include <memory>
+#include <new>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoremessage.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -24,12 +31,19 @@ class __declspec(dllexport) HUDModeType;
 #include "bscore/bststatichashmap.h"
 #include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/usereventdefines.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsmenu/bsguioverlay.h"
 #include "bsmenu/bsguiwidget.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxobject.h"
-#include "bsmenu/uidebug.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -38,6 +52,7 @@ class __declspec(dllexport) HUDModeType;
 #include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudactiveeffectsmodel.h"
 #include "game/interface/hud/hudmodes.h"
+#include "game/interface/pipboyinventorydata.h"
 #include "game/magic/activeeffect.h"
 #include "scaleform/gfx/gfx_player.h"
 #endif
@@ -50,6 +65,10 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<EffectIconColor> nsUIDebug::ConstructDebugStringMaker<EffectIconColor>(EffectIconColor const &);
+template nsUIDebug::DebugStringMaker<UserEvents::INPUT_CONTEXT_ID> nsUIDebug::ConstructDebugStringMaker<UserEvents::INPUT_CONTEXT_ID>(UserEvents::INPUT_CONTEXT_ID const &);
+template nsUIDebug::DebugStringMaker<PipboyInventoryData::ITEM_ICON_ID> nsUIDebug::ConstructDebugStringMaker<PipboyInventoryData::ITEM_ICON_ID>(PipboyInventoryData::ITEM_ICON_ID const &);
+template nsUIDebug::DebugStringMaker<bool> nsUIDebug::ConstructDebugStringMaker<bool>(bool const &);
 template void BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<DisableInputLayerOverlay>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<nsUIDebug::OverlayEventT<DisableInputLayerOverlay>> *const &>(unsigned int, unsigned int, BSTEventSink<nsUIDebug::OverlayEventT<DisableInputLayerOverlay>> *const &);
 template void BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *const &>(unsigned int, unsigned int, BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *const &);
 template void BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *const &>(unsigned int, unsigned int, BSTEventSink<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>> *const &);
@@ -197,6 +216,7 @@ template AutoRegisterCreator<HUDCompassModelOverlay, BSTCreateFactoryManager<BSF
 template AutoRegisterCreator<HUDEnemyHealthOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDModesOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDNotificationsOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
+template AutoRegisterCreator<HUDOverlayTextWidget, BSTCreateFactoryManager<BSFixedString, BSGUIWidget, 8>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDPickRefOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDQuickContainerOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
 template AutoRegisterCreator<HUDRadiationOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterCreator(BSFixedString const &);
@@ -210,6 +230,7 @@ template AutoRegisterFactory<BSTDerivedCreator<HUDCompassModelOverlay, BSGUIOver
 template AutoRegisterFactory<BSTDerivedCreator<HUDEnemyHealthOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<HUDModesOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<HUDNotificationsOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
+template AutoRegisterFactory<BSTDerivedCreator<HUDOverlayTextWidget, BSGUIWidget>, BSTCreateFactoryManager<BSFixedString, BSGUIWidget, 8>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<HUDPickRefOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<HUDQuickContainerOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
 template AutoRegisterFactory<BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::AutoRegisterFactory(BSFixedString const &);
@@ -254,6 +275,7 @@ template BSTDerivedCreator<HUDCompassModelOverlay, BSGUIOverlay>::BSTDerivedCrea
 template BSTDerivedCreator<HUDEnemyHealthOverlay, BSGUIOverlay>::BSTDerivedCreator();
 template BSTDerivedCreator<HUDModesOverlay, BSGUIOverlay>::BSTDerivedCreator();
 template BSTDerivedCreator<HUDNotificationsOverlay, BSGUIOverlay>::BSTDerivedCreator();
+template BSTDerivedCreator<HUDOverlayTextWidget, BSGUIWidget>::BSTDerivedCreator();
 template BSTDerivedCreator<HUDPickRefOverlay, BSGUIOverlay>::BSTDerivedCreator();
 template BSTDerivedCreator<HUDQuickContainerOverlay, BSGUIOverlay>::BSTDerivedCreator();
 template BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay>::BSTDerivedCreator();
@@ -325,6 +347,10 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<nsUIDebug::UI
 template BSTSmallArray<unsigned int, 240>::BSTSmallArray();
 template BSTSmallArrayHeapAllocator<960>::BSTSmallArrayHeapAllocator();
 template BSTStaticHashMap<BSFixedString, IBSTCreator<BSGUIWidget> const *, 8, ::BSTScatterTableDefaultHashPolicy>::BSTStaticHashMap();
+template nsUIDebug::DebugStringMaker<EffectIconColor>::DebugStringMaker(EffectIconColor const &);
+template nsUIDebug::DebugStringMaker<UserEvents::INPUT_CONTEXT_ID>::DebugStringMaker(UserEvents::INPUT_CONTEXT_ID const &);
+template nsUIDebug::DebugStringMaker<PipboyInventoryData::ITEM_ICON_ID>::DebugStringMaker(PipboyInventoryData::ITEM_ICON_ID const &);
+template nsUIDebug::DebugStringMaker<bool>::DebugStringMaker(bool const &);
 template BSTGlobalEvent::EventSource<nsUIDebug::OverlayEventT<DisableInputLayerOverlay>>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template BSTGlobalEvent::EventSource<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
@@ -340,6 +366,7 @@ template BSTGlobalEvent::EventSource<HUDModeEvent>::EventSource(BSTGlobalEvent::
 template BSTGlobalEvent::EventSource<nsUIDebug::UIMessageQueueEvent>::EventSource(BSTGlobalEvent::KillSDMEventSource *);
 template FixedLengthMemoryManagementPol<char, 384>::FixedLengthMemoryManagementPol();
 template FixedLengthMemoryManagementPol<char, 64>::FixedLengthMemoryManagementPol();
+template IBSTCreator<BSGUIWidget>::IBSTCreator();
 template nsUIDebug::OverlayEventT<DisableInputLayerOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
 template BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIWidget> const *, 8, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<BSGUIWidget> const *>::ScatterTableType();
 template SettingT<DPageSettingCollection>::SettingT(char const *, unsigned int);
@@ -354,6 +381,7 @@ template AutoRegisterCreator<HUDCompassModelOverlay, BSTCreateFactoryManager<BSF
 template AutoRegisterCreator<HUDEnemyHealthOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<HUDModesOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<HUDNotificationsOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterCreator();
+template AutoRegisterCreator<HUDOverlayTextWidget, BSTCreateFactoryManager<BSFixedString, BSGUIWidget, 8>>::~AutoRegisterCreator();
 template AutoRegisterCreator<HUDPickRefOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<HUDQuickContainerOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterCreator();
 template AutoRegisterCreator<HUDRadiationOverlay, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterCreator();
@@ -367,6 +395,7 @@ template AutoRegisterFactory<BSTDerivedCreator<HUDCompassModelOverlay, BSGUIOver
 template AutoRegisterFactory<BSTDerivedCreator<HUDEnemyHealthOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<HUDModesOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<HUDNotificationsOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterFactory();
+template AutoRegisterFactory<BSTDerivedCreator<HUDOverlayTextWidget, BSGUIWidget>, BSTCreateFactoryManager<BSFixedString, BSGUIWidget, 8>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<HUDPickRefOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<HUDQuickContainerOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterFactory();
 template AutoRegisterFactory<BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay>, BSTCreateFactoryManager<BSFixedString, BSGUIOverlay, 64>>::~AutoRegisterFactory();
@@ -408,6 +437,7 @@ template BSTDerivedCreator<HUDCompassModelOverlay, BSGUIOverlay>::~BSTDerivedCre
 template BSTDerivedCreator<HUDEnemyHealthOverlay, BSGUIOverlay>::~BSTDerivedCreator();
 template BSTDerivedCreator<HUDModesOverlay, BSGUIOverlay>::~BSTDerivedCreator();
 template BSTDerivedCreator<HUDNotificationsOverlay, BSGUIOverlay>::~BSTDerivedCreator();
+template BSTDerivedCreator<HUDOverlayTextWidget, BSGUIWidget>::~BSTDerivedCreator();
 template BSTDerivedCreator<HUDPickRefOverlay, BSGUIOverlay>::~BSTDerivedCreator();
 template BSTDerivedCreator<HUDQuickContainerOverlay, BSGUIOverlay>::~BSTDerivedCreator();
 template BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay>::~BSTDerivedCreator();
@@ -493,6 +523,10 @@ template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<nsUIDebug::De
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<HUDModeEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<nsUIDebug::UIMessageQueueEvent>>::~BSTSingletonSDMOpStaticBuffer();
 template BSTStaticHashMap<BSFixedString, IBSTCreator<BSGUIWidget> const *, 8, ::BSTScatterTableDefaultHashPolicy>::~BSTStaticHashMap();
+template nsUIDebug::DebugStringMaker<EffectIconColor>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<UserEvents::INPUT_CONTEXT_ID>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<PipboyInventoryData::ITEM_ICON_ID>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<bool>::~DebugStringMaker();
 template BSTGlobalEvent::EventSource<nsUIDebug::OverlayEventT<DisableInputLayerOverlay>>::~EventSource();
 template BSTGlobalEvent::EventSource<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::~EventSource();
 template BSTGlobalEvent::EventSource<nsUIDebug::OverlayEventT<HUDAmmoCountOverlay>>::~EventSource();
@@ -621,6 +655,7 @@ template BSGUIOverlay * BSTDerivedCreator<HUDAmmoCountOverlay, BSGUIOverlay>::Cr
 template BSGUIOverlay * BSTDerivedCreator<HUDCompassModelOverlay, BSGUIOverlay>::Create() const;
 template BSGUIOverlay * BSTDerivedCreator<HUDEnemyHealthOverlay, BSGUIOverlay>::Create() const;
 template BSGUIOverlay * BSTDerivedCreator<HUDNotificationsOverlay, BSGUIOverlay>::Create() const;
+template BSGUIWidget * BSTDerivedCreator<HUDOverlayTextWidget, BSGUIWidget>::Create() const;
 template BSGUIOverlay * BSTDerivedCreator<HUDPickRefOverlay, BSGUIOverlay>::Create() const;
 template BSGUIOverlay * BSTDerivedCreator<HUDQuickContainerOverlay, BSGUIOverlay>::Create() const;
 template BSGUIOverlay * BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay>::Create() const;
@@ -637,6 +672,7 @@ template void BSTDerivedCreator<HUDCompassModelOverlay, BSGUIOverlay>::Destroy(B
 template void BSTDerivedCreator<HUDEnemyHealthOverlay, BSGUIOverlay>::Destroy(BSGUIOverlay const *) const;
 template void BSTDerivedCreator<HUDModesOverlay, BSGUIOverlay>::Destroy(BSGUIOverlay const *) const;
 template void BSTDerivedCreator<HUDNotificationsOverlay, BSGUIOverlay>::Destroy(BSGUIOverlay const *) const;
+template void BSTDerivedCreator<HUDOverlayTextWidget, BSGUIWidget>::Destroy(BSGUIWidget const *) const;
 template void BSTDerivedCreator<HUDPickRefOverlay, BSGUIOverlay>::Destroy(BSGUIOverlay const *) const;
 template void BSTDerivedCreator<HUDQuickContainerOverlay, BSGUIOverlay>::Destroy(BSGUIOverlay const *) const;
 template void BSTDerivedCreator<HUDRadiationOverlay, BSGUIOverlay>::Destroy(BSGUIOverlay const *) const;
@@ -815,12 +851,15 @@ template BSFixedString const & BSTScatterTableDefaultKVStorage<BSFixedString, IB
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIWidget> const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template unsigned __int64 BSStringT<char, 384, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
 template unsigned __int64 BSStringT<char, 64, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
+template struct Emit<unsigned int (HUDMenuOverlayBase::InitParams::*)() const, &HUDMenuOverlayBase::InitParams::QPosX>;
+template struct Emit<unsigned int (HUDMenuOverlayBase::InitParams::*)() const, &HUDMenuOverlayBase::InitParams::QPosY>;
 template unsigned int BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64>::QSize() const;
 template char const * BSStringT<char, 384, ::FixedLengthMemoryManagementPol>::QString() const;
 template char const * BSStringT<char, 64, ::FixedLengthMemoryManagementPol>::QString() const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIWidget> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIWidget> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIWidget> const *, 8, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIWidget> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QTerminatorAddr();
 template IBSTCreator<BSGUIWidget> const *const & BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<BSGUIWidget> const *>::QValue() const;
 template IBSTCreator<BSGUIWidget> const *const & BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIWidget> const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template struct Emit<unsigned int (HUDMenuOverlayBase::InitParams::*)() const, &HUDMenuOverlayBase::InitParams::QWidth>;
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<960>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<960>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIWidget>, 8, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<BSGUIWidget> const *);
@@ -898,3 +937,10 @@ template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> BSTArray<UserEvents::INP
 template BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64>::Iterator BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64>::end() const;
 template std::default_delete<BSGFxFunctionBase> & std::_Unique_ptr_base<BSGFxFunctionBase, std::default_delete<BSGFxFunctionBase>, 1>::get_deleter();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p, const BSFixedString & a0, unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5) { ::new (p) HUDMenuOverlayBase::InitParams(a0, a1, a2, a3, a4, a5); }
+#endif
+#pragma inline_depth()

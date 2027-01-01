@@ -8,9 +8,16 @@
 #include "shared/misc/bgsactiondata.h"
 #include "shared/misc/bgsanimationsequencer.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#endif
 
 namespace ActorStateManager { void SetStatesAfterAction(BGSActionData &arData, bool abAnimGraphStarted); }
 namespace ActorStateManager { void SetStatesBeforeAction(BGSActionData &arData); }
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> sEventTraceActorID("sEventTraceActorID:Debug", "");
+#endif
 
 ActorMediator::~ActorMediator() {}
 

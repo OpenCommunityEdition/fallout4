@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bssystem/bsfixedstring.h"
@@ -8,6 +9,8 @@
 #include "shared/misc/miscstats.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
+#undef BS_FILE
+#define BS_FILE "Interface\\PipboyLogData.cpp"
 namespace TESObjectREFR_Events { void UnregisterForTrackedStatsEvent(BSTEventSink<TESTrackedStatsEvent> *); }
 
 namespace HeroStats {
@@ -39,6 +42,7 @@ unsigned int PipboyLogData::GetStatTypeIndex(MiscStatManager::MISC_STAT_TYPE aeS
         if (VisibleStatTypes[i] == aeStatType)
             return i;
     }
+    BSASSERT(214, false, "Stat type not found!");
     return 0xFFFFFFFF;
 }
 

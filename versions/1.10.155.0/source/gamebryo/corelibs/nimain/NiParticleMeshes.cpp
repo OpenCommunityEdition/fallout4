@@ -16,6 +16,12 @@ NiParticleMeshes::NiParticleMeshes() {
     m_fTime = 0.0f;
 }
 
+void NiParticleMeshes::UpdateDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
+    m_fTime = UpdateData.fTime;
+    m_bUpdateControllers = (UpdateData.QFlags() & 1) != 0;
+    BSGeometry::UpdateDownwardPass(UpdateData, uFlags);
+}
+
 void NiParticleMeshes::UpdateSelectedDownwardPass(NiUpdateData &UpdateData, unsigned int uFlags) {
     m_fTime = UpdateData.fTime;
     BSGeometry::UpdateSelectedDownwardPass(UpdateData, uFlags);

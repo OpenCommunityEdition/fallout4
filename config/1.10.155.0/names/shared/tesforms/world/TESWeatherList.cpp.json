@@ -1,8 +1,4 @@
 {
-"2": {
-"?CopyComponent@TESWeatherList@f4m_14048f420@@QEAAXPEBV12@_N@Z": "?CopyComponent@TESWeatherList@@QEAAXPEBV1@_N@Z",
-"?FlushList@TESWeatherList@f4m_14048f420@@QEAAXXZ": "?FlushList@TESWeatherList@@QEAAXXZ"
-},
 "3": {
 "?BSSimpleList_RemoveAll@@YAXPEAV?$BSSimpleList@PEAUWeatherEntry@@@@P6AX0PEAX@Z1@Z": "?RemoveAll@?$BSSimpleList@PEAUWeatherEntry@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
 "?DAT_1438cc980@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
@@ -12,7 +8,6 @@
 "4": {
 "??_R0?AVTESGlobal@f4m_14048f7f0@@@8": "??_R0?AVTESGlobal@@@8",
 "??_R0?AVTESWeather@f4m_14048f7f0@@@8": "??_R0?AVTESWeather@@@8",
-"?BSRandom_UnsignedInt@f4m_14048f660@@YAII@Z": "?UnsignedInt@BSRandom@@YAII@Z",
 "?BSSimpleList_BubbleSort@f4m_14048fc90@@YAXPEAV?$BSSimpleList@PEAUWeatherEntry@f4m_14048fc90@@@@P6AHPEAUWeatherEntry@1@1@Z@Z": "?BubbleSort@?$BSSimpleList@PEAUWeatherEntry@@@@AEAAXP6AHPEAUWeatherEntry@@0@Z@Z",
 "?BSSimpleList_BubbleSort@f4m_14048ff30@@YAXPEAV?$BSSimpleList@PEAUWeatherEntry@f4m_14048ff30@@@@P6AHPEAUWeatherEntry@1@1@Z@Z": "?BubbleSort@?$BSSimpleList@PEAUWeatherEntry@@@@AEAAXP6AHPEAUWeatherEntry@@0@Z@Z",
 "?BSSimpleList_RemoveAll@f4m_14048ff30@@YAXPEAV?$BSSimpleList@PEAUWeatherEntry@f4m_14048ff30@@@@P6AX0PEAX@Z1@Z": "?RemoveAll@?$BSSimpleList@PEAUWeatherEntry@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z",
@@ -37,8 +32,6 @@
 "?TESForm_GetFile@f4m_14048f7f0@@YAPEAVTESFile@1@PEBVTESForm@@H@Z": "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
 "?TESForm_GetFormByNumericID@f4m_14048f7f0@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?TESWeatherList_FlushList@f4m_14048f7f0@@YAXPEAVTESWeatherList@1@@Z": "?FlushList@TESWeatherList@@QEAAXXZ",
-"?TESWeatherList_GetRandomWeather@f4m_14048f660@@YAPEAXPEAUNode_14048f660@1@@Z": "?GetRandomWeather@TESWeatherList@@QEAAPEAVTESWeather@@XZ",
-"?TESWeatherList_GetWeatherOfType@f4m_14048f730@@YAPEAUTESWeather@1@PEAUTESWeatherList@1@H@Z": "?GetWeatherOfType@TESWeatherList@@QEBAPEAVTESWeather@@I@Z",
 "?TESWeatherList_SortCompare@f4m_14048f7f0@@YAHPEAUWeatherEntry@1@0@Z": "?SortCompare@TESWeatherList@@SAHPEAUWeatherEntry@@0@Z",
 "?TESWeatherList_UsesWeather@f4m_14048f7a0@@YAIPEAUNode@1@PEAX@Z": "?UsesWeather@TESWeatherList@@QEBA_NPEAVTESWeather@@@Z",
 "TESWeatherList_FlushList": "?FlushList@TESWeatherList@@QEAAXXZ"

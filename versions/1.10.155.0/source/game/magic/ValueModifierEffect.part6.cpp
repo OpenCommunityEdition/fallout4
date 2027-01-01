@@ -498,38 +498,6 @@ bool ValueModifierEffect_IsCausingRadDamage(ValueModifierEffect* self)
 }
 }   // namespace f4m_140c8ab10
 
-// @f4 0x140c8ab60
-// ValueModifierEffect::OnAdd   valuemodifiereffect.cpp:109
-namespace f4m_140c8ab70 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x80];
-	float f80;
-	char pad84[0x14];
-	unsigned __int64 u98;
-};
-
-unsigned __int64 ActiveEffect_QEffectSetting();
-unsigned char EffectSetting_ShouldNegateMagnitude(unsigned __int64, unsigned __int64);
-float ActiveEffect_GetMagnitude(Object*);
-void ActiveEffect_OnAdd(Object*, unsigned __int64);
-
-void ValueModifierEffect_OnAdd(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned __int64 v0 = apThis->u98;
-	unsigned __int64 r0 = ActiveEffect_QEffectSetting();
-	unsigned char r1 = EffectSetting_ShouldNegateMagnitude(r0, v0);
-	if ((unsigned char)r1)
-	{
-	float r2 = ActiveEffect_GetMagnitude(apThis);
-	apThis->f80 = -r2;
-	}
-	ActiveEffect_OnAdd(apThis, auiArg1);
-}
-}   // namespace f4m_140c8ab70
-
 // @f4 0x140c8abd0
 // ValueModifierEffect::IsZeroDurationException   valuemodifiereffect.cpp:122
 namespace f4m_140c8abe0 {

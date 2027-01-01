@@ -4,6 +4,9 @@ class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) TESFaction;
 class __declspec(dllexport) TESForm;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
@@ -13,15 +16,36 @@ class __declspec(dllexport) TESForm;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesfaction.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/objects/teslevcharacter.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/character/tesactorbase.h"
+#include "shared/tesforms/objects/teslevitem.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSCRC32::CRC<TESLevCharacter *>(TESLevCharacter *const &, unsigned int);
 template unsigned int BSCRC32::CRC<TESLevCharacter *>(TESLevCharacter *const &, unsigned int, BSIntToType<8>);
@@ -125,3 +149,24 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<TESLevCharacter *, TES
 template void BSTScatterTableDefaultKVStorage<TESLevCharacter *, TESForm *>::SetValue(TESForm *const &);
 template void BSTScatterTableEntry<TESLevCharacter *, TESForm *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESForm *const &);
 template void NiTMapBase<DFALL<NiTMapItem<TESForm *, bool>>, TESForm *, bool>::SetValue(NiTMapItem<TESForm *, bool> *, TESForm *, bool);
+
+#ifdef BETAVERSION
+template struct Emit<unsigned short (TESActorBaseData::*)(), &TESActorBaseData::GetBaseDisposition>;
+template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetCalcLevelMax>;
+template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetCalcLevelMin>;
+template struct Emit<TESLevItem * (TESActorBaseData::*)(), &TESActorBaseData::GetDeathItem>;
+template struct Emit<int * (TESActorBaseData::*)(), &TESActorBaseData::GetFlags>;
+template struct Emit<unsigned short (TESActorBaseData::*)() const, &TESActorBaseData::GetLevelExact>;
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::QCalcForAllTemplates>;
+template struct Emit<short (TESActorBaseData::*)() const, &TESActorBaseData::QXPValueOffset>;
+template struct Emit<void (TESActorBaseData::*)(TESLevItem *), &TESActorBaseData::SetDeathItem>;
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(TESActorBaseData *p, TESActorBase ** a0) { p->TESActorBaseData::CopyFromTemplateForms(a0); }
+void EmitCall2(const TESActorBaseData *p) { p->TESActorBaseData::GetInvulnerable(); }
+void EmitCall3(const TESActorBaseData *p) { p->TESActorBaseData::GetIsGhost(); }
+#endif
+#pragma inline_depth()

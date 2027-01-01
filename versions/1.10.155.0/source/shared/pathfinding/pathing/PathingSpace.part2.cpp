@@ -74,37 +74,6 @@ PathingSpace* PathingSpace_ctor(PathingSpace* pathingSpace, WorldSpace* worldSpa
 }
 }   // namespace f4m_14077bab0
 
-// @f4 0x14077bb20
-// PathingSpace::GetType   pathingspace.cpp:71
-namespace f4m_14077bb30 {
-extern "C" void BSCRC32_GenerateCRC(int* out, const char* name, uint32_t a, uint32_t b);
-
-// src: reasoned name — looks up a named pathing-space id.
-int PathingSpace_GetType(int unused)
-{
-    int value = 0;
-    BSCRC32_GenerateCRC(&value, "PathingSpace", 0, 0);
-    return value;
-}
-}   // namespace f4m_14077bb30
-
-// @f4 0x14077bb60
-// PathingSpace::GetClassType   pathingspace.cpp:78
-namespace f4m_14077bb70 {
-uint64_t BSCRC32_GenerateCRC(uint64_t, uint64_t, uint32_t, uint32_t);
-
-extern unsigned char DAT_142cfffa8[];
-
-uint32_t PathingSpace_GetClassType()
-{
-    uint32_t outputValue1;
-    outputValue1 = 0;
-    BSCRC32_GenerateCRC(reinterpret_cast<uintptr_t>(&outputValue1), reinterpret_cast<uintptr_t>(DAT_142cfffa8), 0, 0);
-    const uint32_t value3 = outputValue1;
-    return value3;
-}
-}   // namespace f4m_14077bb70
-
 // @f4 0x14077bba0
 // PathingSpace::IsEqual   pathingspace.cpp:90
 namespace f4m_14077bbb0 {

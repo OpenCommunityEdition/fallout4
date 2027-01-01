@@ -2,17 +2,22 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonRecord; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonDef; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
 
 #include "scaleform/gfx/gfx_buttondef.h"
 #include "scaleform/gfx/gfx_loadprocess.h"
 #include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
-#include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
 #include "scaleform/kernel/sf_refcount.h"
+#include "scaleform/render/render_cxform.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -55,3 +60,5 @@ template void Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::
 template void Scaleform::ArrayData<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ButtonActionBase>, 258>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::ButtonRecord, Scaleform::AllocatorLH<Scaleform::GFx::ButtonRecord, 258>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Cxform &), &Scaleform::GFx::Stream::LogParseClass>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(int), &Scaleform::GFx::LoadProcess::SetPosition>;

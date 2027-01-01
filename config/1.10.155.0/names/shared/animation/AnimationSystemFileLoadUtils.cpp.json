@@ -1,30 +1,16 @@
 {
 "2": {
-"??0BSFixedString@f4m_1407fecd0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??0QueuedHandles@BShkbHkxDB@f4m_1407feeb0@@QEAA@W4IO_TASK_PRIORITY@2@PEAVQueuedFile@2@@Z": "??0QueuedHandles@BShkbHkxDB@@QEAA@W4IO_TASK_PRIORITY@@PEAVQueuedFile@@@Z",
-"??1BSFixedString@f4m_1407fecd0@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??4BSFixedString@f4m_1407fecd0@@QEAAAEAV01@$$QEAV01@@Z": "??4BSFixedString@@QEAAAEAV0@$$QEAV0@@Z",
 "??_7?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@f4m_1407feeb0@@@f4m_1407feeb0@@6B@": "??_7?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@6B@",
-"?AddRequest@QueuedHandles@BShkbHkxDB@f4m_1407fecd0@@QEAA_NPEBD_NAEBVBSFixedString@3@@Z": "?AddRequest@QueuedHandles@BShkbHkxDB@@QEAA_NPEBD_NAEBVBSFixedString@@@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?AnimationFileLookupSingleton_GetBehaviorProjectFilenames@f4m_1407fecd0@@YAAEBV?$BSTArray@VBSFixedString@f4m_1407fecd0@@VBSTArrayHeapAllocator@@@1@AEBVBSFixedString@1@@Z": "?GetBehaviorProjectFilenames@AnimationFileLookupSingleton@@YAAEBV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@AEBVBSFixedString@@@Z",
 "?BSFixedString_QString@f4m_1407feeb0@@YAPEBDPEBVBSFixedString@@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",
 "?BSFixedString_ctor@f4m_1407feeb0@@YAXPEAVBSFixedString@@@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_1407feeb0@@YAXPEAVBSFixedString@@@Z": "??1BSFixedString@@QEAA@XZ",
-"?BShkbHkxDBUtils_QProjecthkxDBDataName@f4m_1407fecd0@@YAAEBVBSFixedString@1@XZ": "?QProjecthkxDBDataName@BShkbHkxDBUtils@@YAAEBVBSFixedString@@XZ",
 "?DoOnCollectionFinished@TESModelAndAnimationHandles@AnimationSystemUtils@f4m_1407feeb0@@MEAAXXZ": "?DoOnCollectionFinished@TESModelAndAnimationHandles@AnimationSystemUtils@@MEAAXXZ",
-"?Join@FilePathUtilities@f4m_1407fecd0@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@2@@Z": "?Join@FilePathUtilities@@YA_NPEBD0AEAV?$BSStaticStringT@$0BAE@@@@Z",
-"?NormPath@FilePathUtilities@f4m_1407fecd0@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@2@_N@Z": "?NormPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@_N@Z",
-"?QString@BSFixedString@f4m_1407fecd0@@QEBAPEBDXZ": "?QString@BSFixedString@@QEBAPEBDXZ",
-"?QhkxDBDataName@BShkbHkxDBUtils@f4m_1407fecd0@@YAAEBVBSFixedString@2@XZ": "?QhkxDBDataName@BShkbHkxDBUtils@@YAAEBVBSFixedString@@XZ",
-"?QueueAnimationsForProject@AnimationSystemUtils@f4m_1407fecd0@@YA_NPEBDAEAVQueuedHandles@BShkbHkxDB@2@AEAVBSFixedString@2@@Z": "?QueueAnimationsForProject@AnimationSystemUtils@@YA_NPEBDAEAVQueuedHandles@BShkbHkxDB@@AEAVBSFixedString@@@Z",
 "?QueueAnimationsForProject@AnimationSystemUtils@f4m_1407feeb0@@YA_NPEBDAEAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@f4m_1407feeb0@@@2@AEAVBSFixedString@@@Z": "?QueueAnimationsForProject@AnimationSystemUtils@@YA_NPEBDAEAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@AEAVBSFixedString@@@Z",
 "?QueueMe@QueuedFile@f4m_1407feeb0@@QEAAXXZ": "?QueueMe@QueuedFile@@QEAAXXZ",
 "?RetrieveBehaviorGraphDataFrom3D@AnimationSystemUtils@f4m_1407feeb0@@YA_NAEBVNiAVObject@2@PEBDAEAVBSFixedString@@@Z": "?RetrieveBehaviorGraphDataFrom3D@AnimationSystemUtils@@YA_NAEBVNiAVObject@@PEBDAEAVBSFixedString@@@Z",
-"?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@f4m_1407fecd0@@@f4m_1407fecd0@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0BAE@VFixedLengthMemoryManagementPol@@@@QEAA_NPEBD_K@Z",
-"?SetCallback@QueuedHandles@BShkbHkxDB@f4m_1407feeb0@@QEAAXPEAXP6AX0@Z@Z": "?SetCallback@QueuedHandles@BShkbHkxDB@@QEAAXPEAXP6AX0@Z@Z",
-"?SplitExt@FilePathUtilities@f4m_1407fecd0@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@2@1@Z": "?SplitExt@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z",
-"?SplitPath@FilePathUtilities@f4m_1407fecd0@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@2@1@Z": "?SplitPath@FilePathUtilities@@YA_NPEBDAEAV?$BSStaticStringT@$0BAE@@@1@Z"
+"?SetCallback@QueuedHandles@BShkbHkxDB@f4m_1407feeb0@@QEAAXPEAXP6AX0@Z@Z": "?SetCallback@QueuedHandles@BShkbHkxDB@@QEAAXPEAXP6AX0@Z@Z"
 },
 "3": {
 "??1IAnimationGraphManagerLoadingTask_FUN_14081e2e0@AnimationSystemUtils@f4m_1407ff650@@QEAA@XZ": "??1IAnimationGraphManagerLoadingTask@@UEAA@XZ",

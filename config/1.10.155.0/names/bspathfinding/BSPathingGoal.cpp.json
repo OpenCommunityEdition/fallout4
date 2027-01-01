@@ -1,6 +1,5 @@
 {
 "2": {
-"?BSPathingGoal_GetZAngle@Target_142503660@f4m_142503660@@QEBAMAEBVNiPoint3@2@M@Z": "?GetZAngle@BSPathingGoal@@QEBAMAEBVNiPoint3@@M@Z",
 "?BSPathingGoal_SetPointToFace@f4m_142503940@@YAI_K0M@Z": "?SetPointToFace@BSPathingGoal@@QEAAXAEBVNiPoint3@@M@Z",
 "?BSWrap@f4m_142503730@@YAXAEAMMM@Z": "?BSWrap@@YAXAEAMMM@Z",
 "?ComputeTargetAngle@BSPathingGoal@f4m_142503730@@QEBAXAEBVNiPoint3@2@0MAEAV32@@Z": "?ComputeTargetAngle@BSPathingGoal@@QEBAXAEBVNiPoint3@@0MAEAV2@@Z",
@@ -9,8 +8,7 @@
 "?DAT_142c49ddc@f4m_142503730@@3MB": "__real@c0490fdb",
 "?DAT_142c4b1f0@f4m_142503730@@3MB": "__real@bf800000",
 "?GetZAngleFromVector@NiPoint3@f4m_142503730@@QEBAMXZ": "?GetZAngleFromVector@NiPoint3@@QEBAMXZ",
-"?NI_HALF_PI@f4m_142503730@@3MB": "NI_HALF_PI",
-"?NiPoint3_GetZAngleFromVector@NiPoint3@f4m_142503660@@QEBAMXZ": "?GetZAngleFromVector@NiPoint3@@QEBAMXZ"
+"?NI_HALF_PI@f4m_142503730@@3MB": "NI_HALF_PI"
 },
 "3": {
 "?BSPathingGoal_Read@f4m_142503a00@@YAXPEAUObj_142503a00@1@PEAVStream_142503a00@1@@Z": "?Read@BSPathingGoal@@QEAAXAEAVBSPathingStreamRead@@@Z",

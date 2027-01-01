@@ -34,9 +34,6 @@
 "4": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSFixedStringCS_ctor@f4m_140a37890@@YAXPEAX@Z": "??0BSFixedStringCS@@QEAA@XZ",
-"?BSGFxDisplayObjectScopedUpdate_SetAlpha@f4m_140a37520@@YAXPEAUDisplayObjectView@1@M@Z": "?SetAlpha@BSGFxDisplayObjectScopedUpdate@@QEAAXM@Z",
-"?BSGFxDisplayObjectScopedUpdate_ctor@f4m_140a37520@@YAXPEAUDisplayObjectView@1@PEAX@Z": "??0BSGFxDisplayObjectScopedUpdate@@QEAA@AEAVBSGFxDisplayObject@@@Z",
-"?BSGFxDisplayObjectScopedUpdate_dtor@f4m_140a37520@@YAXPEAUDisplayObjectView@1@@Z": "??1BSGFxDisplayObjectScopedUpdate@@QEAA@XZ",
 "?BSGFxDisplayObject_AddChild@f4m_140a37890@@YAPEAUQuestMarker@1@PEAXPEAU?$BSTArray@PEAUQuestMarker@f4m_140a37890@@VBSTArrayHeapAllocator@@@1@PEBX@Z": "??$AddChild@V?$BSTArray@V?$unique_ptr@VQuestMarker@HUDFloatingQuestMarkers@@U?$default_delete@VQuestMarker@HUDFloatingQuestMarkers@@@std@@@std@@VBSTArrayHeapAllocator@@@@UDisplayObjectInit@BSGFxDisplayObject@@@BSGFxDisplayObject@@QEAAAEAVQuestMarker@HUDFloatingQuestMarkers@@AEAV?$BSTArray@V?$unique_ptr@VQuestMarker@HUDFloatingQuestMarkers@@U?$default_delete@VQuestMarker@HUDFloatingQuestMarkers@@@std@@@std@@VBSTArrayHeapAllocator@@@@AEBUDisplayObjectInit@0@@Z",
 "?BSGFxShaderFXTarget_SetToHUDColor@BSGFxShaderFXTarget@f4m_140a36db0@@QEAAX_N@Z": "?SetToHUDColor@BSGFxShaderFXTarget@@QEAAX_N@Z",
 "?BSGFxShaderFXTarget_SetToHUDColor@f4m_140a37890@@YAXPEAX_N@Z": "?SetToHUDColor@BSGFxShaderFXTarget@@QEAAX_N@Z",
@@ -47,7 +44,6 @@
 "?BSTArrayBase_dtor@f4m_140a37cc0@@YAXPEAUBSTArrayBase@@@Z": "??1BSTArrayBase@@IEAA@XZ",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DestroyNiPtrArray_142bc8d10@f4m_142bc8d10@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?HUDFloatingQuestMarkers_QuestMarker_SetCompassMarkerDataInvalid@f4m_140a37520@@YAXPEAUFadedDisplay@1@@Z": "?SetCompassMarkerDataInvalid@QuestMarker@HUDFloatingQuestMarkers@@QEAAXXZ",
 "?HUDMarkerData_ctor@f4m_140a37890@@YAXPEAX@Z": "??0HUDMarkerData@@QEAA@XZ",
 "?MemoryManager_Allocate@f4m_140a37890@@YAPEAXPEAEII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140a37890@@YAXPEAEPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",

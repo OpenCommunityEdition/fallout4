@@ -7,43 +7,6 @@
 #include "havok_base.h"
 #include "BSTArray.h"
 
-// @f4 0x1417e2b30
-// hkBinaryTagfileReader::load   hkbinarytagfilereader.cpp:966
-namespace f4m_1417e2b40 {
-struct WorkItem_1417e2b40
-{
-    uint64_t unk00;               
-    uint64_t unk08;               
-    uint64_t unk10;               
-    uint64_t unk18;               
-    uint64_t unk20;               
-    uint64_t unk28;               
-    uint64_t unk30;               
-    uint64_t unk38;               
-    uint64_t unk40;               
-    uint64_t unk48;               
-    uint64_t unk50;               
-    uint64_t unk58;               
-    uint64_t unk60;               
-    uint64_t unk68;               
-    uint64_t unk70;               
-    uint64_t unk78;               
-};
-
-void Reader_ctor(WorkItem_1417e2b40* item, void* a, void* b);
-void Reader_readObjectTree(WorkItem_1417e2b40* item, void* value);
-void Reader_dtor(WorkItem_1417e2b40* item);
-
-void* hkBinaryTagfileReader_load(void* unused, void* value, void* a, void* b)
-{
-    WorkItem_1417e2b40 item;
-    Reader_ctor(&item, a, b);
-    Reader_readObjectTree(&item, value);
-    Reader_dtor(&item);
-    return value;
-}
-}   // namespace f4m_1417e2b40
-
 // @f4 0x1417e2e90
 // `anonymous namespace'::Reader::readInt<int>   hkbinarytagfilereader.cpp:240
 namespace f4m_1417e2ea0 {

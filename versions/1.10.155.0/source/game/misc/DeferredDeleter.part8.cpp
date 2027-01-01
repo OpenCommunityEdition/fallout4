@@ -1106,52 +1106,6 @@ void DDQueueCollection_PostCleanupAllQueues(Object* object)
 }
 }   // namespace f4m_140d24e20
 
-// @f4 0x140d25020
-// <lambda_e8cc98c1993ed710c6ef0b3b2d8a563e>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140d25030 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_e8cc98c1_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140d25030
-
-// @f4 0x140d25180
-// <lambda_a92efc63d74a460bc578abf73f48cb85>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140d25190 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a92efc63_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140d25190
-
-// @f4 0x140d251a0
-// <lambda_a92efc63d74a460bc578abf73f48cb85>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140d251b0 {
-struct Registry;
-struct EntryHandle;
-
-extern Registry* DAT_1438ccfd8;
-
-bool BSResource_EntryDB_Force(Registry* registry, EntryHandle* entry);
-
-// Passes the entry to the global registry and always reports success.
-bool lambda_a92efc63(EntryHandle* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140d251b0
-
 // @f4 0x140d25230
 // IDDQueueCollection::AddToQueue<TESBoundObject *,CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy> >   ideferreddeleter.h:479
 namespace f4m_140d25240 {
@@ -1244,29 +1198,6 @@ void IDDQueueCollection_AddToQueue(char* arg0, char* arg1, char* arg2)
 }
 }   // namespace f4m_140d253f0
 
-// @f4 0x140d25510
-// IDDQueueCollection::AddToQueue<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNoth   ideferreddeleter.h:479
-namespace f4m_140d25520 {
-void CleanupQueue_CleanupNow_5(char*, char*);
-void QueueWithOverflow_Push_5(char*, char*);
-extern __declspec(thread) uint32_t etMemContextS;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void IDDQueueCollection_AddToQueue_5(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(arg0))[0](arg0);
-    if (result2 != 0) {
-        uint32_t value3 = etMemContextS;
-        etMemContextS = 0x56;
-        QueueWithOverflow_Push_5((arg2 + 0x80), arg1);
-        etMemContextS = value3;
-        return;
-    }
-    CleanupQueue_CleanupNow_5(arg2, arg1);
-}
-}   // namespace f4m_140d25520
-
 // @f4 0x140d25640
 // IDDQueueCollection::AddToQueue<NiPointer<BSTempEffect>,CleanupQueue<`anonymous namespace'::TempEffectQueuePolicy,DoNothingCleanupPolicy,A0x7edbdb15::TempEffectProcessPolicy,DoNothingPostCleanupPolicy>   ideferreddeleter.h:479
 namespace f4m_140d25650 {
@@ -1324,180 +1255,6 @@ void IDDQueueCollection_DeleteAllFromQueue(char* arg0, char* arg1)
     }
 }
 }   // namespace f4m_140d25850
-
-// @f4 0x140d26100
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanu   ideferreddeleter.h:513
-namespace f4m_140d26110 {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
-// CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
-
-extern const void* const DAT_142d3b428;   // IGCQueue vftable
-extern const void* const DAT_142d3b6c8;   // CleanupQueue vftable
-extern void* DAT_145a73d38;               // singleton instance
-extern void* DAT_145a73d10;               // queue collection
-
-struct ItemQueue_140d261c0 { char data[0xe00]; };
-void BSTLocklessQueue_ObjQueueBase_ctor(ItemQueue_140d261c0* queue);
-void IDDQueueCollection_RegisterQueue(void* collection, void* queue);
-
-struct SingletonBase_140d261c0 { char pad[0x78]; };
-
-struct OverflowList_140d261c0
-{
-    void* head;
-    void* tail;
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint32_t count;
-
-    void Init()
-    {
-        head = 0;
-        tail = this;
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        count = 0;
-    }
-};
-
-struct QueueWithOverflow_140d261c0
-{
-    ItemQueue_140d261c0 itemQueue;
-    union
-    {
-        struct
-        {
-            volatile uint32_t lockA;
-            volatile uint32_t lockB;
-        };
-        volatile uint64_t lockAll;
-    };
-    OverflowList_140d261c0 overflow;
-
-    void Init()
-    {
-        BSTLocklessQueue_ObjQueueBase_ctor(&itemQueue);
-        lockA = 0;
-        lockB = 0;
-        lockAll;
-        overflow.Init();
-    }
-};
-
-struct CleanupQueue_140d261c0
-{
-    const void* vtable;
-    SingletonBase_140d261c0 singleton;
-    QueueWithOverflow_140d261c0 queue;
-
-    CleanupQueue_140d261c0* CleanupQueue_ctor_4();
-};
-
-CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor_4()
-{
-    vtable = &DAT_142d3b428;
-    SingletonBase_140d261c0* base = &singleton;
-    DAT_145a73d38 = base ? (CleanupQueue_140d261c0*)((char*)base - 8) : 0;
-    vtable = &DAT_142d3b6c8;
-    queue.Init();
-    if (DAT_145a73d10)
-        IDDQueueCollection_RegisterQueue(DAT_145a73d10, this);
-    return this;
-}
-}   // namespace f4m_140d26110
-
-// @f4 0x140d261b0
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCl   ideferreddeleter.h:513
-namespace f4m_140d261c0 {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
-// CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
-
-extern const void* const DAT_142d3b428;   // IGCQueue vftable
-extern const void* const DAT_142d3b5e8;   // CleanupQueue vftable
-extern void* DAT_145a73d20;               // singleton instance
-extern void* DAT_145a73d10;               // queue collection
-
-struct ItemQueue_140d261c0 { char data[0xe00]; };
-void BSTLocklessQueue_ObjQueueBase_ctor_2(ItemQueue_140d261c0* queue);
-void IDDQueueCollection_RegisterQueue(void* collection, void* queue);
-
-struct SingletonBase_140d261c0 { char pad[0x78]; };
-
-struct OverflowList_140d261c0
-{
-    void* head;
-    void* tail;
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint32_t count;
-
-    void Init()
-    {
-        head = 0;
-        tail = this;
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        count = 0;
-    }
-};
-
-struct QueueWithOverflow_140d261c0
-{
-    ItemQueue_140d261c0 itemQueue;
-    union
-    {
-        struct
-        {
-            volatile uint32_t lockA;
-            volatile uint32_t lockB;
-        };
-        volatile uint64_t lockAll;
-    };
-    OverflowList_140d261c0 overflow;
-
-    void Init()
-    {
-        BSTLocklessQueue_ObjQueueBase_ctor_2(&itemQueue);
-        lockA = 0;
-        lockB = 0;
-        lockAll;
-        overflow.Init();
-    }
-};
-
-struct CleanupQueue_140d261c0
-{
-    const void* vtable;
-    SingletonBase_140d261c0 singleton;
-    QueueWithOverflow_140d261c0 queue;
-
-    CleanupQueue_140d261c0* CleanupQueue_ctor();
-};
-
-CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor()
-{
-    vtable = &DAT_142d3b428;
-    SingletonBase_140d261c0* base = &singleton;
-    DAT_145a73d20 = base ? (CleanupQueue_140d261c0*)((char*)base - 8) : 0;
-    vtable = &DAT_142d3b5e8;
-    queue.Init();
-    if (DAT_145a73d10)
-        IDDQueueCollection_RegisterQueue(DAT_145a73d10, this);
-    return this;
-}
-}   // namespace f4m_140d261c0
 
 // @f4 0x140d26260
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue<`anonymous namespace'::BaseObjectQueueP   ideferreddeleter.h:513
@@ -1585,180 +1342,6 @@ CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor_2()
     return this;
 }
 }   // namespace f4m_140d26270
-
-// @f4 0x140d26310
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCl   ideferreddeleter.h:513
-namespace f4m_140d26320 {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
-// CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
-
-extern const void* const DAT_142d3b428;   // IGCQueue vftable
-extern const void* const DAT_142d3b708;   // CleanupQueue vftable
-extern void* DAT_145a73d40;               // singleton instance
-extern void* DAT_145a73d10;               // queue collection
-
-struct ItemQueue_140d261c0 { char data[0xe00]; };
-void BSTLocklessQueue_ObjQueueBase_ctor_4(ItemQueue_140d261c0* queue);
-void IDDQueueCollection_RegisterQueue(void* collection, void* queue);
-
-struct SingletonBase_140d261c0 { char pad[0x78]; };
-
-struct OverflowList_140d261c0
-{
-    void* head;
-    void* tail;
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint32_t count;
-
-    void Init()
-    {
-        head = 0;
-        tail = this;
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        count = 0;
-    }
-};
-
-struct QueueWithOverflow_140d261c0
-{
-    ItemQueue_140d261c0 itemQueue;
-    union
-    {
-        struct
-        {
-            volatile uint32_t lockA;
-            volatile uint32_t lockB;
-        };
-        volatile uint64_t lockAll;
-    };
-    OverflowList_140d261c0 overflow;
-
-    void Init()
-    {
-        BSTLocklessQueue_ObjQueueBase_ctor_4(&itemQueue);
-        lockA = 0;
-        lockB = 0;
-        lockAll;
-        overflow.Init();
-    }
-};
-
-struct CleanupQueue_140d261c0
-{
-    const void* vtable;
-    SingletonBase_140d261c0 singleton;
-    QueueWithOverflow_140d261c0 queue;
-
-    CleanupQueue_140d261c0* CleanupQueue_ctor_5();
-};
-
-CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor_5()
-{
-    vtable = &DAT_142d3b428;
-    SingletonBase_140d261c0* base = &singleton;
-    DAT_145a73d40 = base ? (CleanupQueue_140d261c0*)((char*)base - 8) : 0;
-    vtable = &DAT_142d3b708;
-    queue.Init();
-    if (DAT_145a73d10)
-        IDDQueueCollection_RegisterQueue(DAT_145a73d10, this);
-    return this;
-}
-}   // namespace f4m_140d26320
-
-// @f4 0x140d263c0
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoN   ideferreddeleter.h:513
-namespace f4m_140d263d0 {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
-// CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
-
-extern const void* const DAT_142d3b428;   // IGCQueue vftable
-extern const void* const DAT_142d3b7e8;   // CleanupQueue vftable
-extern void* DAT_145a73d58;               // singleton instance
-extern void* DAT_145a73d10;               // queue collection
-
-struct ItemQueue_140d261c0 { char data[0xe00]; };
-void BSTLocklessQueue_ObjQueueBase_ctor_5(ItemQueue_140d261c0* queue);
-void IDDQueueCollection_RegisterQueue(void* collection, void* queue);
-
-struct SingletonBase_140d261c0 { char pad[0x78]; };
-
-struct OverflowList_140d261c0
-{
-    void* head;
-    void* tail;
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint32_t count;
-
-    void Init()
-    {
-        head = 0;
-        tail = this;
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        count = 0;
-    }
-};
-
-struct QueueWithOverflow_140d261c0
-{
-    ItemQueue_140d261c0 itemQueue;
-    union
-    {
-        struct
-        {
-            volatile uint32_t lockA;
-            volatile uint32_t lockB;
-        };
-        volatile uint64_t lockAll;
-    };
-    OverflowList_140d261c0 overflow;
-
-    void Init()
-    {
-        BSTLocklessQueue_ObjQueueBase_ctor_5(&itemQueue);
-        lockA = 0;
-        lockB = 0;
-        lockAll;
-        overflow.Init();
-    }
-};
-
-struct CleanupQueue_140d261c0
-{
-    const void* vtable;
-    SingletonBase_140d261c0 singleton;
-    QueueWithOverflow_140d261c0 queue;
-
-    CleanupQueue_140d261c0* CleanupQueue_ctor_8();
-};
-
-CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor_8()
-{
-    vtable = &DAT_142d3b428;
-    SingletonBase_140d261c0* base = &singleton;
-    DAT_145a73d58 = base ? (CleanupQueue_140d261c0*)((char*)base - 8) : 0;
-    vtable = &DAT_142d3b7e8;
-    queue.Init();
-    if (DAT_145a73d10)
-        IDDQueueCollection_RegisterQueue(DAT_145a73d10, this);
-    return this;
-}
-}   // namespace f4m_140d263d0
 
 // @f4 0x140d26470
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::CleanupQueue<`anonymous namespace'::Mo   ideferreddeleter.h:513
@@ -2075,93 +1658,6 @@ CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolic
         IDDQueueCollection_RegisterQueue(DAT_145a73d10, this);
 }
 }   // namespace f4m_140d26570
-
-// @f4 0x140d26610
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothing   ideferreddeleter.h:513
-namespace f4m_140d26620 {
-// addr: 0x140d261c0
-// src: PC_PDB_2019 0x140d261c0
-// src: public symbol name, PC_PDB_2019 0x140d261c0
-// CleanupQueue<AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupQueue
-
-extern const void* const DAT_142d3b428;   // IGCQueue vftable
-extern const void* const DAT_142d3b7a8;   // CleanupQueue vftable
-extern void* DAT_145a73d50;               // singleton instance
-extern void* DAT_145a73d10;               // queue collection
-
-struct ItemQueue_140d261c0 { char data[0xe00]; };
-void BSTLocklessQueue_ObjQueueBase_ctor_6(ItemQueue_140d261c0* queue);
-void IDDQueueCollection_RegisterQueue(void* collection, void* queue);
-
-struct SingletonBase_140d261c0 { char pad[0x78]; };
-
-struct OverflowList_140d261c0
-{
-    void* head;
-    void* tail;
-    uint64_t a;
-    uint64_t b;
-    uint64_t c;
-    uint64_t d;
-    uint32_t count;
-
-    void Init()
-    {
-        head = 0;
-        tail = this;
-        a = 0;
-        b = 0;
-        c = 0;
-        d = 0;
-        count = 0;
-    }
-};
-
-struct QueueWithOverflow_140d261c0
-{
-    ItemQueue_140d261c0 itemQueue;
-    union
-    {
-        struct
-        {
-            volatile uint32_t lockA;
-            volatile uint32_t lockB;
-        };
-        volatile uint64_t lockAll;
-    };
-    OverflowList_140d261c0 overflow;
-
-    void Init()
-    {
-        BSTLocklessQueue_ObjQueueBase_ctor_6(&itemQueue);
-        lockA = 0;
-        lockB = 0;
-        lockAll;
-        overflow.Init();
-    }
-};
-
-struct CleanupQueue_140d261c0
-{
-    const void* vtable;
-    SingletonBase_140d261c0 singleton;
-    QueueWithOverflow_140d261c0 queue;
-
-    CleanupQueue_140d261c0* CleanupQueue_ctor_7();
-};
-
-CleanupQueue_140d261c0* CleanupQueue_140d261c0::CleanupQueue_ctor_7()
-{
-    vtable = &DAT_142d3b428;
-    SingletonBase_140d261c0* base = &singleton;
-    DAT_145a73d50 = base ? (CleanupQueue_140d261c0*)((char*)base - 8) : 0;
-    vtable = &DAT_142d3b7a8;
-    queue.Init();
-    if (DAT_145a73d10)
-        IDDQueueCollection_RegisterQueue(DAT_145a73d10, this);
-    return this;
-}
-}   // namespace f4m_140d26620
 
 // @f4 0x140d266c0
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::CleanupQueue<`anonymo   ideferreddeleter.h:513
@@ -3355,293 +2851,6 @@ void BSTEventSource_dtor(Object* object) {
 }
 }   // namespace f4m_140d28e90
 
-// @f4 0x140d29c00
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::~CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingClean   ideferreddeleter.h:524
-namespace f4m_140d29c10 {
-struct Ref {
-    virtual void s0();
-    virtual void s1();
-};
-
-extern unsigned char DAT_142d3b428[];
-extern unsigned char DAT_142d3b6c8[];
-extern unsigned char DAT_145a73d10[];
-extern unsigned char DAT_145a73d38[];
-
-__int64 BSTObjectArena_dtor_4(__int64);
-unsigned char QueueWithOverflow_Pop(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
-
-__int64 CleanupQueue_dtor(__int64 a0)
-{
-    __int64 zero;
-    union {
-        Ref* item;
-        unsigned char pad_1[4];
-    };
-    long refs;
-    Ref** p;
-    int i;
-    unsigned char popped;
-    __int64 coll;
-    __int64 vt;
-
-    zero = 0;
-    *(__int64*)a0 = (__int64)DAT_142d3b6c8;
-
-    do {
-        item = (Ref*)zero;
-        popped = QueueWithOverflow_Pop(a0 + 0x80, (__int64)&item);
-        if (item != 0) {
-            refs = _InterlockedDecrement((long*)((char*)item + 8));
-            if (refs == 0)
-                item->s1();
-        }
-    } while (popped != 0);
-
-    coll = *(__int64*)DAT_145a73d10;
-    if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
-
-    BSTObjectArena_dtor_4(a0 + 0xe88);
-
-    p = (Ref**)((char*)a0 + 0x280);
-    i = 63;
-    do {
-        Ref* obj = *--p;
-        if (obj != 0) {
-            refs = _InterlockedDecrement((long*)((char*)obj + 8));
-            if (refs == 0)
-                obj->s1();
-        }
-    } while (--i >= 0);
-
-    vt = (__int64)DAT_142d3b428;
-    *(__int64*)DAT_145a73d38 = zero;
-    *(__int64*)a0 = vt;
-    return vt;
-}
-}   // namespace f4m_140d29c10
-
-// @f4 0x140d29e60
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::~CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingC   ideferreddeleter.h:524
-namespace f4m_140d29e70 {
-extern const unsigned char DAT_142d3b428[];
-extern const unsigned char DAT_142d3b708[];
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-extern unsigned __int64 DAT_145a73d10;
-extern unsigned __int64 DAT_145a73d40;
-
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* initFence);
-void MemoryManager_Deallocate(void* cbuffer, void* block, int flags);
-void BSTObjectArena_dtor_5(void* arena);
-void BSTLocklessQueue_ObjQueueBase_dtor(void* queue);
-bool QueueWithOverflow_Pop_2(void* queue, void* out);
-void IDDQueueCollection_UnregisterQueue(void* collection, void* queue);
-void BipedAnim_dtor(void* biped);
-
-// BipedAnim instance drained from the queue; first field is the intrusive ref count.
-struct RefCountedBiped
-{
-    volatile long m_refCount;
-};
-
-// BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>: the item the queue hands out.
-struct BipedAnimPtr
-{
-    RefCountedBiped* m_pPointer;
-};
-
-// Item queue of the cleanup queue: lockless item queue plus its overflow arena.
-struct QueueWithOverflow
-{
-    char m_ItemQueue[0xE08];   // 0x080 BSTLocklessQueue::ObjQueueBase
-    char m_OverflowA[0xF8];    // 0xE88 BSTObjectArena
-
-    ~QueueWithOverflow()
-    {
-        BSTObjectArena_dtor_5(m_OverflowA);
-        BSTLocklessQueue_ObjQueueBase_dtor(m_ItemQueue);
-    }
-};
-
-struct BipedAnimQueueBlock
-{
-    const void* m_vfptr;       // 0x000 IGCQueue vtable slot
-    char m_pad08[0x78];        // 0x008
-    QueueWithOverflow m_ItemQueue; // 0x080 (3968 bytes total)
-};
-
-// src: PC_PDB_2019 0x140d29e70 CleanupQueue<BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::~CleanupQueue
-void CleanupQueue_dtor_2(BipedAnimQueueBlock* a_queue)
-{
-    a_queue->m_vfptr = DAT_142d3b708;
-
-    BipedAnimPtr item;
-    bool popped;
-    do
-    {
-        item.m_pPointer = nullptr;
-        popped = QueueWithOverflow_Pop_2(&a_queue->m_ItemQueue, &item);
-        if (item.m_pPointer != nullptr && _InterlockedDecrement(&item.m_pPointer->m_refCount) == 0)
-        {
-            RefCountedBiped* biped = item.m_pPointer;
-            BipedAnim_dtor(biped);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(DAT_1438cc980, biped, 0);
-        }
-    } while (popped);
-
-    void* collection = (void*)DAT_145a73d10;
-    if (collection != nullptr)
-        IDDQueueCollection_UnregisterQueue(collection, a_queue);
-
-    a_queue->m_ItemQueue.~QueueWithOverflow();
-
-    DAT_145a73d40 = 0;
-    a_queue->m_vfptr = DAT_142d3b428;
-}
-}   // namespace f4m_140d29e70
-
-// @f4 0x140d29f40
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::~CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,Do   ideferreddeleter.h:524
-namespace f4m_140d29f50 {
-struct Ref {
-    virtual void s0();
-    virtual void s1();
-};
-
-extern unsigned char DAT_142d3b428[];
-extern unsigned char DAT_142d3b7e8[];
-extern unsigned char DAT_145a73d10[];
-extern unsigned char DAT_145a73d58[];
-
-__int64 BSTObjectArena_dtor_6(__int64);
-unsigned char QueueWithOverflow_Pop_3(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
-
-__int64 CleanupQueue_dtor_3(__int64 a0)
-{
-    __int64 zero;
-    union {
-        Ref* item;
-        unsigned char pad_1[4];
-    };
-    long refs;
-    Ref** p;
-    int i;
-    unsigned char popped;
-    __int64 coll;
-    __int64 vt;
-
-    zero = 0;
-    *(__int64*)a0 = (__int64)DAT_142d3b7e8;
-
-    do {
-        item = (Ref*)zero;
-        popped = QueueWithOverflow_Pop_3(a0 + 0x80, (__int64)&item);
-        if (item != 0) {
-            refs = _InterlockedDecrement((long*)((char*)item + 8));
-            if (refs == 0)
-                item->s1();
-        }
-    } while (popped != 0);
-
-    coll = *(__int64*)DAT_145a73d10;
-    if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
-
-    BSTObjectArena_dtor_6(a0 + 0xe88);
-
-    p = (Ref**)((char*)a0 + 0x280);
-    i = 63;
-    do {
-        Ref* obj = *--p;
-        if (obj != 0) {
-            refs = _InterlockedDecrement((long*)((char*)obj + 8));
-            if (refs == 0)
-                obj->s1();
-        }
-    } while (--i >= 0);
-
-    vt = (__int64)DAT_142d3b428;
-    *(__int64*)DAT_145a73d58 = zero;
-    *(__int64*)a0 = vt;
-    return vt;
-}
-}   // namespace f4m_140d29f50
-
-// @f4 0x140d2a220
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::~CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothin   ideferreddeleter.h:524
-namespace f4m_140d2a230 {
-struct RefCounted {
-    virtual void DeleteThis(int);
-};
-
-extern unsigned char DAT_142d3b428[];
-extern unsigned char DAT_142d3b7a8[];
-extern unsigned char DAT_145a73d10[];
-extern unsigned char DAT_145a73d50[];
-
-__int64 BSTObjectArena_dtor_7(__int64) throw();
-unsigned char QueueWithOverflow_Pop_4(__int64, __int64);
-int IDDQueueCollection_UnregisterQueue(__int64, __int64);
-
-__int64 CleanupQueue_dtor_4(__int64 a0)
-{
-    __int64 zero;
-    union {
-    RefCounted* item;
-    unsigned char pad_1[4]; };
-    long refs;
-    
-    RefCounted** p;
-    int i;
-    
-
-    zero = 0;
-    *(__int64*)(((char*)a0)) = (__int64)DAT_142d3b7a8;
-
-    unsigned char popped;
-
-    do {
-        item = (RefCounted*)zero;
-        popped = QueueWithOverflow_Pop_4(a0 + 0x80, (__int64)&item);
-        if (item != 0) {
-            refs = _InterlockedDecrement((long*)((char*)item + 0x30));
-            if (refs == 0)
-                item->DeleteThis(1);
-        }
-    } while (popped != 0);
-    __int64 coll;
-
-    coll = *(__int64*)DAT_145a73d10;
-    if (coll != 0)
-        IDDQueueCollection_UnregisterQueue(coll, a0);
-
-    BSTObjectArena_dtor_7(a0 + 0xe88);
-
-    p = (RefCounted**)((char*)a0 + 0x280);
-    i = 63;
-    do {
-        RefCounted* obj = *--p;
-        if (obj != 0) {
-            refs = _InterlockedDecrement((long*)((char*)obj + 0x30));
-            if (refs == 0)
-                obj->DeleteThis(1);
-        }
-    } while (--i >= 0);
-    __int64 vt;
-
-    vt = (__int64)DAT_142d3b428;
-    *(__int64*)DAT_145a73d50 = zero;
-    *(__int64*)((char*)a0) = vt;
-    return vt;
-}
-}   // namespace f4m_140d2a230
-
 // @f4 0x140d2aa80
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::TempEffectQueuePolicy>::~ProcessQueuePolicyBase<`anonymous namespace'::TempEffectQueuePolicy>   deferreddeleter.cpp:111
 namespace f4m_140d2aa90 {
@@ -3689,506 +2898,6 @@ void ProcessQueuePolicyBase_dtor(EffectQueue_140d2aa90* queue)
 }
 }   // namespace f4m_140d2aa90
 
-// @f4 0x140d2ab50
-// QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>::~QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>
-namespace f4m_140d2ab60 {
-// src: PDB 1.10.155
-void BSTObjectArena_dtor_9(void* object);
-
-// src: PDB 1.10.155
-// QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager,BSTSmartPointerIntrusiveRefCount>,64>::~QueueWithOverflow
-void QueueWithOverflow_dtor(void* self) {
-    char* base = (char*)self;
-    BSTObjectArena_dtor_9(base + 0xe08);
-
-    void** item = (void**)(base + 0x200);
-    for (int i = 63; i >= 0; --i) {
-        --item;
-        void* ptr = *item;
-        if (ptr != 0) {
-            long* refCount = (long*)ptr + 2;
-            if (_InterlockedDecrement(refCount) == 0) {
-                (*(void (__fastcall***)(void*, __int64))ptr)[0](ptr, 1);
-            }
-        }
-    }
-}
-}   // namespace f4m_140d2ab60
-
-// @f4 0x140d2abb0
-// QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>::~QueueWithOverflow<BSTSmartPointer<BipedAnim,BSTSmartPointerIntrusiveRefCount>,64>
-namespace f4m_140d2abc0 {
-// QueueWithOverflow_dtor_2: runs BSTObjectArena_dtor_5 on its part at +0xE08, then BSTLocklessQueue_ObjQueueBase_dtor on itself.
-// src: reasoned (name unknown)
-struct Inner_140d2abc0 {
-    uint64_t unk00;  // 00
-
-    void BSTObjectArena_dtor_5();
-};
-
-struct Object_140d2abc0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint64_t unk20;  // 20
-    uint64_t unk28;  // 28
-    uint64_t unk30;  // 30
-    uint64_t unk38;  // 38
-    uint64_t unk40;  // 40
-    uint64_t unk48;  // 48
-    uint64_t unk50;  // 50
-    uint64_t unk58;  // 58
-    uint64_t unk60;  // 60
-    uint64_t unk68;  // 68
-    uint64_t unk70;  // 70
-    uint64_t unk78;  // 78
-    uint64_t unk80;  // 80
-    uint64_t unk88;  // 88
-    uint64_t unk90;  // 90
-    uint64_t unk98;  // 98
-    uint64_t unkA0;  // A0
-    uint64_t unkA8;  // A8
-    uint64_t unkB0;  // B0
-    uint64_t unkB8;  // B8
-    uint64_t unkC0;  // C0
-    uint64_t unkC8;  // C8
-    uint64_t unkD0;  // D0
-    uint64_t unkD8;  // D8
-    uint64_t unkE0;  // E0
-    uint64_t unkE8;  // E8
-    uint64_t unkF0;  // F0
-    uint64_t unkF8;  // F8
-    uint64_t unk100;  // 100
-    uint64_t unk108;  // 108
-    uint64_t unk110;  // 110
-    uint64_t unk118;  // 118
-    uint64_t unk120;  // 120
-    uint64_t unk128;  // 128
-    uint64_t unk130;  // 130
-    uint64_t unk138;  // 138
-    uint64_t unk140;  // 140
-    uint64_t unk148;  // 148
-    uint64_t unk150;  // 150
-    uint64_t unk158;  // 158
-    uint64_t unk160;  // 160
-    uint64_t unk168;  // 168
-    uint64_t unk170;  // 170
-    uint64_t unk178;  // 178
-    uint64_t unk180;  // 180
-    uint64_t unk188;  // 188
-    uint64_t unk190;  // 190
-    uint64_t unk198;  // 198
-    uint64_t unk1A0;  // 1A0
-    uint64_t unk1A8;  // 1A8
-    uint64_t unk1B0;  // 1B0
-    uint64_t unk1B8;  // 1B8
-    uint64_t unk1C0;  // 1C0
-    uint64_t unk1C8;  // 1C8
-    uint64_t unk1D0;  // 1D0
-    uint64_t unk1D8;  // 1D8
-    uint64_t unk1E0;  // 1E0
-    uint64_t unk1E8;  // 1E8
-    uint64_t unk1F0;  // 1F0
-    uint64_t unk1F8;  // 1F8
-    uint64_t unk200;  // 200
-    uint64_t unk208;  // 208
-    uint64_t unk210;  // 210
-    uint64_t unk218;  // 218
-    uint64_t unk220;  // 220
-    uint64_t unk228;  // 228
-    uint64_t unk230;  // 230
-    uint64_t unk238;  // 238
-    uint64_t unk240;  // 240
-    uint64_t unk248;  // 248
-    uint64_t unk250;  // 250
-    uint64_t unk258;  // 258
-    uint64_t unk260;  // 260
-    uint64_t unk268;  // 268
-    uint64_t unk270;  // 270
-    uint64_t unk278;  // 278
-    uint64_t unk280;  // 280
-    uint64_t unk288;  // 288
-    uint64_t unk290;  // 290
-    uint64_t unk298;  // 298
-    uint64_t unk2A0;  // 2A0
-    uint64_t unk2A8;  // 2A8
-    uint64_t unk2B0;  // 2B0
-    uint64_t unk2B8;  // 2B8
-    uint64_t unk2C0;  // 2C0
-    uint64_t unk2C8;  // 2C8
-    uint64_t unk2D0;  // 2D0
-    uint64_t unk2D8;  // 2D8
-    uint64_t unk2E0;  // 2E0
-    uint64_t unk2E8;  // 2E8
-    uint64_t unk2F0;  // 2F0
-    uint64_t unk2F8;  // 2F8
-    uint64_t unk300;  // 300
-    uint64_t unk308;  // 308
-    uint64_t unk310;  // 310
-    uint64_t unk318;  // 318
-    uint64_t unk320;  // 320
-    uint64_t unk328;  // 328
-    uint64_t unk330;  // 330
-    uint64_t unk338;  // 338
-    uint64_t unk340;  // 340
-    uint64_t unk348;  // 348
-    uint64_t unk350;  // 350
-    uint64_t unk358;  // 358
-    uint64_t unk360;  // 360
-    uint64_t unk368;  // 368
-    uint64_t unk370;  // 370
-    uint64_t unk378;  // 378
-    uint64_t unk380;  // 380
-    uint64_t unk388;  // 388
-    uint64_t unk390;  // 390
-    uint64_t unk398;  // 398
-    uint64_t unk3A0;  // 3A0
-    uint64_t unk3A8;  // 3A8
-    uint64_t unk3B0;  // 3B0
-    uint64_t unk3B8;  // 3B8
-    uint64_t unk3C0;  // 3C0
-    uint64_t unk3C8;  // 3C8
-    uint64_t unk3D0;  // 3D0
-    uint64_t unk3D8;  // 3D8
-    uint64_t unk3E0;  // 3E0
-    uint64_t unk3E8;  // 3E8
-    uint64_t unk3F0;  // 3F0
-    uint64_t unk3F8;  // 3F8
-    uint64_t unk400;  // 400
-    uint64_t unk408;  // 408
-    uint64_t unk410;  // 410
-    uint64_t unk418;  // 418
-    uint64_t unk420;  // 420
-    uint64_t unk428;  // 428
-    uint64_t unk430;  // 430
-    uint64_t unk438;  // 438
-    uint64_t unk440;  // 440
-    uint64_t unk448;  // 448
-    uint64_t unk450;  // 450
-    uint64_t unk458;  // 458
-    uint64_t unk460;  // 460
-    uint64_t unk468;  // 468
-    uint64_t unk470;  // 470
-    uint64_t unk478;  // 478
-    uint64_t unk480;  // 480
-    uint64_t unk488;  // 488
-    uint64_t unk490;  // 490
-    uint64_t unk498;  // 498
-    uint64_t unk4A0;  // 4A0
-    uint64_t unk4A8;  // 4A8
-    uint64_t unk4B0;  // 4B0
-    uint64_t unk4B8;  // 4B8
-    uint64_t unk4C0;  // 4C0
-    uint64_t unk4C8;  // 4C8
-    uint64_t unk4D0;  // 4D0
-    uint64_t unk4D8;  // 4D8
-    uint64_t unk4E0;  // 4E0
-    uint64_t unk4E8;  // 4E8
-    uint64_t unk4F0;  // 4F0
-    uint64_t unk4F8;  // 4F8
-    uint64_t unk500;  // 500
-    uint64_t unk508;  // 508
-    uint64_t unk510;  // 510
-    uint64_t unk518;  // 518
-    uint64_t unk520;  // 520
-    uint64_t unk528;  // 528
-    uint64_t unk530;  // 530
-    uint64_t unk538;  // 538
-    uint64_t unk540;  // 540
-    uint64_t unk548;  // 548
-    uint64_t unk550;  // 550
-    uint64_t unk558;  // 558
-    uint64_t unk560;  // 560
-    uint64_t unk568;  // 568
-    uint64_t unk570;  // 570
-    uint64_t unk578;  // 578
-    uint64_t unk580;  // 580
-    uint64_t unk588;  // 588
-    uint64_t unk590;  // 590
-    uint64_t unk598;  // 598
-    uint64_t unk5A0;  // 5A0
-    uint64_t unk5A8;  // 5A8
-    uint64_t unk5B0;  // 5B0
-    uint64_t unk5B8;  // 5B8
-    uint64_t unk5C0;  // 5C0
-    uint64_t unk5C8;  // 5C8
-    uint64_t unk5D0;  // 5D0
-    uint64_t unk5D8;  // 5D8
-    uint64_t unk5E0;  // 5E0
-    uint64_t unk5E8;  // 5E8
-    uint64_t unk5F0;  // 5F0
-    uint64_t unk5F8;  // 5F8
-    uint64_t unk600;  // 600
-    uint64_t unk608;  // 608
-    uint64_t unk610;  // 610
-    uint64_t unk618;  // 618
-    uint64_t unk620;  // 620
-    uint64_t unk628;  // 628
-    uint64_t unk630;  // 630
-    uint64_t unk638;  // 638
-    uint64_t unk640;  // 640
-    uint64_t unk648;  // 648
-    uint64_t unk650;  // 650
-    uint64_t unk658;  // 658
-    uint64_t unk660;  // 660
-    uint64_t unk668;  // 668
-    uint64_t unk670;  // 670
-    uint64_t unk678;  // 678
-    uint64_t unk680;  // 680
-    uint64_t unk688;  // 688
-    uint64_t unk690;  // 690
-    uint64_t unk698;  // 698
-    uint64_t unk6A0;  // 6A0
-    uint64_t unk6A8;  // 6A8
-    uint64_t unk6B0;  // 6B0
-    uint64_t unk6B8;  // 6B8
-    uint64_t unk6C0;  // 6C0
-    uint64_t unk6C8;  // 6C8
-    uint64_t unk6D0;  // 6D0
-    uint64_t unk6D8;  // 6D8
-    uint64_t unk6E0;  // 6E0
-    uint64_t unk6E8;  // 6E8
-    uint64_t unk6F0;  // 6F0
-    uint64_t unk6F8;  // 6F8
-    uint64_t unk700;  // 700
-    uint64_t unk708;  // 708
-    uint64_t unk710;  // 710
-    uint64_t unk718;  // 718
-    uint64_t unk720;  // 720
-    uint64_t unk728;  // 728
-    uint64_t unk730;  // 730
-    uint64_t unk738;  // 738
-    uint64_t unk740;  // 740
-    uint64_t unk748;  // 748
-    uint64_t unk750;  // 750
-    uint64_t unk758;  // 758
-    uint64_t unk760;  // 760
-    uint64_t unk768;  // 768
-    uint64_t unk770;  // 770
-    uint64_t unk778;  // 778
-    uint64_t unk780;  // 780
-    uint64_t unk788;  // 788
-    uint64_t unk790;  // 790
-    uint64_t unk798;  // 798
-    uint64_t unk7A0;  // 7A0
-    uint64_t unk7A8;  // 7A8
-    uint64_t unk7B0;  // 7B0
-    uint64_t unk7B8;  // 7B8
-    uint64_t unk7C0;  // 7C0
-    uint64_t unk7C8;  // 7C8
-    uint64_t unk7D0;  // 7D0
-    uint64_t unk7D8;  // 7D8
-    uint64_t unk7E0;  // 7E0
-    uint64_t unk7E8;  // 7E8
-    uint64_t unk7F0;  // 7F0
-    uint64_t unk7F8;  // 7F8
-    uint64_t unk800;  // 800
-    uint64_t unk808;  // 808
-    uint64_t unk810;  // 810
-    uint64_t unk818;  // 818
-    uint64_t unk820;  // 820
-    uint64_t unk828;  // 828
-    uint64_t unk830;  // 830
-    uint64_t unk838;  // 838
-    uint64_t unk840;  // 840
-    uint64_t unk848;  // 848
-    uint64_t unk850;  // 850
-    uint64_t unk858;  // 858
-    uint64_t unk860;  // 860
-    uint64_t unk868;  // 868
-    uint64_t unk870;  // 870
-    uint64_t unk878;  // 878
-    uint64_t unk880;  // 880
-    uint64_t unk888;  // 888
-    uint64_t unk890;  // 890
-    uint64_t unk898;  // 898
-    uint64_t unk8A0;  // 8A0
-    uint64_t unk8A8;  // 8A8
-    uint64_t unk8B0;  // 8B0
-    uint64_t unk8B8;  // 8B8
-    uint64_t unk8C0;  // 8C0
-    uint64_t unk8C8;  // 8C8
-    uint64_t unk8D0;  // 8D0
-    uint64_t unk8D8;  // 8D8
-    uint64_t unk8E0;  // 8E0
-    uint64_t unk8E8;  // 8E8
-    uint64_t unk8F0;  // 8F0
-    uint64_t unk8F8;  // 8F8
-    uint64_t unk900;  // 900
-    uint64_t unk908;  // 908
-    uint64_t unk910;  // 910
-    uint64_t unk918;  // 918
-    uint64_t unk920;  // 920
-    uint64_t unk928;  // 928
-    uint64_t unk930;  // 930
-    uint64_t unk938;  // 938
-    uint64_t unk940;  // 940
-    uint64_t unk948;  // 948
-    uint64_t unk950;  // 950
-    uint64_t unk958;  // 958
-    uint64_t unk960;  // 960
-    uint64_t unk968;  // 968
-    uint64_t unk970;  // 970
-    uint64_t unk978;  // 978
-    uint64_t unk980;  // 980
-    uint64_t unk988;  // 988
-    uint64_t unk990;  // 990
-    uint64_t unk998;  // 998
-    uint64_t unk9A0;  // 9A0
-    uint64_t unk9A8;  // 9A8
-    uint64_t unk9B0;  // 9B0
-    uint64_t unk9B8;  // 9B8
-    uint64_t unk9C0;  // 9C0
-    uint64_t unk9C8;  // 9C8
-    uint64_t unk9D0;  // 9D0
-    uint64_t unk9D8;  // 9D8
-    uint64_t unk9E0;  // 9E0
-    uint64_t unk9E8;  // 9E8
-    uint64_t unk9F0;  // 9F0
-    uint64_t unk9F8;  // 9F8
-    uint64_t unkA00;  // A00
-    uint64_t unkA08;  // A08
-    uint64_t unkA10;  // A10
-    uint64_t unkA18;  // A18
-    uint64_t unkA20;  // A20
-    uint64_t unkA28;  // A28
-    uint64_t unkA30;  // A30
-    uint64_t unkA38;  // A38
-    uint64_t unkA40;  // A40
-    uint64_t unkA48;  // A48
-    uint64_t unkA50;  // A50
-    uint64_t unkA58;  // A58
-    uint64_t unkA60;  // A60
-    uint64_t unkA68;  // A68
-    uint64_t unkA70;  // A70
-    uint64_t unkA78;  // A78
-    uint64_t unkA80;  // A80
-    uint64_t unkA88;  // A88
-    uint64_t unkA90;  // A90
-    uint64_t unkA98;  // A98
-    uint64_t unkAA0;  // AA0
-    uint64_t unkAA8;  // AA8
-    uint64_t unkAB0;  // AB0
-    uint64_t unkAB8;  // AB8
-    uint64_t unkAC0;  // AC0
-    uint64_t unkAC8;  // AC8
-    uint64_t unkAD0;  // AD0
-    uint64_t unkAD8;  // AD8
-    uint64_t unkAE0;  // AE0
-    uint64_t unkAE8;  // AE8
-    uint64_t unkAF0;  // AF0
-    uint64_t unkAF8;  // AF8
-    uint64_t unkB00;  // B00
-    uint64_t unkB08;  // B08
-    uint64_t unkB10;  // B10
-    uint64_t unkB18;  // B18
-    uint64_t unkB20;  // B20
-    uint64_t unkB28;  // B28
-    uint64_t unkB30;  // B30
-    uint64_t unkB38;  // B38
-    uint64_t unkB40;  // B40
-    uint64_t unkB48;  // B48
-    uint64_t unkB50;  // B50
-    uint64_t unkB58;  // B58
-    uint64_t unkB60;  // B60
-    uint64_t unkB68;  // B68
-    uint64_t unkB70;  // B70
-    uint64_t unkB78;  // B78
-    uint64_t unkB80;  // B80
-    uint64_t unkB88;  // B88
-    uint64_t unkB90;  // B90
-    uint64_t unkB98;  // B98
-    uint64_t unkBA0;  // BA0
-    uint64_t unkBA8;  // BA8
-    uint64_t unkBB0;  // BB0
-    uint64_t unkBB8;  // BB8
-    uint64_t unkBC0;  // BC0
-    uint64_t unkBC8;  // BC8
-    uint64_t unkBD0;  // BD0
-    uint64_t unkBD8;  // BD8
-    uint64_t unkBE0;  // BE0
-    uint64_t unkBE8;  // BE8
-    uint64_t unkBF0;  // BF0
-    uint64_t unkBF8;  // BF8
-    uint64_t unkC00;  // C00
-    uint64_t unkC08;  // C08
-    uint64_t unkC10;  // C10
-    uint64_t unkC18;  // C18
-    uint64_t unkC20;  // C20
-    uint64_t unkC28;  // C28
-    uint64_t unkC30;  // C30
-    uint64_t unkC38;  // C38
-    uint64_t unkC40;  // C40
-    uint64_t unkC48;  // C48
-    uint64_t unkC50;  // C50
-    uint64_t unkC58;  // C58
-    uint64_t unkC60;  // C60
-    uint64_t unkC68;  // C68
-    uint64_t unkC70;  // C70
-    uint64_t unkC78;  // C78
-    uint64_t unkC80;  // C80
-    uint64_t unkC88;  // C88
-    uint64_t unkC90;  // C90
-    uint64_t unkC98;  // C98
-    uint64_t unkCA0;  // CA0
-    uint64_t unkCA8;  // CA8
-    uint64_t unkCB0;  // CB0
-    uint64_t unkCB8;  // CB8
-    uint64_t unkCC0;  // CC0
-    uint64_t unkCC8;  // CC8
-    uint64_t unkCD0;  // CD0
-    uint64_t unkCD8;  // CD8
-    uint64_t unkCE0;  // CE0
-    uint64_t unkCE8;  // CE8
-    uint64_t unkCF0;  // CF0
-    uint64_t unkCF8;  // CF8
-    uint64_t unkD00;  // D00
-    uint64_t unkD08;  // D08
-    uint64_t unkD10;  // D10
-    uint64_t unkD18;  // D18
-    uint64_t unkD20;  // D20
-    uint64_t unkD28;  // D28
-    uint64_t unkD30;  // D30
-    uint64_t unkD38;  // D38
-    uint64_t unkD40;  // D40
-    uint64_t unkD48;  // D48
-    uint64_t unkD50;  // D50
-    uint64_t unkD58;  // D58
-    uint64_t unkD60;  // D60
-    uint64_t unkD68;  // D68
-    uint64_t unkD70;  // D70
-    uint64_t unkD78;  // D78
-    uint64_t unkD80;  // D80
-    uint64_t unkD88;  // D88
-    uint64_t unkD90;  // D90
-    uint64_t unkD98;  // D98
-    uint64_t unkDA0;  // DA0
-    uint64_t unkDA8;  // DA8
-    uint64_t unkDB0;  // DB0
-    uint64_t unkDB8;  // DB8
-    uint64_t unkDC0;  // DC0
-    uint64_t unkDC8;  // DC8
-    uint64_t unkDD0;  // DD0
-    uint64_t unkDD8;  // DD8
-    uint64_t unkDE0;  // DE0
-    uint64_t unkDE8;  // DE8
-    uint64_t unkDF0;  // DF0
-    uint64_t unkDF8;  // DF8
-    uint64_t unkE00;  // E00
-    Inner_140d2abc0 part;  // E08
-
-    void BSTLocklessQueue_ObjQueueBase_dtor();
-    void QueueWithOverflow_dtor_2();
-};
-
-void Object_140d2abc0::QueueWithOverflow_dtor_2()
-{
-    part.BSTObjectArena_dtor_5();
-    BSTLocklessQueue_ObjQueueBase_dtor();
-}
-}   // namespace f4m_140d2abc0
-
 // @f4 0x140d2ac40
 // QueueWithOverflow<NiPointer<BSTempEffect>,16>::~QueueWithOverflow<NiPointer<BSTempEffect>,16>
 namespace f4m_140d2ac50 {
@@ -4227,45 +2936,6 @@ void Owner::releaseAll()
     }
 }
 }   // namespace f4m_140d2ac50
-
-// @f4 0x140d2ad50
-// QueueWithOverflow<NiPointer<QueuedFile>,64>::~QueueWithOverflow<NiPointer<QueuedFile>,64>
-namespace f4m_140d2ad60 {
-// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
-inline long AtomicDecrement(volatile long* value)
-{
-    long count = _InterlockedDecrement(value);
-    return count;
-}
-
-
-class RefObject_140d2ad60 {
-public:
-    virtual ~RefObject_140d2ad60();
-    char pad[0x30 - 8];
-    long refCount;      // 0x30
-};
-
-struct Holder_140d2ad60 {
-    RefObject_140d2ad60* items[64];     // 0x000
-    char pad[0xe08 - 0x200];
-    char tail[8];                       // 0xe08
-};
-
-void BSTObjectArena_dtor_7(void* tail) throw();
-
-void QueueWithOverflow_dtor_3(Holder_140d2ad60* self)
-{
-    BSTObjectArena_dtor_7(self->tail);
-    RefObject_140d2ad60** p = self->items + 64;
-    for (int i = 63; i >= 0; --i) {
-        --p;
-        RefObject_140d2ad60* obj = *p;
-        if (obj && AtomicDecrement(&obj->refCount) == 0)
-            delete obj;
-    }
-}
-}   // namespace f4m_140d2ad60
 
 // @f4 0x140d2add0
 // `anonymous namespace'::TempEffectProcessPolicy<`anonymous namespace'::TempEffectQueuePolicy>::~TempEffectProcessPolicy<`anonymous namespace'::TempEffectQueuePolicy>
@@ -4371,54 +3041,6 @@ IDDQueueCollection::~IDDQueueCollection() throw()
 }
 }   // namespace f4m_140d2aed0
 
-// @f4 0x140d2b0c0
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
-namespace f4m_140d2b0d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CleanupQueue_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CleanupQueue_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    CleanupQueue_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d2b0d0
-
-// @f4 0x140d2b120
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
-namespace f4m_140d2b130 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CleanupQueue_dtor_5(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CleanupQueue_scalar_deleting_destructor_2(void* apArg1, int apArg2)
-{
-    CleanupQueue_dtor_5(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d2b130
-
 // @f4 0x140d2b180
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
 namespace f4m_140d2b190 {
@@ -4442,54 +3064,6 @@ void* CleanupQueue_scalar_deleting_destructor_3(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140d2b190
-
-// @f4 0x140d2b1e0
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
-namespace f4m_140d2b1f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CleanupQueue_dtor_2(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CleanupQueue_scalar_deleting_destructor_4(void* apArg1, int apArg2)
-{
-    CleanupQueue_dtor_2(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d2b1f0
-
-// @f4 0x140d2b240
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
-namespace f4m_140d2b250 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CleanupQueue_dtor_3(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CleanupQueue_scalar_deleting_destructor_5(void* apArg1, int apArg2)
-{
-    CleanupQueue_dtor_3(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d2b250
 
 // @f4 0x140d2b2a0
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::`scalar deleting destructor'
@@ -4538,30 +3112,6 @@ void* CleanupQueue_scalar_deleting_destructor_7(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140d2b310
-
-// @f4 0x140d2b360
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::`scalar deleting destructor'
-namespace f4m_140d2b370 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void CleanupQueue_dtor_4(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* CleanupQueue_scalar_deleting_destructor_8(void* apArg1, int apArg2)
-{
-    CleanupQueue_dtor_4(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d2b370
 
 // @f4 0x140d2b3c0
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::`scalar deleting dest
@@ -4659,55 +3209,6 @@ void* MuzzleFlash_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140d2b620
 
-// @f4 0x140d2b930
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
-namespace f4m_140d2b940 {
-// The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// src: reasoned name
-struct Owner {
-    char unknown000[0x80];
-    Member member;
-
-    void CleanupQueue_Add(void* arg);
-};
-
-void QueueWithOverflow_Push_7(Member* member, void* arg);
-
-// Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add(void* arg)
-{
-    uint32_t saved = etMemContextS;
-    etMemContextS = 0x56;
-    QueueWithOverflow_Push_7(&member, arg);
-    etMemContextS = saved;
-}
-}   // namespace f4m_140d2b940
-
-// @f4 0x140d2b980
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
-namespace f4m_140d2b990 {
-// CleanupQueue_Add_2: 69 bytes. Saves the thread-local memory context tag, sets it
-// to 0x73 for the duration of one call, then restores it.
-
-void QueueWithOverflow_Push_8(void* object, void* argument);
-extern __declspec(thread) int etMemContextS;
-
-void CleanupQueue_Add_2(char* object, void* argument)
-{
-    int previous = etMemContextS;
-    etMemContextS = 0x73;
-    QueueWithOverflow_Push_8(object + 0x80, argument);
-    etMemContextS = previous;
-}
-}   // namespace f4m_140d2b990
-
 // @f4 0x140d2b9d0
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
 namespace f4m_140d2b9e0 {
@@ -4738,68 +3239,6 @@ void Owner::CleanupQueue_Add_3(void* arg)
     etMemContextS = saved;
 }
 }   // namespace f4m_140d2b9e0
-
-// @f4 0x140d2ba20
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
-namespace f4m_140d2ba30 {
-// The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// src: reasoned name
-struct Owner {
-    char unknown000[0x80];
-    Member member;
-
-    void CleanupQueue_Add_4(void* arg);
-};
-
-void QueueWithOverflow_Push_5(Member* member, void* arg);
-
-// Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_4(void* arg)
-{
-    uint32_t saved = etMemContextS;
-    etMemContextS = 0x56;
-    QueueWithOverflow_Push_5(&member, arg);
-    etMemContextS = saved;
-}
-}   // namespace f4m_140d2ba30
-
-// @f4 0x140d2ba70
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
-namespace f4m_140d2ba80 {
-// The per-thread allocation context id.  src: reasoned name
-extern __declspec(thread) uint32_t etMemContextS;
-
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
-
-// src: reasoned name
-struct Owner {
-    char unknown000[0x80];
-    Member member;
-
-    void CleanupQueue_Add_5(void* arg);
-};
-
-void QueueWithOverflow_Push_9(Member* member, void* arg);
-
-// Forwards to the member with the thread context set to 0x56, restoring it afterwards.
-void Owner::CleanupQueue_Add_5(void* arg)
-{
-    uint32_t saved = etMemContextS;
-    etMemContextS = 0x56;
-    QueueWithOverflow_Push_9(&member, arg);
-    etMemContextS = saved;
-}
-}   // namespace f4m_140d2ba80
 
 // @f4 0x140d2bac0
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::Add   ideferreddeleter.h:541
@@ -4856,39 +3295,6 @@ void Owner::CleanupQueue_Add_7(void* arg)
 }
 }   // namespace f4m_140d2bb20
 
-// @f4 0x140d2bb60
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::Add   ideferreddeleter.h:541
-namespace f4m_140d2bb70 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-struct ScopedMemoryContext_140d2bb70
-{
-    explicit ScopedMemoryContext_140d2bb70(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_140d2bb70() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-struct Member_140d2bb70
-{
-    void QueueWithOverflow_Push_10(void* arg) throw();
-};
-
-struct Owner_140d2bb70
-{
-    void CleanupQueue_Add_8(void* arg) throw();
-
-    char pad00[0x80];
-    Member_140d2bb70 member;        // 0x80
-};
-
-void Owner_140d2bb70::CleanupQueue_Add_8(void* arg) throw()
-{
-    ScopedMemoryContext_140d2bb70 scope(0x56);
-    member.QueueWithOverflow_Push_10(arg);
-}
-}   // namespace f4m_140d2bb70
-
 // @f4 0x140d2bbb0
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::Add   ideferreddeleter.h:541
 namespace f4m_140d2bbc0 {
@@ -4937,39 +3343,6 @@ void Owner_140d2bc10::CleanupQueue_Add_10(void* arg)
     etMemContextS = saved;
 }
 }   // namespace f4m_140d2bc10
-
-// @f4 0x140d2cc30
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanNextItem   ideferreddeleter.h:634
-namespace f4m_140d2cc40 {
-extern "C" long _InterlockedDecrement(volatile long*);
-
-struct GraphManager
-{
-    volatile long refCount;        // 0x08 (compiler vptr at 0x00)
-    virtual void Destroy(int) = 0; // slot 0
-};
-struct Ptr { GraphManager* p; };
-struct Queue { bool QueueWithOverflow_Pop_5(Ptr& out); };
-struct CleanupQueue
-{
-    uint8_t pad[0x80];
-    Queue queue;                   // 0x80
-    bool CleanNextItem();
-};
-
-// src: PC_PDB_2019 0x140d2cc40
-bool CleanupQueue::CleanNextItem()
-{
-    Ptr out = {0};
-    bool result = this->queue.QueueWithOverflow_Pop_5(out);
-    if (out.p)
-    {
-        if (_InterlockedDecrement(&out.p->refCount) == 0)
-            out.p->Destroy(1);
-    }
-    return result;
-}
-}   // namespace f4m_140d2cc40
 
 // @f4 0x140d2cc80
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanNextItem   ideferreddeleter.h:634
@@ -5326,53 +3699,6 @@ bool MuzzleFlashCleanupQueue::CleanNextItem()
 }
 }   // namespace f4m_140d2ce40
 
-// @f4 0x140d2cea0
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanNextItem   ideferreddeleter.h:634
-namespace f4m_140d2ceb0 {
-struct Object_140d2ceb0;
-struct Object2_140d2ceb0;
-
-struct Object_140d2ceb0
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-struct Object2_140d2ceb0
-{
-    virtual void* unk0(int);
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-};
-
-struct Holder_140d2ceb0
-{
-    Object2_140d2ceb0* ptr;
-
-    void Release()
-    {
-        if (ptr != 0)
-        {
-            long count0 = _InterlockedDecrement((long*)&ptr->m30);
-            if (count0 == 0)
-                ptr->unk0(1);
-        }
-    }
-};
-
-
-unsigned char QueueWithOverflow_Pop_4(void*, void*);
-
-int CleanupQueue_CleanNextItem_3(Object_140d2ceb0* apArg1)
-{
-    Holder_140d2ceb0 tmp;
-    tmp.ptr = 0;
-    unsigned char result = QueueWithOverflow_Pop_4(&apArg1->m80, &tmp);
-    tmp.Release();
-    return result;
-}
-}   // namespace f4m_140d2ceb0
-
 // @f4 0x140d2cef0
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::CleanNextItem   ideferreddeleter.h:634
 namespace f4m_140d2cf00 {
@@ -5512,67 +3838,6 @@ bool PointerCleanupPolicy_CleanupItem(char* arg0, char* arg1)
     return true;
 }
 }   // namespace f4m_140d2d110
-
-// @f4 0x140d2d330
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::CleanupNow   ideferreddeleter.h:553
-namespace f4m_140d2d340 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-extern char DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-class Shared_FUN_1401bdc10
-{
-public:
-	~Shared_FUN_1401bdc10() throw();
-
-	static void operator delete(void* memory)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		((MemoryManager*)&DAT_1438cc980)->Deallocate(memory, false);
-	}
-
-	volatile long refCount;
-	char data[28];
-};
-
-struct Scope_140d2d340 {
-	uint32_t saved;
-	Scope_140d2d340() throw() : saved(etMemContextS) { etMemContextS = 0x56; }
-	~Scope_140d2d340() throw() { etMemContextS = saved; }
-};
-
-struct Handle_140d2d340
-{
-	Handle_140d2d340(const Handle_140d2d340& o) throw() : p(o.p)
-	{
-		if (p)
-			_InterlockedIncrement(&p->refCount);
-	}
-	~Handle_140d2d340() throw()
-	{
-		Shared_FUN_1401bdc10* s = p;
-		if (s && _InterlockedDecrement(&s->refCount) == 0)
-			delete s;
-	}
-	Shared_FUN_1401bdc10* p;
-};
-
-void CleanupQueue_CleanupNow_5(void* unused, Handle_140d2d340* src)
-{
-	Scope_140d2d340 scope;
-	Shared_FUN_1401bdc10* p = src->p;
-	if (p)
-	{
-		_InterlockedIncrement(&p->refCount);
-		if (_InterlockedDecrement(&p->refCount) == 0)
-			delete p;
-	}
-}
-}   // namespace f4m_140d2d340
 
 // @f4 0x140d2d420
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::CleanupNow   ideferreddeleter.h:553
@@ -6066,68 +4331,6 @@ void* CleanupQueue_GetName_10()
 }
 }   // namespace f4m_140d2ef30
 
-// @f4 0x140d2f270
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
-namespace f4m_140d2f280 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    bool CleanupQueue_HasItems() const;
-};
-
-// Whether anything is queued between head and tail, or the buffer is live.
-bool Owner::CleanupQueue_HasItems() const
-{
-    int h = head;
-    int t = tail;
-    int n = ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                       : (h & 0x7f) - (t & 0x7f) + 0x80);
-    bool any = n > 0;
-    if (!any)
-        any = base != 0;
-    if (any)
-        return true;
-    return false;
-}
-}   // namespace f4m_140d2f280
-
-// @f4 0x140d2f2b0
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
-namespace f4m_140d2f2c0 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    bool CleanupQueue_HasItems_2() const;
-};
-
-// Whether anything is queued between head and tail, or the buffer is live.
-bool Owner::CleanupQueue_HasItems_2() const
-{
-    int h = head;
-    int t = tail;
-    int n = ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                       : (h & 0x7f) - (t & 0x7f) + 0x80);
-    bool any = n > 0;
-    if (!any)
-        any = base != 0;
-    if (any)
-        return true;
-    return false;
-}
-}   // namespace f4m_140d2f2c0
-
 // @f4 0x140d2f2f0
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
 namespace f4m_140d2f300 {
@@ -6158,71 +4361,6 @@ bool Owner::CleanupQueue_HasItems_3() const
     return false;
 }
 }   // namespace f4m_140d2f300
-
-// @f4 0x140d2f330
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
-namespace f4m_140d2f340 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    bool CleanupQueue_HasItems_4() const;
-};
-
-// Whether anything is queued between head and tail, or the buffer is live.
-bool Owner::CleanupQueue_HasItems_4() const
-{
-    int h = head;
-    int t = tail;
-    int n = ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                       : (h & 0x7f) - (t & 0x7f) + 0x80);
-    bool any = n > 0;
-    if (!any)
-        any = base != 0;
-    if (any)
-        return true;
-    return false;
-}
-}   // namespace f4m_140d2f340
-
-// @f4 0x140d2f370
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
-namespace f4m_140d2f380 {
-// Object compared here.  src: reasoned name
-struct Obj {
-    char pad000[0x680];
-    int field680;       // +0x680
-    char pad684[0xfc];
-    int field780;       // +0x780
-    char pad784[0x734];
-    int fieldeb8;       // +0xeb8
-};
-
-// Reports whether the object's heading advanced or its flag is set.  src: reasoned name
-bool CleanupQueue_HasItems_5(Obj* self)
-{
-    int first = self->field780;
-    int second = self->field680;
-
-    int delta;
-    if ((first & 0x7f) >= (second & 0x7f))
-        delta = (first & 0x7f) - (second & 0x7f);
-    else
-        delta = (first & 0x7f) - (second & 0x7f) + 0x80;
-
-    bool result = delta > 0;
-    if (!result)
-        result = self->fieldeb8 != 0;
-    if (result)
-        return true;
-    return false;
-}
-}   // namespace f4m_140d2f380
 
 // @f4 0x140d2f3b0
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::HasItems   ideferreddeleter.h:586
@@ -6286,37 +4424,6 @@ bool MuzzleFlashCleanupQueue::HasPendingWork() const
     return false;
 }
 }   // namespace f4m_140d2f400
-
-// @f4 0x140d2f430
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::HasItems   ideferreddeleter.h:586
-namespace f4m_140d2f440 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    bool CleanupQueue_HasItems_7() const;
-};
-
-// Whether anything is queued between head and tail, or the buffer is live.
-bool Owner::CleanupQueue_HasItems_7() const
-{
-    int h = head;
-    int t = tail;
-    int n = ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                       : (h & 0x7f) - (t & 0x7f) + 0x80);
-    bool any = n > 0;
-    if (!any)
-        any = base != 0;
-    if (any)
-        return true;
-    return false;
-}
-}   // namespace f4m_140d2f440
 
 // @f4 0x140d2f470
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::HasItems   ideferreddeleter.h:586
@@ -6494,86 +4601,6 @@ extern "C" bool CleanupQueue_HasItems_8(const RingQueues2* self) {
 }
 }   // namespace f4m_140d2f500
 
-// @f4 0x140d2f570
-// DoNothingProcessPolicy<`anonymous namespace'::Actor3DQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f580 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems()
-{
-    return false;
-}
-}   // namespace f4m_140d2f580
-
-// @f4 0x140d2f580
-// DoNothingProcessPolicy<`anonymous namespace'::AnimationQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f590 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_2()
-{
-    return false;
-}
-}   // namespace f4m_140d2f590
-
-// @f4 0x140d2f590
-// DoNothingProcessPolicy<`anonymous namespace'::BaseObjectQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f5a0 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_3()
-{
-    return false;
-}
-}   // namespace f4m_140d2f5a0
-
-// @f4 0x140d2f5a0
-// DoNothingProcessPolicy<`anonymous namespace'::BipedAnimQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f5b0 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_4()
-{
-    return false;
-}
-}   // namespace f4m_140d2f5b0
-
-// @f4 0x140d2f5b0
-// DoNothingProcessPolicy<`anonymous namespace'::CloneReserverQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f5c0 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_5()
-{
-    return false;
-}
-}   // namespace f4m_140d2f5c0
-
-// @f4 0x140d2f5c0
-// DoNothingProcessPolicy<`anonymous namespace'::MovieResourceQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f5d0 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_6()
-{
-    return false;
-}
-}   // namespace f4m_140d2f5d0
-
-// @f4 0x140d2f5d0
-// DoNothingProcessPolicy<`anonymous namespace'::MuzzleFlashQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f5e0 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_7()
-{
-    return false;
-}
-}   // namespace f4m_140d2f5e0
-
-// @f4 0x140d2f5e0
-// DoNothingProcessPolicy<`anonymous namespace'::QueuedFileQueuePolicy>::HasItems   ideferreddeleter.h:410
-namespace f4m_140d2f5f0 {
-// Always false (a trivial override).
-bool DoNothingProcessPolicy_HasItems_8()
-{
-    return false;
-}
-}   // namespace f4m_140d2f5f0
-
 // @f4 0x140d2f5f0
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::ReferenceQueuePolicy>::HasItems   deferreddeleter.cpp:80
 namespace f4m_140d2f600 {
@@ -6606,40 +4633,6 @@ bool HasRingEntries4096WithPendingAt144B8(const int* fields) {
 }
 }   // namespace f4m_140d2f640
 
-// @f4 0x140d2f970
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d2f980 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d38;
-extern SingletonSource DAT_145a89e00;
-Singleton* CleanupQueue_ctor_4(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM()
-{
-    if (!DAT_145a73d38)
-        DAT_145a73d38 = CleanupQueue_ctor_4(&DAT_145a89e00);
-}
-}   // namespace f4m_140d2f980
-
-// @f4 0x140d2f9a0
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d2f9b0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d20;
-extern SingletonSource DAT_145a73e00;
-Singleton* CleanupQueue_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_2()
-{
-    if (!DAT_145a73d20)
-        DAT_145a73d20 = CleanupQueue_ctor(&DAT_145a73e00);
-}
-}   // namespace f4m_140d2f9b0
-
 // @f4 0x140d2f9d0
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitS   bstsingleton.h:184
 namespace f4m_140d2f9e0 {
@@ -6656,40 +4649,6 @@ void BSTSingletonSDM_InitSDM_3()
         DAT_145a73d28 = CleanupQueue_ctor_2(&DAT_145a74d80);
 }
 }   // namespace f4m_140d2f9e0
-
-// @f4 0x140d2fa00
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d2fa10 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d40;
-extern SingletonSource DAT_145a8ad80;
-Singleton* CleanupQueue_ctor_5(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_4()
-{
-    if (!DAT_145a73d40)
-        DAT_145a73d40 = CleanupQueue_ctor_5(&DAT_145a8ad80);
-}
-}   // namespace f4m_140d2fa10
-
-// @f4 0x140d2fa30
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d2fa40 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d58;
-extern SingletonSource DAT_145aa1a00;
-Singleton* CleanupQueue_ctor_8(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_5()
-{
-    if (!DAT_145a73d58)
-        DAT_145a73d58 = CleanupQueue_ctor_8(&DAT_145aa1a00);
-}
-}   // namespace f4m_140d2fa40
 
 // @f4 0x140d2fa60
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>,BSTSingletonSDMOpStatic   bstsingleton.h:184
@@ -6725,23 +4684,6 @@ void BSTSingletonSDM_InitSDM_7()
 }
 }   // namespace f4m_140d2faa0
 
-// @f4 0x140d2fac0
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d2fad0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d50;
-extern SingletonSource DAT_145aa0a80;
-Singleton* CleanupQueue_ctor_7(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_8()
-{
-    if (!DAT_145a73d50)
-        DAT_145a73d50 = CleanupQueue_ctor_7(&DAT_145aa0a80);
-}
-}   // namespace f4m_140d2fad0
-
 // @f4 0x140d2faf0
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>,BSTSin   bstsingleton.h:184
 namespace f4m_140d2fb00 {
@@ -6776,57 +4718,6 @@ void BSTSingletonSDM_InitSDM_10()
 }
 }   // namespace f4m_140d2fb30
 
-// @f4 0x140d2fb50
-// BSTSingletonSDM<`anonymous namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer>::InitSDM   bstsingleton.h:184
-namespace f4m_140d2fb60 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d18;
-extern SingletonSource DAT_145a73d70;
-Singleton* DDQueueCollection_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDM_InitSDM_11()
-{
-    if (!DAT_145a73d18)
-        DAT_145a73d18 = DDQueueCollection_ctor(&DAT_145a73d70);
-}
-}   // namespace f4m_140d2fb60
-
-// @f4 0x140d2fb80
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQ   bstsingleton.h:101
-namespace f4m_140d2fb90 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d38;
-extern SingletonSource DAT_145a89e00;
-Singleton* CleanupQueue_ctor_4(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM()
-{
-    if (!DAT_145a73d38)
-        DAT_145a73d38 = CleanupQueue_ctor_4(&DAT_145a89e00);
-}
-}   // namespace f4m_140d2fb90
-
-// @f4 0x140d2fbb0
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Cleanu   bstsingleton.h:101
-namespace f4m_140d2fbc0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d20;
-extern SingletonSource DAT_145a73e00;
-Singleton* CleanupQueue_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_2()
-{
-    if (!DAT_145a73d20)
-        DAT_145a73d20 = CleanupQueue_ctor(&DAT_145a73e00);
-}
-}   // namespace f4m_140d2fbc0
-
 // @f4 0x140d2fbe0
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpSta   bstsingleton.h:101
 namespace f4m_140d2fbf0 {
@@ -6843,40 +4734,6 @@ void BSTSingletonSDMBase_InitSDM_3()
         DAT_145a73d28 = CleanupQueue_ctor_2(&DAT_145a74d80);
 }
 }   // namespace f4m_140d2fbf0
-
-// @f4 0x140d2fc10
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Cleanu   bstsingleton.h:101
-namespace f4m_140d2fc20 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d40;
-extern SingletonSource DAT_145a8ad80;
-Singleton* CleanupQueue_ctor_5(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_4()
-{
-    if (!DAT_145a73d40)
-        DAT_145a73d40 = CleanupQueue_ctor_5(&DAT_145a8ad80);
-}
-}   // namespace f4m_140d2fc20
-
-// @f4 0x140d2fc40
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Cl   bstsingleton.h:101
-namespace f4m_140d2fc50 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d58;
-extern SingletonSource DAT_145aa1a00;
-Singleton* CleanupQueue_ctor_8(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_5()
-{
-    if (!DAT_145a73d58)
-        DAT_145a73d58 = CleanupQueue_ctor_8(&DAT_145aa1a00);
-}
-}   // namespace f4m_140d2fc50
 
 // @f4 0x140d2fc70
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>,BSTSin   bstsingleton.h:101
@@ -6911,23 +4768,6 @@ void BSTSingletonSDMBase_InitSDM_7()
         DAT_145a73d60 = CleanupQueue_ctor_9(&DAT_145aa2980);
 }
 }   // namespace f4m_140d2fcb0
-
-// @f4 0x140d2fcd0
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Clean   bstsingleton.h:101
-namespace f4m_140d2fce0 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d50;
-extern SingletonSource DAT_145aa0a80;
-Singleton* CleanupQueue_ctor_7(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_8()
-{
-    if (!DAT_145a73d50)
-        DAT_145a73d50 = CleanupQueue_ctor_7(&DAT_145aa0a80);
-}
-}   // namespace f4m_140d2fce0
 
 // @f4 0x140d2fd00
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostClea   bstsingleton.h:101
@@ -6964,73 +4804,6 @@ void BSTSingletonSDMBase_InitSDM_10()
 }
 }   // namespace f4m_140d2fd40
 
-// @f4 0x140d2fd60
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::DDQueueCollection> > >::InitSDM   bstsingleton.h:101
-namespace f4m_140d2fd70 {
-struct Singleton;
-struct SingletonSource;
-extern Singleton* DAT_145a73d18;
-extern SingletonSource DAT_145a73d70;
-Singleton* DDQueueCollection_ctor(SingletonSource* source);
-
-// Creates the global object on first use.
-void BSTSingletonSDMBase_InitSDM_11()
-{
-    if (!DAT_145a73d18)
-        DAT_145a73d18 = DDQueueCollection_ctor(&DAT_145a73d70);
-}
-}   // namespace f4m_140d2fd70
-
-// @f4 0x140d2fdc0
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
-namespace f4m_140d2fdd0 {
-// A ring buffer of 128 entries.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown684[0xfc];
-    uint32_t head;
-    char unknown784[0x734];
-    int base;
-
-    int CleanupQueue_ItemCount() const;
-};
-
-// The base plus the number of entries queued between tail and head.
-int Owner::CleanupQueue_ItemCount() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_140d2fdd0
-
-// @f4 0x140d2fdf0
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
-namespace f4m_140d2fe00 {
-// A ring buffer of 128 entries.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown684[0xfc];
-    uint32_t head;
-    char unknown784[0x734];
-    int base;
-
-    int CleanupQueue_ItemCount_2() const;
-};
-
-// The base plus the number of entries queued between tail and head.
-int Owner::CleanupQueue_ItemCount_2() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_140d2fe00
-
 // @f4 0x140d2fe20
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
 namespace f4m_140d2fe30 {
@@ -7055,61 +4828,6 @@ int Owner::CleanupQueue_ItemCount_3() const
                                             : (h & 0x7f) - (t & 0x7f) + 0x80);
 }
 }   // namespace f4m_140d2fe30
-
-// @f4 0x140d2fe50
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
-namespace f4m_140d2fe60 {
-struct Queue_140d2fe60
-{
-    char pad000[0x680];
-    volatile uint32_t readIndex;         // 0x680
-    char pad684[0xfc];
-    volatile uint32_t writeIndex;        // 0x780
-    char pad784[0xeb8 - 0x784];
-    int32_t extraCount;         // 0xeb8
-
-    int Count() const
-    {
-        int write = writeIndex & 0x7f;
-        int read = readIndex & 0x7f;
-        if (write >= read)
-            return write - read;
-        return write - read + 0x80;
-    }
-
-    int CleanupQueue_ItemCount_4();
-};
-
-int Queue_140d2fe60::CleanupQueue_ItemCount_4()
-{
-    return extraCount + Count();
-}
-}   // namespace f4m_140d2fe60
-
-// @f4 0x140d2fe80
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
-namespace f4m_140d2fe90 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    int CleanupQueue_ItemCount_5() const;
-};
-
-// The base plus the number of entries queued between head and tail.
-int Owner::CleanupQueue_ItemCount_5() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_140d2fe90
 
 // @f4 0x140d2feb0
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
@@ -7168,31 +4886,6 @@ int32_t CleanupQueue_ItemCount_7(const Q* q)
     return q->base + d;
 }
 }   // namespace f4m_140d2fef0
-
-// @f4 0x140d2ff10
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
-namespace f4m_140d2ff20 {
-// A 128-entry ring buffer.  src: reasoned name
-struct Owner {
-    char unknown000[0x680];
-    uint32_t tail;
-    char unknown_mid[0xfc];
-    uint32_t head;
-    char unknown_end[0x734];
-    int base;
-
-    int CleanupQueue_ItemCount_8() const;
-};
-
-// The base plus the number of entries queued between head and tail.
-int Owner::CleanupQueue_ItemCount_8() const
-{
-    int h = head;
-    int t = tail;
-    return base + ((h & 0x7f) >= (t & 0x7f) ? (h & 0x7f) - (t & 0x7f)
-                                            : (h & 0x7f) - (t & 0x7f) + 0x80);
-}
-}   // namespace f4m_140d2ff20
 
 // @f4 0x140d2ff40
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::ItemCount   ideferreddeleter.h:595
@@ -7435,62 +5128,6 @@ unsigned int TempEffectCleanupQueue::ItemCount() const
 }
 }   // namespace f4m_140d2ffc0
 
-// @f4 0x140d30020
-// DoNothingProcessPolicy<`anonymous namespace'::Actor3DQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30030 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount() { return 0; }
-}   // namespace f4m_140d30030
-
-// @f4 0x140d30030
-// DoNothingProcessPolicy<`anonymous namespace'::AnimationQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30040 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_2() { return 0; }
-}   // namespace f4m_140d30040
-
-// @f4 0x140d30040
-// DoNothingProcessPolicy<`anonymous namespace'::BaseObjectQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30050 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_3() { return 0; }
-}   // namespace f4m_140d30050
-
-// @f4 0x140d30050
-// DoNothingProcessPolicy<`anonymous namespace'::BipedAnimQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30060 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_4() { return 0; }
-}   // namespace f4m_140d30060
-
-// @f4 0x140d30060
-// DoNothingProcessPolicy<`anonymous namespace'::CloneReserverQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30070 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_5() { return 0; }
-}   // namespace f4m_140d30070
-
-// @f4 0x140d30070
-// DoNothingProcessPolicy<`anonymous namespace'::MovieResourceQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30080 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_6() { return 0; }
-}   // namespace f4m_140d30080
-
-// @f4 0x140d30080
-// DoNothingProcessPolicy<`anonymous namespace'::MuzzleFlashQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d30090 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_7() { return 0; }
-}   // namespace f4m_140d30090
-
-// @f4 0x140d30090
-// DoNothingProcessPolicy<`anonymous namespace'::QueuedFileQueuePolicy>::ItemCount   ideferreddeleter.h:414
-namespace f4m_140d300a0 {
-// Returns zero.
-int DoNothingProcessPolicy_ItemCount_8() { return 0; }
-}   // namespace f4m_140d300a0
-
 // @f4 0x140d300a0
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::ReferenceQueuePolicy>::ItemCount   deferreddeleter.cpp:87
 namespace f4m_140d300b0 {
@@ -7546,51 +5183,6 @@ extern "C" int32_t ProcessQueuePolicyBase_ItemCount_2(const Queue* self) {
 }
 }   // namespace f4m_140d300f0
 
-// @f4 0x140d30380
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d30390 {
-class SharedObjectForShutdown {
-public:
-    virtual void Destroy(bool releaseStorage);
-};
-extern SharedObjectForShutdown* DAT_145a73d38;
-
-// src: REASONED; Runs the virtual destructor and clears the static pointer.
-void BSTSingletonSDM_KillSDM() {
-    if (DAT_145a73d38) {
-        DAT_145a73d38->Destroy(false);
-        DAT_145a73d38 = nullptr;
-    }
-}
-}   // namespace f4m_140d30390
-
-// @f4 0x140d303b0
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d303c0 {
-// CleanupQueue<`anonymous_namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d20;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<CleanupQueue<`anonymous_namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>
-struct CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM::KillSDM()
-{
-    if (g_145a73d20) {
-        g_145a73d20->~CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d20 = nullptr;
-    }
-}
-}   // namespace f4m_140d303c0
-
 // @f4 0x140d303e0
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillS   bstsingleton.h:197
 namespace f4m_140d303f0 {
@@ -7617,60 +5209,6 @@ void CleanupQueueAnonymous_namespace_BaseObjectQueuePolicyA0x7edbdb15_FormPointe
     }
 }
 }   // namespace f4m_140d303f0
-
-// @f4 0x140d30410
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d30420 {
-// CleanupQueue<`anonymous_namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d40;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<CleanupQueue<`anonymous_namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>
-struct CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM::KillSDM()
-{
-    if (g_145a73d40) {
-        g_145a73d40->~CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d40 = nullptr;
-    }
-}
-}   // namespace f4m_140d30420
-
-// @f4 0x140d30440
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d30450 {
-// CleanupQueue<`anonymous_namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d58;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<CleanupQueue<`anonymous_namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>
-struct CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM::KillSDM()
-{
-    if (g_145a73d58) {
-        g_145a73d58->~CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d58 = nullptr;
-    }
-}
-}   // namespace f4m_140d30450
 
 // @f4 0x140d30470
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>,BSTSingletonSDMOpStatic   bstsingleton.h:197
@@ -7726,33 +5264,6 @@ void CleanupQueueAnonymous_namespace_MuzzleFlashQueuePolicyA0x7edbdb15_PointerCl
 }
 }   // namespace f4m_140d304b0
 
-// @f4 0x140d304d0
-// BSTSingletonSDM<CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d304e0 {
-// CleanupQueue<`anonymous_namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d50;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<CleanupQueue<`anonymous_namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer>
-struct CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDM::KillSDM()
-{
-    if (g_145a73d50) {
-        g_145a73d50->~CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d50 = nullptr;
-    }
-}
-}   // namespace f4m_140d304e0
-
 // @f4 0x140d30500
 // BSTSingletonSDM<CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>,BSTSin   bstsingleton.h:197
 namespace f4m_140d30510 {
@@ -7807,87 +5318,6 @@ void CleanupQueueAnonymous_namespace_TempEffectQueuePolicyDoNothingCleanupPolicy
 }
 }   // namespace f4m_140d30540
 
-// @f4 0x140d30560
-// BSTSingletonSDM<`anonymous namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer>::KillSDM   bstsingleton.h:197
-namespace f4m_140d30570 {
-// `anonymous_namespace'::DDQueueCollection: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_DDQueueCollection {
-public:
-    virtual ~Anonymous_namespace_DDQueueCollection();
-};
-
-extern Anonymous_namespace_DDQueueCollection* g_145a73d18;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDM<`anonymous_namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer>
-struct Anonymous_namespace_DDQueueCollectionSDM {
-    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_DDQueueCollectionSDM::KillSDM()
-{
-    if (g_145a73d18) {
-        g_145a73d18->~Anonymous_namespace_DDQueueCollection();
-        g_145a73d18 = nullptr;
-    }
-}
-}   // namespace f4m_140d30570
-
-// @f4 0x140d30590
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQ   bstsingleton.h:128
-namespace f4m_140d305a0 {
-// CleanupQueue<`anonymous_namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_Actor3DQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_Actor3DQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_Actor3DQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d38;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous_namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQueue<`anonymous_namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>>>>
-struct CleanupQueueAnonymous_namespace_Actor3DQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_Actor3DQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase::KillSDM()
-{
-    if (g_145a73d38) {
-        g_145a73d38->~CleanupQueueAnonymous_namespace_Actor3DQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d38 = nullptr;
-    }
-}
-}   // namespace f4m_140d305a0
-
-// @f4 0x140d305c0
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Cleanu   bstsingleton.h:128
-namespace f4m_140d305d0 {
-// CleanupQueue<`anonymous_namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d20;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous_namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQueue<`anonymous_namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>>>>
-struct CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase::KillSDM()
-{
-    if (g_145a73d20) {
-        g_145a73d20->~CleanupQueueAnonymous_namespace_AnimationQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d20 = nullptr;
-    }
-}
-}   // namespace f4m_140d305d0
-
 // @f4 0x140d305f0
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpSta   bstsingleton.h:128
 namespace f4m_140d30600 {
@@ -7914,60 +5344,6 @@ void CleanupQueueAnonymous_namespace_BaseObjectQueuePolicyA0x7edbdb15_FormPointe
     }
 }
 }   // namespace f4m_140d30600
-
-// @f4 0x140d30620
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Cleanu   bstsingleton.h:128
-namespace f4m_140d30630 {
-// CleanupQueue<`anonymous_namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d40;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous_namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQueue<`anonymous_namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>>>>
-struct CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase::KillSDM()
-{
-    if (g_145a73d40) {
-        g_145a73d40->~CleanupQueueAnonymous_namespace_BipedAnimQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d40 = nullptr;
-    }
-}
-}   // namespace f4m_140d30630
-
-// @f4 0x140d30650
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Cl   bstsingleton.h:128
-namespace f4m_140d30660 {
-// CleanupQueue<`anonymous_namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d58;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous_namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQueue<`anonymous_namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>>>>
-struct CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase::KillSDM()
-{
-    if (g_145a73d58) {
-        g_145a73d58->~CleanupQueueAnonymous_namespace_CloneReserverQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d58 = nullptr;
-    }
-}
-}   // namespace f4m_140d30660
 
 // @f4 0x140d30680
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>,BSTSin   bstsingleton.h:128
@@ -8023,33 +5399,6 @@ void CleanupQueueAnonymous_namespace_MuzzleFlashQueuePolicyA0x7edbdb15_PointerCl
 }
 }   // namespace f4m_140d306c0
 
-// @f4 0x140d306e0
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<Clean   bstsingleton.h:128
-namespace f4m_140d306f0 {
-// CleanupQueue<`anonymous_namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>: the singleton object (destroyed through its virtual destructor).
-class CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy {
-public:
-    virtual ~CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-};
-
-extern CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy* g_145a73d50;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous_namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>,BSTSingletonSDMOpStaticBuffer<CleanupQueue<`anonymous_namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>>>>
-struct CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicySDMBase::KillSDM()
-{
-    if (g_145a73d50) {
-        g_145a73d50->~CleanupQueueAnonymous_namespace_QueuedFileQueuePolicyDoNothingCleanupPolicyDoNothingProcessPolicyDoNothingPostCleanupPolicy();
-        g_145a73d50 = nullptr;
-    }
-}
-}   // namespace f4m_140d306f0
-
 // @f4 0x140d30710
 // BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostClea   bstsingleton.h:128
 namespace f4m_140d30720 {
@@ -8104,33 +5453,6 @@ void CleanupQueueAnonymous_namespace_TempEffectQueuePolicyDoNothingCleanupPolicy
 }
 }   // namespace f4m_140d30750
 
-// @f4 0x140d30770
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer<`anonymous namespace'::DDQueueCollection> > >::KillSDM   bstsingleton.h:128
-namespace f4m_140d30780 {
-// `anonymous_namespace'::DDQueueCollection: the singleton object (destroyed through its virtual destructor).
-class Anonymous_namespace_DDQueueCollection {
-public:
-    virtual ~Anonymous_namespace_DDQueueCollection();
-};
-
-extern Anonymous_namespace_DDQueueCollection* g_145a73d18;  // the singleton, constructed in a static buffer
-
-// BSTSingletonSDMBase<BSTSDMTraits<`anonymous_namespace'::DDQueueCollection,BSTSingletonSDMOpStaticBuffer<`anonymous_namespace'::DDQueueCollection>>>
-struct Anonymous_namespace_DDQueueCollectionSDMBase {
-    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
-    static void KillSDM();
-};
-
-// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
-void Anonymous_namespace_DDQueueCollectionSDMBase::KillSDM()
-{
-    if (g_145a73d18) {
-        g_145a73d18->~Anonymous_namespace_DDQueueCollection();
-        g_145a73d18 = nullptr;
-    }
-}
-}   // namespace f4m_140d30780
-
 // @f4 0x140d32590
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::ReferenceQueuePolicy>::PopProcessedItem   deferreddeleter.cpp:69
 namespace f4m_140d325a0 {
@@ -8155,30 +5477,6 @@ int ProcessQueuePolicyBase_PopProcessedItem(KeyHandler* handler, void* argument)
 }
 }   // namespace f4m_140d325a0
 
-// @f4 0x140d32680
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
-namespace f4m_140d32690 {
-extern __declspec(thread) volatile int etMemContextS;
-
-// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
-void CleanupQueue_PostCleanup()
-{
-    etMemContextS = etMemContextS;
-}
-}   // namespace f4m_140d32690
-
-// @f4 0x140d326a0
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
-namespace f4m_140d326b0 {
-extern __declspec(thread) volatile int etMemContextS;
-
-// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
-void CleanupQueue_PostCleanup_2()
-{
-    etMemContextS = etMemContextS;
-}
-}   // namespace f4m_140d326b0
-
 // @f4 0x140d326c0
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
 namespace f4m_140d326d0 {
@@ -8191,31 +5489,6 @@ void CleanupQueue_PostCleanup_3()
 }
 }   // namespace f4m_140d326d0
 
-// @f4 0x140d326e0
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
-namespace f4m_140d326f0 {
-extern __declspec(thread) volatile int etMemContextS;
-
-// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
-void CleanupQueue_PostCleanup_4()
-{
-    etMemContextS = etMemContextS;
-}
-}   // namespace f4m_140d326f0
-
-// @f4 0x140d32700
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
-namespace f4m_140d32710 {
-// Per-thread 32-bit slot of the animation cleanup queue. It is volatile, so
-// the read and the write-back below both stay in the generated code.
-extern __declspec(thread) volatile int32_t etMemContextS;
-
-void CleanupQueue_PostCleanup_5()
-{
-    etMemContextS = etMemContextS;
-}
-}   // namespace f4m_140d32710
-
 // @f4 0x140d32930
 // CleanupQueue<`anonymous namespace'::MuzzleFlashQueuePolicy,A0x7edbdb15::PointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
 namespace f4m_140d32940 {
@@ -8227,18 +5500,6 @@ void CleanupQueue_PostCleanup_6()
     etMemContextS = etMemContextS;
 }
 }   // namespace f4m_140d32940
-
-// @f4 0x140d32950
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
-namespace f4m_140d32960 {
-extern __declspec(thread) volatile int etMemContextS;
-
-// src: reasoned; touches the thread-local value (reads it and writes it back). Name unknown.
-void CleanupQueue_PostCleanup_7()
-{
-    etMemContextS = etMemContextS;
-}
-}   // namespace f4m_140d32960
 
 // @f4 0x140d32b60
 // CleanupQueue<`anonymous namespace'::TempEffectQueuePolicy,DoNothingCleanupPolicy,A0x7edbdb15::TempEffectProcessPolicy,DoNothingPostCleanupPolicy>::PostCleanup   ideferreddeleter.h:610
@@ -8475,118 +5736,6 @@ bool CleanupQueue_ProcessNextItem(Processor_140d32ec0* processor)
 }
 }   // namespace f4m_140d32ec0
 
-// @f4 0x140d33010
-// DoNothingProcessPolicy<`anonymous namespace'::Actor3DQueuePolicy>::ProcessNow   ideferreddeleter.h:398
-namespace f4m_140d33020 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_ProcessNow(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    if (value1 != value2) {
-        if (value2 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
-        }
-        *reinterpret_cast<char**>(arg2) = value2;
-        if (value1 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-            if (value4 == 0) {
-                char* value5 = *reinterpret_cast<char**>(value1);
-                (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-            }
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140d33020
-
-// @f4 0x140d33050
-// DoNothingProcessPolicy<`anonymous namespace'::AnimationQueuePolicy>::ProcessNow   ideferreddeleter.h:398
-namespace f4m_140d33060 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_ProcessNow_2(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    char* value2 = *reinterpret_cast<char**>(arg2);
-    if (value1 != value2) {
-        if (value1 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value1 + 0x8)));
-        }
-        *reinterpret_cast<char**>(arg2) = value1;
-        if (value2 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value2 + 0x8)));
-            if (value4 == 0) {
-                char* value5 = *reinterpret_cast<char**>(value2);
-                (*reinterpret_cast<void (***)(char*, uint32_t)>(value2))[0](value2, 1);
-            }
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140d33060
-
-// @f4 0x140d330a0
-// DoNothingProcessPolicy<`anonymous namespace'::BipedAnimQueuePolicy>::ProcessNow   ideferreddeleter.h:398
-namespace f4m_140d330b0 {
-void BSTSmartPointer_op_assign(void*, void*, void*);
-
-int DoNothingProcessPolicy_ProcessNow_3(void* apArg1, void* apArg2, void* apArg3)
-{
-    BSTSmartPointer_op_assign(apArg3, apArg2, apArg3);
-    return 0;
-}
-}   // namespace f4m_140d330b0
-
-// @f4 0x140d330c0
-// DoNothingProcessPolicy<`anonymous namespace'::CloneReserverQueuePolicy>::ProcessNow   ideferreddeleter.h:398
-namespace f4m_140d330d0 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_ProcessNow_4(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    if (value1 != value2) {
-        if (value2 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
-        }
-        *reinterpret_cast<char**>(arg2) = value2;
-        if (value1 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
-            if (value4 == 0) {
-                char* value5 = *reinterpret_cast<char**>(value1);
-                (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
-            }
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140d330d0
-
-// @f4 0x140d33130
-// DoNothingProcessPolicy<`anonymous namespace'::QueuedFileQueuePolicy>::ProcessNow   ideferreddeleter.h:398
-namespace f4m_140d33140 {
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t DoNothingProcessPolicy_ProcessNow_5(char* arg0, char* arg1, char* arg2)
-{
-    char* value1 = *reinterpret_cast<char**>(arg2);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    if (value1 != value2) {
-        if (value2 != 0) {
-            long value3 = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x30)));
-        }
-        *reinterpret_cast<char**>(arg2) = value2;
-        if (value1 != 0) {
-            long value4 = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x30)));
-            if (value4 == 0) {
-                char* value5 = *reinterpret_cast<char**>(value1);
-                (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
-            }
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140d33140
-
 // @f4 0x140d33170
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::ReferenceQueuePolicy>::ProcessNow   deferreddeleter.cpp:61
 namespace f4m_140d33180 {
@@ -8667,26 +5816,6 @@ bool CleanupQueue_PumpQueue(IGCQueue* self)
     return false;
 }
 }   // namespace f4m_140d33390
-
-// @f4 0x140d33410
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::PumpQueue   ideferreddeleter.h:567
-namespace f4m_140d33420 {
-// Per-thread mode word at .tls offset 0x9c0.  src: reasoned name
-extern "C" { extern __declspec(thread) int32_t etMemContextS; }
-
-// Runs the operation in the alternate mode.  src: reasoned name
-bool CleanupQueue_CleanNextItem_5(void* self);
-
-// Runs the operation with the mode word switched to 0x56.  src: reasoned name
-bool CleanupQueue_PumpQueue_2(void* self)
-{
-    int32_t saved = etMemContextS;
-    etMemContextS = 0x56;
-    bool result = CleanupQueue_CleanNextItem_5(self);
-    etMemContextS = saved;
-    return result != 0;
-}
-}   // namespace f4m_140d33420
 
 // @f4 0x140d334e0
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::PumpQueue   ideferreddeleter.h:567
@@ -8802,26 +5931,6 @@ bool QueuePostCleanupPolicy_Push_2()
 }
 }   // namespace f4m_140d33890
 
-// @f4 0x140d34620
-// CleanupQueue<`anonymous namespace'::Actor3DQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
-namespace f4m_140d34630 {
-// Reports the fixed block size of 64 bytes.
-int CleanupQueue_QueueSize()
-{
-    return 0x40;
-}
-}   // namespace f4m_140d34630
-
-// @f4 0x140d34630
-// CleanupQueue<`anonymous namespace'::AnimationQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
-namespace f4m_140d34640 {
-// Reports the fixed block size of 64 bytes.
-int CleanupQueue_QueueSize_2()
-{
-    return 0x40;
-}
-}   // namespace f4m_140d34640
-
 // @f4 0x140d34640
 // CleanupQueue<`anonymous namespace'::BaseObjectQueuePolicy,A0x7edbdb15::FormPointerCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
 namespace f4m_140d34650 {
@@ -8831,26 +5940,6 @@ int CleanupQueue_QueueSize_3()
     return 0x40;
 }
 }   // namespace f4m_140d34650
-
-// @f4 0x140d34650
-// CleanupQueue<`anonymous namespace'::BipedAnimQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
-namespace f4m_140d34660 {
-// src: reasoned — constant 0x40
-int CleanupQueue_QueueSize_4()
-{
-    return 0x40;
-}
-}   // namespace f4m_140d34660
-
-// @f4 0x140d34660
-// CleanupQueue<`anonymous namespace'::CloneReserverQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
-namespace f4m_140d34670 {
-// src: reasoned name - the queue's element capacity, a compile-time policy value.
-int CleanupQueue_QueueSize_5()
-{
-    return 0x40;
-}
-}   // namespace f4m_140d34670
 
 // @f4 0x140d34670
 // CleanupQueue<`anonymous namespace'::MovieResourceQueuePolicy,A0x7edbdb15::MovieResourceCleanupPolicy,DoNothingProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
@@ -8872,16 +5961,6 @@ int CleanupQueue_QueueSize_7()
 }
 }   // namespace f4m_140d34690
 
-// @f4 0x140d34690
-// CleanupQueue<`anonymous namespace'::QueuedFileQueuePolicy,DoNothingCleanupPolicy,DoNothingProcessPolicy,DoNothingPostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
-namespace f4m_140d346a0 {
-// src: reasoned name - the queue's element capacity, a compile-time policy value.
-int CleanupQueue_QueueSize_8()
-{
-    return 0x40;
-}
-}   // namespace f4m_140d346a0
-
 // @f4 0x140d346a0
 // CleanupQueue<`anonymous namespace'::ReferenceQueuePolicy,A0x7edbdb15::ReferenceHandleCleanupPolicy,A0x7edbdb15::ReferenceHandleProcessPolicy,A0x7edbdb15::QueuePostCleanupPolicy>::QueueSize   ideferreddeleter.h:603
 namespace f4m_140d346b0 {
@@ -8901,62 +5980,6 @@ int CleanupQueue_QueueSize_10()
     return 0x810;
 }
 }   // namespace f4m_140d346c0
-
-// @f4 0x140d346c0
-// DoNothingProcessPolicy<`anonymous namespace'::Actor3DQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d346d0 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize() { return 0; }
-}   // namespace f4m_140d346d0
-
-// @f4 0x140d346d0
-// DoNothingProcessPolicy<`anonymous namespace'::AnimationQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d346e0 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_2() { return 0; }
-}   // namespace f4m_140d346e0
-
-// @f4 0x140d346e0
-// DoNothingProcessPolicy<`anonymous namespace'::BaseObjectQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d346f0 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_3() { return 0; }
-}   // namespace f4m_140d346f0
-
-// @f4 0x140d346f0
-// DoNothingProcessPolicy<`anonymous namespace'::BipedAnimQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d34700 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_4() { return 0; }
-}   // namespace f4m_140d34700
-
-// @f4 0x140d34700
-// DoNothingProcessPolicy<`anonymous namespace'::CloneReserverQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d34710 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_5() { return 0; }
-}   // namespace f4m_140d34710
-
-// @f4 0x140d34710
-// DoNothingProcessPolicy<`anonymous namespace'::MovieResourceQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d34720 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_6() { return 0; }
-}   // namespace f4m_140d34720
-
-// @f4 0x140d34720
-// DoNothingProcessPolicy<`anonymous namespace'::MuzzleFlashQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d34730 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_7() { return 0; }
-}   // namespace f4m_140d34730
-
-// @f4 0x140d34730
-// DoNothingProcessPolicy<`anonymous namespace'::QueuedFileQueuePolicy>::QueueSize   ideferreddeleter.h:418
-namespace f4m_140d34740 {
-// Returns zero.
-int DoNothingProcessPolicy_QueueSize_8() { return 0; }
-}   // namespace f4m_140d34740
 
 // @f4 0x140d34740
 // `anonymous namespace'::ProcessQueuePolicyBase<`anonymous namespace'::ReferenceQueuePolicy>::QueueSize   deferreddeleter.cpp:94
@@ -9011,19 +6034,6 @@ void init_HandleManagerLock()
 }
 }   // namespace f4m_142a9f010
 
-// @f4 0x142a9f030
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142a9f040 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a9f040
-
 // @f4 0x142a9f040
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a9f050 {
@@ -9063,87 +6073,6 @@ void init_MaxKeyValue_6()
 }
 }   // namespace f4m_142a9f070
 
-// @f4 0x142a9f0c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a9f0d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9f0d0
-
-// @f4 0x142a9f150
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142a9f160 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142a9f160
-
-// @f4 0x142a9f170
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142a9f180 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9f180
-
-// @f4 0x142a9f190
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142a9f1a0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142a9f1a0
-
-// @f4 0x142a9f1b0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a9f1c0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145a73d04;
-extern float DAT_145a73d08;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145a73d04 = fBS2HkScaleSC_f;
-	DAT_145a73d08 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a9f1c0
-
-// @f4 0x142a9f1e0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a9f1f0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a73cf4;
-extern float DAT_145a73cf8;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a73cf4 = fHk2BSScaleSC;
-	DAT_145a73cf8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a9f1f0
-
 // @f4 0x142bd95a0
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
 namespace f4m_142bd95b0 {
@@ -9173,16 +6102,6 @@ void DestroyNiPtrArray_142bd95b0() {
     }
 }
 }   // namespace f4m_142bd95b0
-
-// @f4 0x142bd9620
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142bd9630 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bd9630
 
 // @f4 0x142bd9630
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

@@ -20,7 +20,6 @@
 "??_7BSResourceFaceGenBinaryFile@f4m_14066ac00@@6B@": "??_7BSResourceFaceGenBinaryFile@@6B@",
 "?BSFaceGenUtils_Read@f4m_14066acf0@@YA_NPEAUObject@1@PEAXII@Z": "?Read@BSFaceGenUtils@@YA_NAEAVNiBinaryStream@@PEAXII@Z",
 "?BSResourceFaceGenBinaryFile_readHeader@BSResourceFaceGenBinaryFile@f4m_14066a2a0@@UEAA_NPEAXII@Z": "?readHeader@BSResourceFaceGenBinaryFile@@UEAA_NPEAXII@Z",
-"?BSResourceFaceGenBinaryFile_valid@f4m_14066a390@@YA_NPEAUAttached12ed@1@@Z": "?valid@BSResourceFaceGenBinaryFile@@UEBA_NXZ",
 "?DAT_142cea4d8@f4m_14066aa40@@3PAPEAXA": "??_7FutBinaryFileC@@6B@",
 "?DAT_1438cc980@f4m_14066a990@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cc980@f4m_14066aa40@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

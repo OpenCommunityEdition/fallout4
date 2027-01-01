@@ -2,7 +2,6 @@
 "2": {
 "??0Interpolator_FUN_141c1f090@f4m_141c3a030@@QEAA@AEBT__m128@@@Z": "??0NiColorInterpolator@@QEAA@VNiColorA@@@Z",
 "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?CreateGuardedProperty_141c39d70@f4m_141c39d70@@YAPEAXPEAX0@Z": "?CreateClone@NiColorExtraDataController@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?Create_NiColorExtraDataController_141c39ea0@f4m_141c39ea0@@YAPEAXXZ": "?CreateObject@NiColorExtraDataController@@SAPEAVNiObject@@XZ",
 "?DAT_1438cc980@f4m_141c3a030@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c3a030@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

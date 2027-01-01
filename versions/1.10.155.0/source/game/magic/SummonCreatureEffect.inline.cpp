@@ -58,3 +58,8 @@ template SummonPlacementEffect * NiPointer<SummonPlacementEffect>::Acquire(Summo
 template BSTempEffect * ConcreteTempEffectFactory<SummonPlacementEffect, 11>::Create();
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (SummonCreatureEffect::*)() const, &SummonCreatureEffect::QSummonedCreature>;
 template void NiPointer<SummonPlacementEffect>::Release(SummonPlacementEffect *);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(BSPathing::CheckLineOfSightFilter *p) { p->BSPathing::CheckLineOfSightFilter::~CheckLineOfSightFilter(); }
+#pragma inline_depth()

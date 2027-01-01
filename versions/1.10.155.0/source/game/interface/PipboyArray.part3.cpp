@@ -41,40 +41,6 @@ extern "C" void PipboyArray_RemoveElement(Cls_140c04270* self, uint32_t index)
 }
 }   // namespace f4m_140c04270
 
-// @f4 0x140c042f0
-// PipboyArray::Clear   pipboyarray.cpp:86
-namespace f4m_140c04300 {
-extern "C" int PipboyValue_GetId(void* self);
-extern "C" void PipboyArray_RecordRemovedElement(void* self, int value);
-
-struct Cls_140c04300 {
-    uint8_t unk00[0x18];
-    void** data;
-    uint8_t unk20[8];
-    uint32_t count;
-};
-
-extern "C" void PipboyArray_Clear(Cls_140c04300* self)
-{
-    uint32_t i = 0;
-    if (self->count > 0) {
-        do {
-            void* item = self->data[i];
-            int v = PipboyValue_GetId(item);
-            PipboyArray_RecordRemovedElement(self, v);
-            if (item != nullptr) {
-                void** vtbl = *reinterpret_cast<void***>(item);
-                reinterpret_cast<void(*)(void*, int)>(vtbl[0])(item, 1);
-            }
-            ++i;
-        } while (i < self->count);
-    }
-    if (self->data != nullptr) {
-        self->count = 0;
-    }
-}
-}   // namespace f4m_140c04300
-
 // @f4 0x140c04370
 // PipboyArray::ClearDirtyToGame   pipboyarray.cpp:119
 namespace f4m_140c04380 {
@@ -107,47 +73,6 @@ void PipboyArray_ClearDirtyToGame(TaskQueue_140c04380* queue)
     }
 }
 }   // namespace f4m_140c04380
-
-// @f4 0x140c043c0
-// PipboyArray::Serialize   pipboyarray.cpp:134
-namespace f4m_140c043d0 {
-struct Source_140c043d0 {
-    uint8_t unk00[0x18];
-    void** items;
-    uint8_t unk20[8];
-    uint32_t count;
-};
-
-struct Unknown_140c043d0 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* out);
-};
-
-void Json_Value_ctor(void* out, uint32_t index);
-void* Json_Value_ctor_2(void* out, void* out2);
-void* Json_Value_op_at(void* array, uint32_t index);
-void Json_Value_op_assign(void* array, void* value);
-void Json_Value_dtor(void* out);
-
-void PipboyArray_Serialize(Source_140c043d0* source, void* output)
-{
-    char parsed[0x28];
-    char other[0x28];
-
-    for (uint32_t i = 0; i < source->count; ++i)
-    {
-        Json_Value_ctor(parsed, 0);
-
-        Unknown_140c043d0* item = (Unknown_140c043d0*)source->items[i];
-        item->unk10(parsed);
-
-        void* value = Json_Value_ctor_2(other, parsed);
-        Json_Value_op_assign(Json_Value_op_at(output, i), value);
-        Json_Value_dtor(parsed);
-    }
-}
-}   // namespace f4m_140c043d0
 
 // @f4 0x140c04460
 // PipboyArray::SerializeChanges   pipboyarray.cpp:147

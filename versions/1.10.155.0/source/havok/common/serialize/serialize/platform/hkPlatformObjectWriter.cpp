@@ -9,6 +9,12 @@
 
 hkPlatformObjectWriter::Cache::Cache() {}
 
+hkPlatformObjectWriter::~hkPlatformObjectWriter() {
+    m_copier->removeReference();
+    if (m_cache)
+        m_cache->removeReference();
+}
+
 hkResult hkPlatformObjectWriter::writeRaw(hkStreamWriter *apStreamWriter, const void *apBuffer, int aiValue) {
     return hkResult(static_cast<hkResultEnum>(apStreamWriter->write(apBuffer, aiValue) != aiValue));
 }

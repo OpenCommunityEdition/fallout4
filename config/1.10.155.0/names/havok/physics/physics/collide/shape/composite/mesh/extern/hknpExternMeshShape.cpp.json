@@ -1,11 +1,4 @@
 {
-"2": {
-"??0hknpCompositeShape@f4m_141e253e0@@QEAA@XZ": "??0hknpCompositeShape@@QEAA@XZ",
-"??0hknpExternMeshShape@f4m_141e253e0@@QEAA@PEBVhknpExternMeshShapeGeometry@1@_NM@Z": "??0hknpExternMeshShape@@QEAA@PEBVhknpExternMeshShapeGeometry@@_NM@Z",
-"??_7hknpExternMeshShape@f4m_141e253e0@@6B@": "??_7hknpExternMeshShape@@6B@",
-"?buildBoundingVolume@hknpExternMeshShape@f4m_141e253e0@@SAPEAUhknpExternMeshShapeData@2@PEBVhknpExternMeshShapeGeometry@2@_NMPEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z": "?buildBoundingVolume@hknpExternMeshShape@@SAPEAUhknpExternMeshShapeData@@PEBVhknpExternMeshShapeGeometry@@_NMPEAV?$hkArray@HUhkContainerHeapAllocator@@@@@Z",
-"?init@hknpExternMeshShape@f4m_141e253e0@@IEAAXPEBVhknpExternMeshShapeGeometry@2@PEBUhknpExternMeshShapeData@2@@Z": "?init@hknpExternMeshShape@@IEAAXPEBVhknpExternMeshShapeGeometry@@PEBUhknpExternMeshShapeData@@@Z"
-},
 "3": {
 "?getLeafShapes@hknpExternMeshShape@f4m_141e25680@@UEBAHPEBIHPEAUhknpShapeCollector@2@@Z": "?getLeafShapes@hknpExternMeshShape@@UEBAHPEBIHPEAUhknpShapeCollector@@@Z"
 },
@@ -25,7 +18,6 @@
 "?hknpExternMeshShape_getMutationSignals@f4m_141e25510@@YAPEAUObject2_141e25510@1@PEAX@Z": "?getMutationSignals@hknpExternMeshShape@@UEAAPEAVhknpShapeSignals@@XZ",
 "?hknpShape_dtor@f4m_141e25510@@YAXPEAX@Z": "??1hknpShape@@UEAA@XZ",
 "?hknpSparseCompactMap_dtor@f4m_141e25510@@YAXPEAX@Z": "??1?$hknpSparseCompactMap@G@@QEAA@XZ",
-"?init@hknpExternMeshShape@f4m_141e25980@@IEAAXPEBVhknpExternMeshShapeGeometry@2@PEBUhknpExternMeshShapeData@2@@Z": "?init@hknpExternMeshShape@@IEAAXPEBVhknpExternMeshShapeGeometry@@PEBUhknpExternMeshShapeData@@@Z",
 "?isEmpty@hknpExternMeshShape@f4m_141e25600@@QEBA_NXZ": "?isEmpty@hknpExternMeshShape@@QEBA_NXZ"
 }
 }

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace hkcdDynamicTree { struct __declspec(dllexport) AnisotropicMetric; }
 struct __declspec(dllexport) hknpDynamicCompoundShapeData;
+class __declspec(dllexport) hknpShapeUtil;
 namespace hkcdDynamicTree { struct __declspec(dllexport) Codec32; }
 class __declspec(dllexport) hknpCompoundShape;
 class __declspec(dllexport) hkAabb;
@@ -18,6 +19,7 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/common/base/container/localarray/hklocalarray.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -47,12 +49,17 @@ class __declspec(dllexport) hkIntVector;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/dynamic/hknpdynamiccompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
+#include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapeutil.h"
+#include "havok/source/physics/physics/hknptypes.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -175,6 +182,7 @@ template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfGetFront
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfGetFront<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPointsToConvexQuery<0>>>::Default::call<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPointsToConvexQuery<0>> &, int, hknpDynamicCompoundShapeTree const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfGetFront<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>>>::Default::call<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::RayCastWrapperExternal<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>> &, int, hknpDynamicCompoundShapeTree const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext &);
 template void hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::IfGetFront<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>>>::Default::call<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::VisibilityWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>> &, int, hknpDynamicCompoundShapeTree const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext &);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::castRayImpl<0>(hknpCollisionQueryContext *, hknpRayCastQuery const &, hknpDynamicCompoundShape const &, hknpShapeQueryInfo const &, hknpQueryFilterData const &, hknpCollisionQueryCollector *);
 template void hkArrayUtil::construct<hkcdDynamicTree::Codec32>(hkcdDynamicTree::Codec32 *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin *, int, hkTrait::TraitBool<0>);
@@ -188,14 +196,18 @@ template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::Ba
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPointsToConvexQuery<0>>::filterNode<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>>::filterNode<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::BaseWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ShapeCast<0>>::filterNode<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::getClosestPointsImpl<0>(hknpCollisionQueryContext *, hknpClosestPointsQuery const &, hknpShapeQueryInfo const &, hknpDynamicCompoundShape const &, hknpQueryFilterData const &, hknpShapeQueryInfo const &, hkTransformf const &, bool, hknpCollisionQueryCollector *);
 template hkVector4f const & hkVector4f::getConstant<34>();
 template unsigned short * hkAllocateStack<unsigned short>(int, char const *);
 template void hkDeallocateStack<unsigned short>(unsigned short *, int);
+template void hknpCompoundShapeAabbOverlapsProcessInstance<hkArray<unsigned int, hkContainerHeapAllocator>>(hknpCompoundShape const *, hknpShape const *, int, hknpShapeInstance const &, hknpShapeKeyMask const *, hknpCompoundShapeAabbOverlapsProcessInstanceData *, hkAabb *__restrict, hkArray<unsigned int, hkContainerHeapAllocator> *);
 template hkSimdFloat32 const hkVector4f::lengthInverse<3, (hkMathAccuracyMode)1, (hkMathNegSqrtMode)0>() const;
 template void hkMemUtil::memCpyOneAligned<2, 2>(void *, void const *);
 template void hkcdDynamicTree::AnisotropicMetric::metricInitialize<hkAabb>(hkAabb const &, hkcdDynamicTree::AnisotropicMetric::MetricData &) const;
 template void hkVector4f::normalize<3, (hkMathAccuracyMode)1, (hkMathNegSqrtMode)0>();
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbCastWrapperExternal<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ShapeCast<0>>::processNode<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
+template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hkArray<unsigned int, hkContainerHeapAllocator>>>::processNode<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &);
+template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNearMissAabbWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hknpCollisionQueryCollector>>::processNode<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &);
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hkArray<unsigned int, hkContainerHeapAllocator>>>::processNode<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::AabbOverlapsNoEarlyExitWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hknpCollisionQueryCollector>>::processNode<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
 template unsigned int hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic, 64, 0>::ClosestFromAabbWrapper<hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPointsToConvexQuery<0>>::processNode<hknpDynamicCompoundShapeTree, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
@@ -239,6 +251,7 @@ template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::Sorte
 template hkcdDynamicTree::DefaultDynamicStorage<hkcdDynamicTree::Codec32>::~DefaultDynamicStorage();
 template hkcdTreeQueriesStacks::Dynamic<64, unsigned short>::~Dynamic();
 template hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::Codec32>::~DynamicStorage();
+template hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>::~RayCast();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::~Tree();
 template hkArray<hkcdDynamicTree::Codec32, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext, hkContainerHeapAllocator>::~hkArray();
@@ -253,6 +266,7 @@ template hkInplaceArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>
 template hkLocalArray<unsigned short>::~hkLocalArray();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::~SAHBin();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask::~SAHTask();
+template hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::~ScaleAndTransformCollector();
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::operator delete(void *, unsigned __int64);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask::operator delete(void *, unsigned __int64);
 template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::operator delete(void *, unsigned __int64);
@@ -281,6 +295,7 @@ template hkResult hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStor
 template hkResult hkArrayBase<hkcdDynamicTree::Codec32>::_reserveExactly(hkMemoryAllocator &, int);
 template void hkArrayBase<unsigned short>::_setSize(hkMemoryAllocator &, int, unsigned short const &);
 template hkResult hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin>::_trySetSize(hkMemoryAllocator &, int);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::addHit(hknpCollisionResult const &);
 template unsigned short hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::Codec32>::allocateNode();
 template unsigned short & hkArrayBase<unsigned short>::back();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext & hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>::back();
@@ -313,13 +328,19 @@ template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask * hkA
 template unsigned short & hkArray<unsigned short, hkContainerHeapAllocator>::expandOne();
 template hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext & hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext, hkContainerHeapAllocator>::expandOne();
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::fetchChildren(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext *, bool) const;
+template unsigned int hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::Accessor<0>::filterNode(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &) const;
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hkArray<unsigned int, hkContainerHeapAllocator>>::finalize();
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hknpCollisionQueryCollector>::finalize();
 template int hkArrayBase<hkcdDynamicTree::Codec32>::getCapacity() const;
 template int hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>::getCapacity() const;
 template int hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin>::getCapacity() const;
 template int hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask>::getCapacity() const;
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::getDomain(hkAabb &) const;
+template hkSimdFloat32 hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>::getFraction() const;
+template hkSimdFloat32 hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ShapeCast<0>::getFraction() const;
 template hknpCollisionResult const * hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::getHits() const;
 template unsigned short hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::getIndex(hkcdDynamicTree::Codec32 const *) const;
+template hknpShapeInstance const & hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::Accessor<0>::getInstance(int, signed char *) const;
 template hknpShapeKeyMask const * hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::Accessor<0>::getInstanceMask(int) const;
 template hkcdDynamicTree::Codec32 * hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::getNode(unsigned short);
 template hkcdDynamicTree::Codec32 const * hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::getNode(unsigned short, bool) const;
@@ -333,8 +354,15 @@ template int hkcdTreeQueriesStacks::Dynamic<64, unsigned short>::getSize() const
 template int hkArrayBase<hkcdDynamicTree::Codec32>::getSize() const;
 template int hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext>::getSize() const;
 template int hkArrayBase<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask>::getSize() const;
+template bool hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::hasHit() const;
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHTask::init(unsigned short, int);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::init(hkTransformf const *, hkVector4f const &, hkVector4f const &, hknpCollisionQueryCollector *);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hkArray<unsigned int, hkContainerHeapAllocator>>::initialize(hknpCollisionQueryContext *, hknpAabbQuery const &, hknpShapeQueryInfo const &, hknpDynamicCompoundShape const &, hknpShapeQueryInfo const &, hknpQueryFilterData const &, hkArray<unsigned int, hkContainerHeapAllocator> *);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::AabbOverlaps<0, hknpCollisionQueryCollector>::initialize(hknpCollisionQueryContext *, hknpAabbQuery const &, hknpShapeQueryInfo const &, hknpDynamicCompoundShape const &, hknpShapeQueryInfo const &, hknpQueryFilterData const &, hknpCollisionQueryCollector *);
 template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::Accessor<0>::initialize(hknpDynamicCompoundShape const *, hknpShapeKeyMask const *);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ClosestPointsToConvexQuery<0>::initialize(hknpCollisionQueryContext *, hknpClosestPointsQuery const &, hknpShapeQueryInfo const &, hknpDynamicCompoundShape const &, hknpQueryFilterData const &, hknpShapeQueryInfo const &, hkTransformf const &, bool, hknpCollisionQueryCollector *);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::RayCast<0>::initialize(hknpCollisionQueryContext *, hknpRayCastQuery const &, hknpDynamicCompoundShape const &, hknpShapeQueryInfo const &, hknpQueryFilterData const &, hknpCollisionQueryCollector *);
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ShapeCast<0>::initialize(hknpCollisionQueryContext *, hknpShapeCastQuery const &, hknpShapeQueryInfo const &, hknpDynamicCompoundShape const &, hknpQueryFilterData const &, hknpShapeQueryInfo const &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::initializeRootContext(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext &, bool) const;
 template int hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::internalIndex(unsigned short, unsigned short) const;
 template unsigned short hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::internalRemove(unsigned short, hkAabb const &);
@@ -358,6 +386,7 @@ template hkResult hkArray<hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage1
 template hkResult hkArray<hkcdDynamicTree::Codec32, hkContainerHeapAllocator>::reserveExactly(int);
 template hkResult hkcdDynamicTree::DynamicStorage<0, hkcdDynamicTree::AnisotropicMetric, hkcdDynamicTree::Codec32>::reserveLeaves(int);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::SAHBin::reset();
+template void hknpCompoundShapeInternals<hknpDynamicCompoundShapeInternals>::ScaleAndTransformCollector::reset();
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::setContextFromSlot(unsigned short const &, hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext &, bool) const;
 template void hkArray<unsigned short, hkContainerHeapAllocator>::setSize(int, unsigned short const &);
 template void hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::setSlotFromContext(hkcdDynamicTree::Tree<hkcdDynamicTree::DynamicStorage16>::NodeContext const &, unsigned short &) const;

@@ -22,48 +22,6 @@ void ConsoleLog_PrintLine(void* target, const char* format, ...)
 }
 }   // namespace f4m_141262e90
 
-// @f4 0x141262eb0
-// ConsoleLog::Print   consolelog.cpp:124
-namespace f4m_141262ec0 {
-extern "C" __declspec(dllimport) int vsprintf(char* buffer, const char* format, va_list arguments);
-
-struct Log;
-
-extern __declspec(thread) int32_t etMemContextS;
-void ConsoleLog_AddString(Log* log, const char* text);
-
-struct AllocationScope
-{
-    int32_t previous;
-
-    void Enter(int32_t context)
-    {
-        previous = etMemContextS;
-        etMemContextS = context;
-    }
-
-    void Leave()
-    {
-        etMemContextS = previous;
-    }
-};
-
-void ConsoleLog_Print(Log* log, const char* format, va_list arguments)
-{
-    AllocationScope scope;
-    scope.Enter(0x42);
-    char message[4096];
-    int count = vsprintf(message, format, arguments);
-    if (count > 0)
-    {
-        message[count] = '\n';
-        message[count + 1] = '\0';
-        ConsoleLog_AddString(log, message);
-    }
-    scope.Leave();
-}
-}   // namespace f4m_141262ec0
-
 // @f4 0x142ac7680
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142ac7690 {

@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatPathUtilities.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) BSPathingStart;
 class __declspec(dllexport) CombatApproachTargetPathController;
 class __declspec(dllexport) CombatPathDestinationFollowActor;
 class __declspec(dllexport) CombatPathDestinationLocations;
 class __declspec(dllexport) CombatPathDestinationRefs;
 class __declspec(dllexport) CombatPathingGoalPolicyFollow;
+class __declspec(dllexport) CombatPathingRequestAdapter;
 class __declspec(dllexport) CombatPathingSolution;
 class __declspec(dllexport) CombatPathingTweener;
 class __declspec(dllexport) BSPathingSolution;
@@ -20,17 +22,27 @@ class __declspec(dllexport) CombatPathRequestStraightPath;
 class __declspec(dllexport) CombatPathRequestWeightedMultiGoal;
 namespace CombatMathUtilities { class __declspec(dllexport) LineSegment; }
 class __declspec(dllexport) CombatFollowTargetPathController;
-class __declspec(dllexport) BSPathingStart;
 class __declspec(dllexport) CombatAimController;
 #ifdef BETAVERSION
 class __declspec(dllexport) CombatPathRequestRotatePath;
 #endif
 
+#include <new>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
@@ -41,7 +53,10 @@ class __declspec(dllexport) CombatPathRequestRotatePath;
 #include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessage.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -58,8 +73,10 @@ class __declspec(dllexport) CombatPathRequestRotatePath;
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatpathingrequestgeneric.h"
 #include "game/ai/combat/combatpathutilities.h"
+#include "game/ai/combat/combatpathutilities.inl"
 #include "game/ai/combat/combatpathutilities.local.h"
 #include "game/ai/combat/combatsharedpath.h"
+#include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
@@ -73,6 +90,9 @@ class __declspec(dllexport) CombatPathRequestRotatePath;
 #include "shared/pathfinding/searches/pathingrequestflyorbit.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatcoverutilities.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -87,6 +107,7 @@ template BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCoun
 template BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<CombatPathingRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::Add<unsigned int, float, NiPoint3>(unsigned int, float, NiPoint3);
+template unsigned int BSTArray<BSPathingStart, BSScrapArrayAllocator>::Add<BSPathingLocation>(BSPathingLocation);
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::Add<BSPathingLocation, unsigned char>(BSPathingLocation, unsigned char);
 template float CombatUtilities::CalculateDistance<CombatHandlePtr<Actor>, CombatHandlePtr<Actor>>(CombatHandlePtr<Actor> const &, CombatHandlePtr<Actor> const &);
 template bool CombatUtilities::CheckDistanceCloser<NiPoint3, NiPoint3, NiPoint3>(NiPoint3 const &, NiPoint3 const &, NiPoint3 const &);
@@ -95,6 +116,7 @@ template void BSTArray<BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerH
 template void BSTArray<BSTTuple<BGSWorldLocation, float>, BSTArrayHeapAllocator>::ConstructItems<BSTTuple<BGSWorldLocation, float> const &>(unsigned int, unsigned int, BSTTuple<BGSWorldLocation, float> const &);
 template void BSTArray<BSTTuple<NiPoint3, float>, BSScrapArrayAllocator>::ConstructItems<BSTTuple<NiPoint3, float> const &>(unsigned int, unsigned int, BSTTuple<NiPoint3, float> const &);
 template void BSTArray<BSTTuple3<unsigned int, float, NiPoint3>, BSTArrayHeapAllocator>::ConstructItems<unsigned int, float, NiPoint3>(unsigned int, unsigned int, unsigned int, float, NiPoint3);
+template void BSTArray<BSPathingStart, BSScrapArrayAllocator>::ConstructItems<BSPathingLocation>(unsigned int, unsigned int, BSPathingLocation);
 template void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::ConstructItems<BSPathingLocation, unsigned char>(unsigned int, unsigned int, BSPathingLocation, unsigned char);
 template CombatPathBuilder * CombatPathBuilderUtilities::CreateBuilder<CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard> *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatPathBuilder * CombatPathBuilderUtilities::CreateBuilder<CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>(CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard> *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -1248,8 +1270,15 @@ template CombatObjectBase * BSTDerivedCreator<CombatApproachTargetPathController
 template CombatObjectBase * BSTDerivedCreator<CombatPathingTweener, CombatObjectBase>::Create() const;
 template CombatPathBuilder * CombatPathingRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::CreateBuilder(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::CreateNavmeshSearch();
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 template CombatPathingRequestMultiGoal * CombatPathRequest<CombatPathingRequestMultiGoal>::CreateRequest();
 template CombatPathingRequestStandard * CombatPathRequest<CombatPathingRequestStandard>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFly>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyAction>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyHover>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyLand>::CreateRequest();
+template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyOrbit>::CreateRequest();
 template CombatPathingRequest * CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::CreateRequest();
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>::CreateRequest();
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationActor>::CreateRequest();
@@ -2509,13 +2538,6 @@ template BSTArrayConstIterator<BSTTuple<BGSWorldLocation, float>> BSTArray<BSTTu
 #ifdef BETAVERSION
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::AddGoalNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &, NiPoint3 const &, unsigned short);
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::AddGoalNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &, NiPoint3 const &, unsigned short);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFly>::CreateRequest();
-template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyAction>::CreateRequest();
-template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyHover>::CreateRequest();
-template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyLand>::CreateRequest();
-template CombatPathingRequestAdapter * CombatPathRequestAdapter<PathingRequestFlyOrbit>::CreateRequest();
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>, CombatPathDestinationFollowActor>::DisplayDestinationDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationActor>::DisplayDestinationDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestFlight, CombatPathDestinationLocation>::DisplayDestinationDebugText(CombatDebugText const &) const;
@@ -2653,4 +2675,10 @@ template void CombatPathT<CombatPath, CombatPathRequestStraightPath, CombatPathD
 template void CombatPathT<CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinationLocations>::DisplayRequestDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatPath, CombatPathRequestWeightedMultiGoal, CombatPathDestinationRefs>::DisplayRequestDebugText(CombatDebugText const &) const;
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::GetRequestType();
+template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFollow, CombatPathingSearchPolicyStandard>::Search();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const NiPoint3 & a0, const NiPoint3 & a1, unsigned int a2, float a3) { ::new (p) CombatPathingSolution::Segment(a0, a1, a2, a3); }
+#pragma inline_depth()

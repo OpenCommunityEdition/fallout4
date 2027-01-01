@@ -24,6 +24,10 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatRangedGunSuppressionFiringArc;
 extern SettingT<GameSettingCollection> fCombatRangedGunProjectileFiringArc;
@@ -164,6 +168,14 @@ void CombatBehaviorGunReloadBehindCover::Exit() {
     if (CombatBehaviorController::QCurrentThread()->QController()->GetResource(CombatMovementResource, spPointer))
         spPointer->ForceReleaseResource(CombatBehaviorController::QCurrentThread());
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorGunReloadBehindCover::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 void CombatBehaviorGunReloadBehindCover::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObject::Save(apSaveGameBuffer, spPath);

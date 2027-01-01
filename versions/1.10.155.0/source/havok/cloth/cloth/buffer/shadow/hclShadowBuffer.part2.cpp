@@ -146,60 +146,6 @@ hclShadowBuffer::hclShadowBuffer(const hclShadowBufferDefinition* bufferDefiniti
 }
 }   // namespace f4m_141fadfa0
 
-// @f4 0x141fae0a0
-// hclShadowBuffer::~hclShadowBuffer   hclshadowbuffer.cpp:15
-namespace f4m_141fae0b0 {
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-    virtual void calcContentStatistics();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
-
-// Base-class destructor.
-void hclBuffer_dtor(void* object);
-
-class hclShadowBuffer
-{
-public:
-    virtual ~hclShadowBuffer();
-
-    char data[0x108];
-    hkReferencedObject* m_buffer; // 110
-};
-
-// src: RTTI hclShadowBuffer
-hclShadowBuffer::~hclShadowBuffer()
-{
-    m_buffer->removeReference();
-    hclBuffer_dtor(this);
-}
-}   // namespace f4m_141fae0b0
-
 // @f4 0x141fae110
 // hclShadowBuffer::_getRuntimeBufferSize   hclshadowbuffer.cpp:101
 namespace f4m_141fae120 {

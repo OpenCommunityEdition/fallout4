@@ -26,6 +26,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "game/ai/animation/bslookatmodifierinterface.local.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"

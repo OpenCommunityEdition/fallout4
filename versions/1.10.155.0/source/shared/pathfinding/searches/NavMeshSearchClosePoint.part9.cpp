@@ -9,22 +9,6 @@
 #include <string.h>
 #include <cstdint>
 
-// @f4 0x140780b70
-// NavMeshSearchClosePoint::NavMeshSearchClosePoint   navmeshsearchclosepoint.cpp:87
-namespace f4m_140780b80 {
-extern const void* const DAT_142d00178[];
-extern uint8_t* AStarSearch_ctor(uint8_t*);
-
-// src: REASONED invokes the base constructor, installs the class dispatch identified by RTTI, and clears the state.
-uint8_t* InitializeNavMeshSearchClosePoint(uint8_t* fields) {
-    AStarSearch_ctor(fields);
-    *reinterpret_cast<const void* const**>(fields) = DAT_142d00178;
-    *reinterpret_cast<uint64_t*>(fields + 0x168) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0x1c0) = 0;
-    return fields;
-}
-}   // namespace f4m_140780b80
-
 // @f4 0x1407822c0
 // BSTBTreePolicy<unsigned __int64,AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> *,AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>:   bstbtree.h:531
 namespace f4m_1407822d0 {
@@ -1011,79 +995,3 @@ bool BSNavmeshFlagFilters::CanTraverse(unsigned auiFromTriFlags, unsigned auiToT
     return allowed;
 }
 }   // namespace f4m_1407847b0
-
-// @f4 0x1407854c0
-// BSTBTreePolicy<unsigned __int64,AStarNode<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle> *,AStarSearch<BSFastNavmeshTriLocation,BSFastNavmeshEdgeHandle,3>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>:   bstbtree.h:259
-namespace f4m_1407854d0 {
-struct TreeKey_1407854d0 {
-    uint64_t low;
-    uint64_t high;
-};
-
-struct TreeNode_1407854d0 {
-    TreeKey_1407854d0 keys[84];
-    TreeNode_1407854d0* children[85];
-    uint32_t keyCount;
-};
-
-struct TreeSplit_1407854d0 {
-    TreeKey_1407854d0 key;
-    TreeNode_1407854d0* right;
-    TreeSplit_1407854d0() : right(0) {}
-};
-
-struct TreePosition_1407854d0 {
-    uint8_t* slot;
-    uint32_t added;
-    TreePosition_1407854d0(uint8_t* where) : slot(where), added(1) {}
-};
-
-struct Tree_1407854d0;
-void* BSTObjectArenaHeapAlloc_Allocate(Tree_1407854d0* tree, uint32_t blockSize);
-bool BSTBTreePolicy_InsertEntry(Tree_1407854d0* tree, TreeNode_1407854d0* node, uint32_t& splitNeeded,
-                   TreeSplit_1407854d0& split, const TreeKey_1407854d0& key, const uint64_t& value,
-                   TreePosition_1407854d0& position, bool replace);
-
-struct Tree_1407854d0 {
-    uint32_t count;
-    uint32_t capacity;
-    TreeNode_1407854d0* root;
-    TreeNode_1407854d0* freeList;
-
-    TreeNode_1407854d0* AllocNode() {
-        TreeNode_1407854d0* node = freeList;
-        if (node) {
-            freeList = node->children[0];
-        } else {
-            node = (TreeNode_1407854d0*)BSTObjectArenaHeapAlloc_Allocate(this, 0x800);
-            capacity += 0x54;
-        }
-        return node;
-    }
-};
-
-bool BSTBTreePolicy_SetAtImpl(Tree_1407854d0* tree, const TreeKey_1407854d0& key, const uint64_t& value) {
-    if (tree->root == 0) {
-        TreeNode_1407854d0* first = tree->AllocNode();
-        first->keyCount = 0;
-        tree->root = first;
-        first->children[0] = 0;
-    }
-    TreeNode_1407854d0* oldRoot = tree->root;
-    TreeSplit_1407854d0 split;
-    uint32_t splitNeeded = 0;
-    uint8_t found;
-    TreePosition_1407854d0 position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry(tree, oldRoot, splitNeeded, split, key, value, position, false);
-    if (splitNeeded) {
-        TreeNode_1407854d0* newRoot = tree->AllocNode();
-        newRoot->keyCount = 1;
-        newRoot->children[0] = oldRoot;
-        newRoot->keys[0] = split.key;
-        newRoot->children[1] = split.right;
-        tree->root = newRoot;
-    }
-    tree->count += position.added;
-    return inserted;
-}
-}   // namespace f4m_1407854d0

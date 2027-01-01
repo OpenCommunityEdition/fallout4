@@ -6,6 +6,8 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+#undef BS_FILE
+#define BS_FILE "BSPackedCombinedGeomDataExtra.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace {
@@ -17,7 +19,7 @@ unsigned int CalcNumberOfAlignedPrimitivePerShape(unsigned int aNbPrimitives, un
 }  // namespace
 
 NiObject *BSPackedCombinedGeomDataExtra::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 1361);
     return new BSPackedCombinedGeomDataExtra;
 }
 

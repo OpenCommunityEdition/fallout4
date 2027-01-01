@@ -39,9 +39,6 @@
 "?StopCurrentIdle@AIProcess@f4m_140012c70@@QEAA_NAEAVActor@2@_N1@Z": "?StopCurrentIdle@AIProcess@@QEAA_NAEAVActor@@_N1@Z",
 "?UnsignedInt@BSRandom@f4m_140012c70@@YAII@Z": "?UnsignedInt@BSRandom@@YAII@Z"
 },
-"4": {
-"?fabs_f@f4m_1400149f0@@YAMM@Z": "?fabs@@YAMM@Z"
-},
 "5": {
 "??_7?$AutoRegisterCreator@VBGSProcedurePlayIdle@f4m_140012b40@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_140012b40@@VIProcedure@2@$0BAA@@2@@f4m_140012b40@@6B@": "??_7?$AutoRegisterCreator@VBGSProcedurePlayIdle@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
 "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedurePlayIdle@f4m_140012b40@@VIProcedure@2@@f4m_140012b40@@V?$BSTCreateFactoryManager@VBSFixedString@f4m_140012b40@@VIProcedure@2@$0BAA@@2@@f4m_140012b40@@6B@": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VBGSProcedurePlayIdle@@VIProcedure@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VIProcedure@@$0BAA@@@@@6B@",
@@ -102,11 +99,9 @@
 "?DestroyNamedEntry_140013490@f4m_140013490@@YAXXZ": "?UnitTestBGSProcedurePlayIdle@@YAXXZ",
 "?InitSDM_2_destroy_autoRegBGSProcedurePlayIdle_2@f4m_142b51bb0@@YAXXZ": "`BGSProcedurePlayIdle::InitSDM'::`2'::`dynamic atexit destructor for 'autoRegBGSProcedurePlayIdle''",
 "?QInstanceS_2_destroy_Instance_2@f4m_1429a09d0@@YAXXZ": "??__FInstance@?1??QInstanceS@?$BGSPackageDataTypeCheck@VBGSPackageDataTargetSelector@@V1@@@SAPEBV1@XZ@YAXXZ",
-"?RandomUnsignedInt@f4m_140014940@@YAII@Z": "?RandomUnsignedInt@@YAII@Z",
 "?RegisterProcedurePlayIdleFactory@f4m_140012b40@@YAXXZ": "?InitSDM@BGSProcedurePlayIdle@@SAXXZ",
 "?TESForm_GetFormByNumericID@f4m_140013370@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?TESObjectREFR_GetHandle@f4m_140012ac0@@YAPEAXPEAX0@Z": "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
-"?UnsignedInt@BSRandom@f4m_140014940@@YAII@Z": "?UnsignedInt@BSRandom@@YAII@Z",
 "?atexit_f@f4m_1429a07c0@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_1429a07e0@@YAXP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_1429a0800@@YAXP6AXXZ@Z": "atexit",

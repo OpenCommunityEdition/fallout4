@@ -5,10 +5,11 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ParseControl; 
 namespace Scaleform { namespace GFx { class __declspec(dllexport) State; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 namespace Scaleform { class __declspec(dllexport) String; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) LoaderImpl; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceLib; } }
 namespace Scaleform { class __declspec(dllexport) Log; }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoaderImpl; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/gfx_loaderimpl.h"
 #include "scaleform/gfx/gfx_resource.h"
@@ -47,4 +48,10 @@ template struct EmitConversion<Scaleform::Ptr<Scaleform::Log>, Scaleform::Log *>
 template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ParseControl>, Scaleform::GFx::ParseControl *>;
 template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase>, Scaleform::GFx::ZlibSupportBase *>;
 template Scaleform::GFx::FileOpenerBase * Scaleform::Ptr<Scaleform::GFx::FileOpenerBase>::operator->() const;
+template struct Emit<unsigned __int64 (*)(), &Scaleform::String::DataDesc::GetLengthFlagBit>;
 template struct Emit<unsigned __int64 (Scaleform::String::DataDesc::*)() const, &Scaleform::String::DataDesc::GetSize>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, const Scaleform::Ptr<Scaleform::GFx::FileOpenerBase> & a1, const Scaleform::Ptr<Scaleform::GFx::ZlibSupportBase> & a2) { ::new (p) Scaleform::GFx::Loader::LoaderConfig(a0, a1, a2); }
+#pragma inline_depth()

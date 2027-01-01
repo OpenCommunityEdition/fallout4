@@ -41,6 +41,7 @@ class __declspec(dllexport) TES;
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -51,6 +52,7 @@ class __declspec(dllexport) TES;
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bsmain/bsdatabuffer.h"
@@ -244,6 +246,8 @@ template unsigned int BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllo
 template unsigned int BSTArray<ModDamageData, BSScrapArrayAllocator>::AddUninitialized();
 template BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template unsigned __int64 DynamicMemoryManagementPol<char, -1>::Allocate(unsigned __int64, char *&);
+template struct Emit<int (*)(char *, unsigned __int64, const char *, ...), &BSsprintf>;
+template struct Emit<int (*)(const char *, const char *, unsigned __int64), &BSstrncmp>;
 template void BSTArray<BGSKeyword *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSMod::Container const *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::Clear(bool);
@@ -307,6 +311,7 @@ template unsigned int BSTDataBuffer<1, BSDataBufferHeapAllocator>::QTotalSize() 
 template unsigned int BSTDataBuffer<2, BSDataBufferHeapAllocator>::QTotalSize() const;
 template BGSAttachParentArray const *const & BSTScatterTableDefaultKVStorage<BGSKeyword *, BGSAttachParentArray const *>::QValue() const;
 template BGSAttachParentArray const *const & BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
+template struct Emit<float (*)(), &RandomFloat0To1>;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSAttachParentArray const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template bool BSStringT<char, -1, ::DynamicMemoryManagementPol>::Set(char const *, unsigned __int64);
 template bool BSTArray<BGSMod::Attachment::Mod const *, BSScrapArrayAllocator>::SetAllocSize(unsigned int);

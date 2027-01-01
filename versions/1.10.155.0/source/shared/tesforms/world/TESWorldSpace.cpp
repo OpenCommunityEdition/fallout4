@@ -1,15 +1,28 @@
 #include <float.h>
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/shadowscenenode.h"
+#include "bssystem/bstsmartpointer.h"
+#include "game/savegame/bgssaveloadgame.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/extradata/extradatalist.h"
+#include "shared/fileio/tes.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -22,10 +35,17 @@
 #include "shared/tesforms/world/teswaterform.h"
 #include "shared/tesforms/world/tesworldspace.h"
 #include "shared/tesforms/world/tesworldspace.local.h"
+#include "shared/water/bgswatercollisionmanager.h"
 
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\TESForms\\World\\TESWorldSpace.cpp"
+extern BGSSaveLoadGame *pSaveLoadGame;
 extern MEM_CONTEXT etMemContextS;
 extern FORM_ENUM_STRING formEnumString[159];
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+namespace  {
+extern BSSpinLock CellMapLock;
+}
 
 SettingT<INISettingCollection> iPrefetchCellBufferSize("iPrefetchCellBufferSize:General", 65536);
 
@@ -48,6 +68,22 @@ FlightAvoidAreaCheckFunctor::FlightAvoidAreaCheckFunctor(const NiPoint3 &arPos, 
 
 BSPortalGraph *TESWorldSpace::GetPortalGraph() {
     return spPortalGraph;
+}
+
+void TESWorldSpace::AttachPortalGraph() {
+    NiNode *a = spMultiboundNode;
+    if (a)
+        BSShaderManager::GetShadowSceneNode(0)->SetAt(8, a);
+    NiNode *b = spPortalSharedNode;
+    if (b)
+        BSShaderManager::GetShadowSceneNode(0)->SetAt(9, b);
+}
+
+void TESWorldSpace::DetachPortalGraph() {
+    if (spMultiboundNode)
+        BSShaderManager::GetShadowSceneNode(0)->DetachChild(spMultiboundNode);
+    if (spPortalSharedNode)
+        BSShaderManager::GetShadowSceneNode(0)->DetachChild(spPortalSharedNode);
 }
 
 namespace {
@@ -80,6 +116,39 @@ bool TESWorldSpace::FindInFileFast(TESFile *apFile) {
         apFile->GetTESForm() == formEnumString[74].cFormID && apFile->GetFormData()->iFormID == GetFormID();
 }
 
+void TESWorldSpace::UnLoadCell(TESObjectCELL *apCell) {
+    AutoMemContext tempMemContext(MC_GAME_CELL, true, BS_FILE, 2078);
+    if (apCell) {
+        TESWorldSpace *pWorld = apCell->GetWorldSpace();
+        if (pWorld == this) {
+            QLargeRefData().DemoteLargeRefsForCell(apCell);
+            TESFile *pfile = apCell->GetFile(-1);
+            if (!pfile || pfile->GetMaster()) {
+                if (!TESDataHandler::QInstance().IsFormIDCreated(apCell->GetFormID()))
+                    pSaveLoadGame->UnloadForm(apCell, false);
+                ReleaseCell(apCell);
+                delete apCell;
+            }
+        }
+    }
+}
+
+void TESWorldSpace::FreeLoadedWorldData() {
+    delete[] pMaxHeightData;
+    pMaxHeightData = 0;
+    TESObjectCELL *pskycell = GetSkyCell();
+    if (pskycell) {
+        if (tes->IsCellLoaded(pskycell, false))
+            TESDataHandler::QInstance().UnloadCell(pskycell);
+    }
+}
+
+TESClimate *TESWorldSpace::GetClimate() const {
+    if (GetParentWorld(PU_CLIMATE))
+        return GetParentWorld(PU_CLIMATE)->GetClimate();
+    return pClimate;
+}
+
 void TESWorldSpace::SetClimate(TESClimate *apClimate) {
     pClimate = apClimate;
 }
@@ -92,8 +161,20 @@ void TESWorldSpace::SetLODWaterType(TESWaterForm *apWater) {
     pLODWater = apWater;
 }
 
+float TESWorldSpace::GetDefaultLandHeight() {
+    if (GetParentWorld(PU_LAND))
+        return GetParentWorld(PU_LAND)->GetDefaultLandHeight();
+    return fDefaultLandHeight;
+}
+
 void TESWorldSpace::SetDefaultLandHeight(float afVal) {
     fDefaultLandHeight = afVal;
+}
+
+float TESWorldSpace::GetDefaultWaterHeight() {
+    if (GetParentWorld(PU_LAND))
+        return GetParentWorld(PU_LAND)->GetDefaultWaterHeight();
+    return fDefaultWaterHeight;
 }
 
 void TESWorldSpace::SetDefaultWaterHeight(float afVal) {
@@ -188,6 +269,35 @@ void TESWorldSpace::SetNoGrass(bool abVal) {
         cFlags &= ~0x80;
 }
 
+void TESWorldSpace::SetParentUseFlag(TESWorldSpace::PARENT_USE_FLAG aeFlag, bool abVal) {
+    if (aeFlag >= 0 && aeFlag < PU_COUNT) {
+        unsigned char cmask = 1 << aeFlag;
+        if (abVal)
+            sParentUseFlags |= cmask;
+        else
+            sParentUseFlags &= ~cmask;
+    }
+}
+
+bool TESWorldSpace::GetParentUseFlag(TESWorldSpace::PARENT_USE_FLAG aeFlag) const {
+    if (aeFlag >= 0 && aeFlag < PU_COUNT) {
+        unsigned char cmask = 1 << aeFlag;
+        if (sParentUseFlags & cmask)
+            return true;
+        else
+            return false;
+    }
+    return true;
+}
+
+TESWorldSpace *TESWorldSpace::GetParentWorld(TESWorldSpace::PARENT_USE_FLAG aeFlags) const {
+    if (pParentWorld) {
+        if (!GetParentUseFlag(aeFlags))
+            return nullptr;
+    }
+    return pParentWorld;
+}
+
 TESWorldSpace *TESWorldSpace::GetParentWorldSimple() const {
     return pParentWorld;
 }
@@ -198,9 +308,50 @@ void TESWorldSpace::SetParentWorld(TESWorldSpace *apWorld) {
         sParentUseFlags = 0;
 }
 
+WORLD_MAP_DATA *TESWorldSpace::GetWorldMapData() {
+    if (GetParentWorld(PU_MAP))
+        return GetParentWorld(PU_MAP)->GetWorldMapData();
+    return &WorldMapData;
+}
+
 bool TESWorldSpace::GetHideMapMarkers() {
     return 0.0f == WorldMapOffsetData.fMapOffsetX && 0.0f == WorldMapOffsetData.fMapOffsetY && 0.0f == WorldMapOffsetData.fMapOffsetZ &&
         -1.0f == WorldMapOffsetData.fMapScale;
+}
+
+const char *TESWorldSpace::GetWorldMapTextureName() {
+    if (GetParentWorld(PU_MAP))
+        return GetParentWorld(PU_MAP)->TextureName.QString();
+    return TextureName.QString();
+}
+
+void TESWorldSpace::ReleaseCell(TESObjectCELL *apCell) {
+    AutoMemContext tempMemContext(MC_GAME_WORLD, true, BS_FILE, 3090);
+
+    if (apCell && !apCell->GetInterior()) {
+        int icellx;
+        int icelly;
+        apCell->GetDataXandY(icellx, icelly);
+        int ikey = (static_cast<short>(icellx) << 16) | static_cast<unsigned short>(icelly);
+
+        BSAutoLock<BSSpinLock> lock(CellMapLock);
+        auto isCell = [apCell](int, TESObjectCELL *apMapCell) -> bool { return apMapCell == apCell; };
+        if (CellMap.ConditionalRemoveAt(ikey, isCell))
+            apCell->SetWorldSpace(nullptr);
+    }
+}
+
+void TESWorldSpace::ClearMultiBoundRefs() {
+    AutoMemContext tempMemContext(MC_GAME_WORLD, true, BS_FILE, 3202);
+
+    auto clearRefList = [](unsigned int, BSSimpleList<TESObjectREFR *> *apList) -> BSContainer::ForEachResult {
+        if (apList) {
+            apList->RemoveAll();
+            delete apList;
+        }
+        return BSContainer::Continue;
+    };
+    OverlappedMultiboundMap.ClearEach(clearRefList, true);
 }
 
 FindClosestLandingZoneFunctor::FindClosestLandingZoneFunctor(const NiPoint3 &arStartLocation) : StartLocation(arStartLocation),
@@ -230,6 +381,17 @@ TESObjectREFR *FindClosestPerchFunctor::QClosestPerch() const {
     return pClosestPerch;
 }
 
+void TESWorldSpace::AddPersistentRef(TESObjectREFR *apRef) {
+    if (apRef) {
+        if (!apRef->GetTemporary()) {
+            TESObjectCELL *pcell = CreatePersistentCell();
+            TESObjectCELL *current = apRef->QExtra().GetPersistentCell();
+            if (current != pcell)
+                pcell->AddReference(apRef, false);
+        }
+    }
+}
+
 void TESWorldSpace::RemovePersistentRef(TESObjectREFR *apRef) {
     if (apRef && pPersistentCell)
         pPersistentCell->RemoveReference(apRef);
@@ -240,7 +402,7 @@ TESObjectCELL *TESWorldSpace::GetPersistentCell() const {
 }
 
 TESObjectCELL *TESWorldSpace::CreatePersistentCell() {
-    AutoMemContext memContext(MC_GAME_CELL, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_CELL, true, BS_FILE, 3629);
     if (!pPersistentCell) {
         TESObjectCELL *pCELL = new TESObjectCELL;
         pCELL->SetPersistentCell(true);
@@ -279,8 +441,46 @@ void TESWorldSpace::AddMapMarkersToList(BSScrapArray<BSPointerHandle<TESObjectRE
         pPersistentCell->AddMapMarkersToList(arOutArray);
 }
 
+unsigned int TESWorldSpace::GetCellCount() const {
+    return CellMap.QSize();
+}
+
 bool TESWorldSpace::IsParentForm() {
     return true;
+}
+
+void TESWorldSpace::AdjustMapMarkerCoord(NiPoint3 &aMapCoord, bool abInverse) {
+    if (abInverse) {
+        aMapCoord.x -= WorldMapOffsetData.fMapOffsetX;
+        aMapCoord.y -= WorldMapOffsetData.fMapOffsetY;
+        aMapCoord.z -= WorldMapOffsetData.fMapOffsetZ;
+    }
+    float fScale = GetWorldMapScale();
+    if (fScale != 1.0f && fScale != 0.0f) {
+        NiPoint3 diff(MinimumCoords.x + MaximumCoords.x, MinimumCoords.y + MaximumCoords.y, 0.0f);
+        diff.x *= 0.5f;
+        diff.y *= 0.5f;
+        NiPoint3 center = aMapCoord - diff;
+        float fFactor;
+        if (abInverse)
+            fFactor = 1.0f / fScale;
+        else
+            fFactor = fScale;
+        center *= fFactor;
+        aMapCoord.x = diff.x + center.x;
+        aMapCoord.y = diff.y + center.y;
+        aMapCoord.z = diff.z + center.z;
+    }
+    if (!abInverse) {
+        aMapCoord.x += WorldMapOffsetData.fMapOffsetX;
+        aMapCoord.y += WorldMapOffsetData.fMapOffsetY;
+        aMapCoord.z += WorldMapOffsetData.fMapOffsetZ;
+    }
+}
+
+void TESWorldSpace::ReleaseLowResMaxHeightData() {
+    delete[] pMaxHeightData;
+    pMaxHeightData = 0;
 }
 
 void TESWorldSpace::GetMinimumCellCoord(int &arOutCellX, int &arOutCellY) {

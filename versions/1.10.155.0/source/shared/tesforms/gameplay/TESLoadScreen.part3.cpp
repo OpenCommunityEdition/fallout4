@@ -454,24 +454,6 @@ void TESLoadScreen::InitItemImpl()
 }
 }   // namespace f4m_1404dfdd0
 
-// @f4 0x1404dff50
-// TESLoadScreen::IsDefaultLoadScreen   tesloadscreen.cpp:226
-namespace f4m_1404dff60 {
-struct Object_1404dff60
-{
-    bool TESLoadScreen_IsDefaultLoadScreen() const;
-
-    uint8_t unk00[0x20];
-    void* value; // 0x20
-};
-
-// Compares the field with zero.
-bool Object_1404dff60::TESLoadScreen_IsDefaultLoadScreen() const
-{
-    return value == NULL;
-}
-}   // namespace f4m_1404dff60
-
 // @f4 0x1404dff60
 // TESLoadScreen::GetLoadNIF   tesloadscreen.cpp:234
 namespace f4m_1404dff70 {
@@ -489,38 +471,6 @@ void *GetSupportedNestedFormComponent(const void *object) {
   return 0;
 }
 }   // namespace f4m_1404dff70
-
-// @f4 0x1404e0280
-// TESLoadScreen::LoadNIFData::LoadNIFData   tesloadscreen.h:120
-namespace f4m_1404e0290 {
-struct Member10
-{
-	char data[0x30];
-};
-
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned int u8;
-	char pad0c[0x4];
-	Member10 k10;
-	unsigned __int64 u40;
-	unsigned int u48;
-	unsigned int u4c;
-};
-void TESModel_ctor(void* apThis);
-
-Object* TESLoadScreen_LoadNIFData_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	TESModel_ctor(&apThis->k10);
-	apThis->u40 = 0;
-	apThis->u8 = 0xb4ff4c;
-	apThis->u48 = 0xbf800000;
-	apThis->u4c = 0x3f800000;
-	return apThis;
-}
-}   // namespace f4m_1404e0290
 
 // @f4 0x1404e0410
 // TESLoadScreen::LoadNIFData::`scalar deleting destructor'

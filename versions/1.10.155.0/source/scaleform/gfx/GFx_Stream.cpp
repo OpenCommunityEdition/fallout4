@@ -72,4 +72,16 @@ bool Stream::IsVerboseParse() const {
     return (ParseFlags & 1) != 0;
 }
 
+bool Stream::IsVerboseParseShape() const {
+    return ((ParseFlags >> 4) & 1) != 0;
+}
+
+bool Stream::IsVerboseParseMorphShape() const {
+    return ((ParseFlags >> 5) & 1) != 0;
+}
+
+bool Stream::IsVerboseParseAction() const {
+    return ((ParseFlags >> 1) & 1) != 0;
+}
+
 }}  // namespace Scaleform::GFx

@@ -1,4 +1,7 @@
 #include <intrin.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nilightdimmercontroller.h"
@@ -12,6 +15,8 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiLightDimmerController::NiLightDimmerController() {
 }
@@ -36,6 +41,13 @@ bool NiLightDimmerController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) c
 void NiLightDimmerController::GetTargetFloatValue(float &fValue) {
     if (m_pkTarget)
         fValue = static_cast<NiLight *>(m_pkTarget)->GetDimmer();
+}
+
+NiObject *NiLightDimmerController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiLightDimmerController *pLightDimmerController = new NiLightDimmerController;
+    NiFloatInterpController::CopyMembers(pLightDimmerController, kCloning);
+    return pLightDimmerController;
 }
 
 void NiLightDimmerController::CopyMembers(NiLightDimmerController *pkDest, NiCloningProcess &kCloning) {

@@ -18,6 +18,7 @@ class __declspec(dllexport) BSShadowLight;
 namespace BSCurrent { class __declspec(dllexport) Action; }
 #endif
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -185,3 +186,8 @@ template void BSTScatterTableEntry<TESObjectREFR *, bool, ::BSTScatterTableDefau
 #ifdef BETAVERSION
 template TESObjectREFR & mustDerefHelper::mustDerefT<TESObjectREFR>(TESObjectREFR *, char const *);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSFixedString & a0, unsigned int a1) { ::new (p) ExtraAnimSounds::SoundData(a0, a1); }
+#pragma inline_depth()

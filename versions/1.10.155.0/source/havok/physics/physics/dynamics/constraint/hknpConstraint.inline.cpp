@@ -3,6 +3,7 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkhandle.h"
+#include "havok/physics/constraint/data/hkpconstraintdata.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"

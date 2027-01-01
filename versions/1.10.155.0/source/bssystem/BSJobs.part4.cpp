@@ -50,26 +50,6 @@ Object** BSJobs_JobList_ctor(Object** out, void* a2, bool a3, int32_t a4,
 }
 }   // namespace f4m_141b50290
 
-// @f4 0x141b504b0
-// BSJobs::JobList::GetSingleThreaded   bsjobs.cpp:1995
-namespace f4m_141b504c0 {
-// src: reasoned layout of the shared state
-struct State_141b504c0 {
-    char unk00[0xc4];
-    unsigned int count;  // c4
-};
-
-struct Handle_141b504c0 {
-    State_141b504c0* state;  // 00
-};
-
-// src: reasoned; 1 when the count is zero. Name unknown.
-int BSJobs_JobList_GetSingleThreaded(const Handle_141b504c0* handle)
-{
-    return handle->state->count == 0;
-}
-}   // namespace f4m_141b504c0
-
 // @f4 0x141b50570
 // BSJobs::JobList::IsSubmitted   bsjobs.cpp:2043
 namespace f4m_141b50580 {
@@ -1399,18 +1379,6 @@ namespace BSJobs
     }
 }
 }   // namespace f4m_141b52bf0
-
-// @f4 0x141b52ca0
-// BSYield   bscoreutils_win32.inl:48
-namespace f4m_141b52cb0 {
-extern void (*imp_SwitchToThread)(void);
-
-void BSYield_f(void)
-{
-    imp_SwitchToThread();
-    return;
-}
-}   // namespace f4m_141b52cb0
 
 // @f4 0x141b52cb0
 // BSJobs::JobThread::SubmitRingBuffer::BufferAt   bsjobs.cpp:1332

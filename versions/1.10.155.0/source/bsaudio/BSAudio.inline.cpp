@@ -5,4 +5,17 @@ class __declspec(dllexport) BSAudioListener;
 
 #include "bsaudio/bsaudio.h"
 #include "bsaudio/bsaudiolistener.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<const NiPoint3 & (BSAudioListener::*)() const, &BSAudioListener::GetPosition>;
+#endif

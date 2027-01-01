@@ -109,6 +109,10 @@ int Semaphore::GetAvailable() const {
     return MaxValue - Value;
 }
 
+bool Semaphore::CanAcquire() {
+    return (MaxValue - Value > 0) ? true : false;
+}
+
 bool Semaphore::TryAcquireCommit() {
     return true;
 }

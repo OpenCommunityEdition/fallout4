@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkcdPlanarSolid;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -26,3 +27,10 @@ template void hkArrayBase<hkcdPlanarSolid::Node>::_clearAndDeallocate(hkMemoryAl
 template void hkArrayBase<hkcdPlanarSolid::Node>::clear();
 template void hkArray<hkcdPlanarSolid::Node, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkcdPlanarSolid::Node>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkcdPlanarSolid::Node(a0); }
+void EmitCall2(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkcdPlanarSolid::NodeStorage(a0); }
+void EmitCall3(hkcdPlanarSolid::NodeStorage *p) { p->hkcdPlanarSolid::NodeStorage::~NodeStorage(); }
+#pragma inline_depth()

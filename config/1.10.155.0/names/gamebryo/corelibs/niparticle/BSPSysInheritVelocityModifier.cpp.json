@@ -34,21 +34,5 @@
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
 "QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
 "atexit_f": "atexit"
-},
-"2": {
-"?BSPSysInheritVelocityModifier_LoadBinary@f4m_141c5c7b0@@YA_K_K0@Z": "?LoadBinary@BSPSysInheritVelocityModifier@@UEAAXAEAVNiStream@@@Z",
-"?NiPSysModifier_LoadBinary@f4m_141c5c7b0@@YA_KXZ": "?LoadBinary@NiPSysModifier@@UEAAXAEAVNiStream@@@Z",
-"?NiStream_ReadLinkID@f4m_141c5c7b0@@YA_K_K@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
-"BSFixedString_ctor": "??0BSFixedString@@QEAA@PEBD@Z",
-"DAT_142c4bb83": "??_C@_00CNPNBAHC@?$AA@",
-"DAT_142e25fe8": "??_7BSPSysInheritVelocityModifier@@6B@",
-"DAT_1458d4170": "?empty@?1??QEmptyString@BSFixedString@@SAAEBV2@XZ@4V2@A",
-"DAT_1458d4178": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
-"DAT_145c08da4": "?ZERO@NiPoint3@@2V1@B+0x4",
-"DAT_145c08da8": "?ZERO@NiPoint3@@2V1@B+0x8",
-"NiPSysModifier_ctor": "??0NiPSysModifier@@IEAA@AEBVBSFixedString@@I@Z",
-"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B",
-"QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",
-"atexit_f": "atexit"
 }
 }

@@ -57,8 +57,6 @@
 "?Deallocate@MemoryManager@f4m_141bcd3d0@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141bcd5b0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiMatrix3_ZERO@f4m_141bcced0@@3UNiMatrix3@1@A": "?ZERO@NiMatrix3@@2V1@B",
-"?NiMessageBox_f@f4m_141bcda90@@YA_KXZ": "?NiMessageBox@@YAIPEBD0PEAX@Z",
-"?NiMessageBox_ms_pfnMessageBox@f4m_141bcda90@@3_KA": "?ms_pfnMessageBox@NiMessageBox@@1P6AIPEBD0PEAX@ZEA",
 "?NiObject_ms_RTTI@f4m_142aefc40@@3UTypeInfo@1@A": "?ms_RTTI@NiObject@@2VNiRTTI@@B",
 "?NiPoint3_ZERO@f4m_141bcced0@@3UNiPoint3@1@A": "?ZERO@NiPoint3@@2V1@B",
 "?NiRTTI_ctor@f4m_142aefc40@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

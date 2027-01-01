@@ -33,6 +33,16 @@ const NiFrustumPlanes &BSOcclusionPlane::GetFrustumPlanes(const NiPoint3 &akView
     return kCachedPlanes;
 }
 
+#ifdef BETAVERSION
+unsigned int BSOcclusionPlane::GetDebugGeomLineSize() {
+    return 16;
+}
+
+unsigned int BSOcclusionPlane::GetDebugGeomShapeSize() {
+    return 30;
+}
+#endif
+
 BSOcclusionPlane::BSOP_LINKTYPE BSOcclusionPlane::GetJoinedPlaneType() {
     if (!pLinkedPlanes[0] && !pLinkedPlanes[2]) {
         if (!pLinkedPlanes[1] && !pLinkedPlanes[3])

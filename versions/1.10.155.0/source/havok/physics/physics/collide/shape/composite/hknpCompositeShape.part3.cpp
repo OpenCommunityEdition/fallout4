@@ -131,55 +131,6 @@ hkStringBuf::hkStringBuf()
 }
 }   // namespace f4m_1414e3050
 
-// @f4 0x1414e3260
-// hknpCompositeShape::`scalar deleting destructor'
-namespace f4m_1414e3270 {
-struct Object_1414e3270
-{
-    uint64_t unk00;
-    uint16_t unk08;
-    uint16_t allocSize;   
-    uint8_t unk0c[0x24];
-    uint64_t unk30;
-};
-
-struct Allocator_1414e3270
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10(void* ptr, uint32_t size);
-};
-
-struct TlsBlock_1414e3270
-{
-    uint8_t unk00[0x58];
-    Allocator_1414e3270* allocator;   
-};
-
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-void hknpSparseCompactMap_dtor(void* member);
-void hknpShape_dtor(Object_1414e3270* object);
-
-Object_1414e3270* hknpCompositeShape_scalar_deleting_destructor(Object_1414e3270* object, unsigned int deleteFlags)
-{
-    hknpSparseCompactMap_dtor(&object->unk30);
-    hknpShape_dtor(object);
-
-    if (deleteFlags & 1)
-    {
-        uint32_t size = 0x60;
-        if (object->allocSize != 0xffff)
-            size = object->allocSize;
-
-        TlsBlock_1414e3270* tls = (TlsBlock_1414e3270*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->allocator->unk10(object, size);
-    }
-
-    return object;
-}
-}   // namespace f4m_1414e3270
-
 // @f4 0x1414e38f0
 // hkStringBuf::setLength   hkstringbuf.inl:10
 namespace f4m_1414e3900 {

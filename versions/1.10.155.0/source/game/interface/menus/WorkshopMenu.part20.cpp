@@ -45,52 +45,6 @@ bool WorkshopMenu_ShouldHandleEvent()
 }
 }   // namespace f4m_140befe40
 
-// @f4 0x140bf1940
-// WorkshopMenu::AdvanceMovie   workshopmenu.cpp:859
-namespace f4m_140bf1950 {
-// The object ExamineConfirmMenu_pConfirmCallback points to; slot 1 is called when the workshop closes.
-struct WorkshopListener140bf1950 {
-    virtual void Slot0();
-    virtual void OnWorkshopClosed();
-};
-
-struct WorkshopMenu140bf1950 {
-    void WorkshopMenu_AdvanceMovie();
-};
-
-extern bool ExamineConfirmMenu_ConfirmDebounce;
-extern WorkshopListener140bf1950* ExamineConfirmMenu_pConfirmCallback;
-extern void* DAT_1458d0898;
-// The base menu's slot 4.
-void IMenu_AdvanceMovie(WorkshopMenu140bf1950* menu);
-void* InterfaceStrings_QExamineConfirmMenu();
-bool UI_GetMenuOpen(void* manager, void* menuName);
-bool ExamineConfirmMenu_QLastResult();
-void ExamineConfirmMenu_SetConfirmCallback(bool value);
-
-// src: RTTI - WorkshopMenu, virtual function slot 4: after the base menu's handling, notify the listener once
-// (unless suppressed by ExamineConfirmMenu_ConfirmDebounce or the menu is still open) and reset the workshop state.
-void WorkshopMenu140bf1950::WorkshopMenu_AdvanceMovie()
-{
-    IMenu_AdvanceMovie(this);
-    bool suppressed = ExamineConfirmMenu_ConfirmDebounce;
-    ExamineConfirmMenu_ConfirmDebounce = false;
-    if (suppressed || ExamineConfirmMenu_pConfirmCallback == NULL)
-    {
-        return;
-    }
-    void* manager = DAT_1458d0898;
-    if (!UI_GetMenuOpen(manager, InterfaceStrings_QExamineConfirmMenu()))
-    {
-        if (ExamineConfirmMenu_QLastResult())
-        {
-            ExamineConfirmMenu_pConfirmCallback->OnWorkshopClosed();
-        }
-        ExamineConfirmMenu_SetConfirmCallback(false);
-    }
-}
-}   // namespace f4m_140bf1950
-
 // @f4 0x140bf19c0
 // WorkshopMenu::PassesRenderConditionText   workshopmenu.cpp:2864
 namespace f4m_140bf19d0 {
@@ -2319,107 +2273,6 @@ extern "C" bool lambda_248698bd(Cls_140bf98d0* self, Cls_140bf98d0* other)
 }
 }   // namespace f4m_140bf98d0
 
-// @f4 0x140bf99d0
-// <lambda_bce7471d43219f0f1e474493c09500a9>::operator()   workshopmenu.cpp:2982
-namespace f4m_140bf99e0 {
-struct TESForm_140bf99e0
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60();
-    virtual void unk68();
-    virtual void unk70();
-    virtual void unk78();
-    virtual void unk80();
-    virtual void unk88();
-    virtual void unk90();
-    virtual void unk98();
-    virtual void unka0();
-    virtual void unka8();
-    virtual void unkb0();
-    virtual void unkb8();
-    virtual void unkc0();
-    virtual void unkc8();
-    virtual void unkd0();
-    virtual void unkd8();
-    virtual void unke0();
-    virtual void unke8();
-    virtual void unkf0();
-    virtual void unkf8();
-    virtual void unk100();
-    virtual void unk108();
-    virtual void unk110();
-    virtual void unk118();
-    virtual void unk120();
-    virtual void unk128();
-    virtual void unk130();
-    virtual void unk138();
-    virtual void unk140();
-    virtual void unk148();
-    virtual void unk150();
-    virtual void unk158();
-    virtual void unk160();
-    virtual void unk168();
-    virtual bool unk170();
-    uint64_t data08;                  
-    uint64_t data10;                  
-    uint16_t data18;                  
-    uint8_t data1a;                   
-};
-
-struct TESObjectREFR_140bf99e0
-{
-    uint32_t TESObjectREFR_GetInventoryObjectCount(const TESForm_140bf99e0* apObject) const;
-    uint32_t TESObjectREFR_GetComponentItemCount(TESForm_140bf99e0* apComponent, bool abFlag) const;
-};
-
-struct FavoritesManager_140bf99e0
-{
-    bool FavoritesManager_IsComponentFavorite(const TESForm_140bf99e0* apObject) const;
-};
-
-extern FavoritesManager_140bf99e0* DAT_145a5fc90;
-
-struct Lambda_140bf99e0
-{
-    TESObjectREFR_140bf99e0** ppRef;
-    uint32_t* pFlags;
-};
-
-// addr: 0x140bf99e0
-// src: PC_PDB_2019 0x140bf99e0
-// src: public symbol name, PC_PDB_2019 0x140bf99e0
-uint32_t lambda_bce7471d_op_call(Lambda_140bf99e0* self, TESForm_140bf99e0* apForm, uint32_t auiCount)
-{
-    uint32_t count = 0;
-    if (*self->ppRef) {
-        if (apForm->unk170())
-        {
-            TESObjectREFR_140bf99e0* ref = *self->ppRef;
-            count = ref->TESObjectREFR_GetInventoryObjectCount(apForm);
-        }
-        if (apForm->data1a == 8)
-            count += (*self->ppRef)->TESObjectREFR_GetComponentItemCount(apForm, true);
-    }
-    if (DAT_145a5fc90->FavoritesManager_IsComponentFavorite(apForm)) {
-        *self->pFlags |= 1;
-    } else if (count < auiCount) {
-        *self->pFlags |= 2;
-    }
-    return *self->pFlags == 0 ? 1 : 0;
-}
-}   // namespace f4m_140bf99e0
-
 // @f4 0x140bfa020
 // <lambda_15081e6c52ce4b8d98b8aa859f80082b>::operator()   workshop.h:603
 namespace f4m_140bfa030 {
@@ -4528,35 +4381,6 @@ void BGSKeywordForm_ForEachKeyword(Owner_140bfce20* owner, Context_140bfce20* ct
 }
 }   // namespace f4m_140bfce20
 
-// @f4 0x140bfcf50
-// BGSTypedFormValuePair::ForEachPair<<lambda_5eb2d4b77f96aff595f427b1c2191fe2> >   tesform.h:1571
-namespace f4m_140bfcf60 {
-extern "C" int lambda_5eb2d4b7_op_call(void* self, void* a, uint32_t b);
-struct Pair {
-    void* first;
-    uint32_t second;
-};
-struct Arr {
-    Pair* data;
-    uint32_t cap;
-    uint32_t unk;
-    uint32_t size;
-};
-void BGSTypedFormValuePair_ForEachPair(void* self, Arr* arr) {
-    if (!arr) return;
-    Pair* end = 0;
-    Pair* begin = 0;
-    uint32_t n = arr->size;
-    if (n) {
-        begin = arr->data;
-        end = begin + n;
-    }
-    for (Pair* it = begin; it != end; ++it) {
-        if (!lambda_5eb2d4b7_op_call(self, it->first, it->second)) break;
-    }
-}
-}   // namespace f4m_140bfcf60
-
 // @f4 0x140bfcfc0
 // BGSTypedFormValuePair::ForEachPair<<lambda_7802e7d6555e5c3b926681972d0f9a60> >   tesform.h:1571
 namespace f4m_140bfcfd0 {
@@ -4929,55 +4753,6 @@ uint8_t* InitializeHeapArrayFor60ByteEntries(uint8_t* fields, uint32_t count) {
     return fields;
 }
 }   // namespace f4m_140bfe270
-
-// @f4 0x140bfe950
-// nsWorkshopMenu::WorkshopMenuPromptRequest::WorkshopMenuPromptRequest   workshopmenu.cpp:301
-namespace f4m_140bfe960 {
-struct FixedString {
-    const char* text;
-};
-
-struct WorkshopMenuPromptRequest {
-    const void* dispatch;
-    void* messageData;
-    FixedString inputAction;
-    FixedString prompt;
-    float duration;
-    bool visible;
-};
-
-extern const void* const DAT_142d29348[];
-extern FixedString DAT_145a59220;
-extern uint32_t DAT_145a59228;
-extern const char* DAT_143732320;
-extern float DAT_1437835d8;
-
-void IPromptMenuRequest_ctor(WorkshopMenuPromptRequest*);
-void BSFixedString_ctor(FixedString*, const char*);
-void BSFixedString_op_assign(FixedString*, const FixedString*);
-void BSFixedStringCS_op_shift_left(FixedString*, const char*);
-void QTogglePOV_2_destroy_TogglePOVStr();
-int atexit_f(void (*cleanup)());
-
-WorkshopMenuPromptRequest* nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(WorkshopMenuPromptRequest* request)
-{
-    IPromptMenuRequest_ctor(request);
-    request->dispatch = DAT_142d29348;
-
-    const uint32_t initialized = DAT_145a59228;
-    if (!(initialized & 1)) {
-        DAT_145a59228 = initialized | 1;
-        BSFixedString_ctor(&DAT_145a59220, "TogglePOV");
-        atexit_f(QTogglePOV_2_destroy_TogglePOVStr);
-    }
-
-    BSFixedString_op_assign(&request->inputAction, &DAT_145a59220);
-    BSFixedStringCS_op_shift_left(&request->prompt, DAT_143732320);
-    request->visible = true;
-    request->duration = DAT_1437835d8;
-    return request;
-}
-}   // namespace f4m_140bfe960
 
 // @f4 0x140bfe9e0
 // BSScrapArray<BGSPerk *>::~BSScrapArray<BGSPerk *>
@@ -5639,35 +5414,6 @@ void* WorkshopMenuGeometry_scalar_deleting_destructor(Object* apArg1, int apArg2
 }
 }   // namespace f4m_140bff710
 
-// @f4 0x140bff7f0
-// nsWorkshopMenu::WorkshopMenuPromptRequest::`scalar deleting destructor'
-namespace f4m_140bff800 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace nsWorkshopMenu {
-    class WorkshopMenuPromptRequest;
-}
-
-void IPromptMenuRequest_dtor(nsWorkshopMenu::WorkshopMenuPromptRequest* object);  // nsWorkshopMenu::WorkshopMenuPromptRequest's destructor
-
-// src: RTTI (slot 0 of nsWorkshopMenu::WorkshopMenuPromptRequest's vtable, .?AVWorkshopMenuPromptRequest@nsWorkshopMenu@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(nsWorkshopMenu::WorkshopMenuPromptRequest* object, unsigned int flags)
-{
-    IPromptMenuRequest_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140bff800
-
 // @f4 0x140bffab0
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::AddUninitialized   bstarray.inl:731
 namespace f4m_140bffac0 {
@@ -5731,71 +5477,6 @@ void BSTArray_Clear_3(Arr* arr, bool freeMem) {
     }
 }
 }   // namespace f4m_140bffb90
-
-// @f4 0x140bffc70
-// nsWorkshopMenu::WorkshopMenuPromptRequest::Continue   workshopmenu.cpp:322
-namespace f4m_140bffc80 {
-// Interface embedded in the manager at 0x128; slot 36 reports a count of pending items.
-class PendingSource
-{
-public:
-    virtual void Function00();
-    virtual void Function01();
-    virtual void Function02();
-    virtual void Function03();
-    virtual void Function04();
-    virtual void Function05();
-    virtual void Function06();
-    virtual void Function07();
-    virtual void Function08();
-    virtual void Function09();
-    virtual void Function10();
-    virtual void Function11();
-    virtual void Function12();
-    virtual void Function13();
-    virtual void Function14();
-    virtual void Function15();
-    virtual void Function16();
-    virtual void Function17();
-    virtual void Function18();
-    virtual void Function19();
-    virtual void Function20();
-    virtual void Function21();
-    virtual void Function22();
-    virtual void Function23();
-    virtual void Function24();
-    virtual void Function25();
-    virtual void Function26();
-    virtual void Function27();
-    virtual void Function28();
-    virtual void Function29();
-    virtual void Function30();
-    virtual void Function31();
-    virtual void Function32();
-    virtual void Function33();
-    virtual void Function34();
-    virtual void Function35();
-    virtual int GetPendingCount();
-};
-
-struct PromptManager
-{
-    uint8_t pad000[0x128];
-    PendingSource pending;  // 0x128
-};
-
-extern PromptManager* pPlayer;
-
-struct WorkshopMenuPromptRequest;
-
-bool Workshop_GetPlayerInPlayableArea(WorkshopMenuPromptRequest* request);
-
-// The workshop prompt may open when the base check passes and nothing is pending.
-bool nsWorkshopMenu_WorkshopMenuPromptRequest_Continue(WorkshopMenuPromptRequest* request)
-{
-    return Workshop_GetPlayerInPlayableArea(request) && pPlayer->pending.GetPendingCount() == 0;
-}
-}   // namespace f4m_140bffc80
 
 // @f4 0x140bffd40
 // BSTArray<BSTTuple<DisplayItemModel,TESObjectREFR *>,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452

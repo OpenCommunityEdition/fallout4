@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) BGSQuestInstanceText;
 class __declspec(dllexport) BGSBaseAlias;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -98,3 +99,9 @@ template BSTArrayIterator<BGSQuestInstanceText::GlobalValueData> BSTArray<BGSQue
 template BSTArrayConstIterator<BGSQuestInstanceText::GlobalValueData> BSTArray<BGSQuestInstanceText::GlobalValueData, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BGSQuestInstanceText::StringData> BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSQuestInstanceText::StringData> BSTArray<BGSQuestInstanceText::StringData, BSTArrayHeapAllocator>::end() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSQuestInstanceText::GlobalValueData(); }
+void EmitCall2(void *p) { ::new (p) BGSQuestInstanceText::StringData(); }
+#pragma inline_depth()

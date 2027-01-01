@@ -5,6 +5,7 @@
 #include "havok/common/base/math/vector/hkhalf8util.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/math/vector/mx/hkmxvectorutil.h"
+#include "havok/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

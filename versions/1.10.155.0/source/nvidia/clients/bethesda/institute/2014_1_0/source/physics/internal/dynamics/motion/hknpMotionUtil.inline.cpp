@@ -4,6 +4,7 @@ struct __declspec(dllexport) hknpBodyBreachedExpandedAabbEvent;
 struct __declspec(dllexport) hknpBodyExitedBroadPhaseEvent;
 struct __declspec(dllexport) hkAabb16;
 class __declspec(dllexport) hknpSolverSumVelocity;
+class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 class __declspec(dllexport) hknpSolverVelocity;
 class __declspec(dllexport) hknpMotion;
@@ -48,6 +49,8 @@ class __declspec(dllexport) hknpMotionManager;
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.inl"
 #include "havok/physics/physics/dynamics/world/events/hknpevents.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
+#include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodymanager.h"
@@ -68,6 +71,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 void (*phkMath_prefetch128)(const void *) = &hkMath::prefetch128;
 template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f &), &hkMxVectorf_Implementation::addMulSH<1>>;
+template void hkCheckDeterminismUtil::checkMt<hkAabb>(int, hkAabb const &);
 template void hkArrayUtil::construct<hknpSolverSumVelocity>(hknpSolverSumVelocity *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hknpSolverVelocity>(hknpSolverVelocity *, int, hkTrait::TraitBool<0>);
 template void hkMxVectorf<1>::gatherWithOffset<0>(void const **const);

@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkIntVector;
 struct __declspec(dllexport) hkGeometryProcessing;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -28,6 +29,7 @@ struct __declspec(dllexport) hkGeometryProcessing;
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
 #include "havok/common/internal/math/hkvector4utilinternal.h"
+#include "havok/geometry/internal/algorithms/distance/hkcddistancepointtriangle.h"
 #include "havok/geometry/internal/algorithms/treequeries/hkcdtreequeries.h"
 #include "havok/geometry/internal/algorithms/treequeries/hkcdtreequeriesstacks.inl"
 #include "havok/geometry/internal/datastructures/dynamictree/hkcddynamictree.h"
@@ -295,3 +297,11 @@ template hkBool hkLocalArray<unsigned __int64>::wasReallocated() const;
 
 template hkFourTransposedPointsf * hkArrayBase<hkFourTransposedPointsf>::_expandBy(hkMemoryAllocator &, int);
 template hkFourTransposedPointsf * hkArray<hkFourTransposedPointsf, hkContainerHeapAllocator>::expandBy(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkgpIndexedMeshDefinitions::Triangle * a0, unsigned int a1) { ::new (p) hkgpIndexedMeshDefinitions::Edge(a0, a1); }
+void EmitCall2(void *p, unsigned __int64 a0) { ::new (p) hkgpIndexedMeshDefinitions::Edge(a0); }
+void EmitCall3(void *p, int a0, float a1) { ::new (p) hkGeometryProcessing::IsoVertex(a0, a1); }
+void EmitCall4(void *p) { ::new (p) hkSortedTreeBase::Prng(); }
+#pragma inline_depth()

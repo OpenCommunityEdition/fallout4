@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSScaleformRenderer_Win32.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { struct __declspec(dllexport) HALInitParams; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) ImageData; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ImagePlane; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) MeshCacheParams; } }
 struct __declspec(dllexport) SFRendererInitializedEvent;

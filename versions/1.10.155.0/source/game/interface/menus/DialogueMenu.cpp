@@ -1,8 +1,18 @@
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bsdevices/bsinputenablemanager.h"
 #include "bsdevices/bsinputevent.h"
+#include "bsdevices/controlmap.h"
+#include "bsdevices/usereventdefines.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/imenu.h"
+#include "game/ai/movement/playercontrols.h"
+#include "game/audio/tesaudio.h"
 #include "game/interface/menus/dialoguemenu.h"
+#include "scaleform/gfx/gfx_player.h"
+
+namespace HUDMode { const HUDModeType &QDialogueMode(); }
+namespace SendHUDMessage { void PopHudMode(const HUDModeType &arHUDMode); }
+namespace SendHUDMessage { void SetHUDMode(const HUDModeType &arHUDMode, bool aPush); }
 
 SettingT<INISettingCollection> fDialogueScreenDivider("fDialogueScreenDivider:Dialogue", 0.2f);
 SettingT<INISettingCollection> fDialogueScreenBottomDivider("fDialogueScreenBottomDivider:Dialogue", 0.1f);
@@ -26,6 +36,25 @@ SettingT<INISettingCollection> iDialogueSC_Hard_TintB("iDialogueSC_Hard_TintB:In
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowR("iDialogueSC_Hard_GlowR:Interface", 124);
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowG("iDialogueSC_Hard_GlowG:Interface", 12);
 SettingT<INISettingCollection> iDialogueSC_Hard_GlowB("iDialogueSC_Hard_GlowB:Interface", 6);
+
+DialogueMenu::~DialogueMenu() {
+    if (&ControlMap::QInstance() && CurrentContext != UserEvents::ICI_NONE)
+        ControlMap::QInstance().PopInputContext(CurrentContext);
+    SendHUDMessage::PopHudMode(HUDMode::QDialogueMode());
+    spInputLayer = 0;
+    TESAudio::DisableCategoryDucking(TESAudio::DIALOGUE_MENU);
+    if (&PlayerControls::QInstance())
+        PlayerControls::QInstance().SetCameraAutoRotation(0.0f, 0.0f);
+}
+
+void DialogueMenu::SetIsLookingAtSpeaker(bool aIsLookingAtPlayer) {
+    if (IsLookingAtPlayer != aIsLookingAtPlayer) {
+        IsLookingAtPlayer = aIsLookingAtPlayer;
+        MenuObj.Invoke(aIsLookingAtPlayer ? "EnableMenu" : "DisableMenu", 0, 0, 0);
+        SendHUDMessage::SetHUDMode(HUDMode::QDialogueMode(), IsLookingAtPlayer);
+        UpdateInputContext();
+    }
+}
 
 void DialogueMenu::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("registerObjects", 0);

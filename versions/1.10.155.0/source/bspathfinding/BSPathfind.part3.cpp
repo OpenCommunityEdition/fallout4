@@ -9,50 +9,6 @@
 #include "BSPathingLocation.h"
 #include "BSScrapArray.h"
 
-// @f4 0x14248c550
-// FindTriangleForLocationFilterCheckDeltaZ::IsValidTri   bspathfind.cpp:1945
-namespace f4m_14248c560 {
-struct NavmeshTriangle {
-    uint16_t vertices[3];
-    uint16_t edges[3];
-    float height;
-    uint32_t unk10;
-    uint32_t flags;
-};
-
-struct Navmesh {
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    NavmeshTriangle* triangles;
-};
-
-// src: RTTI
-struct FindTriangleForLocationFilter {
-    virtual ~FindTriangleForLocationFilter();
-    virtual bool FindTriangleForLocationFilterCheckDeltaZ_IsValidTri(const NiPoint3& location, const Navmesh* navmesh, uint16_t triangle, const NiPoint3& point);
-};
-
-// src: RTTI
-struct FindTriangleForLocationFilterCheckDeltaZ : FindTriangleForLocationFilter {
-    float maxDeltaUp;
-    float maxDeltaDown;
-
-    bool FindTriangleForLocationFilterCheckDeltaZ_IsValidTri(const NiPoint3& location, const Navmesh* navmesh, uint16_t triangle, const NiPoint3& point);
-};
-
-// Accepts the triangle when the height difference to the point is within the allowed range.
-bool FindTriangleForLocationFilterCheckDeltaZ::FindTriangleForLocationFilterCheckDeltaZ_IsValidTri(const NiPoint3& location, const Navmesh* navmesh, uint16_t triangle, const NiPoint3& point)
-{
-    float deltaZ = location.z - point.z;
-    float height = navmesh->triangles[triangle].height;
-    float limit = maxDeltaUp > height ? maxDeltaUp : height;
-    return (deltaZ >= 0.0f && deltaZ <= limit) || (deltaZ < 0.0f && -deltaZ <= maxDeltaDown);
-}
-}   // namespace f4m_14248c560
-
 // @f4 0x14248c5e0
 // FindTriangleForLocationTraversableFilter::IsValidTri   bspathfind.cpp:2010
 namespace f4m_14248c5f0 {
@@ -302,57 +258,6 @@ bool BSPathing::CheckLineOfSightRadius(BSPathingLocation &arStartLocation,
   return clear;
 }
 }   // namespace f4m_14248e1a0
-
-// @f4 0x142490180
-// BSPathing::GetNavMeshZForLocation   bspathfind.cpp:1761
-namespace f4m_142490190 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-struct HeightSource {
-    virtual ~HeightSource();
-
-    long refCount;
-
-    bool BSNavmesh_ComputeTriangleZForLocation(uint16_t index, const NiPoint3& point, float* height);
-};
-
-struct HeightSourcePointer {
-    HeightSource* object;
-};
-
-bool BSPathingLocation_ResolveNavMeshInfo(const NiPoint3& point);
-bool BSPathingLocation_GetNavMeshAndTriangle(const NiPoint3& point, HeightSourcePointer& source, uint16_t& index);
-
-struct SavedContext {
-    uint32_t value;
-};
-
-struct HeightQuery {
-    bool BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height);
-};
-
-bool HeightQuery::BSPathing_GetNavMeshZForLocation(const NiPoint3& position, float* height)
-{
-    SavedContext saved = { etMemContextS };
-    etMemContextS = 0x47;
-    NiPoint3 point = position;
-    bool found = false;
-    if (BSPathingLocation_ResolveNavMeshInfo(position)) {
-        HeightSourcePointer source;
-        source.object = 0;
-        uint16_t index = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle(position, source, index) && source.object->BSNavmesh_ComputeTriangleZForLocation(index, point, height))
-            found = fabsf(*height - point.z) < 180.0f;
-        HeightSource* current = source.object;
-        if (current && _InterlockedDecrement(&current->refCount) == 0)
-            delete current;
-    }
-    if (!found)
-        *height = point.z;
-    etMemContextS = saved.value;
-    return found;
-}
-}   // namespace f4m_142490190
 
 // @f4 0x142490290
 // BSPathing::ComputeInitialTangentForActor   bspathfind.cpp:1793

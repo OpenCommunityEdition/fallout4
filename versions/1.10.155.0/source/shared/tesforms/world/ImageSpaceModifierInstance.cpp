@@ -1,4 +1,6 @@
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsshader/imagespacedata.h"
 #include "bsshader/imagespacemanager.h"
 #include "bssystem/bsfixedstring.h"
@@ -10,6 +12,8 @@
 #include "shared/tesforms/world/tesimagespacemodifier.h"
 
 bool operator==(const BSFixedString &, const char *);
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\TESForms\\World\\ImageSpaceModifierInstance.cpp"
 int BSsprintf(char *, unsigned __int64, const char *, ...);
 
 bool ImageSpaceModifierInstanceForm::IsExpired() {
@@ -19,6 +23,7 @@ bool ImageSpaceModifierInstanceForm::IsExpired() {
 }
 
 void ImageSpaceModifierInstanceForm::Apply() {
+    BSASSERT(118, pImageSpaceMod != 0, "Image Space Modifier Instance has no modifier to apply");
     if (fStrength <= 0.0f) {
         if (0.0f < fLastStrength && pImageSpaceMod)
             pImageSpaceMod->Apply(fAge, fStrength, spTarget);
@@ -39,6 +44,25 @@ BSContainer::ForEachResult ImageSpaceModifierFinder::operator()(TESForm *apModif
 }
 
 }  // namespace
+
+void ImageSpaceModifierInstanceForm::PrintInfo(char *apBuffer) {
+    const char *rdi;
+    if (pLastImageSpaceMod) {
+        if (pImageSpaceMod)
+            rdi = pImageSpaceMod->GetFormEditorID();
+        else
+            rdi = "(nullptr)";
+        TESImageSpaceModifier *pImageSpaceModifier = pLastImageSpaceMod;
+        BSsprintf(apBuffer, 2048, "B %s %s", rdi, pImageSpaceModifier->GetFormEditorID());
+        return;
+    }
+    if (pImageSpaceMod)
+        rdi = pImageSpaceMod->GetFormEditorID();
+    else
+        rdi = "(nullptr)";
+    double d = fStrength;
+    BSsprintf(apBuffer, 2048, "%s Str: %1.3f ", rdi, d);
+}
 
 void ImageSpaceModifierInstanceDOF::Apply() {
     if (0.0f < fStrength) {

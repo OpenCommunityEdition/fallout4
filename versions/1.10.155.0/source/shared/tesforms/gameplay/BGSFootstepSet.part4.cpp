@@ -32,57 +32,6 @@ uint64_t BGSFootstepSet_ctor(uint64_t arg1)
 }
 }   // namespace f4m_1404aa6d0
 
-// @f4 0x1404aa730
-// BGSFootstepSet::FindFootstep   bgsfootstepset.cpp:138
-namespace f4m_1404aa740 {
-// addr: 0x1404aa740
-// src: public symbol (BGSFootstepSet::FindFootstep)
-
-struct BSFixedString_1404aa740 {
-    const void* pData;
-
-    bool operator==(const BSFixedString_1404aa740& rhs) const { return pData == rhs.pData; }
-};
-
-class BGSFootstep_1404aa740 {
-public:
-    uint8_t base[0x20];
-    BSFixedString_1404aa740 TagString;
-    void* pImpactSet;
-};
-
-template <class T>
-struct BSTArray_1404aa740 : BSTArrayHeapAllocator, BSTArrayBase {
-    bool empty() const { return size == 0; }
-    T* begin() const { return empty() ? nullptr : (T*)data; }
-    T* end() const { return empty() ? nullptr : (T*)data + size; }
-};
-
-class BGSFootstepSet_1404aa740 {
-public:
-    virtual ~BGSFootstepSet_1404aa740();
-    BGSFootstep_1404aa740* BGSFootstepSet_FindFootstep(uint32_t auiMode, const BSFixedString_1404aa740& arTag) const;
-
-    uint8_t base[0x18];
-    BSTArray_1404aa740<BGSFootstep_1404aa740*> EntriesA[5];
-};
-
-BGSFootstep_1404aa740* BGSFootstepSet_1404aa740::BGSFootstepSet_FindFootstep(uint32_t auiMode, const BSFixedString_1404aa740& arTag) const
-{
-    BGSFootstep_1404aa740* result = nullptr;
-    if (auiMode < 5) {
-        const BSTArray_1404aa740<BGSFootstep_1404aa740*>& entries = EntriesA[auiMode];
-        for (BGSFootstep_1404aa740* const& footstep : entries) {
-            if (footstep && footstep->TagString == arTag) {
-                result = footstep;
-                break;
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_1404aa740
-
 // @f4 0x1404aa790
 // BGSFootstepSet::InitializeData   bgsfootstepset.cpp:31
 namespace f4m_1404aa7a0 {

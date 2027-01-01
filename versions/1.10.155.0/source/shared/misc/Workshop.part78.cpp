@@ -4,66 +4,6 @@
 #include "Actor.h"
 #include "TESObjectREFR.h"
 
-// @f4 0x140205030
-// Workshop::Budget::Initialize   workshop.cpp:5142
-namespace f4m_140205040 {
-struct SettingKey;
-
-struct SettingKeys
-{
-    enum Index
-    {
-        SecondValue = 0x79,
-        FirstValue = 0x7a,
-        FourthValue = 0x7b,
-        ThirdValue = 0x7c
-    };
-
-    SettingKey* entries[0x7d];
-};
-
-struct SettingReader
-{
-    virtual bool HasSetting(SettingKey* key);
-    virtual float ReadSetting(SettingKey* key);
-};
-
-struct SettingOwner
-{
-    std::aligned_storage<0x58, 8>::type ownerState;
-    SettingReader reader;
-};
-
-SettingKeys* BSTSingletonImplicit_QInstance();
-extern uint32_t DAT_1436dc128;
-extern uint32_t DAT_1436dc110;
-extern uint32_t Workshop_Budget_MaxDraws;
-extern uint32_t Workshop_Budget_MaxTriangles;
-extern uint32_t Workshop_Budget_DrawCount;
-extern uint32_t Workshop_Budget_TriangleCount;
-
-void Workshop_Budget_Initialize(SettingOwner* owner)
-{
-    SettingKey* firstKey = BSTSingletonImplicit_QInstance()->entries[SettingKeys::FirstValue];
-    uint32_t first = static_cast<uint32_t>(owner->reader.ReadSetting(firstKey));
-    if (first == 0)
-        first = DAT_1436dc128;
-    Workshop_Budget_MaxDraws = first;
-
-    SettingKey* secondKey = BSTSingletonImplicit_QInstance()->entries[SettingKeys::SecondValue];
-    uint32_t second = static_cast<uint32_t>(owner->reader.ReadSetting(secondKey));
-    if (second == 0)
-        second = DAT_1436dc110;
-    Workshop_Budget_MaxTriangles = second;
-
-    SettingKey* thirdKey = BSTSingletonImplicit_QInstance()->entries[SettingKeys::ThirdValue];
-    Workshop_Budget_DrawCount = static_cast<uint32_t>(owner->reader.ReadSetting(thirdKey));
-
-    SettingKey* fourthKey = BSTSingletonImplicit_QInstance()->entries[SettingKeys::FourthValue];
-    Workshop_Budget_TriangleCount = static_cast<uint32_t>(owner->reader.ReadSetting(fourthKey));
-}
-}   // namespace f4m_140205040
-
 // @f4 0x140205240
 // Workshop::Budget::RemoveObject   workshop.cpp:5184
 namespace f4m_140205250 {

@@ -15,6 +15,7 @@ namespace Scaleform { class __declspec(dllexport) RefCountImplCore; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ColorMatrixFilter; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Fence; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderSync; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) RenderSync; } } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { class __declspec(dllexport) DataHeader; } } }
 namespace Scaleform { namespace Render { namespace MatrixPoolImpl { struct __declspec(dllexport) EntryHandle; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
@@ -36,10 +37,10 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) PrimitiveF
 namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) RenderEvent; } } }
 namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) FenceWrapper; } } }
-namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) RenderSync; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheItem; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshCacheListSet; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Cxform; } }
+namespace Scaleform { namespace Render { namespace D3D1x { class __declspec(dllexport) FenceWrapperList; } } }
 #ifndef SF_BUILD_SHIPPING
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderEvent; } }
 #endif
@@ -302,6 +303,7 @@ template void Scaleform::ConstructorMov<Scaleform::Render::HAL::MaskStackEntry>:
 template void Scaleform::ConstructorMov<Scaleform::Render::HAL::RenderTargetEntry>::DestructArray(Scaleform::Render::HAL::RenderTargetEntry *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix3x4<float>>::DestructArray(Scaleform::Render::Matrix3x4<float> *, unsigned __int64);
 template void Scaleform::ConstructorMov<Scaleform::Render::Matrix4x4<float>>::DestructArray(Scaleform::Render::Matrix4x4<float> *, unsigned __int64);
+template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::DrawProcessedPrimitive(Scaleform::Render::Primitive *, Scaleform::Render::PrimitiveBatch *, Scaleform::Render::PrimitiveBatch *);
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::DrawableCompare(Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *);
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::DrawableCopyChannel(Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *, Scaleform::Render::Matrix4x4<float> const *);
 template void Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManager, Scaleform::Render::D3D1x::ShaderInterface>::DrawableCopyPixels(Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *, Scaleform::Render::Matrix2x4<float> const &, bool, bool);
@@ -377,9 +379,12 @@ template void Scaleform::ArrayData<Scaleform::Render::HAL::BlendStackEntry, Scal
 template void Scaleform::ArrayData<Scaleform::Render::HAL::RenderTargetEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::HAL::BlendStackEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::BlendStackEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::HAL::RenderTargetEntry, Scaleform::AllocatorLH<Scaleform::Render::HAL::RenderTargetEntry, 2>, Scaleform::ArrayConstPolicy<0, 8, 1>>::ResizeNoConstruct(void const *, unsigned __int64);
+template void Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc, Scaleform::Render::D3D1x::VertexShaderDesc, Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderInterface, Scaleform::Render::D3D1x::Texture>::SetBlendFill(Scaleform::Render::BlendMode, Scaleform::Render::Matrix2x4<float> const &, Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *, Scaleform::Render::VertexFormat const *, Scaleform::Render::D3D1x::ShaderInterface *);
 template void Scaleform::ArrayConstPolicy<0, 8, 1>::SetCapacity(unsigned __int64);
 template void Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderPair>::SetColor(Scaleform::Render::D3D1x::ShaderPair const &, unsigned int, Scaleform::Render::Color, unsigned int, unsigned int);
 template void Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderPair>::SetCxform(Scaleform::Render::D3D1x::ShaderPair const &, Scaleform::Render::Cxform const &, unsigned int, unsigned int);
+template bool Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc, Scaleform::Render::D3D1x::VertexShaderDesc, Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderInterface, Scaleform::Render::D3D1x::Texture>::SetDrawableCopyPixelsFill(Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *, Scaleform::Render::Size<int>, Scaleform::Render::Matrix2x4<float> const &, bool, bool, Scaleform::Render::VertexFormat const *, Scaleform::Render::D3D1x::ShaderInterface *, unsigned int);
+template bool Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc, Scaleform::Render::D3D1x::VertexShaderDesc, Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderInterface, Scaleform::Render::D3D1x::Texture>::SetDrawablePaletteMap(Scaleform::Render::Texture **, Scaleform::Render::Matrix2x4<float> const *, Scaleform::Render::Size<int>, Scaleform::Render::Matrix2x4<float> const &, Scaleform::Render::Texture *, Scaleform::Render::VertexFormat const *, Scaleform::Render::D3D1x::ShaderInterface *, unsigned int);
 template Scaleform::Render::D3D1x::ShaderPair const & Scaleform::Render::StaticShaderManager<Scaleform::Render::D3D1x::ShaderDesc, Scaleform::Render::D3D1x::VertexShaderDesc, Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderInterface, Scaleform::Render::D3D1x::Texture>::SetFill(Scaleform::Render::PrimitiveFillType, unsigned int &, unsigned int, Scaleform::Render::VertexFormat const *, Scaleform::Render::D3D1x::ShaderInterface *);
 template void Scaleform::Render::Matrix2x4<float>::SetMatrix(float, float, float, float, float, float);
 template void Scaleform::Render::ShaderInterfaceBase<Scaleform::Render::D3D1x::Uniform, Scaleform::Render::D3D1x::ShaderPair>::SetMatrix(Scaleform::Render::D3D1x::ShaderPair const &, unsigned int, Scaleform::Render::Matrix2x4<float> const &, Scaleform::Render::MatrixPoolImpl::HMatrix const &, Scaleform::Render::MatrixState const *, unsigned int, unsigned int);
@@ -410,4 +415,16 @@ template bool Scaleform::Render::ShaderHAL<Scaleform::Render::D3D1x::ShaderManag
 
 #ifndef SF_BUILD_SHIPPING
 template int mbstowcs_s<256>(unsigned __int64 *, wchar_t (&)[256], char const *, unsigned __int64);
+#ifdef SF_BUILD_SHIPPING
+template Scaleform::Ptr<ID3DUserDefinedAnnotation>::Ptr();
+#endif
+#ifdef SF_BUILD_SHIPPING
+template Scaleform::Ptr<ID3DUserDefinedAnnotation>::~Ptr();
+#endif
+#ifdef SF_BUILD_SHIPPING
+template ID3DUserDefinedAnnotation * Scaleform::Ptr<ID3DUserDefinedAnnotation>::operator->() const;
+#endif
+#ifdef SF_BUILD_SHIPPING
+template ID3DUserDefinedAnnotation *& Scaleform::Ptr<ID3DUserDefinedAnnotation>::GetRawRef();
+#endif
 #endif

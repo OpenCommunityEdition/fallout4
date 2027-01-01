@@ -832,97 +832,6 @@ void hclWorld_startStepMultiThreaded(void)
 }
 }   // namespace f4m_141dcfd70
 
-// @f4 0x141dcfdb0
-// hclWorld::addWorldListener   hclworld.cpp:669
-namespace f4m_141dcfdc0 {
-struct PushArray {
-    void** data;
-    int32_t count;
-    uint32_t capacity;
-};
-
-struct Owner {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    PushArray arr;
-};
-
-extern "C" void hkArrayUtil_reserveMore(void* a, void* b, uint32_t c);
-extern "C" char hkContainerHeapAllocator_s_alloc;
-
-void hclWorld_addWorldListener(Owner* self, void* value) {
-    PushArray* arr = &self->arr;
-    if (arr->count == (int32_t)(arr->capacity & 0x3fffffff)) {
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
-    }
-    arr->data[arr->count] = value;
-    ++arr->count;
-}
-}   // namespace f4m_141dcfdc0
-
-// @f4 0x141dcfeb0
-// hclWorld::addAction   hclworld.cpp:688
-namespace f4m_141dcfec0 {
-extern "C" void hkArrayUtil_reserveMore(void* aTable, void* aSelf, unsigned int aStride);
-extern "C" char hkContainerHeapAllocator_s_alloc[];
-
-// A key object with a 16-bit reference count beside a flag word.
-// src: reasoned name
-struct Entry
-{
-    char pad0[8];
-    volatile long m_uiRefAndFlags;  // +0x08 (low 16 bits are the count)
-};
-
-// A counted array of entries.  src: reasoned name
-struct EntryArray
-{
-    Entry** m_pData;            // +0x00
-    int m_iCount;               // +0x08
-    unsigned int m_uiCapacity;  // +0x0C (low 30 bits are the capacity)
-};
-
-// The owner of the array.  src: reasoned name
-struct ArrayOwner
-{
-    char pad0[0x30];
-    EntryArray m_array;  // +0x30
-};
-
-// Raises the low 16-bit count without touching the flag half.
-// src: reasoned name
-static __forceinline void AddRef16(volatile long* aValue)
-{
-    long oldValue;
-    long newValue;
-    do {
-        oldValue = *aValue;
-        newValue = (oldValue + 1) ^ oldValue;
-        newValue = (newValue & 0xFFFF) ^ oldValue;
-    } while (_InterlockedCompareExchange(aValue, newValue, oldValue) != oldValue);
-}
-
-// Keeps the entry alive and appends it to the owner's array.
-// src: reasoned name
-void hclWorld_addAction(ArrayOwner* self, Entry* aEntry)
-{
-    if (*(unsigned short*)((char*)aEntry + 0x0A) != 0)
-        AddRef16(&aEntry->m_uiRefAndFlags);
-
-    EntryArray* array = &self->m_array;
-    if (array->m_iCount == (int)(array->m_uiCapacity & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, array, 8);
-    array->m_pData[array->m_iCount] = aEntry;
-    ++array->m_iCount;
-}
-}   // namespace f4m_141dcfec0
-
 // @f4 0x141dcfff0
 // hclWorld::triggerPreStepNotifications   hclworld.cpp:715
 namespace f4m_141dd0000 {
@@ -1166,30 +1075,6 @@ void hclWorld_returnBuffer(SubscriberList_141dd0350* list, void* target)
     LeaveCriticalSection(&list->lock);
 }
 }   // namespace f4m_141dd0350
-
-// @f4 0x141dd03c0
-// hclWorld::_reusingBuffers   hclworld.cpp:307
-namespace f4m_141dd03d0 {
-struct Record_141dd03d0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned __int64 unk38;
-    unsigned __int64 unk40;
-    unsigned __int64 unk48;
-    unsigned __int64 unk50;
-    int value;
-};
-unsigned int hclWorld_reusingBuffers(const Record_141dd03d0* record)
-{
-    return record->value > 0;
-}
-}   // namespace f4m_141dd03d0
 
 // @f4 0x141dd03f0
 // hclWorld::allocateBuffers   hclworld.cpp:230
@@ -1623,46 +1508,6 @@ void* DeletehclWorld(void* object, uint32_t flags) {
 }
 }   // namespace f4m_141dd1310
 
-// @f4 0x141dd1650
-// hkArrayBase<hclFullClothJob>::_pushBack   hkarray.inl:274
-namespace f4m_141dd1660 {
-// Havok's memory allocator interface (only passed through here).
-struct hkMemoryAllocator;
-
-// hkArrayUtil::_reserveMore: grows an array's storage by one step.
-void hkArrayUtil_reserveMore(hkMemoryAllocator* a_allocator, void* a_array, int a_elementSize);
-
-// A 64-byte item of four SIMD vectors (a 4x4 matrix or transform).
-struct Matrix4_141dd1660 {
-    __m128 m_col0;
-    __m128 m_col1;
-    __m128 m_col2;
-    __m128 m_col3;
-};
-
-// Havok's dynamic array base with the allocator passed in.
-struct Matrix4Array_141dd1660 {
-    enum { CAPACITY_MASK = 0x3FFFFFFF };
-
-    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-
-    void hkArrayBase_pushBack_5(hkMemoryAllocator& a_allocator, const Matrix4_141dd1660& a_item);
-
-    Matrix4_141dd1660* m_data;  // 00
-    int m_size;                 // 08
-    int m_capacityAndFlags;     // 0C
-};
-
-// Appends a copy of a_item, growing the storage through the allocator first when the array is full.
-void Matrix4Array_141dd1660::hkArrayBase_pushBack_5(hkMemoryAllocator& a_allocator, const Matrix4_141dd1660& a_item)
-{
-    if (m_size == getCapacity())
-        hkArrayUtil_reserveMore(&a_allocator, this, sizeof(Matrix4_141dd1660));
-    new (m_data + m_size) Matrix4_141dd1660(a_item);
-    m_size++;
-}
-}   // namespace f4m_141dd1660
-
 // @f4 0x141dd19e0
 // hclClothData::getName   hclclothdata.inl:11
 namespace f4m_141dd19f0 {
@@ -1671,36 +1516,3 @@ uint64_t MaskQwordAt10ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
     return static_cast<uint64_t>(fields[2]) & 0xfffffffffffffffe;
 }
 }   // namespace f4m_141dd19f0
-
-// @f4 0x141dd1cb0
-// hkArray<hclFullClothJob,hkContainerHeapAllocator>::pushBack   hkarray.h:345
-namespace f4m_141dd1cc0 {
-// hkArray<hclFullClothJob, hkContainerHeapAllocator>::pushBack
-// src: PDB 1.10.155
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[]; // hkContainerHeapAllocator::s_alloc
-void hkArrayUtil_reserveMore(const void* allocator, const void** data, int elementSize); // hkArrayUtil::_reserveMore
-
-struct __declspec(align(16)) hclFullClothJob
-{
-    unsigned __int64 m_hkJob;
-    unsigned __int64 m_executionData[7];
-};
-
-struct hkArrayJob
-{
-    hclFullClothJob* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-void hkArray_pushBack_5(hkArrayJob* self, const hclFullClothJob* job)
-{
-    if (self->m_size == (self->m_capacityAndFlags & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (const void**)&self->m_data, sizeof(hclFullClothJob));
-    hclFullClothJob* slot = &self->m_data[self->m_size];
-    if (slot != nullptr)
-        *slot = *job;
-    ++self->m_size;
-}
-}   // namespace f4m_141dd1cc0

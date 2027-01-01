@@ -1,8 +1,11 @@
 #include <windows.h>
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsmain/bstexturedb.local.h"
 #include "bsresource/bsresourceconstants.h"
@@ -18,7 +21,9 @@
 
 namespace BSTextureStreamer { BSResource::ErrorCode WaitForStreamedHandle(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSTextureDB::DBTraits> > &); }
 namespace BSTextureDB { extern int iMaxTexturesToPurge; }
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSTextureDB.cpp"
+bool operator!=(const BSFixedString &, const char *);
 namespace BSTextureDB { extern __declspec(thread) bool bForceRelease; }
 namespace BSTextureDB { BSResource::ErrorCode StreamerRequest(BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>, BSResource::EntryDB<DBTraits> > &, const char *, bool, unsigned int, unsigned int, bool); }
 
@@ -55,7 +60,7 @@ bool DBTraits::IsReleasable(const BSResource::ID &arID, const NiPointer<NiTextur
 }
 
 void DBTraits::Destroy(NiPointer<NiTexture> &arpTexture) {
-    AutoMemContext memContext(MC_GB_TEXTURE, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_TEXTURE, true, BS_FILE, 156);
     arpTexture = 0;
 }
 
@@ -64,6 +69,7 @@ bool CanDegrade() {
 }
 
 bool GetTexture(const BSFileEntry *apName, NiPointer<NiTexture> &arTexture) {
+    BSASSERT(273, false, "Depracted call");
     arTexture = 0;
     return false;
 }
@@ -85,7 +91,10 @@ QueuedHandles::~QueuedHandles() {}
 void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,
                                 BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
                                 BSResource::EntryDB<DBTraits> > &arRHandleType, const BSFixedString &arFixedString,
-                                BSResource::ErrorCode aeErrorCode) {}
+                                BSResource::ErrorCode aeErrorCode) {
+    if (bWarnOnError)
+        BSWARNING(WARN_TEXTURES, "TEXTURES: Could not load texture %s\n", arFixedString != 0 ? arFixedString.QString() : "(null)");
+}
 
 bool QueuedHandles::TryCompleteTask() {
     return RunRequeueOrPoll();

@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_All.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ASConstString; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ASMovieRootBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ASString; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) ASStringNodeHolder; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AbsoluteIndex; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) Allocator; } } }
 namespace Scaleform { struct __declspec(dllexport) ArrayDefaultPolicy; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) CharPosInfo; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) CharPosInfoFlags; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) CharacterCreateInfo; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) CheckResult; } } }
@@ -30,6 +32,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __de
 namespace Scaleform { namespace GFx { namespace AS3 { struct __declspec(dllexport) MethodInfo; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MiInd; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace TR { class __declspec(dllexport) MnReader; } } } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) MouseCursorEvent; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) MovieDefRootNode; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDefRootNode; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) PropRef; } } }
@@ -69,7 +72,6 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) WeakProxy; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) XMLSupport; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ASIntervalTimerIntf; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) ASMovieRootBase; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) AvmDisplayObjBase; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ClassTable; } } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ImageResource; } }
@@ -93,6 +95,7 @@ namespace Scaleform { class __declspec(dllexport) StringBuffer; }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) ASStringHashFunctor; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ASStringNodeHashFunc; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ASStringNodePtrHashFunc; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class __declspec(dllexport) XMLList; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AvmButton; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AvmDisplayObjContainer; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AvmTextField; } } }
@@ -135,7 +138,9 @@ namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) VMAbcFile; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ActionControl; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) ConstPool; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_system { class __declspec(dllexport) ApplicationDomain; } } } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNodeArray; } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) Bitmap; } } } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Button; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MouseState; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDefImpl; } }
@@ -143,12 +148,15 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace TR { struct __de
 namespace Scaleform { namespace GFx { namespace AS3 { struct __declspec(dllexport) ReadArgs; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Traits; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { struct __declspec(dllexport) ClassInfo; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Class; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { struct __declspec(dllexport) ThunkInfo; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) LoaderInfo; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) NamespaceSetInfo; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_utils { class __declspec(dllexport) ByteArray; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AvmMovieClip; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) AvmStage; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) TraitInfo; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) DisplayObjectContainer; } } } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeNode; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { namespace fl_vec { class __declspec(dllexport) Vector_object; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class __declspec(dllexport) Function; } } } }
@@ -181,21 +189,19 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) CharacterHandl
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class __declspec(dllexport) Traits; } } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadQueueEntryMT; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceBinding; } }
-namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Class; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) VTable; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonDef; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Impl { class __declspec(dllexport) SparseArray; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) ValueRegisterFile; } } }
 namespace Scaleform { class __declspec(dllexport) MsgFormat; }
+namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Object; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_text { class __declspec(dllexport) StyleSheet; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { class __declspec(dllexport) ThunkFunction; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class __declspec(dllexport) Function; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) HasTraits; } } } }
-namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) Object; } } }
-namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) VTable; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) DrawingContext; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl { class __declspec(dllexport) GlobalObjectCPP; } } } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TreeShape; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) CharPosInfo; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) SpriteDef; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_events { class __declspec(dllexport) Event; } } } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ShapeDataInterface; } }
@@ -207,11 +213,12 @@ namespace Scaleform { class __declspec(dllexport) File; }
 namespace Scaleform { namespace SIMD { namespace SSE { class __declspec(dllexport) InstructionSet; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class __declspec(dllexport) CTraits; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx { class __declspec(dllexport) TextEventEx; } } } } }
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_display { class __declspec(dllexport) LoaderInfo; } } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class __declspec(dllexport) ClassClass; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) EventChains; } } }
 namespace Scaleform { class __declspec(dllexport) NumericBase; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
 
+#include <new>
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
@@ -263,8 +270,10 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap;
 #include "scaleform/gfx/as3/obj/as3_obj_userdefined.h"
 #include "scaleform/gfx/as3/obj/as3_obj_xml.h"
 #include "scaleform/gfx/as3/obj/as3_obj_xmllist.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobject.h"
+#include "scaleform/gfx/as3/obj/display/as3_obj_display_displayobjectcontainer.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_loader.h"
 #include "scaleform/gfx/as3/obj/display/as3_obj_display_loaderinfo.h"
 #include "scaleform/gfx/as3/obj/events/as3_obj_events_event.h"
@@ -297,6 +306,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap;
 #include "scaleform/gfx/gfx_displayobjcontainer.h"
 #include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/gfx/gfx_drawingcontext.h"
+#include "scaleform/gfx/gfx_event.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
 #include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/gfx/gfx_imageresource.h"
@@ -508,6 +518,9 @@ template unsigned __int64 Scaleform::HashNode<Scaleform::GFx::AS3::Abc::MbiInd, 
 template Scaleform::GFx::AS3::Value * Scaleform::Construct<Scaleform::GFx::AS3::Value>(void *);
 template Scaleform::Render::TreeShape::NodeData * Scaleform::ConstructAlt<Scaleform::Render::TreeShape::NodeData, Scaleform::Render::TreeShape::NodeData>(void *, Scaleform::Render::TreeShape::NodeData const &);
 template Scaleform::GFx::AS3::CheckResult Scaleform::GFx::AS3::VM::ConstructBuiltinObject<Scaleform::GFx::AS3::Instances::fl_display::BitmapData>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> &, char const *, unsigned int, Scaleform::GFx::AS3::Value const *);
+template bool Scaleform::GFx::AS3::ASVM::ConstructInstance<Scaleform::GFx::AS3::Instances::fl_display::LoaderInfo>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::LoaderInfo> &, Scaleform::GFx::AS3::Object *, unsigned int, Scaleform::GFx::AS3::Value const *);
+template bool Scaleform::GFx::AS3::ASVM::ConstructInstance<Scaleform::GFx::AS3::Instances::fl_events::TextEvent>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::TextEvent> &, Scaleform::GFx::AS3::Object *, unsigned int, Scaleform::GFx::AS3::Value const *);
+template bool Scaleform::GFx::AS3::ASVM::ConstructInstance<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::TextEventEx> &, Scaleform::GFx::AS3::Object *, unsigned int, Scaleform::GFx::AS3::Value const *);
 template void Scaleform::GFx::AS3::ConvertUnsafe<Scaleform::GFx::AS3::Value, long>(Scaleform::GFx::AS3::Value &, long const &);
 template struct Emit<long (*)(Scaleform::GFx::AS3::StringManager &), &Scaleform::GFx::AS3::DefaultValue<long>>;
 template struct Emit<Scaleform::GFx::ASString (*)(Scaleform::GFx::AS3::StringManager &), &Scaleform::GFx::AS3::DefaultValue<class Scaleform::GFx::ASString>>;
@@ -591,6 +604,27 @@ template unsigned long Scaleform::Render::PixelsToTwips<unsigned long>(unsigned 
 template float Scaleform::Render::PixelsToTwips<float>(float);
 template double Scaleform::Render::PixelsToTwips<double>(double);
 template void Scaleform::SIMD::SSE::InstructionSet::PrefetchObj<Scaleform::GFx::AS3::Value>(Scaleform::GFx::AS3::Value const *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl_system::ApplicationDomain> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl_system::ApplicationDomain>(Scaleform::GFx::AS3::ClassTraits::fl_system::ApplicationDomain *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Array> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Array>(Scaleform::GFx::AS3::ClassTraits::fl::Array *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Boolean> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Boolean>(Scaleform::GFx::AS3::ClassTraits::fl::Boolean *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Catch> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Catch>(Scaleform::GFx::AS3::ClassTraits::fl::Catch *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::ClassClass> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::ClassClass>(Scaleform::GFx::AS3::ClassTraits::ClassClass *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Domain> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Domain>(Scaleform::GFx::AS3::ClassTraits::fl::Domain *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::Function> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::Function>(Scaleform::GFx::AS3::ClassTraits::Function *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Namespace> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Namespace>(Scaleform::GFx::AS3::ClassTraits::fl::Namespace *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Number> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Number>(Scaleform::GFx::AS3::ClassTraits::fl::Number *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::Object> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::Object>(Scaleform::GFx::AS3::ClassTraits::fl::Object *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::QName> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::QName>(Scaleform::GFx::AS3::ClassTraits::fl::QName *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::String> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::String>(Scaleform::GFx::AS3::ClassTraits::fl::String *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector>(Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_String> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_String>(Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_String *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double>(Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_double *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_int> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_int>(Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_int *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_uint> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_uint>(Scaleform::GFx::AS3::ClassTraits::fl_vec::Vector_uint *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::XML> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::XML>(Scaleform::GFx::AS3::ClassTraits::fl::XML *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::XMLList> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::XMLList>(Scaleform::GFx::AS3::ClassTraits::fl::XMLList *);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::int_> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::int_>(Scaleform::GFx::AS3::ClassTraits::fl::int_*);
+template Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::uint> Scaleform::GFx::AS3::VM::PrepareClassTraits<Scaleform::GFx::AS3::ClassTraits::fl::uint>(Scaleform::GFx::AS3::ClassTraits::fl::uint *);
 template struct Emit<int (*)(const unsigned char *, unsigned __int64 &), &Scaleform::GFx::AS3::Abc::Read8<unsigned char>>;
 template int Scaleform::GFx::AS3::Abc::Read8<unsigned __int64>(unsigned __int64 const *&);
 template int Scaleform::GFx::AS3::Abc::ReadS24<unsigned __int64>(unsigned __int64 const *&);
@@ -614,6 +648,7 @@ template void Scaleform::HashSet<Scaleform::HashNode<Scaleform::GFx::ASString, S
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>, Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::GFx::ASString, 324>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>, Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>::NodeHashF>>::Set<Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>::NodeRef>(void *, Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::AS3::Value, Scaleform::GFx::ASStringHashFunctor>::NodeRef const &);
 template void Scaleform::HashSet<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>>>::Set<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> const &);
 template void Scaleform::HashSetBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>>>::Set<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>(void *, Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> const &);
+template struct Emit<Scaleform::GFx::AS3::Value & (*)(Scaleform::GFx::AS3::Value &, bool &), &Scaleform::GFx::AS3::ToType<class Scaleform::GFx::AS3::Value>>;
 template struct Emit<float (*)(float), &Scaleform::Render::TwipsToPixels<float>>;
 template struct Emit<double (*)(double), &Scaleform::Render::TwipsToPixels<double>>;
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::GFx::AS3::ASStringNodePtrHashFunc, Scaleform::GFx::AS3::ASStringNodePtrHashFunc, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 340>, Scaleform::HashsetEntry<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>>::add<Scaleform::GFx::ASStringNode *>(void *, Scaleform::GFx::ASStringNode *const &, unsigned __int64);
@@ -1243,6 +1278,10 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::fl::int_>::
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::fl::uint>::SPtr(Scaleform::Pickable<Scaleform::GFx::AS3::ClassTraits::fl::uint>);
 template Scaleform::Render::ShapeDataFloatTempl<Scaleform::Array<unsigned char, 2, Scaleform::ArrayDefaultPolicy>>::ShapeDataFloatTempl(Scaleform::Array<unsigned char, 2, Scaleform::ArrayDefaultPolicy> *, unsigned int);
 template Scaleform::Render::Size<float>::Size(float, float);
+template Scaleform::GFx::AS3::TSH1<1, bool>::TSH1(Scaleform::GFx::AS3::VSBase &);
+template Scaleform::GFx::AS3::TSH2<1, long, long>::TSH2(Scaleform::GFx::AS3::VSBase &);
+template Scaleform::GFx::AS3::TSH2<1, double, double>::TSH2(Scaleform::GFx::AS3::VSBase &);
+template Scaleform::GFx::AS3::TSH2<2, long, long>::TSH2(Scaleform::GFx::AS3::VSBase &);
 template Scaleform::GFx::AS3::UnboxArgV0<long>::UnboxArgV0(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &);
 template Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::ASString>::UnboxArgV0(Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value &);
 template Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>::WeakPtr(Scaleform::WeakPtr<Scaleform::GFx::DisplayObject> const &);
@@ -1809,26 +1848,34 @@ template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace const> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace const>::operator=(Scaleform::GFx::AS3::Instances::fl::Namespace const *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits const> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits const>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::ClassTraits::Traits const> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array>::operator=(Scaleform::GFx::AS3::Instances::fl::Array *);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Array>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::Array>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::BitmapData>::operator=(Scaleform::GFx::AS3::Instances::fl_display::BitmapData *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class>::operator=(Scaleform::GFx::AS3::Class *);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Class>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::Class>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::DisplayObject> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::DisplayObject>::operator=(Scaleform::GFx::DisplayObject *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::DisplayObject>::operator=(Scaleform::GFx::AS3::Instances::fl_display::DisplayObject *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Function> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>::operator=(Scaleform::GFx::AS3::GASRefCountBase *);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::GASRefCountBase>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Loader> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_display::Loader>::operator=(Scaleform::GFx::AS3::Instances::fl_display::Loader *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>::operator=(Scaleform::GFx::AS3::Instances::fl::Namespace *);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::NamespaceSet> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::NamespaceSet>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::NamespaceSet>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Object> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Object>::operator=(Scaleform::GFx::AS3::Object *);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Object> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Object>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::Object>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Object>::operator=(Scaleform::GFx::AS3::Instances::fl::Object *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::Timer> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_utils::Timer>::operator=(Scaleform::GFx::AS3::Instances::fl_utils::Timer *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits> const &);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::InstanceTraits::Traits>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::InstanceTraits::Traits>);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLLoader> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLLoader>::operator=(Scaleform::GFx::AS3::Instances::fl_net::URLLoader *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLRequest> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_net::URLRequest>::operator=(Scaleform::GFx::AS3::Instances::fl_net::URLRequest *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>::operator=(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::VMAbcFile>::operator=(Scaleform::GFx::AS3::VMAbcFile *);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::XML>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::Instances::fl::XML>);
+template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::XMLSupport> & Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::XMLSupport>::operator=(Scaleform::Pickable<Scaleform::GFx::AS3::XMLSupport>);
 template void Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>::operator=(Scaleform::GFx::DisplayObject *);
 template void Scaleform::WeakPtr<Scaleform::GFx::InteractiveObject>::operator=(Scaleform::GFx::InteractiveObject *);
 template struct Emit<const Scaleform::GFx::AS3::MovieRoot::ActionEntry & (Scaleform::GFx::AS3::MovieRoot::ActionEntry::*)(const Scaleform::GFx::AS3::MovieRoot::ActionEntry &), &Scaleform::GFx::AS3::MovieRoot::ActionEntry::operator=>;
@@ -2278,6 +2325,7 @@ template void Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH_POD<
 template void Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value, Scaleform::AllocatorDH<Scaleform::GFx::AS3::Value, 2>, Scaleform::ArrayDefaultPolicy>::Append(Scaleform::GFx::AS3::Value const *const, unsigned __int64);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendScaling(float);
 template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendScaling(float, float);
+template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::AppendTranslation(float, float);
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>, Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::NodeHashF, Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 333>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>, Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::NodeHashF>>::Assign(void *, Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>, Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::NodeHashF, Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 333>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>, Scaleform::HashNode<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, unsigned long, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>::NodeHashF>> const &);
 template Scaleform::GFx::AS3::Instances::fl::GlobalObject *& Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Instances::fl::GlobalObject *, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Instances::fl::GlobalObject *, 2>, Scaleform::ArrayDefaultPolicy>>::At(unsigned __int64);
 template Scaleform::GFx::AS3::Value & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::GFx::AS3::Value, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Value, 331>, Scaleform::ArrayDefaultPolicy>>::At(unsigned __int64);
@@ -2674,6 +2722,7 @@ template void Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS
 template void Scaleform::GFx::AS3::RefCountBaseGC<328>::FreeThis(Scaleform::GFx::AS3::RefCountCollector<328> *) const;
 template void Scaleform::GFx::AS3::RefCountBaseGC<328>::Free_GC(Scaleform::GFx::AS3::RefCountCollector<328> *) const;
 template void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Class, 1358, Scaleform::GFx::AS3::Value>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
+template void Scaleform::GFx::AS3::ThunkFunc0<Scaleform::GFx::AS3::Class, 1359, long>::Func(Scaleform::GFx::AS3::ThunkInfo const &, Scaleform::GFx::AS3::VM &, Scaleform::GFx::AS3::Value const &, Scaleform::GFx::AS3::Value &, unsigned int, Scaleform::GFx::AS3::Value const *);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> * Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Get(Scaleform::GFx::AS3::Abc::Multiname const &);
 template Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace> * Scaleform::GFx::AS3::AbcMultinameHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::Namespace>, 340>::Get(unsigned __int64, long);
 template Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>> * Scaleform::Hash<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>, Scaleform::AllocatorLH<int, 2>, Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>, Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>::NodeHashF>, Scaleform::HashSet<Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>, Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>::NodeHashF, Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>::NodeAltHashF, Scaleform::AllocatorLH<int, 2>, Scaleform::HashsetNodeEntry<Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>, Scaleform::HashNode<int, Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::WeakPtr<Scaleform::GFx::DisplayObject>, 2, Scaleform::ArrayDefaultPolicy>>, Scaleform::IdentityHash<int>>::NodeHashF>>>::Get(int const &);
@@ -3073,6 +3122,7 @@ template bool Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::G
 template bool Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *, 329>::Key, Scaleform::GFx::AS3::ClassTraits::Traits *, Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *, 329>::Key::HashFunctor>, Scaleform::HashNode<Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *, 329>::Key, Scaleform::GFx::AS3::ClassTraits::Traits *, Scaleform::GFx::AS3::MultinameHash<Scaleform::GFx::AS3::ClassTraits::Traits *, 329>::Key::HashFunctor>::NodeHashF>::IsEndOfChain() const;
 template bool Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::AS3::MovieRoot::LoadedMovieDefInfo, Scaleform::IdentityHash<Scaleform::GFx::MovieDefImpl *>>, Scaleform::HashNode<Scaleform::GFx::MovieDefImpl *, Scaleform::GFx::AS3::MovieRoot::LoadedMovieDefInfo, Scaleform::IdentityHash<Scaleform::GFx::MovieDefImpl *>>::NodeHashF>::IsEndOfChain() const;
 template bool Scaleform::HashsetNodeEntry<Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::MovieImpl::StickyVarNode *, Scaleform::GFx::ASStringHashFunctor>, Scaleform::HashNode<Scaleform::GFx::ASString, Scaleform::GFx::MovieImpl::StickyVarNode *, Scaleform::GFx::ASStringHashFunctor>::NodeHashF>::IsEndOfChain() const;
+template bool Scaleform::GFx::AS3::SH2<1, Scaleform::GFx::AS3::Value, long>::IsException() const;
 template bool Scaleform::GFx::AS3::RefCountCollector<328>::IsExcluded(Scaleform::GFx::AS3::RefCountBaseGC<328> const *) const;
 template struct Emit<bool (Scaleform::GFx::Value::DisplayInfo::*)(unsigned int) const, &Scaleform::GFx::Value::DisplayInfo::IsFlagSet>;
 template bool Scaleform::GFx::AS3::RefCountCollector<328>::IsInCollect() const;
@@ -3116,6 +3166,12 @@ template bool Scaleform::ConstructorPOD<Scaleform::GFx::AS3::Abc::MethodBodyInfo
 template bool Scaleform::ConstructorPOD<unsigned __int64>::IsMovable();
 template bool Scaleform::List<Scaleform::GFx::AS3::TR::Block, Scaleform::GFx::AS3::TR::Block>::IsNull(Scaleform::GFx::AS3::TR::Block const *) const;
 template bool Scaleform::List<Scaleform::GFx::MovieDefRootNode, Scaleform::GFx::MovieDefRootNode>::IsNull(Scaleform::GFx::MovieDefRootNode const *) const;
+template bool Scaleform::GFx::AS3::SH1<1, bool>::IsOK() const;
+template bool Scaleform::GFx::AS3::SH2<1, long, long>::IsOK() const;
+template bool Scaleform::GFx::AS3::SH2<1, long, unsigned long>::IsOK() const;
+template bool Scaleform::GFx::AS3::SH2<1, unsigned long, unsigned long>::IsOK() const;
+template bool Scaleform::GFx::AS3::SH2<1, double, double>::IsOK() const;
+template bool Scaleform::GFx::AS3::SH2<1, Scaleform::GFx::AS3::Value, long>::IsOK() const;
 template bool Scaleform::GFx::AS3::RefCountBaseGC<328>::IsRefCntZero() const;
 template bool Scaleform::FixedBitSetBase<Scaleform::AllocatorDH<unsigned char, 341>>::IsSet(unsigned int) const;
 template bool Scaleform::FixedBitSetBase<Scaleform::AllocatorLH<unsigned char, 323>>::IsSet(unsigned int) const;
@@ -3568,3 +3624,54 @@ template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::AS3::Ab
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::GFx::AS3::ASStringNodePtrHashFunc, Scaleform::GFx::AS3::ASStringNodePtrHashFunc, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, 340>, Scaleform::HashsetEntry<Scaleform::Ptr<Scaleform::GFx::ASStringNode>, Scaleform::GFx::AS3::ASStringNodePtrHashFunc>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::GASRefCountBase>>>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>, Scaleform::AllocatorLH<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>, Scaleform::FixedSizeHash<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl::GlobalObjectScript>>>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::GFx::MovieDefImpl * a0, Scaleform::GFx::AS3::AbcDataBuffer * a1) { ::new (p) Scaleform::GFx::AS3::ASVM::AbcFileWithMovieDef(a0, a1); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::AS3::MovieRoot::ActionQueueEntry(); }
+void EmitCall3(void *p, Scaleform::GFx::DisplayObjectBase * a0, const Scaleform::GFx::ButtonRecord * a1) { ::new (p) Scaleform::GFx::Button::CharToRec(a0, a1); }
+void EmitCall4(void *p) { ::new (p) Scaleform::GFx::Button::CharToRec(); }
+void EmitCall5(void *p) { ::new (p) Scaleform::GFx::AS3::MovieRoot::MouseState::DoubleClickInfo(); }
+void EmitCall6(void *p) { ::new (p) Scaleform::GFx::MovieImpl::DragState(); }
+void EmitCall7(void *p, const Scaleform::GFx::ASString & a0, unsigned long a1) { ::new (p) Scaleform::GFx::AS3::Object::DynAttrsKey(a0, a1); }
+void EmitCall8(void *p) { ::new (p) Scaleform::GFx::AS3::Value::Extra(); }
+void EmitCall9(void *p) { ::new (p) Scaleform::GFx::TimelineDef::Frame(); }
+void EmitCall10(void *p, Scaleform::GFx::AS3::ASRefCountCollector & a0) { ::new (p) Scaleform::GFx::AS3::VM::GCGuard(a0); }
+void EmitCall11(void *p, Scaleform::GFx::MovieDefImpl * a0) { ::new (p) Scaleform::GFx::AS3::MovieRoot::LoadedMovieDefInfo(a0); }
+void EmitCall12(void *p, Scaleform::GFx::URLBuilder::FileUse a0, const Scaleform::String & a1, const Scaleform::String & a2) { ::new (p) Scaleform::GFx::URLBuilder::LocationInfo(a0, a1, a2); }
+void EmitCall13(void *p, Scaleform::GFx::AS3::MemoryContextImpl * a0) { ::new (p) Scaleform::GFx::AS3::MovieRoot::MemContextPtr(a0); }
+void EmitCall14(void *p, Scaleform::GFx::MovieImpl * a0) { ::new (p) Scaleform::GFx::Value::ObjectInterface(a0); }
+void EmitCall15(void *p, const Scaleform::GFx::AS3::SlotInfo & a0, const Scaleform::Ptr<Scaleform::GFx::ASStringNode> & a1) { ::new (p) Scaleform::GFx::AS3::SlotContainerType::Pair(a0, a1); }
+void EmitCall16(void *p, const Scaleform::GFx::AS3::SlotInfo & a0, const Scaleform::Ptr<Scaleform::GFx::ASStringNode> & a1) { ::new (p) Scaleform::GFx::AS3::Slots::Pair(a0, a1); }
+void EmitCall17(void *p, unsigned __int64 a0, int a1) { ::new (p) Scaleform::GFx::AS3::Tracer::Recalculate(a0, a1); }
+void EmitCall18(void *p, Scaleform::String & a0) { ::new (p) Scaleform::MsgFormat::Sink::SinkDataType(a0); }
+void EmitCall19(void *p, const Scaleform::GFx::ASString & a0, bool a1) { ::new (p) Scaleform::GFx::MovieImpl::StickyVarNode(a0, a1); }
+void EmitCall20(void *p, Scaleform::GFx::Movie * a0, Scaleform::GFx::ASUserData * a1) { ::new (p) Scaleform::GFx::AS3::Object::UserDataHolder(a0, a1); }
+void EmitCall21(void *p, Scaleform::GFx::AS3::ClassTraits::Traits & a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall22(void *p, Scaleform::GFx::AS3::InstanceTraits::Traits & a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall23(void *p, const Scaleform::GFx::AS3::ThunkInfo & a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall24(void *p, long a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall25(void *p, long a0, const Scaleform::GFx::AS3::Traits & a1) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0, a1); }
+void EmitCall26(void *p, unsigned long a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall27(void *p, float a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall28(void *p, double a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall29(void *p, Scaleform::GFx::ASStringNode * a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall30(void *p, Scaleform::GFx::AS3::Class * a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall31(void *p, Scaleform::GFx::AS3::Object * a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall32(void *p, Scaleform::GFx::AS3::Object * a0, const Scaleform::GFx::AS3::ThunkInfo & a1) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0, a1); }
+void EmitCall33(void *p, Scaleform::GFx::AS3::Object * a0, long a1) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0, a1); }
+void EmitCall34(void *p) { ::new (p) Scaleform::GFx::AS3::Value::VU(); }
+void EmitCall35(void *p, bool a0) { ::new (p) Scaleform::GFx::AS3::Value::VU(a0); }
+void EmitCall36(void *p, Scaleform::GFx::ASStringNode * a0) { ::new (p) Scaleform::GFx::MovieImpl::WideStringStorage(a0); }
+void EmitCall37(Scaleform::GFx::AS3::ASVM::AbcFileWithMovieDef *p) { p->Scaleform::GFx::AS3::ASVM::AbcFileWithMovieDef::~AbcFileWithMovieDef(); }
+void EmitCall38(Scaleform::GFx::AS3::VM::GCGuard *p) { p->Scaleform::GFx::AS3::VM::GCGuard::~GCGuard(); }
+void EmitCall39(Scaleform::GFx::KeyboardState::IListener *p) { p->Scaleform::GFx::KeyboardState::IListener::~IListener(); }
+void EmitCall40(Scaleform::String::InitStruct *p) { p->Scaleform::String::InitStruct::~InitStruct(); }
+void EmitCall41(Scaleform::GFx::AS3::MovieRoot::MemContextPtr *p) { p->Scaleform::GFx::AS3::MovieRoot::MemContextPtr::~MemContextPtr(); }
+void EmitCall42(Scaleform::GFx::Value::ObjectInterface *p) { p->Scaleform::GFx::Value::ObjectInterface::~ObjectInterface(); }
+void EmitCall43(Scaleform::GFx::MovieImpl::StickyVarNode *p) { p->Scaleform::GFx::MovieImpl::StickyVarNode::~StickyVarNode(); }
+void EmitCall44(Scaleform::Render::Text::Allocator::TextFormatVisitor *p) { p->Scaleform::Render::Text::Allocator::TextFormatVisitor::~TextFormatVisitor(); }
+void EmitCall45(Scaleform::GFx::MovieImpl::WideStringStorage *p) { p->Scaleform::GFx::MovieImpl::WideStringStorage::~WideStringStorage(); }
+void EmitCall46(Scaleform::GFx::MovieImpl::StickyVarNode *p, const Scaleform::GFx::MovieImpl::StickyVarNode & a0) { p->Scaleform::GFx::MovieImpl::StickyVarNode::Assign(a0); }
+void EmitCall47(Scaleform::GFx::AS3::MovieRoot::StickyVarNode *p, const Scaleform::GFx::MovieImpl::StickyVarNode & a0) { p->Scaleform::GFx::AS3::MovieRoot::StickyVarNode::Assign(a0); }
+#pragma inline_depth()

@@ -7,23 +7,6 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 
-// @f4 0x140717d50
-// TESPackage::GetLoadIntoFurniture   package.cpp:2825
-namespace f4m_140717d60 {
-struct Record_140717d60
-{
-    unsigned __int64 field00, field08, field10, field18;
-    unsigned int flags;
-};
-
-// src: reasoned - returns the inverse of flag bit twelve.
-unsigned char IsTwelfthFlagClear(const Record_140717d60* record)
-{
-    unsigned char bits = static_cast<unsigned char>(record->flags >> 12);
-    return static_cast<unsigned char>(static_cast<unsigned char>(~bits) & 1ULL);
-}
-}   // namespace f4m_140717d60
-
 // @f4 0x14071dc30
 // TESPackage::Revert   package.cpp:8229
 namespace f4m_14071dc40 {

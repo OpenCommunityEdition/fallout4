@@ -14,6 +14,13 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase;
 #include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_shapedatadefs.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template Scaleform::Array<Scaleform::Render::FillStyleType, 2, Scaleform::ArrayDefaultPolicy>::Array();
 template Scaleform::Array<Scaleform::Render::StrokeStyleType, 2, Scaleform::ArrayDefaultPolicy>::Array();
 template Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 2>, Scaleform::ArrayDefaultPolicy>>::ArrayBase();
@@ -43,3 +50,7 @@ template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Strok
 template void Scaleform::ArrayData<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::FillStyleType, Scaleform::AllocatorGH<Scaleform::Render::FillStyleType, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::StrokeStyleType, Scaleform::AllocatorGH<Scaleform::Render::StrokeStyleType, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+
+#ifndef SF_BUILD_SHIPPING
+template struct Emit<unsigned int (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadVariableCount>;
+#endif

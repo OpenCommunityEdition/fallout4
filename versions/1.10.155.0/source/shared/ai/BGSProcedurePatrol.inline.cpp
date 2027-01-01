@@ -56,6 +56,13 @@ class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
 #include "shared/pathfinding/pathing/pathingrequest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template bool BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!=<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template BGSPackageDataFloat const * BSBetaDyncast<BGSPackageDataFloat const *, IPackageData const *>(IPackageData const *);
 template void BSTArray<BSPathingLocation, BSScrapArrayAllocator>::ConstructItems<BSPathingLocation const &>(unsigned int, unsigned int, BSPathingLocation const &);
@@ -81,6 +88,7 @@ template IProcedure * BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::Create(
 template void BSTDerivedCreator<BGSProcedurePatrol, IProcedure>::Destroy(IProcedure const *) const;
 template void BSTArray<BSPathingLocation, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BGSProcedureTyped<BGSProcedureBase, kProcedurePatrolParamTypes>::GetParamRequired(unsigned int) const;
+template struct Emit<PathingRequest * (*)(const BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template bool BSTArray<BSPathingLocation, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template char const * BGSProcedureTyped<BGSProcedureBase, kProcedurePatrolParamTypes>::QExpectedParamName(unsigned int) const;
 template IPackageDataTypeCheck const & BGSProcedureTyped<BGSProcedureBase, kProcedurePatrolParamTypes>::QExpectedParamType(unsigned int) const;

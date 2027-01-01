@@ -1,7 +1,10 @@
 #include <float.h>
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bsnavmeshmath.h"
 #include "bspathfinding/bspathingfacetarget.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
@@ -13,6 +16,7 @@
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/imovementsetpathfollowing.h"
+#include "bspathfinding/imovementstate.h"
 #include "bspathfinding/ipathfolloweraction.h"
 #include "bspathfinding/ipathfollowerstate.h"
 #include "bspathfinding/movementagentpathfollowerstandard.h"
@@ -29,6 +33,11 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
+
+extern SettingT<INISettingCollection> fRotateTowardsPathThreshold;
 
 SettingT<INISettingCollection> fShortPathRadiusMult("fShortPathRadiusMult:Pathfinding", 2.0f);
 SettingT<INISettingCollection> fRotateTowardsPathThreshold("fRotateTowardsPathThreshold:Pathfinding", 5.0f);
@@ -140,6 +149,14 @@ void MovementAgentPathFollowerStandard::UnregisterWithController() {
     }
 }
 
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementAgentPathFollowerStandard::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
+
 const BSFixedString &MovementAgentPathFollowerStandard::GetAgentType() const {
     static BSFixedString typeString("Path Follower");
     return typeString;
@@ -181,6 +198,26 @@ void MovementAgentPathFollowerStandard::StartRotatingTowardsGoal() {
     TurnToAngleState.Init(kPathingFaceTarget);
     pCurrentState = &TurnToAngleState;
     eState = ROTATE_AFTER_MOVING;
+}
+
+void MovementAgentPathFollowerStandard::StartRotateDuringPathState(const PathFollowerStateUpdateData &arUpdateData) {
+    NiPoint3A pathDirection;
+    pathDirection = NiPoint3::ZERO;
+    PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(arUpdateData, pathDirection);
+    float frotateTowardsPathThresholdC = DEG_TO_RAD * fRotateTowardsPathThreshold.uValue.f;
+    float ffaceTargetZAngle = pathDirection.x == 0.0f
+        && pathDirection.y == 0.0f ? arUpdateData.CurrentEuler.z : pathDirection.GetZAngleFromVector();
+    BSPathingFaceTarget faceTarget;
+    faceTarget.eType = BSPathingFaceTarget::FACE_TARGET_ANGLE;
+    faceTarget.Point = NiPoint3::INFINITY_POINT3;
+    faceTarget.fAngle = ffaceTargetZAngle;
+    faceTarget.fAngleToleranceCCW = frotateTowardsPathThresholdC;
+    faceTarget.fAngleToleranceCW = frotateTowardsPathThresholdC;
+    PathFollowerStateTurnToAngle *turnState = &TurnToAngleState;
+    turnState->Init(faceTarget);
+    int nextState = eState != FOLLOWING_PATH_FIRST_HALF ? 17 : 16;
+    pCurrentState = turnState;
+    eState = static_cast<PATH_FOLLOWER_STATE>(nextState);
 }
 
 void MovementAgentPathFollowerStandard::StartShortcut() {
@@ -231,6 +268,26 @@ float MovementAgentPathFollowerStandard::QCurrentPathParameter() const {
     return fLastParameter;
 }
 
+float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() const {
+    float fpointOnRadiusParameter = 0.0f;
+    if (spPath.GetPtr() && spRequest.GetPtr()) {
+        float fdistFromLastNodeToPointOnRadius = spPath->GetNodeCount() - 1;
+        float fzdelta = 10.0f;
+        NiPoint3 goalLocation;
+        if (GetCurrentGoalAndRadius(goalLocation, fzdelta) && fzdelta > 0.0f) {
+            NiPoint3 ignorePoint = NiPoint3::ZERO;
+            fzdelta -= 1.0f;
+            float fhalfHeight = 0.0f;
+            if (!spPath->GetLastNode()->GetLocation().QClientByteMasked(0x10))
+                fhalfHeight = spRequest->GetGoalZDelta();
+            if (!spPath->FindPointOnPathOnCylinder(goalLocation, fzdelta, fhalfHeight, fdistFromLastNodeToPointOnRadius, false,
+                fpointOnRadiusParameter, ignorePoint, 1.0f))
+                fpointOnRadiusParameter = BSNavmeshMath::SqrLengthFromVerticalSegment(spPath->GetFirstNode()->GetLocation().GetLocation(), goalLocation, fhalfHeight) < fzdelta * fzdelta ? 0.0f : fdistFromLastNodeToPointOnRadius;
+        }
+    }
+    return fpointOnRadiusParameter;
+}
+
 namespace {
 
 CheckEndReachedFunctorMapper::~CheckEndReachedFunctorMapper() {}
@@ -245,6 +302,22 @@ const ICheckEndReachedFunctor *CheckEndReachedFunctorMapper::GetCheckEndReachedF
 
 bool MovementAgentPathFollowerStandard::IsReadyToPlayStartIdle() const {
     return eCannedTurnState == ALLOW_CANNED_TURNS;
+}
+
+float MovementAgentPathFollowerStandard::GetCurrentNormalizedSpeedAtGoal() const {
+    bool bResult = (eState == PATH_START || eState == PLAYING_START_IDLE || eState == ROTATE_BEFORE_MOVING
+        || eState == FOLLOWING_PATH_FIRST_HALF || eState == PLAYING_END_IDLE || eState == ROTATE_AFTER_MOVING
+        || eState == WAITING_FOR_FULL_STOP || eState == FOLLOWING_PATH_SECOND_HALF || eState == DOING_SHORTCUT
+        || eState == ROTATE_WHILE_MOVING_FIRST_HALF || eState == ROTATE_WHILE_MOVING_SECOND_HALF) && spPath.GetPtr()
+        && spPath->GetNodeCount();
+    if (bResult) {
+        const BSPathingNode *plastNode = spPath->GetLastNode();
+        if (plastNode && (spPath->IsIncomplete() || spPath->GetLastLoadedVirtualNodeIndex() != spPath->GetVirtualNodeCount() - 1
+            || const_cast<BSPathingNode *>(plastNode)->IsTeleportDoorNode()))
+            return 0.0f;
+        return spRequest->QNormalizedSpeedAtGoal();
+    }
+    return 0.0f;
 }
 
 bool MovementAgentPathFollowerStandard::IsNextNodeWithActionGoal() const {
@@ -302,3 +375,7 @@ void CheckGoalReachedFunctor::SetPointOnRadiusParameter(float afPointOnRadiusPar
 CheckStoppedMovingFunctor::CheckStoppedMovingFunctor() {}
 
 CheckStoppedMovingFunctor::~CheckStoppedMovingFunctor() {}
+
+bool CheckStoppedMovingFunctor::IsEndReached(const PathFollowerStateUpdateData &arUpdateData) const {
+    return !(arUpdateData.rMovementState.GetMovementSpeed() >= 5.0f);
+}

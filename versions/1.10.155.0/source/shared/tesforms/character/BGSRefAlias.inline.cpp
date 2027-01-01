@@ -5,6 +5,7 @@ class __declspec(dllexport) Actor;
 class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) BGSBaseAlias;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -632,3 +633,8 @@ template void BSTScatterTableEntry<BGSRefAlias const *, BGSOverridePackCollectio
 template void BSTScatterTableEntry<BGSRefAlias const *, BGSVoiceType *, ::BSTScatterTableDefaultKVStorage>::SetValue(BGSVoiceType *const &);
 template void BSTScatterTableEntry<BGSRefAlias const *, TESContainer *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESContainer *const &);
 template void BSTScatterTableEntry<BGSRefAlias const *, TESLevItem *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESLevItem *const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSRefAlias::GenericFillData(); }
+#pragma inline_depth()

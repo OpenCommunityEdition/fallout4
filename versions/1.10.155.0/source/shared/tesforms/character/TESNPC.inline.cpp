@@ -41,6 +41,7 @@ namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Te
 namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 #endif
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -83,6 +84,7 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
@@ -103,6 +105,7 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Slider; }
 #include "shared/formcomponents/bgsmod_filter.h"
 #include "shared/formcomponents/bgsoverridepackcollection.h"
 #include "shared/formcomponents/tesactorbasedata.h"
+#include "shared/formcomponents/tesactorbasedataload.h"
 #include "shared/formcomponents/tesaiform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
@@ -159,6 +162,7 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template struct Emit<void (*)(TESFile *, FACTION_RANK &), &LoadFactionRank>;
 template unsigned int BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 6>::Add<NiPointer<NiAVObject>>(NiPointer<NiAVObject>);
 template unsigned int AddUnique<BGSHeadPart *, BSScrapArrayAllocator>(BSTArray<BGSHeadPart *, BSScrapArrayAllocator> &, BGSHeadPart *const &);
 template unsigned int AddUnique<BGSRelationship *, BSTArrayHeapAllocator>(BSTArray<BGSRelationship *, BSTArrayHeapAllocator> &, BGSRelationship *const &);
@@ -224,11 +228,13 @@ template bool TESFile::GetChunkDataStruct<ACTOR_BASE_DATA>(ACTOR_BASE_DATA &);
 template bool TESFile::GetChunkDataStruct<AIDATA>(AIDATA &);
 template bool TESFile::GetChunkDataStruct<NPC_DATA>(NPC_DATA &);
 template bool TESFile::GetChunkDataStruct<NPC_DATA_PERSIST>(NPC_DATA_PERSIST &);
+template bool TESFile::GetChunkDataStruct<OLD_ACTOR_BASE_DATA>(OLD_ACTOR_BASE_DATA &);
 template bool TESFile::GetChunkDataStruct<OLD_AIDATA>(OLD_AIDATA &);
 template bool TESFile::GetChunkDataStructStream<FACTION_RANK>(FACTION_RANK &);
 template bool TESFile::GetChunkDataStructStream<BGSCharacterMorph::Transform>(BGSCharacterMorph::Transform &);
 template bool TESFile::GetChunkDataStructStream<BGSCharacterTint::Entry>(BGSCharacterTint::Entry &);
 template bool TESFile::GetChunkFormID<TESFurniture>(TESFurniture *&);
+template BSFaceGenBaseMorphExtraData * BSFaceGenUtils::GetFaceGenExtraData<BSFaceGenBaseMorphExtraData>(BSTriShape *);
 template bool TESForm::InitItemT<BGSHeadPart>(BGSHeadPart *&, unsigned int &);
 template bool TESForm::InitItemT<BGSHeadPart>(BGSHeadPart *&, unsigned int &, TESForm *);
 template bool TESForm::InitItemT<TESFurniture>(TESFurniture *&, unsigned int &);
@@ -793,6 +799,7 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, float,
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESNPC const *, BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESNPC const *, BSTArray<BGSHeadPart *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESNPC const *, Actor *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, Actor *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESNPC const *, Actor *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESNPC const *, Actor *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BODY_MORPH_REGION, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BODY_MORPH_REGION, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BODY_MORPH_REGION, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BODY_MORPH_REGION, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTBTreePolicy<BGSCharacterMorph::Group const *, BGSCharacterMorph::Group const *, BSTScrapSet<BGSCharacterMorph::Group const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(BGSCharacterMorph::Group const *const &, BGSCharacterMorph::Group const *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, float const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSCharacterMorph::Transform, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCharacterMorph::Transform, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, BGSCharacterMorph::Transform const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESNPC const *, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESNPC const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESNPC const *, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(TESNPC const *const &, float const &);
@@ -942,6 +949,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::EndImpl() const;
 template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::GetAt(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> const *, unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::GetAtImpl(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &) const;
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetIsBleedoutOverridden>;
 template bool BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::GetIsElement(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &) const;
 template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> *);
 template BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage> *);
@@ -955,7 +963,9 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObj
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::NoOpFunctor(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template struct Emit<BSTArray<BGSColorForm *, BSTArrayHeapAllocator> * (TESRace::*)(SEX) const, &TESRace::QAvailableHairColors>;
+template struct Emit<short (TESActorBaseData::*)() const, &TESActorBaseData::QBleedoutOverride>;
 template struct Emit<BSTArray<BGSTextureSet *, BSTArrayHeapAllocator> * (TESRace::*)(SEX) const, &TESRace::QFaceDetailsTextureSets>;
+template struct Emit<const BSTHashMap<unsigned int, float, BSTDefaultScatterTable> * (TESNPC::*)() const, &TESNPC::QFaceMorphSliders>;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>::QKey() const;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const & BSTSetKeyValuePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::QKey() const;
 template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::QTerminatorAddr();
@@ -969,9 +979,10 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjec
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, BSTDefaultScatterTable<BSFixedString, BGSCharacterMorph::BoneBaseScales *>>>::SetAt(BSFixedString const &, BGSCharacterMorph::BoneBaseScales *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage> *);
-template bool BSTBTreePolicy<BGSCharacterMorph::Group const *, BGSCharacterMorph::Group const *, BSTScrapSet<BGSCharacterMorph::Group const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(BGSCharacterMorph::Group const *const &, BGSCharacterMorph::Group const *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, BGSCharacterMorph::BoneBaseScales *const &);
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetBleedoutOverridden>;
+template struct Emit<void (TESActorBaseData::*)(short), &TESActorBaseData::SetBleedoutOverride>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSCharacterMorph::BoneBaseScales *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BSFixedString, BGSCharacterMorph::BoneBaseScales *>::SetValue(BGSCharacterMorph::BoneBaseScales *const &);
@@ -991,3 +1002,9 @@ template BSTArrayIterator<BGSTextureSet *> BSTArray<BGSTextureSet *, BSTArrayHea
 template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BGSCharacterMorph::FacialBoneRegion *> BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAllocator>::end();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const TESNPC & a0) { ::new (p) TESNPC::InstanceData(a0); }
+void EmitCall2(TESNPC::InstanceData *p) { p->TESNPC::InstanceData::~InstanceData(); }
+#pragma inline_depth()

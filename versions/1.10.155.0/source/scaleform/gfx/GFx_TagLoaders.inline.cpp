@@ -3,23 +3,21 @@
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ConstShapeWithStyles; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) GFxInitImportActions; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) ImageFileInfo; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ImportData; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) PlaceObject2Tag; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) PlaceObject2Taga; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) PlaceObject3Tag; } }
 namespace Scaleform { class __declspec(dllexport) RefCountImplCore; }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceHandle; } }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) Scale9Grid; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ShapeDataBase; } }
 namespace Scaleform { class __declspec(dllexport) StringDH; }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ExecuteTag; } }
 namespace Scaleform { namespace Render { namespace JPEG { struct __declspec(dllexport) ExtraData; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceData; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) ResourceHandle; } }
 namespace Scaleform { class __declspec(dllexport) StringLH; }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadProcess; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) ImportData; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) DataAllocator; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) RemoveObject2Tag; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) Stream; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) LoadStates; } }
 namespace Scaleform { namespace Render { namespace JPEG { struct __declspec(dllexport) TablesHeader; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) CharacterDef; } }
@@ -27,6 +25,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) ButtonDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) SpriteDef; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TextureGlyphData; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_buttondef.h"
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_fontresource.h"
@@ -45,8 +44,10 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) TextureGlyphDa
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_atomic.h"
+#include "scaleform/kernel/sf_autoptr.h"
 #include "scaleform/kernel/sf_file.h"
 #include "scaleform/kernel/sf_hash.h"
+#include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_refcount.h"
@@ -64,7 +65,16 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
 template Scaleform::GFx::GFxInitImportActions * Scaleform::Construct<Scaleform::GFx::GFxInitImportActions>(void *);
+template Scaleform::GFx::ImportData * Scaleform::Construct<Scaleform::GFx::ImportData>(void *);
 template Scaleform::GFx::PlaceObject2Tag * Scaleform::Construct<Scaleform::GFx::PlaceObject2Tag>(void *);
 template Scaleform::GFx::PlaceObject2Taga * Scaleform::Construct<Scaleform::GFx::PlaceObject2Taga>(void *);
 template Scaleform::GFx::PlaceObject3Tag * Scaleform::Construct<Scaleform::GFx::PlaceObject3Tag>(void *);
@@ -155,8 +165,16 @@ template Scaleform::Ptr<Scaleform::Render::Font> const & Scaleform::Ptr<Scalefor
 template Scaleform::Ptr<Scaleform::GFx::TextureGlyphData> const & Scaleform::Ptr<Scaleform::GFx::TextureGlyphData>::operator=(Scaleform::GFx::TextureGlyphData &);
 template Scaleform::Render::Rect<unsigned long> const & Scaleform::Render::Rect<unsigned long>::operator=(Scaleform::Render::Rect<unsigned long> const &);
 template Scaleform::Render::TextureGlyph & Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::TextureGlyph, Scaleform::AllocatorGH<Scaleform::Render::TextureGlyph, 2>, Scaleform::ArrayDefaultPolicy>>::operator[](unsigned __int64);
-template Scaleform::Ptr<Scaleform::Render::JPEG::TablesHeader>::operator Scaleform::Render::JPEG::TablesHeader *() const;
-template Scaleform::Ptr<Scaleform::GFx::FontCompactorParams>::operator Scaleform::GFx::FontCompactorParams *() const;
+template struct EmitConversion<Scaleform::AutoPtr<Scaleform::ArrayLH<Scaleform::GFx::MovieDataDef::SceneInfo, 2, Scaleform::ArrayDefaultPolicy>>, bool>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ImageFileInfo>, Scaleform::GFx::ImageFileInfo *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::SubImageResourceInfo>, Scaleform::GFx::SubImageResourceInfo *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::Render::JPEG::TablesHeader>, Scaleform::Render::JPEG::TablesHeader *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ButtonDef>, Scaleform::GFx::ButtonDef *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::ConstShapeWithStyles>, Scaleform::GFx::ConstShapeWithStyles *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::FontCompactorParams>, Scaleform::GFx::FontCompactorParams *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::MorphCharacterDef>, Scaleform::GFx::MorphCharacterDef *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::SpriteDef>, Scaleform::GFx::SpriteDef *>;
+template struct EmitConversion<Scaleform::Ptr<Scaleform::GFx::TextureGlyphData>, Scaleform::GFx::TextureGlyphData *>;
 template Scaleform::GFx::ImageFileInfo * Scaleform::Ptr<Scaleform::GFx::ImageFileInfo>::operator->() const;
 template Scaleform::GFx::SubImageResourceInfo * Scaleform::Ptr<Scaleform::GFx::SubImageResourceInfo>::operator->() const;
 template Scaleform::Render::JPEG::TablesHeader * Scaleform::Ptr<Scaleform::Render::JPEG::TablesHeader>::operator->() const;
@@ -234,3 +252,48 @@ template void Scaleform::ArrayConstPolicy<32, 16, 0>::SetCapacity(unsigned __int
 template struct Emit<void (Scaleform::GFx::MovieDataDef::LoadTaskData::*)(unsigned int), &Scaleform::GFx::MovieDataDef::LoadTaskData::SetFileAttributesA>;
 template void Scaleform::Render::Rect<unsigned long>::SetRect(Scaleform::Render::Rect<unsigned long> const &);
 template void Scaleform::Render::Size<unsigned long>::SetSize(unsigned long, unsigned long);
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::ExecuteTag *), &Scaleform::GFx::LoadProcess::AddExecuteTag>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(const Scaleform::String &, Scaleform::GFx::LogState *), &Scaleform::GFx::LoadProcess::AddFrameName>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::ResourceId, Scaleform::GFx::ExecuteTag *), &Scaleform::GFx::LoadProcess::AddInitAction>;
+template struct Emit<Scaleform::GFx::ResourceHandle (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::ResourceId), &Scaleform::GFx::LoadProcess::AddNewResourceHandle>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::ResourceId, Scaleform::GFx::Resource *), &Scaleform::GFx::LoadProcess::AddResource>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(const Scaleform::String &, unsigned int), &Scaleform::GFx::LoadProcess::AddScene>;
+template struct Emit<void * (Scaleform::GFx::LoadProcess::*)(unsigned __int64), &Scaleform::GFx::LoadProcess::AllocTagMemory>;
+template struct Emit<bool (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::EnsureBufferSize1>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(const Scaleform::String &, Scaleform::GFx::ResourceId, const Scaleform::GFx::ResourceHandle &), &Scaleform::GFx::LoadProcess::ExportResource>;
+template struct Emit<Scaleform::GFx::MovieDataDef * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetDataDef_Unsafe>;
+template struct Emit<const Scaleform::GFx::ExporterInfo * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetExporterInfo>;
+template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetFileAttributesA>;
+template struct Emit<Scaleform::Render::Font * (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::ResourceId), &Scaleform::GFx::LoadProcess::GetFontData>;
+template struct Emit<Scaleform::Render::JPEG::TablesHeader * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetJpegHeader>;
+template struct Emit<Scaleform::MemoryHeap * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetLoadHeap>;
+template struct Emit<Scaleform::GFx::LoadStates * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetLoadStates>;
+template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetLoadingFrame>;
+template struct Emit<Scaleform::Log * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetLog>;
+template struct Emit<Scaleform::GFx::LogState * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetLogState>;
+template struct Emit<bool (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::ResourceHandle *, Scaleform::GFx::ResourceId) const, &Scaleform::GFx::LoadProcess::GetResourceHandle>;
+template struct Emit<Scaleform::GFx::MovieDataDef::SceneInfo * (Scaleform::GFx::LoadProcess::*)(unsigned __int64), &Scaleform::GFx::LoadProcess::GetScene>;
+template struct Emit<Scaleform::GFx::Stream * (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::GetStream>;
+template struct Emit<int (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::GetTagEndPosition>;
+template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetTotalFrames>;
+template struct Emit<Scaleform::File * (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::GetUnderlyingFile>;
+template struct Emit<Scaleform::File * (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::GetUnderlyingFile>;
+template struct Emit<unsigned int (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetVersion>;
+template struct Emit<bool (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::HasScenes>;
+template struct Emit<bool (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::IsLoadingImageData>;
+template struct Emit<bool (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::IsVerboseParse>;
+template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Rect<float> &), &Scaleform::GFx::Stream::LogParseClass>;
+template struct Emit<void (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::LogTagBytes>;
+template struct Emit<unsigned short (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::ReadU16>;
+template struct Emit<unsigned char (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::ReadU8>;
+template struct Emit<unsigned char (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU8>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(unsigned int), &Scaleform::GFx::LoadProcess::SetFileAttributesA>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::Render::JPEG::TablesHeader *), &Scaleform::GFx::LoadProcess::SetJpegHeader>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(unsigned char *, unsigned int), &Scaleform::GFx::LoadProcess::SetMetadata>;
+template struct Emit<int (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::Tell>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::MemoryHeap * a0, const Scaleform::String & a1, unsigned long a2) { ::new (p) Scaleform::GFx::MovieDataDef::FrameLabelInfo(a0, a1, a2); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::FontPackParams::TextureConfig(); }
+#pragma inline_depth()

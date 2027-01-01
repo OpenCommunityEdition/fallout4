@@ -18,6 +18,13 @@ class __declspec(dllexport) BSSystemFile;
 #include "bssystem/bssystemfilestreamer.h"
 #include "bssystem/bssystemfilestreamer.local.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSSwap<BSSystemFileStreamer::ControlRequest *>(BSSystemFileStreamer::ControlRequest *&, BSSystemFileStreamer::ControlRequest *&);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, unsigned int const &)>(void (&)(BSFixedString const &, unsigned int const &), bool);
 template int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtIfNotPresent<unsigned int>(BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, unsigned int const &, unsigned int &);
@@ -57,6 +64,10 @@ template void BSTLocklessQueue::PtrSingleProdCons<BSSystemFileStreamer::Physical
 template BSSystemFileStreamer::ControlRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>, BSSystemFileStreamer::ControlRequest, 8192, 0>::AllocObject();
 template BSSystemFileStreamer::PhysicalRequest * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrSingleProdCons<BSSystemFileStreamer::PhysicalRequest, 8>, BSSystemFileStreamer::PhysicalRequest, 4, 0>::AllocObject();
 template BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template struct Emit<unsigned __int64 (*)(unsigned __int64 *, unsigned __int64), &BSAtomicAdd>;
+template struct Emit<unsigned __int64 (*)(unsigned __int64 &), &BSAtomicIncrement>;
+template struct Emit<unsigned __int64 (*)(volatile unsigned __int64 &), &BSAtomicIncrement>;
+template struct Emit<unsigned int (*)(unsigned int *, unsigned int), &BSAtomicSubtract>;
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, unsigned int, BSTDefaultScatterTable<BSFixedString, unsigned int>>>::Clear(bool);
 template void BSTLocklessQueue::PtrMultiProdCons<BSSystemFileStreamer::ControlRequest, 16384, 0>::Clear();
 template void BSTLocklessQueue::PtrSingleProdCons<BSSystemFileStreamer::Entry, 8192>::Clear();

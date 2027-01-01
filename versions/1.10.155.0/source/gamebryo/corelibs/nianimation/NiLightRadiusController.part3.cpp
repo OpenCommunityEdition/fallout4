@@ -7,53 +7,6 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 
-// @f4 0x141c3cd60
-// NiLightRadiusController::CreateClone   nilightradiuscontroller.cpp:14
-namespace f4m_141c3cd70 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_142e229b8[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiFloatInterpController_ctor(void* mem);
-void NiFloatInterpController_CopyMembers(void* self, void* prop, void* arg);
-}
-
-struct _141c3cd70_Tls {
-    uint32_t prev;
-    _141c3cd70_Tls(uint32_t v) : prev(etMemContextS) {
-        etMemContextS = v;
-    }
-    ~_141c3cd70_Tls() {
-        etMemContextS = prev;
-    }
-};
-
-struct _141c3cd70_Obj {
-    void* vtbl;
-};
-
-// Allocates a property under guarded TLS mode and attaches it to the target object.
-// src: RTTI
-void* CreateGuardedProperty_141c3cd70(void* self, void* arg) {
-    _141c3cd70_Tls guard(0x74);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _141c3cd70_Obj* obj = (_141c3cd70_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x50, 0, false);
-    if (obj) {
-        NiFloatInterpController_ctor(obj);
-        obj->vtbl = DAT_142e229b8;
-    } else {
-        obj = 0;
-    }
-    NiFloatInterpController_CopyMembers(self, obj, arg);
-    return obj;
-}
-}   // namespace f4m_141c3cd70
-
 // @f4 0x141c3ce90
 // NiLightRadiusController::CreateObject   nilightradiuscontroller.cpp:15
 namespace f4m_141c3cea0 {

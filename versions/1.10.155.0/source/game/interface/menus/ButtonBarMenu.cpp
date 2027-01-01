@@ -1,4 +1,11 @@
+#include <memory>
+#include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
+#include "bsdevices/bsinputevent.h"
 #include "bsmenu/bsmenuenums.h"
+#include "bsmenu/components/bsgfxfunctionhandler.h"
+#include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/imenu.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
@@ -22,6 +29,11 @@ void HideMenu() {
 
 }  // namespace nsButtonBarMenu
 
+ButtonBarMenu::~ButtonBarMenu() {
+    if (&BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>::QInstance())
+        BSTGlobalEvent::EventSource<ButtonBarMenuUpdateEvent>::QInstance().UnregisterSink(this);
+}
+
 UI_MESSAGE_RESULTS ButtonBarMenu::ProcessMessage(UIMessage &arMessage) {
     switch (arMessage.QType()) {
     case UIMT_UPDATE_CONTROLLER:
@@ -35,6 +47,17 @@ UI_MESSAGE_RESULTS ButtonBarMenu::ProcessMessage(UIMessage &arMessage) {
         return UIMR_HANDLED;
     }
     return UIMR_PASS_ON;
+}
+
+bool ButtonBarMenu::ShouldHandleEvent(const InputEvent *apEvent) {
+    return CheckFlags(4) && (IMenu::ShouldHandleEvent(apEvent) || (apEvent->QDevice() == ID_MOUSE
+        && apEvent->QEventType() == IET_MOUSE_MOVE));
+}
+
+ButtonHintDataWithClone::ButtonHintDataWithClone(const Scaleform::GFx::Value &arValue,
+    Scaleform::GFx::Movie &arParentMovie) : ButtonHintData(arValue), ClonedButton(CreateClone(arParentMovie)) {
+    AddFunction(*this, &ButtonHintDataWithClone::onAnnounceDataChange, BSFixedStringCS("onAnnounceDataChange"));
+    AddFunction(*this, &ButtonHintDataWithClone::onTextClick, BSFixedStringCS("onTextClick"), ClonedButton);
 }
 
 void ButtonHintData::ReadValues() {
@@ -94,4 +117,14 @@ void ButtonHintDataWithClone::onAnnounceDataChange(const Scaleform::GFx::Functio
 
 void ButtonHintDataWithClone::onTextClick(const Scaleform::GFx::FunctionHandler::Params &arParams) {
     Invoke("onTextClick", 0);
+}
+
+ButtonHintDataVector::ButtonHintDataVector(Scaleform::GFx::Movie &arParentMovie) : BSGFxObject(arParentMovie,
+    BSGFxObject::BSGFxObjectInit("Vector.<Shared.AS3::BSButtonHintData>", 0, 0)) {
+}
+
+void ButtonHintDataVector::ClearSourceButtons() {
+    SourceButtons.SetUndefined();
+    LocalButtonA.Clear(false);
+    ClearElements();
 }

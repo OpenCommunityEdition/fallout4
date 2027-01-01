@@ -6,7 +6,9 @@ class __declspec(dllexport) hknpPrepare2ndRoundNarrowPhaseTask;
 class __declspec(dllexport) hknpPrepareConstraintsTask;
 class __declspec(dllexport) hknpPrepareNarrowPhaseTask;
 class __declspec(dllexport) hknpSolverTask;
+class __declspec(dllexport) hknpMultithreadedSimulation;
 struct __declspec(dllexport) hkTaskGraph;
+class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 class __declspec(dllexport) hknpBodyManager;
@@ -34,6 +36,7 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/physics/physics/dynamics/body/hknpbodyqualitylibrary.h"
 #include "havok/physics/physics/dynamics/simulation/hknpsimulationcontext.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpconstraintsetuptask.h"
+#include "havok/physics/physics/dynamics/simulation/multithreaded/hknpmultithreadedsimulation.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpnarrowphasetask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpprepare2ndroundnarrowphasetask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknppreparenarrowphasetask.h"
@@ -67,6 +70,13 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -213,3 +223,4 @@ template hkBool hkLocalArray<hkBlockStreamBase::Range const *>::wasReallocated()
 template hkBool hkLocalArray<hknpCsContactJacRange const *>::wasReallocated() const;
 
 template int hkArrayBase<hkBlockStreamBase::Block *>::getSize() const;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getStepCount>;

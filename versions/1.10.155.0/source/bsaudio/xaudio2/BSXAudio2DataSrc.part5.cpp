@@ -609,35 +609,6 @@ unsigned int BSXAudio2DataSrc::GetTotalSamples() const
 }
 }   // namespace f4m_141af6d40
 
-// @f4 0x141af6d90
-// BSXAudio2DataSrc::GetPlayBegin   bsxaudio2datasrc.cpp:508
-namespace f4m_141af6da0 {
-// Reasoned: a typed value (16-bit type at 0x20); the payload at 0x40 for types 1, 0x161 and 0x166, else 0.
-struct FUN_141af6da0_Value
-{
-    uint32_t BSXAudio2DataSrc_GetPlayBegin() const;
-
-    uint8_t  unk00[0x20];
-    uint16_t type;  // 0x20
-    uint8_t  unk22[0x1e];
-    uint32_t value; // 0x40
-};
-
-uint32_t FUN_141af6da0_Value::BSXAudio2DataSrc_GetPlayBegin() const
-{
-    switch (type)
-    {
-    case 1:
-        return 0;
-    case 0x161:
-        return 0;
-    case 0x166:
-        return value;
-    }
-    return 0;
-}
-}   // namespace f4m_141af6da0
-
 // @f4 0x141af6dc0
 // BSXAudio2DataSrc::GetDataOffsetForSample   bsxaudio2datasrc.cpp:532
 namespace f4m_141af6dd0 {

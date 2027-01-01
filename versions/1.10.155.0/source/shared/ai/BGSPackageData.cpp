@@ -166,6 +166,11 @@ const BSFixedString &BGSPackageDataBool::QType() const {
 void BGSPackageDataBool::InitLoadGame(BGSLoadFormBuffer *) {
 }
 
+void BGSPackageDataLocation::GetDescription(BSStringT<char, -1, DynamicMemoryManagementPol> &arBuf, TESForm *apParentForm) const {
+    if (Pointer)
+        Pointer->GetDescription(arBuf, apParentForm);
+}
+
 void BGSPackageDataLocation::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     Pointer->SaveGame(apSaveGameBuffer);
 }

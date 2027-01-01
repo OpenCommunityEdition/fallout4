@@ -191,6 +191,7 @@ template unsigned int BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntru
 template BSFastNavmeshEdgeHandle const & BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::GetLast() const;
 template BSFastNavmeshTriLocation const & BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::GetLast() const;
 template BSPathingNode & BSTArray<BSPathingNode, BSTArrayHeapAllocator>::GetLast();
+template struct Emit<CombatNavmeshSearch * (*)(const BSTSmartPointer<CombatNavmeshSearch, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template unsigned int CombatPathMovementMessageEvent<CombatPathTeleportEvent>::GetType() const;
 template bool BSTArray<CombatNavmeshSearchNode, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template void BSTArray<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);

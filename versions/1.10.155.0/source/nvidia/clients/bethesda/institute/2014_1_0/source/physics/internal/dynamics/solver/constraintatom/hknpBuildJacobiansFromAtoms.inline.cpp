@@ -41,6 +41,8 @@ struct __declspec(dllexport) hkpTwistLimitConstraintAtom;
 class __declspec(dllexport) hkpDeformableAngSchema;
 class __declspec(dllexport) hkpDeformableLinSchema;
 class __declspec(dllexport) hkpStableAngularSchema3d;
+class __declspec(dllexport) hkpStableBallSocketSchema;
+class __declspec(dllexport) hkpStableStiffSpringSchema;
 class __declspec(dllexport) hkQuaternionf;
 class __declspec(dllexport) hkSimdFloat32;
 

@@ -22,6 +22,10 @@
 
 namespace BSGraphics { extern State gState; }
 
+#ifdef BETAVERSION
+int BSsprintf(char *, unsigned __int64, const char *, ...);
+#endif
+
 SettingT<INISettingCollection> fDefaultFOV("fDefaultFOV:Display", 80.0f);
 
 void BSShaderUtil::RecursiveSetPropertyWireframe(NiAVObject *apObject, bool abWireframe) {
@@ -130,3 +134,17 @@ void BSShaderUtil::GetD3DFromNi(DirectX::XMFLOAT4X4 &kD3D, const NiTransform &kN
 void BSShaderUtil::GetD3DTransposeFromNi(DirectX::XMFLOAT4X4 &kD3D, const NiTransform &kNi) {
     GetD3DTransposeFromNi(kD3D, kNi.m_Rotate, kNi.m_Translate, kNi.m_fScale);
 }
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bOutputCombinedGeomDataWhenTinting("bOutputCombinedGeomDataWhenTinting:General", false);
+#endif
+
+namespace BSGraphics {
+
+#ifdef BETAVERSION
+void GetVertexDeclText(unsigned __int64 auiVertDecl, char *apOutDesc, unsigned int auiDescSize) {
+    BSsprintf(apOutDesc, auiDescSize, "%016I64X", auiVertDecl);
+}
+#endif
+
+}  // namespace BSGraphics

@@ -65,22 +65,6 @@ int PathingRequestFlyAction_GetType()
 }
 }   // namespace f4m_140793260
 
-// @f4 0x140793290
-// PathingRequestFlyAction::GetClassType   pathingrequestflyaction.cpp:81
-namespace f4m_1407932a0 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestFlyAction_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestFlyAction", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_1407932a0
-
 // @f4 0x140793470
 // PathingRequestFlyAction::Read   pathingrequestflyaction.cpp:136
 namespace f4m_140793480 {

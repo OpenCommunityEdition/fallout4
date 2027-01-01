@@ -8,13 +8,5 @@
 "??_7hkGeometry@f4m_141aaa830@@6B@": "??_7hkGeometry@@6B@",
 "?createPlaneGeometry@hkGeometryUtils@f4m_141aaa830@@SAXAEBVhkVector4f@@000AEAUhkGeometry@2@@Z": "?createPlaneGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@000AEAUhkGeometry@@@Z",
 "?getWireframeGeometry@hkDisplayPlane@f4m_141aaa830@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z": "?getWireframeGeometry@hkDisplayPlane@@UEAAXAEAV?$hkArrayBase@VhkVector4f@@@@AEAVhkMemoryAllocator@@@Z"
-},
-"4": {
-"?DAT_142c68178@f4m_141aaa790@@3PAEA": "??_7hkGeometry@@6B@",
-"?hkDisplayPlane_buildGeometry@f4m_141aaa790@@YAXPEAUObject4@1@@Z": "?buildGeometry@hkDisplayPlane@@UEAAXXZ",
-"?hkGeometryUtils_createPlaneGeometry@f4m_141aaa790@@YAXPEAX000PEAUObject3@1@@Z": "?createPlaneGeometry@hkGeometryUtils@@SAXAEBVhkVector4f@@000AEAUhkGeometry@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141aaa790@@3HA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"hkDisplayGeometry_dtor": "??1hkDisplayGeometry@@UEAA@XZ",
-"hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"
 }
 }

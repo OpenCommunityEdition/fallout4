@@ -2,6 +2,12 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkpHingeConstraintData;
 
+#include <new>
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/data/hinge/hkphingeconstraintdata.h"
 #include "havok/source/physics/constraint/data/hinge/hkphingeconstraintdata.h"
 
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkpHingeConstraintData::Atoms(a0); }
+#pragma inline_depth()

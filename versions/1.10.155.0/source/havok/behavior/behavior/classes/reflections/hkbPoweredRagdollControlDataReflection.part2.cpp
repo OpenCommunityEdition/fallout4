@@ -5,22 +5,6 @@
 #include <intrin.h>
 #include <cstdint>
 
-// @f4 0x141de9aa0
-// finishLoadedObjecthkbPoweredRagdollControlData   hkbpoweredragdollcontroldatareflection.cpp:158
-namespace f4m_141de9ab0 {
-// Empty stub: returns immediately without touching any state.
-void finishLoadedObjecthkbPoweredRagdollControlData_f() {
-}
-}   // namespace f4m_141de9ab0
-
-// @f4 0x141de9ab0
-// cleanupLoadedObjecthkbPoweredRagdollControlData   hkbpoweredragdollcontroldatareflection.cpp:164
-namespace f4m_141de9ac0 {
-// Empty stub: returns immediately without touching any state.
-void cleanupLoadedObjecthkbPoweredRagdollControlData_f() {
-}
-}   // namespace f4m_141de9ac0
-
 // @f4 0x142b01a10
 // `dynamic initializer for 'hkbPoweredRagdollControlDataClass''   hkbpoweredragdollcontroldatareflection.cpp:148
 namespace f4m_142b01a20 {

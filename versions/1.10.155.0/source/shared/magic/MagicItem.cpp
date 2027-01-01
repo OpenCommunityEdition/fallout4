@@ -25,6 +25,7 @@
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
+static EffectItem *plasteffect = 0;
 namespace EffectArchetypes { bool IsFlagSet(ArchetypeID, unsigned int); }
 namespace EffectArchetypes { ENUM_FORM_ID GetAssociatedFormType(ArchetypeID); }
 
@@ -34,12 +35,14 @@ QueuedMagicItem::~QueuedMagicItem() {}
 
 }  // namespace
 
-MagicItem::MagicItem() : iHostileCount(0), pAVEffectSetting(0), uiPreloadCount(0) {
-    spPreloadedItem = 0;
-}
+MagicItem::MagicItem() : iHostileCount(0), pAVEffectSetting(0), uiPreloadCount(0) {}
 
 void MagicItem::InitializeData() {
     TESForm::InitializeData();
+}
+
+MagicItem::~MagicItem() {
+    RemoveAllEffects();
 }
 
 FindNonExcludedDeliveryFunctor::FindNonExcludedDeliveryFunctor(MagicSystem::Delivery aeDelivery) : eExcludedDelivery(aeDelivery) {}
@@ -65,6 +68,24 @@ MagicItem *MagicItem::GetMagicItemByNumericID(unsigned int aiFormID) {
     if (pFormByNumericID && pFormByNumericID->IsMagicItem())
         return dynamic_cast<MagicItem *>(pFormByNumericID);
     return 0;
+}
+
+EffectSetting *MagicItem::GetAVEffect() {
+    if (!pAVEffectSetting) {
+        EffectItem *pavEffect = 0;
+        int imaxCost = -2147483648;
+        bool bcheckProjectile = GetDelivery() == MagicSystem::AIMED;
+        for (unsigned int i = 0; i < listOfEffects.QSize(); ++i) {
+            int ithisCost = static_cast<int>((&listOfEffects.GetFirst())[i]->GetCost(0));
+            if (!(&listOfEffects.GetFirst())[i]->IsDisabled() && ithisCost > imaxCost && (!bcheckProjectile
+                || (&listOfEffects.GetFirst())[i]->QEffectSetting()->QProjectile())) {
+                pavEffect = (&listOfEffects.GetFirst())[i];
+                imaxCost = ithisCost;
+            }
+        }
+        pAVEffectSetting = pavEffect ? pavEffect->QEffectSetting() : 0;
+    }
+    return pAVEffectSetting;
 }
 
 namespace {
@@ -93,6 +114,36 @@ bool MagicItem::IsLoading() {
     return !spPreloadedItem ? false : pQueuedFile->GetState() != BS_TASK_STATE_COMPLETED;
 }
 
+void MagicItem::LoadEffectItemList(TESFile *apFile, const char *apSpellName) {
+    switch (apFile->GetTESChunk()) {
+    case EFID_ID: {
+        unsigned int ieffectID;
+        apFile->GetChunkData(&ieffectID, 4);
+        AddCompileIndex(ieffectID, apFile);
+        EffectSetting *peffectSetting = dynamic_cast<EffectSetting *>(GetFormByNumericID(ieffectID));
+        if (peffectSetting) {
+            EffectItem *peffect = new EffectItem(peffectSetting, 0.0f, 0, 0);
+            apFile->NextChunk();
+            if (peffect->Load(apFile, apSpellName)) {
+                AddEffect(peffect);
+            } else {
+                delete peffect;
+                peffect = 0;
+            }
+            plasteffect = peffect;
+        }
+        break;
+    }
+    case CIDA_ID:
+        if (plasteffect) {
+            plasteffect->Load(apFile, apSpellName);
+            if (plasteffect->IsHostile())
+                ++iHostileCount;
+        }
+        break;
+    }
+}
+
 void MagicItem::Copy(TESForm *apCopy) {
     if (apCopy) {
         CopyAllComponents(apCopy);
@@ -107,6 +158,20 @@ FindEqualsFunctor::FindEqualsFunctor(EffectItem *apTarget) : pLookFor(apTarget) 
 
 bool FindEqualsFunctor::MatchCondition(EffectItem *apItem) {
     return apItem == pLookFor;
+}
+
+bool MagicItem::HasEffect(const EffectSetting *apSetting) const {
+    bool bfound = false;
+    unsigned int i = listOfEffects.QSize();
+    for (unsigned int j = 0; j < i && !bfound; ++j) {
+        EffectItem *e = (&listOfEffects.GetFirst())[j];
+        if (e) {
+            const EffectSetting *o = e->QEffectSetting();
+            if (o == apSetting && !e->IsDisabled())
+                bfound = true;
+        }
+    }
+    return bfound;
 }
 
 bool MagicItem::HasEffect(EffectArchetypes::ArchetypeID apEffect) const {
@@ -158,6 +223,14 @@ bool MagicItem::IsDisabled() const {
             return true;
     }
     return false;
+}
+
+void MagicItem::RemoveAllEffects() {
+    for (unsigned int i = 0; i < listOfEffects.QSize(); ++i) {
+        EffectItem *effect = listOfEffects[i];
+        delete effect;
+    }
+    listOfEffects.Clear(true);
 }
 
 void MagicItem::AdjustCost(float &arValue, Actor *apActor) const {}

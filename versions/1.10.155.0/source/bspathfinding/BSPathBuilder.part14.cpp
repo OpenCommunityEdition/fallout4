@@ -10,75 +10,6 @@
 #include "MemoryManager.h"
 #include <stddef.h>
 
-// @f4 0x1425203e0
-// CheckLineOfSightFilterMisc::CanCrossEdge   bspathbuilder.cpp:2085
-namespace f4m_1425203f0 {
-struct BSNavmeshTriangle
-{
-    uint16_t auiVertices[3];
-    uint16_t auiEdges[3];
-    uint32_t uiUnk0C;
-    uint32_t uiFlags10;
-    uint8_t uiFlags14;
-    uint8_t uiPad15[3];
-};
-
-struct BSNavmesh
-{
-    uint64_t uiUnk00;
-    uint64_t uiUnk08;
-    uint64_t uiUnk10;
-    uint64_t uiUnk18;
-    uint64_t uiUnk20;
-    BSNavmeshTriangle* pTriangles;
-};
-
-struct BSFastNavmeshTriHandle
-{
-    BSNavmesh* pNavmesh;
-    uint16_t uiTriIndex;
-
-    const BSNavmeshTriangle& GetTriangle() const
-    {
-        return pNavmesh->pTriangles[uiTriIndex];
-    }
-};
-
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    int32_t iEdgeIndex;
-};
-
-namespace BSPathing
-{
-struct CheckLineOfSightFilter
-{
-    virtual bool CanCrossEdge(const BSFastNavmeshEdgeHandle&, const BSFastNavmeshEdgeHandle& hMatchingEdge) = 0;
-};
-}
-
-struct CheckLineOfSightFilterMisc : BSPathing::CheckLineOfSightFilter
-{
-    bool bIsLargeCreature;
-
-    virtual bool CanCrossEdge(const BSFastNavmeshEdgeHandle&, const BSFastNavmeshEdgeHandle& hMatchingEdge);
-};
-
-// src: PC_PDB_2019 0x1425203f0
-bool CheckLineOfSightFilterMisc::CanCrossEdge(const BSFastNavmeshEdgeHandle&, const BSFastNavmeshEdgeHandle& hMatchingEdge)
-{
-    const BSNavmeshTriangle& rTri = hMatchingEdge.GetTriangle();
-    if ((rTri.uiFlags14 & 4) == 0 &&
-        (!bIsLargeCreature || (rTri.uiFlags14 & 1) == 0) &&
-        (static_cast<uint8_t>(rTri.uiFlags10 >> 31) & 1) == 0 &&
-        (rTri.uiFlags14 & 8) == 0)
-    {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1425203f0
-
 // @f4 0x142520470
 // IPathBuilderTracker::Message   bspathbuilder.cpp:102
 namespace f4m_142520480 {
@@ -1097,82 +1028,6 @@ bool BSPathBuilder::TryBuildStraightPath(BSPathingLocation* aStartLocation, BSPa
 }
 }   // namespace f4m_142526f00
 
-// @f4 0x142527570
-// BSPathBuilder::RunPathSmoother   bspathbuilder.cpp:2271
-namespace f4m_142527580 {
-struct NavigationQuery;
-struct NavigationMesh;
-struct PathSmoother;
-struct TrianglePath;
-struct PathEndpoints;
-struct PathOptions;
-struct SmoothedPath;
-struct PathSegments;
-
-struct PreferredTriangles
-{
-    virtual ~PreferredTriangles();
-    long referenceCount;
-};
-
-struct RayCastSettings
-{
-    uint32_t flags;
-    PreferredTriangles* preferredTriangles;
-    bool useWater;
-    bool restrictToPreferred;
-
-    void Release()
-    {
-        PreferredTriangles* triangles = preferredTriangles;
-        if (triangles && !_InterlockedDecrement(&triangles->referenceCount))
-            delete triangles;
-    }
-};
-
-struct PreferredTriangleRayCast
-{
-    const void* dispatch;
-    RayCastSettings settings;
-};
-
-struct PathSmoothingJob
-{
-    uint64_t pathSearchState[7];
-    NavigationQuery* query;
-    NavigationMesh* mesh;
-
-    NavigationQuery* Query() const { return query; }
-    NavigationMesh* Mesh() const { return mesh; }
-
-    bool BSPathBuilder_RunPathSmoother(const TrianglePath* path, const PathEndpoints* endpoints, const PathOptions* options,
-                       SmoothedPath* result, PathSegments* segments);
-};
-
-extern PathSmoother* DAT_1458ceb18;
-void BSPathingRequest_GetSmoothingParameters(NavigationQuery* query, RayCastSettings* settings);
-PreferredTriangleRayCast* PathSmootherRayCastUsePreferredTris_ctor(PreferredTriangleRayCast* rayCast, const RayCastSettings* settings);
-void PathSmootherRayCastUsePreferredTris_dtor(PreferredTriangleRayCast* rayCast);
-bool BSPathing_PiecewiseSmoothPath(PathSmoother* smoother, NavigationQuery* query, NavigationMesh* mesh,
-                   PreferredTriangleRayCast* rayCast, const TrianglePath* path, const PathEndpoints* endpoints,
-                   const PathOptions* options, SmoothedPath* result, PathSegments* segments);
-
-bool PathSmoothingJob::BSPathBuilder_RunPathSmoother(const TrianglePath* path, const PathEndpoints* endpoints, const PathOptions* options,
-                                    SmoothedPath* result, PathSegments* segments)
-{
-    RayCastSettings settings;
-    settings.preferredTriangles = 0;
-    BSPathingRequest_GetSmoothingParameters(Query(), &settings);
-
-    PreferredTriangleRayCast rayCast;
-    PathSmootherRayCastUsePreferredTris_ctor(&rayCast, &settings);
-    const bool success = BSPathing_PiecewiseSmoothPath(DAT_1458ceb18, Query(), Mesh(), &rayCast, path, endpoints, options, result, segments);
-    PathSmootherRayCastUsePreferredTris_dtor(&rayCast);
-    settings.Release();
-    return success;
-}
-}   // namespace f4m_142527580
-
 // @f4 0x142527650
 // BSPathBuilder::ValidateCurvatureOrClearTangentAtNode   bspathbuilder.cpp:2928
 #pragma push_macro("NIPOINT3_ZERO")
@@ -1661,58 +1516,6 @@ void MakePathFromNodeCenters_f(Object* arNodes, Object2* arPathSoFar)
 }
 }   // namespace f4m_142527e80
 
-// @f4 0x142527f50
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::Add<BSPathingLocation>   bstarray.inl:629
-namespace f4m_142527f60 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* m8;
-    int m10;
-    uint8_t pad14[0x4];
-    unsigned char m18;
-};
-
-struct StackObj20
-{
-    void* m0;
-    void* m8;
-};
-
-extern uint8_t DAT_142c496c8[];
-extern unsigned char DAT_142c49db8[];
-extern float NiPoint3_ZERO;
-int BSTArrayBase_AddUninitialized(void*, void*, int, int);
-void* BSPathingLocation_ctor_2(void*, void*);
-void BSPathingLocation_dtor(void*);
-void BSPathingNode_ctor(void*, void*, const float&);
-
-int BSTArray_Add_3(Object* apArg1, void* apArg2)
-{
-    StackObj20 tmp;
-    unsigned char tmp2[48];
-    int value = apArg1->m10;
-    tmp.m8 = apArg1;
-    tmp.m0 = DAT_142c49db8;
-    unsigned int result = BSTArrayBase_AddUninitialized(&apArg1->m18, &tmp, value, 0x48);
-    tmp.m0 = DAT_142c496c8;
-    if (result != -1)
-    {
-        void* result2 = BSPathingLocation_ctor_2(tmp2, apArg2);
-        uint64_t offset = (uint64_t)result * 9;
-        if (((uint8_t*)apArg1->m8 + offset * 8) != 0)
-        {
-            BSPathingNode_ctor((uint8_t*)apArg1->m8 + offset * 8, result2, NiPoint3_ZERO);
-        }
-        BSPathingLocation_dtor(result2);
-    }
-    BSPathingLocation_dtor(apArg2);
-    return result;
-}
-}   // namespace f4m_142527f60
-
 // @f4 0x142528000
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings'::`5'::NodeData,BSScrapArrayAllocator>::ConstructItems<`BSPathBuilder::ApplyMeanderSettings'::`5'::NodeData const &>   bstarray.inl:1352
 namespace f4m_142528010 {
@@ -1753,34 +1556,6 @@ void BSTArray<BSPathBuilderMeander::NodeData, BSScrapArrayAllocator>::ConstructI
         new (next) Item(aP0);
 }
 }   // namespace f4m_142528010
-
-// @f4 0x142528190
-// BSTArray<BSPathingNode,BSScrapArrayAllocator>::ConstructItems<BSPathingLocation>   bstarray.inl:1352
-namespace f4m_1425281a0 {
-extern uint8_t NiPoint3_ZERO[];
-extern void BSPathingLocation_dtor(uint64_t);
-extern void BSPathingNode_ctor(uint64_t, uint64_t, uint64_t);
-
-void BSTArray_ConstructItems(int64_t argument1,uint64_t argument2,uint32_t argument3,uint64_t argument4)
-{
-  int64_t value1;
-  uint64_t value2;
-
-  value1 = *(int64_t *)(argument1 + 8) + (argument2 & 0xffffffff) * 0x48;
-  if (argument3 != 0) {
-    value2 = (uint64_t)argument3;
-    do {
-      if (value1 != 0) {
-        BSPathingNode_ctor((uint64_t)(value1), (uint64_t)(argument4), (uint64_t)(NiPoint3_ZERO));
-      }
-      value1 = value1 + 0x48;
-      value2 = value2 - 1;
-    } while (value2 != 0);
-  }
-  BSPathingLocation_dtor((uint64_t)(argument4));
-  return;
-}
-}   // namespace f4m_1425281a0
 
 // @f4 0x142528490
 // BSScrapArray<`BSPathBuilder::ApplyMeanderSettings'::`5'::NodeData>::BSScrapArray<`BSPathBuilder::ApplyMeanderSettings'::`5'::NodeData>   bsscraparray.inl:23
@@ -2300,70 +2075,6 @@ bool Factory_142529340::AutoRegisterPathBuilderFactory_BuildPath(Request_1425293
     return result;
 }
 }   // namespace f4m_142529340
-
-// @f4 0x142529410
-// `anonymous namespace'::PathBuilderBSPathingRequest::BuildPath   bspathbuilder.cpp:181
-namespace f4m_142529420 {
-extern MemoryManager DAT_1438cc980;
-extern unsigned DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
-
-struct HeapPath_142529420
-{
-    volatile long references;
-};
-void BSPathingSolution_dtor(HeapPath_142529420*) throw();
-
-class Request_142529420
-{
-public:
-    virtual void* Delete(uint32_t flags) throw();
-    volatile long references;       // 0x08
-};
-
-struct Location_142529420
-{
-    char pad[0x30];
-};
-void BSPathingLocation_dtor(Location_142529420*) throw();
-
-class BSPathBuilder
-{
-public:
-    virtual ~BSPathBuilder() throw();
-    Location_142529420 location;    // 0x08
-    Request_142529420* request;     // 0x38
-    HeapPath_142529420* solution;   // 0x40
-};
-
-BSPathBuilder::~BSPathBuilder() throw()
-{
-    HeapPath_142529420* heap = solution;
-    if (heap && _InterlockedDecrement(&heap->references) == 0)
-    {
-        BSPathingSolution_dtor(heap);
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(heap, false);
-    }
-    Request_142529420* r = request;
-    if (r && _InterlockedDecrement(&r->references) == 0)
-        r->Delete(1);
-    BSPathingLocation_dtor(&location);
-}
-
-void BSPathBuilder_ctor(void* self) throw();
-bool BSPathBuilder_BuildPath(void* self) throw();
-
-bool PathBuilderBSPathingRequest_BuildPath()
-{
-    uint64_t storage[0x60 / 8];
-    BSPathBuilder_ctor(storage);
-    bool result = BSPathBuilder_BuildPath(storage);
-    ((BSPathBuilder*)storage)->BSPathBuilder::~BSPathBuilder();
-    return result;
-}
-}   // namespace f4m_142529420
 
 // @f4 0x1425294d0
 // `anonymous namespace'::CheckLineOfSightTriangleFlagFiltersAdapter::CanCrossEdge   bspathbuilder.cpp:2115
@@ -2938,42 +2649,6 @@ void init_autoRegisterPathBuilderBSPathingRequest()
 	atexit_f(destroy_autoRegisterPathBuilderBSPathingRequest);
 }
 }   // namespace f4m_142b3b920
-
-// @f4 0x142b3bac0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3bad0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3bad0
-
-// @f4 0x142b3bae0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3baf0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3baf0
-
-// @f4 0x142b3bb00
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3bb10 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3bb10
 
 // @f4 0x142c02ce0
 // `anonymous namespace'::`dynamic atexit destructor for 'autoRegisterPathBuilderBSPathingRequest''

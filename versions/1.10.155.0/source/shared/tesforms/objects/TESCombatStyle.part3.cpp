@@ -6,27 +6,6 @@
 #include <intrin.h>
 #include <new>
 
-// @f4 0x14030ef90
-// TESCombatStyle::GetDefaultCombatStyle   tescombatstyle.cpp:163
-namespace f4m_14030efa0 {
-extern void *BSTSingletonImplicit_QInstance();
-inline bool IsRegistryInitialized(const void *object) {
-  return (*reinterpret_cast<const uint32_t *>(
-              static_cast<const uint8_t *>(object) + 0x10) >>
-          3) &
-         1;
-}
-// src: reasoned — retrieves the selected registry object only after
-// initialization.
-void *GetInitializedRegistryObject25() {
-  if (IsRegistryInitialized(BSTSingletonImplicit_QInstance())) {
-    return *reinterpret_cast<void **>(static_cast<uint8_t *>(BSTSingletonImplicit_QInstance()) +
-                                      0xE8);
-  }
-  return 0;
-}
-}   // namespace f4m_14030efa0
-
 // @f4 0x14030efd0
 // TESCombatStyle::InitializeData   tescombatstyle.cpp:183
 namespace f4m_14030efe0 {

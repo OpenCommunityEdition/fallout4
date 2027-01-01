@@ -6,11 +6,7 @@
 MovementStateFollowPath::MovementStateFollowPath() : pRegisterInterface(0) {}
 
 MovementStateFollowPath::~MovementStateFollowPath() {
-    if (pRegisterInterface) {
-        static BSFixedString typeString("Path Following Movement State");
-        pRegisterInterface->UnregisterInterface(typeString);
-        pRegisterInterface = 0;
-    }
+    MovementStateFollowPath::UnregisterWithController();
 }
 
 const BSFixedString &MovementStateFollowPath::GetAgentType() const {

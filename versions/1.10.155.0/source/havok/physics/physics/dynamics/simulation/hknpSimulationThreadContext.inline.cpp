@@ -39,6 +39,13 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 #include "havok/common/base/container/blockstream/hkblockstreambasestream.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -82,3 +89,5 @@ template hkThreadLocalBlockStreamAllocator * hkPadSpu<hkThreadLocalBlockStreamAl
 template hkCommand const * hkBlockStream<hkCommand>::Reader::access();
 template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(int);
 template hkCommand const * hkBlockStream<hkCommand>::Reader::advanceAndAccessNext(hkCommand const *__restrict);
+
+template struct Emit<hknpModifierManager * (hknpWorld::*)(), &hknpWorld::getModifierManager>;

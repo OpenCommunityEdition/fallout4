@@ -5848,60 +5848,6 @@ uint32_t std_Callable_obj_ApplyX(char* arg0, char* arg1)
 }
 }   // namespace f4m_14137c200
 
-// @f4 0x14137d250
-// BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>::BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>   bstfreelist.h:350
-namespace f4m_14137d260 {
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class Policy> class BSTSmartPointer
-{
-public:
-    T* ptr;
-};
-
-namespace GameScript
-{
-class DelayFunctor;
-}
-
-template <class T, int N> class BSTStaticFreeList
-{
-public:
-    struct Entry
-    {
-        Entry() throw() : next(0) {}
-        char storage[sizeof(T)];
-        Entry* next;
-    };
-
-    BSTStaticFreeList() throw();
-    virtual ~BSTStaticFreeList() throw() {}
-
-    volatile long lock;
-    Entry* head;
-    Entry entries[N];
-};
-
-template <class T, int N> BSTStaticFreeList<T, N>::BSTStaticFreeList() throw() : lock(0), head(0)
-{
-    head = &entries[0];
-    while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
-    {
-    }
-    _mm_mfence();
-    Entry* it = &entries[0];
-    for (int i = 0; i < N - 1; ++i)
-    {
-        it->next = it + 1;
-        ++it;
-    }
-    it->next = 0;
-    _mm_mfence();
-    _InterlockedCompareExchange(&lock, 0, 1);
-}
-
-template class BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512>;
-}   // namespace f4m_14137d260
-
 // @f4 0x14137d2e0
 // BSTThreadScrapSTLAllocator<std::_Func_impl<std::_Callable_obj<<lambda_070e0ad789e821c749ce9775d354103d>,0>,BSTThreadScrapSTLAllocator<void>,bool,BSScrapArray<BSScript::Variable> &,std::_Nil,std::_Nil,   bstscrapstlallocator.h:48
 namespace f4m_14137d2f0 {
@@ -7433,55 +7379,6 @@ namespace
 }
 }   // namespace f4m_14137f800
 
-// @f4 0x1413800e0
-// BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount>,512>::`scalar deleting destructor'
-namespace f4m_1413800f0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-namespace GameScript {
-    class DelayFunctor;
-}
-
-template <class T> class BSTFreeList;
-
-template <class T0, class T1> class BSTSmartPointer;
-
-template <class T0, int T1> class BSTStaticFreeList;
-
-// src: RTTI (.?AV?$BSTFreeList@V?$BSTSmartPointer@VDelayFunctor@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@@@)
-template <>
-class BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>> {
-public:
-    virtual ~BSTFreeList() {}
-};
-
-// src: RTTI (.?AV?$BSTStaticFreeList@V?$BSTSmartPointer@VDelayFunctor@GameScript@@UBSTSmartPointerIntrusiveRefCount@@@@$0CAA@@@)
-template <>
-class BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512> : public BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>> {
-public:
-    virtual ~BSTStaticFreeList() {}
-};
-
-// src: RTTI (slot 0 of BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512>'s vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512>* object, unsigned int flags)
-{
-    object->BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, BSTSmartPointerIntrusiveRefCount>, 512>::~BSTStaticFreeList();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_1413800f0
-
 // @f4 0x141380130
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_06310060173b6edb3d4ab2762098609d> >::`scalar deleting destructor'
 namespace f4m_141380140 {
@@ -8503,52 +8400,6 @@ bool Object_1413822b0::EventCallbackAdapter_HasCallback()
     return value != 0;
 }
 }   // namespace f4m_1413822b0
-
-// @f4 0x141382320
-// BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::Init   bstfreelist.h:233
-namespace f4m_141382330 {
-// Free-list node: an eight-byte payload followed by the link to the next node.
-struct BSTFreeListElem {
-    unsigned char m_payload[8];
-    BSTFreeListElem* pNext;
-};
-
-// Free-list header: vtable pointer, lock word, padding, head pointer.
-struct BSTFreeList {
-    void* m_vftable;
-    volatile long uiLock;
-    unsigned int m_pad0;
-    BSTFreeListElem* pFree;
-};
-
-// src: PDB 1.10.155  BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor,BSTSmartPointerIntrusiveRefCount> >::Init
-void BSTFreeList_Init(BSTFreeList* aThis, unsigned int auiNumElem, BSTFreeListElem* apElem)
-{
-    aThis->pFree = apElem;
-
-    while (_InterlockedCompareExchange(&aThis->uiLock, 1, 0) != 0)
-        ;
-
-    _mm_mfence();
-
-    unsigned int count = auiNumElem - 1;
-    if (count != 0)
-    {
-        unsigned __int64 remaining = count;
-        do
-        {
-            apElem->pNext = apElem + 1;
-            ++apElem;
-            --remaining;
-        } while (remaining != 0);
-    }
-
-    apElem->pNext = nullptr;
-
-    _mm_mfence();
-    _InterlockedCompareExchange(&aThis->uiLock, 0, 1);
-}
-}   // namespace f4m_141382330
 
 // @f4 0x141383e00
 // `anonymous namespace'::ScriptFoundCallback::SwapScriptSet   bgsgamevm.cpp:200

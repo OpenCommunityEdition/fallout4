@@ -68634,46 +68634,6 @@ uint64_t * GettableProfiler_NodeC_ctor(uint64_t *argument1)
 }
 }   // namespace f4m_141a49330
 
-// @f4 0x141a49340
-// hkbInternal::hks::Preprocessor::PreprocessorStateProxy::PreprocessorStateProxy   preprocessor.h:214
-namespace f4m_141a49350 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void* vf8(void*, Object2*);
-};
-
-extern unsigned char DAT_142df76d8[];
-
-Object* Preprocessor_PreprocessorStateProxy_ctor(Object* apArg1, void* apArg2, Object2* apArg3)
-{
-    apArg1->m8 = apArg2;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m0 = DAT_142df76d8;
-    apArg1->m10 = apArg3->vf8(apArg2, apArg3);
-    return apArg1;
-}
-}   // namespace f4m_141a49350
-
 // @f4 0x141a4a930
 // hkbInternal::hks::CompilerFuncObject::~CompilerFuncObject
 namespace f4m_141a4a940 {
@@ -70022,19 +69982,6 @@ hksInstruction* hks::getNextInstruction(lua_State* s, const Method* method, hksI
     return 0;
 }
 }   // namespace f4m_141a4fa40
-
-// @f4 0x141a4fe50
-// hkbInternal::hks::Debugger::getStackLevelLineNum   debugger.h:168
-namespace f4m_141a4fe60 {
-int64_t hks_Debugger_getStackLevelLineNum(int64_t argument1,uint32_t argument2)
-{
-  argument2 = argument2 & 0x8000003f;
-  if ((int)argument2 < 0) {
-    argument2 = (argument2 - 1 | 0xffffffc0) + 1;
-  }
-  return argument1 + ((int64_t)(int)argument2 + 8) * 4;
-}
-}   // namespace f4m_141a4fe60
 
 // @f4 0x141a50290
 // hkbInternal::hks::CodeGenerator::ExpDescription::getStructIndex   compilersdcodegenerator.h:526

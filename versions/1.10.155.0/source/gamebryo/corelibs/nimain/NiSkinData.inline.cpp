@@ -8,3 +8,11 @@ class __declspec(dllexport) NiStream;
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nimessagebox.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<unsigned int (*)(const char *, const char *, void *), &NiMessageBox>;

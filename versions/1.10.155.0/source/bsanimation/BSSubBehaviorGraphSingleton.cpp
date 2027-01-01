@@ -20,7 +20,6 @@ namespace {
 
 QueuedSubBehaviorHandles::QueuedSubBehaviorHandles(IO_TASK_PRIORITY aePriority, QueuedFile *apParent) :
                                                    BShkbHkxDB::QueuedHandles(aePriority, apParent) {
-    spBSSubBehaviorGraphSingletonData = 0;
     bWarnOnError = false;
 }
 

@@ -24,6 +24,9 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 SettingT<INISettingCollection> bCombatPathSprinting("bCombatPathSprinting:Combat", true);
 
@@ -93,6 +96,13 @@ bool CombatPathingSolution::CalculateLocation(float afPosition, NiPoint3A &arLoc
     }
     return false;
 }
+
+#ifdef BETAVERSION
+void CombatApproachTargetPathController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    if ((Flags.QFlags() & 1) != 0)
+        arDebugText.Print("SLOWDOWN ");
+}
+#endif
 
 void CombatApproachTargetPathController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatPathController::SaveGame(apSaveGameBuffer);

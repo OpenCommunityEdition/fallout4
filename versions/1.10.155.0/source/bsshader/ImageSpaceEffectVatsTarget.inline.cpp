@@ -3,6 +3,9 @@
 class __declspec(dllexport) BSImagespaceShader;
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) ImageSpaceEffect;
+#ifdef BETAVERSION
+class __declspec(dllexport) ImageSpaceEffectVatsTarget;
+#endif
 
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -14,6 +17,9 @@ class __declspec(dllexport) ImageSpaceEffect;
 #include "bsshader/shaders/bsimagespaceshader.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#ifdef BETAVERSION
+#include "bsshader/imagespaceeffectvatstarget.h"
+#endif
 
 template ImageSpaceEffectParam *const & NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::GetAt(unsigned int) const;
 template void NiTArray<ImageSpaceEffectParam *, NiTMallocInterface<ImageSpaceEffectParam *>>::SetAt(unsigned int, ImageSpaceEffectParam *const &);

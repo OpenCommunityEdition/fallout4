@@ -3,6 +3,10 @@
 namespace RadioManager { struct __declspec(dllexport) PipboyFrequencyDetectionEvent; }
 namespace RadioManager { struct __declspec(dllexport) PipboyRadioTuningEvent; }
 namespace RadioManager { struct __declspec(dllexport) PipboyTransmitterDetectionEvent; }
+#ifdef BETAVERSION
+namespace RadioManager { class __declspec(dllexport) ReceiverDebugData; }
+namespace RadioManager { class __declspec(dllexport) TransmitterDebugData; }
+#endif
 
 #include <limits>
 #include "bsanimation/bshkbhkxdb.h"

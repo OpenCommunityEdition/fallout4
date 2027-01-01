@@ -23,6 +23,8 @@ class __declspec(dllexport) hkContactPoint;
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/physics/contactpoint/hkcontactpoint.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/source/physics/physics/extensions/actions/hknpactionmanager.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -66,3 +68,4 @@ template int hkArrayBase<hknpVehicleInstance::WheelInfo>::getSize() const;
 template struct Emit<void (hkpVehicleFrictionStatus::AxisStatus::*)(), &hkpVehicleFrictionStatus::AxisStatus::init>;
 template void hkArray<hknpVehicleInstance::WheelInfo, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hknpVehicleWheelCollide::CollisionDetectionWheelOutput>::wasReallocated() const;
+template struct Emit<hknpWorld * (hknpActionManager::*)(), &hknpActionManager::getWorld>;

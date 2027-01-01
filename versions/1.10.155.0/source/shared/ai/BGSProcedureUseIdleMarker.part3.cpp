@@ -217,29 +217,3 @@ void BGSProcedureUseIdleMarkerExecState::ProcessLow(BGSProcessContext& context) 
     target.Release();
 }
 }   // namespace f4m_14070a020
-
-// @f4 0x14070b520
-// BSAngleWrapAndAbs   movementdefines.h:287
-namespace f4m_14070b530 {
-extern "C" float DAT_142c49dd8;   // pi
-extern "C" float DAT_142c49ddc;   // -pi
-extern "C" float DAT_142c54430;   // 2*pi
-
-// src: reasoned name — wraps an angle into [-pi, pi].
-float BSAngleWrapAndAbs(float angle)
-{
-    if (angle > DAT_142c49dd8)
-    {
-        angle -= DAT_142c49ddc;
-        angle = fmodf(angle, DAT_142c54430);
-        angle -= DAT_142c49dd8;
-    }
-    else if (angle < DAT_142c49ddc)
-    {
-        angle -= DAT_142c49ddc;
-        angle = fmodf(angle, DAT_142c54430);
-        angle += DAT_142c49dd8;
-    }
-    return fabsf(angle);
-}
-}   // namespace f4m_14070b530

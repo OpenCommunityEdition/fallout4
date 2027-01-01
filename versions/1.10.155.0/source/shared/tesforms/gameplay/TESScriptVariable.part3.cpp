@@ -1,29 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x140558140
-// ScriptVariable::ScriptVariable   tesscriptvariable.cpp:27
-namespace f4m_140558150 {
-struct Object
-{
-	unsigned __int64 u0;
-	unsigned char u8;
-	char pad09[0x7];
-	unsigned __int64 u10;
-	unsigned int u18;
-};
-
-
-Object* ScriptVariable_ctor(Object* apThis)
-{
-	apThis->u0 = 0;
-	apThis->u8 = 0;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	return apThis;
-}
-}   // namespace f4m_140558150
-
 // @f4 0x140558160
 // ScriptVariable::ScriptVariable   tesscriptvariable.cpp:31
 namespace f4m_140558170 {

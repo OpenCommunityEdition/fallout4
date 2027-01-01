@@ -34,6 +34,7 @@ template void hkArrayUtil::constructWithCopy<hclClothInstance *>(hclClothInstanc
 template void hkArrayUtil::constructWithCopy<hclWorldListener *>(hclWorldListener **, int, hclWorldListener *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hclAction const *>(hclAction const **, int, hclAction const *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hclCollidable const *>(hclCollidable const **, int, hclCollidable const *const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithCopy<hclFullClothJob>(hclFullClothJob *, int, hclFullClothJob const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::destruct<hclClothInstance *>(hclClothInstance **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hclWorldListener *>(hclWorldListener **, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hclAction const *>(hclAction const **, int, hkTrait::TraitBool<1>);
@@ -74,6 +75,7 @@ template void hkArrayBase<hclClothInstance *>::_pushBack(hkMemoryAllocator &, hc
 template void hkArrayBase<hclWorldListener *>::_pushBack(hkMemoryAllocator &, hclWorldListener *const &);
 template void hkArrayBase<hclAction const *>::_pushBack(hkMemoryAllocator &, hclAction const *const &);
 template void hkArrayBase<hclCollidable const *>::_pushBack(hkMemoryAllocator &, hclCollidable const *const &);
+template void hkArrayBase<hclFullClothJob>::_pushBack(hkMemoryAllocator &, hclFullClothJob const &);
 template hkResult hkArrayBase<void *>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<void *>::_setSize(hkMemoryAllocator &, int, void *const &);
 template void hkArrayBase<hclClothInstance *>::clear();
@@ -101,6 +103,7 @@ template void hkArray<hclClothInstance *, hkContainerHeapAllocator>::pushBack(hc
 template void hkArray<hclWorldListener *, hkContainerHeapAllocator>::pushBack(hclWorldListener *const &);
 template void hkArray<hclAction const *, hkContainerHeapAllocator>::pushBack(hclAction const *const &);
 template void hkArray<hclCollidable const *, hkContainerHeapAllocator>::pushBack(hclCollidable const *const &);
+template void hkArray<hclFullClothJob, hkContainerHeapAllocator>::pushBack(hclFullClothJob const &);
 template struct Emit<void (hkJobQueue::hkJobHandlerFuncs::*)(unsigned char, hkJobQueue::JobStatus (*)(hkJobQueue &, hkJobQueue::JobQueueEntry &)), &hkJobQueue::hkJobHandlerFuncs::registerProcessJobFunc>;
 template void hkArrayBase<hclClothInstance *>::removeAt(int);
 template void hkArrayBase<hclWorldListener *>::removeAt(int);

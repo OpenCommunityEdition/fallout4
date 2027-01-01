@@ -7,59 +7,6 @@
 #include <float.h>
 #include <atomic>
 
-// @f4 0x140793d10
-// PathingRequestFlyHover::PathingRequestFlyHover   pathingrequestflyhover.cpp:33
-namespace f4m_140793d20 {
-struct Arg1;
-struct Object;
-
-struct Member170_Arg1
-{
-	char data[0x8];
-};
-
-struct Arg1
-{
-	char pad00[0x160];
-	unsigned int u160;
-	unsigned int u164;
-	unsigned int u168;
-	char pad16c[0x4];
-	Member170_Arg1 k170;
-};
-
-struct Member170_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x158];
-	unsigned int u160;
-	unsigned int u164;
-	unsigned int u168;
-	char pad16c[0x4];
-	Member170_Object k170;
-};
-
-extern void* DAT_142d00b18[];
-void PathingRequestFly_ctor();
-void BSTArray_ctor(void*, void*);
-
-Object* PathingRequestFlyHover_ctor(Object* apThis, Arg1* apArg1)
-{
-	PathingRequestFly_ctor();
-	apThis->pVtable = DAT_142d00b18;
-	apThis->u160 = apArg1->u160;
-	apThis->u164 = apArg1->u164;
-	apThis->u168 = apArg1->u168;
-	BSTArray_ctor(&apThis->k170, &apArg1->k170);
-	return apThis;
-}
-}   // namespace f4m_140793d20
-
 // @f4 0x140793e10
 // PathingRequestFlyHover::GetType   pathingrequestflyhover.cpp:56
 namespace f4m_140793e20 {
@@ -75,22 +22,6 @@ int PathingRequestFlyHover_GetType()
     return icrc;
 }
 }   // namespace f4m_140793e20
-
-// @f4 0x140793e50
-// PathingRequestFlyHover::GetClassType   pathingrequestflyhover.cpp:62
-namespace f4m_140793e60 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestFlyHover_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestFlyHover", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140793e60
 
 // @f4 0x140793e90
 // PathingRequestFlyHover::Write   pathingrequestflyhover.cpp:72

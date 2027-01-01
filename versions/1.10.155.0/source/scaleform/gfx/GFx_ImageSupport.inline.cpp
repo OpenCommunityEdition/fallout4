@@ -1,8 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_ImageSupport.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { class __declspec(dllexport) MemoryBufferZlibImage; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) ZlibImageSource; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MemoryBufferImage; } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ImageCreateArgs; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) ZlibImageSource; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ImageScanlineBufferImpl; } }
 
 #include "scaleform/gfx/gfx_imagesupport.h"

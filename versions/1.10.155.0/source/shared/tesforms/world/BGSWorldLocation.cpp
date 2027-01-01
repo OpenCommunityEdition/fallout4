@@ -28,3 +28,18 @@ bool BGSWorldLocation::IsLocationAttached() const {
         return false;
     return tes->IsCellLoaded(pCell, true);
 }
+
+bool BGSWorldLocation::CheckSpace(TESForm *apSpace) {
+    if (!apSpace)
+        return true;
+
+    switch (apSpace->GetFormType()) {
+    case WRLD_ID:
+        return true;
+    case CELL_ID:
+        if (static_cast<TESObjectCELL *>(apSpace)->GetInterior())
+            return true;
+        break;
+    }
+    return false;
+}

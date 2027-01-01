@@ -16,6 +16,7 @@ class __declspec(dllexport) BSGeometry;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/newoverloads.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsnodevisitation.h"
@@ -155,6 +156,7 @@ template unsigned __int64 std::basic_string<char, std::char_traits<char>, std::a
 template struct Emit<char * (*)(char *, const char *, unsigned __int64), &std::char_traits<char>::move>;
 template struct Emit<int (*)(const int &), &std::char_traits<char>::not_eof>;
 template std::basic_filebuf<char, std::char_traits<char>> * std::basic_filebuf<char, std::char_traits<char>>::open(char const *, int, int);
+template struct Emit<char * (*)(char *, const char *), &ourStrcpy>;
 template std::fpos<int> std::basic_filebuf<char, std::char_traits<char>>::seekpos(std::fpos<int>, int);
 template __int64 std::fpos<int>::seekpos() const;
 template std::basic_streambuf<char, std::char_traits<char>> * std::basic_filebuf<char, std::char_traits<char>>::setbuf(char *, __int64);

@@ -1,10 +1,13 @@
 #include "bscore/bsautolock.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstimer.h"
 #include "bscore/bstoptional.h"
 #include "bsdevices/bsinputevent.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/playercharacter.h"
+#include "game/interface/countdowntimer.h"
 #include "game/interface/helpmessagemanager.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudmodes.h"
@@ -13,12 +16,12 @@
 #include "game/interface/hud/xpchangedata.h"
 #include "game/interface/menus/hudtypes.h"
 
-namespace HUDCRC32 { extern BSFixedString HDT_QUEST_ADDED; }
-namespace HUDCRC32 { extern BSFixedString HDT_QUEST_COMPLETED; }
-namespace HUDCRC32 { extern BSFixedString HDT_QUEST_FAILED; }
 namespace nsHUDNotifications { bool IsLocationDiscoveredNotification(const BSFixedString &arType); }
 namespace nsHUDNotifications { bool IsObjectiveNotification(const BSFixedString &arType); }
 namespace nsHUDNotifications { bool IsQuestNotification(const BSFixedString &arType); }
+namespace HUDCRC32 { extern BSFixedString HDT_QUEST_ADDED; }
+namespace HUDCRC32 { extern BSFixedString HDT_QUEST_COMPLETED; }
+namespace HUDCRC32 { extern BSFixedString HDT_QUEST_FAILED; }
 namespace nsLevelUpMenu { void TickLevelUpReminder(); }
 
 SettingT<INISettingCollection> uDelayBetweenLastObjectiveAndQuestCompleteOrFailed("uDelayBetweenLastObjectiveAndQuestCompleteOrFailed:Interface",
@@ -124,6 +127,26 @@ void HUDNotificationsModel::UpdateHUDModel() {
         nsLevelUpMenu::TickLevelUpReminder();
 
     SendDebugLogEvent();
+}
+
+void HUDNotificationsModel::UpdateNotificationVignette() {
+    BSFixedString curMessageType((&NotificationsA.GetFirst())->MessageType);
+    nsHUDTypes::NotificationInfo *sub = &NotificationsA.GetFirst();
+    bool waitTimeComplete;
+    if (sub->WaitTime.QIsActiveAndCountdownComplete())
+        waitTimeComplete = true;
+    else
+        waitTimeComplete = false;
+    if (nsHUDNotifications::IsObjectiveNotification(curMessageType)) {
+        if (waitTimeComplete)
+            UpdateObjectivesVignette();
+    } else if (nsHUDNotifications::IsQuestNotification(curMessageType)) {
+        if (waitTimeComplete)
+            UpdateQuestVignette();
+    } else if (nsHUDNotifications::IsLocationDiscoveredNotification(curMessageType)) {
+        if (waitTimeComplete)
+            UpdateLocationVignette();
+    }
 }
 
 void HUDNotificationsModel::UpdateQuestVignette() {

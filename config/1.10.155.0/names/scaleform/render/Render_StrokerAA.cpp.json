@@ -31,8 +31,6 @@
 "?SetInverse@?$Matrix2x4@M@Render@Scaleform@f4m_14238aba0@@QEAAXAEBV1234@@Z": "?SetInverse@?$Matrix2x4@M@Render@Scaleform@@QEAAXAEBV123@@Z",
 "?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@f4m_14238aba0@@QEAAAEAV1234@PEBM0@Z": "?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@PEBM0@Z",
 "?StretchTo@StrokerAA@Render@Scaleform@f4m_14238aba0@@UEAA?AV?$Matrix2x4@M@234@MMMM@Z": "?StretchTo@StrokerAA@Render@Scaleform@@UEAA?AV?$Matrix2x4@M@23@MMMM@Z",
-"?StrokerAA_VertexType_ctor@f4m_142389980@@YAPEAURecord@1@PEAU21@MMGG@Z": "??0VertexType@StrokerAA@Render@Scaleform@@QEAA@MMII@Z",
-"?StrokerAA_WidthsType_ctor@f4m_1423899a0@@YAPEAUInputState@1@PEAU21@@Z": "??0WidthsType@StrokerAA@Render@Scaleform@@QEAA@XZ",
 "?addTriangle@StrokerAA@Render@Scaleform@f4m_14238bcc0@@AEAAXIII@Z": "?addTriangle@StrokerAA@Render@Scaleform@@AEAAXIII@Z",
 "?addTriangle@StrokerAA@Render@Scaleform@f4m_14238c120@@AEAAXIII@Z": "?addTriangle@StrokerAA@Render@Scaleform@@AEAAXIII@Z",
 "?addTriangle@StrokerAA@Render@Scaleform@f4m_14238ce90@@AEAAXIII@Z": "?addTriangle@StrokerAA@Render@Scaleform@@AEAAXIII@Z",

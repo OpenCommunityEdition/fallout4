@@ -1,19 +1,28 @@
+#include <math.h>
+#include <string.h>
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/bshkbanimationgraph.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bsmain/bsbehaviorgraphextradata.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bssystemdir.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/animation/bgsanimationsystemutils.local.h"
 #include "gamebryo/corelibs/nianimation/nicontrollermanager.h"
 #include "gamebryo/corelibs/nianimation/nicontrollersequence.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niextradata.h"
+#include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
@@ -27,6 +36,12 @@
 namespace AnimationSystemUtils { bool GetTimesForClipDataFromEvent(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData, const BSFixedString &arEventName, float &arfTime, float &arfCurrentTime, bool abRelativeToCurrent); }
 namespace AnimationSystemUtils { bool SumAnimationDataToTime(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData, float afTime, NiPoint3 &arTranslate, NiQuaternion &arRotation); }
 namespace AnimationSystemUtils { float GetAnimationEndTime(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData); }
+extern SettingT<INISettingCollection> strPlayerCharacterBehavior1stPGraphName;
+extern SettingT<INISettingCollection> strPlayerCharacterBehavior1stPGraphPathAddition;
+namespace FilePathUtilities { bool NormPath(const char *apFilePath, BSStaticStringT<260> &arsNormPath, bool abUseBackslashes); }
+namespace FilePathUtilities { bool SplitPath(const char *apFilePath, BSStaticStringT<260> &arsDirName, BSStaticStringT<260> &arsFileName); }
+namespace AnimationFileLookupSingleton { bool GetProjectRootBehavior(const BSFixedString &arProject, BSFixedString &arRootBehavior); }
+namespace FilePathUtilities { bool SplitExt(const char *apFilePath, BSStaticStringT<260> &arsRootName, BSStaticStringT<260> &arsExtension); }
 namespace { extern BGSDefaultObject ActionInitializeToBaseStateDO_SC; }
 namespace { extern BGSDefaultObject ActionInstantInitializeToBaseStateDO_SC; }
 namespace { extern BGSDefaultObject ActionInstantAttackReset_DO; }
@@ -140,6 +155,20 @@ bool GetEventTimeFromClipData(const BSScrapArray<UtilsClipData> &arClipData, con
     return GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, funused, abRelativeToCurrent);
 }
 
+float GetAnimationEndTime(const BSScrapArray<UtilsClipData> &arClipData) {
+    float fmaxTime = 0.0f;
+    for (unsigned int iclip = 0; iclip < arClipData.QSize(); ++iclip) {
+        if ((&arClipData.GetFirst())[iclip].pAnimData && (&arClipData.GetFirst())[iclip].pClipData) {
+            float fduration = (&arClipData.GetFirst())[iclip].pAnimData->QDuration() - (&arClipData.GetFirst())[iclip].pClipData->QCropStartTime();
+            if (fabsf((&arClipData.GetFirst())[iclip].fPlaybackSpeed) > 1.1920929e-07f)
+                fduration /= fabsf((&arClipData.GetFirst())[iclip].fPlaybackSpeed);
+            if (fmaxTime <= fduration)
+                fmaxTime = fduration;
+        }
+    }
+    return fmaxTime;
+}
+
 }  // namespace AnimationSystemUtils
 
 namespace {
@@ -150,6 +179,28 @@ GetSyncInfoFunctor::GetSyncInfoFunctor(AnimationSystemUtils::ActiveSyncInfo &arS
 
 namespace AnimationSystemUtils {
 
+bool GetPotentialFirstPersonProject(const char *apRaceFormProject, BSFixedString &arFirstPersonProject) {
+    const char *pfirstGraphStr = strPlayerCharacterBehavior1stPGraphName.String();
+    BSStaticStringT<260> filepath;
+    BSStaticStringT<260> thirdPersonFilename;
+    BSStaticStringT<260> temp;
+    BSStaticStringT<260> graphName;
+    bool breturnVal = false;
+    if (BSstrlen(apRaceFormProject) && pfirstGraphStr && BSstrlen(pfirstGraphStr) && FilePathUtilities::SplitPath(apRaceFormProject,
+        filepath, thirdPersonFilename)) {
+        if (FilePathUtilities::SplitPath(filepath.QString(), temp, filepath)) {
+            graphName.SPrintF("%s_%s", filepath.QString(), pfirstGraphStr);
+            if (FilePathUtilities::Join(temp.QString(), filepath.QString(), filepath) && FilePathUtilities::Join(filepath.QString(),
+                strPlayerCharacterBehavior1stPGraphPathAddition.String(), filepath) && FilePathUtilities::Join(filepath.QString(),
+                graphName.QString(), filepath) && FilePathUtilities::NormPath(filepath.QString(), filepath, true)) {
+                arFirstPersonProject = BSFixedString(filepath.QString());
+                breturnVal = true;
+            }
+        }
+    }
+    return breturnVal;
+}
+
 bool ActivateGamebryoSequence(NiAVObject *apAVObject, const BSFixedString &arSequenceNameC) {
     NiControllerManager *pmanager = NiControllerManager::GetNiControllerManager(apAVObject);
     if (pmanager) {
@@ -158,6 +209,29 @@ bool ActivateGamebryoSequence(NiAVObject *apAVObject, const BSFixedString &arSeq
             if (pkSequence->Activate('\0', true, 1.0f, 0.0f, 0, false))
                 return true;
         }
+    }
+    return false;
+}
+
+bool GetRootBehaviorFilenameFromProject(const char *apRootDir, const char *apProjectFilename, BSStaticStringT<260> &arsFilePath) {
+    BSStaticStringT<260> projectName;
+    BSStaticStringT<260> extention;
+    bool breturnVal = false;
+    FilePathUtilities::SplitExt(apProjectFilename, projectName, extention);
+    BSFixedString projectNameFixed(projectName.QString());
+    BSFixedString rootBehaviorName;
+    if (AnimationFileLookupSingleton::GetProjectRootBehavior(projectNameFixed, rootBehaviorName)) {
+        FilePathUtilities::Join(apRootDir, rootBehaviorName.QString(), arsFilePath);
+        breturnVal = true;
+    }
+    return breturnVal;
+}
+
+bool RetrieveBehaviorGraphDataFrom3D(const NiAVObject &ar3D, const char *apModelName, BSFixedString &arGraphPath) {
+    BSBehaviorGraphExtraData *pgraphExtraData = static_cast<BSBehaviorGraphExtraData *>(ar3D.GetExtraData(BSBehaviorGraphExtraData::QTag()));
+    if (pgraphExtraData) {
+        arGraphPath = pgraphExtraData->QGraphPath();
+        return true;
     }
     return false;
 }

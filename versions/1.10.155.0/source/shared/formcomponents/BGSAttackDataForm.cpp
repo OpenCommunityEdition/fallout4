@@ -4,9 +4,7 @@
 #include "shared/formcomponents/bgsattackdataform.h"
 #include "shared/formcomponents/tesform.h"
 
-BGSAttackDataForm::BGSAttackDataForm() {
-    spAttackDataMap = 0;
-}
+BGSAttackDataForm::BGSAttackDataForm() {}
 
 BGSAttackDataForm::~BGSAttackDataForm() {}
 

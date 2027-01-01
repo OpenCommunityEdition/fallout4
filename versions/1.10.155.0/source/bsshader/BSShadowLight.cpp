@@ -1,6 +1,12 @@
+#include "bscore/bsassert.h"
 #include "bsshader/bsshadowlight.h"
 
-void BSShadowLight::ClearShadowMapData(unsigned int auiClearIndex) {}
+#undef BS_FILE
+#define BS_FILE "BSShadowLight.cpp"
+
+void BSShadowLight::ClearShadowMapData(unsigned int auiClearIndex) {
+    BSASSERT(101, auiClearIndex < uiShadowMapCount, "BSShadowLight::ClearShadowMapData - invalid index");
+}
 
 void BSShadowLight::SetGodrayEmitter(bool abIsEmitter) {
     bIsGodrayEmitter = abIsEmitter;
@@ -27,6 +33,7 @@ float BSShadowLight::QGodrayNearClipDistance() const {
 }
 
 void BSShadowLight::SetGodrayGridResolution(unsigned int auiGridResolution) {
+    BSASSERT(327, auiGridResolution != 0, "Attempted to set a Godray grid resolution of 0");
     uiGodrayGridResolution = auiGridResolution;
 }
 

@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_RectPacker.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace Render { class __declspec(dllexport) RectPacker; } }
+
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_arraypaged.h"

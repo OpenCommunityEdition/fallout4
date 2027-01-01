@@ -1,9 +1,7 @@
 {
 "2": {
 "??$CopyTo@IV?$BSTSmallArrayHeapAllocator@$03@@@?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@f4m_142562a70@@QEBA_NAEAV01@@Z": "??$CopyTo@IV?$BSTSmallArrayHeapAllocator@$03@@@?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@@QEBA_NAEAV0@@Z",
-"??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$03@f4m_142562830@@@@6B@": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$03@@@@6B@",
 "?Add@?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@f4m_142562a70@@QEAAIAEBI@Z": "?Add@?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@@QEAAIAEBI@Z",
-"?AddActor@MovementActorAvoidanceParameters@f4m_142562830@@QEAAXI@Z": "?AddActor@MovementActorAvoidanceParameters@@QEAAXI@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSPathingStreamRead_ReadNumericIDArray@f4m_1425629c0@@YAXPEAUStream_1425629c0@1@PEAX@Z": "??$ReadNumericIDArray@V?$BSTSmallArrayHeapAllocator@$03@@@BSPathingStreamRead@@QEAA_NAEAV?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@@@Z",
 "?BSPathingStreamWrite_WriteNumericIDArray@f4m_142562980@@YAXPEAUStream_142562980@1@PEAX@Z": "??$WriteNumericIDArray@V?$BSTSmallArrayHeapAllocator@$03@@@BSPathingStreamWrite@@QEAA_NAEBV?$BSTArray@IV?$BSTSmallArrayHeapAllocator@$03@@@@@Z",

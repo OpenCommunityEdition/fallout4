@@ -6,8 +6,8 @@ namespace hknpHeightFieldShapeUtils { struct __declspec(dllexport) NoCacheT; }
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkVector4fComparison;
-class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkAabb;
+class __declspec(dllexport) hkSimdFloat32;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
@@ -23,6 +23,7 @@ class __declspec(dllexport) hkAabb;
 #include "havok/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/internal/algorithms/intersect/hkcdintersectrayaabb.inl"
 #include "havok/geometry/internal/types/hkcdray.h"
 #include "havok/physics/physics/collide/query/hknpcollisionresult.h"
 #include "havok/physics/physics/collide/shape/composite/heightfield/hknpheightfieldshapeutils.h"
@@ -35,6 +36,7 @@ class __declspec(dllexport) hkAabb;
 #include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/physics/collide/shape/composite/heightfield/hknpminmaxquadtree.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapecollector.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -75,5 +77,6 @@ template hkVector4f & hkArrayBase<hkVector4f>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<unsigned int>::_pushBack(hkMemoryAllocator &, unsigned int const &);
 template hkGeometry::Triangle & hkArray<hkGeometry::Triangle, hkContainerHeapAllocator>::expandOne();
 template hkVector4f & hkArray<hkVector4f, hkContainerHeapAllocator>::expandOne();
+template struct Emit<unsigned int (*)(const hkcdRay &, const hkAabb &, hkSimdFloat32 *__restrict), &hkcdIntersectRayAabb>;
 template void hkArray<unsigned int, hkContainerHeapAllocator>::pushBack(unsigned int const &);
 template struct Emit<void (hkGeometry::Triangle::*)(int, int, int, int), &hkGeometry::Triangle::set>;

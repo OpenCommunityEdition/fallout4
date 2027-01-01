@@ -87,14 +87,6 @@ Scaleform::HeapMH::AllocEngineMH::AllocEngineMH(Scaleform::SysAlloc* sysAlloc, S
 }
 }   // namespace f4m_14211ebe0
 
-// @f4 0x14211ec40
-// Scaleform::LockSafe::TmpUnlocker::TmpUnlocker   sf_atomic.h:1145
-namespace f4m_14211ec50 {
-// Reference: saved FNV scoped-critical-section holder pattern. Target specifically calls LeaveCriticalSection, not enter.
-struct UnlockScope {CRITICAL_SECTION* section;UnlockScope* LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION*);};
-UnlockScope* UnlockScope::LockSafe_TmpUnlocker_ctor(CRITICAL_SECTION* value){section=value;LeaveCriticalSection(section);return this;}
-}   // namespace f4m_14211ec50
-
 // @f4 0x14211ec80
 // Scaleform::HeapMH::RootMH::AddToGlobalTree   heapmh_root.h:222
 namespace f4m_14211ec90 {

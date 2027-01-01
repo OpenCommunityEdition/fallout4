@@ -1,4 +1,5 @@
 #include "bscore/bssimplelist.h"
+#include "bscore/memorycontexttracker.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesreactionform.h"
 #include "shared/sharedenums.h"
@@ -79,4 +80,26 @@ FIGHT_REACTION TESReactionForm::GetFactionCombatRelation(TESForm *apForm) {
         }
     }
     return FIGHT_REACTION_NEUTRAL;
+}
+
+void TESReactionForm::SetFightReaction(TESForm *apForm, int aiFightReaction) {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\TESReactionForm.cpp", 1319);
+    if (apForm) {
+        bool bfound = false;
+        for (BSSimpleList<GROUP_REACTION *> *plist = GetReactionList(); plist && plist->GetItem(); plist = plist->GetNext()) {
+            GROUP_REACTION *preaction = plist->GetItem();
+            if (preaction->pForm == apForm) {
+                preaction->iFightReaction = aiFightReaction;
+                bfound = true;
+                break;
+            }
+        }
+        if (!bfound && aiFightReaction) {
+            GROUP_REACTION *preaction = new GROUP_REACTION;
+            preaction->pForm = apForm;
+            preaction->iReaction = 0;
+            preaction->iFightReaction = aiFightReaction;
+            m_reactionList.AddTail(preaction);
+        }
+    }
 }

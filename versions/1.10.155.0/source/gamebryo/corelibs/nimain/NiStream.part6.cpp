@@ -822,40 +822,6 @@ int NiStream_ReadMultipleLinkIDs(__int64 a0)
 }
 }   // namespace f4m_141bba070
 
-// @f4 0x141bba230
-// NiStream::SetNumberOfLinkIDs   nistream.cpp:508
-namespace f4m_141bba240 {
-// The allocator behind BSScrapArray: the per-thread scratch array. The block
-// lives at +0x08, the count in the shared BSTArrayBase tail.
-class BSScrapArrayAllocator {
-public:
-    void* unk00;        // +0x00
-    void* data;         // +0x08
-    uint32_t capacity;  // +0x10
-    uint32_t unk14;     // +0x14
-    BSTArrayBase base;  // +0x18
-
-    // Appends one 32-bit value to the current thread's scratch array.
-    void Add(uint32_t value);
-};
-
-// The current thread's scratch array.  src: reasoned name (thread-local at SECREL 0xb00)
-extern __declspec(thread) BSScrapArrayAllocator* DAT_146a8cb00;
-
-void BSScrapArrayAllocator::Add(uint32_t value)
-{
-    BSScrapArrayAllocator* array = DAT_146a8cb00;
-
-    uint32_t index = array->base.AddUninitialized(
-        BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(array), array->capacity, sizeof(uint32_t));
-    if (index != 0xffffffffu) {
-        uint32_t* slot = (uint32_t*)((char*)array->data + index * sizeof(uint32_t));
-        if (slot)
-            *slot = value;
-    }
-}
-}   // namespace f4m_141bba240
-
 // @f4 0x141bba2b0
 // NiStream::GetGroupFromID   nistream.cpp:865
 namespace f4m_141bba2c0 {

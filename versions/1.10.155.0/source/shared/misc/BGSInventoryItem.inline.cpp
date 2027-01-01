@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSInventoryItem;
 class __declspec(dllexport) TESObjectWEAP;
 class __declspec(dllexport) BGSLoadFormData;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -103,6 +104,7 @@ template struct Emit<bool (BGSInventoryItem::Stack::*)() const, &BGSInventoryIte
 template void BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<BGSInventoryItemEvent::Event>::Notify(BGSInventoryItemEvent::Event const &);
 template struct Emit<int (BGSInventoryItem::ModCountFunctor::*)() const, &BGSInventoryItem::ModCountFunctor::QDelta>;
+template struct Emit<unsigned short (*)(), &BGSInventoryItem::Stack::QExcludedFlags>;
 template struct Emit<const BGSInventoryItem::Stack * (BGSInventoryItem::GetEquippedStackFunctor::*)() const, &BGSInventoryItem::GetEquippedStackFunctor::QFoundStack>;
 template struct Emit<bool (BGSInventoryItem::StackDataWriteFunctor::*)() const, &BGSInventoryItem::StackDataWriteFunctor::QShouldSplitStacks>;
 template struct Emit<unsigned int (BGSInventoryItem::GetEquippedStackFunctor::*)() const, &BGSInventoryItem::GetEquippedStackFunctor::QStackID>;
@@ -115,8 +117,16 @@ template struct Emit<void (BGSInventoryItem::Stack::*)(BGSInventoryItem::Stack::
 template struct Emit<void (BGSInventoryItem::Stack::*)(unsigned short, bool), &BGSInventoryItem::Stack::SetFlags>;
 template void BSTEventSource<BGSInventoryItemEvent::Event>::UnregisterSink(BSTEventSink<BGSInventoryItemEvent::Event> *);
 template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::begin();
+template struct Emit<float (*)(float), &ceil>;
 template BSTArrayIterator<BSTEventSink<BGSInventoryItemEvent::Event> *> BSTArray<BSTEventSink<BGSInventoryItemEvent::Event> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
 template TESBoundObject & mustDerefHelper::mustDerefT<TESBoundObject>(TESBoundObject *, char const *);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, TESBoundObject * a0, const BGSEquipSlot * a1) { ::new (p) BGSInventoryItem::GetEquippedStackFunctor(a0, a1); }
+void EmitCall2(void *p, BGSInventoryItem::Stack * a0) { ::new (p) BGSInventoryItem::IsUIEquivalentStackFunctor(a0); }
+void EmitCall3(void *p, BGSInventoryItem::Stack::Flag a0, bool a1) { ::new (p) BGSInventoryItem::SetFlagFunctor(a0, a1); }
+#pragma inline_depth()

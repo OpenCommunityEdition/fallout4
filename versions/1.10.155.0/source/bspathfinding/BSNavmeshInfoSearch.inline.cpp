@@ -120,6 +120,7 @@ template void * BSTObjectArena<AStarNode<BSNavmeshInfo const *, BSTSmartPointer<
 template void BSTTuple<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *>::Set(BSTTuple<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *> const &);
 template void AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry::Set(unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::SetAt(unsigned __int64 const &, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *const &);
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *const &);
 template void AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::SetCost(float);
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const &);
 template void AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::SetHeuristic(float);
@@ -134,6 +135,19 @@ template void BSTArrayInternal::SwapItems<BSNavmeshInfo const *, 8>::Swap(BSNavm
 template void BSTArrayInternal::SwapItems<BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 8>::Swap(BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount> *);
 
 #ifdef BETAVERSION
+// template void BSTArray<BSNavmeshInfoSearchDebugData, BSTArrayHeapAllocator>::ConstructItems<BSNavmeshInfoSearchDebugData const &>(unsigned int, unsigned int, BSNavmeshInfoSearchDebugData const &);
+#ifndef BETAVERSION
+template unsigned int BSTArray<BSNavmeshInfoSearchDebugData, BSTArrayHeapAllocator>::Add(BSNavmeshInfoSearchDebugData const &);
+#endif
+#ifndef BETAVERSION
+template unsigned int BSTArray<BSNavmeshInfoSearchDebugData, BSTArrayHeapAllocator>::AddUninitialized();
+#endif
+#ifndef BETAVERSION
+template void BSTArray<BSNavmeshInfoSearchDebugData, BSTArrayHeapAllocator>::Clear(bool);
+#endif
+#ifndef BETAVERSION
+template void BSTArray<BSNavmeshInfoSearchDebugData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#endif
 template BSTBTree<unsigned __int64, AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>> *, AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0> * AStarSearch<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>, 22>::QAStarNodeMap();
 template BSNavmeshInfo const *& AStarNode<BSNavmeshInfo const *, BSTSmartPointer<BSPathingDoor, ::BSTSmartPointerIntrusiveRefCount>>::QNodeData();
 #endif

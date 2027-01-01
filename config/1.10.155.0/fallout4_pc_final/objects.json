@@ -3421,8 +3421,8 @@
             "versions/1.10.155.0/source/bsplatform/BSPlatformPCH.cpp": "3708_BSPlatformPCH.obj",
             "versions/1.10.155.0/source/bsplatform/BSUserContent.cpp": "3709_BSUserContent.obj",
             "versions/1.10.155.0/source/bsplatform/compress.cpp": "3710_compress.obj",
-            "versions/1.10.155.0/source/external/tools/curl/7.37.0/lib/base64.c": "3851_base64.obj",
-            "versions/1.10.155.0/source/external/tools/curl/7.37.0/lib/Url.c": "3829_Url.obj"
+            "versions/1.10.155.0/source/bsplatform/external/tools/curl/7.37.0/lib/base64.c": "3851_base64.obj",
+            "versions/1.10.155.0/source/bsplatform/external/tools/curl/7.37.0/lib/Url.c": "3829_Url.obj"
         }
     },
     "BSResource": {

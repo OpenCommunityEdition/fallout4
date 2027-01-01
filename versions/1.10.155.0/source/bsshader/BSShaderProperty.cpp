@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bsshader/bslight.h"
 #include "bsshader/bsmaterialmanager.h"
 #include "bsshader/bsrenderpass.h"
@@ -12,6 +13,9 @@
 #include "gamebryo/corelibs/nimain/niproperty.h"
 #include "gamebryo/corelibs/nimain/nishadeproperty.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+#undef BS_FILE
+#define BS_FILE "BSShaderProperty.cpp"
 
 void BSShaderProperty::LoadBinary(NiStream &kStream) {
     LoadBinary(kStream, pMaterial);
@@ -46,10 +50,13 @@ BSShaderProperty::RenderPassArray *BSShaderProperty::GetRenderPasses_LocalMap(BS
 void BSShaderProperty::DoClearRenderPasses() {}
 
 NiObject *BSShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
+    BSASSERT(464, false, "BSShaderProperty::CreateClone(): Trying to clone an abstract class.");
     return 0;
 }
 
-void BSShaderProperty::SetMotionBlurred(bool abIsMotionBlurred) {}
+void BSShaderProperty::SetMotionBlurred(bool abIsMotionBlurred) {
+    BSASSERT(629, false, "Motion blur feature not supported");
+}
 
 void BSShaderProperty::RenderPassArray::AddHead(BSRenderPass *apPass) {
     apPass->SetNext(pPassList);
@@ -69,6 +76,8 @@ bool BSShaderProperty::SetupGeometry(BSGeometry *apGeometry) {
 }
 
 bool BSShaderProperty::CanMerge(const BSShaderProperty *apProp) const {
+    BSASSERT(844, pMaterial != 0, "Material nullptr");
+    BSASSERT(845, apProp && apProp->pMaterial, "Material nullptr");
     return ulFlags == apProp->ulFlags && m_kName == apProp->m_kName && pMaterial->IsCopy(apProp->pMaterial);
 }
 

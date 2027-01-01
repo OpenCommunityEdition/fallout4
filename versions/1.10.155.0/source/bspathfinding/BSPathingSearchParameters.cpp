@@ -1,4 +1,10 @@
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bspathfinding/bspathingsearchparameters.h"
+
+extern SettingT<INISettingCollection> fDefaultTangentSmoothingFactorC;
+namespace { extern SettingT<INISettingCollection> fDefaultPreferredFactorC; }
+namespace { extern SettingT<INISettingCollection> iDefaultRetryCountC; }
 
 namespace {
 
@@ -8,3 +14,7 @@ SettingT<INISettingCollection> fDefaultPreferredFactorC("fDefaultPreferredFactor
 }  // namespace
 
 SettingT<INISettingCollection> fDefaultTangentSmoothingFactorC("fDefaultTangentSmoothingFactor:Pathfinding", 1.0f);
+
+BSPathingSearchParameters::BSPathingSearchParameters() : fPreferredCostFactor(fDefaultPreferredFactorC.uValue.f),
+    fTangentSmoothingFactor(fDefaultTangentSmoothingFactorC.uValue.f), uiRetryCount(iDefaultRetryCountC.uValue.i), uiFlags(8) {
+}

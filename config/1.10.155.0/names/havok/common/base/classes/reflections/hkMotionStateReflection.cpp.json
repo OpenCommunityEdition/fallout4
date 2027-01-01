@@ -1,9 +1,0 @@
-{
-"2": {
-"?cleanupLoadedObjecthkMotionState_f@f4m_141de8a30@@YAXXZ": "cleanupLoadedObjecthkMotionState",
-"?hkClass_ctor@f4m_142b00690@@YAXPEAXPEBDHI_JH2H0I22HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkMotionStateClass_f@f4m_142b00690@@3PAEA": "?hkMotionStateClass@@3VhkClass@@B",
-"?hkMotionState_Members@f4m_142b00690@@3PAEA": "?Members@hkMotionState@@2QBUhkInternalClassMember@@B",
-"?init_hkMotionStateClass@f4m_142b00690@@YAXXZ": "`dynamic initializer for 'hkMotionStateClass''"
-}
-}

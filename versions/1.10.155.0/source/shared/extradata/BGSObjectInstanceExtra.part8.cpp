@@ -129,96 +129,6 @@ void* BGSObjectInstanceExtra_GetItem(const ObjectIndexOwner* self, void* source)
 }
 }   // namespace f4m_14003b950
 
-// @f4 0x14003b9a0
-// BGSObjectInstanceExtra::GetNumMods   bgsobjectinstanceextra.cpp:895
-namespace f4m_14003b9a0 {
-extern "C" void BGSObjectInstanceExtra_ForEachModIndexData(void* self, void* arguments);
-
-uint32_t BGSObjectInstanceExtra_GetNumMods(void* self, uint8_t value)
-{
-    uint32_t result = 0;
-    void* arguments[] = { &value, &result };
-    BGSObjectInstanceExtra_ForEachModIndexData(self, arguments);
-    return result;
-}
-}   // namespace f4m_14003b9a0
-
-// @f4 0x14003b9e0
-// BGSObjectInstanceExtra::Queue   bgsobjectinstanceextra.cpp:219
-namespace f4m_14003b9e0 {
-struct B { void* p0; void* p1; void* p2; void* p3; };
-struct A { void* ptr; };
-
-extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_2(void* p, A* a);
-
-uint32_t BGSObjectInstanceExtra_Queue(void* p1, void* p2, void* p3, uint8_t p4)
-{
-    uint32_t result = 0;
-    A a;
-    B bb;
-    bb.p0 = &result;
-    bb.p1 = p2;
-    bb.p2 = p3;
-    bb.p3 = &p4;
-    a.ptr = &bb;
-    BGSObjectInstanceExtra_ForEachModIndexData_2(p1, &a);
-    return result;
-}
-}   // namespace f4m_14003b9e0
-
-// @f4 0x14003ba30
-// BGSObjectInstanceExtra::Queue   bgsobjectinstanceextra.cpp:206
-namespace f4m_14003ba30 {
-struct CountInput {
-    uint64_t reserved;
-    void* first;
-    void* second;
-};
-
-struct CountContext {
-    uint32_t* count;
-    void* first;
-    void* second;
-    bool* flag;
-};
-
-extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_2(void* self, CountContext** context);
-
-// src: supplied disassembly
-uint32_t CountWithContext(void* self, const CountInput* input)
-{
-    bool flag = false;
-    uint32_t count = 0;
-    CountContext context = { &count, input->first, input->second, &flag };
-    CountContext* contextPtr = &context;
-    BGSObjectInstanceExtra_ForEachModIndexData_2(self, &contextPtr);
-    return count;
-}
-}   // namespace f4m_14003ba30
-
-// @f4 0x14003ba90
-// BGSObjectInstanceExtra::Queue   bgsobjectinstanceextra.cpp:240
-namespace f4m_14003ba90 {
-struct CountVisitor
-{
-    uint32_t& count;
-    const void* first;
-    const void* second;
-    bool& flag;
-};
-
-extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_3(void* self, CountVisitor** visitor);
-
-uint32_t BGSObjectInstanceExtra_Queue_2(void* self, const void* first, const void* second, bool flag)
-{
-    uint32_t count = 0;
-    CountVisitor visitor = { count, first, second, flag };
-    CountVisitor* callback = &visitor;
-    BGSObjectInstanceExtra_ForEachModIndexData_3(self, &callback);
-    return count;
-}
-}   // namespace f4m_14003ba90
-
 // @f4 0x14003c3b0
 // BGSObjectInstanceExtra::HasMod   bgsobjectinstanceextra.cpp:704
 namespace f4m_14003c3b0 {
@@ -319,71 +229,6 @@ uint32_t BGSObjectInstanceExtra_TryQueue(CountQuery* query)
 }
 }   // namespace f4m_14003c840
 
-// @f4 0x14003c8f0
-// BGSObjectInstanceExtra::TryAttach3D   bgsobjectinstanceextra.cpp:449
-namespace f4m_14003c8f0 {
-struct BSReadWriteLock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-
-void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw(); // lock for read
-void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw(); // unlock read
-
-struct BSReadLocker {
-    BSReadLocker(BSReadWriteLock* lock) : lock(lock)
-    {
-        BSReadWriteLock_LockForRead(lock);
-    }
-    ~BSReadLocker()
-    {
-        if (lock) {
-            BSReadWriteLock_UnlockRead(lock);
-        }
-    }
-    BSReadWriteLock* lock;
-};
-
-
-struct ExtraDataList14003c8f0 {
-    void* unk00;
-    void* data;           // 08
-    void* unk10;
-    void* unk18;
-    BSReadWriteLock lock; // 20
-};
-
-struct ExtraOwner14003c8f0 {
-    char unk00[0x100];
-    ExtraDataList14003c8f0* extraList; // 100
-};
-
-BSExtraData* BaseExtraList_GetExtraData(void* data, uint8_t type) throw();
-
-struct ExtraHolder14003c8f0 {
-    int ApplyExtraData();
-
-    ExtraOwner14003c8f0* owner;
-};
-
-int BGSObjectInstanceExtra_Attach3D(BSExtraData* extra, ExtraHolder14003c8f0* holder);
-
-// src: reasoned name (looks up extra data type 0x35 under the list's read lock and applies it)
-int ExtraHolder14003c8f0::ApplyExtraData()
-{
-    ExtraDataList14003c8f0* list = owner->extraList;
-    BSExtraData* extra;
-    {
-        BSReadLocker locker(&list->lock);
-        extra = BaseExtraList_GetExtraData(&list->data, 0x35);
-    }
-    if (extra) {
-        return BGSObjectInstanceExtra_Attach3D(extra, this);
-    }
-    return 0;
-}
-}   // namespace f4m_14003c8f0
-
 // @f4 0x14003c970
 // BGSObjectInstanceExtra::MakeCopy   bgsobjectinstanceextra.cpp:460
 namespace f4m_14003c970 {
@@ -434,21 +279,6 @@ void* BGSObjectInstanceExtra_MakeCopy(Form* aForm)
     return 0;
 }
 }   // namespace f4m_14003c970
-
-// @f4 0x14003ca20
-// BGSObjectInstanceExtra::GetModFromID   bgsobjectinstanceextra.cpp:607
-namespace f4m_14003ca20 {
-extern "C" void* TESForm_GetFormByNumericID();
-
-void* BGSObjectInstanceExtra_GetModFromID()
-{
-    void* result = nullptr;
-    void* p = TESForm_GetFormByNumericID();
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90)
-        result = p;
-    return result;
-}
-}   // namespace f4m_14003ca20
 
 // @f4 0x14003cd00
 // BGSObjectInstanceExtra::AlreadyAttached   bgsobjectinstanceextra.cpp:1079
@@ -1243,54 +1073,6 @@ saveModCount:
 }
 }   // namespace f4m_14003da00
 
-// @f4 0x14003dd40
-// <lambda_124de6a30004a65e1da4d543222aaa0d>::operator()   bgsobjectinstanceextra.cpp:224
-namespace f4m_14003dd40 {
-extern "C" int Attachment_Mod_Queue(void* a, void* b, void* c, uint8_t d);
-
-struct S {
-    int* counter;    // +0
-    void* p8;        // +8
-    void* p10;       // +0x10
-    uint8_t* p18;    // +0x18
-};
-
-int lambda_124de6a3_op_call(S* self, void* arg)
-{
-    uint8_t v = *self->p18;
-    void* p10 = self->p10;
-    int* counter = self->counter;
-    void* p8 = self->p8;
-    int r = Attachment_Mod_Queue(arg, p8, p10, v);
-    *counter += r;
-    return 1;
-}
-}   // namespace f4m_14003dd40
-
-// @f4 0x14003dda0
-// <lambda_5c8d6db0bd77672185dff851683b640e>::operator()   bgsobjectinstanceextra.cpp:245
-namespace f4m_14003dda0 {
-extern "C" int Attachment_Mod_Queue_2(void* a, void* b, void* c, uint8_t d);
-
-struct S {
-    int* counter;    // +0
-    void* p8;        // +8
-    void* p10;       // +0x10
-    uint8_t* p18;    // +0x18
-};
-
-int lambda_5c8d6db0_op_call(S* self, void* arg)
-{
-    uint8_t v = *self->p18;
-    void* p10 = self->p10;
-    int* counter = self->counter;
-    void* p8 = self->p8;
-    int r = Attachment_Mod_Queue_2(arg, p8, p10, v);
-    *counter += r;
-    return 1;
-}
-}   // namespace f4m_14003dda0
-
 // @f4 0x14003de60
 // <lambda_d88ac1c49b33787ec1ad4df2e62afa19>::operator()   bgsobjectinstanceextra.cpp:322
 namespace f4m_14003de60 {
@@ -1938,39 +1720,6 @@ int lambda_fec9d5bb_op_call(CallbackOwner* self, void* value, uint32_t index, bo
 }
 }   // namespace f4m_14003e7f0
 
-// @f4 0x14003e900
-// <lambda_400aa30d85531114680761ba845fefe7>::operator()   bgsobjectinstanceextra.cpp:898
-namespace f4m_14003e900 {
-uint64_t TESForm_GetFormByNumericID(uint32_t);
-
-uint32_t lambda_400aa30d_op_call(uint64_t arg1, uint64_t arg2)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
-    if (!(callResult1 == 0)) {
-        const uint8_t value3 = *reinterpret_cast<const uint8_t*>(callResult1 + 0x1a);
-        if (!(value3 != 0x90)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-            const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value4);
-            if (!(value5 == 0)) {
-                const uint32_t value6 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x10);
-                if (!((static_cast<uint8_t>((value6 >> 7)) & 1) != 0)) {
-                    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-                    *reinterpret_cast<uint32_t*>(value7) = (*reinterpret_cast<const uint32_t*>(value7) + 1);
-                    return 1;
-                }
-                return 1;
-            }
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-            *reinterpret_cast<uint32_t*>(value6) = (*reinterpret_cast<const uint32_t*>(value6) + 1);
-            return 1;
-        }
-        return 1;
-    }
-    return 1;
-}
-}   // namespace f4m_14003e900
-
 // @f4 0x14003e970
 // <lambda_9b2610a0b2863c582e0ed778ae953609>::operator()   bgsobjectinstanceextra.cpp:1085
 namespace f4m_14003e970 {
@@ -2002,112 +1751,6 @@ int lambda_9b2610a0_op_call(MatchState14003e970* state, void* object)
     return *state->matched == false;
 }
 }   // namespace f4m_14003e970
-
-// @f4 0x14003e9e0
-// `anonymous namespace'::RemoveModGeometry   bgsobjectinstanceextra.cpp:1101
-namespace f4m_14003e9e0 {
-extern "C" void BSFadeNode_ForEachGeometry(void* object, void*** argument);
-
-void RemoveModGeometry_f(void* object, void* value)
-{
-    if (object) {
-        if (value) {
-            void** argument = &value;
-            BSFadeNode_ForEachGeometry(object, &argument);
-        }
-    }
-}
-}   // namespace f4m_14003e9e0
-
-// @f4 0x14003ea30
-// <lambda_6afe6ea4504f7432e94ff0abe15a62fb>::operator()   bgsobjectinstanceextra.cpp:1105
-namespace f4m_14003ea30 {
-struct Form {
-    virtual void Slot00() = 0;
-    virtual void Slot01() = 0;
-    virtual void Slot02() = 0;
-    virtual void Slot03() = 0;
-    virtual void Slot04() = 0;
-    virtual void Slot05() = 0;
-    virtual void Slot06() = 0;
-    virtual void Slot07() = 0;
-    virtual void Slot08() = 0;
-    virtual void Slot09() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Slot12() = 0;
-    virtual void Slot13() = 0;
-    virtual void Slot14() = 0;
-    virtual void Slot15() = 0;
-    virtual void Slot16() = 0;
-    virtual void Slot17() = 0;
-    virtual void Slot18() = 0;
-    virtual void Slot19() = 0;
-    virtual void Slot20() = 0;
-    virtual void Slot21() = 0;
-    virtual void Slot22() = 0;
-    virtual void Slot23() = 0;
-    virtual void Slot24() = 0;
-    virtual void Slot25() = 0;
-    virtual void Slot26() = 0;
-    virtual void Slot27() = 0;
-    virtual void Slot28() = 0;
-    virtual void Slot29() = 0;
-    virtual void Slot30() = 0;
-    virtual void Slot31() = 0;
-    virtual void Slot32() = 0;
-    virtual void Slot33() = 0;
-    virtual void Slot34() = 0;
-    virtual void Slot35() = 0;
-    virtual void Slot36() = 0;
-    virtual void Slot37() = 0;
-    virtual void Slot38() = 0;
-    virtual void Slot39() = 0;
-    virtual void Slot40() = 0;
-    virtual void Slot41() = 0;
-    virtual void Slot42() = 0;
-    virtual void Slot43() = 0;
-    virtual void Slot44() = 0;
-    virtual void Slot45(bool value) = 0;
-};
-
-struct LinkedFormData {
-    uint8_t reserved[0x28];
-    uint32_t formID;
-};
-
-struct ResolvedForm {
-    uint8_t reserved[0x1a];
-    uint8_t formType;
-};
-
-extern "C" {
-extern uint8_t BSConnectPoint_ChildOrigin_TagS;
-LinkedFormData* NiObjectNET_GetExtraData(Form* form, const void* key);
-ResolvedForm* TESForm_GetFormByNumericID(uint32_t formID);
-}
-
-bool FUN_Unknown(ResolvedForm* const* const* expected, Form* form)
-{
-    if (form) {
-        const LinkedFormData* data = NiObjectNET_GetExtraData(form, &BSConnectPoint_ChildOrigin_TagS);
-        if (data) {
-            const uint32_t formID = data->formID;
-            if (formID) {
-                ResolvedForm* matchingForm = 0;
-                ResolvedForm* resolved = TESForm_GetFormByNumericID(formID);
-                if (resolved && resolved->formType == 0x90)
-                    matchingForm = resolved;
-
-                if (matchingForm == **expected)
-                    form->Slot45(true);
-            }
-        }
-    }
-
-    return true;
-}
-}   // namespace f4m_14003ea30
 
 // @f4 0x14003eae0
 // `anonymous namespace'::DoUpdate   bgsobjectinstanceextra.cpp:1170
@@ -2664,48 +2307,6 @@ bool lambda_1aa752bf_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_14003f280
-
-// @f4 0x14003f450
-// <lambda_89d22ce315d3d0f2f5d2227b79cb4d48>::operator()   bgsobjectinstanceextra.h:164
-namespace f4m_14003f450 {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t);
-extern "C" int Attachment_Mod_Queue(void*, void*, void*, uint32_t);
-struct Ctx { void* f0; void* f8; void* f10; void* f18; };
-struct S { Ctx* ctx; };
-struct Arg { uint32_t id; };
-int lambda_89d22ce3_op_call(S* self, Arg* arg)
-{
-    void* p = TESForm_GetFormByNumericID(arg->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90) {
-        Ctx* c = self->ctx;
-        void* counter = c->f0;
-        int r = Attachment_Mod_Queue(p, c->f8, c->f10, *(uint8_t*)c->f18);
-        *(int*)counter += r;
-    }
-    return 1;
-}
-}   // namespace f4m_14003f450
-
-// @f4 0x14003f4b0
-// <lambda_01bd8345b13426bfb7b21ddd666fa5e0>::operator()   bgsobjectinstanceextra.h:164
-namespace f4m_14003f4b0 {
-extern "C" void* TESForm_GetFormByNumericID(uint32_t);
-extern "C" int Attachment_Mod_Queue_2(void*, void*, void*, uint32_t);
-struct Ctx { void* f0; void* f8; void* f10; void* f18; };
-struct S { Ctx* ctx; };
-struct Arg { uint32_t id; };
-int lambda_01bd8345_op_call(S* self, Arg* arg)
-{
-    void* p = TESForm_GetFormByNumericID(arg->id);
-    if (p && *(uint8_t*)((char*)p + 0x1a) == 0x90) {
-        Ctx* c = self->ctx;
-        void* counter = c->f0;
-        int r = Attachment_Mod_Queue_2(p, c->f8, c->f10, *(uint8_t*)c->f18);
-        *(int*)counter += r;
-    }
-    return 1;
-}
-}   // namespace f4m_14003f4b0
 
 // @f4 0x14003f510
 // <lambda_5bf1ea7dd2ba348372966c93093733ce>::operator()   bgsobjectinstanceextra.h:164
@@ -3457,97 +3058,6 @@ BSContainer::ForEachResult NiNode_ForEachChild(const NiNode& arNode, const Colle
 }
 }   // namespace f4m_1400401b0
 
-// @f4 0x1400402d0
-// BSFadeNode::ForEachGeometry<<lambda_6afe6ea4504f7432e94ff0abe15a62fb> >   bsfadenode.h:318
-namespace f4m_1400403f0 {
-struct SceneObject;
-
-struct SceneDispatch {
-    void (*sceneOperations[45])();
-    void (*SetHidden)(SceneObject* object, bool hidden);
-};
-
-struct SceneObject {
-    const SceneDispatch* dispatch;
-};
-
-struct Form {
-    void* dispatch;
-    void* sourceFile;
-    uint32_t flags;
-    uint32_t id;
-    uint16_t loadState;
-    uint8_t type;
-};
-
-struct SceneFormLink {
-    void* dispatch;
-    void* name;
-    uint32_t flags;
-    uint32_t referenceCount;
-    void* parent;
-    void* children;
-    uint32_t formId;
-};
-
-struct FormSelection {
-    Form* const* form;
-};
-
-struct SceneEntry {
-    void* parent;
-    void* nodeName;
-    SceneObject* object;
-    void* attachment;
-};
-
-struct SceneEntryArray {
-    SceneEntry* entries;
-    uint32_t capacity;
-    uint32_t allocationSize;
-    uint32_t count;
-
-    SceneEntry* Begin() const {
-        return count == 0 ? nullptr : entries;
-    }
-
-    SceneEntry* End() const {
-        return count == 0 ? nullptr : entries + count;
-    }
-};
-
-struct SceneOwner {
-    uint8_t sceneState[0x168];
-    SceneEntryArray objects;
-
-    void BSFadeNode_ForEachGeometry(const FormSelection& selected);
-};
-
-struct FixedString;
-extern FixedString BSConnectPoint_ChildOrigin_TagS;
-extern SceneFormLink* NiObjectNET_GetExtraData(SceneObject* object, const FixedString* name);
-extern Form* TESForm_GetFormByNumericID(uint32_t formId);
-
-void SceneOwner::BSFadeNode_ForEachGeometry(const FormSelection& selected) {
-    SceneEntry* current = objects.Begin();
-    SceneEntry* end = objects.End();
-    for (; current != end; ++current) {
-        SceneObject* object = current->object;
-        if (!object)
-            continue;
-        const SceneFormLink* link = NiObjectNET_GetExtraData(object, &BSConnectPoint_ChildOrigin_TagS);
-        if (!link || !link->formId)
-            continue;
-        Form* form = 0;
-        Form* resolved = TESForm_GetFormByNumericID(link->formId);
-        if (resolved && resolved->type == 0x90)
-            form = resolved;
-        if (form == *selected.form)
-            object->dispatch->SetHidden(object, true);
-    }
-}
-}   // namespace f4m_1400403f0
-
 // @f4 0x1400403a0
 // BSFadeNode::ForEachGeometry<<lambda_9b2610a0b2863c582e0ed778ae953609> >   bsfadenode.h:318
 namespace f4m_140040340 {
@@ -3850,23 +3360,6 @@ void BGSObjectInstanceExtra_ForEachMod(void* owner, void* value)
 }
 }   // namespace f4m_140040650
 
-// @f4 0x140040670
-// BGSObjectInstanceExtra::ForEachMod<<lambda_124de6a30004a65e1da4d543222aaa0d> >   bgsobjectinstanceextra.h:162
-namespace f4m_140040670 {
-// Stores a 64-bit value through the object's setter path.
-// src: reasoned name (thin forwarder)
-
-struct Holder;
-
-void BGSObjectInstanceExtra_ForEachModIndexData_2(Holder* holder, uint64_t* value);
-
-void BGSObjectInstanceExtra_ForEachMod_2(Holder* holder, uint64_t value)
-{
-    uint64_t stored = value;
-    BGSObjectInstanceExtra_ForEachModIndexData_2(holder, &stored);
-}
-}   // namespace f4m_140040670
-
 // @f4 0x140040690
 // BGSObjectInstanceExtra::ForEachMod<<lambda_2aa840da1a63944a11fac28105f99ae7> >   bgsobjectinstanceextra.h:162
 namespace f4m_140040690 {
@@ -3897,23 +3390,6 @@ void BGSObjectInstanceExtra_ForEachMod_4(void* owner, void* value)
     BGSObjectInstanceExtra_ForEachModIndexData_3(owner, &saved);
 }
 }   // namespace f4m_1400406b0
-
-// @f4 0x1400406d0
-// BGSObjectInstanceExtra::ForEachMod<<lambda_5c8d6db0bd77672185dff851683b640e> >   bgsobjectinstanceextra.h:162
-namespace f4m_1400406d0 {
-void BGSObjectInstanceExtra_ForEachModIndexData_7(void*, void*);
-void BGSObjectInstanceExtra_ForEachModIndexData_4(void*, void*);
-void BGSObjectInstanceExtra_ForEachModIndexData_3(void*, void*);
-
-// Second argument points at an 8-byte value the callee reads.
-void BGSObjectInstanceExtra_ForEachModIndexData_8(void* owner, void* value);
-
-void BGSObjectInstanceExtra_ForEachMod_5(void* owner, void* value)
-{
-    void* saved = value;
-    BGSObjectInstanceExtra_ForEachModIndexData_8(owner, &saved);
-}
-}   // namespace f4m_1400406d0
 
 // @f4 0x1400406f0
 // BGSObjectInstanceExtra::ForEachMod<<lambda_66d0205d950d67cfd6955d0346c41057> >   bgsobjectinstanceextra.h:162
@@ -4053,101 +3529,6 @@ void BGSObjectInstanceExtra_ForEachMod_12(void* owner, void* value)
     BGSObjectInstanceExtra_ForEachModIndexData_13(owner, &saved);
 }
 }   // namespace f4m_1400407b0
-
-// @f4 0x1400407d0
-// BGSObjectInstanceExtra::ForEachModIndexData<<lambda_01bd8345b13426bfb7b21ddd666fa5e0> >   bgsobjectinstanceextra.h:144
-namespace f4m_1400407d0 {
-void* TESForm_GetFormByNumericID(uint32_t formId);
-
-// Packed record list held by the owner: a payload pointer and a byte length, with
-// a trailer past the payload that carries the record count in its low bits.
-struct RecordTable_1400407d0 {
-    uint8_t* payload;   // 0x00
-    uint32_t length;    // 0x08
-    uint32_t unk0c;     // 0x0c
-};
-
-// One 8-byte record of the list.
-struct TableEntry_1400407d0 {
-    uint32_t formId;    // 0x00
-    uint32_t unk04;     // 0x04
-};
-
-struct Accum_1400407d0 {
-    int* total;         // 0x00
-    void* unk08;        // 0x08
-    void* unk10;        // 0x10
-    uint8_t* unk18;     // 0x18
-};
-
-struct FormRecord_1400407d0 {
-    void* unk00;        // 0x00
-    void* unk08;        // 0x08
-    uint32_t unk10;     // 0x10
-    uint32_t unk14;     // 0x14
-    uint16_t unk18;     // 0x18
-    uint8_t formType;   // 0x1a
-};
-
-struct TableOwner_1400407d0 {
-    void* unk00;          // 0x00
-    void* unk08;          // 0x08
-    void* unk10;          // 0x10
-    RecordTable_1400407d0* table;   // 0x18
-};
-
-int Attachment_Mod_Queue_2(FormRecord_1400407d0* record, void* a, void* b, uint32_t c);
-
-void BGSObjectInstanceExtra_ForEachModIndexData_3(void* object, void* contextPtr)
-{
-    TableOwner_1400407d0* owner = (TableOwner_1400407d0*)object;
-    Accum_1400407d0** context = (Accum_1400407d0**)contextPtr;
-    RecordTable_1400407d0* table = owner->table;
-    if (table == 0)
-        return;
-
-    uint32_t count = 0;
-    TableEntry_1400407d0* entries = 0;
-
-    uint8_t* payload = table->payload;
-    if (payload != 0)
-    {
-        uint8_t* trailer = payload + table->length;
-        if (trailer != 0)
-        {
-            uint32_t offset = 0;
-            for (uint32_t scan = 0; scan < 1; ++scan)
-            {
-                uint8_t tag = trailer[3];
-                if (tag == 0)
-                {
-                    count = *(uint32_t*)trailer >> 3;
-                    entries = (TableEntry_1400407d0*)(table->payload + offset);
-                    count &= 0x1fffff;
-                    goto scan;
-                }
-                if (tag == 0xff)
-                    break;
-                offset += *(uint32_t*)trailer & 0xffffff;
-                trailer += 4;
-            }
-        }
-    }
-    count = 0;
-
-scan:
-    for (uint32_t index = 0; index < count; ++index)
-    {
-        TableEntry_1400407d0* entry = &entries[index];
-        FormRecord_1400407d0* record = (FormRecord_1400407d0*)TESForm_GetFormByNumericID(entry->formId);
-        if (record != 0 && record->formType == 0x90)
-        {
-            Accum_1400407d0* acc = *context;
-            *acc->total += Attachment_Mod_Queue_2(record, acc->unk08, acc->unk10, *acc->unk18);
-        }
-    }
-}
-}   // namespace f4m_1400407d0
 
 // @f4 0x1400408a0
 // BGSObjectInstanceExtra::ForEachModIndexData<<lambda_16ba4b326fef0262b73b27528a312936> >   bgsobjectinstanceextra.h:144
@@ -4461,112 +3842,6 @@ void ChunkOwner::BGSObjectInstanceExtra_ForEachModIndexData_5(EntryVisitor& a_vi
 	}
 }
 }   // namespace f4m_1400413d0
-
-// @f4 0x140040ba0
-// BGSObjectInstanceExtra::ForEachModIndexData<<lambda_400aa30d85531114680761ba845fefe7> >   bgsobjectinstanceextra.h:144
-namespace f4m_140040aa0 {
-// addr: 0x140040aa0
-// src: public symbol name, PC_PDB_2019 0x140040aa0
-
-class BSDataBufferHeapAllocator_140040aa0;
-class TESForm_140040aa0;
-TESForm_140040aa0* TESForm_GetFormByNumericID(unsigned int aiSearchID);
-
-class TESForm_140040aa0
-{
-public:
-
-    char unk00[0x10];
-    unsigned int formFlags;                 // 0x10
-    char unk14[0x06];
-    unsigned char formType;                 // 0x1a
-};
-
-struct ModIndexEntry_140040aa0
-{
-    unsigned int formID;                    // 0x00
-    unsigned int unk04;                     // 0x04
-};
-
-template <int N, class Allocator>
-class BSTDataBuffer_140040aa0
-{
-public:
-    unsigned int GetEntries(unsigned int auiType, ModIndexEntry_140040aa0** appEntries) const
-    {
-        if (data)
-        {
-            char* pEnd = reinterpret_cast<char*>(data) + capacity;
-            if (pEnd)
-            {
-                unsigned int offset = 0;
-                for (unsigned int i = 0; i < N; ++i)
-                {
-                    unsigned char type = pEnd[3];
-                    if (type == auiType)
-                    {
-                        *appEntries = reinterpret_cast<ModIndexEntry_140040aa0*>(reinterpret_cast<char*>(data) + offset);
-                        return (*reinterpret_cast<unsigned int*>(pEnd) >> 3) & 0x1fffff;
-                    }
-                    if (type == 0xff)
-                        break;
-                    offset += *reinterpret_cast<unsigned int*>(pEnd) & 0xffffff;
-                    pEnd += 4;
-                }
-            }
-        }
-        return 0;
-    }
-
-    void* data;                             // 0x00
-    unsigned int capacity;                  // 0x08
-    unsigned int unk0c;                     // 0x0c
-};
-
-class BSExtraData_140040aa0
-{
-public:
-    char unk00[0x18];
-};
-
-struct ModIndexFunctor_140040aa0
-{
-    const bool* pFilter;                    // 0x00
-    unsigned int* pCounter;                 // 0x08
-
-    void operator()(TESForm_140040aa0* apForm, const ModIndexEntry_140040aa0& arEntry) const
-    {
-        if (*pFilter && ((unsigned char)(apForm->formFlags >> 7) & 1) != 0)
-            return;
-        ++*pCounter;
-    }
-};
-
-class BGSObjectInstanceExtra_140040aa0 : public BSExtraData_140040aa0
-{
-public:
-    const BSTDataBuffer_140040aa0<1, BSDataBufferHeapAllocator_140040aa0>* pValues;  // 0x18
-    unsigned short usItemIndex;                                  // 0x20
-
-    void BGSObjectInstanceExtra_ForEachModIndexData(ModIndexFunctor_140040aa0 const& arFunctor) const;
-};
-
-void BGSObjectInstanceExtra_140040aa0::BGSObjectInstanceExtra_ForEachModIndexData(ModIndexFunctor_140040aa0 const& arFunctor) const
-{
-    if (!pValues)
-        return;
-
-    ModIndexEntry_140040aa0* pEntries = 0;
-    unsigned int uimodcount = pValues->GetEntries(0, &pEntries);
-
-    for (unsigned int i = 0; i < uimodcount; ++i)
-    {
-        TESForm_140040aa0* pForm = TESForm_GetFormByNumericID(pEntries[i].formID);
-        if (pForm && pForm->formType == 0x90)
-            arFunctor(pForm, pEntries[i]);
-    }
-}
-}   // namespace f4m_140040aa0
 
 // @f4 0x140040c60
 // BGSObjectInstanceExtra::ForEachModIndexData<<lambda_43a69a457ad257ea0058f67a62f8f974> >   bgsobjectinstanceextra.h:144
@@ -5023,101 +4298,6 @@ void BGSObjectInstanceExtra_ForEachModIndexData_14(Owner* self, void* context)
     }
 }
 }   // namespace f4m_140040fd0
-
-// @f4 0x140041060
-// BGSObjectInstanceExtra::ForEachModIndexData<<lambda_89d22ce315d3d0f2f5d2227b79cb4d48> >   bgsobjectinstanceextra.h:144
-namespace f4m_140041080 {
-void* TESForm_GetFormByNumericID(uint32_t formId);
-
-// Packed record list held by the owner: a payload pointer and a byte length, with
-// a trailer past the payload that carries the record count in its low bits.
-struct RecordTable_140041080 {
-    uint8_t* payload;   // 0x00
-    uint32_t length;    // 0x08
-    uint32_t unk0c;     // 0x0c
-};
-
-// One 8-byte record of the list.
-struct TableEntry_140041080 {
-    uint32_t formId;    // 0x00
-    uint32_t unk04;     // 0x04
-};
-
-struct Accum_140041080 {
-    int* total;         // 0x00
-    void* unk08;        // 0x08
-    void* unk10;        // 0x10
-    uint8_t* unk18;     // 0x18
-};
-
-struct FormRecord_140041080 {
-    void* unk00;        // 0x00
-    void* unk08;        // 0x08
-    uint32_t unk10;     // 0x10
-    uint32_t unk14;     // 0x14
-    uint16_t unk18;     // 0x18
-    uint8_t formType;   // 0x1a
-};
-
-struct TableOwner_140041080 {
-    void* unk00;          // 0x00
-    void* unk08;          // 0x08
-    void* unk10;          // 0x10
-    RecordTable_140041080* table;   // 0x18
-};
-
-int Attachment_Mod_Queue(FormRecord_140041080* record, void* a, void* b, uint32_t c);
-
-void BGSObjectInstanceExtra_ForEachModIndexData_2(void* object, void* contextPtr)
-{
-    TableOwner_140041080* owner = (TableOwner_140041080*)object;
-    Accum_140041080** context = (Accum_140041080**)contextPtr;
-    RecordTable_140041080* table = owner->table;
-    if (table == 0)
-        return;
-
-    uint32_t count = 0;
-    TableEntry_140041080* entries = 0;
-
-    uint8_t* payload = table->payload;
-    if (payload != 0)
-    {
-        uint8_t* trailer = payload + table->length;
-        if (trailer != 0)
-        {
-            uint32_t offset = 0;
-            for (uint32_t scan = 0; scan < 1; ++scan)
-            {
-                uint8_t tag = trailer[3];
-                if (tag == 0)
-                {
-                    count = *(uint32_t*)trailer >> 3;
-                    entries = (TableEntry_140041080*)(table->payload + offset);
-                    count &= 0x1fffff;
-                    goto scan;
-                }
-                if (tag == 0xff)
-                    break;
-                offset += *(uint32_t*)trailer & 0xffffff;
-                trailer += 4;
-            }
-        }
-    }
-    count = 0;
-
-scan:
-    for (uint32_t index = 0; index < count; ++index)
-    {
-        TableEntry_140041080* entry = &entries[index];
-        FormRecord_140041080* record = (FormRecord_140041080*)TESForm_GetFormByNumericID(entry->formId);
-        if (record != 0 && record->formType == 0x90)
-        {
-            Accum_140041080* acc = *context;
-            *acc->total += Attachment_Mod_Queue(record, acc->unk08, acc->unk10, *acc->unk18);
-        }
-    }
-}
-}   // namespace f4m_140041080
 
 // @f4 0x140041130
 // BGSObjectInstanceExtra::ForEachModIndexData<<lambda_8d96bcf017e00c69370ef7d2412a590f> >   bgsobjectinstanceextra.h:144
@@ -5662,21 +4842,6 @@ void* BSTDataBuffer_scalar_deleting_destructor(void* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140042d80
-
-// @f4 0x140043db0
-// RandomFloat0To1   bsrandom.h:91
-namespace f4m_140043db0 {
-namespace BSRandom
-{
-    float Float0To1();
-}
-
-// src: PC_PDB_2019 0x140043db0
-float RandomFloat0To1()
-{
-    return BSRandom::Float0To1();
-}
-}   // namespace f4m_140043db0
 
 // @f4 0x140044570
 // BSTDataBuffer<1,BSDataBufferHeapAllocator>::_AllocateBlock   bsdatabuffer.h:369

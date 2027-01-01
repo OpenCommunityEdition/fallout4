@@ -5,6 +5,7 @@ class __declspec(dllexport) hkbCharacterController;
 class __declspec(dllexport) hkbnpCharacterController;
 class __declspec(dllexport) hkbDockingDriver;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/behavior/physicsbridge/charactercontroller/hkbnpcharactercontroller.h"
 #include "havok/behavior/utilities/physics/interface/hkbcharactercontroller.h"
@@ -23,3 +24,8 @@ bool (*phkMath_isFinite)(const float) = &hkMath::isFinite;
 template hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char>::hkEnum(hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace);
 template hkEnum<hknpCharacterSurfaceInfo::SupportedState, unsigned char>::hkEnum(hknpCharacterSurfaceInfo::SupportedState);
 template void hkEnum<hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace, unsigned char>::operator=(hknpCharacterMovementUtil::hknpMovementUtilInput::DesiredVelocitySpace);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpCharacterMovementUtil::hknpMovementUtilInput(); }
+#pragma inline_depth()

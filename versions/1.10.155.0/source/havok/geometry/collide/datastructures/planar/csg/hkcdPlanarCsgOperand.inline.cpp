@@ -8,6 +8,7 @@ class __declspec(dllexport) hkcdPlanarGeometryPlanesCollection;
 class __declspec(dllexport) hkcdPlanarGeometryPolygonCollection;
 class __declspec(dllexport) hkcdPlanarSolid;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -312,3 +313,8 @@ template unsigned int hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollect
 template unsigned int hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>::value() const;
 template unsigned int hkHandle<unsigned int, 4294967295, hkcdPlanarSolid::NodeIdDiscriminant>::value() const;
 template unsigned int hkHandle<unsigned int, 268435455, hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant>::valueUnchecked() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkcdPlanarSolid::ArrayMgr(); }
+#pragma inline_depth()

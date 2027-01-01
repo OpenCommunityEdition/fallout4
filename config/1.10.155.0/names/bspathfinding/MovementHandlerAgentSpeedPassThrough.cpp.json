@@ -24,7 +24,6 @@
 "?DAT_146594db0@f4m_142c039e0@@3PEAXEA": "?autoRegisterMovementHandlerAgentSpeedPassThrough@?A0x62e3076a@@3U?$AutoRegisterMovementAgentCreator@VMovementHandlerAgentSpeedPassThrough@@@@A",
 "?MemoryManager_Allocate@f4m_142547ea0@@YAPEAXPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_142547ea0@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta@f4m_142547b50@@YAXPEAVMovementHandlerAgentSpeedPassThrough@1@PEAPEAD@Z": "?UpdateSmallDelta@MovementHandlerAgentSpeedPassThrough@@UEAAXAEAUMovementHandlerAgentUpdateDataSmallDelta@@@Z",
 "?MovementHandlerAgent_ctor@f4m_142547ea0@@YAXPEAUMovementHandlerAgentSpeedPassThrough@1@@Z": "??0MovementHandlerAgent@@QEAA@XZ",
 "?destroy_autoRegisterMovementHandlerAgentSpeedPassThrough@f4m_142c039e0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'autoRegisterMovementHandlerAgentSpeedPassThrough''"
 }

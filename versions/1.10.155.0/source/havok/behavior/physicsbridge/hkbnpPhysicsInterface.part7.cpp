@@ -3724,29 +3724,6 @@ void hkObjectResource_stealContents(Object2* apArg1)
 }
 }   // namespace f4m_1418d8ed0
 
-// @f4 0x1418d92d0
-// hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5,5,5,16> >::hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5,5,5,16> >   hknpgroupcollisionfilter.inl:13
-namespace f4m_1418d92e0 {
-extern uint8_t DAT_142dd1a78;
-
-uint8_t * hknpGroupCollisionFilterBase_ctor(uint8_t *self)
-{
-    int64_t v1;
-    uint8_t *v2;
-
-    *(uint32_t *)(self + 8) = 0xffff0001;
-    self[0x10] = (uint8_t)0x0;
-    *(uint32_t *)(self + 0x20) = 0;
-    *(uint8_t ***)self = (uint8_t **)(&DAT_142dd1a78);
-    v2 = self + 0x24;
-    for (v1 = 0x20; v1 != 0; v1 = v1 + -1) {
-        *(uint32_t *)v2 = 0xffffffff;
-        v2 = v2 + 4;
-    }
-    return self;
-}
-}   // namespace f4m_1418d92e0
-
 // @f4 0x1418d9540
 // hknpGroupCollisionFilter::hknpGroupCollisionFilter   hknpgroupcollisionfilter.h:165
 namespace f4m_1418d9550 {

@@ -4434,53 +4434,6 @@ void* fl_events_KeyboardEvent_ctor_4(Object* apArg1)
 }
 }   // namespace f4m_1422175f0
 
-// @f4 0x1422176c0
-// Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener::Listener   as3_obj_events_eventdispatcher.h:141
-namespace f4m_1422176d0 {
-struct Source_1422176d0
-{
-    uint32_t flags;               
-    uint32_t unk04;               
-    uint64_t field08;             
-    uint64_t field10;             
-    uint64_t field18;             
-};
-
-struct Destination_1422176d0
-{
-    uint32_t value;               
-    uint32_t unk04;               
-    uint32_t flags;               
-    uint32_t unk0c;               
-    uint64_t field10;             
-    uint64_t field18;             
-    uint64_t field20;             
-};
-
-void AS3_Value_AddRefInternal(Source_1422176d0* source);
-void AS3_Value_AddRefWeakRef(Source_1422176d0* source);
-
-Destination_1422176d0* EventDispatcher_Listener_ctor_2(Destination_1422176d0* destination, uint32_t value, Source_1422176d0* source)
-{
-    destination->value = value;
-    destination->flags = source->flags;
-    destination->field10 = source->field08;
-    destination->field18 = source->field10;
-    destination->field20 = source->field18;
-
-    uint32_t flags = source->flags;
-    if ((int)(flags & 0x1f) > 9) {
-        uint8_t high = (uint8_t)(flags >> 9);
-        if (high & 1) {
-            AS3_Value_AddRefWeakRef(source);
-            return destination;
-        }
-        AS3_Value_AddRefInternal(source);
-    }
-    return destination;
-}
-}   // namespace f4m_1422176d0
-
 // @f4 0x142217770
 // Scaleform::GFx::AS3::Classes::fl_events::MouseEvent::MouseEvent   as3_obj_events_mouseevent.cpp:558
 namespace f4m_142217780 {
@@ -6096,219 +6049,6 @@ void fl_events_IOErrorEvent_dtor(Owner_1422196f0* owner)
 }
 }   // namespace f4m_1422196f0
 
-// @f4 0x1422197e0
-// Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::ListenersHash::~ListenersHash   as3_obj_events_eventdispatcher.h:149
-namespace f4m_1422197f0 {
-// Scaleform SDK shapes (Kernel/SF_Hash.h, SF_Array.h), reduced to what this destructor needs.
-
-namespace Scaleform {
-
-// src: Scaleform SDK (MemoryHeap, Free is virtual slot 12)
-class MemoryHeap
-{
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Free(void* block);
-};
-
-
-extern MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
-
-typedef long long SPInt;
-typedef unsigned long long UPInt;
-
-// src: Scaleform SDK (ArrayDefaultPolicy)
-struct ArrayDefaultPolicy
-{
-};
-
-// src: Scaleform SDK (AllocatorLH)
-template <class T, int SID>
-struct AllocatorLH
-{
-};
-
-// src: Scaleform SDK (ArrayDataBase, reduced)
-template <class T, class Allocator, class SizePolicy>
-class ArrayDataBase
-{
-public:
-    ~ArrayDataBase();
-
-    T* Data;
-    UPInt Size;
-    SizePolicy Policy;
-};
-
-// src: Scaleform SDK (ArrayLH, reduced)
-template <class T, int SID = 2, class SizePolicy = ArrayDefaultPolicy>
-class ArrayLH : public ArrayDataBase<T, AllocatorLH<T, SID>, SizePolicy>
-{
-public:
-    static void operator delete(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-namespace GFx {
-
-// src: Scaleform SDK (ASStringNode, reduced)
-struct ASStringNode
-{
-    void ReleaseNode();
-
-    const char* pData;
-    void* pManager;
-    ASStringNode* pNextAlloc;
-    unsigned int RefCount;
-
-    void Release()
-    {
-        if (--RefCount == 0)
-            ReleaseNode();
-    }
-};
-
-// src: Scaleform SDK (ASString, reduced)
-class ASString
-{
-public:
-    ~ASString() { pNode->Release(); }
-
-    ASStringNode* pNode;
-};
-
-// src: Scaleform SDK (HashNode / HashsetEntry, reduced)
-template <class C, class U>
-struct HashNode
-{
-    C First;
-    U Second;
-};
-
-template <class C>
-class HashsetEntry
-{
-public:
-    bool IsEmpty() const { return NextInChain == -2; }
-    void Clear()
-    {
-        Value.~C();
-        NextInChain = -2;
-    }
-
-    SPInt NextInChain;
-    C Value;
-};
-
-// src: Scaleform SDK (ASStringHash<U>, reduced: HashSetBase storage and iteration)
-template <class U>
-class ASStringHash
-{
-public:
-    typedef HashNode<ASString, U> Node;
-    typedef HashsetEntry<Node> Entry;
-
-    struct TableType
-    {
-        UPInt EntryCount;
-        UPInt SizeMask;
-    };
-
-    ~ASStringHash() { Clear(); }
-
-    Entry& E(UPInt index) const { return ((Entry*)(pTable + 1))[index]; }
-
-    void Clear()
-    {
-        if (pTable)
-        {
-            UPInt i, n = pTable->SizeMask;
-            for (i = 0; i <= n; i++)
-            {
-                Entry* e = &E(i);
-                if (!e->IsEmpty())
-                    e->Clear();
-            }
-            Scaleform_Memory_pGlobalHeap->Free(pTable);
-            pTable = 0;
-        }
-    }
-
-    struct Iterator
-    {
-        Iterator(const ASStringHash* h, SPInt index) : pHash(h), Index(index) {}
-
-        Node* operator->() const { return &pHash->E(Index).Value; }
-
-        void operator++()
-        {
-            if (Index <= (SPInt)pHash->pTable->SizeMask)
-            {
-                Index++;
-                while ((UPInt)Index <= pHash->pTable->SizeMask && pHash->E(Index).IsEmpty())
-                    Index++;
-            }
-        }
-
-        bool IsEnd() const
-        {
-            return pHash == 0 || pHash->pTable == 0 || Index > (SPInt)pHash->pTable->SizeMask;
-        }
-
-        const ASStringHash* pHash;
-        SPInt Index;
-    };
-
-    Iterator Begin()
-    {
-        if (pTable == 0)
-            return Iterator(0, 0);
-        UPInt i0 = 0;
-        UPInt n = pTable->SizeMask;
-        while (i0 <= n && E(i0).IsEmpty())
-            i0++;
-        return Iterator(this, i0);
-    }
-
-    TableType* pTable;
-};
-
-namespace AS3 { namespace Instances { namespace fl_events {
-
-// src: PC_PDB_2019 (EventDispatcher, reduced)
-class EventDispatcher
-{
-public:
-    struct Listener;
-
-    struct ListenersHash : public ASStringHash<ArrayLH<Listener, 2, ArrayDefaultPolicy>*>
-    {
-        ~ListenersHash() throw();
-    };
-};
-
-// src: PC_PDB_2019 0x1422197f0
-EventDispatcher::ListenersHash::~ListenersHash() throw()
-{
-    for (Iterator it = Begin(); !it.IsEnd(); ++it)
-        delete it->Second;
-}
-
-}}} // AS3::Instances::fl_events
-} // GFx
-} // Scaleform
-}   // namespace f4m_1422197f0
-
 // @f4 0x1422199e0
 // Scaleform::GFx::AS3::ClassTraits::fl_events::NetStatusEvent::~NetStatusEvent
 namespace f4m_1422199f0 {
@@ -6933,42 +6673,6 @@ int64_t * Scaleform_AutoPtr_op_assign(int64_t *argument1,int64_t argument2)
   return argument1;
 }
 }   // namespace f4m_14221a1b0
-
-// @f4 0x14221a600
-// Scaleform::ArrayLH<Scaleform::GFx::AS3::Instances::fl_events::EventDispatcher::Listener,2,Scaleform::ArrayDefaultPolicy>::`scalar deleting destructor'
-namespace f4m_14221a610 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_ArrayDataBase_dtor(void*, int);
-
-void* Scaleform_ArrayLH_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_ArrayDataBase_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14221a610
 
 // @f4 0x14221a790
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::AccelerometerEvent::`scalar deleting destructor'
@@ -13114,23 +12818,6 @@ Pickable<Instances::fl_events::AccelerometerEvent> AccelerometerEvent::MakeInsta
 }
 }   // namespace f4m_142223220
 
-// @f4 0x1422232c0
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::AppLifecycleEvent::MakeInstance   as3_obj_events_applifecycleevent.h:146
-namespace f4m_1422232d0 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_AppLifecycleEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_AppLifecycleEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_AppLifecycleEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_1422232d0
-
 // @f4 0x142223310
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::AsyncErrorEvent::MakeInstance   as3_obj_events_asyncerrorevent.h:131
 namespace f4m_142223320 {
@@ -13383,30 +13070,6 @@ uint64_t * fl_events_EventDispatcher_MakeInstance(uint64_t * __restrict a1,int64
 }
 }   // namespace f4m_1422234b0
 
-// @f4 0x142223530
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::FocusEvent::MakeInstance   as3_obj_events_focusevent.h:216
-namespace f4m_142223540 {
-void* AS3_Traits_Alloc(void* object);
-void* fl_events_FocusEvent_ctor_4(void* object, void* source);
-
-struct ResultHolder
-{
-    void* unknown000;
-};
-
-ResultHolder* fl_events_FocusEvent_MakeInstance(ResultHolder* output, void* source)
-{
-    void* found = AS3_Traits_Alloc(source);
-    if (found)
-    {
-        output->unknown000 = fl_events_FocusEvent_ctor_4(found, source);
-        return output;
-    }
-    output->unknown000 = 0;
-    return output;
-}
-}   // namespace f4m_142223540
-
 // @f4 0x142223580
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::GeolocationEvent::MakeInstance   as3_obj_events_geolocationevent.h:249
 namespace f4m_142223590 {
@@ -13553,23 +13216,6 @@ Pickable<Instances::fl_events::GeolocationEvent> GeolocationEvent::MakeInstance(
 }
 }
 }   // namespace f4m_142223590
-
-// @f4 0x142223630
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::GestureEvent::MakeInstance   as3_obj_events_gestureevent.h:290
-namespace f4m_142223640 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_GestureEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_GestureEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_GestureEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223640
 
 // @f4 0x142223680
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::IMEEvent::MakeInstance   as3_obj_events_imeevent.h:131
@@ -13749,57 +13395,6 @@ Pickable<Instances::fl_events::IOErrorEvent> IOErrorEvent::MakeInstance(IOErrorE
 }
 }   // namespace f4m_142223700
 
-// @f4 0x142223780
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::KeyboardEvent::MakeInstance   as3_obj_events_keyboardevent.h:262
-namespace f4m_142223790 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_KeyboardEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_KeyboardEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_KeyboardEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223790
-
-// @f4 0x1422237d0
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::MouseEvent::MakeInstance   as3_obj_events_mouseevent.h:338
-namespace f4m_1422237e0 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_MouseEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_MouseEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_MouseEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_1422237e0
-
-// @f4 0x142223820
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::NetStatusEvent::MakeInstance   as3_obj_events_netstatusevent.h:154
-namespace f4m_142223830 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_NetStatusEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_NetStatusEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_NetStatusEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223830
-
 // @f4 0x142223870
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::PressAndTapGestureEvent::MakeInstance   as3_obj_events_pressandtapgestureevent.h:185
 namespace f4m_142223880 {
@@ -13903,74 +13498,6 @@ Pickable<Instances::fl_events::PressAndTapGestureEvent> PressAndTapGestureEvent:
 }
 }
 }   // namespace f4m_142223880
-
-// @f4 0x142223900
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::ProgressEvent::MakeInstance   as3_obj_events_progressevent.h:170
-namespace f4m_142223910 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_ProgressEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_ProgressEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_ProgressEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223910
-
-// @f4 0x142223950
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::StageOrientationEvent::MakeInstance   as3_obj_events_stageorientationevent.h:153
-namespace f4m_142223960 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_StageOrientationEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_StageOrientationEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_StageOrientationEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223960
-
-// @f4 0x1422239a0
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::StatusEvent::MakeInstance   as3_obj_events_statusevent.h:172
-namespace f4m_1422239b0 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_StatusEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_StatusEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_StatusEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_1422239b0
-
-// @f4 0x1422239f0
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::TextEvent::MakeInstance   as3_obj_events_textevent.h:152
-namespace f4m_142223a00 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_TextEvent_ctor(void *parent, void *key);
-
-void **fl_events_TextEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_TextEvent_ctor(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223a00
 
 // @f4 0x142223a40
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::TimerEvent::MakeInstance   as3_obj_events_timerevent.h:139
@@ -14118,40 +13645,6 @@ Pickable<Instances::fl_events::AccelerometerEvent> AccelerometerEvent::fl_events
 }
 }
 }   // namespace f4m_142223a50
-
-// @f4 0x142223af0
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::TouchEvent::MakeInstance   as3_obj_events_touchevent.h:373
-namespace f4m_142223b00 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_TouchEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_TouchEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_TouchEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223b00
-
-// @f4 0x142223b40
-// Scaleform::GFx::AS3::InstanceTraits::fl_events::TransformGestureEvent::MakeInstance   as3_obj_events_transformgestureevent.h:212
-namespace f4m_142223b50 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_events_TransformGestureEvent_ctor_4(void *parent, void *key);
-
-void **fl_events_TransformGestureEvent_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_events_TransformGestureEvent_ctor_4(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_142223b50
 
 // @f4 0x142223b90
 // Scaleform::GFx::AS3::InstanceTraits::fl_events::AccelerometerEvent::MakeObject   as3_obj_events_accelerometerevent.cpp:205
@@ -16064,96 +15557,6 @@ void fl_events_StatusEvent_SetCode(MainObject_142225150* object, void* arg)
         GFx_ASStringNode_ReleaseNode(reinterpret_cast<RefCounted_14222d0b0*>(newObject));
 }
 }   // namespace f4m_142225150
-
-// @f4 0x142225240
-// Scaleform::GFx::AS3::Instances::fl_gfx::MouseCursorEvent::SetCursor   as3_obj_gfx_mousecursorevent.h:84
-namespace f4m_142225250 {
-namespace Scaleform { namespace GFx
-{
-    class ASStringManager;
-
-    class ASStringNode
-    {
-    public:
-        void AddRef() { RefCount++; }
-        void Release()
-        {
-            if (--RefCount == 0)
-                ReleaseNode();
-        }
-
-        void ReleaseNode();
-
-        const char*      pData;
-        ASStringManager* pManager;
-        ASStringNode*    pNextAlloc;
-        uint32_t         RefCount;
-        uint32_t         HashFlags;
-        uint32_t         Size;
-    };
-
-    class ASConstString
-    {
-    protected:
-        void AssignNode(ASStringNode* pnode) const
-        {
-            pnode->AddRef();
-            pNode->Release();
-            pNode = pnode;
-        }
-
-        mutable ASStringNode* pNode;
-    };
-
-    class ASString : public ASConstString
-    {
-    public:
-        void operator=(const ASString& src) { AssignNode(src.pNode); }
-    };
-} }
-
-namespace Scaleform { namespace GFx { namespace AS3
-{
-    class Value;
-} } }
-
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx {
-    using namespace Scaleform::GFx;
-    using namespace Scaleform::GFx::AS3;
-
-    class Event
-    {
-    public:
-        virtual ~Event();
-
-        uint64_t unk08;
-        uint64_t unk10;
-        uint64_t unk18;
-        uint64_t unk20;
-        uint64_t unk28;
-        uint64_t unk30;
-        uint64_t unk38;
-        uint64_t unk40;
-        uint64_t unk48;
-        uint64_t unk50;
-        uint64_t unk58;
-    };
-
-    class MouseCursorEvent : public Event
-    {
-    public:
-        void SetCursor(ASString const& c);
-
-        ASString cursor;
-    };
-
-    // src: PC_PDB_2019 0x142225250
-    void MouseCursorEvent::SetCursor(ASString const& c)
-    {
-        cursor = c;
-    }
-} } } } }
-}   // namespace f4m_142225250
 
 // @f4 0x142225270
 // Scaleform::GFx::AS3::Instances::fl_events::KeyboardEvent::SetEventId   as3_obj_events_keyboardevent.cpp:242

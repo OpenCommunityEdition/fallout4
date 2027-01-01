@@ -18,6 +18,9 @@ class __declspec(dllexport) Explosion;
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/objects/bgsexplosion.local.h"
+#endif
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><SOUND_LEVEL>(SOUND_LEVEL &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><STAGGER_MAGNITUDE>(STAGGER_MAGNITUDE &) const;

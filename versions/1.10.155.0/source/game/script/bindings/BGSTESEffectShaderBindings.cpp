@@ -1,6 +1,9 @@
 #include "bscore/memorycontexttracker.h"
+#include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptnativefunctionbinding.h"
+#include "bssystem/bsfixedstring.h"
+#include "game/ai/processlists.h"
 #include "shared/tesforms/objects/teseffectshader.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
@@ -8,6 +11,18 @@
 #define BS_FILE "g:\\_f4\\code\\gamesln\\game\\script\\bindings\\BGSTESEffectShaderBindings.cpp"
 namespace GameScript { namespace { void mem_EffectShader_Play(BSScript::IVirtualMachine *, unsigned int, TESEffectShader *, TESObjectREFR *, float); }}
 namespace GameScript { namespace { void mem_EffectShader_Stop(BSScript::IVirtualMachine *, unsigned int, TESEffectShader *, TESObjectREFR *); }}
+
+namespace GameScript { namespace {
+
+void mem_EffectShader_Stop(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESEffectShader *apSelf, TESObjectREFR *arg1) {
+    if (arg1) {
+        ProcessLists::QInstance().FinishShaderEffect(arg1, apSelf);
+        return;
+    }
+    apVM->PostErrorToLogger("Cannot stop an effect shader on a None object", auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+}
+
+}}  // namespace GameScript
 
 namespace GameScript {
 

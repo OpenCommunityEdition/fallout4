@@ -1,16 +1,26 @@
 #include <xmmintrin.h>
+#include "bscore/bsassert.h"
+#include "bscore/bstevent.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkcharacterproxy.h"
 #include "bshavok/bhkcharproxycontroller.h"
 #include "bshavok/bhknpcollisionobject.h"
+#include "bshavok/bhkphysicssystem.h"
 #include "bshavok/bhkworld.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxy.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxycinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxylistener.h"
+
+#undef BS_FILE
+#define BS_FILE "bhkCharProxyController.cpp"
 
 bhkCharProxyControllerCinfo::~bhkCharProxyControllerCinfo() {}
 
@@ -52,6 +62,11 @@ void bhkCharProxyController::FinishMoveImpl(const MoveData &arMoveData) {
     }
 }
 
+hknpBodyId bhkCharProxyController::GetBodyIdImpl() const {
+    BSASSERT(1024, uiSystemBodyIdx != 0xFFFFFFFF, "Invalid body index");
+    return spSystem ? spSystem->GetBodyId(uiSystemBodyIdx) : hknpBodyId(hknpBodyId::INVALID);
+}
+
 const hknpBody *bhkCharProxyController::GetBodyImpl() const {
     return bhkNPCollisionObject::GetBody();
 }
@@ -73,8 +88,21 @@ float bhkCharProxyController::GetKeepDistanceImpl() const {
     return Proxy.Gethk()->getKeepDistance();
 }
 
+void bhkCharProxyController::SendEventOnNonSupportContactsImpl(BSTEventSink<bhkNonSupportContactEvent> &arSink, bool abReceiveEvent) {
+    if (abReceiveEvent)
+        BSTEventSource<bhkNonSupportContactEvent>::RegisterSink(&arSink);
+    else
+        BSTEventSource<bhkNonSupportContactEvent>::UnregisterSink(&arSink);
+}
+
 void bhkCharProxyController::ApplyMoveImmediately() {
     BeforeWholePhysicsUpdate(0);
+}
+
+void bhkCharProxyController::SyncProxy() {
+    Proxy.Gethk()->setWorld(AccessWorld());
+    Proxy.Gethk()->setBodyId(GetBodyId());
+    Proxy.Gethk()->syncBody();
 }
 
 void bhkCharProxyController::ClearOverlappingTriggers() {

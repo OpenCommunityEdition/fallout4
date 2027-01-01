@@ -846,69 +846,6 @@ void BSNavmesh::ClearPortal(unsigned short aTriangle, int aEdgeIndex)
 }
 }   // namespace f4m_1424b4400
 
-// @f4 0x1424b55a0
-// BSNavmesh::RemoveObstacle   bsnavmesh.cpp:3268
-namespace f4m_1424b55b0 {
-extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-struct ScopedMemoryContext_1424b55b0
-{
-    explicit ScopedMemoryContext_1424b55b0(uint32_t context) throw() : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext_1424b55b0() throw() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class BSNavmeshObstacleData;
-
-class BSNavmeshObstacleUndoData
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    char pad08[0x18 - 0x8];
-    BSNavmeshObstacleData* pObstacleData;   // 0x18
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    T* m_pObject;
-};
-
-class BSNavmesh
-{
-public:
-    // src: PC_PDB_2019 0x1424b55b0
-    bool RemoveObstacle(const NiPointer<BSNavmeshObstacleData>& apObstacle, bool abUpdateState);
-    bool RemoveObstacle(uint32_t auiIndex, bool abUpdateState);
-
-    char pad00[0x100];
-    BSNavmeshObstacleUndoData** obstacleData;   // 0x100
-    uint32_t obstacleCap;                       // 0x108
-    uint32_t pad10c;
-    uint32_t obstacleSize;                      // 0x110
-};
-
-bool BSNavmesh::RemoveObstacle(const NiPointer<BSNavmeshObstacleData>& apObstacle, bool abUpdateState)
-{
-    ScopedMemoryContext_1424b55b0 scope(0x48);
-    for (uint32_t i = 0; i < obstacleSize; i++)
-    {
-        if (obstacleData[i]->pObstacleData == apObstacle.m_pObject)
-        {
-            if (i == 0xFFFFFFFF)
-                return false;
-            return RemoveObstacle(i, abUpdateState);
-        }
-    }
-    return false;
-}
-}   // namespace f4m_1424b55b0
-
 // @f4 0x1424b5640
 // BSNavmesh::RemoveObstacle   bsnavmesh.cpp:3283
 namespace f4m_1424b5650 {

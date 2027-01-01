@@ -8,7 +8,6 @@
 "?CheckTarget@?A0x@f4m_140c79240@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@2@@Z": "?CheckTarget@?A0x09aa483c@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?CheckTarget@ValueModifierEffect@f4m_140c79240@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@2@@Z": "?CheckTarget@ValueModifierEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?CheckTarget_f@f4m_142a97950@@YAXXZ": "?CheckTarget@?A0x09aa483c@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
-"?CreateEffect_140c79010@f4m_140c79010@@YAPEAXPEAX00@Z": "?Instantiate@ParalysisEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?DAT_1458cd0a0@f4m_140c793e0@@3PEAEEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458cd0a0@f4m_140c79590@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_145a6abe4@f4m_142a97950@@3PAEA": "?paralyzeRegistrar@?A0x09aa483c@@3VAutoAERegistrar@ActiveEffectFactory@@A",

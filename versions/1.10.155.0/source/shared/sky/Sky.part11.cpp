@@ -2477,46 +2477,6 @@ void Sky::LoadGame(BGSLoadGameBuffer* buffer)
 }
 }   // namespace f4m_140654d70
 
-// @f4 0x1406555a0
-// Sky::GetCurrentEffectArt   sky.cpp:4080
-namespace f4m_1406555b0 {
-// The singleton that starts the chain.  src: reasoned name
-struct WorldRoot {
-    uint8_t pad000[0x48];
-    void* m_pField48;           // 0x48
-};
-
-// The middle object of the chain.  src: reasoned name
-struct WorldMiddle {
-    uint8_t pad000[0xfc0];
-    void* m_pFieldFC0;          // 0xfc0
-};
-
-// The object whose payload is returned.  src: reasoned name
-struct WorldLeaf {
-    uint8_t pad000[0x20];
-    void* m_pField20;           // 0x20
-};
-
-// The global root of the chain.  src: reasoned name
-extern "C" WorldRoot* Sky_pInstance;
-
-// Returns the leaf payload through the world chain, or null.  src: reasoned name
-void* Sky_GetCurrentEffectArt()
-{
-    WorldRoot* root = Sky_pInstance;
-    if (!root)
-        return 0;
-
-    WorldMiddle* middle = (WorldMiddle*)root->m_pField48;
-    if (!middle)
-        return 0;
-
-    WorldLeaf* leaf = (WorldLeaf*)middle->m_pFieldFC0;
-    return leaf ? leaf->m_pField20 : 0;
-}
-}   // namespace f4m_1406555b0
-
 // @f4 0x1406555d0
 // Sky::ReferenceEffectRotatesWithCamera   sky.cpp:4087
 namespace f4m_1406555e0 {
@@ -3748,90 +3708,6 @@ void Sky::UpdateSkyStaticReferences()
 }
 }   // namespace f4m_140655ec0
 
-// @f4 0x1406565c0
-// <lambda_ebf81b65312ccfd11c402d3d13fb5830>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1406565d0 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_ebf81b65_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_1406565d0
-
-// @f4 0x140656720
-// <lambda_d68f508c007dbe02c38285735c8ddba2>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140656730 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_d68f508c_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140656730
-
-// @f4 0x140656740
-// <lambda_d68f508c007dbe02c38285735c8ddba2>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140656750 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_d68f508c(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140656750
-
-// @f4 0x140656c80
-// PlayerRegionState::Data::Data   playerregionstate.h:96
-namespace f4m_140656c90 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-namespace PlayerRegionState {
-// The regions the player is in.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class Data {
-public:
-    Data();
-
-    BSTArray regions;
-    BSTArray sounds;
-    void* weather;
-    void* music;
-    uint32_t count;
-    uint32_t unknown44;
-    bool changed;
-    bool interior;
-};
-
-// src: modding community (Buffout 4 PDB)
-Data::Data() : weather(0), music(0), count(0), changed(false), interior(false)
-{
-}
-}
-}   // namespace f4m_140656c90
-
 // @f4 0x140656d20
 // TempLoadGameBuffer::TempLoadGameBuffer
 namespace f4m_140656d30 {
@@ -4121,17 +3997,6 @@ void InitIdentityMatrix_1429da5b0()
 }
 }   // namespace f4m_1429da5b0
 
-// @f4 0x1429da620
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_1429da630 {
-extern uint8_t destroy_MaxKeyValue_4;
-void* atexit_f(void*);
-
-void* init_MaxKeyValue_4(void) {
-    return atexit_f(&destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429da630
-
 // @f4 0x1429da630
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_1429da640 {
@@ -4142,17 +4007,6 @@ void* init_MaxKeyValue_5(void) {
     return atexit_f(&destroy_MaxKeyValue_5);
 }
 }   // namespace f4m_1429da640
-
-// @f4 0x1429da6b0
-// BSAttachTechniques::`dynamic initializer for 'AttachTechniqueM''   bsattachtechniques.h:86
-namespace f4m_1429da6c0 {
-extern uint8_t BSAttachTechniques_destroy_AttachTechniqueM;
-void* atexit_f(void*);
-
-void* BSAttachTechniques_init_AttachTechniqueM(void) {
-    return atexit_f(&BSAttachTechniques_destroy_AttachTechniqueM);
-}
-}   // namespace f4m_1429da6c0
 
 // @f4 0x1429da710
 // `dynamic initializer for 'VertibirdWeather_DO''   sky.cpp:168
@@ -4169,19 +4023,6 @@ void init_VertibirdWeather_DO()
 }
 }   // namespace f4m_1429da720
 
-// @f4 0x1429daa30
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429daa40 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-float bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-    return 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429daa40
-
 // @f4 0x1429daa50
 // `dynamic initializer for 'fFullDepthReciprocal''   sky.cpp:177
 namespace f4m_1429daa60 {
@@ -4195,86 +4036,6 @@ float init_fFullDepthReciprocal()
 }
 }   // namespace f4m_1429daa60
 
-// @f4 0x1429dad10
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_1429dad20 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_1429dad20
-
-// @f4 0x1429db0b0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_1429db0c0 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_1429db0c0
-
-// @f4 0x1429db0d0
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_1429db0e0 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_1429db0e0
-
-// @f4 0x1429db840
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429db850 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_1459dba04;
-extern float DAT_1459dba08;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_1459dba04 = fBS2HkScaleSC_f;
-	DAT_1459dba08 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_1429db850
-
-// @f4 0x1429db870
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429db880 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_1459db9f4;
-extern float DAT_1459db9f8;
-
-// Copies the default value into the three components.  src: reasoned name
-void Globals_InitDefaultVector()
-{
-    float value = fHk2BSScaleSC;
-    vHk2BSScaleSC_f = value;
-    DAT_1459db9f4 = value;
-    DAT_1459db9f8 = value;
-}
-}   // namespace f4m_1429db880
-
-// @f4 0x142b70b40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes
-namespace f4m_142b70b50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b70b50
-
 // @f4 0x142b70b50
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
 namespace f4m_142b70b60 {
@@ -4284,17 +4045,6 @@ void destroy_MaxKeyValue_10()
 {
 }
 }   // namespace f4m_142b70b60
-
-// @f4 0x142b70ba0
-// BSAttachTechniques::`dynamic atexit destructor for 'AttachTechniqueM''
-namespace f4m_142b70bb0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_143718c60;
-void BSTScatterTableBase_dtor(void *object);
-
-void BSAttachTechniques_destroy_AttachTechniqueM_2() { BSTScatterTableBase_dtor(&DAT_143718c60); }
-}   // namespace f4m_142b70bb0
 
 // @f4 0x142b70bb0
 // `dynamic atexit destructor for 'VertibirdWeather_DO''

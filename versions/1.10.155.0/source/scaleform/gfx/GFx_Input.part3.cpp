@@ -112,32 +112,6 @@ uint8_t* GFx_InputEventsQueue_AddEmptyQueueEntry(RingBuffer_14220acf0* buffer)
 }
 }   // namespace f4m_14220acf0
 
-// @f4 0x14220ad50
-// Scaleform::GFx::InputEventsQueue::AddGamePadAnalogEvent   gfx_input.cpp:222
-namespace f4m_14220ad60 {
-struct EventData_14220ad60
-{
-    uint32_t type;      
-    uint32_t unk04;
-    uint32_t value;     
-    float    x;         
-    float    y;         
-    uint8_t  flag;      
-};
-
-EventData_14220ad60* GFx_InputEventsQueue_AddEmptyQueueEntry(void* self);
-
-void GFx_InputEventsQueue_AddGamePadAnalogEvent(void* self, uint32_t value, float x, float y, uint8_t flag)
-{
-    EventData_14220ad60* data = GFx_InputEventsQueue_AddEmptyQueueEntry(self);
-    data->type = 4;
-    data->value = value;
-    data->flag = flag;
-    data->x = x;
-    data->y = y;
-}
-}   // namespace f4m_14220ad60
-
 // @f4 0x14220ada0
 // Scaleform::GFx::InputEventsQueue::AddGeolocationEvent   gfx_input.cpp:285
 namespace f4m_14220adb0 {

@@ -7,6 +7,9 @@ class __declspec(dllexport) IGCQueue;
 class __declspec(dllexport) MemoryLevelManager;
 
 #include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -14,25 +17,39 @@ class __declspec(dllexport) MemoryLevelManager;
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
+#include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/queuedfiles.h"
+#include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
 #include "bssystem/ideferreddeleter.h"
 #include "game/ai/combat/muzzleflash.h"
 #include "game/misc/bgsmovieplayer.h"
 #include "game/misc/deferreddeleter.h"
+#include "game/misc/deferreddeleter.local.h"
 #include "game/misc/memorylevelmanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/bipedanim.h"
 #include "shared/misc/bsclonepool.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+template void IDDQueueCollection::AddToQueue<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &, CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> &);
+template void IDDQueueCollection::AddToQueue<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &, CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> &);
+template void IDDQueueCollection::AddToQueue<NiPointer<BSCloneReserver>, CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>(NiPointer<BSCloneReserver> const &, CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> &);
+template void IDDQueueCollection::AddToQueue<NiPointer<NiAVObject>, CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>(NiPointer<NiAVObject> const &, CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> &);
+template void IDDQueueCollection::AddToQueue<NiPointer<QueuedFile>, CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>(NiPointer<QueuedFile> const &, CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> &);
 template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &>(unsigned int, unsigned int, BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &);
 template unsigned int Find<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, ArrayEqualFunctor<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTEventSink<DeferredDeleter::QueueStatusEvent> *>, BSTArrayHeapAllocator, BSTEventSink<DeferredDeleter::QueueStatusEvent> *>(BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTEventSink<DeferredDeleter::QueueStatusEvent> *> const &);
 template unsigned int Find<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator, BSTEventSink<DeferredDeleter::QueueStatusEvent> *>(BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<DeferredDeleter::QueueStatusEvent> *const &);
@@ -56,6 +73,29 @@ template BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::BSTObjectArena();
 template BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::BSTObjectArena();
 template BSTSingletonExplicit<IDDQueueCollection>::BSTSingletonExplicit();
+template BSTSingletonSDM<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDM<DDQueueCollection, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<DDQueueCollection, BSTSingletonSDMOpStaticBuffer<DDQueueCollection>>>::BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<DDQueueCollection>::BSTSingletonSDMOpStaticBuffer();
+template CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
+template CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
+template CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
+template CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
+template CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupQueue();
 template NiPointer<BSCloneReserver>::NiPointer(NiPointer<BSCloneReserver> const &);
 template NiPointer<BSCloneReserver>::NiPointer();
 template NiPointer<QueuedFile>::NiPointer(NiPointer<QueuedFile> const &);
@@ -122,6 +162,29 @@ template BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::
 template BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
 template BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::~BSTObjectArena();
 template BSTSingletonExplicit<IDDQueueCollection>::~BSTSingletonExplicit();
+template BSTSingletonSDM<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDM<DDQueueCollection, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMBase<BSTSDMTraits<DDQueueCollection, BSTSingletonSDMOpStaticBuffer<DDQueueCollection>>>::~BSTSingletonSDMBase();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::~BSTSingletonSDMOpStaticBuffer();
+template BSTSingletonSDMOpStaticBuffer<DDQueueCollection>::~BSTSingletonSDMOpStaticBuffer();
+template CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::~CleanupQueue();
+template CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::~CleanupQueue();
+template CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::~CleanupQueue();
+template CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::~CleanupQueue();
+template CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::~CleanupQueue();
 template NiPointer<BSCloneReserver>::~NiPointer();
 template BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::~ObjMultiProdCons();
 template BSTLocklessQueue::ObjMultiProdCons<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 64, 0>::~ObjMultiProdCons();
@@ -137,6 +200,11 @@ template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPoi
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::~ObjQueueBase();
 template BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::~ObjQueueBase();
+template QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 64>::~QueueWithOverflow();
+template QueueWithOverflow<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 64>::~QueueWithOverflow();
+template QueueWithOverflow<NiPointer<BSCloneReserver>, 64>::~QueueWithOverflow();
+template QueueWithOverflow<NiPointer<NiAVObject>, 64>::~QueueWithOverflow();
+template QueueWithOverflow<NiPointer<QueuedFile>, 64>::~QueueWithOverflow();
 template BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &&);
 template BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> &&);
 template NiPointer<BSCloneReserver> & NiPointer<BSCloneReserver>::operator=(NiPointer<BSCloneReserver> const &);
@@ -165,6 +233,11 @@ template unsigned int BSTObjectArena<NiPointer<BSCloneReserver>, BSTObjectArenaH
 template unsigned int BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::Add(NiPointer<BSTempEffect> const &);
 template unsigned int BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::Add(NiPointer<NiAVObject> const &);
 template unsigned int BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::Add(NiPointer<QueuedFile> const &);
+template void CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::Add(NiPointer<NiAVObject> const &);
+template void CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::Add(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &);
+template void CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::Add(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &);
+template void CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::Add(NiPointer<BSCloneReserver> const &);
+template void CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::Add(NiPointer<QueuedFile> const &);
 template void BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>::Add(TESBoundObject **);
 template void BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>::Add(MuzzleFlash const **);
 template void BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>::Add(MovieResource *);
@@ -202,6 +275,22 @@ template NiPointer<BSTempEffect> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQue
 template NiPointer<BSTempEffect> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::AllocObject();
 template NiPointer<NiAVObject> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::AllocObject();
 template NiPointer<QueuedFile> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::AllocObject();
+template bool CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanNextItem();
+template bool CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanNextItem();
+template bool CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanNextItem();
+template bool CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanNextItem();
+template bool CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanNextItem();
+template bool DoNothingCleanupPolicy<Actor3DQueuePolicy>::CleanupItem(NiPointer<NiAVObject> const &);
+template bool DoNothingCleanupPolicy<AnimationQueuePolicy>::CleanupItem(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DoNothingCleanupPolicy<BipedAnimQueuePolicy>::CleanupItem(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DoNothingCleanupPolicy<CloneReserverQueuePolicy>::CleanupItem(NiPointer<BSCloneReserver> const &);
+template bool DoNothingCleanupPolicy<QueuedFileQueuePolicy>::CleanupItem(NiPointer<QueuedFile> const &);
+template bool DoNothingCleanupPolicy<TempEffectQueuePolicy>::CleanupItem(NiPointer<BSTempEffect> const &);
+template void CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupNow(NiPointer<NiAVObject> const &);
+template void CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupNow(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &);
+template void CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupNow(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &);
+template void CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupNow(NiPointer<BSCloneReserver> const &);
+template void CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::CleanupNow(NiPointer<QueuedFile> const &);
 template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<IGCQueue *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTObjectArena<TESBoundObject *, BSTObjectArenaHeapAlloc, 256>::Clear(bool);
@@ -244,6 +333,18 @@ template NiPointer<BSTempEffect> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQue
 template NiPointer<BSTempEffect> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::Consume();
 template NiPointer<NiAVObject> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::Consume();
 template NiPointer<QueuedFile> * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::Consume();
+template CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> * BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Create();
+template CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> * BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Create();
+template CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> * BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Create();
+template CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> * BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Create();
+template CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> * BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Create();
+template DDQueueCollection * BSTSingletonSDMOpStaticBuffer<DDQueueCollection>::Create();
+template void BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Destroy(CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *);
+template void BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Destroy(CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *);
+template void BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Destroy(CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *);
+template void BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Destroy(CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *);
+template void BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::Destroy(CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *);
+template void BSTSingletonSDMOpStaticBuffer<DDQueueCollection>::Destroy(DDQueueCollection *);
 template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<IGCQueue *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>, TESBoundObject *, 64, 0>::FreeObject(TESBoundObject **);
@@ -282,6 +383,19 @@ template int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<N
 template int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::GetNumQueuedElements() const;
 template int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::GetNumQueuedElements() const;
 template int BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::GetNumQueuedElements() const;
+template bool CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::HasItems() const;
+template bool CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::HasItems() const;
+template bool CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::HasItems() const;
+template bool CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::HasItems() const;
+template bool CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<Actor3DQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<AnimationQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<BaseObjectQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<BipedAnimQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<CloneReserverQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<MovieResourceQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<MuzzleFlashQueuePolicy>::HasItems() const;
+template bool DoNothingProcessPolicy<QueuedFileQueuePolicy>::HasItems() const;
 template bool QueueWithOverflow<TESBoundObject *, 64>::HasItems() const;
 template bool QueueWithOverflow<MuzzleFlash const *, 32>::HasItems() const;
 template bool QueueWithOverflow<MovieResource, 4>::HasItems() const;
@@ -294,6 +408,31 @@ template bool QueueWithOverflow<NiPointer<BSTempEffect>, 16>::HasItems() const;
 template bool QueueWithOverflow<NiPointer<BSTempEffect>, 2048>::HasItems() const;
 template bool QueueWithOverflow<NiPointer<NiAVObject>, 64>::HasItems() const;
 template bool QueueWithOverflow<NiPointer<QueuedFile>, 64>::HasItems() const;
+template void BSTSingletonSDM<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDM<DDQueueCollection, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::InitSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<DDQueueCollection, BSTSingletonSDMOpStaticBuffer<DDQueueCollection>>>::InitSDM();
+template unsigned int CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ItemCount() const;
+template unsigned int CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ItemCount() const;
+template unsigned int CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ItemCount() const;
+template unsigned int CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ItemCount() const;
+template unsigned int CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<Actor3DQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<AnimationQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<BaseObjectQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<BipedAnimQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<CloneReserverQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<MovieResourceQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<MuzzleFlashQueuePolicy>::ItemCount() const;
+template unsigned int DoNothingProcessPolicy<QueuedFileQueuePolicy>::ItemCount() const;
 template unsigned int QueueWithOverflow<TESBoundObject *, 64>::ItemCount() const;
 template unsigned int QueueWithOverflow<MuzzleFlash const *, 32>::ItemCount() const;
 template unsigned int QueueWithOverflow<MovieResource, 4>::ItemCount() const;
@@ -306,6 +445,18 @@ template unsigned int QueueWithOverflow<NiPointer<BSTempEffect>, 16>::ItemCount(
 template unsigned int QueueWithOverflow<NiPointer<BSTempEffect>, 2048>::ItemCount() const;
 template unsigned int QueueWithOverflow<NiPointer<NiAVObject>, 64>::ItemCount() const;
 template unsigned int QueueWithOverflow<NiPointer<QueuedFile>, 64>::ItemCount() const;
+template void BSTSingletonSDM<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDM<DDQueueCollection, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::KillSDM();
+template void BSTSingletonSDMBase<BSTSDMTraits<DDQueueCollection, BSTSingletonSDMOpStaticBuffer<DDQueueCollection>>>::KillSDM();
 template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template TESBoundObject ** BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>::Next();
 template MuzzleFlash const ** BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>::Next();
@@ -330,6 +481,51 @@ template char const * BSTObjectArena<NiPointer<BSCloneReserver>, BSTObjectArenaH
 template char const * BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::PageEnd(BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeapAlloc, 256>::Page const *);
 template char const * BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::PageEnd(BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::Page const *);
 template char const * BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::PageEnd(BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::Page const *);
+template bool DoNothingPostCleanupPolicy<Actor3DQueuePolicy>::Pop(NiPointer<NiAVObject> &);
+template bool DoNothingPostCleanupPolicy<AnimationQueuePolicy>::Pop(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &);
+template bool DoNothingPostCleanupPolicy<BaseObjectQueuePolicy>::Pop(TESBoundObject *&);
+template bool DoNothingPostCleanupPolicy<BipedAnimQueuePolicy>::Pop(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> &);
+template bool DoNothingPostCleanupPolicy<CloneReserverQueuePolicy>::Pop(NiPointer<BSCloneReserver> &);
+template bool DoNothingPostCleanupPolicy<MuzzleFlashQueuePolicy>::Pop(MuzzleFlash const *&);
+template bool DoNothingPostCleanupPolicy<QueuedFileQueuePolicy>::Pop(NiPointer<QueuedFile> &);
+template bool DoNothingPostCleanupPolicy<TempEffectQueuePolicy>::Pop(NiPointer<BSTempEffect> &);
+template bool QueueWithOverflow<TESBoundObject *, 64>::Pop(TESBoundObject *&);
+template bool QueueWithOverflow<MuzzleFlash const *, 32>::Pop(MuzzleFlash const *&);
+template bool QueueWithOverflow<MovieResource, 4>::Pop(MovieResource &);
+template bool QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 64>::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
+template bool QueueWithOverflow<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, 2048>::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> &);
+template bool QueueWithOverflow<BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount>, 64>::Pop(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &);
+template bool QueueWithOverflow<NiPointer<BSCloneReserver>, 64>::Pop(NiPointer<BSCloneReserver> &);
+template bool QueueWithOverflow<NiPointer<BSTempEffect>, 16>::Pop(NiPointer<BSTempEffect> &);
+template bool QueueWithOverflow<NiPointer<BSTempEffect>, 2048>::Pop(NiPointer<BSTempEffect> &);
+template bool QueueWithOverflow<NiPointer<NiAVObject>, 64>::Pop(NiPointer<NiAVObject> &);
+template bool QueueWithOverflow<NiPointer<QueuedFile>, 64>::Pop(NiPointer<QueuedFile> &);
+template ProcessResult DoNothingProcessPolicy<Actor3DQueuePolicy>::PopProcessedItem(NiPointer<NiAVObject> &);
+template ProcessResult DoNothingProcessPolicy<AnimationQueuePolicy>::PopProcessedItem(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &);
+template ProcessResult DoNothingProcessPolicy<BaseObjectQueuePolicy>::PopProcessedItem(TESBoundObject *&);
+template ProcessResult DoNothingProcessPolicy<BipedAnimQueuePolicy>::PopProcessedItem(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> &);
+template ProcessResult DoNothingProcessPolicy<CloneReserverQueuePolicy>::PopProcessedItem(NiPointer<BSCloneReserver> &);
+template ProcessResult DoNothingProcessPolicy<MovieResourceQueuePolicy>::PopProcessedItem(MovieResource &);
+template ProcessResult DoNothingProcessPolicy<MuzzleFlashQueuePolicy>::PopProcessedItem(MuzzleFlash const *&);
+template ProcessResult DoNothingProcessPolicy<QueuedFileQueuePolicy>::PopProcessedItem(NiPointer<QueuedFile> &);
+template void CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PostCleanup();
+template void CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PostCleanup();
+template void CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PostCleanup();
+template void CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PostCleanup();
+template void CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PostCleanup();
+template bool CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ProcessNextItem();
+template bool CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ProcessNextItem();
+template bool CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ProcessNextItem();
+template bool CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ProcessNextItem();
+template bool CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::ProcessNextItem();
+template ProcessResult DoNothingProcessPolicy<Actor3DQueuePolicy>::ProcessNow(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> &) const;
+template ProcessResult DoNothingProcessPolicy<AnimationQueuePolicy>::ProcessNow(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> &) const;
+template ProcessResult DoNothingProcessPolicy<BaseObjectQueuePolicy>::ProcessNow(TESBoundObject *const &, TESBoundObject *&) const;
+template ProcessResult DoNothingProcessPolicy<BipedAnimQueuePolicy>::ProcessNow(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> &) const;
+template ProcessResult DoNothingProcessPolicy<CloneReserverQueuePolicy>::ProcessNow(NiPointer<BSCloneReserver> const &, NiPointer<BSCloneReserver> &) const;
+template ProcessResult DoNothingProcessPolicy<MovieResourceQueuePolicy>::ProcessNow(MovieResource const &, MovieResource &) const;
+template ProcessResult DoNothingProcessPolicy<MuzzleFlashQueuePolicy>::ProcessNow(MuzzleFlash const *const &, MuzzleFlash const *&) const;
+template ProcessResult DoNothingProcessPolicy<QueuedFileQueuePolicy>::ProcessNow(NiPointer<QueuedFile> const &, NiPointer<QueuedFile> &) const;
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<TESBoundObject *, 128, 0>, TESBoundObject *, 64, 0>::Produce(TESBoundObject **);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MuzzleFlash const *, 64, 0>, MuzzleFlash const *, 32, 0>::Produce(MuzzleFlash const **);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<MovieResource, 8, 0>, MovieResource, 4, 0>::Produce(MovieResource *);
@@ -342,6 +538,27 @@ template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<BSTempEffect>, 32, 0>, NiPointer<BSTempEffect>, 16, 0>::Produce(NiPointer<BSTempEffect> *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<NiAVObject>, 128, 0>, NiPointer<NiAVObject>, 64, 0>::Produce(NiPointer<NiAVObject> *);
 template void BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<NiPointer<QueuedFile>, 128, 0>, NiPointer<QueuedFile>, 64, 0>::Produce(NiPointer<QueuedFile> *);
+template bool CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PumpQueue();
+template bool CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PumpQueue();
+template bool CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PumpQueue();
+template bool CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PumpQueue();
+template bool CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::PumpQueue();
+template bool DoNothingPostCleanupPolicy<Actor3DQueuePolicy>::Push(NiPointer<NiAVObject> const &);
+template bool DoNothingPostCleanupPolicy<AnimationQueuePolicy>::Push(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DoNothingPostCleanupPolicy<BaseObjectQueuePolicy>::Push(TESBoundObject *const &);
+template bool DoNothingPostCleanupPolicy<BipedAnimQueuePolicy>::Push(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DoNothingPostCleanupPolicy<CloneReserverQueuePolicy>::Push(NiPointer<BSCloneReserver> const &);
+template bool DoNothingPostCleanupPolicy<MuzzleFlashQueuePolicy>::Push(MuzzleFlash const *const &);
+template bool DoNothingPostCleanupPolicy<QueuedFileQueuePolicy>::Push(NiPointer<QueuedFile> const &);
+template bool DoNothingPostCleanupPolicy<TempEffectQueuePolicy>::Push(NiPointer<BSTempEffect> const &);
+template bool DoNothingProcessPolicy<Actor3DQueuePolicy>::Push(NiPointer<NiAVObject> const &);
+template bool DoNothingProcessPolicy<AnimationQueuePolicy>::Push(BSTSmartPointer<BSAnimationGraphManager, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DoNothingProcessPolicy<BaseObjectQueuePolicy>::Push(TESBoundObject *const &);
+template bool DoNothingProcessPolicy<BipedAnimQueuePolicy>::Push(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> const &);
+template bool DoNothingProcessPolicy<CloneReserverQueuePolicy>::Push(NiPointer<BSCloneReserver> const &);
+template bool DoNothingProcessPolicy<MovieResourceQueuePolicy>::Push(MovieResource const &);
+template bool DoNothingProcessPolicy<MuzzleFlashQueuePolicy>::Push(MuzzleFlash const *const &);
+template bool DoNothingProcessPolicy<QueuedFileQueuePolicy>::Push(NiPointer<QueuedFile> const &);
 template void QueueWithOverflow<TESBoundObject *, 64>::Push(TESBoundObject *const &);
 template void QueueWithOverflow<MuzzleFlash const *, 32>::Push(MuzzleFlash const *const &);
 template void QueueWithOverflow<MovieResource, 4>::Push(MovieResource const &);
@@ -354,6 +571,12 @@ template void QueueWithOverflow<NiPointer<BSTempEffect>, 16>::Push(NiPointer<BST
 template void QueueWithOverflow<NiPointer<BSTempEffect>, 2048>::Push(NiPointer<BSTempEffect> const &);
 template void QueueWithOverflow<NiPointer<NiAVObject>, 64>::Push(NiPointer<NiAVObject> const &);
 template void QueueWithOverflow<NiPointer<QueuedFile>, 64>::Push(NiPointer<QueuedFile> const &);
+template void * BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>::QBuffer();
+template void * BSTSingletonSDMOpStaticBuffer<DDQueueCollection>::QBuffer();
 template bool BSTObjectArena<TESBoundObject *, BSTObjectArenaHeapAlloc, 256>::QEmpty() const;
 template bool BSTObjectArena<MuzzleFlash const *, BSTObjectArenaHeapAlloc, 256>::QEmpty() const;
 template bool BSTObjectArena<MovieResource, BSTObjectArenaHeapAlloc, 256>::QEmpty() const;
@@ -376,6 +599,24 @@ template NiPointer<NiAVObject> & BSTObjectArena<NiPointer<NiAVObject>, BSTObject
 template NiPointer<QueuedFile> & BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::QFront();
 template bool BSTSingletonExplicit<IDDQueueCollection>::QInitialized();
 template IDDQueueCollection & BSTSingletonExplicit<IDDQueueCollection>::QInstance();
+template CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDM<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDM<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDM<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDM<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDM<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template DDQueueCollection & BSTSingletonSDM<DDQueueCollection, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
+template CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstance();
+template CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstance();
+template CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstance();
+template CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstance();
+template CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> & BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstance();
+template DDQueueCollection & BSTSingletonSDMBase<BSTSDMTraits<DDQueueCollection, BSTSingletonSDMOpStaticBuffer<DDQueueCollection>>>::QInstance();
+template CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *& BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstancePtr();
+template CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *& BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstancePtr();
+template CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *& BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstancePtr();
+template CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *& BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstancePtr();
+template CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy> *& BSTSingletonSDMBase<BSTSDMTraits<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>, BSTSingletonSDMOpStaticBuffer<CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>>>>::QInstancePtr();
+template DDQueueCollection *& BSTSingletonSDMBase<BSTSDMTraits<DDQueueCollection, BSTSingletonSDMOpStaticBuffer<DDQueueCollection>>>::QInstancePtr();
 template unsigned int BSTEventSource<DeferredDeleter::QueueStatusEvent>::QNumSinks() const;
 template unsigned int BSTObjectArena<TESBoundObject *, BSTObjectArenaHeapAlloc, 256>::QSize() const;
 template unsigned int BSTObjectArena<MuzzleFlash const *, BSTObjectArenaHeapAlloc, 256>::QSize() const;
@@ -388,6 +629,19 @@ template unsigned int BSTObjectArena<NiPointer<BSTempEffect>, BSTObjectArenaHeap
 template unsigned int BSTObjectArena<NiPointer<NiAVObject>, BSTObjectArenaHeapAlloc, 256>::QSize() const;
 template unsigned int BSTObjectArena<NiPointer<QueuedFile>, BSTObjectArenaHeapAlloc, 256>::QSize() const;
 template IDDQueueCollection *& BSTSingletonExplicit<IDDQueueCollection>::QinstancePtr();
+template unsigned int CleanupQueue<Actor3DQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::QueueSize() const;
+template unsigned int CleanupQueue<AnimationQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::QueueSize() const;
+template unsigned int CleanupQueue<BipedAnimQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::QueueSize() const;
+template unsigned int CleanupQueue<CloneReserverQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::QueueSize() const;
+template unsigned int CleanupQueue<QueuedFileQueuePolicy, ::DoNothingCleanupPolicy, ::DoNothingProcessPolicy, ::DoNothingPostCleanupPolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<Actor3DQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<AnimationQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<BaseObjectQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<BipedAnimQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<CloneReserverQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<MovieResourceQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<MuzzleFlashQueuePolicy>::QueueSize() const;
+template unsigned int DoNothingProcessPolicy<QueuedFileQueuePolicy>::QueueSize() const;
 template void BSTEventSource<DeferredDeleter::QueueStatusEvent>::RegisterSink(BSTEventSink<DeferredDeleter::QueueStatusEvent> *);
 template void NiPointer<BSCloneReserver>::Release(BSCloneReserver *);
 template void BSTArray<BSTEventSink<DeferredDeleter::QueueStatusEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
@@ -446,4 +700,5 @@ template void BSTObjectArena<TESBoundObject *, BSTObjectArenaHeapAlloc, 256>::Cl
 template void BSTObjectArena<MuzzleFlash const *, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template void BSTObjectArena<MovieResource, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
 template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaHeapAlloc, 256>::ClearFront(bool);
+template bool QueueWithOverflow<BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>, 64>::Pop(BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount> &);
 #endif

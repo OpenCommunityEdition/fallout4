@@ -2,53 +2,6 @@
 #include <stdint.h>
 #include <intrin.h>
 
-// @f4 0x1428c6700
-// BSNiAlphaPropertyTestRefController::CreateClone   bsnialphapropertytestrefcontroller.cpp:21
-namespace f4m_1428c6710 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_14309d478[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiFloatInterpController_ctor(void* mem);
-void NiFloatInterpController_CopyMembers(void* self, void* prop, void* arg);
-}
-
-struct _1428c6710_Tls {
-    uint32_t prev;
-    _1428c6710_Tls(uint32_t v) : prev(etMemContextS) {
-        etMemContextS = v;
-    }
-    ~_1428c6710_Tls() {
-        etMemContextS = prev;
-    }
-};
-
-struct _1428c6710_Obj {
-    void* vtbl;
-};
-
-// Allocates a property under guarded TLS mode and attaches it to the target object.
-// src: RTTI
-void* CreateGuardedProperty_1428c6710(void* self, void* arg) {
-    _1428c6710_Tls guard(0x3b);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _1428c6710_Obj* obj = (_1428c6710_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x50, 0, false);
-    if (obj) {
-        NiFloatInterpController_ctor(obj);
-        obj->vtbl = DAT_14309d478;
-    } else {
-        obj = 0;
-    }
-    NiFloatInterpController_CopyMembers(self, obj, arg);
-    return obj;
-}
-}   // namespace f4m_1428c6710
-
 // @f4 0x1428c6830
 // BSNiAlphaPropertyTestRefController::CreateObject   bsnialphapropertytestrefcontroller.cpp:22
 namespace f4m_1428c6840 {
@@ -129,38 +82,6 @@ void BSNiAlphaPropertyTestRefController::BSNiAlphaPropertyTestRefController_GetT
     }
 }
 }   // namespace f4m_1428c69f0
-
-// @f4 0x1428c6a80
-// BSNiAlphaPropertyTestRefController::`scalar deleting destructor'
-namespace f4m_1428c6a90 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void NiTimeController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BSNiAlphaPropertyTestRefController_scalar_deleting_destructor(void** self, uint32_t flags) {
-    void** ref = static_cast<void**>(self[9]);
-    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
-        typedef void (*ReleaseFn)(void*);
-        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
-    }
-    NiTimeController_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1428c6a90
 
 // @f4 0x142b4fc10
 // `dynamic initializer for 'BSNiAlphaPropertyTestRefController::ms_RTTI''   bsnialphapropertytestrefcontroller.cpp:20

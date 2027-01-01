@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSMessage;
 
+#include <new>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
@@ -48,3 +49,8 @@ template void BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::Remove(
 template bool BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template BSTArrayIterator<HelpMessageManager::Data> BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<HelpMessageManager::Data> BSTArray<HelpMessageManager::Data, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) HelpMessageManager::Data(); }
+#pragma inline_depth()

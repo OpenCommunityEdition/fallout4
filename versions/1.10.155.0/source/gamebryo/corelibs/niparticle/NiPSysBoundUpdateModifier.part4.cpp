@@ -116,16 +116,6 @@ NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* name, uint16_t 
 }
 }   // namespace f4m_141c6b870
 
-// @f4 0x141c6c6e0
-// NiMin   nimath.inl:137
-namespace f4m_141c6c6f0 {
-// Returns the smaller of two signed values.
-int NiMin(int a, int b)
-{
-    return a < b ? a : b;
-}
-}   // namespace f4m_141c6c6f0
-
 // @f4 0x141c6c730
 // NiPSysBoundUpdateModifier::SetUpdateSkip   nipsysboundupdatemodifier.inl:21
 namespace f4m_141c6c740 {

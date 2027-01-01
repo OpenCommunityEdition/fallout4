@@ -12,3 +12,8 @@ __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadRecipr
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 
 template void hkVector4f::setPermutation<(hkVectorPermutation::Permutation)4131>(hkVector4f const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkcdGskBase::ShapeInterface *p) { p->hkcdGskBase::ShapeInterface::~ShapeInterface(); }
+#pragma inline_depth()

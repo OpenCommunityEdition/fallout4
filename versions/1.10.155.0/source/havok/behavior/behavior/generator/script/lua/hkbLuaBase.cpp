@@ -6,6 +6,7 @@
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/script/vm/lauxlib.h"
 #include "havok/script/vm/virtualmachine/state.h"
@@ -15,6 +16,8 @@
 #include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/driver/charactercontroller/hkbcharactercontrollerdriver.h"
+#include "havok/source/behavior/behavior/driver/docking/hkbdockingdriver.h"
+#include "havok/source/behavior/behavior/driver/docking/target/hkbdockingtarget.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
@@ -504,6 +507,15 @@ int hkbLuaBase::hklua_hkbGetCharacterControllerIsSupported(hkbInternal::lua_Stat
     else
         hkBool_push(apLua_State, 1);
     return 1;
+}
+
+int hkbLuaBase::hklua_hkbAssignNullDockingTarget(hkbInternal::lua_State *apLua_State) {
+    const hkbCharacter *pAccessCharacter = accessCharacter(apLua_State, accessContext(apLua_State, getOptions(apLua_State)));
+    hklua_error(apLua_State, pAccessCharacter->getDockingDriver() != 0,
+        "Cannot set the docking target of a character that doesn't support a character controller.");
+    hkbDockingDriver *pDockingDriver = pAccessCharacter->getDockingDriver();
+    pDockingDriver->m_dockingTarget = 0;
+    return 0;
 }
 
 int hkbLuaBase::hklua_hkbIsNodeActive(hkbInternal::lua_State *apLua_State) {

@@ -15,6 +15,10 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern BSFixedString CombatMovementResource;
 
@@ -57,6 +61,14 @@ void CombatBehaviorContextMovementRequest::LoadGame(BGSLoadFormBuffer *apLoadGam
     spRequest = static_cast<CombatMovementRequest *>(pLoad);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorMovementRequest::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spRequest)
+        spRequest->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorMovementRequest::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer,
         spRequest);
@@ -79,3 +91,10 @@ void CombatMovementRequest::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::LoadGame(apLoadGameBuffer);
     Flags.LoadGame(apLoadGameBuffer);
 }
+
+#ifdef BETAVERSION
+void CombatMovementRequestFollowActor::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif

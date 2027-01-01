@@ -81,6 +81,24 @@ void BGSPerkEntry::InitializeFromSaveData(PerkEntrySaveData *apSaveData) {
     cPriority = apSaveData->cPriority;
 }
 
+BGSPerkEntry *BGSPerkEntry::CreatePerkEntryOfType(PERK_ENTRY_TYPE aePerkEntryType, BGSPerk *apParent) {
+    BGSPerkEntry *pretVal = nullptr;
+    switch (aePerkEntryType) {
+    case PERK_ENTRY_TYPE_QUEST:
+        pretVal = new BGSQuestPerkEntry;
+        break;
+    case PERK_ENTRY_TYPE_ABILITY:
+        pretVal = new BGSAbilityPerkEntry;
+        break;
+    case PERK_ENTRY_TYPE_ENTRY_POINT:
+        pretVal = new BGSEntryPointPerkEntry;
+        break;
+    }
+    if (pretVal)
+        pretVal->SetParent(apParent);
+    return pretVal;
+}
+
 void BGSPerkEntry::SetParent(BGSPerk *apPerk) {}
 
 unsigned short BGSPerkEntry::GetID() const {

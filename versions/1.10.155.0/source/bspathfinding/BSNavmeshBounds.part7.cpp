@@ -300,28 +300,6 @@ void BSNavmeshBounds_CopyTo(const ScrapBuffers_142510bf0* source, ScrapBuffers_1
 }
 }   // namespace f4m_142510bf0
 
-// @f4 0x142510d80
-// BSNavmeshBounds::NavMeshBoundsTriangle::Read   bsnavmeshbounds.cpp:352
-namespace f4m_142510d90 {
-struct Stream_142510d90 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual void Transfer(void* value);
-};
-
-// Passes the record's three 16-bit values through the stream's seventh virtual function, one after the other.
-void BSNavmeshBounds_NavMeshBoundsTriangle_Read(uint16_t* values, Stream_142510d90* stream)
-{
-    stream->Transfer(values);
-    stream->Transfer(values + 1);
-    stream->Transfer(values + 2);
-}
-}   // namespace f4m_142510d90
-
 // @f4 0x142510dd0
 // BSNavmeshBounds::NavMeshBoundsTriangle::Write   bsnavmeshbounds.cpp:361
 namespace f4m_142510de0 {
@@ -1234,72 +1212,6 @@ void EditorNavMeshBounds::FromNavMesh(const BSTSmartPointer<BSNavmesh, BSTSmartP
     }
 }
 }   // namespace f4m_142511ec0
-
-// @f4 0x142512840
-// EditorNavMeshBounds::IsOutsideVert   bsnavmeshbounds.cpp:811
-namespace f4m_142512850 {
-// src: PC_PDB_2019 0x142512850
-
-struct EditorNavMeshBoundsTriangle;
-struct EditorNavMeshBoundsVertex;
-
-template <class T>
-struct BSScrapArray {
-    T operator[](unsigned int auiIndex) const { return m_pData[auiIndex]; }
-    unsigned int GetSize() const { return m_uiSize; }
-
-    char m_pad0[8];
-    T* m_pData;
-    char m_pad1[0x18 - 0x10];
-    unsigned int m_uiSize;
-};
-
-struct EditorNavMeshBoundsVertex {
-    NiPoint3 m_Location;
-    BSScrapArray<EditorNavMeshBoundsTriangle*> m_Triangles;
-    unsigned short m_iIndex;
-    char m_pad0[0x34 - 0x32];
-    unsigned int m_iEdgeCounter;
-};
-
-struct EditorNavMeshBoundsTriangle {
-    EditorNavMeshBoundsVertex* m_pVertices[3];
-};
-
-class EditorNavMeshBounds {
-public:
-    BSScrapArray<EditorNavMeshBoundsVertex*> m_Vertices;
-    BSScrapArray<EditorNavMeshBoundsTriangle*> m_Triangles;
-};
-
-bool EditorNavMeshBounds_IsOutsideVert(EditorNavMeshBounds* pThis, EditorNavMeshBoundsVertex const* apVertex)
-{
-    for (unsigned int i = 0; i < apVertex->m_Triangles.GetSize(); ++i)
-    {
-        apVertex->m_Triangles[i]->m_pVertices[0]->m_iEdgeCounter = 0;
-        apVertex->m_Triangles[i]->m_pVertices[1]->m_iEdgeCounter = 0;
-        apVertex->m_Triangles[i]->m_pVertices[2]->m_iEdgeCounter = 0;
-    }
-
-    for (unsigned int i = 0; i < apVertex->m_Triangles.GetSize(); ++i)
-    {
-        apVertex->m_Triangles[i]->m_pVertices[0]->m_iEdgeCounter++;
-        apVertex->m_Triangles[i]->m_pVertices[1]->m_iEdgeCounter++;
-        apVertex->m_Triangles[i]->m_pVertices[2]->m_iEdgeCounter++;
-    }
-
-    for (unsigned int i = 0; i < apVertex->m_Triangles.GetSize(); ++i)
-    {
-        for (__int64 j = 0; j < 3; ++j)
-        {
-            if (apVertex->m_Triangles[i]->m_pVertices[j]->m_iEdgeCounter == 1)
-                return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_142512850
 
 // @f4 0x142512940
 // EditorNavMeshBounds::GetAdjacentVerts   bsnavmeshbounds.cpp:836

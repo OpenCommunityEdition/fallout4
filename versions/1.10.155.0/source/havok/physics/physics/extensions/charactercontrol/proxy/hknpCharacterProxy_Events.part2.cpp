@@ -4,56 +4,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141a8bdd0
-// hknpCharacterProxy::addListener   hknpcharacterproxy_events.cpp:16
-namespace f4m_141a8bde0 {
-// src: reasoned 0x141a8bde0
-class hkMemoryAllocator;
-class hkContainerHeapAllocator_x;
-struct hkArrayUtil { static void _reserveMore(hkMemoryAllocator& a, void* arr, int elemSize); };
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    long m_refDword;
-    void addReference() {
-        if ((short)(m_refDword >> 16)) {
-            long cur, nxt;
-            do {
-                cur = m_refDword;
-                nxt = cur ^ (((cur + 1) ^ cur) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_refDword, nxt, cur) != cur);
-        }
-    }
-};
-class hknpCharacterProxy;
-class hknpCharacterProxyListener : public hkReferencedObject {
-public:
-    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
-    virtual void onAdded(hknpCharacterProxy* proxy);
-};
-struct hkArrayL {
-    hknpCharacterProxyListener** data;
-    int size;
-    int capAndFlags;
-};
-class hknpCharacterProxy {
-public:
-    char pad[0x100];
-    hkArrayL m_listeners;
-};
-void hknpCharacterProxy_addListener(hknpCharacterProxy* self, hknpCharacterProxyListener* listener)
-{
-    hkArrayL* a = &self->m_listeners;
-    if (a->size == (a->capAndFlags & 0x3fffffff))
-        hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, a, 8);
-    a->data[a->size++] = listener;
-    listener->addReference();
-    listener->onAdded(self);
-}
-}   // namespace f4m_141a8bde0
-
 // @f4 0x141a8be70
 // hknpCharacterProxy::removeListener   hknpcharacterproxy_events.cpp:26
 namespace f4m_141a8be80 {

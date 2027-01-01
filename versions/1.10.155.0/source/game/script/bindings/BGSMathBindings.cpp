@@ -24,6 +24,14 @@ float st_Math_atan(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int au
     return atanf(afValue) * RAD_TO_DEG;
 }
 
+int st_Math_Ceiling(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, void *, float arg1) {
+    return static_cast<int>(ceilf(arg1));
+}
+
+int st_Math_Floor(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, void *, float arg1) {
+    return static_cast<int>(floorf(arg1));
+}
+
 float st_Math_RadiansToDegrees(BSScript::IVirtualMachine *apIVirtualMachine, unsigned int auiValue, void *apBuffer, float afValue) {
     return RAD_TO_DEG * afValue;
 }

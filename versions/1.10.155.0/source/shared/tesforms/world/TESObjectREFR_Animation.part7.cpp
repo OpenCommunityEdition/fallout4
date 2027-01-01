@@ -542,68 +542,6 @@ void TESObjectREFR_ReleaseAllAnimSounds(Context_140430fb0* context)
 }
 }   // namespace f4m_140430fb0
 
-// @f4 0x140431060
-// TESObjectREFR::PopulateGraphNodesToTarget   tesobjectrefr_animation.cpp:744
-namespace f4m_140431070 {
-// Vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>.  // src: PDB 1.10.155
-extern const unsigned char DAT_142c49db8[];
-
-struct NiAVObject;      // src: PDB 1.10.155
-struct ScrapHeap;       // src: PDB 1.10.155
-struct TESObjectREFR;   // src: PDB 1.10.155
-
-// BSScrapArrayAllocator  // src: PDB 1.10.155
-struct BSScrapArrayAllocator
-{
-    ScrapHeap* pScrapHeap;
-    void* pBuffer;
-    uint32_t uiAllocSize;
-};
-
-// BSTArrayAllocatorFunctor<BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct ScrapAllocatorFunctor
-{
-    const void* vftable;
-    BSScrapArrayAllocator* pAllocator;
-};
-
-// BSTArray<NiAVObject *,BSScrapArrayAllocator>  // src: PDB 1.10.155
-struct NodeArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-};
-
-// TESObjectREFR::Get3D  // src: PDB 1.10.155
-NiAVObject* TESObjectREFR_Get3D(TESObjectREFR* apReference);
-
-// BSTArrayBase::AddUninitialized  // src: PDB 1.10.155
-uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* apBase, ScrapAllocatorFunctor* arFunctor,
-                       uint32_t auiCapacity, uint32_t auiItemSize);
-
-// TESObjectREFR::PopulateGraphNodesToTarget  // src: PDB 1.10.155
-bool TESObjectREFR_PopulateGraphNodesToTarget(char* thisSubobject, NodeArray* arNodesToAnimate)
-{
-    NiAVObject* p3D = TESObjectREFR_Get3D((TESObjectREFR*)(thisSubobject - 0x48));
-    if (p3D != nullptr)
-    {
-        ScrapAllocatorFunctor functor;
-        functor.vftable = DAT_142c49db8;
-        functor.pAllocator = &arNodesToAnimate->allocator;
-        uint32_t index = BSTArrayBase_AddUninitialized(&arNodesToAnimate->base, &functor,
-                                       arNodesToAnimate->allocator.uiAllocSize, 8u);
-        if (index != 0xFFFFFFFFu)
-        {
-            NiAVObject** dest = (NiAVObject**)arNodesToAnimate->allocator.pBuffer + index;
-            if (dest != nullptr)
-                *dest = p3D;
-        }
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_140431070
-
 // @f4 0x1404310e0
 // TESObjectREFR::ConstructAnimationGraph   tesobjectrefr_animation.cpp:760
 namespace f4m_1404310f0 {
@@ -697,80 +635,6 @@ void TESObjectREFR_PostChangeAnimationManager(int64_t argument1,int64_t *argumen
 
 }
 }   // namespace f4m_1404311a0
-
-// @f4 0x1404312f0
-// TESObjectREFR::ModifyInitialAnimationStateImpl   tesobjectrefr_animation.cpp:646
-namespace f4m_140431300 {
-// Global state whose flag word at 0x360 carries a "suspended" bit (bit 1).
-struct GameState
-{
-    uint8_t pad000[0x360];
-    uint32_t flags;  // 0x360
-
-    bool Suspended() const { return (flags >> 1) & 1; }
-};
-
-extern GameState* pSaveLoadGame;
-
-// The reference's leading bases (0x48 bytes).
-class ReferenceBase
-{
-public:
-    virtual ~ReferenceBase();
-
-    uint8_t pad08[0x40];
-};
-
-// Secondary base receiving update notifications.
-class UpdateListener
-{
-public:
-    virtual ~UpdateListener();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void TESObjectREFR_ModifyInitialAnimationStateImpl();
-};
-
-class TESObjectREFR;
-
-bool TESForm_IsCreated(TESObjectREFR* ref);
-bool Workshop_IsWorkshopItem(TESObjectREFR* ref);
-bool PowerUtils_ItemCanBePowered(TESObjectREFR* ref);
-bool PowerUtils_ItemGeneratesPower(TESObjectREFR* ref);
-bool Workshop_IsOnPowerGrid(TESObjectREFR* ref);
-bool Workshop_IsPowered(TESObjectREFR* ref);
-void PowerUtils_SetInitialState(TESObjectREFR* ref, bool value);
-void PowerUtils_SetInitialState_2(TESObjectREFR* ref);
-
-// Reference to a placed object.  src: RTTI
-class TESObjectREFR : public ReferenceBase, public UpdateListener
-{
-public:
-    virtual void TESObjectREFR_ModifyInitialAnimationStateImpl();
-};
-
-// Update notification: refreshes the reference's state unless the game is suspended or the reference is gone.
-void TESObjectREFR::TESObjectREFR_ModifyInitialAnimationStateImpl()
-{
-    if (pSaveLoadGame->Suspended())
-        return;
-    if (TESForm_IsCreated(this) || !Workshop_IsWorkshopItem(this))
-        return;
-    if (PowerUtils_ItemCanBePowered(this) || PowerUtils_ItemGeneratesPower(this))
-    {
-        if (!PowerUtils_ItemGeneratesPower(this) && Workshop_IsOnPowerGrid(this))
-        {
-            bool value = Workshop_IsPowered(this);
-            if (value)
-                PowerUtils_SetInitialState(this, value);
-        }
-        else
-        {
-            PowerUtils_SetInitialState_2(this);
-        }
-    }
-}
-}   // namespace f4m_140431300
 
 // @f4 0x140431410
 // TESObjectREFR::GetAnimationGraphManagerImpl   tesobjectrefr_animation.cpp:684
@@ -1174,37 +1038,6 @@ uint64_t lambda_12e39f4b_op_call(uint64_t *argument1,int64_t *argument2)
 
 }
 }   // namespace f4m_140431c90
-
-// @f4 0x140432160
-// <lambda_d895dbedf2e3935b176b2136c81c47c6>::operator()   tesobjectrefr_animation.cpp:540
-namespace f4m_140432170 {
-extern "C" void* DAT_142c89938;
-extern "C" void BShkbAnimationGraph_VisitGraph(void* self, void* visitor);
-extern "C" void BSAnimGraphVisit_BShkbVisitor_dtor(void* self);
-
-struct Visitor_140432170 {
-    void* vtable;
-    void* unk08;
-    uint32_t unk10;
-    uint32_t unk14;
-    uint8_t unk18;
-};
-
-extern "C" uint32_t lambda_d895dbed_op_call(void** self, void* arg)
-{
-    Visitor_140432170 visitor;
-    visitor.vtable = &DAT_142c89938;
-    visitor.unk08 = nullptr;
-    visitor.unk10 = 1;
-    visitor.unk18 = 1;
-    BShkbAnimationGraph_VisitGraph(arg, &visitor);
-    uint8_t* p = static_cast<uint8_t*>(*self);
-    *p = *p & visitor.unk18;
-    uint32_t result = *static_cast<uint8_t*>(*self) != 0 ? 1U : 0U;
-    BSAnimGraphVisit_BShkbVisitor_dtor(&visitor);
-    return result;
-}
-}   // namespace f4m_140432170
 
 // @f4 0x1404321e0
 // <lambda_89ccc0078307588c7ac0759eab5de4e6>::operator()   tesobjectrefr_animation.cpp:775
@@ -1921,34 +1754,6 @@ uint8_t SaveBipedObjectsFunctor_op_call(uint64_t arg1, uint64_t arg2, uint64_t a
     return 1;
 }
 }   // namespace f4m_140433270
-
-// @f4 0x140433480
-// `anonymous namespace'::InactiveGraphCheckVisitor::`scalar deleting destructor'
-namespace f4m_140433490 {
-struct BShkbVisitor;
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-
-void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
-
-BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_destructor(BShkbVisitor* visitor, uint32_t deletionFlags)
-{
-    BSAnimGraphVisit_BShkbVisitor_dtor(visitor);
-    const uint32_t freeStorage = 1;
-    if (deletionFlags & freeStorage)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, visitor, false);
-    }
-    return visitor;
-}
-}   // namespace f4m_140433490
 
 // @f4 0x140433ec0
 // `anonymous namespace'::InactiveGraphCheckVisitor::Visit   tesobjectrefr_animation.cpp:406

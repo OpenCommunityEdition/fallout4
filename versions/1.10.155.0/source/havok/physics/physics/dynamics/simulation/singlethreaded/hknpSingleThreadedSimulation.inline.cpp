@@ -75,3 +75,4 @@ template int hkArrayBase<hknpSolverVelocity>::getSize() const;
 template hkBool hkArrayBase<hknpDeactivatedIsland *>::isEmpty() const;
 
 template hkBlockStreamBase::Block *const & hkArrayBase<hkBlockStreamBase::Block *>::operator[](int) const;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::getNumConstraints>;

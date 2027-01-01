@@ -4285,7 +4285,7 @@
         }
     },
     "BSPlatform": {
-        "cflags": "original_game_exceptions_5",
+        "cflags": "original_game_exceptions_6",
         "part_cflags": "game",
         "progress_category": "BSPlatform",
         "objects": {
@@ -4615,7 +4615,7 @@
         }
     },
     "BSVM": {
-        "cflags": "original_game_exceptions_3",
+        "cflags": "original_game_exceptions_5",
         "part_cflags": "game",
         "progress_category": "BSVM",
         "objects": {

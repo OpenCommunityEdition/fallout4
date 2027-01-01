@@ -4,64 +4,6 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 
-// @f4 0x142503650
-// BSPathingGoal::GetZAngle   bspathinggoal.cpp:63
-namespace f4m_142503660 {
-// src: RTTI
-class NiPoint3
-{
-public:
-    float NiPoint3_GetZAngleFromVector() const; // heading of the vector
-
-    float x;
-    float y;
-    float z;
-};
-
-struct Target_142503660
-{
-    float BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) const;
-
-    NiPoint3 position; // 0x00, holds the fixed angle in x for mode 4
-    uint8_t  unk0C[0x2F];
-    uint8_t  flags;    // 0x3B, bits 2-3 select the mode
-};
-
-// The angle from the point towards the target, or the fallback when it has none.
-float Target_142503660::BSPathingGoal_GetZAngle(const NiPoint3& point, float fallback) const
-{
-    float result = fallback;
-    uint32_t mode = flags & 0xC;
-    if (mode != 4)
-    {
-        if (mode == 8 || mode == 0xC)
-        {
-            NiPoint3 offset;
-            offset.x = position.x - point.x;
-            offset.y = position.y - point.y;
-            offset.z = position.z - point.z;
-            if (offset.x != 0.0f || offset.y != 0.0f)
-            {
-                result = offset.NiPoint3_GetZAngleFromVector();
-                if (result > 3.14159265f)
-                {
-                    result = fmodf(result - -3.14159265f, 6.28318531f) - 3.14159265f;
-                }
-                else if (result < -3.14159265f)
-                {
-                    result = fmodf(result - -3.14159265f, 6.28318531f) + 3.14159265f;
-                }
-            }
-        }
-    }
-    else
-    {
-        result = position.x;
-    }
-    return result;
-}
-}   // namespace f4m_142503660
-
 // @f4 0x142503720
 // BSPathingGoal::ComputeTargetAngle   bspathinggoal.cpp:98
 namespace f4m_142503730 {

@@ -701,40 +701,6 @@ void NiMeshPSysData::SetNumGenerations(unsigned int uiNumGenerations)
 }
 }   // namespace f4m_141c66e40
 
-// @f4 0x141c67380
-// NiTArray<NiTObjectArray<NiPointer<NiAVObject> > *,NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject> > *> >::RemoveEnd   nitarray.inl:344
-namespace f4m_141c67390 {
-// The object pool.  src: reasoned name
-struct ObjectPool
-{
-    unsigned char pad000[8];
-    void** base;              // +0x08
-    unsigned char pad010[2];
-    unsigned short count;     // +0x12
-    unsigned short highWater; // +0x14
-};
-
-// Pops the last object from the pool.
-void* NiTArray_RemoveEnd(ObjectPool* self)
-{
-    unsigned short n = self->count;
-    if (n == 0)
-        return 0;
-
-    unsigned short m = n - 1;
-    size_t index = m;
-    self->count = (unsigned short)index;
-
-    void* p = self->base[index];
-    self->base[index] = 0;
-
-    if (p)
-        self->highWater += 0xffff;
-
-    return p;
-}
-}   // namespace f4m_141c67390
-
 // @f4 0x142af2c60
 // `dynamic initializer for 'NiMeshPSysData::ms_RTTI''   nimeshpsysdata.cpp:20
 namespace f4m_142af2c70 {

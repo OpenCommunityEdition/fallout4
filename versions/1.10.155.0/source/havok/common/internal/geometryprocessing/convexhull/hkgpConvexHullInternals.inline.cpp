@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkgpConvexHullImpl;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -52,3 +53,8 @@ template struct Emit<const hkgpConvexHullImpl::Plane & (hkgpConvexHullImpl::Edge
 template void hkArrayBase<hkgpConvexHullImpl::Vertex>::popBack(int);
 template void hkArrayBase<hkgpConvexHullImpl::Vertex>::removeAt(int);
 template void hkArray<hkgpConvexHullImpl::Vertex, hkContainerHeapAllocator>::swap(hkArray<hkgpConvexHullImpl::Vertex, hkContainerHeapAllocator> &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkgpConvexHullImpl::Triangle(); }
+#pragma inline_depth()

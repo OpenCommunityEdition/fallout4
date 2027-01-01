@@ -446,32 +446,3 @@ namespace
     }
 }
 }   // namespace f4m_141b62120
-
-// @f4 0x141b626b0
-// BTar::ArchiveInfo::FileInfo::FileInfo   bsbtar.h:69
-namespace f4m_141b626c0 {
-// The engine's interned string; its copy constructor is in the shared symbol map.
-// src: reasoned name (shared symbol map)
-class BSFixedString {
-public:
-    void* data;  // +0x00
-    __declspec(nothrow) BSFixedString(const BSFixedString& other);
-};
-
-// A named value: a string followed by a pointer payload.
-// src: reasoned name
-class NamedValue {
-public:
-    BSFixedString name;  // +0x00
-    void* value;         // +0x08
-
-    NamedValue(const BSFixedString& a_name, void* a_value);
-};
-
-// Stores a copy of the name and the payload.
-// src: reasoned name
-NamedValue::NamedValue(const BSFixedString& a_name, void* a_value)
-    : name(a_name), value(a_value)
-{
-}
-}   // namespace f4m_141b626c0

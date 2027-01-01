@@ -1,5 +1,7 @@
 #include <float.h>
 #include "bscore/bscoremath.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/setting.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -11,10 +13,16 @@
 #include "shared/tesforms/world/tesworldspace.h"
 
 extern SettingT<GameSettingCollection> fDefaultAngleTolerance;
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BGSAIWorldLocationPointRadius::BGSAIWorldLocationPointRadius() : Point(NiPoint3::INFINITY_POINT3), pParentCell(0), pWorldSpace(0),
                                                              fRadius(0.0f), fOrientation(0.0f), bShouldOrient(false),
                                                              bPreferSoftPathing(true) {}
+
+IAIWorldLocation *BGSAIWorldLocationPointRadius::Clone() const {
+    AutoMemContext memContext(MC_AI_PROCESS, true, __FILE__, __LINE__);
+    return Allocate(Point, pParentCell, pWorldSpace, fRadius);
+}
 
 float BGSAIWorldLocationPointRadius::GetRefDistanceSqFrom(TESObjectREFR *apThatRef) const {
     float fdistance = FLT_MAX;

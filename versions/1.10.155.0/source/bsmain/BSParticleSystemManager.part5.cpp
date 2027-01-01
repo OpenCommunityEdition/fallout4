@@ -2130,42 +2130,6 @@ uint32_t Owner_141cd74a0::BSMasterParticleSystem_GetChildParticleCount()
 }
 }   // namespace f4m_141cd74a0
 
-// @f4 0x141cd75f0
-// BSParticleSystemManager::RemoveMasterParticleSystem   bsparticlesystemmanager.h:81
-namespace f4m_141cd7600 {
-typedef uint64_t (*MemberCallback141cd7600_15)(uint64_t, uint64_t, uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface141cd7600_2e {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_2(uint64_t arg1, uint64_t arg2)
-{
-    uint64_t outputValue1;
-    const uint64_t value41 = *reinterpret_cast<const uint64_t*>(arg1);
-    outputValue1 = 0;
-    const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141cd7600_15*>(value41 + 0x1e0))(arg1, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value271 = outputValue1;
-    if (value271 == 0) {
-        return callResult211;
-    } else {
-        const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value271)->value));
-        if (atomicValue371 != 0) {
-            return callResult211;
-        } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
-            const uint64_t callResult461 = reinterpret_cast<DispatchInterface141cd7600_2e*>(value271)->Invoke();
-            return callResult461;
-        }
-    }
-}
-}   // namespace f4m_141cd7600
-
 // @f4 0x142af4d20
 // `dynamic initializer for 'BSParticleSystemManager::ms_RTTI''   bsparticlesystemmanager.cpp:17
 namespace f4m_142af4d30 {

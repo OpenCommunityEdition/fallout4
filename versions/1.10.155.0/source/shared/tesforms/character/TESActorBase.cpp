@@ -3,14 +3,22 @@
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesactorbasedata.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesactorbase.local.h"
+#include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern BGSSaveLoadGame *pSaveLoadGame;
+
+SEX TESActorBase::GetSex() const {
+    if (IsActorBase())
+        return static_cast<SEX>(static_cast<unsigned char>(actorData.iActorBaseFlags) & 1);
+    return SEX_NONE;
+}
 
 void TESActorBase::SetAutoCalc(bool abAC) {
     if (GetFormTypeAsChar() == 45)

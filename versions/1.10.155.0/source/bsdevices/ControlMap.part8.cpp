@@ -1136,34 +1136,6 @@ Object_141b2af10* Object_141b2af10::ControlMap_LinkedMapping_ctor_2()
 }
 }   // namespace f4m_141b2af10
 
-// @f4 0x141b2af70
-// ControlMap::UserEventMapping::UserEventMapping   controlmap.h:106
-namespace f4m_141b2af80 {
-extern "C" void BSFixedString_ctor(void* string);
-
-struct Self
-{
-    void*    m_pString;    // 0x00
-    uint32_t m_uField08;   // 0x08
-    uint8_t  m_b0c;        // 0x0c
-    uint8_t  m_b0d;        // 0x0d
-    uint8_t  m_b0e;        // 0x0e
-    uint8_t  m_auGap0f[1];
-    uint32_t m_uField10;   // 0x10
-};
-
-Self* ControlMap_UserEventMapping_ctor_2(Self* self)
-{
-    BSFixedString_ctor(self);
-    self->m_uField08 = 0xffffffff;
-    self->m_b0c = 0;
-    self->m_b0d = 0;
-    self->m_b0e = 0;
-    self->m_uField10 = 0xffffffff;
-    return self;
-}
-}   // namespace f4m_141b2af80
-
 // @f4 0x141b2b130
 // ControlMap::InputContext::~InputContext
 namespace f4m_141b2b140 {

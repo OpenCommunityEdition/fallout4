@@ -56,7 +56,6 @@
 "?BSParticleSystemManager_GetMasterParticleSystem@SceneNode@f4m_141cd6760@@QEAAPEAUSceneObject@2@I@Z": "?GetMasterParticleSystem@BSParticleSystemManager@@QEBAPEAVBSMasterParticleSystem@@I@Z",
 "?BSParticleSystemManager_IsValidMasterParticleSystem@f4m_141cd6500@@YA_NPEAUObj@1@@Z": "?IsValidMasterParticleSystem@BSParticleSystemManager@@SA_NPEAVNiAVObject@@@Z",
 "?BSParticleSystemManager_RemoveMasterParticleSystem@f4m_141cd66c0@@YAX_JH@Z": "?RemoveMasterParticleSystem@BSParticleSystemManager@@QEAAXI@Z",
-"?BSParticleSystemManager_RemoveMasterParticleSystem_2@f4m_141cd7600@@YA_K_K0@Z": "?RemoveMasterParticleSystem@BSParticleSystemManager@@QEAAXPEAVBSMasterParticleSystem@@@Z",
 "?BSParticleSystemManager_ReplaceEmitterRecurse@f4m_141cd6830@@YA_NPEAUObject@1@PEAX@Z": "?ReplaceEmitterRecurse@BSParticleSystemManager@@KA_NPEAVNiAVObject@@PEAVBSMasterParticleSystem@@@Z",
 "?BSParticleSystemManager_SetAt@f4m_141cd5dd0@@YA_K_K00@Z": "?SetAt@BSParticleSystemManager@@UEAAXIPEAVNiAVObject@@@Z",
 "?BSParticleSystemManager_SetAt_2@f4m_141cd5e10@@YAXPEAX00PEAPEAVCounted_141cd5e10@1@@Z": "?SetAt@BSParticleSystemManager@@UEAAXIPEAVNiAVObject@@AEAV?$NiPointer@VNiAVObject@@@@@Z",

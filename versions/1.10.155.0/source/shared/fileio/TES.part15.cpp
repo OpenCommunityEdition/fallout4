@@ -347,40 +347,6 @@ uint16_t TES_1400f95e0::TES_GetDeadCount(void* key)
 }
 }   // namespace f4m_1400f95e0
 
-// @f4 0x1400f9830
-// TES::SaveWorld   tes.cpp:6809
-namespace f4m_1400f9840 {
-extern "C" void memset(void* dst, int value, size_t count);
-extern "C" void* TESObjectCELL_GetbhkWorld(void* cell);
-extern "C" void bhkWorld_SaveSnapshot(void* world, const char* name);
-extern "C" __declspec(dllimport) int __cdecl strcpy_s(char* dst, size_t size, const char* src);
-extern "C" __declspec(dllimport) int __cdecl strcat_s(char* dst, size_t size, const char* src);
-extern "C" void* tes_f;
-extern "C" void* DAT_1458d0a90;
-
-extern "C" void TES_SaveWorld(void* self, const char* name)
-{
-    if (name == nullptr) {
-        return;
-    }
-    char buffer[0x104];
-    buffer[0] = 0;
-    memset(buffer + 1, 0, 0x103);
-    void* world;
-    void* cell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tes_f) + 0x58);
-    if (cell != nullptr) {
-        world = TESObjectCELL_GetbhkWorld(cell);
-    } else {
-        world = *reinterpret_cast<void**>(DAT_1458d0a90);
-    }
-    if (world != nullptr) {
-        strcpy_s(buffer, 0x104, name);
-        strcat_s(buffer, 0x104, ".hkx");
-        bhkWorld_SaveSnapshot(world, buffer);
-    }
-}
-}   // namespace f4m_1400f9840
-
 // @f4 0x1400f9920
 // TES::ShowCellNode   tes.cpp:6957
 namespace f4m_1400f9930 {

@@ -17,6 +17,24 @@ void BSImagespaceShader::Shutdown() {
     DeleteShaders();
 }
 
+namespace {
+
+#ifdef BETAVERSION
+unsigned int GetImagespaceVertexConstantSize(unsigned int auiValue) {
+    return 1;
+}
+
+unsigned int GetImagespacePixelConstantSize(unsigned int auiValue, unsigned int auiValue2) {
+    return 1;
+}
+
+unsigned int GetImagespaceComputeConstantSize(unsigned int auiValue) {
+    return 1;
+}
+#endif
+
+}  // namespace
+
 void BSImagespaceShader::ReloadShaders(bool abClear) {
     BSShader::ReloadShaders(abClear);
 }

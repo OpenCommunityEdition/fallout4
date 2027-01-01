@@ -177,7 +177,6 @@
 "?atexit_f@f4m_142a62200@@YAHP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142a62390@@YAPEAXP6AXXZ@Z": "atexit",
 "?autoRegBGSProcedureWander_f@f4m_142bbc6d0@@3PEAXEA": "autoRegBGSProcedureWander",
-"?clear@BGSProcedureWanderExecState@f4m_140715180@@QEAAXXZ": "?RecycleChildren@BGSProcedureWanderExecState@@UEAAXXZ",
 "?destroy_ProcedureTypeName_2@f4m_142a62060@@YAXXZ": "`dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName''",
 "?destroy_ProcedureTypeName_2@f4m_142bbc5e0@@YAXXZ": "`dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureTravelParamTypes>::ProcedureTypeName''",
 "?destroy_TypeName@f4m_142a620a0@@YAXXZ": "`dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName''",

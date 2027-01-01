@@ -62,7 +62,6 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBeha
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCastConcentrationSpell, bool>(bool const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCastImmediateSpell>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCastImmediateSpell, bool>(bool const &);
-template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextMagic>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextMagic, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorPrepareDualCast>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>>>(CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>> const &, bool);
@@ -96,14 +95,12 @@ template unsigned int CombatBehaviorStack::GetObjectSize<CombatBehaviorPrepareDu
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<CombatBehaviorPrepareDualCast>();
 template void CombatObjectT<CombatFormObject, CombatObjectSaveLoadManager, BGSSaveFormBuffer, BGSLoadFormBuffer>::Load<CombatMagicCaster>(BGSLoadFormBuffer *, NiPointer<CombatMagicCaster> &);
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>>::BSTSingletonImplicit();
-template CombatBehaviorContext<CombatBehaviorContextMagic>::CombatBehaviorContext();
 template CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>>::CombatBehaviorExpression(CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>> const &);
 template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>>::CombatBehaviorExpression(CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const> const &);
 template CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>::CombatBehaviorExpression(CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const> const &);
 template CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>::CombatBehaviorFunc1(bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>> const &);
 template CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>::CombatBehaviorMemberFunc(MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const);
 template CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>::CombatBehaviorMemberFunc(float (CombatBehaviorContextMagic::*)() const);
-template CombatBehaviorStaticBlackboard<CombatBehaviorContextMagic, CombatBehaviorContextBase>::CombatBehaviorStaticBlackboard();
 template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>>>::CombatBehaviorTreeConditionalNode(CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>> const &, bool);
 template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextMagic, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::CombatBehaviorTreeCreateContextNode1(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::CombatBehaviorTreeCreateContextNode();
@@ -117,11 +114,10 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::Com
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>>>::CombatBehaviorTreeValueNodeT(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTreeValueNodeT<unsigned int, MagicSystem::CastingType>::CombatBehaviorTreeValueNodeT(MagicSystem::CastingType const &, CombatBehaviorTreeNode *);
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template NiPointer<CombatMagicCaster>::NiPointer();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
-template CombatBehaviorContext<CombatBehaviorContextMagic>::~CombatBehaviorContext();
-template CombatBehaviorStaticBlackboard<CombatBehaviorContextMagic, CombatBehaviorContextBase>::~CombatBehaviorStaticBlackboard();
 template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>>>::~CombatBehaviorTreeConditionalNode();
 template CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextMagic, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::~CombatBehaviorTreeCreateContextNode1();
 template CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::~CombatBehaviorTreeCreateContextNode();
@@ -152,7 +148,6 @@ template void CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, Com
 template void CombatBehaviorContext<CombatBehaviorContextMagic>::Enter();
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, float (CombatBehaviorContextMagic::*)() const>>>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextMagic, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell, bool>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorCastImmediateSpell, bool>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorCastConcentrationSpell>::Enter(CombatBehaviorThread *) const;
@@ -182,7 +177,6 @@ template BSFixedString const & CombatBehaviorTreeNodeObjectBase<CombatBehaviorPr
 template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic, MagicSystem::CastingType (CombatBehaviorContextMagic::*)() const>>>::GetValue() const;
 template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, MagicSystem::CastingType>::GetValue() const;
 template void CombatBehaviorContext<CombatBehaviorContextMagic>::LoadGame(BGSLoadFormBuffer *);
-template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>> & BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>>::QInstance();
 template CombatStaticBlackboardMemberBase const * CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMagic, CombatBehaviorContextBase>>::QMember(unsigned int) const;
@@ -207,4 +201,6 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::V
 #ifdef BETAVERSION
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastImmediateSpell>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPrepareDualCast>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMagic>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 #endif

@@ -335,58 +335,6 @@ void NiPick::Results::SortResults()
 }
 }   // namespace f4m_141bdb990
 
-// @f4 0x141bdbc40
-// NiPick::Results::Results   nipick.inl:301
-namespace f4m_141bdbc50 {
-void* NiBSScrapAdapter_AllocateFromBSScrap(uint32_t size);
-
-template<class T> class NiTScrapHeapInterface {
-public:
-    static __forceinline T* Allocate(uint32_t count) {
-        return static_cast<T*>(NiBSScrapAdapter_AllocateFromBSScrap(count * sizeof(T)));
-    }
-};
-
-template<class T, class Alloc> class NiTArray {
-public:
-    __forceinline NiTArray(uint32_t maxSize, uint32_t growBy) : m_usMaxSize(static_cast<uint16_t>(maxSize)), m_usSize(0), m_usESize(0), m_usGrowBy(static_cast<uint16_t>(growBy)) {
-        if (m_usMaxSize > 0) {
-            m_pBase = Alloc::Allocate(m_usMaxSize);
-        } else {
-            m_pBase = 0;
-        }
-    }
-    virtual ~NiTArray();
-
-    T* m_pBase;
-    uint16_t m_usMaxSize;
-    uint16_t m_usSize;
-    uint16_t m_usESize;
-    uint16_t m_usGrowBy;
-};
-
-class NiPick {
-public:
-    class Record;
-
-    class Results : public NiTArray<Record*, NiTScrapHeapInterface<Record*> > {
-    public:
-        __forceinline Results(uint32_t maxSize, uint32_t growBy) : NiTArray<Record*, NiTScrapHeapInterface<Record*> >(maxSize, growBy), m_uiValidResults(0) {}
-        virtual ~Results();
-
-        Results* NiPick_Results_ctor(uint32_t maxSize, uint32_t growBy);
-
-        uint32_t m_uiValidResults;
-    };
-};
-
-// Constructs a pick result array in place.
-NiPick::Results* NiPick::Results::NiPick_Results_ctor(uint32_t maxSize, uint32_t growBy) {
-    this->Results::Results(maxSize, growBy);
-    return this;
-}
-}   // namespace f4m_141bdbc50
-
 // @f4 0x141bdbfc0
 // NiPick::Results::ClearArray   nipick.inl:360
 namespace f4m_141bdbfd0 {

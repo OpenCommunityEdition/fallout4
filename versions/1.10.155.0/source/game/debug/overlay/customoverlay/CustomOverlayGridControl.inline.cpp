@@ -1,11 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CustomOverlayGridControl.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace Json { class __declspec(dllexport) ValueIteratorBase; }
+namespace Json { class __declspec(dllexport) ValueIterator; }
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "sdk/jsoncpp/include/json/json.h"
 #endif
 
 #ifdef BETAVERSION

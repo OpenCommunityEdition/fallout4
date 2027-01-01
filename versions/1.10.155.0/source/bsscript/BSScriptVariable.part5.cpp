@@ -185,37 +185,6 @@ namespace BSScript
 }
 }   // namespace f4m_1426eee40
 
-// @f4 0x1426eeff0
-// BSScript::Variable::AsStringPointer   bsscriptvariable.cpp:92
-namespace f4m_1426ef000 {
-int32_t BSScript_TypeInfo_GetRawType(void* value);
-
-// The payload at +8 when the value's type is 2, otherwise null.
-void* BSScript_Variable_AsStringPointer(char* value)
-{
-    if (BSScript_TypeInfo_GetRawType(value) == 2) {
-        return value + 8;
-    }
-    return 0;
-}
-}   // namespace f4m_1426ef000
-
-// @f4 0x1426ef020
-// BSScript::Variable::AsStringReference   bsscriptvariable.cpp:103
-namespace f4m_1426ef030 {
-extern char sInvalidStringValueC_f[];
-int32_t BSScript_TypeInfo_GetRawType(void* value);
-
-// The payload at +8 when the value has type 2 and a non-null payload, otherwise the shared empty value.
-void* BSScript_Variable_AsStringReference(char* value)
-{
-    if (BSScript_TypeInfo_GetRawType(value) == 2 && *reinterpret_cast<void**>(value + 8)) {
-        return value + 8;
-    }
-    return sInvalidStringValueC_f;
-}
-}   // namespace f4m_1426ef030
-
 // @f4 0x1426ef0e0
 // BSScript::Variable::AsObjectReference   bsscriptvariable.cpp:127
 namespace f4m_1426ef0f0 {
@@ -232,56 +201,6 @@ uint64_t BSScript_Variable_AsObjectReference(uint64_t arg1)
     return reinterpret_cast<uintptr_t>(pInvalidObjValueC_f);
 }
 }   // namespace f4m_1426ef0f0
-
-// @f4 0x1426ef110
-// BSScript::Variable::FromObject   bsscriptvariable.cpp:138
-namespace f4m_1426ef120 {
-extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
-
-// Sets the thread's memory context for a scope.
-struct MemoryContextScope
-{
-    MemoryContextScope(uint32_t context) : previous(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = previous; }
-
-    uint32_t previous;
-};
-
-struct Object_1426ef120;
-
-void BSScript_Object_IncRef(Object_1426ef120* object) throw(); // takes a reference
-
-// A script variable.
-struct Variable_1426ef120
-{
-    void BSScript_Variable_FromObject(Object_1426ef120* const& object);
-
-    uint32_t BSScript_TypeInfo_GetRawType() throw(); // the stored type's kind
-    void     BSScript_Variable_Cleanup() throw(); // clears the value
-
-    uint64_t          type;   // 0x00
-    Object_1426ef120* object; // 0x08
-};
-
-// Stores the object when the variable holds an object type, taking a reference to it.
-void Variable_1426ef120::BSScript_Variable_FromObject(Object_1426ef120* const& value)
-{
-    if (BSScript_TypeInfo_GetRawType() == 1)
-    {
-        MemoryContextScope scope(0x12);
-        BSScript_Variable_Cleanup();
-        Object_1426ef120** slot = &object;
-        if (slot)
-        {
-            *slot = value;
-            if (value)
-            {
-                BSScript_Object_IncRef(value);
-            }
-        }
-    }
-}
-}   // namespace f4m_1426ef120
 
 // @f4 0x1426ef240
 // BSScript::Variable::AsStructReference   bsscriptvariable.cpp:163
@@ -2187,77 +2106,6 @@ void CachedErrorMessage_1426f2b70::GetMessage(BSFixedString* out)
 }
 }   // namespace f4m_1426f2b70
 
-// @f4 0x1426f2f50
-// BSTBTreePolicy<unsigned __int64,unsigned __int64,BSTScrapSet<unsigned __int64>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl   bstbtree.h:259
-namespace f4m_1426f2f60 {
-struct BTreeNode {
-    uint64_t keys[6];
-    BTreeNode* children[7];
-    uint32_t count;
-};
-
-struct BTree {
-    void* field_0;
-    uint32_t size;
-    uint32_t nodeCount;
-    BTreeNode* root;
-    BTreeNode* freeList;
-};
-
-struct BTreeSplit {
-    uint64_t key;
-    BTreeNode* right;
-};
-
-struct BTreeInsertState {
-    bool* owner;
-    uint32_t added;
-};
-
-BTreeNode* BSTObjectArenaScrapAlloc_Allocate(BTree* tree, uint32_t size);
-bool BSTBTreePolicy_InsertEntry(BTree* tree, BTreeNode* node, int* split, BTreeSplit* result, const uint64_t* key, void* value,
-                   BTreeInsertState* state, bool replace);
-
-bool BSTBTreePolicy_SetAtImpl(BTree* tree, const uint64_t* key, void* value)
-{
-    if (!tree->root) {
-        BTreeNode* node = tree->freeList;
-        if (node) {
-            tree->freeList = node->children[0];
-        } else {
-            node = BSTObjectArenaScrapAlloc_Allocate(tree, 0x80);
-            tree->nodeCount += 6;
-        }
-        node->count = 0;
-        tree->root = node;
-        node->children[0] = 0;
-    }
-    BTreeNode* root = tree->root;
-    bool seen;
-    BTreeSplit result;
-    result.right = 0;
-    int split = 0;
-    BTreeInsertState state = { &seen, 1 };
-    bool added = BSTBTreePolicy_InsertEntry(tree, root, &split, &result, key, value, &state, false);
-    if (split) {
-        BTreeNode* node = tree->freeList;
-        if (node) {
-            tree->freeList = node->children[0];
-        } else {
-            node = BSTObjectArenaScrapAlloc_Allocate(tree, 0x80);
-            tree->nodeCount += 6;
-        }
-        node->count = 1;
-        node->children[0] = root;
-        node->keys[0] = result.key;
-        node->children[1] = result.right;
-        tree->root = node;
-    }
-    tree->size += state.added;
-    return added;
-}
-}   // namespace f4m_1426f2f60
-
 // @f4 0x142b47680
 // BSScript::`anonymous namespace'::`dynamic initializer for 'pInvalidArrayValueC''   bsscriptvariable.cpp:32
 namespace f4m_142b47690 {
@@ -2419,14 +2267,3 @@ void BSScript_destroy_pInvalidStructValueC()
     }
 }
 }   // namespace f4m_142c072e0
-
-// @f4 0x142c07350
-// BSScript::`anonymous namespace'::`dynamic atexit destructor for 'sInvalidStringValueC''
-namespace f4m_142c07360 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char sInvalidStringValueC_f;
-void BSFixedString_dtor(void *object);
-
-void BSScript_destroy_sInvalidStringValueC() { BSFixedString_dtor(&sInvalidStringValueC_f); }
-}   // namespace f4m_142c07360

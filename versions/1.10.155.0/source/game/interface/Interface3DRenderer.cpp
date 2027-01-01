@@ -1,8 +1,14 @@
+#include "bscore/bsassert.h"
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/memorycontexttracker.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicsstate.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bsshaderproperty.h"
 #include "game/gameenums.h"
 #include "game/interface/interface3drenderer.h"
@@ -10,6 +16,7 @@
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 
@@ -22,6 +29,13 @@ namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
 namespace BSGraphics { extern State gState; }
 extern SettingT<INIPrefSettingCollection> uPipboyTargetWidth;
 extern SettingT<INIPrefSettingCollection> uPipboyTargetHeight;
+#undef BS_FILE
+#define BS_FILE "Interface\\Interface3DRenderer.cpp"
+
+namespace Interface3D { namespace {
+extern BSTArray<Renderer *> Renderers;
+extern BSReadWriteLock RenderersRWLock;
+}}
 
 SettingT<INISettingCollection> fUICameraNearDistance("fUICameraNearDistance:Interface", 15.0f);
 SettingT<INISettingCollection> fUICameraFarDistance("fUICameraFarDistance:Interface", 15000.0f);
@@ -78,6 +92,10 @@ void Renderer::Offscreen_SetPostEffect(PostEffect aeEffect) {
     postfx = aeEffect;
 }
 
+bool Renderer::Offscreen_QDebugMode() {
+    return spOffscreenMenuDebugModeGeom != 0;
+}
+
 OldScreenEffectControl &Renderer::Offscreen_QPipboyEffectControl() {
     return pipfx;
 }
@@ -96,6 +114,21 @@ bool Renderer::Debug_QEnablePreAA() {
 
 bool Renderer::Debug_QEnablePostAA() {
     return bPostAAEnabled;
+}
+
+Renderer *Renderer::GetByName(const BSFixedString &astrName) {
+    AutoMemContext tempMemContext(MC_UI_SYSTEM, true, BS_FILE, 262);
+    Renderer *pr = nullptr;
+    auto find = [&pr, astrName](Renderer *apR) {
+        if (apR->QName() == astrName)
+            pr = apR;
+    };
+    {
+        BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> readLock(RenderersRWLock);
+        for (unsigned int i = 0; i < Renderers.QSize(); i++)
+            find(Renderers[i]);
+    }
+    return pr;
 }
 
 void Renderer::DisableAll(bool abDisable) {
@@ -130,6 +163,28 @@ void Renderer::RenderPreAA(unsigned int auiDestTarget) {
 
 void Renderer::RenderPostAA(unsigned int auiDestTarget) {
     RenderAll(auiDestTarget, true);
+}
+
+void Renderer::Enable(bool aUnhideGeometries) {
+    bEnabled = true;
+    if (aUnhideGeometries) {
+        NiAVObject *pscreenRoot = screenmode == SM_WORLD_ATTACHED ? static_cast<NiAVObject *>(spWorldAttachedElementRoot) :
+                                                                    static_cast<NiAVObject *>(spScreenAttachedElementRoot);
+        BSVisit::TraverseScenegraphGeometries(pscreenRoot, [](BSGeometry *apGeometry) -> BSVisit::BSVisitControl {
+            apGeometry->SetAppCulled(false);
+            return BSVisit::Continue;
+        });
+    }
+}
+
+void Renderer::PresortRenderers() {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> writeLock(RenderersRWLock);
+    QuickSort(Renderers, [](const Renderer *apRenderer1, const Renderer *apRenderer2) -> int {
+        int icompare = 0;
+        if (apRenderer1->eDepth != apRenderer2->eDepth)
+            icompare = apRenderer1->eDepth < apRenderer2->eDepth ? -1 : 1;
+        return icompare;
+    });
 }
 
 bool Renderer::QRequiresDeferredOffscreen() {

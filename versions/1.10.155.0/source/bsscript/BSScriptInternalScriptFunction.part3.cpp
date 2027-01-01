@@ -195,50 +195,6 @@ void Internal_ScriptFunction_dtor(Object* apThis)
 }
 }   // namespace f4m_1427ac9f0
 
-// @f4 0x1427acae0
-// BSScript::Internal::ScriptFunction::GetParamCount   bsscriptinternalscriptfunction.cpp:104
-namespace f4m_1427acaf0 {
-struct C {
-    long long unk00;
-    long long unk08;
-    long long unk10;
-    long long unk18;
-    long long unk20;
-    long long unk28;
-    long long unk30;
-    unsigned short unk38;
-};
-
-unsigned short Internal_ScriptFunction_GetParamCount(C* self)
-{
-    return self->unk38;
-}
-}   // namespace f4m_1427acaf0
-
-// @f4 0x1427acb00
-// BSScript::Internal::ScriptFunction::GetStackFrameSize   bsscriptinternalscriptfunction.cpp:108
-namespace f4m_1427acb10 {
-class Object_1427acb10 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual int32_t Base();  // slot 5
-    char pad08[0x30];
-    uint16_t first;  // 38
-    uint16_t last;   // 3A
-};
-
-// Slot 5 plus the span last - first.
-int32_t Internal_ScriptFunction_GetStackFrameSize(Object_1427acb10* object)
-{
-    int32_t span = object->last - object->first;
-    return object->Base() + span;
-}
-}   // namespace f4m_1427acb10
-
 // @f4 0x1427acb50
 // BSScript::Internal::ScriptFunction::GetIsEmpty   bsscriptinternalscriptfunction.cpp:120
 namespace f4m_1427acb60 {
@@ -370,30 +326,6 @@ void ScriptFunction::InsertLocals(StackFrame& arFrame) const
 }
 }
 }   // namespace f4m_1427acba0
-
-// @f4 0x1427acca0
-// BSScript::Internal::ScriptFunction::Call   bsscriptinternalscriptfunction.cpp:179
-namespace f4m_1427accb0 {
-struct Object
-{
-    uint8_t unknown000[0x58];
-    uint32_t count;
-};
-
-extern "C" bool Internal_VirtualMachine_StartScriptExecution(void* context, Object* inner);
-
-int Internal_ScriptFunction_Call(void* object, Object* const& source, void* data, void* context, bool flag)
-{
-    Object* inner = source;
-    if (inner != nullptr && inner->count > 0)
-    {
-        if (flag)
-            return 1;
-        return Internal_VirtualMachine_StartScriptExecution(context, inner) ? 2 : 3;
-    }
-    return 4;
-}
-}   // namespace f4m_1427accb0
 
 // @f4 0x1427acd00
 // BSScript::Internal::ScriptFunction::TranslateIPToLineNumber   bsscriptinternalscriptfunction.cpp:212

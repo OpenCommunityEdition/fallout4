@@ -16,7 +16,6 @@ class __declspec(dllexport) BSPathingRequest;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
-#include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/imovementparameters.h"
@@ -38,6 +37,13 @@ class __declspec(dllexport) BSPathingRequest;
 #include "shared/pathfinding/searches/pathingrequestrotate.h"
 #include "shared/pathfinding/searches/pathingrequestsafestraightline.h"
 #include "shared/pathfinding/searches/pathingrequeststopmoving.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<PathingRequestHide, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -99,6 +105,7 @@ template void BSTDerivedCreator<MovementParameters, IMovementParameters>::Destro
 template void BSTDerivedCreator<MovementParametersFixed, IMovementParameters>::Destroy(IMovementParameters const *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<IMovementParameters> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::DestructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<IMovementParameters> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetNewEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<MovementMessage * (*)(const BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<IMovementParameters> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<IMovementParameters> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<IMovementParameters> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::InitializeTable(BSTScatterTableEntry<unsigned int, IBSTCreator<IMovementParameters> const *, ::BSTScatterTableDefaultKVStorage> *);

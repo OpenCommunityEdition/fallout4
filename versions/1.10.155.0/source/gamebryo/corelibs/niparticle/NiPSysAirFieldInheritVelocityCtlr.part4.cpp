@@ -8,57 +8,6 @@
 #include "NiPoint3.h"
 #include <new>
 
-// @f4 0x141c67e30
-// NiPSysAirFieldInheritVelocityCtlr::CreateClone   nipsysairfieldinheritvelocityctlr.cpp:62
-namespace f4m_141c67e40 {
-// NiPSysAirFieldInheritVelocityCtlr::CreateClone (vtable slot 26): makes a new controller on the game
-// heap (memory context 0x3E) and copies the float-controller members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor(void* self);
-void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e28208;  // NiPSysAirFieldInheritVelocityCtlr vtable
-
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c67e40
-{
-	explicit ContextSave_FUN_141c67e40(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysAirFieldInheritVelocityCtlr
-{
-	void* vtbl;
-	char pad08[0x60 - 8];
-};
-
-NiObject* NiPSysAirFieldInheritVelocityCtlr_CreateClone(NiPSysAirFieldInheritVelocityCtlr* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c67e40 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysAirFieldInheritVelocityCtlr), 0, false);
-	NiPSysAirFieldInheritVelocityCtlr* clone;
-	if (memory) {
-		NiPSysModifierFloatCtlr_ctor(memory);
-		clone = (NiPSysAirFieldInheritVelocityCtlr*)memory;
-		clone->vtbl = &DAT_142e28208;
-	} else
-		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c67e40
-
 // @f4 0x141c68070
 // NiPSysAirFieldInheritVelocityCtlr::InterpTargetIsCorrectType   nipsysairfieldinheritvelocityctlr.cpp:35
 namespace f4m_141c68080 {

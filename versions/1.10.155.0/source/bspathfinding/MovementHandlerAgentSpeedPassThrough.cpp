@@ -1,5 +1,8 @@
 #include "bspathfinding/movementhandleragentspeedpassthrough.h"
 #include "bspathfinding/movementhandleragentupdatedata.h"
+#include "bspathfinding/movementhandleroutputdata.h"
+#include "bspathfinding/movementhandlerupdatedata.h"
+#include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"
 
 MovementHandlerAgentSpeedPassThrough::MovementHandlerAgentSpeedPassThrough() {}
@@ -20,6 +23,10 @@ unsigned char MovementHandlerAgentSpeedPassThrough::GetAgentSaveType() const {
 
 unsigned char MovementHandlerAgentSpeedPassThrough::QClassAgentSaveType() {
     return 7;
+}
+
+void MovementHandlerAgentSpeedPassThrough::UpdateSmallDelta(MovementHandlerAgentUpdateDataSmallDelta &arUpdateData) {
+    arUpdateData.rOutputDataSoFar.fMovementSpeed = arUpdateData.rUpdateData.Translation.QSpeed();
 }
 
 void MovementHandlerAgentSpeedPassThrough::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arMovementHandlerAgentUpdateDataLargeDelta) {}

@@ -18,7 +18,10 @@ class __declspec(dllexport) BGSSaveLoadManager;
 class __declspec(dllexport) BSSaveDataSystemUtilityFile;
 class __declspec(dllexport) BSSystemUtility;
 class __declspec(dllexport) LoadingMenu;
+namespace BSGraphics { class __declspec(dllexport) Renderer; }
 
+#include <new>
+#include <windows.h>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -38,6 +41,9 @@ class __declspec(dllexport) LoadingMenu;
 #include "bscore/bstset.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bscore/win32/bscoreutils_win32.inl"
+#include "bscore/win32/bsstring_win32.h"
+#include "bsgraphics/bsgraphicsrenderer.h"
 #include "bshavok/bhkcharproxycontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
@@ -287,6 +293,11 @@ template BGSSaveLoadThread::AsyncRequest * BSTLocklessQueue::ObjQueueBase<BSTLoc
 template BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSFixedString, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template struct Emit<int (*)(const char *, _SECURITY_ATTRIBUTES *), &BSCreateDirectory>;
+template struct Emit<int (*)(const char *), &BSDeleteFile>;
+template struct Emit<int (*)(char *, unsigned long *), &BSGetUserName>;
+template struct Emit<int (*)(const char *, int), &BSaccess>;
+template struct Emit<int (*)(const char *, ...), &BSprintf>;
 template BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
 template void BSTArray<BGSSaveLoadFileEntry *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>::Clear(bool);
@@ -436,3 +447,9 @@ template struct Emit<const hkArray<hknpBodyId, hkContainerHeapAllocator> & (hknp
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSLocation *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSLocation *, BGSLocation *, ::BSTSetKeyValuePolicy> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSSaveLoadThread::AsyncRequest(); }
+void EmitCall2(void *p) { ::new (p) BSSaveDataSystemUtility::SaveDataEntry(); }
+#pragma inline_depth()

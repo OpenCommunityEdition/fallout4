@@ -37,8 +37,6 @@
 },
 "3": {
 "?GetOuterBoundRadius@BGSAIWorldLocationPrimitive@f4m_140008ff0@@UEBAMXZ": "?GetOuterBoundRadius@BGSAIWorldLocationPrimitive@@UEBAMXZ",
-"?NiSqrt@f4m_14000afa0@@YAMM@Z": "?NiSqrt@@YAMM@Z",
-"?sqrt_f@f4m_14000b210@@YAMM@Z": "?sqrt@@YAMM@Z",
 "BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z"
 },
 "4": {

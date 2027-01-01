@@ -42,6 +42,10 @@ void BlendModeBundle::RemoveEntries(unsigned __int64 aiValue, unsigned __int64 a
     Bundle::RemoveEntries(aiValue, aiValue2);
 }
 
+SKI_Primitive::SKI_Primitive() : SortKeyInterface_RefCountImpl(SortKey_PrimitiveFill, 0x6000) {}
+
+SKI_ComplexPrimitive::SKI_ComplexPrimitive() : SortKeyInterface(SortKey_MeshProvider, 0x2000) {}
+
 SKI_MaskStart::SKI_MaskStart(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType, auiValue) {}
 
 SKI_MaskEnd::SKI_MaskEnd(SortKeyType aeSortKeyType, unsigned int auiValue) : SortKeyInterface(aeSortKeyType, auiValue) {}

@@ -10,6 +10,8 @@
 #include "shared/formcomponents/testexture.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\FormComponents\\TESTexture.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 TESTexture::TESTexture() {
@@ -25,7 +27,7 @@ bool TESTexture::IsTextureChunk(CHUNK_ID aChunk) {
 }
 
 void TESTexture::CopyComponent(BaseFormComponent *apCopyFC) {
-    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_FORMS, true, BS_FILE, 111);
     TESTexture *pTexture = dynamic_cast<TESTexture *>(apCopyFC);
     if (pTexture)
         TextureName = pTexture->TextureName;

@@ -37,6 +37,7 @@ template BSSimpleList<SCRIPT_LINE *>::BSSimpleList(SCRIPT_LINE *const &);
 template BSSimpleList<SCRIPT_LINE *>::BSSimpleList();
 template BSSimpleList<SCRIPT_LINE *>::~BSSimpleList();
 template void BSSimpleList<SCRIPT_LINE *>::AddTail(SCRIPT_LINE *const &, BSSimpleList<SCRIPT_LINE *> * (*)(SCRIPT_LINE *, void *), void *);
+template struct Emit<int (*)(char *, const char *, char *), &BSvsprintf>;
 template SCRIPT_LINE *const & BSSimpleList<SCRIPT_LINE *>::GetItem() const;
 template BSSimpleList<SCRIPT_LINE *> * BSSimpleList<SCRIPT_LINE *>::GetNext() const;
 template struct Emit<BSSimpleList<SCRIPT_LINE *> * (ScriptCompileData::*)(), &ScriptCompileData::GetScriptLineList>;

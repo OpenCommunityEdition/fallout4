@@ -705,30 +705,6 @@ void* IsClosedDoorOnPath_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_14254cf00
 
-// @f4 0x14254cfb0
-// MovementPathManagerAgentAvoidBox::`scalar deleting destructor'
-namespace f4m_14254cfc0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MovementPathManagerAgentAvoidBox_dtor(void*, int);
-
-void* MovementPathManagerAgentAvoidBox_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MovementPathManagerAgentAvoidBox_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14254cfc0
-
 // @f4 0x14254d450
 // MovementAvoidBoxResultSignal::TryGet   movementavoidboxresultsignal.h:102
 namespace f4m_14254d460 {
@@ -780,42 +756,6 @@ bool MovementAvoidBoxResultSignal_TryGet(SourceSlot* self, Slot* result)
     return taken;
 }
 }   // namespace f4m_14254d460
-
-// @f4 0x142b3edc0
-// Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
-namespace f4m_142b3edd0 {
-extern float DEG_15_f;
-extern float fMaxAngleToConsiderForwardC_f;
-
-void Movement_Constants_init_fMaxAngleToConsiderForwardC()
-{
-    fMaxAngleToConsiderForwardC_f = DEG_15_f;
-}
-}   // namespace f4m_142b3edd0
-
-// @f4 0x142b3ee50
-// Movement::Constants::`dynamic initializer for 'fSmallAngleS''   movementdefines.h:205
-namespace f4m_142b3ee60 {
-extern float DEG_1_f;
-extern float fSmallAngleS_f;
-
-void Movement_Constants_init_fSmallAngleS()
-{
-    fSmallAngleS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3ee60
-
-// @f4 0x142b3ee70
-// Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''   movementdefines.h:208
-namespace f4m_142b3ee80 {
-extern float DEG_1_f;
-extern float fSmallAngleSpeedS_f;
-
-void Movement_Constants_init_fSmallAngleSpeedS()
-{
-    fSmallAngleSpeedS_f = DEG_1_f;
-}
-}   // namespace f4m_142b3ee80
 
 // @f4 0x142b3ee90
 // `anonymous namespace'::`dynamic initializer for 'fValidDoorAngleRangeC''   movementpathmanageragentavoidbox.cpp:60

@@ -1,6 +1,7 @@
 #include "bscore/bscoretypes.h"
 #include "game/ai/actor.h"
 #include "shared/ai/tescondition.h"
+#include "shared/tesforms/character/bgsentrypoint.h"
 #include "shared/tesforms/character/bgsentrypoint.local.h"
 #include "shared/tesforms/character/bgsentrypointfunction.h"
 #include "shared/tesforms/character/bgsperk.h"
@@ -28,3 +29,12 @@ BSContainer::ForEachResult HandleEntryPointVisitor::operator()(BGSPerkEntry *apP
 }
 
 }  // namespace
+
+void BGSEntryPoint::SetConditionParams(BGSEntryPoint::ENTRY_POINT aeEntryPoint, ConditionCheckParams &arParams,
+    BGSObjectInstance **apFilterForms) {
+    arParams.ClearExtraForms();
+    for (unsigned int i = 0; i < EntryPoints[aeEntryPoint].FilterParameters.cCount; ++i) {
+        if (EntryPoints[aeEntryPoint].FilterParameters.pParameters[i].bConditionExtraForm)
+            arParams.AddExtraForm(apFilterForms[i]->QObject());
+    }
+}

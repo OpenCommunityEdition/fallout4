@@ -1,6 +1,14 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bstsingleton.h"
+#include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
+#include "game/savegame/bgschangeflags.h"
+#include "game/savegame/bgssaveloadstructs.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/ai/actorvalue.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/ingredientitem.h"
@@ -15,6 +23,11 @@ SettingT<GameSettingCollection> IngredientItem::iIngredientUseEffectThreshold("i
 SettingT<GameSettingCollection> IngredientItem::iIngredientAlchemyUses("iIngredientAlchemyUses", 0);
 SettingT<GameSettingCollection> IngredientItem::iIngredientWortcraftUses("iIngredientWortcraftUses", 0);
 SettingT<GameSettingCollection> fDefaultIngredientSkillUseModifier("fDefaultIngredientSkillUseModifier", 1.0f);
+
+IngredientItem::~IngredientItem() {
+    RemoveAllEffects();
+    TESForm::ClearData();
+}
 
 void IngredientItem::InitializeData() {
     data.Initialize();
@@ -31,6 +44,18 @@ void IngredientItem::CopyMagicItemData(MagicItem *apCopy) {
         data = static_cast<IngredientItem *>(apCopy)->data;
 }
 
+bool IngredientItem::GetSkillUsageData(MagicItem::SkillUsageData &arData) const {
+    if (!IsFood()) {
+        arData.pSkill = &ActorValue::QALCHEMY();
+        float scale = fSkillUseModifier;
+        if (scale == -1.0f)
+            scale = fDefaultIngredientSkillUseModifier.uValue.f;
+        arData.fMagnitude = GetCost(0) * scale;
+        return true;
+    }
+    return false;
+}
+
 void IngredientItem::SetIngredientEffectLearned(unsigned int aiEffectIndex) {
     gamedata.usKnownEffectFlags |= 1 << aiEffectIndex;
     AddChange(-2147483648);
@@ -41,6 +66,32 @@ void IngredientItem::LearnAllIngredientEffects() {
         gamedata.usKnownEffectFlags |= 1 << i;
         AddChange(-2147483648);
     }
+}
+
+unsigned int IngredientItem::LearnNextIngredientEffect() {
+    unsigned int inext = 0xFFFFFFFF;
+    unsigned int index = 0;
+    for (; index < 4; ++index) {
+        if (!GetIngredientEffectLearned(index))
+            break;
+    }
+    if (index < 4) {
+        SetIngredientEffectLearned(index);
+        inext = index;
+    }
+    return inext;
+}
+
+unsigned int IngredientItem::AddIngredientUse(unsigned short asUses) {
+    unsigned int uilearnedEffect = -1;
+    gamedata.usPlayerUses += asUses;
+    int ithresholdExcess = gamedata.usPlayerUses - iIngredientUseEffectThreshold.uValue.i;
+    if (ithresholdExcess >= 0) {
+        uilearnedEffect = LearnNextIngredientEffect();
+        gamedata.usPlayerUses = ithresholdExcess;
+    }
+    AddChange(-2147483648);
+    return uilearnedEffect;
 }
 
 namespace {
@@ -54,6 +105,26 @@ BSContainer::ForEachResult ItemPairSaver::operator()(unsigned __int64 aiVal) {
 }
 
 }  // namespace
+
+void IngredientItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    TESForm::SaveGame(apSaveGameBuffer);
+    if (apSaveGameBuffer->GetChangeFlags().CheckFlags(0x80000000))
+        apSaveGameBuffer->SaveDataEndian(&gamedata, 4, 1, 0);
+}
+
+void IngredientItem::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    TESForm::LoadGame(apLoadGameBuffer);
+    if (apLoadGameBuffer->GetChangeFlags().CheckFlags(0x80000000))
+        apLoadGameBuffer->LoadDataEndian(&gamedata, 4, 1);
+}
+
+void IngredientItem::Revert(BGSLoadFormBuffer *apLoadGameBuffer) {
+    TESForm::Revert(apLoadGameBuffer);
+    if (apLoadGameBuffer->GetOldChangeFlags().CheckFlags(0x80000000)) {
+        gamedata.usKnownEffectFlags = 0;
+        gamedata.usPlayerUses = 0;
+    }
+}
 
 float IngredientItem::GetSkillUseModifier() {
     if (fSkillUseModifier == -1.0f)

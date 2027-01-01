@@ -447,63 +447,6 @@ void PipboyMenu_PreDisplay(PipboyMenuView* menu)
 }
 }   // namespace f4m_140b93c10
 
-// @f4 0x140b93d20
-// PipboyMenu::MapCodeObjectFunctions   pipboymenu.cpp:336
-namespace f4m_140b93d30 {
-class SWFToCodeFunctionHandler {
-public:
-    void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(const char* name, unsigned id);
-};
-
-class PipboyMenu : public SWFToCodeFunctionHandler {
-public:
-    void PipboyMenu_MapCodeObjectFunctions();
-};
-
-void PipboyMenu::PipboyMenu_MapCodeObjectFunctions()
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("PlaySound", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("PlaySmallTransition", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("PopulatePipboyInfoObj", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onNewPage", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onNewTab", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("toggleMovementToDirectional", 40);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("UseStimpak", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("UseRadaway", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ShowPerksMenu", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("PlayPerkSound", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("StopPerkSound", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onPerksTabOpen", 10);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onPerksTabClose", 11);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("SelectItem", 12);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onInvItemSelection", 13);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("updateItem3D", 14);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("SetQuickkey", 15);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ItemDrop", 16);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("SortItemList", 17);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ExamineItem", 18);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onComponentViewToggle", 19);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ToggleComponentFavorite", 20);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onShowHotKeys", 39);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onQuestSelection", 22);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("SetQuestActive", 21);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ShowQuestOnMap", 23);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ShowWorkshopOnMap", 24);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("RegisterMap", 25);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("UnregisterMap", 26);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("FastTravel", 29);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("HasSetPlayerMarkerRequest", 32);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("SetPlayerMarker", 33);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ClearPlayerMarker", 34);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onSwitchBetweenWorldLocalMap", 35);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("CenterMarkerRequest", 36);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("onModalOpen", 37);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("CheckHardcoreModeFastTravel", 30);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("RefreshMapMarkers", 31);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction("ToggleRadioStationActiveStatus", 38);
-}
-}   // namespace f4m_140b93d30
-
 // @f4 0x140b94e00
 // PipboyMenu::RefreshMapMarkers   pipboymenu.cpp:1403
 namespace f4m_140b94e10 {
@@ -1036,29 +979,6 @@ bool PipboyMenu_OnButtonEventRelease(char* arg0, char* arg1)
     return true;
 }
 }   // namespace f4m_140b95530
-
-// @f4 0x140b955e0
-// PipboyMenu::ProcessEvent   pipboymenu.cpp:852
-namespace f4m_140b955f0 {
-extern void* DAT_1459da218;
-void PlayerControls_DoAction(void* dispatcher, int command, int argument);
-
-class PipboyMenu  // src: RTTI
-{
-public:
-    int PipboyMenu_ProcessEvent(const bool& state);
-};
-
-int PipboyMenu::PipboyMenu_ProcessEvent(const bool& state)
-{
-    if (state) {
-        PlayerControls_DoAction(DAT_1459da218, 53, 2);
-    } else {
-        PlayerControls_DoAction(DAT_1459da218, 70, 2);
-    }
-    return 0;
-}
-}   // namespace f4m_140b955f0
 
 // @f4 0x140b95610
 // PipboyMenu::ProcessEvent   pipboymenu.cpp:872
@@ -1890,66 +1810,6 @@ void PipboyMenu::OnEnterPage(unsigned int aPage)
     }
 }
 }   // namespace f4m_140b95ca0
-
-// @f4 0x140b95f50
-// PipboyMenu::RemoveAllDataListeners   pipboymenu.cpp:1359
-namespace f4m_140b95f60 {
-// The manager the slots are registered with (a global pointer); PipboyDataManager_UnregisterSink hands a slot to its list for an index
-// below 11.
-struct SlotManager;
-
-extern SlotManager* DAT_1458d0af0;
-
-// A registered slot of three pointers.
-struct Slot
-{
-	void* m_first;   // 00
-	void* m_second;  // 08
-	void* m_third;   // 10
-};
-
-void PipboyDataManager_UnregisterSink(SlotManager* a_manager, Slot* a_slot, int a_index);
-
-// An object with ten slots: indices 0 to 6 at +0x110 to +0x1c0, index 8 at +0x220 and 9 at +0x240.
-struct SlotOwner
-{
-	uint64_t unk000, unk008, unk010, unk018, unk020, unk028, unk030, unk038;  // 000-03F
-	uint64_t unk040, unk048, unk050, unk058, unk060, unk068, unk070, unk078;  // 040-07F
-	uint64_t unk080, unk088, unk090, unk098, unk0A0, unk0A8, unk0B0, unk0B8;  // 080-0BF
-	uint64_t unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;  // 0C0-0FF
-	uint64_t unk100, unk108;                                                  // 100-10F
-	Slot     m_slot0;   // 110
-	uint64_t unk128;    // 128
-	Slot     m_slot1;   // 130
-	Slot     m_slot2;   // 148
-	Slot     m_slot3;   // 160
-	Slot     m_slot4;   // 178
-	Slot     m_slot5;   // 190
-	Slot     m_slot6;   // 1A8
-	Slot     m_slot7;   // 1C0
-	uint64_t unk1D8, unk1E0, unk1E8, unk1F0, unk1F8, unk200, unk208, unk210, unk218;  // 1D8-21F
-	Slot     m_slot8;   // 220
-	uint64_t unk238;    // 238
-	Slot     m_slot9;   // 240
-
-	void PipboyMenu_RemoveAllDataListeners();
-};
-
-// Registers the ten slots with the manager, 8 before 7.
-void SlotOwner::PipboyMenu_RemoveAllDataListeners()
-{
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot0, 0);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot1, 1);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot2, 2);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot3, 3);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot4, 4);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot5, 5);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot6, 6);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot8, 8);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot7, 7);
-	PipboyDataManager_UnregisterSink(DAT_1458d0af0, &m_slot9, 9);
-}
-}   // namespace f4m_140b95f60
 
 // @f4 0x140b960e0
 // `anonymous namespace'::ProcessTutorialEvent   pipboymenu.cpp:153

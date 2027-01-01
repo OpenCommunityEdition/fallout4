@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkphysicssystem.h"
 #include "bshavok/bhkworld.h"
@@ -6,9 +7,19 @@
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotion.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertiesid.h"
+#include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+
+#undef BS_FILE
+#define BS_FILE "bhkNPCollisionObject.cpp"
 
 bhkNPCollisionObject::bhkNPCollisionObject(unsigned int auiSystemBodyIdx, bhkPhysicsSystem &arSystem) : spSystem(&arSystem),
                                            uiSystemBodyIdx(auiSystemBodyIdx) {
@@ -41,18 +52,60 @@ void bhkNPCollisionObject::CopyMembers(bhkNPCollisionObject *apDest, NiCloningPr
 }
 
 void bhkNPCollisionObject::RemoveFromWorld() {
+    BSASSERT(525, spSystem != 0, "Bad (nullptr) system found in collision object.");
     if (spSystem)
         spSystem->RemoveFromWorld();
+}
+
+hknpBodyId bhkNPCollisionObject::GetBodyId() const {
+    return spSystem ? spSystem->GetBodyId(uiSystemBodyIdx) : hknpBodyId(hknpBodyId::INVALID);
 }
 
 bhkNPCollisionObject *bhkNPCollisionObject::Getbhk(const hknpBody &arBody) {
     return reinterpret_cast<bhkNPCollisionObject *>(arBody.m_userData);
 }
 
+bhkNPCollisionObject *bhkNPCollisionObject::Getbhk(const hknpBSWorld *apWorld, const hknpBodyId &aBodyId) {
+    if (!apWorld || aBodyId.value() == 0x7FFFFFFF)
+        return 0;
+    return reinterpret_cast<bhkNPCollisionObject *>(const_cast<hknpBSWorld *>(apWorld)->getBody(aBodyId).m_userData);
+}
+
 bhkNPCollisionObject *bhkNPCollisionObject::GetbhkNPCollisionObject(NiAVObject *apObj) {
     if (apObj && apObj->GetCollisionObject())
         return apObj->GetCollisionObject()->IsbhkNPCollisionObject();
     return 0;
+}
+
+bool bhkNPCollisionObject::GetCenterOfMassInWorld(hkVector4f &arCenterOfMass) const {
+    bool bResult = false;
+    if (spSystem->getWorld()) {
+        bhkPhysicsSystem *pSystem = spSystem;
+        const hknpMotion &motion = const_cast<hknpBSWorld *>(pSystem->getWorld())->getMotion(GetBody()->m_motionId);
+        arCenterOfMass = motion.getCenterOfMassInWorld();
+        bResult = true;
+    }
+    return bResult;
+}
+
+bool bhkNPCollisionObject::IsCompoundBody() const {
+    bool compoundBody = false;
+    if (spSystem) {
+        if (spSystem->getWorld() && GetBody()) {
+            const hknpBody *pbody = GetBody();
+            compoundBody = pbody->m_nextAttachedBodyId != pbody->m_id && pbody->m_nextAttachedBodyId.isValid();
+        } else {
+            hknpMotionId motionId = spSystem->GetBodyCinfo(uiSystemBodyIdx).m_motionId;
+            if (motionId.isValid()) {
+                unsigned int numBodies = spSystem->GetNumBodies();
+                for (unsigned int ui = 0; ui < numBodies && !compoundBody; ++ui) {
+                    if (ui != uiSystemBodyIdx)
+                        compoundBody = spSystem->GetBodyCinfo(ui).m_motionId == motionId;
+                }
+            }
+        }
+    }
+    return compoundBody;
 }
 
 const hknpShape *bhkNPCollisionObject::GetShape() const {
@@ -62,12 +115,14 @@ const hknpShape *bhkNPCollisionObject::GetShape() const {
 }
 
 const hknpBSWorld *bhkNPCollisionObject::GetWorld() const {
+    BSASSERT(1004, spSystem != 0, "");
     if (spSystem)
         return spSystem->getWorld();
     return 0;
 }
 
 hknpBSWorld *bhkNPCollisionObject::AccessWorld() const {
+    BSASSERT(1011, spSystem != 0, "");
     if (spSystem)
         return spSystem->accessWorld();
     return 0;

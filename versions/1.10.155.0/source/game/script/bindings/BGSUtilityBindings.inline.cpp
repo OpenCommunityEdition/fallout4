@@ -13,7 +13,9 @@
 #include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/script/bindings/bgsutilitybindings.local.h"
 #ifdef BETAVERSION
+#include "bscore/bstsingleton.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -73,3 +75,10 @@ template bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, BSFix
 template bool BSScript::NativeFunction3<BSScript::StaticFunctionTag, void, BSFixedString const &, BSFixedString const &, BSScript::ArrayWrapper<BSScript::Variable>>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
 template bool BSScript::NativeFunction3<BSScript::StaticFunctionTag, bool, BSFixedString const &, BSFixedString const &, BSScript::ArrayWrapper<BSScript::Variable>>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
 template bool BSScript::NativeFunction5<BSScript::StaticFunctionTag, void, BSFixedString const &, BSFixedString const &, BSFixedString const &, BSFixedString const &, BSFixedString const &>::MarshallAndDispatch(BSScript::Variable &, BSScript::Internal::VirtualMachine &, unsigned int, BSScript::Variable &, BSScript::StackFrame const &) const;
+
+#ifdef BETAVERSION
+template BSTSingletonImplicit<GameScript::CellFootprintCapture>::BSTSingletonImplicit();
+template BSTSingletonImplicit<GameScript::FrameRateCapture>::BSTSingletonImplicit();
+template BSTSingletonImplicit<GameScript::CellFootprintCapture>::~BSTSingletonImplicit();
+template BSTSingletonImplicit<GameScript::FrameRateCapture>::~BSTSingletonImplicit();
+#endif

@@ -1,3 +1,4 @@
+#include "bscore/bscrc32.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"
@@ -15,4 +16,11 @@ PathingRequestFlee &PathingRequestFlee::operator=(const PathingRequestFlee &aReq
 void PathingRequestFlee::CopyTo(BSPathingRequest *apDest) const {
     BSPathingRequest::CopyTo(apDest);
     static_cast<PathingRequestFlee *>(apDest)->fMinFleeDistance = fMinFleeDistance;
+}
+
+unsigned int PathingRequestFlee::GetClassType() {
+    static unsigned int icrc = 0;
+    if (!icrc)
+        BSCRC32::GenerateCRC(icrc, "PathingRequestFlee", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }

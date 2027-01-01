@@ -216,36 +216,6 @@ float Calendar_GetHoursPassedExact(Owner* self)
 }
 }   // namespace f4m_140d1dba0
 
-// @f4 0x140d1dbd0
-// Calendar::GetDayOfTheWeek   calendar.cpp:337
-namespace f4m_140d1dbe0 {
-extern float DAT_142c48d60;
-
-struct Value
-{
-    uint8_t unknown000[0x30];
-    float field030;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x28];
-    Value* value;
-};
-
-uint32_t Calendar_GetDayOfTheWeek(const Object* object)
-{
-    float value;
-    Value* data = object->value;
-    if (data != NULL)
-        value = data->field030;
-    else
-        value = DAT_142c48d60;
-    int64_t index = static_cast<int64_t>(value);
-    return static_cast<uint32_t>(index) % 7;
-}
-}   // namespace f4m_140d1dbe0
-
 // @f4 0x140d1dc20
 // Calendar::GetDayOfWeekString   calendar.cpp:343
 namespace f4m_140d1dc30 {
@@ -379,31 +349,6 @@ int Calendar::ComputeDaysbetween(int aiday, int aimonth, int aiyear) const
 	return result;
 }
 }   // namespace f4m_140d1e3b0
-
-// @f4 0x140d1e550
-// Calendar::GetOrdinalSuffix   calendar.cpp:141
-namespace f4m_140d1e560 {
-extern "C" void* DAT_1436da9f0;
-extern "C" void* DAT_1436daa08;
-extern "C" void* DAT_1436daa20;
-extern "C" void* DAT_1436daa38;
-
-// Maps the value's tens/units digits to a table.
-extern "C" void* Calendar_GetOrdinalSuffix(void* unused, int8_t value)
-{
-    switch (value % 10)
-    {
-    case 1:
-        return (value % 100 == 11) ? DAT_1436daa38 : DAT_1436da9f0;
-    case 2:
-        return (value % 100 == 12) ? DAT_1436daa38 : DAT_1436daa08;
-    case 3:
-        return (value % 100 == 13) ? DAT_1436daa38 : DAT_1436daa20;
-    default:
-        return DAT_1436daa38;
-    }
-}
-}   // namespace f4m_140d1e560
 
 // @f4 0x140d1e610
 // DaysPassed::`anonymous namespace'::QEventSource   calendar.cpp:28

@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "shared/formcomponents/tesform.h"
@@ -7,6 +8,8 @@
 #include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\Havok\\TESTrapListener.cpp"
 namespace ActiveTriggers { extern __declspec(thread) TESObjectREFR *pIgnoreTriggerExitRefr; }
 
 SettingT<INISettingCollection> fTrapHitEventDelayMS("fTrapHitEventDelayMS:Havok", 500.0f);
@@ -40,6 +43,8 @@ hknpBSSpecificBodiesCollector::~hknpBSSpecificBodiesCollector() {}
 namespace ActiveTriggers {
 
 void IgnoreActiveTriggerDeletion(TESObjectREFR *apRefr) {
+    BSASSERT(637, !pIgnoreTriggerExitRefr || !apRefr,
+        "pIgnoreTriggerExitRefr should be reset to nullptr before being assigned a non-nullptr value");
     pIgnoreTriggerExitRefr = apRefr;
 }
 

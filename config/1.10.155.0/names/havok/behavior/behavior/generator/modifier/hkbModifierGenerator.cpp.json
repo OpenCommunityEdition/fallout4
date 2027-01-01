@@ -24,8 +24,6 @@
 "?hkbModifierGenerator_updateSync@f4m_141eefd70@@YAXPEAUObject3@1@PEAUObject@1@@Z": "?updateSync@hkbModifierGenerator@@UEAAXAEBVhkbContext@@@Z",
 "?hkbNode_ctor@f4m_141eef6c0@@YAXPEAXH@Z": "??0hkbNode@@QEAA@W4hkbNodeType@@@Z",
 "?imp_TlsGetValue@f4m_141eefd70@@3P6APEAXH@ZEA": "__imp_TlsGetValue",
-"?setGenerator@hkbModifierGenerator@f4m_141ef0030@@QEAAXPEAVhkbGenerator@2@@Z": "?setGenerator@hkbModifierGenerator@@QEAAXPEAVhkbGenerator@@@Z",
-"?setModifier@hkbModifierGenerator@f4m_141eeffa0@@QEAAXPEAVhkbModifier@2@@Z": "?setModifier@hkbModifierGenerator@@QEAAXPEAVhkbModifier@@@Z",
 "DAT_142c630d0": "??_C@_02DNLMNFDE@Et?$AA@",
 "DAT_142dc2218": "??_7hkbGenerator@@6B@",
 "DAT_142e9ff28": "??_7hkbModifierGenerator@@6B@",

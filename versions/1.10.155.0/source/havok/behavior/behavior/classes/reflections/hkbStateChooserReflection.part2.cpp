@@ -5,51 +5,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141ddf8a0
-// finishLoadedObjecthkbStateChooserWrapper   hkbstatechooserreflection.cpp:96
-namespace f4m_141ddf8b0 {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
-
-extern uint8_t DAT_142e47a10;
-
-void finishLoadedObjecthkbStateChooserWrapper_f(void* p)
-{
-    if (p != nullptr)
-    {
-        *(void**)p = &DAT_142e47a10;
-    }
-}
-}   // namespace f4m_141ddf8b0
-
-// @f4 0x141ddf8c0
-// cleanupLoadedObjecthkbStateChooserWrapper   hkbstatechooserreflection.cpp:102
-namespace f4m_141ddf8d0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthkbStateChooserWrapper_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141ddf8d0
-
-// @f4 0x141ddf8d0
-// getVtablehkbStateChooserWrapper   hkbstatechooserreflection.cpp:106
-namespace f4m_141ddf8e0 {
-extern unsigned char DAT_142e47a10[];
-
-void* getVtablehkbStateChooserWrapper_f()
-{
-    return DAT_142e47a10;
-}
-}   // namespace f4m_141ddf8e0
-
 // @f4 0x141ddf910
 // hkbStateChooserWrapper::~hkbStateChooserWrapper   hkbstatechooser.h:56
 namespace f4m_141ddf920 {
@@ -130,57 +85,3 @@ void hkbStateChooserWrapper_selectCustomId(Object* apArg1)
     apArg1->m10->vf4();
 }
 }   // namespace f4m_141ddfb10
-
-// @f4 0x142af97b0
-// `dynamic initializer for 'hkbStateChooserClass''   hkbstatechooserreflection.cpp:54
-namespace f4m_142af97c0 {
-extern unsigned char hkReferencedObjectClass_f[];
-extern unsigned char hkbStateChooserClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
-
-void init_hkbStateChooserClass()
-{
-    hkClass_ctor(hkbStateChooserClass_f, "hkbStateChooser", hkReferencedObjectClass_f, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-}
-}   // namespace f4m_142af97c0
-
-// @f4 0x142af9810
-// `dynamic initializer for 'hkbStateChooserWrapperClass''   hkbstatechooserreflection.cpp:86
-namespace f4m_142af9820 {
-extern unsigned char hkbStateChooserWrapper_Members[];
-extern unsigned char hkbCustomIdSelectorClass[];
-extern unsigned char hkbStateChooserWrapperClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkbStateChooserWrapperClass()
-{
-    hkClass_ctor(hkbStateChooserWrapperClass_f, "hkbStateChooserWrapper", hkbCustomIdSelectorClass, 24, 0, 0, 0, 0, hkbStateChooserWrapper_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142af9820
-
-// @f4 0x142af9880
-// `dynamic initializer for 'hkbStateChooserWrapperTypeInfo''   hkbstatechooserreflection.cpp:128
-namespace f4m_142af9890 {
-extern const char* hkbStateChooserWrapperTypeInfo_f;
-extern const char* DAT_146565968;
-extern void* DAT_146565970;
-extern void* DAT_146565978;
-extern void* DAT_146565980;
-extern unsigned __int64 DAT_146565988;
-void* getVtablehkbStateChooserWrapper_f();
-void finishLoadedObjecthkbStateChooserWrapper_f(void* apObject);
-void cleanupLoadedObjecthkbStateChooserWrapper_f(void* apObject);
-
-void init_hkbStateChooserWrapperTypeInfo()
-{
-	void* pType = getVtablehkbStateChooserWrapper_f();
-	hkbStateChooserWrapperTypeInfo_f = "hkbStateChooserWrapper";
-	DAT_146565968 = "!hkbStateChooserWrapper";
-	DAT_146565970 = finishLoadedObjecthkbStateChooserWrapper_f;
-	DAT_146565978 = cleanupLoadedObjecthkbStateChooserWrapper_f;
-	DAT_146565980 = pType;
-	DAT_146565988 = 0x18;
-}
-}   // namespace f4m_142af9890

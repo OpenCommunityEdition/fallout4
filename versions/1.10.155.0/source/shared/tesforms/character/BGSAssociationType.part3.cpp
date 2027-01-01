@@ -82,56 +82,6 @@ void BGSAssociationType::BGSAssociationType_dtor()
 }
 }   // namespace f4m_14055b080
 
-// @f4 0x14055b0d0
-// BGSAssociationType::InitializeData   bgsassociationtype.cpp:40
-namespace f4m_14055b0e0 {
-// src: RTTI (BGSAssociationType vtable, slot 7 = TESForm::InitializeData, as bound for TESWeather). Clears the flags
-// and resets the four association titles (parent/child x male/female) to empty case-sensitive strings.
-
-class BSFixedStringCS;
-BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS* string, const char* text) throw();          // BSFixedStringCS(const char*) constructor, returns the string
-void BSFixedStringCS_dtor(BSFixedStringCS* string) throw();                                 // ~BSFixedStringCS
-BSFixedStringCS* BSFixedStringCS_op_assign(BSFixedStringCS* string, const BSFixedStringCS& rhs) throw(); // operator=
-
-class BSFixedStringCS
-{
-public:
-    BSFixedStringCS() {}
-    ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
-    BSFixedStringCS& operator=(const BSFixedStringCS& rhs) { BSFixedStringCS_op_assign(this, rhs); return *this; }
-
-    void* data;
-};
-
-class BGSAssociationType
-{
-public:
-    virtual ~BGSAssociationType();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-
-    char unk08[0x20 - 0x08];
-    BSFixedStringCS associationTitles[2][2];   // 20
-    uint32_t flags;                            // 40
-};
-
-void BGSAssociationType::InitializeData()
-{
-    flags = 0;
-    for (int i = 0; i < 2; i++)
-        for (int j = 0; j < 2; j++)
-        {
-            BSFixedStringCS empty;
-            associationTitles[i][j] = *BSFixedStringCS_ctor_2(&empty, 0);
-        }
-}
-}   // namespace f4m_14055b0e0
-
 // @f4 0x14055b150
 // BGSAssociationType::Load   bgsassociationtype.cpp:55
 namespace f4m_14055b160 {

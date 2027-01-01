@@ -7,6 +7,7 @@ namespace BSAudioMonitor { class __declspec(dllexport) Request; }
 class __declspec(dllexport) BSAudio;
 class __declspec(dllexport) BSXAudio2GameSound;
 
+#include <windows.h>
 #include "bsaudio/bsaudio.h"
 #include "bsaudio/bsireverbtype.h"
 #include "bsaudio/xaudio2/bsxaudio2audio.h"
@@ -20,12 +21,21 @@ class __declspec(dllexport) BSXAudio2GameSound;
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bststatichashmap.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "sdk/directx/include/xapobase.h"
 #include "sdk/directx/include/xaudio2.h"
+#include "sdk/directx/include/xaudio2fx.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::ConstructItems<XAUDIO2_SEND_DESCRIPTOR const &>(unsigned int, unsigned int, XAUDIO2_SEND_DESCRIPTOR const &);
 template void BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::ConstructItems<XAudio2Monitor const &>(unsigned int, unsigned int, XAudio2Monitor const &);
@@ -65,6 +75,7 @@ template unsigned int BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>:
 template unsigned int BSTArray<XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::AddUninitialized();
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage>, 8>::Allocate(unsigned int) const;
+template struct Emit<HINSTANCE__ * (*)(const char *), &BSLoadLibrary>;
 template void BSTArray<XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::Clear(bool);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSAudio> const *, 4, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, IBSTCreator<BSAudio> const *const &);
@@ -78,6 +89,7 @@ template void BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::MoveIte
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<BSAudio>, 4, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<BSAudio> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSAudio> const *, 4, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::RemoveFast(unsigned int, unsigned int);
+template struct Emit<void (*)(const XAUDIO2FX_REVERB_I3DL2_PARAMETERS *, XAUDIO2FX_REVERB_PARAMETERS *), &ReverbConvertI3DL2ToNative>;
 template bool BSTArray<XAUDIO2_SEND_DESCRIPTOR, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template void BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::SetAt(unsigned int, XAudio2Monitor const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<BSAudio> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSAudio> const *, 4, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<BSAudio> const *>>>::SetAt(BSFixedString const &, IBSTCreator<BSAudio> const *const &);
@@ -86,5 +98,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreat
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSAudio> const *, 4, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<BSAudio> const *>::SetValue(IBSTCreator<BSAudio> const *const &);
 template void BSTScatterTableEntry<BSFixedString, IBSTCreator<BSAudio> const *, ::BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<BSAudio> const *const &);
+template struct Emit<long (*)(IXAudio2 **, unsigned int, XAUDIO2_WINDOWS_PROCESSOR_SPECIFIER), &XAudio2Create>;
+template struct Emit<long (*)(IUnknown **, unsigned int), &XAudio2CreateReverb>;
 template BSTArrayIterator<XAudio2Monitor> BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::begin();
 template BSTArrayIterator<XAudio2Monitor> BSTArray<XAudio2Monitor, BSTSmallArrayHeapAllocator<128>>::end();

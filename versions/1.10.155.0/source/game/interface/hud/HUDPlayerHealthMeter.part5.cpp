@@ -367,53 +367,6 @@ bool HUDPlayerHealthMeter_140a81980::HUDPlayerHealthMeter_CanBeVisible()
 }
 }   // namespace f4m_140a81980
 
-// @f4 0x140a81a00
-// HUDPlayerHealthMeter::SetPercent   hudplayerhealthmeter.cpp:102
-namespace f4m_140a81a10 {
-struct HealthMeterValues_140a81a10 {
-    char unknown[0xd8];
-    void* values;
-};
-
-struct HUDPlayerHealthMeter {
-    char unknown[0x320];
-    float additionalHealthPercent;
-
-    void HUDPlayerHealthMeter_SetPercent(bool forceVisible);
-};
-
-float UIUtils_GetPlayerHPGain();
-HealthMeterValues_140a81a10* BSTSingletonImplicit_QInstance();
-float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
-void HUDMeter_SetPercent(HUDPlayerHealthMeter* meter, bool visible);
-void HUDMeterBase_SetBackgroundPercent(HUDPlayerHealthMeter* meter, float percent);
-
-void HUDPlayerHealthMeter::HUDPlayerHealthMeter_SetPercent(bool forceVisible)
-{
-    float percent = UIUtils_GetPlayerHPGain() * 100.0f;
-    if (percent > 100.0f)
-        percent = 100.0f;
-    else if (!(percent >= 0.0f))
-        percent = 0.0f;
-
-    bool visible = forceVisible;
-    if (!visible && !(percent > 0.0f))
-    {
-        if (!(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_QInstance()->values) >= 100.0f))
-            visible = true;
-    }
-    else
-        visible = true;
-    HUDMeter_SetPercent(this, visible);
-
-    if (visible)
-    {
-        percent += additionalHealthPercent;
-        HUDMeterBase_SetBackgroundPercent(this, percent > 100.0f ? 100.0f : percent);
-    }
-}
-}   // namespace f4m_140a81a10
-
 // @f4 0x140a82a30
 // HUDPlayerHealthMeter::~HUDPlayerHealthMeter
 namespace f4m_140a82a40 {

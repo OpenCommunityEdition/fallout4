@@ -9,34 +9,6 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-// @f4 0x141ec20f0
-// hclSimClothData::addAction   hclsimclothdata.cpp:138
-namespace f4m_141ec2100 {
-// src: reasoned hclSimClothData::addAction
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-class hkArrayUtil { public: static void _reserveMore(hkMemoryAllocator& a, void* arr, int elemSize); };
-struct hclAction { void* vt; union { unsigned int flagsAndSize; struct { unsigned short memSize; short refCount; }; }; };
-struct hkPtrArr { hclAction** m_data; int m_size; int m_capAndFlags; };
-struct hclSimClothData { char pad[0xe8]; hkPtrArr m_actions; void addAction(hclAction const* action); };
-void hclSimClothData::addAction(hclAction const* action)
-{
-  hclAction* a = const_cast<hclAction*>(action);
-  if (a->refCount != 0) {
-    long old, nw;
-    do {
-      old = *(long*)&a->flagsAndSize;
-      nw = (((old + 1) ^ old) & 0xffff) ^ old;
-    } while (_InterlockedCompareExchange((long*)&a->flagsAndSize, nw, old) != old);
-  }
-  hkPtrArr* arr = &m_actions;
-  if (arr->m_size == (arr->m_capAndFlags & 0x3fffffff))
-    hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
-  arr->m_data[arr->m_size] = a;
-  arr->m_size++;
-}
-}   // namespace f4m_141ec2100
-
 // @f4 0x141ec26c0
 // hclSimClothData::LandscapeCollisionData::LandscapeCollisionData   hclsimclothdata.cpp:58
 namespace f4m_141ec26d0 {

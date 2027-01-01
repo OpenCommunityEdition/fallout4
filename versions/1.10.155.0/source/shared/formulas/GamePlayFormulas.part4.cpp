@@ -88,48 +88,6 @@ float GetActorRunSpeed(ActorValueOwner* apActor, float afEquippedWeight, bool ab
 }
 }   // namespace f4m_140663cd0
 
-// @f4 0x140663f30
-// GamePlayFormulas::GetRepairedCondition   gameplayformulas.cpp:780
-namespace f4m_140663f40 {
-extern float DAT_14372b190;
-extern float DAT_14372b1a8;
-extern float DAT_14372b1f0;
-extern float DAT_14372b1c0;
-extern float DAT_14372b1d8;
-
-static inline float RoundHalfUp(float f)
-{
-    int i = (int)f;
-    return (float)(i + ((f - (float)i) >= 0.5f ? 1 : 0));
-}
-
-namespace GamePlayFormulas { float GetRepairedCondition(int, float, float, int*); }
-
-// src: PC_PDB_2019 0x140663f40
-float GamePlayFormulas::GetRepairedCondition(int aiRepairSkill, float afCondition1, float afCondition2, int* apiMinSkillNeeded)
-{
-    float fSkill = (float)aiRepairSkill;
-    afCondition2 = afCondition2 * 0.1f;
-    afCondition1 = afCondition1 * 0.1f;
-    float skillBonus = (DAT_14372b1a8 - DAT_14372b190) * fSkill * 0.01f;
-    float lo = !(afCondition1 >= afCondition2) ? afCondition1 : afCondition2;
-    lo = lo * DAT_14372b1c0;
-    float range = DAT_14372b1f0 - DAT_14372b1d8;
-    float cap = range * fSkill * 0.01f + DAT_14372b1d8;
-    float hi = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
-    float result = DAT_14372b190 + hi + skillBonus + lo;
-    if (result >= cap)
-        result = cap;
-    if (apiMinSkillNeeded) {
-        int hh = (int)RoundHalfUp(hi * 100.0f);
-        int rr = (int)RoundHalfUp(result * 100.0f);
-        if (rr <= hh)
-            *apiMinSkillNeeded = (int)((hi + 0.1f - DAT_14372b1d8) * 100.0f / range);
-    }
-    return result * 10.0f;
-}
-}   // namespace f4m_140663f40
-
 // @f4 0x140664170
 // GamePlayFormulas::CalculatePotionDurationMagnitude   gameplayformulas.cpp:850
 namespace f4m_140664180 {
@@ -192,22 +150,6 @@ void GamePlayFormulas_CalculatePotionDurationMagnitude(float& magnitude, float& 
 }
 }   // namespace f4m_140664180
 
-// @f4 0x1406647e0
-// GamePlayFormulas::CanPickLockGateCheck   gameplayformulas.cpp:1314
-namespace f4m_1406647f0 {
-extern float DAT_142c4b1f0;
-extern void* pPlayer;
-
-void BGSEntryPoint_HandleEntryPoint(uint32_t id, void* context, float* value);
-
-bool GamePlayFormulas_CanPickLockGateCheck(uint32_t threshold)
-{
-    float value = DAT_142c4b1f0;
-    BGSEntryPoint_HandleEntryPoint(0x3e, pPlayer, &value);
-    return value >= (float)(int)threshold;
-}
-}   // namespace f4m_1406647f0
-
 // @f4 0x1406648c0
 // GamePlayFormulas::GetHackingWordLength   gameplayformulas.cpp:1347
 namespace f4m_1406648d0 {
@@ -218,21 +160,6 @@ unsigned int GetClampedSlot(unsigned int index, bool flag)
     return slot > 12 ? 12 : slot;
 }
 }   // namespace f4m_1406648d0
-
-// @f4 0x1406648e0
-// GamePlayFormulas::CanHackGateCheck   gameplayformulas.cpp:1364
-namespace f4m_1406648f0 {
-extern "C" void BGSEntryPoint_HandleEntryPoint(int id, void* param, float* out);
-extern "C" float DAT_142c4b1f0;
-extern "C" void* pPlayer;
-
-extern "C" bool GamePlayFormulas_CanHackGateCheck(int value)
-{
-    float result = DAT_142c4b1f0;
-    BGSEntryPoint_HandleEntryPoint(0x62, pPlayer, &result);
-    return result >= static_cast<float>(value);
-}
-}   // namespace f4m_1406648f0
 
 // @f4 0x1406649e0
 // GamePlayFormulas::CalculateItemValue   gameplayformulas.cpp:1675

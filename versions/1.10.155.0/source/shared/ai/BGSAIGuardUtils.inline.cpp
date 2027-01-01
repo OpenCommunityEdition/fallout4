@@ -31,4 +31,5 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template struct Emit<short (*)(short, short), &BSMAX>;
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (ActorKnowledge::*)() const, &ActorKnowledge::QTarget>;

@@ -17,15 +17,14 @@ class __declspec(dllexport) SpellItem;
 class __declspec(dllexport) TESNPC;
 class __declspec(dllexport) TESQuest;
 class __declspec(dllexport) DialogueCameraState;
-class __declspec(dllexport) Sky;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) IAnimationGraphManagerHolder;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) CombatGroup;
 class __declspec(dllexport) BGSNote;
 class __declspec(dllexport) ProcessLists;
+class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) TESFaction;
-class __declspec(dllexport) TESWaterSystem;
 class __declspec(dllexport) ActorPackage;
 class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TrespassPackage;
@@ -39,7 +38,6 @@ class __declspec(dllexport) TESCameraState;
 namespace BGSMod { namespace Template { class __declspec(dllexport) Item; } }
 class __declspec(dllexport) BGSLocation;
 namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
-class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) PipboyManager;
 class __declspec(dllexport) PipboyRadioController;
 class __declspec(dllexport) BGSVisitProceduresCheckGuardWarnTarget;
@@ -48,9 +46,13 @@ class __declspec(dllexport) DetectionState;
 class __declspec(dllexport) TESCustomPackageData;
 class __declspec(dllexport) TESActorBaseData;
 class __declspec(dllexport) ActorValue;
+#ifdef BETAVERSION
+class __declspec(dllexport) TESWaterSystem;
+#endif
 
 #include <functional>
 #include <xtr1common>
+#include "bsmain/setting.h"
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -65,7 +67,6 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstscrapstlallocator.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
-#include "bsdevices/xprefsettings.h"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsattachtechniques.h"
@@ -107,8 +108,8 @@ class __declspec(dllexport) ActorValue;
 #include "game/ai/processlists.h"
 #include "game/interface/pipboymanager.h"
 #include "game/interface/pipboyradiocontroller.h"
-#include "game/magic/referenceeffect.h"
 #include "game/script/bgsgamescriptutils.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
@@ -149,9 +150,10 @@ class __declspec(dllexport) ActorValue;
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesweather.h"
-#include "shared/water/teswater.h"
 #ifdef BETAVERSION
+#include "bsdevices/xprefsettings.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/water/teswater.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -161,7 +163,21 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
-template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const &);
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
+
+// A constructor that is a template, used for an object of the same type, cannot be named in an explicit instantiation.
+template <class Object>
+Object EmitCopy(const Object &aOther) {
+    return aOther;
+}
+
+template BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> EmitCopy<BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount>>(const BSTSmartPointer<TESCameraState, BSTSmartPointerIntrusiveRefCount> &);
 template IPackageDataAIWorldLocationHandle * BSBetaDyncast<IPackageDataAIWorldLocationHandle *, IPackageData *>(IPackageData *);
 template unsigned int Find<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *>, BSTSmallArrayHeapAllocator<104>, TESCameraState *>(BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>> const &, TESCameraState *const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, TESCameraState *> const &);
 template void BGSInventoryList::ForEach<GetItemCountFunctor>(GetItemCountFunctor &) const;
@@ -191,6 +207,7 @@ template bool BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusi
 template bool BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator==(TESCameraState const *) const;
 template bool BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSScript::ObjectTypeInfo const *) const;
 template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount> const & BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::operator[](unsigned int) const;
+template struct EmitConversion<NiPointer<BGSAttackData>, BGSAttackData *>;
 template BSScript::ObjectTypeInfo * BSTSmartPointer<BSScript::ObjectTypeInfo, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BGSAttackData * NiPointer<BGSAttackData>::operator->() const;
 template BSScript::IVirtualMachine & BSTSmartPointer<BSScript::IVirtualMachine, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
@@ -205,6 +222,7 @@ template struct Emit<float (Script::*)(), &Script::GetQuestScriptGetSecondsBuffe
 template bool BSSimpleList<Crime *>::IsEmpty() const;
 template struct Emit<bool (TESObjectREFR::*)() const, &TESObjectREFR::IsInWater>;
 template struct Emit<bool (*)(), &HitData::IsPredictingBaseDamage>;
+template struct Emit<float (*)(float), &NiACos>;
 template void const * BSTSmallArrayHeapAllocator<104>::QBuffer() const;
 template struct Emit<const BGSActionData * (*)(), &TESIdleManager::QCurrentActionData>;
 template struct Emit<BGSBodyPartDefs::LIMB_ENUM (HitData::*)() const, &HitData::QDamageLimb>;
@@ -219,7 +237,12 @@ template void BSTSmartPointerIntrusiveRefCount<BSScript::ObjectTypeInfo>::Releas
 template bool std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Local() const;
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Set(std::_Func_base<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil> *);
 template void std::_Func_class<BSContainer::ForEachResult, BSScript::Object *, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::_Tidy();
+template struct Emit<float (*)(float), &acos>;
+template struct Emit<TESWeather * (Sky::*)() const, &Sky::GetCurrentWeather>;
+template struct Emit<float (Sky::*)() const, &Sky::GetCurrentWeatherPct>;
+template struct Emit<TESWeather * (Sky::*)() const, &Sky::GetLastWeather>;
 
 #ifdef BETAVERSION
 template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<GetItemCountFunctor>(GetItemCountFunctor &) const;
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::QUnique>;
 #endif

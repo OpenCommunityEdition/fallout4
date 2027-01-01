@@ -320,48 +320,6 @@ bool InteractionUtils_GetAllAvailableExitPoints(void* first, void* second, int v
 }
 }   // namespace f4m_14019b2d0
 
-// @f4 0x14019bf80
-// InteractionUtils::InitSDM   bgsinteractionutils.cpp:1458
-namespace f4m_14019bf90 {
-extern float DAT_1436d8d90;
-extern float DAT_1458d4740;
-void BSFurnitureMarkerUtils_InitSDM();
-
-// src: the fFurnitureUprightAngle setting supplies the angle in degrees.
-void InitializeFurnitureAngleAndNames()
-{
-    const float degreesToRadians = 0.01745329252f;
-    DAT_1458d4740 = cosf((DAT_1436d8d90 + 0.001f) * degreesToRadians);
-    BSFurnitureMarkerUtils_InitSDM();
-}
-}   // namespace f4m_14019bf90
-
-// @f4 0x14019bfd0
-// `anonymous namespace'::CalculateUprightAngleCosine   bgsinteractionutils.cpp:107
-namespace f4m_14019bfe0 {
-extern float DAT_1436d8d90;
-extern float DAT_1458d4740;
-
-// src: the fFurnitureUprightAngle setting supplies the angle in degrees.
-void UpdateFurnitureUprightCosine()
-{
-    const float degreesToRadians = 0.01745329252f;
-    DAT_1458d4740 = cosf((DAT_1436d8d90 + 0.001f) * degreesToRadians);
-}
-}   // namespace f4m_14019bfe0
-
-// @f4 0x14019c010
-// `anonymous namespace'::CollectEqualityCheckFunctor   bgsinteractionutils.cpp:115
-namespace f4m_14019c020 {
-void CompareArraysIgnoreOrder();
-
-void CollectEqualityCheckFunctor_f(void)
-{
-    CompareArraysIgnoreOrder();
-    return;
-}
-}   // namespace f4m_14019c020
-
 // @f4 0x14019c020
 // `anonymous namespace'::CollectQualifyingSubgraphsForRaceHelper   bgsinteractionutils.cpp:205
 namespace f4m_14019c030 {
@@ -1338,25 +1296,6 @@ void BSTTupleIDLE_ANIM_ROOTUintArrayScrap::BSScrapArray_dtor_2()
     BSTArrayBase_dtor(this);
 }
 }   // namespace f4m_1401a0430
-
-// @f4 0x1401a04b0
-// BSScrapArray<InteractionUtils::InteractionData>::~BSScrapArray<InteractionUtils::InteractionData>
-namespace f4m_1401a04c0 {
-struct Object
-{
-    uint8_t unknown000[0x18];
-    uint8_t unknown018;
-};
-
-void BSTArray_Clear(Object* object, bool flag);
-void BSTArrayBase_dtor(uint8_t* field);
-
-void BSScrapArray_dtor_4(Object* object)
-{
-    BSTArray_Clear(object, true);
-    BSTArrayBase_dtor(&object->unknown018);
-}
-}   // namespace f4m_1401a04c0
 
 // @f4 0x1401a0940
 // `anonymous namespace'::CollectQualifyingSubgraphsFunctor::~CollectQualifyingSubgraphsFunctor

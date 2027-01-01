@@ -487,38 +487,6 @@ uint64_t * ReadableStringTable_StringEntry_GetString(uint64_t *argument1)
 }
 }   // namespace f4m_14270e340
 
-// @f4 0x14270e3a0
-// BSScript::Internal::ReadableStringTable::StringEntry::SetStringData   bsscriptutilities.cpp:214
-namespace f4m_14270e3b0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned char m8; // +0x8
-};
-
-extern int DAT_1458d4178;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d4170[];
-void* BSFixedString_ctor(void*, void*);
-void BSFixedString_op_assign(void*, void*);
-void* atexit_f(void (*)());
-void QEmptyString_2_destroy_empty();
-
-void ReadableStringTable_StringEntry_SetStringData(Object* apArg1, void* apArg2)
-{
-    apArg1->m0 = apArg2;
-    if ((DAT_1458d4178 & 1) == 0)
-    {
-        DAT_1458d4178 = DAT_1458d4178 | 1;
-        BSFixedString_ctor(DAT_1458d4170, DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-    BSFixedString_op_assign(&apArg1->m8, DAT_1458d4170);
-}
-}   // namespace f4m_14270e3b0
-
 // @f4 0x14270e560
 // BSScript::Internal::ReadableStringTable::GetScrapPageArena   bsscriptutilities.cpp:375
 namespace f4m_14270e570 {
@@ -3241,66 +3209,6 @@ bool BSScript::Internal::WritableTypeTable::WriteStructMap(
 }
 }   // namespace f4m_142710150
 
-// @f4 0x142710270
-// BSScript::Internal::NativeFunctionStub::GetParamCount   bsscriptutilities.cpp:990
-namespace f4m_142710280 {
-// src: RTTI (the class is BSScript::Internal::NativeFunctionStub). Stand-in for
-// that class, which holds a word-sized value at offset 0x38.
-struct NativeFunctionStub {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint16_t unk38;
-};
-
-// Returns the word-sized value at offset 0x38.
-uint16_t Internal_NativeFunctionStub_GetParamCount(NativeFunctionStub* self)
-{
-    return self->unk38;
-}
-}   // namespace f4m_142710280
-
-// @f4 0x142710290
-// BSScript::Internal::NativeFunctionStub::GetStackFrameSize   bsscriptutilities.cpp:1004
-namespace f4m_1427102a0 {
-namespace BSScript {
-namespace Internal {
-
-// Descriptor for a native (code-implemented) Papyrus function. Only the
-// layout this accessor needs is declared here; the parameter array lives at
-// 0x30 with its element count stored as a 16-bit value at 0x38.
-class NativeFunctionStub
-{
-public:
-	virtual ~NativeFunctionStub();
-
-	uint32_t Internal_NativeFunctionStub_GetStackFrameSize() const;
-
-	uint64_t unk08;   // 0x08
-	uint64_t unk10;   // 0x10  function name
-	uint64_t unk18;   // 0x18  documentation string
-	uint64_t unk20;   // 0x20
-	uint64_t unk28;   // 0x28  return type info
-	uint64_t unk30;   // 0x30  parameter array data
-	uint16_t unk38;   // 0x38  parameter count
-};
-
-static_assert(offsetof(NativeFunctionStub, unk38) == 0x38, "parameter count must sit at 0x38");
-
-// Returns the number of parameters registered for this native function.
-uint32_t NativeFunctionStub::Internal_NativeFunctionStub_GetStackFrameSize() const
-{
-	return unk38;
-}
-
-}
-}
-}   // namespace f4m_1427102a0
-
 // @f4 0x142710310
 // BSScript::Internal::NativeFunctionStub::Call   bsscriptutilities.cpp:1042
 namespace f4m_142710320 {
@@ -3634,76 +3542,6 @@ namespace BSScript
 	}
 }
 }   // namespace f4m_142710a60
-
-// @f4 0x142710b10
-// BSScript::StringIsStructType   bsscriptutilities.cpp:1304
-namespace f4m_142710b20 {
-class BSFixedString
-{
-public:
-    BSFixedString& operator=(const char* string) throw();
-
-    const char* data;
-};
-
-bool BSScript_StringIsStructType(const char* text, BSFixedString* out)
-{
-    const char* separator = strchr(text, '#');
-    if (separator && separator != text)
-    {
-        char buffer[1024];
-        size_t length = separator - text;
-        strncpy_s(buffer, length + 1, text, length);
-        *out = buffer;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_142710b20
-
-// @f4 0x142710b90
-// BSScript::MakeFullyQualifiedStructName   bsscriptutilities.cpp:1321
-namespace f4m_142710ba0 {
-extern unsigned char QEmptyString_2_destroy_empty_2[];
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d4170[];
-extern int DAT_1458d4178;
-void BSsprintf_f(__int64, __int64, const char*, __int64, __int64);
-void MemoryManager_AutoScrapBuffer_ctor(__int64, __int64, int);
-void MemoryManager_AutoScrapBuffer_dtor(__int64);
-void BSFixedString_ctor(__int64, __int64);
-__int64 BSFixedString_ctor_3(__int64, __int64);
-void BSFixedString_op_shift_left(__int64, __int64);
-extern "C" int atexit(void(*)());
-
-__int64 BSScript_MakeFullyQualifiedStructName(__int64 a0, __int64 a1, __int64 a2)
-{
-    const char* s1 = (const char*)a1;
-    const char* s2 = (const char*)a2;
-    unsigned int v1006 = (unsigned int)DAT_1458d4178;
-    unsigned char t1 = (unsigned char)((unsigned char)v1006 & (unsigned char)1);
-    if (t1 == (unsigned char)0) {
-        unsigned int v1010 = (unsigned int)(v1006 | (unsigned int)1);
-        DAT_1458d4178 = (int)v1010;
-        BSFixedString_ctor((__int64)DAT_1458d4170, (__int64)DAT_142c4bb83);
-        atexit((void(*)())(uintptr_t)QEmptyString_2_destroy_empty_2);
-    }
-    BSFixedString_ctor_3(a0, (__int64)DAT_1458d4170);
-    if (s1 != 0 && *s1 != 0 && s2 != 0 && *s2 != 0) {
-        __int64 n1 = (__int64)strlen(s1);
-        __int64 n2 = (__int64)strlen(s2);
-        __int64 sumMinus2 = n1 + n2 - 2;
-        __int64 size = sumMinus2 + 4;
-        __int64 v_lh0;
-        MemoryManager_AutoScrapBuffer_ctor((__int64)&v_lh0, size, 8);
-        __int64 v1074 = v_lh0;
-        BSsprintf_f(v1074, size, "%s#%s", a1, a2);
-        BSFixedString_op_shift_left(a0, v1074);
-        MemoryManager_AutoScrapBuffer_dtor((__int64)&v_lh0);
-    }
-    return a0;
-}
-}   // namespace f4m_142710ba0
 
 // @f4 0x142710cb0
 // BSScript::IsTypeOrParentType   bsscriptutilities.cpp:1337

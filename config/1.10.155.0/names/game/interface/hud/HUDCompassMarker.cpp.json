@@ -11,15 +11,6 @@
 "?SetToHUDColor@BSGFxShaderFXTarget@f4m_140a21620@@QEAAX_N@Z": "?SetToHUDColor@BSGFxShaderFXTarget@@QEAAX_N@Z",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
-"4": {
-"??0BSGFxDisplayObjectScopedUpdate@f4m_140a21260@@QEAA@AEAVBSGFxDisplayObject@1@@Z": "??0BSGFxDisplayObjectScopedUpdate@@QEAA@AEAVBSGFxDisplayObject@@@Z",
-"??1BSGFxDisplayObjectScopedUpdate@f4m_140a21260@@QEAA@XZ": "??1BSGFxDisplayObjectScopedUpdate@@QEAA@XZ",
-"?BSGFxDisplayObjectScopedUpdate_SetX@f4m_140a21260@@YAXPEAVBSGFxDisplayObjectScopedUpdate@1@M@Z": "?SetX@BSGFxDisplayObjectScopedUpdate@@QEAAXM@Z",
-"?DAT_14375fcc0@f4m_140a21260@@3MB": "?fCompassViewAngleMultiplier@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DEG_180@f4m_140a21260@@3MA": "DEG_180",
-"?SetVisible@BSGFxDisplayObjectScopedUpdate@f4m_140a21260@@QEAAX_N@Z": "?SetVisible@BSGFxDisplayObjectScopedUpdate@@QEAAX_N@Z",
-"?UpdateCompassMarkerDisplay@HUDCompassMarkerBase@f4m_140a21260@@QEAAXMMM@Z": "?UpdateCompassMarkerDisplay@HUDCompassMarkerBase@@QEAAXMMM@Z"
-},
 "5": {
 "??0BSGFxDisplayObject@f4m_140a216c0@@QEAA@AEAV01@AEBUDisplayObjectInit@01@@Z": "??0BSGFxDisplayObject@@QEAA@AEAV0@AEBUDisplayObjectInit@0@@Z",
 "??0BSGFxDisplayObject@f4m_140a216c0@@QEAA@AEBVValue@GFx@Scaleform@@@Z": "??0BSGFxDisplayObject@@QEAA@AEBVValue@GFx@Scaleform@@@Z",

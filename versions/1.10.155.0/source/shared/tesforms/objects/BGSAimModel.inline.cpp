@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSAimModel.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) IJSONSerializer;
 class __declspec(dllexport) BGSAimModel;
 #endif
 
@@ -9,6 +10,9 @@ class __declspec(dllexport) BGSAimModel;
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/objects/bgsaimmodel.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/objects/bgsaimmodel.local.h"
+#endif
 
 template bool TESFile::GetChunkDataStruct<BGSAimModel::Data>(BGSAimModel::Data &);
 template ConcreteFormFactory<BGSAimModel, 141>::ConcreteFormFactory(char const *);

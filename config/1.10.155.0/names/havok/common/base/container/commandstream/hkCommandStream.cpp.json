@@ -11,7 +11,6 @@
 "?ErrorCommandDispatcher_ctor@f4m_141769a20@@YAPEAUObject@1@PEAU21@@Z": "??0ErrorCommandDispatcher@@QEAA@XZ",
 "?ErrorCommandDispatcher_dtor@f4m_141769a50@@YAXPEAUC141769a50@1@@Z": "??1ErrorCommandDispatcher@@UEAA@XZ",
 "?RegisterExitDestructor_ErrorCommandDispatcher@f4m_142ae1a40@@YAHXZ": "`dynamic initializer for 'g_errorDispatcher''",
-"?SetHavokReference_141769950@f4m_141769950@@YAXPEAUhkRefPtr_141769950@1@HPEAVhkReferencedObject@1@@Z": "?registerDispatcher@hkPrimaryCommandDispatcher@@QEAAXW4PrimaryType@hkCommand@@PEAVhkSecondaryCommandDispatcher@@@Z",
 "?atexit_f@f4m_142ae1a40@@YAHP6AXXZ@Z": "atexit",
 "?destroy_g_errorDispatcher@f4m_142ae1a40@@YAXXZ": "`dynamic atexit destructor for 'g_errorDispatcher''",
 "?destroy_g_errorDispatcher_2@f4m_142bfca80@@YAXXZ": "`dynamic atexit destructor for 'g_errorDispatcher''",

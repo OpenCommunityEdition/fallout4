@@ -8,7 +8,6 @@
 "?HeapBlockFreeHead_GetPredecessor@f4m_141b1fa50@@YAXXZ": "?GetPredecessor@HeapBlockFreeHead@@SAPEAV1@PEAV1@@Z",
 "?HeapBlockFreeHead_GetSuccessor@f4m_141b1fa60@@YAXXZ": "?GetSuccessor@HeapBlockFreeHead@@SAPEAV1@PEAV1@@Z",
 "?HeapBlockFreeHead_TreeRemove@f4m_141b1f780@@YAXPEAUFreeListBlock@1@@Z": "?TreeRemove@HeapBlockFreeHead@@SAXPEAVHeapBlock@@@Z",
-"?HeapBlock_InitAsFree@f4m_141b1f610@@YAXPEAVSlot@1@_K@Z": "?InitAsFree@HeapBlock@@QEAAX_K@Z",
 "?Iterate_2@f4m_141b1fa60@@YAXXZ": "??$Iterate@ULeftRight@?A0x526e74bc@@@?A0x526e74bc@@YAPEAVHeapBlockFreeHead@@PEAV1@@Z",
 "?Iterate_f@f4m_141b1fa50@@YAXXZ": "??$Iterate@URightLeft@?A0x526e74bc@@@?A0x526e74bc@@YAPEAVHeapBlockFreeHead@@PEAV1@@Z",
 "?Iterate_f@f4m_141b1fb90@@YAPEAUTreeNode@1@PEAU21@@Z": "??$Iterate@URightLeft@?A0x526e74bc@@@?A0x526e74bc@@YAPEAVHeapBlockFreeHead@@PEAV1@@Z",

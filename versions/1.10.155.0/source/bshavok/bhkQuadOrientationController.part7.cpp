@@ -122,42 +122,6 @@ int bhkQuadOrientationController::AdjustCastBasedOnSupportImpl(bhkCharacterContr
 }
 }   // namespace f4m_141e16a50
 
-// @f4 0x141e16e60
-// bhkQuadOrientationController::IsContactPointTooHighImpl   bhkquadorientationcontroller.cpp:328
-namespace f4m_141e16e70 {
-struct ObjectElement
-{
-    float unknown000;
-    uint8_t unknown004[0xc];
-};
-
-struct Object
-{
-    uint8_t unknown000[0x18];
-    ObjectElement unknown018[1];
-};
-
-struct Other
-{
-    uint8_t unknown000[0x424];
-    float unknown424;
-};
-
-bool bhkQuadOrientationController_IsContactPointTooHighImpl(Object* object, Other* other, float limit, float value, int32_t index, bool* flag)
-{
-    float adjusted = value - object->unknown018[index].unknown000 + other->unknown424;
-    bool result = false;
-    if (adjusted > 0.0f)
-    {
-        if (adjusted > limit)
-            result = true;
-        else
-            *flag = true;
-    }
-    return result;
-}
-}   // namespace f4m_141e16e70
-
 // @f4 0x141e16fe0
 // bhkQuadOrientationController::ResetSupportImpl   bhkquadorientationcontroller.cpp:366
 namespace f4m_141e16ff0 {

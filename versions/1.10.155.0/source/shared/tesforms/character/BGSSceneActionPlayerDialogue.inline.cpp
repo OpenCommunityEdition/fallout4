@@ -9,10 +9,12 @@ class __declspec(dllexport) BGSScene;
 class __declspec(dllexport) Actor;
 class __declspec(dllexport) PlayerCharacter;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
@@ -50,4 +52,10 @@ template ViewCaster & BSTSingletonSDM<ViewCaster, ::BSTSingletonSDMOpStaticBuffe
 template ViewCaster & BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstance();
 template ViewCaster *& BSTSingletonSDMBase<BSTSDMTraits<ViewCaster, BSTSingletonSDMOpStaticBuffer<ViewCaster>>>::QInstancePtr();
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (MenuTopicManager::*)() const, &MenuTopicManager::QSpeaker>;
+template struct Emit<unsigned int (*)(), &Random>;
 template void NiTFlags<unsigned int, BGSScene>::SetBit(bool, unsigned int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSSceneActionPlayerDialogue::ResetSpeechChallengeTopicInfosFunctor(); }
+#pragma inline_depth()

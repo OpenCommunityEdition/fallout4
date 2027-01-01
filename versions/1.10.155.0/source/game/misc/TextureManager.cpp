@@ -1,15 +1,32 @@
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bsmain/bstexturestreamer.h"
 #include "bsmain/xinisetting.h"
+#include "bsshader/bsshadermanager.h"
+#include "bsshader/shadowscenenode.h"
 #include "game/ai/playercharacter.h"
 #include "game/misc/main.h"
 #include "game/misc/texturemanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/gamebryoenums.h"
+#include "shared/fileio/tes.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsgrassmanager.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace BSTextureStreamer { bool SubmitBatch(BSTextureStreamer::TextureModifyBatch &arBatch); }
+namespace BSTextureStreamer { void BeginBatch(BSTextureStreamer::TextureModifyBatch &arBatch); }
+namespace BSTextureStreamer { void ReleaseBatch(BSTextureStreamer::TextureModifyBatch &arBatch); }
+namespace { extern BSTArray<unsigned int> DetachedCellIDA[2]; }
 namespace BSTextureStreamer { void CreateTextureModifyBatchNoLimit(TextureModifyBatch *&); }
 extern volatile unsigned int LocalTag;
 extern unsigned int LocalTagValue;
@@ -18,6 +35,10 @@ namespace { void ResetAllToggles(); }
 namespace BSTextureStreamer { bool SubmitBatch(TextureModifyBatch &); }
 namespace BSTextureStreamer { bool TryAddToBatch(TextureModifyBatch &, NiTexture *, volatile unsigned int *, unsigned int &, unsigned int); }
 extern NiPointer<PlayerCharacter> pPlayer;
+
+#ifdef BETAVERSION
+int BSsprintf(char *, unsigned __int64, const char *, ...);
+#endif
 
 namespace {
 
@@ -31,6 +52,14 @@ SettingT<INISettingCollection> fTextureUpgradeDisabledMinSpeed("fTextureUpgradeD
 SettingT<INISettingCollection> bDegradeDetachedTextures("bDegradeDetachedTextures:General", true);
 
 }  // namespace
+
+BSEventNotifyControl CellDetachWatcher::ProcessEvent(const CellAttachDetachEvent &arEvt, BSTEventSource<CellAttachDetachEvent> *) {
+    if (arEvt.eType == CellAttachDetachEvent::POST_CELL_DETACH && arEvt.rCell.Get3D()) {
+        unsigned int uielementIndex = arEvt.rCell.GetFormID();
+        AddUnique(DetachedCellIDA[!arEvt.rCell.Get3D()->QAlreadyTraversed()], uielementIndex);
+    }
+    return Continue;
+}
 
 TextureUpdateStage::TextureUpdateStage(const char *apName) {}
 
@@ -50,8 +79,18 @@ const NiPoint3 &TextureUpdateStage::QWorldCenter() {
     return WorldCenter;
 }
 
+#ifdef BETAVERSION
+void TextureUpdateStage::GetDescription(char *apBuffer, unsigned int auiBufferSize) const {
+    BSsprintf(apBuffer, auiBufferSize, "%s-F:%03u, C:%04u, P:%04u", pStageName, uiFrameCount, uiIterTotal, uiProcessedCount);
+}
+#endif
+
 void TextureUpdateStage::SetEnabled(bool abTF) {
     bEnabledS = abTF;
+}
+
+bool TextureUpdateStage::QEnabled() {
+    return bEnabledS && bUseTextureUpgrade.Bool();
 }
 
 void TextureUpdateStage::SetRestricted(bool abTF) {
@@ -110,9 +149,30 @@ void TextureUpdateStage::AddFrame() {
 
 void TextureUpdateStage::ResetFrame() {}
 
+#ifdef BETAVERSION
+void TextureUpdateStage::FinishStage() {
+    uiIterTotal = 0;
+    uiProcessedCount = 0;
+    uiFrameCount = 0;
+}
+#endif
+
 SettingT<INISettingCollection> TextureUpdateStage::bUseTextureUpgrade("bUseTextureUpgrade:LOD", true);
 
 ProcessObjects::~ProcessObjects() {}
+
+bool ProcessObjects::Update() {
+    uiWantState = 0;
+    pPlayer3d = pPlayer->Get3D(false);
+    pPlayer3d1stPerson = pPlayer->Get3D(true);
+    bool btimeout = Run() == BSVisit::Stop;
+    if (!btimeout) {
+        unsigned int counter = ++uiUpdateStageS;
+        if (uiFuncCountS && counter >= uiFuncCountS)
+            uiUpdateStageS = counter % uiFuncCountS;
+    }
+    return btimeout;
+}
 
 void ProcessObjects::ResetFrame() {
     uiWantState = 0;
@@ -128,13 +188,74 @@ BSVisit::BSVisitControl ProcessObjects1::Run() {
 
 ProcessObjects2::~ProcessObjects2() {}
 
+BSVisit::BSVisitControl ProcessObjects2::Run() {
+    ShadowSceneNode *psn = BSShaderManager::GetShadowSceneNode(0);
+    if (psn) {
+        if (psn->GetArrayCount() > 8)
+            return UpdateRec(psn->GetAt(8));
+        return BSVisit::Continue;
+    }
+    return BSVisit::Continue;
+}
+
 ProcessObjects3::~ProcessObjects3() {}
+
+BSVisit::BSVisitControl ProcessObjects3::Run() {
+    ShadowSceneNode *psn = BSShaderManager::GetShadowSceneNode(0);
+    if (psn) {
+        if (psn->GetArrayCount() > 9)
+            return UpdateRec(psn->GetAt(9));
+        return BSVisit::Continue;
+    }
+    return BSVisit::Continue;
+}
 
 ProcessObjects4::~ProcessObjects4() {}
 
 ProcessObjectsLOD::~ProcessObjectsLOD() {}
 
 ProcessObjectsGrass::~ProcessObjectsGrass() {}
+
+BSVisit::BSVisitControl ProcessObjectsGrass::Run() {
+    uiWantState = tes->GetInterior() ? 3 : 0;
+    NiNode *proot = BGSGrassManager::QInstance().QGrassNode();
+    for (unsigned int i = 0; i < proot->GetArrayCount(); ++i) {
+        NiAVObject *pchild = proot->GetAt(i);
+        if (pchild)
+            UpdateRec(pchild);
+    }
+    return BSVisit::Continue;
+}
+
+bool TextureUpdateStart::Update() {
+    bool bResult = true;
+    if (!(bBatchSubmitted && uiTextureBatchTag < uiTextureBatchTagValue)) {
+        BSTextureStreamer::ReleaseBatch(*pCurTextureBatch);
+        uiTextureBatchTag = 0;
+        uiTextureBatchTagValue = uiTextureBatchTag;
+        bBatchSubmitted = false;
+        BSTextureStreamer::BeginBatch(*pCurTextureBatch);
+        unsigned int uiNext = uiUpdateStageS + 1;
+        uiUpdateStageS = uiNext;
+        if (uiFuncCountS && uiNext >= uiFuncCountS)
+            uiUpdateStageS = uiNext % uiFuncCountS;
+        bResult = false;
+    }
+    return bResult;
+}
+
+bool TextureUpdateDone::Update() {
+    bBatchSubmitted |= BSTextureStreamer::SubmitBatch(*pCurTextureBatch);
+    if (bBatchSubmitted) {
+        StartOver();
+        unsigned int count = uiUpdateStageS + 1;
+        unsigned int limit = uiFuncCountS;
+        uiUpdateStageS = count;
+        if (limit && count >= limit)
+            uiUpdateStageS = count % limit;
+    }
+    return true;
+}
 
 void TextureUpdateStage::NextStage() {
     ++uiUpdateStageS;

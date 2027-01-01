@@ -3,7 +3,7 @@
 namespace {
 
 BGSProjectile::BGSProjectileFlags GetMotionTypeFromOffset(int aiOffset) {
-    return static_cast<BGSProjectile::BGSProjectileFlags>(1 << aiOffset + 16);
+    return static_cast<BGSProjectile::BGSProjectileFlags>(1 << (aiOffset + 16));
 }
 
 }  // namespace

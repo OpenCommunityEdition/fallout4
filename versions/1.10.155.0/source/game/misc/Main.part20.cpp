@@ -1265,54 +1265,6 @@ void Main::Swap()
 }
 }   // namespace f4m_140d38700
 
-// @f4 0x140d38ae0
-// Main::PostSwapProcess   main.cpp:6029
-namespace f4m_140d38af0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x2a];
-	unsigned char u2a;
-	char pad2b[0x1a5];
-	unsigned char u1d0;
-};
-
-extern float DAT_145b5b6d0;
-void EyeTrackingService_UpdateEyeTracking(float);
-unsigned __int64 PendingHeadTrackQueue_Update(float);
-void NonMorphFaceManagement_Update(float);
-
-void Main_PostSwapProcess(Object* apThis)
-{
-	if (!apThis->u1d0)
-	{
-	if (!apThis->u2a)
-	{
-	float v0 = DAT_145b5b6d0;
-	EyeTrackingService_UpdateEyeTracking(v0);
-	unsigned __int64 r1 = PendingHeadTrackQueue_Update(v0);
-	unsigned __int64 v1 = r1;
-	NonMorphFaceManagement_Update(v0);
-	}
-	}
-}
-}   // namespace f4m_140d38af0
-
-// @f4 0x140d38dd0
-// Main::ProcessWindowsMessages   main.cpp:10861
-namespace f4m_140d38de0 {
-// Pumps the thread's window messages.
-void Main_ProcessWindowsMessages() {
-    MSG message;
-    memset(&message, 0, sizeof(message));
-    while (PeekMessageA(&message, 0, 0, 0, PM_REMOVE)) {
-        TranslateMessage(&message);
-        DispatchMessageA(&message);
-    }
-}
-}   // namespace f4m_140d38de0
-
 // @f4 0x140d38e50
 // Main::OnIdle   main.cpp:3786
 namespace f4m_140d38e60 {
@@ -1873,133 +1825,6 @@ extern "C" void Main_OnIdle_UpdateIOManager()
 }
 }   // namespace f4m_140d397e0
 
-// @f4 0x140d39840
-// Main::OnIdle_GeneralUpdate   main.cpp:4529
-namespace f4m_140d39850 {
-void Calendar_Update(char*, float);
-void BGSImpactManager_CleanCollisionSoundHistory(char*, char*);
-extern char* DAT_1458d0ac0;
-extern char* DAT_1459da120;
-extern char* Main_spWorldRoot;
-extern char* DAT_145b5b6d8;
-extern float DAT_145b5b6d0;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Main_OnIdle_GeneralUpdate(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x1D0));
-    if (value1 == 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x2A));
-        if (value2 == 0) {
-            char* value3 = Main_spWorldRoot;
-            float value4 = DAT_145b5b6d0;
-            char* value5 = *reinterpret_cast<char**>(value3);
-            (*reinterpret_cast<void (***)(char*, float)>(value3))[69](value3, value4);
-            char* value7 = DAT_1458d0ac0;
-            float value8 = DAT_145b5b6d0;
-            Calendar_Update(value7, value8);
-            char* value10 = DAT_145b5b6d8;
-            char* value11 = DAT_1459da120;
-            BGSImpactManager_CleanCollisionSoundHistory(value11, value10);
-        }
-        return;
-    }
-}
-}   // namespace f4m_140d39850
-
-// @f4 0x140d398b0
-// Main::OnIdle_TreeUpdate   main.cpp:4555
-namespace f4m_140d398c0 {
-// Source: disassembly of 0x140d398c0 + PC_PDB_2019 layout (pdb Main) + the map's decorated name of BSTreeManager::Update
-
-class BSCullingProcess;
-class BSTreeManager;
-
-// the tree manager singleton's instance pointer
-extern BSTreeManager* DAT_1458d0890;
-
-// Game/Misc/BSTreeManager.h (only what is used here)
-class BSTreeManager
-{
-public:
-    // src: reasoned name (the singleton accessor; inline in the game). Q14: the call is spelled through the accessor
-    // because the game reads the instance after the bool argument and before the camera call, which a direct read of
-    // the global does not do (VS2012 then loads it after the call).
-    static BSTreeManager* GetSingleton() { return DAT_1458d0890; }
-
-    void Update(BSCullingProcess* apCuller, bool abPaused);   // PC_PDB_2019 0x140695b50
-};
-
-// DrawWorld::Q1stPersonCamera (named in the pack; the symbol map has no binding for it)
-BSCullingProcess* DrawWorld_QGeometryListCullingProcess();
-
-// Game/Misc/Main.h (PDB size 0x268; only the members used here)
-class Main
-{
-public:
-    void OnIdle_TreeUpdate();
-
-    char cData00[0x2a];   // 0x0: what precedes sortedVisibleHighActorsA (0x8), uiLocalMapRenderDelay, bQuitGame .. bReloadContent
-    bool bFreezeTime;   // 0x2a
-    bool bFreezeNextFrame;   // 0x2b
-    char cData2c[0x1a4];   // 0x2c: hWnd .. pPageCache
-    bool bInMenuMode;   // 0x1d0
-};
-
-// src: PC_PDB_2019 0x140d398c0
-void Main::OnIdle_TreeUpdate()
-{
-    BSTreeManager::GetSingleton()->Update(DrawWorld_QGeometryListCullingProcess(), bInMenuMode || bFreezeTime);
-}
-}   // namespace f4m_140d398c0
-
-// @f4 0x140d39900
-// Main::OnIdle_AI   main.cpp:4630
-namespace f4m_140d39910 {
-char* TES_GetSkyCell(char*);
-void TESObjectCELL_CheckSkyCellActorsProcessLevel(char*);
-void ProcessLists_ChangeProcessLevelTempList(char*);
-void ProcessLists_UpdateFollowerTempList(char*);
-void ProcessLists_ProcessInitPackageLocationsQueue(char*);
-void ProcessLists_ProcessInitAnimPositionQueue(char*);
-void ProcessLists_ProcessSyncPositionQueue(char*);
-void ProcessLists_PopIdleChatterActorList(char*);
-void ProcessLists_PopRandomDialogueActorList(char*);
-extern char* DAT_1458cee98;
-extern char* tes_f;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void Main_OnIdle_AI(char* arg0)
-{
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((arg0 + 0x1D0));
-    if (value1 == 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0x2A));
-        if (value2 == 0) {
-            char* value3 = tes_f;
-            char* result4 = TES_GetSkyCell(value3);
-            if (result4 != 0) {
-                TESObjectCELL_CheckSkyCellActorsProcessLevel(result4);
-            }
-            char* value7 = DAT_1458cee98;
-            ProcessLists_ChangeProcessLevelTempList(value7);
-            char* value9 = DAT_1458cee98;
-            ProcessLists_UpdateFollowerTempList(value9);
-            char* value11 = DAT_1458cee98;
-            ProcessLists_ProcessInitPackageLocationsQueue(value11);
-            char* value13 = DAT_1458cee98;
-            ProcessLists_ProcessInitAnimPositionQueue(value13);
-            char* value15 = DAT_1458cee98;
-            ProcessLists_ProcessSyncPositionQueue(value15);
-            char* value17 = DAT_1458cee98;
-            ProcessLists_PopIdleChatterActorList(value17);
-            char* value19 = DAT_1458cee98;
-            ProcessLists_PopRandomDialogueActorList(value19);
-        }
-        return;
-    }
-}
-}   // namespace f4m_140d39910
-
 // @f4 0x140d399b0
 // Main::OnIdle_UpdatePathingAndNavMesh   main.cpp:5391
 namespace f4m_140d399c0 {
@@ -2044,86 +1869,6 @@ void Main::OnIdle_UpdatePathingAndNavMesh(BSJobs::JobList* apPhysicsPathingJobLi
     etMemContextS = saved.v;
 }
 }   // namespace f4m_140d399c0
-
-// @f4 0x140d39b20
-// Main::OnIdle_ScaleLOD   main.cpp:4704
-namespace f4m_140d39b30 {
-extern "C" void* TES_GetWorldSpace(void* self);
-extern "C" void* TESWorldSpace_GetParentWorld(void* self, int a);
-
-extern "C" int Main_iSceneIsComplex;
-extern "C" void* tes_f;
-extern "C" void* pPlayer_f;
-extern "C" float DAT_14378ec60;
-extern "C" float DAT_14378ec78;
-extern "C" float DAT_14378ec90;
-extern "C" float DAT_14378eca8;
-extern "C" float DAT_14378ecc0;
-extern "C" float DAT_14378ecd8;
-extern "C" float DAT_14378ecf0;
-extern "C" float DAT_14378ed08;
-extern "C" float DAT_14378ed20;
-extern "C" float BSFadeNode_fLODFadeOutObjectMult;
-extern "C" float BSFadeNode_fLODFadeOutItemMult;
-extern "C" float BSFadeNode_fLODFadeOutActorMult;
-
-struct Cls_140d39b30 {
-    uint8_t unk00[0xb8];
-    void* unk_b8;
-};
-
-struct Cls2_140d39b30 {
-    uint8_t unk00[0x40];
-    uint8_t flags;
-};
-
-extern "C" void Main_OnIdle_ScaleLOD()
-{
-    if (Main_iSceneIsComplex != 0) {
-        BSFadeNode_fLODFadeOutObjectMult = DAT_14378ec60;
-        BSFadeNode_fLODFadeOutItemMult = DAT_14378ec78;
-        BSFadeNode_fLODFadeOutActorMult = DAT_14378ec90;
-        return;
-    }
-    void* p = TES_GetWorldSpace(tes_f);
-    if (p != nullptr) {
-        void* q = TES_GetWorldSpace(tes_f);
-        void* r = TESWorldSpace_GetParentWorld(q, 1);
-        if (r != nullptr) {
-            BSFadeNode_fLODFadeOutObjectMult = DAT_14378eca8;
-            BSFadeNode_fLODFadeOutItemMult = DAT_14378ecc0;
-            BSFadeNode_fLODFadeOutActorMult = DAT_14378ecd8;
-            return;
-        }
-    }
-    void* g = pPlayer_f;
-    if (g != nullptr) {
-        Cls_140d39b30* obj = static_cast<Cls_140d39b30*>(g);
-        void* c = obj->unk_b8;
-        if (c != nullptr) {
-            Cls2_140d39b30* c2 = static_cast<Cls2_140d39b30*>(c);
-            if ((c2->flags & 1) != 0) {
-                BSFadeNode_fLODFadeOutObjectMult = DAT_14378ecf0;
-                BSFadeNode_fLODFadeOutItemMult = DAT_14378ed08;
-                BSFadeNode_fLODFadeOutActorMult = DAT_14378ed20;
-                return;
-            }
-        }
-    }
-    BSFadeNode_fLODFadeOutObjectMult = 1.0f;
-    BSFadeNode_fLODFadeOutItemMult = 1.0f;
-    BSFadeNode_fLODFadeOutActorMult = 1.0f;
-}
-}   // namespace f4m_140d39b30
-
-// @f4 0x140d39c50
-// Main::OnIdle_UpdateMessageBox   main.cpp:4739
-namespace f4m_140d39c60 {
-// Does nothing (an empty override or callback).
-void Main_OnIdle_UpdateMessageBox()
-{
-}
-}   // namespace f4m_140d39c60
 
 // @f4 0x140d39c60
 // Main::OnIdle_UpdateTimer   main.cpp:4762
@@ -2185,55 +1930,6 @@ void Main_OnIdle_UpdateTimer(TimerState* timerState)
     }
 }
 }   // namespace f4m_140d39c70
-
-// @f4 0x140d39d40
-// Main::OnIdle_PollControls   main.cpp:4791
-namespace f4m_140d39d50 {
-extern float DAT_145b5b6d4;
-extern void* DAT_1459da218;
-extern void* DAT_145a59238;
-extern void* DAT_145a5f668;
-extern void* DAT_145a5fa60;
-extern void* DAT_145a62f40;
-void GameUIModel_OnIdle_PollControls(void*);
-void Console_ProcessHotkeyManagerInput();
-void BSInputDeviceManager_PollInputDevices(void*, float);
-void BSInputEventQueue_StartInputProcessing(void*, void*);
-
-void Main_OnIdle_PollControls()
-{
-    BSInputDeviceManager_PollInputDevices(DAT_145a5f668, DAT_145b5b6d4);
-    Console_ProcessHotkeyManagerInput();
-    GameUIModel_OnIdle_PollControls(DAT_145a62f40);
-    BSInputEventQueue_StartInputProcessing(DAT_145a5fa60, DAT_1459da218);
-    BSInputEventQueue_StartInputProcessing(DAT_145a5fa60, DAT_145a59238);
-}
-}   // namespace f4m_140d39d50
-
-// @f4 0x140d39da0
-// Main::OnIdle_UpdateAudio   main.cpp:4810
-namespace f4m_140d39db0 {
-extern float DAT_14378e5e8;
-extern void* pPlayer_f;
-
-void BGSAudioMonitors_Update(float);
-void TESAudio_DoUpdates();
-uint8_t Actor_IsPowerAttacking(void*);
-void BSMusicManager_Update();
-
-void Main_OnIdle_UpdateAudio()
-{
-    BSMusicManager_Update();
-    TESAudio_DoUpdates();
-    if (pPlayer_f != 0) {
-        if (Actor_IsPowerAttacking(pPlayer_f) != 0) {
-            BGSAudioMonitors_Update(DAT_14378e5e8);
-            return;
-        }
-    }
-    BGSAudioMonitors_Update(0.0f);
-}
-}   // namespace f4m_140d39db0
 
 // @f4 0x140d39df0
 // Main::OnIdle_UpdateProcessLists   main.cpp:4921
@@ -2363,44 +2059,6 @@ void Main::OnIdle_UpdatePlayer() {
     BSTEventSource_Notify_2(GetPlayerUpdateEventSource() + 16, PlayerUpdateEvent());
 }
 }   // namespace f4m_140d39e40
-
-// @f4 0x140d3a030
-// Main::OnIdle_UpdateCurrentGridCell   main.cpp:5279
-namespace f4m_140d3a040 {
-extern "C" uint8_t UpdateCurrentGridCell_PlayerOnFlyingMount(void* self);
-extern "C" void TES_UpdateCurrentGridCell(void* a, void* b, uint8_t c, uint32_t d);
-extern "C" void* pPlayer_f;
-extern "C" void* tes_f;
-
-extern "C" void Main_OnIdle_UpdateCurrentGridCell(void* self)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    if (p[0x1D0] != 0) {
-        return;
-    }
-    if (p[0x2A] != 0) {
-        return;
-    }
-    if (UpdateCurrentGridCell_PlayerOnFlyingMount(self) != 0) {
-        return;
-    }
-    void* rdx = reinterpret_cast<uint8_t*>(pPlayer_f) + 0xD0;
-    void* rcx = tes_f;
-    TES_UpdateCurrentGridCell(rcx, rdx, 1, 0);
-}
-}   // namespace f4m_140d3a040
-
-// @f4 0x140d3a080
-// Main::OnIdle_UpdateAnimationsAndEffects   main.cpp:5303
-namespace f4m_140d3a090 {
-void BSProceduralLightningController_Flush();
-
-void Main_OnIdle_UpdateAnimationsAndEffects(void)
-{
-    BSProceduralLightningController_Flush();
-    return;
-}
-}   // namespace f4m_140d3a090
 
 // @f4 0x140d3a320
 // Main::OnIdle_UpdateImageSpace   main.cpp:5434
@@ -2621,21 +2279,6 @@ void Main::OnIdle_UpdateImageSpace(bool abAdvanceTime)
 }
 }   // namespace f4m_140d3a330
 
-// @f4 0x140d3a550
-// Main::OnIdle_PostThreadsProcess   main.cpp:6051
-namespace f4m_140d3a560 {
-extern float DAT_14378e5d0;
-extern void* TaskQueueInterface_pInstance;
-void Script_RunDelayedScriptActionsOnReferences();
-void TaskQueueInterface_ProcessQueues(void*, float, int);
-
-void Main_OnIdle_PostThreadsProcess()
-{
-    Script_RunDelayedScriptActionsOnReferences();
-    TaskQueueInterface_ProcessQueues(TaskQueueInterface_pInstance, DAT_14378e5d0 * 0.5f, 8);
-}
-}   // namespace f4m_140d3a560
-
 // @f4 0x140d3b4d0
 // Main::UpdateNonRenderSafeAITasks   main.cpp:4832
 namespace f4m_140d3b4e0 {
@@ -2692,50 +2335,6 @@ extern "C" void Main_UpdateNonRenderSafeAITasks(Cls_140d3b4e0* self)
 }
 }   // namespace f4m_140d3b4e0
 
-// @f4 0x140d3b6e0
-// Main::OnSettingsLoaded   main.cpp:9280
-namespace f4m_140d3b6f0 {
-extern "C" {
-void TESAudio_ApplyAllCategoryPrefSettings();
-uint8_t BSAudioManager_QInitialized();
-float* TESAudio_QMasterAudioVolumeSetting();
-void* BSAudioManager_QInstance();
-void BSAudioManager_SetMasterVolume(void* p, float f);
-void Rumble_SetRumble(bool b);
-void* UserEvents_QMove();
-void ControlMap_RemapButton(void* a, void* b, int c, int d);
-extern uint8_t DAT_14379a660;
-extern uint8_t DAT_143846340;
-extern uint8_t DAT_1437827d8;
-extern void* DAT_1459da210;
-}
-
-extern "C" void Main_OnSettingsLoaded()
-{
-    TESAudio_ApplyAllCategoryPrefSettings();
-    if (BSAudioManager_QInitialized()) {
-        float v = TESAudio_QMasterAudioVolumeSetting()[2];
-        BSAudioManager_SetMasterVolume(BSAudioManager_QInstance(), v);
-    }
-    Rumble_SetRumble(DAT_14379a660 && DAT_143846340);
-    if (DAT_1437827d8) {
-        void* p = DAT_1459da210;
-        if (p) {
-            ControlMap_RemapButton(p, UserEvents_QMove(), 2, 12);
-        }
-    }
-}
-}   // namespace f4m_140d3b6f0
-
-// @f4 0x140d3b780
-// Main::OnGameSettingsLoaded   main.cpp:9299
-namespace f4m_140d3b790 {
-// Does nothing (an empty override or callback).
-void Main_OnGameSettingsLoaded()
-{
-}
-}   // namespace f4m_140d3b790
-
 // @f4 0x140d3b790
 // Main::OnInitAllFormsStart   main.cpp:9307
 namespace f4m_140d3b7a0 {
@@ -2775,35 +2374,6 @@ extern "C" uint8_t Main_CheckForExit() {
     return result;
 }
 }   // namespace f4m_140d3b7d0
-
-// @f4 0x140d3bee0
-// Main::HandlePlayerWaitSleep   main.cpp:9203
-namespace f4m_140d3bef0 {
-// The four global singleton pointers the notification is forwarded to.  Each is
-// loaded into rcx before the corresponding call.
-extern void* DAT_145a6ad70;
-extern void* DAT_145a6bd90;
-extern void* DAT_1458d32f0;
-extern void* DAT_145a6ab60;
-
-void Explosion_Manager_Update_2(void* target, double value);
-void Hazard_Manager_Update(void* target, double value);
-void Projectile_Manager_Update(void* target, double value);
-void NonActorMagicCaster_Manager_Update(void* target, double value, int mode);
-
-// Stand-in for the class that owns this forwarding routine: `this` is unused,
-// the only explicit argument is the double carried in xmm1.
-struct NotificationForwarder {
-    void Main_HandlePlayerWaitSleep(double value);
-};
-
-void NotificationForwarder::Main_HandlePlayerWaitSleep(double value) {
-    Explosion_Manager_Update_2(DAT_145a6ad70, value);
-    Hazard_Manager_Update(DAT_145a6bd90, value);
-    Projectile_Manager_Update(DAT_1458d32f0, value);
-    return NonActorMagicCaster_Manager_Update(DAT_145a6ab60, value, 0);
-}
-}   // namespace f4m_140d3bef0
 
 // @f4 0x140d3bf40
 // Main::StartOfFrameUpdate   main.cpp:4452
@@ -2973,20 +2543,6 @@ done:
     return;
 }
 }   // namespace f4m_140d3c120
-
-// @f4 0x140d3c1e0
-// Main::ForceFileCacheCallback   main.cpp:8441
-namespace f4m_140d3c1f0 {
-void* BSAudioManager_QInstance();
-void BSAudioManager_KillAll(void*, int, int);
-
-void Main_ForceFileCacheCallback(uint8_t value)
-{
-    if (value != 0) {
-        BSAudioManager_KillAll(BSAudioManager_QInstance(), 0, 1000);
-    }
-}
-}   // namespace f4m_140d3c1f0
 
 // @f4 0x140d3c210
 // Main::DoBeforeNewOrLoad   main.cpp:9215
@@ -3470,90 +3026,6 @@ void Main_SetActive(DebugOutput_140d3c5a0* output, uint8_t value)
 }
 }   // namespace f4m_140d3c5a0
 
-// @f4 0x140d3c6a0
-// Main::WorldRootCamera   main.cpp:6801
-namespace f4m_140d3c6b0 {
-extern "C" void* Main_spWorldRoot;
-struct Obj {
-    char m_pad_0[0x140];
-    void* m_v;
-};
-
-void* Main_WorldRootCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
-}   // namespace f4m_140d3c6b0
-
-// @f4 0x140d3c6c0
-// Main::MenuRootCamera   main.cpp:6811
-namespace f4m_140d3c6d0 {
-extern "C" void* Main_spMenuRoot;
-struct Obj {
-    char m_pad_0[0x140];
-    void* m_v;
-};
-
-void* Main_MenuRootCamera() { return ((Obj*)Main_spMenuRoot)->m_v; }
-}   // namespace f4m_140d3c6d0
-
-// @f4 0x140d3c6e0
-// Main::MenuRootCamera3D   main.cpp:6806
-namespace f4m_140d3c6f0 {
-extern "C" void* Main_sp3DMenuRoot;
-struct Obj {
-    char m_pad_0[0x140];
-    void* m_v;
-};
-
-void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
-}   // namespace f4m_140d3c6f0
-
-// @f4 0x140d3c700
-// Main::FreeMenuRootNode   main.cpp:6833
-namespace f4m_140d3c710 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-extern RefCounted* Main_spMenuRoot;
-
-void Main_FreeMenuRootNode()
-{
-	RefCounted* pObject = Main_spMenuRoot;
-	if (pObject)
-	{
-		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
-}
-}   // namespace f4m_140d3c710
-
-// @f4 0x140d3c730
-// Main::FreeMenuRootNode3D   main.cpp:6828
-namespace f4m_140d3c740 {
-struct RefCounted
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long iRefCount;
-};
-
-extern RefCounted* Main_sp3DMenuRoot;
-
-void Main_FreeMenuRootNode3D()
-{
-	RefCounted* pObject = Main_sp3DMenuRoot;
-	if (pObject)
-	{
-		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->iRefCount) == 0)
-			pObject->DeleteThis();
-	}
-}
-}   // namespace f4m_140d3c740
-
 // @f4 0x140d3c760
 // Main::CreateMenuRootNode   main.cpp:6822
 namespace f4m_140d3c770 {
@@ -3595,93 +3067,6 @@ extern "C" void Main_CreateMenuRootNode()
     }
 }
 }   // namespace f4m_140d3c770
-
-// @f4 0x140d3c800
-// Main::CreateMenuRootNode3D   main.cpp:6816
-#pragma push_macro("MemoryManager_140d3c810")
-#pragma push_macro("SceneGraph_140d3c810")
-namespace f4m_140d3c810 {
-// addr: 0x140d3c810
-// src: reasoned from PC_PDB_2019 0x140d3c810
-
-#define MemoryManager_140d3c810 MemoryManager
-#define SceneGraph_140d3c810 SceneGraph
-
-class NiCamera;
-
-class MemoryManager_140d3c810
-{
-public:
-    static MemoryManager_140d3c810& GetSingleton();
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-extern unsigned int DAT_1438cce00;
-extern MemoryManager_140d3c810 DAT_1438cc980;
-
-inline MemoryManager_140d3c810& MemoryManager_140d3c810::GetSingleton()
-{
-    if (DAT_1438cce00 != 2)
-        UpdateInitState(reinterpret_cast<char*>(&DAT_1438cc980), &DAT_1438cce00);
-    return DAT_1438cc980;
-}
-
-class NiRefObject_140d3c810
-{
-public:
-    virtual ~NiRefObject_140d3c810();
-    virtual void DeleteThis();
-    void IncRef() { _InterlockedIncrement(&refCount); }
-    void DecRef()
-    {
-        long l = _InterlockedDecrement(&refCount);
-        if (l == 0)
-            DeleteThis();
-    }
-    long refCount;
-};
-
-class SceneGraph_140d3c810 : public NiRefObject_140d3c810
-{
-public:
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager_140d3c810::GetSingleton().Allocate(auiSize, 0x10, true);
-    }
-    SceneGraph_140d3c810(const char* apName, bool abCreate, NiCamera* apCamera) throw();
-    uint8_t unk[0x170 - 0x10];
-};
-
-class SceneGraphPtr_140d3c810
-{
-public:
-    SceneGraphPtr_140d3c810& operator=(SceneGraph_140d3c810* apObject)
-    {
-        SceneGraph_140d3c810* old = pObject;
-        if (old != apObject)
-        {
-            if (apObject)
-                apObject->IncRef();
-            pObject = apObject;
-            if (old)
-                old->DecRef();
-        }
-        return *this;
-    }
-    SceneGraph_140d3c810* pObject;
-};
-
-extern SceneGraphPtr_140d3c810 Main_sp3DMenuRoot;
-
-void Main_CreateMenuRootNode3D()
-{
-    Main_sp3DMenuRoot = new SceneGraph_140d3c810("3DMenu", false, 0);
-}
-}   // namespace f4m_140d3c810
-#pragma pop_macro("MemoryManager_140d3c810")
-#pragma pop_macro("SceneGraph_140d3c810")
 
 // @f4 0x140d3c8a0
 // Main::AddLoadedComplexSceneObject   main.cpp:3663
@@ -3946,79 +3331,6 @@ void Main_140d3c920::Main_UpdateComplexCount()
 }
 }   // namespace f4m_140d3c920
 
-// @f4 0x140d3ca20
-// Main::GetCameraRootMultiBound   main.cpp:8777
-namespace f4m_140d3ca30 {
-char* DrawWorld_QGeometryListCullingProcess(void*);
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-char* Main_GetCameraRootMultiBound(void* arg0)
-{
-    char* result1 = DrawWorld_QGeometryListCullingProcess(arg0);
-    char* value2 = *reinterpret_cast<char**>((result1 + 0x150));
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x30));
-    return value3;
-}
-}   // namespace f4m_140d3ca30
-
-// @f4 0x140d3ca40
-// Main::GetCameraPortalGraphEntry   main.cpp:8782
-namespace f4m_140d3ca50 {
-struct UnkStruct_14006b1f0 {
-    uint64_t unk_field_1;
-    uint64_t unk_field_2;
-    uint64_t unk_field_3;
-    uint64_t unk_field_4;
-    uint64_t unk_field_5;
-    uint64_t unk_field_6;
-    uint64_t unk_field_7;
-    uint64_t unk_field_8;
-    uint64_t unk_field_9;
-    uint64_t unk_field_10;
-    uint64_t unk_field_11;
-    uint64_t unk_field_12;
-    uint64_t unk_field_13;
-    uint64_t unk_field_14;
-    uint64_t unk_field_15;
-    uint64_t unk_field_16;
-    uint64_t unk_field_17;
-    uint64_t unk_field_18;
-    uint64_t unk_field_19;
-    uint64_t unk_field_20;
-    uint64_t unk_field_21;
-    uint64_t unk_field_22;
-    uint64_t unk_field_23;
-    uint64_t unk_field_24;
-    uint64_t unk_field_25;
-    uint64_t unk_field_26;
-    uint64_t unk_field_27;
-    uint64_t unk_field_28;
-    uint64_t unk_field_29;
-    uint64_t unk_field_30;
-    uint64_t unk_field_31;
-    uint64_t unk_field_32;
-    uint64_t unk_field_33;
-    uint64_t unk_field_34;
-    uint64_t unk_field_35;
-    uint64_t unk_field_36;
-    uint64_t unk_field_37;
-    uint64_t unk_field_38;
-    uint64_t unk_field_39;
-    uint64_t unk_field_40;
-    uint64_t unk_field_41;
-    uint64_t unk_field_42;
-    uint64_t unk150;
-};
-
-extern "C" UnkStruct_14006b1f0* DrawWorld_QGeometryListCullingProcess();
-
-extern "C" uint64_t Main_GetCameraPortalGraphEntry()
-{
-    UnkStruct_14006b1f0* ptr = DrawWorld_QGeometryListCullingProcess();
-    return ptr->unk150;
-}
-}   // namespace f4m_140d3ca50
-
 // @f4 0x140d3ca60
 // Main::IsRoomVisible   main.cpp:8918
 namespace f4m_140d3ca70 {
@@ -4083,74 +3395,6 @@ bool Main::IsRoomVisible(NiNode* apRoom) {
     return visible;
 }
 }   // namespace f4m_140d3ca70
-
-// @f4 0x140d3cb70
-// Main::SaveGame   main.cpp:8951
-namespace f4m_140d3cb80 {
-// Does nothing (an empty override or callback).
-void Main_SaveGame()
-{
-}
-}   // namespace f4m_140d3cb80
-
-// @f4 0x140d3cb80
-// Main::LoadGame   main.cpp:8957
-namespace f4m_140d3cb90 {
-// Does nothing (an empty override or callback).
-void Main_LoadGame()
-{
-}
-}   // namespace f4m_140d3cb90
-
-// @f4 0x140d3cb90
-// Main::Revert   main.cpp:8963
-namespace f4m_140d3cba0 {
-// Does nothing (an empty override or callback).
-void Main_Revert()
-{
-}
-}   // namespace f4m_140d3cba0
-
-// @f4 0x140d3cba0
-// Main::ProcessEvent   main.cpp:8884
-namespace f4m_140d3cbb0 {
-class Main;
-
-int Main_ProcessEvent(const Main*)
-{
-    return 0;
-}
-}   // namespace f4m_140d3cbb0
-
-// @f4 0x140d3cbb0
-// Main::RequestDeferredLocalMapRender   main.cpp:5719
-namespace f4m_140d3cbc0 {
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-};
-void Main_RequestDeferredLocalMapRender(UnknownRecord* record, int value)
-{
-    record->unk20 = value;
-}
-}   // namespace f4m_140d3cbc0
-
-// @f4 0x140d3cbc0
-// Main::SendUptimeEvent   main.cpp:9173
-namespace f4m_140d3cbd0 {
-// Does nothing (an empty override or callback).
-void Main_SendUptimeEvent()
-{
-}
-}   // namespace f4m_140d3cbd0
 
 // @f4 0x140d3ce00
 // Main::Init_UI_Systems   main.cpp:10917
@@ -4573,79 +3817,6 @@ void Main_Init_StreamingInstall()
 }
 }   // namespace f4m_140d3d4f0
 
-// @f4 0x140d3d530
-// Main::SetCameraFOV   main.cpp:8896
-namespace f4m_140d3d540 {
-uint64_t BSShaderUtil_SetCameraFOV(uint64_t, float, uint32_t, uint32_t, uint8_t);
-uint64_t BSShaderManager_SetFOV(float);
-
-extern uint64_t DAT_1458e2a30;
-extern uint64_t Main_spWorldRoot;
-
-uint64_t Main_SetCameraFOV(uint64_t arg1, float arg2)
-{
-    const uint64_t value1 = DAT_1458e2a30;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x40);
-    if (value2 == 1) {
-        return value1;
-    }
-    const uint64_t value3 = Main_spWorldRoot;
-    BSShaderUtil_SetCameraFOV(value3, arg2, 0, 0, 1);
-    const uint64_t callResult2 = BSShaderManager_SetFOV(arg2);
-    return callResult2;
-}
-}   // namespace f4m_140d3d540
-
-// @f4 0x140d3e1b0
-// Main::CleanUpWorld   main.cpp:6575
-namespace f4m_140d3e1c0 {
-struct SystemA;
-struct SystemB;
-struct SystemC;
-struct SystemD;
-struct SystemE;
-
-extern SystemA* BGSTerrainManager_pActiveManager;
-extern SystemC* tes_f;
-extern SystemD* DAT_1458d32f0;
-extern SystemE* DAT_1458d0aa8;
-
-void JobListManager_Reset();
-void BGSTerrainManager_UnloadAll(SystemA* system, bool first, bool second);
-SystemB* Sky_GetInstance();
-void Sky_ResetWeather(SystemB* system);
-void TES_UnloadAddonNodes(SystemC* system);
-void TES_UnloadDefaultModels(SystemC* system);
-void TES_UnPreloadForms(SystemC* system);
-void TESQuest_DestroyAliasTestCharacter();
-void TESQuest_ClearUnneededChildData();
-void Main_ResetTextureUpdate();
-void TES_PurgeBufferedCells(SystemC* system);
-void Projectile_Manager_ForceCleanup(SystemD* system);
-void BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(SystemE* system);
-void BSPrecomputedVisibility_MultiCellVisibilityData_Update(SystemE* system, uint32_t flags);
-
-// Resets a fixed series of global systems in order.
-void Main_CleanUpWorld()
-{
-    JobListManager_Reset();
-    if (BGSTerrainManager_pActiveManager)
-        BGSTerrainManager_UnloadAll(BGSTerrainManager_pActiveManager, true, true);
-    Sky_ResetWeather(Sky_GetInstance());
-    TES_UnloadAddonNodes(tes_f);
-    TES_UnloadDefaultModels(tes_f);
-    TES_UnPreloadForms(tes_f);
-    TESQuest_DestroyAliasTestCharacter();
-    TESQuest_ClearUnneededChildData();
-    Main_ResetTextureUpdate();
-    if (tes_f)
-        TES_PurgeBufferedCells(tes_f);
-    Projectile_Manager_ForceCleanup(DAT_1458d32f0);
-    BSPrecomputedVisibility_MultiCellVisibilityData_ClearCurrentVisibilityData(DAT_1458d0aa8);
-    BSPrecomputedVisibility_MultiCellVisibilityData_Update(DAT_1458d0aa8, 0);
-}
-}   // namespace f4m_140d3e1c0
-
 // @f4 0x140d3e260
 // Main::DrawGamePause   main.cpp:6607
 namespace f4m_140d3e270 {
@@ -4769,71 +3940,6 @@ bool Main_DrawGamePause(void* owner)
 	return result;
 }
 }   // namespace f4m_140d3e270
-
-// @f4 0x140d3e470
-// Main::BeginScaleformRender   main.cpp:6767
-namespace f4m_140d3e480 {
-extern void* DAT_1458d0898;
-extern unsigned char BSGraphics_gRenderer[];
-
-uint8_t JobListManager_CheckState(uint32_t);
-void BSThreadStagesManager_WaitOnThreadStage(int, uint32_t);
-void BSGraphics_Renderer_Lock(void*);
-void BSGraphics_Renderer_Unlock(void*);
-void UI_BeginRender(void*);
-
-void Main_BeginScaleformRender()
-{
-    if (JobListManager_CheckState(1) != 0) {
-        BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-        BSThreadStagesManager_WaitOnThreadStage(0, 1);
-        BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    }
-    UI_BeginRender(DAT_1458d0898);
-}
-}   // namespace f4m_140d3e480
-
-// @f4 0x140d3e4c0
-// Main::EndScaleformRender   main.cpp:6781
-namespace f4m_140d3e4d0 {
-struct MenuManager;
-
-extern MenuManager* DAT_1458d0898;
-
-void UI_ScreenSpace_RenderMenus(MenuManager* manager);
-void UI_EndRender(MenuManager* manager);
-
-void Main_EndScaleformRender()
-{
-    UI_ScreenSpace_RenderMenus(DAT_1458d0898);
-    return UI_EndRender(DAT_1458d0898);
-}
-}   // namespace f4m_140d3e4d0
-
-// @f4 0x140d3e4f0
-// Main::RenderUIFunc   main.cpp:11076
-namespace f4m_140d3e500 {
-extern void* DAT_1458d0898;
-extern unsigned char BSGraphics_gRenderer[];
-
-uint8_t JobListManager_CheckState(uint32_t);
-void BSThreadStagesManager_WaitOnThreadStage(int, uint32_t);
-void BSGraphics_Renderer_Lock(void*);
-void BSGraphics_Renderer_Unlock(void*);
-void UI_BeginRender(void*);
-void DrawWorld_Render_UI();
-
-void Main_RenderUIFunc()
-{
-    if (JobListManager_CheckState(1) != 0) {
-        BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-        BSThreadStagesManager_WaitOnThreadStage(0, 1);
-        BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    }
-    UI_BeginRender(DAT_1458d0898);
-    DrawWorld_Render_UI();
-}
-}   // namespace f4m_140d3e500
 
 // @f4 0x140d3e900
 // `anonymous namespace'::Main_PostInitTES   main.cpp:7187
@@ -5519,34 +4625,6 @@ uint32_t InitTESThread_ThreadProc(char* arg0)
 }
 }   // namespace f4m_140d3fc00
 
-// @f4 0x140d3fc40
-// InitTESThread::WaitFinished   main.cpp:8844
-namespace f4m_140d3fc50 {
-extern bool DAT_14378e3ac;
-
-struct MessagePump {
-    void InitTESThread_WaitFinished();
-
-    uint8_t unk00[0x48];
-    volatile bool running;
-};
-
-// Pumps window messages while the pump is running.
-void MessagePump::InitTESThread_WaitFinished() {
-    while (running) {
-        Sleep(0);
-        MSG message;
-        memset(&message, 0, sizeof(message));
-        DAT_14378e3ac = false;
-        while (PeekMessageA(&message, 0, 0, 0, PM_REMOVE)) {
-            TranslateMessage(&message);
-            DispatchMessageA(&message);
-        }
-        DAT_14378e3ac = true;
-    }
-}
-}   // namespace f4m_140d3fc50
-
 // @f4 0x140d3fd00
 // ShutdownModelLoaderAndIOManager   main.cpp:2150
 namespace f4m_140d3fd10 {
@@ -5781,100 +4859,6 @@ void SystemUtilitySaveDataEventCallback_f(int32_t arg0)
     }
 }
 }   // namespace f4m_140d400c0
-
-// @f4 0x140d40830
-// `anonymous namespace'::ShaderTimer   main.cpp:2701
-namespace f4m_140d40840 {
-// `anonymous namespace'::ShaderTimer(int iDelta, bool abMenuMode)
-// src: PC_PDB_2019 0x140d40840 (Game/Misc/Main.cpp)
-// The time value a shader timer source reads: frame count, two engine timers (zero in menu mode),
-// the millisecond clock in seconds, or the game hour in seconds.
-
-// src: PC_PDB_2019 (Calendar)
-class Calendar
-{
-public:
-    float GetHour() const { return Calendar_GetHour(); }
-    float Calendar_GetHour() const;   // GetHour (not bound yet)
-};
-
-extern Calendar* DAT_1458d0ac0;            // Calendar::pinstanceS
-extern unsigned int uiframeCount_f;         // uiframeCount
-extern float DAT_145b5b6d0;
-extern float DAT_145b5b6d4;
-extern unsigned __int64 DAT_145b5b6d8;
-
-namespace
-{
-    float ShaderTimer(int iDelta, bool abMenuMode)
-    {
-        if (iDelta == 4)
-            return (float)uiframeCount_f++;
-        if (iDelta == 3)
-            return DAT_145b5b6d4;
-        if (iDelta == 2)
-        {
-            if (abMenuMode)
-                return 0.0f;
-            return (float)DAT_145b5b6d8 * 0.001f;
-        }
-        if (iDelta == 1)
-        {
-            if (abMenuMode)
-                return 0.0f;
-            return DAT_145b5b6d0;
-        }
-        if (iDelta == 0)
-        {
-            float fSeconds;
-            if (DAT_1458d0ac0)
-                fSeconds = DAT_1458d0ac0->GetHour() * 60.0f * 60.0f;
-            else
-                fSeconds = 0.0f;
-            return fSeconds;
-        }
-        return 0.0f;
-    }
-}
-}   // namespace f4m_140d40840
-
-// @f4 0x140d40900
-// `anonymous namespace'::ShaderGarbageCollectorAdd   main.cpp:2739
-namespace f4m_140d40910 {
-uint64_t NiObjectGarbage_Add(uint64_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-class DispatchInterface140d40910_2f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-
-uint64_t ShaderGarbageCollectorAdd_f(uint64_t arg1)
-{
-    uint64_t outputValue1;
-    outputValue1 = arg1;
-    if (!(arg1 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg1)->value);
-    }
-    const uint64_t callResult231 = NiObjectGarbage_Add(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint64_t value281 = outputValue1;
-    if (value281 == 0) {
-        return callResult231;
-    } else {
-        const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
-        if (atomicValue381 != 0) {
-            return callResult231;
-        } else {
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value281);
-            const uint64_t callResult471 = reinterpret_cast<DispatchInterface140d40910_2f*>(value281)->Invoke();
-            return callResult471;
-        }
-    }
-}
-}   // namespace f4m_140d40910
 
 // @f4 0x140d40940
 // InitCopyProtection   main.cpp:2843
@@ -6208,42 +5192,6 @@ int FUN_140d40cb0_Holder::lambda_5101354c(uint8_t* fallback)
     return 1;
 }
 }   // namespace f4m_140d40cb0
-
-// @f4 0x140d40d30
-// `anonymous namespace'::UpdateSaveLoadQueue   main.cpp:3692
-namespace f4m_140d40d40 {
-extern void* DAT_1458d0888;
-extern void* pSaveLoadManager;
-void BGSDynamicPersistenceManager_DemoteQueuedActors(void*);
-void BGSSaveLoadManager_UpdateQueuedTasks(void*);
-
-void UpdateSaveLoadQueue_f()
-{
-    BGSDynamicPersistenceManager_DemoteQueuedActors(DAT_1458d0888);
-    BGSSaveLoadManager_UpdateQueuedTasks(pSaveLoadManager);
-}
-}   // namespace f4m_140d40d40
-
-// @f4 0x140d40d60
-// PositionPlayerJob::JobFn   main.cpp:3740
-namespace f4m_140d40d70 {
-struct Object;
-
-struct Object
-{
-	unsigned char u0;
-};
-
-extern unsigned __int64 pPlayer_f;
-unsigned char PlayerCharacter_HandlePositionPlayerRequest(unsigned __int64);
-
-void PositionPlayerJob_JobFn(Object* apThis)
-{
-	unsigned char r0 = PlayerCharacter_HandlePositionPlayerRequest(pPlayer_f);
-	unsigned __int64 v0 = r0;
-	apThis->u0 = (unsigned char)v0;
-}
-}   // namespace f4m_140d40d70
 
 // @f4 0x140d414b0
 // <lambda_d5ea5ca569e331b422db2595127d51f8>::operator()   main.cpp:5112
@@ -6683,20 +5631,6 @@ extern "C" void CheckForNewlyInstalledDLC_f()
     *reinterpret_cast<char*>(reinterpret_cast<uint8_t*>(mgr2) + 0x671) = 0;
 }
 }   // namespace f4m_140d42440
-
-// @f4 0x140d424c0
-// `anonymous namespace'::ThreadEntryFunc   main.cpp:9268
-namespace f4m_140d424d0 {
-extern unsigned char BSGraphics_gRenderer[];
-void BSGraphics_Renderer_SetContext(void*, int);
-void hknpBSWorld_RegisterDeferredCommandThread();
-
-void ThreadEntryFunc_f()
-{
-    BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);
-    hknpBSWorld_RegisterDeferredCommandThread();
-}
-}   // namespace f4m_140d424d0
 
 // @f4 0x140d42510
 // <lambda_ae04aed5f9589171f92e9e6be7aa0856>::<helper_func_cdecl>   main.cpp:9839
@@ -7521,37 +6455,6 @@ void* IMovementControllerNPCFunctor_scalar_deleting_destructor(void* apArg1, int
 }
 }   // namespace f4m_140d4a080
 
-// @f4 0x140d4a0d0
-// BSTreeManager::IQueryCullingCamera::`scalar deleting destructor'
-namespace f4m_140d4a0e0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVIQueryCullingCamera@BSTreeManager@@)
-namespace BSTreeManager {
-    class IQueryCullingCamera {
-    public:
-        virtual ~IQueryCullingCamera() {}
-    };
-}
-
-// src: RTTI (slot 0 of BSTreeManager::IQueryCullingCamera's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSTreeManager::IQueryCullingCamera* object, unsigned int flags)
-{
-    object->BSTreeManager::IQueryCullingCamera::~IQueryCullingCamera();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140d4a0e0
-
 // @f4 0x140d4a120
 // `anonymous namespace'::InitGameDataThread::`scalar deleting destructor'
 namespace f4m_140d4a130 {
@@ -7585,30 +6488,6 @@ void* InitGameDataThread_scalar_deleting_destructor(Object* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140d4a130
-
-// @f4 0x140d4a200
-// Main::`scalar deleting destructor'
-namespace f4m_140d4a210 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void Main_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* Main_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Main_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140d4a210
 
 // @f4 0x140d4a260
 // `anonymous namespace'::MainCullingCamera::`scalar deleting destructor'
@@ -7847,37 +6726,6 @@ void* ScalarDeletingDestructor(PlayerSleepWaitMovementControllerAdapter* object,
 }
 }   // namespace f4m_140d4a870
 
-// @f4 0x140d4aa70
-// TESPageCache::`scalar deleting destructor'
-namespace f4m_140d4aa80 {
-struct MemoryManager;
-struct SharedResourceOwner;
-
-extern MemoryManager DAT_1438cc980;
-extern int32_t DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-void TESPageCache_dtor(SharedResourceOwner* function);
-
-struct SharedResourceOwner
-{
-    SharedResourceOwner* TESPageCache_scalar_deleting_destructor(uint32_t deleteFlags);
-};
-
-SharedResourceOwner* SharedResourceOwner::TESPageCache_scalar_deleting_destructor(uint32_t deleteFlags)
-{
-    TESPageCache_dtor(this);
-    if (deleteFlags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-
-    return this;
-}
-}   // namespace f4m_140d4aa80
-
 // @f4 0x140d4ac40
 // `anonymous namespace'::VMInitThread::`scalar deleting destructor'
 namespace f4m_140d4ac50 {
@@ -7931,67 +6779,6 @@ WorkerThread* VMInitThread_scalar_deleting_destructor(WorkerThread* worker, uint
     return worker;
 }
 }   // namespace f4m_140d4ac50
-
-// @f4 0x140d4aff0
-// BSCopyFile   bscoreutils_win32.inl:397
-namespace f4m_140d4b000 {
-extern "C" __declspec(dllimport) int __stdcall CopyFileA(const char*, const char*, int);
-
-// src: PC_PDB_2019 0x140d4b000
-int BSCopyFile(const char* apExistingFileNameC, const char* apNewFileNameC, int abFailIfExists)
-{
-    return CopyFileA(apExistingFileNameC, apNewFileNameC, abFailIfExists);
-}
-}   // namespace f4m_140d4b000
-
-// @f4 0x140d4b000
-// BSFindWindow   bscoreutils_win32.inl:916
-namespace f4m_140d4b010 {
-struct HWND__;
-extern "C" __declspec(dllimport) HWND__* __stdcall FindWindowA(const char*, const char*);
-
-// src: PC_PDB_2019 0x140d4b010
-HWND__* BSFindWindow(const char* apClassNameC, const char* apWindowNameC)
-{
-    return FindWindowA(apClassNameC, apWindowNameC);
-}
-}   // namespace f4m_140d4b010
-
-// @f4 0x140d4b010
-// BSGetDriveType   bscoreutils_win32.inl:898
-namespace f4m_140d4b020 {
-extern "C" __declspec(dllimport) unsigned int __stdcall GetDriveTypeA(const char*);
-
-// src: reasoned from GetDriveTypeA and PC_PDB_2019 BSGetDriveType
-unsigned int BSGetDriveTypeA(const char* apRootPathNameC)
-{
-    return GetDriveTypeA(apRootPathNameC);
-}
-}   // namespace f4m_140d4b020
-
-// @f4 0x140d4b020
-// BSGetLogicalDriveStrings   bscoreutils_win32.inl:1017
-namespace f4m_140d4b030 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetLogicalDriveStringsA(unsigned long, char*);
-
-// src: PC_PDB_2019 0x140d4b030
-unsigned long BSGetLogicalDriveStrings(unsigned long auiBufferLength, char* apBuffer)
-{
-    return GetLogicalDriveStringsA(auiBufferLength, apBuffer);
-}
-}   // namespace f4m_140d4b030
-
-// @f4 0x140d4b030
-// BSIsDebuggerPresent   bscoreutils_win32.inl:140
-namespace f4m_140d4b040 {
-extern "C" __declspec(dllimport) int __stdcall IsDebuggerPresent(void);
-
-// Returns whether a debugger is attached.
-bool BSIsDebuggerPresent()
-{
-    return IsDebuggerPresent() == 1;
-}
-}   // namespace f4m_140d4b040
 
 // @f4 0x140d4bcc0
 // BSTObjectArena<BSTTuple<float,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > >,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346
@@ -8101,18 +6888,6 @@ void ChunkQueue_PopFrontItem_140d4bd60(ChunkQueue_140d4bd60* q, bool freePages)
     --q->count;
 }
 }   // namespace f4m_140d4bd60
-
-// @f4 0x140d4d160
-// `anonymous namespace'::MainCullingCamera::GetCamera   main.cpp:1015
-namespace f4m_140d4d170 {
-extern "C" void* Main_spWorldRoot;
-struct Obj {
-    char m_pad_0[0x140];
-    void* m_v;
-};
-
-void* MainCullingCamera_GetCamera() { return ((Obj*)Main_spWorldRoot)->m_v; }
-}   // namespace f4m_140d4d170
 
 // @f4 0x140d4ed00
 // `anonymous namespace'::InitGameDataThread::IsActive   main.cpp:1293
@@ -9102,19 +7877,6 @@ void InitIdentityMatrix_142a9f260()
 }
 }   // namespace f4m_142a9f260
 
-// @f4 0x142a9f340
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
-namespace f4m_142a9f350 {
-void destroy_MaxKeyValue_11();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_11()
-{
-    atexit_f(destroy_MaxKeyValue_11);
-}
-}   // namespace f4m_142a9f350
-
 // @f4 0x142a9f350
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BS   bsresourcestreamer.h:162
 namespace f4m_142a9f360 {
@@ -9604,16 +8366,6 @@ void init_spcameraPath()
     atexit_f(destroy_spcameraPath);
 }
 }   // namespace f4m_142aa30e0
-
-// @f4 0x142bd9770
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::DBTraits,BSR
-namespace f4m_142bd9780 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_8()
-{
-}
-}   // namespace f4m_142bd9780
 
 // @f4 0x142bd9780
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

@@ -3,6 +3,7 @@
 class __declspec(dllexport) SpellItem;
 class __declspec(dllexport) BGSEquipSlot;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -52,3 +53,8 @@ template struct Emit<MagicSystem::SpellType (SpellItem::Data::*)() const, &Spell
 template struct Emit<void (SpellItem::Data::*)(BGSPerk *), &SpellItem::Data::SetCastingPerk>;
 template struct Emit<void (SpellItem::Data::*)(MagicSystem::CastingType), &SpellItem::Data::SetCastingType>;
 template struct Emit<void (SpellItem::Data::*)(MagicSystem::Delivery), &SpellItem::Data::SetDelivery>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) SpellItem::Data(); }
+#pragma inline_depth()

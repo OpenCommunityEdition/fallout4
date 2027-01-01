@@ -46,3 +46,13 @@ void BSMultiBoundAABB::SaveBinary(NiStream &arStream) {
 BSMultiBoundShape::BSMBShapeType BSMultiBoundAABB::QType() const {
     return BSMultiBoundShape::BS_SHAPE_AABB;
 }
+
+#ifdef BETAVERSION
+int BSMultiBoundAABB::QDebugGeomLineSize() const {
+    return 24;
+}
+
+int BSMultiBoundAABB::QDebugGeomShapeSize() const {
+    return 36;
+}
+#endif

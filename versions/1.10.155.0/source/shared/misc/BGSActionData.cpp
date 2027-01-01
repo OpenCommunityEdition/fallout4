@@ -15,3 +15,12 @@ void ActionInput::SetRef(TESObjectREFR *apRef) {
 void ActionInput::SetTargetRef(TESObjectREFR *apRef) {
     spTargetRef = apRef;
 }
+
+void ActionInput::CopyTo(ActionInput &arDest) const {
+    TESObjectREFR *pRef = spRef;
+    arDest.spRef = pRef;
+    TESObjectREFR *pTargetRef = spTargetRef;
+    arDest.spTargetRef = pTargetRef;
+    arDest.pAction = pAction;
+    arDest.ePriority = ePriority;
+}

@@ -31,37 +31,6 @@ void finishLoadedObjecthclConvexGeometryShape_f(Object_141dfaca0* apArg1)
 }
 }   // namespace f4m_141dfaca0
 
-// @f4 0x141dfacb0
-// cleanupLoadedObjecthclConvexGeometryShape   hclconvexgeometryshapereflection.cpp:85
-namespace f4m_141dfacc0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclConvexGeometryShape_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141dfacc0
-
-// @f4 0x141dfacc0
-// getVtablehclConvexGeometryShape   hclconvexgeometryshapereflection.cpp:89
-namespace f4m_141dfacd0 {
-// src: reasoned name
-
-extern unsigned char DAT_142e87e38[];
-
-void* getVtablehclConvexGeometryShape_f()
-{
-    return DAT_142e87e38;
-}
-}   // namespace f4m_141dfacd0
-
 // @f4 0x141dfacd0
 // hclConvexGeometryShape::hclConvexGeometryShape   hclconvexgeometryshape.h:137
 namespace f4m_141dface0 {
@@ -146,45 +115,3 @@ void hclConvexGeometryShape_getClosestPointVirtual(void)
     return;
 }
 }   // namespace f4m_141dfb0b0
-
-// @f4 0x142b0c2e0
-// `dynamic initializer for 'hclConvexGeometryShapeClass''   hclconvexgeometryshapereflection.cpp:69
-namespace f4m_142b0c2f0 {
-extern unsigned char hclConvexGeometryShape_Members[];
-extern unsigned char hclShapeClass[];
-extern unsigned char hclConvexGeometryShapeClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclConvexGeometryShapeClass()
-{
-    hkClass_ctor(hclConvexGeometryShapeClass_f, "hclConvexGeometryShape", hclShapeClass, 288, 0, 0, 0, 0, hclConvexGeometryShape_Members, 9, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0c2f0
-
-// @f4 0x142b0c350
-// `dynamic initializer for 'hclConvexGeometryShapeTypeInfo''   hclconvexgeometryshapereflection.cpp:111
-namespace f4m_142b0c360 {
-extern const void* hclConvexGeometryShapeTypeInfo_f;
-extern const void* DAT_146571a18;
-extern void (*DAT_146571a20)();
-extern void (*DAT_146571a28)();
-extern void* DAT_146571a30;
-extern unsigned __int64 DAT_146571a38;
-extern char DAT_142e87e70[];
-extern char DAT_142e87e88[];
-void* getVtablehclConvexGeometryShape_f();
-void finishLoadedObjecthclConvexGeometryShape_f();
-void cleanupLoadedObjecthclConvexGeometryShape_f();
-
-void init_hclConvexGeometryShapeTypeInfo()
-{
-	void* pResult = getVtablehclConvexGeometryShape_f();
-	hclConvexGeometryShapeTypeInfo_f = DAT_142e87e70;
-	DAT_146571a18 = DAT_142e87e88;
-	DAT_146571a20 = finishLoadedObjecthclConvexGeometryShape_f;
-	DAT_146571a28 = cleanupLoadedObjecthclConvexGeometryShape_f;
-	DAT_146571a30 = pResult;
-	DAT_146571a38 = 0x120;
-}
-}   // namespace f4m_142b0c360

@@ -60,6 +60,19 @@ class __declspec(dllexport) hknpWorld;
 #include "shared/camera/tescamerastate.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/misc/lipsynchanimdb.h"
+#ifdef BETAVERSION
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbody.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#include "havok/source/physics/physics/dynamics/motion/hknpmotioncinfo.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(ThirdPersonState *);
 template bool BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>::operator==<BleedoutCameraState>(BleedoutCameraState const *) const;
@@ -111,3 +124,7 @@ template void BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiv
 template void BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::RemoveLast();
 template BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::begin();
 template BSTArrayIterator<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<TESCameraState, ::BSTSmartPointerIntrusiveRefCount>, BSTSmallArrayHeapAllocator<104>>::end();
+
+#ifdef BETAVERSION
+template struct Emit<hknpBodyId (hknpWorld::*)(const hknpBodyCinfo &, const hknpMotionCinfo &, hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, unsigned char>), &hknpWorld::createDynamicBody>;
+#endif

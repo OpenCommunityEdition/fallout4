@@ -5,6 +5,7 @@ class __declspec(dllexport) hkxMesh;
 struct __declspec(dllexport) hkxAttribute;
 struct __declspec(dllexport) hkxAttributeGroup;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -38,3 +39,8 @@ template void hkArray<hkxAttribute, hkContainerHeapAllocator>::clearAndDeallocat
 template void hkArray<hkxAttributeGroup, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkxAttribute>::getCapacity() const;
 template int hkArrayBase<hkxAttributeGroup>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkxMesh::UserChannelInfo(a0); }
+#pragma inline_depth()

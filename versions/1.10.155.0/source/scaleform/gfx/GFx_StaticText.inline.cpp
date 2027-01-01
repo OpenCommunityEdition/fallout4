@@ -8,9 +8,11 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) LineBuffer; } } }
 namespace Scaleform { namespace Render { namespace Text { struct __declspec(dllexport) LineBufferGeometry; } } }
 
+#include <new>
 #include "scaleform/gfx/gfx_fontresource.h"
 #include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/gfx/gfx_statictext.h"
+#include "scaleform/gfx/gfx_stream.h"
 #include "scaleform/gfx/gfx_textfielddef.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -134,3 +136,9 @@ template void Scaleform::ArrayDataBase<Scaleform::GFx::StaticTextRecord::GlyphEn
 template struct Emit<void (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)(const Scaleform::Render::Color &), &Scaleform::GFx::StaticTextCharacter::HighlightDesc::SetSelectColor>;
 template struct Emit<void (Scaleform::GFx::StaticTextCharacter::HighlightDesc::*)(), &Scaleform::GFx::StaticTextCharacter::HighlightDesc::Validate>;
 template float Scaleform::Render::Matrix2x4<float>::_atan2(float, float);
+template struct Emit<void (Scaleform::GFx::Stream::*)(const Scaleform::Render::Matrix2x4<float> &), &Scaleform::GFx::Stream::LogParseClass>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, float a1) { ::new (p) Scaleform::GFx::StaticTextRecord::GlyphEntry(a0, a1); }
+#pragma inline_depth()

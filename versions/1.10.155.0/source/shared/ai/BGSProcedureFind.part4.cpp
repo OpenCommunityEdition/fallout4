@@ -222,39 +222,6 @@ void RegisterProcedureFindFactory() // src: RTTI
 }
 }   // namespace f4m_1406d2260
 
-// @f4 0x1406d2840
-// BGSProcedureFindExecState::RecycleChildren   bgsprocedurefind.cpp:807
-namespace f4m_1406d2850 {
-extern "C" {
-void* BSTSingletonImplicit_QInstance_2();
-void* BSTFactoryManager_GetFactory(void* a, void* b);
-}
-
-struct State {
-    void* unk00;
-    void* held;
-};
-
-// src: RTTI
-void BGSProcedureFindExecState_Unk2(State* self)
-{
-    void* obj = self->held;
-    if (obj) {
-        void** vt = *(void***)obj;
-        void* result = ((void*(__fastcall*)(void*))vt[23])(obj);
-        void* a = BSTSingletonImplicit_QInstance_2();
-        void* b = BSTFactoryManager_GetFactory(a, result);
-        if (b) {
-            void** vt2 = *(void***)b;
-            ((void(__fastcall*)(void*, void*))vt2[2])(b, obj);
-        }
-        self->held = nullptr;
-    } else {
-        self->held = nullptr;
-    }
-}
-}   // namespace f4m_1406d2850
-
 // @f4 0x1406d28c0
 // BGSProcedureFindExecState::SaveGame   bgsprocedurefind.cpp:755
 namespace f4m_1406d28d0 {

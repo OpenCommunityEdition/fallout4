@@ -10,9 +10,12 @@
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/misc/bgsdecalmanager.h"
 #include "shared/misc/bgsdecalmanager.local.h"
 #include "shared/misc/bgsdecalnode.h"
@@ -42,9 +45,7 @@ const NiRTTI *BSTempEffectScreenSpaceDecal::GetRTTI() const {
     return &ms_RTTI;
 }
 
-BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal() : bPermanent(false) {
-    spDecal = 0;
-}
+BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal() : bPermanent(false) {}
 
 TEMP_EFFECT_TYPE BSTempEffectScreenSpaceDecal::GetType() const {
     return TEMP_EFFECT_DECAL;
@@ -73,6 +74,21 @@ void BGSDecalManager::ClearDecalsThisFrame() {
     uiSkinnedDecalsThisFrame = 0;
 }
 
+void BGSDecalManager::UpdateDecalEmitters() {
+    DecalEmitterA.ConditionalRemove([](BGSDecalEmitter *&pemitter, bool &abRemove) -> BSContainer::ForEachResult {
+        if (pemitter) {
+            pemitter->Update();
+
+            if (pemitter->GetFinished()) {
+                pemitter->RemoveDecalEmitterFromParticleEffect();
+                delete pemitter;
+                abRemove = true;
+            }
+        }
+        return BSContainer::Continue;
+    }, true);
+}
+
 namespace {
 
 DoAddDecal::DoAddDecal(DECAL_CREATION_DATA &arDecalData, bool abForceAdd, unsigned int auiSkinnedDecalsThisFrame) :
@@ -80,6 +96,27 @@ DoAddDecal::DoAddDecal(DECAL_CREATION_DATA &arDecalData, bool abForceAdd, unsign
                        bForceAdd(BGSDecalManager::bForceAllDecals.Bool() | abForceAdd), bUseTriIndex(arDecalData.uiSceneGraphIndex > 0) {}
 
 }  // namespace
+
+BGSDecalNode *BGSDecalManager::FindBGSDecalNode(NiNode *apRoot, bool abSkinnedNode) {
+    BGSDecalNode *presult = 0;
+    if (apRoot) {
+        for (unsigned int i = 0; i < apRoot->GetArrayCount() && !presult; ++i) {
+            NiAVObject *node = apRoot->GetAt(i);
+            if (node && node->IsExactKindOf(&BGSDecalNode::ms_RTTI)) {
+                presult = static_cast<BGSDecalNode *>(node);
+                if ((abSkinnedNode && !static_cast<BGSDecalNode *>(node)->IsSkinnedDecalNode()) || (!abSkinnedNode
+                    && static_cast<BGSDecalNode *>(node)->IsSkinnedDecalNode()))
+                    presult = 0;
+            }
+        }
+    }
+    return presult;
+}
+
+void BGSDecalManager::AddDecalEmitter(BGSDecalEmitter *apEmitter) {
+    if (apEmitter)
+        DecalEmitterA.Add(apEmitter);
+}
 
 void BGSDecalManager::Spray(int aiValue, NiPoint3 *apPoint3, NiPoint3 *apPoint32, float afValue, float afValue2, float afValue3,
                             float afValue4) {}
@@ -126,6 +163,58 @@ BSContainer::ForEachResult RemoveTempDecalNodeFunctor::operator()(const NiPointe
 
 }  // namespace
 
+void BGSDecalManager::FadeOldestSkinnedDecal() {
+    BGSDecalNode *oldestDecalNode = 0;
+    unsigned int oldestDecalCreationFrame = 0;
+    unsigned int oldestDecalIndexInNode = 0xFFFFFFFF;
+    for (NiPointer<BGSDecalNode> &it : DecalNodeA) {
+        unsigned int decalIndexInNode = 0xFFFFFFFF;
+        unsigned int creationFrame = it->GetOldestSkinnedDecalCreationFrameIndex(decalIndexInNode);
+        if (decalIndexInNode < oldestDecalIndexInNode) {
+            oldestDecalNode = it;
+            oldestDecalIndexInNode = decalIndexInNode;
+            oldestDecalCreationFrame = creationFrame;
+        }
+    }
+    if (oldestDecalNode)
+        oldestDecalNode->FadeSkinnedDecalAtIndex(oldestDecalCreationFrame);
+}
+
+void BGSDecalGroup::RemoveAllDecals() {
+    if (&BGSDecalManager::QInstance()) {
+        for (unsigned int i = 0; i < kDecalGroupA.QSize(); ++i)
+            TaskQueueInterface::GetInstance()->QueueRemoveDecal((&kDecalGroupA.GetFirst())[i], bPermanentGroup);
+    }
+    kDecalGroupA.Clear(true);
+}
+
 void BGSDecalGroup::SaveDecalGroup(BGSSaveGameBuffer *apSaveGameBuffer) {}
 
 void BGSDecalGroup::LoadDecalGroup(BGSLoadGameBuffer *apLoadGameBuffer) {}
+
+bool BGSDecalManager::FindDecal(NiPointer<BSTempEffect> &arTempEffect, unsigned int uiEffectID, bool abPermanent) {
+    BSTArray<NiPointer<BSTempEffect>> *arr = abPermanent ? &kPermanentDecalA : &kDecalA;
+    unsigned int i = 0;
+    bool bresult = false;
+    for (; i < arr->QSize() && !bresult; ++i) {
+        BSTempEffect *peffect = (&kPermanentDecalA.GetFirst())[i];
+        if (peffect->QEffectID() == uiEffectID) {
+            arTempEffect = peffect;
+            bresult = true;
+        }
+    }
+    return bresult;
+}
+
+bool BGSDecalManager::RemovePermanentDecal(NiPointer<BSTempEffect> &arTempEffect, unsigned int uiEffectID) {
+    bool bresult = false;
+    for (unsigned int i = 0; i < kPermanentDecalA.QSize() && !bresult; ++i) {
+        BSTempEffect *peffect = kPermanentDecalA[i];
+        if (peffect->QEffectID() == uiEffectID) {
+            arTempEffect = peffect;
+            kPermanentDecalA.Remove(i, 1);
+            bresult = true;
+        }
+    }
+    return bresult;
+}

@@ -1,8 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_ShapeMeshProvider.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) BitSet; } }
-namespace Scaleform { namespace Render { struct __declspec(dllexport) ShapePosInfo; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySetHandle; } }
+namespace Scaleform { namespace Render { struct __declspec(dllexport) ShapePosInfo; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshProvider_KeySupport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TransformerBase; } }

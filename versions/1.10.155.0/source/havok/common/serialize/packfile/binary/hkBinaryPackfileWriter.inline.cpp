@@ -6,6 +6,7 @@ class __declspec(dllexport) hkBinaryPackfileWriter;
 class __declspec(dllexport) hkRelocationInfo;
 class __declspec(dllexport) hkStructureLayout;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -99,3 +100,8 @@ template void hkArray<hkRelocationInfo, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator> &);
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator> &);
 template void hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator>::swap(hkArray<hkRelocationInfo::Import, hkContainerHeapAllocator> &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0, int a1) { ::new (p) hkRelocationInfo::Local(a0, a1); }
+#pragma inline_depth()

@@ -6,11 +6,7 @@
 MovementStateTweener::MovementStateTweener() : pRegisterInterface(0) {}
 
 MovementStateTweener::~MovementStateTweener() {
-    if (pRegisterInterface) {
-        static BSFixedString typeString("Untweened Movement State");
-        pRegisterInterface->UnregisterInterface(typeString);
-        pRegisterInterface = 0;
-    }
+    MovementStateTweener::UnregisterWithController();
 }
 
 const BSFixedString &MovementStateTweener::GetAgentType() const {

@@ -16,6 +16,7 @@ class __declspec(dllexport) PipboyDataManager;
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsclothutils.h"
@@ -102,6 +103,7 @@ template void std::default_delete<JobListManager::ManagerJL>::operator()(JobList
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Add(JobListManager::ManagerJL *&&);
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Add(JobListManager::ManagerJL *const &);
 template unsigned int BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void (*)(), &BSSetThreadAffinityForeground>;
 template void BSTArray<JobListManager::ManagerJL *, BSTArrayHeapAllocator>::Clear(bool);
 template JobListManager::ServingThread * BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::Create();
 template void BSTSingletonSDMOpStaticBuffer<JobListManager::ServingThread>::Destroy(JobListManager::ServingThread *);

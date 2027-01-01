@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bssafesleep.h"
@@ -17,6 +18,8 @@
 #include "bsresource/bsresourceid.h"
 #include "gamebryo/corelibs/nimain/bsresourcenibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "BSTextureArray.cpp"
 namespace BSGraphics {
 extern Renderer gRenderer;
 }
@@ -156,6 +159,7 @@ void MasterTexture::DeallocateEntry(PhysicalEntry *apEntry) {
 }
 
 void MasterTexture::RemoveFromLRU(MasterTexture::PhysicalEntry *apEntry) {
+    BSASSERT(259, apEntry != 0, "null apEntry");
     MasterTexture::PhysicalEntry *pRight = apEntry->pRight;
     if (pRight) {
         if (pRight == apEntry) {

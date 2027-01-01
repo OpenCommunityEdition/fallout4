@@ -22,22 +22,6 @@ int PathingRequest_GetType()
 }
 }   // namespace f4m_14077b600
 
-// @f4 0x14077b630
-// PathingRequest::GetClassType   pathingrequest.cpp:54
-namespace f4m_14077b640 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequest_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequest", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_14077b640
-
 // @f4 0x14077b9e0
 // BSTDerivedCreator<PathingRequest,BSPathingRequest>::Create   bstcreatefactory.h:110
 namespace f4m_14077b9f0 {

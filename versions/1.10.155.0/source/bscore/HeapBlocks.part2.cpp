@@ -7,26 +7,6 @@
 #include <new>
 #include <cstdint>
 
-// @f4 0x141b1f600
-// HeapBlock::InitAsFree   heapblocks.cpp:43
-namespace f4m_141b1f610 {
-class Slot {
-public:
-    uint64_t tag;
-    uint64_t first;
-    uint64_t second;
-    uint64_t third;
-};
-
-void HeapBlock_InitAsFree(Slot* obj, uint64_t value)
-{
-    obj->tag = value | 0x4000000000000000ULL;
-    obj->second = 0;
-    obj->third = 0;
-    obj->first = 0;
-}
-}   // namespace f4m_141b1f610
-
 // @f4 0x141b1f640
 // HeapBlockFreeHead::TreeInsert   heapblocks.cpp:533
 namespace f4m_141b1f650 {

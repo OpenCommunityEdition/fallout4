@@ -20,4 +20,13 @@ void MouseState::ResetState() {
 
 InputEventsQueue::InputEventsQueue() : StartPos(0), UsedEntries(0), LastMousePosMask(0) {}
 
+void InputEventsQueue::AddGamePadAnalogEvent(unsigned long aiValue, float afValue, float afValue2, unsigned int auiValue) {
+    InputEventsQueueEntry *pAddEmptyQueueEntry = AddEmptyQueueEntry();
+    pAddEmptyQueueEntry->t = InputEventsQueueEntry::QE_AnalogGamePad;
+    pAddEmptyQueueEntry->u.keyEntry.WcharCode = aiValue;
+    pAddEmptyQueueEntry->u.mouseEntry.MouseIndex = static_cast<unsigned char>(auiValue);
+    *reinterpret_cast<float *>(&pAddEmptyQueueEntry->u.keyEntry.Code) = afValue;
+    pAddEmptyQueueEntry->u.gamepadAnalogEntry.AnalogY = afValue2;
+}
+
 }}  // namespace Scaleform::GFx

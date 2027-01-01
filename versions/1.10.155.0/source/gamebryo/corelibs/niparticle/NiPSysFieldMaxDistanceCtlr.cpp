@@ -10,6 +10,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysFieldMaxDistanceCtlr::NiPSysFieldMaxDistanceCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -23,6 +25,13 @@ void NiPSysFieldMaxDistanceCtlr::GetTargetFloatValue(float &fValue) {
 void NiPSysFieldMaxDistanceCtlr::SetTargetFloatValue(float fValue) {
     NiPSysModifier *pPSysModifier = m_pkModifier;
     static_cast<NiPSysFieldModifier *>(pPSysModifier)->SetMaxDistance(fValue);
+}
+
+NiObject *NiPSysFieldMaxDistanceCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysFieldMaxDistanceCtlr *pPSysFieldMaxDistanceCtlr = new NiPSysFieldMaxDistanceCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysFieldMaxDistanceCtlr, kCloning);
+    return pPSysFieldMaxDistanceCtlr;
 }
 
 void NiPSysFieldMaxDistanceCtlr::CopyMembers(NiPSysFieldMaxDistanceCtlr *pkDest, NiCloningProcess &kCloning) {

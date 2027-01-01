@@ -3,8 +3,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include "scaleform/render/d3d1x/d3d1x_hal.h"
+#include "scaleform/render/d3d1x/d3d1x_shader.h"
+#include "scaleform/render/d3d1x/d3d1x_shaderdescs.h"
 #include "scaleform/render/d3d1x/d3d1x_texture.h"
+#include "scaleform/render/render_filterparams.h"
+#include "scaleform/render/render_filters.h"
 #include "scaleform/render/render_hal.h"
+#include "scaleform/render/render_primitive.h"
+#include "scaleform/render/render_shaderhal.h"
 
 namespace Scaleform { namespace Render { namespace D3D1x {
 
@@ -45,6 +51,18 @@ void HAL::drawIndexedPrimitive(unsigned int auiValue, unsigned int auiValue2, un
 void HAL::drawIndexedInstanced(unsigned int auiValue, unsigned int auiValue2, unsigned int auiValue3, unsigned __int64 aiValue,
                                unsigned __int64 aiValue2) {
     pDeviceContext->DrawIndexedInstanced(auiValue, auiValue3, static_cast<unsigned int>(aiValue), aiValue2, 0);
+}
+
+bool HAL::shouldRenderFilters(const FilterPrimitive *apFilterPrimitive) const {
+    if (SManager.GetShaderVersion() >= ShaderDesc::ShaderVersion_D3D1xFL10X)
+        return true;
+    const FilterSet *pFilters = apFilterPrimitive->GetFilters();
+    unsigned int uiFilterCount = pFilters->GetFilterCount();
+    for (unsigned int j = 0; j < uiFilterCount; ++j) {
+        if (pFilters->GetFilter(j)->GetFilterType() == Filter_ColorMatrix)
+            return true;
+    }
+    return false;
 }
 
 }}}  // namespace Scaleform::Render::D3D1x

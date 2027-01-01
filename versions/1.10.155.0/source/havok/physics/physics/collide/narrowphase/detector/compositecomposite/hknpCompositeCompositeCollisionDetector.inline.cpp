@@ -78,4 +78,5 @@ template struct Emit<hkMonitorStream::TimerCommand & (hkMonitorStream::TimerComm
 template unsigned int hkFlags<hknpBodyQuality::FlagsEnum, unsigned short>::anyIsSet(unsigned short) const;
 template hknpShapeTagPathEntry * hkFixedInplaceArray<hknpShapeTagPathEntry, 8>::begin();
 template int hkFixedInplaceArray<hknpShapeTagPathEntry, 8>::getSize() const;
+template struct Emit<unsigned int (*)(unsigned int, unsigned int), &hkMonitorStream::TimerCommand::subtract>;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminant>::valueUnchecked() const;

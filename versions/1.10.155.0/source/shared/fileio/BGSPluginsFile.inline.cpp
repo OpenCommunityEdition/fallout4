@@ -5,15 +5,25 @@ class __declspec(dllexport) BSSystemFile;
 class __declspec(dllexport) TESFile;
 class __declspec(dllexport) BSUtilities;
 
+#include <stdio.h>
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/win32/bscoreutils_win32.inl"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bsutilities.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemfile.h"
 #include "shared/fileio/tesfile.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int AddUnique<BSFixedString, BSTArrayHeapAllocator>(BSTArray<BSFixedString, BSTArrayHeapAllocator> &, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
@@ -28,6 +38,8 @@ template TESFile *const & BSTArrayConstIterator<TESFile *>::operator*() const;
 template BSTArrayConstIterator<TESFile *> & BSTArrayConstIterator<TESFile *>::operator++();
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::Add(BSFixedString const &);
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<int (*)(_iobuf **, const char *, const char *), &BSfopen>;
+template struct Emit<int (*)(char *, unsigned __int64, const char *, char *), &BSvsprintf>;
 template int BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
 template int BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::VSPrintF(char const *, char *);
 template BSTArrayConstIterator<TESFile *> BSTArray<TESFile *, BSTArrayHeapAllocator>::begin() const;

@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSLoadedReferenceCollection;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) NiPoint3;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
@@ -131,3 +132,8 @@ template BSTArrayIterator<LoadedReferenceMap *> BSTArray<LoadedReferenceMap *, B
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a0, const BGSObjectInstance & a1, float a2) { ::new (p) FindObjectIterator::ObjectData(a0, a1, a2); }
+#pragma inline_depth()

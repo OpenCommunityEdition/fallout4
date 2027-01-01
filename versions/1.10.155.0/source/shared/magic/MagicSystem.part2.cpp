@@ -70,28 +70,6 @@ void* MagicSystem_GetCannotCastString(int idx)
 }
 }   // namespace f4m_14007ba90
 
-// @f4 0x14007bb40
-// MagicSystem::RegisterNoCastReason   magicsystem.cpp:512
-namespace f4m_14007bb40 {
-extern "C" {
-extern BSTArrayHeapAllocator EffectNoCastReasonsA_f;
-extern BSTArrayBase DAT_1458d0518;
-}
-
-// src: reasoned name
-uint32_t AppendPointerAndGetId(void* value)
-{
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&EffectNoCastReasonsA_f);
-    uint32_t index = DAT_1458d0518.AddUninitialized(
-        allocator, EffectNoCastReasonsA_f.capacity, sizeof(void*));
-    if (index != UINT32_MAX) {
-        void** slot = static_cast<void**>(EffectNoCastReasonsA_f.data) + index;
-        new (slot) void*(value);
-    }
-    return index + 100;
-}
-}   // namespace f4m_14007bb40
-
 // @f4 0x14007bd50
 // MagicSystem::GetMagicItemDescription   magicsystem.cpp:495
 namespace f4m_14007bd50 {
@@ -324,28 +302,6 @@ void* init_HandleManagerLock(void) {
     return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
 }
 }   // namespace f4m_1429a4430
-
-// @f4 0x1429a44a0
-// `dynamic initializer for 'EffectNoCastReasonsA''   magicsystem.cpp:506
-namespace f4m_1429a44b0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-void BSTArrayHeapAllocator_ctor(void* object);
-void BSTArrayBase_ctor(void* object);
-void destroy_EffectNoCastReasonsA();
-void atexit_f(void (*destructor)());
-
-extern unsigned char EffectNoCastReasonsA_f[];
-extern unsigned char DAT_1458d0518[];
-
-void init_EffectNoCastReasonsA()
-{
-    BSTArrayHeapAllocator_ctor(EffectNoCastReasonsA_f);
-    BSTArrayBase_ctor(DAT_1458d0518);
-    atexit_f(destroy_EffectNoCastReasonsA);
-}
-}   // namespace f4m_1429a44b0
 
 // @f4 0x1429a4500
 // `dynamic initializer for 'fInvisibilityMaxRefraction''   magicsystem.cpp:103
@@ -820,44 +776,6 @@ void ReleaseObjectHandleTable_142b532f0()
     } while (--remaining >= 0);
 }
 }   // namespace f4m_142b532f0
-
-// @f4 0x142b53370
-// `dynamic atexit destructor for 'EffectNoCastReasonsA''
-namespace f4m_142b53380 {
-struct Entry;
-
-struct ArrayAllocator
-{
-    Entry* entries;
-    uint32_t capacity;
-};
-
-struct EntryArray
-{
-    ArrayAllocator allocator;
-    uint32_t count;
-};
-
-extern EntryArray EffectNoCastReasonsA_f;
-
-void BSTArray_DestructItems(EntryArray* array, uint32_t first, uint32_t count);
-void BSTArrayHeapAllocator_Deallocate(ArrayAllocator* allocator);
-void BSTArrayBase_dtor(uint32_t* count);
-void BSTArrayHeapAllocator_dtor(ArrayAllocator* allocator);
-
-void destroy_EffectNoCastReasonsA()
-{
-    EntryArray& array = EffectNoCastReasonsA_f;
-    if (array.allocator.entries)
-    {
-        BSTArray_DestructItems(&array, 0, array.count);
-        BSTArrayHeapAllocator_Deallocate(&array.allocator);
-        array.count = 0;
-    }
-    BSTArrayBase_dtor(&array.count);
-    BSTArrayHeapAllocator_dtor(&array.allocator);
-}
-}   // namespace f4m_142b53380
 
 // @f4 0x142b533d0
 // `dynamic atexit destructor for 'fInvisibilityMaxRefraction''

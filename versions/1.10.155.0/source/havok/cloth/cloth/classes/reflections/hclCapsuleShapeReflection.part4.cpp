@@ -31,37 +31,6 @@ void finishLoadedObjecthclCapsuleShape_f(Object_141df81d0* apArg1)
 }
 }   // namespace f4m_141df81d0
 
-// @f4 0x141df81e0
-// cleanupLoadedObjecthclCapsuleShape   hclcapsuleshapereflection.cpp:77
-namespace f4m_141df81f0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclCapsuleShape_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141df81f0
-
-// @f4 0x141df81f0
-// getVtablehclCapsuleShape   hclcapsuleshapereflection.cpp:81
-namespace f4m_141df8200 {
-// src: reasoned name
-
-extern unsigned char DAT_142e86b38[];
-
-void* getVtablehclCapsuleShape_f()
-{
-    return DAT_142e86b38;
-}
-}   // namespace f4m_141df8200
-
 // @f4 0x141df8210
 // hclCapsuleShape::hclCapsuleShape   hclcapsuleshape.h:75
 namespace f4m_141df8220 {
@@ -354,43 +323,3 @@ void hclCapsuleShape::hclCapsuleShape_getClosestPointVirtual(const hkVector4f& l
 }   // namespace f4m_141df8d10
 #pragma pop_macro("hkSse_floatHalf")
 #pragma pop_macro("hkSse_floatThree")
-
-// @f4 0x142b0bb20
-// `dynamic initializer for 'hclCapsuleShapeClass''   hclcapsuleshapereflection.cpp:61
-namespace f4m_142b0bb30 {
-extern unsigned char hclCapsuleShape_Members[];
-extern unsigned char hclShapeClass[];
-extern unsigned char hclCapsuleShapeClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclCapsuleShapeClass()
-{
-    hkClass_ctor(hclCapsuleShapeClass_f, "hclCapsuleShape", hclShapeClass, 96, 0, 0, 0, 0, hclCapsuleShape_Members, 5, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0bb30
-
-// @f4 0x142b0bb90
-// `dynamic initializer for 'hclCapsuleShapeTypeInfo''   hclcapsuleshapereflection.cpp:103
-namespace f4m_142b0bba0 {
-extern const char* hclCapsuleShapeTypeInfo_f;
-extern const char* DAT_146571508;
-extern void* DAT_146571510;
-extern void* DAT_146571518;
-extern void* DAT_146571520;
-extern unsigned __int64 DAT_146571528;
-void* getVtablehclCapsuleShape_f();
-void finishLoadedObjecthclCapsuleShape_f(void* apObject);
-void cleanupLoadedObjecthclCapsuleShape_f(void* apObject);
-
-void init_hclCapsuleShapeTypeInfo()
-{
-	void* pType = getVtablehclCapsuleShape_f();
-	hclCapsuleShapeTypeInfo_f = "hclCapsuleShape";
-	DAT_146571508 = "!hclCapsuleShape";
-	DAT_146571510 = finishLoadedObjecthclCapsuleShape_f;
-	DAT_146571518 = cleanupLoadedObjecthclCapsuleShape_f;
-	DAT_146571520 = pType;
-	DAT_146571528 = 0x60;
-}
-}   // namespace f4m_142b0bba0

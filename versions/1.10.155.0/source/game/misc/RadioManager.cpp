@@ -1,16 +1,20 @@
 #include <float.h>
 #include <math.h>
+#include "bsaudio/bsaudiomanager.h"
 #include "bsaudio/bssoundhandle.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstset.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
 #include "game/ai/bgsactorevents.h"
@@ -18,16 +22,25 @@
 #include "game/misc/radiomanager.h"
 #include "game/misc/radiomanager.local.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/handletypes.h"
 #include "shared/misc/workshop.h"
+#include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/gameplay/bgssoundcategory.h"
+#include "shared/tesforms/gameplay/bgssoundoutput.h"
 #include "shared/tesforms/gameplay/tessound.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
+extern SettingT<GameSettingCollection> sRadioSignalLost;
+extern SettingT<GameSettingCollection> sRadioStationDefaultName;
+extern SettingT<GameSettingCollection> sRadioStationDiscovered;
+namespace SendHUDMessage { void ShowRadioMessage(const char *apMessage); }
+namespace { extern bool bFirstUpdate; }
 extern NiPointer<PlayerCharacter> pPlayer;
 namespace RadioManager { void Reset(bool); }
 namespace { extern BSReadWriteLock RadioStateLock; }
@@ -41,6 +54,8 @@ namespace BGSAudio { float QPipboyRadioMaxFrequency(); }
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 namespace { void UpdateInteriorReception(TESObjectCELL &); }
 void RegisterRadioTransmitterImpl(TESObjectREFR &, unsigned int, TESObjectREFR *, bool);
+#undef BS_FILE
+#define BS_FILE "Misc\\RadioManager.cpp"
 namespace { extern InitialLoadListener TheInitialLoadListener; }
 namespace MainStatus { void RegisterForStageEvents(BSTEventSink<StageEvent> *); }
 namespace { extern LoadGameListener TheLoadGameListener; }
@@ -49,6 +64,7 @@ namespace { extern WorkshopListener TheWorkshopListener; }
 namespace Workshop { void UnregisterForItemDestroyed(BSTEventSink<ItemDestroyedEvent> *); }
 namespace TESObjectREFR_Events { void UnregisterForLoadGame(BSTEventSink<TESLoadGameEvent> *); }
 namespace RadioManager { bool SetReceiverFrequency(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, float); }
+namespace { void SetSoundPositionFromReceiver(BSSoundHandle &arHandle, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahReceiverRef); }
 typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > TESObjectREFRPtr;
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> BSAutoReadLock;
 typedef BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> BSAutoWriteLock;
@@ -66,8 +82,18 @@ namespace { extern StaticObjectCache<RangeInfo, 256> RangeInfoCache; }
 namespace { extern BSTSet<float, BSTScatterTableDefaultHashPolicy> DiscoveredFreqs; }
 namespace RadioManager { void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer); }
 namespace RadioManager { void StopSceneSounds(unsigned int auiSceneID); }
+namespace { bool IsPlayingOrPaused(const BSSoundHandle &arHandle); }
+namespace BGSAudio { BGSSoundCategory *QPipboyRadioSoundCategory(); }
+namespace BGSAudio { const BGSSoundOutput *QPipboyVoiceOutputModel(); }
+namespace BGSAudio { BGSSoundCategory *QWorldRadioSoundCategory(); }
 
 namespace {
+
+SceneChannel::SceneChannel() : PrimaryReceiver(BSUntypedPointerHandle<21, 5>::hNull), uiSoundID(0xFFFFFFFF), fDesiredDuration(0.0f),
+                           bSoundQueued(false) {}
+
+TransmitterData::TransmitterData() : hRef(BSUntypedPointerHandle<21, 5>::hNull), hRepeaterSource(BSUntypedPointerHandle<21, 5>::hNull),
+                                 fFreq(0.0f), usRegCount(0), bPlayerDetected(false) {}
 
 void RangeInfo::ForceRangeUpdateNextCycle() {
     fNextCheckCountdown = 0.0f;
@@ -98,6 +124,17 @@ SettingT<INISettingCollection> fRadioPathSearchFailTimeMult("fRadioPathSearchFai
 
 bool IsPlayingOrPaused(const BSSoundHandle &arHandle) {
     return arHandle.IsPlaying() || arHandle.IsPaused();
+}
+
+void SetSoundPositionFromReceiver(BSSoundHandle &arHandle, BSPointerHandle<TESObjectREFR> ahReceiverRef) {
+    TESObjectREFRPtr spreceiverRef(ahReceiverRef);
+    if (spreceiverRef) {
+        NiAVObject *p3d = spreceiverRef->Get3D();
+        if (p3d)
+            arHandle.SetObjectToFollow(p3d);
+        else
+            arHandle.SetPosition(spreceiverRef->GetLocationOnReference());
+    }
 }
 
 bool GetActiveReceivers(TransmitterData &arTransData, BSScrapArray<ReceiverData *> &arRcvrA) {
@@ -141,6 +178,47 @@ void StopHandlesForReceiver(ReceiverData &arRcvrData, bool abStaticToo) {
         arRcvrData.StopStatic();
 }
 
+bool SyncToTransmitter(ReceiverData &arNewRcvrData, TransmitterData &arTransData) {
+    bool bsynced = false;
+    arTransData.SceneMap.ForEach([&](unsigned int, SceneChannel *apChannel) -> BSContainer::ForEachResult {
+        apChannel->ReceiverMap.ForEach([&](BSPointerHandle<TESObjectREFR> ahReceiver, SceneChannel::Handles ahHandles) -> BSContainer::ForEachResult {
+            BSContainer::ForEachResult bresult = BSContainer::Continue;
+            if (ahReceiver != arNewRcvrData.hRcvrRef && (ahHandles.hMusic.IsValid() || ahHandles.hVoice.IsValid())) {
+                bsynced = true;
+                SceneChannel::Handles newHandles;
+                bool bisPipboy = &arNewRcvrData == pPipboyReceiver;
+                const BGSSoundCategory *pradioCat = bisPipboy ? BGSAudio::QPipboyRadioSoundCategory() : BGSAudio::QWorldRadioSoundCategory();
+
+                auto handleSyncer = [&](BSSoundHandle &arSource, BSSoundHandle &arNew, bool abVoice, unsigned int auiFlags) {
+                    BSAudioManager::QInstance().GetSyncedPlaybackSoundHandle(arNew, arSource, auiFlags);
+                    apChannel->PrimaryReceiver = ahReceiver;
+                    if (!bisPipboy)
+                        SetSoundPositionFromReceiver(arNew, arNewRcvrData.hRcvrRef);
+                    const BGSSoundOutput *poutputModel = abVoice && bisPipboy ? BGSAudio::QPipboyVoiceOutputModel() : arNewRcvrData.pOutputModel;
+                    arNew.SetOutputModel(poutputModel);
+                    arNew.SetSoundCategory(pradioCat, 0);
+                    if (IsPlayingOrPaused(arSource))
+                        arNew.Play();
+                };
+                if (ahHandles.hMusic.IsValid())
+                    handleSyncer(ahHandles.hMusic, newHandles.hMusic, false, 0x8090);
+                if (ahHandles.hVoice.IsValid())
+                    handleSyncer(ahHandles.hVoice, newHandles.hVoice, true, 0x90);
+
+                apChannel->ReceiverMap.SetAt(arNewRcvrData.hRcvrRef, newHandles);
+                bresult = BSContainer::Stop;
+            }
+            return bresult;
+        });
+        return BSContainer::Continue;
+    });
+
+    RangeInfo *prangeInfo;
+    if (arNewRcvrData.RangeMap.GetAt(arTransData.hRef, prangeInfo))
+        prangeInfo->IsSynced = true;
+    return bsynced;
+}
+
 bool TrySyncPlayback(ReceiverData &arNewRcvr) {
     bool bsynced = false;
     TransmitterMap.ForEach([&](BSPointerHandle<TESObjectREFR>, TransmitterData *apTransData) -> BSContainer::ForEachResult {
@@ -170,6 +248,26 @@ BSEventNotifyControl WorkshopListener::ProcessEvent(const Workshop::ItemDestroye
 
 bool CanPipboyDetect(float afFreq) {
     return afFreq >= BGSAudio::QPipboyRadioMinFrequency() && afFreq <= BGSAudio::QPipboyRadioMaxFrequency();
+}
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> uiRadioLogEchoLevel("uiRadioLogEchoLevel:General", 1u);
+
+SettingT<INISettingCollection> bRadioLoggingEnabled("bRadioLoggingEnabled:General", false);
+
+SettingT<INISettingCollection> bRadioLogRangeUpdates("bRadioLogRangeUpdates:General", false);
+#endif
+
+void PlayDetectionMessage(bool abFound, TESObjectREFR *apTransRef) {
+    if (bFirstUpdate)
+        return;
+    SettingT<GameSettingCollection> *s = abFound ? &sRadioStationDiscovered : &sRadioSignalLost;
+    const char *pstationName = apTransRef ? apTransRef->GetDisplayFullName() : 0;
+    if (BSstrempty(pstationName))
+        pstationName = sRadioStationDefaultName.uValue.str;
+    char message[1024];
+    BSsprintf(message, 1024, s->uValue.str, pstationName);
+    SendHUDMessage::ShowRadioMessage(message);
 }
 
 bool IsAnyOtherDetected(BSPointerHandle<TESObjectREFR> aQueryRepeater, BSPointerHandle<TESObjectREFR> aRepeaterSource) {
@@ -250,13 +348,13 @@ void ReceiverData::ClearRangeMap() {
 namespace RadioManager {
 
 void InitSDM() {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 1618);
     MainStatus::RegisterForStageEvents(&TheInitialLoadListener);
     TESObjectREFR_Events::RegisterForLoadGame(&TheLoadGameListener);
 }
 
 void KillSDM() {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 1625);
     Workshop::UnregisterForItemDestroyed(&TheWorkshopListener);
     TESObjectREFR_Events::UnregisterForLoadGame(&TheLoadGameListener);
     Reset(true);
@@ -279,7 +377,7 @@ void Revert() {
 }
 
 void TunePlayerRadio(float afFreq, bool abTemporary) {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 1965);
     SetReceiverFrequency(pPlayer->GetHandle(), afFreq);
     PipboyRadioTuningEvent kPipboyRadioTuningEvent(afFreq, abTemporary);
     PipboyRadioTuningEventSource.Notify(kPipboyRadioTuningEvent);

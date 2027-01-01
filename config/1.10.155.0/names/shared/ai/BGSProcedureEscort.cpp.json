@@ -16,7 +16,6 @@
 "?SetUpdateEditorDeadActorModel@AIProcess@f4m_1406d0960@@QEAAX_N@Z": "?SetEscortingPlayer@AIProcess@@QEAAX_N@Z"
 },
 "3": {
-"?BSPathingGoal_SetGoalRadius@f4m_1406d1940@@YAXPEAUFUN_1406d1940_Param@1@M@Z": "?SetGoalRadius@BSPathingGoal@@QEAAXM@Z",
 "?BSPathingRequest_SetTargetRadius@f4m_1406d19b0@@YAXPEAUFUN_1406d19b0_Param@1@M@Z": "?SetTargetRadius@BSPathingRequest@@QEAAXM@Z",
 "DAT_142c48d68": "__real@7f7fffff"
 },
@@ -193,7 +192,6 @@
 "?BSTArray_Add@f4m_1406cf170@@YAIPEAVEscortedActorArray@1@$$QEAV?$BSPointerHandle@VActor@f4m_1406cf170@@V?$BSUntypedPointerHandle@$0BF@$04@2@@1@@Z": "?Add@?$BSTArray@V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@VBSTArrayHeapAllocator@@@@QEAAI$$QEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
 "?BSUntypedPointerHandle_hNull@f4m_1406cf170@@3V?$BSPointerHandle@VTESObjectREFR@f4m_1406cf170@@V?$BSUntypedPointerHandle@$0BF@$04@2@@1@B": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
 "?Begin@ObjectListIterInterface@f4m_1406cf170@@QEAA?AV?$BSTArrayIterator@VObjectListItem@f4m_1406cf170@@@2@XZ": "?Begin@ObjectListIterInterface@@QEAA?AV?$BSTArrayIterator@VObjectListItem@@@@XZ",
-"?ClearTarget@BGSProcedureEscortExecState@f4m_1406d02a0@@QEAAXXZ": "?RecycleChildren@BGSProcedureEscortExecState@@UEAAXXZ",
 "?CreateFollower@BGSProcedureEscort@f4m_1406cf170@@IEBAXAEAVActor@2@0PEAVIPackageDataAIWorldLocationHandle@2@PEAVTESPackage@2@MM_N@Z": "?CreateFollower@BGSProcedureEscort@@IEBAXAEAVActor@@0PEAVIPackageDataAIWorldLocationHandle@@PEAVTESPackage@@MM_N@Z",
 "?CreateFollower@BGSProcedureEscort@f4m_1406d0070@@QEBAXAEAUActor@2@0PEAUIPackageDataAIWorldLocationHandle@2@PEAUTESPackage@2@MM_N@Z": "?CreateFollower@BGSProcedureEscort@@IEBAXAEAVActor@@0PEAVIPackageDataAIWorldLocationHandle@@PEAVTESPackage@@MM_N@Z",
 "?DAT_142c49808@f4m_1406d0190@@3PAEA": "??_7IProcedureTreeExecState@@6B@",

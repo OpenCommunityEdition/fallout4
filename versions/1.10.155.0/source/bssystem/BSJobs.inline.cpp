@@ -2,8 +2,16 @@
 // Once the code there uses them itself, their lines can go.
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bssystem/bsjobs.h"
 #include "bssystem/bsjobs.local.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator>::Add<int>(int);
 template unsigned int BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>::Add<unsigned int>(unsigned int);
@@ -67,6 +75,11 @@ template unsigned int BSTArray<BSJobs::JobList *, BSTArrayHeapAllocator>::AddUni
 template unsigned int BSTArray<BSJobs::JobListLocal::JobInstance, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTAtomicValue<unsigned int>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTAtomicValue<__int64>, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<__int64 (*)(__int64 *, __int64), &BSAtomicAdd>;
+template struct Emit<__int64 (*)(__int64 *, __int64, __int64), &BSAtomicCompareExchange>;
+template struct Emit<__int64 (*)(__int64 &), &BSAtomicDecrement>;
+template struct Emit<__int64 (*)(__int64 &), &BSAtomicIncrement>;
+template struct Emit<void (*)(), &BSYield>;
 template unsigned __int64 volatile BSTAtomicValue<unsigned __int64 volatile>::CAS(unsigned __int64, unsigned __int64);
 template __int64 BSTAtomicValue<__int64>::CAS(__int64, __int64);
 template void BSTArray<BSJobs::JobList *, BSTArrayHeapAllocator>::Clear(bool);

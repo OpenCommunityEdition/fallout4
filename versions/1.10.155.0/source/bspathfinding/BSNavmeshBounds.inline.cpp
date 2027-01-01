@@ -2,10 +2,18 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) EditorNavMeshBoundsTriangle;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bspathfinding/bsnavmeshbounds.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<EditorNavMeshBoundsTriangle *, BSScrapArrayAllocator>::ConstructItems<EditorNavMeshBoundsTriangle *const &>(unsigned int, unsigned int, EditorNavMeshBoundsTriangle *const &);
 template void BSTArray<EditorNavMeshBoundsVertex *, BSScrapArrayAllocator>::ConstructItems<EditorNavMeshBoundsVertex *const &>(unsigned int, unsigned int, EditorNavMeshBoundsVertex *const &);
@@ -36,6 +44,7 @@ template unsigned int BSTArray<EditorNavMeshBoundsTriangle *, BSScrapArrayAlloca
 template unsigned int BSTArray<EditorNavMeshBoundsVertex *, BSScrapArrayAllocator>::Add(EditorNavMeshBoundsVertex *const &);
 template unsigned int BSTArray<EditorNavMeshBoundsTriangle *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<EditorNavMeshBoundsVertex *, BSScrapArrayAllocator>::AddUninitialized();
+template struct Emit<int (*)(int, unsigned short), &BSMIN>;
 template void BSTArray<EditorNavMeshBoundsTriangle *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<EditorNavMeshBoundsVertex *, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<EditorNavMeshBoundsTriangle *, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);

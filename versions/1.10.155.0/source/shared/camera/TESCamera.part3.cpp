@@ -41,35 +41,6 @@ TESCamera::TESCamera() : unk08(BSTPoint2_ZERO), unk0c(DAT_143845a74), unk10(BSTP
 }
 }   // namespace f4m_14082e640
 
-// @f4 0x14082e7b0
-// TESCamera::GetCameraRoot   tescamera.cpp:71
-namespace f4m_14082e7c0 {
-struct RefCounted_14082e7c0 {
-    void* vtable;
-    volatile long refCount;
-};
-
-extern "C" bool TESCamera_GetCameraRoot(RefCounted_14082e7c0* self, RefCounted_14082e7c0** out)
-{
-    RefCounted_14082e7c0* old = *out;
-    RefCounted_14082e7c0* src = *reinterpret_cast<RefCounted_14082e7c0**>(reinterpret_cast<uint8_t*>(self) + 0x20);
-    if (old != src) {
-        if (src != nullptr) {
-            _InterlockedIncrement(&src->refCount);
-        }
-        *out = src;
-        if (old != nullptr) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                void** vt = *reinterpret_cast<void***>(old);
-                typedef void (*DtorFn)(RefCounted_14082e7c0*);
-                reinterpret_cast<DtorFn>(vt[1])(old);
-            }
-        }
-    }
-    return *out != nullptr;
-}
-}   // namespace f4m_14082e7c0
-
 // @f4 0x14082eb20
 // TESCamera::SetState   tescamera.h:55
 namespace f4m_14082eb30 {

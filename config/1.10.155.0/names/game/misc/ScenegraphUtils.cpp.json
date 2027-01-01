@@ -6,13 +6,11 @@
 "?FindbhkNiCollisionObject_f@f4m_140d56460@@YAPEAVbhkNPCollisionObject@1@PEAVNiAVObject@1@@Z": "?FindbhkNiCollisionObject@?A0xd2120340@@YAPEAVbhkNPCollisionObject@@PEAVNiAVObject@@@Z",
 "?GetBody@bhkNPCollisionObject@f4m_140d56250@@QEBAPEBVhknpBody@2@XZ": "?GetBody@bhkNPCollisionObject@@QEBAPEBVhknpBody@@XZ",
 "?GetBodyId@bhkNPCollisionObject@f4m_140d56250@@QEBA?AUhknpBodyId@2@XZ": "?GetBodyId@bhkNPCollisionObject@@QEBA?AUhknpBodyId@@XZ",
-"?GetObjectByName@BSUtilities@f4m_140d562f0@@SAPEAVNiAVObject@2@PEAV32@AEBVBSFixedString@2@_N2@Z": "?GetObjectByName@BSUtilities@@SAPEAVNiAVObject@@PEAV2@AEBVBSFixedString@@_N2@Z",
 "?GetbhkNPCollisionObject@bhkNPCollisionObject@f4m_140d56250@@SAPEAV12@PEAVNiAVObject@2@@Z": "?GetbhkNPCollisionObject@bhkNPCollisionObject@@SAPEAV1@PEAVNiAVObject@@@Z",
 "?GetbhkNPCollisionObject@bhkNPCollisionObject@f4m_140d56460@@SAPEAV12@PEAVNiAVObject@2@@Z": "?GetbhkNPCollisionObject@bhkNPCollisionObject@@SAPEAV1@PEAVNiAVObject@@@Z",
 "?GetbhkNPCollisionObject@bhkNPCollisionObject@f4m_140d56620@@SAPEAV12@PEAVNiAVObject@2@@Z": "?GetbhkNPCollisionObject@bhkNPCollisionObject@@SAPEAV1@PEAVNiAVObject@@@Z",
 "?IsRigidBodyActive@ScenegraphUtils@f4m_140d56250@@YA?AW4AppFrustrumResult@BSFadeNode@2@PEAV42@@Z": "?IsRigidBodyActive@ScenegraphUtils@@YA?AW4AppFrustrumResult@BSFadeNode@@PEAV3@@Z",
 "?NiTransform_op_times@f4m_140d56530@@YAPEAUMatrix_140d56530@1@PEAU21@0PEBU21@@Z": "??DNiTransform@@QEBA?AV0@AEBV0@@Z",
-"?ReparentChildrenByName@ScenegraphUtils@f4m_140d562f0@@YA_NPEAVNiAVObject@2@AEBVBSFixedString@2@1I@Z": "?ReparentChildrenByName@ScenegraphUtils@@YA_NPEAVNiAVObject@@AEBVBSFixedString@@1I@Z",
 "?ScenegraphUtils_AccumulateTransformToChildRec@f4m_140d56530@@YA_NPEAUNode_140d56530@1@0PEAUMatrix_140d56530@1@@Z": "?AccumulateTransformToChildRec@?A0xd2120340@ScenegraphUtils@@YA_NPEBVNiAVObject@@0AEAVNiTransform@@@Z",
 "BSVisit_TraverseScenegraphAVObjects": "??$TraverseScenegraphAVObjects@UFindCollisionObjectFunctor@?A0xd2120340@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAUFindCollisionObjectFunctor@?A0xd2120340@@@Z"
 }

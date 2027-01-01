@@ -1,7 +1,9 @@
+#include <intrin.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -9,12 +11,15 @@
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshflagfilters.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bspathbuilder.h"
 #include "bspathfinding/bspathbuilder.local.h"
 #include "bspathfinding/bspathfind.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsolution.h"
+#include "bspathfinding/bspathsmootherraycast.h"
 #include "bspathfinding/ipathbuilder.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -52,6 +57,12 @@ void NullPathBuilderTracker::TrackMessageWithPathingLocation(const BSPathingLoca
 
 void NullPathBuilderTracker::TrackNavmeshSearchResult(const BSScrapArray<BSFastNavmeshTriLocation> &arScrapArray,
                                                       const BSScrapArray<BSFastNavmeshEdgeHandle> &arScrapArray2) {}
+
+bool PathBuilderBSPathingRequest::BuildPath(const BSTSmartPointer<BSPathingRequest> &aspRequest,
+    BSTSmartPointer<BSPathingSolution> &aspRetSolution) const {
+    BSPathBuilder builder(aspRequest, aspRetSolution);
+    return builder.BuildPath();
+}
 
 BSPathBuilder::~BSPathBuilder() {}
 
@@ -92,7 +103,31 @@ void SetAllowedNavmeshArray(unsigned short aiPass, BSScrapArray<const BSNavmeshI
         UseAllLoadedNavmeshes(arOutAllowedMeshesA, aspLoadedNavmeshes);
 }
 
+}  // namespace
+
+bool CheckLineOfSightFilterMisc::CanCrossEdge(const BSFastNavmeshEdgeHandle &, const BSFastNavmeshEdgeHandle &hMatchingEdge) {
+    if (!(&hMatchingEdge.pNavMesh->GetTriangleArray().GetFirst())[hMatchingEdge.usTriangle].GetSingleTraversalFlag(4)
+        && (!bIsLargeCreature
+        || !(&hMatchingEdge.pNavMesh->GetTriangleArray().GetFirst())[hMatchingEdge.usTriangle].GetSingleTraversalFlag(1))
+        && !(&hMatchingEdge.pNavMesh->GetTriangleArray().GetFirst())[hMatchingEdge.usTriangle].GetFlag(0x80000000)
+        && !(&hMatchingEdge.pNavMesh->GetTriangleArray().GetFirst())[hMatchingEdge.usTriangle].GetSingleTraversalFlag(8))
+        return true;
+    return false;
+}
+
+namespace {
+
 CheckLineOfSightTriangleFlagFiltersAdapter::CheckLineOfSightTriangleFlagFiltersAdapter(const BSNavmeshFlagFilters &arFlagFilters) :
                                                                                        rFlagFilters(arFlagFilters) {}
 
 }  // namespace
+
+bool BSPathBuilder::RunPathSmoother(BSPathingLocation &aStartLocation, BSPathingLocation &aGoalLocation,
+    BSScrapArray<BSFastNavmeshEdgeHandle> &arBadNodes, const BSScrapArray<BSFastNavmeshTriLocation> &aNodes,
+    const BSScrapArray<BSFastNavmeshEdgeHandle> &aLinks) {
+    BSPathSmootherRayCastParams smoothingParams;
+    spRequest->GetSmoothingParameters(smoothingParams);
+    PathSmootherRayCastUsePreferredTris usePreferredTrisFunctor(smoothingParams);
+    return BSPathing::QInstance().PiecewiseSmoothPath(*spRequest, *spSolution, usePreferredTrisFunctor, aStartLocation.GetLocation(),
+        aGoalLocation.GetLocation(), arBadNodes, aNodes, aLinks);
+}

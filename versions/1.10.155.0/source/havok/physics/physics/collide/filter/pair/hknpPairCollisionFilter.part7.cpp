@@ -123,46 +123,6 @@ hknpPairCollisionFilter::hknpPairCollisionFilter(const hknpCollisionFilter* chil
 }
 }   // namespace f4m_1418ebb20
 
-// @f4 0x1418ebb80
-// hknpPairCollisionFilter::hknpPairCollisionFilter   hknppaircollisionfilter.cpp:31
-namespace f4m_1418ebb90 {
-// src: PC_PDB_2019 0x1418ebb90 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hknpCollisionFilter
-{
-public:
-    virtual ~hknpCollisionFilter();
-
-    uint8_t pad08[0x10];
-};
-
-struct hkMap_hknpPairCollisionFilter_Key_unsigned_int_h_335d
-{
-    hkMap_hknpPairCollisionFilter_Key_unsigned_int_h_335d() : unk00(0), unk08(0), unk0C((uint32_t)0xffffffff) {}
-
-    uint64_t unk00;   // 00
-    uint32_t unk08;   // 08
-    uint32_t unk0C;   // 0C
-};
-
-class hknpPairCollisionFilter : public hknpCollisionFilter
-{
-public:
-    hknpPairCollisionFilter(hkFinishLoadedObjectFlag);
-
-    hkMap_hknpPairCollisionFilter_Key_unsigned_int_h_335d m_disabledPairs;   // 18 hkMap<hknpPairCollisionFilter::Key,unsigned int,hknpPairCollisionFilter::MapOperations,hkContainerHeapAllocator>
-    uint8_t m_childFilter[0x8];   // 28 hkRefPtr<hknpCollisionFilter const >
-};
-
-hknpPairCollisionFilter::hknpPairCollisionFilter(hkFinishLoadedObjectFlag flag)
-    : m_disabledPairs()
-{
-}
-}   // namespace f4m_1418ebb90
-
 // @f4 0x1418ebbb0
 // hknpPairCollisionFilter::disableCollisionsBetween   hknppaircollisionfilter.cpp:36
 namespace f4m_1418ebbc0 {

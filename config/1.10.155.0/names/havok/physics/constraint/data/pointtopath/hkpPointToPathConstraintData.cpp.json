@@ -23,7 +23,6 @@
 "?DAT_143828640@f4m_141931320@@3T__m128@@B": "?g_vectorfConstants@@3QBT__m128@@B+0x1f0",
 "?hkpPointToPathConstraintData_getConstraintInfo@f4m_141931530@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "?getConstraintInfo@hkpPointToPathConstraintData@@UEBAXAEAUConstraintInfo@hkpConstraintData@@@Z",
 "?hkpPointToPathConstraintData_isValid@f4m_141931500@@YAPEAUObject2@1@PEAUObject@1@PEAU21@@Z": "?isValid@hkpPointToPathConstraintData@@UEBA?AVhkBool@@XZ",
-"?hkpPointToPathConstraintData_setPath@f4m_141931440@@YAXPEAUObject@1@PEAX@Z": "?setPath@hkpPointToPathConstraintData@@QEAAXPEAVhkpParametricCurve@@@Z",
 "?setInBodySpace@hkpPointToPathConstraintData@f4m_141931320@@QEAAXAEBVPointPathVector@2@0PEAVhkpParametricCurve@2@@Z": "?setInBodySpace@hkpPointToPathConstraintData@@QEAAXAEBVhkVector4f@@0PEAVhkpParametricCurve@@@Z",
 "?setInWorldSpace@hkpPointToPathConstraintData@f4m_1419310e0@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@PEAVhkpParametricCurve@2@0@Z": "?setInWorldSpace@hkpPointToPathConstraintData@@QEAAXAEBVhkTransformf@@0AEBVhkVector4f@@PEAVhkpParametricCurve@@0@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

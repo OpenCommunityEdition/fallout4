@@ -5,10 +5,13 @@ namespace BSResource { class __declspec(dllexport) Location; }
 namespace BSResource { class __declspec(dllexport) Stream; }
 namespace BSResource { class __declspec(dllexport) AsyncStream; }
 
+#include <windows.h>
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourcecachedrive.h"
 #include "bsresource/bsresourcecachedrive.local.h"
@@ -70,6 +73,10 @@ template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmart
 template BSResource::CacheDrive::Impl * BSTSmartPointerIntrusiveRefCount<BSResource::CacheDrive::Impl>::Acquire(BSResource::CacheDrive::Impl *);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<void * (*)(_SECURITY_ATTRIBUTES *, int, int, const char *), &BSCreateEvent>;
+template struct Emit<void * (*)(_SECURITY_ATTRIBUTES *, int, const char *), &BSCreateMutex>;
+template struct Emit<void * (*)(unsigned long, int, const char *), &BSOpenEvent>;
+template struct Emit<void * (*)(unsigned long, int, const char *), &BSOpenMutex>;
 template struct Emit<void (BSResource::CacheDrive::Task::*)(), &BSResource::CacheDrive::Task::Cancel>;
 template void BSTArray<BSTEventSink<BSResource::CacheEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);
@@ -93,3 +100,8 @@ template BSTArrayIterator<BSTSmartPointer<BSResource::CacheDrive::Op, ::BSTSmart
 template bool BSTSmartPointer<BSResource::CacheDrive::Task, ::BSTSmartPointerIntrusiveRefCount>::operator==(BSResource::CacheDrive::Task const *) const;
 template bool BSTSmartPointer<BSResource::CacheDrive::Task, ::BSTSmartPointerIntrusiveRefCount>::operator!=(BSResource::CacheDrive::Task const *) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(BSResource::CacheDrive::Task *p) { p->BSResource::CacheDrive::Task::~Task(); }
+#pragma inline_depth()

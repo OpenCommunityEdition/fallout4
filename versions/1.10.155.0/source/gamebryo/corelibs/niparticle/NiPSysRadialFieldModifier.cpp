@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysradialfieldmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysRadialFieldModifier::NiPSysRadialFieldModifier() {
     m_fRadialType = 0.0f;
@@ -20,6 +25,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysRadialFieldModifier
+
+NiObject *NiPSysRadialFieldModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysRadialFieldModifier;
+}
 
 void NiPSysRadialFieldModifier::LoadBinary(NiStream &kStream) {
     NiPSysFieldModifier::LoadBinary(kStream);

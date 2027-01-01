@@ -1,4 +1,7 @@
 #include <float.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -6,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysturbulencefieldmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysTurbulenceFieldModifier::NiPSysTurbulenceFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude,
                                                              float fAttenuation, bool bUseMaxDistance, float fMaxDistance,
@@ -39,6 +44,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysTurbulenceFieldModifier
+
+NiObject *NiPSysTurbulenceFieldModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysTurbulenceFieldModifier;
+}
 
 void NiPSysTurbulenceFieldModifier::LoadBinary(NiStream &kStream) {
     NiPSysFieldModifier::LoadBinary(kStream);

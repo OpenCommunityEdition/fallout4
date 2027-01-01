@@ -29,6 +29,15 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/physics/physics/dynamics/constraint/hknpconstraintid.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -43,3 +52,6 @@ template void hkArrayBase<float>::_setData(float *, int, int, hkTrait::TraitBool
 template void hkArrayBase<float>::setDataAutoFree(float *, int, int);
 template void hkArrayBase<hkQsTransformf>::setDataAutoFree(hkQsTransformf *, int, int);
 template void hkArrayBase<float>::setDataUserFree(float *, int, int);
+
+template struct Emit<bool (hknpWorld::*)(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const, &hknpWorld::isConstraintEnabled>;
+template struct Emit<bool (hknpWorld::*)(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>) const, &hknpWorld::isConstraintValid>;

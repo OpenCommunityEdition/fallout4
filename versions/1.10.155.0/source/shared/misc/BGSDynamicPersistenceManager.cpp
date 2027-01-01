@@ -1,5 +1,7 @@
+#include <intrin.h>
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/win32/bscoremath_win32.inl"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/iomanager.h"
 #include "game/ai/actor.h"
@@ -17,6 +19,10 @@ void QueuedPromoteReferencesTask::AddReference(const UnloadedRefData &arUnloaded
     RefDataArray.Add(arUnloadedRefData);
 }
 
+void QueuedPromoteReferencesTask::QueueMe() {
+    BGSDynamicPersistenceManager::QInstance().QueueTask(this);
+}
+
 BGSDynamicPersistenceManager::~BGSDynamicPersistenceManager() {}
 
 namespace {
@@ -25,6 +31,11 @@ QueuedDemote::QueuedDemote(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> 
                            pOwner(apOwner) {}
 
 }  // namespace
+
+void BGSDynamicPersistenceManager::Resume() {
+    if (!BSAtomicDecrement(iPauseCount))
+        QueuePausedTasks();
+}
 
 void BGSDynamicPersistenceManager::QueuePausedTasks() {
     TaskArrayLock.Lock();

@@ -5,10 +5,12 @@ class __declspec(dllexport) BSPositionData;
 class __declspec(dllexport) NiPSysModifier;
 class __declspec(dllexport) NiPoint3;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "gamebryo/corelibs/nimain/bspositiondata.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/nigeometry.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -18,6 +20,13 @@ class __declspec(dllexport) NiPoint3;
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void NiBinaryStreamLoadEnum<NiPSysMeshEmitter::InitialVelocityType>(NiBinaryStream &, NiPSysMeshEmitter::InitialVelocityType *);
 template void NiBinaryStreamLoadEnum<NiPSysMeshEmitter::MeshEmissionType>(NiBinaryStream &, NiPSysMeshEmitter::MeshEmissionType *);
@@ -52,6 +61,8 @@ template unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<
 template unsigned int NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::AddFirstEmpty(NiPointer<NiGeometry> const &);
 template NiPointer<BSTriShape> * NiTNewInterface<NiPointer<BSTriShape>>::Allocate(unsigned int);
 template NiPointer<NiGeometry> * NiTNewInterface<NiPointer<NiGeometry>>::Allocate(unsigned int);
+template struct Emit<float (*)(float), &BSFastInvSqrt>;
+template struct Emit<float (*)(float), &BSFastSqrt>;
 template void BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void NiTNewInterface<NiPointer<BSTriShape>>::Deallocate(NiPointer<BSTriShape> *);
@@ -59,6 +70,8 @@ template void NiTNewInterface<NiPointer<NiGeometry>>::Deallocate(NiPointer<NiGeo
 template void BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template BSTArray<float, BSTArrayHeapAllocator> const & BSTArray<BSTArray<float, BSTArrayHeapAllocator>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template unsigned int NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::GetSize() const;
+template struct Emit<float (*)(), &NiSymmetricRandom>;
+template struct Emit<float (*)(), &NiUnitRandom>;
 template void NiPointer<NiGeometry>::Release(NiGeometry *);
 template void NiTArray<NiPointer<BSTriShape>, NiTNewInterface<NiPointer<BSTriShape>>>::SetAt(unsigned int, NiPointer<BSTriShape> const &);
 template void NiTArray<NiPointer<NiGeometry>, NiTNewInterface<NiPointer<NiGeometry>>>::SetAt(unsigned int, NiPointer<NiGeometry> const &);

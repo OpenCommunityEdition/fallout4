@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) CombatBehaviorTreeLinkNode;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -37,3 +38,8 @@ template struct Emit<const BSTArray<CombatBehaviorTreeNode *, BSTArrayHeapAlloca
 #ifdef BETAVERSION
 template void CombatBehaviorTreeNode::Visit<ValidateTreeFunctor>(ValidateTreeFunctor &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, CombatBehaviorTreeNode * a0) { ::new (p) CombatBehaviorTree::TreeBuilder(a0); }
+#pragma inline_depth()

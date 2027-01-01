@@ -10,6 +10,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveFi
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshStagingBuffer; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Mesh; } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -74,3 +75,10 @@ template Scaleform::Render::MeshCacheItem ** Scaleform::Render::ArrayReserveLH_M
 template void Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Render::MeshCacheItem *, 2>::insertMemorySpot(unsigned __int64, Scaleform::Render::MeshCacheItem **, unsigned __int64);
 template Scaleform::Render::MeshCacheItem ** Scaleform::Render::ArrayReserveLH_Mov<Scaleform::Render::MeshCacheItem *, 2>::insertSpot(unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::Render::MeshCacheItem::HashFunctor, Scaleform::AllocatorLH<Scaleform::Render::MeshCacheItem *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::MeshCacheItem *, Scaleform::Render::MeshCacheItem::HashFunctor>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::MeshBase ** a0, unsigned int a1) { ::new (p) Scaleform::Render::MeshCacheItem::MeshBaseContent(a0, a1); }
+void EmitCall2(void *p, const Scaleform::Render::MeshCache::MeshResult & a0) { ::new (p) Scaleform::Render::MeshCache::MeshResult(a0); }
+void EmitCall3(void *p, Scaleform::Render::MeshCache::MeshResult::ResultType a0) { ::new (p) Scaleform::Render::MeshCache::MeshResult(a0); }
+#pragma inline_depth()

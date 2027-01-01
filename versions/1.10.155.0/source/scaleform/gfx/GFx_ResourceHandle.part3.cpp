@@ -1,44 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x1421ecdb0
-// Scaleform::GFx::ResourceBindData::ResourceBindData   gfx_resourcehandle.h:200
-namespace f4m_1421ecdc0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-struct Object2
-{
-    void* m0; // +0x0
-    void* m8; // +0x8
-};
-
-void GFx_Resource_AddRef(void*, Object2*);
-void GFx_Resource_Release(void*);
-
-void* GFx_ResourceBindData_ctor(Object* apArg1, Object2* apArg2)
-{
-    apArg1->m0 = 0;
-    if (apArg2->m0 != 0)
-    {
-        GFx_Resource_AddRef(apArg2->m0, apArg2);
-    }
-    if (0 != apArg1->m0)
-    {
-        GFx_Resource_Release(apArg1->m0);
-    }
-    apArg1->m0 = apArg2->m0;
-    apArg1->m8 = apArg2->m8;
-    return apArg1;
-}
-}   // namespace f4m_1421ecdc0
-
 // @f4 0x1421ece00
 // Scaleform::GFx::ResourceBinding::ResourceBinding   gfx_resourcehandle.cpp:27
 namespace f4m_1421ece10 {

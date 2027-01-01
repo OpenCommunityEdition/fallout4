@@ -892,46 +892,6 @@ void basic_ostream_sentry_dtor(void* self)
 }
 }   // namespace f4m_1402611a0
 
-// @f4 0x1402612f0
-// NVFlex::CollectMeshes::operator()   debris.cpp:145
-namespace f4m_140261300 {
-class Source_140261300
-{
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual void* Clone();      // 0x50
-};
-
-class PointerArray_140261300 : public BSTArrayHeapAllocator
-{
-public:
-    uint32_t NVFlex_CollectMeshes_op_call(Source_140261300* source);
-
-    BSTArrayBase base;      // 0x10
-    void** items() { return (void**)data; }
-};
-
-uint32_t PointerArray_140261300::NVFlex_CollectMeshes_op_call(Source_140261300* source)
-{
-    void* clone = source->Clone();
-    if (clone)
-    {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
-        uint32_t capacity = this->capacity;
-        uint32_t index = base.AddUninitialized(functor, capacity, 8);
-        if (index != 0xffffffff)
-        {
-            void** item = items() + index;
-            if (item)
-                *item = clone;
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140261300
-
 // @f4 0x140261370
 // std::basic_ofstream<char,std::char_traits<char> >::`vbase destructor'
 namespace f4m_140261380 {

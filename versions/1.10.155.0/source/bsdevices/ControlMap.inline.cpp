@@ -3,6 +3,7 @@
 class __declspec(dllexport) IDEvent;
 
 #include <iosfwd>
+#include <new>
 #include <xmemory0>
 #include <xstring>
 #include "bscore/bstarray.h"
@@ -13,6 +14,10 @@ class __declspec(dllexport) IDEvent;
 #include "bsdevices/controlmap.h"
 #include "bsdevices/usereventdefines.h"
 #include "bssystem/bsfixedstring.h"
+#ifdef BETAVERSION
+#include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
+#endif
 
 template unsigned int ArrayPartitionRecursive<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<ControlMap::UserEventMapping, int (*)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), BSTArrayHeapAllocator>(BSTArray<ControlMap::UserEventMapping, BSTArrayHeapAllocator> &, int (*const &)(ControlMap::UserEventMapping const &, ControlMap::UserEventMapping const &), unsigned int, unsigned int);
@@ -89,3 +94,22 @@ template BSTArrayIterator<int> BSTArray<int, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<ControlMap::LinkedMapping> BSTArray<ControlMap::LinkedMapping, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<UserEvents::INPUT_CONTEXT_ID> BSTArray<UserEvents::INPUT_CONTEXT_ID, BSTArrayHeapAllocator>::end();
 template unsigned __int64 std::basic_string<char, std::char_traits<char>, std::allocator<char>>::find(char, unsigned __int64) const;
+
+#ifdef BETAVERSION
+template void BSTGlobalEvent::Notify<ContentStackEvent>(ContentStackEvent const &);
+template BSTArrayConstIterator<BSTEventSink<ContentStackEvent> *>::BSTArrayConstIterator(BSTEventSink<ContentStackEvent> *const *);
+template BSTArrayIterator<BSTEventSink<ContentStackEvent> *>::BSTArrayIterator(BSTEventSink<ContentStackEvent> **);
+template BSTArrayConstIterator<BSTEventSink<ContentStackEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<ContentStackEvent> *>::~BSTArrayIterator();
+template bool BSTArrayConstIterator<BSTEventSink<ContentStackEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<ContentStackEvent> *> const &) const;
+template BSTEventSink<ContentStackEvent> *& BSTArrayIterator<BSTEventSink<ContentStackEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<ContentStackEvent> *> & BSTArrayIterator<BSTEventSink<ContentStackEvent> *>::operator++();
+template void BSTEventSource<ContentStackEvent>::Notify(ContentStackEvent const &);
+template BSTArrayIterator<BSTEventSink<ContentStackEvent> *> BSTArray<BSTEventSink<ContentStackEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<ContentStackEvent> *> BSTArray<BSTEventSink<ContentStackEvent> *, BSTArrayHeapAllocator>::end();
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) ControlMap::UserEventMapping(); }
+#pragma inline_depth()

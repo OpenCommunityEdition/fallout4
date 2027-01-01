@@ -4,6 +4,7 @@ class __declspec(dllexport) hkbClipTriggerArray;
 class __declspec(dllexport) hkbClipGenerator;
 class __declspec(dllexport) hkbClipTrigger;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -12,3 +13,8 @@ class __declspec(dllexport) hkbClipTrigger;
 
 template hkArray<hkbClipTrigger, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hkbClipTrigger>::hkArrayBase(hkFinishLoadedObjectFlag);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbClipGenerator::Echo(a0); }
+#pragma inline_depth()

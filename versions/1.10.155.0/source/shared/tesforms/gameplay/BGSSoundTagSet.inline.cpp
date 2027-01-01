@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSoundTagSet.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bscoreutils.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -104,3 +105,8 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSSoundD
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSSoundTagSet::TagMapTESFileHelper(); }
+#pragma inline_depth()

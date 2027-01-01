@@ -5,6 +5,10 @@ class __declspec(dllexport) TESFile;
 class __declspec(dllexport) TESWorldSpace;
 class __declspec(dllexport) BGSPrimitive;
 
+#include <new>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
@@ -13,18 +17,30 @@ class __declspec(dllexport) BGSPrimitive;
 #include "bscore/bsthashmap.h"
 #include "bscore/bsthashmaputils.h"
 #include "bscore/bstscattertable.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/actor.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsprimitive.h"
+#include "shared/tesforms/world/bgscombinedcellgeometrydb.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectcell_priv.h"
@@ -116,6 +132,8 @@ template BSTScatterTableKernel<BSTScatterTableTraits<int, TESObjectCELL *, ::BST
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSSimpleList<TESObjectREFR *> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSSimpleList<TESObjectREFR *> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSLocation *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BSTScatterTableKernel();
+template CallFunctorForEachDragonMarkerInRefPtrArray<FindClosestLandingZoneFunctor>::CallFunctorForEachDragonMarkerInRefPtrArray(FindClosestLandingZoneFunctor &);
+template CallFunctorForEachPerchInRefPtrArray<FindClosestPerchFunctor>::CallFunctorForEachPerchInRefPtrArray(FindClosestPerchFunctor &);
 template ConcreteFormFactory<TESWorldSpace, 74>::ConcreteFormFactory(char const *);
 template ForEachReferenceFunc<LargeRefDataUpdateFunc>::ForEachReferenceFunc(LargeRefDataUpdateFunc const &);
 template NiTMap<TESFile *, TESWorldSpace::OFFSET_DATA *>::NiTMap(unsigned int);
@@ -340,3 +358,10 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<NiPoin
 template BSTScatterTableBase<BSTScatterTableTraits<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<int, TESObjectCELL *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template bool ArrayEqualFunctor<NiPointer<TESObjectREFR>, NiPointer<TESObjectREFR>>::operator()(NiPointer<TESObjectREFR> const &, NiPointer<TESObjectREFR> const &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESWorldSpace::OFFSET_DATA(); }
+void EmitCall2(void *p) { ::new (p) TESWorldSpace::ShortPoint(); }
+void EmitCall3(TESWorldSpace::OFFSET_DATA *p) { p->TESWorldSpace::OFFSET_DATA::~OFFSET_DATA(); }
+#pragma inline_depth()

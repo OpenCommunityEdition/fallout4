@@ -25,7 +25,6 @@
 "?hkpRagdollConstraintData_getInertiaStabilizationFactor@f4m_141930560@@YAPEAUObject2@1@PEAUObject@1@PEAU21@PEAUObject3@1@@Z": "?getInertiaStabilizationFactor@hkpRagdollConstraintData@@UEBA?AUhkResult@@AEAM@Z",
 "?hkpRagdollConstraintData_setConeLimitStabilization@f4m_141930100@@YAXPEAUObject_141930100@1@_N@Z": "?setConeLimitStabilization@hkpRagdollConstraintData@@QEAAXVhkBool@@@Z",
 "?hkpRagdollConstraintData_setInertiaStabilizationFactor@f4m_141930580@@YAPEAIPEAUState_141930580@1@PEAIM@Z": "?setInertiaStabilizationFactor@hkpRagdollConstraintData@@UEAA?AUhkResult@@M@Z",
-"?hkpRagdollConstraintData_setMotor@f4m_1419301f0@@YAXPEAXH0@Z": "?setMotor@hkpRagdollConstraintData@@QEAAXW4MotorIndex@1@PEAVhkpConstraintMotor@@@Z",
 "?hkpRagdollConstraintData_setMotorsEnabled@f4m_141930310@@YAXPEAUOwner_141930310@1@PEAUObject_141930310@1@E@Z": "?setMotorsEnabled@hkpRagdollConstraintData@@QEAAXPEAUhkpConstraintRuntime@@VhkBool@@@Z",
 "?setAsymmetricConeAngle@hkpRagdollConstraintData@f4m_141930120@@QEAAXMM@Z": "?setAsymmetricConeAngle@hkpRagdollConstraintData@@QEAAXMM@Z",
 "?setAxisAngle@hkQuaternionf@f4m_141930120@@QEAAXAEBVhkVector4f@2@M@Z": "?setAxisAngle@hkQuaternionf@@QEAAXAEBVhkVector4f@@M@Z",

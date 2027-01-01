@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSStoryEventManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSStoryEventMember;
+#ifdef BETAVERSION
+class __declspec(dllexport) BGSStoryEventDebugText;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -45,7 +48,9 @@ template void BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::DestructItems(unsi
 template bool BSTArray<BGSStoryEvent, BSTArrayHeapAllocator>::SetSize(unsigned int);
 
 #ifdef BETAVERSION
+template unsigned int BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::Add<BGSStoryEvent, unsigned __int64>(BGSStoryEvent, unsigned __int64);
 template void AllocateSufficient<BGSStoryEventDebugText, BSTArrayHeapAllocator>(BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator> &, unsigned int);
+template void BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::ConstructItems<BGSStoryEvent, unsigned __int64>(unsigned int, unsigned int, BGSStoryEvent, unsigned __int64);
 template BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::~BSTArray();
 template BGSStoryEventDebugText & BSTArray<BGSStoryEventDebugText, BSTArrayHeapAllocator>::operator[](unsigned int);

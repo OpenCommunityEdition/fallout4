@@ -9,8 +9,15 @@
 #include "havok/common/visualize/hkdebugdisplay.h"
 #include "havok/common/visualize/hkdebugdisplayhandler.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/object/hksingleton.h"
 #include "havok/source/common/base/thread/criticalsection/hkcriticalsection.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
+
+void hkDebugDisplay::addDebugDisplayHandler(hkDebugDisplayHandler *apDebugDisplayHandler) {
+    EnterCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION *>(m_arrayLock));
+    m_debugDisplayHandlers.pushBack(apDebugDisplayHandler);
+    LeaveCriticalSection(reinterpret_cast<_RTL_CRITICAL_SECTION *>(m_arrayLock));
+}
 
 void hkDebugDisplay::addGeometry(const hkArray<hkDisplayGeometry *, hkContainerHeapAllocator> &arArray, const hkTransformf &arTransformf,
                                  unsigned __int64 aiValue, int aiValue2, unsigned __int64 aiValue3) {

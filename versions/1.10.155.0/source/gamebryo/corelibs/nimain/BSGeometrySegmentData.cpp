@@ -14,11 +14,8 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSGeometrySegmentData
 
-BSGeometrySegmentData::BSGeometrySegmentData(unsigned int auiNumSegments, unsigned int auiTotalPrimitives) {
-    spSharedData = 0;
-    pSegments = 0;
-    pSegmentDrawData = 0;
-    uiSegToZeroMap = 0;
+BSGeometrySegmentData::BSGeometrySegmentData(unsigned int auiNumSegments, unsigned int auiTotalPrimitives) : pSegments(0),
+                                             pSegmentDrawData(0), uiSegToZeroMap(0) {
     Init(auiNumSegments, auiTotalPrimitives);
 }
 

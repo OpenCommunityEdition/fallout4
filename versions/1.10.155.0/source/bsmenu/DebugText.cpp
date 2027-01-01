@@ -12,6 +12,8 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 
+#undef BS_FILE
+#define BS_FILE "DebugText.cpp"
 extern MEM_CONTEXT etMemContextS;
 namespace InterfaceStrings { const BSFixedString &QDebugTextMenu(); }
 extern SettingT<INISettingCollection> iDebugTextTopBottomOffset;
@@ -40,7 +42,7 @@ void DebugText::ToggleFullHelp() {
 }
 
 void DebugText::ResetDebugMenu() {
-    AutoMemContext memContext(MC_DEBUG_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_DEBUG_SYSTEM, true, BS_FILE, 184);
     Instance(true)->DeleteAllDebugText();
     UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QDebugTextMenu(), bFullHelp || bDebugPages ? UIMT_SHOW : UIMT_HIDE);
 }

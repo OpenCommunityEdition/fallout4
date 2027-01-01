@@ -17,7 +17,6 @@
 "?AddCompileIndex@TESForm@f4m_1402df430@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?BGSSoundTagSet_ClearData@f4m_1402df260@@YAXPEAUTableOwner_1402df260@1@@Z": "?ClearData@BGSSoundTagSet@@UEAAXXZ",
 "?BGSSoundTagSet_TagMapTESFileHelper_Load@f4m_1402df380@@YAXPEAUTarget1402df380@1@PEAUSource1402df380@1@@Z": "?Load@TagMapTESFileHelper@BGSSoundTagSet@@QEAAXAEAVTESFile@@@Z",
-"?BGSSoundTagSet_TagMapTESFileHelper_ctor_2@f4m_1402dfc70@@YAPEAXPEAX@Z": "??0TagMapTESFileHelper@BGSSoundTagSet@@QEAA@XZ",
 "?BSFixedString_ctor@BSFixedString@f4m_1402dec80@@QEAAPEAV12@XZ": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_ctor_2@BSFixedString@f4m_1402dec80@@QEAAPEAV12@AEBV12@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
 "?BSFixedString_dtor@BSFixedString@f4m_1402dec80@@QEAAXXZ": "??1BSFixedString@@QEAA@XZ",

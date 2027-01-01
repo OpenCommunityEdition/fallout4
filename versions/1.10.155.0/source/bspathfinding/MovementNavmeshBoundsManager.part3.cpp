@@ -7,58 +7,6 @@
 #include <new>
 #include <string.h>
 
-// @f4 0x142531d50
-// MovementNavmeshBoundsManager::MovementNavmeshBoundsManager   movementnavmeshboundsmanager.cpp:28
-namespace f4m_142531d60 {
-// BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
-void BSTArrayBase_ctor(void* array);
-// BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
-void BSTArrayHeapAllocator_ctor(void* allocator);
-
-// An array on the heap.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSTArray {
-    BSTArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Makes the one object of a class reachable through a global.  src: modding community (Buffout 4 PDB, name); layout src:
-// reasoned
-template <class T, T** Instance>
-struct BSTSingletonSDM {
-    BSTSingletonSDM() { *Instance = static_cast<T*>(this); }
-};
-
-
-class MovementNavmeshBoundsManager;
-// The one MovementNavmeshBoundsManager.  src: reasoned (.data)
-extern MovementNavmeshBoundsManager* DAT_145a6bdb0;
-
-// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-struct BSReadWriteLock {
-    BSReadWriteLock() : writerThread(0), lockCount(0) {}
-
-    volatile uint32_t writerThread;
-    volatile uint32_t lockCount;
-};
-
-// Keeps the bounds of loaded navmeshes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
-class MovementNavmeshBoundsManager : public BSTSingletonSDM<MovementNavmeshBoundsManager, &DAT_145a6bdb0> {
-public:
-    MovementNavmeshBoundsManager();
-
-    uint32_t unknown00;
-    BSReadWriteLock lock;
-    BSTArray bounds;
-};
-
-// src: modding community (Buffout 4 PDB)
-MovementNavmeshBoundsManager::MovementNavmeshBoundsManager()
-{
-}
-}   // namespace f4m_142531d60
-
 // @f4 0x142531ea0
 // MovementNavmeshBoundsManager::RemoveAllPendingOperations   movementnavmeshboundsmanager.cpp:56
 namespace f4m_142531eb0 {

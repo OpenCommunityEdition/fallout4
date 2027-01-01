@@ -251,41 +251,6 @@ void* TerminalUtils_GetTerminalLinkKeyword(ObjectRef_140204400& refr)
 }
 }   // namespace f4m_140204400
 
-// @f4 0x140204510
-// TerminalUtils::IsTerminalLink   workshop.cpp:4272
-namespace f4m_140204520 {
-struct Object;
-struct Result0;
-
-struct Object
-{
-	char pad00[0xe0];
-	unsigned __int64 ue0;
-};
-
-struct Result0
-{
-	char pad00[0x8];
-	unsigned __int64 u8;
-};
-
-Result0* TESForm_GetFormComponent(unsigned __int64, unsigned int);
-
-unsigned char TerminalUtils_IsTerminalLink(Object* apThis)
-{
-	Result0* r0 = TESForm_GetFormComponent(apThis->ue0, 0x52544e43);
-	Result0* v0 = r0;
-	if (v0)
-	{
-	if (v0->u8)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140204520
-
 // @f4 0x140204b20
 // <lambda_f54552cd66e5556fa0eab40c781023e7>::operator()   workshop.cpp:4353
 namespace f4m_140204b30 {

@@ -2,6 +2,15 @@
 #include "bsshader/shaders/bslightingshader.h"
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+#ifdef BETAVERSION
+#include "bsdevices/xprefsettings.h"
+
+SettingT<INIPrefSettingCollection> fBrightLightColorR("fBrightLightColorR:General", 1.0f);
+
+SettingT<INIPrefSettingCollection> fBrightLightColorG("fBrightLightColorG:General", 1.0f);
+
+SettingT<INIPrefSettingCollection> fBrightLightColorB("fBrightLightColorB:General", 1.0f);
+#endif
 
 BSLightingShader::~BSLightingShader() {
     pInstance = 0;

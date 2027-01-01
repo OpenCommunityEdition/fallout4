@@ -17,7 +17,6 @@
 "?DAT_1438cce00@f4m_141c5eeb0@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Allocate@f4m_141c5eeb0@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@f4m_141c5eeb0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiExp_f@f4m_141c60490@@YAXXZ": "?NiExp@@YAMM@Z",
 "?NiPSysGravityModifier_CreateClone@f4m_141c5eeb0@@YAPEAUNiObject@1@PEAUNiPSysGravityModifier@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysGravityModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysGravityModifier_LoadBinary@f4m_141c5f010@@YAXPEAUNiPSysGravityModifier@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysGravityModifier@@UEAAXAEAVNiStream@@@Z",
 "?NiPSysGravityModifier_ProcessClone@f4m_141c601d0@@YAXPEAUNiPSysGravityModifier@1@PEAUNiCloningProcess@1@@Z": "?ProcessClone@NiPSysGravityModifier@@UEAAXAEAVNiCloningProcess@@@Z",
@@ -37,7 +36,6 @@
 "?NiStream_ReadLinkID@f4m_141c5f010@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
 "?Restore@ContextSave_NiPSysGravityModifier_CreateClone@f4m_141c5eeb0@@QEAAXXZ": "?CreateClone@NiPSysGravityModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?etMemContextS@f4m_141c5eeb0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?expf@f4m_141c60490@@YAXXZ": "expf",
 "?init_ms_RTTI@f4m_142af2550@@YAXXZ": "`dynamic initializer for 'NiPSysGravityModifier::ms_RTTI''"
 }
 }

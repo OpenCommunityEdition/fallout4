@@ -22,6 +22,7 @@ class __declspec(dllexport) hknpBody;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hknpShape;
 
+#include <xmmintrin.h>
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bshavok/bhkcollisionfilter.h"
@@ -29,11 +30,14 @@ class __declspec(dllexport) hknpShape;
 #include "bshavok/bhknpcollisionobject.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/niquaternion.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -63,6 +67,13 @@ class __declspec(dllexport) hknpShape;
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionid.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionproperties.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -170,6 +181,12 @@ template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllo
 template unsigned int BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+template struct Emit<__m128 (*)(const __m128 &), &NI2HK>;
+template struct Emit<hkQuaternionf & (*)(hkQuaternionf &, const NiQuaternion &), &NI2HK>;
+template struct Emit<hkVector4f & (*)(hkVector4f &, const NiPoint3A &), &NI2HK>;
+template struct Emit<float (*)(float), &NiCos>;
+template struct Emit<float (*)(float), &NiSin>;
+template struct Emit<void (*)(float, float &, float &), &NiSinCos>;
 template void NiPointer<NiCollisionObject>::Release(NiCollisionObject *);
 template void NiPointer<bhkNPCollisionObject>::Release(bhkNPCollisionObject *);
 template void hkArrayBase<unsigned short>::_clearAndDeallocate(hkMemoryAllocator &);

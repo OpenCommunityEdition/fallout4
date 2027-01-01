@@ -22,13 +22,10 @@
 "5": {
 "?AStarSearch_AddNode@f4m_140789260@@YAPEAXPEAUTracker@1@IPEAUTrackInfo@1@MM@Z": "?AddNode@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAAPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@_KAEBUBSFastNavmeshTriLocation@@MM@Z",
 "?AStarSearch_Search@f4m_140789260@@YA_NPEAUTracker@1@PEAUTrackList@1@PEAX_N@Z": "??$Search@VBSScrapArrayAllocator@@@?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA_NAEAV?$BSTArray@UBSFastNavmeshTriLocation@@VBSScrapArrayAllocator@@@@AEAV?$BSTArray@UBSFastNavmeshEdgeHandle@@VBSScrapArrayAllocator@@@@_N@Z",
-"?AStarSearch_ctor@f4m_1407891d0@@YAXPEAUObject@1@@Z": "??0?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@QEAA@XZ",
 "?BSPathingAvoidNodeArray_ComputeCenter@f4m_140789260@@YAXPEAXPEAVNiPoint3@@1@Z": "?ComputeCenter@BSPathingAvoidNodeArray@@QEBAMAEBVNiPoint3@@AEAV2@@Z",
 "?DAT_142c4b1d0@f4m_140789260@@3MA": "__real@43800000",
-"?DAT_142d00260@f4m_1407891d0@@3PAPEAXA": "??_7NavMeshSearchFlee@@6B@",
 "?NavMeshSearchFlee_BuildNodePath@f4m_140789260@@YA_NPEAUTracker@1@PEAPEAUTargetObject@1@PEAUTrackInfo@1@PEAUTrackList@1@PEAX@Z": "?BuildNodePath@NavMeshSearchFlee@@QEAA_NAEBV?$BSTSmartPointer@VPathingRequestFlee@@UBSTSmartPointerIntrusiveRefCount@@@@AEBUBSFastNavmeshTriLocation@@AEAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AEAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z",
 "?NavMeshSearchFlee_SetNodeData@f4m_140789260@@YAXPEAUTracker@1@PEAXPEAUKeySource@1@G@Z": "?SetNodeData@NavMeshSearchFlee@@QEBAXPEAV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@PEAVBSNavmesh@@G@Z",
-"?NavMeshSearchFlee_ctor@f4m_1407891d0@@YAPEAUObject@1@PEAU21@@Z": "??0NavMeshSearchFlee@@QEAA@XZ",
 "?NiPoint3_ZERO@f4m_140789260@@3VNiPoint3@@A": "?ZERO@NiPoint3@@2V1@B",
 "AStarSearch_dtor": "??1?$AStarSearch@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@$02@@UEAA@XZ",
 "DAT_142d00260": "??_7NavMeshSearchFlee@@6B@",

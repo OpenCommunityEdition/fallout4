@@ -52,39 +52,6 @@ EntryBase* BSResource_EntryBase_ctor(EntryBase* apThis, Object* arID)
 }
 }   // namespace f4m_141b6cfb0
 
-// @f4 0x141b6d0a0
-// BSResource::IEntryDB::PostFlushNotify::TryAbort   bsresourceentrydb.cpp:264
-namespace f4m_141b6d0b0 {
-// src: reasoned layout: a state word at +8
-struct Notify_141b6d0b0 {
-    void* vtable;           // 00
-    volatile long state;    // 08
-};
-
-// src: reasoned; claims the state (0 to 1) atomically; true when this call claimed it. Name unknown.
-bool IEntryDB_PostFlushNotify_TryAbort(Notify_141b6d0b0* notify)
-{
-    return _InterlockedCompareExchange(&notify->state, 1, 0) == 0;
-}
-}   // namespace f4m_141b6d0b0
-
-// @f4 0x141b6d0c0
-// BSResource::IEntryDB::PostFlushNotify::Aborted   bsresourceentrydb.cpp:269
-namespace f4m_141b6d0d0 {
-// src: reasoned layout: a state word at +8
-struct Notify_141b6d0d0 {
-    void* vtable;           // 00
-    volatile long state;    // 08
-};
-
-// src: reasoned; marks the state done (2) after a full fence. Name unknown.
-void IEntryDB_PostFlushNotify_Aborted(Notify_141b6d0d0* notify)
-{
-    _mm_mfence();
-    notify->state = 2;
-}
-}   // namespace f4m_141b6d0d0
-
 // @f4 0x141b6d0e0
 // BSResource::IEntryDB::IEntryDB   bsresourceentrydb.cpp:101
 namespace f4m_141b6d0f0 {

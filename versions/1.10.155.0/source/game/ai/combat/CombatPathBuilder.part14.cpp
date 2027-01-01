@@ -4628,15 +4628,6 @@ void* BSVirtualPathingNode_GetLocation(void* value)
 }
 }   // namespace f4m_1411ebb80
 
-// @f4 0x1411ebb90
-// GetPtr   bstsmartpointer.h:74
-namespace f4m_1411ebba0 {
-__int64 GetPtr_f(const __int64* value)
-{
-    return *value;
-}
-}   // namespace f4m_1411ebba0
-
 // @f4 0x1411ebd00
 // BSPathManager::QUpdateTimeRemaining   bspathmanager.h:179
 namespace f4m_1411ebd10 {

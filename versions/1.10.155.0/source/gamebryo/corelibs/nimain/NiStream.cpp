@@ -7,6 +7,7 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nimain/nitlargearray.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
@@ -25,6 +26,11 @@ BSStreamHeader::BSStreamHeader() : uiVersion(130) {
     pAuthor[0] = 0;
     pProcessScript[0] = 0;
     pExportScript[0] = 0;
+}
+
+void NiStream::_SDMShutdown() {
+    delete ms_pkLoaders;
+    delete ms_pkPostProcessFunctions;
 }
 
 bool NiStream::GetSaveAsLittleEndian() {
@@ -65,6 +71,10 @@ unsigned int NiStream::GetNumberOfLinkIDs() {
     unsigned int uiLinkBlockIndex = m_uiLinkBlockIndex;
     m_uiLinkBlockIndex = uiLinkBlockIndex + 1;
     return (*pLinkIDBlocksAS)[uiLinkBlockIndex];
+}
+
+void NiStream::SetNumberOfLinkIDs(unsigned int uiLinks) {
+    pLinkIDBlocksAS->Add(uiLinks);
 }
 
 void NiStream::RTTIError(const char *pcRTTI) {

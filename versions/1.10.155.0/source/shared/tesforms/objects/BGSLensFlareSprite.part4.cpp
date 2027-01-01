@@ -103,56 +103,6 @@ void BGSLensFlareSprite_StartTextureLoad(Object* apThis)
 }
 }   // namespace f4m_1402f04f0
 
-// @f4 0x1402f0510
-// BGSLensFlareSprite::Load   bgslensflaresprite.cpp:114
-namespace f4m_1402f0520 {
-struct Object;
-
-struct Member10_Object
-{
-	char data[0x40];
-};
-
-struct Member50_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x10];
-	Member10_Object k10;
-	Member50_Object k50;
-};
-
-unsigned int TESFile_GetTESChunk(unsigned __int64);
-void TESFile_NextChunk(unsigned __int64);
-void TESTexture_LoadTextureChunk(void*, unsigned __int64);
-void TESFile_GetChunkDataStructStream(unsigned __int64, void*);
-
-unsigned char BGSLensFlareSprite_Load(Object* apThis, unsigned __int64 auiArg1)
-{
-	unsigned int r0 = TESFile_GetTESChunk(auiArg1);
-	if ((unsigned int)r0 == 0x4d414e44)
-	{
-	TESFile_NextChunk(auiArg1);
-	}
-	unsigned int r2 = TESFile_GetTESChunk(auiArg1);
-	if ((unsigned int)r2 == 0x4d414e46)
-	{
-	TESTexture_LoadTextureChunk(&apThis->k50, auiArg1);
-	TESFile_NextChunk(auiArg1);
-	}
-	unsigned int r5 = TESFile_GetTESChunk(auiArg1);
-	if ((unsigned int)r5 == 0x4453464c)
-	{
-	TESFile_GetChunkDataStructStream(auiArg1, &apThis->k10);
-	TESFile_NextChunk(auiArg1);
-	}
-	return 1;
-}
-}   // namespace f4m_1402f0520
-
 // @f4 0x1402f0730
 // BGSLensFlareSprite::~BGSLensFlareSprite
 namespace f4m_1402f0740 {

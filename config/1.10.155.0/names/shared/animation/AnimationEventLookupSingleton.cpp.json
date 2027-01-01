@@ -55,7 +55,6 @@
 "?BSTEventSource_RegisterSink_2@f4m_14002b030@@YAXPEA_KPEBX@Z": "?RegisterSink@?$BSTEventSource@UAnimationDataCleanupEvent@@@@QEAAXPEAV?$BSTEventSink@UAnimationDataCleanupEvent@@@@@Z",
 "?BSTGlobalEvent_EventSource_ctor@f4m_14002b030@@YAPEAUEventList_14002b030@1@PEA_K0@Z": "??0?$EventSource@UAnimationDataSetupEvent@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
 "?BSTGlobalEvent_EventSource_ctor_2@f4m_14002b030@@YAPEAUEventList_14002b030@1@PEA_K0@Z": "??0?$EventSource@UAnimationDataCleanupEvent@@@BSTGlobalEvent@@QEAA@PEAVKillSDMEventSource@1@@Z",
-"?BSstrempty@f4m_14002e650@@YA_NPEBD@Z": "?BSstrempty@@YA_NPEBD@Z",
 "?BehaviorDataUtils_SetEventDataFindEventFunctorFunction@FixedString@f4m_14002b3f0@@QEBA_NAEBU12@@Z": "?SetEventDataFindEventFunctorFunction@BehaviorDataUtils@@YA_NAEBUImportantEventData@@AEBVBSFixedString@@@Z",
 "?BehaviorGraphSpecificDataLookupSingleton_GetClipGeneratorForEvent@StringTableOwner@f4m_14002b3f0@@QEAA_NAEBUFixedString@2@0AEAU32@@Z": "?GetClipGeneratorForEvent@BehaviorGraphSpecificDataLookupSingleton@?A0xd245bb3f@@QEAA_NAEBVBSFixedString@@0AEAV3@@Z",
 "?BehaviorGraphSpecificDataLookupSingleton_ctor@f4m_14002ae60@@YAPEAXPEAX@Z": "??0BehaviorGraphSpecificDataLookupSingleton@?A0xd245bb3f@@QEAA@XZ",

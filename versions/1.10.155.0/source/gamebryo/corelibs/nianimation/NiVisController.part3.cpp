@@ -6,53 +6,6 @@
 #include <intrin.h>
 #include <float.h>
 
-// @f4 0x141c25d30
-// NiVisController::CreateClone   niviscontroller.cpp:70
-namespace f4m_141c25d40 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_142e1e7c8[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiBoolInterpController_ctor(void* mem);
-void NiBoolInterpController_CopyMembers(void* self, void* prop, void* arg);
-}
-
-struct _141c25d40_Tls {
-    uint32_t prev;
-    _141c25d40_Tls(uint32_t v) : prev(etMemContextS) {
-        etMemContextS = v;
-    }
-    ~_141c25d40_Tls() {
-        etMemContextS = prev;
-    }
-};
-
-struct _141c25d40_Obj {
-    void* vtbl;
-};
-
-// Allocates a property under guarded TLS mode and attaches it to the target object.
-// src: RTTI
-void* CreateGuardedProperty_141c25d40(void* self, void* arg) {
-    _141c25d40_Tls guard(0x74);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _141c25d40_Obj* obj = (_141c25d40_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x50, 0, false);
-    if (obj) {
-        NiBoolInterpController_ctor(obj);
-        obj->vtbl = DAT_142e1e7c8;
-    } else {
-        obj = 0;
-    }
-    NiBoolInterpController_CopyMembers(self, obj, arg);
-    return obj;
-}
-}   // namespace f4m_141c25d40
-
 // @f4 0x141c25e60
 // NiVisController::CreateObject   niviscontroller.cpp:82
 namespace f4m_141c25e70 {

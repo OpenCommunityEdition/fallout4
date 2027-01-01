@@ -1,11 +1,16 @@
+#include <windows.h>
 #include "bsaudio/bsaudiodatasrc.h"
 #include "bsaudio/xaudio2/bsxaudio2datasrc.h"
 #include "bsaudio/xaudio2/rifffileutils.h"
+#include "bscore/bsassert.h"
 #include "bscore/bstevent.h"
 #include "bsresource/bsresourceasyncstream.h"
 #include "bsresource/bsresourceid.h"
 #include "sdk/directx/include/audiodefs.h"
+#include "sdk/directx/include/xma2defs.h"
 
+#undef BS_FILE
+#define BS_FILE "XAudio2\\BSXAudio2DataSrc.cpp"
 extern const float fSecondsPerMillisecondC;
 
 namespace {
@@ -22,7 +27,20 @@ bool QStreamable(unsigned int auiFoundExt) {
 
 }  // namespace
 
+unsigned int BSXAudio2DataSrc::GetPlayBegin() const {
+    switch (XA2Format.WavFmt.Format.wFormatTag) {
+    case 1:
+    case 353:
+        return 0;
+    case 358:
+        return XA2Format.XMA2Fmt.PlayBegin;
+    }
+    BSASSERT(522, false, "Unhandled file format in BSXAudio2GameSound::GetPlayBegin()");
+    return 0;
+}
+
 unsigned int BSXAudio2DataSrc::SamplesToMilliseconds(unsigned int auiSamples) const {
+    BSASSERT(605, XA2Format.WavFmt.Format.nSamplesPerSec > 0, "Invalid audio format: Sample rate must be > 0");
     return static_cast<unsigned int>(static_cast<__int64>(1000.0f / static_cast<float>(XA2Format.WavFmt.Format.nSamplesPerSec) * static_cast<float>(auiSamples)));
 }
 

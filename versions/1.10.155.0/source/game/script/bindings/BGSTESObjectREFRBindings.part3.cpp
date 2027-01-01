@@ -364,44 +364,6 @@ bool VirtualMachine::GameScript_latentMem_ObjectReference_ApplyHavokImpulse(unsi
 }
 }   // namespace f4m_141403320
 
-// @f4 0x141403e90
-// GameScript::`anonymous namespace'::mem_ObjectReference_CalculateEncounterLevel   bgstesobjectrefrbindings.cpp:4164
-namespace f4m_141403ea0 {
-namespace BSScript
-{
-	class IVirtualMachine;
-}
-
-class TESObjectREFR
-{
-public:
-	unsigned short GetCalcLevel(bool abAdjustLevel) const;
-};
-
-enum LEV_CREA_MODIFIER
-{
-};
-
-class ExtraLevCreaModifier
-{
-public:
-	static float GetMultiplier(LEV_CREA_MODIFIER aeModifier);
-};
-
-namespace GameScript
-{
-	namespace
-	{
-		// src: PC_PDB_2019 0x141403ea0
-		unsigned int mem_ObjectReference_CalculateEncounterLevel(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, unsigned int arg1)
-		{
-			const float level = floorf(static_cast<float>(apSelf->GetCalcLevel(false)) * ExtraLevCreaModifier::GetMultiplier(static_cast<LEV_CREA_MODIFIER>(arg1)));
-			return static_cast<unsigned int>(!(level >= 1.0f) ? 1.0f : level);
-		}
-	}
-}
-}   // namespace f4m_141403ea0
-
 // @f4 0x141407960
 // GameScript::`anonymous namespace'::mem_ObjectReference_GetValuePercentage   bgstesobjectrefrbindings.cpp:5609
 namespace f4m_141407970 {

@@ -1,6 +1,9 @@
+#include "bscore/bsassert.h"
 #include "bsshader/bsshader.h"
 #include "bsshader/shaders/bsparticleshader.h"
 
+#undef BS_FILE
+#define BS_FILE "Shaders\\BSParticleShader.cpp"
 namespace BSParticleShaderTechniques { const char *GetString(unsigned int); }
 int BSsprintf(char *, unsigned __int64, const char *, ...);
 
@@ -19,6 +22,7 @@ void BSParticleShader::GetTechniqueName(unsigned int auiTechniqueID, char *apBuf
 }
 
 unsigned int BSParticleShader::GetTechniqueID(unsigned int auiPass) {
+    BSASSERT(397, auiPass <= 6, "BSParticleShader: bad technique ID");
     return auiPass;
 }
 

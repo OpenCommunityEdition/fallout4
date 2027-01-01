@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSProcedureFlee.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BGSProcedureFlee;
+class __declspec(dllexport) MovementParameters;
 class __declspec(dllexport) BGSProcedureFleeExecState;
 struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) IMovementQueryPathFollowing;
@@ -25,6 +26,7 @@ class __declspec(dllexport) BSPathingLocation;
 #include "bspathfinding/imovementquerypathfollowing.h"
 #include "bspathfinding/imovementstate.h"
 #include "bspathfinding/movementdefines.h"
+#include "bspathfinding/movementparameters.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"

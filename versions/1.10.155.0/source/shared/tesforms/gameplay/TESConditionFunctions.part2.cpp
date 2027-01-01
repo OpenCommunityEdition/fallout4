@@ -4663,24 +4663,3 @@ bool Sky_IsSnowing(RangeChecker* checker)
             checker->farSource->farValue * DAT_142c5b73c * DAT_142c66f24 + DAT_142c4b194 > checker->distance);
 }
 }   // namespace f4m_1404de670
-
-// @f4 0x1404de740
-// NiACos   nimath.inl:25
-namespace f4m_1404de750 {
-extern const float DAT_142c4b1f0;
-extern const float DAT_142c48d60;
-extern const float DAT_142c49dd8;
-float acosf_f(float x);
-
-// Reasoned: piecewise: a constant up to the lower limit, the curve below the upper limit, 0 above.
-float NiACos(float x)
-{
-    if (x > DAT_142c4b1f0)
-    {
-        if (x < DAT_142c48d60)
-            return acosf_f(x);
-        return 0.0f;
-    }
-    return DAT_142c49dd8;
-}
-}   // namespace f4m_1404de750

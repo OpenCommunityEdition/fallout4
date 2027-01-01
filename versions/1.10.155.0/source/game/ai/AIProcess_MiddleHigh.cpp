@@ -189,6 +189,8 @@ unsigned int SaveQueuedItems(QueuedItem *apHead, BGSSaveFormBuffer *apSaveGameBu
 
 }  // namespace MiddleHighUtil
 
+QueuedItem::QueuedItem() : pNext(nullptr), pObject(nullptr), EquipParams(UINT_MAX, 1, nullptr, false, false, true, false, false), bEquip(false) {}
+
 void QueuedItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
     apSaveGameBuffer->SaveFormID(pObject, 0);
     apSaveGameBuffer->SaveData(&EquipParams.uiStackID, sizeof(EquipParams.uiStackID), 0);
@@ -209,6 +211,10 @@ void QueuedItem::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 
 EquippedWeaponData::EquippedWeaponData() : pAmmo(0), uiAmmoCount(0), pAimModel(0), pMuzzleFlash(0), pFireNode(0),
     eAttackState(ATTACK_STATE_NONE), pAttackSoundData(0), bReverbSoundIsTail(false) {
+}
+
+NiAVObject *EquippedWeaponData::GetFireSoundNode(const Actor &arFiringActor) {
+    return pFireNode && !arFiringActor.QIsPlayer() ? pFireNode : arFiringActor.Get3D();
 }
 
 void EquippedWeaponData::RefreshAttackHandle(const BGSSoundDescriptorForm &arDesc, float afDist, NiAVObject *apSoundNode,

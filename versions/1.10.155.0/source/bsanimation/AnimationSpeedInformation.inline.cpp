@@ -4,7 +4,9 @@ namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) Animatio
 namespace AnimationSpeedInformationTypes { struct __declspec(dllexport) RequestedSpeed; }
 class __declspec(dllexport) AnimationSpeedContour;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -22,9 +24,6 @@ class __declspec(dllexport) AnimationSpeedContour;
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
-#ifdef BETAVERSION
-#include "bscore/bscoremath.h"
-#endif
 
 template BSScrapArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>>::BSScrapArray(BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> const &);
 template BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSScrapArrayAllocator>::BSTArray(BSTArray<BSTTuple<float, AnimationSpeedInformationTypes::RequestedSpeed>, BSTArrayHeapAllocator> const &);
@@ -193,3 +192,8 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartP
 template unsigned int BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>>>>::QSize() const;
 template unsigned int BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::QSizeImpl() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0) { ::new (p) AnimationSpeedInformationTypes::AnimationStateAdjustment::Variable(a0); }
+#pragma inline_depth()

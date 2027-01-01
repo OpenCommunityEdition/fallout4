@@ -6,6 +6,7 @@ class __declspec(dllexport) BGSLoadFormData;
 class __declspec(dllexport) BGSSaveFormBuffer;
 class __declspec(dllexport) Setting;
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bstscattertable.h"
@@ -113,3 +114,8 @@ template void BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::SetValue
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned __int64, unsigned __int64, ::BSTSetKeyValuePolicy> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) IngredientItem::GameData(); }
+#pragma inline_depth()

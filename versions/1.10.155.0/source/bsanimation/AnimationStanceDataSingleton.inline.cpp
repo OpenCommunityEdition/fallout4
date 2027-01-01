@@ -12,6 +12,14 @@
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bscore/bscoremath.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#endif
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConditionalRemoveAt<BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor>(BSTScatterTableEntry<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, SubgraphIdentifier const &, BSTScatterTableKernel<BSTScatterTableTraits<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, BSTSmartPointer<IAnimationStanceData, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::AlwaysMatchExtractValueFunctor &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<IAnimationStanceData> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<IAnimationStanceData> const *, 4, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<IBSTCreator<IAnimationStanceData> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<IAnimationStanceData> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<IAnimationStanceData> const *&) const;

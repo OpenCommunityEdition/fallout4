@@ -481,23 +481,6 @@ MovieObjectHandle fl_xml_XMLDocument_MakeInstance(MovieContext* context)
 }
 }   // namespace f4m_142418320
 
-// @f4 0x1424183a0
-// Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLNode::MakeInstance   as3_obj_xml_xmlnode.h:130
-namespace f4m_1424183b0 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_xml_XMLNode_ctor(void *parent, void *key);
-
-void **fl_xml_XMLNode_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_xml_XMLNode_ctor(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_1424183b0
-
 // @f4 0x1424183f0
 // Scaleform::GFx::AS3::InstanceTraits::fl_xml::XMLDocument::MakeObject   as3_obj_xml_xmldocument.cpp:86
 namespace f4m_142418400 {

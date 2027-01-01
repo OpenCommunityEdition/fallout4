@@ -19,6 +19,7 @@ struct __declspec(dllexport) BSIOStreamTraits;
 class __declspec(dllexport) BSGrassShaderProperty;
 class __declspec(dllexport) NiAVObject;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -63,6 +64,7 @@ class __declspec(dllexport) NiAVObject;
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -263,6 +265,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, GrassT
 template bool BSResource::EntryDBBase<BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>>::GetEntry(BSResource::ID const &, BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *&, bool);
 template struct Emit<BSTArray<CellGrassData *, BSTArrayHeapAllocator> * (TESObjectCELL::*)(bool), &TESObjectCELL::GetGrassHandleArray>;
 template BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<BSMultiStreamInstanceTriShape * (*)(const BSTSmartPointer<BSMultiStreamInstanceTriShape, BSTSmartPointerGamebryoRefCount> &), &GetPtr>;
 template bool BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>::GetUserFlags(unsigned int &) const;
 template BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -272,6 +275,7 @@ template unsigned int BSTAtomicValue<unsigned int>::Increment();
 template bool BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<float (*)(float), &NiCosQ>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::NoOpFunctor(NiObject *const &, NiObject *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, bool, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, bool, ::BSTScatterTableDefaultKVStorage>>, 256>>::NoOpFunctor(NiObject *const &, bool const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned __int64 const &, GrassType *const &);
@@ -343,3 +347,8 @@ template unsigned int BSTIOStream::TOStream<BSIOStreamTraits>::Write(void const 
 template BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::Acquire<void (BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> const &)>(BSResource::ID const &, void (&)(BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> const &));
 template void BSTObjectArena<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSModelDB::DBTraits::ArgsType & a0) { ::new (p) BSModelDB::DBTraits::ArgsType(a0); }
+#pragma inline_depth()

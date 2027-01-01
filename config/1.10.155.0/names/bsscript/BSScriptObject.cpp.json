@@ -172,7 +172,6 @@
 "?DAT_1458d4178@f4m_1426ed460@@3IA": "??_B?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@51",
 "?DecRef@Object@BSScript@f4m_1426ed210@@QEAAIXZ": "?DecRef@Object@BSScript@@QEAAIXZ",
 "?GetHandle@Object@BSScript@f4m_1426ec040@@QEBA_KXZ": "?GetHandle@Object@BSScript@@QEBA_KXZ",
-"?GetInUse@Object@BSScript@f4m_1426ed2c0@@QEBA_NI@Z": "?GetInUse@Object@BSScript@@QEBA_NI@Z",
 "?GetVariableCount@ObjectTypeInfo@BSScript@f4m_1426ed780@@QEBAIXZ": "?GetVariableCount@ObjectTypeInfo@BSScript@@QEBAIXZ",
 "?Internal_WritableStringTable_AddToStringTable@f4m_1426ec190@@YA_K_K0@Z": "?AddToStringTable@WritableStringTable@Internal@BSScript@@QEAAXAEBVBSFixedString@@@Z",
 "?Internal_WritableTypeTable_AddToTypeTable@f4m_1426ec190@@YA_K_K00@Z": "?AddToTypeTable@WritableTypeTable@Internal@BSScript@@QEAAXAEBV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@AEAVIVMSaveLoadInterface@3@@Z",

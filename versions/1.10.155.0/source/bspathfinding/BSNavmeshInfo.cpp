@@ -1,3 +1,4 @@
+#include "bscore/win32/bsstring_win32.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshinfo.h"
 #include "bspathfinding/bspathingcell.h"
@@ -30,4 +31,10 @@ void BSNavmeshInfo::FixupNumericIDs(BSPathingNumericIDVisitor &arVisitor) {
     for (unsigned int j = 0; j < usConnectedDoorCount2; ++j)
         pConnectedDoorsA2[j]->FixupNumericID(arVisitor);
     spCell->FixupNumericID(arVisitor);
+}
+
+void BSNavmeshInfo::PrintDebugText(char *apBuffer, unsigned int auiMaxSize) const {
+    char cellNameBuffer[260];
+    BSsprintf(cellNameBuffer, 260, "<Unknown Cell>");
+    BSsprintf(apBuffer, auiMaxSize, "0x%08x (%s)", NavMeshID, cellNameBuffer);
 }

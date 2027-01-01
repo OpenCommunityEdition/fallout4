@@ -1,9 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_MeshKey.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKey; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet; } }
 namespace Scaleform { namespace SIMD { namespace SSE { class __declspec(dllexport) InstructionSet; } } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MeshBase; } }
-namespace Scaleform { namespace Render { class __declspec(dllexport) MeshKeySet; } }
 
 #include <xmmintrin.h>
 #include "scaleform/kernel/sf_allocator.h"

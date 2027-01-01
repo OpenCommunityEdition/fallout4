@@ -24,7 +24,6 @@
 "?hkbnpCharacterProxyController_getBodyId@f4m_1419bfe80@@YAPEAXPEAUObject@1@PEAUObject3@1@@Z": "?getBodyId@hkbnpCharacterProxyController@@UEBA?AUhknpBodyId@@XZ",
 "?hkbnpCharacterProxyController_getLinearVelocity@f4m_1419bfd10@@YAXPEAUHolder_1419bfd10@1@PEAT__m128@@@Z": "?getLinearVelocity@hkbnpCharacterProxyController@@UEBAXAEAVhkVector4f@@@Z",
 "?hkbnpCharacterProxyController_getPosition@f4m_1419bfcd0@@YAXPEAUHolder_1419bfcd0@1@PEAT__m128@@@Z": "?getPosition@hkbnpCharacterProxyController@@UEBAXAEAVhkVector4f@@@Z",
-"?hkbnpCharacterProxyController_setPosition@f4m_1419bfcf0@@YAXPEAUOwner_1419bfcf0@1@PEBT__m128@@@Z": "?setPosition@hkbnpCharacterProxyController@@UEAAXAEBVhkVector4f@@@Z",
 "?hknpCharacterProxy_checkSupport@f4m_1419c0010@@YAXPEAX00@Z": "?checkSupport@hknpCharacterProxy@@QEAAXAEBVhkVector4f@@AEAUhknpCharacterSurfaceInfo@@@Z",
 "?hknpCharacterProxy_checkSupportWithCollector@f4m_1419c0010@@YAXPEAX00PEAUhknpAllHitsCollector_1419c0010@1@@Z": "?checkSupportWithCollector@hknpCharacterProxy@@QEAAXAEBVhkVector4f@@AEAUhknpCharacterSurfaceInfo@@AEAVhknpAllHitsCollector@@@Z",
 "?hknpCharacterProxy_ctor@f4m_1419bf8c0@@YAPEAXPEAX0@Z": "??0hknpCharacterProxy@@QEAA@AEBUhknpCharacterProxyCinfo@@@Z",

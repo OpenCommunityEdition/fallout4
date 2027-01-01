@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/memorymanager.h"
@@ -36,18 +38,22 @@ void BSBoneMap::CopyMembers(BSBoneMap *pDest, NiCloningProcess &arCloneData) {
 
 void BSBoneMap::LoadBinary(NiStream &arStream) {
     NiExtraData::LoadBinary(arStream);
+    BSWARNING(WARN_DEFAULT, "Serialization is not currently supported for BSBoneMap.  Instance will be empty.");
 }
 
 void BSBoneMap::LinkObject(NiStream &arStream) {
     NiExtraData::LinkObject(arStream);
+    BSWARNING(WARN_DEFAULT, "Serialization is not currently supported for BSBoneMap.  Instance will be empty.");
 }
 
 bool BSBoneMap::RegisterStreamables(NiStream &arStream) {
+    BSWARNING(WARN_DEFAULT, "Serialization is not currently supported for BSBoneMap.  Instance will be empty.");
     return NiExtraData::RegisterStreamables(arStream);
 }
 
 void BSBoneMap::SaveBinary(NiStream &arStream) {
     NiExtraData::SaveBinary(arStream);
+    BSWARNING(WARN_DEFAULT, "Serialization is not currently supported for BSBoneMap.  Instance will be empty.");
 }
 
 namespace {

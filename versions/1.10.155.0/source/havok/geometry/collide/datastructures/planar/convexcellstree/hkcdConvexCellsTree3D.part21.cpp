@@ -8,28 +8,6 @@
 #include <cstdint>
 #include <algorithm>
 
-// @f4 0x141fd4f00
-// hkInt64Vector4Impl::vec2x64_max   hksseint64vector4.inl:349
-namespace f4m_141fd4f10 {
-// src: PC_PDB_2019 0x141ffccc0
-
-extern "C" __m128i hkInt64Vector4Impl_vec2x64_max(__m128i a, __m128i b)
-{
-    __m128i sa = _mm_shuffle_epi32(_mm_srai_epi32(a, 31), 0xf5);
-    __m128i sb = _mm_shuffle_epi32(_mm_srai_epi32(b, 31), 0xf5);
-    __m128i diff = _mm_sub_epi64(a, b);
-    __m128i diffsign = _mm_xor_si128(sb, sa);
-    __m128i sd = _mm_shuffle_epi32(_mm_srai_epi32(diff, 31), 0xf5);
-    __m128i t0 = _mm_and_si128(b, sd);
-    __m128i t1 = _mm_and_si128(b, sa);
-    __m128i t2 = _mm_andnot_si128(sa, a);
-    __m128i t3 = _mm_andnot_si128(sd, a);
-    __m128i r0 = _mm_or_si128(t3, t0);
-    __m128i r1 = _mm_or_si128(t2, t1);
-    return _mm_or_si128(_mm_andnot_si128(diffsign, r0), _mm_and_si128(r1, diffsign));
-}
-}   // namespace f4m_141fd4f10
-
 // @f4 0x141fd5640
 // hkcdConvexCellsTree3D::hkcdConvexCellsTree3D   hkcdconvexcellstree3d.cpp:26
 namespace f4m_141fd5650 {
@@ -173,62 +151,6 @@ void* hkcdConvexCellsTree3D_ctor_4(Object* apArg1, Object2* apArg2)
     return apArg1;
 }
 }   // namespace f4m_141fd5750
-
-// @f4 0x141fd57a0
-// hkcdConvexCellsTree3D::~hkcdConvexCellsTree3D   hkcdconvexcellstree3d.cpp:152
-namespace f4m_141fd57b0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x18];
-    void* m20; // +0x20
-};
-
-
-extern unsigned char DAT_142eabab8[];
-void hkcdConvexCellsTree_dtor(void*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void hkcdConvexCellsTree3D_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142eabab8;
-    if (apArg1->m20 != 0)
-    {
-        HkRemoveReference(apArg1->m20);
-    }
-    apArg1->m20 = 0;
-    hkcdConvexCellsTree_dtor(apArg1);
-}
-}   // namespace f4m_141fd57b0
 
 // @f4 0x141fd6970
 // hkcdConvexCellsTree3D::createBoundaryCell   hkcdconvexcellstree3d.cpp:160
@@ -794,42 +716,6 @@ hkObj* target_141fdbb40(hkObj* self, uint32_t flags) {
     return self;
 }
 }   // namespace f4m_141fdbb40
-
-// @f4 0x141fdbb90
-// hkcdConvexCellsTree3D::`scalar deleting destructor'
-namespace f4m_141fdbba0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkcdConvexCellsTree3D_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141fdbba0(hkObj* self, uint32_t flags) {
-    hkcdConvexCellsTree3D_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0x48 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141fdbba0
 
 // @f4 0x141fdc4d0
 // hkcdConvexCellsCollection::allocCell   hkcdconvexcellscollection.inl:136

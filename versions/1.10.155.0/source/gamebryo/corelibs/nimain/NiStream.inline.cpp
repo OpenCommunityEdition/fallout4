@@ -27,6 +27,14 @@ class __declspec(dllexport) ITextureDB;
 #include "gamebryo/corelibs/nisystem/nifile.h"
 #include "gamebryo/corelibs/nisystem/nimemstream.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template BSTSmartPointer<NiBinaryStream, ::BSTSmartPointerAutoPtr>::BSTSmartPointer(NiFile *);
 template void BSTArray<NiObjectGroup *, BSTSmallArrayHeapAllocator<32>>::ConstructItems<NiObjectGroup *const &>(unsigned int, unsigned int, NiObjectGroup *const &);
 template void NiBinaryStreamSave<bool>(NiBinaryStream &, bool const *, unsigned int);
 template void NiStreamSaveBinary<bool>(NiStream &, bool const &);
@@ -108,6 +116,7 @@ template unsigned int NiTMapBase<NiTPointerAllocator<unsigned __int64>, char con
 template unsigned int NiTArray<void (*)(NiStream &, NiObject *), NiTMallocInterface<void (*)(NiStream &, NiObject *)>>::GetEffectiveSize() const;
 template void * NiTMapBase<NiTPointerAllocator<unsigned __int64>, char const *, unsigned short>::GetFirstPos() const;
 template void NiTMapBase<NiTPointerAllocator<unsigned __int64>, char const *, unsigned short>::GetNext(void *&, char const *&, unsigned short &) const;
+template struct Emit<NiBinaryStream * (*)(const BSTSmartPointer<NiBinaryStream, BSTSmartPointerAutoPtr> &), &GetPtr>;
 template unsigned int NiTArray<void (*)(NiStream &, NiObject *), NiTMallocInterface<void (*)(NiStream &, NiObject *)>>::GetSize() const;
 template unsigned int NiTLargeArray<unsigned int, NiTMallocInterface<unsigned int>>::GetSize() const;
 template unsigned int NiTLargeArray<BSFixedString, NiTNewInterface<BSFixedString>>::GetSize() const;

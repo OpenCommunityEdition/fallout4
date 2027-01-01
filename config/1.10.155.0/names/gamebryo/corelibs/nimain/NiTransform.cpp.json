@@ -37,10 +37,5 @@
 "NiMatrix3_SaveBinary": "?SaveBinary@NiMatrix3@@QEAAXAEAVNiStream@@@Z",
 "NiPoint3_SaveBinary": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
 "NiTransform_SaveBinary": "?SaveBinary@NiTransform@@QEAAXAEAVNiStream@@@Z"
-},
-"4": {
-"NiMatrix3_SaveBinary": "?SaveBinary@NiMatrix3@@QEAAXAEAVNiStream@@@Z",
-"NiPoint3_SaveBinary": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z",
-"NiTransform_SaveBinary": "?SaveBinary@NiTransform@@QEAAXAEAVNiStream@@@Z"
 }
 }

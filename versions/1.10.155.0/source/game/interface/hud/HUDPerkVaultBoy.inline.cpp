@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDPerkVaultBoy.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) ShowingPerkVaultBoyState;
+namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) HUDComponentBase;
 
 #include <memory>

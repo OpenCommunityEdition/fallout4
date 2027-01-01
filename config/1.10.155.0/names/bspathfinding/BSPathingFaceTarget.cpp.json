@@ -7,16 +7,7 @@
 "?DirectX_g_XMInfinity@f4m_142534790@@3T__m128@@B": "?g_XMInfinity@DirectX@@3UXMVECTORI32@1@B",
 "?NiASin@f4m_142534790@@YAMM@Z": "?NiASin@@YAMM@Z"
 },
-"4": {
-"?BSPathingFaceTarget_ComputeTargetAngle@f4m_142534a00@@YAXPEAULimits_142534a00@1@PEAUTarget_142534a00@1@PEAUVec_142534a00@1@@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
-"?BSPathingFaceTarget_IsWithinTolerance@Limits_142534a00@f4m_142534a00@@QEAA_NPEAUTarget_142534a00@2@@Z": "?IsWithinTolerance@BSPathingFaceTarget@@QEBA_NAEBUIMovementState@@@Z",
-"?DAT_142c49dd8@f4m_142534a00@@3MA": "__real@40490fdb",
-"?DAT_142c49ddc@f4m_142534a00@@3MA": "__real@c0490fdb",
-"?DAT_142c54430@f4m_142534a00@@3MA": "__real@40c90fdb"
-},
 "5": {
-"?BSPathingFaceTarget_ComputeTargetAngle@f4m_1425346d0@@YAXPEAX00000_N@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBVNiPoint3A@@000AEAVNiPoint3@@_N@Z",
-"?BSPathingFaceTarget_ComputeTargetAngle_2@f4m_1425346d0@@YAXPEAXPEAUSource_1425346d0@1@0@Z": "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUIMovementState@@AEAVNiPoint3@@@Z",
 "?BSPathingFaceTarget_Write@f4m_1425345b0@@YA_K_K0@Z": "?Write@BSPathingFaceTarget@@QEBAXAEAVBSPathingStreamWrite@@@Z",
 "?DEG_15_f@f4m_142b3c2f0@@3MA": "DEG_15",
 "?DEG_1_f@f4m_142b3c380@@3MA": "DEG_1",

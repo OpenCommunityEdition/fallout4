@@ -1,15 +1,18 @@
 #include "bscore/bstevent.h"
-#include "bsmain/setting.h"
+#include "bsshader/bsshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nialphaproperty.h"
-#include "gamebryo/gamebryoenums.h"
 #include "shared/formcomponents/tesproduceform.h"
 #include "shared/formcomponents/tesproduceform.local.h"
 #include "shared/misc/xgamesetting.h"
 
 namespace TESHarvestEvent { namespace { BSTEventSource<ItemHarvested> &QEventSource(); } }
-namespace { extern SettingT<GameSettingCollection> iFloraFullAlpha; }
-namespace { extern SettingT<GameSettingCollection> iFloraEmptyAlpha; }
+namespace  {
+extern SettingT<GameSettingCollection> iFloraEmptyAlpha;
+}
+namespace  {
+extern SettingT<GameSettingCollection> iFloraFullAlpha;
+}
 
 namespace {
 
@@ -52,17 +55,22 @@ void TESProduceForm::ClearDataComponent() {}
 
 namespace {
 
-FloraAlphaTestSetter::FloraAlphaTestSetter(bool abEmpty) {
-    bEmpty = abEmpty;
+FloraAlphaTestSetter::FloraAlphaTestSetter(bool abEmpty) : bEmpty(abEmpty) {
 }
 
+// Only what has the value of the other state changes.
 BSVisit::BSVisitControl FloraAlphaTestSetter::operator()(BSGeometry *apGeom) {
-    if (apGeom && apGeom->QAlphaProperty()) {
-        if (bEmpty) {
-            if (apGeom->QAlphaProperty()->GetTestRef() == iFloraFullAlpha.Int())
-                apGeom->QAlphaProperty()->SetTestRef(iFloraEmptyAlpha.Bool());
-        } else if (apGeom->QAlphaProperty()->GetTestRef() == iFloraEmptyAlpha.Int())
-            apGeom->QAlphaProperty()->SetTestRef(iFloraFullAlpha.Bool());
+    if (apGeom) {
+        NiAlphaProperty *palpha = apGeom->QAlphaProperty();
+        if (palpha) {
+            if (bEmpty) {
+                if (palpha->GetTestRef() == iFloraFullAlpha.Int())
+                    palpha->SetTestRef(iFloraEmptyAlpha.UChar());
+            } else {
+                if (palpha->GetTestRef() == iFloraEmptyAlpha.Int())
+                    palpha->SetTestRef(iFloraFullAlpha.UChar());
+            }
+        }
     }
     return BSVisit::Continue;
 }

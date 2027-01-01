@@ -9,8 +9,10 @@ class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 #include "bsanimation/bsanimationloadorderevent.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -36,6 +38,13 @@ class __declspec(dllexport) BSTSmallArrayHeapAllocatorCore;
 #include <windows.h>
 #include "bscore/bscoremessage.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::Add<char *>(char *);
 template void BSSwap<unsigned int>(unsigned int &, unsigned int &);
@@ -185,6 +194,7 @@ template unsigned int BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::Ad
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<8>>::Allocate(unsigned int, unsigned int) const;
 template BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<8>::Allocate(unsigned int, unsigned int);
+template struct Emit<bool (*)(const char *), &BSstrempty>;
 template void BSTArray<BSTEventSink<AnimationDataCleanupEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<AnimationDataSetupEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<ImportantEventData, BSTArrayHeapAllocator>::Clear(bool);
@@ -208,6 +218,7 @@ template BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTS
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSFixedString const &, BehaviorGraphSpecificData *&) const;
 template BSFixedString & BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<8>>::GetFirst();
 template BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<BSResource::SDirectory2::Cursor * (*)(const BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::ReaderHandlePolicy> &), &GetPtr>;
 template BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BehaviorGraphSpecificData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;

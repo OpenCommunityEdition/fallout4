@@ -12,7 +12,8 @@
 #include "bssystem/bsstorage.h"
 #include "bssystem/bstsmartpointer.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSScriptObjectBindPolicy.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript { namespace {
@@ -29,7 +30,7 @@ ConvertScriptMapToList::ConvertScriptMapToList(BSScrapArray<MergedBoundScript> &
 
 BSContainer::ForEachResult ConvertScriptMapToList::operator()(const BSFixedString &arFixedString,
                                                             const MergedBoundScript &arMergedBoundScript) {
-    AutoMemContext memContext(MC_VM_BINDING, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_BINDING, true, BS_FILE, 75);
     if (arMergedBoundScript.GetDiffType() != BoundScript::DIFF_DELETE || bIncludeDeleted)
         rkTargetList.Add(arMergedBoundScript);
     return BSContainer::Continue;
@@ -81,7 +82,7 @@ BSContainer::ForEachResult ClearBoundInfoFunctor::operator()(unsigned __int64 ai
                                                            const BSTSmallSharedArray<BSTSmartPointer<BoundScript,
                                                            BSTSmartPointerIntrusiveRefCount> > &arTSmallSharedArray) {
     if (aiValue != kEmptyHandle) {
-        AutoMemContext memContext(MC_VM_BINDING, true, __FILE__, __LINE__);
+        AutoMemContext memContext(MC_VM_BINDING, true, BS_FILE, 363);
         pBindInterface->RemoveAllBoundObjects(aiValue);
     }
     return BSContainer::Continue;
@@ -112,7 +113,7 @@ IFindBoundObjectFunctor::~IFindBoundObjectFunctor() {}
 IVMObjectBindInterface::~IVMObjectBindInterface() {}
 
 void ObjectBindPolicy::BindObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apObj, unsigned __int64 auiCObjHandle) {
-    AutoMemContext memContext(MC_VM_BINDING, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_BINDING, true, BS_FILE, 810);
     if (pBindInterface) {
         pBindInterface->BindObject(apObj, auiCObjHandle, false);
         PostBindObject(auiCObjHandle);
@@ -121,14 +122,14 @@ void ObjectBindPolicy::BindObject(const BSTSmartPointer<Object, BSTSmartPointerI
 
 void ObjectBindPolicy::UnbindObject(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apObj) {
     if (apObj && pBindInterface) {
-        AutoMemContext memContext(MC_VM_BINDING, true, __FILE__, __LINE__);
+        AutoMemContext memContext(MC_VM_BINDING, true, BS_FILE, 829);
         pBindInterface->UnbindObject(apObj);
     }
 }
 
 void ObjectBindPolicy::HandleLoadedBinding(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &apObj,
                                            unsigned __int64 auiCObjHandle, bool abLoadedFromDisk) {
-    AutoMemContext memContext(MC_VM_BINDING, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_BINDING, true, BS_FILE, 844);
     if (pBindInterface)
         pBindInterface->HandleLoadedBinding(apObj, auiCObjHandle, abLoadedFromDisk);
 }

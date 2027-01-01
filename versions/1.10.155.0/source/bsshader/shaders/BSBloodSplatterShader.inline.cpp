@@ -4,7 +4,6 @@ class __declspec(dllexport) BSBloodSplatterShaderProperty;
 class __declspec(dllexport) BSRenderPass;
 class __declspec(dllexport) ImageSpaceTexture;
 
-#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"

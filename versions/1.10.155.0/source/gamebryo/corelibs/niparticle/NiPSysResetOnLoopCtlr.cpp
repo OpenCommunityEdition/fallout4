@@ -1,4 +1,7 @@
 #include <float.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
@@ -7,6 +10,8 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysresetonloopctlr.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysResetOnLoopCtlr::NiPSysResetOnLoopCtlr() {
     m_fLastScaledTime = -FLT_MAX;
@@ -38,6 +43,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysResetOnLoopCtlr
+
+NiObject *NiPSysResetOnLoopCtlr::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysResetOnLoopCtlr;
+}
 
 void NiPSysResetOnLoopCtlr::LoadBinary(NiStream &kStream) {
     NiTimeController::LoadBinary(kStream);

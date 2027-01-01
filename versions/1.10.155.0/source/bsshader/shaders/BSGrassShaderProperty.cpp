@@ -9,10 +9,11 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Shaders\\BSGrassShaderProperty.cpp"
 
 NiObject *BSGrassShaderProperty::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 23);
     return new BSGrassShaderProperty;
 }
 

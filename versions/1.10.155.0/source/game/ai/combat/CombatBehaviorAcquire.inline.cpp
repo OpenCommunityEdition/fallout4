@@ -10,16 +10,31 @@ class __declspec(dllexport) BGSLoadedReferenceCollection;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) FindObjectIterator;
 
+#include <new>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstarrayalg.inl"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -39,22 +54,28 @@ class __declspec(dllexport) FindObjectIterator;
 #include "game/ai/combat/combatbehaviortreenode.h"
 #include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatdefs.h"
+#include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
 #include "game/ai/combat/combatpath.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatutilities.h"
+#include "game/misc/actorutils.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinteractionutils.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
 #include "game/ai/aitimer.h"
-#include "game/ai/combat/combatdebugmanager.h"
 #include "game/gameenums.h"
 #endif
 
@@ -128,6 +149,9 @@ template void CombatBehaviorStack::Deallocate<CombatBehaviorContextAcquireObject
 template void CombatBehaviorStack::Deallocate<CombatBehaviorFindObject>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorFollowPath>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorUseTurret>();
+template BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::ForEach<ActorUtils::ArmorRatingVisitor>(ActorUtils::ArmorRatingVisitor &) const;
+template void BGSInventoryList::ForEach<ActorUtils::ArmorRatingVisitor>(ActorUtils::ArmorRatingVisitor &) const;
+template void TESObjectREFR::ForEachInventoryItem<ActorUtils::ArmorRatingVisitor>(ActorUtils::ArmorRatingVisitor &, bool) const;
 template struct Emit<AIProcess * (*)(), &CombatBehaviorController::GetClass<class AIProcess>>;
 template CombatBehaviorContextAcquireObject * CombatBehaviorController::GetClass<CombatBehaviorContextAcquireObject>();
 template CombatBehaviorAcquireFurniture * CombatBehaviorStack::GetObjectA<CombatBehaviorAcquireFurniture>(unsigned int) const;
@@ -191,6 +215,7 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindObject>::CombatBehav
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorFollowPath>::CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorUseTurret>::CombatBehaviorTreeNodeObjectBase();
 template CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>>>::CombatBehaviorTreeValueNodeT(CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextAcquireObject, bool (CombatBehaviorContextAcquireObject::*)()>, bool, OpEquals>> const &, CombatBehaviorTreeNode *);
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextAcquireObject, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template NiPointer<CombatPath>::NiPointer(NiPointer<CombatPath> const &);
 template AutoRegisterCombatObject<CombatAcquireSearchDebugData>::~AutoRegisterCombatObject();
@@ -329,6 +354,7 @@ template void BSTArray<CombatAcquireSearchDebugData::ObjectData, BSTArrayHeapAll
 template BSScrapArray<NiPointer<CombatAcquireSearchDebugData>>::BSScrapArray();
 template BSTArray<NiPointer<CombatAcquireSearchDebugData>, BSScrapArrayAllocator>::BSTArray();
 template BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>::BSTTuple(AITimeStamp const &, NiPointer<CombatAcquireSearchDebugData> const &);
+template BSScrapArray<NiPointer<CombatAcquireSearchDebugData>>::~BSScrapArray();
 template BSTArray<NiPointer<CombatAcquireSearchDebugData>, BSScrapArrayAllocator>::~BSTArray();
 template unsigned int BSTArray<NiPointer<CombatAcquireSearchDebugData>, BSScrapArrayAllocator>::Add(NiPointer<CombatAcquireSearchDebugData> const &);
 template unsigned int BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::AddUninitialized();
@@ -344,3 +370,8 @@ template BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>> & BSTArr
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) CombatAcquireSearchDebugData::ObjectData(); }
+#pragma inline_depth()

@@ -8,8 +8,6 @@
 "?hkString_strLen@@YAHPEBD@Z": "?strLen@hkString@@YAHPEBD@Z"
 },
 "3": {
-"?DAT_142c4a7c0@f4m_141500450@@3QBQEBXB": "??_7hkBaseObject@@6B@",
-"?DeleteHkCrcStreamWriterUnsignedInt3988292384@f4m_141500450@@YAPEAXPEAXI@Z": "??_E?$hkCrcStreamWriter@I$0ONLIIDCA@@@UEAAPEAXI@Z",
 "?getDeclaredDefault@hkClass@f4m_1414ffdf0@@QEBA?AUhkResult@@HAEAVhkTypedUnion@2@@Z": "?getDeclaredDefault@hkClass@@QEBA?AUhkResult@@HAEAVhkTypedUnion@@@Z",
 "?getEnum@hkClass@f4m_1414ff550@@QEBAAEBVhkClassEnum@2@H@Z": "?getEnum@hkClass@@QEBAAEBVhkClassEnum@@H@Z",
 "?getNumEnums@hkClass@f4m_1414ff550@@QEBAHXZ": "?getNumEnums@hkClass@@QEBAHXZ",
@@ -25,8 +23,6 @@
 "?hkClass_getDefault@f4m_1414ffb60@@YAPEAHPEAXPEAHIPEAVSink_1414ffb60@1@@Z": "?getDefault@hkClass@@QEBA?AUhkResult@@HPEAVhkStreamWriter@@@Z",
 "?hkClass_getDefault_2@f4m_1414ffbd0@@YAPEBDPEAUMemberTable@1@H@Z": "?getDefault@hkClass@@QEBAPEBXH@Z",
 "?hkClass_getDefault_3@f4m_1414ffcd0@@YAPEAHPEAXPEAH0PEAUOutput_1414ffcd0@1@@Z": "?getDefault@hkClass@@QEBA?AUhkResult@@HAEAVhkTypedUnion@@@Z",
-"?hkClass_getMember@f4m_1414ff790@@YAXXZ": "?getMember@hkClass@@QEBAAEBVhkClassMember@@H@Z",
-"?hkClass_getMember_2@f4m_1414ff790@@YAXXZ": "?getMember@hkClass@@QEAAAEAVhkClassMember@@H@Z",
 "?hkClass_getName@f4m_1414ff3c0@@YAPEBDPEBVhkClass@1@@Z": "?getName@hkClass@@QEBAPEBDXZ",
 "?hkClass_getNumEnums@f4m_1414ff640@@YAHPEBUNode_1414ff640@1@@Z": "?getNumEnums@hkClass@@QEBAHXZ",
 "?hkClass_getNumInterfaces@f4m_1414ff500@@YAHPEBUNode_1414ff500@1@@Z": "?getNumInterfaces@hkClass@@QEBAHXZ",
@@ -35,7 +31,6 @@
 "?hkClass_retrieveMember@f4m_1414ffb60@@YAXPEAXPEAHIPEAPEAX2@Z": "?retrieveMember@hkClass@@AEBA?AUhkResult@@HAEAPEBXAEAPEBVhkClassMember@@@Z",
 "?hkClass_retrieveMember@f4m_1414ffbd0@@YAPEAW4LookupStatus@1@PEAUMemberTable@1@PEAW421@HPEAPEBDPEAPEBUMemberDescriptor@1@@Z": "?retrieveMember@hkClass@@AEBA?AUhkResult@@HAEAPEBXAEAPEBVhkClassMember@@@Z",
 "?hkCustomAttributes_getAttribute@f4m_1415005a0@@YAPEAUEntry_1415005a0@1@PEAUEntryArray_1415005a0@1@PEAX@Z": "?getAttribute@hkCustomAttributes@@QEBAPEBUhkVariant@@PEBD@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141500450@@3KA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "?hkString_memCpy@f4m_1414ffdf0@@YAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkString_memCpy@f4m_1415006a0@@YAPEAXPEAXPEBXH@Z": "?memCpy@hkString@@YAXPEAXPEBXH@Z",
 "?hkString_strCmp@f4m_1414ff3c0@@YAHPEBD0@Z": "?strCmp@hkString@@YAHPEBD0@Z",
@@ -47,7 +42,6 @@
 "?s_defaultClassBuffer_f@f4m_1414ffdb0@@3EA": "s_defaultClassBuffer",
 "?s_defaultClassBuffer_f@f4m_1415002c0@@3QBDB": "s_defaultClassBuffer",
 "?setSimple@hkTypedUnion@f4m_1415006a0@@QEAAPEAUhkResult@2@PEAU32@PEBXH@Z": "?setSimple@hkTypedUnion@@QEAA?AUhkResult@@PEBXW4Type@hkClassMember@@@Z",
-"?write@?$hkCrcStreamWriter@I$0ONLIIDCA@@f4m_141500710@@UEAAHPEBXH@Z": "?write@?$hkCrcStreamWriter@I$0ONLIIDCA@@@UEAAHPEBXH@Z",
 "DAT_142c4a7c0": "??_7hkBaseObject@@6B@",
 "DAT_142dbc708": "??_7hkCrc32StreamWriter@@6B@",
 "hkClassMember_getClass": "?getClass@hkClassMember@@QEBAPEBVhkClass@@XZ",

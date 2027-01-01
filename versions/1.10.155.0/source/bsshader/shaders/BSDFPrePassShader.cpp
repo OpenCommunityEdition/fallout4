@@ -15,6 +15,10 @@ extern SettingT<INISettingCollection> sCharGenBoneTintMaskTexture;
 extern SettingT<INISettingCollection> sCharGenBoneTintScanTexture;
 namespace { extern BSGraphics::DepthStencilDepthMode DefaultDepthMode; }
 
+#ifdef BETAVERSION
+namespace { extern bool DisableAlphaTestGeometry; }
+#endif
+
 SettingT<INISettingCollection> fPipboyScreenGlassDepth("fPipboyScreenGlassDepth:Display", 0.4f);
 SettingT<INISettingCollection> fPipboyScreenGlassRefractStrength("fPipboyScreenRefractionStrength:Display", 0.07f);
 SettingT<INISettingCollection> fLODLandSpecPower("fLODLandSpecPower:TerrainManager", 0.22f);
@@ -38,6 +42,12 @@ BSDFPrePassShader::~BSDFPrePassShader() {
 unsigned int BSDFPrePassShader::GetShaderDeclFromID(unsigned int auiID) {
     return static_cast<unsigned char>(auiID);
 }
+
+#ifdef BETAVERSION
+void BSDFPrePassShader::ToggleAlphaTestGeometryEnabled() {
+    DisableAlphaTestGeometry = !DisableAlphaTestGeometry;
+}
+#endif
 
 void BSDFPrePassShader::SetForceZWrites(bool aEnable) {
     ForceZWrites = aEnable;

@@ -19,6 +19,9 @@ class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) BSEffectShaderData;
 class __declspec(dllexport) NiTimeController;
+#ifdef BETAVERSION
+class __declspec(dllexport) TextureCollectorFunctor;
+#endif
 
 #include <deque>
 #include <iosfwd>
@@ -27,6 +30,7 @@ class __declspec(dllexport) NiTimeController;
 #include <xutility>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/unicode.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsnodevisitation.h"
@@ -128,6 +132,7 @@ template NiPointer<NiAVObjectPalette> & NiPointer<NiAVObjectPalette>::operator=(
 template NiTFlags<unsigned short, NiProperty> & NiTFlags<unsigned short, NiProperty>::operator=(unsigned short const &);
 template struct EmitConversion<NiPointer<NiTextKeyExtraData>, NiTextKeyExtraData *>;
 template NiAVObjectPalette * NiPointer<NiAVObjectPalette>::Acquire(NiAVObjectPalette *);
+template struct Emit<char * (*)(const char *, unsigned int), &ConvertToUni>;
 template void NiPointer<NiAVObjectPalette>::Release(NiAVObjectPalette *);
 template void NiTFlags<unsigned short, NiProperty>::SetBit(bool, unsigned short);
 template void NiTFlags<unsigned short, NiProperty>::SetField(unsigned short, unsigned short, unsigned short);
@@ -168,8 +173,10 @@ template unsigned int Find<NiTexture *, ArrayEqualFunctor<NiTexture *, NiTexture
 template unsigned int Find<NiTexture *, BSScrapArrayAllocator, NiTexture *>(BSTArray<NiTexture *, BSScrapArrayAllocator> const &, NiTexture *const &);
 template unsigned int Find<TESObjectREFR *, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *>, BSScrapArrayAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, TESObjectREFR *const &, unsigned int, ArrayEqualFunctor<TESObjectREFR *, TESObjectREFR *> const &);
 template unsigned int Find<TESObjectREFR *, BSScrapArrayAllocator, TESObjectREFR *>(BSTArray<TESObjectREFR *, BSScrapArrayAllocator> const &, TESObjectREFR *const &);
+template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<TextureCollectorFunctor>(NiAVObject *, TextureCollectorFunctor &);
 template BSScrapArray<NiTexture *>::BSScrapArray();
 template BSTArray<NiTexture *, BSScrapArrayAllocator>::BSTArray();
+template BSScrapArray<NiTexture *>::~BSScrapArray();
 template BSTArray<NiTexture *, BSScrapArrayAllocator>::~BSTArray();
 template NiTexture *const & BSTArray<NiTexture *, BSScrapArrayAllocator>::operator[](unsigned int) const;
 template TESObjectREFR *const & BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::operator[](unsigned int) const;

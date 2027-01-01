@@ -3,6 +3,8 @@
 #include <string.h>
 #include "bsaudio/bsiaudioeffect.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bsmemstorage.h"
+#include "bssystem/bsstorage.h"
 
 extern const char *pFilterNameA[4];
 extern const char *pNone;
@@ -26,6 +28,26 @@ const BSFixedString &BSOverdriveParams::GetNameS() {
 
 BSOverdriveParams::~BSOverdriveParams() {}
 
+}  // namespace BSAudioEffects
+
+bool BSAudioEffects::BSOverdriveParams::IsEqual(const BSIAudioEffectParameters &arOther) const {
+    bool bequal = arOther.GetKey() == GetKey();
+    if (bequal)
+        bequal = fInGain == static_cast<const BSOverdriveParams &>(arOther).fInGain
+            && fOutGain == static_cast<const BSOverdriveParams &>(arOther).fOutGain
+            && fHighThresh == static_cast<const BSOverdriveParams &>(arOther).fHighThresh
+            && fLowThresh == static_cast<const BSOverdriveParams &>(arOther).fLowThresh;
+    return bequal;
+}
+
+unsigned int BSAudioEffects::BSOverdriveParams::QSerializationSize() const {
+    BSCounterStorage sizeCounter;
+    const_cast<BSOverdriveParams *>(this)->Serialize(sizeCounter);
+    return sizeCounter.GetPosition();
+}
+
+namespace BSAudioEffects {
+
 const BSFixedString &BSStateVariableFilterParams::GetName() const {
     return sBSStateVariableFilterParamsNameC;
 }
@@ -46,6 +68,25 @@ float BSStateVariableFilterParams::CalculateMaxCenterFreq(float afSampleRate, fl
 
 BSStateVariableFilterParams::~BSStateVariableFilterParams() {}
 
+}  // namespace BSAudioEffects
+
+bool BSAudioEffects::BSStateVariableFilterParams::IsEqual(const BSIAudioEffectParameters &arOther) const {
+    bool bequal = arOther.GetKey() == GetKey();
+    if (bequal)
+        bequal = fCenterFreq == static_cast<const BSStateVariableFilterParams &>(arOther).fCenterFreq
+            && fQValue == static_cast<const BSStateVariableFilterParams &>(arOther).fQValue
+            && eFilterMode == static_cast<const BSStateVariableFilterParams &>(arOther).eFilterMode;
+    return bequal;
+}
+
+unsigned int BSAudioEffects::BSStateVariableFilterParams::QSerializationSize() const {
+    BSCounterStorage sizeCounter;
+    const_cast<BSStateVariableFilterParams *>(this)->Serialize(sizeCounter);
+    return sizeCounter.GetPosition();
+}
+
+namespace BSAudioEffects {
+
 const BSFixedString &BSDelayEffectParams::GetName() const {
     return sBSDelayEffectParamsNameC;
 }
@@ -59,3 +100,19 @@ BSDelayEffectParams::BSDelayEffectParams() : WetPct(0.0f), FeedbackPct(0.0f), De
 BSDelayEffectParams::~BSDelayEffectParams() {}
 
 }  // namespace BSAudioEffects
+
+bool BSAudioEffects::BSDelayEffectParams::IsEqual(const BSIAudioEffectParameters &arOther) const {
+    unsigned int otherKey = arOther.GetKey();
+    bool equal = otherKey == const_cast<BSDelayEffectParams *>(this)->GetKey();
+    if (equal)
+        equal = WetPct == static_cast<const BSDelayEffectParams &>(arOther).WetPct
+            && FeedbackPct == static_cast<const BSDelayEffectParams &>(arOther).FeedbackPct
+            && DelayMS == static_cast<const BSDelayEffectParams &>(arOther).DelayMS;
+    return equal;
+}
+
+unsigned int BSAudioEffects::BSDelayEffectParams::QSerializationSize() const {
+    BSCounterStorage sizeCounter;
+    Serialize(sizeCounter);
+    return sizeCounter.GetPosition();
+}

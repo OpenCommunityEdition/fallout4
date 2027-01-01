@@ -155,33 +155,6 @@ void* TESFileArray_RemoveNonMasters(SourceArray* self)
 }
 }   // namespace f4m_140150de0
 
-// @f4 0x140150fb0
-// TESFileArray::TESFileArray   tesfilecontainer.cpp:172
-namespace f4m_140150fc0 {
-extern "C" void BSStaticArray_AllocateElements(void* self);
-
-struct Cls_140150fc0 {
-    void* data;
-    uint32_t count;
-};
-
-extern "C" Cls_140150fc0* TESFileArray_ctor_2(Cls_140150fc0* self, uint64_t* src, uint32_t count)
-{
-    self->data = nullptr;
-    self->count = count;
-    BSStaticArray_AllocateElements(self);
-    if (self->count > 0) {
-        uint32_t i = 0;
-        do {
-            uint64_t* dst = static_cast<uint64_t*>(self->data);
-            dst[i] = src[i];
-            ++i;
-        } while (i < self->count);
-    }
-    return self;
-}
-}   // namespace f4m_140150fc0
-
 // @f4 0x140151320
 // TESFileContainer::KillAll   tesfilecontainer.cpp:369
 namespace f4m_140151330 {

@@ -8,6 +8,8 @@
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/imovementmessageinterface.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -17,3 +19,4 @@
 #include "shared/pathfinding/pathing/pathfind.h"
 
 template void ProcessLists::ForHighProcessArray<Pathing::AddAvoidNodesForActorFunctor>(Pathing::AddAvoidNodesForActorFunctor &) const;
+template IMovementMessageInterface * MovementControllerAI::GetInterface<IMovementMessageInterface>();

@@ -8,6 +8,7 @@ namespace Scaleform { namespace Render { namespace Text { class __declspec(dllex
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) ParagraphFormat; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) TextFormat; } } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -141,6 +142,7 @@ template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, Scaleform::AllocatorLH<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
 template struct Emit<void (Scaleform::Render::Text::Paragraph::TextBuffer::*)(), &Scaleform::Render::Text::Paragraph::TextBuffer::Clear>;
+template struct Emit<int (*)(const Scaleform::Render::Text::Paragraph *, unsigned __int64), &Scaleform::Render::Text::StyledText::ParagraphComparator::Compare>;
 template void Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>>::Construct(void *, Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>> const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::StyledText::ParagraphPtrWrapper>::Construct(void *);
@@ -203,3 +205,15 @@ template void Scaleform::ArrayDataBase<Scaleform::Render::Text::StyledText::Para
 template void Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>::SetData(Scaleform::Ptr<Scaleform::Render::Text::TextFormat> const &);
 template void Scaleform::RangeDataArray<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>, Scaleform::ArrayLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat>>, 2, Scaleform::ArrayDefaultPolicy>>::SetRange(__int64, unsigned __int64, Scaleform::Ptr<Scaleform::Render::Text::TextFormat> const &);
 template struct Emit<wchar_t * (Scaleform::Render::Text::Paragraph::TextBuffer::*)() const, &Scaleform::Render::Text::Paragraph::TextBuffer::ToWStr>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Render::Text::Paragraph::CharacterInfo(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::Render::Text::StyledText::CharacterInfo(); }
+void EmitCall3(void *p) { ::new (p) Scaleform::Render::Text::Paragraph::CharactersIterator(); }
+void EmitCall4(void *p, const Scaleform::Render::Text::StyledText::ParagraphPtrWrapper & a0) { ::new (p) Scaleform::Render::Text::StyledText::ParagraphPtrWrapper(a0); }
+void EmitCall5(void *p, Scaleform::Render::Text::Paragraph * a0) { ::new (p) Scaleform::Render::Text::StyledText::ParagraphPtrWrapper(a0); }
+void EmitCall6(void *p) { ::new (p) Scaleform::Render::Text::StyledText::ParagraphPtrWrapper(); }
+void EmitCall7(void *p) { ::new (p) Scaleform::Render::Text::Paragraph::StyledTextRun(); }
+void EmitCall8(void *p) { ::new (p) Scaleform::Render::Text::Paragraph::TextBuffer(); }
+#pragma inline_depth()

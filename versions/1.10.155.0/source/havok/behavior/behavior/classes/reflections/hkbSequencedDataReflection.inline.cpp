@@ -6,6 +6,7 @@ class __declspec(dllexport) hkbIntVariableSequencedData;
 class __declspec(dllexport) hkbRealVariableSequencedData;
 class __declspec(dllexport) hkbSequencedData;
 
+#include <new>
 #include "havok/behavior/behavior/sequence/hkbsequenceddata.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -51,3 +52,9 @@ template int hkArrayBase<hkbBoolVariableSequencedData::Sample>::getCapacity() co
 template int hkArrayBase<hkbIntVariableSequencedData::Sample>::getCapacity() const;
 template int hkArrayBase<hkbRealVariableSequencedData::Sample>::getCapacity() const;
 template int hkArrayBase<hkbEventSequencedData::SequencedEvent>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbRealVariableSequencedData::Sample(a0); }
+void EmitCall2(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbEventSequencedData::SequencedEvent(a0); }
+#pragma inline_depth()

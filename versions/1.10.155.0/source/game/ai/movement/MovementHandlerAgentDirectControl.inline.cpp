@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiPoint3;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
@@ -21,3 +22,8 @@ template AutoRegisterMovementAgentCreator<MovementHandlerAgentDirectControl>::~A
 template BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementHandlerAgentDirectControl, MovementAgent>::Destroy(MovementAgent const *) const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementHandlerAgentDirectControl::StateData(); }
+#pragma inline_depth()

@@ -72,6 +72,12 @@ void BGSWaterUpdateI::UpdateCameraInWater() {
     }
 }
 
+#ifdef BETAVERSION
+const char *bhkPlaceableWater::QName() const {
+    return "placeable water";
+}
+#endif
+
 void bhkPlaceableWater::RefreshCameraInWater() {}
 
 void bhkWaterfall::ResetAllWaterRefData() const {}
@@ -84,8 +90,20 @@ float bhkWaterfall::GetWaterHeight() const {
     return 0.0f;
 }
 
+#ifdef BETAVERSION
+const char *bhkWaterfall::QName() const {
+    return "waterfall";
+}
+#endif
+
 bool AutoWater::IsEnabled() const {
     return (uiFlags & 1) == 0 && spColObj;
 }
+
+#ifdef BETAVERSION
+const char *AutoWater::QName() const {
+    return "autowater";
+}
+#endif
 
 }  // namespace BGSWaterCollisionManager

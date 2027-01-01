@@ -11,6 +11,9 @@
 #include "scaleform/kernel/sf_log.h"
 #include "scaleform/kernel/sf_sysalloc.h"
 #include "scaleform/src/kernel/heappt/heappt_sysallocmapper.h"
+#ifdef BETAVERSION
+#include "scaleform/src/gfx/gfx_drawtext.h"
+#endif
 
 namespace BSGraphics { extern RenderTargetManager gRenderTargetManager; }
 namespace BSGraphics { extern State gState; }
@@ -20,6 +23,10 @@ namespace { extern SettingT<INISettingCollection> fSafeZoneX; }
 namespace { extern SettingT<INISettingCollection> fSafeZoneYWide16x10; }
 namespace { extern SettingT<INISettingCollection> fSafeZoneYWide; }
 namespace { extern SettingT<INISettingCollection> fSafeZoneY; }
+
+#ifdef BETAVERSION
+namespace Scaleform { void *GetCurrentThreadId(); }
+#endif
 
 SettingT<INISettingCollection> sFontConfigFile("sFontConfigFile:Fonts", "Interface\\FontConfig.txt");
 SettingT<INISettingCollection> fDebugFontSize("fDebugFontSize:Interface", 13.0f);
@@ -76,6 +83,13 @@ void BSScaleformManager::ChangeMovieToDynamicViewport(Scaleform::GFx::Movie &arM
 void BSScaleformManager::SetTranslator(BSScaleformTranslator *apTranslator) {
     pLoader->SetState(Scaleform::GFx::State::State_Translator, apTranslator);
 }
+
+#ifdef BETAVERSION
+void BSScaleformManager::SetTextManagerToThisThread() {
+    if (spTextManager)
+        spTextManager->SetCaptureThread(Scaleform::GetCurrentThreadId());
+}
+#endif
 
 float BSScaleformManager::GetScreenSafeX() const {
     if (static_cast<float>(BSGraphics::gState.uiBackBufferWidth) / static_cast<float>(BSGraphics::gState.uiBackBufferHeight) > 1.3333334f) {

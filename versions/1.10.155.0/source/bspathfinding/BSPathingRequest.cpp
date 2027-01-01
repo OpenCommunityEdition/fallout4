@@ -1,8 +1,12 @@
 #include "bscore/bstsingleton.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/idebugtext.h"
 #include "bspathfinding/bspathingactorattributes.h"
+#include "bspathfinding/bspathinggoal.h"
+#include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingstart.h"
 #include "bspathfinding/ipathbuilder.h"
 #include "bspathfinding/movementactoravoidanceparameters.h"
 
@@ -34,6 +38,14 @@ void BSPathingRequest::SetActorAvoidanceParametersIgnoreOneActor(unsigned int ai
 }
 
 void BSPathingRequest::CheckValid() const {}
+
+void BSPathingRequest::PrintDebugText(IDebugText *apDebugText) const {
+    char aBuffer[272];
+    Start.QLocation().PrintDebugText(aBuffer, 260);
+    apDebugText->PrintLine(DTL_LEFT, DTJ_LEFT, "Origin: %s", aBuffer);
+    Goal.QLocation().PrintDebugText(aBuffer, 260);
+    apDebugText->PrintLine(DTL_LEFT, DTJ_LEFT, "Destination: %s", aBuffer);
+}
 
 void BSPathingRequest::SetPathBuilderTracker(IPathBuilderTracker &arBuilderTracker) {}
 

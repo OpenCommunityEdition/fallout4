@@ -21,6 +21,10 @@ const hkArray<hkbCharacter *, hkContainerHeapAllocator> &hkbWorld::getCharacters
     return m_characters;
 }
 
+void hkbWorld::addListener(hkbWorldListener *apHkbWorldListener) {
+    m_listeners.pushBack(apHkbWorldListener);
+}
+
 const hkArray<hkbWorldListener *, hkContainerHeapAllocator> &hkbWorld::getListeners() const {
     return m_listeners;
 }

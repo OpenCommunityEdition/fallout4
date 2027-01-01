@@ -31,6 +31,8 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
+#include "havok/source/behavior/behavior/generator/blender/hkbblendergenerator.h"
+#include "havok/source/behavior/behavior/generator/blender/hkbblendergeneratorchild.h"
 #include "havok/source/behavior/behavior/generator/blender/layer/hkblayer.h"
 #include "havok/source/behavior/behavior/generator/blender/layer/hkblayergenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
@@ -38,6 +40,7 @@ namespace BShkbUtils { struct __declspec(dllexport) StateRecursionData; }
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
+#include "havok/source/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
 #include "havok/source/behavior/behavior/utils/hkbblendcurveutils.h"
 #include "havok/source/behavior/behavior/variables/hkbvariableinfo.h"
 #include "havok/source/behavior/custom/generator/bsboneswitch/bsboneswitchgeneratorbonedata.h"
@@ -110,7 +113,6 @@ template BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BST
 template void BSTScrapSet<hkbNode *>::Entry::Set(hkbNode *const &, hkbNode *const &);
 template bool BSTArray<BShkbUtils::StateRecursionData, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(hkbNode *const &, hkbNode *const &);
-template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(hkbNode *const &, hkbNode *const &);
 template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<hkbNode *>::Entry::SetValue(hkbNode *const &);

@@ -3,8 +3,6 @@
 "?BSNiAlphaPropertyTestRefController_GetTargetFloatValue@BSNiAlphaPropertyTestRefController@f4m_1428c69f0@@QEAAXPEAM@Z": "?GetTargetFloatValue@BSNiAlphaPropertyTestRefController@@MEAAXAEAM@Z",
 "?BSNiAlphaPropertyTestRefController_Update@Controller@f4m_1428c68f0@@QEAAXAEAM@Z": "?Update@BSNiAlphaPropertyTestRefController@@UEAAXAEAVNiUpdateData@@@Z",
 "?BSNiAlphaPropertyTestRefController_ms_RTTI@f4m_142b4fc20@@3UTypeRegistration@1@A": "?ms_RTTI@BSNiAlphaPropertyTestRefController@@2VNiRTTI@@B",
-"?BSNiAlphaPropertyTestRefController_scalar_deleting_destructor@f4m_1428c6a90@@YAPEAXPEAPEAXI@Z": "??_EBSNiAlphaPropertyTestRefController@@UEAAPEAXI@Z",
-"?CreateGuardedProperty_1428c6710@f4m_1428c6710@@YAPEAXPEAX0@Z": "?CreateClone@BSNiAlphaPropertyTestRefController@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?Create_BSNiAlphaPropertyTestRefController_1428c6840@f4m_1428c6840@@YAPEAXXZ": "?CreateObject@BSNiAlphaPropertyTestRefController@@SAPEAVNiObject@@XZ",
 "?NiFloatInterpController_ms_RTTI@f4m_142b4fc20@@3UTypeInfo@1@A": "?ms_RTTI@NiFloatInterpController@@2VNiRTTI@@B",
 "?NiInterpController_INVALID_TIME@f4m_1428c68f0@@3MA": "?INVALID_TIME@NiInterpController@@2MB",

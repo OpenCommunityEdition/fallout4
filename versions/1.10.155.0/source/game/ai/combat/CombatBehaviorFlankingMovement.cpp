@@ -22,6 +22,10 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatFlankingLocationGridSize;
 
@@ -201,6 +205,14 @@ void CombatBehaviorFlank::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spTargetLocationSearchResult);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFlank::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorChase::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
@@ -216,6 +228,14 @@ void CombatBehaviorChase::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spTargetLocationSearch);
     CombatObject::Load(apLoadGameBuffer, spTargetLocationSearchResult);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorChase::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 void CombatBehaviorStalk::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     StalkTimer.SaveGame(apSaveGameBuffer);
@@ -260,6 +280,14 @@ void CombatBehaviorFlankDistant::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spAimController);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFlankDistant::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatPathingGoalPolicyDistract::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spSearchData);
 }
@@ -283,3 +311,11 @@ void CombatBehaviorDistract::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spSearchData);
     UpdateTimer.LoadGame(apLoadGameBuffer);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorDistract::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif

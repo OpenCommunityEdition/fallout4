@@ -1,6 +1,5 @@
 {
 "4": {
-"?BGSLensFlareSprite_Load@f4m_1402f0520@@YAEPEAUObject@1@_K@Z": "?Load@BGSLensFlareSprite@@QEAA_NPEAVTESFile@@@Z",
 "?BGSLensFlareSprite_StartTextureLoad@f4m_1402f04f0@@YAXPEAUObject@1@@Z": "?StartTextureLoad@BGSLensFlareSprite@@UEAAXXZ",
 "?BGSLensFlareSprite_ctor@f4m_1402f04c0@@YAPEAUObject@1@PEAU21@@Z": "??0BGSLensFlareSprite@@QEAA@XZ",
 "?BGSLensFlareSprite_dtor@Object_1402f0740@f4m_1402f0740@@QEAAXXZ": "??1BGSLensFlareSprite@@UEAA@XZ",
@@ -16,10 +15,6 @@
 "?DeletingDestructor@BGSLensFlareSprite@f4m_1402f07f0@@QEAAPEAXI@Z": "??_EBGSLensFlareSprite@@UEAAPEAXI@Z",
 "?MemoryManager_UpdateInitState@f4m_1402f07f0@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?ReadNineByteQuartets@f4m_1402f0290@@YAXPEAUQuartet@record_detail@1@PEAUReader@31@@Z": "?LoadFrom@BGSLensFlareSpriteData@@QEAAXAEBVScrapStreamer@BSStreamer@@@Z",
-"?TESFile_GetChunkDataStructStream@f4m_1402f0520@@YAX_KPEAX@Z": "??$GetChunkDataStructStream@UBGSLensFlareSpriteData@@@TESFile@@QEAA_NAEAUBGSLensFlareSpriteData@@@Z",
-"?TESFile_GetTESChunk@f4m_1402f0520@@YAI_K@Z": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",
-"?TESFile_NextChunk@f4m_1402f0520@@YAX_K@Z": "?NextChunk@TESFile@@QEAA_NXZ",
-"?TESTexture_LoadTextureChunk@f4m_1402f0520@@YAXPEAX_K@Z": "?LoadTextureChunk@TESTexture@@SAXPEAV1@PEAVTESFile@@@Z",
 "?TESTexture_ctor@f4m_1402f04c0@@YAXPEAX@Z": "??0TESTexture@@QEAA@XZ",
 "?TESTexture_dtor@Inner_1402f0740@f4m_1402f0740@@QEAAXXZ": "??1TESTexture@@UEAA@XZ",
 "?TESTexture_dtor@f4m_1402f07f0@@YAXPEAX@Z": "??1TESTexture@@UEAA@XZ"

@@ -28,7 +28,6 @@
 "?EnchantmentItem_EnchantmentItemFilterValidationFunction@f4m_1400737f0@@YA_NPEAUUnkFlagSource@1@PEAUUnkFlagQuery@1@@Z": "?EnchantmentItemFilterValidationFunction@EnchantmentItem@@SA_NPEAVEffectSetting@@PEAX@Z",
 "?EnchantmentItem_GetAssociatedSkill@f4m_1400738c0@@YAPEAXXZ": "?GetAssociatedSkill@EnchantmentItem@@UEBAPEBVActorValueInfo@@XZ",
 "?EnchantmentItem_GetCharge@f4m_140073a60@@YAHPEAUS_73a60@1@@Z": "?GetCharge@EnchantmentItem@@QEAAHXZ",
-"?EnchantmentItem_GetChargeTime@f4m_1400738e0@@YAMPEAUEnchantmentItem@1@@Z": "?GetChargeTime@EnchantmentItem@@UEBAMXZ",
 "?EnchantmentItem_InitItemImpl@Object@f4m_1400735e0@@QEAAXXZ": "?InitItemImpl@EnchantmentItem@@UEAAXXZ",
 "?EnchantmentItem_InitializeData@f4m_140073570@@YAXPEAUS3570@1@@Z": "?InitializeData@EnchantmentItem@@UEAAXXZ",
 "?EnchantmentItem_IsValidEnchantForObject@f4m_1400736c0@@YA_NPEBVMagicItem@1@PEAVTESForm@1@@Z": "?IsValidEnchantForObject@EnchantmentItem@@QEAA_NPEAVTESForm@@@Z",

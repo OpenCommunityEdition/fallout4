@@ -52,46 +52,6 @@ extern "C" void NiStream_LoadCString(Cls_141bb9920* self, void** out)
 }
 }   // namespace f4m_141bb9920
 
-// @f4 0x141bba5a0
-// NiStream::_SDMShutdown   nistream.cpp:270
-namespace f4m_141bba5b0 {
-class DispatchInterface141bba5b0_32 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-class DispatchInterface141bba5b0_18 {
-public:
-
-    virtual uint64_t Invoke(uint32_t) = 0;
-};
-
-extern uint64_t NiStream_ms_pkLoaders;
-extern uint64_t NiStream_ms_pkPostProcessFunctions;
-
-void NiStream_SDMShutdown()
-{
-    const uint64_t value1 = NiStream_ms_pkLoaders;
-    if (value1 == 0) {
-        const uint64_t value2 = NiStream_ms_pkPostProcessFunctions;
-        if (value2 == 0) {
-            return;
-        }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-        reinterpret_cast<DispatchInterface141bba5b0_32*>(value2)->Invoke(1);
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    reinterpret_cast<DispatchInterface141bba5b0_18*>(value1)->Invoke(1);
-    const uint64_t value4 = NiStream_ms_pkPostProcessFunctions;
-    if (value4 == 0) {
-        return;
-    }
-    reinterpret_cast<DispatchInterface141bba5b0_32*>(value4)->Invoke(1);
-    return;
-}
-}   // namespace f4m_141bba5b0
-
 // @f4 0x141bbb950
 // NiStream::LoadRTTIString   nistream.cpp:1517
 namespace f4m_141bbb960 {

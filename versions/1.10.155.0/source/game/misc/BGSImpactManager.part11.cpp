@@ -195,78 +195,6 @@ bool BGSImpactManager::PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactS
 }
 }   // namespace f4m_140d19f20
 
-// @f4 0x140d1b1b0
-// BGSImpactManager::ImpactDebugDataManager::TrackImpact   bgsimpactmanager.cpp:991
-namespace f4m_140d1b1c0 {
-struct Obj {
-    virtual void vf0(); virtual void vf8(); virtual void vf10(); virtual void vf18();
-    virtual void vf20(); virtual void vf28(); virtual void vf30(); virtual void vf38();
-    virtual void vf40(); virtual void vf48(); virtual void vf50(); virtual void vf58();
-    virtual void vf60(); virtual void vf68(); virtual void vf70(); virtual void vf78();
-    virtual void vf80(); virtual void vf88(); virtual void vf90(); virtual void vf98();
-    virtual void vfa0(); virtual void vfa8(); virtual void vfb0(); virtual void vfb8();
-    virtual void vfc0(); virtual void vfc8(); virtual void vfd0(); virtual void vfd8();
-    virtual void vfe0(); virtual void vfe8(); virtual void vff0(); virtual void vff8();
-    virtual void vf100(); virtual void vf108(); virtual void vf110(); virtual void vf118();
-    virtual void vf120(); virtual void vf128(); virtual void vf130(); virtual void vf138();
-    virtual void vf140(); virtual void vf148(); virtual void vf150(); virtual void vf158();
-    virtual void vf160(); virtual void vf168(); virtual void vf170(); virtual void vf178();
-    virtual void vf180(); virtual void vf188(); virtual void vf190(); virtual void vf198();
-    virtual void vf1a0(); virtual void vf1a8(); virtual void vf1b0(); virtual void vf1b8();
-    virtual void vf1c0(); virtual void vf1c8();
-    virtual const char* vf1d0();
-};
-
-struct Entry {
-    const char* s1;
-    const char* s2;
-    const char* s3;
-    const char* s4;
-};
-
-struct Tracker {
-    Entry* entries;
-    unsigned char unk8[0x8];
-    unsigned int cap;
-    unsigned char unk14[4];
-    BSSpinLock lock;
-    unsigned int idx;
-    int maxLevel;
-    unsigned char enabled;
-    unsigned char dirty;
-
-    void Add(Obj* a, Obj* b, Obj* c, Obj* d, int level);
-};
-
-extern const char* DAT_14378a7a8;
-extern const char* BSFixedString_QString(void* p);
-
-void Tracker::Add(Obj* a, Obj* b, Obj* c, Obj* d, int level) {
-    lock.Lock();
-    if (enabled && maxLevel >= level) {
-        const char* s1 = a ? a->vf1d0() : DAT_14378a7a8;
-        const char* s2 = b ? BSFixedString_QString((char*)b + 0x60) : DAT_14378a7a8;
-        const char* s3 = c ? c->vf1d0() : DAT_14378a7a8;
-        const char* s4 = d ? d->vf1d0() : DAT_14378a7a8;
-        const char* def = DAT_14378a7a8;
-        if (!s1) s1 = def;
-        if (!s2) s2 = def;
-        if (!s3) s3 = def;
-        if (!s4) s4 = def;
-        entries[idx].s1 = s1;
-        entries[idx].s2 = s2;
-        entries[idx].s3 = s3;
-        entries[idx].s4 = s4;
-        ++idx;
-        if (idx >= cap) {
-            idx = 0;
-        }
-        dirty = 1;
-    }
-    lock.Unlock();
-}
-}   // namespace f4m_140d1b1c0
-
 // @f4 0x140d1b350
 // BGSImpactManager::ImpactDebugDataManager::Harvest   bgsimpactmanager.cpp:1020
 namespace f4m_140d1b360 {
@@ -424,48 +352,6 @@ uint32_t GetDefaultWaterMaterialID_f()
     return uicrc;
 }
 }   // namespace f4m_140d1b9b0
-
-// @f4 0x140d1b9f0
-// `anonymous namespace'::DetermineMovementMode   bgsimpactmanager.cpp:71
-namespace f4m_140d1ba00 {
-extern float DAT_142c4b1a0;
-
-extern "C" bool ActorState_DoGetMoveModeBits(const void* actorState, uint32_t bits);
-extern "C" bool IMovementState_GetCurrentWalkRunPercent(const void* movementState, float& walkPercent, float& runPercent);
-
-struct ActorStateMovement_140d1ba00 {
-    uint8_t pad00[0xc];
-    uint32_t uiFlags;
-};
-
-struct ActorMovement_140d1ba00 {
-    uint8_t pad00[0x128];
-    void* vtable;
-};
-
-struct MovementStateVtable_140d1ba00 {
-    uint8_t pad00[0xf8];
-    bool (*IsRunning)(const void* movementState);
-};
-
-// src: PC_PDB_2019 0x140d1ba00
-unsigned int DetermineMovementMode(const ActorMovement_140d1ba00& arActor)
-{
-    unsigned int result = 0;
-    if (ActorState_DoGetMoveModeBits((const uint8_t*)&arActor + 0x128, 0x400))
-        return result + 4;
-    if ((((const ActorStateMovement_140d1ba00*)((const uint8_t*)&arActor + 0x128))->uiFlags & 0x3800) == 0x800)
-        return 3;
-    MovementStateVtable_140d1ba00* vtable = *(MovementStateVtable_140d1ba00**)&arActor.vtable;
-    if (vtable->IsRunning((const uint8_t*)&arActor + 0x128))
-        return 2;
-    float frunPercent;
-    float fwalkPercent;
-    if (IMovementState_GetCurrentWalkRunPercent((const uint8_t*)&arActor + 0x128, fwalkPercent, frunPercent))
-        result = frunPercent >= DAT_142c4b1a0;
-    return result;
-}
-}   // namespace f4m_140d1ba00
 
 // @f4 0x140d1bad0
 // `anonymous namespace'::GetFootstepLocationDetails   bgsimpactmanager.cpp:103
@@ -1351,57 +1237,6 @@ namespace BGSImpactManager
 template bool BSTList<BGSImpactManager::CollisionSoundHistoryItem, BSTListHeapAllocator>::AddBack(
     const BGSImpactManager::CollisionSoundHistoryItem& aValue);
 }   // namespace f4m_140d1cb50
-
-// @f4 0x140d1d000
-// `anonymous namespace'::PlayOneShot   bgsimpactmanager.cpp:197
-namespace f4m_140d1d010 {
-struct Object_140d1d010
-{
-    char pad00[0x20];
-    char member[1];             // 0x20
-};
-
-struct Subject_140d1d010
-{
-    char unknown[1];
-};
-
-struct Manager_140d1d010
-{
-    char unknown[1];
-};
-
-struct Context_140d1d010
-{
-    char unknown[1];
-};
-
-bool ImpactSoundDistanceTest(Object_140d1d010* object, Subject_140d1d010* subject);
-Manager_140d1d010* BSAudioManager_QInstance();
-float BSAudioManager_GetListenerDistance(Manager_140d1d010* manager, Subject_140d1d010* subject);
-void BSAudioManager_GetSoundHandle(Manager_140d1d010* manager, Context_140d1d010* context, void* member, float value, int flags, void* extra);
-void BSSoundHandle_SetObjectToFollow(Context_140d1d010* context, void* other);
-void BSSoundHandle_SetPosition(Context_140d1d010* context, Subject_140d1d010* subject);
-void BSSoundHandle_SetPriority(Context_140d1d010* context, uint8_t value);
-bool BSSoundHandle_Play(Context_140d1d010* context);
-
-bool PlayOneShot_f(Context_140d1d010* context, Object_140d1d010* object, Subject_140d1d010* subject, void* other, bool restore)
-{
-    if (object && ImpactSoundDistanceTest(object, subject))
-    {
-        float value = BSAudioManager_GetListenerDistance(BSAudioManager_QInstance(), subject);
-        BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), context, object->member, value, 0x10, 0);
-        if (other)
-            BSSoundHandle_SetObjectToFollow(context, other);
-        else
-            BSSoundHandle_SetPosition(context, subject);
-        if (restore)
-            BSSoundHandle_SetPriority(context, 0xff);
-        return BSSoundHandle_Play(context);
-    }
-    return false;
-}
-}   // namespace f4m_140d1d010
 
 // @f4 0x142a9e4e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162

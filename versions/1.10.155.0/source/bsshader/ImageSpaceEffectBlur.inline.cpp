@@ -3,6 +3,9 @@
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) ImageSpaceEffectBlur;
 class __declspec(dllexport) ImageSpaceShaderParam;
+#ifdef BETAVERSION
+class __declspec(dllexport) ImageSpaceEffectFullScreenBlur;
+#endif
 
 #include "bsshader/bsshadermanager.h"
 #include "bsshader/imagespaceeffectblur.h"

@@ -687,52 +687,6 @@ bool PathFollower::BSPathingSolution_ComputeDistanceFromPathAndGoal(const PathLo
 }
 }   // namespace f4m_14249f330
 
-// @f4 0x14249f460
-// BSPathingSolution::FindMaximumSpeedAtParameter   bspathingsolution.cpp:1434
-namespace f4m_14249f470 {
-// src: PC_PDB_2019 0x14249f470
-class NiPoint3
-{
-public:
-    float GetZAngleFromVector() const;
-    float x, y, z;
-};
-extern const NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
-
-namespace MovementUtils
-{
-    float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float afA, float afB, float afC, float afDistance, float afAngle);
-}
-
-static inline float NormalizeAngle_14249f470(float afAngle)
-{
-    if (afAngle > 3.14159265f)
-        return fmodf(afAngle - -3.14159265f, 6.28318531f) - 3.14159265f;
-    if (afAngle < -3.14159265f)
-        return fmodf(afAngle - -3.14159265f, 6.28318531f) + 3.14159265f;
-    return afAngle;
-}
-
-class BSPathingSolution
-{
-public:
-    bool FindTangentOnPath(float afParameter, NiPoint3& arTangent) const;
-    float FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float afA, float afB, float afC) const;
-};
-
-float BSPathingSolution::FindMaximumSpeedAtParameter(float aCurrentYawAngleC, float aParameterC, float aParameterDistanceC, float afA, float afB, float afC) const
-{
-    float fSpeed = 3.402823466e+38f;
-    NiPoint3 tangentOnPath = NiPoint3_ZERO;
-    if (FindTangentOnPath(aParameterC, tangentOnPath) && (tangentOnPath.x != 0.0f || tangentOnPath.y != 0.0f))
-    {
-        float fAngle = NormalizeAngle_14249f470(tangentOnPath.GetZAngleFromVector() - aCurrentYawAngleC);
-        fSpeed = MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance(afA, afB, afC, aParameterDistanceC, fAngle);
-    }
-    return fSpeed;
-}
-}   // namespace f4m_14249f470
-
 // @f4 0x14249f580
 // BSPathingSolution::FindMaximumSpeedAtDistanceAheadOfParameter   bspathingsolution.cpp:1454
 namespace f4m_14249f590 {

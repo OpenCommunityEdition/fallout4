@@ -1,6 +1,8 @@
 #include <float.h>
 #include "bscore/bstarray.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
+#include "bscore/memorymanager.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/formcomponents/bgsblockbashdata.h"
 #include "shared/formcomponents/bgskeywordform.h"
@@ -10,11 +12,16 @@
 #include "shared/magic/enchantmentitem.h"
 #include "shared/misc/bipedanimdef.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/tesrace.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/gameplay/bgsmaterialswap.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectarma.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
 
+namespace BGSTypedFormValuePair { void ModValues(BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> *&arpPairs, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>> *apOrigPairs, unsigned char acRank); }
 namespace BGSTypedFormValuePair { void Clear(BSTArray<BSTTuple<TESForm *, SharedVal>, BSTArrayHeapAllocator> *&); }
 
 namespace {
@@ -24,11 +31,25 @@ void ModKeywords(TESObjectARMO::InstanceData &arData, const BGSMod::Property::Mo
     BGSKeywordForm::ModKeywords(arData, arMod, apObj, acRank);
 }
 
+void ModDamageTypes(TESObjectARMO::InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+    unsigned char acRank) {
+    BGSTypedFormValuePair::ModValues(arData.pDamageTypesA, arMod, apObj,
+        static_cast<const TESObjectARMO::InstanceData *>(const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())->pDamageTypesA,
+        acRank);
+}
+
 bool GetDamageTypes(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value &arDest) {
     BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> *pDamageTypesA = arData.pDamageTypesA;
     arDest.eOP = BGSMod::Filter::OP_PAIRS;
     arDest.uValue.c = reinterpret_cast<const char *>(pDamageTypesA);
     return true;
+}
+
+void ModActorValues(TESObjectARMO::InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+    unsigned char acRank) {
+    BGSTypedFormValuePair::ModValues(arData.pActorValuesA, arMod, apObj,
+        static_cast<const TESObjectARMO::InstanceData *>(const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())->pActorValuesA,
+        acRank);
 }
 
 bool GetActorValues(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value &arDest) {
@@ -71,6 +92,21 @@ bool GetfWeight(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Value
     return true;
 }
 
+void ModfWeight(TESObjectARMO::InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+    unsigned char acRank) {
+    float basedata;
+    if (apObj) {
+        if (const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())
+            basedata = static_cast<const TESObjectARMO::InstanceData *>(const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())->fWeight;
+        else
+            basedata = 0.0f;
+    } else {
+        basedata = 0.0f;
+    }
+    float xmm = arData.fWeight;
+    arData.fWeight = arMod.StepValue(xmm, basedata, acRank);
+}
+
 SettingT<GameSettingCollection> fPropModScaleArmouiValue("fPropModScaleArmouiValue", 1.0f);
 SettingT<GameSettingCollection> sPropModNameArmouiValue("sPropModNameArmouiValue", "uiValue");
 
@@ -101,6 +137,16 @@ bool GetusRating(const TESObjectARMO::InstanceData &arData, BGSMod::Filter::Valu
     return true;
 }
 
+void ModusRating(TESObjectARMO::InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+    unsigned char acRank) {
+    unsigned short other;
+    if (apObj && const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())
+        other = static_cast<const TESObjectARMO::InstanceData *>(const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())->usRating;
+    else
+        other = 0;
+    arData.usRating = arMod.StepValue(arData.usRating, other, acRank);
+}
+
 SettingT<GameSettingCollection> fPropModScaleArmousIndex("fPropModScaleArmousIndex", 1.0f);
 SettingT<GameSettingCollection> sPropModNameArmousIndex("sPropModNameArmousIndex", "usIndex");
 
@@ -121,6 +167,12 @@ bool GetfColorRemappingIndex(const TESObjectARMO::InstanceData &arData, BGSMod::
     return true;
 }
 
+void ModfColorRemappingIndex(TESObjectARMO::InstanceData &arData, const BGSMod::Property::Mod &arMod, const TESBoundObject *apObj,
+    unsigned char acRank) {
+    arData.fColorRemappingIndex = arMod.StepValue(arData.fColorRemappingIndex, apObj
+        && const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData() ? static_cast<const TESObjectARMO::InstanceData *>(const_cast<TESBoundObject *>(apObj)->GetBaseInstanceData())->fColorRemappingIndex : 0.0f, acRank);
+}
+
 void TESObjectARMO::Copy(TESForm *apCopy) {
     if (apCopy && apCopy->GetFormTypeAsChar() == 29) {
         CopyAllComponents(apCopy);
@@ -129,8 +181,24 @@ void TESObjectARMO::Copy(TESForm *apCopy) {
     }
 }
 
+bool TESObjectARMO::UseArmor(TESRace *apRace) {
+    bool bret = false;
+    for (unsigned int i = 0; i < ModelArray.QSize() && !bret; ++i) {
+        TESObjectARMA *item = (&ModelArray.GetFirst())[i].QArmorAddon();
+        if (item && item->UseModel(apRace))
+            bret = true;
+        else
+            bret = false;
+    }
+    return bret;
+}
+
 bool TESObjectARMO::GetShield(BIPED_OBJECT aeShieldObject) const {
     return FillsBipedSlot(aeShieldObject);
+}
+
+BGSKeyword *TESObjectARMO::GetDefaultKeyword() const {
+    return static_cast<BGSKeyword *>(BGSDefaultObjectManager::GetDefaultObject(DO_TYPEKEY_ARMO));
 }
 
 float TESObjectARMO::GetDesirability(TBO_InstanceData *apInstanceData, const TESForm *apUser) const {
@@ -156,6 +224,11 @@ BGSKeywordForm *TESObjectARMO::InstanceData::GetKeywordData() const {
     return pKeywords;
 }
 
+void TESObjectARMO::InstanceData::CreateKeywordData() {
+    DeleteKeywordData();
+    pKeywords = new BGSKeywordForm;
+}
+
 void TESObjectARMO::InstanceData::DeleteKeywordData() {
     delete pKeywords;
     pKeywords = 0;
@@ -163,6 +236,11 @@ void TESObjectARMO::InstanceData::DeleteKeywordData() {
 
 BGSBlockBashData *TESObjectARMO::InstanceData::GetBlockBashData() const {
     return pBlockBashData;
+}
+
+void TESObjectARMO::InstanceData::CreateBlockBashData() {
+    DeleteBlockBashData();
+    pBlockBashData = new BGSBlockBashData;
 }
 
 void TESObjectARMO::InstanceData::DeleteBlockBashData() {
@@ -192,4 +270,13 @@ unsigned int TESObjectARMO::InstanceData::GetHealth() const {
 
 float TESObjectARMO::InstanceData::GetColorRemappingIndex() const {
     return fColorRemappingIndex;
+}
+
+TBO_InstanceData *TESObjectARMO::CreateInstanceData(const TBO_InstanceData *apCopyFrom) const {
+    InstanceData *pretdata = new TESObjectARMO::InstanceData;
+    if (apCopyFrom)
+        *pretdata = *static_cast<const InstanceData *>(apCopyFrom);
+    else
+        *pretdata = data;
+    return pretdata;
 }

@@ -20,4 +20,9 @@ BGSBendableSpline::SplineData_Untilv130::SplineData_Untilv130() : fNumTiles(1.0f
     Color.b = fDefaultSplineColorB.Float();
 }
 
+BGSBendableSpline::SplineData::SplineData() {
+    WindSensibility = fDefaultSplineWindSensibility.Float();
+    Flexibility = fDefaultSplineFlexibility.Float();
+}
+
 BGSBendableSpline::~BGSBendableSpline() {}

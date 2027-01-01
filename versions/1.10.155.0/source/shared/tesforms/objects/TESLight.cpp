@@ -5,19 +5,36 @@
 #include "game/misc/taskqueueinterface.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nirtti.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/formcomponents/bgsdestructibleobjectform.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/bgsmessageicon.h"
+#include "shared/formcomponents/bgsmodelmaterialswap.h"
 #include "shared/formcomponents/bgsopencloseform.h"
+#include "shared/formcomponents/bgspropertysheet.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/testexture.h"
 #include "shared/formcomponents/tesvalueform.h"
+#include "shared/formcomponents/tesweightform.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/teslight.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
+NiLight *FindLight(NiNode *apNode);
 extern BGSDefaultObject LightEquipSlot;
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\TESForms\\Objects\\TESLight.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace ATTENUATION_SETTINGS {
@@ -33,14 +50,50 @@ SettingT<INISettingCollection> fQuadraticRadiusMult("fQuadraticRadiusMult:bLight
 
 }  // namespace ATTENUATION_SETTINGS
 
+TESObjectLIGH::~TESObjectLIGH() {
+}
+
+const char *TESObjectLIGH::GetFlickerEffectText() {
+    if (GetFlicker())
+        return "Flicker";
+    if (GetFlickerSlow())
+        return "Flicker Slow";
+    if (GetPulse())
+        return "Pulse";
+    if (GetPulseSlow())
+        return "Pulse Slow";
+    return "None";
+}
+
 void TESObjectLIGH::UnClone3D(TESObjectREFR *pRequester) {
-    AutoMemContext memContext(MC_GAME_REF, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_REF, true, BS_FILE, 737);
     ClearRequesterHandle(pRequester);
 }
 
 void TESObjectLIGH::FixGravity(const NiPoint3 &arPoint3) {}
 
 void TESObjectLIGH::FixGravityRecursive(NiNode *apNode, const NiPoint3 &arPoint3) {}
+
+NiLight *FindLight(NiNode *apNode) {
+    NiLight *plight = 0;
+    if (!apNode)
+        return 0;
+    for (unsigned int n = 0; n < apNode->GetArrayCount() && !plight; ++n) {
+        NiAVObject *child = apNode->GetAt(n);
+        if (child) {
+            NiPointer<NiAVObject> spchild(child);
+            if (child->IsNode()) {
+                plight = FindLight(static_cast<NiNode *>(child));
+            } else {
+                for (const NiRTTI *pkTmp = child->GetRTTI(); pkTmp; pkTmp = pkTmp->GetBaseRTTI()) {
+                    if (pkTmp == &NiLight::ms_RTTI)
+                        return static_cast<NiLight *>(child);
+                }
+            }
+        }
+    }
+    return plight;
+}
 
 void TESObjectLIGH::SwitchLight(TESObjectREFR &arLight, bool abOff) {
     if (arLight.GetObjectReference()->GetFormTypeAsChar() == 34 && !BGSOpenCloseForm::SetOpenState(&arLight, abOff, false)) {

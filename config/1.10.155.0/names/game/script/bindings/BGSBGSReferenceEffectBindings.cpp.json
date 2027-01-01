@@ -1,16 +1,4 @@
 {
-"2": {
-"??1BSFixedString@f4m_1413b4b70@@QEAA@XZ": "??1BSFixedString@@QEAA@XZ",
-"??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@f4m_1413b4b70@@6B@": "??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@@6B@",
-"?BSFixedString_ctor@BSFixedString@f4m_1413b4b70@@QEAAXXZ": "??0BSFixedString@@QEAA@XZ",
-"?BSScript_ICachedErrorMessage_ctor@ICachedErrorMessage@BSScript@f4m_1413b4b70@@QEAAXXZ": "??0ICachedErrorMessage@BSScript@@QEAA@XZ",
-"?BSScript_ICachedErrorMessage_dtor@ICachedErrorMessage@BSScript@f4m_1413b4b70@@QEAAXXZ": "??1ICachedErrorMessage@BSScript@@UEAA@XZ",
-"?DAT_1458cee98@f4m_1413b4b70@@3PEAUVisualEffectManager@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VProcessLists@@U?$BSTSingletonSDMOpStaticBuffer@VProcessLists@@@@@@@@CAAEAPEAVProcessLists@@XZ@4PEAV3@EA",
-"?GameScript_mem_VisualEffect_Stop@f4m_1413b4b70@@YAXPEAVIVirtualMachine@BSScript@1@IPEAUBGSReferenceEffect@1@PEAVTESObjectREFR@1@@Z": "?mem_VisualEffect_Stop@?A0x18cc2e40@GameScript@@YAXPEAVIVirtualMachine@BSScript@@IPEAVBGSReferenceEffect@@PEAVTESObjectREFR@@@Z",
-"?ProcessLists_FinishModelEffect@f4m_1413b4b70@@YAXPEAUVisualEffectManager@1@PEAVTESObjectREFR@1@PEAX@Z": "?FinishModelEffect@ProcessLists@@QEAAXPEAVTESObjectREFR@@PEAVBGSArtObject@@@Z",
-"?ProcessLists_FinishShaderEffect@f4m_1413b4b70@@YAXPEAUVisualEffectManager@1@PEAVTESObjectREFR@1@PEAX@Z": "?FinishShaderEffect@ProcessLists@@QEAAXPEAVTESObjectREFR@@PEAVTESEffectShader@@@Z",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
 "?BSFixedString_ctor@@YAEPEAE@Z": "??0BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@@YAXPEAE@Z": "??1BSFixedString@@QEAA@XZ",

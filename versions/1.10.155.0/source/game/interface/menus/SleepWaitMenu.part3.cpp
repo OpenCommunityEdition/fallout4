@@ -65,53 +65,6 @@ bool SleepWaitMenu_OnButtonEventRelease(char* arg0, char* arg1)
 }
 }   // namespace f4m_1412b1380
 
-// @f4 0x1412b14a0
-// SleepWaitMenu::Call   sleepwaitmenu.cpp:241
-namespace f4m_1412b14b0 {
-class BSFixedString;
-
-// Arguments of a call from the menu's movie into code; the user data holds the function index given at registration.
-struct FunctionParams {
-    void* returnValue;
-    void* movie;
-    void* thisValue;
-    void* argsWithThis;
-    void* args;
-    uint32_t argCount;
-    void* userData;
-
-    uint32_t GetFunctionIndex() const { return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(userData)); }
-};
-
-struct UIMessageQueue {
-    void UIMessageQueue_AddMessage(const BSFixedString& menuName, uint32_t message);
-};
-
-extern UIMessageQueue* DAT_1458d0ac8;
-const BSFixedString& InterfaceStrings_QSleepWaitMenu();
-
-class SleepWaitMenu {
-public:
-    void SleepWaitMenu_Call(const FunctionParams& params);
-    void SleepWaitMenu_OnAccept();
-};
-
-// Dispatches the menu's code functions by index: 0 runs the menu's handler, 1 queues message 3 (hide) for the menu.
-void SleepWaitMenu::SleepWaitMenu_Call(const FunctionParams& params)
-{
-    switch (params.GetFunctionIndex()) {
-    case 0:
-        SleepWaitMenu_OnAccept();
-        break;
-    case 1: {
-        UIMessageQueue* queue = DAT_1458d0ac8;
-        queue->UIMessageQueue_AddMessage(InterfaceStrings_QSleepWaitMenu(), 3);
-        break;
-    }
-    }
-}
-}   // namespace f4m_1412b14b0
-
 // @f4 0x1412b1650
 // SleepWaitMenu::UpdateCurrentTime   sleepwaitmenu.cpp:328
 namespace f4m_1412b1660 {

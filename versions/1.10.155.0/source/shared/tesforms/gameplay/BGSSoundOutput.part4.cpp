@@ -542,121 +542,6 @@ void BGSSoundOutput_ClearData(int64_t argument1)
 }
 }   // namespace f4m_1404c0120
 
-// @f4 0x1404c01a0
-// BGSSoundOutput::DynamicAttenuationCharacteristics::DynamicAttenuationCharacteristics   bgssoundoutput.cpp:57
-namespace f4m_1404c01b0 {
-// BGSSoundOutput_DynamicAttenuationCharacteristics_ctor: 100 bytes.
-// BGSSoundOutput::DynamicAttenuationCharacteristics constructor
-// src: PDB 1.10.155
-
-// Vtable for DynamicAttenuationCharacteristics
-// extern "C" const void* const DAT_142c925f0[];
-extern "C" const unsigned char DAT_142c925f0[];
-
-// ucDefaultFadeInAS - 4 byte array
-extern "C" const unsigned char BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeInAS[4];
-
-// ucDefaultFadeOutAS - 4 byte array
-extern "C" const unsigned char BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeOutAS[4];
-
-// memcpy_s IAT entry
-extern "C" void* const imp_memcpy_s;
-
-struct DataType {
-    float fFadeInStart;
-    float fFadeInEnd;
-    float fFadeOutStart;
-    float fFadeOutEnd;
-    unsigned char ucFadeInCurveA[4];
-    unsigned char ucFadeOutCurveA[4];
-};
-
-struct DynamicAttenuationCharacteristics {
-    void* vftable;
-    DataType Data;
-};
-
-DynamicAttenuationCharacteristics* BGSSoundOutput_DynamicAttenuationCharacteristics_ctor(DynamicAttenuationCharacteristics* self)
-{
-    // Set vtable pointer: lea rax, [rip -> DAT_142c925f0]; mov [rcx], rax
-    self->vftable = (void*)DAT_142c925f0;
-
-    // mov r9d, 4; mov rbx, rcx
-    // Set fFadeOutStart = 700.0f (0x442f0000)
-    self->Data.fFadeOutStart = 700.0f;
-
-    // Set fFadeOutEnd = 4000.0f (0x457a0000)
-    self->Data.fFadeOutEnd = 4000.0f;
-
-    // xor eax, eax; mov qword ptr [rcx + 8], rax
-    // Zero fFadeInStart and fFadeInEnd (QWORD at &Data.fFadeInStart)
-    self->Data.fFadeInStart = 0.0f;
-    self->Data.fFadeInEnd = 0.0f;
-
-    // lea r8, [rip -> BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeInAS]; add rcx, 0x18; mov edx, r9d; call memcpy_s
-    // Copy ucDefaultFadeInAS to ucFadeInCurveA (4 bytes)
-    memcpy_s(self->Data.ucFadeInCurveA, 4, BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeInAS, 4);
-
-    // mov r9d, 4; lea rcx, [rbx + 0x1c]; lea r8, [rip -> BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeOutAS]; mov edx, r9d; call memcpy_s
-    // Copy ucDefaultFadeOutAS to ucFadeOutCurveA (4 bytes)
-    memcpy_s(self->Data.ucFadeOutCurveA, 4, BGSSoundOutput_DynamicAttenuationCharacteristics_ucDefaultFadeOutAS, 4);
-
-    return self;
-}
-}   // namespace f4m_1404c01b0
-
-// @f4 0x1404c0820
-// BGSSoundOutput::DoGetUsesHRTF   bgssoundoutput.cpp:425
-namespace f4m_1404c0830 {
-// BGSSoundOutput_DoGetUsesHRTF: whether the 32-bit value at +0x24 is zero.
-// src: reasoned (name unknown)
-struct Object_1404c0830 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    uint64_t unk18;  // 18
-    uint32_t unk20;  // 20
-    uint32_t value;  // 24
-
-    bool BGSSoundOutput_DoGetUsesHRTF();
-};
-
-bool Object_1404c0830::BGSSoundOutput_DoGetUsesHRTF()
-{
-    return value == 0;
-}
-}   // namespace f4m_1404c0830
-
-// @f4 0x1404c0860
-// BGSSoundOutput::DoGetUseDoppler   bgssoundoutput.cpp:437
-namespace f4m_1404c0870 {
-struct Flags
-{
-	char pad00[0x20];
-	unsigned int uiFlags;
-};
-
-unsigned int BGSSoundOutput_DoGetUseDoppler(const Flags* apThis)
-{
-	return (apThis->uiFlags >> 2) & 0x1;
-}
-}   // namespace f4m_1404c0870
-
-// @f4 0x1404c0870
-// BGSSoundOutput::DoGetUseSoSDelay   bgssoundoutput.cpp:440
-namespace f4m_1404c0880 {
-struct Flags
-{
-	char pad00[0x20];
-	unsigned int uiFlags;
-};
-
-unsigned int BGSSoundOutput_DoGetUseSoSDelay(const Flags* apThis)
-{
-	return (apThis->uiFlags >> 3) & 0x1;
-}
-}   // namespace f4m_1404c0880
-
 // @f4 0x1404c0890
 // BGSSoundOutput::DoGetSpeakerBias   bgssoundoutput.cpp:496
 namespace f4m_1404c08a0 {
@@ -792,43 +677,6 @@ bool BGSSoundOutput_DoGetSupportsMonitor(BGSSoundOutput* self, uint32_t uValue)
 }
 }   // namespace f4m_1404c0a20
 
-// @f4 0x1404c0e10
-// BGSSoundOutput::SpeakerArrays::SpeakerArrays   bgssoundoutput.h:89
-namespace f4m_1404c0e20 {
-extern unsigned char BGSSoundOutput_SpeakerArrays_defaultA[];
-
-uint64_t BGSSoundOutput_SpeakerArrays_ctor(uint64_t arg1)
-{
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(arg1), static_cast<size_t>(0x18), reinterpret_cast<const void*>(reinterpret_cast<uintptr_t>(BGSSoundOutput_SpeakerArrays_defaultA)), static_cast<size_t>(0x18)));
-    return arg1;
-}
-}   // namespace f4m_1404c0e20
-
-// @f4 0x1404c11e0
-// BSISoundOutputModel::BSIAttenuationCharacteristics::`scalar deleting destructor'
-namespace f4m_1404c11f0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BSISoundOutputModel_BSIAttenuationCharacteristics_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404c11f0
-
 // @f4 0x1404c1240
 // BSISoundOutputModel::`scalar deleting destructor'
 namespace f4m_1404c1250 {
@@ -853,31 +701,6 @@ void* BSISoundOutputModel_scalar_deleting_destructor(void* object, uint32_t flag
     return object;
 }
 }   // namespace f4m_1404c1250
-
-// @f4 0x1404c12a0
-// BGSSoundOutput::DynamicAttenuationCharacteristics::`scalar deleting destructor'
-namespace f4m_1404c12b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSSoundOutput_DynamicAttenuationCharacteristics_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BSISoundOutputModel_BSIAttenuationCharacteristics_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404c12b0
 
 // @f4 0x1404c14c0
 // BSTObjectArena<BSISoundOutputModel::BSAttenuationCurvePoint,BSTObjectArenaScrapAlloc,32>::ClearFront   bstobjectarena.h:346

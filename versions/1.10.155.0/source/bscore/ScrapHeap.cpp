@@ -1,6 +1,14 @@
+#include "bscore/bsassert.h"
 #include "bscore/memoryreportingstructs.h"
 #include "bscore/scrapheap.h"
 #include "bscore/scrapheap.local.h"
+#ifdef BETAVERSION
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
+#endif
+
+#undef BS_FILE
+#define BS_FILE "ScrapHeap.cpp"
 
 namespace {
 
@@ -81,6 +89,7 @@ void ScrapHeap::SetKeepPages() {
 }
 
 void ScrapHeap::ClearKeepPages() {
+    BSASSERT(397, KeepPagesRequest != 0, "SetKeepPages/ClearKeepPages out of sync.");
     --KeepPagesRequest;
     Clean();
 }
@@ -104,4 +113,29 @@ void ScrapHeap::DeallocateAlignImpl(void *&apBlock) {
 
 void ScrapHeap::SetMaxMemory(unsigned int auiMaxMemory) {}
 
+#ifdef BETAVERSION
+ScrapHeapLeakChecker::ScrapHeapLeakChecker() {
+    ScrapHeap *pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    pStartingHeap = pThreadScrapHeap;
+    StartingBytes = pThreadScrapHeap->QTotalAllocated();
+    StartingAllocations = pThreadScrapHeap->QTotalAllocations();
+}
+
+ScrapHeapLeakChecker::~ScrapHeapLeakChecker() {
+    ScrapHeap *pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    BSASSERT(726, pThreadScrapHeap == pStartingHeap, "Scrap heap mismatch; did we switch threads?");
+    BSASSERT(729, StartingBytes == pThreadScrapHeap->QTotalAllocated() && StartingAllocations == pThreadScrapHeap->QTotalAllocations(),
+        "Scrap heap levels mismatch.");
+}
+#endif
+
 void ScrapHeap::GetMemoryStats(MemoryStats *apMemoryStats) {}
+
+#ifdef BETAVERSION
+bool ScrapHeap::GetBlockAllocContext(const void *apBuffer, MEM_CONTEXT &arMEM_CONTEXT) const {
+    arMEM_CONTEXT = MC_CORE_UNKNOWN;
+    return true;
+}
+
+void ScrapHeap::Validate() {}
+#endif

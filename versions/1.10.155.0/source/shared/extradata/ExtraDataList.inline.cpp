@@ -158,6 +158,7 @@ class __declspec(dllexport) BSOcclusionPlane;
 class __declspec(dllexport) BSPortal;
 class __declspec(dllexport) ExtraSayToTopicInfo;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -177,6 +178,7 @@ class __declspec(dllexport) ExtraSayToTopicInfo;
 #include "bscore/bstset.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
+#include "bscore/newoverloads.h"
 #include "bsdevices/bsinputenablemanager.h"
 #include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
@@ -805,6 +807,7 @@ template void BSTBTreePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHand
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>>::Allocate(unsigned int, unsigned int) const;
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<16>::Allocate(unsigned int, unsigned int);
+template struct Emit<int (*)(int &), &BSAtomicIncrement>;
 template BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTArray<float, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<CellGrassData *, BSTArrayHeapAllocator>::Clear(bool);
@@ -848,6 +851,7 @@ template void BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::Cons
 template void BSTArray<ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<AITimeStamp, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
+template void BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> *, unsigned int const &, unsigned int const &);
 template void BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16>>::Deallocate() const;
@@ -1048,6 +1052,7 @@ template bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::SetAlloc
 template bool BSTArray<bool, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy> *);
 template bool BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTBTreePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template bool BSTBTreePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(unsigned int const &, unsigned int const &);
 template void BSTBTreePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template struct Emit<void (TESObjectREFR::*)(bool), &TESObjectREFR::SetHasAttachData>;
@@ -1061,6 +1066,7 @@ template bool BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::SetS
 template bool BSTArray<ExtraGuardedRefData::GuardInfo, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<SubgraphHandle, BSTSmallArrayHeapAllocator<16>>::SetSize(unsigned int);
 template bool BSTArray<AITimeStamp, BSTArrayHeapAllocator>::SetSize(unsigned int);
+template bool BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTArray<ExtraAttachedArrows3D::DataItem, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableEntry<unsigned int, unsigned int, ::BSTSetKeyValuePolicy>::SetValue(unsigned int const &);
@@ -1095,11 +1101,21 @@ template BSTArrayConstIterator<SubgraphHandle> BSTArray<SubgraphHandle, BSTSmall
 template BSTArrayIterator<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<RefrInteraction, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSFixedString> BSTArray<BSFixedString, BSTArrayHeapAllocator>::end() const;
 template BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::end() const;
+template struct Emit<void * (*)(void *, const void *, unsigned __int64), &ourMemcpy>;
 
 #ifdef BETAVERSION
 template bool BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>::AppendTo<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator>(BSTArray<ExtraFollower::FollowerInfo, BSTArrayHeapAllocator> &) const;
 template bool BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::CopyTo<BSTArrayHeapAllocator>(BSTArray<NiAVObject *, BSTArrayHeapAllocator> &) const;
 template BSContainer::ForEachResult BSTArray<ExtraLinkedRefChildren::LinkedRefChild, BSTSmallArrayHeapAllocator<16>>::ForEach<ForEachLinkedRefChildFunctor>(ForEachLinkedRefChildFunctor &);
+template struct Emit<int (TESActorBaseData::*)(), &TESActorBaseData::GetChangeFlags>;
 template unsigned int BSTSmallArrayHeapAllocator<112>::QAllocSize() const;
-template bool BSTBTreePolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTScrapSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, float a1) { ::new (p) ExtraMissingRefIDs::ActivateParentID(a0, a1); }
+void EmitCall2(void *p) { ::new (p) ExtraAttachedArrows3D::DataItem(); }
+void EmitCall3(void *p, unsigned int a0, unsigned int a1) { ::new (p) ExtraPowerLinks::Element(a0, a1); }
+void EmitCall4(void *p, BGSKeyword * a0, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a1) { ::new (p) ExtraLinkedRefChildren::LinkedRefChild(a0, a1); }
+void EmitCall5(void *p) { ::new (p) ExtraProjectedDecalData::ProjectedDecalData(); }
+#pragma inline_depth()

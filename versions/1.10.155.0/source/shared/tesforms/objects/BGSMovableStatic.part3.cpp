@@ -13,40 +13,6 @@
 #include "BSFixedString.h"
 #include <string.h>
 
-// @f4 0x1402f0c10
-// BGSMovableStatic::BGSMovableStatic   bgsmovablestatic.cpp:65
-namespace f4m_1402f0c20 {
-extern uint8_t DAT_142c70f48[];
-extern uint8_t DAT_142c71288[];
-extern uint8_t DAT_142c712e8[];
-extern uint8_t DAT_142c71328[];
-extern uint8_t DAT_142c71368[];
-extern uint8_t DAT_142c713a8[];
-extern uint8_t DAT_142c713f0[];
-void TESObjectSTAT_ctor();
-void BGSDestructibleObjectForm_ctor(uint64_t);
-void BGSKeywordForm_ctor(uint64_t);
-
-uint64_t * BGSMovableStatic_ctor(uint64_t *argument1)
-
-{
-  TESObjectSTAT_ctor();
-  BGSDestructibleObjectForm_ctor((uint64_t)(argument1 + 0x1d));
-  BGSKeywordForm_ctor((uint64_t)(argument1 + 0x1f));
-  *argument1 = (uint64_t)DAT_142c70f48;
-  argument1[0xd] = (uint64_t)DAT_142c71288;
-  argument1[0x15] = (uint64_t)DAT_142c712e8;
-  argument1[0x17] = (uint64_t)DAT_142c71328;
-  argument1[0x1d] = (uint64_t)DAT_142c71368;
-  argument1[0x1f] = (uint64_t)DAT_142c713a8;
-  argument1[0x20] = (uint64_t)DAT_142c713f0;
-  *(uint8_t *)(argument1 + 0x24) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x26;
-  argument1[0x23] = 0;
-  return argument1;
-}
-}   // namespace f4m_1402f0c20
-
 // @f4 0x1402f1150
 // BGSMovableStatic::InitItemImpl   bgsmovablestatic.cpp:86
 namespace f4m_1402f1160 {

@@ -63,8 +63,19 @@ bool hkCompareInfosBySize(const hkMonitorStreamAnalyzerPrintByTypeInfo *apMonito
 
 namespace {
 
+Indenter::Indenter() {
+    hkArrayUtil::_reserve(hkContainerDebugAllocator::s_alloc, this, 64, 1);
+    m_array.pushBack(0);
+}
+
 const char *Indenter::get() const {
     return &m_array[0];
+}
+
+void Indenter::right() {
+    m_array[m_array.getSize() + -1] = 32;
+    m_array.pushBack(32);
+    m_array.pushBack(0);
 }
 
 }  // namespace

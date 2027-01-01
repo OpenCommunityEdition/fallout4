@@ -12,4 +12,6 @@ struct EmitConversion {
 template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
+
+
 template struct EmitConversion<hkPadSpu<unsigned char>, unsigned char>;

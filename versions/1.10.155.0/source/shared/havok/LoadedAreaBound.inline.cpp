@@ -68,6 +68,9 @@ class __declspec(dllexport) hkVector4f;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/havok/loadedareabound.h"
 #include "shared/misc/gridcell.h"
+#ifdef BETAVERSION
+#include "havok/common/base/math/matrix/hktransformf.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -159,4 +162,7 @@ template hknpConvexShape const * hkRefPtr<hknpConvexShape const>::val() const;
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const *, unsigned int);
+template struct Emit<hknpBody & (hknpWorld::*)(hknpBodyId), &hknpWorld::accessBody>;
+template struct Emit<const hkTransformf & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBodyTransform>;
+template struct Emit<unsigned int (hknpWorld::*)(hknpBodyId) const, &hknpWorld::isBodyAdded>;
 #endif

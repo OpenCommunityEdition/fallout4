@@ -1,8 +1,0 @@
-{
-"2": {
-"?hkBaseObjectClass_f@f4m_142ae3e20@@3PAEA": "?hkBaseObjectClass@@3VhkClass@@B",
-"?hkClass_ctor@f4m_142ae3e20@@YAXPEAXPEBD0I_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hknpShapeKeyMaskClass_f@f4m_142ae3e20@@3PAEA": "?hknpShapeKeyMaskClass@@3VhkClass@@B",
-"?init_hknpShapeKeyMaskClass@f4m_142ae3e20@@YAXXZ": "`dynamic initializer for 'hknpShapeKeyMaskClass''"
-}
-}

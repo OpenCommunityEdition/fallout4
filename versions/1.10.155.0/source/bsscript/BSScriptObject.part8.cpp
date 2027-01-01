@@ -502,63 +502,6 @@ unsigned int BSScript::Object::DecRef()
 }
 }   // namespace f4m_1426ed210
 
-// @f4 0x1426ed2b0
-// BSScript::Object::GetInUse   bsscriptobject.cpp:541
-namespace f4m_1426ed2c0 {
-extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
-
-namespace BSStringPool {
-class Entry;
-}
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer {
-    T* ptr;
-};
-
-namespace BSScript {
-class ObjectTypeInfo;
-
-class Object {
-public:
-    bool GetInUse(unsigned refsToIgnore) const;
-
-private:
-    uint32_t flagsAndInitializationCount;
-    BSTSmartPointer<ObjectTypeInfo> type;
-    BSFixedString currentState;
-    uintptr_t taggedRunningStack;
-    uint64_t handle;
-    volatile uint32_t refCountAndHandleLock;
-};
-
-// src: PC_PDB_2019 0x1426ed2c0
-bool Object::GetInUse(unsigned refsToIgnore) const
-{
-    unsigned yields = 0;
-    bool haveCount = false;
-    bool inUse = false;
-    while (!haveCount) {
-        const unsigned count = refCountAndHandleLock;
-        if (count & 0x80000000u) {
-            if (yields < 10000) {
-                ++yields;
-                Sleep(0);
-            } else {
-                Sleep(1);
-            }
-        } else {
-            inUse = count > refsToIgnore + 1;
-            haveCount = true;
-        }
-    }
-    return inUse;
-}
-}
-}   // namespace f4m_1426ed2c0
-
 // @f4 0x1426ed310
 // BSScript::Object::Object   bsscriptobject.cpp:41
 namespace f4m_1426ed320 {

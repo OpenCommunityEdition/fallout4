@@ -6,13 +6,5 @@
 "?IMovementState_RequestedMoving@f4m_14256a000@@YA_NPEBUIMovementState@@@Z": "?RequestedMoving@IMovementState@@QEBA_NXZ",
 "?IsWithinTolerance@BSPathingFaceTarget@f4m_14256a000@@QEBA_NAEBUIMovementState@@@Z": "?IsWithinTolerance@BSPathingFaceTarget@@QEBA_NAEBUIMovementState@@@Z",
 "?Update@PathFollowerStateTurnToAngle@f4m_14256a000@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@2@AEBUPathFollowerStateUpdateData@2@AEAVMovementPlannerAgentReturnDataSmallDelta@2@AEAUMovementTweenerAgentOutputData@2@@Z": "?Update@PathFollowerStateTurnToAngle@@UEAA?AW4PATH_FOLLOWER_STATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z"
-},
-"3": {
-"??0IPathFollowerState@f4m_142569f40@@QEAA@XZ": "??0IPathFollowerState@@QEAA@XZ",
-"??0PathFollowerStateTurnToAngle@f4m_142569f40@@QEAA@XZ": "??0PathFollowerStateTurnToAngle@@QEAA@XZ",
-"??_7PathFollowerStateTurnToAngle@f4m_142569f40@@6B@": "??_7PathFollowerStateTurnToAngle@@6B@",
-"?NiPoint3_INFINITY_POINT3@f4m_142569f40@@3VNiPoint3@1@B": "?INFINITY_POINT3@NiPoint3@@2V1@B",
-"DEG_1_f": "DEG_1",
-"fSmallAngleS_f": "fSmallAngleS"
 }
 }

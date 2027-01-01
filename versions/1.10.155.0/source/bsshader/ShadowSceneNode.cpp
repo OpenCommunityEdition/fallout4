@@ -15,6 +15,8 @@
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
+#undef BS_FILE
+#define BS_FILE "ShadowSceneNode.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<INIPrefSettingCollection> bEnableWetnessMaterials("bEnableWetnessMaterials:Display", true);
@@ -28,7 +30,7 @@ void ShadowSceneNode::RemoveFadeNodeFromPropertyLights(BSFadeNode *apFadeNode) {
 
 void ShadowSceneNode::RemoveObject(BSFadeNode *apObject, bool abAlwaysRenderChild, bool abQueueAlwaysRenderDetach) {
     if (apObject) {
-        AutoMemContext memContext(MC_RENDER_ACCUMULATOR, true, __FILE__, __LINE__);
+        AutoMemContext memContext(MC_RENDER_ACCUMULATOR, true, BS_FILE, 1042);
         BSShaderUtil::ClearRenderPasses(apObject);
         if (abAlwaysRenderChild && pBSPortalGraph) {
             if (abQueueAlwaysRenderDetach)

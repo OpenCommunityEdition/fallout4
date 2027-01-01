@@ -3,6 +3,7 @@
 struct __declspec(dllexport) hkMonitorStreamFrameInfo;
 class __declspec(dllexport) hkColor;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -244,3 +245,10 @@ template void hkArray<hkMonitorStreamAnalyzer::Node *, hkContainerHeapAllocator>
 template void hkArray<hkMonitorStream::TimerCommand, hkContainerHeapAllocator>::setSize(int);
 template struct Emit<float (hkMonitorStreamAnalyzer::Node::*)() const, &hkMonitorStreamAnalyzer::Node::valuesSum>;
 template hkBool hkLocalArray<hkMonitorStreamAnalyzer::Node *>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const char * a0, unsigned int a1) { ::new (p) hkMonitorStreamColorTable::ColorPair(a0, a1); }
+void EmitCall2(void *p) { ::new (p) hkMonitorStreamAnalyzer::CombinedThreadSummaryOptions(); }
+void EmitCall3(void *p) { ::new (p) hkMonitorStreamAnalyzer::Node(); }
+#pragma inline_depth()

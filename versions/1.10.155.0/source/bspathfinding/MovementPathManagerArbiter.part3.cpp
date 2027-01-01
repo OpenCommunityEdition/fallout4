@@ -530,34 +530,6 @@ bool MovementPathManagerArbiter::RemoveAgent(MovementPathAgent* const& agent) th
 }
 }   // namespace f4m_1424ff490
 
-// @f4 0x1424ff570
-// MovementPathManagerArbiter::RemoveAllAgents   movementpathmanagerarbiter.cpp:765
-namespace f4m_1424ff580 {
-extern "C" void BSReadWriteLock_LockForWrite(void* self);
-extern "C" void BSReadWriteLock_UnlockWrite(void* self);
-
-struct Cls_1424ff580 {
-    uint8_t unk00[0x28];
-    void* ptr28;
-    uint8_t unk30[0x8];
-    uint32_t field38;
-    uint8_t unk3c[0x2c];
-    uint8_t lock68[0x10];
-};
-
-extern "C" void MovementPathManagerArbiter_RemoveAllAgents(Cls_1424ff580* self)
-{
-    uint8_t* lock = self->lock68;
-    BSReadWriteLock_LockForWrite(lock);
-    if (self->ptr28 != nullptr) {
-        self->field38 = 0;
-    }
-    if (lock != nullptr) {
-        BSReadWriteLock_UnlockWrite(lock);
-    }
-}
-}   // namespace f4m_1424ff580
-
 // @f4 0x1424ff7c0
 // MovementPathManagerArbiter::SetRequestRestrictions   movementpathmanagerarbiter.cpp:542
 namespace f4m_1424ff7d0 {

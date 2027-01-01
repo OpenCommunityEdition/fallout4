@@ -7,46 +7,6 @@
 #include <stdint.h>
 #include <cstdint>
 
-// @f4 0x140777a30
-// PathingDoor::GetClassType   pathingdoor.cpp:70
-namespace f4m_140777a40 {
-void BSCRC32_GenerateCRC(uint32_t* result, const char* name, uint32_t seed, uint32_t hash);
-
-uint32_t PathingDoor_GetClassType()
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC(&hash, "PathingDoor", 0, 0);
-    return hash;
-}
-}   // namespace f4m_140777a40
-
-// @f4 0x140777a60
-// PathingDoor::GetType   pathingdoor.cpp:80
-namespace f4m_140777a70 {
-namespace BSCRC32 {
-// src: modding community (Buffout 4 PDB)
-enum ForceCaseMode {
-};
-
-// BSCRC32::GenerateCRC(uint&,char*,ForceCaseMode,uint)  src: modding community (Buffout 4 PDB)
-void BSCRC32_GenerateCRC(uint32_t& crc, const char* text, ForceCaseMode mode, uint32_t seed);
-}
-
-// A door the pathing knows about.  src: modding community (Buffout 4 PDB)
-class PathingDoor {
-public:
-    uint32_t GetType();
-};
-
-// The type id: the CRC of the class name.  src: modding community (Buffout 4 PDB, name); body src: reasoned
-uint32_t PathingDoor::GetType()
-{
-    uint32_t type;
-    BSCRC32::BSCRC32_GenerateCRC(type, "PathingDoor", static_cast<BSCRC32::ForceCaseMode>(0), 0);
-    return type;
-}
-}   // namespace f4m_140777a70
-
 // @f4 0x140777aa0
 // PathingDoor::Write   pathingdoor.cpp:99
 namespace f4m_140777ab0 {

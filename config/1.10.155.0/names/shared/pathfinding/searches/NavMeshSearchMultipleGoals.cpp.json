@@ -9,16 +9,5 @@
 "?HasNavMeshData@BSPathingLocation@f4m_14078ce40@@QEBA_NXZ": "?HasNavMeshData@BSPathingLocation@@QEBA_NXZ",
 "?QIsTaskletThread@BSPathManagerUtils@f4m_14078ce40@@YA_NXZ": "?QIsTaskletThread@BSPathManagerUtils@@YA_NXZ",
 "?ResolveNavMeshInfo@BSPathingLocation@f4m_14078ce40@@QEAA_NXZ": "?ResolveNavMeshInfo@BSPathingLocation@@QEAA_NXZ"
-},
-"4": {
-"?NavMeshSearchMultipleGoals_IsGoalNode@f4m_14078d2d0@@YA_NPEAUSelf@1@PEAUKey@1@@Z": "?IsGoalNode@NavMeshSearchMultipleGoals@@UEAA_NPEBV?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z",
-"BSNavmeshSearch_dtor": "??1BSNavmeshSearch@@UEAA@XZ",
-"BSScrapArrayAllocator_Deallocate": "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
-"BSTArrayBase_dtor": "??1BSTArrayBase@@IEAA@XZ",
-"DAT_142d003d8": "??_7NavMeshSearchMultipleGoals@@6B@",
-"DAT_1438cc980": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"DAT_1438cce00": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"MemoryManager_Deallocate": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"MemoryManager_UpdateInitState": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 }
 }

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpIterativeLinearCastAgent.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpClosestCdPointCollector;
 class __declspec(dllexport) hkContactPoint;
 
 #include <xmmintrin.h>

@@ -22,7 +22,6 @@
 "?floorf@@YAMM@Z": "floorf"
 },
 "5": {
-"??0GradientData@Render@Scaleform@f4m_142366830@@QEAA@W4GradientType@123@G_N@Z": "??0GradientData@Render@Scaleform@@QEAA@W4GradientType@12@G_N@Z",
 "??0GradientRamp@Render@Scaleform@f4m_142366960@@QEAA@PEBVGradientRecord@123@IM@Z": "??0GradientRamp@Render@Scaleform@@QEAA@PEBVGradientRecord@12@IM@Z",
 "??9ActionKey@f4m_1423670d0@@QEBA_NAEBU01@@Z": "??9GradientRecord@Render@Scaleform@@QEBA_NAEBV012@@Z",
 "?Blend@Color@Render@Scaleform@f4m_142367f90@@SA?AV1234@V1234@0M@Z": "?Blend@Color@Render@Scaleform@@SA?AV123@V123@0M@Z",
@@ -57,7 +56,6 @@
 "?Scaleform_Render_ParlToMatrix2D@f4m_1423680f0@@YAPEAUObject@1@PEAU21@MMMMMM@Z": "?ParlToMatrix2D@Render@Scaleform@@YA?AV?$Matrix2x4@M@12@MMMMMM@Z",
 "?SetLerp@GradientData@Render@Scaleform@f4m_142368190@@QEAAXPEBV1234@0M@Z": "?SetLerp@GradientData@Render@Scaleform@@QEAAXPEBV123@0M@Z",
 "?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@f4m_142368000@@QEAAAEAV1234@PEBM0@Z": "?SetParlToParl@?$Matrix2x4@M@Render@Scaleform@@QEAAAEAV123@PEBM0@Z",
-"?SetRecordCount@GradientData@Render@Scaleform@f4m_142366830@@QEAA_NG_N@Z": "?SetRecordCount@GradientData@Render@Scaleform@@QEAA_NG_N@Z",
 "?SetRecordCount@GradientData@Render@Scaleform@f4m_142368190@@QEAA_NG_N@Z": "?SetRecordCount@GradientData@Render@Scaleform@@QEAA_NG_N@Z",
 "?SetRecordCount@GradientData@Render@Scaleform@f4m_1423682d0@@QEAA_NG_N@Z": "?SetRecordCount@GradientData@Render@Scaleform@@QEAA_NG_N@Z",
 "?initTexture_NoAddRef@Image@Render@Scaleform@f4m_142367df0@@IEAAXPEAVTexture@234@@Z": "?initTexture_NoAddRef@Image@Render@Scaleform@@IEAAXPEAVTexture@23@@Z",

@@ -1139,44 +1139,6 @@ void BGSCreatedObjectManager_SetEffectItemData(Source_140d14fa0* source, Destina
 }
 }   // namespace f4m_140d14fa0
 
-// @f4 0x140d158d0
-// `anonymous namespace'::MatchesHelper   bgscreatedobjectmanager.cpp:75
-namespace f4m_140d158e0 {
-// addr: 0x140d158e0
-// src: public PC_PDB_2019 0x140d158e0
-struct EffectItemBase140d158e0 {};
-class EffectItem : public EffectItemBase140d158e0 {
-public:
-    char pad[0x28];
-    bool Compare(const EffectItem* apOther) const;
-};
-struct EffectArray140d158e0 {
-    EffectItem* data;
-    unsigned int pad8;
-    unsigned int pad12;
-    unsigned int count;
-};
-struct ItemObj140d158e0 {
-    char pad[0x98];
-    EffectItem** data;
-    unsigned int pad_a0;
-    unsigned int pad_a4;
-    unsigned int count;
-};
-bool MatchesHelper_f(ItemObj140d158e0* apItem, EffectArray140d158e0* arEffectDataA) {
-    if (apItem && arEffectDataA->count == apItem->count) {
-        bool ok = true;
-        for (unsigned int i = 0; i < arEffectDataA->count && ok; ++i) {
-            EffectItem* o = i < apItem->count ? apItem->data[i] : 0;
-            EffectItem* d = arEffectDataA->data;
-            ok = !d[i].Compare(o);
-        }
-        return ok;
-    }
-    return false;
-}
-}   // namespace f4m_140d158e0
-
 // @f4 0x140d15980
 // MagicItemCreationHelpers::SaveCreatedItem   bgscreatedobjectmanager.cpp:177
 namespace f4m_140d15990 {
@@ -1858,87 +1820,6 @@ void MagicItemSet::BSTScatterTableBase_ForEachImpl_2<SetForEachShimFunctor<FreeF
     }
 }
 }   // namespace f4m_140d167c0
-
-// @f4 0x140d168c0
-// `anonymous namespace'::IndexForMatch<BSTArray<BGSCreatedObjectManager::CreatedMagicItemData,BSTArrayHeapAllocator>,<lambda_814b8cb003299154c862c5558bfd5200> >   bgscreatedobjectmanager.cpp:99
-namespace f4m_140d168d0 {
-struct EffectItemData
-{
-    float fMagnitude;               // 0x00
-    int32_t iArea;                  // 0x04
-    int32_t iDuration;              // 0x08
-};
-
-struct EffectItem
-{
-    EffectItemData Data;            // 0x00
-    void* pEffectSetting;           // 0x10
-    float fRawCost;                 // 0x18
-    uint32_t uiPadding1C;           // 0x1C
-    void* pConditionsHead;          // 0x20
-};
-
-extern "C" bool EffectItem_Compare(const EffectItem* apLeft, const EffectItem* apRight);
-
-struct MagicItem
-{
-    uint8_t cBaseData[0x98];        // 0x00
-    BSTArray<EffectItem*, BSTArrayHeapAllocator> EffectsA;  // 0x98
-
-    const EffectItem* GetEffect(uint32_t auiIndex) const
-    {
-        return (auiIndex < EffectsA.size) ? static_cast<EffectItem* const*>(EffectsA.data)[auiIndex] : 0;
-    }
-};
-
-namespace BGSCreatedObjectManager
-{
-    struct CreatedMagicItemData
-    {
-        MagicItem* pItem;           // 0x00
-        void* pExtra;               // 0x08
-    };
-}
-
-// Functor comparing a created magic item's effect list against the target effect array.
-struct MatchEffectsLambda
-{
-    const BSTArray<EffectItem, BSTArrayHeapAllocator>& rEffects;
-
-    bool operator()(const BGSCreatedObjectManager::CreatedMagicItemData& arData) const
-    {
-        MagicItem* pItem = arData.pItem;
-        const BSTArray<EffectItem, BSTArrayHeapAllocator>& arEffects = rEffects;
-        if (!pItem || arEffects.size != pItem->EffectsA.size)
-            return false;
-        bool bMatch = true;
-        for (uint32_t i = 0; i < arEffects.size && bMatch; ++i)
-        {
-            const EffectItem* pOther = pItem->GetEffect(i);
-            const EffectItem* pBase = static_cast<const EffectItem*>(arEffects.data);
-            bMatch = !EffectItem_Compare(&pBase[i], pOther);
-        }
-        return bMatch;
-    }
-};
-
-// src: PC_PDB_2019 0x140d168d0
-unsigned int IndexForMatch(
-    const BSTArray<BGSCreatedObjectManager::CreatedMagicItemData, BSTArrayHeapAllocator>& arArray,
-    MatchEffectsLambda aFunc)
-{
-    uint32_t uiResult = 0xFFFFFFFFu;
-    for (uint32_t i = 0; i < arArray.size; ++i)
-    {
-        if (aFunc(static_cast<const BGSCreatedObjectManager::CreatedMagicItemData*>(arArray.data)[i]))
-        {
-            uiResult = i;
-            break;
-        }
-    }
-    return uiResult;
-}
-}   // namespace f4m_140d168d0
 
 // @f4 0x140d16b10
 // `anonymous namespace'::FreeFunc::RunOn<BSTArray<BGSCreatedObjectManager::CreatedMagicItemData,BSTArrayHeapAllocator> >   bgscreatedobjectmanager.cpp:64

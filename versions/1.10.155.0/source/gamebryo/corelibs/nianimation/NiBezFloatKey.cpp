@@ -32,6 +32,12 @@ void NiBezFloatKey::DeleteArray(NiAnimationKey *pkKeyArray) {
     }
 }
 
+void NiBezFloatKey::LoadBinary(NiStream &stream) {
+    NiFloatKey::LoadBinary(stream);
+    NiStreamLoadBinary(stream, m_fInTan);
+    NiStreamLoadBinary(stream, m_fOutTan);
+}
+
 void NiBezFloatKey::SaveBinary(NiStream &stream, NiAnimationKey *pkKey) {
     NiFloatKey::SaveBinary(stream, pkKey);
     NiStreamSaveBinary(stream, pkKey[2]);

@@ -137,6 +137,8 @@ template void BSTScatterTableDefaultKVStorage<TESLeveledList const *, TESGlobal 
 template void BSTScatterTableEntry<TESLeveledList const *, TESGlobal *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESGlobal *const &);
 template BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>> BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::begin() const;
 template BSTArrayConstIterator<BSTTuple<BGSKeyword *, unsigned int>> BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::end() const;
+template struct Emit<float (*)(float), &floor>;
+template struct Emit<float (*)(float, float), &pow>;
 
 #ifdef BETAVERSION
 template bool CompareArrays<BSTTuple<BGSKeyword *, unsigned int>, ArrayEqualFunctor<BSTTuple<BGSKeyword *, unsigned int>, BSTTuple<BGSKeyword *, unsigned int>>, BSScrapArrayAllocator, BSScrapArrayAllocator>(BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator> const &, BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator> const &, ArrayEqualFunctor<BSTTuple<BGSKeyword *, unsigned int>, BSTTuple<BGSKeyword *, unsigned int>> const &);

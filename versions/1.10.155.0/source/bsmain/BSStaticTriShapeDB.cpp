@@ -20,9 +20,7 @@ CpuBuffer::~CpuBuffer() {
         DecRef(pParent);
 }
 
-Index::Entry::Entry() {
-    Stream = 0;
-}
+Index::Entry::Entry() {}
 
 Index::Entry::~Entry() {}
 

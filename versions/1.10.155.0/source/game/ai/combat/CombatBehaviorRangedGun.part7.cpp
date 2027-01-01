@@ -2511,55 +2511,6 @@ char lambda_c0dd3cba_op_call(void* aHandle, ModelDBEntry** aEntryPtr)
 }
 }   // namespace f4m_140893b60
 
-// @f4 0x1408957d0
-// CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGun,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextGun,Comb   combatblackboard.inl:580
-namespace f4m_1408957e0 {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
-class LayoutField {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
-
-    char unk08[8];
-    uint32_t offset;  // 10
-};
-
-// src: reasoned name. A data layout: its fields and the size of the block they describe.
-struct DataLayout {
-    LayoutField** fields;  // 00
-    uint32_t capacity;     // 08
-    char unk0C[4];
-    uint32_t count;        // 10
-    char unk14[4];
-    uint32_t size;         // 18
-};
-
-// src: reasoned name. An object whose data block at +0x40 is described by a layout.
-struct LayoutData40 {
-    char unk00[0x40];
-    char block[1];  // 40
-};
-
-DataLayout* BSTSingletonImplicit_QInstance();  // the layout of the block
-
-// src: reasoned name (one instance of a template). Clears the block and lets every field of the layout construct
-// its part; returns the object.
-LayoutData40* CombatStaticBlackboard_ctor(LayoutData40* object)
-{
-    DataLayout* layout = BSTSingletonImplicit_QInstance();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
-        }
-    }
-    return object;
-}
-}   // namespace f4m_1408957e0
-
 // @f4 0x140897820
 // CombatBehaviorTreeNodeObjectBase<CombatBehaviorGunFire>::Exit   combatbehaviortreenode.inl:25
 namespace f4m_140897830 {

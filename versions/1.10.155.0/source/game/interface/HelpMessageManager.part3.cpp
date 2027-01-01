@@ -8,25 +8,6 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x141276b10
-// HelpMessageManager::DeactivateHelpMessage   helpmessagemanager.cpp:129
-namespace f4m_141276b20 {
-// The key value passed by address.
-struct T
-{
-    void* p;
-};
-
-extern "C" int HelpMessageManager_FindDataAndPreventCompletionEvent_2(void* a, T* key);
-extern "C" void __declspec(noalias) HelpMessageManager_DeactivateMessageIndex(void* a, int32_t result);
-
-extern "C" void HelpMessageManager_DeactivateHelpMessage(void* a, T key)
-{
-    int32_t result = HelpMessageManager_FindDataAndPreventCompletionEvent_2(a, &key);
-    HelpMessageManager_DeactivateMessageIndex(a, result);
-}
-}   // namespace f4m_141276b20
-
 // @f4 0x141276be0
 // HelpMessageManager::UpdateHelpMessages   helpmessagemanager.cpp:182
 namespace f4m_141276bf0 {
@@ -344,15 +325,6 @@ void HelpMessageManager::Data::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) con
     apSaveGameBuffer->Write(bGenerateCompletionEvent);
 }
 }   // namespace f4m_141277600
-
-// @f4 0x141277790
-// HelpMessageManager::Data::LoadGame   helpmessagemanager.cpp:348
-namespace f4m_1412777a0 {
-class BGSMessage:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadStringA(void*);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
-BGSMessage* ReadMessage(Buffer*b){unsigned id=0;b->BGSLoadGameBuffer_LoadFormID(&id);return dynamic_cast<BGSMessage*>(TESForm_GetFormByNumericID(id));}
-struct Object{BGSMessage* p0;void*p8;void*p10;void*p18;unsigned f20,f24,f28,f2c,f30,f34;unsigned char f38,f39;void HelpMessageManager_Data_LoadGame(Buffer*);};
-void Object::HelpMessageManager_Data_LoadGame(Buffer*b){b->BGSLoadGameBuffer_LoadStringA(&p8);b->BGSLoadGameBuffer_LoadStringA(&p10);b->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f2c,4,4);b->BGSLoadGameBuffer_LoadDataEndian(&f28,4,4);b->BGSLoadGameBuffer_LoadStringA(&p18);b->BGSLoadGameBuffer_LoadDataEndian(&f34,4,4);p0=ReadMessage(b);b->BGSLoadGameBuffer_LoadDataEndian(&f38,1,1);b->BGSLoadGameBuffer_LoadDataEndian(&f39,1,1);}
-}   // namespace f4m_1412777a0
 
 // @f4 0x141277920
 // <lambda_94bd1de932f707d9daa8c4a03bd20401>::operator()   helpmessagemanager.cpp:190

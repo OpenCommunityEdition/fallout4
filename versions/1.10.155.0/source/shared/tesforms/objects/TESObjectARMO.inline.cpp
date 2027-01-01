@@ -4,6 +4,7 @@ class __declspec(dllexport) TESObjectARMO;
 class __declspec(dllexport) TESRace;
 namespace BGSMod { namespace Filter { class __declspec(dllexport) Value; } }
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -133,3 +134,9 @@ template BSTArrayConstIterator<BGSMaterialSwap *> BSTArray<BGSMaterialSwap *, BS
 template BSTArrayConstIterator<EnchantmentItem *> BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BGSMaterialSwap *> BSTArray<BGSMaterialSwap *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<EnchantmentItem *> BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>::end() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESObjectARMO::ARMOComponentLoad(); }
+void EmitCall2(void *p, unsigned short a0, TESObjectARMA * a1) { ::new (p) TESObjectARMO::ArmorAddon(a0, a1); }
+#pragma inline_depth()

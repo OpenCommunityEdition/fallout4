@@ -213,40 +213,6 @@ void TESFurniture::ClearData()
 }
 }   // namespace f4m_140314560
 
-// @f4 0x1403145a0
-// TESFurniture::Load   tesfurniture.cpp:322
-namespace f4m_1403145b0 {
-class TESFile;
-
-uint32_t TESFile_GetTESChunk(TESFile* file);   // current chunk type, 0 at the end
-bool TESFile_NextChunk(TESFile* file);       // advance to the next chunk
-void BGSNavmeshableObject_LoadEmbeddedNavmesh(void* component, TESFile* file);
-
-// src: RTTI (class TESFurniture; this is its vtable slot 9, the form's record loader)
-class TESFurniture {
-public:
-    bool Load(TESFile* file);
-};
-
-void TESForm_LoadForm(TESFurniture* form);
-void TESForm_SetInitialized(TESFurniture* form, bool flag);
-void TESFurniture_LoadFurnitureData(TESFurniture* form, TESFile* file);
-
-// src: reasoned name (reads every subrecord of the furniture record)
-bool TESFurniture::Load(TESFile* file)
-{
-    TESForm_LoadForm(this);
-    TESForm_SetInitialized(this, false);
-    while (TESFile_GetTESChunk(file)) {
-        TESFurniture_LoadFurnitureData(this, file);
-        BGSNavmeshableObject_LoadEmbeddedNavmesh(reinterpret_cast<char*>(this) + 0x120, file);
-        if (!TESFile_NextChunk(file))
-            break;
-    }
-    return true;
-}
-}   // namespace f4m_1403145b0
-
 // @f4 0x140314fd0
 // TESFurniture::InitItemImpl   tesfurniture.cpp:266
 namespace f4m_140314fe0 {
@@ -511,31 +477,6 @@ bool DispatchToRegistryObserver(void *object) {
   return methods[1](component, observer, 0);
 }
 }   // namespace f4m_1403152e0
-
-// @f4 0x140315410
-// TESFurniture::SetMarkerActorMustHaveKeyword   tesfurniture.cpp:1227
-namespace f4m_140315420 {
-struct FUN_140315420_Entry
-{
-    uint8_t unk00[0x10];
-    void*   object; // 0x10
-    uint64_t unk18;
-};
-
-// Reasoned: sets the object of entry i (32-byte entries at 0x188).
-struct FUN_140315420_Table
-{
-    void TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object);
-
-    uint8_t              unk000[0x188];
-    FUN_140315420_Entry* entries; // 0x188
-};
-
-void FUN_140315420_Table::TESFurniture_SetMarkerActorMustHaveKeyword(uint32_t index, void* object)
-{
-    entries[index].object = object;
-}
-}   // namespace f4m_140315420
 
 // @f4 0x140315430
 // TESFurniture::GetEntryPointFlags   tesfurniture.cpp:1233
@@ -1428,65 +1369,6 @@ int32_t ConditionVisitor_140317450::lambda_467e152c_op_call(ConditionItem_140317
     return 1;
 }
 }   // namespace f4m_140317450
-
-// @f4 0x1403177d0
-// <lambda_218a9c1c2785ce6cecbcc4e7e0eeeedc>::operator()   bgsobjectinstanceextra.h:164
-namespace f4m_1403177e0 {
-// addr: 0x1403546d0
-// src: reasoned
-
-struct LookupForm_1403546d0
-{
-    char unknown000[0x10];
-    uint32_t flags;
-
-    bool IsFlag7() const { return (flags >> 7) & 1; }
-};
-
-LookupForm_1403546d0* BGSObjectInstanceExtra_GetModFromID(uint32_t formID);
-
-struct Entry_1403546d0
-{
-    uint32_t formID;
-    bool unk04;
-    uint8_t unk05;
-    uint8_t unk06;
-};
-
-struct Target_1403546d0;
-
-int32_t lambda_5ceb06b2_op_call(Target_1403546d0* target, LookupForm_1403546d0* form, bool option);
-
-struct VisitContext_1403546d0
-{
-    bool* filtered;
-    Target_1403546d0* target;
-
-    int32_t Visit(LookupForm_1403546d0* form, const Entry_1403546d0* entry)
-    {
-        int32_t result = 1;
-        if (!entry->unk06 && (!*filtered || !form->IsFlag7()))
-            result = lambda_5ceb06b2_op_call(target, form, entry->unk04);
-        return result;
-    }
-};
-
-struct EntryVisitor_1403546d0
-{
-    VisitContext_1403546d0* context;
-
-    int32_t lambda_218a9c1c_op_call(const Entry_1403546d0* entry);
-};
-
-int32_t EntryVisitor_1403546d0::lambda_218a9c1c_op_call(const Entry_1403546d0* entry)
-{
-    int32_t result = 1;
-    LookupForm_1403546d0* form = BGSObjectInstanceExtra_GetModFromID(entry->formID);
-    if (form)
-        result = context->Visit(form, entry);
-    return result;
-}
-}   // namespace f4m_1403177e0
 
 // @f4 0x140317a10
 // BSTArray<BSFurnitureMarker,BSTArrayHeapAllocator>::ForEach<<lambda_cfdfa0f96d6d04816e5cb4b60af92c60> >   bstarray.h:700

@@ -53,6 +53,13 @@ bool NiPSysDragFieldModifier::RegisterStreamables(NiStream &kStream) {
     return NiPSysFieldModifier::RegisterStreamables(kStream);
 }
 
+void NiPSysDragFieldModifier::SaveBinary(NiStream &kStream) {
+    NiPSysFieldModifier::SaveBinary(kStream);
+    bool bUseDirection = m_bUseDirection;
+    NiStreamSaveBinary(kStream, bUseDirection);
+    m_kDirection.SaveBinary(kStream);
+}
+
 bool NiPSysDragFieldModifier::IsEqual(NiObject *pkObject) {
     return NiPSysFieldModifier::IsEqual(pkObject)
         && static_cast<NiPSysDragFieldModifier *>(pkObject)->m_bUseDirection == m_bUseDirection

@@ -6,10 +6,6 @@
 "?BSTScatterTableKernel_SetAt@f4m_140c46ac0@@YAE_J0H000@Z": "??$SetAt@UNoOpPreviousValueFunctor@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@@?$BSTScatterTableKernel@U?$BSTScatterTableTraits@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@QEAA_NPEAU?$BSTScatterTableEntry@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@@@IAEBIAEBQEAVIPipboyThrottledValue@@AEAUNoOpPreviousValueFunctor@0@@Z",
 "?PipboyThrottleManager_Register@f4m_140c46ac0@@YAX_J0H@Z": "?Register@PipboyThrottleManager@@QEAAXPEAVIPipboyThrottledValue@@I@Z",
 "?PipboyThrottleManager_Unregister@f4m_140c46b60@@YAXPEAE0I@Z": "?Unregister@PipboyThrottleManager@@QEAAXPEAVIPipboyThrottledValue@@I@Z",
-"?Update@PipboyThrottleManager@f4m_140c46c30@@QEAAXXZ": "?Update@PipboyThrottleManager@@QEAAXXZ",
-"?_140c46df0_TraverseEntries@f4m_140c46df0@@YAXPEAU_140c46df0_Table@1@@Z": "??$ForEachImpl@V<lambda_e0892cdc2093f37ddd12af60430d9eaa>@@@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$BSTScatterTableHeapAllocator@U?$BSTScatterTableEntry@IPEAVIPipboyThrottledValue@@UBSTScatterTableDefaultKVStorage@@@@@@$07@@@@IEBAXAEBV<lambda_e0892cdc2093f37ddd12af60430d9eaa>@@@Z",
-"?imp_memcpy_s@f4m_140c46b60@@3PEAEEA": "__imp_memcpy_s",
-"?lambda_e0892cdc@f4m_140c46ce0@@YAIPEAXPEAD@Z": "<lambda_e0892cdc2093f37ddd12af60430d9eaa>::<helper_func_cdecl>",
-"?lambda_e0892cdc_op_call@f4m_140c46cc0@@YAIPEAX0PEAD@Z": "<lambda_e0892cdc2093f37ddd12af60430d9eaa>::operator()"
+"?imp_memcpy_s@f4m_140c46b60@@3PEAEEA": "__imp_memcpy_s"
 }
 }

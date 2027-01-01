@@ -102,3 +102,10 @@ template void hkArray<hknpShapeScalingUtil::ShapePair, hkContainerHeapAllocator>
 template void hkRefPtr<hknpPhysicsSystem>::setAndDontIncrementRefCount(hknpPhysicsSystem *);
 template void hkArray<hknpBodyCinfo, hkContainerHeapAllocator>::setSize(int);
 template hkBool hkLocalArray<hknpShapeScalingUtil::ShapePair>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(const bhkPhysicsSystem *p) { p->bhkPhysicsSystem::GetRTTI(); }
+#endif
+#pragma inline_depth()

@@ -1,14 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AS3_IMEManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-namespace Scaleform { namespace GFx { class __declspec(dllexport) URLBuilder; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ASIMEManager; } }
-namespace Scaleform { namespace GFx { class __declspec(dllexport) IMEManagerBase; } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) URLBuilder; } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) IMEManager; } } }
+namespace Scaleform { namespace GFx { class __declspec(dllexport) IMEManagerBase; } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_gfx { class __declspec(dllexport) IMEEventEx; } } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class __declspec(dllexport) LoadQueueEntry; } } }
 
 #include "scaleform/gfx/as3/abc/as3_abc_type.h"
 #include "scaleform/gfx/as3/as3_movieroot.h"
+#include "scaleform/gfx/as3/as3_object.h"
+#include "scaleform/gfx/as3/as3_value.h"
 #include "scaleform/gfx/as3/ime/as3_imemanager.h"
 #include "scaleform/gfx/as3/obj/gfx/as3_obj_gfx_imeeventex.h"
 #include "scaleform/gfx/gfx_asimemanager.h"
@@ -32,6 +34,7 @@ struct EmitConversion {
 template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
+template bool Scaleform::GFx::AS3::ASVM::ConstructInstance<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx>(Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_gfx::IMEEventEx> &, Scaleform::GFx::AS3::Object *, unsigned int, Scaleform::GFx::AS3::Value const *);
 template Scaleform::Ptr<Scaleform::GFx::ASIMEManager::IMEFuncHandler>::Ptr();
 template Scaleform::Ptr<Scaleform::GFx::AS3::IMEManager>::Ptr(Scaleform::GFx::AS3::IMEManager *);
 template Scaleform::Ptr<Scaleform::GFx::AS3::NotifyLoadInitC>::Ptr(Scaleform::GFx::AS3::NotifyLoadInitC &);

@@ -6,38 +6,6 @@
 #include "BSFixedString.h"
 #include <string.h>
 
-// @f4 0x1405679f0
-// BGSIdleMarker::BGSIdleMarker   bgsidlemarker.cpp:37
-namespace f4m_140567a00 {
-uint64_t TESBoundObject_ctor();
-uint64_t BGSKeywordForm_ctor(uint64_t);
-uint64_t TESModel_ctor(uint64_t);
-uint64_t BGSIdleCollection_ctor(uint64_t);
-
-extern unsigned char DAT_142cb4c78[];
-extern unsigned char DAT_142cb4fb8[];
-extern unsigned char DAT_142cb5000[];
-extern unsigned char DAT_142cb5028[];
-extern unsigned char DAT_142cb5088[];
-
-uint64_t BGSIdleMarker_ctor(uint64_t arg1)
-{
-    TESBoundObject_ctor();
-    BGSKeywordForm_ctor(arg1 + 0x68);
-    TESModel_ctor(arg1 + 0x88);
-    BGSIdleCollection_ctor(arg1 + 0xb8);
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x31;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cb4c78);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142cb4fb8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x70) = reinterpret_cast<uintptr_t>(DAT_142cb5000);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x88) = reinterpret_cast<uintptr_t>(DAT_142cb5028);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xb8) = reinterpret_cast<uintptr_t>(DAT_142cb5088);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xd8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xe0) = static_cast<uint64_t>(0);
-    return arg1;
-}
-}   // namespace f4m_140567a00
-
 // @f4 0x140567b30
 // BGSIdleMarker::Load   bgsidlemarker.cpp:73
 namespace f4m_140567b40 {

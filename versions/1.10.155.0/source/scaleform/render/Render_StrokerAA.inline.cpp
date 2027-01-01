@@ -4,6 +4,7 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) StrokeVert
 namespace Scaleform { namespace Render { class __declspec(dllexport) StrokerAA; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StrokePath; } }
 
+#include <new>
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_stroker.h"
 #include "scaleform/render/render_strokeraa.h"
@@ -24,3 +25,10 @@ template void Scaleform::Render::ArrayPaged<Scaleform::Render::StrokerAA::Triang
 template void Scaleform::Render::ArrayPaged<Scaleform::Render::StrokerAA::VertexType, 4, 16>::allocPage(unsigned __int64);
 template Scaleform::Render::StrokerAA::TriangleType * Scaleform::Render::ArrayPaged<Scaleform::Render::StrokerAA::TriangleType, 4, 16>::dataPtr();
 template Scaleform::Render::StrokerAA::VertexType * Scaleform::Render::ArrayPaged<Scaleform::Render::StrokerAA::VertexType, 4, 16>::dataPtr();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Render::StrokerAA::JoinParamType(); }
+void EmitCall2(void *p, float a0, float a1, unsigned int a2, unsigned int a3) { ::new (p) Scaleform::Render::StrokerAA::VertexType(a0, a1, a2, a3); }
+void EmitCall3(void *p) { ::new (p) Scaleform::Render::StrokerAA::WidthsType(); }
+#pragma inline_depth()

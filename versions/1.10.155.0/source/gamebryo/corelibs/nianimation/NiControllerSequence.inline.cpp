@@ -12,6 +12,7 @@ class __declspec(dllexport) BSTreadTransfInterpolator;
 class __declspec(dllexport) BSAnimNote;
 class __declspec(dllexport) NiInterpController;
 
+#include <new>
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/bsanimnote.h"
 #include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
@@ -151,3 +152,10 @@ template struct Emit<void (NiControllerSequence::IDTag::*)(const BSFixedString &
 template struct Emit<void (NiControllerSequence::IDTag::*)(const BSFixedString &), &NiControllerSequence::IDTag::SetInterpolatorID>;
 template struct Emit<void (NiControllerSequence::IDTag::*)(const BSFixedString &), &NiControllerSequence::IDTag::SetPropertyType>;
 template NiInterpolator * NiPointer<NiInterpolator>::getPtr() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const NiControllerSequence::IDTag & a0) { ::new (p) NiControllerSequence::IDTag(a0); }
+void EmitCall2(void *p, const BSFixedString & a0, const BSFixedString & a1, const BSFixedString & a2, const BSFixedString & a3, const BSFixedString & a4) { ::new (p) NiControllerSequence::IDTag(a0, a1, a2, a3, a4); }
+void EmitCall3(void *p) { ::new (p) NiControllerSequence::InterpArrayItem(); }
+#pragma inline_depth()

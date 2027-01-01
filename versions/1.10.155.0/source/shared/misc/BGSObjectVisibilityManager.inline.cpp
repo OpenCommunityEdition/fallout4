@@ -6,6 +6,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) Shape; }
 namespace CombatMathUtilities { class __declspec(dllexport) Sphere; }
 namespace CombatMathUtilities { class __declspec(dllexport) GenericShape; }
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsthashmap.h"
@@ -20,6 +21,7 @@ namespace CombatMathUtilities { class __declspec(dllexport) GenericShape; }
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/bgsobjectvisibilitymanager.h"
 #include "shared/misc/handletypes.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -154,3 +156,8 @@ template void BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPoint
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSObjectVisibilityManager::ObjectVisibilityData, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTTuple<CombatMathUtilities::Box, float>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const NiPoint3 & a0, const NiPoint3 & a1) { ::new (p) BGSObjectVisibilityManager::ObjectVisibilityData(a0, a1); }
+#pragma inline_depth()

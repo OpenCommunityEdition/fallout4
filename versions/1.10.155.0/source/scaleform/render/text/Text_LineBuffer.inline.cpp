@@ -7,6 +7,7 @@ namespace Scaleform { namespace Render { namespace Text { struct __declspec(dlle
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontHandle; } } }
 namespace Scaleform { namespace Render { struct __declspec(dllexport) GlyphParam; } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -44,6 +45,8 @@ template struct Emit<Scaleform::Render::Text::LineBuffer::ConstIterator & (Scale
 template Scaleform::Render::Point<float> const Scaleform::Render::Point<float>::operator-() const;
 template Scaleform::Render::Rect<float> & Scaleform::Render::Rect<float>::operator-=(Scaleform::Render::Point<float> const &);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::Clear();
+template struct Emit<int (*)(const Scaleform::Render::Text::LineBuffer::Line *, int), &Scaleform::Render::Text::LineBuffer::LineIndexComparator::Compare>;
+template struct Emit<int (*)(const Scaleform::Render::Text::LineBuffer::Line *, float), &Scaleform::Render::Text::LineBuffer::LineYOffsetComparator::Compare>;
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Construct(void *);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::Construct(void *, Scaleform::Render::Text::LineBuffer::Line *const &);
 template void Scaleform::ConstructorMov<Scaleform::Render::Text::LineBuffer::Line *>::ConstructArray(void *, unsigned __int64);
@@ -73,7 +76,16 @@ template struct Emit<bool (Scaleform::Render::Text::LineBuffer::GlyphIterator::*
 template struct Emit<bool (Scaleform::Render::Text::LineBuffer::GlyphEntry::*)() const, &Scaleform::Render::Text::LineBuffer::GlyphEntry::IsUnderline>;
 template struct Emit<bool (Scaleform::Render::Text::LineBuffer::GlyphIterator::*)() const, &Scaleform::Render::Text::LineBuffer::GlyphIterator::IsUnderline>;
 template struct Emit<bool (Scaleform::Render::Text::LineBuffer::GlyphEntry::*)() const, &Scaleform::Render::Text::LineBuffer::GlyphEntry::IsWordWrapSeparator>;
+template struct Emit<int (*)(const Scaleform::Render::Text::LineBuffer::Line *, int), &Scaleform::Render::Text::LineBuffer::LineIndexComparator::Less>;
+template struct Emit<int (*)(const Scaleform::Render::Text::LineBuffer::Line *, float), &Scaleform::Render::Text::LineBuffer::LineYOffsetComparator::Less>;
 template void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>>::RemoveMultipleAt(unsigned __int64, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::Reserve(void const *, unsigned __int64);
 template void Scaleform::ArrayData<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::Resize(unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::Render::Text::LineBuffer::Line *, Scaleform::AllocatorLH<Scaleform::Render::Text::LineBuffer::Line *, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const Scaleform::Render::Text::LineBuffer & a0, unsigned int a1, float a2) { ::new (p) Scaleform::Render::Text::LineBuffer::ConstIterator(a0, a1, a2); }
+void EmitCall2(void *p, void * a0, unsigned int a1, Scaleform::Render::Text::LineBuffer::FormatDataEntry * a2, const Scaleform::Render::Text::Highlighter & a3, unsigned __int64 a4) { ::new (p) Scaleform::Render::Text::LineBuffer::GlyphIterator(a0, a1, a2, a3, a4); }
+void EmitCall3(void *p) { ::new (p) Scaleform::Render::Text::LineBuffer::Iterator(); }
+#pragma inline_depth()

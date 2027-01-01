@@ -2,45 +2,6 @@
 #include <string.h>
 #include <intrin.h>
 
-// @f4 0x1422e49b0
-// Scaleform::GFx::FontMap::MapEntry::MapEntry   gfx_loader.h:920
-namespace f4m_1422e49c0 {
-namespace Scaleform {
-
-class String {
-public:
-    String(const String& src);
-
-    void* pData;
-};
-
-namespace GFx {
-
-class FontMap {
-public:
-    enum MapFontFlags {
-        MFF_Original = 0x0010,
-        MFF_NoAutoFit = 0x0020
-    };
-
-    class MapEntry {
-    public:
-        MapEntry(const String& name, MapFontFlags flags, float scaleFactor);
-
-        String Name;
-        float ScaleFactor;
-        MapFontFlags Flags;
-    };
-};
-
-// src: PC_PDB_2019 0x1422e49c0
-FontMap::MapEntry::MapEntry(const String& name, MapFontFlags flags, float scaleFactor)
-    : Name(name), ScaleFactor(scaleFactor), Flags(flags) {}
-
-} // namespace GFx
-} // namespace Scaleform
-}   // namespace f4m_1422e49c0
-
 // @f4 0x1422e4b20
 // Scaleform::GFx::FontMap::~FontMap   gfx_fontmap.cpp:40
 namespace f4m_1422e4b30 {

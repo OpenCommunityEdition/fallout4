@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for GFx_ResourceHandle.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace Scaleform { namespace GFx { struct __declspec(dllexport) ResourceBindData; } }
+
 #include "scaleform/gfx/gfx_resourcehandle.h"
 #include "scaleform/kernel/sf_allocator.h"
 

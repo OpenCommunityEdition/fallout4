@@ -5,6 +5,7 @@ class __declspec(dllexport) IOManager;
 class __declspec(dllexport) IOTask;
 class __declspec(dllexport) BSTaskThread;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bstarray.h"
@@ -19,6 +20,13 @@ class __declspec(dllexport) BSTaskThread;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSSwap<IOTask *>(IOTask *&, IOTask *&);
 template void BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *const &);
@@ -79,6 +87,7 @@ template unsigned int BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArray
 template unsigned int BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<IOManager::DBEntry, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<unsigned int (*)(unsigned char, unsigned int), &BSMIN>;
 template void BSTArray<BSTEventSink<BSTaskManagerTaskCycleComleteEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<BSTaskManagerWaitAction> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTLocklessQueue::PtrMultiProdCons<IOTask, 512, 1>::Clear();

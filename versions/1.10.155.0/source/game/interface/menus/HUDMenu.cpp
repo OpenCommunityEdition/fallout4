@@ -11,6 +11,7 @@
 #include "bsmain/xinisetting.h"
 #include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/imenu.h"
+#include "bsmenu/uidefs.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/countdowntimer.h"
@@ -26,9 +27,16 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/ai/actorvalueowner.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/tesrace.h"
+#ifdef BETAVERSION
+#include "scaleform/gfx/gfx_player.h"
+#endif
 
+extern SettingT<INISettingCollection> fPowerArmorCriticalDamagePercent;
+namespace PowerArmorHUDUtils { extern PowerArmorHUDUtils::PowerAmorHUDStatus powerArmorHUDStatusA[6]; }
 extern SettingT<INIPrefSettingCollection> iHUDColorR;
 extern SettingT<INIPrefSettingCollection> iHUDColorG;
 extern SettingT<INIPrefSettingCollection> iHUDColorB;
@@ -48,12 +56,19 @@ namespace PreloadPowerArmor { namespace { BSTEventSource<Event> &QEventSource();
 namespace ExitPowerArmor { namespace { BSTEventSource<Event> &QEventSource(); } }
 extern NiPointer<PlayerCharacter> pPlayer;
 namespace PowerArmor { TESRace *GetPowerArmorRace(); }
+#undef BS_FILE
+#define BS_FILE "Interface\\Menus\\HUDMenu.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 namespace HUDMode { const HUDModeType &QMovementDisabled(); }
 namespace SendHUDMessage { void PushHudMode(const HUDModeType &); }
 namespace SendHUDMessage { void PopHudMode(const HUDModeType &); }
 extern SettingT<INIPrefSettingCollection> fHUDOpacity;
 extern SettingT<GameSettingCollection> sPANoPowerExitPrompt;
+
+#ifdef BETAVERSION
+namespace nsHUDModes { const HUDModeInitParams &QDefaultModesA(); }
+extern SettingT<INISettingCollection> bShowAAAAPattern;
+#endif
 
 SettingT<INISettingCollection> sPowerArmorGeometryNif("sPowerArmorGeometryNif:Interface", "Interface/Objects/PADashDials01.nif");
 SettingT<INISettingCollection> fUIPowerArmorGeometry_TranslateX("fUIPowerArmorGeometry_TranslateX:Interface", 0.0f);
@@ -272,6 +287,28 @@ BSEventNotifyControl MainStatusHandler::ProcessEvent(const MainStatus::StageEven
     return Continue;
 }
 
+void UpdateModStatusIndicator() {
+    for (unsigned int i = 0; i < 6; ++i) {
+        float flampOld = pPlayer->GetActorValue(*powerArmorHUDStatusA[i].pActorValue);
+        bool bvalidHealth = flampOld >= 0.0f && flampOld <= 100.0f;
+        float flamp = 0.0f;
+        float fcolor = 0.0f;
+        float fcolorOld = 0.0f;
+        float flimbHealthValue = 0.0f;
+        if (bvalidHealth) {
+            if (flampOld > 0.0f) {
+                flamp = 1.0f;
+                if (flampOld < fPowerArmorCriticalDamagePercent.uValue.f)
+                    fcolorOld = 1.0f;
+            }
+        }
+        PowerArmorGeometry::QInstance().GetGraphVariable(*powerArmorHUDStatusA[i].pLamp, fcolor);
+        PowerArmorGeometry::QInstance().GetGraphVariable(*powerArmorHUDStatusA[i].pColor, flimbHealthValue);
+        PowerArmorGeometry::QInstance().SetGraphVariable(*powerArmorHUDStatusA[i].pLamp, flamp);
+        PowerArmorGeometry::QInstance().SetGraphVariable(*powerArmorHUDStatusA[i].pColor, fcolorOld);
+    }
+}
+
 void ResetModEquippedState() {}
 
 }  // namespace PowerArmorHUDUtils
@@ -286,7 +323,7 @@ bool PowerArmorGeometry::GetPowerArmorShouldBeVisible() const {
 }
 
 void HUDMenu::AdvanceMovie(float afTimeDelta, unsigned __int64 auiTime) {
-    AutoMemContext memContext(MC_UI_SCALEFORM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SCALEFORM, true, BS_FILE, 869);
     UpdateHUD();
     IMenu::AdvanceMovie(afTimeDelta, auiTime);
 }
@@ -409,6 +446,13 @@ BSEventNotifyControl PowerArmorGeometry::ProcessEvent(const PreloadPowerArmor::E
     return Continue;
 }
 
+Interface3D::Renderer *PowerArmorGeometry::GetRenderer(const BSFixedString &astrName) {
+    Interface3D::Renderer *retVal = Interface3D::Renderer::GetByName(astrName);
+    if (!retVal)
+        return Interface3D::Renderer::Create(astrName,
+            static_cast<UI_DEPTH_PRIORITY>(static_cast<unsigned int>(reinterpret_cast<unsigned __int64>(retVal)) + 6), 0.0f, false);
+}
+
 HUDPowerArmorLowBatterWarningText::~HUDPowerArmorLowBatterWarningText() {
     if (&BSTGlobalEvent::EventSource<PowerArmorLightData>::QInstance())
         BSTGlobalEvent::EventSource<PowerArmorLightData>::QInstance().UnregisterSink(this);
@@ -432,3 +476,12 @@ BSEventNotifyControl HUDPowerArmorLowBatterWarningText::ProcessEvent(const Power
     bShown = arPowerArmorLightData.LightOn;
     return Continue;
 }
+
+#ifdef BETAVERSION
+HUDDebugWidget::HUDDebugWidget(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName) : HUDComponentBase(arFlashObject,
+                               apMemberName, nsHUDModes::QDefaultModesA()) {}
+
+bool HUDDebugWidget::CanBeVisible() const {
+    return bShowAAAAPattern.Bool();
+}
+#endif

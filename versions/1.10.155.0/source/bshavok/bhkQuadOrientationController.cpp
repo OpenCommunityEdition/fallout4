@@ -1,3 +1,4 @@
+#include <xmmintrin.h>
 #include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkquadorientationcontroller.h"
 #include "bsmain/xinisetting.h"
@@ -10,6 +11,19 @@ SettingT<INISettingCollection> bUseCastFromOffset("bUseCastFromOffset:Havok", tr
 }  // namespace
 
 bhkQuadOrientationController::~bhkQuadOrientationController() {}
+
+bool bhkQuadOrientationController::IsContactPointTooHighImpl(bhkCharacterController &arCharCon, float afStepHeightAdjust, float afHitz,
+    int aiClosestIdx, bool &arbStairMaterialOnly) {
+    float fheightC = afHitz - SupportQueryPosA_WS[aiClosestIdx].m_quad.m128_f32[2] + arCharCon.QStepHeight();
+    bool bResult = false;
+    if (fheightC > 0.0f) {
+        if (fheightC > afStepHeightAdjust)
+            bResult = true;
+        else
+            arbStairMaterialOnly = true;
+    }
+    return bResult;
+}
 
 bool bhkQuadOrientationController::IsReleasableImpl() {
     return true;

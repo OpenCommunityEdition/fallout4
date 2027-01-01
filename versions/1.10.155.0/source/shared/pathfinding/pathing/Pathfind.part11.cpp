@@ -543,68 +543,6 @@ bool Pathing::GetAllLoadedNavmeshes(BSTScrapHashMap<unsigned int, BSTSmartPointe
 }
 }   // namespace f4m_1407683a0
 
-// @f4 0x140768560
-// Pathing::MakePathingLocation   pathfind.cpp:1727
-namespace f4m_140768570 {
-// Reference-counted object: virtual release at vtable slot 0, count at +8.
-struct RefCounted {
-    virtual void DeleteThis(int aFree);
-    long refCount;
-};
-
-// Values handed back to the caller.
-struct Settings {
-    float minX;
-    float minY;
-    float minZ;
-    void* p10;
-    void* p18;
-    RefCounted* owner;
-    uint16_t formId;
-    uint8_t flags;
-    uint8_t pad2b;
-};
-
-// Source block copied into the settings.
-struct OriginBlock {
-    float x;
-    float y;
-    float z;
-};
-
-struct OwnerClass {
-    uint8_t pad00[0xd0];
-    OriginBlock origin;
-    uint8_t pad0dc[0x300 - 0xdc];
-    void* p300;
-};
-
-Settings* BSPathingLocation_ctor(Settings* self);
-Settings* BSPathingLocation_ctor_2(Settings* self, OriginBlock* origin, RefCounted** owner);
-Settings* BSPathingLocation_op_assign(Settings* self, const Settings* source);
-void BSPathingLocation_dtor(Settings* self);
-bool Actor_GetCachedPathingLocation(OwnerClass* owner, Settings* settings);
-void Pathing_GetPathingCell(void* a1, OwnerClass* owner, RefCounted** out);
-
-Settings* Pathing_MakePathingLocation(void* a1, Settings* settings, OwnerClass* owner)
-{
-    BSPathingLocation_ctor(settings);
-    if (!Actor_GetCachedPathingLocation(owner, settings)) {
-        RefCounted* found = 0;
-        Pathing_GetPathingCell(a1, owner, &found);
-        {
-            Settings built;
-            BSPathingLocation_op_assign(settings, BSPathingLocation_ctor_2(&built, &owner->origin, &found));
-            BSPathingLocation_dtor(&built);
-        }
-        RefCounted* keep = found;
-        if (keep && _InterlockedDecrement(&keep->refCount) == 0)
-            keep->DeleteThis(1);
-    }
-    return settings;
-}
-}   // namespace f4m_140768570
-
 // @f4 0x140768610
 // Pathing::MakePathingLocation   pathfind.cpp:1745
 namespace f4m_140768620 {
@@ -802,18 +740,6 @@ extern "C" void Pathing_GetPotentialNavMeshInfoForActorLocation(void* a, Cls_140
     NavMeshInfoMap_FindNavMeshInfoForCell(mgr, rbx);
 }
 }   // namespace f4m_140768a90
-
-// @f4 0x140768b10
-// Pathing::FindClosestPointOnNavmesh   pathfind.cpp:941
-namespace f4m_140768b20 {
-extern unsigned __int64 DAT_1458ceb18;
-void Pathing_FindClosestPointOnNavmesh(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void Pathing_FindClosestPointOnNavmesh_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	Pathing_FindClosestPointOnNavmesh(auiArg0, auiArg1, auiArg2, DAT_1458ceb18 + 8, auiArg3);
-}
-}   // namespace f4m_140768b20
 
 // @f4 0x140768e60
 // Pathing::FindClosePoint   pathfind.cpp:104
@@ -1047,55 +973,6 @@ void* Pathing_FindClosestReachableLocation(void* apThis, void* aStartLocation, v
 }
 }   // namespace f4m_140769bc0
 
-// @f4 0x14076acc0
-// Pathing::ComputeTeleportDoorPathLength   pathfind.cpp:407
-namespace f4m_14076acd0 {
-struct PathSearch;
-struct PathActor;
-struct PathFilter;
-
-struct Point3
-{
-    float x, y, z;
-};
-
-struct PathArray
-{
-    void* entries;
-    uint32_t capacity;
-    uint32_t allocationFlags;
-    uint32_t count;
-};
-
-struct PathResult
-{
-    PathArray nodes;
-    PathArray segments;
-    Point3 start;
-    Point3 end;
-    bool complete;
-};
-
-void TeleportPath_ctor(PathResult* result);
-void TeleportPath_dtor(PathResult* result);
-float TeleportPath_ComputeLength(const PathResult* result);
-bool Pathing_BuildTeleportDoorPath(PathSearch* search, PathActor* actor, const Point3* destination,
-                   PathResult* result, uint32_t options, float range,
-                   const PathFilter* filter, uint32_t searchFlags);
-
-float Pathing_ComputeTeleportDoorPathLength(PathSearch* search, PathActor* actor, const Point3* destination,
-                   float range, const PathFilter* filter, uint32_t searchFlags)
-{
-    PathResult path;
-    TeleportPath_ctor(&path);
-    const bool found = Pathing_BuildTeleportDoorPath(search, actor, destination, &path, 0, range,
-                                     filter, searchFlags);
-    const float length = found ? TeleportPath_ComputeLength(&path) : FLT_MAX;
-    TeleportPath_dtor(&path);
-    return length;
-}
-}   // namespace f4m_14076acd0
-
 // @f4 0x14076ad70
 // Pathing::BuildLowStraightLinePath   pathfind.cpp:531
 namespace f4m_14076ad80 {
@@ -1203,75 +1080,6 @@ unsigned char Pathing_GetNavMeshZForLocation(unsigned __int64 auiArg0, unsigned 
 	return (unsigned char)v1;
 }
 }   // namespace f4m_14076b890
-
-// @f4 0x14076b9f0
-// Pathing::FindPotentialNavmeshesForLocation   pathfind.cpp:1338
-namespace f4m_14076ba00 {
-void FindNavmeshesForLocation(void* unk1, float unk2, void* unk3, void* unk4);
-void FindNavmeshesForLocation_2(void* unk1, float unk2, void* unk3, void* unk4);
-void FindNavmeshesForLocation_3(void* unk1, float unk2, void* unk3, void* unk4);
-
-// src: RTTI .?AVPathing@@; slots 3, 4 and 10 of its vtable forward their arguments to free helpers with a null last
-// argument. Their real names are not known yet.
-class Pathing {
-public:
-    virtual void Pathing_FindPotentialNavmeshesForLocation(void* unk1, float unk2, void* unk3);  // vtable slot 3
-    virtual void Pathing_FindPotentialNavmeshesForLocation_2(void* unk1, float unk2, void* unk3);  // vtable slot 4
-    virtual void Pathing_FindPotentialNavmeshesForLocation_3(void* unk1, float unk2, void* unk3);  // vtable slot 10
-};
-
-// Forwards to the slot 4 helper.
-void Pathing::Pathing_FindPotentialNavmeshesForLocation_2(void* unk1, float unk2, void* unk3)
-{
-    FindNavmeshesForLocation_2(unk1, unk2, unk3, NULL);
-}
-}   // namespace f4m_14076ba00
-
-// @f4 0x14076ba10
-// Pathing::FindPotentialNavmeshesForLocation   pathfind.cpp:1348
-namespace f4m_14076ba20 {
-void FindNavmeshesForLocation(void* unk1, float unk2, void* unk3, void* unk4);
-void FindNavmeshesForLocation_2(void* unk1, float unk2, void* unk3, void* unk4);
-void FindNavmeshesForLocation_3(void* unk1, float unk2, void* unk3, void* unk4);
-
-// src: RTTI .?AVPathing@@; slots 3, 4 and 10 of its vtable forward their arguments to free helpers with a null last
-// argument. Their real names are not known yet.
-class Pathing {
-public:
-    virtual void Pathing_FindPotentialNavmeshesForLocation(void* unk1, float unk2, void* unk3);  // vtable slot 3
-    virtual void Pathing_FindPotentialNavmeshesForLocation_2(void* unk1, float unk2, void* unk3);  // vtable slot 4
-    virtual void Pathing_FindPotentialNavmeshesForLocation_3(void* unk1, float unk2, void* unk3);  // vtable slot 10
-};
-
-// Forwards to the slot 10 helper.
-void Pathing::Pathing_FindPotentialNavmeshesForLocation_3(void* unk1, float unk2, void* unk3)
-{
-    FindNavmeshesForLocation(unk1, unk2, unk3, NULL);
-}
-}   // namespace f4m_14076ba20
-
-// @f4 0x14076ba30
-// Pathing::FindPotentialNavmeshesForLocation   pathfind.cpp:1358
-namespace f4m_14076ba40 {
-void FindNavmeshesForLocation(void* unk1, float unk2, void* unk3, void* unk4);
-void FindNavmeshesForLocation_2(void* unk1, float unk2, void* unk3, void* unk4);
-void FindNavmeshesForLocation_3(void* unk1, float unk2, void* unk3, void* unk4);
-
-// src: RTTI .?AVPathing@@; slots 3, 4 and 10 of its vtable forward their arguments to free helpers with a null last
-// argument. Their real names are not known yet.
-class Pathing {
-public:
-    virtual void Pathing_FindPotentialNavmeshesForLocation(void* unk1, float unk2, void* unk3);  // vtable slot 3
-    virtual void Pathing_FindPotentialNavmeshesForLocation_2(void* unk1, float unk2, void* unk3);  // vtable slot 4
-    virtual void Pathing_FindPotentialNavmeshesForLocation_3(void* unk1, float unk2, void* unk3);  // vtable slot 10
-};
-
-// Forwards to the slot 3 helper.
-void Pathing::Pathing_FindPotentialNavmeshesForLocation(void* unk1, float unk2, void* unk3)
-{
-    FindNavmeshesForLocation_3(unk1, unk2, unk3, NULL);
-}
-}   // namespace f4m_14076ba40
 
 // @f4 0x14076ba50
 // Pathing::FindConnectedNavmeshesForLocation   pathfind.cpp:1368
@@ -1668,104 +1476,6 @@ bool Pathing_CheckNavmeshesConnected(void* aThis, const BSNavmeshInfo* apNavmesh
 }
 }   // namespace f4m_14076bed0
 
-// @f4 0x14076c060
-// Pathing::GetPathingCell   pathfind.cpp:1974
-namespace f4m_14076c070 {
-// Pathing_GetPathingCell: 186 bytes.
-// Real name (PC_PDB_2019): Pathing::GetPathingCell
-// Declaration: bool Pathing::GetPathingCell(TESObjectREFR const* apRef, BSTSmartPointer<BSPathingCell,BSTSmartPointerIntrusiveRefCount>& aspRetCell)
-// Decorated: ?GetPathingCell@Pathing@@QEAA_NPEBVTESObjectREFR@@AEAV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@@Z
-// Locals: newCellInfo
-// Original source file: Shared/Pathfinding/Pathing/Pathfind.cpp
-// Tag it: // src: PC_PDB_2019 0x14076c070   (pack.json "pdb" has the layouts of the classes involved)
-// Read it with `python3 f4check.py --disasm 0x14076c070` (from your own executable),
-// write it below, then check with `python3 f4check.py starter.cpp --pack .`
-
-
-// src: PC_PDB_2019 0x14076c070 (names, layouts and the callee names below)
-extern __declspec(thread) uint32_t etMemContextS;
-
-class MemoryContextScope
-{
-public:
-    MemoryContextScope(uint32_t auiContext) : uiSaved(etMemContextS) { etMemContextS = auiContext; }
-    ~MemoryContextScope() { etMemContextS = uiSaved; }
-
-    uint32_t uiSaved;
-};
-
-class TESWorldSpace
-{
-public:
-    static int GetKeyForWorldCoord(const NiPoint3& arPos) throw();
-
-    char pad0[0x14];
-    uint32_t formID;
-};
-
-class TESObjectCELL
-{
-public:
-    char pad0[0x14];
-    uint32_t formID;
-};
-
-class TESObjectREFR
-{
-public:
-    TESWorldSpace* GetWorldspace() throw();
-
-    char pad0[0xb8];
-    TESObjectCELL* parentCell;
-    char pad1[0xd0 - 0xc0];
-    NiPoint3 kPosition;
-};
-
-class BSPathingCell;
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager>
-class BSTSmartPointer
-{
-public:
-    T* pObject;
-};
-
-struct PathingCellInfo
-{
-    PathingCellInfo() : uiWorldSpaceID(0), iCellKey(0) {}
-
-    uint32_t uiWorldSpaceID;
-    int iCellKey;
-};
-
-class Pathing
-{
-public:
-    bool GetPathingCell(const PathingCellInfo& arInfo, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell) throw();
-    bool GetPathingCell(const TESObjectREFR* apRef, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell) throw();
-};
-
-bool Pathing::GetPathingCell(const TESObjectREFR* apRef, BSTSmartPointer<BSPathingCell, BSTSmartPointerIntrusiveRefCount>& aspRetCell)
-{
-    MemoryContextScope kScope(0x47);
-    PathingCellInfo kInfo;
-    uint32_t uiWorldSpaceID = 0;
-    if (const_cast<TESObjectREFR*>(apRef)->GetWorldspace())
-        uiWorldSpaceID = const_cast<TESObjectREFR*>(apRef)->GetWorldspace()->formID;
-    kInfo.uiWorldSpaceID = uiWorldSpaceID;
-    bool bResult = false;
-    if (uiWorldSpaceID) {
-        kInfo.iCellKey = TESWorldSpace::GetKeyForWorldCoord(const_cast<TESObjectREFR*>(apRef)->kPosition);
-        bResult = GetPathingCell(kInfo, aspRetCell);
-    } else if (const_cast<TESObjectREFR*>(apRef)->parentCell) {
-        kInfo.iCellKey = const_cast<TESObjectREFR*>(apRef)->parentCell->formID;
-        bResult = GetPathingCell(kInfo, aspRetCell);
-    }
-    return bResult;
-}
-}   // namespace f4m_14076c070
-
 // @f4 0x14076c120
 // Pathing::GetPathingCell   pathfind.cpp:2008
 namespace f4m_14076c130 {
@@ -1863,42 +1573,6 @@ bool Pathing::GetPathingCell(TESObjectCELL* apCell, BSTSmartPointer<BSPathingCel
 	return false;
 }
 }   // namespace f4m_14076c130
-
-// @f4 0x14076c210
-// Pathing::GetPathingCell   pathfind.cpp:2036
-namespace f4m_14076c220 {
-struct Local18;
-struct Arg2;
-
-struct Local18
-{
-	unsigned int u0;
-	unsigned int u4;
-};
-
-struct Arg2
-{
-	char pad00[0x14];
-	unsigned int u14;
-};
-
-extern __declspec(thread) unsigned int etMemContextS;
-unsigned int TESWorldSpace_GetKeyForWorldCoord(unsigned __int64);
-void Pathing_GetPathingCell_4(unsigned __int64, void*, unsigned __int64);
-
-void Pathing_GetPathingCell_6(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
-{
-	Local18 kLocal18;
-	kLocal18.u4 = 0;
-	unsigned int v0 = etMemContextS;
-	etMemContextS = 0x47;
-	kLocal18.u0 = apArg2->u14;
-	unsigned int r0 = TESWorldSpace_GetKeyForWorldCoord(auiArg1);
-	kLocal18.u4 = (unsigned int)r0;
-	Pathing_GetPathingCell_4(auiArg0, &kLocal18, auiArg3);
-	etMemContextS = v0;
-}
-}   // namespace f4m_14076c220
 
 // @f4 0x14076c2a0
 // Pathing::GetPathingCell   pathfind.cpp:2054
@@ -2057,34 +1731,6 @@ void Pathing_MakePathingSpace(void* unused, uint32_t formId, RefCountedPtr* targ
     }
 }
 }   // namespace f4m_14076c780
-
-// @f4 0x14076c830
-// Pathing::GetCell   pathfind.cpp:1916
-namespace f4m_14076c840 {
-extern void* PathingCell_GetCell(void* reference);
-
-// src: REASONED resolves the referenced form when present.
-void* ResolveOptionalFormReferenceAt0(const void*, void* const* fields) {
-    if (fields[0]) {
-        return PathingCell_GetCell(fields[0]);
-    }
-    return nullptr;
-}
-}   // namespace f4m_14076c840
-
-// @f4 0x14076c850
-// Pathing::GetWorldSpace   pathfind.cpp:1926
-namespace f4m_14076c860 {
-extern void* PathingCell_GetWorldSpace(void* reference);
-
-// src: REASONED resolves the referenced form when present.
-void* ResolveOptionalTaggedFormReferenceAt0(const void*, void* const* fields) {
-    if (fields[0]) {
-        return PathingCell_GetWorldSpace(fields[0]);
-    }
-    return nullptr;
-}
-}   // namespace f4m_14076c860
 
 // @f4 0x14076c940
 // Pathing::GetPathingDoorFromCollision   pathfind.cpp:2302
@@ -2267,67 +1913,6 @@ bool Pathing_FindClosestLocationForSphere(void* a1, void* pArg, float f3, float 
     return result;
 }
 }   // namespace f4m_14076ca50
-
-// @f4 0x14076cae0
-// Pathing::AddAvoidNodesForActorFunctor::AddAvoidNodesForActorFunctor   pathfind.cpp:2501
-namespace f4m_14076caf0 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    uint8_t pad0[0xd0];
-    int md0; // +0xd0
-    int md4; // +0xd4
-    int md8; // +0xd8
-    uint8_t paddc[0x4c];
-    unsigned char m128; // +0x128
-};
-
-struct Object2
-{
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    float m20; // +0x20
-    float m24; // +0x24
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual float vf11(void*, Object*);
-};
-
-
-void* Pathing_AddAvoidNodesForActorFunctor_ctor(Object2* apArg1, void* apArg2, Object* apArg3, float apArg4)
-{
-    apArg1->m0 = apArg3->md0;
-    apArg1->m4 = apArg3->md4;
-    apArg1->m8 = apArg3->md8;
-    (&apArg1->m10)[0] = apArg2;
-    apArg1->m18 = apArg3;
-    Object3* sub = (Object3*)&apArg3->m128;
-    float result = sub->vf11(apArg2, apArg3);
-    apArg1->m24 = apArg4;
-    apArg1->m20 = result;
-    return apArg1;
-}
-}   // namespace f4m_14076caf0
 
 // @f4 0x14076ced0
 // `anonymous namespace'::CheckNavmeshesConnectedRecursive   pathfind.cpp:1478
@@ -4536,39 +4121,6 @@ void* Pathing_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140774230
 
-// @f4 0x142a652b0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a652c0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a652c0
-
-// @f4 0x142a652e0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a652f0 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a652f0
-
 // @f4 0x142a65320
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142a65330 {
@@ -4607,36 +4159,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142a65350
-
-// @f4 0x142bbdf50
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bbdf60 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bbdf60() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bbdf60
 
 // @f4 0x142bbdfe0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

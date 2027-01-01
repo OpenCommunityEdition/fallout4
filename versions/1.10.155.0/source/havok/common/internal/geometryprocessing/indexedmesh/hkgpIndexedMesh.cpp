@@ -1,8 +1,13 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
+#include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
+#include "havok/common/internal/geometryprocessing/hkgeometryprocessing.h"
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.h"
 #include "havok/common/internal/geometryprocessing/indexedmesh/hkgpindexedmesh.local.h"
+#include "havok/common/internal/geometryprocessing/topology/hkgptopology.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/container/pointermap/hkpointermap.h"
 
 namespace hkgpIndexedMeshInternals {
 
@@ -26,7 +31,21 @@ void DefaultEdgeCollapseInterface::removeTriangle(hkgpIndexedMeshDefinitions::Tr
 RingCollector::RingCollector(hkArray<hkgpIndexedMeshDefinitions::Triangle *, hkContainerHeapAllocator> &arArray) : m_ring(arArray),
                              m_cardinality(0) {}
 
+bool RingCollector::operator()(const hkgpIndexedMeshDefinitions::Edge &arEdge) {
+    ++m_cardinality;
+    m_ring.pushBack(arEdge.triangle());
+    return true;
+}
+
+void RingCollector::appendTriangle(hkgpIndexedMeshDefinitions::Triangle *apTriangle) {
+    m_ring.pushBack(apTriangle);
+}
+
 }  // namespace hkgpIndexedMeshInternals
+
+hkgpIndexedMesh::hkgpIndexedMesh() {
+    hkgpIndexedMesh::reset();
+}
 
 void hkgpIndexedMesh::appendFromGeometry(const hkGeometry &arGeometry) {
     for (int i = 0; i < arGeometry.m_triangles.getSize(); ++i)

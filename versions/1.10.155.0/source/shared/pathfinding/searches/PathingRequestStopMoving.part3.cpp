@@ -29,38 +29,6 @@ uint64_t * PathingRequestStopMoving_ctor(uint64_t * __restrict self)
 }
 }   // namespace f4m_140798bc0
 
-// @f4 0x140798c00
-// PathingRequestStopMoving::GetType   pathingrequeststopmoving.cpp:33
-namespace f4m_140798c10 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestStopMoving_GetType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestStopMoving", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140798c10
-
-// @f4 0x140798c40
-// PathingRequestStopMoving::GetClassType   pathingrequeststopmoving.cpp:40
-namespace f4m_140798c50 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestStopMoving_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestStopMoving", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140798c50
-
 // @f4 0x140798f80
 // PathingRequestStopMoving::`scalar deleting destructor'
 namespace f4m_140798f90 {

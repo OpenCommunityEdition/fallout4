@@ -18,10 +18,7 @@
 "?UpdateInitState@MemoryManager@f4m_140a645d0@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z"
 },
 "4": {
-"??0BSFixedString@f4m_140a648d0@@QEAA@AEBV01@@Z": "??0BSFixedString@@QEAA@AEBV0@@Z",
-"??0BSFixedStringCS@f4m_140a648d0@@QEAA@PEBD@Z": "??0BSFixedStringCS@@QEAA@PEBD@Z",
 "??0HUDNotificationEvent@f4m_140a64710@@QEAA@AEBUBSFixedString@1@AEAVBGSQuestObjective@1@@Z": "??0HUDNotificationEvent@@QEAA@AEBVBSFixedString@@AEAVBGSQuestObjective@@@Z",
-"??0HUDNotificationEvent@f4m_140a648d0@@QEAA@AEBVMapMarkerData@1@AEBUXPChangeData@1@@Z": "??0HUDNotificationEvent@@QEAA@AEBVMapMarkerData@@AEBUXPChangeData@@@Z",
 "?BGSLocalizedString_QString@f4m_140a64710@@YAPEADPEBVBGSLocalizedString@1@@Z": "?QString@BGSLocalizedString@@QEBAPEBDXZ",
 "?BGSQuestInstanceText_ParseString@f4m_140a644c0@@YAXPEAX0H@Z": "?ParseString@BGSQuestInstanceText@@SAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBVTESQuest@@I@Z",
 "?BGSQuestInstanceText_ParseString@f4m_140a64710@@YAXPEAUBSStringT@1@PEAVTESQuest@1@I@Z": "?ParseString@BGSQuestInstanceText@@SAXAEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@PEBVTESQuest@@I@Z",
@@ -51,8 +48,6 @@
 "?DestroyNiPtrArray_142bca270@f4m_142bca270@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?ExperienceModelData_ctor@f4m_140a64380@@YAPEAXPEAUExperienceModelData@1@PEAUObject@1@@Z": "??0ExperienceModelData@@QEAA@AEBUXPChangeData@@@Z",
 "?GamePlayFormulas_GetRequiredExperiencePoints@f4m_140a64380@@YAMH@Z": "?GetRequiredExperiencePoints@GamePlayFormulas@@YAMI@Z",
-"?GetLocationName@MapMarkerData@f4m_140a648d0@@QEBAPEBDXZ": "?GetLocationName@MapMarkerData@@QEBAPEBDXZ",
-"?HUDCRC32_HDT_LOCATION_DISCOVERED@f4m_140a648d0@@3VBSFixedString@1@A": "?HDT_LOCATION_DISCOVERED@HUDCRC32@@2VBSFixedString@@B",
 "?HUDCRC32_HDT_OBJECTIVE_ADDED@f4m_140a64710@@3PEAUBSStringPoolEntry@1@EA": "?HDT_OBJECTIVE_ADDED@HUDCRC32@@2VBSFixedString@@B",
 "?HUDCRC32_HDT_OBJECTIVE_COMPLETED@f4m_140a64710@@3PEAUBSStringPoolEntry@1@EA": "?HDT_OBJECTIVE_COMPLETED@HUDCRC32@@2VBSFixedString@@B",
 "?HUDNotificationEvent_ctor@f4m_140a644c0@@YAPEAXPEAUHUDNotificationEvent@1@PEAXPEAUObject2@1@@Z": "??0HUDNotificationEvent@@QEAA@AEBVBSFixedString@@AEAVTESQuest@@@Z",
@@ -60,7 +55,6 @@
 "?MemoryManager_Deallocate@f4m_140a64710@@YAXPEAX0_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_140a644c0@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MemoryManager_UpdateInitState@f4m_140a64710@@YAXPEAXPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?QLength@BSFixedStringCS@f4m_140a648d0@@QEBAIXZ": "?QLength@BSFixedStringCS@@QEBAIXZ",
 "?atexit_f@f4m_142a7fca0@@YAHP6AXXZ@Z": "atexit",
 "?destroy_HandleEntries@f4m_142a7fca0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?init_HandleEntries@f4m_142a7fca0@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",

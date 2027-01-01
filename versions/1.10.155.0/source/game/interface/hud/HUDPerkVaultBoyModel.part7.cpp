@@ -276,30 +276,6 @@ void* HUDPerkVaultBoyModel_ProcessEvent(Obj_140a7b230* self, const Item_140a7b23
 }
 }   // namespace f4m_140a7b230
 
-// @f4 0x140a7e140
-// HUDPerkVaultBoyModel::`scalar deleting destructor'
-namespace f4m_140a7e150 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDPerkVaultBoyModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDPerkVaultBoyModel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDPerkVaultBoyModel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a7e150
-
 // @f4 0x142a804b0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a804c0 {

@@ -67,21 +67,5 @@
 "NiIntersector_GetIntersectionType": "?GetIntersectionType@NiIntersector@@QEBA?AW4IntersectionType@1@XZ",
 "NiIntersector_dtor": "??1NiIntersector@@UEAA@XZ",
 "NiPoint3_SaveBinary": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z"
-},
-"8": {
-"?NiBoundingVolume_LoadBinary@f4m_141becb20@@YA_KXZ": "?LoadBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",
-"?NiCapsuleBV_CalculateCapsule@f4m_141becb20@@YA_K_K@Z": "?CalculateCapsule@NiCapsuleBV@@IEAAXXZ",
-"?NiCapsuleBV_LoadBinary@f4m_141becb20@@YA_K_K0@Z": "?LoadBinary@NiCapsuleBV@@UEAAXAEAVNiStream@@@Z",
-"?NiCapsuleBV_Save@f4m_141becbb0@@YAXPEAUNiCapsuleBV@1@PEAUSaveWriter@1@@Z": "?SaveBinary@NiCapsuleBV@@UEAAXAEAVNiStream@@@Z",
-"?NiPoint3_LoadBinary@f4m_141becb20@@YA_K_K0@Z": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
-"NiBoundingVolume_SaveBinary": "?SaveBinary@NiBoundingVolume@@UEAAXAEAVNiStream@@@Z",
-"NiCapsuleCapsuleIntersector_ctor": "??0NiCapsuleCapsuleIntersector@@QEAA@AEBVNiCapsuleBV@@0MMMH@Z",
-"NiIntersector_Find": "?Find@NiIntersector@@UEAAXAEBVNiPoint3@@0@Z",
-"NiIntersector_GetContactNormal": "?GetContactNormal@NiIntersector@@QEBAAEBVNiPoint3@@XZ",
-"NiIntersector_GetContactPoint": "?GetContactPoint@NiIntersector@@QEBAAEBVNiPoint3@@XZ",
-"NiIntersector_GetContactTime": "?GetContactTime@NiIntersector@@QEBAMXZ",
-"NiIntersector_GetIntersectionType": "?GetIntersectionType@NiIntersector@@QEBA?AW4IntersectionType@1@XZ",
-"NiIntersector_dtor": "??1NiIntersector@@UEAA@XZ",
-"NiPoint3_SaveBinary": "?SaveBinary@NiPoint3@@QEBAXAEAVNiStream@@@Z"
 }
 }

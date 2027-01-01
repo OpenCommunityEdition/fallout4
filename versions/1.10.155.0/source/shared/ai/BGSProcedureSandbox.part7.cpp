@@ -10,49 +10,80 @@
 #include <string.h>
 #include "BSSpinLock.h"
 
-// @f4 0x1406f32e0
-// SandBoxTarget::LoadGame   bgsproceduresandbox.cpp:328
-namespace f4m_1406f32f0 {
-struct Object;
-
-struct Member4_Object
+// @f4 0x1406fc400
+// BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::~BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>
+namespace f4m_1406fc410 {
+// src: RTTI
+class IProcedureTreeExecState
 {
-	char data[0x4];
+public:
+    IProcedureTreeExecState() {}
+    virtual ~IProcedureTreeExecState();
+
+    void BGSTypedItem_dtor();
 };
 
-struct Member8_Object
+// Installs the class vtable (the body of an empty constructor or destructor).
+void IProcedureTreeExecState::BGSTypedItem_dtor()
 {
-	char data[0x4];
-};
-
-struct Memberc_Object
-{
-	char data[0x4];
-};
-
-struct Member10_Object
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x4];
-	Member4_Object k4;
-	Member8_Object k8;
-	Memberc_Object kc;
-	Member10_Object k10;
-};
-
-void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
-void BGSLoadGameBuffer_LoadFormID(unsigned __int64, Object*);
-
-void SandBoxTarget_LoadGame(Object* apThis, unsigned __int64 auiArg1)
-{
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k4, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k8, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
-	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kc, 4, 4);
-	BGSLoadGameBuffer_LoadFormID(auiArg1, apThis);
+    this->IProcedureTreeExecState::IProcedureTreeExecState();
 }
-}   // namespace f4m_1406f32f0
+}   // namespace f4m_1406fc410
+
+// @f4 0x1406fc8a0
+// BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::`scalar deleting destructor'
+namespace f4m_1406fc8b0 {
+// Heap singleton and its initialisation state.
+extern uint32_t DAT_1438cce00;
+extern uint8_t DAT_1438cc980;
+extern char DAT_142c49808;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* BGSTypedItem_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &DAT_142c49808;
+
+    if ((flags & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
+        }
+
+        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
+    }
+
+    return object;
+}
+}   // namespace f4m_1406fc8b0
+
+// @f4 0x1406fc9a0
+// BGSProcedureSandboxExecState::`scalar deleting destructor'
+namespace f4m_1406fc9b0 {
+extern int DAT_1438cce00;
+extern unsigned char DAT_1438cc980[];
+void BGSProcedureSandboxExecState_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BGSProcedureSandboxExecState_scalar_deleting_destructor(void* apArg1, int apArg2)
+{
+    BGSProcedureSandboxExecState_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (DAT_1438cce00 != 2)
+        {
+            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
+        }
+        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace f4m_1406fc9b0

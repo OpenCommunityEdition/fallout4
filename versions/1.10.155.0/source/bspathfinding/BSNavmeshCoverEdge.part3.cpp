@@ -761,16 +761,6 @@ Entry_1424fad80* GetVertex_f(char* object, uint16_t index)
 }
 }   // namespace f4m_1424fad80
 
-// @f4 0x1424fad90
-// BSMIN   bscoremath_win32.inl:562
-namespace f4m_1424fada0 {
-// The smaller of a 32-bit unsigned value and an 8-bit one.
-unsigned int BSMIN_f(unsigned int a_value, unsigned char a_limit)
-{
-	return a_value < a_limit ? a_value : a_limit;
-}
-}   // namespace f4m_1424fada0
-
 // @f4 0x1424fada0
 // BSNavmeshCoverEdge::QConnected   bsnavmeshcoveredge.h:80
 namespace f4m_1424fadb0 {

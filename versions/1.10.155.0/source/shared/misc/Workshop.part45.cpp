@@ -262,24 +262,6 @@ void Object_1401f8300::Workshop_ExtraData_FinishLoadGame()
 }
 }   // namespace f4m_1401f8300
 
-// @f4 0x1401f8340
-// Workshop::ExtraData::Revert   workshop.cpp:17392
-namespace f4m_1401f8350 {
-uint64_t ClearArray(uint64_t, uint8_t);
-uint64_t ClearArray_2(uint64_t, uint8_t);
-
-extern uint32_t BSUntypedPointerHandle_hNull;
-extern uint32_t Workshop_hLastWorkshop;
-
-uint64_t Workshop_ExtraData_Revert(uint64_t arg1)
-{
-    const uint32_t value1 = BSUntypedPointerHandle_hNull;
-    Workshop_hLastWorkshop = value1;
-    ClearArray((arg1 + 0x20), 1);
-    return ClearArray_2(arg1 + 0x38, 1);
-}
-}   // namespace f4m_1401f8350
-
 // @f4 0x1401f8380
 // Workshop::ExtraData::Load   workshop.cpp:17470
 namespace f4m_1401f8390 {
@@ -478,26 +460,6 @@ void ExtraData::InitItem(TESForm* item)
 }
 }   // namespace f4m_1401f84f0
 
-// @f4 0x1401f8930
-// Workshop::WorkshopMenuNode::Clear   workshop.cpp:7034
-namespace f4m_1401f8940 {
-uint64_t ClearArray_3(uint64_t, uint8_t);
-
-uint64_t Workshop_WorkshopMenuNode_Clear(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x44) = 0;
-    *reinterpret_cast<uint8_t*>(arg1 + 0x48) = static_cast<uint8_t>(0);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x20);
-    if (value6 <= 0) {
-        return static_cast<uint64_t>(0);
-    }
-    return ClearArray_3((arg1 + 16), 1);
-}
-}   // namespace f4m_1401f8940
-
 // @f4 0x1401f8960
 // Workshop::WorkshopMenuNode::AddFormList   workshop.cpp:7055
 namespace f4m_1401f8970 {
@@ -613,45 +575,6 @@ bool SearchNode::Workshop_WorkshopMenuNode_FindAndSetSelectedNode(uint16_t depth
     return Record(result);
 }
 }   // namespace f4m_1401f8b50
-
-// @f4 0x1401f8c10
-// Workshop::WorkshopMenuNode::FindLocation   workshop.cpp:7388
-namespace f4m_1401f8c20 {
-// A node of a tree whose children are kept in a BSTArray of node pointers.
-struct TreeNode {
-    void* unk00;
-    void* unk08;
-    BSTArrayHeapAllocator children;
-    BSTArrayBase childCount;
-    uint32_t unk24;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    uint32_t id;
-    uint16_t valueA;
-    uint16_t valueB;
-
-    TreeNode** GetChildren() const { return static_cast<TreeNode**>(children.data); }
-    bool Workshop_WorkshopMenuNode_FindLocation(uint32_t searchId, uint16_t* outA, uint16_t* outB);
-};
-
-// Searches this node and its subtree, depth first, for the node with the given id; when found, copies that node's
-// two values out and returns true.
-bool TreeNode::Workshop_WorkshopMenuNode_FindLocation(uint32_t searchId, uint16_t* outA, uint16_t* outB)
-{
-    bool found = false;
-    if (id == searchId) {
-        *outA = valueA;
-        *outB = valueB;
-        found = true;
-    } else {
-        for (uint16_t i = 0; !found && i < childCount.size; ++i) {
-            found = GetChildren()[i]->Workshop_WorkshopMenuNode_FindLocation(searchId, outA, outB);
-        }
-    }
-    return found;
-}
-}   // namespace f4m_1401f8c20
 
 // @f4 0x1401f8db0
 // Workshop::GetPathTextToWorkshopMenuNode   workshop.cpp:15006

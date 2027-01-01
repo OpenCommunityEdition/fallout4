@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorUsePotion.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorContextUsePotion;
+
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -29,6 +31,7 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/lipsynchanimdb.h"
 
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextUsePotion>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorUsePotion>();
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateContext<CombatBehaviorContextUsePotion, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehaviorUsePotion>();
@@ -53,6 +56,7 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::~CombatBehav
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Abort(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeCreateContextNode1<CombatBehaviorContextUsePotion, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorUsePotion>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::EnterContext(CombatBehaviorThread *, CombatBehaviorStack::ObjectPtr) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Exit(CombatBehaviorThread *) const;
@@ -72,5 +76,4 @@ template bool CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::Validat
 #ifdef BETAVERSION
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextUsePotion, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>>>(CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, NiPointer<CombatInventoryItem> const & (CombatBehaviorEquipContext::*)() const>> const &);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorUsePotion>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
-template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextUsePotion>::Enter(CombatBehaviorThread *) const;
 #endif

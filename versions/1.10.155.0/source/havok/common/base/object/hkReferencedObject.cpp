@@ -8,6 +8,12 @@ const hkClass *hkReferencedObject::getClassType() const {
     return 0;
 }
 
+void hkReferencedObject::deinitializeLock() {
+    if (hkSingleton<hkReferencedObjectLock>::s_instance)
+        hkSingleton<hkReferencedObjectLock>::s_instance->removeReference();
+    hkSingleton<hkReferencedObjectLock>::s_instance = 0;
+}
+
 void hkReferencedObject::setLockMode(hkReferencedObject::LockMode aeLockMode) {
     hkSingleton<hkReferencedObjectLock>::s_instance->m_lockMode = aeLockMode;
 }

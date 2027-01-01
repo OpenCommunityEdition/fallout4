@@ -3,7 +3,17 @@
 #include "bscore/bstarray.h"
 #include "bssystem/bsfixedstring.h"
 
+#ifdef BETAVERSION
+extern BSFixedString ProjectFileInfoRootPathSC;
+#endif
+
 namespace AnimationFileLookupSingleton {
+
+#ifdef BETAVERSION
+const BSFixedString &GetAnimationFileDataRelativePath() {
+    return ProjectFileInfoRootPathSC;
+}
+#endif
 
 bool GetProjectRootBehavior(const BSFixedString &arProject, BSFixedString &arRootBehavior) {
     return AnimationFileLookupSingletonHelper::QInstance().GetProjectRootBehavior(arProject, arRootBehavior);

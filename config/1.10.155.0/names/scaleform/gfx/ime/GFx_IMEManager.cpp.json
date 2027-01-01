@@ -20,10 +20,8 @@
 "?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@f4m_1422e3430@@QEBAXPEAV?$Matrix2x4@M@Render@34@@Z": "?GetWorldMatrix@DisplayObjectBase@GFx@Scaleform@@QEBAXPEAV?$Matrix2x4@M@Render@3@@Z"
 },
 "4": {
-"?ASIMEManager_IMEFuncHandler_scalar_deleting_destructor@f4m_1422e2c70@@YAPEAXPEAUObject@1@H@Z": "??_EIMEFuncHandler@ASIMEManager@GFx@Scaleform@@UEAAPEAXI@Z",
 "?AddRef@RefCountVImpl@Scaleform@f4m_1422e38b0@@QEAAXXZ": "?AddRef@RefCountImpl@Scaleform@@QEAAXXZ",
 "?DAT_142d274a0@Scaleform@f4m_1422e38b0@@3_KB": "??_7RefCountImplCore@Scaleform@@6B@",
-"?DAT_142d274e0@f4m_1422e2c70@@3PAEA": "??_7FunctionHandler@GFx@Scaleform@@6B@",
 "?DAT_142eb8ff8@GFx@Scaleform@f4m_1422e2880@@3PAPEBXA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142ee7fc8@Scaleform@f4m_1422e38b0@@3_KB": "??_7IMEFuncHandler@ASIMEManager@GFx@Scaleform@@6B@",
 "?DAT_142ee7fe0@GFx@Scaleform@f4m_1422e2880@@3PAPEBXA": "??_7IMEManagerBase@GFx@Scaleform@@6B@",
@@ -46,10 +44,8 @@
 "?Scaleform_HashSetBase_findIndexAlt@GFx@Scaleform@f4m_1422e38b0@@YA_JPEBUMovieManagerHash@123@AEBQEAVMovie@123@@Z": "??$findIndexAlt@PEAVMovie@GFx@Scaleform@@@?$HashSetBase@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@UNodeAltHashF@12@U?$AllocatorGH@PEAVMovie@GFx@Scaleform@@$01@2@V?$HashsetCachedNodeEntry@U?$HashNode@PEAVMovie@GFx@Scaleform@@V?$Ptr@VASIMEManager@GFx@Scaleform@@@3@V?$FixedSizeHash@PEAVMovie@GFx@Scaleform@@@3@@Scaleform@@UNodeHashF@12@@2@@Scaleform@@AEBA_JAEBQEAVMovie@GFx@1@@Z",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1422e2880@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@Scaleform@f4m_1422e38b0@@3PEAVMemoryHeap@12@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
-"?Scaleform_Memory_pGlobalHeap@f4m_1422e2c70@@3PEAUObject2@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_Memory_pGlobalHeap@f4m_1422e32a0@@3PEAUObject6@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "?Scaleform_RefCountImplCore_dtor@Scaleform@f4m_1422e2880@@YAXPEAX@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
-"?Scaleform_RefCountImplCore_dtor@f4m_1422e2c70@@YAXPEAUObject@1@H@Z": "??1RefCountImplCore@Scaleform@@UEAA@XZ",
 "?Scaleform_RefCountImpl_Release@RefCountVImpl@Scaleform@f4m_1422e2880@@QEAAXXZ": "?Release@RefCountImpl@Scaleform@@QEAAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1422e2f90@@YAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",
 "?Scaleform_RefCountNTSImpl_Release@f4m_1422e30a0@@YAXPEAX@Z": "?Release@RefCountNTSImpl@Scaleform@@QEBAXXZ",

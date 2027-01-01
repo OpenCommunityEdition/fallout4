@@ -9,6 +9,9 @@
 #include "game/ai/combat/combatcontroller.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 CombatBehaviorTreeNode::CombatBehaviorTreeNode() : pParent(0), pChildArray(0), uiChildCount(0) {}
 
@@ -124,6 +127,12 @@ void CombatBehaviorTreeWrapperNode::SaveGame(CombatBehaviorThread *apThread, BGS
 void CombatBehaviorTreeWrapperNode::LoadGame(CombatBehaviorThread *apThread, BGSLoadFormBuffer *apLoadGameBuffer) const {
     pNode->LoadGame(apThread, apLoadGameBuffer);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorTreeWrapperNode::DisplayDebugText(const CombatBehaviorThread *apThread, const CombatDebugText &arDebugText) const {
+    pNode->DisplayDebugText(apThread, arDebugText);
+}
+#endif
 
 bool CombatBehaviorTreeWrapperNode::Validate(const CombatBehaviorTreeNode *apNode) const {
     return pNode->Validate(apNode);

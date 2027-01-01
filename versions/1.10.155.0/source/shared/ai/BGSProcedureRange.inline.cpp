@@ -10,6 +10,7 @@ struct __declspec(dllexport) BSTObjectArenaScrapAlloc;
 class __declspec(dllexport) CFilter;
 class __declspec(dllexport) FindMatchingEdgeFunctorUseHandles;
 class __declspec(dllexport) IMovementParameters;
+class __declspec(dllexport) MovementParameters;
 class __declspec(dllexport) NiBound;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) NiPoint2;
@@ -23,13 +24,12 @@ class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkVector4f;
 struct __declspec(dllexport) hknpBodyId;
 struct __declspec(dllexport) hknpCollisionQuery;
+class __declspec(dllexport) hknpCollisionQueryCollector;
 struct __declspec(dllexport) hknpCollisionResult;
 struct __declspec(dllexport) hknpMaterialId;
 struct __declspec(dllexport) hknpQueryFilterData;
 struct __declspec(dllexport) hknpRayCastQuery;
-class __declspec(dllexport) MovementParameters;
 class __declspec(dllexport) hknpClosestHitCollector;
-class __declspec(dllexport) hknpCollisionQueryCollector;
 struct __declspec(dllexport) BSNavmeshWaypoint;
 class __declspec(dllexport) NiPoint3;
 class __declspec(dllexport) BGSProcedureRangeExecState;
@@ -72,20 +72,28 @@ class __declspec(dllexport) NiUpdateData;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) MemoryManager;
 class __declspec(dllexport) BGSProcedureTreeDebugInfoContext;
+class __declspec(dllexport) BSGeometryConstructor;
 class __declspec(dllexport) NiColorA;
 #endif
 
 #include <xmmintrin.h>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bscrc32.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -94,12 +102,18 @@ class __declspec(dllexport) NiColorA;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/memorymanager.h"
+#include "bscore/newoverloads.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkworld.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsscenegraph.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -124,14 +138,19 @@ class __declspec(dllexport) NiColorA;
 #include "bspathfinding/bspathmanager.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementstate.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementmessagenewpath.h"
 #include "bspathfinding/movementparameters.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/aitimer.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/playercharacter.h"
@@ -180,16 +199,18 @@ class __declspec(dllexport) NiColorA;
 #include "shared/ai/ipackagedata.h"
 #include "shared/ai/iprocedure.h"
 #include "shared/ai/iproceduretreeitem.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/handletypes.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bsstring.h"
-#include "bscore/memorymanager.h"
+#include "bscore/win32/bsstring_win32.h"
+#include "bsmain/bsgeometryconstructor.h"
 #include "bspathfinding/bsnavmeshrender.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
@@ -498,6 +519,12 @@ template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Sett
 template bool BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::Allocate(unsigned int, unsigned int) const;
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template struct Emit<unsigned int (*)(volatile unsigned int &), &BSAtomicDecrement>;
+template struct Emit<unsigned int (*)(volatile unsigned int &), &BSAtomicIncrement>;
+template struct Emit<int (*)(int, int), &BSMIN>;
+template struct Emit<unsigned int (*)(unsigned int, unsigned int), &BSMIN>;
+template struct Emit<int (*)(void *, unsigned __int64, const void *, unsigned __int64), &BSmemmove>;
+template struct Emit<int (*)(const char *, const char *), &BSstricmp>;
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo *>>>::Begin() const;
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *>>>::Begin();
 template BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *, BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo *>>>::Begin() const;
@@ -558,6 +585,7 @@ template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 
 template bool BGSProcedureTyped<BGSProcedureBase, kProcedureRangeParamTypes>::GetParamRequired(unsigned int) const;
 template BSPathingRequest * BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template BSPathingSolution * BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
+template struct Emit<IMovementParameters * (*)(const BSTSmartPointer<IMovementParameters, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &, NiPointer<Actor> &);
 template bool BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, NiPointer<Actor> &);
 template BSFixedString const & BGSPackageDataTypeCheck<BGSPackageDataInt, BGSPackageDataInt>::GetTypeName() const;
@@ -583,6 +611,8 @@ template void BSAutoLockReadLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock &)
 template void BSTArray<BSTEventSink<MovementMessageUpdateRequestImmediate> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+template struct Emit<hkVector4f & (*)(hkVector4f &, const NiPoint3 &), &NI2HK>;
+template struct Emit<float (*)(float), &NI2HK>;
 template BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node * BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::NewNode();
 template BSSimpleList<Setting *> * SettingCollectionList<Setting>::Next(BSSimpleList<Setting *> *);
 template bool SettingCollection<Setting>::Open(bool);
@@ -633,6 +663,7 @@ template RangeLeaderInfo *const & BSTScatterTableEntry<BSPointerHandle<Actor, BS
 template Setting * SettingCollectionMap<Setting>::Entry::QValue() const;
 template struct Emit<BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator> & (BSNavmesh::*)(), &BSNavmesh::QWaypoints>;
 template BSPathing *& BSTSingletonExplicit<BSPathing>::QinstancePtr();
+template struct Emit<float (*)(), &RandomFloatTwoPi>;
 template struct Emit<bool (*)(BSPathingStreamRead &, float &), &BSPathingStream::Trait<float>::Read>;
 template struct Emit<bool (*)(BSPathingStreamRead &, BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &), &BSPathingStream::Trait<BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> >::Read>;
 template bool BSPathingStream::Trait<BSPathingLocation>::Read(BSPathingStreamRead &, BSPathingLocation &);
@@ -709,6 +740,7 @@ template BSTArrayIterator<BGSProcedureRangeExecState::WaypointRecord> BSTArray<B
 template BSTArrayConstIterator<BGSProcedureRangeExecState::WaypointRecord> BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayIterator<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::begin();
 template BSTObjectArena<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::begin() const;
+template struct Emit<float (*)(float), &cos>;
 template BSTArrayIterator<BSNavmeshWaypoint> BSTArray<BSNavmeshWaypoint, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BGSProcedureRangeExecState::WaypointRecord> BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSProcedureRangeExecState::WaypointRecord> BSTArray<BGSProcedureRangeExecState::WaypointRecord, BSTArrayHeapAllocator>::end() const;
@@ -717,6 +749,9 @@ template BSTObjectArena<BSTSmartPointer<BSNavmesh, ::BSTSmartPointerIntrusiveRef
 template hkMemoryRouter * hkThreadLocalData<hkMemoryRouter *>::getData() const;
 template hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant> hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::invalid();
 template hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant> hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::invalid();
+template struct Emit<void (*)(void *), &ourFree>;
+template struct Emit<void * (*)(unsigned __int64), &ourMalloc>;
+template struct Emit<float (*)(float), &sin>;
 template unsigned short hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::valueUnchecked() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::valueUnchecked() const;
 
@@ -733,6 +768,7 @@ template struct EmitConversion<NiPointer<NiNode>, NiNode *>;
 template IMovementParameters * BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template NiNode * NiPointer<NiNode>::operator->() const;
 template NiNode * NiPointer<NiNode>::Acquire(NiNode *);
+template struct Emit<int (*)(char *, unsigned __int64, const char *, ...), &BSsprintf>;
 template unsigned int SettingCollectionList<Setting>::GetViewerStrings(BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &);
 template unsigned int SettingCollectionMap<Setting>::GetViewerStrings(BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator> &);
 template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::MoveLeft(BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Setting>::Entry, BSTObjectArenaHeapAlloc, 128, 0>::Node *, unsigned int, unsigned int, unsigned int);
@@ -740,7 +776,5 @@ template void BSTBTreePolicy<BSFixedString, Setting *, SettingCollectionMap<Sett
 template BSNavmeshRender & BSTSingletonSDM<BSNavmeshRender, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSNavmeshRender & BSTSingletonSDMBase<BSTSDMTraits<BSNavmeshRender, BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>>>::QInstance();
 template BSNavmeshRender *& BSTSingletonSDMBase<BSTSDMTraits<BSNavmeshRender, BSTSingletonSDMOpStaticBuffer<BSNavmeshRender>>>::QInstancePtr();
-template struct Emit<const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> & (MovementMessagePathEvent::*)() const, &MovementMessagePathEvent::QRequest>;
-template struct Emit<NiPointer<NiNode> & (BSNavmeshRender::*)(), &BSNavmeshRender::QRootDrawNode>;
 template void NiTFlags<unsigned __int64, NiAVObject>::SetBit(bool, unsigned __int64);
 #endif

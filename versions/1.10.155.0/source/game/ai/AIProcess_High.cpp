@@ -72,6 +72,7 @@
 #include "shared/ai/package.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/facegen/bsfacegenanimationdata.h"
+#include "shared/facegen/bsfacegenninode.h"
 #include "shared/fileio/tes.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/magicitem.h"
@@ -90,6 +91,10 @@
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bsanimation/bsanimationgraphevent.h"
+#include "bscore/bstevent.h"
+#endif
 
 namespace { extern BSResource::RHandleType<BSResource::Entry<LipSynchAnim *, BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits, BSResource::EntryDB<LipSynchAnimDB::DBTraits> >::CArgs>, BSResource::EntryDB<LipSynchAnimDB::DBTraits> > hNullLipHandleC; }
 namespace PendingHeadTrackQueue { bool CheckPendingAndUpdateTarget(MiddleHighProcessData *apData, const NiPoint3 &arTargetLocation); }
@@ -330,6 +335,16 @@ void AIProcess::QueueDialogueInterrupt(bool abQueued) {
     if (pHigh)
         pHigh->bDialogueInterruptQueued = abQueued;
 }
+
+#ifdef BETAVERSION
+const char *AIProcess::GetDebugLastIdleEventPlayed() const {
+    return pHigh && pHigh->pDebugLastAnimEventPlayed ? pHigh->pDebugLastAnimEventPlayed->QString() : 0;
+}
+
+const char *AIProcess::GetDebugLastIdleFilePlayed() const {
+    return pHigh && pHigh->pDebugLastAnimFilePlayed ? pHigh->pDebugLastAnimFilePlayed->QString() : 0;
+}
+#endif
 
 void AIProcess::SetReturnFaceTimer(float afDelay) {
     if (pHigh)
@@ -795,6 +810,15 @@ void AIProcess::ClearSubtitleItem() {
     }
 }
 
+bool AIProcess::IsAvoidAreaInAvoidPathingList(const TESObjectREFR *apRef) const {
+    bool bfound = false;
+    if (pHigh) {
+        for (AvoidAreaStruct *parea = pHigh->pAvoidAreas; parea && !bfound; parea = parea->pNext)
+            bfound = parea->pRefObj == apRef;
+    }
+    return bfound;
+}
+
 void AIProcess::SetAvoidWaitTimer(float aftime) {
     if (pHigh)
         pHigh->fAvoidWaitTimer = aftime;
@@ -1184,6 +1208,8 @@ void AIProcess::SetAutomaticFireAtLeastOnce(bool abVal) {
     if (pHigh)
         pHigh->bAutomaticFireAtLeastOne = abVal;
 }
+
+AIProcess::PendingActorHeadData::~PendingActorHeadData() {}
 
 void AIProcess::PendingActorHeadData::DoOnTaskFinished() {
     TaskQueueInterface::GetInstance()->QueueActorHeadPostLoad(this);
@@ -2457,6 +2483,30 @@ void AIProcess::SetAggroRadiusStarted(bool abFlag) {
     if (pHigh)
         pHigh->bStartingAggroRadius = abFlag;
 }
+
+#ifdef BETAVERSION
+void AIProcess::Notify(const BSAnimationGraphEvent &arEvent) {
+    HighProcessData *pHigh2 = pHigh;
+    if (pHigh2)
+        pHigh2->AnimationGraphEventSource.Notify(arEvent);
+}
+
+void AIProcess::RegisterGraphEventSink(BSTEventSink<BSAnimationGraphEvent> *apSink) {
+    HighProcessData *pHigh2 = pHigh;
+    if (pHigh2)
+        pHigh2->AnimationGraphEventSource.RegisterSink(apSink);
+}
+
+void AIProcess::UnregisterGraphEventSink(BSTEventSink<BSAnimationGraphEvent> *apSink) {
+    HighProcessData *pHigh2 = pHigh;
+    if (pHigh2)
+        pHigh2->AnimationGraphEventSource.UnregisterSink(apSink);
+}
+
+BSTEventSource<BSAnimationGraphEvent> *AIProcess::GetGraphEventSource() {
+    return pHigh ? &pHigh->AnimationGraphEventSource : 0;
+}
+#endif
 
 bool AIProcess::ProcessSleepOneHour_High(Actor *apActor) {
     TESPackage *pPack = GetPackageThatIsRunning();

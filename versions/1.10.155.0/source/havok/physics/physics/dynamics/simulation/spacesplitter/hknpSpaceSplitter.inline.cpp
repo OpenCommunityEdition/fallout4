@@ -7,6 +7,7 @@ class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 class __declspec(dllexport) hknpMotionManager;
 class __declspec(dllexport) hkIntSpaceUtil;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -56,6 +57,7 @@ template void hkArrayBase<unsigned char>::_pushBack(hkMemoryAllocator &, unsigne
 template void hkArrayBase<hknpSpaceSplitter::Link>::_pushBack(hkMemoryAllocator &, hknpSpaceSplitter::Link const &);
 template hkResult hkArrayBase<hknpSpaceSplitter::Link>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hknpSpaceSplitter::Link>::_setSize(hkMemoryAllocator &, int);
+template struct Emit<void (hknpSpaceSplitterData::Int64Vector4::*)(const hknpSpaceSplitterData::Int64Vector4 &), &hknpSpaceSplitterData::Int64Vector4::add>;
 template hknpSpaceSplitter::Link * hkArrayBase<hknpSpaceSplitter::Link>::begin();
 template void hkArrayBase<hknpSpaceSplitter::Link>::clear();
 template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -66,3 +68,9 @@ template void hkArray<unsigned char, hkContainerHeapAllocator>::pushBack(unsigne
 template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::pushBack(hknpSpaceSplitter::Link const &);
 template void hkArray<hknpSpaceSplitter::Link, hkContainerHeapAllocator>::setSize(int);
 template struct Emit<void (hknpSpaceSplitterData::Int64Vector4::*)(), &hknpSpaceSplitterData::Int64Vector4::setZero>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned char a0, unsigned char a1) { ::new (p) hknpSpaceSplitter::Link(a0, a1); }
+void EmitCall2(void *p) { ::new (p) hknpSpaceSplitter::Link(); }
+#pragma inline_depth()

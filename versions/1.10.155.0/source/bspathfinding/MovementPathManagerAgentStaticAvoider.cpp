@@ -8,6 +8,9 @@
 #include "bspathfinding/movementerror.h"
 #include "bspathfinding/movementpathmanageragentstaticavoider.h"
 #include "bssystem/bsfixedstring.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
 
 namespace {
 
@@ -54,6 +57,14 @@ void MovementPathManagerAgentStaticAvoider::UnregisterWithController() {
         pRegisterInterface = 0;
     }
 }
+
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementPathManagerAgentStaticAvoider::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
 
 void MovementPathManagerAgentStaticAvoider::Init(BSPathingStreamRead &arPathingStreamRead) {
     ResetErrorTracker();

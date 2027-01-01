@@ -646,45 +646,6 @@ namespace BSVisit
 }
 }   // namespace f4m_1401b1c00
 
-// @f4 0x1401b2060
-// BGSKeywordFunc::KeywordFunctionParameters::KeywordFunctionParameters   bgskeywordfunc.cpp:34
-namespace f4m_1401b2070 {
-void BSTArrayBase_ctor(BSTArrayBase* base); // constructor
-
-class ScrapHeap;
-
-// src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() : allocator(NULL), data(NULL), capacity(0) {}
-
-    ScrapHeap* allocator; // 0x00
-    void*      data;      // 0x08
-    uint32_t   capacity;  // 0x10
-};
-
-struct Object_1401b2070
-{
-    Object_1401b2070* BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first);
-
-    BSScrapArrayAllocator allocator; // 0x00
-    BSTArrayBase          base;      // 0x18
-    void*                 first;     // 0x20
-    void*                 second;    // 0x28
-};
-
-// Constructor: an empty scrap array and the two values.
-Object_1401b2070* Object_1401b2070::BGSKeywordFunc_KeywordFunctionParameters_ctor(void* second, void* first)
-{
-    allocator.BSScrapArrayAllocator::BSScrapArrayAllocator();
-    BSTArrayBase_ctor(&base);
-    this->first = first;
-    this->second = second;
-    return this;
-}
-}   // namespace f4m_1401b2070
-
 // @f4 0x1401b2280
 // BSConnectPoint::ChildOrigin::~ChildOrigin   bsconnectpoint.h:303
 namespace f4m_1401b2290 {

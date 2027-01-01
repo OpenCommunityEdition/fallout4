@@ -8,47 +8,6 @@
 #include "Setting.h"
 #include <memory>
 
-// @f4 0x14126c6e0
-// DialogueMenu::`scalar deleting destructor'
-namespace f4m_14126c6f0 {
-extern "C" void DialogueMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *DialogueMenu_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::DialogueMenu_scalar_deleting_destructor(unsigned int flag)
-{
-    DialogueMenu_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_14126c6f0
-
 // @f4 0x14126cc70
 // UserEvents::QMultiActivateA   usereventdefines.h:137
 namespace f4m_14126cc80 {

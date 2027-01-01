@@ -14,18 +14,28 @@ namespace BGSMod { namespace Property { class __declspec(dllexport) Mod; } }
 namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 #endif
 
+#include <new>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsttuple.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsmod_container.h"
 #include "shared/formcomponents/bgsmod_template.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #ifdef BETAVERSION
+#include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/bgsmod_property.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -69,5 +79,12 @@ template unsigned int BSTArray<char, BSScrapArrayAllocator>::AddUninitialized();
 template void BSTArray<char, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<char, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template bool BSTArray<char, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+template bool BSTArray<char, BSScrapArrayAllocator>::Insert(unsigned int, char const &);
 template bool BSTArray<char, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSMod::Template::Item::Data(); }
+void EmitCall2(BGSMod::Template::Item::Data *p) { p->BGSMod::Template::Item::Data::~Data(); }
+#pragma inline_depth()

@@ -7,72 +7,6 @@
 #include "hkPlanarPrelude.h"
 #include <stdint.h>
 
-// @f4 0x141e1cd90
-// hknpBSCharacterProxy::~hknpBSCharacterProxy   bhkcharacterproxy.cpp:41
-namespace f4m_141e1cda0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x28];
-    int m30; // +0x30
-    uint8_t pad34[0x4];
-    void* m38; // +0x38
-    uint8_t pad40[0xf8];
-    unsigned char m138; // +0x138
-};
-
-
-extern unsigned char DAT_142e9b010[];
-void hknpCharacterProxy_dtor(Object*);
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void hknpBSCharacterProxy_dtor(Object* apArg1)
-{
-    void* value = apArg1->m38;
-    apArg1->m0 = DAT_142e9b010;
-    if (value != 0)
-    {
-        if (apArg1->m138 != 0)
-        {
-            apArg1->m138 = 0;
-        }
-        HkRemoveReference(value);
-        apArg1->m38 = 0;
-    }
-    apArg1->m30 = 0x7fffffff;
-    hknpCharacterProxy_dtor(apArg1);
-}
-}   // namespace f4m_141e1cda0
-
 // @f4 0x141e1ce50
 // bhkCharacterProxy::~bhkCharacterProxy   bhkcharacterproxy.cpp:58
 namespace f4m_141e1ce60 {
@@ -172,40 +106,6 @@ bhkCharacterProxy::~bhkCharacterProxy()
     --bhkCharacterProxy_iCount;
 }
 }   // namespace f4m_141e1ce60
-
-// @f4 0x141e1d030
-// bhkCharacterProxy::GethknpBSWorld   bhkcharacterproxy.cpp:122
-namespace f4m_141e1d040 {
-// The physics world a proxy runs in; this code only reads the previous AABB data.
-struct PhysicsWorld
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    const void* previousAabbs;   // 0x38
-};
-
-// A character proxy: the physics proxy it drives sits at 0x10.
-struct CharacterProxy
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    PhysicsWorld* physicsProxy;   // 0x10
-};
-
-// Returns the world the character proxy runs in, or null when it has no physics proxy.
-const void* bhkCharacterProxy_GethknpBSWorld(const CharacterProxy* proxy)
-{
-    const PhysicsWorld* world = proxy->physicsProxy;
-    if (world != NULL)
-        return world->previousAabbs;
-    return world;
-}
-}   // namespace f4m_141e1d040
 
 // @f4 0x141e1d050
 // bhkCharacterProxy::GethknpBSWorldRw   bhkcharacterproxy.cpp:135

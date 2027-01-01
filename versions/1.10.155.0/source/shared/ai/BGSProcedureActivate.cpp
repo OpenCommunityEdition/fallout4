@@ -48,6 +48,12 @@ void BGSProcedureActivateExecState::Init(BGSProcessContext &arContext, IAITarget
     SetLocationFromTarget(arContext);
 }
 
+void BGSProcedureActivateExecState::ActivationCompletionInfo::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadFormID(hActor);
+    apLoadGameBuffer->LoadFormID(hTarget);
+    apLoadGameBuffer->LoadDataEndian(&eType, 4, 4);
+}
+
 void BGSProcedureActivateExecState::InitLoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     if (pLocation)
         const_cast<IAIWorldLocation *>(pLocation)->InitLoadGame(apLoadGameBuffer);

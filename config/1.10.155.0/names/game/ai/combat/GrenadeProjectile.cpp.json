@@ -174,8 +174,6 @@
 "??_EGrenadeProjectile@f4m_140fba7f4@@WDI@EAAPEAXI@Z": "<lambda_432bde1a2d27e3c889c897894ec8dac2>::operator()",
 "??_EGrenadeProjectile@f4m_140fba80c@@UEAAPEAXI@Z": "??_EGrenadeProjectile@@UEAAPEAXI@Z",
 "??_EGrenadeProjectile@f4m_140fba80c@@WEI@EAAPEAXI@Z": "<lambda_e3edec1343d4ea0ace6a2a961263b546>::operator()",
-"??_EGrenadeProjectile@f4m_140fba818@@UEAAPEAXI@Z": "??_EGrenadeProjectile@@UEAAPEAXI@Z",
-"??_EGrenadeProjectile@f4m_140fba818@@WFA@EAAPEAXI@Z": "??0ImpactCreation@Projectile@@QEAA@PEAVTESObjectREFR@@VCFilter@@UhknpBodyId@@IAEBVNiPoint3A@@3@Z",
 "?BGSDecalGroup_RemoveAllDecals@f4m_140fb8cb0@@YAX_K@Z": "?RemoveAllDecals@BGSDecalGroup@@QEAAXXZ",
 "?BGSDecalGroup_dtor@f4m_140fb8cb0@@YAX_K@Z": "??1BGSDecalGroup@@QEAA@XZ",
 "?DAT_142d55db8@f4m_140fb8cb0@@3PAPEAXA": "??_7GrenadeProjectile@@6BTESForm@@@",

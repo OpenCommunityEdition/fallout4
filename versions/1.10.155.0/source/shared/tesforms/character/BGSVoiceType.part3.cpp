@@ -8,25 +8,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x1405a1260
-// BGSVoiceType::BGSVoiceType   bgsvoicetype.cpp:43
-namespace f4m_1405a1270 {
-extern uint8_t DAT_142cb7e18[];
-void TESForm_ctor();
-
-uint64_t * BGSVoiceType_ctor(uint64_t *argument1)
-
-{
-  TESForm_ctor();
-  *argument1 = (uint64_t)DAT_142cb7e18;
-  argument1[5] = 0;
-  *(uint32_t *)(argument1 + 6) = 0;
-  *(uint8_t *)(argument1 + 4) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0x65;
-  return argument1;
-}
-}   // namespace f4m_1405a1270
-
 // @f4 0x1405a12a0
 // BGSVoiceType::~BGSVoiceType   bgsvoicetype.cpp:50
 namespace f4m_1405a12b0 {
@@ -119,31 +100,6 @@ bool Voice::BGSVoiceType_Load(PluginFile* file){
  }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}TESForm_SetInitialized(this,true);return true;
 }
 }   // namespace f4m_1405a1330
-
-// @f4 0x1405a1700
-// BGSVoiceType::`scalar deleting destructor'
-namespace f4m_1405a1710 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSVoiceType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSVoiceType_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSVoiceType_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1405a1710
 
 // @f4 0x1405a1760
 // ConcreteFormFactory<BGSVoiceType,101>::Create   tesform.h:210

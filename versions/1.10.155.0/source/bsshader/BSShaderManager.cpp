@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -16,6 +17,8 @@
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 
+#undef BS_FILE
+#define BS_FILE "BSShaderManager.cpp"
 namespace BSSystemFileStreamer { void UncacheAll(bool); }
 namespace BSDFDecals_Compute { void ReloadShaders(); }
 namespace BSDismemberCompute { void ReloadShaders(); }
@@ -63,6 +66,7 @@ void BSShaderManager::SetFogProperty(int aiShadowSceneNode, BSFogProperty *apFog
 }
 
 BSShader *BSShaderManager::GetShader(int aiShaderIndex) {
+    BSASSERT(809, aiShaderIndex >= 0 && aiShaderIndex <= 12, "Index out of bounds");
     return pspShader[aiShaderIndex];
 }
 

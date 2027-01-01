@@ -6,64 +6,6 @@
 #include <type_traits>
 #include "BSTArray.h"
 
-// @f4 0x140c5c0b0
-// DispelEffect::Instantiate   dispeleffect.cpp:101
-namespace f4m_140c5c0c0 {
-extern "C" {
-    extern __declspec(thread) uint32_t etMemContextS;
-    extern uint32_t DAT_1438cce00;
-    extern uint8_t DAT_1438cc980[];
-    extern void* DAT_142d2ee18[];
-    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-    void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-    void* ActiveEffect_ctor(void* mem, void* a, void* b, void* c);
-}
-
-struct _140c5c0c0_Tls {
-    uint32_t prev;
-    _140c5c0c0_Tls(uint32_t v) : prev(etMemContextS) { etMemContextS = v; }
-    ~_140c5c0c0_Tls() { etMemContextS = prev; }
-};
-
-struct _140c5c0c0_Obj {
-    void* vtbl;
-};
-
-// Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect_140c5c0c0(void* a, void* b, void* c) {
-    _140c5c0c0_Tls guard(0x5c);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _140c5c0c0_Obj* obj = (_140c5c0c0_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x98, 0, false);
-    if (obj) {
-        ActiveEffect_ctor(obj, a, b, c);
-        obj->vtbl = DAT_142d2ee18;
-    } else {
-        obj = 0;
-    }
-    return obj;
-}
-}   // namespace f4m_140c5c0c0
-
-// @f4 0x140c5c310
-// `anonymous namespace'::CheckDispelEffectTarget   dispeleffect.cpp:37
-namespace f4m_140c5c320 {
-char* RTDynamicCast(char*, uint32_t, char*, char*, uint32_t);
-extern char DAT_1436cc750[];
-extern char DAT_143786c08[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool CheckDispelEffectTarget_f(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>(arg0);
-    char* result2 = RTDynamicCast(value1, 0, DAT_143786c08, DAT_1436cc750, 0);
-    bool value3 = result2 != 0;
-    return value3;
-}
-}   // namespace f4m_140c5c320
-
 // @f4 0x140c5c460
 // <lambda_c7ca29967c42b936fbedcfe8ab852431>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140c5c470 {

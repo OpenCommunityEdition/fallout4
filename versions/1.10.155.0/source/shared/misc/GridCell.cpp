@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
@@ -12,6 +13,8 @@
 
 extern float fCellAppTime;
 void UpdateManagedNodesJob(void *);
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\Misc\\GridCell.cpp"
 
 SettingT<INIPrefSettingCollection> uGridsToLoad("uGridsToLoad:General", 5u);
 SettingT<INISettingCollection> bQueueCellAttachDetach("bQueueCellAttachDetach:General", true);
@@ -33,6 +36,15 @@ void GridCellArray::Set(unsigned int aiX, unsigned int aiY, GridCell *apGridCell
     }
 }
 
+void GridCellArray::Set(unsigned int aiX, unsigned int aiY, TESObjectCELL *apCell) {
+    if (apCell) {
+        GridCell *pgridcell = aiX < GetDimension() && aiY < GetDimension() ? &pGridCellA[aiX * GetDimension() + aiY] : 0;
+        pgridcell->pCell = apCell;
+    } else {
+        ClearItem(aiX, aiY);
+    }
+}
+
 bool GridCellArray::HasPendingAttachDetach() const {
     return QueuedDetachA.QSize() != 0 || QueuedAttachA.QSize() != 0;
 }
@@ -40,6 +52,11 @@ bool GridCellArray::HasPendingAttachDetach() const {
 void UpdateManagedNodesJob(void *apData) {
     if (apData)
         static_cast<TESObjectCELL *>(apData)->UpdateManagedNodes(fCellAppTime);
+}
+
+void GridCellArray::ClearItem(unsigned int aiX, unsigned int aiY) {
+    (aiX < GetDimension() && aiY < GetDimension() ? &pGridCellA[aiX * GetDimension() + aiY] : 0)->pCell = 0;
+    bLandAttached = false;
 }
 
 void GridCellArray::MoveItem(unsigned int aiX1, unsigned int aiY1, unsigned int aiX2, unsigned int aiY2) {
@@ -114,6 +131,19 @@ void GridCellArray::RunAnimations(const RunAnimationsParams &arParams) const {
     }
 }
 
+void GridCellArray::ShowLandBorders(bool abShow) {
+    for (unsigned int x = 0; x < iDimension; ++x) {
+        for (unsigned int y = 0; y < iDimension; ++y) {
+            TESObjectCELL *pCell = (x < iDimension && y < iDimension ? &pGridCellA[x * iDimension + y] : 0)->pCell;
+            if (pCell && pCell->GetAttached()) {
+                TESObjectLAND *pland = pCell->GetLand();
+                if (pland)
+                    pland->DrawLandBorder(abShow, 0);
+            }
+        }
+    }
+}
+
 void GridCellArray::ClearItemForCell(TESObjectCELL *apCell) {
     unsigned int uiDimension = iDimension;
     for (unsigned int i = 0; i < uiDimension; ++i) {
@@ -129,6 +159,7 @@ void GridCellArray::ClearItemForCell(TESObjectCELL *apCell) {
 
 void GridCellArray::EnableQueuedCellAttachDetach(bool abEnable) {
     if (abEnable) {
+        BSASSERT(603, CellAttachDetachQueueDisabled > 0, "EnableQueuedCellAttachDetach enable/disable mismatch");
         --CellAttachDetachQueueDisabled;
     } else {
         if (CellAttachDetachQueueDisabled == 0)

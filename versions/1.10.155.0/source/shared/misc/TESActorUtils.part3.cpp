@@ -113,64 +113,6 @@ const BSFixedString& ActorUtils::GetWeaponBoneName(const TESRace& arRace, BGSEqu
 }
 }   // namespace f4m_1401e6c30
 
-// @f4 0x1401e6cc0
-// ActorUtils::IsImmobile   tesactorutils.cpp:96
-namespace f4m_1401e6cd0 {
-// src: PC_PDB_2019 0x1401e6cd0 (declaration types; members are read and written at byte offsets)
-
-class TESRace1401e6cd0 {
-public:
-    enum { kImmobile = 9 };
-
-    uint8_t unk000[0x1a0];
-    uint32_t flags;  // 1A0: DATA flags
-
-    bool IsImmobile() const { return ((flags >> kImmobile) & 1) != 0; }
-};
-
-class TESBoundObject1401e6cd0 {
-public:
-    uint8_t unk000[0x1b8];
-};
-
-class TESNPC1401e6cd0 : public TESBoundObject1401e6cd0 {
-public:
-    TESRace1401e6cd0* race;  // 1B8
-};
-
-class TESObjectREFR {
-public:
-    uint8_t unk000[0x1a];
-    uint8_t formType;  // 1A
-    uint8_t unk01b[0xe0 - 0x1b];
-    TESBoundObject1401e6cd0* objectReference;  // E0
-
-    TESBoundObject1401e6cd0* GetObjectReference() const { return objectReference; }
-
-    // Checked downcast: the reference itself when its form type is T's, otherwise null.
-    template <class T>
-    const T* As() const
-    {
-        return formType == T::kFormType ? static_cast<const T*>(this) : 0;
-    }
-};
-
-class Actor1401e6cd0 : public TESObjectREFR {
-public:
-    enum { kFormType = 0x41 };
-};
-
-namespace ActorUtils {
-    bool IsImmobile(const TESObjectREFR& ref);
-}
-
-bool ActorUtils::IsImmobile(const TESObjectREFR& ref)
-{
-    TESNPC1401e6cd0* npc = ref.As<Actor1401e6cd0>() ? static_cast<TESNPC1401e6cd0*>(ref.GetObjectReference()) : 0;
-    return npc && npc->race && npc->race->IsImmobile();
-}
-}   // namespace f4m_1401e6cd0
-
 // @f4 0x1429b3990
 // `dynamic initializer for 'CompanionDisableMenuAllDO_SC''   tesactorutils.cpp:24
 namespace f4m_1429b39a0 {

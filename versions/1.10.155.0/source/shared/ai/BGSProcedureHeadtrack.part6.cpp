@@ -235,18 +235,6 @@ void DestroyNamedEntry_14000fb40() {
 }
 }   // namespace f4m_14000fb40
 
-// @f4 0x140011700
-// BSGetCurrentThreadID   bscoreutils_win32.inl:31
-namespace f4m_140011700 {
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// src: PC_PDB_2019 0x140011700
-unsigned int BSGetCurrentThreadID()
-{
-    return GetCurrentThreadId();
-}
-}   // namespace f4m_140011700
-
 // @f4 0x1429a02a0
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
 namespace f4m_1429a02b0 {

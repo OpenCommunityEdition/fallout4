@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for Render_Image.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace Render { struct __declspec(dllexport) ImagePlane; } }
+namespace Scaleform { namespace Render { class __declspec(dllexport) RawImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) SubImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManagerLocks; } }
@@ -9,7 +10,6 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) ImageUpdate
 namespace Scaleform { namespace Render { class __declspec(dllexport) Palette; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) TextureManager; } }
 namespace Scaleform { struct __declspec(dllexport) AtomicOpsRaw_8ByteImpl; }
-namespace Scaleform { namespace Render { class __declspec(dllexport) RawImage; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ImageData; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) ImageBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Texture; } }
@@ -19,6 +19,7 @@ namespace Scaleform { class __declspec(dllexport) File; }
 namespace Scaleform { namespace Render { class __declspec(dllexport) MappedTextureBase; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Color; } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -151,6 +152,7 @@ template struct Emit<Scaleform::Render::Size<unsigned long> (Scaleform::Render::
 template bool Scaleform::ConstructorMov<Scaleform::Render::TextureFormat *>::IsMovable();
 template bool Scaleform::ConstructorMov<unsigned __int64>::IsMovable();
 template bool Scaleform::ArrayConstPolicy<4, 4, 0>::NeverShrinking() const;
+template Scaleform::Render::Matrix2x4<float> & Scaleform::Render::Matrix2x4<float>::PrependTranslation(float, float);
 template void Scaleform::ArrayBase<Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>>::PushBack(unsigned __int64 const &);
 template void Scaleform::ArrayData<unsigned __int64, Scaleform::AllocatorLH<unsigned __int64, 72>, Scaleform::ArrayConstPolicy<4, 4, 0>>::PushBack(unsigned __int64 const &);
 template void Scaleform::List<Scaleform::Render::DepthStencilSurface, Scaleform::Render::DepthStencilSurface>::PushBack(Scaleform::Render::DepthStencilSurface *);
@@ -182,3 +184,9 @@ template void Scaleform::Render::Matrix2x4<float>::SetMatrix(float, float, float
 template void Scaleform::Render::Rect<unsigned long>::SetRect(Scaleform::Render::Rect<unsigned long> const &);
 template void Scaleform::Render::Size<unsigned long>::SetSize(unsigned long, unsigned long);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::TextureManager * a0) { ::new (p) Scaleform::Render::TextureManager::ServiceCommand(a0); }
+void EmitCall2(Scaleform::Render::TextureManager::ServiceCommand *p) { p->Scaleform::Render::TextureManager::ServiceCommand::Execute(); }
+#pragma inline_depth()

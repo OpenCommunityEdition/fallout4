@@ -69,7 +69,6 @@
 "?fCombatRangedThrowProjectileFiringArc@f4m_14089a000@@3V?$SettingT@VGameSettingCollection@@@@A": "?fCombatRangedThrowProjectileFiringArc@@3V?$SettingT@VGameSettingCollection@@@@A"
 },
 "3": {
-"?BSTSingletonImplicit_QInstance@f4m_14089b270@@YAPEAUDataLayout@1@XZ": "?QInstance@?$BSTSingletonImplicit@V?$CombatStaticBlackboardMemberArray@V?$CombatBehaviorStaticBlackboardBase@VCombatBehaviorContextThrow@@VCombatBehaviorContextBase@@@@@@@@SAAEAV?$CombatStaticBlackboardMemberArray@V?$CombatBehaviorStaticBlackboardBase@VCombatBehaviorContextThrow@@VCombatBehaviorContextBase@@@@@@XZ",
 "?CombatBehaviorContextThrow_CheckShouldThrow@CombatBehaviorContextThrow140899cc0@f4m_140899cc0@@QEAA_NXZ": "?CheckShouldThrow@CombatBehaviorContextThrow@@QEBA_NXZ",
 "?CombatBehaviorController_pCurrentThread@f4m_140899cc0@@3PEAUCombatBehaviorTls140899cc0@1@EA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
 "?CombatBehaviorController_pCurrentThread@f4m_14089bc20@@3IA": "?pCurrentThread@CombatBehaviorController@@1PEAVCombatBehaviorThread@@EA",
@@ -77,7 +76,6 @@
 "?CombatProjectileAimController_StopFiring@f4m_14089bc20@@YAXPEAUCombatProjectileAimController@1@@Z": "?StopFiring@CombatProjectileAimController@@QEAAXXZ",
 "?CombatState_GetUnreachableTargetDistance@CombatState140899cc0@f4m_140899cc0@@QEBAMPEAVActor@2@@Z": "?GetUnreachableTargetDistance@CombatState@@QEBAMPEAVActor@@@Z",
 "?CombatStaticBlackboard_LoadGame@Context140886780@f4m_14089c150@@QEAAXPEAX@Z": "?LoadGame@?$CombatStaticBlackboard@V?$CombatBehaviorStaticBlackboardBase@VCombatBehaviorContextThrow@@VCombatBehaviorContextBase@@@@@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
-"?CombatStaticBlackboard_ctor@f4m_14089b270@@YAPEAULayoutData20@1@PEAU21@@Z": "??0?$CombatStaticBlackboard@V?$CombatBehaviorStaticBlackboardBase@VCombatBehaviorContextThrow@@VCombatBehaviorContextBase@@@@@@QEAA@XZ",
 "AITimeStamp_SaveGame": "?SaveGame@AITimeStamp@@QEBAXPEAVBGSSaveGameBuffer@@@Z",
 "AITimer_fTimer": "?fTimer@AITimer@@1MA",
 "BGSEquipIndex_SaveGame": "?SaveGame@BGSEquipIndex@@QEBAXPEAVBGSSaveGameBuffer@@@Z",

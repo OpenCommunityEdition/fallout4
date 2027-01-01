@@ -12,7 +12,8 @@
 #include "scaleform/render/render_treenode.h"
 #include "scaleform/render/renderer2d.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Win32\\BSScaleformRenderer_Win32.cpp"
 namespace BSGraphics { void CheckCurrentThread(); }
 namespace BSGraphics { extern Renderer gRenderer; }
 
@@ -47,7 +48,7 @@ BSScaleformRenderer::~BSScaleformRenderer() {
 }
 
 void BSScaleformRenderer::BeginFrame() {
-    AutoMemContext memContext(MC_UI_SCALEFORM_RENDERER, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SCALEFORM_RENDERER, true, BS_FILE, 100);
     spRenderConfig->BeginFrame();
 }
 
@@ -64,7 +65,7 @@ void BSScaleformRenderer::EndScene() {
 
 bool BSScaleformRenderer::DisplayMovie(Scaleform::Render::ContextImpl::DisplayHandle<Scaleform::Render::TreeRoot> &arDisplayHandle,
                                        bool abRenderMenu) {
-    AutoMemContext memContext(MC_UI_SCALEFORM_RENDERER, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SCALEFORM_RENDERER, true, BS_FILE, 134);
     BSGraphics::CheckCurrentThread();
     bool bNextCapture = arDisplayHandle.NextCapture(spRenderer->GetContextNotify());
     if (bNextCapture && abRenderMenu)

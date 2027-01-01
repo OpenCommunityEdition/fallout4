@@ -5,6 +5,7 @@ namespace Scaleform { class __declspec(dllexport) StringLH; }
 namespace Scaleform { class __declspec(dllexport) String; }
 #endif
 
+#include <new>
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -78,3 +79,12 @@ template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::GFx
 template struct Emit<unsigned __int64 (Scaleform::String::NoCaseHashFunctor::*)(const Scaleform::String::NoCaseKey &) const, &Scaleform::String::NoCaseHashFunctor::operator()>;
 template struct Emit<unsigned __int64 (Scaleform::String::NoCaseHashFunctor::*)(const Scaleform::String &) const, &Scaleform::String::NoCaseHashFunctor::operator()>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const Scaleform::GFx::FontMap::MapEntry & a0) { ::new (p) Scaleform::GFx::FontMap::MapEntry(a0); }
+void EmitCall2(void *p, const Scaleform::String & a0, Scaleform::GFx::FontMap::MapFontFlags a1, float a2) { ::new (p) Scaleform::GFx::FontMap::MapEntry(a0, a1, a2); }
+#ifndef SF_BUILD_SHIPPING
+void EmitCall3(void *p, const Scaleform::String & a0) { ::new (p) Scaleform::String::NoCaseKey(a0); }
+#endif
+#pragma inline_depth()

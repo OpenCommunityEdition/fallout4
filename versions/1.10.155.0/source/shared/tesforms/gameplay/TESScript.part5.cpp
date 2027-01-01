@@ -72,49 +72,6 @@ void ScriptLocals_dtor(int64_t argument1)
 }
 }   // namespace f4m_1404e0710
 
-// @f4 0x1404e0760
-// ScriptLocals::ClearActionFlags   tesscript.cpp:318
-namespace f4m_1404e0770 {
-struct Target
-{
-    uint8_t unknown000[0x8];
-    uint32_t unknown008;
-};
-
-struct Entry
-{
-    Target* first;
-    Entry* next;
-};
-
-struct Owner
-{
-    uint8_t unknown000[0x10];
-    Entry* entries;
-};
-
-void ScriptLocals_ClearActionFlags(Owner* owner)
-{
-    Entry* entry = owner->entries;
-    if (entry)
-    {
-        uint32_t zero = 0;
-        do
-        {
-            Target* target = entry->first;
-            if (target)
-            {
-                Entry* next = entry->next;
-                target->unknown008 = zero;
-                entry = next;
-            }
-            else
-                break;
-        } while (entry);
-    }
-}
-}   // namespace f4m_1404e0770
-
 // @f4 0x1404e0790
 // ScriptLocals::SetActionFlag   tesscript.cpp:288
 namespace f4m_1404e07a0 {
@@ -270,90 +227,6 @@ fail:
     return false;
 }
 }   // namespace f4m_1404e09d0
-
-// @f4 0x1404e0a70
-// ScriptLocals::ClearActionList   tesscript.cpp:206
-namespace f4m_1404e0a80 {
-// src: PC_PDB_2019 0x1404e0a80
-// Shared/TESForms/Gameplay/TESScript.cpp
-
-struct ACTION_OBJECT
-{
-    uint32_t m_unk00; // +0x00
-};
-
-extern "C"
-{
-    void BSSimpleList_dtor(BSSimpleList<ACTION_OBJECT*>* apNode);
-    void MemoryManager_Deallocate(char* apBuffer, void* apBlock, bool abUnknown);
-    void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitState);
-    extern char DAT_1438cc980[];
-    extern unsigned int DAT_1438cce00;
-}
-
-inline void FreeMemory(void* apBlock)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(DAT_1438cc980, apBlock, false);
-}
-
-inline void operator delete(void* apBlock)
-{
-    FreeMemory(apBlock);
-}
-
-class ActionList : public BSSimpleList<ACTION_OBJECT*>
-{
-public:
-    ~ActionList()
-    {
-        BSSimpleList_dtor(this);
-    }
-};
-
-class ScriptLocals
-{
-public:
-    void ClearActionList();
-
-private:
-    void* m_pMasterScript;      // +0x00
-    char m_cFlags;              // +0x08
-    ActionList* m_pActionList;  // +0x10
-    void* m_pLocalList;         // +0x18
-    void* m_pScriptEffectData;  // +0x20
-};
-
-void ScriptLocals::ClearActionList()
-{
-    if (!m_pActionList)
-        return;
-
-    while (m_pActionList->m_item)
-    {
-        ActionList* pList = m_pActionList;
-        ACTION_OBJECT* pItem = pList->m_item;
-        ActionList* pNext = (ActionList*)pList->m_pkNext;
-        if (pNext)
-        {
-            pList->m_pkNext = pNext->m_pkNext;
-            pList->m_item = pNext->m_item;
-            pNext->m_pkNext = 0;
-            delete pNext;
-        }
-        else
-        {
-            pList->m_item = 0;
-        }
-
-        delete pItem;
-    }
-
-    delete m_pActionList;
-    m_pActionList = 0;
-}
-}   // namespace f4m_1404e0a80
 
 // @f4 0x1404e0ba0
 // ScriptLocals::ClearVariableList   tesscript.cpp:226
@@ -1096,54 +969,6 @@ void Script::InitializeData()
 }
 }   // namespace f4m_1404e1730
 
-// @f4 0x1404e1770
-// Script::ClearData   tesscript.cpp:707
-namespace f4m_1404e1780 {
-// Globals guarded by the engine's global object lock.
-extern BSSpinLock DAT_1438cc980;
-extern uint32_t DAT_1438cce00;
-
-// Engine helpers.
-void MemoryManager_UpdateInitState(BSSpinLock* lock, uint32_t* state);
-void MemoryManager_Deallocate(BSSpinLock* lock, void* value, int flags);
-void Script_ClearVariableList(void* script);
-void Script_ClearAllReferenceObjects(void* script);
-
-// Script (RTTI: ??_R0?AVScript@@@8). Only the fields touched here are modelled.
-struct Script {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    void* ref38;
-    void* ref40;
-
-    void ReleaseReferences();
-};
-
-// Clears the script's two global references under the shared lock.  // src: RTTI (Script), virtual slot 8
-void Script::ReleaseReferences()
-{
-    void* ref = ref40;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, ref, 0);
-
-    ref = ref38;
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(&DAT_1438cc980, ref, 0);
-
-    Script_ClearVariableList(this);
-    return Script_ClearAllReferenceObjects(this);
-}
-}   // namespace f4m_1404e1780
-
 // @f4 0x1404e1810
 // Script::Init   tesscript.cpp:985
 namespace f4m_1404e1820 {
@@ -1198,140 +1023,6 @@ void Script_Init(uint8_t* self, uint8_t* a1)
     }
 }
 }   // namespace f4m_1404e1820
-
-// @f4 0x1404e1940
-// Script::NeedsUpdate   tesscript.cpp:1029
-namespace f4m_1404e1950 {
-// A string with a cached length; 0xffff means the length was too long to cache.
-struct CachedString
-{
-    const char* data;          // 0x00
-    uint16_t length;           // 0x08
-
-    uint32_t GetLength() const
-    {
-        return length == 0xffff ? (uint32_t)strlen(data) : length;
-    }
-
-    const char* c_str() const
-    {
-        return data ? data : "";
-    }
-};
-
-// A singly linked list node holding one item.
-template <class T>
-struct SimpleList
-{
-    T* item;                   // 0x00
-    SimpleList* next;          // 0x08
-
-    uint32_t ItemCount() const
-    {
-        uint32_t count = 0;
-        for (const SimpleList* node = this; node; node = node->next) {
-            if (node->item)
-                ++count;
-        }
-        return count;
-    }
-};
-
-struct Condition;
-struct Keyword
-{
-    char unk00[0x10];
-    void* unk10;               // 0x10
-};
-
-bool ScriptVariable_Compare(Condition* left, Condition* right);
-
-struct Description
-{
-    char unk00[0x10];
-    CachedString name;         // 0x10
-    char unk20[0x10];
-    const uint8_t* bytes;      // 0x30
-    char unk38[0x08];
-    uint32_t unk40;            // 0x40
-    uint32_t byteCount;        // 0x44
-    char unk48[0x08];
-    SimpleList<Condition> conditions;  // 0x50
-    SimpleList<Keyword> keywords;      // 0x60
-};
-
-class Record
-{
-public:
-    virtual void Slot00();
-    // slots 0x1c8 and 0x1d0
-    virtual void Slot08(); virtual void Slot10(); virtual void Slot18(); virtual void Slot20(); virtual void Slot28();
-    virtual void Slot30(); virtual void Slot38(); virtual void Slot40(); virtual void Slot48(); virtual void Slot50();
-    virtual void Slot58(); virtual void Slot60(); virtual void Slot68(); virtual void Slot70(); virtual void Slot78();
-    virtual void Slot80(); virtual void Slot88(); virtual void Slot90(); virtual void Slot98(); virtual void SlotA0();
-    virtual void SlotA8(); virtual void SlotB0(); virtual void SlotB8(); virtual void SlotC0(); virtual void SlotC8();
-    virtual void SlotD0(); virtual void SlotD8(); virtual void SlotE0(); virtual void SlotE8(); virtual void SlotF0();
-    virtual void SlotF8(); virtual void Slot100(); virtual void Slot108(); virtual void Slot110(); virtual void Slot118();
-    virtual void Slot120(); virtual void Slot128(); virtual void Slot130(); virtual void Slot138(); virtual void Slot140();
-    virtual void Slot148(); virtual void Slot150(); virtual void Slot158(); virtual void Slot160(); virtual void Slot168();
-    virtual void Slot170(); virtual void Slot178(); virtual void Slot180(); virtual void Slot188(); virtual void Slot190();
-    virtual void Slot198(); virtual void Slot1A0(); virtual void Slot1A8(); virtual void Slot1B0(); virtual void Slot1B8();
-    virtual void Slot1C0();
-    virtual int HasName();             // 0x1c8
-    virtual const char* GetName();     // 0x1d0
-
-    char unk08[0x1c];
-    uint32_t unk24;            // 0x24
-    uint32_t byteCount;        // 0x28
-    char unk2c[0x14];
-    const uint8_t* bytes;      // 0x40
-    char unk48[0x18];
-    SimpleList<Keyword> keywords;      // 0x60
-    SimpleList<Condition> conditions;  // 0x70
-};
-
-// Returns true when the description differs from the record.
-bool Script_NeedsUpdate(Record* record, Description* description)
-{
-    if (record->HasName() && description->name.GetLength()) {
-        const char* name = description->name.c_str();
-        if (_stricmp(record->GetName(), name) != 0)
-            return true;
-    }
-    if (record->byteCount != description->byteCount)
-        return true;
-    if (record->unk24 != description->unk40)
-        return true;
-    const uint8_t* theirBytes = description->bytes;
-    for (uint32_t i = 0; i < record->byteCount; ++i, ++theirBytes) {
-        if (record->bytes[i] != *theirBytes)
-            return true;
-    }
-
-    const SimpleList<Condition>* theirConditions = &description->conditions;
-    const SimpleList<Condition>* ourConditions = &record->conditions;
-    if (theirConditions->ItemCount() != ourConditions->ItemCount())
-        return true;
-    for (; theirConditions && ourConditions; theirConditions = theirConditions->next, ourConditions = ourConditions->next) {
-        Condition* theirs = theirConditions->item;
-        Condition* ours = ourConditions->item;
-        if (theirs && ours && ScriptVariable_Compare(theirs, ours))
-            return true;
-    }
-
-    const SimpleList<Keyword>* theirKeywords = &description->keywords;
-    const SimpleList<Keyword>* ourKeywords = &record->keywords;
-    if (theirKeywords->ItemCount() != ourKeywords->ItemCount())
-        return true;
-    for (; theirKeywords && ourKeywords; theirKeywords = theirKeywords->next, ourKeywords = ourKeywords->next) {
-        Keyword* theirs = theirKeywords->item;
-        Keyword* ours = ourKeywords->item;
-        if (theirs && ours && theirs->unk10 != ours->unk10)
-            return true;
-    }
-    return false;
-}
-}   // namespace f4m_1404e1950
 
 // @f4 0x1404e1b50
 // Script::CopyResultScript   tesscript.cpp:753
@@ -1417,44 +1108,6 @@ void Settings::Script_CopyResultScript(const Settings* source)
     }
 }
 }   // namespace f4m_1404e1b60
-
-// @f4 0x1404e1c50
-// Script::SetCompileData   tesscript.cpp:966
-namespace f4m_1404e1c60 {
-void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t a3, uint32_t a4);
-
-extern char DAT_1438cc980[];
-extern BSSpinLock DAT_1438cce00;
-
-struct Owner {
-    uint64_t unk00, unk08, unk10, unk18, unk20;
-    uint32_t count;
-    uint32_t unk2c;
-    uint64_t unk30, unk38;
-    void* data;
-};
-
-void Script_SetCompileData(Owner* self, uint32_t n, const void* src)
-{
-    auto old = self->data;
-    if (DAT_1438cce00.owningThread != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(DAT_1438cc980, old, false);
-    self->data = nullptr;
-    self->count = n;
-    if (n == 0)
-        return;
-    size_t size = n;
-    if (DAT_1438cce00.owningThread != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    void* block = MemoryManager_Allocate(DAT_1438cc980, size, 0, 0);
-    memset(block, 0, size);
-    self->data = block;
-    memcpy(block, src, self->count);
-}
-}   // namespace f4m_1404e1c60
 
 // @f4 0x1404e1d20
 // Script::Load   tesscript.cpp:1436
@@ -2051,24 +1704,6 @@ bool Script_Run(Script *script, TESObjectREFR *subject, ScriptLocals *locals,
   return result;
 }
 }   // namespace f4m_1404e25e0
-
-// @f4 0x1404e2ae0
-// Script::RunPartialScript   tesscript.cpp:1836
-namespace f4m_1404e2af0 {
-uint64_t Script_Run(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t);
-
-extern __declspec(thread) uint8_t Script_m_bSystemOutput;
-
-uint8_t Script_RunPartialScript(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
-{
-    if (!(static_cast<uint32_t>(arg2) != 1)) {
-        Script_m_bSystemOutput = static_cast<uint8_t>(arg2);
-    }
-    Script_Run(arg1, arg3, arg4, 0, 1);
-    Script_m_bSystemOutput = 0;
-    return 1;
-}
-}   // namespace f4m_1404e2af0
 
 // @f4 0x1404e2ff0
 // Script::FindVariable   tesscript.cpp:1915
@@ -3365,25 +3000,6 @@ readVariable:
 }
 }   // namespace f4m_1404e4170
 
-// @f4 0x1404e43f0
-// Script::PutNumericIDInFloat   tesscript.cpp:2217
-namespace f4m_1404e4400 {
-// Script_PutNumericIDInFloat: copies the 32-bit value stored at src to the location dst points at.
-void Script_PutNumericIDInFloat(uint32_t* src, uint32_t* dst) {
-    *dst = *src;
-}
-}   // namespace f4m_1404e4400
-
-// @f4 0x1404e4400
-// Script::GetNumericIDFromFloat   tesscript.cpp:2225
-namespace f4m_1404e4410 {
-// Script_GetNumericIDFromFloat: copy one 32-bit value from the source into the
-// destination.
-void Script_GetNumericIDFromFloat(int* dst, const int* src) {
-  *dst = *src;
-}
-}   // namespace f4m_1404e4410
-
 // @f4 0x1404e4660
 // Script::AddPendingEnabledReference   tesscript.cpp:825
 namespace f4m_1404e4670 {
@@ -3469,111 +3085,6 @@ void Script::AddPendingEnabledReference(TESObjectREFR* apRef)
     LeaveCriticalSection(&Script_ScriptRefListCrit);
 }
 }   // namespace f4m_1404e4670
-
-// @f4 0x1404e4810
-// Script::IsPendingEnabledReference   tesscript.cpp:877
-namespace f4m_1404e4820 {
-struct Node
-{
-    void* value;
-    Node* next;
-};
-
-extern CRITICAL_SECTION Script_ScriptRefListCrit;
-extern Node Script_ReferencesToEnable;
-
-bool Script_IsPendingEnabledReference(void* object)
-{
-    bool found = false;
-    EnterCriticalSection(&Script_ScriptRefListCrit);
-    if (object != NULL)
-    {
-        Node* node = &Script_ReferencesToEnable;
-        while (node != NULL)
-        {
-            if (node->value == object)
-            {
-                found = true;
-                break;
-            }
-            node = node->next;
-        }
-    }
-    LeaveCriticalSection(&Script_ScriptRefListCrit);
-    return found;
-}
-}   // namespace f4m_1404e4820
-
-// @f4 0x1404e4880
-// Script::IsPendingDisabledReference   tesscript.cpp:860
-namespace f4m_1404e4890 {
-struct RegistryObject;
-struct CriticalSection;
-
-extern CriticalSection Script_ScriptRefListCrit;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
-
-struct RegistryLink
-{
-    RegistryObject* object;
-    RegistryLink* next;
-};
-
-extern RegistryLink Script_ReferencesToDisable;
-
-bool Script_IsPendingDisabledReference(RegistryObject* object)
-{
-    bool found = false;
-    EnterCriticalSection(&Script_ScriptRefListCrit);
-    if (object) {
-        RegistryLink* link = &Script_ReferencesToDisable;
-        do {
-            if (link->object == object) {
-                found = true;
-                break;
-            }
-            link = link->next;
-        } while (link);
-    }
-    LeaveCriticalSection(&Script_ScriptRefListCrit);
-    return found;
-}
-}   // namespace f4m_1404e4890
-
-// @f4 0x1404e48f0
-// Script::IsPendingFadeDisabledReference   tesscript.cpp:894
-namespace f4m_1404e4900 {
-struct Node
-{
-    void* value;
-    Node* next;
-};
-
-extern CRITICAL_SECTION Script_ScriptRefListCrit;
-extern Node Script_ReferencesToFadeDisable;
-
-bool Script_IsPendingFadeDisabledReference(void* object)
-{
-    bool found = false;
-    EnterCriticalSection(&Script_ScriptRefListCrit);
-    if (object != NULL)
-    {
-        Node* node = &Script_ReferencesToFadeDisable;
-        while (node != NULL)
-        {
-            if (node->value == object)
-            {
-                found = true;
-                break;
-            }
-            node = node->next;
-        }
-    }
-    LeaveCriticalSection(&Script_ScriptRefListCrit);
-    return found;
-}
-}   // namespace f4m_1404e4900
 
 // @f4 0x1404e4960
 // Script::RemoveDelayedScriptActionReference   tesscript.cpp:842
@@ -4076,105 +3587,6 @@ void Script::ClearAllReferenceObjects()
 }
 }   // namespace f4m_1404e52a0
 
-// @f4 0x1404e53e0
-// Script::ClearVariableList   tesscript.cpp:716
-namespace f4m_1404e53f0 {
-// src: PC_PDB_2019 0x1404e53f0
-// Shared/TESForms/Gameplay/TESScript.cpp
-
-struct ScriptVariable;
-
-extern "C"
-{
-    bool BSSimpleList_IsEmpty_2(BSSimpleList<ScriptVariable*>* apList);
-    void BSSimpleList_RemoveAll_3(BSSimpleList<ScriptVariable*>* apNode, void* apFunctor, void* apArg);
-    void MemoryManager_Deallocate(char* apBuffer, void* apBlock, bool abUnknown);
-    void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitState);
-    extern char DAT_1438cc980[];
-    extern unsigned int DAT_1438cce00;
-}
-
-inline void FreeMemory(void* apBlock)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(DAT_1438cc980, apBlock, false);
-}
-
-struct ScriptVariable
-{
-    ~ScriptVariable()
-    {
-        if (unk10)
-        {
-            FreeMemory(unk10);
-            unk10 = 0;
-        }
-    }
-
-    uint64_t unk00;  // +0x00
-    uint64_t unk08;  // +0x08
-    void*    unk10;  // +0x10
-    uint64_t unk18;  // +0x18
-};
-
-class Script
-{
-protected:
-    void ClearVariableList();
-
-private:
-    unsigned char m_unk00[0x70];                  // +0x00
-    BSSimpleList<ScriptVariable*> m_variableList; // +0x70
-};
-
-inline void operator delete(void* apBlock)
-{
-    FreeMemory(apBlock);
-}
-
-void Script::ClearVariableList()
-{
-    BSSimpleList<ScriptVariable*>* pList = &m_variableList;
-    while (pList && !BSSimpleList_IsEmpty_2(pList))
-    {
-        if (pList->m_item)
-            delete pList->m_item;
-
-        BSSimpleList<ScriptVariable*>* pNext = pList->m_pkNext;
-        if (pNext)
-        {
-            pList->m_pkNext = pNext->m_pkNext;
-            pList->m_item = pNext->m_item;
-            pNext->m_pkNext = 0;
-            BSSimpleList_RemoveAll_3(pNext, 0, 0);
-            delete pNext;
-        }
-        else
-        {
-            pList->m_item = 0;
-        }
-    }
-}
-}   // namespace f4m_1404e53f0
-
-// @f4 0x1404e55a0
-// `anonymous namespace'::ClearProfilerTimersFunctor   tesscript.cpp:1956
-namespace f4m_1404e55b0 {
-struct Object
-{
-	char pad00[0x48];
-	unsigned int u48;
-};
-
-
-int ClearProfilerTimersFunctor_f(Object* apThis)
-{
-	apThis->u48 = 0;
-	return 1;
-}
-}   // namespace f4m_1404e55b0
-
 // @f4 0x1404e56d0
 // <lambda_747b1c4131bfecd1748e777fcfb62bac>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1404e56e0 {
@@ -4230,33 +3642,6 @@ bool lambda_18903b99_op_call(void* unused, Record** recordSlot) {
 }
 }   // namespace f4m_1404e58d0
 
-// @f4 0x1404e5ee0
-// ScriptVariable::~ScriptVariable
-namespace f4m_1404e5ef0 {
-struct Object
-{
-    uint8_t unknown000[0x10];
-    void* allocation;
-};
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
-void ScriptVariable_dtor(Object* object)
-{
-    void* allocation = object->allocation;
-    if (allocation != NULL)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        DAT_1438cc980.Deallocate(allocation, false);
-        object->allocation = NULL;
-    }
-}
-}   // namespace f4m_1404e5ef0
-
 // @f4 0x1404e61d0
 // SCRIPT_REFERENCED_OBJECT::`scalar deleting destructor'
 namespace f4m_1404e61e0 {
@@ -4299,44 +3684,6 @@ Object* SCRIPT_REFERENCED_OBJECT_scalar_deleting_destructor(Object* apArg1, int 
     return apArg1;
 }
 }   // namespace f4m_1404e61e0
-
-// @f4 0x1404e62f0
-// ScriptVariable::`scalar deleting destructor'
-namespace f4m_1404e6300 {
-class HeapManager;
-
-extern HeapManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool alignedBlock);
-
-struct BufferOwner {
-    uint64_t unk00;
-    uint64_t unk08;
-    void* buffer;
-
-    BufferOwner* ScriptVariable_scalar_deleting_destructor(uint32_t flags);
-};
-
-// Deleting destructor: frees the owned buffer, then the object itself when bit 0 of flags is set.
-BufferOwner* BufferOwner::ScriptVariable_scalar_deleting_destructor(uint32_t flags)
-{
-    void* memory = buffer;
-    if (memory) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-        buffer = 0;
-    }
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1404e6300
 
 // @f4 0x1404e6a50
 // BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::Remove   bssimplelist.inl:125
@@ -4464,61 +3811,6 @@ void BSSimpleList_RemoveHead_3(ItemList* list, NodeCallback callback, void* cont
     }
 }
 }   // namespace f4m_1404e6f50
-
-// @f4 0x1404e6fd0
-// BSSimpleList<ScriptVariable *>::RemoveHead   bssimplelist.inl:190
-namespace f4m_1404e6fe0 {
-struct ListNode
-{
-    void* item;
-    ListNode* next;
-};
-
-// Hands out the first node's item and unlinks the node.
-struct ItemList
-{
-    void* current;
-    ListNode* head;
-};
-
-struct NodePool;
-
-typedef void (*NodeCallback)(ListNode* node, void* context);
-
-void BSSimpleList_RemoveAll_3(ListNode* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void BSSimpleList_RemoveHead_4(ItemList* list, NodeCallback callback, void* context)
-{
-    ListNode* node = list->head;
-    if (node != NULL)
-    {
-        list->head = node->next;
-        list->current = node->item;
-        node->next = NULL;
-
-        if (callback != NULL)
-        {
-            callback(node, context);
-        }
-        else
-        {
-            BSSimpleList_RemoveAll_3(node, 0, 0);
-            if (DAT_1438cce00 != 2)
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            MemoryManager_Deallocate(&DAT_1438cc980, node, 0);
-        }
-    }
-    else
-    {
-        list->current = NULL;
-    }
-}
-}   // namespace f4m_1404e6fe0
 
 // @f4 0x1404e7170
 // ourCalloc   newoverloads.h:82

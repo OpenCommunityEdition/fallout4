@@ -1,7 +1,6 @@
 {
 "2": {
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?IDDQueueCollection_RegisterQueue@IDDQueueCollection@f4m_141b66d40@@QEAAXPEAUIGCQueue@2@@Z": "?RegisterQueue@IDDQueueCollection@@QEAAXAEAVIGCQueue@@@Z",
 "?IDDQueueCollection_UnregisterQueue@f4m_141b66da0@@YAPEAXPEAUOwner@1@PEAX@Z": "?UnregisterQueue@IDDQueueCollection@@QEAAXAEAVIGCQueue@@@Z",
 "?RemoveFirstEqualFast_f@f4m_141b66da0@@YAPEAXPEAUTable@1@PEBQEAX@Z": "??$RemoveFirstEqualFast@PEAVIGCQueue@@VBSTArrayHeapAllocator@@PEAV1@@@YA_NAEAV?$BSTArray@PEAVIGCQueue@@VBSTArrayHeapAllocator@@@@AEBQEAVIGCQueue@@@Z"
 }

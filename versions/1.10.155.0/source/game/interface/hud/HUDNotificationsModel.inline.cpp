@@ -36,6 +36,7 @@ class __declspec(dllexport) TESQuest;
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
 #ifdef BETAVERSION
+#include "bscore/bsstring.h"
 #include "bsmenu/uidebug.h"
 #endif
 
@@ -757,5 +758,56 @@ template BSTArrayIterator<BSTEventSink<ShowingExperienceEvent> *> BSTArray<BSTEv
 template BSTArrayIterator<nsHUDTypes::NotificationInfo> BSTArray<nsHUDTypes::NotificationInfo, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<BSFixedString> nsUIDebug::ConstructDebugStringMaker<BSFixedString>(BSFixedString const &);
+#ifndef BETAVERSION
+template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>>(nsUIDebug::OverlayEventT<HUDNotificationsOverlay> const &);
+#endif
+#ifndef BETAVERSION
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *const *);
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> **);
+#endif
+template nsUIDebug::DebugStringMaker<BSFixedString>::DebugStringMaker(BSFixedString const &);
+#ifndef BETAVERSION
+template nsUIDebug::OverlayEventT<HUDNotificationsOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
+#endif
+#ifndef BETAVERSION
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>>::UIDebugLoggerT();
+#endif
+#ifndef BETAVERSION
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::~BSTArrayConstIterator();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::~BSTArrayIterator();
+#endif
+template nsUIDebug::DebugStringMaker<BSFixedString>::~DebugStringMaker();
+#ifndef BETAVERSION
+template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>>::~UIDebugLoggerT();
+#endif
+#ifndef BETAVERSION
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *> const &) const;
+#endif
+#ifndef BETAVERSION
+template BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::operator*() const;
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *>::operator++();
+#endif
 template void BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::ClearFront(bool);
+#ifndef BETAVERSION
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>>::ClearLogStrings();
+#endif
+#ifndef BETAVERSION
+template void BSTEventSource<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDNotificationsOverlay> const &);
+#endif
+#ifndef BETAVERSION
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>>::SendDebugLogEvent();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *, BSTArrayHeapAllocator>::begin();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDNotificationsOverlay>> *, BSTArrayHeapAllocator>::end();
+#endif
 #endif

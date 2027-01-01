@@ -39,8 +39,8 @@ class __declspec(dllexport) hknpShape;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkHalf;
-class __declspec(dllexport) hknpWorld;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -49,6 +49,8 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkrotationf.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/quaternion/hkquaternionf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
 #include "havok/common/base/math/vector/hkpackedvector3.h"
@@ -62,6 +64,7 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/inertia/hkinertiatensorcomputer.h"
+#include "havok/physics/physics/collide/broadphase/hknpbroadphase.h"
 #include "havok/physics/physics/collide/shape/hknpshape.h"
 #include "havok/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/physics/physics/dynamics/body/hknpbodymanager.h"
@@ -75,6 +78,7 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/physics/physics/dynamics/world/commands/hknpcommands.h"
 #include "havok/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
@@ -94,12 +98,6 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/simulation/deactivation/hknpdeactivationstate.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/hknptypes.h"
-#include "havok/physics/physics/dynamics/world/commands/hknpinternalcommands.h"
-#include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
-#include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
-#include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -125,6 +123,10 @@ float (*phkMath_asin)(const float) = &hkMath::asin;
 unsigned short (*phkMath_min2_unsigned_short_int)(unsigned short, int) = &hkMath::min2<unsigned short, int>;
 unsigned int (*phkMath_min2_unsigned_int_unsigned_int)(unsigned int, unsigned int) = &hkMath::min2<unsigned int, unsigned int>;
 template unsigned int hkVector4f::allExactlyEqualZero<3>() const;
+template void hkCheckDeterminismUtil::checkMtCrc<hkQuaternionf>(int, hkQuaternionf const *, int, int *);
+template void hkCheckDeterminismUtil::checkMtCrc<hkTransformf>(int, hkTransformf const *, int, int *);
+template void hkCheckDeterminismUtil::checkMtCrc<hkVector4f>(int, hkVector4f const *, int, int *);
+template void hkCheckDeterminismUtil::checkMtCrc<hknpMotion>(int, hknpMotion const *, int, int *);
 template void hkArrayUtil::construct<hknpBodyManager::ScheduledBodyChange>(hknpBodyManager::ScheduledBodyChange *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hknpBodyIdPair>(hknpBodyIdPair *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>>(hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> *, int, hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant> const &, hkTrait::TraitBool<1>);
@@ -190,6 +192,7 @@ template int hkArrayBase<hknpBodyIdPair>::getCapacity() const;
 template struct Emit<hkFlags<hknpShape::FlagsEnum, unsigned short> (hknpShape::*)() const, &hknpShape::getFlags>;
 template int hkArrayBase<hknpBodyManager::ScheduledBodyChange>::getSize() const;
 template int hkArrayBase<hknpBodyIdPair>::getSize() const;
+template struct Emit<void (*)(const hkRotationf &, hkVector4f &), &hkQuaternion_setFromRotationFpu>;
 template bool hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::isValid() const;
 template void hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum, unsigned short>::orWith(unsigned short);
 template void hkFlags<hknpBody::SpuFlagsEnum, unsigned char>::orWith(unsigned char);
@@ -200,3 +203,14 @@ template void hkArray<hknpBodyIdPair, hkContainerHeapAllocator>::setSize(int);
 template hknpBodyQualityLibrary * hkRefPtr<hknpBodyQualityLibrary>::val() const;
 template unsigned char hkHandle<unsigned char, 255, hknpBodyQualityIdBaseDiscriminant>::value() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpIslandIdDiscriminant>::value() const;
+template struct Emit<hknpMotion & (hknpWorld::*)(hknpMotionId), &hknpWorld::accessMotionUnchecked>;
+template struct Emit<void (hknpWorld::*)(const hknpApiCommand &), &hknpWorld::addTrace>;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::areConsistencyChecksEnabled>;
+template struct Emit<const hknpBodyQualityLibrary * (hknpWorld::*)() const, &hknpWorld::getBodyQualityLibrary>;
+template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getSimulatedBody>;
+template struct Emit<unsigned int (hknpWorld::*)() const, &hknpWorld::isDeactivationEnabled>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpShape::MassConfig(); }
+#pragma inline_depth()

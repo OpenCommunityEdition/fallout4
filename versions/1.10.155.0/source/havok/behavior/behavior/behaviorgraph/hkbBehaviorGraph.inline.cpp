@@ -24,6 +24,7 @@ class __declspec(dllexport) hkbCharacter;
 class __declspec(dllexport) hkaAnimationControl;
 class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/behavior/behavior/sequence/hkbsequence.h"
@@ -53,6 +54,7 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
 #include "havok/source/behavior/behavior/behaviorgraph/ibehaviorgraphsymbolswapsingleton.h"
+#include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
 #include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
@@ -71,6 +73,7 @@ class __declspec(dllexport) hkbBehaviorReferenceGenerator;
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
 #include "havok/source/common/base/container/stringmap/hkcachedhashmap.h"
 #include "havok/source/common/base/container/stringmap/hkstringmap.h"
+#include "havok/source/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/common/base/container/pointermap/hkmap.h"
@@ -117,6 +120,9 @@ template unsigned __int64 hkPointerMap<hkbNode *, hkbGeneratorOutput *, hkContai
 template unsigned __int64 hkPointerMap<hkbStateListener *, hkbStateListener *, hkContainerHeapAllocator>::StoreCast<hkbStateListener *>(hkbStateListener *);
 template unsigned __int64 hkPointerMap<short, hkbNodeInternalStateInfo const *, hkContainerHeapAllocator>::StoreCast<hkbNodeInternalStateInfo const *>(hkbNodeInternalStateInfo const *);
 template hkbNodeInfo & hkbBehaviorGraph::accessNodeInfo<1>(hkbNode const *);
+template void hkCheckDeterminismUtil::checkMt<unsigned int>(int, unsigned int const &);
+template void hkCheckDeterminismUtil::checkMt<hkBool>(int, hkBool const &);
+template void hkCheckDeterminismUtil::checkMt<bool>(int, bool const &);
 template void hkArrayUtil::constructWithArray<hkbNodeChildInfo>(hkbNodeChildInfo *, int, hkbNodeChildInfo const *, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<short>(short *, int, short const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbNodeInfo *>(hkbNodeInfo **, int, hkbNodeInfo *const &, hkTrait::TraitBool<1>);
@@ -499,3 +505,11 @@ template void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::setSize(int);
 template float * hkPadSpu<float *>::val() const;
 template hkaAnimationBinding const * hkRefPtr<hkaAnimationBinding const>::val() const;
 template hkbBehaviorGraph::GlobalTransitionData * hkRefPtr<hkbBehaviorGraph::GlobalTransitionData>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkbBehaviorGraph & a0, const hkbContext & a1, hkbGeneratorOutput & a2, float a3) { ::new (p) hkbBehaviorGraph::GenerateWorkingData(a0, a1, a2, a3); }
+void EmitCall2(void *p) { ::new (p) hkbBehaviorGraph::GlobalTransitionData(); }
+void EmitCall3(void *p) { ::new (p) hkbStateMachine::ProspectiveTransitionInfo(); }
+void EmitCall4(void *p) { ::new (p) hkbStateMachine::TransitionInfoReference(); }
+#pragma inline_depth()

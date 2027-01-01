@@ -48,6 +48,13 @@ bool NiFogProperty::RegisterStreamables(NiStream &kStream) {
     return NiProperty::RegisterStreamables(kStream);
 }
 
+void NiFogProperty::SaveBinary(NiStream &kStream) {
+    NiProperty::SaveBinary(kStream);
+    NiStreamSaveBinary(kStream, m_uFlags);
+    NiStreamSaveBinary(kStream, m_fDepth);
+    m_kNearColor.SaveBinary(kStream);
+}
+
 void NiFogProperty::_SDMInit() {
     ms_spDefault = new NiFogProperty;
 }

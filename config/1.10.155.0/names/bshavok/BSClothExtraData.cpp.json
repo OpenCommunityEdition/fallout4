@@ -93,8 +93,6 @@
 "?BSClothExtraData_HasWorld@Object_141da6e10@f4m_141da6e10@@QEAA_NXZ": "?HasWorld@BSClothExtraData@@QEBA_NXZ",
 "?BSClothExtraData_ReleaseInstances@f4m_141da6c00@@YA_NPEAD@Z": "?ReleaseInstances@BSClothExtraData@@QEAA_NXZ",
 "?BSClothExtraData_ScaleSkinBones@EntryArray@f4m_141da7920@@QEAAXPEAVTarget@2@@Z": "?ScaleSkinBones@BSClothExtraData@@QEAAXAEBV?$BSTHashMap@VBSFixedString@@VNiPoint3@@UBSTDefaultScatterTable@@@@@Z",
-"?BSClothExtraData_SetSettleOnTransitionToSim@NodeGraph@f4m_141da7a40@@QEAAX_N@Z": "?SetSettleOnTransitionToSim@BSClothExtraData@@QEAAX_N@Z",
-"?BSClothExtraData_SetTargetLODLevel@f4m_141da79f0@@YAXPEAUBSClothExtraData@1@I@Z": "?SetTargetLODLevel@BSClothExtraData@@QEAAXW4BSClothLODLevel@BSClothUtils@@@Z",
 "?BSClothExtraData_Teleport@BSClothExtraData@f4m_141da6e20@@QEAAXAEBVhkQsTransformf@2@@Z": "?Teleport@BSClothExtraData@@QEAAXAEBVhkQsTransformf@@@Z",
 "?BSClothExtraData_ctor@f4m_141da6410@@YAPEAXPEAX@Z": "??0BSClothExtraData@@QEAA@XZ",
 "?BSClothExtraData_dtor@f4m_141da99f0@@YAXPEAXH@Z": "??1BSClothExtraData@@UEAA@XZ",

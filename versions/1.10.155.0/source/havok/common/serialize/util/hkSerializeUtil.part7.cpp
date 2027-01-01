@@ -866,40 +866,6 @@ Obj_141503170* hkSerializeDeprecated_XmlPackfileHeader_ctor(Obj_141503170* self)
 }
 }   // namespace f4m_141503170
 
-// @f4 0x141503290
-// hkTypeInfoRegistry::hkTypeInfoRegistry   hktypeinforegistry.h:23
-namespace f4m_1415032a0 {
-// Vtable of the type-info registry.  src: RTTI (class key)
-extern "C" char DAT_142dbca48[];
-
-// Operations passed by value to the cached hash map constructor.  src: reasoned name
-struct hkStringMapOperations {};
-
-// Constructs the cached hash map at +0x10.  src: reasoned name
-void hkCachedHashMap_ctor(void* map, hkStringMapOperations ops);
-
-// Type-info registry object constructed here.  src: PDB 1.10.155
-struct hkTypeInfoRegistry {
-    void** vtable;      // +0
-    uint32_t memSizeAndRefCount; // +8
-    char pad00c[4];
-    char map10[0x18];   // +0x10
-    uint32_t finishFlag;       // +0x28
-    uint32_t informMemoryTracker; // +0x2c
-};
-
-// Constructs a type-info registry with the given finish and memory-tracker flags.  src: PDB 1.10.155
-hkTypeInfoRegistry* hkTypeInfoRegistry_ctor(hkTypeInfoRegistry* self, int finishFlag, int informMemoryTracker)
-{
-    self->vtable = (void**)DAT_142dbca48;
-    self->memSizeAndRefCount = 0xffff0001;
-    hkCachedHashMap_ctor(self->map10, hkStringMapOperations());
-    self->finishFlag = finishFlag;
-    self->informMemoryTracker = informMemoryTracker;
-    return self;
-}
-}   // namespace f4m_1415032a0
-
 // @f4 0x141503620
 // hkPackfileWriter::Options::~Options
 namespace f4m_141503630 {
@@ -1314,59 +1280,6 @@ void* hkContentPredicate_applyPredicate(const Callback_1415043f0* callback, cons
 }
 }   // namespace f4m_1415043f0
 
-// @f4 0x141504410
-// hkTypeInfoRegistry::cleanupLoadedObject   hktypeinforegistry.h:52
-namespace f4m_141504420 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
-};
-
-void hkTypeInfo_cleanupLoadedObject(void*, void*);
-void* hkCachedHashMap_getWithDefault(void*, void*, int);
-
-void* hkTypeInfoRegistry_cleanupLoadedObject(Object* apArg1, void* apArg2, void* apArg3)
-{
-    void* result = hkCachedHashMap_getWithDefault(&apArg1->m10, apArg3, 0);
-    if (result != 0)
-    {
-        hkTypeInfo_cleanupLoadedObject(result, apArg2);
-    }
-    return result;
-}
-}   // namespace f4m_141504420
-
-// @f4 0x141504610
-// hkTypeInfoRegistry::finishLoadedObject   hktypeinforegistry.h:37
-namespace f4m_141504620 {
-void* hkCachedHashMap_getWithDefault(void* context, void* allocator, void* unused);
-void hkTypeInfo_finishLoadedObject(void* object, void* key, uint32_t value);
-
-struct FactoryContext_141504620
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint32_t value;
-};
-
-void* hkTypeInfoRegistry_finishLoadedObject(FactoryContext_141504620* context, void* key, void* allocator)
-{
-    void* object = hkCachedHashMap_getWithDefault((uint8_t*)context + 0x10, allocator, 0);
-    if (object != nullptr)
-    {
-        hkTypeInfo_finishLoadedObject(object, key, context->value);
-        return object;
-    }
-    return nullptr;
-}
-}   // namespace f4m_141504620
-
 // @f4 0x1415048b0
 // `anonymous namespace'::PeekStreamReader::isOk   hkserializeutil.cpp:793
 namespace f4m_1415048c0 {
@@ -1407,37 +1320,6 @@ BoolResult PeekStreamReader::PeekStreamReader_isOk() {
     return BoolResult(false);
 }
 }   // namespace f4m_1415048c0
-
-// @f4 0x141504920
-// hkTypeInfoRegistry::merge   hktypeinforegistry.h:78
-namespace f4m_141504930 {
-extern uint64_t hkCachedHashMap_getIterator(uint64_t);
-extern uint64_t hkCachedHashMap_getKey(uint64_t, uint64_t);
-extern uint64_t hkCachedHashMap_getNext(uint64_t, uint64_t);
-extern uint64_t hkCachedHashMap_getValue(uint64_t, uint64_t);
-extern void hkCachedHashMap_insert(uint64_t, uint64_t, uint64_t);
-extern void hkCachedHashMap_isValid(uint64_t, uint64_t, uint64_t);
-
-void hkTypeInfoRegistry_merge(int64_t argument1,int64_t argument2)
-{
-  uint64_t value1;
-  uint64_t value2;
-  uint64_t value3;
-  char buffer10 [8];
-
-  argument2 = argument2 + 0x10;
-  value1 = hkCachedHashMap_getIterator((uint64_t)(argument2));
-  hkCachedHashMap_isValid((uint64_t)(argument2), (uint64_t)(buffer10), (uint64_t)(value1));
-  while (buffer10[0] != '\0') {
-    value2 = hkCachedHashMap_getValue((uint64_t)(argument2), (uint64_t)(value1));
-    value3 = hkCachedHashMap_getKey((uint64_t)(argument2), (uint64_t)(value1));
-    hkCachedHashMap_insert((uint64_t)(argument1 + 0x10), (uint64_t)(value3), (uint64_t)(value2));
-    value1 = hkCachedHashMap_getNext((uint64_t)(argument2), (uint64_t)(value1));
-    hkCachedHashMap_isValid((uint64_t)(argument2), (uint64_t)(buffer10), (uint64_t)(value1));
-  }
-  return;
-}
-}   // namespace f4m_141504930
 
 // @f4 0x1415049d0
 // `anonymous namespace'::PeekStreamReader::peek   hkserializeutil.cpp:806

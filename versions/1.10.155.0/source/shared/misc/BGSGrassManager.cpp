@@ -1,3 +1,4 @@
+#include "bscore/bsrandom.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
@@ -28,6 +29,22 @@ namespace {
 NameContext::~NameContext() {}
 
 }  // namespace
+
+bool BGSGrassManager::CheckCreateFromDensity(float fgrassSizeInv, const float *apfDensityA, float afX, float afY) {
+    float fdensx = afX * 2.0f * fgrassSizeInv;
+    float fdensy = afY * 2.0f * fgrassSizeInv;
+    int idensx = static_cast<int>(fdensx);
+    int idensy = static_cast<int>(fdensy);
+    fdensx -= idensx;
+    fdensy -= idensy;
+    float fdens = apfDensityA[idensy * 3 + idensx];
+    float d = apfDensityA[idensy * 3 + idensx + 1];
+    float fValue = apfDensityA[(idensy + 1) * 3 + idensx];
+    float otherD = apfDensityA[(idensy + 1) * 3 + idensx + 1];
+    float density = ((1.0f - fdensx) * fdens + fdensx * d) * (1.0f - fdensy) + ((1.0f - fdensx) * fValue + fdensx * otherD) * fdensy;
+    int threshold = static_cast<__int64>(density * 32768.0f);
+    return threshold && RandomInt(0, 32767) < threshold;
+}
 
 void BGSGrassManager::SetEnabled(bool abEnabled) {
     if (abEnabled && bDrawShaderGrass.Bool() && fGrassStartFadeDistance.Float() >= fGrassMinStartFadeDistance.Float() + 0.5f)

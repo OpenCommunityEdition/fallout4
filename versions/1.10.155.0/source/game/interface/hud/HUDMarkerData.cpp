@@ -4,6 +4,13 @@
 #include "game/interface/hud/hudmarkerdata.h"
 #include "shared/misc/xgamesetting.h"
 
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSEnemy(); }
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSEnemyTargeted(); }
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSLocation(); }
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSPlayerSet(); }
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSQuest(); }
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSQuestDoor(); }
+namespace nsHUDMarkerData { const BSFixedStringCS &QCSRecon(); }
 extern SettingT<GameSettingCollection> fFloatQuestMarkerMaxDistance;
 
 SettingT<INISettingCollection> fCompMarkerHeight("fCompMarkerHeight:Interface", 18.0f);
@@ -526,6 +533,29 @@ const BSFixedStringCS &QCSOperatorsMarker() {
 }
 
 }  // namespace nsHUDMarkerData
+
+const BSFixedStringCS &HUDMarkerData::GetMajorFrame() const {
+    switch (eMarkerIconType) {
+    case MIT_MARKER_QUEST:
+        return nsHUDMarkerData::QCSQuest();
+    case MIT_MARKER_QUEST_DOOR:
+        return nsHUDMarkerData::QCSQuestDoor();
+    case MIT_MARKER_PLAYERSET:
+        return nsHUDMarkerData::QCSPlayerSet();
+    case MIT_MARKER_ENEMY:
+        return nsHUDMarkerData::QCSEnemy();
+    case MIT_MARKER_LOCATIONS:
+    case MIT_MARKER_POWER_ARMOR:
+    case MIT_MARKER_DOGMEAT:
+    case MIT_MARKER_TEAMMATE:
+        return nsHUDMarkerData::QCSLocation();
+    case MIT_MARKER_ENEMY_TARGETED:
+        return nsHUDMarkerData::QCSEnemyTargeted();
+    case MIT_MARKER_RECON:
+        return nsHUDMarkerData::QCSRecon();
+    }
+    return BSFixedStringCS::QEmptyString();
+}
 
 bool HUDMarkerData::IsMatchFor(const HUDMarkerData &arRHS) const {
     return hMarkerTarget == arRHS.hMarkerTarget && eMarkerIconType == arRHS.eMarkerIconType;

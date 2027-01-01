@@ -6,6 +6,7 @@ struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) IMovementMotionDrivenControl;
 class __declspec(dllexport) MovementAgent;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -84,6 +85,7 @@ template IBSTCreator<MovementAgent>::~IBSTCreator();
 template BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<MovementAgent> const *>::~ScatterTableType();
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor::operator=(IBSTCreator<MovementAgent> const *const &);
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Allocate(unsigned int) const;
+template struct Emit<float (*)(float, float), &BSATan2>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, IBSTCreator<MovementAgent> const *const &);
 template void StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Deallocate(BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTDerivedCreator<MovementHandlerAgentAnimationDriven, MovementAgent>::Destroy(MovementAgent const *) const;
@@ -111,6 +113,7 @@ template void BSTScatterTableDefaultKVStorage<BSFixedString, IBSTCreator<Movemen
 template void BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>::SetValue(IBSTCreator<MovementAgent> const *const &);
 template struct Emit<bool (*)(BSPathingStreamWrite &, unsigned int), &BSPathingStream::Trait<unsigned int>::Write>;
 template struct Emit<bool (*)(BSPathingStreamWrite &, const NiPoint3 &), &BSPathingStream::Trait<NiPoint3>::Write>;
+template struct Emit<float (*)(float, float), &atan2>;
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<MovementAgent> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<MovementAgent> const *&) const;
@@ -119,3 +122,8 @@ template BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *,
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAtImpl(BSFixedString const &, IBSTCreator<MovementAgent> const *&) const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<MovementAgent> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<MovementAgent> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementHandlerAgentAnimationDriven::StateData(); }
+#pragma inline_depth()

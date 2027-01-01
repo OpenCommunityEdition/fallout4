@@ -130,61 +130,6 @@ float bhkCharacterController_ApplyRotationModifier(Object* object, float value, 
 }
 }   // namespace f4m_141d9a7e0
 
-// @f4 0x141d9a930
-// bhkCharacterController::CalculatePitchAndRoll   bhkcharactercontroller.cpp:3421
-namespace f4m_141d9a940 {
-// Movement update step of a Havok-side controller object (bhk code area; class and name unknown, so the class here is
-// a descriptive stand-in and the function keeps its placeholder name). Clamps the speed and notifies the listener.
-
-extern const float DAT_142c48d60;
-
-struct CharacterControllerListener;
-
-struct CharacterController
-{
-    bool bhkCharacterController_CalculatePitchAndRoll();
-    bool IsForced() const { return (flags >> 1) & 1; }
-
-    char unk000[0x268];
-    CharacterControllerListener* listener;      // 268
-    char unk270[0x300 - 0x270];
-    uint32_t flags;                             // 300
-    char unk304[0x314 - 0x304];
-    float timer;                                // 314
-    char unk318[0x334 - 0x318];
-    float velocityX;                            // 334
-    float velocityY;                            // 338
-    float speed;                                // 33c
-    char unk340[0x43f - 0x340];
-    bool active;                                // 43f
-};
-
-struct CharacterControllerListener
-{
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void OnUpdate(CharacterController* controller);
-};
-
-bool CharacterController::bhkCharacterController_CalculatePitchAndRoll()
-{
-    if ((timer > 0.0f && active) || IsForced()) {
-        if ((flags & 0x6000000) || velocityX != 0.0f || velocityY != 0.0f) {
-            speed = speed < DAT_142c48d60 ? speed : DAT_142c48d60;
-            listener->OnUpdate(this);
-            return true;
-        }
-    }
-    return false;
-}
-}   // namespace f4m_141d9a940
-
 // @f4 0x141d9a9c0
 // bhkCharacterController::ApplyRotation   bhkcharactercontroller.cpp:2144
 #pragma push_macro("hkSse_floatHalf")

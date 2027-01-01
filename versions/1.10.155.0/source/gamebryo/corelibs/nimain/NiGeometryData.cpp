@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
@@ -6,6 +7,9 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiGeometryData.cpp"
 
 void NiGeometryData::SetConsistency(NiGeometryData::Consistency eConsistency) {
     NiAdditionalGeometryData *record = m_spAdditionalGeomData;
@@ -24,13 +28,14 @@ void NiGeometryData::ReplaceData(unsigned short usVertices, NiGeometryData::TPtr
                                  NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, NiGeometryData::TPtrAllocation<NiColorA> pkColor,
                                  NiGeometryData::TPtrAllocation<NiPoint2> pkTexture, unsigned short usNumTextureSets,
                                  NiGeometryData::DataFlags eNBTMethod) {
+    BSASSERT(322, usNumTextureSets <= 1, "Only one texture set is supported");
     m_usVertices = usVertices;
-    VertexA = pkVertex;
     ColorA = pkColor;
+    VertexA = pkVertex;
     NormalA = pkNormal;
     TextureA = pkTexture;
     m_usDataFlags &= ~0xF001;
-    m_usDataFlags |= (usNumTextureSets & 1) | eNBTMethod;
+    m_usDataFlags |= (usNumTextureSets & 1) | static_cast<unsigned short>(eNBTMethod);
 }
 
 void NiGeometryData::SetAdditionalGeometryData(NiAdditionalGeometryData *pkAddData) {

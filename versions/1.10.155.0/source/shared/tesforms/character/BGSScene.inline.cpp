@@ -16,6 +16,7 @@ class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSSceneActionRadio;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -60,6 +61,7 @@ class __declspec(dllexport) BGSSceneActionRadio;
 #include "shared/tesforms/character/bgssceneactionstartscene.h"
 #include "shared/tesforms/character/bgsscenephase.h"
 #include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
 template <class Function, Function pFunction>
@@ -329,3 +331,35 @@ template BSTArrayIterator<BGSScenePhase *> BSTArray<BGSScenePhase *, BSTArrayHea
 template BSTArrayIterator<BGSSceneAction *> BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BGSSceneAction *> BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<BGSScenePhase *> BSTArray<BGSScenePhase *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template BSContainer::ForEachResult BSTArray<BGSSceneAction *, BSTArrayHeapAllocator>::ForEach<BGSScene::PrintActiveActionsFunctor>(BGSScene::PrintActiveActionsFunctor &);
+template BSContainer::ForEachResult BSTArray<unsigned int, BSTArrayHeapAllocator>::ForEach<BGSScene::PrintActorInfoFunctor>(BGSScene::PrintActorInfoFunctor &) const;
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSScene::AddorRemoveSceneOnActorsFunctor(); }
+void EmitCall2(void *p, BGSScene * a0) { ::new (p) BGSScene::AllowFaceTargetFunctor(a0); }
+void EmitCall3(void *p) { ::new (p) BGSScene::CanActorsRunSceneFunctor(); }
+void EmitCall4(void *p, BGSScene * a0) { ::new (p) BGSScene::CompleteAllActionsFunctor(a0); }
+void EmitCall5(void *p, unsigned int a0) { ::new (p) BGSScene::DisplaySpeechChallengeFunctor(a0); }
+void EmitCall6(void *p, BGSScene * a0) { ::new (p) BGSScene::FindCenterPointFunctor(a0); }
+void EmitCall7(void *p, BGSScene * a0, BGSSceneActionStartScene * a1) { ::new (p) BGSScene::GetOnlyStartSceneActionActiveInPhaseFunctor(a0, a1); }
+void EmitCall8(void *p) { ::new (p) BGSScene::IsDialogueWaitFunctor(); }
+void EmitCall9(void *p, BGSScene * a0) { ::new (p) BGSScene::IsScenePackageActionActiveFunctor(a0); }
+void EmitCall10(void *p, BGSScene * a0) { ::new (p) BGSScene::ResetAllSceneActionsFunctor(a0); }
+void EmitCall11(void *p) { ::new (p) BGSScene::ResetSpeechChallengeInfosFunctor(); }
+void EmitCall12(void *p, BGSScene * a0) { ::new (p) BGSScene::RestartActionFunctor(a0); }
+void EmitCall13(void *p, BGSScene * a0) { ::new (p) BGSScene::RestartAllCurrentPhaseActionsFunctor(a0); }
+void EmitCall14(void *p, BGSScene * a0) { ::new (p) BGSScene::SetCurrentActionCompleteFunctor(a0); }
+void EmitCall15(void *p, BGSScene * a0) { ::new (p) BGSScene::SetInputActionsFunctor(a0); }
+void EmitCall16(void *p, BGSScene * a0, TESObjectREFR * a1) { ::new (p) BGSScene::SetSoundForRadioActionFunctor(a0, a1); }
+void EmitCall17(void *p, BGSScene * a0) { ::new (p) BGSScene::StartSceneActionsOnEarlyExit(a0); }
+void EmitCall18(void *p, BGSScene * a0) { ::new (p) BGSScene::StopAllActionsFunctor(a0); }
+void EmitCall19(void *p, BGSScene * a0) { ::new (p) BGSScene::UpdateCurrentPhaseActionsFunctor(a0); }
+#ifdef BETAVERSION
+void EmitCall20(void *p, BGSScene * a0) { ::new (p) BGSScene::PrintActiveActionsFunctor(a0); }
+void EmitCall21(void *p) { ::new (p) BGSScene::PrintActorInfoFunctor(); }
+#endif
+#pragma inline_depth()

@@ -60,6 +60,13 @@ class __declspec(dllexport) NiPoint2;
 #include "shared/tesforms/world/teslandtexture.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -132,3 +139,4 @@ template void hkArrayBase<hknpBSMaterial>::_clearAndDeallocate(hkMemoryAllocator
 template void hkArrayBase<hknpBSMaterial>::clear();
 template void hkArray<hknpBSMaterial, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hknpBSMaterial>::getCapacity() const;
+template struct Emit<float (*)(float, float *), &modf>;

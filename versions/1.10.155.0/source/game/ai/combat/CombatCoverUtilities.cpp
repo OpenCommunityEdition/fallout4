@@ -34,6 +34,9 @@
 #include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/misc/globalfunc.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatCoverCheckCoverEdgeVertexThreshold;
 namespace BSNavmeshCoverUtilities { void GetCoverEdgeVertices(const BSNavmesh *apNavmesh, unsigned short ausCoverEdgeStartIndex, unsigned short ausCoverEdgeEndIndex, NiPoint3 &arLeftVertex, NiPoint3 &arRightVertex); }
@@ -382,3 +385,13 @@ void CombatEnterCoverPathController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffe
     apLoadGameBuffer->LoadData(&fCoverSprintDistanceMin, sizeof(fCoverSprintDistanceMin));
     apLoadGameBuffer->LoadData(&fCoverSprintDistanceMax, sizeof(fCoverSprintDistanceMax));
 }
+
+#ifdef BETAVERSION
+void CombatMantlePathController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("Mantling ");
+}
+
+void CombatCoverSearchDebugData::SetPathingDebugData(CombatPathingDebugData *apPathingDebugData) {
+    spPathingDebugData = apPathingDebugData;
+}
+#endif

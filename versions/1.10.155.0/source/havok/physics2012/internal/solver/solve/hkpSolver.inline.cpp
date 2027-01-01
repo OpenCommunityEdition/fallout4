@@ -55,6 +55,7 @@ template hkpConstraintChainMatrix6Triple * hkAddByteOffset<hkpConstraintChainMat
 template hkpConstraintChainMatrixTriple * hkAddByteOffset<hkpConstraintChainMatrixTriple>(hkpConstraintChainMatrixTriple *, __int64);
 template hkp1Lin2AngJacobian * hkAddByteOffset<hkp1Lin2AngJacobian>(hkp1Lin2AngJacobian *, __int64);
 template hkp2AngJacobian * hkAddByteOffset<hkp2AngJacobian>(hkp2AngJacobian *, __int64);
+
 template hkpJacobianSchema const * hkAddByteOffsetConst<hkpJacobianSchema>(hkpJacobianSchema const *, __int64);
 template hkpConstraintChainMatrixTriple * hkAllocateStack<hkpConstraintChainMatrixTriple>(int, char const *);
 template hkp1Lin2AngJacobian * hkAllocateStack<hkp1Lin2AngJacobian>(int, char const *);

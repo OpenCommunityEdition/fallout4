@@ -1,7 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextRenderer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) ShadowSceneNode;
+class __declspec(dllexport) DebugTextRenderer;
 class __declspec(dllexport) BSShadowLight;
 class __declspec(dllexport) BSShadowDirectionalLight;
 #endif
@@ -20,15 +22,18 @@ class __declspec(dllexport) BSShadowDirectionalLight;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bsshaderproperty.h"
 #include "bsshader/bsshadowdirectionallight.h"
 #include "bsshader/bsshadowlight.h"
 #include "bsshader/shadowscenenode.h"
+#include "gamebryo/corelibs/nimain/nirect.h"
 #endif
 
 #ifdef BETAVERSION
 template unsigned int BSCRC32::CRC<BSFadeNode const *>(BSFadeNode const *const &, unsigned int);
 template unsigned int BSCRC32::CRC<BSFadeNode const *>(BSFadeNode const *const &, unsigned int, BSIntToType<8>);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFadeNode const *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFadeNode const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFadeNode const *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<unsigned int>(BSTScatterTableEntry<BSFadeNode const *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFadeNode const *const &, unsigned int &) const;
+template NiRect<unsigned int>::NiRect(unsigned int, unsigned int, unsigned int, unsigned int);
 template BSShadowLight::ShadowMapData & BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSShadowLight::ShadowMapData const & BSTArray<BSShadowLight::ShadowMapData, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template bool BSTHashMapBase<BSTHashMapTraits<BSFadeNode const *, unsigned int, BSTDefaultScatterTable<BSFadeNode const *, unsigned int>>>::GetAt(BSFadeNode const *const &, unsigned int &) const;

@@ -1295,35 +1295,6 @@ void ModelReferenceEffect::DetachImpl()
 }
 }   // namespace f4m_140c75ae0
 
-// @f4 0x140c75e20
-// ModelReferenceEffect::DetachHitEffectArt   modelreferenceeffect.cpp:436
-namespace f4m_140c75e30 {
-extern "C" void BGSAttachTechniques_DetachItem(void* self);
-extern "C" void* ReferenceEffect_GetTargetActor(void* self);
-
-struct Sub_140c75e30 {
-    void* vtable;
-};
-
-struct Obj_140c75e30 {
-    uint8_t unk00[0x68];
-    Sub_140c75e30 sub68;
-};
-
-extern "C" void ModelReferenceEffect_DetachHitEffectArt(Obj_140c75e30* self)
-{
-    BGSAttachTechniques_DetachItem(&self->sub68);
-    Sub_140c75e30* sub = &self->sub68;
-    void** vtbl = reinterpret_cast<void**>(sub->vtable);
-    reinterpret_cast<void(*)(Sub_140c75e30*)>(vtbl[1])(sub);
-    void* result = ReferenceEffect_GetTargetActor(self);
-    if (result != nullptr) {
-        void** rvtbl = *reinterpret_cast<void***>(result);
-        reinterpret_cast<void(*)(void*)>(rvtbl[0xA0])(result);
-    }
-}
-}   // namespace f4m_140c75e30
-
 // @f4 0x140c75e70
 // ModelReferenceEffect::SwitchFirstThirdPerson   modelreferenceeffect.cpp:347
 namespace f4m_140c75e80 {

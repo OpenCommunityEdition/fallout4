@@ -16,6 +16,10 @@ namespace {
 
 SettingT<INISettingCollection> fStoryTellerQuestFindTime("fStoryTellerQuestFindTime:General", 2.0f);
 
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bShowStartUpQuestTiming("bShowStartUpQuestTiming:General", false);
+#endif
+
 }  // namespace
 
 BSEventNotifyControl BGSStoryTeller::ProcessEvent(const TESQuestStageItemDoneEvent &arQuestStageItemDoneEvent,
@@ -39,6 +43,13 @@ void BGSStoryTeller::FindQuestsForAllEventsInQueue() {
 void BGSStoryTeller::FindQuestsForEventsAndUpdate(BSJobs::JobList *apJobList) {
     FindQuestsForEvents();
     UpdateRunningQuests(apJobList);
+}
+
+void BGSStoryTeller::HandleGoDormant(TESQuest &arQuest) {
+    if (arQuest.IsSafeToFreeInfos())
+        arQuest.FreeAllChildData(false);
+    else
+        InfoClearQuestsA.Add(&arQuest);
 }
 
 namespace {

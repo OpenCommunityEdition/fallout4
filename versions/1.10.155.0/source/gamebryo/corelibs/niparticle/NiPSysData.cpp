@@ -7,6 +7,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/niparticleinfo.h"
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
 
 void _NiFree(void *);
@@ -57,6 +58,12 @@ void NiPSysData::LinkObject(NiStream &kStream) {
 
 bool NiPSysData::RegisterStreamables(NiStream &kStream) {
     return NiParticlesData::RegisterStreamables(kStream);
+}
+
+void NiPSysData::SaveBinary(NiStream &kStream) {
+    NiParticlesData::SaveBinary(kStream);
+    bool bResult = m_pfRotationSpeeds != 0;
+    NiStreamSaveBinary(kStream, bResult);
 }
 
 bool NiPSysData::IsEqual(NiObject *pkObject) {

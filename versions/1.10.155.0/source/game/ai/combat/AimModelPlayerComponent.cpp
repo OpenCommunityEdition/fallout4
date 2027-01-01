@@ -33,13 +33,8 @@ void GetPlayerAimPos(NiPoint3A &arAimPos) {
 
 }  // namespace
 
-AimModelPlayerComponent::AimModelPlayerComponent(const AimModel &arAimModel) : AimModel::Component(arAimModel) {
-    spSnapTarget = 0;
-    NiPoint2 kZERO = NiPoint2::ZERO;
-    fSnapTimer = 0.0f;
-    SnapAimAdjustRad = kZERO;
-    bPrevInIronSights = false;
-}
+AimModelPlayerComponent::AimModelPlayerComponent(const AimModel &arAimModel) : AimModel::Component(arAimModel),
+                                                 SnapAimAdjustRad(NiPoint2::ZERO), fSnapTimer(0.0f), bPrevInIronSights(false) {}
 
 int AimModelPlayerComponent::ActorTargetDistComparator(const AimModelPlayerComponent::ActorTarget &arTarget1,
     const AimModelPlayerComponent::ActorTarget &arTarget2) {

@@ -6,27 +6,6 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 
-// @f4 0x140a4edd0
-// ContainsHUDMode   hudmodes.cpp:512
-namespace f4m_140a4ede0 {
-// Element array with the engine's heap block at offset 0 and the element count at offset 0x10.
-struct PointerArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// Returns whether the array holds an element equal to the key.
-bool ContainsHUDMode_f(PointerArray* array, void** key) {
-    int index = -1;
-    for (uint32_t i = 0; i < array->base.size && index == -1; ++i) {
-        if (static_cast<void**>(array->allocator.data)[i] == *key) {
-            index = i;
-        }
-    }
-    return index != -1;
-}
-}   // namespace f4m_140a4ede0
-
 // @f4 0x140a4ee30
 // GetTopMode   hudmodes.cpp:517
 namespace f4m_140a4ee40 {

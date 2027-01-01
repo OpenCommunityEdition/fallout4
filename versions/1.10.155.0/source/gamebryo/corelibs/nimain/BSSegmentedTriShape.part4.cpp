@@ -3,49 +3,6 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-// @f4 0x141bc50b0
-// BSSegmentedTriShape::LoadBinary   bssegmentedtrishape.cpp:71
-namespace f4m_141bc50c0 {
-extern "C" void NiTriShape_LoadBinary(void* self);
-
-struct VTable_141bc50c0 {
-    uint64_t unk_field_1[27];
-    void* slot_d8;
-};
-
-struct Object_141bc50c0 {
-    uint64_t unk_field_2[42];
-    VTable_141bc50c0* vtable;
-};
-
-extern "C" void BSSegmentedTriShape_LoadBinary(Object_141bc50c0* self, void* arg)
-{
-    NiTriShape_LoadBinary(self);
-    VTable_141bc50c0* vt = self->vtable;
-    void* fn = vt->slot_d8;
-    reinterpret_cast<void (*)(void*, void*)>(fn)(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
-}
-}   // namespace f4m_141bc50c0
-
-// @f4 0x141bc5110
-// BSSegmentedTriShape::SaveBinary   bssegmentedtrishape.cpp:87
-namespace f4m_141bc5120 {
-extern "C" void NiTriShape_SaveBinary(void* self);
-
-struct Cls_141bc5120 {
-    uint8_t unk00[0x150];
-    void* vtable;
-};
-
-extern "C" void BSSegmentedTriShape_SaveBinary(Cls_141bc5120* self, void* arg)
-{
-    NiTriShape_SaveBinary(self);
-    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x150);
-    void (*fn)(void*, void*) = reinterpret_cast<void (*)(void*, void*)>(vtbl[0x1e]);
-    fn(reinterpret_cast<uint8_t*>(self) + 0x150, arg);
-}
-}   // namespace f4m_141bc5120
-
 // @f4 0x141bc5160
 // BSSegmentedTriShape::CreateObject   bssegmentedtrishape.cpp:68
 namespace f4m_141bc5170 {

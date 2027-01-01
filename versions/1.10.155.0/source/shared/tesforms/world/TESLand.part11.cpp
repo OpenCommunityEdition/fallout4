@@ -563,105 +563,6 @@ void TESObjectLAND::FillLands8(TESObjectLAND **pL8, bool abForceLoad, bool *apLo
 }
 }   // namespace f4m_14039d150
 
-// @f4 0x14039d750
-// TESObjectLAND::GetMainTexture   tesland.cpp:3511
-namespace f4m_14039d760 {
-extern "C" bool TESObjectLAND_GetCoordData(void* self, void* out, void* arg, int count);
-extern "C" int TESObjectLAND_GetMainTexture(void* self, unsigned char b, unsigned short w);
-
-struct Local14039d760 {
-    void* a; void* b; void* c;
-    char d;
-    int e; int f; int g; int h; int i; int j; int k; int l;
-    unsigned short n;
-    long long tail1; long long tail2;
-};
-
-struct Self14039d760 { void* unused; };
-
-int TESObjectLAND_GetMainTexture_2(Self14039d760* self, void* arg)
-{
-    Local14039d760 local;
-    if (TESObjectLAND_GetCoordData(self, &local, arg, 6))
-        return TESObjectLAND_GetMainTexture(self, (unsigned char)local.d, (unsigned short)local.n);
-    return 0;
-}
-}   // namespace f4m_14039d760
-
-// @f4 0x14039d7a0
-// TESObjectLAND::GetMainTexture   tesland.cpp:3525
-namespace f4m_14039d7b0 {
-// Per-slot data: weights for 4 groups x 289 entries x 12 choices, then the chosen objects.
-struct WeightData_14039d7b0
-{
-    char pad0[0x1230];
-    uint8_t weights[4][0x121][12];   // 0x1230
-    char pad4860[0x63c0 - 0x4860];
-    void* fallback[4];               // 0x63c0
-    void* choices[4][12];            // 0x63e0
-};
-
-class WeightTable_14039d7b0
-{
-public:
-    float Weight(uint8_t group, uint16_t entry, uint16_t choice) const
-    {
-        float weight = 0.0f;
-        if (choice < 12 && data)
-            weight = data->weights[group][entry][choice] * (1.0f / 255.0f);
-        return weight;
-    }
-
-    void* Choice(uint8_t group, uint16_t choice) const
-    {
-        void* result = 0;
-        if (choice < 12 && data)
-            result = data->choices[group][choice];
-        return result;
-    }
-
-    void* Fallback(uint8_t group) const
-    {
-        void* result = 0;
-        if (data)
-            result = data->fallback[group];
-        return result;
-    }
-
-    void* TESObjectLAND_GetMainTexture(uint8_t group, uint16_t entry);
-
-    char pad0[0x40];
-    WeightData_14039d7b0* data;   // 0x40
-};
-
-// Picks the heaviest of the 12 choices for an entry; when it does not outweigh the rest, the group's fallback.
-void* WeightTable_14039d7b0::TESObjectLAND_GetMainTexture(uint8_t group, uint16_t entry)
-{
-    void* result = 0;
-    if (group < 4 && entry < 0x121)
-    {
-        float best = -FLT_MAX;
-        uint16_t bestChoice = 0;
-        float total = 0.0f;
-        for (uint16_t i = 0; i < 12; ++i)
-        {
-            float weight = Weight(group, entry, i);
-            if (weight > best)
-            {
-                best = weight;
-                bestChoice = i;
-            }
-            total += weight;
-        }
-        if (best > 1.0f - total)
-            result = Choice(group, bestChoice);
-        else
-            result = Fallback(group);
-    }
-    return result;
-}
-}   // namespace f4m_14039d7b0
-
 // @f4 0x14039d950
 // TESObjectLAND::GetFirstFreeIndex   tesland.cpp:3618
 namespace f4m_14039d960 {
@@ -900,104 +801,6 @@ int32_t Unknown14039d960::TESObjectLAND_GetFirstFreeIndex(uint8_t row, Unknown14
     return result;
 }
 }   // namespace f4m_14039d960
-
-// @f4 0x14039dbc0
-// TESObjectLAND::GetDefaultTexturePercent   tesland.cpp:3681
-namespace f4m_14039dbd0 {
-struct TerrainWeights
-{
-    char terrainData[0x1230];
-    uint8_t weights[4 * 289 * 12];
-};
-
-struct Terrain
-{
-    char terrainState[0x40];
-    TerrainWeights* layerWeights;
-
-    float TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const;
-};
-
-float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const
-{
-    float total = 0.0f;
-    if (quadrant < 4 && vertex < 289 && layerWeights)
-    {
-        const uint8_t* rows = layerWeights->weights + 2;
-        const ptrdiff_t index = static_cast<ptrdiff_t>(quadrant) * 289 + vertex;
-        // Each vertex stores twelve layer weights in two groups of six.
-        const uint8_t* group = rows + index * 12;
-        for (size_t remaining = 2; remaining; --remaining, group += 6)
-        {
-            total += group[-2] * (1.0f / 255.0f);
-            total += group[-1] * (1.0f / 255.0f);
-            total += group[0] * (1.0f / 255.0f);
-            total += group[1] * (1.0f / 255.0f);
-            total += group[2] * (1.0f / 255.0f);
-            total += group[3] * (1.0f / 255.0f);
-        }
-        return 1.0f - total;
-    }
-    return total;
-}
-}   // namespace f4m_14039dbd0
-
-// @f4 0x14039dcc0
-// TESObjectLAND::GetTexturePercent   tesland.cpp:3703
-namespace f4m_14039dcd0 {
-// addr: 0x14039dcd0
-// src: reasoned
-
-struct LandAlphaData_14039dcd0 {
-    uint8_t unk00[0x1230];
-    uint8_t alpha[4][0x121][12];
-};
-
-struct LandTexture_14039dcd0 {
-    float TESObjectLAND_GetTexturePercent(uint8_t quadrant, uint16_t vertex, uint16_t layer);
-
-    uint8_t unk00[0x40];
-    LandAlphaData_14039dcd0* data;
-};
-
-float LandTexture_14039dcd0::TESObjectLAND_GetTexturePercent(uint8_t quadrant, uint16_t vertex, uint16_t layer) {
-    float result = 0.0f;
-    if (quadrant < 4 && vertex < 0x121 && layer < 12 && data) {
-        result = static_cast<float>(data->alpha[quadrant][vertex][layer]) * (1.0f / 255.0f);
-    }
-    return result;
-}
-}   // namespace f4m_14039dcd0
-
-// @f4 0x14039dd30
-// TESObjectLAND::SetTexturePercent   tesland.cpp:3720
-namespace f4m_14039dd40 {
-// addr: 0x14039dd40
-// src: reasoned
-
-struct WeightTable_14039dd40 {
-    uint8_t unk0000[0x1230];
-    uint8_t weights[4][0x121][12];
-};
-
-struct WeightOwner_14039dd40 {
-    void TESObjectLAND_SetTexturePercent(uint8_t group, uint16_t index, uint16_t slot, float weight);
-
-    uint8_t unk00[0x40];
-    WeightTable_14039dd40* table;
-};
-
-// Stores a scaled weight byte into the weight table when indices and pointer are valid.
-void WeightOwner_14039dd40::TESObjectLAND_SetTexturePercent(uint8_t group, uint16_t index, uint16_t slot, float weight) {
-    if (group < 4 && index < 0x121 && slot < 0xc && table) {
-        if (weight > 0.0f) {
-            table->weights[group][index][slot] = static_cast<uint8_t>(weight * 255.0f);
-        } else {
-            table->weights[group][index][slot] = 0;
-        }
-    }
-}
-}   // namespace f4m_14039dd40
 
 // @f4 0x14039e3b0
 // TESObjectLAND::AddTexturePercent   tesland.cpp:3898
@@ -1746,62 +1549,6 @@ bool TESObjectLAND::GetCoordData(COORD_DATA* coords, int quadrant, int vertex, i
 }
 }   // namespace f4m_1403a28e0
 
-// @f4 0x1403a2ab0
-// TESObjectLAND::GetVertexLocation   tesland.cpp:4304
-namespace f4m_1403a2ac0 {
-// src: PC_PDB_2019 0x1403a2ac0
-
-class TESObjectCELL {
-public:
-    int GetDataX() const;
-    int GetDataY() const;
-};
-
-struct LoadedLandData {
-    uint64_t f00[0x6560 / 8];
-    int iX; // +0x6560
-    int iY; // +0x6564
-};
-
-class TESObjectLAND {
-public:
-    uint64_t f00[0x30 / 8];
-    TESObjectCELL* pParentCell; // +0x30
-    uint64_t f38;
-    LoadedLandData* pLoadedData; // +0x40
-
-    void GetVertexLocation(
-        int iQuadrant,
-        unsigned int uiVertex,
-        const int* apiX,
-        const int* apiY,
-        NiPoint3* apOut) const;
-};
-
-// src: PC_PDB_2019 0x1403a2ac0
-void TESObjectLAND::GetVertexLocation(
-    int iQuadrant,
-    unsigned int uiVertex,
-    const int* apiX,
-    const int* apiY,
-    NiPoint3* apOut) const
-{
-    int iX = apiX ? *apiX : (pLoadedData ? pLoadedData->iX : (pParentCell ? pParentCell->GetDataX() : 0));
-    apOut->x = static_cast<float>(iX << 12);
-
-    int iY = apiY ? *apiY : (pLoadedData ? pLoadedData->iY : (pParentCell ? pParentCell->GetDataY() : 0));
-
-    apOut->z = 0.0f;
-    unsigned int uiRow = uiVertex / 17;
-    unsigned int uiCol = uiVertex % 17;
-    apOut->x = static_cast<float>(uiCol << 7) +
-        (static_cast<float>((iQuadrant & 1) << 11) + apOut->x);
-    apOut->y = static_cast<float>((iQuadrant & 2) << 10) +
-        static_cast<float>(iY << 12) +
-        static_cast<float>(uiRow << 7);
-}
-}   // namespace f4m_1403a2ac0
-
 // @f4 0x1403a2f60
 // TESObjectLAND::GetGrassParameters   tesland.cpp:4589
 #pragma push_macro("FORM_SLOTS")
@@ -2372,42 +2119,6 @@ bool TESObjectLAND::GetLandColor(const NiPoint3& point, NiColorA& color)
 }
 }   // namespace f4m_1403a3d00
 
-// @f4 0x1403a4550
-// TESObjectLAND::GetColorA   tesland.cpp:855
-namespace f4m_1403a4560 {
-struct Color4 {
-    float r, g, b, a;
-};
-
-extern Color4 NiColorA_WHITE;
-
-struct RGB {
-    uint8_t r, g, b;
-};
-
-struct GridData {
-    uint8_t pad00[0x4860];
-    RGB colors[289][289];
-};
-
-struct TerrainObj {
-    uint8_t pad00[0x40];
-    GridData* grid;
-};
-
-void TESObjectLAND_GetColorA(TerrainObj* self, int32_t y, int32_t x, Color4* out) {
-    if (!self->grid) {
-        *out = NiColorA_WHITE;
-        return;
-    }
-    const float inv255 = 1.0f / 255.0f;
-    out->r = static_cast<float>(self->grid->colors[y][x].r) * inv255;
-    out->g = static_cast<float>(self->grid->colors[y][x].g) * inv255;
-    out->b = static_cast<float>(self->grid->colors[y][x].b) * inv255;
-    out->a = 1.0f;
-}
-}   // namespace f4m_1403a4560
-
 // @f4 0x1403a46a0
 // TESObjectLAND::GetGeometry   tesland.cpp:4984
 namespace f4m_1403a46b0 {
@@ -2466,93 +2177,6 @@ uint64_t TESObjectLAND_GetGeometry_2(uint64_t arg1, uint64_t arg2)
     return static_cast<uint64_t>(0);
 }
 }   // namespace f4m_1403a4710
-
-// @f4 0x1403a5340
-// TESObjectLAND::GetLandNormal   tesland.cpp:4831
-namespace f4m_1403a5350 {
-// Reads a record of kind 5 from the source into a stack record (TESObjectLAND_GetCoordData) and, when that works, applies it with
-// the two extra arguments (TESObjectLAND_GetLandNormal). Real names unknown.
-
-struct Record1403a5350
-{
-    char data[0x50];
-};
-
-struct Reader1403a5350
-{
-    bool TESObjectLAND_GetCoordData(Record1403a5350* record, void* source, uint32_t kind);
-    bool TESObjectLAND_GetLandNormal(Record1403a5350* record, void* a, void* b);
-    bool TESObjectLAND_GetLandNormal_2(void* source, void* a, void* b);
-};
-
-bool Reader1403a5350::TESObjectLAND_GetLandNormal_2(void* source, void* a, void* b)
-{
-    Record1403a5350 record;
-    if (!TESObjectLAND_GetCoordData(&record, source, 5))
-        return false;
-    return TESObjectLAND_GetLandNormal(&record, a, b);
-}
-}   // namespace f4m_1403a5350
-
-// @f4 0x1403a5e00
-// TESObjectLAND::VertexInRect   tesland.cpp:4952
-namespace f4m_1403a5e10 {
-// addr: 0x1403a5e10
-// src: reasoned, PC_PDB_2019 0x1403a5e10
-// TESObjectLAND VertexInRect, tests a cell relative vertex against a world rectangle
-
-
-struct tagRECT_1403a5e10 {
-    long left;
-    long top;
-    long right;
-    long bottom;
-};
-
-class NiPoint3_1403a5e10 {
-public:
-    float x, y, z;
-};
-
-class TESObjectCELL_1403a5e10 {
-public:
-    int TESObjectCELL_GetDataX() const;   // GetDataX
-    int TESObjectCELL_GetDataY() const;   // GetDataY
-};
-
-class LoadedLandData_1403a5e10 {
-public:
-    char pad[0x6560];
-    int iX;
-    int iY;
-};
-
-class TESObjectLAND_1403a5e10 {
-public:
-    bool TESObjectLAND_VertexInRect(tagRECT_1403a5e10* apRect, const NiPoint3_1403a5e10& aPoint);
-    char pad0[0x30];
-    TESObjectCELL_1403a5e10* pParentCell;
-    void* spQueuedTextures;
-    LoadedLandData_1403a5e10* pLoadedData;
-};
-
-bool TESObjectLAND_1403a5e10::TESObjectLAND_VertexInRect(tagRECT_1403a5e10* apRect, const NiPoint3_1403a5e10& aPoint)
-{
-    if (apRect) {
-        int cellX, cellY;
-        if (pLoadedData) cellY = pLoadedData->iY;
-        else if (pParentCell) cellY = pParentCell->TESObjectCELL_GetDataY();
-        else cellY = 0;
-        cellX = 0;
-        if (pLoadedData) cellX = pLoadedData->iX;
-        else if (pParentCell) cellX = pParentCell->TESObjectCELL_GetDataX();
-        float fX = (float)(cellX << 12) + 2048.0f + aPoint.x;
-        float fY = (float)(cellY << 12) + 2048.0f + aPoint.y;
-        if (fX > (float)apRect->right || fY > (float)apRect->top || !(fX >= (float)apRect->left) || !(fY >= (float)apRect->bottom)) return false;
-    }
-    return true;
-}
-}   // namespace f4m_1403a5e10
 
 // @f4 0x1403a5f20
 // TESObjectLAND::IsLoaded   tesland.cpp:3362
@@ -2940,25 +2564,6 @@ void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apSh
 }
 }   // namespace f4m_1403a6a60
 
-// @f4 0x1403a6d20
-// TESObjectLAND::IsLandMarkedHiRes   tesland.cpp:3102
-namespace f4m_1403a6d30 {
-struct Object_1403a6d30
-{
-    uint32_t TESObjectLAND_IsLandMarkedHiRes() const;
-
-    uint8_t unk00[0x28];
-    uint32_t unkBits : 5; // 0x28
-    uint32_t flag : 1;    // bit 5
-};
-
-// Returns flag bit 5.
-uint32_t Object_1403a6d30::TESObjectLAND_IsLandMarkedHiRes() const
-{
-    return flag;
-}
-}   // namespace f4m_1403a6d30
-
 // @f4 0x1403a6e30
 // TESObjectLAND::GetVertex   tesland.cpp:798
 namespace f4m_1403a6e40 {
@@ -3016,43 +2621,6 @@ void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
 }
 }   // namespace f4m_1403a6e40
 
-// @f4 0x1403a6f10
-// TESObjectLAND::GetNormal   tesland.cpp:821
-namespace f4m_1403a6f20 {
-class NiPoint3 {
-public:
-    float x, y, z;
-    void Unitize();
-};
-
-struct NormalTriplet {
-    int8_t x, y, z;
-};
-
-struct LandData {
-    uint8_t pad00[0x55EC];
-    NormalTriplet normals[289][289];
-};
-
-struct TESObjectLAND {
-    uint8_t pad00[0x40];
-    LandData* data;
-};
-
-void TESObjectLAND_GetNormal(const TESObjectLAND* land, int32_t row, int32_t col, NiPoint3* out) {
-    if (!land->data) {
-        out->x = 0.0f;
-        out->y = 0.0f;
-        out->z = 1.0f;
-        return;
-    }
-    out->x = static_cast<float>(land->data->normals[row][col].x) * (1.0f / 127.0f);
-    out->y = static_cast<float>(land->data->normals[row][col].y) * (1.0f / 127.0f);
-    out->z = static_cast<float>(land->data->normals[row][col].z) * (1.0f / 127.0f);
-    out->Unitize();
-}
-}   // namespace f4m_1403a6f20
-
 // @f4 0x1403a6ff0
 // TESObjectLAND::SetNormal   tesland.cpp:835
 namespace f4m_1403a7000 {
@@ -3071,40 +2639,6 @@ void TESObjectLAND_SetNormal(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64
     }
 }
 }   // namespace f4m_1403a7000
-
-// @f4 0x1403a7050
-// TESObjectLAND::SetNormal   tesland.cpp:845
-namespace f4m_1403a7060 {
-// addr: 0x1403a7060
-// src: reasoned
-
-struct NiColor_1403a7060 {
-    float r;
-    float g;
-    float b;
-};
-
-struct LandData_1403a7060 {
-    uint8_t unk00[0x55ec];
-    int8_t normals[0x121][0x121][3];
-};
-
-struct LandNormals_1403a7060 {
-    void TESObjectLAND_SetNormal_2(int32_t row, int32_t column, const NiColor_1403a7060& normal);
-
-    uint8_t unk00[0x40];
-    LandData_1403a7060* data;
-};
-
-// Stores a terrain vertex normal as signed bytes scaled by 127.
-void LandNormals_1403a7060::TESObjectLAND_SetNormal_2(int32_t row, int32_t column, const NiColor_1403a7060& normal) {
-    if (data) {
-        data->normals[row][column][0] = static_cast<int8_t>(static_cast<int32_t>(normal.r * 127.0f));
-        data->normals[row][column][1] = static_cast<int8_t>(static_cast<int32_t>(normal.g * 127.0f));
-        data->normals[row][column][2] = static_cast<int8_t>(static_cast<int32_t>(normal.b * 127.0f));
-    }
-}
-}   // namespace f4m_1403a7060
 
 // @f4 0x1403a70d0
 // TESObjectLAND::RunGeometryEnumBlock   tesland.cpp:5581
@@ -3456,79 +2990,6 @@ TESObjectLAND::LoadedLandData::LoadedLandData() : unk6560(0), unk6568(0)
     }
 }
 }   // namespace f4m_1403a7d70
-
-// @f4 0x1403a9100
-// TESObjectLAND::RemoveTextureFromArrays   tesland.cpp:3831
-namespace f4m_1403a9110 {
-class NiNode;
-class BSTriShape;
-class TESLandTexture;
-class TESObjectCELL;
-
-struct CHAR_NORM
-{
-	int8_t x;
-	int8_t y;
-	int8_t z;
-};
-
-struct NiPoint2
-{
-	float x;
-	float y;
-};
-
-struct LandShapeArray
-{
-	BSTArrayHeapAllocator allocator;
-	BSTArrayBase base;
-};
-
-class TESObjectLAND
-{
-public:
-	struct LoadedLandData
-	{
-		NiNode* ppMesh[4];
-		float pfHeights[4][289];
-		unsigned char pPercentArrays[4][289][12];
-		unsigned char pColors[4][289][3];
-		CHAR_NORM pNormals[4][289];
-		LandShapeArray SaveLoadHfDataA;
-		BSTriShape* spGeom[4];
-		BSTriShape* spBorder;
-		NiPoint2 HeightExtents;
-		TESLandTexture* pDefQuadTexture[4];
-		TESLandTexture* pQuadTextureArray[4][12];
-		int iCellX;
-		int iCellY;
-		float fBaseHeight;
-		LoadedLandData* pNext;
-	};
-
-	static void RemoveTextureFromArrays(unsigned char acBlock, unsigned short asRemoveIndex, LoadedLandData* apLoadedData, bool abUpdatePercents);
-};
-
-// src: PC_PDB_2019 0x1403a9110
-void TESObjectLAND::RemoveTextureFromArrays(unsigned char acBlock, unsigned short asRemoveIndex, LoadedLandData* apLoadedData, bool abUpdatePercents)
-{
-	if (acBlock < 4 && asRemoveIndex < 12 && apLoadedData)
-	{
-		for (int i = asRemoveIndex; i < 11; ++i)
-			apLoadedData->pQuadTextureArray[acBlock][i] = apLoadedData->pQuadTextureArray[acBlock][i + 1];
-		apLoadedData->pQuadTextureArray[acBlock][11] = 0;
-		if (abUpdatePercents)
-		{
-			for (int v = 0; v < 289; ++v)
-			{
-				for (unsigned int j = asRemoveIndex; j < 11; ++j)
-					apLoadedData->pPercentArrays[acBlock][v][j] = apLoadedData->pPercentArrays[acBlock][v][j + 1];
-				apLoadedData->pPercentArrays[acBlock][v][11] = 0;
-			}
-		}
-	}
-}
-}   // namespace f4m_1403a9110
 
 // @f4 0x1403a9390
 // <lambda_b263f41a68e6cbde357721d9bf9f9d52>::operator()   tesland.cpp:5431

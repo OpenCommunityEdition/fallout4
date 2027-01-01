@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpConvexVerticesShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpConvexVerticesShape;
 class __declspec(dllexport) hkFourTransposedPointsf;
+class __declspec(dllexport) hkpConvexVerticesConnectivity;
 class __declspec(dllexport) hkIntVector;
 class __declspec(dllexport) hkSphere;
 

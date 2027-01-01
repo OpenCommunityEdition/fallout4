@@ -10,11 +10,13 @@ class __declspec(dllexport) Actor;
 class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSTArrayBase;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoreutils.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
@@ -56,6 +58,13 @@ class __declspec(dllexport) BSTArrayBase;
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BGSPackageDataTargetSelector * BSBetaDyncast<BGSPackageDataTargetSelector *, IPackageData *>(IPackageData *);
 template BGSAction * GetFormAsTypeChecked<BGSAction>(TESForm *);
 template BGSPackageDataTargetSelector * BGSProcedureBase::GetParam<BGSPackageDataTargetSelector>(BGSProcessContext &, unsigned int) const;
@@ -84,6 +93,7 @@ template bool BSTArrayConstIterator<unsigned int>::operator!=(BSTArrayConstItera
 template unsigned int & BSTArray<unsigned int, BSScrapArrayAllocator>::operator[](unsigned int);
 template unsigned int & BSTArrayIterator<unsigned int>::operator*() const;
 template BSTArrayIterator<unsigned int> & BSTArrayIterator<unsigned int>::operator++();
+template struct Emit<unsigned int (*)(unsigned int, unsigned int), &BSMAX>;
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IProcedure * BSTDerivedCreator<BGSProcedurePlayIdle, IProcedure>::Create() const;
@@ -104,7 +114,14 @@ template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedurePla
 template BSFixedString const & BGSTypedItem<BGSProcedurePlayIdleExecState, IProcedureTreeExecState>::QType() const;
 template BSFixedString const & BGSPackageDataPointerTemplate<IPackageData, PackageTarget, kPackageDataTargetSelectorTypeName>::QTypeS();
 template BSFixedString const & BGSProcedureTyped<BGSProcedureBase, kProcedurePlayIdleParamTypes>::QTypeS();
+template struct Emit<unsigned int (*)(unsigned int), &RandomUnsignedInt>;
 template void BSTArray<unsigned int, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArrayInternal::SwapItems<unsigned int, 4>::Swap(unsigned int *, unsigned int *);
 template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<unsigned int> BSTArray<unsigned int, BSScrapArrayAllocator>::end();
+template struct Emit<float (*)(float), &fabs>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, float a0) { ::new (p) ActionInput::Data(a0); }
+#pragma inline_depth()

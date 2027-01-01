@@ -25,6 +25,7 @@ class __declspec(dllexport) hkbSetWordVariableCommand;
 class __declspec(dllexport) hkbSimulationControlCommand;
 class __declspec(dllexport) hkbSimulationStateInfo;
 
+#include <new>
 #include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -78,3 +79,8 @@ template void hkArray<hkRefPtr<hkbBehaviorGraph>, hkContainerHeapAllocator>::cle
 template int hkArrayBase<hkbBehaviorInfo::IdToNamePair>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hkbAuxiliaryNodeInfo>>::getCapacity() const;
 template int hkArrayBase<hkRefPtr<hkbBehaviorGraph>>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbBehaviorInfo::IdToNamePair(a0); }
+#pragma inline_depth()

@@ -1,13 +1,22 @@
+#include "bscore/bscrc32.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstream.h"
 #include "shared/pathfinding/pathing/questpathingrequest.h"
+
+static unsigned int crc = 0;
 
 QuestPathingRequest::QuestPathingRequest() {
     TelPath.Clear();
 }
 
 QuestPathingRequest::~QuestPathingRequest() {}
+
+unsigned int QuestPathingRequest::GetClassType() {
+    if (!crc)
+        BSCRC32::GenerateCRC(crc, "QuestPathingRequest", BSCRC32::FORCE_CASE_NONE, 0);
+    return crc;
+}
 
 void QuestPathingRequest::SetStraightLinePath(bool aStraightLine) {
     bRequiresPathStartIdle = aStraightLine;

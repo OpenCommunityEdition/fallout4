@@ -1,3 +1,11 @@
+#include "game/savegame/bgschangeflags.h"
+#include "game/savegame/bgssaveloadstructs.h"
+#include "game/savegame/buffers/bgsloadformbuffer.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
 #include "shared/tesforms/world/bgslocation.h"
@@ -24,7 +32,28 @@ void BGSEncounterZone::DetermineLevel() {
 }
 
 bool BGSEncounterZone::GetLocationCleared() const {
-    if (Data.pLocation)
-        return Data.pLocation->QLocationCleared();
-    return false;
+    return Data.pLocation ? Data.pLocation->QLocationCleared() : false;
+}
+
+void BGSEncounterZone::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    TESForm::SaveGame(apSaveGameBuffer);
+    if (apSaveGameBuffer->GetChangeFlags().CheckFlags(2)) {
+        unsigned char ctempFlags = Data.cFlags & 1;
+        if (1 == 1)
+            apSaveGameBuffer->SaveData(&ctempFlags, 1, 0);
+        else
+            apSaveGameBuffer->SaveDataEndian(&ctempFlags, 1, 1, 0);
+    }
+    if (apSaveGameBuffer->GetChangeFlags().CheckFlags(0x80000000))
+        apSaveGameBuffer->SaveDataEndian(&GameData, 16, 1, 0);
+}
+
+void BGSEncounterZone::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    TESForm::LoadGame(apLoadGameBuffer);
+    if (apLoadGameBuffer->GetChangeFlags().CheckFlags(2)) {
+        unsigned char ctempFlags = 0;
+        apLoadGameBuffer->LoadData(&ctempFlags, 1);
+    }
+    if (apLoadGameBuffer->GetChangeFlags().CheckFlags(0x80000000))
+        apLoadGameBuffer->LoadData(reinterpret_cast<bool *>(&GameData), 16);
 }

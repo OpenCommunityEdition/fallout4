@@ -118,3 +118,8 @@ template void hkRefPtr<hkbClipTriggerArray>::setAndDontIncrementRefCount(hkbClip
 template void hkArray<hkbClipTrigger, hkContainerHeapAllocator>::setSize(int);
 template hkaAnimatedReferenceFrame const * hkRefPtr<hkaAnimatedReferenceFrame const>::val() const;
 template hkbUnloadedAnimationListener * hkRefPtr<hkbUnloadedAnimationListener>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkaAnimationSampleOnlyJob::AnimationData *p) { p->hkaAnimationSampleOnlyJob::AnimationData::~AnimationData(); }
+#pragma inline_depth()

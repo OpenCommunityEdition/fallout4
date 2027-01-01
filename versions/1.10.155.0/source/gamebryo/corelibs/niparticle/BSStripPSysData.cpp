@@ -1,4 +1,7 @@
 #include <float.h>
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -7,6 +10,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysdata.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 void BSStripPSysData::CreatePointData(unsigned short ausMaxNumParticles) {
     for (unsigned short ui = 0; ui < ausMaxNumParticles; ++ui) {
@@ -47,6 +52,11 @@ void BSStripPSysData::RemoveParticle(unsigned short ausParticle) {
     BSStripPSysData::StripData koldParticle = pStripList[ausParticle];
     pStripList[ausParticle] = pStripList[uslastParticle];
     pStripList[uslastParticle] = koldParticle;
+}
+
+NiObject *BSStripPSysData::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new BSStripPSysData;
 }
 
 namespace CreateNS_BSStripPSysData {

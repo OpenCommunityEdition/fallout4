@@ -31,4 +31,5 @@ template void hkPadSpu<hkMotionState const *>::operator=(hkMotionState const *);
 template void hkPadSpu<hkStepInfo const *>::operator=(hkStepInfo const *);
 template struct EmitConversion<hkPadSpu<hkVector4f *>, hkVector4f *>;
 template struct EmitConversion<hkPadSpu<hkStepInfo const *>, hkStepInfo const *>;
+
 template hkVector4f * hkPadSpu<hkVector4f *>::val() const;

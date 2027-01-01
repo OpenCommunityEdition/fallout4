@@ -207,22 +207,6 @@ int PathingRequestLOS_GetType()
 }
 }   // namespace f4m_140796eb0
 
-// @f4 0x140796ee0
-// PathingRequestLOS::GetClassType   pathingrequestlos.cpp:72
-namespace f4m_140796ef0 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestLOS_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestLOS", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140796ef0
-
 // @f4 0x140796f20
 // PathingRequestLOS::Write   pathingrequestlos.cpp:83
 namespace f4m_140796f30 {

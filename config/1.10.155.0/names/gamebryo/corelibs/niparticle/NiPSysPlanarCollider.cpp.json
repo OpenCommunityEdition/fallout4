@@ -70,15 +70,5 @@
 "NiPSysCollider_dtor": "??1NiPSysCollider@@UEAA@XZ",
 "NiPSysPlanarCollider_dtor": "??1NiPSysPlanarCollider@@UEAA@XZ",
 "NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
-},
-"2": {
-"?NiPSysCollider_LoadBinary@f4m_141c75390@@YAXPEAUNiPSysPlanarCollider@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysCollider@@UEAAXAEAVNiStream@@@Z",
-"?NiPSysPlanarCollider_LoadBinary@f4m_141c75390@@YAXPEAUNiPSysPlanarCollider@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysPlanarCollider@@UEAAXAEAVNiStream@@@Z",
-"?NiPoint3_LoadBinary@f4m_141c75390@@YAXPEAVNiPoint3@@PEAUNiStream@1@@Z": "?LoadBinary@NiPoint3@@QEAAXAEAVNiStream@@@Z",
-"?NiStream_ReadLinkID@f4m_141c75390@@YAXPEAUNiStream@1@@Z": "?ReadLinkID@NiStream@@QEAAXXZ",
-"DAT_142c4cc38": "??_7NiRefObject@@6B@",
-"NiPSysCollider_dtor": "??1NiPSysCollider@@UEAA@XZ",
-"NiPSysPlanarCollider_dtor": "??1NiPSysPlanarCollider@@UEAA@XZ",
-"NiRefObject_ms_uiObjects": "?ms_uiObjects@NiRefObject@@0IA"
 }
 }

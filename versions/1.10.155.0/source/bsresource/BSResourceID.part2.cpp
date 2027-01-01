@@ -116,32 +116,6 @@ BSResource::FileID::FileID(const char* apPath)
 }
 }   // namespace f4m_141b6efc0
 
-// @f4 0x141b6f0d0
-// BSResource::ID::ID   bsresourceid.cpp:201
-namespace f4m_141b6f0e0 {
-namespace BSResource // src: PDB 1.10.155
-{
-struct ID // src: PDB 1.10.155
-{
-    unsigned int uiFile;
-    unsigned int uiExt;
-    unsigned int uiDir;
-    ID(const char* apPath);
-};
-}
-
-extern "C" void BSResource_ID_GenerateFromPath(BSResource::ID* id, const char* apPath);
-
-BSResource::ID::ID(const char* apPath) // src: PDB 1.10.155
-{
-    uiFile = 0;
-    uiExt = 0;
-    uiDir = 0;
-    if (apPath != nullptr)
-        BSResource_ID_GenerateFromPath(this, apPath);
-}
-}   // namespace f4m_141b6f0e0
-
 // @f4 0x141b6f100
 // BSResource::ID::ID   bsresourceid.cpp:215
 namespace f4m_141b6f110 {

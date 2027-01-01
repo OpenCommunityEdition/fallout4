@@ -234,12 +234,14 @@ class __declspec(dllexport) NiPoint4;
 #include "bsshader/shaders/bsimagespaceshaderwaterdisplacement.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
+#include "gamebryo/corelibs/nimain/nirect.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
 
 template void BSTArray<char const *, BSTArrayHeapAllocator>::ConstructItems<char const *const &>(unsigned int, unsigned int, char const *const &);
 template bool BSGraphics::Renderer::IsShaderConstantUsed<BSGraphics::PixelShader>(BSGraphics::PixelShader *, unsigned int);
 template bool BSGraphics::Renderer::IsShaderConstantUsed<BSGraphics::VertexShader>(BSGraphics::VertexShader *, unsigned int);
+template NiRect<int>::NiRect(int, int, int, int);
 template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<ImageSpaceEffect *>::NiTPrimitiveArray(unsigned int, unsigned int);
 template NiTArray<ImageSpaceEffect *, NiTMallocInterface<ImageSpaceEffect *>>::~NiTArray();

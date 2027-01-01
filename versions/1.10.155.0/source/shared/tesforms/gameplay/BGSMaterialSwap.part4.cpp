@@ -1054,24 +1054,6 @@ void BSTScatterTableBase_ForEachImpl(MaterialSwapTable* table, MaterialSwapKey* 
 }
 }   // namespace f4m_1402d7650
 
-// @f4 0x1402d7df0
-// BGSMaterialSwap::Entry::Entry   bgsmaterialswap.h:83
-namespace f4m_1402d7e00 {
-struct Object
-{
-	char pad00[0x8];
-	unsigned int u8;
-};
-void BSFixedString_ctor_2(Object* apThis);
-
-Object* BGSMaterialSwap_Entry_ctor_2(Object* apThis)
-{
-	BSFixedString_ctor_2(apThis);
-	apThis->u8 = 0x7f7fffff;
-	return apThis;
-}
-}   // namespace f4m_1402d7e00
-
 // @f4 0x1402d7e10
 // BSScrapArray<char const *>::~BSScrapArray<char const *>
 namespace f4m_1402d7e20 {

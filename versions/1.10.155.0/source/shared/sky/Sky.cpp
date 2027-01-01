@@ -25,8 +25,10 @@
 #include "shared/sky/sun.h"
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+#include "shared/tesforms/objects/bgsartobject.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectstat.h"
+#include "shared/tesforms/world/bgsreferenceeffect.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesweather.h"
 
@@ -65,6 +67,16 @@ SettingT<INISettingCollection> fWindSpeedHighestHighMultiplier("fWindSpeedHighes
 SettingT<INISettingCollection> fWindSpeedLowestLowMultiplier("fWindSpeedLowestLowMultiplier:Weather", 0.0f);
 SettingT<INISettingCollection> fWindInteriorCellSpeed("fWindInteriorCellSpeed:Weather", 0.1f);
 SettingT<INISettingCollection> fWindInteriorCellTurbulence("fWindInteriorCellTurbulence:Weather", 0.1f);
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> fTestWindTurbulence("fTestWindTurbulence:Weather", 0.2f);
+
+SettingT<INISettingCollection> fTestWindSpeed("fTestWindSpeed:Weather", 0.5f);
+
+SettingT<INISettingCollection> fTestWindAngle("fTestWindAngle:Weather", 9e+01f);
+
+SettingT<INISettingCollection> bWindDebug("bWindDebug:Weather", false);
+#endif
 
 SkySound::SkySound(const BSSoundHandle &arSndHandle, const TESWeather *apWeather, TESWeather::SoundType aeSoundType,
                    const BGSSoundDescriptorForm *apSoundForm) : SndHandle(arSndHandle), pWeather(apWeather), pSoundForm(apSoundForm),
@@ -163,6 +175,11 @@ void Sky::RemoveReferenceEffect(ReferenceEffect *apEffect) {
         else if (pInstance->spLastReferenceEffect == apEffect)
             pInstance->spLastReferenceEffect = 0;
     }
+}
+
+BGSArtObject *Sky::GetCurrentEffectArt() {
+    return pInstance && pInstance->pCurrentWeather && pInstance->pCurrentWeather->QReferenceEffect() ?
+        pInstance->pCurrentWeather->QReferenceEffect()->QArtObject() : 0;
 }
 
 TESRegion *Sky::GetRegionForWeather() {

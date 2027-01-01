@@ -19,33 +19,6 @@ unsigned int BSAudioUtil_ClampFadeTimeSeconds(float value)
 }
 }   // namespace f4m_141aedee0
 
-// @f4 0x141aedf60
-// BSAudioUtil::AmplitudeToMillibels   bsaudioutil.cpp:72
-namespace f4m_141aedf70 {
-extern float DAT_142c48d60;
-extern float DAT_142c89518;
-extern float DAT_142d3e32c;
-
-extern "C" float log10f(float x);
-
-short BSAudioUtil_AmplitudeToMillibels(float x)
-{
-    if (x > DAT_142c48d60) {
-        x = DAT_142c48d60;
-    } else if (!(x >= DAT_142c89518)) {
-        x = DAT_142c89518;
-    }
-    short r = (short)(int)(log10f(x) * DAT_142d3e32c);
-    if (r > 0) {
-        return 0;
-    }
-    if (r < -10000) {
-        r = -10000;
-    }
-    return r;
-}
-}   // namespace f4m_141aedf70
-
 // @f4 0x142aebad0
 // `anonymous namespace'::`dynamic initializer for 'SliderTranslationLogInvC''   bsaudioutil.cpp:100
 namespace f4m_142aebae0 {

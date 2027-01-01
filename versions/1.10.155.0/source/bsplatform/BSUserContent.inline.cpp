@@ -6,7 +6,9 @@ namespace bnet { namespace VCCS { namespace Currency { class __declspec(dllexpor
 namespace bnet { class __declspec(dllexport) MediaImageFile; }
 namespace bnet { class __declspec(dllexport) MediaImage; }
 
+#include <new>
 #include <vector>
+#include "bscore/bscoremath.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bsplatform/bsplatformenums.h"
@@ -183,6 +185,42 @@ template unsigned __int64 bnet::_impl::FixedVector<bnet::MediaImage, 10, 1, bnet
 template unsigned __int64 bnet::_impl::FixedVector<bnet::VCCS::Price, 8, 1, bnet::_impl::StdAllocator<bnet::VCCS::Price>>::size() const;
 template unsigned __int64 bnet::_impl::FixedVector<bnet::UgcReleaseNote, 10, 1, bnet::_impl::StdAllocator<bnet::UgcReleaseNote>>::size() const;
 template unsigned __int64 bnet::_impl::FixedVector<bnet::Platform, 10, 1, bnet::_impl::StdAllocator<bnet::Platform>>::size() const;
+template struct Emit<void (bnet::UgcContent::*)() const, &bnet::UgcContent::AssertDetailed>;
+template struct Emit<unsigned __int64 (bnet::VCCS::Price::*)() const, &bnet::VCCS::Price::GetAmount>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetAuthorId>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetBranchId>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetContentId>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetCreationClubCatalogItemId>;
+template struct Emit<const bnet::VCCS::Currency::Info * (bnet::VCCS::Price::*)() const, &bnet::VCCS::Price::GetCurrencyInfo>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetDescription>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetEntitlementId>;
+template struct Emit<unsigned __int64 (bnet::UgcContent::*)() const, &bnet::UgcContent::GetFileSize>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetFollowerCount>;
+template struct Emit<bnet::VCCS::Price::Id (bnet::VCCS::Price::*)() const, &bnet::VCCS::Price::GetId>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetLikeCount>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetName>;
+template struct Emit<unsigned __int64 (bnet::VCCS::Price::*)() const, &bnet::VCCS::Price::GetOriginalAmount>;
+template struct Emit<unsigned __int64 (bnet::UgcContent::*)() const, &bnet::UgcContent::GetPreviewSize>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetProjectId>;
+template struct Emit<float (bnet::UgcContent::*)() const, &bnet::UgcContent::GetRating>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetRatingCount>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetTotalDownloadCount>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetUpdated>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetUrlPreview>;
+template struct Emit<const char * (bnet::UgcContent::*)() const, &bnet::UgcContent::GetUsername>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetVersion>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetViewCount>;
+template struct Emit<int (bnet::UgcContent::*)() const, &bnet::UgcContent::GetWeekDownloadCount>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::HasPreview>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::HasPrice>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsBrief>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsBundle>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsCreationClubContent>;
+template struct Emit<bool (bnet::VCCS::Price::*)() const, &bnet::VCCS::Price::IsOnSale>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsPublic>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsPublished>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsSubscribed>;
+template struct Emit<bool (bnet::UgcContent::*)() const, &bnet::UgcContent::IsWorkInProgress>;
 
 #ifdef BETAVERSION
 template bool bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char>>::IsUsingDynamicBuffer() const;
@@ -195,3 +233,8 @@ template char const * bnet::_impl::_detail::FixedString<char, 70, 1, 1, bnet::_i
 template unsigned __int64 std::vector<char, bnet::_impl::StdAllocator<char>>::capacity() const;
 template char const * std::vector<char, bnet::_impl::StdAllocator<char>>::data() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSPlatform::BSUserContent::ReleaseNote(); }
+#pragma inline_depth()

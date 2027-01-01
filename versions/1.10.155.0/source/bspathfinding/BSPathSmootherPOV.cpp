@@ -1,6 +1,9 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/astarnode.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
@@ -10,6 +13,9 @@
 
 SettingT<INISettingCollection> fPOVSmootherAvoidNodeCost("fPOVSmootherAvoidNodeCost:Pathfinding", 7.0f);
 
+BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch() {
+}
+
 void BSPathSmootherPOVSearch::BuildPOVList() {
     AddStartPOV();
     AddPOVsFromTrianglePath();
@@ -17,6 +23,25 @@ void BSPathSmootherPOVSearch::BuildPOVList() {
     AddPOVsFromAvoidNodes();
     AddPOVsFromStaticAvoidNodes();
     AddGoalPOVsForGoalsOnNavMeshEdge();
+}
+
+void BSPathSmootherPOVSearch::ClearPOVList() {
+    BSPathSmootherPOV *pPathSmootherPOV;
+    ScrapHeap *pScrapHeap;
+    ClearArray(LeftPOVs, true);
+    ClearArray(RightPOVs, true);
+    ClearArray(AvoidNodePOVs, true);
+    ClearArray(StartEdgeHelperPOVs, true);
+    ClearArray(GoalEdgeHelperPOVs, true);
+    ClearArray(AvoidNodeHelpers, true);
+    pPathSmootherPOV = pStartPov;
+    pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    pScrapHeap->Deallocate(pPathSmootherPOV);
+    pPathSmootherPOV = pGoalPov;
+    pStartPov = 0;
+    pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    pScrapHeap->Deallocate(pPathSmootherPOV);
+    pGoalPov = 0;
 }
 
 PathEdgeVert::PathEdgeVert(const BSFastNavmeshVertHandle &arVert, const BSFastNavmeshEdgeHandle &arEdge) : Vert(arVert) {
@@ -34,6 +59,30 @@ void BSPathSmootherPOVSearch::CheckAndAddNodeConnections(const BSScrapArray<BSPa
         if (arArray[i] && arArray[i] != &apNode->QNodeData().rPOV)
             CheckAndAddNodeConnection(apNode, *arArray[i], arRetNodes);
     }
+}
+
+bool BSPathSmootherPOVSearch::GetNodeConnections(const AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *apNode,
+    BSTSmallArray<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, 12> &arRetNodes) {
+    CheckAndAddNodeConnection(apNode, *pGoalPov, arRetNodes);
+    BSPathSmootherPOV::POV_TYPE ePovType = apNode->QNodeData().rPOV.eType;
+    if (apNode->QNodeData().rPOV.QLeftVert()) {
+        CheckAndAddNodeConnections(LeftPOVs, apNode, arRetNodes);
+        CheckAndAddNodeConnections(RightPOVs, apNode, arRetNodes);
+    } else if (apNode->QNodeData().rPOV.QRightVert()) {
+        CheckAndAddNodeConnections(RightPOVs, apNode, arRetNodes);
+        CheckAndAddNodeConnections(LeftPOVs, apNode, arRetNodes);
+    } else if (apNode->QNodeData().rPOV.QStart()) {
+        CheckAndAddNodeConnections(RightPOVs, apNode, arRetNodes);
+        CheckAndAddNodeConnections(LeftPOVs, apNode, arRetNodes);
+        CheckAndAddNodeConnections(StartEdgeHelperPOVs, apNode, arRetNodes);
+    } else {
+        CheckAndAddNodeConnections(RightPOVs, apNode, arRetNodes);
+        CheckAndAddNodeConnections(LeftPOVs, apNode, arRetNodes);
+    }
+    CheckAndAddNodeConnections(AvoidNodePOVs, apNode, arRetNodes);
+    CheckAndAddNodeConnections(GoalEdgeHelperPOVs, apNode, arRetNodes);
+    CheckAndAddNodeConnections(AvoidNodeHelpers, apNode, arRetNodes);
+    return true;
 }
 
 bool BSPathSmootherPOVSearch::IsGoalNode(const AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *apNode) {

@@ -316,35 +316,6 @@ char BSInputDevice_LoadButtonInfoFromStream(void* device, void* arStream)
 }
 }   // namespace f4m_141b2fb80
 
-// @f4 0x141b2fc80
-// BSInputDevice::LoadButtonInfoFromFile   bsinputdevice.cpp:55
-namespace f4m_141b2fc90 {
-struct Localm38;
-
-struct Localm38
-{
-	char pad00[0x30];
-};
-
-void BSResourceNiBinaryStream_ctor(void*, unsigned __int64, unsigned int, unsigned int, unsigned char);
-unsigned char BSInputDevice_LoadButtonInfoFromStream_f(unsigned __int64, void*);
-void BSResourceNiBinaryStream_dtor(void*);
-
-unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
-{
-	Localm38 kLocalm38;
-	if (auiArg1)
-	{
-	BSResourceNiBinaryStream_ctor(&kLocalm38, auiArg1, 0, 0, 0);
-	unsigned char r1 = BSInputDevice_LoadButtonInfoFromStream_f(auiArg0, &kLocalm38);
-	unsigned int v0 = (unsigned char)r1;
-	BSResourceNiBinaryStream_dtor(&kLocalm38);
-	return (unsigned char)(unsigned char)v0;
-	}
-	return 0;
-}
-}   // namespace f4m_141b2fc90
-
 // @f4 0x141b2ffa0
 // BSInputDevice::ClearButtonMap   bsinputdevice.cpp:155
 namespace f4m_141b2ffb0 {
@@ -568,27 +539,3 @@ void BSInputDevice::CreateButtonEvent(int buttonId, float deltaTime, bool wasPre
     DAT_145a5fa60->AddButtonEvent(device, deviceIndex, buttonId, value, heldTime);
 }
 }   // namespace f4m_141b300c0
-
-// @f4 0x141b309b0
-// BSInputDevice::InputButton::InputButton   bsinputdevice.h:61
-namespace f4m_141b309c0 {
-// Builds an interned string field in place.
-void BSFixedStringCS_ctor_2(void* field);
-
-// Input binding record: an interned name, a held-down time and a key code.
-struct InputButton
-{
-    void*    unk00;   // 0x00
-    uint32_t unk08;   // 0x08
-    uint32_t unk0c;   // 0x0c
-};
-
-// Initialises the record and clears its two value fields.
-InputButton* BSInputDevice_InputButton_ctor(InputButton* self)
-{
-    BSFixedStringCS_ctor_2(self);
-    self->unk08 = 0;
-    self->unk0c = 0;
-    return self;
-}
-}   // namespace f4m_141b309c0

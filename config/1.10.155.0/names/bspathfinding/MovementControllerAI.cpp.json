@@ -30,12 +30,8 @@
 },
 "3": {
 "??$AppendTo@U?$BSTTuple@II@f4m_1424ef7e0@@VBSScrapArrayAllocator@@@?$BSTArray@U?$BSTTuple@II@f4m_1424ef7e0@@VBSScrapArrayAllocator@@@f4m_1424ef7e0@@QEBA_NAEAV01@@Z": "??$AppendTo@U?$BSTTuple@II@@VBSScrapArrayAllocator@@@?$BSTArray@U?$BSTTuple@II@@VBSScrapArrayAllocator@@@@QEBA_NAEAV0@@Z",
-"??0BSReadWriteLock@f4m_1424ec480@@QEAA@XZ": "??0BSReadWriteLock@@QEAA@XZ",
-"??0MovementControllerAI@f4m_1424ec480@@QEAA@I@Z": "??0MovementControllerAI@@QEAA@I@Z",
 "??0MovementUpdateDataLargeDelta@f4m_1424f0c70@@QEAA@M@Z": "??0MovementUpdateDataLargeDelta@@QEAA@M@Z",
-"??_7MovementControllerAI@f4m_1424ec480@@6B@": "??_7MovementControllerAI@@6B@",
-"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?QInstance@?$BSTSingletonImplicit@VMovementControllerNullDataTracker@f4m_1424ec480@@@f4m_1424ec480@@SAAEAVMovementControllerNullDataTracker@2@XZ": "?QInstance@?$BSTSingletonImplicit@VMovementControllerNullDataTracker@@@@SAAEAVMovementControllerNullDataTracker@@XZ"
+"?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z"
 },
 "4": {
 "??$Add@V?$BSTSmartPointer@VMovementAgent@f4m_1424ecb00@@UBSTSmartPointerIntrusiveRefCount@2@@f4m_1424ecb00@@_N@?$BSTArray@VActiveAgentSmartPtr@MovementControllerAI@f4m_1424ecb00@@V?$BSTSmallArrayHeapAllocator@$07@3@@f4m_1424ecb00@@QEAAIV?$BSTSmartPointer@VMovementAgent@f4m_1424ecb00@@UBSTSmartPointerIntrusiveRefCount@2@@1@_N@Z": "??$Add@V?$BSTSmartPointer@VMovementAgent@@UBSTSmartPointerIntrusiveRefCount@@@@_N@?$BSTArray@VActiveAgentSmartPtr@MovementControllerAI@@V?$BSTSmallArrayHeapAllocator@$07@@@@QEAAIV?$BSTSmartPointer@VMovementAgent@@UBSTSmartPointerIntrusiveRefCount@@@@_N@Z",
@@ -108,9 +104,6 @@
 "?DAT_142c4b9d0@f4m_1424f1f10@@3PAPEBXA": "??_7?$BSTArrayAllocatorFunctor@V?$BSTSmallArrayHeapAllocator@$07@@@@6B@",
 "?DAT_145c08da4@f4m_1424f0cc0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x4",
 "?DAT_145c08da8@f4m_1424f0cc0@@3MA": "?ZERO@NiPoint3@@2V1@B+0x8",
-"?DEG_15_f@f4m_142b399a0@@3MA": "DEG_15",
-"?DEG_1_f@f4m_142b399c0@@3MA": "DEG_1",
-"?DEG_1_f@f4m_142b399e0@@3MA": "DEG_1",
 "?Deallocate@BSTSmallArrayHeapAllocatorCore@f4m_1424ee750@@QEAAXXZ": "?Deallocate@BSTSmallArrayHeapAllocatorCore@@QEAAXXZ",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?DestroyAllAgents@MovementControllerAI@f4m_1424ee750@@AEAAXXZ": "?DestroyAllAgents@MovementControllerAI@@AEAAXXZ",
@@ -154,9 +147,6 @@
 "?MovementControllerAI_SetActive_2@Flags_1424f02a0@f4m_1424f02a0@@QEAAHXZ": "??$SetActive@VActiveArbiterSmartPtr@MovementControllerAI@@@MovementControllerAI@@CA?AW4ForEachResult@BSContainer@@AEAVActiveArbiterSmartPtr@0@@Z",
 "?MovementHandlerUpdateDataSmallDelta_ctor@f4m_1424f0cc0@@YAXPEAX@Z": "??0MovementHandlerUpdateDataSmallDelta@@QEAA@M@Z",
 "?MovementUpdateDataSmallDelta_ctor@f4m_1424f0cc0@@YAPEAUObject@1@PEAU21@M@Z": "??0MovementUpdateDataSmallDelta@@QEAA@M@Z",
-"?Movement_Constants_init_fMaxAngleToConsiderForwardC@f4m_142b399a0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''",
-"?Movement_Constants_init_fSmallAngleS@f4m_142b399c0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleS''",
-"?Movement_Constants_init_fSmallAngleSpeedS@f4m_142b399e0@@YAXXZ": "Movement::Constants::`dynamic initializer for 'fSmallAngleSpeedS''",
 "?NiPoint3_ZERO@f4m_1424f0b20@@3VNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_1424f0cc0@@3MA": "?ZERO@NiPoint3@@2V1@B",
 "?RegisterWithController_op_call@StageContextVisitor@f4m_1424f16d0@@QEAAIPEAUMovementStage@2@@Z": "??R?$RegisterWithController@VMovementAgent@@@?A0x8f2c0385@@QEAA?AW4ForEachResult@BSContainer@@PEAVMovementAgent@@@Z",
@@ -179,9 +169,6 @@
 "?destroy_TypeString_5@f4m_142c02330@@YAXXZ": "`dynamic atexit destructor for 'IMovementSelectIdle::TypeString''",
 "?destroy_TypeString_6@f4m_142b39930@@YAXXZ": "`dynamic atexit destructor for 'IMovementSetTweener::TypeString''",
 "?destroy_TypeString_6@f4m_142c02340@@YAXXZ": "`dynamic atexit destructor for 'IMovementSetTweener::TypeString''",
-"?fMaxAngleToConsiderForwardC_f@f4m_142b399a0@@3MA": "fMaxAngleToConsiderForwardC",
-"?fSmallAngleS_f@f4m_142b399c0@@3MA": "fSmallAngleS",
-"?fSmallAngleSpeedS_f@f4m_142b399e0@@3MA": "fSmallAngleSpeedS",
 "BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
 "BSTArrayBase_ctor": "??0BSTArrayBase@@QEAA@XZ",
 "BSTArray_begin": "?begin@?$BSTArray@U?$BSTTuple@II@@VBSScrapArrayAllocator@@@@QEBA?AV?$BSTArrayConstIterator@U?$BSTTuple@II@@@@XZ",

@@ -156,34 +156,6 @@ extern "C" bool GameScript_latentST_Debug_PlayerMoveToAndWait(void* apVM, unsign
 }
 }   // namespace f4m_1413b92a0
 
-// @f4 0x1413b9660
-// GameScript::`anonymous namespace'::st_Debug_EnableCollisions   bgsdebugbindings.cpp:350
-namespace f4m_1413b9670 {
-namespace BSScript {
-class IVirtualMachine;
-struct StaticFunctionTag;
-}
-
-class TES
-{
-public:
-    void TES_SetCollisionState(bool abDisabled);   // passes the switch to the physics world
-};
-extern TES* tes;
-extern bool TES_bCollisionDisable;   // collisions are off
-
-namespace GameScript {
-
-// src: STRING "EnableCollisions" (native function of the script class Debug)
-void EnableCollisions(BSScript::IVirtualMachine*, unsigned int, BSScript::StaticFunctionTag*, bool abEnable)
-{
-    TES_bCollisionDisable = !abEnable;
-    tes->TES_SetCollisionState(TES_bCollisionDisable);
-}
-
-}
-}   // namespace f4m_1413b9670
-
 // @f4 0x1413b9740
 // <lambda_da6d0106f826a51eef51f0140b59e8c2>::operator()   bgsdebugbindings.cpp:378
 namespace f4m_1413b9750 {
@@ -1376,79 +1348,6 @@ void f_2_st_Debug_ShowRefPosition_Debug_ShowRefPosition_2()
 }
 }   // namespace f4m_1413bbae0
 
-// @f4 0x1413bbae0
-// GameScript::CleanupDebugBindings   bgsdebugbindings.cpp:882
-namespace f4m_1413bbaf0 {
-extern __declspec(thread) uint32_t etMemContextS;
-extern char DAT_1438cc980[];
-extern unsigned int DAT_1438cce00;
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-    // The heap manager lives in a static buffer and is set up on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (DAT_1438cce00 != 2)
-            UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return *reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-class BSLog
-{
-public:
-    ~BSLog();
-
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-};
-
-namespace BSScript
-{
-    class IVirtualMachine;
-}
-
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    T* pPtr;   // 0x00
-};
-
-extern BSLog* pAliasDumpLog;
-extern BSSpinLock kAliasDumpLogLock_f;
-
-// The memory context id of the calling thread, saved and restored around the cleanup.
-struct SavedContext
-{
-    uint32_t value;
-};
-
-namespace GameScript
-{
-    // Deletes the alias dump log under its lock.
-    // src: PC_PDB_2019 0x1413bbaf0
-    void CleanupDebugBindings(const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount>&)
-    {
-        SavedContext saved = { etMemContextS };
-        etMemContextS = 0x17;
-        kAliasDumpLogLock_f.Lock();
-        delete pAliasDumpLog;
-        kAliasDumpLogLock_f.Unlock();
-        etMemContextS = saved.value;
-    }
-}
-}   // namespace f4m_1413bbaf0
-
 // @f4 0x1413bbef0
 // <lambda_e4ed656403a6b32e16490af7f1fc8b1a>::operator()   aiprocess.h:1724
 namespace f4m_1413bbf00 {
@@ -1902,17 +1801,6 @@ public:
 
 template class BSTSingletonImplicit<GameScript::LatentPlayerMover>;
 }   // namespace f4m_1413bea10
-
-// @f4 0x142ad8940
-// GameScript::`anonymous namespace'::`dynamic initializer for 'kAliasDumpLogLock''   bgsdebugbindings.cpp:225
-namespace f4m_142ad8950 {
-extern uint32_t DAT_145ade51c;
-
-void GameScript_init_kAliasDumpLogLock()
-{
-    DAT_145ade51c = 0;
-}
-}   // namespace f4m_142ad8950
 
 // @f4 0x142bf9470
 // `BSTSingletonImplicit<GameScript::`anonymous namespace'::LatentPlayerMover>::QInstance'::`10'::`dynamic atexit destructor for 'instance''

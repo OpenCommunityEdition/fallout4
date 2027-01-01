@@ -6,6 +6,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysmeshemitter.h"
+#include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
 namespace DirectX { namespace PackedVector { float XMConvertHalfToFloat(unsigned short Value); } }
 
@@ -83,6 +84,14 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysMeshEmitter
+
+void NiPSysMeshEmitter::LoadBinary(NiStream &kStream) {
+    NiPSysEmitter::LoadBinary(kStream);
+    kStream.ReadMultipleLinkIDs();
+    NiStreamLoadBinary(kStream, m_eInitVelocityType);
+    NiStreamLoadBinary(kStream, m_eEmissionType);
+    m_kEmitAxis.LoadBinary(kStream);
+}
 
 bool NiPSysMeshEmitter::RegisterStreamables(NiStream &kStream) {
     return NiPSysEmitter::RegisterStreamables(kStream);

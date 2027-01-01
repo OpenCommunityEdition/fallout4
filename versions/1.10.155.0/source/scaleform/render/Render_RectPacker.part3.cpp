@@ -128,33 +128,6 @@ void RectPacker::Pack()
 }}
 }   // namespace f4m_1424514c0
 
-// @f4 0x1424518e0
-// Scaleform::Render::RectPacker::cmpRects   render_rectpacker.h:109
-namespace f4m_1424518f0 {
-namespace Scaleform { namespace Render {
-
-class RectPacker
-{
-public:
-    struct RectType
-    {
-        unsigned x;
-        unsigned y;
-        unsigned id;
-    };
-};
-
-// src: reasoned name (RectPacker::Pack sorts the rectangles with it: tallest first, then widest)
-bool RectGreater(const RectPacker::RectType& a, const RectPacker::RectType& b)
-{
-    if (b.y != a.y)
-        return b.y < a.y;
-    return b.x < a.x;
-}
-
-} }
-}   // namespace f4m_1424518f0
-
 // @f4 0x142451900
 // Scaleform::Render::RectPacker::emitPacked   render_rectpacker.cpp:139
 namespace f4m_142451910 {

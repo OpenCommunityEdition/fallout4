@@ -2,6 +2,7 @@
 #include "bscore/bstevent.h"
 #include "bsmain/bsattachtechniques.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/magic/modelreferenceeffect.h"
 #include "game/magic/referenceeffect.h"
 #include "game/magic/referenceeffectcontrollers.h"
@@ -24,6 +25,14 @@ NiAVObject *ModelReferenceEffect::GetAttachRoot() {
     if (!HitEffectArtData.QAttaching())
         return ReferenceEffect::GetAttachRoot();
     return HitEffectArtData.QAttaching();
+}
+
+void ModelReferenceEffect::DetachHitEffectArt() {
+    BGSAttachTechniques::DetachItem(HitEffectArtData);
+    HitEffectArtData.Clear();
+    Actor *pTargetActor = GetTargetActor();
+    if (pTargetActor)
+        pTargetActor->CollectPickNodes();
 }
 
 BSEventNotifyControl ModelReferenceEffect::ProcessEvent(const BSAnimationGraphEvent &arAnimationGraphEvent,

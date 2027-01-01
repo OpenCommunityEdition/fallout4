@@ -1,12 +1,8 @@
 {
 "2": {
-"?ClearBit_142458930@f4m_142458930@@YAXPEAI_K@Z": "?clrBit@AllocBitSet1@HeapPT@Scaleform@@CAXPEAK_K@Z",
 "?Free@AllocBitSet1@HeapPT@Scaleform@f4m_142458710@@QEAAXPEAUHeapSegment@Heap@34@PEAX_K@Z": "?Free@AllocBitSet1@HeapPT@Scaleform@@QEAAXPEAUHeapSegment@Heap@3@PEAX_K@Z",
 "?HeapPT_AllocBitSet1_Alloc@BitSetAllocator@f4m_1424585a0@@QEAAPEAX_KPEAPEAUHeapSegment@2@@Z": "?Alloc@AllocBitSet1@HeapPT@Scaleform@@QEAAPEAX_KPEAPEAUHeapSegment@Heap@3@@Z",
 "?HeapPT_AllocBitSet1_ctor@f4m_142458570@@YAPEAUObject@1@PEAU21@_K@Z": "??0AllocBitSet1@HeapPT@Scaleform@@QEAA@_K@Z",
-"?HeapPT_AllocBitSet1_isZero@f4m_142458950@@YA_NPEIAI_K@Z": "?isZero@AllocBitSet1@HeapPT@Scaleform@@CA_NPEBK_K@Z",
-"?HeapPT_AllocBitSet1_markBusy@f4m_142458970@@YAXPEAI_K1@Z": "?markBusy@AllocBitSet1@HeapPT@Scaleform@@CAXPEAK_K1@Z",
-"?HeapPT_AllocBitSet1_markFree@f4m_1424589b0@@YAXPEAI_K1@Z": "?markFree@AllocBitSet1@HeapPT@Scaleform@@CAXPEAK_K1@Z",
 "?HeapPT_FreeBin_PullBest@FreeBin@f4m_1424585a0@@QEAAPEAUFreeNode@2@_K@Z": "?PullBest@FreeBin@HeapPT@Scaleform@@QEAAPEAE_K@Z",
 "?HeapPT_FreeBin_Push@FreeBin@f4m_1424585a0@@QEAAXPEAUFreeNode@2@@Z": "?Push@FreeBin@HeapPT@Scaleform@@QEAAXPEAE@Z",
 "?HeapPT_FreeBin_ctor@f4m_142458570@@YAXPEAX@Z": "??0FreeBin@HeapPT@Scaleform@@QEAA@XZ",

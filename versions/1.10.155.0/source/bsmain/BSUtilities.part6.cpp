@@ -994,38 +994,6 @@ BSVisit::BSVisitControl BSVisit_TraverseScenegraphNodes(NiAVObject* ap3D, FindNo
 }
 }   // namespace f4m_141c95920
 
-// @f4 0x141c95a00
-// NiMatrixStoreTranspose   nimatrix3.inl:45
-namespace f4m_141c95a10 {
-extern const __m128 DirectX_g_XMIdentityR3;
-
-struct MatrixRows
-{
-    __m128 x;
-    __m128 y;
-    __m128 z;
-};
-
-void NiMatrixStoreTranspose_f(const __m128& x, const __m128& y, const __m128& z,
-    MatrixRows& rows)
-{
-    const __m128 colX = _mm_load_ps(x.m128_f32);
-    const __m128 colY = _mm_load_ps(y.m128_f32);
-    const __m128 colW = _mm_load_ps(DirectX_g_XMIdentityR3.m128_f32);
-    const __m128 colZ = _mm_load_ps(z.m128_f32);
-    const __m128 xyLow = _mm_shuffle_ps(colX, colY, 0x44);
-    const __m128 xyHigh = _mm_shuffle_ps(colX, colY, 0xee);
-    const __m128 zwLow = _mm_shuffle_ps(colZ, colW, 0x44);
-    const __m128 zwHigh = _mm_shuffle_ps(colZ, colW, 0xee);
-    const __m128 rowZ = _mm_shuffle_ps(xyHigh, zwHigh, 0x88);
-    const __m128 rowX = _mm_shuffle_ps(xyLow, zwLow, 0x88);
-    const __m128 rowY = _mm_shuffle_ps(xyLow, zwLow, 0xdd);
-    _mm_store_ps(rows.x.m128_f32, rowX);
-    _mm_store_ps(rows.y.m128_f32, rowY);
-    _mm_store_ps(rows.z.m128_f32, rowZ);
-}
-}   // namespace f4m_141c95a10
-
 // @f4 0x141c95a90
 // DirectX::XMStoreFloat4x4   directxmathconvert.inl:1879
 namespace f4m_141c95aa0 {

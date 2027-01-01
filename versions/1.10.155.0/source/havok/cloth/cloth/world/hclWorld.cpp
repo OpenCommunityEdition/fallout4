@@ -1,4 +1,6 @@
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/cloth/cloth/action/hclaction.h"
 #include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
 #include "havok/source/cloth/cloth/world/hclworld.h"
 #include "havok/source/cloth/cloth/world/hclworldlistener.h"
@@ -20,6 +22,10 @@ int hclWorld::calcStepBufferSize(int aiValue) const {
     return uiValue;
 }
 
+bool hclWorld::_reusingBuffers() const {
+    return m_buffers.getSize() > 0;
+}
+
 bool clothInstanceTimeIsMore(hclClothInstance *apHclClothInstance, hclClothInstance *apHclClothInstance2) {
     return apHclClothInstance2->m_stateTiming < apHclClothInstance->m_stateTiming;
 }
@@ -31,6 +37,15 @@ void hclWorld::firePostSimulateCallback(float afValue) {
 
 void hclWorld::finishStepMultiThreaded(float afValue) {
     firePostSimulateCallback(afValue);
+}
+
+void hclWorld::addWorldListener(hclWorldListener *apHclWorldListener) {
+    m_worldListeners.pushBack(apHclWorldListener);
+}
+
+void hclWorld::addAction(const hclAction *apHclAction) {
+    apHclAction->addReference();
+    m_actions.pushBack(apHclAction);
 }
 
 void hclWorld::setOnTheFlyNotificationsEnabled(hkBool aBool) {

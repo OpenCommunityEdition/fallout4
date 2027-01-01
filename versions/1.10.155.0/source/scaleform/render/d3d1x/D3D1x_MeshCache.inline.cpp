@@ -16,6 +16,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) PrimitiveBa
 namespace Scaleform { namespace Render { class __declspec(dllexport) Primitive; } }
 
 #include <d3d11.h>
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
@@ -98,3 +99,10 @@ template struct Emit<bool (Scaleform::Render::MeshCache::MeshResult::*)() const,
 template void Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::IndexBuffer>::Unlock(ID3D11DeviceContext *);
 template void Scaleform::Render::D3D1x::MeshBufferImpl<ID3D11Buffer, Scaleform::Render::D3D1x::VertexBuffer>::Unlock(ID3D11DeviceContext *);
 template struct Emit<void (Scaleform::Render::D3D1x::MeshBuffer::LockList::*)(ID3D11DeviceContext *), &Scaleform::Render::D3D1x::MeshBuffer::LockList::UnlockAll>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Render::MeshCacheListSet::ListSlot(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::Render::D3D1x::MeshBuffer::LockList(); }
+void EmitCall3(void *p) { ::new (p) Scaleform::Render::MeshCache::Stats(); }
+#pragma inline_depth()

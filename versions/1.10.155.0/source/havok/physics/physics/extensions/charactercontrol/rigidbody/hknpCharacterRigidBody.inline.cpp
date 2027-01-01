@@ -3,6 +3,7 @@
 class __declspec(dllexport) hknpCharacterRigidBody;
 class __declspec(dllexport) hkContactPoint;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -111,3 +112,8 @@ template unsigned int hkSignal2<hknpWorld *, hknpSolverData *>::MemberSlot<hknpC
 template void hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::pushBack(hknpCharacterRigidBody::ContactPointInfo const &);
 template hkResult hkArray<hknpCharacterRigidBody::ContactPointInfo, hkContainerHeapAllocator>::reserve(int);
 template hknpCharacterRigidBodyListener * hkRefPtr<hknpCharacterRigidBodyListener>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpCharacterRigidBody::ContactPointInfo(); }
+#pragma inline_depth()

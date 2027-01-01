@@ -48,31 +48,6 @@ bool BSPathingSpline::FindPointOnSpline(float afStartParameter, float afDistance
 }
 }   // namespace f4m_1424d6210
 
-// @f4 0x142b39360
-// `dynamic initializer for 'DEG_15''   bscoremath.h:47
-namespace f4m_142b39370 {
-extern float DEG_1_f;
-extern float DAT_142c494e8;
-extern float DEG_15_f;
-
-void init_DEG_15()
-{
-	DEG_15_f = DAT_142c494e8 * DEG_1_f;
-}
-}   // namespace f4m_142b39370
-
-// @f4 0x142b39380
-// `dynamic initializer for 'DEG_1''   bscoremath.h:44
-namespace f4m_142b39390 {
-extern float DEG_TO_RAD;
-extern float DEG_1_f;
-
-void init_DEG_1()
-{
-    DEG_1_f = DEG_TO_RAD;
-}
-}   // namespace f4m_142b39390
-
 // @f4 0x142b393a0
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
 namespace f4m_142b393b0 {

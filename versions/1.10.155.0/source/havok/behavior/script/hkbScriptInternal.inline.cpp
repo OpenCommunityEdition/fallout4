@@ -39,14 +39,18 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) LookaheadRea
 namespace hkbInternal { namespace hks { class __declspec(dllexport) ChunkHeader; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) StaticStringCache; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) GenericChunkHeader; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) Debugger; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) GarbageCollector; } }
 namespace hkbInternal { namespace hks { struct __declspec(dllexport) Metatable; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) Preprocessor; } }
+namespace hkbInternal { namespace hks { class __declspec(dllexport) MemoryBuffer; } }
 namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport; } }
 
+#include <new>
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/havokenums.h"
 #include "havok/script/vm/debugger/breakpoint.h"
+#include "havok/script/vm/debugger/debugger.h"
 #include "havok/script/vm/debugger/debuginstance.h"
 #include "havok/script/vm/debugger/nettransport.h"
 #include "havok/script/vm/luaplus/luaautoblock.h"
@@ -74,6 +78,7 @@ namespace hkbInternal { namespace hks { class __declspec(dllexport) netTransport
 #include "havok/script/vm/virtualmachine/kernel/upvalue.h"
 #include "havok/script/vm/virtualmachine/kstable/table.h"
 #include "havok/script/vm/virtualmachine/lib/lib-io.h"
+#include "havok/script/vm/virtualmachine/lib/lib-serialize.h"
 #include "havok/script/vm/virtualmachine/memory/garbagecollector.h"
 #include "havok/script/vm/virtualmachine/memory/memorychunk.h"
 #include "havok/script/vm/virtualmachine/memory/memorymanager.h"
@@ -473,3 +478,30 @@ template hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo & hk
 template hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry const & hkbInternal::hks::HksStaticVector<hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry, 15>::unsafeIndex(unsigned int) const;
 
 template char * hkMemHeapBlockAlloc<char>(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0, unsigned short a1) { ::new (p) hkbInternal::hks::CodeGenerator::BlockState(a0, a1); }
+void EmitCall2(void *p, const hkbInternal::hks::StructProto * a0, const hkbInternal::hks::StructSlot * a1, int a2) { ::new (p) hkbInternal::hks::CodeGenerator::StructResolutionChain::Entry(a0, a1, a2); }
+void EmitCall3(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::ExpDescription(); }
+void EmitCall4(void *p, hkbInternal::hks::CodeGenerator::LoopState::LoopKind a0) { ::new (p) hkbInternal::hks::CodeGenerator::LoopState(a0); }
+void EmitCall5(void *p, hkbInternal::hks::InternString * a0, hkbInternal::hks::CodeGenerator::NamePart::Type a1) { ::new (p) hkbInternal::hks::CodeGenerator::NamePart(a0, a1); }
+void EmitCall6(void *p, const void * a0) { ::new (p) hkbInternal::hks::Visitor::Node(a0); }
+void EmitCall7(void *p, hkbInternal::lua_State * a0, hkbInternal::hks::CompilerStateInterface * a1) { ::new (p) hkbInternal::hks::Preprocessor::PreprocessorStateProxy(a0, a1); }
+void EmitCall8(void *p, hkbInternal::lua_State * a0) { ::new (p) hkbInternal::hks::Preprocessor::Statement(a0); }
+void EmitCall9(void *p) { ::new (p) hkbInternal::hks::Preprocessor::StrippableAssertMatcher(); }
+void EmitCall10(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::StructResolutionChain(); }
+void EmitCall11(void *p, const hkbInternal::hks::StructProto * a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(a0); }
+void EmitCall12(void *p, hkbInternal::HksObjectType a0) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(a0); }
+void EmitCall13(void *p) { ::new (p) hkbInternal::hks::CodeGenerator::FunctionGenerationState::TypeInfo(); }
+void EmitCall14(void *p, hkbInternal::hks::InternString * a0, int a1, unsigned int a2) { ::new (p) hkbInternal::hks::CodeGenerator::UpvalueDescription(a0, a1, a2); }
+void EmitCall15(void *p) { ::new (p) hkbInternal::hks::netTransport::packetHeader(); }
+void EmitCall16(void *p, __int64 a0) { ::new (p) hkbInternal::hks::netTransport::packetHeader(a0); }
+void EmitCall17(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getCurrentLine(); }
+void EmitCall18(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getCurrentToken(); }
+void EmitCall19(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getLastLine(); }
+void EmitCall20(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::getSourceName(); }
+void EmitCall21(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, hkbInternal::hks::CompilerLexer * a0) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::setLexer(a0); }
+void EmitCall22(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, const char * a0) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::signalError(a0); }
+void EmitCall23(hkbInternal::hks::Preprocessor::PreprocessorStateProxy *p, const char * a0, const hkbInternal::hks::CompilerToken & a1) { p->hkbInternal::hks::Preprocessor::PreprocessorStateProxy::signalError(a0, a1); }
+#pragma inline_depth()

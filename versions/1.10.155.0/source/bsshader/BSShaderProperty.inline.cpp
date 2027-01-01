@@ -6,6 +6,7 @@ class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSShaderPropertyLightData;
 class __declspec(dllexport) BSLightingShaderMaterialBase;
 
+#include <new>
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -24,3 +25,9 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template struct Emit<bool (BSShaderProperty::RenderPassArray::*)() const, &BSShaderProperty::RenderPassArray::IsEmpty>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSShaderProperty::RenderPassArray(); }
+void EmitCall2(BSShaderProperty::RenderPassArray *p) { p->BSShaderProperty::RenderPassArray::~RenderPassArray(); }
+#pragma inline_depth()

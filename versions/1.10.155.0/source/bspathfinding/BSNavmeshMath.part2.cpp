@@ -3,51 +3,6 @@
 #include "NiPoint3.h"
 #include <math.h>
 
-// @f4 0x1424c4c90
-// BSNavmeshMath::DistanceFromSegment2D   bsnavmeshmath.cpp:901
-#pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")
-namespace f4m_1424c4ca0 {
-#define NIPOINT3_SPECIAL_MEMBERS
-
-class BSNavmeshMath
-{
-public:
-    static float DistanceFromSegment2D(const NiPoint3& arPoint, const NiPoint3& arSegmentStart,
-                                       const NiPoint3& arSegmentEnd);
-};
-
-// src: PC_PDB_2019 0x1424c4ca0
-float BSNavmeshMath::DistanceFromSegment2D(const NiPoint3& arPoint, const NiPoint3& arSegmentStart,
-                                           const NiPoint3& arSegmentEnd)
-{
-    NiPoint3 direction(arSegmentEnd.x - arSegmentStart.x, arSegmentEnd.y - arSegmentStart.y, 0.0f);
-    float length = sqrtf(direction.y * direction.y + direction.x * direction.x);
-    if (length > 1e-6f) {
-        const float invLength = 1.0f / length;
-        direction.x *= invLength;
-        direction.y *= invLength;
-    } else {
-        direction.x = 0.0f;
-        direction.y = 0.0f;
-        length = 0.0f;
-    }
-
-    // Q14: Form the relative point in place before projecting it onto the segment.
-    NiPoint3 relative(arPoint.x, arPoint.y, 0.0f);
-    relative.x -= arSegmentStart.x;
-    relative.y -= arSegmentStart.y;
-    const float projection = direction.y * relative.y + direction.x * relative.x;
-    if (projection <= length)
-        length = projection < 0.0f ? 0.0f : projection;
-
-    const float along = length;
-    NiPoint3 delta(direction.x * along + arSegmentStart.x - arPoint.x,
-                   direction.y * along + arSegmentStart.y - arPoint.y, 0.0f);
-    return sqrtf(delta.x * delta.x + delta.y * delta.y);
-}
-}   // namespace f4m_1424c4ca0
-#pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
-
 // @f4 0x1424c4de0
 // BSNavmeshMath::GetInnerAngle   bsnavmeshmath.cpp:646
 #pragma push_macro("NIPOINT3_SPECIAL_MEMBERS")

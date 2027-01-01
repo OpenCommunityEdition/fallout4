@@ -19,24 +19,6 @@ void finishLoadedObjecthkbExtrapolatingTransitionEffect_f(void* apThis)
 }
 }   // namespace f4m_141de3590
 
-// @f4 0x141de35a0
-// cleanupLoadedObjecthkbExtrapolatingTransitionEffect   hkbextrapolatingtransitioneffectreflection.cpp:87
-namespace f4m_141de35b0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthkbExtrapolatingTransitionEffect_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141de35b0
-
 // @f4 0x141de35b0
 // getVtablehkbExtrapolatingTransitionEffect   hkbextrapolatingtransitioneffectreflection.cpp:91
 namespace f4m_141de35c0 {
@@ -76,43 +58,3 @@ uint64_t * hkbExtrapolatingTransitionEffect_ctor(uint64_t *argument1)
   return argument1;
 }
 }   // namespace f4m_141de35e0
-
-// @f4 0x142afc230
-// `dynamic initializer for 'hkbExtrapolatingTransitionEffectClass''   hkbextrapolatingtransitioneffectreflection.cpp:71
-namespace f4m_142afc240 {
-extern unsigned char hkbExtrapolatingTransitionEffect_Members[];
-extern unsigned char hkbBlendingTransitionEffectClass[];
-extern unsigned char hkbExtrapolatingTransitionEffectClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkbExtrapolatingTransitionEffectClass()
-{
-    hkClass_ctor(hkbExtrapolatingTransitionEffectClass_f, "hkbExtrapolatingTransitionEffect", hkbBlendingTransitionEffectClass, 688, 0, 0, 0, 0, hkbExtrapolatingTransitionEffect_Members, 11, 0, 0, 0, 0);
-}
-}   // namespace f4m_142afc240
-
-// @f4 0x142afc2a0
-// `dynamic initializer for 'hkbExtrapolatingTransitionEffectTypeInfo''   hkbextrapolatingtransitioneffectreflection.cpp:113
-namespace f4m_142afc2b0 {
-extern const char* hkbExtrapolatingTransitionEffectTypeInfo_f;
-extern const char* DAT_1465672e8;
-extern void* DAT_1465672f0;
-extern void* DAT_1465672f8;
-extern void* DAT_146567300;
-extern unsigned __int64 DAT_146567308;
-void* getVtablehkbExtrapolatingTransitionEffect_f();
-void finishLoadedObjecthkbExtrapolatingTransitionEffect_f(void* apObject);
-void cleanupLoadedObjecthkbExtrapolatingTransitionEffect_f(void* apObject);
-
-void init_hkbExtrapolatingTransitionEffectTypeInfo()
-{
-	void* pType = getVtablehkbExtrapolatingTransitionEffect_f();
-	hkbExtrapolatingTransitionEffectTypeInfo_f = "hkbExtrapolatingTransitionEffect";
-	DAT_1465672e8 = "!hkbExtrapolatingTransitionEffect";
-	DAT_1465672f0 = finishLoadedObjecthkbExtrapolatingTransitionEffect_f;
-	DAT_1465672f8 = cleanupLoadedObjecthkbExtrapolatingTransitionEffect_f;
-	DAT_146567300 = pType;
-	DAT_146567308 = 0x2b0;
-}
-}   // namespace f4m_142afc2b0

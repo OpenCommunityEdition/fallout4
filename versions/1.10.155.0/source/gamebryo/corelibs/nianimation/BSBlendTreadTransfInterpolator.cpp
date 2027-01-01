@@ -1,5 +1,6 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/bsblendtreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
@@ -9,11 +10,18 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator() {
     fCurrLerp = 0.0f;
 }
 
 BSBlendTreadTransfInterpolator::~BSBlendTreadTransfInterpolator() {
+}
+
+NiObject *BSBlendTreadTransfInterpolator::CreateObject() {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    return new BSBlendTreadTransfInterpolator;
 }
 
 namespace CreateNS_BSBlendTreadTransfInterpolator {

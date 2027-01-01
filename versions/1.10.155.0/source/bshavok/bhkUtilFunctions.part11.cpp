@@ -104,46 +104,6 @@ void Owner_141d8c540::bhkUtilFunctions_SyncInstanceTo3d(Locked_141d8c540* item)
 }
 }   // namespace f4m_141d8c540
 
-// @f4 0x141d8c5e0
-// bhkUtilFunctions::GetAVObjectFromBodyID   bhkutilfunctions.cpp:357
-namespace f4m_141d8c5f0 {
-void* bhkNPCollisionObject_Getbhk(void* map, const uint32_t* key);
-
-// Looks the key up with bhkNPCollisionObject_Getbhk and returns the found entry's value (+0x10), or null.
-void* bhkUtilFunctions_GetAVObjectFromBodyID(void* map, uint32_t key)
-{
-    char* entry = static_cast<char*>(bhkNPCollisionObject_Getbhk(map, &key));
-    if (entry) {
-        return *reinterpret_cast<void**>(entry + 0x10);
-    }
-    return 0;
-}
-}   // namespace f4m_141d8c5f0
-
-// @f4 0x141d8c790
-// bhkUtilFunctions::GenerateCombinedShape   bhkutilfunctions.cpp:1614
-namespace f4m_141d8c7a0 {
-void TGenerateCombinedShape();
-
-void bhkUtilFunctions_GenerateCombinedShape(void)
-{
-    TGenerateCombinedShape();
-    return;
-}
-}   // namespace f4m_141d8c7a0
-
-// @f4 0x141d8c7a0
-// bhkUtilFunctions::GenerateCombinedShape   bhkutilfunctions.cpp:1623
-namespace f4m_141d8c7b0 {
-void TGenerateCombinedShape_2();
-
-void bhkUtilFunctions_GenerateCombinedShape_2(void)
-{
-    TGenerateCombinedShape_2();
-    return;
-}
-}   // namespace f4m_141d8c7b0
-
 // @f4 0x141d8cdf0
 // bhkUtilFunctions::CalculateTotalCenterOfMass   bhkutilfunctions.cpp:724
 namespace f4m_141d8ce00 {
@@ -356,29 +316,6 @@ int bhkUtilFunctions_RemoveHavokFromSceneGraph(void* object)
     return BSVisit_TraverseScenegraphAVObjects(object, WalkVisitor());
 }
 }   // namespace f4m_141d8d020
-
-// @f4 0x141d8d030
-// bhkUtilFunctions::FindRootCollisionObject   bhkutilfunctions.cpp:687
-namespace f4m_141d8d040 {
-// Walks up from the node through its parents (+0x28) until it reaches `stop`; returns the last node on the way that
-// has a body (+0x100), or `stop` when none has one.
-char* bhkUtilFunctions_FindRootCollisionObject(char* node, char* stop)
-{
-    char* found = stop;
-    if (node && stop) {
-        do {
-            if (*reinterpret_cast<void**>(node + 0x100)) {
-                found = node;
-            }
-            if (node == stop) {
-                break;
-            }
-            node = *reinterpret_cast<char**>(node + 0x28);
-        } while (node);
-    }
-    return found;
-}
-}   // namespace f4m_141d8d040
 
 // @f4 0x141d8d070
 // bhkUtilFunctions::MoveCollisionToNewObject   bhkutilfunctions.cpp:563
@@ -4995,27 +4932,6 @@ void CombinedData_dtor(Container_141d93930* container, void* arg)
 }
 }   // namespace f4m_141d93930
 
-// @f4 0x141d93ca0
-// `anonymous namespace'::ScaleDynamicMassFunctor::operator()   bhkutilfunctions.cpp:1131
-namespace f4m_141d93cb0 {
-extern "C" void* bhkNPCollisionObject_GetbhkNPCollisionObject(void* self);
-extern "C" float bhkNPCollisionObject_GetMass(void* self);
-extern "C" bool bhkNPCollisionObject_IsBodyStaticOrKeyframed(void* self);
-extern "C" void bhkNPCollisionObject_SetMass(void* self, float value);
-
-extern "C" int ScaleDynamicMassFunctor_op_call(float* self, void* arg)
-{
-    void* obj = bhkNPCollisionObject_GetbhkNPCollisionObject(arg);
-    float value = bhkNPCollisionObject_GetMass(obj);
-    bool flag = bhkNPCollisionObject_IsBodyStaticOrKeyframed(obj);
-    if (!flag && value > 0.0f) {
-        value = value * *self;
-        bhkNPCollisionObject_SetMass(obj, value);
-    }
-    return 0;
-}
-}   // namespace f4m_141d93cb0
-
 // @f4 0x141d94b40
 // BSTScatterTableKernel<BSTScatterTableTraits<`anonymous namespace'::MaterialData,unsigned short,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<`anonymous namespace'::MaterialData>,BST   bstscattertable.h:301
 namespace f4m_141d94b50 {
@@ -5630,36 +5546,6 @@ void InitializeNPCFixedString()
     atexit_f(destroy_sBonePrefixSC);
 }
 }   // namespace f4m_142af7aa0
-
-// @f4 0x142af7ac0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142af7ad0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142af7ad0
-
-// @f4 0x142af7ae0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142af7af0 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_146543dd4;
-extern float DAT_146543dd8;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    const float initialValue = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = initialValue;
-    DAT_146543dd4 = initialValue;
-    DAT_146543dd8 = initialValue;
-}
-}   // namespace f4m_142af7af0
 
 // @f4 0x142bfff00
 // `dynamic atexit destructor for 'bhkUtilFunctions::RagdollSkeletonData::sBonePrefixSC''

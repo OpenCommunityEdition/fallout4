@@ -7,3 +7,7 @@
 
 template char * hkAllocate<char>(int, int);
 template hkArray<int, hkContainerTempAllocator>::hkArray();
+
+
+
+

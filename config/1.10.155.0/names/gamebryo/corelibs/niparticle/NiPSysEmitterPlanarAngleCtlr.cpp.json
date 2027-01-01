@@ -1,20 +1,9 @@
 {
 "4": {
-"??0ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone@f4m_141c71130@@QEAA@I@Z": "?CreateClone@NiPSysEmitterPlanarAngleCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_142e29f28@f4m_141c71130@@3PEAXEA": "??_7NiPSysEmitterPlanarAngleCtlr@@6B@",
-"?DAT_1438cc980@f4m_141c71130@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c71130@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_141c71130@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c71130@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysEmitterPlanarAngleCtlr_CreateClone@f4m_141c71130@@YAPEAUNiObject@1@PEAUNiPSysEmitterPlanarAngleCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysEmitterPlanarAngleCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysEmitterPlanarAngleCtlr_InterpTargetIsCorrectType@f4m_141c71370@@YA_NPEAUHost@1@PEAUArg2@1@@Z": "?InterpTargetIsCorrectType@NiPSysEmitterPlanarAngleCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
 "?NiPSysEmitterPlanarAngleCtlr_ms_RTTI@f4m_142af3470@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysEmitterPlanarAngleCtlr@@2VNiRTTI@@B",
-"?NiPSysModifierFloatCtlr_CopyMembers@f4m_141c71130@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierFloatCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiPSysModifierFloatCtlr_ctor@f4m_141c71130@@YAXPEAX@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",
 "?NiPSysModifierFloatCtlr_ms_RTTI@f4m_142af3470@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifierFloatCtlr@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af3470@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Restore@ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone@f4m_141c71130@@QEAAXXZ": "?CreateClone@NiPSysEmitterPlanarAngleCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141c71130@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af3470@@YAXXZ": "`dynamic initializer for 'NiPSysEmitterPlanarAngleCtlr::ms_RTTI''",
 "NiPSysEmitter_ms_RTTI": "?ms_RTTI@NiPSysEmitter@@2VNiRTTI@@B",
 "NiPSysModifierCtlr_InterpTargetIsCorrectType": "?InterpTargetIsCorrectType@NiPSysModifierCtlr@@MEBA_NPEAVNiObjectNET@@@Z"

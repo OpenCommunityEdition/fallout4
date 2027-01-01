@@ -15,6 +15,7 @@ __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 template void hkArrayUtil::constructWithCopy<hkpConstraintAtom *>(hkpConstraintAtom **, int, hkpConstraintAtom *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::destruct<hkpConstraintAtom *>(hkpConstraintAtom **, int, hkTrait::TraitBool<1>);
+
 template hkArray<hkpConstraintAtom *, hkContainerHeapAllocator>::hkArray(hkpConstraintAtom **, int, int);
 template hkArrayBase<hkpConstraintAtom *>::hkArrayBase(hkpConstraintAtom **, int, int);
 template hkInplaceArray<unsigned char, 8, hkContainerHeapAllocator>::hkInplaceArray(int);

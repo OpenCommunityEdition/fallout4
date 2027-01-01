@@ -1,4 +1,5 @@
 #include <intrin.h>
+#include "bscore/bsassert.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
@@ -9,6 +10,12 @@
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#endif
+
+#undef BS_FILE
+#define BS_FILE "BSAnimNote.cpp"
 
 BSAnimNote::~BSAnimNote() {
 }
@@ -111,11 +118,18 @@ bool BSAnimNotes::IsEqual(NiObject *apObject) {
     return NiObject::IsEqual(apObject);
 }
 
+#ifdef BETAVERSION
+void BSAnimNotes::GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) {
+    NiObject::GetViewerStrings(apStrings);
+}
+#endif
+
 void BSAnimNotes::SetAnimNotes(BSAnimNote **apNoteA, unsigned short ausNumNotes) {
     NoteA = apNoteA;
     usNumNotes = ausNumNotes;
 }
 
 BSAnimNote *BSAnimNotes::GetNoteAt(unsigned short ausIdx) {
+    BSASSERT(321, ausIdx < usNumNotes, "Index out of range.");
     return NoteA[ausIdx];
 }

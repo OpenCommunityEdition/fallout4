@@ -804,31 +804,6 @@ void hkStringBuf::clear()
 }
 }   // namespace f4m_14175c140
 
-// @f4 0x14175c490
-// hkStringBuf::operator+=   hkstringbuf.cpp:346
-namespace f4m_14175c4a0 {
-extern uint8_t hkContainerTempAllocator_s_alloc;
-
-uint32_t hkString_strLen(const void* key);
-void hkArrayBase_insertAt(void* self, const void* table, uint32_t index, const void* key, uint32_t hint);
-
-struct Context_14175c4a0
-{
-    void* unk00;
-    uint32_t count;
-};
-
-void* hkStringBuf_op_add(Context_14175c4a0* self, const void* key)
-{
-    if (key != 0)
-    {
-        uint32_t hint = hkString_strLen(key);
-        hkArrayBase_insertAt(self, &hkContainerTempAllocator_s_alloc, self->count - 1, key, hint);
-    }
-    return self;
-}
-}   // namespace f4m_14175c4a0
-
 // @f4 0x14175c6a0
 // hkStringBuf::chompStart   hkstringbuf.cpp:384
 namespace f4m_14175c6b0 {

@@ -1,65 +1,6 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 
-// @f4 0x141c73f30
-// NiPSysInitialRotAngleCtlr::CreateClone   nipsysinitialrotanglectlr.cpp:61
-namespace f4m_141c73f40 {
-extern __declspec(thread) uint32_t etMemContextS; // per-thread memory context id
-extern int DAT_1438cce00;
-extern char DAT_1438cc980[];
-extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
-extern const void* const DAT_142e2b208[];
-
-// Sets the thread's current memory context for the lifetime of the scope.
-struct ScopedMemoryContext {
-    ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~ScopedMemoryContext() { etMemContextS = saved; }
-    uint32_t saved;
-};
-
-class NiCloningProcess;
-class NiPSysInitialRotAngleCtlr;
-extern void NiPSysModifierFloatCtlr_ctor(NiPSysInitialRotAngleCtlr* controller) throw();
-extern void NiPSysModifierFloatCtlr_CopyMembers(NiPSysInitialRotAngleCtlr* source, NiPSysInitialRotAngleCtlr* clone, NiCloningProcess& cloning) throw();
-
-// src: RTTI NiPSysInitialRotAngleCtlr
-class NiPSysInitialRotAngleCtlr {
-public:
-    static void* operator new(size_t size)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return MemoryManager_Allocate(DAT_1438cc980, size, 0, false);
-    }
-    static void operator delete(void* block)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, block, 0);
-    }
-    NiPSysInitialRotAngleCtlr()
-    {
-        NiPSysModifierFloatCtlr_ctor(this);
-        vtable = DAT_142e2b208;
-    }
-    NiPSysInitialRotAngleCtlr* CreateClone(NiCloningProcess& cloning);
-
-    const void* const* vtable;
-    char baseData[0x58];
-};
-
-// src: RTTI NiPSysInitialRotAngleCtlr, virtual slot 26 (NiObject::CreateClone)
-NiPSysInitialRotAngleCtlr* NiPSysInitialRotAngleCtlr::CreateClone(NiCloningProcess& cloning)
-{
-    ScopedMemoryContext context(0x3e);
-    NiPSysInitialRotAngleCtlr* clone = new NiPSysInitialRotAngleCtlr;
-    NiPSysModifierFloatCtlr_CopyMembers(this, clone, cloning);
-    return clone;
-}
-}   // namespace f4m_141c73f40
-
 // @f4 0x141c74170
 // NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType   nipsysinitialrotanglectlr.cpp:34
 namespace f4m_141c74180 {

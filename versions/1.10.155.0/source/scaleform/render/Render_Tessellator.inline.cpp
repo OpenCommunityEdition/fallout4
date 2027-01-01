@@ -3,6 +3,7 @@
 namespace Scaleform { namespace Render { class __declspec(dllexport) LinearHeap; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Tessellator; } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/render/render_containers.h"
 #include "scaleform/render/render_math2d.h"
@@ -271,3 +272,10 @@ template Scaleform::Render::Tessellator::StrokerEdgeType * Scaleform::Render::Ar
 template Scaleform::Render::TessMesh * Scaleform::Render::ArrayPaged<Scaleform::Render::TessMesh, 4, 4>::dataPtr();
 template Scaleform::Render::TessVertex * Scaleform::Render::ArrayPaged<Scaleform::Render::TessVertex, 4, 16>::dataPtr();
 template Scaleform::Render::Tessellator::TmpEdgeAAType * Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::TmpEdgeAAType, 3, 4>::dataPtr();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const Scaleform::Render::ArrayPaged<Scaleform::Render::Tessellator::SrcVertexType, 4, 16> & a0) { ::new (p) Scaleform::Render::Tessellator::CmpScanbeams(a0); }
+void EmitCall2(void *p, const Scaleform::Render::ArrayPaged<Scaleform::Render::TessVertex, 4, 16> & a0) { ::new (p) Scaleform::Render::Tessellator::CmpVer1(a0); }
+void EmitCall3(void *p, float a0, float a1) { ::new (p) Scaleform::Render::Tessellator::SrcVertexType(a0, a1); }
+#pragma inline_depth()

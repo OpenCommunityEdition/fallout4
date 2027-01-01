@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkTrackerScanSnapshot;
 class __declspec(dllexport) hkTrackerSnapshot;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -12,6 +13,7 @@ class __declspec(dllexport) hkTrackerSnapshot;
 #include "havok/common/base/memory/tracker/layoutcalculator/hktrackerlayoutcalculator.h"
 #include "havok/common/base/memory/tracker/scancalculator/hktrackerscansnapshot.h"
 #include "havok/common/base/memory/tracker/scancalculator/hktrackersnapshot.h"
+#include "havok/common/base/reflection/typetree/hktrackertypetreenode.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
@@ -65,3 +67,8 @@ template unsigned int hkPointerMap<void const *, hkTrackerScanSnapshot::Block *,
 template hkBool hkArrayBase<char>::isEmpty() const;
 template void hkArray<hkTrackerScanSnapshot::Block *, hkContainerHeapAllocator>::pushBack(hkTrackerScanSnapshot::Block *const &);
 template void hkArray<hkTrackerScanSnapshot::Block const *, hkContainerHeapAllocator>::setSize(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const hkTrackerTypeTreeNode * a0, const void * a1, unsigned __int64 a2) { ::new (p) hkTrackerScanSnapshot::Block(a0, a1, a2); }
+#pragma inline_depth()

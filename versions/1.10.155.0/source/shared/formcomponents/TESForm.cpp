@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
@@ -35,15 +36,28 @@
 #include "shared/tesforms/objects/bgsmod_bridge.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "sdk/jsoncpp/include/json/json.h"
+#endif
 
 namespace { extern bool bFormFactoriesInitialized; }
 namespace { extern IFormFactory *pFormFactoriesA[159]; }
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\FormComponents\\TESForm.cpp"
+extern BaseFormComponent *(*pComponentAccessFuncA[159])(TESForm *, unsigned int);
 extern BaseFormComponent * (*pComponentAccessFuncA[159])(TESForm *, unsigned int);
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern IOManager *pIOManager;
 
+#ifdef BETAVERSION
+namespace TESFormJSON { namespace { extern const char *SOUND_LEVEL_JSON_NAME; } }
+namespace TESFormJSON { namespace { extern const char *STAGGER_VALUE_JSON_NAME; } }
+#endif
+
 RegisterComponentAccessFunction::RegisterComponentAccessFunction(unsigned char aeFormType,
-                                                                 BaseFormComponent * (*apfnFunc)(TESForm *, unsigned int)) {
+                                                                 BaseFormComponent *(*apfnFunc)(TESForm *, unsigned int)) {
+    BSASSERT(281, aeFormType < 159, "Invalid form type passed to RegisterComponentAccessFunction");
+    BSASSERT(282, !pComponentAccessFuncA[aeFormType], "RegisterComponentAccessFunction already called for type");
     pComponentAccessFuncA[aeFormType] = apfnFunc;
 }
 
@@ -355,10 +369,11 @@ void TESForm::SetChildCanUse(bool abChild) {
 }
 
 void TESForm::SetPersistentFlag(bool abValue) {
+    BSASSERT(1618, (~(iFormFlags >> 14) & 1) != 0, "Setting temporary ref persistent");
     if (abValue)
-        iFormFlags |= 1024;
+        iFormFlags |= 0x400;
     else
-        iFormFlags &= 0xFFFFFBFF;
+        iFormFlags &= ~0x400;
 }
 
 bool TESForm::GetHiResFirstPerson() const {
@@ -636,6 +651,20 @@ void TESForm::SetInGameFormFlags(unsigned short ausFlags, bool abBool) {
     AddChange(1);
 }
 
+namespace TESFormJSON {
+
+#ifdef BETAVERSION
+bool ContainsSoundLevel(const Json::Value &arRoot) {
+    return arRoot.isMember(SOUND_LEVEL_JSON_NAME);
+}
+
+bool ContainsStaggerValue(const Json::Value &arRoot) {
+    return arRoot.isMember(STAGGER_VALUE_JSON_NAME);
+}
+#endif
+
+}  // namespace TESFormJSON
+
 unsigned int TESForm::GetFilledSlots() const {
     BGSBipedObjectForm *pform = BGSBipedObjectForm::GetFormAsBipedObject(const_cast<TESForm *>(this));
     if (pform)
@@ -682,3 +711,12 @@ const Actor *GetAsActor(const TESForm *apForm) {
         return static_cast<const Actor *>(apForm);
     return 0;
 }
+
+namespace TESFormUtils {
+
+#ifdef BETAVERSION
+FormListStringBuilder::FormListStringBuilder(char *apBuffer, unsigned __int64 auiBufferSize) : pBuffer(apBuffer),
+                                             uiBufferSize(auiBufferSize), bFull(false) {}
+#endif
+
+}  // namespace TESFormUtils

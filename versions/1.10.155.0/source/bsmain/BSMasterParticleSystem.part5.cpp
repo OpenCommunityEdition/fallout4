@@ -1037,66 +1037,6 @@ void BSTArray_ConditionalRemove(NiAVObjectArray* apArray, const UnusedObjectPred
 }
 }   // namespace f4m_141cfacc0
 
-// @f4 0x141cfb090
-// `anonymous namespace'::FindNiParticlesFunctor::operator()   bsmasterparticlesystem.cpp:108
-namespace f4m_141cfb0a0 {
-// src: PC_PDB_2019 0x141cfb0a0
-
-namespace BSVisit {
-enum BSVisitControl {
-    BSVisitControl_Continue = 0,
-    BSVisitControl_Stop = 1
-};
-}
-
-// A scene-graph object.  The virtual at slot 17 returns the object itself when it is a
-// NiParticles, and null otherwise.
-class NiAVObject {
-public:
-    virtual void* Virtual00() = 0;
-    virtual void* Virtual01() = 0;
-    virtual void* Virtual02() = 0;
-    virtual void* Virtual03() = 0;
-    virtual void* Virtual04() = 0;
-    virtual void* Virtual05() = 0;
-    virtual void* Virtual06() = 0;
-    virtual void* Virtual07() = 0;
-    virtual void* Virtual08() = 0;
-    virtual void* Virtual09() = 0;
-    virtual void* Virtual10() = 0;
-    virtual void* Virtual11() = 0;
-    virtual void* Virtual12() = 0;
-    virtual void* Virtual13() = 0;
-    virtual void* Virtual14() = 0;
-    virtual void* Virtual15() = 0;
-    virtual void* Virtual16() = 0;
-    virtual void* GetAsNiParticles() = 0;
-};
-
-// The array of collected objects: a heap block, its capacity, then the element count.
-struct ParticleArray : BSTArrayHeapAllocator, BSTArrayBase {};
-
-// Visits the scene graph and records every particle system it finds.
-namespace {
-struct FindNiParticlesFunctor {
-    ParticleArray* particles;
-    BSVisit::BSVisitControl operator()(NiAVObject* apObject);
-};
-
-BSVisit::BSVisitControl FindNiParticlesFunctor::operator()(NiAVObject* apObject) {
-    if (apObject && apObject->GetAsNiParticles()) {
-        ParticleArray* array = particles;
-        // The allocator is a temporary for this append.
-        uint32_t index = array->AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(array), array->capacity, sizeof(NiAVObject*));
-        NiAVObject** slot = static_cast<NiAVObject**>(array->data) + index;
-        if (slot)
-            *slot = apObject;
-    }
-    return BSVisit::BSVisitControl_Continue;
-}
-}
-}   // namespace f4m_141cfb0a0
-
 // @f4 0x142af5830
 // `dynamic initializer for 'BSMasterParticleSystem::ms_RTTI''   bsmasterparticlesystem.cpp:21
 namespace f4m_142af5840 {

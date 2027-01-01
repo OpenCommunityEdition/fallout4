@@ -16,6 +16,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) StereoImplB
 namespace Scaleform { namespace Render { class __declspec(dllexport) ProfileViews; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) RenderQueueProcessor; } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_list.h"
@@ -198,3 +199,9 @@ template Scaleform::Render::Matrix4x4<float> Scaleform::Render::Matrix4x4<float>
 template Scaleform::Render::Matrix4x4<float> Scaleform::Render::Matrix4x4<float>::Translation(float, float, float);
 template int Scaleform::Render::Rect<int>::VCenter() const;
 template Scaleform::Render::BeginDisplayData * Scaleform::ListAllocBase<Scaleform::Render::BeginDisplayData, 127, Scaleform::AllocatorLH_POD<Scaleform::Render::BeginDisplayData, 2>>::allocate();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Render::HAL::HALBlendState(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::Render::HAL::Stats(); }
+#pragma inline_depth()

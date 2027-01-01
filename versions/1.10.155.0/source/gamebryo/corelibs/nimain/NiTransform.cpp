@@ -16,3 +16,9 @@ void NiTransform::LoadBinary(NiStream &stream) {
     m_Translate.LoadBinary(stream);
     NiStreamLoadBinary(stream, m_fScale);
 }
+
+void NiTransform::SaveBinary(NiStream &stream) {
+    m_Rotate.SaveBinary(stream);
+    m_Translate.SaveBinary(stream);
+    NiStreamSaveBinary(stream, m_fScale);
+}

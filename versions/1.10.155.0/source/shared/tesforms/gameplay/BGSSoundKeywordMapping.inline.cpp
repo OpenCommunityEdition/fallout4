@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSSoundKeywordMapping.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -190,3 +191,8 @@ template BSTArrayIterator<BSTTuple<unsigned int, BGSKeyword const *>> BSTArray<B
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BGSKeyword *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<BGSKeyword *, BGSKeyword *, ::BSTSetKeyValuePolicy> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSSoundKeywordMapping::ReverbMapTESFileHelper(); }
+#pragma inline_depth()

@@ -2,6 +2,7 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/physics/hkstepinfo.h"
@@ -17,6 +18,10 @@
 void hknpCharacterRigidBody::onCollisionDetectedForwarder(const hknpEventHandlerInput &arHknpEventHandlerInput,
                                                           const hknpEvent &arHknpEvent) {
     onCollisionDetected(arHknpEventHandlerInput, arHknpEvent);
+}
+
+void hknpCharacterRigidBody::setListener(hknpCharacterRigidBodyListener *apHknpCharacterRigidBodyListener) {
+    m_listener = apHknpCharacterRigidBodyListener;
 }
 
 void hknpCharacterRigidBody::onPostSolveSignal(hknpWorld *apHknpWorld) {

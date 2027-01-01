@@ -6,17 +6,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x140254bc0
-// GameSettingCollection::Open   xgamesetting.cpp:145
-namespace f4m_140254bd0 {
-struct Obj {
-    char m_pad_0x0[0x110];
-    void* m_value;
-};
-
-bool GameSettingCollection_Open(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_140254bd0
-
 // @f4 0x140254d50
 // `anonymous namespace'::DefaultReadSetting   xgamesetting.cpp:40
 namespace f4m_140254d60 {

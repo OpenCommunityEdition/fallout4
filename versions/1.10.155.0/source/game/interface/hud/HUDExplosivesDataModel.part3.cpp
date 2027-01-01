@@ -320,67 +320,6 @@ ForEachResult ExplosiveIndicatorCollector::operator()(TESObjectREFR* const& apRe
 }
 }   // namespace f4m_140a30ef0
 
-// @f4 0x140a316c0
-// ArrayPartitionRecursive<HUDExplosiveIndicatorData,<lambda_f3a9d83c3fcc977f7c8c586f248b6a10>,BSTArrayHeapAllocator>   bstarrayalg.inl:49
-namespace f4m_140a316d0 {
-// src: PDB 1.10.155 - 12-byte element, the middle float is the sort key.
-struct HUDExplosiveIndicatorData
-{
-    float field0;
-    float key;
-    float field2;
-};
-
-struct ExplosiveIndicatorArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-};
-
-namespace BSTArrayInternal
-{
-    void SwapElements(void* first, void* second, void* temp, unsigned int elementSize);
-}
-
-unsigned int ArrayPartitionRecursive_f(ExplosiveIndicatorArray& arArray, const void* arFunctor,
-                           unsigned int aiLowIndex, unsigned int aiHighIndex) // src: PC_PDB_2019 0x140a316d0
-{
-    (void)arFunctor;
-    unsigned int low = aiLowIndex;
-    const size_t pivotOffset = (size_t)low * sizeof(HUDExplosiveIndicatorData);
-    HUDExplosiveIndicatorData* initialBuffer = static_cast<HUDExplosiveIndicatorData*>(arArray.data);
-    unsigned int high = aiHighIndex;
-    unsigned char temp[12];
-
-    while (low < high)
-    {
-        HUDExplosiveIndicatorData* current = static_cast<HUDExplosiveIndicatorData*>(arArray.data);
-        float* initialKeys = reinterpret_cast<float*>(reinterpret_cast<char*>(initialBuffer) + pivotOffset);
-        float pivot = initialKeys[1];
-
-        while (low < high)
-        {
-            const float upperKey = current[high].key;
-            if (upperKey < pivot || upperKey == pivot)
-                break;
-            --high;
-        }
-
-        while (low < high && (current[low].key < pivot || current[low].key == pivot))
-            ++low;
-
-        if (low >= high)
-            break;
-
-        BSTArrayInternal::SwapElements(&current[low], &current[high], temp, 12u);
-    }
-
-    HUDExplosiveIndicatorData* finalBuffer = static_cast<HUDExplosiveIndicatorData*>(arArray.data);
-    BSTArrayInternal::SwapElements(
-        reinterpret_cast<char*>(finalBuffer) + pivotOffset,
-        &finalBuffer[high], temp, 12u);
-    return high;
-}
-}   // namespace f4m_140a316d0
-
 // @f4 0x140a318e0
 // CompareArrays<HUDExplosiveIndicatorData,ArrayEqualFunctor<HUDExplosiveIndicatorData,HUDExplosiveIndicatorData>,BSTArrayHeapAllocator,BSTArrayHeapAllocator>   bstarrayalg.inl:495
 namespace f4m_140a318f0 {

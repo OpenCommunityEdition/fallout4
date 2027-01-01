@@ -12,6 +12,18 @@ ContainerObject::~ContainerObject() {
     delete pItemExtra2;
 }
 
+void ContainerObject::Copy(ContainerObject *apCopy) {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\TESContainer.cpp", 297);
+    if (apCopy) {
+        pObj = apCopy->pObj;
+        i_count = apCopy->i_count;
+        if (apCopy->pItemExtra && !apCopy->pItemExtra->IsDefault()) {
+            pItemExtra = new ContainerItemExtra;
+            pItemExtra->Copy(apCopy->pItemExtra);
+        }
+    }
+}
+
 TESContainer::TESContainer() : pContainerObjectsA(0), uiNumContainerObjects(0) {}
 
 TESContainer::~TESContainer() {
@@ -30,12 +42,42 @@ ContainerObject *TESContainer::GetFirstContainerObject() {
     return 0;
 }
 
+void TESContainer::AddToHead(ContainerObject *apObject) {
+    ContainerObject **ppnewobjects = new ContainerObject *[uiNumContainerObjects + 1];
+    ppnewobjects[0] = apObject;
+    for (unsigned int i = 0; i < uiNumContainerObjects; ++i)
+        ppnewobjects[i + 1] = pContainerObjectsA[i];
+    delete[] pContainerObjectsA;
+    ++uiNumContainerObjects;
+    pContainerObjectsA = ppnewobjects;
+}
+
 void TESContainer::AddDuplicateObject(ContainerObject *pCObj) {
     if (pCObj) {
         AutoMemContext tempMemContext39(MC_GAME_FORMS, false, __FILE__, __LINE__);
         ContainerObject *pnewobj = new ContainerObject;
         pnewobj->Copy(pCObj);
         AddToHead(pnewobj);
+    }
+}
+
+void TESContainer::CopyComponent(BaseFormComponent *apCopyFC) {
+    TESContainer *pCopy = dynamic_cast<TESContainer *>(apCopyFC);
+    if (pCopy) {
+        FreeObjectList();
+        unsigned int uicopy = pCopy->uiNumContainerObjects;
+        if (uicopy) {
+            // The copy has them in the reverse order.
+            ContainerObject **ppnewobjects = new ContainerObject *[uicopy];
+            unsigned int j = uicopy - 1;
+            for (unsigned int i = 0; i < uicopy; ++i, --j) {
+                ContainerObject *pnewObj = new ContainerObject;
+                pnewObj->Copy(pCopy->pContainerObjectsA[i]);
+                ppnewobjects[j] = pnewObj;
+            }
+            pContainerObjectsA = ppnewobjects;
+            uiNumContainerObjects = uicopy;
+        }
     }
 }
 

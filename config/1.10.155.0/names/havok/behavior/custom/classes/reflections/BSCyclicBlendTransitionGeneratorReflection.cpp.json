@@ -9,7 +9,6 @@
 "?BSCyclicBlendTransitionGenerator_ctor@f4m_141df0f90@@YAXPEAUResult@1@H@Z": "??0BSCyclicBlendTransitionGenerator@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?DAT_142e75298@f4m_142b06a50@@3PADA": "??_C@_0CB@BIJEBABK@BSCyclicBlendTransitionGenerator@",
 "?DAT_142e752c0@f4m_142b06a50@@3PADA": "??_C@_0CC@EMHHCEMN@?$CBBSCyclicBlendTransitionGenerato@",
-"?DAT_14385d128@f4m_142b069c0@@3PEAXEA": "?Members@BSCyclicBlendTransitionGenerator@@2QBUhkInternalClassMember@@B+0x128",
 "?DAT_14656dfd8@f4m_142b06a50@@3PEBXEB": "?BSCyclicBlendTransitionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x8",
 "?DAT_14656dfe0@f4m_142b06a50@@3P6AXXZEA": "?BSCyclicBlendTransitionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x10",
 "?DAT_14656dfe8@f4m_142b06a50@@3P6AXXZEA": "?BSCyclicBlendTransitionGeneratorTypeInfo@@3VhkTypeInfo@@B+0x18",
@@ -22,10 +21,8 @@
 "?getVtableBSCyclicBlendTransitionGenerator_f@f4m_141df0f90@@YAPEAXXZ": "getVtableBSCyclicBlendTransitionGenerator",
 "?getVtableBSCyclicBlendTransitionGenerator_f@f4m_142b06a50@@YAPEAXXZ": "getVtableBSCyclicBlendTransitionGenerator",
 "?hkClass_ctor@f4m_142b069d0@@YAXPEAXPEBD0I_JH0I0I02HI@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkbBlendCurveUtilsBlendCurveEnum@f4m_142b069c0@@3PEAXEA": "?hkbBlendCurveUtilsBlendCurveEnum@@3PEBVhkClassEnum@@EB",
 "?hkbGeneratorClass@f4m_142b069d0@@3PAEA": "?hkbGeneratorClass@@3VhkClass@@B",
 "?init_BSCyclicBlendTransitionGeneratorClass@f4m_142b069d0@@YAXXZ": "`dynamic initializer for 'BSCyclicBlendTransitionGeneratorClass''",
-"?init_BSCyclicBlendTransitionGeneratorTypeInfo@f4m_142b06a50@@YAXXZ": "`dynamic initializer for 'BSCyclicBlendTransitionGeneratorTypeInfo''",
-"?init_Members@f4m_142b069c0@@YAPEAXXZ": "`dynamic initializer for 'BSCyclicBlendTransitionGenerator::Members''"
+"?init_BSCyclicBlendTransitionGeneratorTypeInfo@f4m_142b06a50@@YAXXZ": "`dynamic initializer for 'BSCyclicBlendTransitionGeneratorTypeInfo''"
 }
 }

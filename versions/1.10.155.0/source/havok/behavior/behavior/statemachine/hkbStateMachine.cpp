@@ -1,10 +1,14 @@
+#include "havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h"
 #include "havok/behavior/behavior/generator/hkbgeneratoroutpututils.h"
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/event/hkbevent.h"
+#include "havok/source/behavior/behavior/generator/hkbgenerator.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/node/hkbbindable.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
 #include "havok/source/common/base/container/array/hkarray.h"
@@ -51,9 +55,18 @@ void hkbStateMachine::removeTransitionsToState(int aiValue) {
         removeTransitionsToState(aiValue, m_wildcardTransitions);
 }
 
+void hkbStateMachine::StateInfo::addListener(hkbStateListener *apHkbStateListener) {
+    apHkbStateListener->addReference();
+    m_listeners.pushBack(apHkbStateListener);
+}
+
 void hkbStateMachine::StateInfo::onUpdate(const hkbContext &arHkbContext, float afValue, hkbStateMachine &arHkbStateMachine) {
     for (int i = 0; i < m_listeners.getSize(); ++i)
         m_listeners[i]->onUpdateImplementation(arHkbContext, afValue, arHkbStateMachine);
+}
+
+void hkbStateMachine::StateInfo::setGenerator(hkbGenerator *apHkbGenerator) {
+    m_generator = apHkbGenerator;
 }
 
 void hkbStateMachine::setStateInternal(int aiValue, bool abValue, const hkbContext &arHkbContext, bool abValue2) {
@@ -76,4 +89,9 @@ hkbStateMachine *hkbStateMachine::getNestedStateMachineTemplate(const hkbBehavio
     if (pNestedStateMachineInfo)
         return pNestedStateMachineInfo->m_stateMachineTemplate;
     return 0;
+}
+
+hkbStateMachine::ActiveTransitionInfo::~ActiveTransitionInfo() {
+    if (m_transitionEffectInternalStateInfo)
+        m_transitionEffectInternalStateInfo->removeReference();
 }

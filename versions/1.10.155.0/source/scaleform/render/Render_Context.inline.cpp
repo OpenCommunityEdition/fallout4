@@ -12,6 +12,7 @@ namespace Scaleform { namespace Render { namespace ContextImpl { class __declspe
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) ContextCaptureNotify; } } }
 namespace Scaleform { namespace Render { namespace ContextImpl { class __declspec(dllexport) Context; } } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_list.h"
 #include "scaleform/kernel/sf_memory.h"
@@ -126,3 +127,8 @@ template void Scaleform::ListNode<Scaleform::Render::ContextImpl::ContextCapture
 template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::SetNext(Scaleform::Render::ContextImpl::Entry *, Scaleform::Render::ContextImpl::Entry *);
 template void Scaleform::List2<Scaleform::Render::ContextImpl::Entry, Scaleform::Render::ContextImpl::EntryListAccessor>::SetPrev(Scaleform::Render::ContextImpl::Entry *, Scaleform::Render::ContextImpl::Entry *);
 template void Scaleform::Render::PagedItemBuffer<Scaleform::Render::ContextImpl::EntryChange, 63>::freePages(bool);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::ContextImpl::Context * a0) { ::new (p) Scaleform::Render::ContextImpl::RenderNotify::ContextNode(a0); }
+#pragma inline_depth()

@@ -1,21 +1,10 @@
 {
 "4": {
-"??0ContextSave_NiPSysModifierActiveCtlr_CreateClone@f4m_141c74e00@@QEAA@I@Z": "?CreateClone@NiPSysModifierActiveCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_142e2bb08@f4m_141c74e00@@3PEAXEA": "??_7NiPSysModifierActiveCtlr@@6B@",
-"?DAT_1438cc980@f4m_141c74e00@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c74e00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_141c74e00@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c74e00@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysModifierActiveCtlr_CreateClone@f4m_141c74e00@@YAPEAUNiObject@1@PEAUNiPSysModifierActiveCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysModifierActiveCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysModifierActiveCtlr_ms_RTTI@f4m_142af3a20@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysModifierActiveCtlr@@2VNiRTTI@@B",
-"?NiPSysModifierBoolCtlr_CopyMembers@f4m_141c74e00@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierBoolCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiPSysModifierBoolCtlr_ctor@f4m_141c74e00@@YAXPEAX@Z": "??0NiPSysModifierBoolCtlr@@IEAA@XZ",
 "?NiPSysModifierBoolCtlr_ms_RTTI@f4m_142af3a20@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifierBoolCtlr@@2VNiRTTI@@B",
 "?NiPSysModifierCtlr_InterpTargetIsCorrectType@f4m_141c75040@@YA_NPEAVNiPSysModifierActiveCtlr@1@PEAUNiParticleSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysModifierCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
 "?NiRTTI_ctor@f4m_142af3a20@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Restore@ContextSave_NiPSysModifierActiveCtlr_CreateClone@f4m_141c74e00@@QEAAXXZ": "?CreateClone@NiPSysModifierActiveCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?TargetIsRequiredType@f4m_141c75040@@YA_NPEAVNiPSysModifierActiveCtlr@1@PEAUNiParticleSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysModifierActiveCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?etMemContextS@f4m_141c74e00@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af3a20@@YAXXZ": "`dynamic initializer for 'NiPSysModifierActiveCtlr::ms_RTTI''"
 }
 }

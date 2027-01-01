@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysEmitterPlanarAngleVarCtlr::NiPSysEmitterPlanarAngleVarCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -21,6 +23,13 @@ void NiPSysEmitterPlanarAngleVarCtlr::GetTargetFloatValue(float &fValue) {
 
 void NiPSysEmitterPlanarAngleVarCtlr::SetTargetFloatValue(float fValue) {
     static_cast<NiPSysEmitter *>(m_pkModifier)->SetPlanarAngleVar(fValue);
+}
+
+NiObject *NiPSysEmitterPlanarAngleVarCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysEmitterPlanarAngleVarCtlr *pPSysEmitterPlanarAngleVarCtlr = new NiPSysEmitterPlanarAngleVarCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysEmitterPlanarAngleVarCtlr, kCloning);
+    return pPSysEmitterPlanarAngleVarCtlr;
 }
 
 void NiPSysEmitterPlanarAngleVarCtlr::CopyMembers(NiPSysEmitterPlanarAngleVarCtlr *pkDest, NiCloningProcess &kCloning) {

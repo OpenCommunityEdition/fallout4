@@ -8132,15 +8132,6 @@ void hkString::memSet16(void* dst, const void* value, int numQuads)
 }
 }   // namespace f4m_1414fdcf0
 
-// @f4 0x1414fdd20
-// hkAabb::overlapsUpdateSmallestNonExtraHitAabb   hkaabb.inl:38
-namespace f4m_1414fdd30 {
-// src: PC_PDB_2019 0x1414fdd30
-
-static auto s_fn = &hkAabb::overlapsUpdateSmallestNonExtraHitAabb;
-extern "C" void* g_ref = &s_fn;
-}   // namespace f4m_1414fdd30
-
 // @f4 0x1414fdde0
 // hknpHeightFieldShapeUtils::HeightCacheT<3>::put   hknpheightfieldshapeutils.inl:669
 namespace f4m_1414fddf0 {

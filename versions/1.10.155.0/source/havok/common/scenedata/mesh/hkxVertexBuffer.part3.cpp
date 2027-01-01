@@ -3,18 +3,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x141ab4f50
-// hkxVertexBuffer::getVertexDataPtr   hkxvertexbuffer.cpp:189
-namespace f4m_141ab4f60 {
-void hkxVertexBuffer_getVertexDataPtr();
-
-void hkxVertexBuffer_getVertexDataPtr_2(void)
-{
-    hkxVertexBuffer_getVertexDataPtr();
-    return;
-}
-}   // namespace f4m_141ab4f60
-
 // @f4 0x141ab4f60
 // hkxVertexBuffer::getVertexDataPtr   hkxvertexbuffer.cpp:151
 namespace f4m_141ab4f70 {
@@ -473,18 +461,3 @@ void hkxVertexBuffer_VertexData_expandBy(VertexData_141ab5550* self, int n)
     self->m_vectorData.expandBy(self->m_vectorStride * n / 4);
 }
 }   // namespace f4m_141ab5550
-
-// @f4 0x141ab5760
-// hkxVertexDescription::ElementDecl::ElementDecl   hkxvertexdescription.h:67
-namespace f4m_141ab5770 {
-extern uint8_t DAT_142c4bb83[];
-extern void hkStringPtr_ctor(uint64_t, uint64_t);
-
-uint32_t * hkxVertexDescription_ElementDecl_ctor(uint32_t *argument1)
-{
-  *argument1 = 0;
-  *(uint64_t *)(argument1 + 1) = 0;
-  hkStringPtr_ctor((uint64_t)(argument1 + 4), (uint64_t)(DAT_142c4bb83));
-  return argument1;
-}
-}   // namespace f4m_141ab5770

@@ -33,3 +33,8 @@ template BSNavmeshInfo const *const & BSTList<BSNavmeshInfo const *, ::BSTListSc
 template bool BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::QEmpty() const;
 template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::Remove(BSTListNode<BSNavmeshInfo const *> *);
 template void BSTList<BSNavmeshInfo const *, ::BSTListScrapAllocator>::RemoveFirst();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(BSNavmeshInfoMap::IRecursiveVisitor *p) { p->BSNavmeshInfoMap::IRecursiveVisitor::~IRecursiveVisitor(); }
+#pragma inline_depth()

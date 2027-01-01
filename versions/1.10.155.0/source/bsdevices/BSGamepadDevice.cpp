@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bsdevices/bsgamepaddevice.h"
 #include "bsdevices/bsinputdefines.h"
 #include "bsmain/setting.h"
@@ -5,6 +6,8 @@
 
 extern SettingT<INISettingCollection> fThumbstickRepeatLong;
 extern SettingT<INISettingCollection> fThumbstickRepeatShort;
+#undef BS_FILE
+#define BS_FILE "BSGamepadDevice.cpp"
 
 SettingT<INISettingCollection> fLThumbDeadzone_G("fLThumbDeadzone:Controls", 0.25f);
 SettingT<INISettingCollection> fRThumbDeadzone_G("fRThumbDeadzone:Controls", 0.25f);
@@ -17,6 +20,7 @@ SettingT<INISettingCollection> fThumbstickRepeatLong("fThumbstickRepeatLong:Cont
 SettingT<INISettingCollection> uRepeatsUntilShort("uRepeatsUntilShort:Controls", 1u);
 
 float BSGamepadDevice::FLerp(float x1, float x2, float y1, float y2, float value) {
+    BSASSERT(59, y1 != y2, "FLerp: y1 must not equal y2");
     return (value - y1) / (y2 - y1) * (x2 - x1) + x1;
 }
 

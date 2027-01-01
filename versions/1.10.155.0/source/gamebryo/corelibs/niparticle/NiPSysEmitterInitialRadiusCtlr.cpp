@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysEmitterInitialRadiusCtlr::NiPSysEmitterInitialRadiusCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -21,6 +23,13 @@ void NiPSysEmitterInitialRadiusCtlr::GetTargetFloatValue(float &fValue) {
 
 void NiPSysEmitterInitialRadiusCtlr::SetTargetFloatValue(float fValue) {
     static_cast<NiPSysEmitter *>(m_pkModifier)->SetInitialRadius(fValue);
+}
+
+NiObject *NiPSysEmitterInitialRadiusCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysEmitterInitialRadiusCtlr *pPSysEmitterInitialRadiusCtlr = new NiPSysEmitterInitialRadiusCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysEmitterInitialRadiusCtlr, kCloning);
+    return pPSysEmitterInitialRadiusCtlr;
 }
 
 void NiPSysEmitterInitialRadiusCtlr::CopyMembers(NiPSysEmitterInitialRadiusCtlr *pkDest, NiCloningProcess &kCloning) {

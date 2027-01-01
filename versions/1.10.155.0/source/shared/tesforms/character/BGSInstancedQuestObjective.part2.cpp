@@ -5,34 +5,6 @@
 #include "BSFixedString.h"
 #include <string.h>
 
-// @f4 0x140568450
-// BGSInstancedQuestObjective::BGSInstancedQuestObjective   bgsinstancedquestobjective.cpp:21
-namespace f4m_140568460 {
-struct FUN_140568460_Form
-{
-    uint8_t unk00[0x1f];
-    int8_t  level; // 0x1f
-};
-
-// Reasoned: a reference to a form with a count, caching the form's level.
-struct FUN_140568460_Entry
-{
-    FUN_140568460_Entry* BGSInstancedQuestObjective_ctor(FUN_140568460_Form* form, uint32_t count);
-
-    FUN_140568460_Form* form;  // 0x00
-    uint32_t            count; // 0x08
-    int32_t             level; // 0x0c
-};
-
-FUN_140568460_Entry* FUN_140568460_Entry::BGSInstancedQuestObjective_ctor(FUN_140568460_Form* f, uint32_t c)
-{
-    form = f;
-    count = c;
-    level = f->level;
-    return this;
-}
-}   // namespace f4m_140568460
-
 // @f4 0x140568490
 // BGSInstancedQuestObjective::operator!=   bgsinstancedquestobjective.cpp:39
 namespace f4m_1405684a0 {
@@ -51,46 +23,6 @@ bool FUN_1405684a0_Pair::BGSInstancedQuestObjective_op_differs(const FUN_1405684
     return !(*this == other);
 }
 }   // namespace f4m_1405684a0
-
-// @f4 0x1405684c0
-// BGSInstancedQuestObjective::RefreshState   bgsinstancedquestobjective.cpp:46
-namespace f4m_1405684d0 {
-struct Inner579 {
-    char unk00[0x1f];
-    signed char val1f;
-};
-
-struct Outer579 {
-    Inner579* ptr00;
-    char unk08[4];
-    int field0c;
-};
-
-void BGSInstancedQuestObjective_RefreshState(Outer579* p)
-{
-    p->field0c = p->ptr00->val1f;
-}
-}   // namespace f4m_1405684d0
-
-// @f4 0x1405684e0
-// BGSInstancedQuestObjective::GetDisplayText   bgsinstancedquestobjective.cpp:53
-namespace f4m_1405684f0 {
-uint64_t BGSLocalizedString_QString(uint64_t);
-uint64_t BSStringT_Set(uint64_t, uint64_t, uint32_t);
-uint64_t BGSQuestInstanceText_ParseString(uint64_t, uint64_t, uint32_t);
-
-void BGSInstancedQuestObjective_GetDisplayText(uint64_t arg1, uint64_t arg2)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint64_t callResult1 = BGSLocalizedString_QString(value1);
-    BSStringT_Set(arg2, callResult1, 0);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value4 + 0x8);
-    BGSQuestInstanceText_ParseString(arg2, value6, value5);
-    return;
-}
-}   // namespace f4m_1405684f0
 
 // @f4 0x140568530
 // BGSInstancedQuestObjective::SaveGame   bgsinstancedquestobjective.cpp:62

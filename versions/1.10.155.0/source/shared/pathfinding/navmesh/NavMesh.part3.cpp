@@ -117,23 +117,3 @@ float NavMesh_HavokPick(void* cell, const Point3_14073e4e0* point1, const Point3
     return result;
 }
 }   // namespace f4m_14073e4e0
-
-// @f4 0x140741620
-// NavMesh::IsValidVertexLocation   navmesh.cpp:2712
-namespace f4m_140741630 {
-extern float DAT_142cfe8d8;
-
-class NavMesh
-{
-public:
-    static bool IsValidVertexLocation(NiPoint3 const& aLocation);
-};
-
-// src: PC_PDB_2019 0x140741630
-bool NavMesh::IsValidVertexLocation(NiPoint3 const& aLocation)
-{
-    return _finite(aLocation.x) && fabsf(aLocation.x) <= DAT_142cfe8d8
-        && _finite(aLocation.y) && fabsf(aLocation.y) <= DAT_142cfe8d8
-        && _finite(aLocation.z) && fabsf(aLocation.z) <= DAT_142cfe8d8;
-}
-}   // namespace f4m_140741630

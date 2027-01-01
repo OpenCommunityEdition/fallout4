@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiStream;
 class __declspec(dllexport) BSGeometry;
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bsmain/bsmaterialobject.h"
@@ -69,3 +70,10 @@ template char const * ConcreteFormFactory<BGSMaterialObject, 130>::GetFormName()
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<BGSMaterialObject, 130, 85, 4>::GetObjectType() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSMaterialObject::DIRECTIONAL_DATA(); }
+void EmitCall2(void *p) { ::new (p) BGSMaterialObject::FILE_DATA(); }
+void EmitCall3(BGSMaterialObject::FILE_DATA *p) { p->BGSMaterialObject::FILE_DATA::~FILE_DATA(); }
+#pragma inline_depth()

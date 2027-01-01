@@ -7,52 +7,6 @@
 #include <utility>
 #include <new>
 
-// @f4 0x1413f7b80
-// GameScript::`anonymous namespace'::mem_Cell_GetActorOwner   bgstesobjectcellbindings.cpp:43
-namespace f4m_1413f7b90 {
-struct Form {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint8_t unk18;
-    uint8_t unk19;
-    uint8_t formType;
-};
-
-Form* TESObjectCELL_GetOwner(void* key);
-
-// GameScript_mem_Cell_GetActorOwner: looks up a form by its third argument and returns it only when its type is 0x2d.  src: reasoned name (placeholder kept)
-Form* GameScript_mem_Cell_GetActorOwner(void* unused1, void* unused2, void* key)
-{
-    Form* result = 0;
-    Form* form = TESObjectCELL_GetOwner(key);
-    if (form && form->formType == 0x2d)
-        result = form;
-    return result;
-}
-}   // namespace f4m_1413f7b90
-
-// @f4 0x1413f7bb0
-// GameScript::`anonymous namespace'::mem_Cell_GetFactionOwner   bgstesobjectcellbindings.cpp:60
-namespace f4m_1413f7bc0 {
-struct Form_1413f7bc0
-{
-    char pad00[0x1a];
-    uint8_t type;
-};
-
-Form_1413f7bc0* TESObjectCELL_GetOwner(void* id);
-
-Form_1413f7bc0* GameScript_mem_Cell_GetFactionOwner(void* a, void* b, void* id)
-{
-    Form_1413f7bc0* result = 0;
-    Form_1413f7bc0* form = TESObjectCELL_GetOwner(id);
-    if (form && form->type == 0xe)
-        result = form;
-    return result;
-}
-}   // namespace f4m_1413f7bc0
-
 // @f4 0x1413f7c70
 // GameScript::`anonymous namespace'::mem_Cell_SetFogColor   bgstesobjectcellbindings.cpp:111
 namespace f4m_1413f7c80 {

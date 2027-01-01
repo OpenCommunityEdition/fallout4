@@ -198,20 +198,6 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short auiIndex)
 }
 }   // namespace f4m_14250ef40
 
-// @f4 0x14250f050
-// BSNavmeshInfo::PrintDebugText   bsnavmeshinfo.cpp:297
-namespace f4m_14250f060 {
-int FormatTextBuffer(char* buf, size_t size, const char* fmt, ...);
-
-struct FormEntry_14250f060 { uint32_t formID; };
-
-void BSNavmeshInfo_PrintDebugText(FormEntry_14250f060* form, char* out, uint32_t size) {
-    char name[0x104];
-    FormatTextBuffer(name, sizeof(name), "<Unknown Cell>");
-    FormatTextBuffer(out, size, "0x%08x (%s)", form->formID, name);
-}
-}   // namespace f4m_14250f060
-
 // @f4 0x14250f0c0
 // BSNavmeshArrayLock::BSNavmeshArrayLock   bsnavmeshinfo.cpp:314
 namespace f4m_14250f0d0 {

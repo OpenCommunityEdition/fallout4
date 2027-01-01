@@ -40,6 +40,13 @@ class __declspec(dllexport) BSGeometry;
 #include "shared/formcomponents/tesproduceform.local.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<TESHarvestEvent::ItemHarvested> *const &>(unsigned int, unsigned int, BSTEventSink<TESHarvestEvent::ItemHarvested> *const &);
 template void BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PickRefStateChangedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PickRefStateChangedEvent> *const &);
 template BSTGlobalEvent::EventSource<PickRefStateChangedEvent> * BSTSingletonSDMOpStaticBuffer<BSTGlobalEvent::EventSource<PickRefStateChangedEvent>>::Create<BSTGlobalEvent::KillSDMEventSource *>(BSTGlobalEvent::KillSDMEventSource *);
@@ -101,6 +108,7 @@ template unsigned int BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, B
 template unsigned int BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PickRefStateChangedEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<float (*)(float, float), &BSRoundToNearest>;
 template void BSTArray<BSTEventSink<TESHarvestEvent::ItemHarvested> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<PickRefStateChangedEvent> *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTOptional<bool>::ClearValue();

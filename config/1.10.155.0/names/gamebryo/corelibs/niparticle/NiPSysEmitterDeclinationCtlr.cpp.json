@@ -1,22 +1,11 @@
 {
 "4": {
-"??0ContextSave_NiPSysEmitterDeclinationCtlr_CreateClone@f4m_141c70290@@QEAA@I@Z": "?CreateClone@NiPSysEmitterDeclinationCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_142e29628@f4m_141c70290@@3PEAXEA": "??_7NiPSysEmitterDeclinationCtlr@@6B@",
-"?DAT_1438cc980@f4m_141c70290@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c70290@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?InterpTargetIsCorrectType@f4m_141c704d0@@YA_NPEAUNiPSysEmitterDeclinationCtlrView@1@PEAUPSysCtlrSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysEmitterDeclinationCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?MemoryManager_Allocate@f4m_141c70290@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c70290@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysEmitterDeclinationCtlr_CreateClone@f4m_141c70290@@YAPEAUNiObject@1@PEAUNiPSysEmitterDeclinationCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysEmitterDeclinationCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysEmitterDeclinationCtlr_ms_RTTI@f4m_142af32b0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysEmitterDeclinationCtlr@@2VNiRTTI@@B",
 "?NiPSysEmitter_ms_RTTI@f4m_141c704d0@@3UPSysCtlrRTTI@1@A": "?ms_RTTI@NiPSysEmitter@@2VNiRTTI@@B",
 "?NiPSysModifierCtlr_InterpTargetIsCorrectType@f4m_141c704d0@@YA_NPEAUNiPSysEmitterDeclinationCtlrView@1@PEAUPSysCtlrSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysModifierCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?NiPSysModifierFloatCtlr_CopyMembers@f4m_141c70290@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierFloatCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiPSysModifierFloatCtlr_ctor@f4m_141c70290@@YAXPEAX@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",
 "?NiPSysModifierFloatCtlr_ms_RTTI@f4m_142af32b0@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifierFloatCtlr@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af32b0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Restore@ContextSave_NiPSysEmitterDeclinationCtlr_CreateClone@f4m_141c70290@@QEAAXXZ": "?CreateClone@NiPSysEmitterDeclinationCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141c70290@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af32b0@@YAXXZ": "`dynamic initializer for 'NiPSysEmitterDeclinationCtlr::ms_RTTI''"
 }
 }

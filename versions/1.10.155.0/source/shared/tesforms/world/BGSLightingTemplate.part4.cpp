@@ -198,24 +198,6 @@ void BGSLightingTemplate_GetDataFogColorHighFar(const void* self, float* out) {
 }
 }   // namespace f4m_140378f20
 
-// @f4 0x1403791b0
-// BGSLightingTemplate::GetDataDirectionalAmbientColor   bgslightingtemplate.cpp:497
-namespace f4m_1403791c0 {
-struct Object_1403791c0
-{
-    uint32_t BGSLightingTemplate_GetDataDirectionalAmbientColor(int32_t index) const;
-
-    uint8_t unk00[0xB8];
-    uint32_t values[1]; // 0xB8
-};
-
-// Returns the value at the index.
-uint32_t Object_1403791c0::BGSLightingTemplate_GetDataDirectionalAmbientColor(int32_t index) const
-{
-    return values[index];
-}
-}   // namespace f4m_1403791c0
-
 // @f4 0x1403794b0
 // BGSLightingTemplate::InitItemImpl   bgslightingtemplate.cpp:108
 namespace f4m_1403794c0 {

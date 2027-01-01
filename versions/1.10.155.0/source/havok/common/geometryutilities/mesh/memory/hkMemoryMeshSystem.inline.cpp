@@ -1,8 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkMemoryMeshSystem.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkDefaultCompoundMeshBody;
+class __declspec(dllexport) hkDefaultCompoundMeshShape;
 class __declspec(dllexport) hkMemoryMeshBody;
 class __declspec(dllexport) hkMemoryMeshShape;
 class __declspec(dllexport) hkMemoryMeshTexture;
+class __declspec(dllexport) hkMemoryMeshSystem;
 class __declspec(dllexport) hkMeshSystem;
 
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -33,7 +36,10 @@ template hkMeshBody * hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>:
 template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<int>(int);
 template unsigned __int64 hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::StoreCast<hkMeshBody *>(hkMeshBody *);
 template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::hkPointerMap();
+template hkRefPtr<hkMeshMaterialRegistry>::hkRefPtr();
 template hkPointerMap<hkMeshBody *, int, hkContainerHeapAllocator>::~hkPointerMap();
+template hkRefPtr<hkMeshMaterialRegistry>::~hkRefPtr();
+template void hkRefPtr<hkMeshMaterialRegistry>::operator=(hkMeshMaterialRegistry *);
 template struct EmitConversion<hkRefPtr<hkMeshMaterialRegistry>, hkMeshMaterialRegistry *>;
 template hkMeshMaterialRegistry * hkRefPtr<hkMeshMaterialRegistry>::operator->() const;
 template hkMeshBody * hkPointerMapCast<hkMeshBody *, unsigned __int64>::LoadCast(unsigned __int64);

@@ -10,8 +10,11 @@ class __declspec(dllexport) TESBoundObject;
 class __declspec(dllexport) BGSKeyword;
 #endif
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -36,6 +39,13 @@ class __declspec(dllexport) BGSKeyword;
 #ifdef BETAVERSION
 #include "shared/tesforms/objects/tesobject.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><unsigned char>(unsigned char &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><bool>(bool &) const;
@@ -100,6 +110,7 @@ template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectAren
 template unsigned int BSTArray<unsigned int, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::AddUninitialized();
+template struct Emit<unsigned int (*)(unsigned int, unsigned char), &BSMAX>;
 template BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTArray<BSTTuple<BGSKeyword const *, unsigned int>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::Clear(bool);
@@ -114,6 +125,7 @@ template BGSMod::Attachment::Instance const * BSTObjectArena<BGSMod::Attachment:
 template bool BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template unsigned short BSStreamer::BaseT<BSStreamer::ScrapAllocator>::QVersion() const;
+template struct Emit<int (*)(int, int), &RandomInt>;
 template void BSTArray<BGSMod::Attachment::Instance, BSScrapArrayAllocator>::Remove(unsigned int, unsigned int);
 template void BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 template void * BSTObjectArena<BGSMod::Attachment::Instance, BSTObjectArenaScrapAlloc, 32>::Reserve();
@@ -126,3 +138,9 @@ template BSTArrayConstIterator<unsigned int> BSTArray<unsigned int, BSScrapArray
 #ifdef BETAVERSION
 template BSTTuple<BGSKeyword *, unsigned int> const & BSTArray<BSTTuple<BGSKeyword *, unsigned int>, BSScrapArrayAllocator>::operator[](unsigned int) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSMod::Container::Data(); }
+void EmitCall2(void *p) { ::new (p) BGSMod::Attachment::Mod::Data(); }
+#pragma inline_depth()

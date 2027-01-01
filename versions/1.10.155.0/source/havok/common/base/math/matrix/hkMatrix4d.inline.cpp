@@ -51,4 +51,5 @@ template struct Emit<void (hkVector4d::*)(const hkSimdDouble64 &), &hkVector4d::
 template void hkVector4d::store<4>(float *) const;
 template void hkVector4d::store<4>(double *) const;
 template struct Emit<void (hkVector4d::*)(), &hkVector4d::zeroComponent<3>>;
+template struct Emit<int (*)(int, int), &calcMask>;
 template hkResult hkMatrix4UtilImpl<double>::setInverse(hkMatrix4d const &, hkMatrix4d &, hkSimdDouble64 const &);

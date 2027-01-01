@@ -1,7 +1,18 @@
 #include "havok/common/base/container/hkcontainerallocators.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/serialize/version/hkversionpatchmanager.h"
 #include "havok/common/serialize/version/hkversionpatchmanager.local.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/object/hksingleton.h"
+#include "havok/source/common/base/reflection/registry/hkclassnameregistry.h"
+#include "havok/source/common/serialize/util/hkbuiltintyperegistry.h"
+
+hkDefaultClassWrapper::hkDefaultClassWrapper(const hkClassNameRegistry *apClassNameRegistry) {
+    hkClassNameRegistry *pClassNameRegistry = const_cast<hkClassNameRegistry *>(apClassNameRegistry);
+    if (!apClassNameRegistry)
+        pClassNameRegistry = hkSingleton<hkBuiltinTypeRegistry>::s_instance->getClassNameRegistry();
+    m_nameReg = pClassNameRegistry;
+}
 
 const char *hkVersionPatchManager::UidFromClassVersion::getName(unsigned __int64 aiValue) const {
     return m_names[static_cast<int>(static_cast<unsigned int>(aiValue))];

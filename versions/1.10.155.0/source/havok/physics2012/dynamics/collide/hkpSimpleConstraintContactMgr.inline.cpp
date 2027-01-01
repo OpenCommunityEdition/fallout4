@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkpSimpleConstraintContactMgr.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkpSimpleConstraintContactMgr;
+class __declspec(dllexport) hkpDynamicsContactMgr;
+class __declspec(dllexport) hkpSimpleContactConstraintData;
+
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -13,7 +17,12 @@ float (*phkMath_sqrt)(const float) = &hkMath::sqrt;
 int (*phkMath_hkToIntFast)(const float) = &hkMath::hkToIntFast;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
 unsigned short (*phkMath_min2_unsigned_short_unsigned_short)(unsigned short, unsigned short) = &hkMath::min2<unsigned short, unsigned short>;
+
+
 template hkContactPoint const * hkAddByteOffsetConst<hkContactPoint>(hkContactPoint const *, __int64);
+
+
 template hkPadSpu<bool>::hkPadSpu(bool);
 template hkInplaceArray<unsigned char, 8, hkContainerHeapAllocator>::~hkInplaceArray();
+
 template bool hkPadSpu<bool>::val() const;

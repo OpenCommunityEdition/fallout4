@@ -714,19 +714,6 @@ int BSVisit_TraverseScenegraphGeometries(Object_14283f9c0* object, void* visitor
 }
 }   // namespace f4m_14283f9c0
 
-// @f4 0x14283ff10
-// BSMeshCombinerUtility::AutoBuffer::AutoBuffer   bsmeshcombinerutility.h:132
-namespace f4m_14283ff20 {
-void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t id);
-
-// Stores the object BSMeshCombinerUtility_TryScrapAlloc finds for the id.
-void** BSMeshCombinerUtility_AutoBuffer_ctor(void** result, uint32_t id)
-{
-    *result = BSMeshCombinerUtility_TryScrapAlloc(id);
-    return result;
-}
-}   // namespace f4m_14283ff20
-
 // @f4 0x14283ffd0
 // BSMeshCombiner::DescEntry::DescEntry   bsmeshcombiner.h:70
 namespace f4m_14283ffe0 {
@@ -831,78 +818,6 @@ unsigned int BSTArray_Add(DescEntryArray* array)
     return index;
 }
 }   // namespace f4m_142840920
-
-// @f4 0x1428412c0
-// BSTBTreePolicy<BSTriShape const *,BSTriShape const *,BSTScrapSet<BSTriShape const *>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtIfNotPresentImpl   bstbtree.h:291
-namespace f4m_1428412d0 {
-struct TreeNode_1428412d0 {
-    uint64_t keys[6];
-    TreeNode_1428412d0* children[7];
-    uint32_t keyCount;
-};
-
-struct TreeSplit_1428412d0 {
-    uint64_t key;
-    TreeNode_1428412d0* right;
-    TreeSplit_1428412d0() : right(0) {}
-};
-
-struct TreePosition_1428412d0 {
-    uint8_t* slot;
-    uint32_t added;
-    TreePosition_1428412d0(uint8_t* where) : slot(where), added(1) {}
-};
-
-struct Tree_1428412d0;
-void* BSTObjectArenaScrapAlloc_Allocate(Tree_1428412d0* tree, uint32_t blockSize);
-bool BSTBTreePolicy_InsertEntry_2(Tree_1428412d0* tree, TreeNode_1428412d0* node, uint32_t& splitNeeded,
-                   TreeSplit_1428412d0& split, const uint64_t& key, const uint64_t& value,
-                   TreePosition_1428412d0& position, bool replace);
-
-struct Tree_1428412d0 {
-    uint64_t unk00;
-    uint32_t count;
-    uint32_t capacity;
-    TreeNode_1428412d0* root;
-    TreeNode_1428412d0* freeList;
-
-    TreeNode_1428412d0* AllocNode() {
-        TreeNode_1428412d0* node = freeList;
-        if (node) {
-            freeList = node->children[0];
-        } else {
-            node = (TreeNode_1428412d0*)BSTObjectArenaScrapAlloc_Allocate(this, 0x80);
-            capacity += 6;
-        }
-        return node;
-    }
-};
-
-bool BSTBTreePolicy_SetAtIfNotPresentImpl_3(Tree_1428412d0* tree, const uint64_t& key, const uint64_t& value) {
-    if (tree->root == 0) {
-        TreeNode_1428412d0* first = tree->AllocNode();
-        first->keyCount = 0;
-        tree->root = first;
-        first->children[0] = 0;
-    }
-    TreeNode_1428412d0* oldRoot = tree->root;
-    TreeSplit_1428412d0 split;
-    uint32_t splitNeeded = 0;
-    uint8_t found;
-    TreePosition_1428412d0 position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry_2(tree, oldRoot, splitNeeded, split, key, value, position, true);
-    if (splitNeeded) {
-        TreeNode_1428412d0* newRoot = tree->AllocNode();
-        newRoot->keyCount = 1;
-        newRoot->children[0] = oldRoot;
-        newRoot->keys[0] = split.key;
-        newRoot->children[1] = split.right;
-        tree->root = newRoot;
-    }
-    tree->count += position.added;
-    return inserted;
-}
-}   // namespace f4m_1428412d0
 
 // @f4 0x142b4be80
 // `anonymous namespace'::`dynamic initializer for 'MarkerName''   bsmeshcombiner.cpp:49

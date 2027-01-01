@@ -13,6 +13,7 @@ class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSModelMaterialSwap;
 class __declspec(dllexport) BGSPickupPutdownSounds;
 
+#include <new>
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -76,3 +77,9 @@ template struct Emit<void (AlchemyItem::Data::*)(SpellItem *), &AlchemyItem::Dat
 template struct Emit<void (AlchemyItem::Data::*)(BGSSoundDescriptorForm *), &AlchemyItem::Data::SetConsumptionSound>;
 template struct Emit<void (MagicItem::Data::*)(int), &MagicItem::Data::SetCostOverride>;
 template struct Emit<void (MagicItem::Data::*)(unsigned int), &MagicItem::Data::SetFlags>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) AlchemyItem::Data(); }
+void EmitCall2(void *p) { ::new (p) MagicItem::Data(); }
+#pragma inline_depth()

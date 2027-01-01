@@ -1,0 +1,7 @@
+#include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h"
+#include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphstringdata.h"
+
+void hkbBehaviorGraphData::setStringData(hkbBehaviorGraphStringData *apHkbBehaviorGraphStringData) {
+    m_stringData = apHkbBehaviorGraphStringData;
+}

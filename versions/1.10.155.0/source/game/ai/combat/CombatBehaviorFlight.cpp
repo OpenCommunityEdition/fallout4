@@ -16,6 +16,10 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 bool ShouldAttackerTakeOff(Actor *apAttacker);
 bool CanAttackTarget(Actor *apAttacker, Actor *apTarget);
@@ -110,6 +114,14 @@ void CombatBehaviorDiveBomb::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     spPath = static_cast<CombatPath *>(pLoad);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorDiveBomb::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorHover::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
@@ -192,6 +204,14 @@ void CombatBehaviorLand::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(&fDistance, 4, 4);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorLand::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorFlyingAttack::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObject::Save(apSaveGameBuffer, spPath);
     CombatObject::Save(apSaveGameBuffer, spTargetSelector);
@@ -208,6 +228,14 @@ void CombatBehaviorFlyingAttack::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadData(&TargetLocation, sizeof(TargetLocation));
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFlyingAttack::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorOrbitDistant::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spPath);
 }
@@ -217,3 +245,11 @@ void CombatBehaviorOrbitDistant::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
         BGSLoadGameBuffer>::Load(apLoadGameBuffer);
     spPath = static_cast<CombatPath *>(pLoad);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorOrbitDistant::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif

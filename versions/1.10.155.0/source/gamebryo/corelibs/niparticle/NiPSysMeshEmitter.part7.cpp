@@ -662,29 +662,6 @@ void* NiPSysMeshEmitter_scalar_deleting_destructor(void* object, uint32_t flags)
 }
 }   // namespace f4m_141c5b840
 
-// @f4 0x141c5bfc0
-// NiSymmetricRandom   nimath.inl:200
-namespace f4m_141c5bfd0 {
-void BSRandom_Float(float, float);
-
-void NiSymmetricRandom_f()
-{
-    BSRandom_Float(-1.0f, 1.0f);
-}
-}   // namespace f4m_141c5bfd0
-
-// @f4 0x141c5bfe0
-// NiUnitRandom   nimath.inl:195
-namespace f4m_141c5bff0 {
-void BSRandom_Float0To1();
-
-void NiUnitRandom_f(void)
-{
-    BSRandom_Float0To1();
-    return;
-}
-}   // namespace f4m_141c5bff0
-
 // @f4 0x142af23f0
 // `dynamic initializer for 'NiPSysMeshEmitter::ms_RTTI''   nipsysmeshemitter.cpp:33
 namespace f4m_142af2400 {

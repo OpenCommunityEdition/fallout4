@@ -4,51 +4,6 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 
-// @f4 0x140c61900
-// LightEffect::Instantiate   lighteffect.cpp:315
-namespace f4m_140c61910 {
-struct MemoryManager {
-    void* Allocate(size_t size, uint32_t align, bool aligned) throw();
-};
-
-struct LightEffect {
-    void* volatile vtable;
-    uint8_t pad[0x90];
-    void* volatile m98;
-};
-
-extern int DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-extern char DAT_142d2fdb8[];
-extern __declspec(thread) int etMemContextS;
-void ActiveEffect_ctor(void*, void*, void*, void*) throw();
-void MemoryManager_UpdateInitState(void*, void*) throw();
-
-struct ContextGuard {
-    int saved;
-    ContextGuard(int value) { saved = etMemContextS; etMemContextS = value; }
-    ~ContextGuard() { etMemContextS = saved; }
-};
-
-LightEffect* LightEffect_Instantiate(void* apActor, void* apMagicItem, void* apEffectItem)
-{
-    ContextGuard guard(0x5c);
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    LightEffect* obj = (LightEffect*)DAT_1438cc980.Allocate(0xa0, 0, false);
-    if (obj)
-    {
-        ActiveEffect_ctor(obj, apActor, apMagicItem, apEffectItem);
-        obj->vtable = (void*)DAT_142d2fdb8;
-        obj->m98 = 0;
-        return obj;
-    }
-    return obj;
-}
-}   // namespace f4m_140c61910
-
 // @f4 0x140c619d0
 // LightEffect::SwitchAttachedRoot   lighteffect.cpp:264
 namespace f4m_140c619e0 {

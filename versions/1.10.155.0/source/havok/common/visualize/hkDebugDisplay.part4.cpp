@@ -151,64 +151,6 @@ void* hkDebugDisplay_dtor(Object* apArg1)
 }
 }   // namespace f4m_1418e7410
 
-// @f4 0x1418e74a0
-// hkDebugDisplay::addDebugDisplayHandler   hkdebugdisplay.cpp:27
-namespace f4m_1418e74b0 {
-// src: PC_PDB_2019 0x1418e74b0
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-
-class hkMemoryAllocator;
-extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
-
-class hkArrayUtil
-{
-public:
-    static void _reserveMore(hkMemoryAllocator& alloc, void* array, int elementSize);
-};
-
-template <class T> class hkArray
-{
-public:
-    int getCapacity() const { return m_capacityAndFlags & 0x3FFFFFFF; }
-    void pushBack(const T& e)
-    {
-        if (m_size == getCapacity())
-            hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
-        m_data[m_size++] = e;
-    }
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-
-class hkCriticalSection
-{
-public:
-    void enter() { EnterCriticalSection(&m_section); }
-    void leave() { LeaveCriticalSection(&m_section); }
-    char m_section[0x28];
-};
-
-class hkDebugDisplayHandler;
-
-class hkDebugDisplay
-{
-public:
-    void addDebugDisplayHandler(hkDebugDisplayHandler* debugDisplay);
-    char pad[0x10];
-    hkArray<hkDebugDisplayHandler*> m_debugDisplayHandlers; // 0x10
-    hkCriticalSection* m_arrayLock;                         // 0x20
-};
-
-void hkDebugDisplay::addDebugDisplayHandler(hkDebugDisplayHandler* debugDisplay)
-{
-    m_arrayLock->enter();
-    m_debugDisplayHandlers.pushBack(debugDisplay);
-    m_arrayLock->leave();
-}
-}   // namespace f4m_1418e74b0
-
 // @f4 0x1418e7520
 // hkDebugDisplay::removeDebugDisplayHandler   hkdebugdisplay.cpp:34
 namespace f4m_1418e7530 {

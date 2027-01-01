@@ -480,58 +480,6 @@ void BGSLocAlias::InitItem(void* apOwner)
 }
 }   // namespace f4m_14056aec0
 
-// @f4 0x14056afe0
-// BGSLocAlias::UpdateFromExternalAlias   bgslocalias.cpp:354
-namespace f4m_14056aff0 {
-extern "C" void* TESQuest_GetAliasedLoc(void* self, uint32_t a);
-extern "C" void TESQuest_ForceLocIntoAlias(void* self, uint32_t a, void* b);
-extern "C" void TESQuest_ClearLocAlias(void* self, void* b);
-
-struct Cls_14056aff0 {
-    void** vtbl;
-    uint8_t unk08[8];
-    void* unk10;
-    uint32_t unk18;
-    uint8_t unk1c[0x38];
-    uint32_t unk54;
-};
-
-struct Sub_14056aff0 {
-    uint8_t unk00[0xf4];
-    uint8_t unk_f4;
-};
-
-extern "C" void BGSLocAlias_UpdateFromExternalAlias(Cls_14056aff0* self)
-{
-    void* p = self->unk10;
-    if (p == nullptr) {
-        return;
-    }
-    if ((static_cast<Sub_14056aff0*>(p)->unk_f4 & 1) == 0) {
-        return;
-    }
-    void* r = reinterpret_cast<void*(*)(void*)>(self->vtbl[4])(self);
-    if (r == nullptr) {
-        return;
-    }
-    void* rdi = nullptr;
-    if ((static_cast<Sub_14056aff0*>(r)->unk_f4 & 1) != 0) {
-        rdi = TESQuest_GetAliasedLoc(r, self->unk54);
-    }
-    void* rax = TESQuest_GetAliasedLoc(self->unk10, self->unk18);
-    if (rax == rdi) {
-        return;
-    }
-    if (rdi != nullptr) {
-        TESQuest_ForceLocIntoAlias(self->unk10, self->unk18, rdi);
-        return;
-    }
-    if (rax != nullptr) {
-        TESQuest_ClearLocAlias(self->unk10, self);
-    }
-}
-}   // namespace f4m_14056aff0
-
 // @f4 0x1429d3cb0
 // `dynamic initializer for 'BGSLocAlias::Type''   bgslocalias.cpp:29
 namespace f4m_1429d3cc0 {

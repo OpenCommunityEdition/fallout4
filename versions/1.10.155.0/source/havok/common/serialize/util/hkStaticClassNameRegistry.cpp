@@ -10,6 +10,13 @@ hkStaticClassNameRegistry::hkStaticClassNameRegistry(hkClass *const *apClasscons
     m_name = apString;
 }
 
+hkStaticClassNameRegistry::hkStaticClassNameRegistry(hkClass const *const *apClassconstconst, int aiValue, const char *apString) {
+    m_classes = reinterpret_cast<const hkClass *const *>(apClassconstconst);
+    m_classVersion = aiValue;
+    m_ready = 1;
+    m_name = apString;
+}
+
 const char *hkStaticClassNameRegistry::getName() const {
     return m_name;
 }

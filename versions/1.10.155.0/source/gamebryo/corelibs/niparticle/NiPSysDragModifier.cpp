@@ -46,6 +46,15 @@ NiObject *NiPSysDragModifier::CreateObject() {
     return new NiPSysDragModifier;
 }
 
+void NiPSysDragModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    kStream.ReadLinkID();
+    m_kDragAxis.LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fPercentage);
+    NiStreamLoadBinary(kStream, m_fRange);
+    NiStreamLoadBinary(kStream, m_fFalloff);
+}
+
 void NiPSysDragModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);
     m_pkDragObj = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());

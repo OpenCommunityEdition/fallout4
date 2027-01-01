@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysEmitterLifeSpanCtlr::NiPSysEmitterLifeSpanCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -21,6 +23,13 @@ void NiPSysEmitterLifeSpanCtlr::GetTargetFloatValue(float &fValue) {
 
 void NiPSysEmitterLifeSpanCtlr::SetTargetFloatValue(float fValue) {
     static_cast<NiPSysEmitter *>(m_pkModifier)->SetLifeSpan(fValue);
+}
+
+NiObject *NiPSysEmitterLifeSpanCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysEmitterLifeSpanCtlr *pPSysEmitterLifeSpanCtlr = new NiPSysEmitterLifeSpanCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysEmitterLifeSpanCtlr, kCloning);
+    return pPSysEmitterLifeSpanCtlr;
 }
 
 void NiPSysEmitterLifeSpanCtlr::CopyMembers(NiPSysEmitterLifeSpanCtlr *pkDest, NiCloningProcess &kCloning) {

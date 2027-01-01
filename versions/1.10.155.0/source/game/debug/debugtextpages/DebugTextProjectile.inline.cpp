@@ -10,6 +10,7 @@ class __declspec(dllexport) BGSHazard;
 #ifdef BETAVERSION
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bsmodeldb.h"
@@ -25,6 +26,7 @@ class __declspec(dllexport) BGSHazard;
 #include "game/ai/combat/projectile.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/objects/bgshazard.h"
 #endif
 
@@ -37,6 +39,19 @@ template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
+// template BSContainer::ForEachResult BSTArray<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<RenderExplosionFunctor>(RenderExplosionFunctor &);
+#ifndef BETAVERSION
+template void Explosion::Manager::ForEach<RenderExplosionFunctor>(RenderExplosionFunctor &);
+#endif
+#ifndef BETAVERSION
+template BSContainer::ForEachResult BSTArray<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<RenderHazardFunctor>(RenderHazardFunctor &);
+#endif
+#ifndef BETAVERSION
+template void Hazard::Manager::ForEach<RenderHazardFunctor>(RenderHazardFunctor &);
+#endif
+#ifndef BETAVERSION
+template void Projectile::Manager::ForEachProjectile<RenderProjectileFunctor>(RenderProjectileFunctor const &, bool, bool, bool);
+#endif
 template BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const &);
 template BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>::BSPointerHandle(BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> const &);
 template BSTArrayConstIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>>>::BSTArrayConstIterator(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> const *);
@@ -68,6 +83,8 @@ template BSTArrayIterator<BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 
 template BSTArrayIterator<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>> & BSTArrayIterator<BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>>>::operator++();
 template Explosion * NiPointer<Explosion>::Acquire(Explosion *);
 template Hazard * NiPointer<Hazard>::Acquire(Hazard *);
+template bool BSPointerHandleManagerInterface<Explosion, HandleManager>::GetSmartPointer(BSPointerHandle<Explosion, BSUntypedPointerHandle<21, 5>> &, NiPointer<Explosion> &);
+template bool BSPointerHandleManagerInterface<Hazard, HandleManager>::GetSmartPointer(BSPointerHandle<Hazard, BSUntypedPointerHandle<21, 5>> &, NiPointer<Hazard> &);
 template Explosion::Manager & BSTSingletonSDM<Explosion::Manager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template Hazard::Manager & BSTSingletonSDM<Hazard::Manager, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template Explosion::Manager & BSTSingletonSDMBase<BSTSDMTraits<Explosion::Manager, BSTSingletonSDMOpStaticBuffer<Explosion::Manager>>>::QInstance();

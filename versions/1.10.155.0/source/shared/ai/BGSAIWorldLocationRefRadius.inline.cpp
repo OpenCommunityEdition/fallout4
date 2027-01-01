@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSAIWorldLocationRefRadius;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -15,6 +16,14 @@ class __declspec(dllexport) BGSAIWorldLocationRefRadius;
 #include "shared/ai/bgsaiworldlocationrefradius.h"
 #include "shared/ai/bgstypeditem.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::BGSTypedItem();
 template BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::~BGSTypedItem();
+template struct Emit<float (*)(float, float), &BSMAX>;
 template BSFixedString const & BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>::QType() const;

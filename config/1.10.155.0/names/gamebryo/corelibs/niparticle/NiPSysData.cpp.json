@@ -63,12 +63,5 @@
 "?etMemContextS@f4m_141c640b0@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af2ab0@@YAXXZ": "`dynamic initializer for 'NiPSysData::ms_RTTI''",
 "NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
-},
-"5": {
-"?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
-"?NiPSysData_SaveBinary@f4m_141c63f60@@YAX_J0@Z": "?SaveBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
-"?NiParticlesData_SaveBinary@f4m_141c63f60@@YAXXZ": "?SaveBinary@NiParticlesData@@UEAAXAEAVNiStream@@@Z",
-"NiPoint3_ZERO": "?ZERO@NiPoint3@@2V1@B"
 }
 }

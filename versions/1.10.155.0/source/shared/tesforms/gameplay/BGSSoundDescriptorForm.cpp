@@ -1,6 +1,9 @@
+#include "bsaudio/bsisounddescriptor.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bstevent.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/gameplay/bgssounddescriptor.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.local.h"
 
@@ -18,6 +21,28 @@ ENUM_FORM_ID BGSSoundDescriptorForm::GetClassFormType() {
 
 BGSSoundDescriptorForm::~BGSSoundDescriptorForm() {
     BGSSoundDescriptorForm::ClearData();
+}
+
+bool BGSSoundDescriptorForm::DoResolve(BSISoundDescriptor::Resolution &arResolution, float afDistance,
+    BSISoundDescriptor::ExtraResolutionData *apData) const {
+    if (pImpl) {
+        arResolution.uiSourceID = GetFormID();
+        return pImpl->Resolve(arResolution, afDistance, apData);
+    }
+    return false;
+}
+
+bool BGSSoundDescriptorForm::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Resolution> &arResolutionA,
+    BSISoundDescriptor::ExtraResolutionData *apData) const {
+    return pImpl && pImpl->MultiResolve(arResolutionA, apData);
+}
+
+bool BGSSoundDescriptorForm::DoAudibilityTest(float afDistance) const {
+    return pImpl && pImpl->AudibilityTest(afDistance);
+}
+
+bool BGSSoundDescriptorForm::DoGetMultiResolves() const {
+    return pImpl && pImpl->GetMultiResolves();
 }
 
 #ifndef BETAVERSION

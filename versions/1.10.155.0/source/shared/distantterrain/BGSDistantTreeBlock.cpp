@@ -11,6 +11,8 @@
 #include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/distantterrain/bgsterrainnode.h"
 
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\DistantTerrain\\BGSDistantTreeBlock.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<INISettingCollection> uDistantTreeBlockCacheSizePerCell("uDistantTreeBlockCacheSizePerCell:TerrainManager", 1u);
@@ -23,7 +25,7 @@ BGSDistantTreeBlock::BGSDistantTreeBlock(BGSTerrainNode *apNode, unsigned int au
 BGSDistantTreeBlock::~BGSDistantTreeBlock() {}
 
 void BGSDistantTreeBlock::OnLoadFinished() {
-    AutoMemContext memContext(MC_LOD_TREE, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_LOD_TREE, true, BS_FILE, 319);
     bDoneLoading = true;
     pNode->QManager()->SetNeedsImmediateUpdate(pNode->GetX(), pNode->GetY());
 }

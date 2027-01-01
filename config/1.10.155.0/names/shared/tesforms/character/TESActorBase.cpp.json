@@ -19,7 +19,6 @@
 "?DAT_1438cc980@f4m_1405a3000@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1405a3000@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?GetChange@BGSSaveLoadGame@f4m_1405a2850@@QEBA_NPEAVTESForm@@VBGSChangeFlags@2@@Z": "?GetChange@BGSSaveLoadGame@@QEBA_NPEAVTESForm@@VBGSChangeFlags@@@Z",
-"?GetSex@TESNPC@f4m_1405a2560@@QEAA?AW4SEX@2@XZ": "?GetSex@TESActorBase@@QEBA?AW4SEX@@XZ",
 "?MemoryManager_Deallocate@f4m_1405a3000@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_1405a3000@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?Reset3DMobIterator_scalar_deleting_destructor@f4m_1405a3000@@YAPEAXPEAUPolymorphicObject@1@I@Z": "??_EReset3DMobIterator@@UEAAPEAXI@Z",

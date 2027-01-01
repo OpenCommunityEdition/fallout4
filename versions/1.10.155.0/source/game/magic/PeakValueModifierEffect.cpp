@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "game/ai/actor.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/magictarget.h"
@@ -10,13 +13,18 @@
 #include "shared/magic/magicitem.h"
 #include "shared/tesforms/character/bgskeyword.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 PeakValueModifierEffect::PeakValueModifierEffect(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) : ValueModifierEffect(apCaster,
-                                                 apSpell, apEffect) {
-    spNext = 0;
-}
+                                                 apSpell, apEffect) {}
 
 PeakValueModifierEffect::~PeakValueModifierEffect() {
     ClearTarget();
+}
+
+ActiveEffect *PeakValueModifierEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    return new PeakValueModifierEffect(apCaster, apSpell, apEffect);
 }
 
 BGSKeyword *PeakValueModifierEffect::GetKeyword() {

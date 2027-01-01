@@ -1,7 +1,12 @@
+#include "bshavok/bhknpcollisionobject.h"
+#include "bshavok/bhkworld.h"
 #include "bsmain/setting.h"
+#include "gamebryo/corelibs/nimain/nicollisionobject.h"
+#include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "shared/havok/teshavokutilities.local.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 extern SettingT<GameSettingCollection> fPhysicsDamage1Damage;
 extern SettingT<GameSettingCollection> fPhysicsDamage1Mass;
@@ -20,6 +25,13 @@ float GetMaterialBuoyancy(unsigned int aeMaterial) {
     if (pMaterialFromID)
         return pMaterialFromID->QBuoyancy();
     return 0.0f;
+}
+
+TESObjectREFR *FindBodyIdRef(const hknpBSWorld &arWorld, hknpBodyId aBodyId) {
+    bhkNPCollisionObject *pGetbhk = bhkNPCollisionObject::Getbhk(&arWorld, aBodyId);
+    if (pGetbhk)
+        return TESObjectREFR::FindReferenceFor3D(pGetbhk->GetSceneGraphObject());
+    return 0;
 }
 
 float GetDamageForImpact(float afMass, float afSpeed) {

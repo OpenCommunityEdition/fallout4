@@ -450,38 +450,6 @@ void RegisterProcedureHoverFactory() // src: RTTI
 }
 }   // namespace f4m_1406e5520
 
-// @f4 0x1406e5fe0
-// BGSProcedureHoverExecState::RecycleChildren   bgsprocedurehover.cpp:602
-namespace f4m_1406e5ff0 {
-extern "C" void* BSTSingletonImplicit_QInstance_2();
-extern "C" void* BSTFactoryManager_GetFactory(void* a, void* b);
-
-struct Obj_1406e5ff0 {
-    uint64_t unk00;
-    void* unk08;
-};
-
-extern "C" void BGSProcedureHoverExecState_RecycleChildren(Obj_1406e5ff0* self)
-{
-    void* p = self->unk08;
-    if (p != nullptr) {
-        void** vtable = *reinterpret_cast<void***>(p);
-        typedef void* (*FnB8)(void*);
-        void* r = reinterpret_cast<FnB8>(vtable[0x17])(p);
-        void* a = BSTSingletonImplicit_QInstance_2();
-        void* b = BSTFactoryManager_GetFactory(a, r);
-        if (b != nullptr) {
-            void** vt = *reinterpret_cast<void***>(b);
-            typedef void (*Fn10)(void*, void*);
-            reinterpret_cast<Fn10>(vt[2])(b, p);
-        }
-        self->unk08 = nullptr;
-    } else {
-        self->unk08 = nullptr;
-    }
-}
-}   // namespace f4m_1406e5ff0
-
 // @f4 0x1406e6060
 // BGSProcedureHoverExecState::SaveGame   bgsprocedurehover.cpp:527
 namespace f4m_1406e6070 {

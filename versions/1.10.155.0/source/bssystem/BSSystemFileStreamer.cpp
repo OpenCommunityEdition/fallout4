@@ -1,5 +1,6 @@
 #include <intrin.h>
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bseventflags.h"
@@ -11,6 +12,9 @@
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bssystemfilestreamer.h"
 #include "bssystem/bssystemfilestreamer.local.h"
+
+#undef BS_FILE
+#define BS_FILE "BSSystemFileStreamer.cpp"
 
 namespace BSSystemFileStreamer {
 
@@ -193,6 +197,7 @@ void Streamer::SetThreadAffinityEnabled(bool aEnabled) {}
 void Streamer::RemoveEntryFromQueue(Entry *&arpQueue, Entry *apEntry) {
     Entry *pRight = apEntry->pRight;
     if (pRight == apEntry) {
+        BSASSERT(1762, apEntry == arpQueue, "Should be removing only entry.");
         arpQueue = 0;
     } else {
         if (apEntry == arpQueue)

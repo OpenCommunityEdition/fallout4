@@ -1,58 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141c71880
-// NiPSysEmitterSpeedCtlr::CreateClone   nipsysemitterspeedctlr.cpp:61
-namespace f4m_141c71890 {
-// NiPSysEmitterSpeedCtlr::CreateClone (vtable slot 26): makes a new controller on the game
-// heap (memory context 0x3E) and copies the float-controller members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor(void* self);
-void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e2a3a8;  // NiPSysEmitterSpeedCtlr vtable
-
-struct NiObject;
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c71890
-{
-	explicit ContextSave_FUN_141c71890(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysEmitterSpeedCtlr
-{
-	void* vtbl;
-	char pad08[0x60 - 8];
-};
-
-NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c71890 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysEmitterSpeedCtlr), 0, false);
-	NiPSysEmitterSpeedCtlr* clone;
-	if (memory) {
-		NiPSysModifierFloatCtlr_ctor(memory);
-		clone = (NiPSysEmitterSpeedCtlr*)memory;
-		clone->vtbl = &DAT_142e2a3a8;
-	} else
-		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c71890
-
 // @f4 0x141c71ac0
 // NiPSysEmitterSpeedCtlr::InterpTargetIsCorrectType   nipsysemitterspeedctlr.cpp:34
 namespace f4m_141c71ad0 {

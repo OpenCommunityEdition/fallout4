@@ -7,6 +7,9 @@ class __declspec(dllexport) hknpStaticCompoundShape;
 class __declspec(dllexport) hknpBSMaterial;
 class __declspec(dllexport) hknpDefaultCompressedMeshShapeCinfo;
 struct __declspec(dllexport) hkcdRayCastResult;
+#ifdef BETAVERSION
+class __declspec(dllexport) hkVersionPatchManager;
+#endif
 
 #include <xmmintrin.h>
 #include "bscore/bscoretypes.h"
@@ -20,9 +23,11 @@ struct __declspec(dllexport) hkcdRayCastResult;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bstscrapset.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhkphysicssystem.h"
 #include "bshavok/bhkutilfunctions.h"
 #include "bshavok/bhkutilfunctions.local.h"
+#include "bsmain/bsnodevisitation.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/geometry/hkgeometry.h"
@@ -38,6 +43,10 @@ struct __declspec(dllexport) hkcdRayCastResult;
 #include "havok/source/physics/physics/collide/shape/decorator/masked/hknpmaskedshape.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
+#ifdef BETAVERSION
+#include "havok/common/serialize/version/hkversionpatchmanager.h"
+#include "havok/source/common/serialize/version/hkversionpatchmanager.h"
+#endif
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

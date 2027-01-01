@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) NiAdditionalGeometryData;
 
+#include <new>
 #include "gamebryo/corelibs/nimain/niadditionalgeometrydata.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nigeometrydata.h"
@@ -38,7 +39,15 @@ template bool NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>
 template struct Emit<bool (NiAdditionalGeometryData::NiAGDDataStream::*)(unsigned char) const, &NiAdditionalGeometryData::NiAGDDataStream::GetBit>;
 template struct Emit<NiGeometryData::Consistency (NiAdditionalGeometryData::NiAGDDataStream::*)() const, &NiAdditionalGeometryData::NiAGDDataStream::GetConsistency>;
 template struct Emit<bool (NiAdditionalGeometryData::NiAGDDataStream::*)() const, &NiAdditionalGeometryData::NiAGDDataStream::GetKeep>;
+template struct Emit<void (*)(NiBinaryStream &, void *, unsigned int, unsigned int *, unsigned int), &NiBinaryStreamLoad>;
+template struct Emit<void (*)(NiBinaryStream &, const void *, unsigned int, unsigned int *, unsigned int), &NiBinaryStreamSave>;
+template struct Emit<void (*)(NiStream &, const void *, unsigned int, unsigned int *, unsigned int), &NiStreamSaveBinary>;
 template void NiTFlags<unsigned char, NiAdditionalGeometryData::NiAGDDataStream>::SetBit(bool, unsigned char);
 template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(bool, unsigned char), &NiAdditionalGeometryData::NiAGDDataStream::SetBit>;
 template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(NiGeometryData::Consistency), &NiAdditionalGeometryData::NiAGDDataStream::SetConsistency>;
 template struct Emit<void (NiAdditionalGeometryData::NiAGDDataStream::*)(bool), &NiAdditionalGeometryData::NiAGDDataStream::SetKeep>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) NiAdditionalGeometryData::NiAGDDataBlock(); }
+#pragma inline_depth()

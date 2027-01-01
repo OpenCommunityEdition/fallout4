@@ -145,16 +145,19 @@ template BSTArrayIterator<BSTEventSink<PlayerActiveEffectIconsEvent> *> BSTArray
 template BSTArrayIterator<PlayerActiveEffectData> BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>>::end();
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<PlayerActiveEffectData> nsUIDebug::ConstructDebugStringMaker<PlayerActiveEffectData>(PlayerActiveEffectData const &);
 template unsigned int Find<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>, PlayerActiveEffectData>(BSTArray<PlayerActiveEffectData, BSTSmallArrayHeapAllocator<1024>> const &, PlayerActiveEffectData const &);
 template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>(nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay> const &);
 template BSStaticStringT<384>::BSStaticStringT(BSStaticStringT<384> const &);
 template BSStringT<char, 384, ::FixedLengthMemoryManagementPol>::BSStringT(BSStringT<char, 384, ::FixedLengthMemoryManagementPol> const &);
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *const *);
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> **);
+template nsUIDebug::DebugStringMaker<PlayerActiveEffectData>::DebugStringMaker(PlayerActiveEffectData const &);
 template nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::UIDebugLoggerT();
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::DebugStringMaker<PlayerActiveEffectData>::~DebugStringMaker();
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>>::~UIDebugLoggerT();
 template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *> const &) const;
 template BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDActiveEffectsOverlay>> *>::operator*() const;

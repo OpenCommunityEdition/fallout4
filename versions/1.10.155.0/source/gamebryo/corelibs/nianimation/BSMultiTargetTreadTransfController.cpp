@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nianimation/bsblendtreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/bsmultitargettreadtransfcontroller.h"
@@ -12,6 +13,9 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nimemorydefines.h"
+
+#undef BS_FILE
+#define BS_FILE "BSMultiTargetTreadTransfController.cpp"
 
 BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController() {
     BlendInterpsA = 0;
@@ -80,6 +84,7 @@ unsigned short BSMultiTargetTreadTransfController::GetInterpolatorCount() const 
 }
 
 const char *BSMultiTargetTreadTransfController::GetInterpolatorID(unsigned short ausIndex) {
+    BSASSERT(239, ausIndex < usNumLinks, "Index is out of bounds");
     return pLinksA[ausIndex]->pTarget->GetName().QString();
 }
 
@@ -130,10 +135,12 @@ void BSMultiTargetTreadTransfController::ReAllocateStorage(unsigned short ausCou
 }
 
 BSBlendTreadTransfInterpolator *BSMultiTargetTreadTransfController::GetBlendInterpolator(unsigned short ausIndex) {
+    BSASSERT(404, ausIndex < usNumInterps, "Index out of bounds.");
     return &BlendInterpsA[ausIndex];
 }
 
 NiAVObject *BSMultiTargetTreadTransfController::GetInterpolatorTarget(unsigned short ausIndex) {
+    BSASSERT(415, ausIndex < usNumLinks, "Index out of bounds");
     return pLinksA[ausIndex]->pTarget;
 }
 

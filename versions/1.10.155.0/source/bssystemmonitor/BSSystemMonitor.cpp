@@ -9,11 +9,18 @@
 #include "bssystemmonitor/bssystemmonitor.h"
 #include "bssystemmonitor/bssystemmonitor.local.h"
 #include "bssystemmonitor/bssystemmonitormessage.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#endif
 
 extern Timer TimerAS[3];
 namespace { extern BSTEventSource<BSSysMonFrameCaptured> FrameCapturedEventSource; }
 extern BSFixedString SocketThreadNameC;
 extern BSFixedString MemOpsThreadNameC;
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> uiWaitAtStart("uiWaitAtStart:Debug", 0u);
+#endif
 
 namespace {
 

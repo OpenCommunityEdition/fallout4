@@ -8,6 +8,7 @@ class __declspec(dllexport) hknpConvexPolytopeShape;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkMatrix3f;
 class __declspec(dllexport) hkVector4fComparison;
+class __declspec(dllexport) hknpShape;
 namespace hkcdGsk { struct __declspec(dllexport) Cache; }
 
 #include <xmmintrin.h>
@@ -59,5 +60,7 @@ template void hkIntVector::splatImmediate32<4>();
 template hkSimdFloat32 const hkSimdFloat32::sqrtInverse<(hkMathAccuracyMode)2, (hkMathNegSqrtMode)0>() const;
 template hkVector4f * hkArrayBase<hkVector4f>::begin();
 template hkVector4f const * hkRelArray<hkVector4f>::begin() const;
+template struct Emit<float (hknpShape::MassConfig::*)(float) const, &hknpShape::MassConfig::calcMassFromVolume>;
 template struct Emit<void (*)(const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, const hkVector4f &, hkVector4f &), &hkVector4UtilImpl<float>::dot4_1vs4>;
 template hkVector4f * hkArrayBase<hkVector4f>::expandByUnchecked(int);
+template struct Emit<hknpShape::MassConfig (*)(float, float, hknpShape::MassConfig::Quality), &hknpShape::MassConfig::fromDensity>;

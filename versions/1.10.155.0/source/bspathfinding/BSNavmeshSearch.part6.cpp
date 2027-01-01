@@ -7,34 +7,6 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 
-// @f4 0x14251a580
-// BSNavmeshSearch::BSNavmeshSearch   bsnavmeshsearch.cpp:58
-namespace f4m_14251a590 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x1a0];
-	unsigned __int64 u1a8;
-	float f1b0;
-};
-
-extern float DAT_1438a6a40;
-extern void* DAT_143031150[];
-void AStarSearch_ctor();
-
-Object* BSNavmeshSearch_ctor(Object* apThis)
-{
-	AStarSearch_ctor();
-	apThis->pVtable = DAT_143031150;
-	apThis->u1a8 = 0;
-	float v0 = DAT_1438a6a40;
-	apThis->f1b0 = v0;
-	return apThis;
-}
-}   // namespace f4m_14251a590
-
 // @f4 0x14251add0
 // BSNavmeshSearch::GetSearchedTriangles   bsnavmeshsearch.cpp:244
 namespace f4m_14251ade0 {

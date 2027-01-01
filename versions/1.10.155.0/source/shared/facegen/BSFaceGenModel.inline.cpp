@@ -4,6 +4,8 @@ class __declspec(dllexport) BSFaceGenModelExtraData;
 namespace BSFaceGenDB { namespace TRI { class __declspec(dllexport) TriData; } }
 class __declspec(dllexport) BSFaceGenModelMeshData;
 
+#include <new>
+#include "bscore/bsnonreentrantspinlock.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsresource/bsresourceentry.h"
@@ -36,3 +38,10 @@ template BSSkin::Instance * NiPointer<BSSkin::Instance>::Acquire(BSSkin::Instanc
 template void BSTSmartPointerIntrusiveRefCount<BSFaceGenModelMeshData>::Release(BSFaceGenModelMeshData *);
 template void NiPointer<BSSkin::Instance>::Release(BSSkin::Instance *);
 template void NiPointer<NiGeometryData>::Release(NiGeometryData *);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, bool a0, unsigned int a1, bool a2, bool a3, const char * a4) { ::new (p) BSFaceGenDB::TRI::DBTraits::ArgsType(a0, a1, a2, a3, a4); }
+void EmitCall2(void *p, BSNonReentrantSpinLock & a0) { ::new (p) BSFaceGenModel::Protector(a0); }
+void EmitCall3(BSFaceGenModel::Protector *p) { p->BSFaceGenModel::Protector::~Protector(); }
+#pragma inline_depth()

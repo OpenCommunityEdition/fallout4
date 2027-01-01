@@ -1,12 +1,8 @@
 {
 "3": {
-"?BSAudioUtil_AmplitudeToMillibels@f4m_141aedf70@@YAFM@Z": "?AmplitudeToMillibels@BSAudioUtil@@YAFM@Z",
 "?BSAudioUtil_ClampFadeTimeSeconds@f4m_141aedee0@@YAIM@Z": "?ClampFadeTimeSeconds@BSAudioUtil@@YAGM@Z",
-"?DAT_142c48d60@f4m_141aedf70@@3MA": "__real@3f800000",
 "?DAT_142c48d60@f4m_142aebae0@@3MA": "__real@3f800000",
 "?DAT_142c52e94@f4m_142aebae0@@3MA": "__real@41200000",
-"?DAT_142c89518@f4m_141aedf70@@3MA": "__real@3727c5ac",
-"?DAT_142d3e32c@f4m_141aedf70@@3MA": "__real@44fa0000",
 "?SliderTranslationLogInvC_f@f4m_142aebae0@@3MA": "SliderTranslationLogInvC",
 "?init_SliderTranslationLogInvC@f4m_142aebae0@@YAXXZ": "`anonymous namespace'::`dynamic initializer for 'SliderTranslationLogInvC''"
 }

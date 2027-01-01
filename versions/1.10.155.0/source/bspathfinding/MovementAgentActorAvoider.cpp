@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingavoidnode.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -8,6 +9,9 @@
 #include "bspathfinding/movementplannerupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
 
 namespace {
 
@@ -27,6 +31,13 @@ SettingT<INISettingCollection> fAvoidNodeRadiusAddSC("fAvoidNodeRadiusAdd:Pathfi
 SettingT<INISettingCollection> fAvoidNodeCostSC("fAvoidNodeCost:Pathfinding", 24.0f);
 
 IMovementQueryActorAvoidance::~IMovementQueryActorAvoidance() {}
+
+MovementAgentActorAvoider::~MovementAgentActorAvoider() {
+    if (pRegisterInterface) {
+        pRegisterInterface->UnregisterInterface(TypeString);
+        pRegisterInterface = 0;
+    }
+}
 
 const BSFixedString &MovementAgentActorAvoider::GetAgentType() const {
     static BSFixedString TypeString("Actor Avoider");
@@ -68,6 +79,14 @@ void MovementAgentActorAvoider::UnregisterWithController() {
     }
 }
 
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementAgentActorAvoider::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
+
 void MovementAgentActorAvoider::UpdateLargeDelta(const MovementPlannerUpdateDataLargeDelta &arMovementPlannerUpdateDataLargeDelta) {}
 
 void MovementAgentActorAvoider::SetNewPath(const BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> &arTSmartPointer,
@@ -83,3 +102,7 @@ bool FindAvoidInfoByNumericID(const AvoidActorInfo &arInfo, unsigned int auiActo
 }
 
 }  // namespace
+
+void MovementAgentActorAvoider::OnPathComplete(const BSTSmartPointer<BSPathingRequest> &aspRequest) {
+    AvoidActorsA.Clear();
+}

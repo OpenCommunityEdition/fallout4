@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
@@ -11,6 +12,9 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+#undef BS_FILE
+#define BS_FILE "NiCollisionData.cpp"
 
 void NiCollisionData::SetSceneGraphObject(NiAVObject *pkSceneObject) {
     NiCollisionObject::SetSceneGraphObject(pkSceneObject);
@@ -110,6 +114,13 @@ void NiCollisionData::CopyMembers(NiCollisionData *pkDest, NiCloningProcess &kCl
     pkDest->m_eCollisionMode = m_eCollisionMode;
     if (m_pkModelABV)
         pkDest->SetModelSpaceABV(m_pkModelABV->Clone());
+    if (m_pkOBBRoot) {
+        if (!pkDest->m_pkWorldVertex) {
+            BSASSERT(453, false, "unused");
+            BSASSERT(458, false, "unused");
+        }
+        BSASSERT(175, false, "unused");
+    }
 }
 
 namespace CreateNS_NiCollisionData {

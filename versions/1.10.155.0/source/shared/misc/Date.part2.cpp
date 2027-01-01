@@ -91,22 +91,6 @@ IndexLocation_1401ce460 Date_GetMonth(const unsigned short* value)
 }
 }   // namespace f4m_1401ce460
 
-// @f4 0x1401ce460
-// Date::GetDayOfTheWeek   date.cpp:151
-namespace f4m_1401ce470 {
-// Reasoned: the day of the week of the stored day count.
-struct FUN_1401ce470_Date
-{
-    uint16_t Date_GetDayOfTheWeek() const;
-    uint16_t days;
-};
-
-uint16_t FUN_1401ce470_Date::Date_GetDayOfTheWeek() const
-{
-    return (uint16_t)(days % 7);
-}
-}   // namespace f4m_1401ce470
-
 // @f4 0x1401ce490
 // Date::IsHoliday   date.cpp:159
 namespace f4m_1401ce4a0 {
@@ -162,36 +146,6 @@ TimeValue_1401ce630* Date_op_add(TimeValue_1401ce630* time, uint16_t delta)
     return time;
 }
 }   // namespace f4m_1401ce630
-
-// @f4 0x1401ce670
-// Date::operator-=   date.cpp:251
-namespace f4m_1401ce680 {
-extern "C" uint16_t Date_sDaysInYear;
-
-struct FUN_1401ce680_Struct {
-    uint16_t unk00;
-    uint16_t unk02;
-};
-
-extern "C" FUN_1401ce680_Struct* Date_op_subtract(FUN_1401ce680_Struct* self, uint16_t amount)
-{
-    uint16_t value = self->unk00;
-    uint16_t diff = static_cast<uint16_t>(value - amount);
-    if (static_cast<int16_t>(diff) < 0) {
-        do {
-            uint16_t count = self->unk02;
-            if (count == 0) {
-                break;
-            }
-            diff = static_cast<uint16_t>(diff + Date_sDaysInYear);
-            --count;
-            self->unk02 = count;
-        } while (static_cast<int16_t>(diff) < 0);
-    }
-    self->unk00 = static_cast<uint16_t>(value - diff);
-    return self;
-}
-}   // namespace f4m_1401ce680
 
 // @f4 0x1401ce6f0
 // Date::operator<   date.cpp:293
@@ -357,42 +311,3 @@ int Date_CalculateDate_2(uint64_t packedValue)
     return ((position < count) ? position : count) + start;
 }
 }   // namespace f4m_1401ce8c0
-
-// @f4 0x1401ce910
-// Date::CalculateFullDate   date.cpp:443
-namespace f4m_1401ce920 {
-// Field names: src: reasoned name
-struct FullDate
-{
-    uint32_t month;
-    uint16_t day;
-};
-
-extern uint16_t Date_DaysBeforeMonth[];
-extern uint16_t Date_sDaysInYear;
-
-class Date
-{
-public:
-    static FullDate CalculateFullDate(uint16_t dayOfYear);
-};
-
-// src: PC_PDB_2019 0x1401ce920
-FullDate Date::CalculateFullDate(uint16_t dayOfYear)
-{
-    uint32_t month = 1;
-    uint16_t day = Date_sDaysInYear - 1;
-    if (dayOfYear < day)
-        day = dayOfYear;
-
-    for (; month < 13; ++month) {
-        if (day < Date_DaysBeforeMonth[month + 1])
-            break;
-    }
-
-    FullDate result;
-    result.month = month;
-    result.day = day - Date_DaysBeforeMonth[month];
-    return result;
-}
-}   // namespace f4m_1401ce920

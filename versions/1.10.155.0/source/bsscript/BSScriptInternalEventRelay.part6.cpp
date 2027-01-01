@@ -424,43 +424,6 @@ int EventRelay_RemoveObjectFunctor_op_call(const void* const& key, void* unused,
 }
 }   // namespace f4m_142796040
 
-// @f4 0x1427960b0
-// BSScript::Internal::EventRelay::PreSaveRelayFunctor::operator()   bsscriptinternaleventrelay.cpp:152
-namespace f4m_1427960c0 {
-class Source_1427960c0 {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void* Get();  // slot 20
-};
-void Internal_WritableStringTable_AddToStringTable(void* object, void* argument);
-
-// Passes what slot 20 of the held source returns to Internal_WritableStringTable_AddToStringTable; answers 1.
-uint32_t EventRelay_PreSaveRelayFunctor_op_call(Source_1427960c0** holder, void* argument)
-{
-    Internal_WritableStringTable_AddToStringTable((*holder)->Get(), argument);
-    return 1;
-}
-}   // namespace f4m_1427960c0
-
 // @f4 0x1427960f0
 // BSScript::Internal::EventRelay::SaveRelayFunctor::operator()   bsscriptinternaleventrelay.cpp:162
 namespace f4m_142796100 {
@@ -1675,24 +1638,6 @@ void** Internal_CachedErrorMessageImpl_ctor(void** apThis, void* apValue)
 	return apThis;
 }
 }   // namespace f4m_142797e50
-
-// @f4 0x142797f60
-// BSScript::Internal::EventRelay::RemoveObjectFunctor::RemoveObjectFunctor   bsscriptinternaleventrelay.h:89
-namespace f4m_142797f70 {
-void BSScript_Object_IncRef(void* ptr);
-
-struct RefPtr {
-    void* pointee;
-};
-
-RefPtr* EventRelay_RemoveObjectFunctor_ctor(RefPtr* self, const RefPtr* rhs)
-{
-    self->pointee = rhs->pointee;
-    if (rhs->pointee)
-        BSScript_Object_IncRef(rhs->pointee);
-    return self;
-}
-}   // namespace f4m_142797f70
 
 // @f4 0x142797fe0
 // BSScript::Internal::CachedErrorMessageImpl<<lambda_3a5d9d4ffdb182da59eac70a88bd4d9a> >::~CachedErrorMessageImpl<<lambda_3a5d9d4ffdb182da59eac70a88bd4d9a> >

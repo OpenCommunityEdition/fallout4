@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatUtilities.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+namespace CombatMathUtilities { class __declspec(dllexport) Box; }
 namespace CombatMathUtilities { class __declspec(dllexport) Line; }
 namespace CombatMathUtilities { class __declspec(dllexport) Plane; }
 class __declspec(dllexport) hkReferencedObject;
@@ -47,8 +48,10 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/ai/combat/combatutilities.local.h"
+#include "game/ai/detection/detectiondefs.h"
 #include "game/ai/detection/detectionstate.h"
 #include "game/ai/movement/staticavoidnodemanager.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/object/hkreferencedobject.h"
@@ -60,6 +63,13 @@ class __declspec(dllexport) TESObjectWEAP;
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgsencounterzone.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -111,9 +121,11 @@ template void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScra
 template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template BSFastNavmeshEdgeHandle const & BSTArray<BSFastNavmeshEdgeHandle, BSScrapArrayAllocator>::GetAt(unsigned int) const;
+template struct Emit<float (*)(DETECTION_PRIORITY), &GetDetectionPriorityThreshold>;
 template bool BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<float (*)(float), &NiATan>;
 template void BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::RemoveFast(unsigned int, unsigned int);
 template BSTArrayIterator<BSTTuple<BSFastNavmeshEdgeHandle, float>> BSTArray<BSTTuple<BSFastNavmeshEdgeHandle, float>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSTTuple<CombatMathUtilities::LineSegment, float>> BSTArray<BSTTuple<CombatMathUtilities::LineSegment, float>, BSScrapArrayAllocator>::begin();

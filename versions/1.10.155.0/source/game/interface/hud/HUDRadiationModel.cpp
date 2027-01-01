@@ -1,13 +1,23 @@
+#include "bsaudio/bsaudiomanager.h"
+#include "bsaudio/bssoundhandle.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstglobalevent.h"
+#include "bscore/bstimer.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/playercharacter.h"
 #include "game/ai/processlists.h"
+#include "game/interface/countdowntimer.h"
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/hud/hudradiationmodel.h"
 #include "game/interface/pipboymanager.h"
 #include "game/magic/activeeffect.h"
 
+extern SettingT<INISettingCollection> uRadRadiationSoundFadeMS;
+extern SettingT<INISettingCollection> uRadiationSoundDurationMS;
+namespace PlayerActiveEffectChanged { void UnregisterSink(BSTEventSink<PlayerActiveEffectChanged::Event> *apSink); }
 extern SettingT<INISettingCollection> uRadWarningDisplayTimeMS;
 namespace PowerArmor { bool QActorInPowerArmor(const Actor &arActor); }
 namespace nsStatsMenuUtils { float CalculateRadiationDamagePercentOfLethal(); }
@@ -25,6 +35,12 @@ bool PlayerRadiationDamageData::operator==(const PlayerRadiationDamageData &arRH
 
 PlayerRadiationDamageData::PlayerRadiationDamageData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &arspEffect) :
                                                      spEffect(arspEffect) {}
+
+HUDRadiationModel::~HUDRadiationModel() {
+    if (&BSTGlobalEvent::EventSource<EndLoadGameEvent>::QInstance())
+        BSTGlobalEvent::EventSource<EndLoadGameEvent>::QInstance().UnregisterSink(this);
+    PlayerActiveEffectChanged::UnregisterSink(this);
+}
 
 void HUDRadiationModel::UpdateHUDModel() {
     BSAutoLock<BSSpinLock> lock(RadiationDamageArrayLock);
@@ -83,4 +99,22 @@ BSEventNotifyControl HUDRadiationModel::ProcessEvent(const EndLoadGameEvent &arE
                                                      BSTEventSource<EndLoadGameEvent> *apTEventSource) {
     AcquireActiveRadiationEffects();
     return Continue;
+}
+
+void HUDRadiationModel::UpdateRadsSound() {
+    unsigned int soundTier = GetTierForRads();
+    if (soundTier != CurrSoundTier) {
+        RadsSoundHndl.FadeOutAndRelease(uRadRadiationSoundFadeMS.UInt());
+        if (!soundTier)
+            RadsSoundTimer.DeactivateTimer();
+    }
+    if (soundTier != CurrSoundTier || RadsSoundTimer.QIsActiveAndCountdownComplete()) {
+        CurrSoundTier = soundTier;
+        if (soundTier && !RadsSoundHndl.IsPaused()) {
+            CurrentRadiationSoundString.SPrintF("UIPipboyRadiation%cSD", static_cast<int>(static_cast<char>(65 + CurrSoundTier - 1)));
+            BSAudioManager::QInstance().GetSoundHandleByName(RadsSoundHndl, CurrentRadiationSoundString.QString(), 0.0f, 16, 0);
+            RadsSoundHndl.Play();
+            RadsSoundTimer.StartCountdownMS(static_cast<int>(uRadiationSoundDurationMS.UInt()));
+        }
+    }
 }

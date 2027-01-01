@@ -1,4 +1,18 @@
+#include <string.h>
+#include "bscore/win32/bsmemoryutility_win32.inl"
 #include "bsscript/bsscriptbytecode.h"
+
+void BSScript::ByteCode::Argument::Swap(BSScript::ByteCode::Argument &arOther) {
+    if (&arOther == this)
+        return;
+    Type temp = arOther.kType;
+    arOther.kType = kType;
+    kType = temp;
+    unsigned char buf[8];
+    BSmemcpy(buf, 8, arOther.cValBuffer, 8);
+    BSmemcpy(arOther.cValBuffer, 8, cValBuffer, 8);
+    BSmemcpy(cValBuffer, 8, buf, 8);
+}
 
 namespace BSScript { namespace ByteCode {
 

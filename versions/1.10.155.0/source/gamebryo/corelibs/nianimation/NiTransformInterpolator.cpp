@@ -11,13 +11,8 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-NiTransformInterpolator::NiTransformInterpolator(NiQuatTransform pkData) : m_kTransformValue(pkData) {
-    m_spData = 0;
-    m_usLastTransIdx = 0;
-    m_usLastRotIdx = 0;
-    m_usLastScaleIdx = 0;
-    bPose = false;
-}
+NiTransformInterpolator::NiTransformInterpolator(NiQuatTransform pkData) : m_kTransformValue(pkData), m_usLastTransIdx(0),
+                                                 m_usLastRotIdx(0), m_usLastScaleIdx(0), bPose(false) {}
 
 bool NiTransformInterpolator::IsTransformValueSupported() const {
     return true;

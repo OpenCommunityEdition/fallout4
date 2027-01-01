@@ -710,30 +710,3 @@ hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexWhiteSpace()
 	}
 }
 }   // namespace f4m_1419ec0e0
-
-// @f4 0x1419ec2b0
-// hkParserBuffer::nextChar   hkparserbuffer.inl:60
-namespace f4m_1419ec2c0 {
-struct Reader_1419ec2c0 {
-    uint8_t unk00[0x18];
-    const uint8_t* cursor;   
-    uint8_t* base;           
-    int32_t length;          
-};
-
-void hkParserBuffer_read(Reader_1419ec2c0* reader, int32_t count);
-
-uint8_t hkParserBuffer_nextChar(Reader_1419ec2c0* reader)
-{
-    if (reader->cursor >= reader->base + reader->length)
-    {
-        hkParserBuffer_read(reader, 0x100);
-        if (reader->cursor >= reader->base + reader->length)
-            return 0;
-    }
-
-    uint8_t value = *reader->cursor;
-    reader->cursor++;
-    return value;
-}
-}   // namespace f4m_1419ec2c0

@@ -24,22 +24,6 @@ int QuestPathingRequest_GetType()
 }
 }   // namespace f4m_1402889b0
 
-// @f4 0x1402889e0
-// QuestPathingRequest::GetClassType   questpathingrequest.cpp:51
-namespace f4m_1402889f0 {
-extern int crc_f;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int QuestPathingRequest_GetClassType()
-{
-    if (crc_f == 0)
-    {
-        BSCRC32_GenerateCRC(&crc_f, "QuestPathingRequest", 0, 0);
-    }
-    return crc_f;
-}
-}   // namespace f4m_1402889f0
-
 // @f4 0x140288ad0
 // QuestPathingRequestBuilder::BuildPath   questpathingrequest.cpp:109
 namespace f4m_140288ae0 {

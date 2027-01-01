@@ -1,11 +1,25 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSCoreMessage.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+namespace BSCoreMessage { struct __declspec(dllexport) Event; }
+#endif
+
 #include "bscore/bscoremessage.h"
 #include "bscore/bscoremessage.local.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
+#ifdef BETAVERSION
+#include "bscore/win32/bscoreutils_win32.inl"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<BSTEventSink<BSCoreMessage::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSCoreMessage::Event> *const &>(unsigned int, unsigned int, BSTEventSink<BSCoreMessage::Event> *const &);
 template unsigned int Find<BSTEventSink<BSCoreMessage::Event> *, ArrayEqualFunctor<BSTEventSink<BSCoreMessage::Event> *, BSTEventSink<BSCoreMessage::Event> *>, BSTArrayHeapAllocator, BSTEventSink<BSCoreMessage::Event> *>(BSTArray<BSTEventSink<BSCoreMessage::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<BSCoreMessage::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BSCoreMessage::Event> *, BSTEventSink<BSCoreMessage::Event> *> const &);
@@ -39,6 +53,7 @@ template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::~BSTArrayIterat
 template bool BSTArrayConstIterator<BSTEventSink<BSCoreMessage::Event> *>::operator!=(BSTArrayConstIterator<BSTEventSink<BSCoreMessage::Event> *> const &) const;
 template BSTEventSink<BSCoreMessage::Event> *& BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *> & BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *>::operator++();
+template struct Emit<void (*)(), &BSDebugBreak>;
 template void BSTEventSource<BSCoreMessage::Event>::Notify(BSCoreMessage::Event const &);
 template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *> BSTArray<BSTEventSink<BSCoreMessage::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSCoreMessage::Event> *> BSTArray<BSTEventSink<BSCoreMessage::Event> *, BSTArrayHeapAllocator>::end();

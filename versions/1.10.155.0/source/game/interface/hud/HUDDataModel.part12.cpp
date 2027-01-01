@@ -480,79 +480,6 @@ uint32_t GameUIModel_ProcessEvent_3()
 }
 }   // namespace f4m_140a51530
 
-// @f4 0x140a51570
-// GameUIModel::SetGameColors   huddatamodel.cpp:235
-namespace f4m_140a51580 {
-// src: PC_PDB_2019 0x140a51580
-
-class NiColor
-{
-public:
-    float r;
-    float g;
-    float b;
-    NiColor() : r(0.0f), g(0.0f), b(0.0f) {}
-};
-
-struct GameColorData
-{
-    NiColor GameplayHUDColor;
-    NiColor PlayerSetColor;
-    NiColor PowerArmorHUDColor;
-    NiColor HUDWarningColor;
-    NiColor HUDAltWarningColor;
-    NiColor PlayerSetBackgroundColor;
-    NiColor PowerArmorBackgroundColor;
-    NiColor GameplayHUDBackgroundColor;
-};
-
-namespace HUDMenuUtils
-{
-    NiColor GetPlayerSetColor();
-    NiColor GetPowerArmorHUDColor();
-    NiColor GetGameplayHUDColor();
-    NiColor GetHUDWarningColor();
-    NiColor GetHUDAltWarningColor();
-    NiColor GetPlayerSetBackgroundColor();
-    NiColor GetPowerArmorBackgroundColor();
-    NiColor GetGameplayHUDBackgroundColor();
-}
-
-class ImageSpaceEffectVatsTarget
-{
-public:
-    static void SetVatsEffectColor(const NiColor& arColor);
-};
-
-class BSGFxShaderFXTarget
-{
-public:
-    static void SetGameColors(const GameColorData& arColors);
-};
-
-class GameUIModel
-{
-    void SetGameColors() const;
-};
-
-void GameUIModel::SetGameColors() const
-{
-    GameColorData nextGameColors;
-
-    nextGameColors.PlayerSetColor = HUDMenuUtils::GetPlayerSetColor();
-    nextGameColors.PowerArmorHUDColor = HUDMenuUtils::GetPowerArmorHUDColor();
-    nextGameColors.GameplayHUDColor = HUDMenuUtils::GetGameplayHUDColor();
-    nextGameColors.HUDWarningColor = HUDMenuUtils::GetHUDWarningColor();
-    nextGameColors.HUDAltWarningColor = HUDMenuUtils::GetHUDAltWarningColor();
-    nextGameColors.PlayerSetBackgroundColor = HUDMenuUtils::GetPlayerSetBackgroundColor();
-    nextGameColors.PowerArmorBackgroundColor = HUDMenuUtils::GetPowerArmorBackgroundColor();
-    nextGameColors.GameplayHUDBackgroundColor = HUDMenuUtils::GetGameplayHUDBackgroundColor();
-
-    ImageSpaceEffectVatsTarget::SetVatsEffectColor(nextGameColors.GameplayHUDColor);
-    BSGFxShaderFXTarget::SetGameColors(nextGameColors);
-}
-}   // namespace f4m_140a51580
-
 // @f4 0x140a516f0
 // GameUIModel::ResetHUDDataModel   huddatamodel.cpp:253
 namespace f4m_140a51700 {
@@ -826,27 +753,3 @@ void* GameUIModel_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_140a5b470
-
-// @f4 0x140a5b4c0
-// HUDDataModel::`scalar deleting destructor'
-namespace f4m_140a5b4d0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDDataModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDDataModel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDDataModel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a5b4d0

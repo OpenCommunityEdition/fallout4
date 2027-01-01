@@ -7,6 +7,7 @@ struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 namespace VelocityObstacle { class __declspec(dllexport) ObstacleMovingSphere; }
 class __declspec(dllexport) MovementVector;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bstalignedscraparrayallocator.h"
 #include "bscore/bstarray.h"
@@ -142,3 +143,8 @@ template BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAl
 template BSTArrayIterator<IMovementPlannerAgent *> BSTArray<IMovementPlannerAgent *, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<VelocityObstacle::ObstacleMovingSphere, BSTObjectArenaScrapAlloc, 32>::end() const;
 template BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<VelocityObstacle::ObstaclePolygon, BSTObjectArenaScrapAlloc, 32>::end() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementPlannerArbiter::StateData(); }
+#pragma inline_depth()

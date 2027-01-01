@@ -44,6 +44,13 @@ class __declspec(dllexport) ActorState;
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/tesrace.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<DragonSoulGained::Event> *const &>(unsigned int, unsigned int, BSTEventSink<DragonSoulGained::Event> *const &);
 template unsigned int Find<BSTEventSink<DragonSoulGained::Event> *, ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event> *, BSTEventSink<DragonSoulGained::Event> *>, BSTArrayHeapAllocator, BSTEventSink<DragonSoulGained::Event> *>(BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<DragonSoulGained::Event> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<DragonSoulGained::Event> *, BSTEventSink<DragonSoulGained::Event> *> const &);
 template unsigned int Find<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator, BSTEventSink<DragonSoulGained::Event> *>(BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator> const &, BSTEventSink<DragonSoulGained::Event> *const &);
@@ -74,3 +81,7 @@ template void BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllo
 template void BSTEventSource<DragonSoulGained::Event>::UnregisterSink(BSTEventSink<DragonSoulGained::Event> *);
 template BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *> BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<DragonSoulGained::Event> *> BSTArray<BSTEventSink<DragonSoulGained::Event> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template struct Emit<void (CombatState::*)(unsigned char), &CombatState::SetConfidence>;
+#endif

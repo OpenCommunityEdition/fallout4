@@ -6,8 +6,10 @@ namespace hkcdStaticTree { class __declspec(dllexport) DefaultTreeStorage6; }
 namespace hkcdDynamicTree { struct __declspec(dllexport) DynamicStorage16; }
 namespace hkcdStaticTree { class __declspec(dllexport) DynamicStorage6; }
 struct __declspec(dllexport) hknpCompoundShapeInternalsKeyMask;
+struct __declspec(dllexport) hknpCompoundShapeKeyMask;
 struct __declspec(dllexport) hknpDynamicCompoundShapeData;
 struct __declspec(dllexport) hknpDynamicCompoundShapeTree;
+struct __declspec(dllexport) hknpShapeKeyMask;
 struct __declspec(dllexport) hknpStaticCompoundShapeData;
 struct __declspec(dllexport) hknpStaticCompoundShapeTree;
 class __declspec(dllexport) hkBaseObject;
@@ -28,8 +30,10 @@ class __declspec(dllexport) hkBaseObject;
 #include "havok/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshapekeymask.h"
 #include "havok/common/base/object/hkbaseobject.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;

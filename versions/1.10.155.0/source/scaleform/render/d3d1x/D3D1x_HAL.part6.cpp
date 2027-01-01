@@ -46,38 +46,6 @@ void ShaderInterfaceBase<D3D1x::Uniform, D3D1x::ShaderPair>::SetUniform(const D3
 }}
 }   // namespace f4m_142152070
 
-// @f4 0x142152310
-// Scaleform::Render::D3D1x::FenceWrapperList::Shutdown   d3d1x_sync.h:112
-namespace f4m_142152320 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x20];
-    Object2* m20; // +0x20
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-};
-
-void Render_FenceWrapperList_Shutdown(void*);
-
-void D3D1x_FenceWrapperList_Shutdown(Object* apArg1)
-{
-    if (apArg1->m20 != 0)
-    {
-        apArg1->m20->vf2();
-    }
-    apArg1->m20 = 0;
-    Render_FenceWrapperList_Shutdown(apArg1);
-}
-}   // namespace f4m_142152320
-
 // @f4 0x142152340
 // Scaleform::Render::FenceWrapperList::Shutdown   render_sync.h:252
 namespace f4m_142152350 {

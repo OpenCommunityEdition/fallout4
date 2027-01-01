@@ -1,7 +1,5 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementMessageNewPath.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) MovementMessageNewPath;
-
 #include "bscore/bscoremath.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/movementdefines.h"
@@ -34,7 +32,6 @@ template AutoRegisterPathing<MovementMessagePathFailed, BSTSmartPointerPathingFa
 template BSTDerivedCreator<MovementMessageNewPath, MovementMessage>::~BSTDerivedCreator();
 template BSTDerivedCreator<MovementMessagePathComplete, MovementMessage>::~BSTDerivedCreator();
 template BSTDerivedCreator<MovementMessagePathFailed, MovementMessage>::~BSTDerivedCreator();
-template MovementMessage * BSTDerivedCreator<MovementMessageNewPath, MovementMessage>::Create() const;
 template void BSTDerivedCreator<MovementMessageNewPath, MovementMessage>::Destroy(MovementMessage const *) const;
 template void BSTDerivedCreator<MovementMessagePathComplete, MovementMessage>::Destroy(MovementMessage const *) const;
 template void BSTDerivedCreator<MovementMessagePathFailed, MovementMessage>::Destroy(MovementMessage const *) const;

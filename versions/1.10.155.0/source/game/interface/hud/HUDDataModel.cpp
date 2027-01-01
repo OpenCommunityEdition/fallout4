@@ -1,15 +1,36 @@
+#include "bscore/bsautolock.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstimer.h"
 #include "bsdevices/bsinputevent.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/ui.h"
+#include "bsshader/imagespaceeffectvatstarget.h"
 #include "bsshader/uishaderfxinfo.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/hud/huddatamodel.h"
 #include "game/interface/hud/hudevents.h"
+#include "game/interface/hud/hudmarkerutils.h"
+#include "game/interface/mapmarker.h"
 #include "game/interface/menus/statsmenuutils.h"
 #include "game/misc/main.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
+namespace HUDMenuUtils { NiColor GetGameplayHUDBackgroundColor(); }
+namespace HUDMenuUtils { NiColor GetGameplayHUDColor(); }
+namespace HUDMenuUtils { NiColor GetHUDAltWarningColor(); }
+namespace HUDMenuUtils { NiColor GetHUDWarningColor(); }
+namespace HUDMenuUtils { NiColor GetPlayerSetBackgroundColor(); }
+namespace HUDMenuUtils { NiColor GetPlayerSetColor(); }
+namespace HUDMenuUtils { NiColor GetPowerArmorBackgroundColor(); }
+namespace HUDMenuUtils { NiColor GetPowerArmorHUDColor(); }
+extern SettingT<INISettingCollection> bShowPowerArmorCompassMarker;
+namespace InterfaceStrings { const BSFixedString &QWorkshopMenu(); }
 extern Main *appMain;
 extern SettingT<INISettingCollection> iSurvivalBumpDownMessageDelayCount;
 
@@ -35,6 +56,23 @@ BSEventNotifyControl GameUIModel::ProcessEvent(const QueueSurvivalBumpDownMessag
     return Continue;
 }
 
+void GameUIModel::SetGameColors() const {
+    GameColorData nextGameColors;
+    nextGameColors.PlayerSetColor = HUDMenuUtils::GetPlayerSetColor();
+    nextGameColors.PowerArmorHUDColor = HUDMenuUtils::GetPowerArmorHUDColor();
+    nextGameColors.GameplayHUDColor = HUDMenuUtils::GetGameplayHUDColor();
+    nextGameColors.HUDWarningColor = HUDMenuUtils::GetHUDWarningColor();
+    nextGameColors.HUDAltWarningColor = HUDMenuUtils::GetHUDAltWarningColor();
+    nextGameColors.PlayerSetBackgroundColor = HUDMenuUtils::GetPlayerSetBackgroundColor();
+    nextGameColors.PowerArmorBackgroundColor = HUDMenuUtils::GetPowerArmorBackgroundColor();
+    nextGameColors.GameplayHUDBackgroundColor = HUDMenuUtils::GetGameplayHUDBackgroundColor();
+    ImageSpaceEffectVatsTarget::SetVatsEffectColor(nextGameColors.GameplayHUDColor);
+    BSGFxShaderFXTarget::SetGameColors(nextGameColors);
+}
+
+HUDDataModel::~HUDDataModel() {
+}
+
 void HUDDataModel::PerformInputProcessing(const InputEvent *apQueueHead) {
     RolloverModel.ProcessInputEventQueue(apQueueHead);
     RolloverModel.UpdateHUDModel();
@@ -53,6 +91,26 @@ void HUDDataModel::UpdateHUDModels() {
     nsStatsMenuUtils::ConditionBoyFunctor kConditionBoyFunctor;
     ConditionBoy.SetValueIfDifferent(kConditionBoyFunctor);
     UpdateCompassModel();
+}
+
+void HUDDataModel::UpdateCompassModel() {
+    BSAutoLock<BSSpinLock> autoLock(CompassMarkerArrayLock);
+    CompassMarkerFunctor.ClearParamList();
+    pPlayer->RefreshQuestTargets();
+    pPlayer->ForEachQuestTarget(CompassMarkerFunctor);
+    if (!UI::QInstance().GetMenuOpen(InterfaceStrings::QWorkshopMenu())) {
+        if (!pPlayer->GetInterior())
+            CompassMarkerFunctor.UpdateLocationMarkers();
+        CompassMarkerFunctor.UpdateEnemyMarkers();
+    }
+    BSPointerHandle<TESObjectREFR> hplayerSetMarker = MapMarker::GetTrackingRef(pPlayer->QPlayerMapMarker(),
+        pPlayer->QPlayerMarkerPath(), MapMarker::MS_LOCAL, false);
+    CompassMarkerFunctor.CalculateCompassAngle(hplayerSetMarker, MIT_MARKER_PLAYERSET, false, false);
+    if (bShowPowerArmorCompassMarker.uValue.b) {
+        BSPointerHandle<TESObjectREFR> hpowerArmorMarker = MapMarker::GetTrackingRef(pPlayer->QLastUsedPowerArmor(),
+            pPlayer->QLastUsedPowerArmorMarkerPath(), MapMarker::MS_LOCAL, false);
+        CompassMarkerFunctor.CalculateCompassAngle(hpowerArmorMarker, MIT_MARKER_POWER_ARMOR, false, false);
+    }
 }
 
 bool GameUIModel::UICountdownTimer::operator==(const GameUIModel::UICountdownTimer &arRHS) const {

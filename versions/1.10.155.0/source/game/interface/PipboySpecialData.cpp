@@ -1,11 +1,20 @@
+#include "bscore/bstevent.h"
+#include "game/ai/playercharacter.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboydatagroup.h"
 #include "game/interface/pipboyspecialdata.h"
 #include "game/interface/pipboythrottlemanager.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 PipboySpecialData::PipboySpecialData(PipboyThrottleManager &arThrottleManager, PipboyArray &arSpecialsArray) :
                                      PipboyDataGroup(arThrottleManager, arSpecialsArray), rSpecialsArray(arSpecialsArray) {}
 
 void PipboySpecialData::DoClearData() {
     rSpecialsArray.Clear();
+}
+
+void PipboySpecialData::DoClearSink() {
+    if (pPlayer)
+        pPlayer->BSTEventSource<ActorValueEvents::ActorValueChangedEvent>::UnregisterSink(this);
 }

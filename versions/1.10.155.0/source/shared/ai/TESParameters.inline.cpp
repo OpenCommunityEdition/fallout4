@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESParameters.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+namespace BSScript { struct __declspec(dllexport) IFindBoundObjectFunctor; }
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 #endif
 
@@ -17,6 +18,7 @@ namespace BSScript { class __declspec(dllexport) BoundScript; }
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #ifdef BETAVERSION
 #include "bsscript/bsscriptboundscript.h"
+#include "bsscript/bsscriptobjectbindpolicy.h"
 #include "bssystem/bstsmartpointer.h"
 #endif
 

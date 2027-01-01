@@ -5,42 +5,6 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 
-// @f4 0x1402a25b0
-// BGSAttractionRule::BGSAttractionRule   bgsattractionrule.cpp:28
-namespace f4m_1402a25c0 {
-extern "C" void* DAT_142c6a778;
-extern "C" void TESForm_ctor(void* self);
-extern "C" void BSFixedString_ctor(void* self);
-extern "C" void TESForm_InitializeData(void* self);
-extern "C" void TESForm_SetInitialized(void* self, bool flag);
-
-struct BGSAttractionRule_1402a25c0 {
-    void* vtable;
-    uint8_t unk08[0x12];
-    uint8_t unk1a;
-    uint8_t unk1b[0x5];
-    void* unk20;
-    uint32_t unk28;
-    uint16_t unk2c;
-    uint8_t unk2e[0x2];
-    uint8_t unk30[0x10];
-};
-
-extern "C" BGSAttractionRule_1402a25c0* BGSAttractionRule_ctor(BGSAttractionRule_1402a25c0* self)
-{
-    TESForm_ctor(self);
-    self->vtable = &DAT_142c6a778;
-    self->unk20 = nullptr;
-    self->unk28 = 0;
-    self->unk2c = 0;
-    BSFixedString_ctor(self->unk30);
-    self->unk1a = 0x97;
-    TESForm_InitializeData(self);
-    TESForm_SetInitialized(self, true);
-    return self;
-}
-}   // namespace f4m_1402a25c0
-
 // @f4 0x1402a2670
 // BGSAttractionRule::Load   bgsattractionrule.cpp:65
 namespace f4m_1402a2680 {

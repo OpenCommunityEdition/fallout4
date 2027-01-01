@@ -5,57 +5,6 @@
 #include "NiPoint3.h"
 #include <new>
 
-// @f4 0x141c69af0
-// NiPSysAirFieldSpreadCtlr::CreateClone   nipsysairfieldspreadctlr.cpp:62
-namespace f4m_141c69b00 {
-// NiPSysAirFieldSpreadCtlr::CreateClone (vtable slot 26): makes a new controller on the game
-// heap (memory context 0x3E) and copies the float-controller members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor(void* self);
-void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e285d8;  // NiPSysAirFieldSpreadCtlr vtable
-
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c69b00
-{
-	explicit ContextSave_FUN_141c69b00(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysAirFieldSpreadCtlr
-{
-	void* vtbl;
-	char pad08[0x60 - 8];
-};
-
-NiObject* NiPSysAirFieldSpreadCtlr_CreateClone(NiPSysAirFieldSpreadCtlr* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c69b00 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysAirFieldSpreadCtlr), 0, false);
-	NiPSysAirFieldSpreadCtlr* clone;
-	if (memory) {
-		NiPSysModifierFloatCtlr_ctor(memory);
-		clone = (NiPSysAirFieldSpreadCtlr*)memory;
-		clone->vtbl = &DAT_142e285d8;
-	} else
-		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c69b00
-
 // @f4 0x141c69d30
 // NiPSysAirFieldSpreadCtlr::InterpTargetIsCorrectType   nipsysairfieldspreadctlr.cpp:35
 namespace f4m_141c69d40 {

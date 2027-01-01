@@ -48,35 +48,6 @@ Item_141f93af0* hknpPhysicsSceneData_getSystemByName(Container_141f93af0* contai
 }
 }   // namespace f4m_141f93af0
 
-// @f4 0x141f93c20
-// hknpPhysicsSceneData::getBodyCinfo   hknpphysicsscenedata.cpp:84
-namespace f4m_141f93c30 {
-struct Entry_141f93c30
-{
-    uint8_t unk00[0x40];
-    void* data;                     
-};
-
-struct Container_141f93c30
-{
-    uint8_t unk00[0x40];
-    Entry_141f93c30* entries;       
-};
-
-Container_141f93c30* hknpPhysicsSceneData_getBodySystem(void* self, int* index);
-
-void* hknpPhysicsSceneData_getBodyCinfo(void* self, int index)
-{
-    Container_141f93c30* container = hknpPhysicsSceneData_getBodySystem(self, &index);
-    if (container != 0)
-    {
-        long long idx = index;
-        return (char*)container->entries + (idx * 3) * 32;
-    }
-    return 0;
-}
-}   // namespace f4m_141f93c30
-
 // @f4 0x141f93c80
 // hknpPhysicsSceneData::tryRemoveShape   hknpphysicsscenedata.cpp:128
 #pragma push_macro("HK_DISABLE_MATH_CONSTRUCTORS")

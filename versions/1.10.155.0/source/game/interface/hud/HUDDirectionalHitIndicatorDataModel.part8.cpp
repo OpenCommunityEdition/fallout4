@@ -221,30 +221,6 @@ bool BSTArray<HUDDirectionalHitIndicatorData, BSTArrayHeapAllocator>::CopyTo<HUD
 }
 }   // namespace f4m_140a27fa0
 
-// @f4 0x140a29b50
-// HUDDirectionalHitIndicatorDataModel::`scalar deleting destructor'
-namespace f4m_140a29b60 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void HUDDirectionalHitIndicatorDataModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* HUDDirectionalHitIndicatorDataModel_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    HUDDirectionalHitIndicatorDataModel_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140a29b60
-
 // @f4 0x142a798b0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a798c0 {

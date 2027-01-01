@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbCompiledExpressionSet;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -76,3 +77,8 @@ template void hkArrayBase<bool>::popBack(int);
 template void hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::pushBack(hkbCompiledExpressionSet::Token const &);
 template void hkArray<bool, hkContainerHeapAllocator>::pushBack(bool const &);
 template void hkArray<hkbCompiledExpressionSet::Token, hkContainerHeapAllocator>::setSize(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkbCompiledExpressionSet::Token(); }
+#pragma inline_depth()

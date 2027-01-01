@@ -25,6 +25,9 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#endif
 
 namespace { extern SettingT<GameSettingCollection> *pCombatSearchLocationScoreArray[4]; }
 extern SettingT<GameSettingCollection> fCombatSearchLocationScoreMaxRadius;
@@ -33,6 +36,16 @@ extern SettingT<GameSettingCollection> fCombatGroupUpdateTime;
 extern SettingT<GameSettingCollection> fCombatMusicGroupThreatRatioMax;
 extern SettingT<GameSettingCollection> fCombatMusicGroupThreatRatioMin;
 extern SettingT<GameSettingCollection> fCombatMusicGroupThreatRatioTimer;
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bDebugCombatGroups("bDebugCombatGroups:Combat", false);
+
+SettingT<INISettingCollection> bDebugCombatGroups2("bDebugCombatGroups2:Combat", false);
+
+SettingT<INISettingCollection> bDebugCombatSearch("bDebugCombatSearch:Combat", false);
+
+SettingT<INISettingCollection> bDebugCombatDetection("bDebugCombatDetection:Combat", false);
+#endif
 
 CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTScatterTableDefaultHashPolicy> > CombatGroupMemberKilledSetKey("CombatGroupMemberKilledSet");
 

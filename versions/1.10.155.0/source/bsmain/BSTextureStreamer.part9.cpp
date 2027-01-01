@@ -26,92 +26,6 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 
-// @f4 0x141caeb20
-// BSTextureStreamer::ChunkDesc::ChunkDesc   bstexturestreamer.cpp:90
-namespace f4m_141caeb30 {
-struct TargetStruct
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint32_t unk10;
-};
-
-extern "C" TargetStruct* BSTextureStreamer_ChunkDesc_ctor(TargetStruct* self)
-{
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-
-    return self;
-}
-}   // namespace f4m_141caeb30
-
-// @f4 0x141caeb70
-// BSTextureStreamer::ChunkDesc::~ChunkDesc   bstexturestreamer.cpp:101
-namespace f4m_141caeb80 {
-// Does nothing (an empty override or callback).
-void BSTextureStreamer_ChunkDesc_dtor()
-{
-}
-}   // namespace f4m_141caeb80
-
-// @f4 0x141caeb80
-// BSTextureStreamer::ChunkDesc::operator=   bstexturestreamer.cpp:104
-namespace f4m_141caeb90 {
-struct DataBlock
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint16_t unk10;
-    uint16_t unk12;
-};
-
-extern "C" DataBlock* BSTextureStreamer_ChunkDesc_op_assign(DataBlock* self, DataBlock* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-    self->unk0c = source->unk0c;
-    self->unk10 = source->unk10;
-    self->unk12 = source->unk12;
-
-    return self;
-}
-}   // namespace f4m_141caeb90
-
-// @f4 0x141caebb0
-// BSTextureStreamer::TextureDescHeader::TextureDescHeader   bstexturestreamer.cpp:117
-namespace f4m_141caebc0 {
-// The four fields this routine writes, back to back with nothing between them: eight bytes, four bytes,
-// and two two-byte fields.
-struct Block
-{
-    unsigned long long at0;
-    unsigned int at8;
-    unsigned short atC;
-    unsigned short atE;
-};
-
-// BSTextureStreamer_TextureDescHeader_ctor  // src: unknown
-//
-// Starts the block over: the eight-byte field at the front, the four-byte field below it and the first
-// of the two two-byte fields are all set to zero - one zero value, each field written at its own width -
-// and the last two bytes take the incoming value instead. Then the block is handed back to the caller,
-// the same block it came in as: nothing here copies or reallocates it, and nothing reads it before
-// overwriting it, so this fills the block out rather than amending what it already held. The eight
-// bytes at the front go as one value, the four below them as one value, and the last four as two
-// two-byte writes, which is the widest way each of these fields can be written.
-Block* BSTextureStreamer_TextureDescHeader_ctor(Block* block, unsigned short value)
-{
-    unsigned long long& head = block->at0;
-    head = 0;
-    block->at8 = 0;
-    block->atC = 0;
-    block->atE = value;
-    return block;
-}
-}   // namespace f4m_141caebc0
-
 // @f4 0x141caebd0
 // BSTextureStreamer::TextureDescHeader::TextureDescHeader   bstexturestreamer.cpp:125
 namespace f4m_141caebe0 {
@@ -151,15 +65,6 @@ Object* BSTextureStreamer_TextureDescHeader_ctor_2(Object* apThis, Arg1* apArg1)
 	return apThis;
 }
 }   // namespace f4m_141caebe0
-
-// @f4 0x141caec00
-// BSTextureStreamer::TextureDescHeader::~TextureDescHeader   bstexturestreamer.cpp:129
-namespace f4m_141caec10 {
-// Does nothing (an empty override or callback).
-void BSTextureStreamer_TextureDescHeader_dtor()
-{
-}
-}   // namespace f4m_141caec10
 
 // @f4 0x141caec10
 // BSTextureStreamer::TextureDescHeader::operator=   bstexturestreamer.cpp:141

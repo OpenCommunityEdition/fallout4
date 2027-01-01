@@ -13,7 +13,8 @@
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\FormComponents\\TESLeveledList.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 SettingT<GameSettingCollection> fSpecialLootMinPCLevelBase("fEpicLootMinPCLevelBase", 0.0f);
@@ -35,7 +36,7 @@ SettingT<INISettingCollection> bShowLLRandomRolls("bShowLLRandomRolls:Debug", fa
 }  // namespace
 
 LEVELED_OBJECT::~LEVELED_OBJECT() {
-    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_FORMS, true, BS_FILE, 59);
     delete pItemExtra;
 }
 
@@ -107,8 +108,18 @@ void TESLeveledList::SetUseAll(bool abVal) {
         cLLFlags &= 251;
 }
 
+void TESLeveledList::FreeLeveledList() {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\TESLeveledList.cpp", 203);
+    delete[] pLeveledListA;
+    pLeveledListA = nullptr;
+    ucBaseListCount = 0;
+    delete[] pScriptAddedListA;
+    pScriptAddedListA = nullptr;
+    ucScriptListCount = 0;
+}
+
 void TESLeveledList::AddScriptAddedLeveledObject(TESForm *apOwner, unsigned short asLevel, unsigned short asCount, TESForm *apForm) {
-    AutoMemContext memContext(MC_GAME_FORMS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_FORMS, true, BS_FILE, 270);
     LEVELED_OBJECT *pAddLeveledObject = AddLeveledObject(asLevel, asCount, 0, apForm, 0);
     if (pAddLeveledObject) {
         AppendPointerToScriptAddedList(pAddLeveledObject);

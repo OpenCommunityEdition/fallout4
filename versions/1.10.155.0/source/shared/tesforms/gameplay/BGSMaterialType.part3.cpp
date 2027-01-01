@@ -7,54 +7,6 @@
 #include <string.h>
 #include "BSSpinLock.h"
 
-// @f4 0x1404b2e20
-// BGSMaterialType::BGSMaterialType   bgsmaterialtype.cpp:35
-namespace f4m_1404b2e30 {
-extern "C" void TESForm_ctor(void* self);
-extern "C" void TESModel_ctor(void* self);
-extern "C" void BSFixedString_ctor(void* self);
-extern "C" void* DAT_142c90218;
-extern "C" uint32_t NiColor_WHITE;
-extern "C" uint32_t DAT_143848c24;
-extern "C" uint32_t DAT_143848c28;
-
-struct BGSMaterialType_1404b2e30 {
-    void* vtable;
-    uint8_t unk08[0x12];
-    uint8_t unk1a;
-    uint8_t unk1b[0x5];
-    uint64_t unk20;
-    uint8_t unk28[0x28];
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60[0x8];
-    uint32_t unk68;
-    uint32_t unk6c;
-    uint32_t unk70;
-    uint32_t unk74;
-    uint32_t unk78;
-    uint32_t unk7c;
-};
-
-extern "C" BGSMaterialType_1404b2e30* BGSMaterialType_ctor(BGSMaterialType_1404b2e30* self)
-{
-    TESForm_ctor(self);
-    self->vtable = &DAT_142c90218;
-    TESModel_ctor(&self->unk20);
-    self->unk50 = 0;
-    self->unk58 = 0;
-    BSFixedString_ctor(&self->unk60);
-    self->unk68 = 0;
-    self->unk6c = NiColor_WHITE;
-    self->unk70 = DAT_143848c24;
-    self->unk74 = DAT_143848c28;
-    self->unk78 = 0x3f800000U;
-    self->unk7c = 0;
-    self->unk1a = 0x66;
-    return self;
-}
-}   // namespace f4m_1404b2e30
-
 // @f4 0x1404b3010
 // BGSMaterialType::Load   bgsmaterialtype.cpp:71
 namespace f4m_1404b3020 {
@@ -634,32 +586,6 @@ void BGSMaterialType::InitItemImpl()
 }
 }   // namespace f4m_1404b33a0
 
-// @f4 0x1404b3510
-// BGSMaterialType::ClearData   bgsmaterialtype.cpp:63
-namespace f4m_1404b3520 {
-class FUN_1404b3520_Interface
-{
-public:
-    virtual void Unk000();
-    virtual void Unk001();
-    virtual void Unk002();    virtual void Run(); // 0x18
-};
-
-// Reasoned: forwards to the interface member at 0x20.
-struct FUN_1404b3520_Owner
-{
-    void BGSMaterialType_ClearData();
-
-    uint8_t                 unk00[0x20];
-    FUN_1404b3520_Interface part; // 0x20
-};
-
-void FUN_1404b3520_Owner::BGSMaterialType_ClearData()
-{
-    part.Run();
-}
-}   // namespace f4m_1404b3520
-
 // @f4 0x1404b3530
 // BGSMaterialType::IsDescendant   bgsmaterialtype.cpp:284
 namespace f4m_1404b3540 {
@@ -767,49 +693,6 @@ bool FUN_1404b3630_Object::BGSMaterialType_GetIsStairs()
 }
 }   // namespace f4m_1404b3630
 
-// @f4 0x1404b3650
-// BGSMaterialType::GetMaterialName   bgsmaterialtype.cpp:265
-namespace f4m_1404b3660 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
-};
-
-extern int DAT_1458d4178;
-extern unsigned char DAT_142c4bb83[];
-extern unsigned char DAT_1458d4170[];
-Object* BGSMaterialType_GetMaterialFromID(void*, void*);
-void* BSFixedString_ctor_2(void*, void*);
-void* BSFixedString_op_assign_2(void*, void*);
-void* atexit_f(void (*)());
-void QEmptyString_2_destroy_empty();
-
-bool BGSMaterialType_GetMaterialName(void* apArg1, void* apArg2)
-{
-    Object* result = (Object*)(BGSMaterialType_GetMaterialFromID(apArg1, apArg2));
-    void* value4;
-    if (result != 0)
-    {
-        value4 = &result->m60;
-    }
-    else
-    {
-        if ((DAT_1458d4178 & 1) == 0)
-        {
-            DAT_1458d4178 = DAT_1458d4178 | 1;
-            BSFixedString_ctor_2(DAT_1458d4170, DAT_142c4bb83);
-            atexit_f(QEmptyString_2_destroy_empty);
-        }
-        value4 = DAT_1458d4170;
-    }
-    BSFixedString_op_assign_2(apArg2, value4);
-    return (result != 0);
-}
-}   // namespace f4m_1404b3660
-
 // @f4 0x1404b36e0
 // BGSMaterialType::CalcMaterialID   bgsmaterialtype.cpp:222
 namespace f4m_1404b36f0 {
@@ -827,31 +710,6 @@ extern "C" void BGSMaterialType_CalcMaterialID(void* self)
     }
 }
 }   // namespace f4m_1404b36f0
-
-// @f4 0x1404b3f70
-// BGSMaterialType::`scalar deleting destructor'
-namespace f4m_1404b3f80 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSMaterialType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSMaterialType_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSMaterialType_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404b3f80
 
 // @f4 0x1429cfe70
 // `dynamic initializer for 'BGSMaterialType::MaterialIDMap''   bgsmaterialtype.cpp:25

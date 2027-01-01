@@ -579,8 +579,6 @@
 "?TransformByInverse@?$Matrix2x4@M@Render@Scaleform@f4m_14229a980@@QEBAXPEAV?$Point@M@234@AEBV5234@@Z": "?TransformByInverse@?$Matrix2x4@M@Render@Scaleform@@QEBAXPEAV?$Point@M@23@AEBV423@@Z",
 "?TransformToTextRectSpace@TextField@GFx@Scaleform@f4m_14229a980@@QEBA?AV?$Point@M@Render@34@AEBVDisplayInfo@Value@234@@Z": "?TransformToTextRectSpace@TextField@GFx@Scaleform@@QEBA?AV?$Point@M@Render@3@AEBVDisplayInfo@Value@23@@Z",
 "?TranslatorChanged@TextDocumentListener@TextField@GFx@Scaleform@f4m_1422912e0@@QEAAXXZ": "?TranslatorChanged@TextDocumentListener@TextField@GFx@Scaleform@@QEAAXXZ",
-"?TreeText_Filter_InitByDefaultValues@f4m_14228f610@@YAXPEAUObject@1@@Z": "?InitByDefaultValues@Filter@TreeText@Render@Scaleform@@QEAAXXZ",
-"?TreeText_Filter_ctor@f4m_14228f610@@YAPEAXPEAUObject@1@@Z": "??0Filter@TreeText@Render@Scaleform@@QEAA@XZ",
 "?TreeText_NodeData_ctor@f4m_14228e900@@YAXPEAX@Z": "??0NodeData@TreeText@Render@Scaleform@@QEAA@XZ",
 "?TreeText_NodeData_ctor@f4m_142292960@@YAX_K@Z": "??0NodeData@TreeText@Render@Scaleform@@QEAA@XZ",
 "?UpdateAndGetGeomData@TextField@GFx@Scaleform@f4m_14229ab40@@QEAAAEAUGeomDataType@DisplayObjectBase@234@PEAU56234@_N@Z": "?UpdateAndGetGeomData@TextField@GFx@Scaleform@@QEAAAEAUGeomDataType@DisplayObjectBase@23@PEAU4523@_N@Z",

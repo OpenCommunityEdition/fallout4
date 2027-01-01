@@ -131,27 +131,6 @@ void hkbnpCharacterProxyController_getPosition(Holder_1419bfcd0* holder, __m128*
 }
 }   // namespace f4m_1419bfcd0
 
-// @f4 0x1419bfce0
-// hkbnpCharacterProxyController::setPosition   hkbnpcharacterproxycontroller.cpp:90
-namespace f4m_1419bfcf0 {
-struct Target_1419bfcf0
-{
-    uint8_t unk00[0x70];   
-    __m128 value;          
-};
-
-struct Owner_1419bfcf0
-{
-    uint8_t unk00[0x50];   
-    Target_1419bfcf0* target; 
-};
-
-void hkbnpCharacterProxyController_setPosition(Owner_1419bfcf0* owner, const __m128* src)
-{
-    owner->target->value = *src;
-}
-}   // namespace f4m_1419bfcf0
-
 // @f4 0x1419bfd00
 // hkbnpCharacterProxyController::getLinearVelocity   hkbnpcharacterproxycontroller.cpp:96
 namespace f4m_1419bfd10 {

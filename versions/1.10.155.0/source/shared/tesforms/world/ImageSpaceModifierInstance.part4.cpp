@@ -151,45 +151,6 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
 }
 }   // namespace f4m_1403963c0
 
-// @f4 0x140396570
-// ImageSpaceModifierInstanceForm::PrintInfo   imagespacemodifierinstance.cpp:417
-namespace f4m_140396580 {
-extern "C" int BSsprintf(char* buffer, uint64_t size, const char* format, ...);
-
-struct Cls_140396580 {
-    uint8_t unk00[0x10];
-    float unk10;
-    uint8_t unk14[0x14];
-    void* unk28;
-    void* unk30;
-};
-
-extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(Cls_140396580* self, char* buffer)
-{
-    const char* rdi;
-    if (self->unk30 != nullptr) {
-        if (self->unk28 != nullptr) {
-            void** vtbl = *reinterpret_cast<void***>(self->unk28);
-            rdi = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(self->unk28);
-        } else {
-            rdi = "(nullptr)";
-        }
-        void* p = self->unk30;
-        void** vtbl2 = *reinterpret_cast<void***>(p);
-        const char* r = reinterpret_cast<const char*(*)(void*)>(vtbl2[0x3a])(p);
-        return BSsprintf(buffer, 0x800, "B %s %s", rdi, r);
-    }
-    if (self->unk28 != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(self->unk28);
-        rdi = reinterpret_cast<const char*(*)(void*)>(vtbl[0x3a])(self->unk28);
-    } else {
-        rdi = "(nullptr)";
-    }
-    double d = static_cast<double>(self->unk10);
-    return BSsprintf(buffer, 0x800, "%s Str: %1.3f ", rdi, d);
-}
-}   // namespace f4m_140396580
-
 // @f4 0x140396620
 // ImageSpaceModifierInstanceForm::StartTransition   imagespacemodifierinstance.cpp:398
 namespace f4m_140396630 {

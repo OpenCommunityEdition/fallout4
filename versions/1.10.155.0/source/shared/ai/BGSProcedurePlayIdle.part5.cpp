@@ -382,21 +382,6 @@ void UintArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_140013e10
 
-// @f4 0x140014940
-// RandomUnsignedInt   bsrandom.h:71
-namespace f4m_140014940 {
-namespace BSRandom
-{
-    unsigned int UnsignedInt(unsigned int aiMax);
-}
-
-// src: PC_PDB_2019 0x140014940
-unsigned int RandomUnsignedInt(unsigned int aiMax)
-{
-    return BSRandom::UnsignedInt(aiMax);
-}
-}   // namespace f4m_140014940
-
 // @f4 0x1429a07b0
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName''   bgstypeditem.h:57
 namespace f4m_1429a07c0 {

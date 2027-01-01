@@ -1030,16 +1030,6 @@ extern "C" uint8_t CheckNodeFilter_f(FUN_1403126d0_Object* rcx, void* rdx)
 }
 }   // namespace f4m_1403126d0
 
-// @f4 0x140313280
-// NiMax   nimath.inl:132
-namespace f4m_140313290 {
-// The larger of two floats (the second when they are equal or unordered).
-float NiMax(float a_first, float a_second)
-{
-	return a_first > a_second ? a_first : a_second;
-}
-}   // namespace f4m_140313290
-
 // @f4 0x1403132b0
 // BSEffectShaderData::QBaseFillAlpha   bseffectshaderdata.h:145
 namespace f4m_1403132c0 {

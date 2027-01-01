@@ -203,27 +203,6 @@ float GetTotalBuoyancy(const hknpBody& arBody)
 }
 }   // namespace f4m_14063b8a0
 
-// @f4 0x14063bae0
-// TESHavokUtilities::FindBodyIdRef   teshavokutilities.cpp:180
-namespace f4m_14063baf0 {
-// src: PC_PDB_2019 0x14063baf0
-void* bhkNPCollisionObject_Getbhk(void* world, const void* bodyId);
-void* TESObjectREFR_FindReferenceFor3D(void* obj);
-
-struct BodyId { uint32_t value; };
-struct BhkBody { uint8_t pad[0x10]; void* node; };
-struct Ref { uint32_t pad; };
-
-Ref* TESHavokUtilities_FindBodyIdRef(void* world, BodyId id)
-{
-    Ref* result = nullptr;
-    BhkBody* body = (BhkBody*)bhkNPCollisionObject_Getbhk(world, &id);
-    if (body)
-        result = (Ref*)TESObjectREFR_FindReferenceFor3D(body->node);
-    return result;
-}
-}   // namespace f4m_14063baf0
-
 // @f4 0x14063bbd0
 // TESHavokUtilities::NotifyReferenceOfDynamicMovement   teshavokutilities.cpp:689
 namespace f4m_14063bbe0 {

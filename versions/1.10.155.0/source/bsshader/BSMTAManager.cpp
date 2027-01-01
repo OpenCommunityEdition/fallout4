@@ -6,6 +6,10 @@
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
+#ifdef BETAVERSION
+#include "bsshader/bsshaderaccumulator.h"
+#include "bssystem/bsfixedstring.h"
+#endif
 
 namespace BSMTAManager { extern bool Enabled; }
 namespace BSMTAManager { extern __declspec(thread) JobData *pJobDataTLS; }
@@ -13,6 +17,10 @@ namespace BSGraphics { namespace Utility { void CalculateBoneMatrices(const BSGe
 namespace BSMTAManager { extern BSTArray<CalculateBoneMatricesTask, BSTArrayHeapAllocator> CalculateBoneMatricesTasksA; }
 
 namespace BSMTAManager {
+
+#ifdef BETAVERSION
+static BSFixedString JobNameC("MTA-Job");
+#endif
 
 RegisterObjectTask::RegisterObjectTask(BSGeometry *apGeometry, int aGroupingAlphas, BSBatchRenderer::GeometryGroup *apCurrentAlphaGroup,
                                        bool aAlphaGroupZPrePass) : pGeometry(apGeometry), GroupingAlphas(aGroupingAlphas),
@@ -65,6 +73,12 @@ void CalculateBoneMatrices() {
     for (unsigned int i = 0; i < CalculateBoneMatricesTasksA.QSize(); ++i)
         BSGraphics::Utility::CalculateBoneMatrices(*CalculateBoneMatricesTasksA[i].pGeometry);
 }
+
+#ifdef BETAVERSION
+BSShaderAccumulator::DebugStats &GetStats() {
+    return pJobDataTLS->Stats;
+}
+#endif
 
 bool HasSharedSkinInstance(const BSGeometry &arGeometry) {
     return arGeometry.QSkinInstance() && arGeometry.QSkinInstance()->GetRefCount() > 1;

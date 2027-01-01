@@ -179,48 +179,6 @@ bool FUN_14039abc0_Limit::TESImageSpaceModifier_IsExpired(float value) const
 }
 }   // namespace f4m_14039abc0
 
-// @f4 0x14039b230
-// TESImageSpaceModifier::InitializeData   tesimagespacemodifier.cpp:168
-namespace f4m_14039b240 {
-struct Float2_14039b240
-{
-    float x;
-    float y;
-};
-
-struct Self_14039b240
-{
-    uint8_t pad00[0x20];
-    uint8_t b20;
-    uint8_t pad21[3];
-    float f24;
-    uint8_t pad28[0xc0];
-    uint8_t bE8;
-    uint8_t padE9[3];
-    Float2_14039b240 pair;
-    uint8_t padF4[0xc];
-    uint8_t b100;
-    uint8_t b101;
-    uint16_t pad102;
-};
-
-// addr: 0x14039b240
-// src: reasoned; clears the state block and writes the default fields.
-void TESImageSpaceModifier_InitializeData(Self_14039b240* self)
-{
-    memset(&self->b20, 0, 0xfc);
-    Float2_14039b240 half;
-    half.x = 0.5f;
-    half.y = 0.5f;
-    self->b20 = 0;
-    self->f24 = 1.0f;
-    self->bE8 = 0;
-    self->b100 = 0;
-    self->b101 = 0;
-    self->pair = half;
-}
-}   // namespace f4m_14039b240
-
 // @f4 0x14039b2a0
 // TESImageSpaceModifier::ClearData   tesimagespacemodifier.cpp:193
 namespace f4m_14039b2b0 {
@@ -485,31 +443,6 @@ void* NiLinFloatKey_vector_deleting_destructor(void* apArg1, unsigned char apArg
     return apArg1;
 }
 }   // namespace f4m_14039bf20
-
-// @f4 0x14039c140
-// TESImageSpaceModifier::`scalar deleting destructor'
-namespace f4m_14039c150 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESImageSpaceModifier_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESImageSpaceModifier_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESImageSpaceModifier_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_14039c150
 
 // @f4 0x1429cb370
 // `dynamic initializer for 'TESImageSpaceModifier::sDefault''   tesimagespacemodifier.cpp:104

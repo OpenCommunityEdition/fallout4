@@ -6,6 +6,7 @@ struct __declspec(dllexport) BSFastNavmeshEdgeHandle;
 class __declspec(dllexport) BSPathingAvoidNode;
 struct __declspec(dllexport) CombatAutoSwapSpinlocks;
 class __declspec(dllexport) CombatBehaviorAOEAttack;
+class __declspec(dllexport) CombatBehaviorChargePast;
 class __declspec(dllexport) CombatBehaviorRepeat;
 class __declspec(dllexport) CombatBehaviorSequence;
 class __declspec(dllexport) CombatBehaviorSetBlackboardFlag;
@@ -74,12 +75,18 @@ class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) CombatAimController;
 class __declspec(dllexport) BSPathingActorAttributes;
+class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) CombatPathDestination;
+#ifdef BETAVERSION
+class __declspec(dllexport) CombatDebugText;
+#endif
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
@@ -118,6 +125,7 @@ class __declspec(dllexport) CombatPathDestination;
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/imovementstaticavoider.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementerror.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -165,6 +173,7 @@ class __declspec(dllexport) CombatPathDestination;
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatsharedpath.h"
 #include "game/ai/combat/combatsharedpath.inl"
+#include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combattargetmap.h"
 #include "game/ai/combat/combattargetselector.h"
 #include "game/ai/combat/combattunnelpath.h"
@@ -176,8 +185,10 @@ class __declspec(dllexport) CombatPathDestination;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/bgsactiondata.h"
 #include "shared/misc/handlemanager.h"
 #include "shared/tesforms/world/bgsloadedreferencecollection.h"
+#include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template <class Function, Function pFunction>
@@ -245,6 +256,8 @@ template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBeha
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorAnimate>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorAnimate, CombatAnimation::ANIM, int, bool>(CombatAnimation::ANIM const &, int const &, bool const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorBackoff>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorChargePast>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorChargePast, bool>(bool const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCircle>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorContextChargingMovement>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFallback>();
@@ -374,6 +387,7 @@ template unsigned int CombatEventUtilities::GetEventID<CombatMeleeAttackEvent co
 template unsigned int CombatEventUtilities::GetEventID<CombatNonSupportContactEvent const>();
 template CombatPathingGoalPolicyCharge * CombatNavmeshSearch::GetGoalPolicy<CombatPathingGoalPolicyCharge>();
 template CombatPathingGoalPolicyWithdraw * CombatNavmeshSearch::GetGoalPolicy<CombatPathingGoalPolicyWithdraw>();
+template IMovementQueryStaticAvoider * MovementControllerAI::GetInterface<IMovementQueryStaticAvoider>();
 template CombatBehaviorChildSelector<RandomChanceChildSelector> * CombatBehaviorStack::GetObjectA<CombatBehaviorChildSelector<RandomChanceChildSelector>>(unsigned int) const;
 template CombatBehaviorDynamicSelector<ConditionalChildSelector> * CombatBehaviorStack::GetObjectA<CombatBehaviorDynamicSelector<ConditionalChildSelector>>(unsigned int) const;
 template CombatBehaviorFallbackSelector<NextChildSelector> * CombatBehaviorStack::GetObjectA<CombatBehaviorFallbackSelector<NextChildSelector>>(unsigned int) const;
@@ -749,7 +763,9 @@ template CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPath
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CombatPathingRequestGeneric();
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>::CombatPathingSearchPolicyTunnel();
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw>::CombatPathingSearchPolicyTunnel();
+template CombatSharedPathT<CombatCoveredPath>::CombatSharedPathT(Actor *, CombatFlagsT<__int64>);
 template CombatSharedPathT<CombatCoveredPath>::CombatSharedPathT();
+template CombatSharedPathT<CombatPath>::CombatSharedPathT(Actor *, CombatFlagsT<__int64>);
 template CombatSharedPathT<CombatPath>::CombatSharedPathT();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextCloseMovement, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template CopyConstructNodeHelper<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::CopyConstructNodeHelper(AStarNodeHeap<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 512> &, CombatNavmeshSearchNode const &);
@@ -973,6 +989,8 @@ template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolic
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::~CombatPathingRequestGeneric();
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::~CombatPathingRequestGeneric();
 template CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>::~CombatPathingSearchPolicyTunnel();
+template CombatSharedPathT<CombatCoveredPath>::~CombatSharedPathT();
+template CombatSharedPathT<CombatPath>::~CombatSharedPathT();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextCloseMovement, CombatBehaviorContextBase>>::~CombatStaticBlackboardMemberArray();
 template IBSTCreator<CombatObjectBase>::~IBSTCreator();
 template NiPointer<CombatAimController>::~NiPointer();
@@ -1142,9 +1160,13 @@ template BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const 
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AStarNodeHeap<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 512>::AllocateNode(CombatNavmeshSearchNode const &);
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AStarNodeHeap<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 512>::AllocateNode();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
+template void CombatSharedPathT<CombatCoveredPath>::BeginPath();
+template void CombatSharedPathT<CombatPath>::BeginPath();
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>>::Build(CombatPath *);
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>>::Build(CombatPath *);
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::BuildNodePath();
+template void CombatSharedPathT<CombatCoveredPath>::BuildPartnerPath();
+template void CombatSharedPathT<CombatPath>::BuildPartnerPath();
 template bool AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathingRequestBuilder>::BuildPath(BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>) const;
 template bool AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathingRequestBuilder>::BuildPath(BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>) const;
 template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::BuildPath();
@@ -1214,6 +1236,10 @@ template CombatPathBuilder * CombatPathingRequestGeneric<CombatPathingGoalPolicy
 template CombatPathBuilder * CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CreateBuilder(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CreateNavmeshSearch();
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateNavmeshSearch();
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 template CombatPathingRequest * CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateRequest();
 template CombatPathingRequest * CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CreateRequest();
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::CreateRequest();
@@ -1259,6 +1285,7 @@ template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatB
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextChargingMovement, float (CombatBehaviorContextChargingMovement::*)()>>>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorFunc1<bool (*)(float), CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextChargingMovement, float (CombatBehaviorContextChargingMovement::*)() const>>>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject2<CombatBehaviorSetBlackboardFlag, CombatBlackboardFlag *, bool>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject2<CombatBehaviorWithdraw, CombatPath::SPEED, CombatPath::SPEED>::Enter(CombatBehaviorThread *) const;
@@ -1269,6 +1296,7 @@ template void CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<NextCh
 template void CombatBehaviorTreeNodeObject<CombatBehaviorAOEAttack>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorAdvance>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorBackoff>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorChargePast>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorCircle>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorFallback>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorFlipDynamicObject>::Enter(CombatBehaviorThread *) const;
@@ -1408,6 +1436,10 @@ template void * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPa
 template void * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::GetPathDestination(unsigned int);
 template void * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::GetPathDestination(unsigned int);
 template void * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::GetPathDestination(unsigned int);
+template bool CombatSharedPathT<CombatCoveredPath>::GetPathDestination(BSPathingLocation &) const;
+template bool CombatSharedPathT<CombatPath>::GetPathDestination(BSPathingLocation &) const;
+template bool CombatSharedPathT<CombatCoveredPath>::GetPathDistance(float &) const;
+template bool CombatSharedPathT<CombatPath>::GetPathDistance(float &) const;
 template void * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::GetPathRequest(unsigned int);
 template void * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::GetPathRequest(unsigned int);
 template void * CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::GetPathRequest(unsigned int);
@@ -1434,6 +1466,7 @@ template BSPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGene
 template BSPathingRequest * CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::GetPathingRequest() const;
 template BSPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::GetPathingRequest() const;
 template BSPathingRequest * CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::GetPathingRequest() const;
+template struct Emit<CombatPathingRequest * (*)(const BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge> * CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>>::GetRequest() const;
 template CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw> * CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>>::GetRequest() const;
 template CombatPathingRequest * CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::GetRequest() const;
@@ -1524,6 +1557,7 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAOEAttack>::LoadGam
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdvance>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAnimate>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBackoff>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChargePast>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircle>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallback>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlipDynamicObject>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
@@ -1539,6 +1573,8 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::LoadGame
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWithdraw>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>>::LoadGame(BGSLoadGameBuffer *);
 template void CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>>::LoadGame(BGSLoadGameBuffer *);
+template void CombatSharedPathT<CombatCoveredPath>::LoadGame(BGSLoadGameBuffer *);
+template void CombatSharedPathT<CombatPath>::LoadGame(BGSLoadGameBuffer *);
 template void BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::MoveToNode(BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node *, unsigned int, unsigned int);
@@ -1601,6 +1637,8 @@ template CombatNavmeshSearchNode const & AStarNode<CombatNavmeshSearchNode, BSFa
 template BSFastNavmeshEdgeHandle & AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::QParentLink();
 template BSFastNavmeshEdgeHandle const & AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::QParentLink() const;
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::QParentNode() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatSharedPathT<CombatCoveredPath>::QPartner() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatSharedPathT<CombatPath>::QPartner() const;
 template float CombatSharedPathT<CombatCoveredPath>::QPartnerSearchDistance() const;
 template float CombatSharedPathT<CombatPath>::QPartnerSearchDistance() const;
 template struct Emit<unsigned int (CombatBehaviorStack::ObjectPtr::*)() const, &CombatBehaviorStack::ObjectPtr::QPosition>;
@@ -1639,6 +1677,8 @@ template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPath
 template bool CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::QueueRequest();
 template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::QueueRequest();
 template bool CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::QueueRequest();
+template struct Emit<bool (*)(), &RandomBool>;
+template struct Emit<bool (*)(float), &RandomBoolChance>;
 template bool BSTFactoryManager<unsigned int, IBSTCreator<CombatObjectBase>, 512, ::BSTSingletonImplicit>::RegisterFactory(unsigned int const &, IBSTCreator<CombatObjectBase> const *);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::Rehash();
@@ -1671,6 +1711,8 @@ template void BSTObjectArena<AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdg
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::RemoveImpl(unsigned int const &);
 template void AStarQueue<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>::RemoveNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *);
 template void * BSTObjectArena<AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle>, BSTObjectArenaHeapAlloc, 512>::Reserve();
+template void CombatSharedPathT<CombatCoveredPath>::RetryPath();
+template void CombatSharedPathT<CombatPath>::RetryPath();
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::RoundUp(unsigned int);
 template void CombatBehaviorChildSelector<RandomChanceChildSelector>::SaveGame(BGSSaveFormBuffer *) const;
 template void CombatBehaviorDynamicSelector<ConditionalChildSelector>::SaveGame(BGSSaveFormBuffer *) const;
@@ -1705,6 +1747,8 @@ template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPath
 template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::SaveGame(BGSSaveGameBuffer *) const;
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::SaveGame(BGSSaveGameBuffer *) const;
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::SaveGame(BGSSaveGameBuffer *) const;
+template void CombatSharedPathT<CombatCoveredPath>::SaveGame(BGSSaveGameBuffer *) const;
+template void CombatSharedPathT<CombatPath>::SaveGame(BGSSaveGameBuffer *) const;
 template void BSTTuple<unsigned char, bool>::Set(BSTTuple<unsigned char, bool> const &);
 template void BSTTuple<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *>::Set(BSTTuple<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *> const &);
 template void CombatFlagsT<char>::Set(char, bool);
@@ -1718,6 +1762,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<Combat
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::SetAt(BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSmallArray<CombatDelegateBase, 2> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, BSTSmallArray<CombatDelegateBase, 2> *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::SetAtImpl(unsigned int const &, IBSTCreator<CombatObjectBase> const *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTTuple<unsigned char, bool>, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, BSTTuple<unsigned char, bool> const &);
@@ -1772,6 +1817,8 @@ template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPol
 template bool CombatPathRequest<CombatPathingRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>>::Start(CombatPath *);
 template void CombatSharedPathT<CombatCoveredPath>::Start();
 template void CombatSharedPathT<CombatPath>::Start();
+template bool CombatSharedPathT<CombatCoveredPath>::StartQueuedPath();
+template bool CombatSharedPathT<CombatPath>::StartQueuedPath();
 template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::StartRequest();
 template bool CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::StartRequest();
 template bool CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::StartRequest();
@@ -1811,6 +1858,8 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSideswipe>::Update(
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSprintAway>::Update(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::Update(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorWithdraw>::Update(CombatBehaviorThread *) const;
+template void CombatSharedPathT<CombatCoveredPath>::Update();
+template void CombatSharedPathT<CombatPath>::Update();
 template void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextChargingMovement>::UpdateContext(CombatBehaviorThread *, CombatBehaviorContextBase *) const;
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::UpdateDestination();
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::UpdateDestination();
@@ -1820,6 +1869,12 @@ template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPath
 template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::UpdateDestination();
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::UpdateDestination();
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::UpdateDestination();
+template void CombatSharedPathT<CombatCoveredPath>::UpdatePartner();
+template void CombatSharedPathT<CombatPath>::UpdatePartner();
+template void CombatSharedPathT<CombatCoveredPath>::UpdatePartnerSearch();
+template void CombatSharedPathT<CombatPath>::UpdatePartnerSearch();
+template void CombatSharedPathT<CombatCoveredPath>::UpdatePath();
+template void CombatSharedPathT<CombatPath>::UpdatePath();
 template void CombatSharedPathT<CombatCoveredPath>::UpdateQueuedPath();
 template void CombatSharedPathT<CombatPath>::UpdateQueuedPath();
 template bool CombatBehaviorChildSelector<ConditionalChildSelector>::Validate(CombatBehaviorTreeNode const *);
@@ -1861,6 +1916,10 @@ template BSTArrayConstIterator<BSFastNavmeshTriLocation> BSTArray<BSFastNavmeshT
 template BSTArrayIterator<CombatDelegateBase> BSTArray<CombatDelegateBase, BSTSmallArrayHeapAllocator<48>>::end();
 template BSTArrayConstIterator<CombatMathUtilities::GenericShape> BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>::end() const;
 template BSTArrayIterator<CombatProblematicTargets::Target> BSTArray<CombatProblematicTargets::Target, BSTArrayHeapAllocator>::end();
+template struct Emit<void (CombatState::*)(const BGSWorldLocation &, float), &CombatState::AddUnreachableTarget>;
+template struct Emit<void (CombatState::*)(Actor *, const BGSWorldLocation &, float), &CombatState::AddUnreachableTarget>;
+template struct Emit<bool (CombatState::*)(Actor *) const, &CombatState::IsTargetUnreachable>;
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetKnown>;
 
 #ifdef BETAVERSION
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::GetAt<IBSTCreator<CombatObjectBase> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<CombatObjectBase> const *&) const;
@@ -1876,11 +1935,9 @@ template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNav
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::AddGoalNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> &, NiPoint3 const &, unsigned short);
 template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::AddNode(unsigned __int64, CombatNavmeshSearchNode const &, float, float);
 template void AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::BuildPathStart();
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyCharge>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyWithdraw>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template void CombatBehaviorDynamicSelector<ConditionalChildSelector>::DisplayDebugText(CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChanceChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicSelector<ConditionalChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<NextChildSelector>>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAOEAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdvance>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
@@ -1899,6 +1956,8 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSetBlackboardFlag>:
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSideswipe>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSprintAway>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorSurround>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
+template void CombatSharedPathT<CombatCoveredPath>::DisplayDebugText(CombatDebugText const &) const;
+template void CombatSharedPathT<CombatPath>::DisplayDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::DisplayDestinationDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::DisplayDestinationDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::DisplayDestinationDebugText(CombatDebugText const &) const;
@@ -1916,8 +1975,6 @@ template void CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPath
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>, CombatPathDestinationActor>::DisplayRequestDebugText(CombatDebugText const &) const;
 template void CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>, CombatPathDestinationLocation>::DisplayRequestDebugText(CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorDynamicSelector<ConditionalChildSelector>, float>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject1<CombatBehaviorChargePast, bool>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject<CombatBehaviorChargePast>::Enter(CombatBehaviorThread *) const;
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<CombatObjectBase> const *>>>::GetAt(unsigned int const &, IBSTCreator<CombatObjectBase> const *&) const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::GetAt(BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::GetAtImpl(unsigned int const &, IBSTCreator<CombatObjectBase> const *&) const;
@@ -1925,6 +1982,15 @@ template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyCharge, Co
 template char const * CombatPathRequestGeneric<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::GetRequestType();
 template BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<CombatObjectBase> const *, 512, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage>>, 512>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<CombatObjectBase> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDynamicSelector<ConditionalChildSelector>>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorChargePast>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template bool BSTBTreePolicy<unsigned __int64, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *, AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> *const &);
+template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyCharge, CombatPathingSearchPolicyCharge>::Search();
+template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyWithdraw, CombatPathingSearchPolicyWithdraw>::Search();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, float a0, float a1) { ::new (p) CombatUtilities::CheckDistanceProxy(a0, a1); }
+void EmitCall2(void *p, int a0) { ::new (p) ActionInput::Data(a0); }
+void EmitCall3(void *p, const CombatBehaviorStack * a0, unsigned int a1) { ::new (p) CombatBehaviorStack::ObjectPtr(a0, a1); }
+void EmitCall4(void *p, CombatBehaviorThread * a0, unsigned int a1) { ::new (p) CombatBehaviorThread::ObjectPtr(a0, a1); }
+void EmitCall5(void *p) { ::new (p) CombatBehaviorThread::ObjectPtr(); }
+#pragma inline_depth()

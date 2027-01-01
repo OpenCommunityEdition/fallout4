@@ -333,13 +333,3 @@ NiColorA AnimateValueT_f(const float* apKeyTimes, const NiColorA* apKeyValues, u
 	return kResult;
 }
 }   // namespace f4m_140312b10
-
-// @f4 0x140313290
-// NiMin   nimath.inl:127
-namespace f4m_1403132a0 {
-// The smaller of two floats.
-float NiMin(float a, float b)
-{
-    return a < b ? a : b;
-}
-}   // namespace f4m_1403132a0

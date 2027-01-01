@@ -12,6 +12,7 @@ class __declspec(dllexport) hkbGeneratorSyncInfo;
 class __declspec(dllexport) hkStringBuf;
 class __declspec(dllexport) hkbTransitionEffect;
 
+#include <new>
 #include "havok/behavior/behavior/statemachine/hkbstatelistener.h"
 #include "havok/behavior/behavior/utils/hkbcustomidselector.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -267,3 +268,10 @@ template struct Emit<hkbStateMachine::TransitionInfoArray * (hkbStateMachine::St
 template hkbStateMachine * hkPointerMap<unsigned short, hkbStateMachine *, hkContainerHeapAllocator>::getWithDefault(unsigned short, hkbStateMachine *) const;
 template unsigned int hkPointerMap<int, bool, hkContainerHeapAllocator>::insert(int, bool);
 template hkBool hkLocalArray<hkbStateMachine::ProspectiveTransitionInfo>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkbStateMachine::DelayedTransitionInfo(); }
+void EmitCall2(void *p) { ::new (p) hkbStateMachine::EventPropertyArray(); }
+void EmitCall3(void *p) { ::new (p) hkbStateMachine::ActiveTransitionInfo(); }
+#pragma inline_depth()

@@ -396,3 +396,8 @@ template hkcdPlanarGeometry::VertexStorage * hkRefPtr<hkcdPlanarGeometry::Vertex
 template unsigned int hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::value() const;
 template unsigned int hkHandle<unsigned int, 0, hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>::valueUnchecked() const;
 template unsigned int hkHandle<unsigned int, 536870911, hkcdPlanarGeometryPolygonCollection::VertexIdDiscriminant>::valueUnchecked() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkcdPlanarGeometry::VertexStorage *p) { p->hkcdPlanarGeometry::VertexStorage::~VertexStorage(); }
+#pragma inline_depth()

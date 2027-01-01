@@ -6,31 +6,6 @@
 #include <new>
 #include "Setting.h"
 
-// @f4 0x142562410
-// BSPathingSearchParameters::BSPathingSearchParameters   bspathingsearchparameters.cpp:39
-namespace f4m_142562420 {
-// The two floats and the word below come from shared game data; the trailing
-// word is a fixed discriminator value of eight.
-extern float DAT_1438ad448;
-extern float DAT_1438ad460;
-extern uint16_t DAT_1438ad430;
-
-struct InitRecord {
-    float first;
-    float second;
-    uint16_t tag;
-    uint16_t discriminator;
-};
-
-InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
-    record->first = DAT_1438ad448;
-    record->second = DAT_1438ad460;
-    record->tag = DAT_1438ad430;
-    record->discriminator = 8;
-    return record;
-}
-}   // namespace f4m_142562420
-
 // @f4 0x142562450
 // BSPathingSearchParameters::Write   bspathingsearchparameters.cpp:45
 namespace f4m_142562460 {

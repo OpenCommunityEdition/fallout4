@@ -88,7 +88,6 @@
 "?GetElement@VertexFormat@Render@Scaleform@f4m_14232bee0@@QEBAPEBUVertexElement@234@II@Z": "?GetElement@VertexFormat@Render@Scaleform@@QEBAPEBUVertexElement@23@II@Z",
 "?GetHashValue@PrimitiveFill@Render@Scaleform@f4m_14232d030@@QEBA_KXZ": "?GetHashValue@PrimitiveFill@Render@Scaleform@@QEBA_KXZ",
 "?HasUsage@VertexFormat@Render@Scaleform@f4m_14232bee0@@QEBA_NW4VertexElementType@234@@Z": "?HasUsage@VertexFormat@Render@Scaleform@@QEBA_NW4VertexElementType@23@@Z",
-"?HasUsage@VertexFormat@Render@Scaleform@f4m_14232d280@@QEBA_NW4VertexElementType@234@@Z": "?HasUsage@VertexFormat@Render@Scaleform@@QEBA_NW4VertexElementType@23@@Z",
 "?MatrixPoolImpl_DataHeader_Release@f4m_14232ae90@@YAXPEAUStringData@1@@Z": "?Release@DataHeader@MatrixPoolImpl@Render@Scaleform@@QEAAXXZ",
 "?MatrixPoolImpl_DataHeader_Release@f4m_14232d770@@YAE_J@Z": "?Release@DataHeader@MatrixPoolImpl@Render@Scaleform@@QEAAXXZ",
 "?MatrixPoolImpl_HMatrix_NullHandle@MatrixPoolImpl@Render@Scaleform@f4m_14232de40@@3UHandle@1234@A": "?NullHandle@HMatrix@MatrixPoolImpl@Render@Scaleform@@0UEntryHandle@234@A",

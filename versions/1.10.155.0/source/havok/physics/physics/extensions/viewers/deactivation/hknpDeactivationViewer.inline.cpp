@@ -1,5 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpDeactivationViewer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hknpDeactivationViewer;
+
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"

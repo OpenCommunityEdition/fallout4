@@ -2,17 +2,33 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsscraparray.h"
+#include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
 #include "bscore/bstsmallarray.h"
+#include "bscore/bstsmallindexscattertable.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/iomanager.h"
+#include "bsmenu/ui.h"
 #include "bssystem/bsjobs.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
+#include "game/ai/playercharacter.h"
+#include "game/ai/processlists.h"
+#include "game/dialogue/dialogueitem.h"
+#include "game/misc/calendar.h"
+#include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "havok/common/serialize/copier/hkdeepcopier.local.h"
 #include "shared/ai/tescondition.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgsdynamicpersistencemanager.h"
@@ -20,24 +36,43 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
 #include "shared/radiant_story/bgsstorymanagertreevisitor.h"
+#include "shared/radiant_story/bgsstoryteller.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsdialoguebranch.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/character/bgsquestinstancetext.h"
+#include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/character/bgsrefalias.h"
 #include "shared/tesforms/character/bgsrefcollectionalias.h"
 #include "shared/tesforms/character/bgsscene.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/character/tesquest.local.h"
+#include "shared/tesforms/character/tesqueststage.h"
 #include "shared/tesforms/character/testopic.h"
+#include "shared/tesforms/character/testopicinfo.h"
 #include "shared/tesforms/gameplay/tesglobal.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
+#include "bsmain/xinisetting.h"
+#endif
 
+namespace TESAudio { bool QRadioCategoryPaused(); }
+namespace QuestStatus { namespace { BSTEventSource<QuestStatus::Event> &QEventSource(); } }
+extern BGSSaveLoadGame *pSaveLoadGame;
+extern BSPointerHandle<Actor> hPlayer;
 namespace { void UpdateQuestJob(void *); }
 namespace QuestStatus { namespace { BSTEventSource<Event> &QEventSource(); } }
 namespace TESQuestEvent { namespace { BSTEventSource<Event> &QEventSource(); } }
 extern IOManager *pIOManager;
 int BSsprintf(char *, unsigned __int64, const char *, ...);
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bQuestSWFLog("bQuestSWFLog:Interface", false);
+#endif
 
 namespace QuestStatus {
 
@@ -47,6 +82,13 @@ void RegisterSink(BSTEventSink<Event> *apSink) {
 
 void UnregisterSink(BSTEventSink<Event> *apSink) {
     QEventSource().UnregisterSink(apSink);
+}
+
+void NotifyOfQuestStatus(const TESQuest *apQuest, Status aeStatus) {
+    if (!apQuest)
+        return;
+    Event kEvent(apQuest, aeStatus);
+    QEventSource().Notify(kEvent);
 }
 
 }  // namespace QuestStatus
@@ -65,9 +107,48 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 SettingT<GameSettingCollection> sInvalidTagString("sInvalidTagString", "[...]");
 
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bWarnOnFillAliasFailure_G("bWarnOnFillAliasFailure:General", false);
+
+SettingT<INISettingCollection> bTrackAliasReservation_G("bTrackAliasReservation:General", false);
+
+SettingT<INISettingCollection> bShowEventHandlingOutput("bShowEventHandlingOutput:General", false);
+#endif
+
+const QUEST_DATA &QUEST_DATA::operator=(const QUEST_DATA_PERSIST &arThat) {
+    usFlags = arThat.usFlags;
+    ucPriority = arThat.ucPriority;
+    fQuestDelayTime = arThat.fQuestDelayTime;
+    ucQuestType = arThat.eQuestType;
+    return *this;
+}
+
 void TESQuest::KillSDM() {
     delete pPlayerDefaultAlias;
     pPlayerDefaultAlias = 0;
+}
+
+unsigned int TESQuest::GetAliasIndex(unsigned int auiAliasID) const {
+    unsigned int uiresult = 0xFFFFFFFF;
+    if (auiAliasID != 0xFFFFFFFF) {
+        unsigned int uichain = AliasesTable.GetFirst(auiAliasID);
+        if (BSTSmallIndexScatterTableUtil::QValidIndex(uichain)) {
+            if ((&pAliasesA.GetFirst())[uichain >> 16]->QID() == auiAliasID) {
+                uiresult = uichain >> 16;
+            } else if (BSTSmallIndexScatterTableUtil::QValidNext(uichain)) {
+                do {
+                    uichain = AliasesTable.GetNext(uichain);
+                    if ((&pAliasesA.GetFirst())[uichain >> 16]->QID() == auiAliasID)
+                        uiresult = uichain >> 16;
+                } while (uiresult == 0xFFFFFFFF && BSTSmallIndexScatterTableUtil::QValidNext(uichain));
+            }
+        }
+    }
+    return uiresult;
+}
+
+BSPointerHandle<TESObjectREFR> TESQuest::GetAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex) const {
+    return hAliasedHandlesA[auiAliasIndex].QSize() > auiIndex ? hAliasedHandlesA[auiAliasIndex][auiIndex] : BSUntypedPointerHandle<21, 5>::hNull;
 }
 
 void TESQuest::RemoveAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex) {
@@ -75,9 +156,28 @@ void TESQuest::RemoveAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIn
     --uiTotalRefsAliased;
 }
 
+bool TESQuest::RemoveAliasedRefAtIfExist(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR> ahRef) {
+    BSTSmallArray<BSPointerHandle<TESObjectREFR>, 1> *pArray = &hAliasedHandlesA.GetFirst();
+    bool bresult = RemoveFirstEqual<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<>>, BSTSmallArrayHeapAllocator<4>,
+        BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<>>>(pArray[auiAliasIndex], ahRef);
+    uiTotalRefsAliased -= bresult;
+    return bresult;
+}
+
 void TESQuest::AddAliasedRefAt(unsigned int auiAliasIndex, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ahRef) {
     hAliasedHandlesA[auiAliasIndex].Add(ahRef);
     ++uiTotalRefsAliased;
+}
+
+void TESQuest::ReplaceAliasedRefAt(unsigned int auiAliasIndex, unsigned int auiIndex, BSPointerHandle<TESObjectREFR> ahRef) {
+    hAliasedHandlesA[auiAliasIndex][auiIndex] = ahRef;
+}
+
+void TESQuest::InitSearchTables() {
+    StageTable.InitFrom(m_listStages, m_listStages.QSize());
+    ObjectiveTable.InitFrom(m_listObjectives, m_listObjectives.QSize());
+    AliasesTable.InitFrom(pAliasesA, pAliasesA.QSize());
+    hAliasedHandlesA.SetSize(pAliasesA.QSize());
 }
 
 BGSBaseAlias *TESQuest::GetAlias(unsigned int aiAliasID) const {
@@ -115,10 +215,79 @@ BSContainer::ForEachResult FindUnloadedDataForSpecialRefVisitor::operator()(cons
     return BSContainer::Continue;
 }
 
+void TESQuest::ClearAliasFromRef(const BGSRefAlias &arAlias, TESObjectREFR &arRef) {
+    BGSScene *pscene = arRef.GetCurrentScene();
+    if (pscene && pscene->QParentQuest() == this && pscene->GetReferencesSceneID(&arRef) == arAlias.QID())
+        arRef.SetCurrentScene(nullptr);
+
+    BSPointerHandle<TESObjectREFR> href = arRef.GetHandle();
+    arAlias.RemoveFromRef(href);
+    if (arAlias.QReservesForm()) {
+        unsigned int uicount = 0;
+        if (ReservedFormMap.GetAt(arRef.GetFormID(), uicount) && uicount) {
+            --uicount;
+            if (uicount)
+                ReservedFormMap.SetAt(arRef.GetFormID(), uicount);
+            else
+                ReservedFormMap.Remove(arRef.GetFormID());
+        } else {
+            BSWARNING(WARN_QUESTS, "Alias '%s' (%u) on quest '%s' (%08X) is clearing form '%s' (%08X). FORCED", arAlias.QName(),
+                      arAlias.QID(), GetFormEditorID(), GetFormID(), arRef.GetFormEditorID(), arRef.GetFormID());
+        }
+    }
+
+    bool bfound = false;
+    ForEachAliasedRef([&bfound, href, &arAlias](unsigned int auiID, BSPointerHandle<TESObjectREFR> ahRef) -> BSContainer::ForEachResult {
+        if (auiID != arAlias.QID())
+            bfound = href == ahRef;
+        return bfound ? BSContainer::Stop : BSContainer::Continue;
+    });
+    if (!bfound) {
+        unsigned int uiindex = Find(PromotedRefsArray, href);
+        if (uiindex != 0xFFFFFFFF)
+            PromotedRefsArray.Remove(uiindex);
+        BGSDynamicPersistenceManager::QInstance().DemoteReference(&arRef, this, false);
+    }
+}
+
 unsigned int TESQuest::GetRefCollectionCount(const BGSRefCollectionAlias &arAlias) {
     BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autoLock(AliasAccessLock);
     unsigned int uiAliasIndex = GetAliasIndex(arAlias);
     return uiAliasIndex == 0xFFFFFFFF ? 0 : hAliasedHandlesA[uiAliasIndex].QSize();
+}
+
+bool TESQuest::CanLocBeAlias(BGSLocation *apLoc, bool abAllowReserved, bool abAllowCleared) {
+    if (apLoc) {
+        if ((!abAllowReserved && IsFormReserved(apLoc->GetFormID())) || (!abAllowCleared
+            && apLoc->CheckLocationCleared(Calendar::QInstance().GetHoursPassed(), false)))
+            return false;
+    }
+    return true;
+}
+
+bool TESQuest::CheckIsRefAlreadyAliased(unsigned int auiFormID) const {
+    bool bretval = false;
+    ForEachAliasedRef([&bretval, auiFormID](unsigned int, BSPointerHandle<TESObjectREFR> ahRef) -> BSContainer::ForEachResult {
+        BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spref(ahRef);
+        if (spref && spref->GetFormID() == auiFormID)
+            bretval = true;
+        return bretval ? BSContainer::Stop : BSContainer::Continue;
+    });
+    return bretval;
+}
+
+bool TESQuest::CheckIsLocAlreadyAliased(BGSLocation *apLoc) const {
+    bool bretval = false;
+    BSTHashMap<unsigned int, BGSLocation *>::ConstIterator iter = pAliasedLocMap.begin();
+    BSTHashMap<unsigned int, BGSLocation *>::ConstIterator end = pAliasedLocMap.end();
+    while (iter != end && !bretval) {
+        BGSLocation *ploc = nullptr;
+        pAliasedLocMap.GetValue(iter, ploc);
+        ++iter;
+        if (ploc && ploc == apLoc)
+            bretval = true;
+    }
+    return bretval;
 }
 
 BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > TESQuest::GetAliasTestCharacterHandle() {
@@ -144,6 +313,11 @@ void TESQuest::DestroyAliasTestCharacter() {
 namespace {
 
 UNLOADED_NPC_DATA::UNLOADED_NPC_DATA() : uiRefFormID(0), pNPC(0), pLocation(0), pEditorLoc(0) {}
+
+FindUnloadedSpecialRefsForRefTypeVisitor::FindUnloadedSpecialRefsForRefTypeVisitor(BSTArray<SpecialRefData> *apOutDataArray,
+                                                                                   BGSRefAlias *apAlias)
+    : pGoodDataArray(apOutDataArray), pRefType(apAlias->QForcedRefType()), pAlias(apAlias), bAllowDead(apAlias->QAllowDead()),
+      bAllowDisabled(apAlias->QAllowDisabled()), bAllowReserved(apAlias->QAllowReserved()), bAllowDestroyed(apAlias->QAllowDestroyed()) {}
 
 BSContainer::ForEachResult FindUnloadedSpecialRefsForRefTypeVisitor::operator()(const SpecialRefData &aData) {
     if (aData.pType == pRefType && TESQuest::CanRefBeAlias(aData, bAllowDead, bAllowDisabled, bAllowReserved, bAllowDestroyed))
@@ -206,11 +380,64 @@ void CheckRefAgainstConditionsFunc::SetOutputArray(BSTArray<BSPointerHandle<TESO
     pGoodDataArray = apOutArray;
 }
 
+FindUnloadedUniqueActorForAliasVisitor::FindUnloadedUniqueActorForAliasVisitor(UNLOADED_NPC_DATA *apOutData, BGSRefAlias *apAlias)
+    : pOutData(apOutData), pAlias(apAlias), bFound(false) {}
+
 bool FindUnloadedUniqueActorForAliasVisitor::QFound() const {
     return bFound;
 }
 
+LocationUnloadedUniqueActorFunctor::LocationUnloadedUniqueActorFunctor(FindUnloadedUniqueActorForAliasVisitor &arFunc)
+    : rFunc(arFunc), pLoc(nullptr) {}
+
+CheckUnloadedRefsFunctor::CheckUnloadedRefsFunctor(FindRefConditionalStateData &arStateData, BGSRefAlias *apAlias, const TESQuest *apQuest,
+                                                   PeriodicUpdateTimer *apTimer)
+    : rStateData(arStateData), pAlias(apAlias), pQuest(apQuest), pTimer(apTimer) {}
+
 }  // namespace
+
+unsigned int TESQuest::GetFormIDAliasID(unsigned int aiFormID) const {
+    unsigned int uiresult = 0xFFFFFFFF;
+    TESForm *pform = TESForm::GetFormByNumericID(aiFormID);
+    if (pform && (pform->GetFormType() == REFR_ID || pform->GetFormType() == ACHR_ID)) {
+        BSPointerHandle<TESObjectREFR> hfind = static_cast<TESObjectREFR *>(pform)->GetHandle();
+        ForEachAliasedRef([&uiresult, &hfind](unsigned int auiID, BSPointerHandle<TESObjectREFR> ahRef) -> BSContainer::ForEachResult {
+            if (ahRef == hfind) {
+                uiresult = auiID;
+                return BSContainer::Stop;
+            }
+            return BSContainer::Continue;
+        });
+    }
+    return uiresult;
+}
+
+void TESQuest::AddObjectiveSorted(BGSQuestObjective *apObjective) {
+    SortedInsert(m_listObjectives, apObjective, [](const BGSQuestObjective *apLhs, const BGSQuestObjective *apRhs) -> int {
+        int ireturn = 0;
+        if (apLhs && apRhs) {
+            if (apLhs->QIndex() < apRhs->QIndex())
+                ireturn = -1;
+            else if (apLhs->QIndex() > apRhs->QIndex())
+                ireturn = 1;
+        }
+        return ireturn;
+    });
+    apObjective->SetOwner(this);
+}
+
+void TESQuest::SetAllObjectivesComplete() {
+    BGSQuestObjective **object = m_listObjectives.QEmpty() ? 0 : &m_listObjectives.GetFirst();
+    for (void *last = m_listObjectives.QEmpty() ? 0 : &(&m_listObjectives.GetFirst())[m_listObjectives.QSize()]; object != last; ++object)
+        (*object)->SetState(static_cast<QUEST_OBJECTIVE_STATE>((*object)->GetDisplayed() ? 3 : 2));
+}
+
+void TESQuest::AddScene(BGSScene *apScene) {
+    AutoMemContext tempMemContext(MC_GAME_QUESTS, false, __FILE__, __LINE__);
+    apScene->SetParentQuest(this);
+    AddUnique(ScenesA, *reinterpret_cast<BGSScene *const *>(&apScene));
+    data.usFlags |= 32768;
+}
 
 void TESQuest::SetEnabled(bool abEnabled) {
     if (abEnabled)
@@ -234,6 +461,20 @@ void TESQuest::SetStoryManagerConditions(TESCondition *apCond) {
         StoryManagerConditions.ClearAllConditionItems();
 }
 
+#ifdef BETAVERSION
+void AliasFollowingDependencyWarn(BGSBaseAlias *apAlias, BGSBaseAlias *apDependentAlias) {
+    const char *pString = apAlias->QName().QString();
+    const char *pValue = pString ? pString : "UNNAMED";
+    if (apDependentAlias) {
+        const char *pString2 = apDependentAlias->QName().QString();
+        BSWARNING(WARN_QUESTS, "Alias '%s' %u uses non-preceding alias '%s' %u. This alias cannot be filled.", pValue, apAlias->QID(),
+            pString2 ? pString2 : "UNNAMED", apDependentAlias->QID());
+    } else {
+        BSWARNING(WARN_QUESTS, "Alias '%s' %u uses non-preceding UNKNOWN alias. This alias cannot be filled.", pValue, apAlias->QID());
+    }
+}
+#endif
+
 namespace {
 
 OLD_QUEST_DATA::OLD_QUEST_DATA() : ucFlags(0), ucPriority(0), fQuestDelayTime(0.0f), eQuestType(QTYPE_NONE) {}
@@ -247,6 +488,31 @@ void TESQuest::AddQuestUpdateJob(BSJobs::JobList &arJobList) {
 void TESQuest::UpdateQuest() {
     StartOrEndScenes();
     RunActiveScenes();
+}
+
+bool TESQuest::IsStageDone(unsigned short ausIndex) {
+    unsigned int uichain = StageTable.GetFirst(ausIndex);
+    if (BSTSmallIndexScatterTableUtil::QValidIndex(uichain)) {
+        TESQuestStage **objects = &m_listStages.GetFirst();
+        bool bfound = objects[uichain >> 16]->GetIndex() == ausIndex;
+        while (!bfound && BSTSmallIndexScatterTableUtil::QValidNext(uichain)) {
+            uichain = StageTable.GetNext(uichain);
+            bfound = objects[uichain >> 16]->GetIndex() == ausIndex;
+        }
+        if (bfound && objects[uichain >> 16]->GetDone())
+            return true;
+    }
+    return false;
+}
+
+void TESQuest::FindCurrentStage() {
+    unsigned short usstage = 0;
+    for (TESQuestStage *pstage : m_listStages) {
+        if (pstage->GetDone() && pstage->GetIndex() > usstage)
+            usstage = pstage->GetIndex();
+    }
+    if (usstage > usCurrentStage)
+        usCurrentStage = usstage;
 }
 
 unsigned int TESQuest::GetCurrentStage() {
@@ -269,7 +535,76 @@ TESFile *TESQuest::GetRevertFile() const {
 
 namespace {
 
+int QuestSorter::operator()(const TESQuest *apQuest1, const TESQuest *apQuest2) const {
+    int iret = 0;
+    if (apQuest1->GetFormID() > apQuest2->GetFormID())
+        iret = 1;
+    else if (apQuest2->GetFormID() > apQuest1->GetFormID())
+        iret = -1;
+    return iret;
+}
+
+}  // namespace
+
+void TESQuest::FreeAllChildData(bool abForce) {
+    if (abForce || (QHasDialogueData() && (!GetStartsEnabled() || QWantDormant()))) {
+        ForEachTopicInfo([](TESTopicInfo *apInfo) -> BSContainer::ForEachResult {
+            pSaveLoadGame->UnloadForm(apInfo, false);
+            return BSContainer::Continue;
+        });
+        ForEachScene([](BGSScene *apScene) -> BSContainer::ForEachResult {
+            pSaveLoadGame->UnloadForm(apScene, false);
+            return BSContainer::Continue;
+        });
+        SetHasDialogueData(false);
+
+        if (!abForce) {
+            for (BGSScene *pscene : ScenesA) {
+                if (pscene)
+                    pscene->SetSceneActive(false);
+            }
+        }
+
+        ForEachTopicArray(ClearArraysFunctor());
+        for (unsigned int i = 0; i < BRANCHED_DIALOGUE_TYPE_COUNT; ++i)
+            BranchedDialogueA[i].Clear();
+
+        ScenesA.ConditionalRemove([this](BGSScene *apScene, bool &abRemove) -> BSContainer::ForEachResult {
+            if (apScene && apScene->QTemplateScene()) {
+                TESDataHandler::QInstance().ReleaseForm(apScene);
+                apScene->SetParentQuest(nullptr);
+                if (pPlayer && pPlayer->QOnlyGetAllowDialogueCameraScene() == apScene)
+                    pPlayer->SetSceneAllowsDialogueCamera(nullptr);
+                delete apScene;
+                abRemove = true;
+            }
+            return BSContainer::Continue;
+        }, true);
+        for (BGSScene *pscene : ScenesA) {
+            if (pscene) {
+                if (pPlayer && pPlayer->QOnlyGetAllowDialogueCameraScene() == pscene)
+                    pPlayer->SetSceneAllowsDialogueCamera(nullptr);
+                TESDataHandler::QInstance().ReleaseForm(pscene);
+                pscene->SetParentQuest(nullptr);
+                delete pscene;
+            }
+        }
+        ScenesA.Clear(true);
+    }
+}
+
+namespace {
+
 ActorDialogueChecker::ActorDialogueChecker(TESQuest *apQuest) : pTestQuest(apQuest), bSafe(true) {}
+
+BSContainer::ForEachResult ActorDialogueChecker::operator()(BSPointerHandle<Actor> ahActor) {
+    BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > spactor(ahActor);
+    if (spactor) {
+        DialogueItem *presp = spactor->GetCurrentAIProcess() ? spactor->GetCurrentAIProcess()->GetGreetingInfo() : nullptr;
+        bSafe = !(presp && presp->GetInfo() && presp->GetQuest() == pTestQuest);
+    }
+    return bSafe ? BSContainer::Continue : BSContainer::Stop;
+}
 
 bool ActorDialogueChecker::QSafe() const {
     return bSafe;
@@ -288,21 +623,93 @@ BGSStoryManagerTreeVisitor::VisitControl TESQuest::AcceptVisitor(BGSStoryManager
     return aVisitor.VisitQuest(*this);
 }
 
+BSContainer::ForEachResult TESQuest::ContainsDialogueOfSubtypeFunctor::operator()(TESTopic *apTopic) {
+    if (!pBranch || apTopic->QOwnerBranch() == pBranch) {
+        if (apTopic->QDialogueSubtype() == eSubtype)
+            pResult = apTopic;
+    }
+    return pResult ? BSContainer::Stop : BSContainer::Continue;
+}
+
 namespace {
 
-ContainsKeywordDialogueFunctor::ContainsKeywordDialogueFunctor(BGSKeyword *apKeyword, BGSDialogueBranch *apBranch) : pResult(0),
-                                                               pKeyword(apKeyword), pBranch(apBranch) {}
+ContainsKeywordDialogueFunctor::ContainsKeywordDialogueFunctor(BGSKeyword *apKeyword, BGSDialogueBranch *apBranch)
+    : pResult(nullptr), pKeyword(apKeyword), pBranch(apBranch) {}
+
+BSContainer::ForEachResult ContainsKeywordDialogueFunctor::operator()(TESTopic *apTopic) {
+    if (!pBranch || apTopic->QOwnerBranch() == pBranch) {
+        switch (apTopic->QDialogueSubtype()) {
+        case DST_PLAYERDIALOGUE_PLAYER_RUMOR:
+            if (!pKeyword)
+                pResult = apTopic;
+            break;
+        case DST_PLAYERDIALOGUE_CUSTOM:
+            if (pKeyword == apTopic->QSubtypeKeyword())
+                pResult = apTopic;
+            break;
+        }
+    }
+    return pResult ? BSContainer::Stop : BSContainer::Continue;
+}
 
 }  // namespace
+
+TESTopic *TESQuest::GetContainsKeywordDialogue(BGSKeyword *apKeyword, BGSDialogueBranch *apBranch) {
+    ContainsKeywordDialogueFunctor ckdf(apKeyword, apBranch);
+    ForEachTopicArray(ForEachTopicFunctor<ContainsKeywordDialogueFunctor>(ckdf));
+    return ckdf.pResult;
+}
+
+BSContainer::ForEachResult TESQuest::HasHellosFunctor::operator()(TESTopic *apTopic) {
+    if (apTopic->QDialogueSubtype() == DST_MISC_HELLO)
+        bHello = true;
+    return BSContainer::Continue;
+}
+
+BSContainer::ForEachResult TESQuest::HasGreetingsFunctor::operator()(TESTopic *apTopic) {
+    if (apTopic->QDialogueSubtype() == DST_MISC_GREETING)
+        bGreeting = true;
+    return BSContainer::Continue;
+}
 
 BSContainer::ForEachResult TESQuest::ClearAllSaidOnceInfosFunctor::operator()(TESTopic *apTopic) {
     apTopic->ClearSaidOnceInfos();
     return BSContainer::Continue;
 }
 
+void TESQuest::RunActiveScenes() {
+    BGSScene **pData = ScenesA.QEmpty() ? 0 : &ScenesA.GetFirst();
+    void *pOtherData = ScenesA.QEmpty() ? 0 : &(&ScenesA.GetFirst())[ScenesA.QSize()];
+    for (; pData != pOtherData; ++pData) {
+        BGSScene *scene = *pData;
+        if (scene && scene->QSceneActive() && (!UI::QInstance().QMenuMode() || (scene->QBroadCastScene()
+            && !TESAudio::QRadioCategoryPaused())))
+            scene->RunScene();
+    }
+}
+
+void TESQuest::StartOrEndScenes() {
+    ForEachScene([](BGSScene *apScene) -> BSContainer::ForEachResult {
+        if (apScene && apScene->QSceneActive()) {
+            if (!UI::QInstance().QMenuMode() || apScene->QBroadCastScene())
+                apScene->StartOrEndScene();
+        }
+        return BSContainer::Continue;
+    });
+}
+
 BSContainer::ForEachResult TESQuest::OnStartUpShutDownFunctor::operator()(BGSScene *apScene) {
     if (apScene && (!bActive || apScene->QStartsEnabled()))
         apScene->SetSceneActive(bActive);
+    return BSContainer::Continue;
+}
+
+BSContainer::ForEachResult TESQuest::RunActiveSceneFunctor::operator()(BGSScene *apScene) {
+    if (apScene && apScene->QSceneActive()) {
+        bool bResult = !UI::QInstance().QMenuMode() || (apScene->QBroadCastScene() && !TESAudio::QRadioCategoryPaused());
+        if (bResult)
+            apScene->RunScene();
+    }
     return BSContainer::Continue;
 }
 
@@ -316,6 +723,74 @@ BSContainer::ForEachResult TESQuest::RestartSceneActionsOnForcedAliasRefFunctor:
     if (apScene && apScene->QSceneActive())
         apScene->RestartActiveActionForAlias(iAliasID);
     return BSContainer::Continue;
+}
+
+BSContainer::ForEachResult TESQuest::ClearArraysFunctor::operator()(BGSDialogueBranch *apBranch, BSTArray<TESTopic *> *apArray) const {
+    if (apArray) {
+        apArray->ForEach([](TESTopic *apTopic) -> BSContainer::ForEachResult {
+            if (apTopic) {
+                TESDataHandler::QInstance().ReleaseForm(apTopic);
+                apTopic->SetOwnerQuest(nullptr);
+                delete apTopic;
+            }
+            return BSContainer::Continue;
+        });
+        apArray->Clear(true);
+    }
+    if (apBranch && apBranch->QType() < BRANCHED_DIALOGUE_TYPE_COUNT) {
+        TESDataHandler::QInstance().ReleaseForm(apBranch);
+        apBranch->ClearQuest();
+        delete apBranch;
+        delete apArray;
+    }
+    return BSContainer::Continue;
+}
+
+void TESQuest::CollectInstanceData() {
+    BGSQuestInstanceText *pCreateInstanceData = BGSQuestInstanceText::CreateInstanceData(this, uiCurrentInstanceID + 1);
+    if (pCreateInstanceData) {
+        ++uiCurrentInstanceID;
+        InstanceDataA.Add(pCreateInstanceData);
+        AddChange(0x8000000);
+    }
+}
+
+const BGSQuestInstanceText *TESQuest::GetInstanceData(unsigned int auiInstanceID) const {
+    const BGSQuestInstanceText *pretdata = 0;
+    for (unsigned int i = 0; i < InstanceDataA.QSize(); ++i) {
+        if (pretdata)
+            break;
+        BGSQuestInstanceText *entry = (&InstanceDataA.GetFirst())[i];
+        if (entry && entry->QID() == auiInstanceID)
+            pretdata = entry;
+    }
+    return pretdata;
+}
+
+void TESQuest::SetCurrentJournalText(unsigned short ausStage, unsigned char aucStageItem) {
+    unsigned int id = uiCurrentInstanceID;
+    BGSQuestInstanceText *pdata = 0;
+    for (unsigned int i = 0; i < InstanceDataA.QSize() && !pdata; ++i) {
+        BGSQuestInstanceText *record = (&InstanceDataA.GetFirst())[i];
+        if (record && record->QID() == id)
+            pdata = record;
+    }
+    if (pdata)
+        pdata->SetJournalText(ausStage, aucStageItem);
+}
+
+void TESQuest::GetCurrentJournalText(BSStringT<char, -1, DynamicMemoryManagementPol> &arOutString) const {
+    unsigned int key = uiCurrentInstanceID;
+    BGSQuestInstanceText *pdata = 0;
+    for (unsigned int i = 0; i < InstanceDataA.QSize(); ++i) {
+        if (pdata)
+            break;
+        BGSQuestInstanceText *pQuestInstanceText = (&InstanceDataA.GetFirst())[i];
+        if (pQuestInstanceText && pQuestInstanceText->QID() == key)
+            pdata = pQuestInstanceText;
+    }
+    if (pdata)
+        pdata->GetJournalText(this, arOutString);
 }
 
 float TESQuest::QCompletionXP() const {

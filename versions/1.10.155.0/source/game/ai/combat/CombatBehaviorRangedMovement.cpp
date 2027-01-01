@@ -20,6 +20,10 @@
 #include "game/savegame/buffers/bgssaveformbuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#include "game/ai/combat/combatpath.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatRangedMovementInitialDelayTime;
 extern BSFixedString CombatMovementResource;
@@ -98,6 +102,14 @@ void CombatBehaviorStrafe::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorStrafe::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorCrouch::Update() {
     if (AITimer::QTimer() - CrouchTimer.QStartTime() >= CrouchTimer.QTargetTime())
         CombatBehaviorController::QCurrentThread()->Ascend();
@@ -119,6 +131,14 @@ void CombatBehaviorCheckRangedTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuff
     UpdateTimer.LoadGame(apLoadGameBuffer);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorMaintainOptimalRange::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorAcquireOptimalRange::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObject::Save(apSaveGameBuffer, spPath);
     CheckPathTimer.SaveGame(apSaveGameBuffer);
@@ -136,3 +156,11 @@ void CombatBehaviorAdjustRange::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) co
 void CombatBehaviorAdjustRange::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorAdjustRange::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif

@@ -15,6 +15,7 @@ class __declspec(dllexport) hknpCharacterProxy;
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) bhkCharacterPointCollector;
 
+#include <new>
 #include <xmmintrin.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstalignedheaparrayallocator.h"
@@ -178,3 +179,8 @@ template BSTArrayConstIterator<bhkCharProxyManager::HandleBumpedCharacterCmd> BS
 template BSTArrayConstIterator<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds> BSTArray<bhkCharProxyManager::ThreadLocalCharRBDeferredCmds, BSTAlignedHeapArrayAllocator<16>::Allocator>::end() const;
 template BSTArrayConstIterator<bhkCharProxyManager::TriggerVolumeEventCmd> BSTArray<bhkCharProxyManager::TriggerVolumeEventCmd, BSTAlignedHeapArrayAllocator<16>::Allocator>::end() const;
 template struct Emit<const hkArray<hknpCharacterProxy::Contact, hkContainerHeapAllocator> & (hknpCharacterProxy::*)() const, &hknpCharacterProxy::getManifold>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) bhkCharProxyManager::DeferredHkObjectInteractionsCmd(); }
+#pragma inline_depth()

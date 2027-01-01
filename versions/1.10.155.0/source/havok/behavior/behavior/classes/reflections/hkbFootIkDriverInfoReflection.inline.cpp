@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbFootIkDriverInfo;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -20,3 +21,8 @@ template void hkArrayBase<hkbFootIkDriverInfo::Leg>::_clearAndDeallocate(hkMemor
 template void hkArrayBase<hkbFootIkDriverInfo::Leg>::clear();
 template void hkArray<hkbFootIkDriverInfo::Leg, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkbFootIkDriverInfo::Leg>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbFootIkDriverInfo::Leg(a0); }
+#pragma inline_depth()

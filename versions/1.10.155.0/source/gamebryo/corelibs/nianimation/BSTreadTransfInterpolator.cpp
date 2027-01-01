@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/bstreadtransfinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nianimationkey.h"
 #include "gamebryo/corelibs/nianimation/nifloatdata.h"
@@ -6,12 +9,19 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 BSTreadTransfInterpolator::BSTreadTransfInterpolator() : Links(0), uiNumLinks(0), fCurrLerp(0.0f), fDiffLerp(0.0f), uiLastLerpIdx(0) {
 }
 
 BSTreadTransfInterpolator::BSTreadTransfInterpolator(unsigned int auiNumLinks, BSTreadTransfInterpolator::LinkInfo *apLinks,
                                                      NiFloatData *apLerpData) : Links(apLinks), uiNumLinks(auiNumLinks), fCurrLerp(0.0f),
                                                      fDiffLerp(0.0f), uiLastLerpIdx(0), spLerpData(apLerpData) {}
+
+NiObject *BSTreadTransfInterpolator::CreateObject() {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    return new BSTreadTransfInterpolator;
+}
 
 namespace CreateNS_BSTreadTransfInterpolator {
 

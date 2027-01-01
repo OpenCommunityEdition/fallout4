@@ -891,34 +891,6 @@ ConstructedObject* BSSystemMonitor_MemOpsThread_ctor(ConstructedObject* object)
 }
 }   // namespace f4m_142928ae0
 
-// @f4 0x142928b00
-// BSSystemMonitorMessageModelInfoSendPacket::ModelInfo::ModelInfo   bssystemmonitormessage.h:1580
-namespace f4m_142928b10 {
-struct Object_142928b10 {
-    char data[0x100];  // 000
-    void* a;           // 100
-    uint32_t b;        // 108
-    char pad10c[4];
-    void* c;           // 110
-    void* d;           // 118
-    void* e;           // 120
-    uint32_t f;        // 128
-};
-
-// Constructs the object: clears the fields after the 256-byte block, then the block.
-Object_142928b10* BSSystemMonitorMessageModelInfoSendPacket_ModelInfo_ctor(Object_142928b10* object)
-{
-    object->a = 0;
-    object->b = 0;
-    object->c = 0;
-    object->d = 0;
-    object->e = 0;
-    object->f = 0;
-    memset(object->data, 0, sizeof(object->data));
-    return object;
-}
-}   // namespace f4m_142928b10
-
 // @f4 0x142928b60
 // BSSystemMonitor::SocketThread::SocketThread
 namespace f4m_142928b70 {
@@ -941,45 +913,6 @@ CombatInventoryItem* CombatInventoryItem::BSSystemMonitor_SocketThread_ctor()
     return this;
 }
 }   // namespace f4m_142928b70
-
-// @f4 0x142928ba0
-// BSSystemMonitorMessageTextureInfoSendPacket::TextureInfo::TextureInfo   bssystemmonitormessage.h:1435
-namespace f4m_142928bb0 {
-struct ShaderGroup {
-    __forceinline ShaderGroup()
-        : unk108(0), unk110(0), unk118(0), unk120(0), unk128(0), unk130(0), unk138(0), unk140(0) {}
-
-    uint64_t unk108;
-    uint32_t unk110;
-    uint32_t pad114;
-    uint64_t unk118;
-    uint64_t unk120;
-    uint64_t unk128;
-    uint64_t unk130;
-    uint16_t unk138;
-    uint8_t pad13a[6];
-    uint64_t unk140;
-};
-
-struct ShaderState {
-    __forceinline ShaderState() {
-        unk100 = 0;
-        memset(buffer, 0, sizeof(buffer));
-    }
-
-    ShaderState* BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_ctor();
-
-    uint8_t buffer[0x100];
-    uint64_t unk100;
-    ShaderGroup group;
-};
-
-// Constructs the state in place.
-ShaderState* ShaderState::BSSystemMonitorMessageTextureInfoSendPacket_TextureInfo_ctor() {
-    this->ShaderState::ShaderState();
-    return this;
-}
-}   // namespace f4m_142928bb0
 
 // @f4 0x142928c80
 // BSTEventSource<BSSysMonFrameCaptured>::~BSTEventSource<BSSysMonFrameCaptured>
@@ -1346,23 +1279,6 @@ void AppendRecord(RecordArray* array, const Record& value)
     ++array->size;
 }
 }   // namespace f4m_142929350
-
-// @f4 0x142929440
-// BSCaptureStackBackTrace   bscoreutils_win32.inl:122
-namespace f4m_142929450 {
-extern uint32_t BSCoreUtils_StackTrace_uiFramesS;
-struct Trace_142929450 {
-    uint32_t count;     // 00
-    char pad04[4];
-    void* frames[1];    // 08
-};
-
-// Captures the call stack (up to the limit at 0x143845970 frames, skipping skip) into the trace.
-void BSCaptureStackBackTrace_f(Trace_142929450* trace, uint32_t skip)
-{
-    trace->count = RtlCaptureStackBackTrace(skip, BSCoreUtils_StackTrace_uiFramesS, trace->frames, 0);
-}
-}   // namespace f4m_142929450
 
 // @f4 0x142b50440
 // `anonymous namespace'::`dynamic initializer for 'DefaultVersionStringC''   bssystemmonitor.cpp:33

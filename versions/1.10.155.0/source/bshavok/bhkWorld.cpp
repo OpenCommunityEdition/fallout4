@@ -1,5 +1,8 @@
 #include <xmmintrin.h>
+#include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bhkworld.local.h"
@@ -13,9 +16,13 @@
 #include "havok/common/base/object/hkbaseobject.h"
 #include "havok/common/base/system/io/ostream/hkostream.h"
 #include "havok/common/base/types/hkbasetypes.h"
+#include "havok/source/cloth/cloth/cloth/hclclothinstance.h"
+#include "havok/source/cloth/cloth/world/hclworld.h"
+#include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/memory/system/hkmemorysystem.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpallhitscollector.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
@@ -81,6 +88,10 @@ SettingT<INISettingCollection> fMaxRandomDelay("fMaxRandomDelay:HAVOK", -1.0f);
 
 hclBSClothParameterizedWindAction *bhkWorld::GetRandomWindActionFromPool() {
     return WindActionPoolA[BSRandom::UnsignedInt(uiactionPoolSize)];
+}
+
+void bhkSystemFree(void *p) {
+    MemoryManager::Instance().DeallocateAligned(p);
 }
 
 void bhkWorld::GarbageCollectHavokMemory() {
@@ -248,4 +259,23 @@ void hknpBSWorld::rebuildBodyCollisionCaches(hknpBodyId bodyId) {
 
 hknpActionManager *hknpBSWorld::getActionManager() {
     return hknpWorld::getActionManager();
+}
+
+void hclBSWorld::RemoveClothInstances(const BSTArray<hkRefPtr<hclClothInstance>> &arClothInstanceA) {
+    BSReadWriteLock *lockContext = &WorldLock;
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> worldWriteLock(*lockContext);
+    for (const hkRefPtr<hclClothInstance> &cursor : arClothInstanceA) {
+        hclClothInstance *pcloth = cursor.val();
+        int i = -1;
+        for (int scan = 0; scan < m_clothInstances.getSize(); ++scan) {
+            if (m_clothInstances[scan] == pcloth) {
+                i = scan;
+                break;
+            }
+        }
+        if (i != -1)
+            removeClothInstance(pcloth);
+    }
+    if (lockContext)
+        ;
 }

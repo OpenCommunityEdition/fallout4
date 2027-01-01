@@ -5,6 +5,7 @@ namespace BSScript { class __declspec(dllexport) Object; }
 namespace BSScript { class __declspec(dllexport) Variable; }
 namespace BSScript { class __declspec(dllexport) Array; }
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
@@ -39,6 +40,7 @@ namespace BSScript { class __declspec(dllexport) Array; }
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/script/bgsgamescriptutils.h"
+#include "game/script/eventhandlers/bgsgamescriptanimcallbackmgr.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
@@ -199,3 +201,8 @@ template bool BSScript::NativeFunction4<BSScript::Object, void, TESObjectREFR *,
 template BSScript::TypeInfo BSScript::TypeTraits<BSScript::ArrayWrapper<BSScript::Variable>>::QTypeInfo(BSScript::IVirtualMachine &);
 template BSScript::Object * BSScript::SelfTraits<BSScript::Object>::TypeToPointer(BSScript::Object *&);
 template void BSAutoLockDefaultPolicy<BSScript::Array>::Unlock(BSScript::Array &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, const BSFixedString & a1) { ::new (p) GameScript::AnimCallbackMgr::AnimEvent(a0, a1); }
+#pragma inline_depth()

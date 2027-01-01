@@ -465,18 +465,6 @@ bool BGSTextureSet::Load(TESFile* file)
 }
 }   // namespace f4m_1404c30a0
 
-// @f4 0x1404c35a0
-// BGSTextureSet::GetTESTexture   bgstextureset.cpp:294
-namespace f4m_1404c35b0 {
-uint64_t BGSTextureSet_GetTESTexture(uint64_t arg1, uint64_t arg2)
-{
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(arg2)) >= static_cast<int32_t>(8))) {
-        return (((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) + 8) << 4) + arg1);
-    }
-    return static_cast<uint64_t>(0);
-}
-}   // namespace f4m_1404c35b0
-
 // @f4 0x1404c35c0
 // BGSTextureSet::GetBGSTextureFilename   bgstextureset.cpp:306
 namespace f4m_1404c35d0 {
@@ -505,101 +493,6 @@ SlotEntry_1404c35d0* BGSTextureSet_GetBGSTextureFilename(SlotOwner_1404c35d0* ow
     return result;
 }
 }   // namespace f4m_1404c35d0
-
-// @f4 0x1404c37f0
-// BGSTextureSet::GetTextureFilenameFS   bgstextureset.cpp:404
-namespace f4m_1404c3800 {
-class BSFixedString {
-public:
-    BSFixedString(const char* text);
-    void* pData;
-};
-
-struct TextureEntry {
-    BSFixedString name;
-    uint64_t unk08;
-};
-
-extern "C" unsigned int DAT_1458d4178;
-extern BSFixedString DAT_1458d4170;
-extern const char DAT_142c4bb83[];
-extern "C" void QEmptyString_2_destroy_empty(void);
-
-// src: PC_PDB_2019 0x1404c3800
-BSFixedString const& BGSTextureSet_GetTextureFilenameFS(TextureEntry const* self, int aiType)
-{
-    unsigned int idx;
-    switch (aiType)
-    {
-    case 0: idx = 0; break;
-    case 1: idx = 1; break;
-    case 2: idx = 2; break;
-    case 3: idx = 3; break;
-    case 4: idx = 4; break;
-    case 6: idx = 6; break;
-    case 7: idx = 7; break;
-    case 5: idx = 5; break;
-    default:
-        if (!(DAT_1458d4178 & 1))
-        {
-            DAT_1458d4178 |= 1;
-            (&DAT_1458d4170)->BSFixedString::BSFixedString(DAT_142c4bb83);
-            atexit(&QEmptyString_2_destroy_empty);
-        }
-        return DAT_1458d4170;
-    }
-    return self[(size_t)idx + 2].name;
-}
-}   // namespace f4m_1404c3800
-
-// @f4 0x1404c3930
-// BGSTextureSet::GetTextureFilename   bgstextureset.cpp:363
-namespace f4m_1404c3940 {
-struct TexturePath
-{
-    const char* path;
-    uint64_t pathState;
-};
-
-struct TextureSet
-{
-    void* dispatch;
-    void* formState;
-    void* editorState;
-    void* textureState;
-    TexturePath diffuse;
-    TexturePath normal;
-    TexturePath specular;
-    TexturePath glow;
-    TexturePath height;
-    TexturePath environment;
-    TexturePath environmentMask;
-    TexturePath auxiliary;
-
-    const char* BGSTextureSet_GetTextureFilename(int32_t slot) const;
-};
-
-const char* BSFixedString_QString(const TexturePath* path);
-
-const char* TextureSet::BGSTextureSet_GetTextureFilename(int32_t slot) const
-{
-    const char* path = 0;
-    switch (slot)
-    {
-    case 0: path = BSFixedString_QString(&diffuse); break;
-    case 1: path = BSFixedString_QString(&normal); break;
-    case 2: path = BSFixedString_QString(&specular); break;
-    case 3: path = BSFixedString_QString(&glow); break;
-    case 4: path = BSFixedString_QString(&height); break;
-    case 6: path = BSFixedString_QString(&environmentMask); break;
-    case 7: path = BSFixedString_QString(&auxiliary); break;
-    case 5: path = BSFixedString_QString(&environment); break;
-    }
-    if (path && !*path)
-        path = 0;
-    return path;
-}
-}   // namespace f4m_1404c3940
 
 // @f4 0x1404c3b40
 // BGSTextureSet::SetTextureFilename   bgstextureset.cpp:467

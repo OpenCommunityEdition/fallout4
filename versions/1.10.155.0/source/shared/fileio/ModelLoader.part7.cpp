@@ -22,46 +22,6 @@
 #include <emmintrin.h>
 #include "BSTArray.h"
 
-// @f4 0x1400e0e10
-// QueuedModel::PostProcess   modelloader.cpp:324
-namespace f4m_1400e0e10 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-};
-
-
-void QueuedModel_PostProcess(Object* apArg1)
-{
-    apArg1->vf23();
-}
-}   // namespace f4m_1400e0e10
-
 // @f4 0x1400e0e20
 // QueuedModel::GenerateKey   modelloader.cpp:328
 namespace f4m_1400e0e20 {
@@ -132,45 +92,6 @@ uint64_t QueuedModel_RequestBaseModel(uint64_t arg1)
     return callResult1;
 }
 }   // namespace f4m_1400e0ef0
-
-// @f4 0x1400e0f30
-// QueuedModel::DoRequestHandles   modelloader.cpp:319
-namespace f4m_1400e0f30 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-};
-
-
-void QueuedModel_DoRequestHandles(Object* apArg1)
-{
-    apArg1->vf22();
-}
-}   // namespace f4m_1400e0f30
 
 // @f4 0x1400e0f40
 // QueuedReference::QueuedReference   modelloader.cpp:342
@@ -544,59 +465,6 @@ void QueuedReference::QueuedReference_UseDistant3D()
 }
 }   // namespace f4m_1400e1150
 
-// @f4 0x1400e14e0
-// QueuedReference::Process   modelloader.cpp:753
-namespace f4m_1400e14e0 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12();
-    virtual void vf13();
-    virtual void vf14();
-    virtual void vf15();
-    virtual void vf16();
-    virtual void vf17();
-    virtual void vf18();
-    virtual void vf19();
-    virtual void vf20();
-    virtual void vf21();
-    virtual void vf22();
-    virtual void vf23();
-    virtual void vf24();
-    virtual void vf25();
-    virtual void vf26();
-    virtual void vf27();
-};
-
-
-void QueuedReference_Process(Object* apArg1)
-{
-    apArg1->vf27();
-}
-}   // namespace f4m_1400e14e0
-
-// @f4 0x1400e14f0
-// QueuedReference::FinishAttach   modelloader.cpp:860
-namespace f4m_1400e14f0 {
-// Does nothing (an empty override or callback).
-void QueuedReference_FinishAttach()
-{
-}
-}   // namespace f4m_1400e14f0
-
 // @f4 0x1400e1f90
 // QueuedReference::DoOnCanceled   modelloader.cpp:662
 namespace f4m_1400e1f90 {
@@ -864,14 +732,6 @@ void QueuedReference_DoOnCanceled(QueuedReference* apThis)
     }
 }
 }   // namespace f4m_1400e1f90
-
-// @f4 0x1400e25a0
-// QueuedReference::DoAttach   modelloader.cpp:758
-namespace f4m_1400e25a0 {
-extern "C" void QueuedReference_DoAttach3D(void* self);
-// src: PC_PDB_2019 0x1400e25a0
-void QueuedReference_DoAttach(void* self) { QueuedReference_DoAttach3D(self); }
-}   // namespace f4m_1400e25a0
 
 // @f4 0x1400e25b0
 // QueuedReference::DoOnCollectionFinished   modelloader.cpp:609
@@ -1150,64 +1010,6 @@ bool HasNonemptyStringWhenEnabled(const void* object)
 }
 }   // namespace f4m_1400e29e0
 
-// @f4 0x1400e3270
-// QueuedAnimationObject::QueuedAnimationObject   modelloader.cpp:1397
-namespace f4m_1400e3270 {
-struct Object;
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x58];
-	void** pVtable60;
-	char pad68[0x70];
-	unsigned __int64 ud8;
-};
-
-extern void* DAT_142c54b78[];
-extern void* DAT_142c54c40[];
-void QueuedModel_ctor(Object*, unsigned int);
-
-Object* QueuedAnimationObject_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
-{
-	QueuedModel_ctor(apThis, (unsigned int)auiArg2);
-	apThis->ud8 = auiArg1;
-	apThis->pVtable = DAT_142c54b78;
-	apThis->pVtable60 = DAT_142c54c40;
-	return apThis;
-}
-}   // namespace f4m_1400e3270
-
-// @f4 0x1400e32c0
-// QueuedAnimationObject::GetDescription   modelloader.cpp:1431
-namespace f4m_1400e32c0 {
-class QueuedAnimationResource {
-public:
-    virtual void UnusedSlot0();
-    virtual void UnusedSlot1();
-    virtual void UnusedSlot2();
-    virtual void UnusedSlot3();
-    virtual void UnusedSlot4();
-    virtual void UnusedSlot5();
-    virtual void UnusedSlot6();
-    virtual const char* Name() const;
-};
-
-struct QueuedAnimationObject {
-    char reserved[0xD8];
-    QueuedAnimationResource* resource;
-};
-
-extern const char DAT_142c551e8[];
-int BSsprintf(char* buffer, size_t capacity, const char* format, ...);
-
-bool QueuedAnimationObject_GetDescription(QueuedAnimationObject* animation, char* buffer, unsigned int capacity) {
-    const char* name = animation->resource->Name();
-    BSsprintf(buffer, capacity, DAT_142c551e8, name);
-    return true;
-}
-}   // namespace f4m_1400e32c0
-
 // @f4 0x1400e3310
 // QueuedAnimationObject::QueueModels   modelloader.cpp:1402
 namespace f4m_1400e3310 {
@@ -1274,34 +1076,6 @@ void Queued_1400e3310::QueuedAnimationObject_QueueModels()
         last = saved;
 }
 }   // namespace f4m_1400e3310
-
-// @f4 0x1400e33c0
-// QueuedAnimationObject::DoOnCollectionFinished   modelloader.cpp:1416
-namespace f4m_1400e33c0 {
-extern void* pIOManager;
-extern void IOManager_AddPostProcessTask(void* manager, void* task);
-// src: RTTI for QueuedAnimationObject, reasoned dispatch of a task without a dependency.
-void DispatchUnlinkedAnimationTask(void* task)
-{
-    const uint8_t* data = static_cast<const uint8_t*>(task);
-    if (!*reinterpret_cast<void* const*>(data + 0x48) &&
-        *reinterpret_cast<const uint32_t*>(data + 0x34) != 6) {
-        IOManager_AddPostProcessTask(pIOManager, task);
-    }
-}
-}   // namespace f4m_1400e33c0
-
-// @f4 0x1400e33f0
-// QueuedAnimationObject::DoAttach   modelloader.cpp:1424
-namespace f4m_1400e33f0 {
-extern void* TaskQueueInterface_pInstance;
-void TaskQueueInterface_QueueAttachAnimationObject(void*, void*);
-
-void QueuedAnimationObject_DoAttach(void* apArg1)
-{
-    TaskQueueInterface_QueueAttachAnimationObject(TaskQueueInterface_pInstance, apArg1);
-}
-}   // namespace f4m_1400e33f0
 
 // @f4 0x1400e3410
 // BackgroundProcessThread::BackgroundProcessThread   modelloader.cpp:1504
@@ -1428,38 +1202,6 @@ void BackgroundProcessThread_Pause(Widget* self)
 }
 }   // namespace f4m_1400e3710
 
-// @f4 0x1400e3760
-// BackgroundProcessThread::Resume   modelloader.cpp:1539
-namespace f4m_1400e3760 {
-extern "C" {
-__declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-__declspec(dllimport) int __stdcall SetEvent(void* eventHandle);
-void BSTaskThread_SignalTask(void* object);
-}
-
-// src: reasoned name from the owning thread check and event signal.
-void SignalEventFromOtherThread(void* object)
-{
-    const unsigned char* bytes = static_cast<const unsigned char*>(object);
-    const uint32_t owningThread = *reinterpret_cast<const uint32_t*>(bytes + 0x40);
-    if (owningThread != GetCurrentThreadId()) {
-        BSTaskThread_SignalTask(object);
-        SetEvent(*reinterpret_cast<void* const*>(bytes + 0x1380));
-    }
-}
-}   // namespace f4m_1400e3760
-
-// @f4 0x1400e3810
-// BackgroundProcessThread::TestPause   modelloader.cpp:1527
-namespace f4m_1400e3810 {
-// src: reasoned — polls the object's wait handle without blocking.
-bool TryWaitForObjectHandle(const void* object)
-{
-    HANDLE handle = *reinterpret_cast<HANDLE const*>(static_cast<const uint8_t*>(object) + 0x1380);
-    return WaitForSingleObject(handle, 0) == WAIT_OBJECT_0;
-}
-}   // namespace f4m_1400e3810
-
 // @f4 0x1400e3a00
 // ModelLoader::~ModelLoader   modelloader.cpp:1771
 namespace f4m_1400e3a00 {
@@ -1564,17 +1306,6 @@ extern "C" Result* ModelLoader_BoundObjectInfo_ctor(Result* out, A* a, B* b, uin
 }
 }   // namespace f4m_1400e3ab0
 
-// @f4 0x1400e3b60
-// ModelLoader::OutputModelMapContents   modelloader.cpp:1795
-namespace f4m_1400e3b60 {
-void BSModelDB_OutputCache(void*, int, int);
-
-void ModelLoader_OutputModelMapContents(void* apArg1, void* apArg2, int apArg3)
-{
-    BSModelDB_OutputCache(apArg2, apArg3, apArg3);
-}
-}   // namespace f4m_1400e3b60
-
 // @f4 0x1400e41f0
 // ModelLoader::CancelReference   modelloader.cpp:1973
 namespace f4m_1400e41f0 {
@@ -1596,23 +1327,6 @@ void ProcessFirstItem(void* self, void* source)
     }
 }
 }   // namespace f4m_1400e41f0
-
-// @f4 0x1400e4680
-// ModelLoader::IsReferenceQueued   modelloader.cpp:2077
-namespace f4m_1400e4680 {
-struct Record_1400e4680
-{
-    unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68, field70, field78, field80, field88, field90, field98, fielda0, fielda8, fieldb0, fieldb8, fieldc0, fieldc8, fieldd0, fieldd8, fielde0, fielde8, fieldf0, fieldf8, field100;
-    unsigned short field108;
-    unsigned char state;
-};
-
-// src: reasoned - tests whether the record's state byte equals one.
-bool IsStateByteOne(const void*, const Record_1400e4680* record)
-{
-    return record->state == 1;
-}
-}   // namespace f4m_1400e4680
 
 // @f4 0x1400e46a0
 // ModelLoader::UpdateQueuedReferencePriorities   modelloader.cpp:2173
@@ -1722,75 +1436,6 @@ uint32_t ModelLoader_ResumeBackgroundProcessing(uint64_t arg1)
     return callResult3;
 }
 }   // namespace f4m_1400e4750
-
-// @f4 0x1400e47b0
-// ModelLoader::UpdateAttachDistant3DQueue   modelloader.cpp:2504
-namespace f4m_1400e47b0 {
-struct ModelLoader;
-struct Object2;
-
-struct ModelLoader
-{
-    uint8_t pad0[0x80];
-    unsigned char m80; // +0x80
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-};
-
-void IOManager_ProcessQueue_Pop(void*, void*);
-
-bool ModelLoader_UpdateAttachDistant3DQueue(ModelLoader* apThis)
-{
-    void* dummy;
-    void** taskSlot = &dummy + 1;
-    *taskSlot = 0;
-    IOManager_ProcessQueue_Pop(&apThis->m80, taskSlot);
-    if (*taskSlot != 0)
-    {
-        void* value2 = *taskSlot;
-        Object2* cur = (Object2*)value2;
-        do
-        {
-            cur->vf6();
-            IOManager_ProcessQueue_Pop(&apThis->m80, taskSlot);
-            cur = (Object2*)*taskSlot;
-        } while (cur != 0);
-    }
-    return true;
-}
-}   // namespace f4m_1400e47b0
-
-// @f4 0x1400e4b20
-// ModelLoader::SetTextureLoadLevel   modelloader.cpp:1785
-namespace f4m_1400e4b20 {
-extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
-// src: reasoned — replaces a thread-local state value and returns its previous
-// value.
-uint32_t ExchangeThreadStateValue(void *context, uint32_t value) {
-  (void)context;
-  uint32_t previous = ModelLoader_uiTextureLoadLevel;
-  ModelLoader_uiTextureLoadLevel = value;
-  return previous;
-}
-}   // namespace f4m_1400e4b20
-
-// @f4 0x1400e4b50
-// ModelLoader::DisplayBackgroundLoadDebugText   modelloader.cpp:2196
-namespace f4m_1400e4b50 {
-// Does nothing (an empty override or callback).
-void ModelLoader_DisplayBackgroundLoadDebugText()
-{
-}
-}   // namespace f4m_1400e4b50
 
 // @f4 0x1400e4b60
 // ModelLoader::DisplayDebugLoadingText   modelloader.cpp:2244
@@ -2184,28 +1829,6 @@ int ModelLoader_BuildNIFFileList(void* unused, const char* name)
 }
 }   // namespace f4m_1400e4f60
 
-// @f4 0x1400e51a0
-// ModelLoader::IsFileQueuedForCell   modelloader.cpp:2374
-namespace f4m_1400e51a0 {
-class TESObjectCELL {
-public:
-    int GetCriticalQueuedRefCount() const;
-};
-
-// Noncritical queued reference count.
-extern "C" int TESObjectCELL_GetQueuedRefCount(const TESObjectCELL* cell);
-
-class ModelLoader {
-public:
-    bool IsFileQueuedForCell(TESObjectCELL* cell, bool criticalOnly);
-};
-
-// src: PC_PDB_2019 0x1400e51a0
-bool ModelLoader::IsFileQueuedForCell(TESObjectCELL* cell, bool criticalOnly) {
-    return cell && (criticalOnly ? cell->GetCriticalQueuedRefCount() > 0 : TESObjectCELL_GetQueuedRefCount(cell) > 0);
-}
-}   // namespace f4m_1400e51a0
-
 // @f4 0x1400e5630
 // ModelLoader::LoadAddonNodes   modelloader.cpp:2450
 namespace f4m_1400e5630 {
@@ -2231,15 +1854,6 @@ void ModelLoader_LoadAddonNodes(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 }
 }   // namespace f4m_1400e5630
 
-// @f4 0x1400e57f0
-// ModelLoader::SetThreadAffinityEnabled   modelloader.cpp:2625
-namespace f4m_1400e57f0 {
-// Does nothing (an empty override or callback).
-void ModelLoader_SetThreadAffinityEnabled()
-{
-}
-}   // namespace f4m_1400e57f0
-
 // @f4 0x1400e5800
 // ModelLoader::DebugMessage   modelloader.cpp:2182
 namespace f4m_1400e5800 {
@@ -2258,34 +1872,6 @@ void FormatMessageWithNewline(void*, const char* format, ...)
         strcat_s(message, sizeof(message), DAT_142c55330);
 }
 }   // namespace f4m_1400e5800
-
-// @f4 0x1400e5a30
-// QueuedTree::QueuedTree   modelloader.cpp:1033
-namespace f4m_1400e5a30 {
-extern "C" {
-void QueuedReference_ctor(void* self, uint32_t* value);
-extern uint8_t DAT_142c54ec8;
-extern uint8_t DAT_142c54fb0;
-}
-
-// src: QueuedTree vtable identifies the object initialized here.
-void* InitializeQueuedTree(void* self, const uint32_t* value)
-{
-    uint32_t copy = *value;
-    QueuedReference_ctor(self, &copy);
-    static_cast<const void**>(self)[0] = &DAT_142c54ec8;
-    static_cast<const void**>(self)[0x60 / sizeof(void*)] = &DAT_142c54fb0;
-    return self;
-}
-}   // namespace f4m_1400e5a30
-
-// @f4 0x1400e5bd0
-// QueuedTree::BackgroundClone   modelloader.cpp:1086
-namespace f4m_1400e5bd0 {
-extern "C" bool QueuedReference_BackgroundClone(void* self);
-// src: PC_PDB_2019 0x1400e5bd0
-bool QueuedTree_BackgroundClone(void* self) { return QueuedReference_BackgroundClone(self); }
-}   // namespace f4m_1400e5bd0
 
 // @f4 0x1400e5cc0
 // QueuedTree::AddTreeToManager   modelloader.cpp:1059
@@ -2327,26 +1913,6 @@ void Dispatcher::QueuedTree_AddTreeToManager(Subject* subject)
         BSTreeManager_AddTree(DAT_1458d0890, subject);
 }
 }   // namespace f4m_1400e5cc0
-
-// @f4 0x1400e5d30
-// QueuedActor::QueuedActor   modelloader.cpp:1140
-namespace f4m_1400e5d30 {
-uint64_t QueuedReference_ctor(uint64_t, uint64_t);
-
-extern unsigned char DAT_142c54fd8[];
-extern unsigned char DAT_142c550c0[];
-
-uint64_t QueuedActor_ctor(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    outputValue1 = value1;
-    QueuedReference_ctor(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c54fd8);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x60) = reinterpret_cast<uintptr_t>(DAT_142c550c0);
-    return arg1;
-}
-}   // namespace f4m_1400e5d30
 
 // @f4 0x1400e5d70
 // QueuedActor::DoRequestHandles   modelloader.cpp:1145
@@ -2633,42 +2199,6 @@ QueuedCharacter::QueuedCharacter(BSPointerHandle<TESObjectREFR> a_handle, IO_TAS
 {
 }
 }   // namespace f4m_1400e5f90
-
-// @f4 0x1400e60e0
-// QueuedCharacter::FinishAttach   modelloader.cpp:1343
-namespace f4m_1400e60e0 {
-// The engine's thread-local state word at .tls offset 0x9c0.  src: data in the executable
-extern "C" { extern __declspec(thread) uint32_t etMemContextS; }
-
-// The queued-character update.  src: traced callee
-extern "C" void QueuedCharacter_AttachHeadParts(void* self);
-
-// The saved thread-local state.  src: reasoned name
-struct TlsState {
-    uint32_t m_uSaved;   // +0x00
-};
-
-// The queued character.  src: RTTI (QueuedCharacter)
-struct QueuedCharacter {
-    uint8_t m_pad000[0x40];
-    uint32_t m_uField40;    // +0x40
-    uint8_t m_pad044[0x2cc];
-    void* m_pField310;      // +0x310
-};
-
-// Runs the update under the character's thread-local state.  src: reasoned name
-void QueuedCharacter_FinishAttach(QueuedCharacter* self)
-{
-    TlsState state;
-    state.m_uSaved = etMemContextS;
-    etMemContextS = self->m_uField40;
-
-    if (!self->m_pField310)
-        QueuedCharacter_AttachHeadParts(self);
-
-    etMemContextS = state.m_uSaved;
-}
-}   // namespace f4m_1400e60e0
 
 // @f4 0x1400e6130
 // QueuedCharacter::AttachHeadParts   modelloader.cpp:1356
@@ -3074,42 +2604,6 @@ void QueuedPlayer_BackgroundClone(Self* self)
 }
 }   // namespace f4m_1400e6740
 
-// @f4 0x1400e6820
-// `anonymous namespace'::LoadQueuedPriorityCallback   modelloader.cpp:1685
-namespace f4m_1400e6820 {
-extern void* DAT_1458d0880;
-
-void* BSTSingletonImplicit_QInstance();
-void BSFaceGenManager_UpdatePendingCustomizationTextures(void*);
-void Main_CheckForExit();
-void MemoryLevelManager_CheckMemoryLevel(void*, int);
-
-void LoadQueuedPriorityCallback_f()
-{
-    Main_CheckForExit();
-    MemoryLevelManager_CheckMemoryLevel(BSTSingletonImplicit_QInstance(), 0);
-    if (DAT_1458d0880 != 0) {
-        BSFaceGenManager_UpdatePendingCustomizationTextures(DAT_1458d0880);
-    }
-}
-}   // namespace f4m_1400e6820
-
-// @f4 0x1400e6860
-// `anonymous namespace'::LoadQueuedPriorityStartedCallback   modelloader.cpp:1707
-namespace f4m_1400e6860 {
-extern void* DAT_1458d0888;
-
-void* BSTSingletonImplicit_QInstance();
-void BGSDynamicPersistenceManager_QueuePausedTasks(void*);
-void MemoryLevelManager_CheckMemoryLevel(void*, int);
-
-void LoadQueuedPriorityStartedCallback_f()
-{
-    BGSDynamicPersistenceManager_QueuePausedTasks(DAT_1458d0888);
-    MemoryLevelManager_CheckMemoryLevel(BSTSingletonImplicit_QInstance(), 0);
-}
-}   // namespace f4m_1400e6860
-
 // @f4 0x1400e6890
 // `anonymous namespace'::GetExternalCountCallback   modelloader.cpp:1721
 namespace f4m_1400e6890 {
@@ -3497,517 +2991,6 @@ uint32_t QueuedResourceList_1400e79b0::DrainPending_1400e79b0() {
 }
 }   // namespace f4m_1400e79b0
 
-// @f4 0x1400e7b80
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::M   bstintrusiverbtree.h:547
-namespace f4m_1400e7b80 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
-extern void BSTIntrusiveRBTree_Rotate(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_2(TreeNode** root, TreeNode* node);
-
-inline void RotateLeft(TreeNode** root, TreeNode* node)
-{
-    TreeNode* pivot = node->right;
-    TreeNode* above = node->GetParent();
-    TreeNode* inner = pivot->left;
-    pivot->left = node;
-    node->SetParent(pivot);
-    node->right = inner;
-    if (inner)
-        inner->SetParent(node);
-    if (!above)
-        *root = pivot;
-    else if (above->left == node)
-        above->left = pivot;
-    else
-        above->right = pivot;
-    pivot->SetParent(above);
-}
-
-// Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove(TreeNode** root, TreeNode** node, TreeNode** parent)
-{
-    bool done = false;
-    TreeNode* sibling = (*parent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
-    }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
-    } else {
-        if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate(root, sibling);
-            sibling = (*parent)->right;
-        }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_2(root, *parent);
-        done = true;
-    }
-    return done;
-}
-}   // namespace f4m_1400e7b80
-
-// @f4 0x1400e7cc0
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSFaceGenD   bstintrusiverbtree.h:547
-namespace f4m_1400e7cc0 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
-extern void BSTIntrusiveRBTree_Rotate_3(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_4(TreeNode** root, TreeNode* node);
-
-inline void RotateLeft(TreeNode** root, TreeNode* node)
-{
-    TreeNode* pivot = node->right;
-    TreeNode* above = node->GetParent();
-    TreeNode* inner = pivot->left;
-    pivot->left = node;
-    node->SetParent(pivot);
-    node->right = inner;
-    if (inner)
-        inner->SetParent(node);
-    if (!above)
-        *root = pivot;
-    else if (above->left == node)
-        above->left = pivot;
-    else
-        above->right = pivot;
-    pivot->SetParent(above);
-}
-
-// Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_2(TreeNode** root, TreeNode** node, TreeNode** parent)
-{
-    bool done = false;
-    TreeNode* sibling = (*parent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
-    }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
-    } else {
-        if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_3(root, sibling);
-            sibling = (*parent)->right;
-        }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_4(root, *parent);
-        done = true;
-    }
-    return done;
-}
-}   // namespace f4m_1400e7cc0
-
-// @f4 0x1400e7e00
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>    bstintrusiverbtree.h:547
-namespace f4m_1400e7e00 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
-extern void BSTIntrusiveRBTree_Rotate_5(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_6(TreeNode** root, TreeNode* node);
-
-inline void RotateLeft(TreeNode** root, TreeNode* node)
-{
-    TreeNode* pivot = node->right;
-    TreeNode* above = node->GetParent();
-    TreeNode* inner = pivot->left;
-    pivot->left = node;
-    node->SetParent(pivot);
-    node->right = inner;
-    if (inner)
-        inner->SetParent(node);
-    if (!above)
-        *root = pivot;
-    else if (above->left == node)
-        above->left = pivot;
-    else
-        above->right = pivot;
-    pivot->SetParent(above);
-}
-
-// Rebalances a red-black tree after an erase when the doubly-black node is a left child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_3(TreeNode** root, TreeNode** node, TreeNode** parent)
-{
-    bool done = false;
-    TreeNode* sibling = (*parent)->right;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateLeft(root, *parent);
-        sibling = (*parent)->right;
-    }
-    TreeNode* outer = sibling->right;
-    TreeNode* inner = sibling->left;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
-    } else {
-        if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_5(root, sibling);
-            sibling = (*parent)->right;
-        }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
-        if (sibling->right)
-            sibling->right->SetBlack();
-        BSTIntrusiveRBTree_Rotate_6(root, *parent);
-        done = true;
-    }
-    return done;
-}
-}   // namespace f4m_1400e7e00
-
-// @f4 0x1400e7f40
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType,BSResource::EntryDBTraits<BGSCombinedCellGeometryDB::M   bstintrusiverbtree.h:547
-namespace f4m_1400e7f40 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
-extern void BSTIntrusiveRBTree_Rotate_2(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate(TreeNode** root, TreeNode* node);
-
-inline void RotateRight(TreeNode** root, TreeNode* node)
-{
-    TreeNode* pivot = node->left;
-    TreeNode* above = node->GetParent();
-    TreeNode* inner = pivot->right;
-    pivot->right = node;
-    node->SetParent(pivot);
-    node->left = inner;
-    if (inner)
-        inner->SetParent(node);
-    if (!above)
-        *root = pivot;
-    else if (above->right == node)
-        above->right = pivot;
-    else
-        above->left = pivot;
-    pivot->SetParent(above);
-}
-
-// Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_4(TreeNode** root, TreeNode** node, TreeNode** parent)
-{
-    bool done = false;
-    TreeNode* sibling = (*parent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        sibling = (*parent)->left;
-    }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
-    } else {
-        if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_2(root, sibling);
-            sibling = (*parent)->left;
-        }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate(root, *parent);
-        done = true;
-    }
-    return done;
-}
-}   // namespace f4m_1400e7f40
-
-// @f4 0x1400e8080
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSFaceGenD   bstintrusiverbtree.h:547
-namespace f4m_1400e8080 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
-extern void BSTIntrusiveRBTree_Rotate_4(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_3(TreeNode** root, TreeNode* node);
-
-inline void RotateRight(TreeNode** root, TreeNode* node)
-{
-    TreeNode* pivot = node->left;
-    TreeNode* above = node->GetParent();
-    TreeNode* inner = pivot->right;
-    pivot->right = node;
-    node->SetParent(pivot);
-    node->left = inner;
-    if (inner)
-        inner->SetParent(node);
-    if (!above)
-        *root = pivot;
-    else if (above->right == node)
-        above->right = pivot;
-    else
-        above->left = pivot;
-    pivot->SetParent(above);
-}
-
-// Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_5(TreeNode** root, TreeNode** node, TreeNode** parent)
-{
-    bool done = false;
-    TreeNode* sibling = (*parent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        sibling = (*parent)->left;
-    }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
-    } else {
-        if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_4(root, sibling);
-            sibling = (*parent)->left;
-        }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_3(root, *parent);
-        done = true;
-    }
-    return done;
-}
-}   // namespace f4m_1400e8080
-
-// @f4 0x1400e81c0
-// BSTIntrusiveRBTree<BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>    bstintrusiverbtree.h:547
-namespace f4m_1400e81c0 {
-struct TreeNode {
-    void* field_00;
-    void* field_08;
-    TreeNode* left;
-    TreeNode* right;
-    TreeNode** root;
-    uint64_t parentAndColor;
-
-    TreeNode* GetParent() const { return reinterpret_cast<TreeNode*>(parentAndColor & ~1ULL); }
-    bool IsBlack() const { return (parentAndColor & 1) != 0; }
-    bool IsRed() const { return (~parentAndColor & 1) != 0; }
-    void SetBlack() { parentAndColor |= 1; }
-    void SetRed() { parentAndColor &= ~1ULL; }
-    void SetColor(bool black) { parentAndColor = black ? parentAndColor | 1 : parentAndColor & ~1ULL; }
-    void SetParent(TreeNode* parent)
-    {
-        parentAndColor &= 1;
-        parentAndColor |= reinterpret_cast<uint64_t>(parent);
-    }
-};
-
-extern void BSTIntrusiveRBTree_Rotate_6(TreeNode** root, TreeNode* node);
-extern void BSTIntrusiveRBTree_Rotate_5(TreeNode** root, TreeNode* node);
-
-inline void RotateRight(TreeNode** root, TreeNode* node)
-{
-    TreeNode* pivot = node->left;
-    TreeNode* above = node->GetParent();
-    TreeNode* inner = pivot->right;
-    pivot->right = node;
-    node->SetParent(pivot);
-    node->left = inner;
-    if (inner)
-        inner->SetParent(node);
-    if (!above)
-        *root = pivot;
-    else if (above->right == node)
-        above->right = pivot;
-    else
-        above->left = pivot;
-    pivot->SetParent(above);
-}
-
-// Rebalances a red-black tree after an erase when the doubly-black node is a right child.
-bool BSTIntrusiveRBTree_RebalanceAfterRemove_6(TreeNode** root, TreeNode** node, TreeNode** parent)
-{
-    bool done = false;
-    TreeNode* sibling = (*parent)->left;
-    if (sibling->IsRed()) {
-        sibling->SetBlack();
-        (*parent)->SetRed();
-        RotateRight(root, *parent);
-        sibling = (*parent)->left;
-    }
-    TreeNode* outer = sibling->left;
-    TreeNode* inner = sibling->right;
-    if ((!inner || inner->IsBlack()) && (!outer || outer->IsBlack())) {
-        sibling->SetRed();
-        *node = *parent;
-        *parent = (*parent)->GetParent();
-    } else {
-        if (!outer || outer->IsBlack()) {
-            inner->SetBlack();
-            sibling->SetRed();
-            BSTIntrusiveRBTree_Rotate_6(root, sibling);
-            sibling = (*parent)->left;
-        }
-        sibling->SetColor((*parent)->IsBlack());
-        (*parent)->SetBlack();
-        if (sibling->left)
-            sibling->left->SetBlack();
-        BSTIntrusiveRBTree_Rotate_5(root, *parent);
-        done = true;
-    }
-    return done;
-}
-}   // namespace f4m_1400e81c0
-
-// @f4 0x1400e9a80
-// AttachDistant3DTask::AttachDistant3DTask   modelloader.cpp:266
-namespace f4m_1400e9a80 {
-uint64_t IOTask_ctor(uint64_t, uint32_t, uint8_t);
-struct InterlockedWord4At8 {
-    uint8_t precedingFields[8];
-    volatile long value;
-};
-
-extern unsigned char DAT_142c54e18[];
-
-uint64_t AttachDistant3DTask_ctor(uint64_t arg1, uint64_t arg2, uint64_t arg3)
-{
-    IOTask_ctor(arg1, 0, 1);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x40) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142c54e18);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = arg3;
-    if (arg3 == 0) {
-        return arg1;
-    }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg3)->value);
-    return arg1;
-}
-}   // namespace f4m_1400e9a80
-
 // @f4 0x1400e9d90
 // QueuedHead::QueuedHead   modelloader.cpp:185
 namespace f4m_1400e9d90 {
@@ -4053,70 +3036,6 @@ QueuedHead* QueuedHead::QueuedHead_ctor(const QueuedHead_Handle& handle, bool a,
     return this;
 }
 }   // namespace f4m_1400e9d90
-
-// @f4 0x1400ea9e0
-// AttachDistant3DTask::~AttachDistant3DTask   modelloader.cpp:268
-namespace f4m_1400ea9e0 {
-extern const unsigned char DAT_142c54e18[];
-
-// src: PDB 1.10.155
-struct IOTask
-{
-    void* vftable;                  // IOTask_vtbl
-    unsigned __int64 iKey;
-    IOTask* pLeft;
-    IOTask* pRight;
-    IOTask** ppRoot;
-    unsigned __int64 uiParentAndBlack;
-    volatile int iRefCount;
-    int eState;                     // BS_TASK_STATE
-    bool bPausable;
-};
-
-struct TESObjectREFR;
-
-// src: PDB 1.10.155 (NiRefObject, the base of NiNode)
-struct NiNode
-{
-    virtual void dtr_NiRefObject(); // vtable slot 0
-    virtual void DeleteThis();      // vtable slot 1
-    volatile long m_uiRefCount;     // offset 8
-};
-
-// src: PDB 1.10.155 (NiPointer<NiNode>)
-struct NiPointer_NiNode
-{
-    NiNode* m_pObject;
-};
-
-// src: PDB 1.10.155
-struct AttachDistant3DTask : IOTask
-{
-    TESObjectREFR* pRef;
-    NiPointer_NiNode spNode;
-    ~AttachDistant3DTask();
-};
-
-extern "C" void IOTask_dtor(IOTask* task); // IOTask::~IOTask
-
-// src: PDB 1.10.155
-AttachDistant3DTask::~AttachDistant3DTask()
-{
-    vftable = (void*)DAT_142c54e18;
-    NiNode* node = spNode.m_pObject;
-    if (node != nullptr && _InterlockedDecrement(&node->m_uiRefCount) == 0)
-        node->DeleteThis();
-    IOTask_dtor(this);
-}
-}   // namespace f4m_1400ea9e0
-
-// @f4 0x1400eac20
-// QueuedActor::~QueuedActor
-namespace f4m_1400eac20 {
-extern "C" void QueuedReference_dtor(void* self);
-// src: PC_PDB_2019 0x1400eac20
-void QueuedActor_dtor(void* self) { QueuedReference_dtor(self); }
-}   // namespace f4m_1400eac20
 
 // @f4 0x1400eac30
 // QueuedAnimationObject::~QueuedAnimationObject   modelloader.h:239
@@ -4501,75 +3420,6 @@ T* CreateThreads(size_t count)
 template Scaleform::Thread* CreateThreads<Scaleform::Thread>(size_t);
 }   // namespace f4m_1400ebf20
 
-// @f4 0x1400ec4d0
-// AttachDistant3DTask::`scalar deleting destructor'
-namespace f4m_1400ec4d0 {
-struct MemoryManager;
-
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-// Returns memory to the game heap, setting the heap up first if needed.
-inline void GameHeapFree(void* memory)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    MemoryManager_Deallocate(&DAT_1438cc980, memory, false);
-}
-
-// Reference-counted scene object (NiRefObject: count at 0x08, slot 1 deletes it).
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis() throw();
-
-    long refCount;  // 0x08
-};
-
-class IOTask;
-
-void IOTask_dtor(IOTask* task) throw();
-
-// Queued background task (base part destroyed by IOTask_dtor).
-class IOTask
-{
-public:
-    virtual void Run();
-
-    uint8_t pad08[0x48 - 0x08];
-};
-
-// Task that attaches distant 3D to its object.
-class AttachDistant3DTask : public IOTask
-{
-public:
-    virtual ~AttachDistant3DTask() throw()
-    {
-        NiRefObject* object = node;
-        if (object && !_InterlockedDecrement(&object->refCount))
-            object->DeleteThis();
-        IOTask_dtor(this);
-    }
-
-    AttachDistant3DTask* AttachDistant3DTask_scalar_deleting_destructor(uint32_t flags);
-
-    NiRefObject* node;  // 0x48
-};
-
-// Deleting destructor: destroys the task and frees it when asked to.
-AttachDistant3DTask* AttachDistant3DTask::AttachDistant3DTask_scalar_deleting_destructor(uint32_t flags)
-{
-    this->AttachDistant3DTask::~AttachDistant3DTask();
-    if (flags & 1)
-        GameHeapFree(this);
-    return this;
-}
-}   // namespace f4m_1400ec4d0
-
 // @f4 0x1400ec550
 // BackgroundProcessThread::`scalar deleting destructor'
 namespace f4m_1400ec550 {
@@ -4593,33 +3443,6 @@ void* BackgroundProcessThread_scalar_deleting_destructor(void* apArg1, int apArg
     return apArg1;
 }
 }   // namespace f4m_1400ec550
-
-// @f4 0x1400ec8a0
-// QueuedActor::`scalar deleting destructor'
-namespace f4m_1400ec8a0 {
-class QueuedActor {
-public:
-    void* QueuedActor_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void QueuedReference_dtor(void* object);
-
-void* QueuedActor::QueuedActor_scalar_deleting_destructor(unsigned int flags)
-{
-    QueuedReference_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400ec8a0
 
 // @f4 0x1400ec900
 // QueuedAnimationObject::`scalar deleting destructor'
@@ -4822,33 +3645,6 @@ void* QueuedReference::QueuedReference_scalar_deleting_destructor(unsigned int f
 }
 }   // namespace f4m_1400ecb80
 
-// @f4 0x1400ecbe0
-// QueuedTree::`scalar deleting destructor'
-namespace f4m_1400ecbe0 {
-class QueuedTree {
-public:
-    void* QueuedTree_scalar_deleting_destructor(unsigned int flags);
-};
-
-extern unsigned char DAT_1438cc980[];
-extern uint32_t DAT_1438cce00;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void QueuedReference_dtor(void* object);
-
-void* QueuedTree::QueuedTree_scalar_deleting_destructor(unsigned int flags)
-{
-    QueuedReference_dtor(this);
-    if (flags & 1u) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_1400ecbe0
-
 // @f4 0x1400ecd90
 // `vector copy constructor iterator'
 namespace f4m_1400ecd90 {
@@ -4992,24 +3788,6 @@ int BSQueuedResourceCollection_DoGetBusyHandleCount(UnkSlotList_1400ee3f0* list)
 }
 }   // namespace f4m_1400ee3f0
 
-// @f4 0x1400ee4c0
-// QueuedHead::DoOnTaskFinished   modelloader.cpp:251
-namespace f4m_1400ee4c0 {
-// Does nothing (an empty override or callback).
-void QueuedHead_DoOnTaskFinished()
-{
-}
-}   // namespace f4m_1400ee4c0
-
-// @f4 0x1400ee620
-// AttachDistant3DTask::Finish   modelloader.cpp:272
-namespace f4m_1400ee620 {
-// Does nothing (an empty override or callback).
-void AttachDistant3DTask_Finish()
-{
-}
-}   // namespace f4m_1400ee620
-
 // @f4 0x1400ee9d0
 // Scaleform::SysAllocMalloc::Free   heapmh_sysallocmalloc.h:78
 namespace f4m_1400ee9d0 {
@@ -5029,66 +3807,6 @@ void Scaleform_SysAllocMalloc_Free(uint64_t argument1,int64_t argument2)
   return;
 }
 }   // namespace f4m_1400ee9d0
-
-// @f4 0x1400f0350
-// AttachDistant3DTask::PostProcess   modelloader.cpp:274
-namespace f4m_1400f0350 {
-class DispatchInterface1400f0350_83 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t TESObjectREFR_Get3D(uint64_t);
-uint64_t TESObjectREFR_Set3DSimple(uint64_t, uint64_t, uint8_t);
-uint64_t TES_AttachModel(uint64_t, uint64_t, uint64_t, uint32_t, uint8_t, uint64_t);
-uint64_t TESObjectREFR_SetHasTemp3D(uint64_t, uint8_t);
-
-extern uint64_t tes_f;
-
-void AttachDistant3DTask_PostProcess(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-    if (!(value1 == 0)) {
-        const uint64_t callResult1 = TESObjectREFR_Get3D(value1);
-        if (!(callResult1 != 0)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-            TESObjectREFR_Set3DSimple(value4, value3, 1);
-            const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-            const uint64_t value7 = tes_f;
-            const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value6 + 0xb8);
-            TES_AttachModel(value7, value6, value8, 0, 0, 0);
-            const uint64_t value10 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
-            TESObjectREFR_SetHasTemp3D(value10, 1);
-            return;
-        }
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-        if (!(value3 == 0)) {
-            *reinterpret_cast<uint64_t*>(arg1 + 0x48) = 0;
-            const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
-            if (!(atomicValue5 != 0)) {
-                const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value3);
-                reinterpret_cast<DispatchInterface1400f0350_83*>(value3)->Invoke();
-                return;
-            }
-            return;
-        }
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x48);
-    if (!(value2 == 0)) {
-        *reinterpret_cast<uint64_t*>(arg1 + 0x48) = 0;
-        const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue4 != 0)) {
-            const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value2);
-            reinterpret_cast<DispatchInterface1400f0350_83*>(value2)->Invoke();
-            return;
-        }
-        return;
-    }
-    return;
-}
-}   // namespace f4m_1400f0350
 
 // @f4 0x1400f1020
 // Scaleform::SysAllocMalloc::Realloc   heapmh_sysallocmalloc.h:84
@@ -5146,66 +3864,6 @@ void* Scaleform_SysAllocMalloc_Realloc(SysAllocMalloc_1400f1020* self, void* old
 }
 }   // namespace f4m_1400f1020
 #pragma pop_macro("MemoryManager_1400f1020")
-
-// @f4 0x1400f30c0
-// AttachDistant3DTask::Run   modelloader.cpp:270
-namespace f4m_1400f30c0 {
-// Does nothing (an empty override or callback).
-void AttachDistant3DTask_Run()
-{
-}
-}   // namespace f4m_1400f30c0
-
-// @f4 0x1400f40c0
-// ourMemalign   newoverloads.h:183
-namespace f4m_1400f40c0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Allocate(void*, void*, int, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void ourMemalign_f(int apArg1, void* apArg2)
-{
-    if (DAT_1438cce00 != 2)
-    {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Allocate(DAT_1438cc980, apArg2, apArg1, 1);
-}
-}   // namespace f4m_1400f40c0
-
-// @f4 0x1400f4110
-// ourMemalignFree   newoverloads.h:205
-namespace f4m_1400f4110 {
-extern uint8_t DAT_1438cc980;
-extern int DAT_1438cce00;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
-
-void ourMemalignFree_f(void* object)
-{
-    if (object == nullptr)
-        return;
-
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-
-    MemoryManager_Deallocate(&DAT_1438cc980, object, true);
-}
-}   // namespace f4m_1400f4110
-
-// @f4 0x1400f41c0
-// strrchr   string.h:222
-namespace f4m_1400f41c0 {
-extern void (*imp_strrchr)(void);
-
-void strrchr_f(void)
-{
-    imp_strrchr();
-    return;
-}
-}   // namespace f4m_1400f41c0
 
 // @f4 0x1429a78a0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bstsingleton.h:138

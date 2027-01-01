@@ -1573,25 +1573,6 @@ int hkcdGskBase::process_point_edge<-1>(hkVector4f* __restrict point,
 }
 }   // namespace f4m_141515fa0
 
-// @f4 0x141516400
-// hkcdGskBase::ShapeInterface::operator delete   hkcdgskimpl.h:84
-namespace f4m_141516410 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkcdGskBase_ShapeInterface_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return;
-}
-}   // namespace f4m_141516410
-
 // @f4 0x141516480
 // hkcdGskBase::RayCastShapeInterface<hkcdGsk_Vector4Shape>::`scalar deleting destructor'
 namespace f4m_141516490 {
@@ -1612,27 +1593,6 @@ uint64_t * hkcdGskBase_RayCastShapeInterface_scalar_deleting_destructor(uint64_t
   return argument1;
 }
 }   // namespace f4m_141516490
-
-// @f4 0x1415164c0
-// hkcdGskBase::ShapeInterface::`scalar deleting destructor'
-namespace f4m_1415164d0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142dbd3f8[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkcdGskBase_ShapeInterface_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dbd3f8);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_1415164d0
 
 // @f4 0x141516500
 // hkcdGsk_Vector4ShapeInterface::`scalar deleting destructor'

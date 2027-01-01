@@ -872,33 +872,6 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 }   // namespace f4m_141bd9d90
 #pragma pop_macro("MAX_STREAM_COMP_ARRAY_SIZE")
 
-// @f4 0x141bda420
-// NiBinaryStreamSave   nibinaryloadsave.h:106
-namespace f4m_141bda430 {
-struct Stream_141bda430
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual uint64_t unk30(void* value, uint64_t byteCount);
-
-    uint64_t written;             
-};
-
-void NiBinaryStreamSave_2(Stream_141bda430* stream, void* value, uint32_t elementCount, const uint32_t* componentSizes, uint32_t componentCount)
-{
-    uint64_t totalSize = 0;
-    for (uint64_t i = 0; i < componentCount; ++i)
-        totalSize += componentSizes[i];
-
-    uint64_t byteCount = totalSize * elementCount;
-    stream->written += stream->unk30(value, byteCount);
-}
-}   // namespace f4m_141bda430
-
 // @f4 0x142af02e0
 // `dynamic initializer for 'NiAdditionalGeometryData::ms_RTTI''   niadditionalgeometrydata.cpp:26
 namespace f4m_142af02f0 {

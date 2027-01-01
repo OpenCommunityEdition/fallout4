@@ -2,6 +2,9 @@
 #include <string.h>
 #include <windows.h>
 #include "bscore/bsstring.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
@@ -13,6 +16,8 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/niparticle/nipsysemitterctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysEmitterCtlr::NiPSysEmitterCtlr() {
     m_pkLastBirthRateInterpolator = 0;
@@ -98,6 +103,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysEmitterCtlr
+
+NiObject *NiPSysEmitterCtlr::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysEmitterCtlr;
+}
 
 void NiPSysEmitterCtlr::LoadBinary(NiStream &kStream) {
     NiPSysModifierCtlr::LoadBinary(kStream);

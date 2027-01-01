@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpCompressedHeightFieldShape.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+struct __declspec(dllexport) hknpMinMaxQuadTree;
 class __declspec(dllexport) hknpCompressedHeightFieldShape;
 
 #include "havok/common/base/container/array/hkarray.h"

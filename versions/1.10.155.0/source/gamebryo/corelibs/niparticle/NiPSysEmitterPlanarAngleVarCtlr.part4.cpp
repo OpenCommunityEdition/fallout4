@@ -1,58 +1,6 @@
 #include "f4_common.h"
 
 
-// @f4 0x141c714d0
-// NiPSysEmitterPlanarAngleVarCtlr::CreateClone   nipsysemitterplanaranglevarctlr.cpp:61
-namespace f4m_141c714e0 {
-// NiPSysEmitterPlanarAngleVarCtlr::CreateClone (vtable slot 26): makes a new controller on the game
-// heap (memory context 0x3E) and copies the float-controller members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor(void* self);
-void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e2a168;  // NiPSysEmitterPlanarAngleVarCtlr vtable
-
-struct NiObject;
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c714e0
-{
-	explicit ContextSave_FUN_141c714e0(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysEmitterPlanarAngleVarCtlr
-{
-	void* vtbl;
-	char pad08[0x60 - 8];
-};
-
-NiObject* NiPSysEmitterPlanarAngleVarCtlr_CreateClone(NiPSysEmitterPlanarAngleVarCtlr* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c714e0 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysEmitterPlanarAngleVarCtlr), 0, false);
-	NiPSysEmitterPlanarAngleVarCtlr* clone;
-	if (memory) {
-		NiPSysModifierFloatCtlr_ctor(memory);
-		clone = (NiPSysEmitterPlanarAngleVarCtlr*)memory;
-		clone->vtbl = &DAT_142e2a168;
-	} else
-		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c714e0
-
 // @f4 0x141c71710
 // NiPSysEmitterPlanarAngleVarCtlr::InterpTargetIsCorrectType   nipsysemitterplanaranglevarctlr.cpp:34
 namespace f4m_141c71720 {

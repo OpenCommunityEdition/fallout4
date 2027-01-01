@@ -1,6 +1,10 @@
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsspinlock.h"
 #include "bsdevices/bsinputenablemanager.h"
+
+#undef BS_FILE
+#define BS_FILE "BSInputEnableManager.cpp"
 
 void BSInputEnableManager::ForceUserEventEnabled(unsigned int auiUserEventFlags, bool abEnable) {
     BSAutoLock<BSSpinLock> autoLock(kCacheLock);
@@ -26,10 +30,12 @@ void BSInputEnableManager::ClearForcedState() {
 
 void BSInputEnableManager::StartSaveLoad() {
     BSAutoLock<BSSpinLock> autoLock(kLayerLock);
+    BSASSERT(324, !IsCurrentlyInSaveLoad, "Mismatched input enable manager save/load start and end");
     IsCurrentlyInSaveLoad = true;
 }
 
 void BSInputEnableManager::EndSaveLoad() {
     BSAutoLock<BSSpinLock> autoLock(kLayerLock);
+    BSASSERT(332, IsCurrentlyInSaveLoad, "Mismatched input enable manager save/load start and end");
     IsCurrentlyInSaveLoad = false;
 }

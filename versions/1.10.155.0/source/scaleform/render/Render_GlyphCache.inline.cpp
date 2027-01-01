@@ -243,3 +243,10 @@ template void Scaleform::ListAllocBase<Scaleform::Render::GlyphNode, 127, Scalef
 template void Scaleform::ListAllocBase<Scaleform::Render::GlyphSlot, 127, Scaleform::AllocatorLH_POD<Scaleform::Render::GlyphSlot, 75>>::freeMem();
 template void Scaleform::ListAllocBase<Scaleform::Render::TextNotifier, 127, Scaleform::AllocatorLH_POD<Scaleform::Render::TextNotifier, 75>>::freeMem();
 template void Scaleform::HashSetBase<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::Render::VectorGlyphShape::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, 2>, Scaleform::HashsetCachedEntry<Scaleform::Ptr<Scaleform::Render::VectorGlyphShape>, Scaleform::Render::VectorGlyphShape::PtrHashFunctor>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(Scaleform::Render::GlyphCache::EvictNotifier *p) { p->Scaleform::Render::GlyphCache::EvictNotifier::ApplyInUseList(); }
+void EmitCall2(Scaleform::Render::GlyphCache::EvictNotifier *p, Scaleform::Render::TextMeshProvider * a0) { p->Scaleform::Render::GlyphCache::EvictNotifier::Evict(a0); }
+void EmitCall3(Scaleform::Render::GlyphCache::EvictNotifier *p) { p->Scaleform::Render::GlyphCache::EvictNotifier::UpdatePinList(); }
+#pragma inline_depth()

@@ -13,6 +13,7 @@ class __declspec(dllexport) hknpExternMeshShape;
 #include "havok/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
 #include "havok/source/common/base/types/geometry/aabb/hkaabb.h"
 #include "havok/source/physics/physics/collide/shape/composite/mesh/extern/hknpexternmeshshape.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {

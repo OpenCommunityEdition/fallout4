@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
+struct __declspec(dllexport) hkCheckDeterminismUtil;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -16,6 +17,7 @@ namespace hkBlockStreamBase { struct __declspec(dllexport) Block; }
 #include "havok/source/common/base/container/blockstream/allocator/hkblockstreamallocator.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambaseblock.h"
 #include "havok/source/common/base/container/blockstream/hkblockstreambasestream.h"
+#include "havok/source/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.

@@ -184,60 +184,6 @@ hclScratchBuffer* hclScratchBuffer_ctor(hclScratchBuffer* self, hclScratchBuffer
 }
 }   // namespace f4m_141fadd10
 
-// @f4 0x141fadde0
-// hclScratchBuffer::~hclScratchBuffer   hclscratchbuffer.cpp:109
-namespace f4m_141faddf0 {
-class hkReferencedObject
-{
-public: // members
-    virtual ~hkReferencedObject();
-    virtual void getClassType();
-    virtual void calcContentStatistics();
-    virtual void deleteThisReferencedObject();
-
-    void removeReference()
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
-            if ((short)newValue == 0)
-                deleteThisReferencedObject();
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
-
-// Base-class destructor.
-void hclBuffer_dtor(void* object);
-
-class hclScratchBuffer
-{
-public: // members
-    virtual ~hclScratchBuffer();
-
-    char data[0x108];
-    hkReferencedObject* m_buffer; // 110
-};
-
-// src: RTTI hclScratchBuffer
-hclScratchBuffer::~hclScratchBuffer()
-{
-    m_buffer->removeReference();
-    hclBuffer_dtor(this);
-}
-}   // namespace f4m_141faddf0
-
 // @f4 0x141fade50
 // hclScratchBuffer::_getRuntimeBufferSize   hclscratchbuffer.cpp:68
 namespace f4m_141fade60 {

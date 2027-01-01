@@ -171,50 +171,6 @@ void BSDismember_BSShaderDismembermentExtraData_AddHitData(ShaderDismembermentEx
 }
 }   // namespace f4m_14283a550
 
-// @f4 0x14283a5b0
-// BSDismember::BSShaderDismembermentExtraData::ChangeHitBone   bsshaderdismembermentdata.cpp:45
-namespace f4m_14283a5c0 {
-struct Entry_14283a5c0 {
-    char pad00[0xc0];
-    void* value;  // C0
-    char padc8[0x18];
-};
-struct Object_14283a5c0 {
-    char pad00[0x18];
-    Entry_14283a5c0* entries;  // 18
-};
-
-// Stores the value in entry index (0xe0 bytes each) at +0xc0.
-void BSDismember_BSShaderDismembermentExtraData_ChangeHitBone(Object_14283a5c0* object, uint32_t index, void* value)
-{
-    object->entries[index].value = value;
-}
-}   // namespace f4m_14283a5c0
-
-// @f4 0x14283a9e0
-// BSDismember::BSShaderDismembermentExtraData::`scalar deleting destructor'
-namespace f4m_14283a9f0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSDismember_BSShaderDismembermentExtraData_dtor(void*, int);
-
-void* BSDismember_BSShaderDismembermentExtraData_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSDismember_BSShaderDismembermentExtraData_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14283a9f0
-
 // @f4 0x142b4bdc0
 // `dynamic initializer for 'BSDismember::BSShaderDismembermentExtraData::ms_RTTI''   bsshaderdismembermentdata.cpp:20
 namespace f4m_142b4bdd0 {

@@ -1,6 +1,22 @@
+#include "bscompanion/bsbinaryserializer.h"
 #include "bscore/bstevent.h"
+#include "bsmenu/ui.h"
 #include "game/interface/pipboydatagroup.h"
 #include "game/interface/pipboydatamanager.h"
+#include "game/interface/pipboyobject.h"
+
+void PipboyDataManager::Update() {
+    LockData();
+    UI::QInstance().BeginMenuStateChange();
+    StatusData.Update();
+    ThrottleManager.Update();
+    ForEachDataGroup([](PipboyDataGroup *apGroup) {
+        apGroup->DispatchChanges();
+    });
+    RootObject.ClearDirtyToGame();
+    UI::QInstance().EndMenuStateChange();
+    UnlockData();
+}
 
 void PipboyDataManager::RegisterSink(BSTEventSink<PipboyValueChangedEvent> &rSink, PipboyDataManager::DATA_GROUP aeGroup) {
     if (aeGroup < DATA_GROUP_COUNT)
@@ -14,9 +30,16 @@ void PipboyDataManager::UnregisterSink(BSTEventSink<PipboyValueChangedEvent> &rS
 
 void PipboyDataManager::PrintToLog() {}
 
+void PipboyDataManager::Clear() {
+    ForEachDataGroupReverse([](PipboyDataGroup *apGroup) {
+        apGroup->Clear();
+    });
+}
+
 void PipboyDataManager::Populate(bool abNewGame) {
-    for (unsigned int i = 0; i < 11; ++i)
-        DataGroups[i]->Populate(abNewGame);
+    ForEachDataGroup([&](PipboyDataGroup *apGroup) {
+        apGroup->Populate(abNewGame);
+    });
 }
 
 bool PipboyDataManager::IsDataAvailable() const {
@@ -28,11 +51,21 @@ bool PipboyDataManager::IsReadOnly() const {
 }
 
 void PipboyDataManager::LockData() {
-    for (unsigned int i = 0; i < 11; ++i)
-        DataGroups[i]->LockDataGroup();
+    ForEachDataGroup([](PipboyDataGroup *apGroup) {
+        apGroup->LockDataGroup();
+    });
 }
 
 void PipboyDataManager::UnlockData() {
+    ForEachDataGroup([](PipboyDataGroup *apGroup) {
+        apGroup->UnlockDataGroup();
+    });
+}
+
+void PipboyDataManager::SerializeChanges(BSBinarySerializer &arSerializer, bool aFullSerialize) {
     for (unsigned int i = 0; i < 11; ++i)
-        DataGroups[i]->UnlockDataGroup();
+        DataGroups[i]->LockDataGroup();
+    RootObject.SerializeChanges(arSerializer, aFullSerialize);
+    for (unsigned int j = 0; j < 11; ++j)
+        DataGroups[j]->UnlockDataGroup();
 }

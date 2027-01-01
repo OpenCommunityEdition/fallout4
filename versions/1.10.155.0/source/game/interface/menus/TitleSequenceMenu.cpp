@@ -11,24 +11,23 @@
 #include "game/interface/menus/titlesequencemenu.h"
 #include "scaleform/gfx/gfx_player.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Interface\\Menus\\TitleSequenceMenu.cpp"
 namespace InterfaceStrings { const BSFixedString &QTitleSequenceMenu(); }
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace TitleSequenceMenuUtils {
 
 void ShowTitleSequenceMenu() {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
-    UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QTitleSequenceMenu(), UIMT_SHOW);
+    TitleSequenceMenu::ShowTitleSequenceMenu();
 }
 
 void HideTitleSequenceMenu() {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
-    UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QTitleSequenceMenu(), UIMT_HIDE);
+    TitleSequenceMenu::HideTitleSequenceMenu();
 }
 
 void StartSequence(const BSFixedString &arString) {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SYSTEM, true, BS_FILE, 84);
     BSUIMessageData::SendUIStringMessage(InterfaceStrings::QTitleSequenceMenu(), UIMT_UPDATE, arString);
 }
 
@@ -42,16 +41,16 @@ TitleSequenceMenu::TitleSequenceMenu(const UIMessage &arUIMessage) {
 TitleSequenceMenu::~TitleSequenceMenu() {}
 
 void TitleSequenceMenu::ShowTitleSequenceMenu() {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SYSTEM, true, BS_FILE, 68);
     UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QTitleSequenceMenu(), UIMT_SHOW);
 }
 
 void TitleSequenceMenu::HideTitleSequenceMenu() {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SYSTEM, true, BS_FILE, 76);
     UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QTitleSequenceMenu(), UIMT_HIDE);
 }
 
 void TitleSequenceMenu::StartSequence(const BSFixedString &arSequenceName) {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SYSTEM, true, BS_FILE, 84);
     BSUIMessageData::SendUIStringMessage(InterfaceStrings::QTitleSequenceMenu(), UIMT_UPDATE, arSequenceName);
 }

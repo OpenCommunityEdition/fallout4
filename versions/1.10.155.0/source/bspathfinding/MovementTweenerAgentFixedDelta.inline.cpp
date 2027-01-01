@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementTweenerAgentFixedDelta.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
@@ -26,3 +27,8 @@ template BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>::~BSTD
 template MovementAgent * BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>::Destroy(MovementAgent const *) const;
 template struct Emit<void (MovementTweenerAgentFixedDelta::StateData::*)(), &MovementTweenerAgentFixedDelta::StateData::Init>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementTweenerAgentFixedDelta::StateData(); }
+#pragma inline_depth()

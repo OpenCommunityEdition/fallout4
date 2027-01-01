@@ -7,53 +7,6 @@
 #include "BSTArray.h"
 #include "Setting.h"
 
-// @f4 0x141bcf330
-// NiShadeProperty::CreateClone   nishadeproperty.cpp:27
-namespace f4m_141bcf340 {
-extern "C" {
-extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern void* DAT_142e19308[];
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
-void NiObjectNET_ctor(void* mem);
-void NiProperty_CopyMembers(void* self, void* prop, void* arg);
-}
-
-struct _141bcf340_Tls {
-    uint32_t prev;
-    _141bcf340_Tls(uint32_t v) : prev(etMemContextS) {
-        etMemContextS = v;
-    }
-    ~_141bcf340_Tls() {
-        etMemContextS = prev;
-    }
-};
-
-struct _141bcf340_Obj {
-    void* vtbl;
-};
-
-// Allocates a property under guarded TLS mode and attaches it to the target object.
-// src: RTTI
-void* CreateGuardedProperty_141bcf340(void* self, void* arg) {
-    _141bcf340_Tls guard(0x3b);
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    _141bcf340_Obj* obj = (_141bcf340_Obj*)MemoryManager_Allocate(DAT_1438cc980, 0x28, 0, false);
-    if (obj) {
-        NiObjectNET_ctor(obj);
-        obj->vtbl = DAT_142e19308;
-    } else {
-        obj = 0;
-    }
-    NiProperty_CopyMembers(self, obj, arg);
-    return obj;
-}
-}   // namespace f4m_141bcf340
-
 // @f4 0x141bcf460
 // NiShadeProperty::CreateObject   nishadeproperty.cpp:39
 namespace f4m_141bcf470 {
@@ -112,50 +65,6 @@ ShadeProperty* NiShadeProperty_CreateObject()
     return property;
 }
 }   // namespace f4m_141bcf470
-
-// @f4 0x141bcf520
-// NiShadeProperty::_SDMInit   nishadeproperty.cpp:90
-namespace f4m_141bcf530 {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
-extern "C" void NiObjectNET_ctor(void* self);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-extern "C" void* NiShadeProperty_ms_spDefault;
-extern "C" void* DAT_142e19308;
-
-struct RefCounted_141bcf530 {
-    void** vtbl;
-    volatile long refCount;
-};
-
-extern "C" void NiShadeProperty_SDMInit()
-{
-    if (DAT_1438cce00 != 2U) {
-        MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-    }
-    RefCounted_141bcf530* obj = static_cast<RefCounted_141bcf530*>(MemoryManager_Allocate(&DAT_1438cc980, 0x28, false, false));
-    if (obj != nullptr) {
-        NiObjectNET_ctor(obj);
-        obj->vtbl = reinterpret_cast<void**>(&DAT_142e19308);
-    } else {
-        obj = nullptr;
-    }
-    RefCounted_141bcf530* old = static_cast<RefCounted_141bcf530*>(NiShadeProperty_ms_spDefault);
-    if (old != obj) {
-        if (obj != nullptr) {
-            _InterlockedIncrement(&obj->refCount);
-        }
-        NiShadeProperty_ms_spDefault = obj;
-        if (old != nullptr) {
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                void** vtbl = old->vtbl;
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(old);
-            }
-        }
-    }
-}
-}   // namespace f4m_141bcf530
 
 // @f4 0x142aefd10
 // `dynamic initializer for 'NiShadeProperty::ms_RTTI''   nishadeproperty.cpp:20

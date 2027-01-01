@@ -1,37 +1,6 @@
 #include "f4_common.h"
 #include <new>
 
-// @f4 0x141de72c0
-// finishLoadedObjecthkbStateMachineTransitionInfoArray   hkbstatemachinereflection.cpp:455
-namespace f4m_141de72d0 {
-// Flag Havok passes while it finishes loading an object.
-class hkFinishLoadedObjectFlag
-{
-public:
-    hkFinishLoadedObjectFlag(bool finishing) : m_finishing(finishing) {}
-
-    bool m_finishing;
-};
-
-class hkbStateMachine
-{
-public:
-    class TransitionInfoArray
-    {
-    public:
-        TransitionInfoArray(hkFinishLoadedObjectFlag flag);
-    };
-};
-
-// src: PC_PDB_2019 0x141de72d0
-void finishLoadedObjecthkbStateMachineTransitionInfoArray(hkbStateMachine::TransitionInfoArray* p,
-                                                          bool finishing)
-{
-    if (p)
-        new (p) hkbStateMachine::TransitionInfoArray(hkFinishLoadedObjectFlag(finishing));
-}
-}   // namespace f4m_141de72d0
-
 // @f4 0x141de7350
 // finishLoadedObjecthkbStateMachineStateInfo   hkbstatemachinereflection.cpp:621
 namespace f4m_141de7360 {

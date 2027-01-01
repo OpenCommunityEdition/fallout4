@@ -102,50 +102,6 @@ void MovieContext::ContextImpl_Context_CreateEntry_2() {
 }
 }   // namespace f4m_1420f49f0
 
-// @f4 0x1420f7ed0
-// Scaleform::GFx::MovieImpl::ReturnValueHolder::ReturnValueHolder   gfx_playerimpl.h:418
-namespace f4m_1420f7ee0 {
-extern "C" void* GFx_ASStringManager_CreateConstStringNode(void* self, const char* name, uint32_t a, uint32_t b);
-extern "C" void GFx_ASStringNode_ReleaseNode(void* self);
-extern "C" char DAT_142c4bb83;
-
-struct Cls_1420f7ee0 {
-    void* unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
-};
-
-struct RefCounted_1420f7ee0 {
-    uint8_t unk00[0x18];
-    volatile long refCount;
-};
-
-extern "C" Cls_1420f7ee0* MovieImpl_ReturnValueHolder_ctor(Cls_1420f7ee0* self, void* arg)
-{
-    self->unk00 = nullptr;
-    self->unk08 = 0;
-    void* rax = GFx_ASStringManager_CreateConstStringNode(arg, &DAT_142c4bb83, 0, 0);
-    RefCounted_1420f7ee0* rc = static_cast<RefCounted_1420f7ee0*>(rax);
-    ++rc->refCount;
-    self->unk10 = nullptr;
-    self->unk18 = nullptr;
-    self->unk20 = nullptr;
-    self->unk28 = rax;
-    long ecx = rc->refCount;
-    rc->refCount = ecx;
-    if (ecx == 0) {
-        GFx_ASStringNode_ReleaseNode(rax);
-    }
-    self->unk30 = 0;
-    return self;
-}
-}   // namespace f4m_1420f7ee0
-
 // @f4 0x1420f7f40
 // Scaleform::Render::ScreenToWorld::ScreenToWorld   render_screentoworld.h:39
 namespace f4m_1420f7f50 {
@@ -287,48 +243,6 @@ void Scaleform_ArrayLH_dtor(GArray* self) {
     Scaleform_Memory_pGlobalHeap->Free(self->m_data);
 }
 }   // namespace f4m_1420f8d60
-
-// @f4 0x1420f9d10
-// Scaleform::GFx::MovieImpl::ReturnValueHolder::~ReturnValueHolder   gfx_playerimpl.h:419
-namespace f4m_1420f9d20 {
-// The manager's vtable: slot 12 detaches the object.  src: reasoned name
-struct ManagerVtbl {
-    void* m_pad00[0x0c];
-    void (*slot12)(void* self, void* pObject);   // +0x60
-};
-
-// The global manager.  src: reasoned name
-struct Manager {
-    ManagerVtbl* m_pVtable;   // +0x00
-};
-
-// The global manager pointer.  src: data in the executable
-extern "C" Manager* Scaleform_Memory_pGlobalHeap;
-
-// Releases the object's extra data.  src: traced callee
-extern "C" void Scaleform_ArrayDataCC_dtor(void* pData);
-
-// The object holding the payload and the extra data.  src: reasoned name
-struct Self {
-    void* m_pField00;      // +0x00
-    uint8_t m_pad08[0x08];
-    uint8_t m_kField10[1]; // +0x10
-};
-
-// Detaches the payload from the manager and releases the extra data.
-// src: reasoned name
-void MovieImpl_ReturnValueHolder_dtor(Self* self)
-{
-    void* pObject = self->m_pField00;
-    if (pObject != NULL)
-    {
-        Manager* pManager = Scaleform_Memory_pGlobalHeap;
-        pManager->m_pVtable->slot12(pManager, pObject);
-    }
-
-    Scaleform_ArrayDataCC_dtor(self->m_kField10);
-}
-}   // namespace f4m_1420f9d20
 
 // @f4 0x1420fb190
 // Scaleform::GFx::FocusGroupDescr::`default constructor closure'

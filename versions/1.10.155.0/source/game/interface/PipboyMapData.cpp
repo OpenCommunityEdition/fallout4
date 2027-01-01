@@ -5,7 +5,9 @@
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsmain/bspointerhandle.h"
+#include "game/ai/bgsactorevents.h"
 #include "game/ai/playercharacter.h"
+#include "game/interface/mapmarker.h"
 #include "game/interface/menus/pipboymapmenu.h"
 #include "game/interface/pipboyarray.h"
 #include "game/interface/pipboymapdata.h"
@@ -15,16 +17,67 @@
 #include "game/interface/pipboythrottlemanager.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/extradata/mapmarkerdata.h"
+#include "shared/misc/handlemanager.h"
+#include "shared/misc/handletypes.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/character/tesquest.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
+#include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesobjectrefr_events.h"
 
 const float PipboyMapData::UpdateQuestTargetFunctor::QUEST_WORLD_UPDATE_DISTANCE_THRESOLD = 150.0f;
 const float PipboyMapData::UpdateQuestTargetFunctor::QUEST_LOCAL_UPDATE_DISTANCE_THRESOLD = 15.0f;
 const float PipboyMapData::UpdateQuestTargetFunctor::QUEST_UPDATE_DELAY_MS = 500.0f;
 const float PipboyMapData::PLAYER_ROTATION_UPDATE_THRESHOLD = 5.0f;
 const float PipboyMapData::PLAYER_UPDATE_DELAY_MS = 333.33f;
+
+const PipboyObject &PipboyMapData::GetPlayerMarker(MapMarker::MARKER_SCOPE aeScope) const {
+    PipboyObject *pPipboyObject = 0;
+    switch (aeScope) {
+    case MapMarker::MS_WORLD:
+        pPipboyObject = pWorldPlayerMarker;
+        break;
+    case MapMarker::MS_LOCAL:
+        pPipboyObject = pLocalPlayerMarker;
+        break;
+    }
+    return *pPipboyObject;
+}
+
+const PipboyObject &PipboyMapData::GetCustomMarker(MapMarker::MARKER_SCOPE aeScope) const {
+    PipboyObject *uResult = 0;
+    switch (aeScope) {
+    case MapMarker::MS_WORLD:
+        uResult = pWorldCustomMarker;
+        break;
+    case MapMarker::MS_LOCAL:
+        uResult = pLocalCustomMarker;
+        break;
+    }
+    return *uResult;
+}
+
+const PipboyObject &PipboyMapData::GetPowerArmorMarker(MapMarker::MARKER_SCOPE aeScope) const {
+    PipboyObject *pPipboyObject = 0;
+    switch (aeScope) {
+    case MapMarker::MS_WORLD:
+        pPipboyObject = pWorldPowerArmorMarker;
+        break;
+    case MapMarker::MS_LOCAL:
+        pPipboyObject = pLocalPowerArmorMarker;
+        break;
+    }
+    return *pPipboyObject;
+}
+
+BSPointerHandle<TESObjectREFR> PipboyMapData::GetTravelLocationRefr(unsigned int auiMarkerId) const {
+    BSPointerHandle<TESObjectREFR> hlocationRefr(BSUntypedPointerHandle<21, 5>::hNull);
+    TravelLocationRefrHandles.GetAt(auiMarkerId, hlocationRefr);
+    return hlocationRefr;
+}
 
 PipboyObject &PipboyMapData::CreatePlayerMarker(PipboyObject &arParent, float aDistanceThreshold) {
     PipboyObject &rplayerMarker = arParent.CreateMember<PipboyObject>(PlayerMarkerKeySC);
@@ -76,6 +129,12 @@ PipboyObject &PipboyMapData::CreateMapExtents(PipboyObject &arParent) {
     return rmapExtents;
 }
 
+BSEventNotifyControl PipboyMapData::ProcessEvent(const BGSActorCellEvent &evt, BSTEventSource<BGSActorCellEvent> *) {
+    if (!evt.eType)
+        PopulateDoors(*rMapObject.GetMember<PipboyObject>(LocalMarkerKeySC)->GetMember<PipboyArray>(DoorMarkersKeySC));
+    return Continue;
+}
+
 BSEventNotifyControl PipboyMapData::ProcessEvent(const TESQuestEvent::Event &arEvent,
                                                  BSTEventSource<TESQuestEvent::Event> *apTEventSource) {
     if (arEvent.ChangeType == TESQuestEvent::UpdateQuestActiveStatus || arEvent.ChangeType == TESQuestEvent::UpdateMiscQuestVisibility)
@@ -99,6 +158,22 @@ BSEventNotifyControl PipboyMapData::ProcessEvent(const CustomMarkerUpdate::Event
 BSEventNotifyControl PipboyMapData::ProcessEvent(const LocalMapCameraUpdate::Event &arEvent,
                                                  BSTEventSource<LocalMapCameraUpdate::Event> *apTEventSource) {
     UpdateLocalMapExtents();
+    return Continue;
+}
+
+BSEventNotifyControl PipboyMapData::ProcessEvent(const TESLocationClearedEvent &arEvt, BSTEventSource<TESLocationClearedEvent> *) {
+    BGSKeyword *pclearableKeyword = static_cast<BGSKeyword *>(BGSDefaultObjectManager::GetDefaultObject(DO_CLEARABLELOC_KEYWORD));
+    if (pclearableKeyword && arEvt.pLoc->HasKeyword(pclearableKeyword, nullptr)) {
+        LockDataGroup();
+        TravelLocationsMarkers.ForEach([&](const MapMarkerData *, PipboyObject *apTravelLocationMarker) -> BSContainer::ForEachResult {
+            BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spmarkerRef(
+                GetTravelLocationRefr(apTravelLocationMarker->GetId()));
+            if (spmarkerRef && spmarkerRef->GetEditorLocation() == arEvt.pLoc)
+                *apTravelLocationMarker->GetPrimitiveMember<bool>(DungeonClearedStatusSC) = arEvt.pLoc->QLocationCleared();
+            return BSContainer::Continue;
+        });
+        UnlockDataGroup();
+    }
     return Continue;
 }
 

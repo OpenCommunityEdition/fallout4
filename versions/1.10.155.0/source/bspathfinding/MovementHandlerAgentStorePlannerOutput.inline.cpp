@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for MovementHandlerAgentStorePlannerOutput.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementdefines.h"
@@ -18,3 +19,8 @@ template AutoRegisterMovementAgentCreator<MovementHandlerAgentStorePlannerOutput
 template BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementHandlerAgentStorePlannerOutput, MovementAgent>::Destroy(MovementAgent const *) const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementHandlerAgentStorePlannerOutput::StateData(); }
+#pragma inline_depth()

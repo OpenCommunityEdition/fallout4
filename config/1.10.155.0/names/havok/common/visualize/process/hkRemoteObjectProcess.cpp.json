@@ -7,10 +7,7 @@
 },
 "3": {
 "??0hkStructureLayout@f4m_141a8f190@@QEAA@AEBULayoutRules@01@@Z": "??0hkStructureLayout@@QEAA@AEBULayoutRules@0@@Z",
-"?hkArrayUtil_reserveMore@f4m_141a8f0d0@@YAXPEAX0H@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
-"?hkContainerHeapAllocator_s_alloc@f4m_141a8f0d0@@3DA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkMemoryRouter_s_memoryRouter@f4m_141a8f400@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hkRemoteObjectProcess_addListener@f4m_141a8f0d0@@YAXPEAUOwner_141a8f0d0@1@PEAX@Z": "?addListener@hkRemoteObjectProcess@@QEAAXPEAVhkRemoteObjectServerSideListener@@@Z",
 "?hkRemoteObjectProcess_create@f4m_141a8f400@@YA_JXZ": "?create@hkRemoteObjectProcess@@SAPEAVhkProcess@@AEBV?$hkArray@PEAVhkProcessContext@@UhkContainerHeapAllocator@@@@@Z",
 "?hkRemoteObjectProcess_ctor@f4m_141a8f400@@YA_K_K@Z": "??0hkRemoteObjectProcess@@QEAA@XZ",
 "?hkRemoteObjectProcess_ctor@hkRemoteObjectProcess@f4m_141a8f010@@QEAAPEAU12@XZ": "??0hkRemoteObjectProcess@@QEAA@XZ",

@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshobstaclecutter.h"
@@ -5,6 +6,9 @@
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "bspathfinding/bsnavmeshvertex.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+#undef BS_FILE
+#define BS_FILE "BSNavmeshObstacleCutter.cpp"
 
 SettingT<INISettingCollection> fMaxHeightFromNavmeshToObstacleBoxBottomC("fMaxHeightFromNavmeshToObstacleBoxBottom:Pathfinding", 128.0f);
 SettingT<INISettingCollection> fMaxHeightFromObstacleBoxTopToNavmeshC("fMaxHeightFromObstacleBoxToToNavmesh:Pathfinding", 16.0f);
@@ -31,8 +35,10 @@ ObstacleCoverEdgeSegment::ObstacleCoverEdgeSegment(unsigned short ausTriangleInd
                                                    unsigned short ausLeftVertex, unsigned short ausRightVertex, float afStartPosition,
                                                    float afEndPosition) : usTriangleIndex(ausTriangleIndex), usEdgeIndex(ausEdgeIndex),
                                                    fStartPosition(afStartPosition), fEndPosition(afEndPosition) {
-    usVertexArray[1] = ausRightVertex;
+    BSASSERT(1178, afStartPosition <= afEndPosition, "Invalid obstacle cover edge segment generated %.2f / %.2f", afStartPosition,
+        afEndPosition);
     usVertexArray[0] = ausLeftVertex;
+    usVertexArray[1] = ausRightVertex;
 }
 
 bool ObstacleCoverEdgeSegment::operator>(const ObstacleCoverEdgeSegment &arSegment) const {

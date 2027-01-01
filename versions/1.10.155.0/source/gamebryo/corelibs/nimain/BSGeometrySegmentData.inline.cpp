@@ -4,6 +4,7 @@ class __declspec(dllexport) BSGeometrySegmentSharedData;
 class __declspec(dllexport) BSGeometrySegmentData;
 
 #include <iosfwd>
+#include <new>
 #include <vector>
 #include <xmemory0>
 #include <xstring>
@@ -97,6 +98,7 @@ template std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<std::ba
 
 #ifdef BETAVERSION
 template unsigned int AddUnique<BSFixedString, BSScrapArrayAllocator>(BSTArray<BSFixedString, BSScrapArrayAllocator> &, BSFixedString const &);
+template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::CopyTo<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>> &) const;
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::ForEach<BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::CopyKV<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::CopyKV<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>> const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::ForEachImpl<BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::CopyKV<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::CopyKV<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>> const &) const;
 template BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScatterTable<unsigned int, BSFixedString>>>::CopyKV<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>>::CopyKV(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSFixedString, BSTDefaultScrapScatterTable<unsigned int, BSFixedString>>> *);
@@ -131,3 +133,8 @@ template unsigned char const & BSTScatterTableDefaultKVStorage<BSFixedString, un
 template unsigned char const & BSTScatterTableEntry<BSFixedString, unsigned char, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::RemoveAtImpl(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator const &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSGeometrySegmentData::Segment(); }
+#pragma inline_depth()

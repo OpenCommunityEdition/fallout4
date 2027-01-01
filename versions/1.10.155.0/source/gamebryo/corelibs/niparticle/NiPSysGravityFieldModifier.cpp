@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysgravityfieldmodifier.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPSysGravityFieldModifier.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysGravityFieldModifier::NiPSysGravityFieldModifier(const char *pcName, NiAVObject *pkFieldObj, float fMagnitude, float fAttenuation,
@@ -28,7 +30,7 @@ NiPSysGravityFieldModifier::NiPSysGravityFieldModifier() {
 }
 
 NiObject *NiPSysGravityFieldModifier::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_PARTICLES, true, BS_FILE, 162);
     NiPSysGravityFieldModifier *pPSysGravityFieldModifier = new NiPSysGravityFieldModifier;
     NiPSysFieldModifier::CopyMembers(pPSysGravityFieldModifier, kCloning);
     pPSysGravityFieldModifier->SetDirection(m_kDirection);

@@ -191,30 +191,6 @@ void* Scaleform_SysAllocMapper_GetBase(Object* apArg1)
 }
 }   // namespace f4m_1422ef3e0
 
-// @f4 0x1422ef440
-// Scaleform::HeapPT::BitSet1::GetValue   heappt_bitset1.h:42
-namespace f4m_1422ef450 {
-namespace Scaleform
-{
-namespace HeapPT
-{
-
-class BitSet1
-{
-public:
-    static unsigned int GetValue(const unsigned long* buf, unsigned __int64 num);
-};
-
-// src: PC_PDB_2019 0x1422ef450
-unsigned int BitSet1::GetValue(const unsigned long* buf, unsigned __int64 num)
-{
-    return (buf[num >> 5] >> (num & 0x1f)) & 1;
-}
-
-}
-}
-}   // namespace f4m_1422ef450
-
 // @f4 0x1422ef460
 // Scaleform::SysAllocMapper::ReallocInPlace   heappt_sysallocmapper.cpp:381
 namespace f4m_1422ef470 {

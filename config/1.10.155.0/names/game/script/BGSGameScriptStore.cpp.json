@@ -63,5 +63,16 @@
 "DAT_142d91318": "??_7Store@GameScript@@6B@",
 "GameScript_Store_Close": "?Close@Store@GameScript@@UEAAXXZ",
 "GameScript_Store_dtor": "??1Store@GameScript@@UEAA@XZ"
+},
+"5": {
+"?GameScript_Store_GetIsEOS@Object_1413583f0@f4m_1413583f0@@QEAA_NXZ": "?GetIsEOS@Store@GameScript@@UEBA_NXZ",
+"?GameScript_Store_GetPosition@f4m_141358480@@YA_K_K@Z": "?GetPosition@Store@GameScript@@UEBA_KXZ",
+"?GameScript_Store_GetSize@f4m_141358440@@YAIPEAD@Z": "?GetSize@Store@GameScript@@UEBA_KXZ",
+"BSFixedString_dtor": "??1BSFixedString@@QEAA@XZ",
+"BSStorage_dtor": "??1BSStorage@@UEAA@XZ",
+"DAT_142d912a8": "??_7IStore@BSScript@@6B@",
+"DAT_142d91318": "??_7Store@GameScript@@6B@",
+"GameScript_Store_Close": "?Close@Store@GameScript@@UEAAXXZ",
+"GameScript_Store_dtor": "??1Store@GameScript@@UEAA@XZ"
 }
 }

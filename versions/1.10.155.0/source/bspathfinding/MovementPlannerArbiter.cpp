@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementparameters.h"
@@ -5,7 +6,9 @@
 #include "bspathfinding/imovementplannersetarbitration.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/ipipelinestageinterface.h"
+#include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentdatatracker.h"
+#include "bspathfinding/movementarbiter.h"
 #include "bspathfinding/movementarbitrationscheme.h"
 #include "bspathfinding/movementmodifiers.h"
 #include "bspathfinding/movementplanneragentreturndata.h"
@@ -16,6 +19,9 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
 
 SettingT<INISettingCollection> fMinCollisionTimeSC("fMinCollisionTime:Pathfinding", 0.25f);
 SettingT<INISettingCollection> fMaxCollisionTimeSC("fMaxCollisionTime:Pathfinding", 1.0f);
@@ -76,6 +82,14 @@ void MovementPlannerArbiter::UnregisterWithController() {
     }
 }
 
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementPlannerArbiter::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
+
 void MovementPlannerArbiter::SetTranslationArbitration(const BSTSmartPointer<MovementArbitrationScheme<MovementVector>,
                                                        BSTSmartPointerIntrusiveRefCount> &aspTranslationArbitration) {
     spTranslationArbitrationScheme = aspTranslationArbitration;
@@ -100,6 +114,21 @@ bool MovementPlannerArbiter::GetArbitrateNextFrame() const {
 
 void MovementPlannerArbiter::UpdateSmallDelta(MovementUpdateDataSmallDelta &arUpdateData) {
     UpdateSmallDelta(arUpdateData.QPlannerUpdateData(), arUpdateData.QHandlerUpdateData());
+}
+
+bool MovementPlannerArbiter::AddAgent(const BSTSmartPointer<MovementAgent> &aspAgent) {
+    bool bret = false;
+    if (aspAgent.GetPtr()) {
+        IPipelineStageInterface *pAgent = aspAgent->GetPipelineStageInterface(GetPipelineStage());
+        bret = pAgent != 0;
+        if (bret)
+            pAgentsA.Add(*reinterpret_cast<IMovementPlannerAgent **>(&pAgent));
+    }
+    return bret;
+}
+
+void MovementPlannerArbiter::RemoveAllAgents() {
+    pAgentsA.Clear();
 }
 
 void MovementPlannerArbiter::SetDataTracker(IMovementAgentDataTracker<IMovementPlannerAgent,

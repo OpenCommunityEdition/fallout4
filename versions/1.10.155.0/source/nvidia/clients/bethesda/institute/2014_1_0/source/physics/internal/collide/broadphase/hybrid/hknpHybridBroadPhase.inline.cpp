@@ -19,6 +19,8 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/math/vector/hkfourtransposedpointsf.h"
 #include "havok/common/base/math/vector/hkintvector.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/math/vector/hkvector4fcomparison.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/geometry/aabb16/hkaabb16.h"
@@ -26,6 +28,7 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/geometry/internal/algorithms/intersect/hkcdintersectrayaabb.inl"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridaabbtree.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphase.h"
 #include "havok/physics/internal/collide/broadphase/hybrid/hknphybridbroadphasetasks.h"
@@ -40,10 +43,12 @@ class __declspec(dllexport) hkTransformf;
 #include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/geometry/internal/types/hkcdray.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphase.h"
 #include "havok/source/physics/physics/collide/broadphase/hknpbroadphaseconfig.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -81,6 +86,7 @@ template void hkArrayUtil::construct<OptimizeStruct>(OptimizeStruct *, int, hkTr
 template void hkArrayUtil::construct<hkRadixSort::SortData32>(hkRadixSort::SortData32 *, int, hkTrait::TraitBool<1>);
 template void hkArrayUtil::construct<UpdateWorkStruct>(UpdateWorkStruct *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node **, int, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *const &, hkTrait::TraitBool<1>);
+template void hkArrayUtil::constructWithCopy<OptimizeStruct>(OptimizeStruct *, int, OptimizeStruct const &, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<UpdateWorkStruct>(UpdateWorkStruct *, int, UpdateWorkStruct const &, hkTrait::TraitBool<0>);
 template struct Emit<int (*)(unsigned int), &hkMath::countTrailingZeros<unsigned int>>;
 template void hkArrayUtil::destruct<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node **, int, hkTrait::TraitBool<1>);
@@ -102,9 +108,11 @@ template void hkDeallocateStack<KeyCenter2>(KeyCenter2 *, int);
 template void hkDeallocateStack<hkRadixSort::SortData32>(hkRadixSort::SortData32 *, int);
 template void hkDeallocateStack<TreeSortData>(TreeSortData *, int);
 template void hkDeallocateStack<hkAabb16>(hkAabb16 *, int);
+template void hkAlgorithm::insertionSort<hkAabb16, hkAlgorithm::less<hkAabb16>>(hkAabb16 *, int, hkAlgorithm::less<hkAabb16>);
 template void hkAlgorithm::quickSort<hkRadixSort::SortData32, Less>(hkRadixSort::SortData32 *, int, Less);
 template void hkAlgorithm::quickSort<hkAabb16>(hkAabb16 *, int);
 template void hkAlgorithm::quickSort<hkAabb16, hkAlgorithm::less<hkAabb16>>(hkAabb16 *, int, hkAlgorithm::less<hkAabb16>);
+template void hkAlgorithm::quickSortRecursive<hkAabb16, hkAlgorithm::less<hkAabb16>>(hkAabb16 *, int, int, hkAlgorithm::less<hkAabb16>);
 template void hkAabb16::setKey<unsigned int>(unsigned int);
 template void hkAlgorithm::swap<hknpBodyId>(hknpBodyId &, hknpBodyId &);
 template hkArray<int, hkContainerTempAllocator>::hkArray(int *, int, int);
@@ -203,8 +211,11 @@ template void hkRefPtr<hknpBroadPhaseConfig const>::operator=(hknpBroadPhaseConf
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *& hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::operator[](int);
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *& hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::operator[](int);
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *const & hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::operator[](int) const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData & hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData>::operator[](int);
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData const & hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData>::operator[](int) const;
 template TraverseHelper<unsigned int, unsigned int, hkAabb16>::LevelData & hkArrayBase<TraverseHelper<unsigned int, unsigned int, hkAabb16>::LevelData>::operator[](int);
 template TraverseHelper<unsigned int, unsigned int, hkAabb16>::LevelData const & hkArrayBase<TraverseHelper<unsigned int, unsigned int, hkAabb16>::LevelData>::operator[](int) const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const & hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node>::operator[](int) const;
 template OptimizeStruct & hkArrayBase<OptimizeStruct>::operator[](int);
 template hkRadixSort::SortData32 & hkArrayBase<hkRadixSort::SortData32>::operator[](int);
 template unsigned int & hkFixedArray<unsigned int>::operator[](int);
@@ -227,7 +238,9 @@ template void hkArrayBase<OptimizeStruct>::_clearAndDeallocate(hkMemoryAllocator
 template void hkArrayBase<hkRadixSort::SortData32>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<UpdateWorkStruct>::_clearAndDeallocate(hkMemoryAllocator &);
 template BuildWorkStruct & hkArrayBase<BuildWorkStruct>::_expandOne(hkMemoryAllocator &);
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData & hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData>::_expandOne(hkMemoryAllocator &);
 template void hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::_pushBack(hkMemoryAllocator &, hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *const &);
+template void hkArrayBase<OptimizeStruct>::_pushBack(hkMemoryAllocator &, OptimizeStruct const &);
 template void hkArrayBase<UpdateWorkStruct>::_pushBack(hkMemoryAllocator &, UpdateWorkStruct const &);
 template hkResult hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<BuildWorkStruct>::_reserve(hkMemoryAllocator &, int);
@@ -237,6 +250,7 @@ template void hkArrayBase<hknpBodyId>::_setDataUnchecked(hknpBodyId *, int, int)
 template void hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<TraverseHelper<unsigned int, unsigned int, hkAabb16>::LevelData>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hkRadixSort::SortData32>::_setSize(hkMemoryAllocator &, int);
+template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData::addFooter();
 template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *& hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::back();
 template BuildWorkStruct & hkArrayBase<BuildWorkStruct>::back();
 template OptimizeStruct & hkArrayBase<OptimizeStruct>::back();
@@ -248,6 +262,7 @@ template KeyCenter2 * hkFixedArray<KeyCenter2>::begin();
 template TreeSortData * hkFixedArray<TreeSortData>::begin();
 template hkAabb16 * hkFixedArray<hkAabb16>::begin();
 template hknpBodyId * hkFixedArray<hknpBodyId>::begin();
+template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData::calcLeafAabb(hkAabb16 &) const;
 template void hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::clear();
 template void hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::clear();
 template void hkArrayBase<BuildWorkStruct>::clear();
@@ -271,6 +286,8 @@ template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeMana
 template OptimizeStruct * hkArrayBase<OptimizeStruct>::expandByUnchecked(int);
 template UpdateWorkStruct * hkArrayBase<UpdateWorkStruct>::expandByUnchecked(int);
 template BuildWorkStruct & hkArray<BuildWorkStruct, hkContainerTempAllocator>::expandOne();
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData & hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData, hkContainerHeapAllocator>::expandOne();
+template hkAabb16 & hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData::expandOne();
 template int hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::getCapacity() const;
 template int hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::getCapacity() const;
 template int hkArrayBase<BuildWorkStruct>::getCapacity() const;
@@ -279,8 +296,13 @@ template int hkArrayBase<TraverseHelper<unsigned int, unsigned int, hkAabb16>::L
 template int hkArrayBase<OptimizeStruct>::getCapacity() const;
 template int hkArrayBase<hkRadixSort::SortData32>::getCapacity() const;
 template int hkArrayBase<UpdateWorkStruct>::getCapacity() const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getChild(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *, int) const;
 template unsigned int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node::getChildIdx(int) const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getNode(unsigned int) const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::NodeManager::getNode(unsigned int) const;
 template int hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getNumObjPerLeaf() const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getRootNode() const;
+template hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node * hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::getRootNodeNonZero() const;
 template int hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *>::getSize() const;
 template int hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node const *>::getSize() const;
 template int hkArrayBase<BuildWorkStruct>::getSize() const;
@@ -288,6 +310,8 @@ template int hkArrayBase<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16
 template int hkArrayBase<OptimizeStruct>::getSize() const;
 template int hkArrayBase<hkRadixSort::SortData32>::getSize() const;
 template int hkArrayBase<UpdateWorkStruct>::getSize() const;
+template struct Emit<hkVector4fComparison (*)(const hkcdRay &, const hkFourTransposedPointsf &, const hkFourTransposedPointsf &, const hkVector4f &), &hkcdIntersectRayAabbBundle>;
+template struct Emit<hkVector4fComparison (*)(const hkVector4f &, const hkFourTransposedPointsf &, const hkFourTransposedPointsf &, const hkVector4f &), &hkcdRayDirectionAabbBundleIntersect>;
 template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData::incrementAge();
 template hkBool hkArrayBase<unsigned int>::isEmpty() const;
 template hkBool hkArrayBase<OptimizeStruct>::isEmpty() const;
@@ -298,7 +322,9 @@ template void hkArrayBase<OptimizeStruct>::popBack(int);
 template void hkArrayBase<UpdateWorkStruct>::popBack(int);
 template void hkArray<unsigned int, hkContainerTempAllocator>::pushBack(unsigned int const &);
 template void hkArray<hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *, hkContainerHeapAllocator>::pushBack(hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node *const &);
+template void hkArray<OptimizeStruct, hkContainerTempAllocator>::pushBack(OptimizeStruct const &);
 template void hkArray<UpdateWorkStruct, hkContainerTempAllocator>::pushBack(UpdateWorkStruct const &);
+template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::LeafData::quickSortAabbs();
 template hkResult hkArray<BuildWorkStruct, hkContainerTempAllocator>::reserve(int);
 template hkResult hkArray<hknpBodyId, hkContainerTempAllocator>::reserve(int);
 template void hknpHybridAabbTree<unsigned int, unsigned int, hkAabb16>::Node::setChild(int, unsigned int);

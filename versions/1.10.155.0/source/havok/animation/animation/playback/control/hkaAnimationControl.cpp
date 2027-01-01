@@ -1,9 +1,20 @@
+#include "havok/animation/animation/playback/control/hkaanimationcontrollistener.h"
 #include "havok/common/base/math/qstransform/hkqstransformf.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/animation/animation/animation/hkaanimation.h"
 #include "havok/source/animation/animation/animation/hkaanimationbinding.h"
 #include "havok/source/animation/animation/mapper/hkaskeletonmapper.h"
 #include "havok/source/animation/animation/playback/control/hkaanimationcontrol.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+
+void hkaAnimationControl::setAnimationBinding(const hkaAnimationBinding *apHkaAnimationBinding) {
+    m_binding = apHkaAnimationBinding;
+    initWeights();
+}
+
+void hkaAnimationControl::addAnimationControlListener(hkaAnimationControlListener *apHkaAnimationControlListener) {
+    m_listeners.pushBack(apHkaAnimationControlListener);
+}
 
 bool hkaAnimationControl::hasExtractedMotion() const {
     return m_binding && m_binding->m_animation->getExtractedMotion();

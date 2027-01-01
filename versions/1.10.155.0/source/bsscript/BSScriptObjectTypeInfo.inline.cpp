@@ -5,6 +5,7 @@ namespace BSScript { class __declspec(dllexport) PropertyGroupInfo; }
 namespace BSScript { class __declspec(dllexport) PropertyTypeInfo; }
 namespace BSScript { class __declspec(dllexport) ObjectTypeInfo; }
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
@@ -255,3 +256,11 @@ template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::Vari
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSScript::IFunction, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template bool BSTArray<BSTSmartPointer<BSScript::PropertyGroupInfo, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::SetSize(unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0) { ::new (p) BSScript::ObjectTypeInfo::InitialValueInfo(a0); }
+void EmitCall2(void *p, BSScript::ObjectTypeInfo::UnlinkedNativeFunction * a0, BSScript::IFunction * a1) { ::new (p) BSScript::ObjectTypeInfo::UnlinkedNativeFunction(a0, a1); }
+void EmitCall3(void *p, const BSFixedString & a0, bool a1) { ::new (p) BSScript::ObjectTypeInfo::UserFlagInfo(a0, a1); }
+void EmitCall4(BSScript::ObjectTypeInfo::UserFlagInfo *p) { p->BSScript::ObjectTypeInfo::UserFlagInfo::~UserFlagInfo(); }
+#pragma inline_depth()

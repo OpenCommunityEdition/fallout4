@@ -35,6 +35,19 @@ unsigned short ClampAttenDecibels(float afdBAttenuation) {
     return static_cast<unsigned short>(static_cast<__int64>(afdBAttenuation * 100.0f));
 }
 
+short AmplitudeToMillibels(float afAmplitude) {
+    if (afAmplitude > 1.0f) {
+        afAmplitude = 1.0f;
+    } else if (afAmplitude < 1e-05f)
+        afAmplitude = 1e-05f;
+    short iValue = static_cast<int>(log10f(afAmplitude) * 2000.0f);
+    if (iValue > 0)
+        return 0;
+    if (iValue < -10000)
+        iValue = -10000;
+    return iValue;
+}
+
 float DecibelsToAmplitudeRatio(float afDecibels) {
     return powf(10.0f, afDecibels * 0.05f);
 }

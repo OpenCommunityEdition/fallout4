@@ -21,7 +21,8 @@
 #include "sdk/directx/include/xapobase.h"
 #include "sdk/directx/include/xaudio2.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "XAudio2\\BSXAudio2Audio.cpp"
 namespace { extern BSFixedString XAudio2Name; }
 extern AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4> > *registerBSXAudio2Audio;
 namespace { extern BSTSmartPointer<BSXAudio2Graph, BSTSmartPointerAutoPtr> spMainGraph; }
@@ -133,12 +134,12 @@ unsigned int BSXAudio2Audio::QChannelMask() const {
 }
 
 BSGameSound *BSXAudio2Audio::GetGameSound(const BSResource::ID &arFile) {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 895);
     return new BSXAudio2GameSound(arFile);
 }
 
 void BSXAudio2Audio::ReleaseGameSound(BSGameSound *apSound) {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 903);
     delete apSound;
 }
 
@@ -149,7 +150,7 @@ IXAudio2 *BSXAudio2Audio::QXAudio2InstancePtr() const {
 }
 
 void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice *apVoice) {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 984);
     if (apVoice)
         apVoice->DestroyVoice();
 }

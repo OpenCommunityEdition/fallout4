@@ -54,67 +54,6 @@ uint32_t UIBlurManager_ProcessEvent(char* p0)
 }
 }   // namespace f4m_1412b8360
 
-// @f4 0x1412b8380
-// UIBlurManager::ProcessEvent   uiblurmanager.cpp:44
-namespace f4m_1412b8390 {
-struct BlurEvent {
-    enum BlurEventType : int {
-        kStart = 0,
-        kStop = 1,
-    };
-
-    BlurEventType eEventType;
-};
-
-enum BSEventNotifyControl : int {
-    kBSEventNotifyControl_Continue = 0,
-    kBSEventNotifyControl_Stop = 1,
-};
-
-template <class T>
-class BSTEventSource;
-
-class TESImageSpaceModifier;
-class NiAVObject;
-
-class ImageSpaceModifierInstanceForm {
-public:
-    static ImageSpaceModifierInstanceForm* Trigger(TESImageSpaceModifier*, float, NiAVObject*);  // 0x140396840
-    static void Stop(TESImageSpaceModifier*);  // 0x140396c50
-};
-
-extern float DAT_142c48d60;
-
-class UIBlurManager {
-public:
-    virtual BSEventNotifyControl ProcessEvent(const BlurEvent& arEvent, BSTEventSource<BlurEvent>*);
-
-private:
-    char reserved0[8];
-    TESImageSpaceModifier* pBlurEffect;
-    unsigned int uiBlurCount;
-    char reserved1[12];
-};
-
-// src: PC_PDB_2019 0x1412b8390
-BSEventNotifyControl UIBlurManager::ProcessEvent(const BlurEvent& arEvent, BSTEventSource<BlurEvent>*)
-{
-    switch (arEvent.eEventType) {
-    case BlurEvent::kStart:
-        if (uiBlurCount == 0)
-            ImageSpaceModifierInstanceForm::Trigger(pBlurEffect, DAT_142c48d60, nullptr);
-        ++uiBlurCount;
-        break;
-    case BlurEvent::kStop:
-        if (uiBlurCount != 0 && --uiBlurCount == 0)
-            ImageSpaceModifierInstanceForm::Stop(pBlurEffect);
-        break;
-    }
-
-    return kBSEventNotifyControl_Continue;
-}
-}   // namespace f4m_1412b8390
-
 // @f4 0x1412b8c00
 // UIBlurManager::`scalar deleting destructor'
 namespace f4m_1412b8c10 {

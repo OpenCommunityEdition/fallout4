@@ -7,7 +7,8 @@
 #include "game/ai/combat/combatbehaviortreemanager.local.h"
 #include "game/ai/combat/combatbehaviortreenode.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "AI\\Combat\\CombatBehaviorTreeManager.cpp"
 
 CombatBehaviorTreeNode *CombatBehaviorTreeManager::FindRootNode(const BSFixedString &arRootID) const {
     const CombatBehaviorTree *pRoot = FindRoot(arRootID);
@@ -17,7 +18,7 @@ CombatBehaviorTreeNode *CombatBehaviorTreeManager::FindRootNode(const BSFixedStr
 }
 
 void CombatBehaviorTreeManager::Init() {
-    AutoMemContext memContext(MC_AI_COMBAT, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AI_COMBAT, true, BS_FILE, 74);
     InitializeTrees();
     ValidateTrees();
 }

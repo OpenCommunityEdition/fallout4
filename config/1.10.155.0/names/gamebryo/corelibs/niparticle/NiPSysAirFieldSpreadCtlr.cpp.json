@@ -9,23 +9,12 @@
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
 "4": {
-"??0ContextSave_NiPSysAirFieldSpreadCtlr_CreateClone@f4m_141c69b00@@QEAA@I@Z": "?CreateClone@NiPSysAirFieldSpreadCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?DAT_142e285d8@f4m_141c69b00@@3PEAXEA": "??_7NiPSysAirFieldSpreadCtlr@@6B@",
-"?DAT_1438cc980@f4m_141c69b00@@3DA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c69b00@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?InterpTargetIsCorrectType@f4m_141c69d40@@YA_NPEAUNiPSysAirFieldSpreadCtlrView@1@PEAUPSysCtlrSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysAirFieldSpreadCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?MemoryManager_Allocate@f4m_141c69b00@@YAPEAXPEAXII_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c69b00@@YAXPEAX0@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysAirFieldModifier_ms_RTTI@f4m_141c69d40@@3UPSysCtlrRTTI@1@A": "?ms_RTTI@NiPSysAirFieldModifier@@2VNiRTTI@@B",
-"?NiPSysAirFieldSpreadCtlr_CreateClone@f4m_141c69b00@@YAPEAVNiObject@@PEAUNiPSysAirFieldSpreadCtlr@1@PEAUNiCloningProcess@1@@Z": "?CreateClone@NiPSysAirFieldSpreadCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysAirFieldSpreadCtlr_ms_RTTI@f4m_142af2ea0@@3UNiRTTI@1@A": "?ms_RTTI@NiPSysAirFieldSpreadCtlr@@2VNiRTTI@@B",
 "?NiPSysModifierCtlr_InterpTargetIsCorrectType@f4m_141c69d40@@YA_NPEAUNiPSysAirFieldSpreadCtlrView@1@PEAUPSysCtlrSystem@1@@Z": "?InterpTargetIsCorrectType@NiPSysModifierCtlr@@MEBA_NPEAVNiObjectNET@@@Z",
-"?NiPSysModifierFloatCtlr_CopyMembers@f4m_141c69b00@@YAXPEAX00@Z": "?CopyMembers@NiPSysModifierFloatCtlr@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?NiPSysModifierFloatCtlr_ctor@f4m_141c69b00@@YAXPEAX@Z": "??0NiPSysModifierFloatCtlr@@IEAA@XZ",
 "?NiPSysModifierFloatCtlr_ms_RTTI@f4m_142af2ea0@@3UNiRTTI@1@A": "?ms_RTTI@NiPSysModifierFloatCtlr@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af2ea0@@YAXPEAUNiRTTI@1@PEBDPEBU21@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?Restore@ContextSave_NiPSysAirFieldSpreadCtlr_CreateClone@f4m_141c69b00@@QEAAXXZ": "?CreateClone@NiPSysAirFieldSpreadCtlr@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141c69b00@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af2ea0@@YAXXZ": "`dynamic initializer for 'NiPSysAirFieldSpreadCtlr::ms_RTTI''"
 }
 }

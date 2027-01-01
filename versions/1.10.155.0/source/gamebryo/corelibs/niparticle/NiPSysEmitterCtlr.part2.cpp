@@ -833,13 +833,3 @@ void NiPSysEmitterCtlr::Update(NiUpdateData& UpdateData)
     }
 }
 }   // namespace f4m_141c5d540
-
-// @f4 0x141c5eb50
-// NiFloor   nimath.inl:75
-namespace f4m_141c5eb60 {
-// src: PC_PDB_2019 0x141c5eb60
-float NiFloor(float value)
-{
-    return floorf(value);
-}
-}   // namespace f4m_141c5eb60

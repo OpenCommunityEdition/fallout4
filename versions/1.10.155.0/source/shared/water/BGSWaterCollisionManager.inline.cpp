@@ -32,6 +32,7 @@ class __declspec(dllexport) hkVector4f;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "game/ai/camera/playercamera.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -132,6 +133,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<hknpBodyId, hknpBodyId, 
 template bool BSTSetBase<BSTSetTraits<hknpBodyId, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::GetIsElement(hknpBodyId const &) const;
 template BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const * BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::HashToEntry(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> const *, unsigned int) const;
 template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<float (*)(float), &NiSign>;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<hknpBodyId>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy>>, 8>>::Remove(BSTScatterTableEntry<hknpBodyId, hknpBodyId, ::BSTSetKeyValuePolicy> *, unsigned int, hknpBodyId const &);
 template bool BSTSetBase<BSTSetTraits<hknpBodyId, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::RemoveElement(hknpBodyId const &);
 template void BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
@@ -146,3 +148,9 @@ template void hkSignal2<hknpEventHandlerInput const &, hknpEvent const &>::Membe
 template BSTArrayIterator<BGSWaterCollisionManager::RefInWater *> BSTArray<BGSWaterCollisionManager::RefInWater *, BSTArrayHeapAllocator>::end();
 template hknpMotionPropertiesLibrary * hkRefPtr<hknpMotionPropertiesLibrary>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpMotionPropertiesIdBaseDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+template struct Emit<hknpMotionPropertiesLibrary * (hknpWorld::*)(), &hknpWorld::accessMotionPropertiesLibrary>;
+template struct Emit<const hkVector4f & (hknpWorld::*)() const, &hknpWorld::getGravity>;
+template struct Emit<const hknpMotionPropertiesLibrary * (hknpWorld::*)() const, &hknpWorld::getMotionPropertiesLibrary>;
+#endif

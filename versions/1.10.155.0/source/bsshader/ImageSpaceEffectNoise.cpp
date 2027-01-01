@@ -4,10 +4,24 @@
 #include "bsshader/imagespaceeffectnoise.h"
 #include "bsshader/imagespaceeffectparam.h"
 
+extern const unsigned char permutation[];
+
 bool ImageSpaceEffectNoise::UpdateParams(ImageSpaceEffectParam *apImageSpaceEffectParam) {
     if (!bIsLoaded)
         InitializeUtilityBuffers();
     return true;
+}
+
+void ImageSpaceEffectNoise::InitTables(const unsigned int aiSeed) {
+    const unsigned int modseed = (aiSeed * 0x5391313D + 0x22FC2945) >> 24;
+    for (unsigned int i = 0; i < 256; ++i)
+        p[i] = p[256 + i] = permutation[(i + modseed) & 255];
+}
+
+void ImageSpaceEffectNoise::ReshufflePermutationTable(const unsigned int aiSeed) {
+    const unsigned int modseed = (aiSeed * 0x5391313D + 0x22FC2945) >> 24;
+    for (unsigned int i = 0; i < 256; ++i)
+        p[i] = p[256 + i] = permutation[(i + modseed) & 255];
 }
 
 float fade(float t) {
@@ -16,6 +30,10 @@ float fade(float t) {
 
 float lerp(float t, float a, float b) {
     return (b - a) * t + a;
+}
+
+int ImageSpaceEffectNoise::TileMod(const int index, const unsigned int frequency) {
+    return (index >= 0 ? index : abs(index) * (frequency - 1)) % frequency;
 }
 
 float ImageSpaceEffectNoise::Bias(float a, float b) {

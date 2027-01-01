@@ -63,7 +63,6 @@
 "?readInteger_5@f4m_1417ca220@@YAXPEAUObject@1@PEA_J@Z": "??$readInteger@_J@@YAXPEAVhkStreamReader@@AEA_J@Z",
 "?readInteger_6@f4m_1417ca250@@YAXPEAUObject@1@PEA_J@Z": "??$readInteger@_K@@YAXPEAVhkStreamReader@@AEA_K@Z",
 "?readInteger_f@f4m_1417ca160@@YAX_KPEAG@Z": "??$readInteger@F@@YAXPEAVhkStreamReader@@AEAF@Z",
-"?setStreamReader@hkIstream@f4m_1417c9db0@@QEAAXPEAVhkStreamReader@2@@Z": "?setStreamReader@hkIstream@@QEAAXPEAVhkStreamReader@@@Z",
 "?strNcmp@hkString@f4m_1417c9760@@YAHPEBD0H@Z": "?strNcmp@hkString@@YAHPEBD0H@Z"
 }
 }

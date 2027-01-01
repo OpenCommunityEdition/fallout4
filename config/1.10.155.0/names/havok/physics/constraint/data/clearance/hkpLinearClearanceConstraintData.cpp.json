@@ -9,7 +9,6 @@
 "?hkpLinearClearanceConstraintData_Atoms_getAtoms@f4m_141f73990@@YAPEAXPEAX@Z": "?getAtoms@Atoms@hkpLinearClearanceConstraintData@@QEBAPEBUhkpConstraintAtom@@XZ",
 "?hkpLinearClearanceConstraintData_ctor@hkpLinearClearanceConstraintData@f4m_141f730e0@@QEAAPEAU12@XZ": "??0hkpLinearClearanceConstraintData@@QEAA@XZ",
 "?hkpLinearClearanceConstraintData_getRuntime@f4m_141f739a0@@YAPEAXPEAX@Z": "?getRuntime@hkpLinearClearanceConstraintData@@SAPEAURuntime@1@PEAUhkpConstraintRuntime@@@Z",
-"?hkpLinearClearanceConstraintData_setMotor@f4m_141f73750@@YAXPEAUHolder_141f73750@1@PEAVShared_1414cec70@1@@Z": "?setMotor@hkpLinearClearanceConstraintData@@QEAAXPEAVhkpConstraintMotor@@@Z",
 "?isOrthonormal@hkRotationf@f4m_141f73830@@QEBA_NM@Z": "?isOrthonormal@hkRotationf@@QEBA_NM@Z",
 "?isValid@hkpLinearClearanceConstraintData@f4m_141f73830@@UEBA?AVhkBool@2@XZ": "?isValid@hkpLinearClearanceConstraintData@@UEBA?AVhkBool@@XZ",
 "?setInBodySpace@hkpLinearClearanceConstraintData@f4m_141f732e0@@QEAAXW4Type@12@AEBVhkVector4f@@11111@Z": "?setInBodySpace@hkpLinearClearanceConstraintData@@QEAAXW4Type@1@AEBVhkVector4f@@11111@Z",

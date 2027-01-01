@@ -11,6 +11,7 @@ namespace Scaleform { namespace HeapMH { class __declspec(dllexport) AllocEngine
 namespace Scaleform { namespace HeapMH { struct __declspec(dllexport) NodeMH; } }
 namespace Scaleform { namespace HeapMH { class __declspec(dllexport) RootMH; } }
 
+#include <new>
 #include "scaleform/kernel/heapmh/heapmh_allocengine.h"
 #include "scaleform/kernel/heapmh/heapmh_memoryheap.h"
 #include "scaleform/kernel/heapmh/heapmh_root.h"
@@ -27,3 +28,11 @@ template Scaleform::HeapMH::NodeMH const * Scaleform::RadixTree<Scaleform::HeapM
 template bool Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap>::IsNull(Scaleform::MemoryHeap const *) const;
 template void Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap>::PushBack(Scaleform::MemoryHeap *);
 template void Scaleform::List<Scaleform::MemoryHeap, Scaleform::MemoryHeap>::Remove(Scaleform::MemoryHeap *);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Lock * a0) { ::new (p) Scaleform::Lock::Locker(a0); }
+void EmitCall2(void *p, Scaleform::LockSafe * a0) { ::new (p) Scaleform::LockSafe::Locker(a0); }
+void EmitCall3(Scaleform::Lock::Locker *p) { p->Scaleform::Lock::Locker::~Locker(); }
+void EmitCall4(Scaleform::LockSafe::Locker *p) { p->Scaleform::LockSafe::Locker::~Locker(); }
+#pragma inline_depth()

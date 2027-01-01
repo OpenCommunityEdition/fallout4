@@ -16,6 +16,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiControllerSequence.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 void NiControllerSequence::RemoveInterpolator(unsigned int uiIndex) {
@@ -127,7 +129,7 @@ bool NiControllerSequence::CanSyncTo(NiControllerSequence *pkTargetSequence) {
 }
 
 NiObject *NiControllerSequence::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 2044);
     NiControllerSequence *pControllerSequence = new NiControllerSequence;
     CopyMembers(pControllerSequence, kCloning);
     return pControllerSequence;
@@ -193,7 +195,7 @@ NiObject *Create() {
 }  // namespace CreateNS_NiControllerSequence
 
 NiObject *NiControllerSequence::CreateObject() {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 2488);
     return new NiControllerSequence;
 }
 

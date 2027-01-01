@@ -449,46 +449,6 @@ void BSFaceGenModel::UnloadMeshData() {
 }
 }   // namespace f4m_14067f080
 
-// @f4 0x14067f740
-// BSFaceGenDB::TRI::DBTraits::ArgsType::ArgsType   bsfacegendb.h:61
-namespace f4m_14067f750 {
-// Stand-in for the engine string type whose constructor runs first.
-class BSFixedString
-{
-public:
-    BSFixedString(const char* str);
-
-private:
-    const char* m_data;
-};
-
-// Stand-in record; the target is its constructor (no PDB name).
-struct Object_14067f750
-{
-    BSFixedString name;     // +0x00
-    unsigned int field08;   // +0x08
-    unsigned char field0C;  // +0x0c
-    unsigned char field0D;  // +0x0d
-    unsigned char field0E;  // +0x0e
-
-    Object_14067f750(unsigned char arg2, unsigned int arg3,
-                     unsigned char arg4, unsigned char arg5,
-                     const char* text);
-};
-
-// src: reasoned name (record constructor)
-Object_14067f750::Object_14067f750(unsigned char arg2, unsigned int arg3,
-                                   unsigned char arg4, unsigned char arg5,
-                                   const char* text)
-    : name(text)
-{
-    field08 = arg3;
-    field0C = arg2;
-    field0D = arg4;
-    field0E = arg5;
-}
-}   // namespace f4m_14067f750
-
 // @f4 0x14067fbd0
 // BSFaceGenModelExtraData::`scalar deleting destructor'
 namespace f4m_14067fbe0 {

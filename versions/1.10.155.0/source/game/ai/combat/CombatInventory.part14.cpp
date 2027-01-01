@@ -3475,34 +3475,6 @@ bool Object_141044fe0::CombatInventory_CheckCanEquip(Item_141044fe0* item)
 }
 }   // namespace f4m_141044fe0
 
-// @f4 0x141045540
-// <lambda_dc6a94af6f2860e7758c7b90fdcd03b0>::operator()   aiprocess.h:1380
-namespace f4m_141045550 {
-struct Target;
-void BSTArray_Add(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_dc6a94af_op_call(Target** slot)
-{
-    BSTArray_Add(*slot);
-    return 1;
-}
-}   // namespace f4m_141045550
-
-// @f4 0x141045570
-// <lambda_2ce9bbe418d77e0c51dabb2e73f82834>::operator()   aiprocess.h:1395
-namespace f4m_141045580 {
-struct Target;
-void BSTArray_Add_2(Target* target);
-
-// Visits the target held by an iterator slot; tells the caller to continue.
-int lambda_2ce9bbe4_op_call(Target** slot)
-{
-    BSTArray_Add_2(*slot);
-    return 1;
-}
-}   // namespace f4m_141045580
-
 // @f4 0x141045620
 // <lambda_e5e79c0612f9fdb6483665cf8b1c3795>::operator()   combatinventory.cpp:308
 namespace f4m_141045630 {
@@ -3957,35 +3929,6 @@ int lambda_559f23a0_op_call(Owner* self, KeyValue* value)
 }
 }   // namespace f4m_141046200
 
-// @f4 0x1410462b0
-// <lambda_28fddbdbf52f758678853f5dd61123e9>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_1410462c0 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_28fddbdb_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_1410462c0
-
 // @f4 0x1410463b0
 // <lambda_14e8ea6ffedc2a1d0b68e9f04694510d>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_1410463c0 {
@@ -3999,33 +3942,6 @@ bool lambda_14e8ea6f_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_1410463c0
-
-// @f4 0x141046440
-// <lambda_893f1f1feea8d6b699d6721b15a4f697>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_141046450 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_893f1f1f_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_141046450
-
-// @f4 0x141046460
-// <lambda_893f1f1feea8d6b699d6721b15a4f697>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_141046470 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_893f1f1f(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_141046470
 
 // @f4 0x141046580
 // <lambda_31dc6f374133f7779d6721cb555c6e45>::operator()   bsqueuedresourcecollection.h:251
@@ -4059,37 +3975,6 @@ bool lambda_31dc6f37_op_call(void* context, Entry141046590** item)
     return true;
 }
 }   // namespace f4m_141046590
-
-// @f4 0x141046650
-// <lambda_28f2ea9ad19075676dd8f2301c7a1cb2>::operator()   aiprocess.h:1441
-namespace f4m_141046660 {
-struct EntryFilter141046660 { const uint8_t* acceptedType; void** receiver; };
-void BSTArray_Add(void* receiver, const void* const* entry);
-
-int lambda_28f2ea9a_op_call(const EntryFilter141046660* self, const void* const* entry)
-{
-    const void* incoming = *entry;
-    uint8_t expected = *self->acceptedType;
-    uint8_t actual = static_cast<const uint8_t*>(incoming)[0x1a];
-    if (actual == expected) {
-        BSTArray_Add(*self->receiver, entry);
-    }
-    return 1;
-}
-}   // namespace f4m_141046660
-
-// @f4 0x141046690
-// <lambda_e7ac98fbeeda1a5a6cae3abdeb990d05>::operator()   aiprocess.h:1453
-namespace f4m_1410466a0 {
-void BSTArray_Add_2(void* apArg1);
-
-int lambda_e7ac98fb_op_call(void* apArg1)
-{
-    apArg1 = *(void**)*(void**)(apArg1);
-    BSTArray_Add_2(apArg1);
-    return 1;
-}
-}   // namespace f4m_1410466a0
 
 // @f4 0x141046720
 // <lambda_cd692fed7494918454e325c550d09426>::operator()   tesobjectrefr.h:1015
@@ -4196,44 +4081,6 @@ int Closure::lambda_53770f84_op_call(__int64 a1)
 }
 }   // namespace f4m_141046800
 
-// @f4 0x1410468a0
-// <lambda_88bd68bffc31ad52f1821335b34d42db>::operator()   aiprocess.h:1441
-namespace f4m_1410468b0 {
-struct Form_1410468b0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_1410468b0
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_1410468b0** form);
-
-struct Functor_1410468b0
-{
-    const uint8_t* formType;
-    Collector_1410468b0** collector;
-
-    uint32_t operator()(Form_1410468b0** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_88bd68bf_op_call(Functor_1410468b0* self, Form_1410468b0** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_1410468b0
-
 // @f4 0x141046970
 // BSTArray<CombatInventoryResourceManager::ActorValueEntry,BSScrapArrayAllocator>::Add<std::nullptr_t,float,float>   bstarray.inl:653
 namespace f4m_141046980 {
@@ -4273,57 +4120,6 @@ uint32_t BSTArray_Add_4(ScrapArray_141046980* array, void* unused, float a, floa
     return index;
 }
 }   // namespace f4m_141046980
-
-// @f4 0x141046a70
-// BSTArray<CombatEquippedItem,BSTArrayHeapAllocator>::Add<CombatInventoryItem *>   bstarray.inl:629
-namespace f4m_141046a80 {
-struct Object;
-struct Arg1;
-struct Elem2_0;
-
-struct Object
-{
-	BSTArrayHeapAllocator k0;
-	BSTArrayBase k10;
-};
-
-struct Arg1
-{
-	char pad00[0x8];
-	volatile long u8;
-};
-
-struct Elem2_0
-{
-	Arg1* p0;
-	float f8;
-	char pad0c[0x4];
-};
-
-extern float AITimer_fTimer;
-
-unsigned int BSTArray_Add_6(Object* apThis, Arg1* apArg1)
-{
-	unsigned int v0 = apThis->k0.capacity;
-	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
-	unsigned int r0 = apThis->k10.AddUninitialized(kLocalm18, v0, 0x10);
-	if ((unsigned int)r0 != 0xffffffff)
-	{
-	Elem2_0* v1 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	if (v1)
-	{
-	v1->p0 = apArg1;
-	if (apArg1)
-	{
-	_InterlockedIncrement(&apArg1->u8);
-	}
-	float v2 = AITimer_fTimer;
-	v1->f8 = v2;
-	}
-	}
-	return r0;
-}
-}   // namespace f4m_141046a80
 
 // @f4 0x141046ae0
 // BSTArray<CombatInventoryResourceManager::ActorValueEntry,BSScrapArrayAllocator>::Add<ActorValueInfo const *,float,float>   bstarray.inl:653
@@ -5981,154 +5777,6 @@ void* ForEachFunctorAdapter_scalar_deleting_destructor_2(void** self, uint32_t f
 }
 }   // namespace f4m_14104ac70
 
-// @f4 0x14104b2d0
-// CombatInventoryItemDataMap::Clear   combatinventory.h:100
-namespace f4m_14104b2e0 {
-class RefObj_14104b2e0
-{
-public:
-    virtual void* DeleteThis(uint32_t flags) throw();
-    volatile long refCount;   // 0x08
-};
-
-struct Entry_14104b2e0
-{
-    void* key;               // 0x00
-    RefObj_14104b2e0* ref;   // 0x08
-    char value[8];           // 0x10
-    void* used;              // 0x18
-};
-
-void BSTScatterTableKernel_NoOpFunctor(Entry_14104b2e0* entry, void* value) throw();
-
-class Table_14104b2e0
-{
-public:
-    void CombatInventoryItemDataMap_Clear();
-
-    char pad0[0xc];
-    uint32_t count;           // 0x0c
-    uint32_t count2;          // 0x10
-    uint32_t count3;          // 0x14
-    char pad18[0x10];
-    Entry_14104b2e0* entries; // 0x28
-};
-
-void Table_14104b2e0::CombatInventoryItemDataMap_Clear()
-{
-    Entry_14104b2e0* it = entries;
-    if (it) {
-        uint32_t n = count;
-        while (n) {
-            --n;
-            if (it->used) {
-                BSTScatterTableKernel_NoOpFunctor(it, it->value);
-                it->used = 0;
-                RefObj_14104b2e0* r = it->ref;
-                if (r && _InterlockedDecrement(&r->refCount) == 0)
-                    r->DeleteThis(1);
-            }
-            ++it;
-        }
-    } else {
-        count = 0;
-    }
-    count2 = count;
-    count3 = count;
-}
-}   // namespace f4m_14104b2e0
-
-// @f4 0x14104ba20
-// BSTSetBase<BSTSetTraits<BGSObjectInstance,BSTScatterTableDefaultHashPolicy,BSTScatterTableHeapAllocator> >::GetIsElement   bstset.h:68
-namespace f4m_14104ba30 {
-// src: PC_PDB_2019 0x14104ba30
-
-class TESForm;
-class TBO_InstanceData;
-
-struct RefCountedBase {
-    void** vtbl;                // 0x00
-    volatile long refCount;     // 0x08
-};
-
-struct BSTSmartPointerIntrusiveRefCount {};
-
-template<class T, class P> class BSTSmartPointer {
-public:
-    T* ptr;
-    BSTSmartPointer() throw() : ptr(0) {}
-    ~BSTSmartPointer() throw()
-    {
-        T* old = ptr;
-        if (old && _InterlockedDecrement(&((RefCountedBase*)old)->refCount) == 0)
-            ((void(*)(RefCountedBase*, int))((RefCountedBase*)old)->vtbl[0])((RefCountedBase*)old, 1);
-    }
-};
-
-class BGSObjectInstance {
-public:
-    TESForm* pObject;                                                   // 0x00
-    BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount> spInstanceData;  // 0x08
-    BGSObjectInstance(TESForm*, TBO_InstanceData*) throw();
-    BGSObjectInstance& operator=(BGSObjectInstance const&) throw();
-};
-
-namespace BSCRC32 {
-    void GenerateCRC(unsigned int& out, void const* __restrict data, unsigned int size, unsigned int seed) throw();
-}
-
-struct BSTScatterTableDefaultHashPolicy {};
-struct BSTScatterTableHeapAllocator {};
-template<class T, class H, class A> struct BSTSetTraits {};
-
-struct ScatterEntry {
-    BGSObjectInstance key;      // 0x00 (16 bytes)
-    ScatterEntry* next;         // 0x10
-};                              // 0x18 total
-
-template<class Traits> class BSTSetBase {
-    char pad00[0xc];            // 0x00 .. 0x0b
-    unsigned int count;         // 0x0c
-    char pad10[8];              // 0x10 .. 0x17
-    void* terminator;           // 0x18
-    char pad20[8];              // 0x20 .. 0x27
-    ScatterEntry* entries;      // 0x28
-public:
-    bool GetIsElement(BGSObjectInstance const& arElem) const throw();
-};
-
-typedef BSTSetBase<BSTSetTraits<BGSObjectInstance, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator> > SetType;
-
-bool SetType::GetIsElement(BGSObjectInstance const& arElem) const throw()
-{
-    BGSObjectInstance scratch(0, 0);
-    unsigned int hash;
-    BSCRC32::GenerateCRC(hash, &arElem, sizeof(BGSObjectInstance), 0);
-
-    ScatterEntry* found = 0;
-    ScatterEntry* data = entries;
-    if (data) {
-        unsigned int idx = (count - 1) & hash;
-        ScatterEntry* entry = data + idx;
-        if (entry && entry->next) {
-            do {
-                if (arElem.pObject == entry->key.pObject &&
-                    arElem.spInstanceData.ptr == entry->key.spInstanceData.ptr) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != terminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        scratch = found->key;
-    return result;
-}
-}   // namespace f4m_14104ba30
-
 // @f4 0x14104c020
 // CombatSortedInventoryItemArray::InsertItem   combatinventory.cpp:1144
 namespace f4m_14104c030 {
@@ -6222,104 +5870,3 @@ void CombatSortedInventoryItemArray::InsertItem(CombatInventoryItem* apItem, uns
     }
 }
 }   // namespace f4m_14104c030
-
-// @f4 0x142ab9060
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142ab9070 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab9070
-
-// @f4 0x142ab9070
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
-namespace f4m_142ab9080 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_4();
-
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142ab9080
-
-// @f4 0x142ab90d0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab90e0 {
-extern const float DAT_142c48d60;
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-void bhkConvert_init_fBS2HkScaleSC(void)
-{
-	fBS2HkScaleSC_f = DAT_142c48d60 / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab90e0
-
-// @f4 0x142ab9110
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142ab9120 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142ab9120
-
-// @f4 0x142ab9170
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab9180 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad7774;
-extern float DAT_145ad7778;
-
-void bhkConvert_init_vBS2HkScaleSC()
-{
-	vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-	DAT_145ad7774 = fBS2HkScaleSC_f;
-	DAT_145ad7778 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab9180
-
-// @f4 0x142ab91a0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab91b0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad7764;
-extern float DAT_145ad7768;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145ad7764 = fHk2BSScaleSC;
-	DAT_145ad7768 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab91b0
-
-// @f4 0x142bea580
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142bea590 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bea590
-
-// @f4 0x142bea590
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr
-namespace f4m_142bea5a0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bea5a0

@@ -1,5 +1,9 @@
+#include <intrin.h>
+#include "bsanimation/bsanimationgraphevent.h"
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bsanimationupdatedata.h"
+#include "bsanimation/bshkbanimationgraph.h"
+#include "bscore/bstevent.h"
 #include "bsmain/bspointerhandle.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -34,4 +38,23 @@ bool WeaponAnimationGraphManagerHolder::SetAnimationGraphManagerImpl(const BSTSm
                                                                      BSTSmartPointerIntrusiveRefCount> &arspAnimGraphMgr) {
     spAnimationGraphManager = arspAnimGraphMgr;
     return true;
+}
+
+bool WeaponAnimationGraphManagerHolder::SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph> &aspNewGraph) {
+    if (aspNewGraph.GetPtr() && hOwner != BSUntypedPointerHandle<>::hNull)
+        aspNewGraph->BSTEventSource<BSAnimationGraphEvent>::RegisterSink(this);
+    return aspNewGraph.GetPtr() != 0;
+}
+
+void WeaponAnimationGraphManagerHolder::DetachWeaponManagerImpl(IAnimationGraphManagerHolder &arParentHolder) {
+    BSTSmartPointer<BSAnimationGraphManager> spparentManager;
+    BSTSmartPointer<BSAnimationGraphManager> spmyManager;
+    if (arParentHolder.GetAnimationGraphManager(spparentManager)) {
+        if (GetAnimationGraphManager(spmyManager))
+            spparentManager->RemoveDependentManager(spmyManager);
+    }
+    if (spmyManager.GetPtr())
+        ;
+    if (spparentManager.GetPtr())
+        ;
 }

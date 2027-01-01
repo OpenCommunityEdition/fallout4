@@ -36,5 +36,19 @@
 },
 "3": {
 "?GameScript_IsInContainer@f4m_1412c6d20@@YAEPEAUObject@1@@Z": "?IsInContainer@GameScript@@YA_NAEBVFormOrInventoryObj@1@@Z"
+},
+"4": {
+"?DAT_1458d3308@f4m_1412c64c0@@3_KA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VGameVM@@U?$BSTSingletonSDMOpStaticBuffer@VGameVM@@@@@@@@CAAEAPEAVGameVM@@XZ@4PEAV3@EA",
+"?DAT_1458d3308@f4m_1412c6590@@3PEAVGameVM@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VGameVM@@U?$BSTSingletonSDMOpStaticBuffer@VGameVM@@@@@@@@CAAEAPEAVGameVM@@XZ@4PEAV3@EA",
+"?GameScript_FormOrInventoryObj_GetContainer@f4m_1412c6540@@YAIPEAD@Z": "?GetContainer@FormOrInventoryObj@GameScript@@QEBAPEAVTESObjectREFR@@XZ",
+"?GameScript_FormOrInventoryObj_GetForm@f4m_1412c6520@@YAPEAXPEAUObj@1@@Z": "?GetForm@FormOrInventoryObj@GameScript@@QEBAPEAVTESForm@@XZ",
+"?GameScript_FormOrInventoryObj_GetUniqueID@f4m_1412c6560@@YAIPEAUUnkObject@1@@Z": "?GetUniqueID@FormOrInventoryObj@GameScript@@QEBAGXZ",
+"?GameScript_FormOrInventoryObj_ctor@f4m_1412c64a0@@YAPEAUObject@1@PEAU21@@Z": "??0FormOrInventoryObj@GameScript@@QEAA@XZ",
+"?GameScript_FormOrInventoryObj_ctor_2@f4m_1412c64c0@@YA_K_K0@Z": "??0FormOrInventoryObj@GameScript@@QEAA@_K@Z",
+"?GameScript_HandlePolicy_GetInventoryObjFromHandle@f4m_1412c6590@@YAXPEAVHandlePolicy@1@_KPEAPEAVTESObjectREFR@1@PEAG2@Z": "?GetInventoryObjFromHandle@HandlePolicy@GameScript@@QEAAX_KAEAPEAVTESObjectREFR@@AEAG1@Z",
+"?GameScript_HandlePolicy_GetInventoryObjOrFormFromHandle@f4m_1412c64c0@@YA_K_K0000@Z": "?GetInventoryObjOrFormFromHandle@HandlePolicy@GameScript@@QEAAX_KAEAPEAVTESObjectREFR@@AEAGAEAPEAVTESForm@@@Z",
+"?GameScript_IsInContainer_2@FUN_1412c6d60_Object@f4m_1412c6d60@@QEBA_NXZ": "?IsInContainer@GameScript@@YA_NAEBVRefrOrInventoryObj@1@@Z",
+"?GameScript_RefrOrInventoryObj_ctor@f4m_1412c6570@@YAPEAUObject@1@PEAU21@@Z": "??0RefrOrInventoryObj@GameScript@@QEAA@XZ",
+"?GetRefFromHandle@f4m_1412c6590@@YAPEAUVMRefHandle@1@PEAU21@_K@Z": "??0RefrOrInventoryObj@GameScript@@QEAA@_K@Z"
 }
 }

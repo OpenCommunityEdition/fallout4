@@ -5,11 +5,16 @@
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bssimplelist.h"
+#include "bscore/bsspinlock.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
@@ -17,16 +22,20 @@
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bsdevices/bsinputenablemanager.h"
+#include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/bscurrent.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsocclusionshape.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsportal.h"
+#include "bsmain/iomanagerdef.h"
 #include "bsmain/queuedfiles.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsmenu/idebugtext.h"
 #include "bsresource/bsresourceentry.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bslight.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -51,13 +60,19 @@
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/bslines.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nirefobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/math/vector/hkvector4f.h"
 #include "shared/ai/package.h"
+#include "shared/ai/packagedatapatrol.h"
 #include "shared/animation/bgsanimationsubgraphdatasingleton.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
 #include "shared/extradata/extradataobjects.local.h"
@@ -65,13 +80,20 @@
 #include "shared/extradata/multiboundmarkerdata.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/fileio/tes.h"
+#include "shared/fileio/tesfile.h"
+#include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/alchemyitem.h"
+#include "shared/misc/bgsanimationsequencer.h"
 #include "shared/misc/bgsdecalmanager.h"
+#include "shared/misc/bgsprimitive.h"
 #include "shared/misc/bipedanim.h"
+#include "shared/misc/globalfunc.h"
 #include "shared/misc/ragdolldata.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/radiant_story/bgsstoryteller.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsbodypartdefs.h"
 #include "shared/tesforms/character/bgsentrypoint.h"
 #include "shared/tesforms/character/bgskeyword.h"
@@ -89,6 +111,7 @@
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/bgslocation.h"
+#include "shared/tesforms/world/bgslocationreftype.h"
 #include "shared/tesforms/world/tesland.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -109,9 +132,17 @@ extern SettingT<GameSettingCollection> iLockLevelMaxHard;
 extern SettingT<GameSettingCollection> iLockLevelMaxInaccessible;
 extern SettingT<GameSettingCollection> iLockLevelMaxTerminal;
 extern SettingT<GameSettingCollection> iLockLevelMaxVeryHard;
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\ExtraData\\ExtraDataObjects.cpp"
+namespace RadioManager { void RegisterRadioTransmitter(TESObjectREFR &arTransmitterRef, unsigned int auiQuestID, TESObjectREFR *apTransmitterToRepeat); }
+namespace AnimationSystemUtils { void ReleaseSubGraph(const BSTSmartPointer<BSAnimationGraphManager> &arspGraphManager, BSTSmallArray<SubgraphHandle, 2> &arSubGraphHandleA); }
+namespace BGSAnimationSystemUtils { bool RequestAnimationSubGraph(const Actor &arActorC, const TESRace &arRaceC, const BSAnimationGraphManager &arAnimationGraphManager, const BGSAnimationSubGraphDataSingleton::Role &areRole, const BSScrapArray<const IKeywordFormBase *> &arTargetA, const IO_TASK_PRIORITY &arePriorityC, BSTSmallArray<SubgraphHandle, 2> &arSubGraphHandleA, BSTSmallArray<SubgraphIdentifier, 2> &arSubGraphIDA, BSTObjectArena<BSTTuple<BSTTuple<BSFixedString, bool>, SubgraphIdentifier>, BSTObjectArenaHeapAlloc, 32> *apIdleManagerRootsA); }
+namespace MiddleHighUtil { void AddActorWeaponsToTargetKeywords(const Actor &arActor, BSScrapArray<const IKeywordFormBase *> &arKeywordBaseA); }
+namespace bhkUtilFunctions { bhkNPCollisionObject *FindFirstCollisionObject(NiAVObject *apObject); }
 extern BSFixedString DestructionNodeNameSC;
 void FreeActivateList(BSSimpleList<REF_ACTIVATE_DATA *> *);
 extern BGSSaveLoadGame *pSaveLoadGame;
+namespace PowerArmor { void LoadGame(Actor &); }
 
 SettingT<GameSettingCollection> fRefTranslationAlmostDonePercentSC("fRefTranslationAlmostDonePercent", 0.9f);
 SettingT<GameSettingCollection> fLeveledLockMult("fLeveledLockMult", 1.5f);
@@ -150,6 +181,21 @@ void ExtraDismemberedLimbs::RemoveLimb(BGSBodyPartDefs::LIMB_ENUM aeLimb, bool a
         if (DismemberedLimbs[i] && DismemberedLimbs[i]->cLimb == aeLimb)
             DismemberedLimbs[i]->bLimbRemoved = abRemoved;
     }
+}
+
+DismemberedLimb *ExtraDismemberedLimbs::GetDismemberedLimb(BGSBodyPartDefs::LIMB_ENUM aiIndex) const {
+    unsigned int uiindex = Find(DismemberedLimbs, aiIndex, 0, [](const DismemberedLimb *apLimb, BGSBodyPartDefs::LIMB_ENUM aeLimb) -> bool {
+        return apLimb && apLimb->cLimb == aeLimb;
+    });
+    return uiindex < DismemberedLimbs.QSize() ? DismemberedLimbs[uiindex] : nullptr;
+}
+
+bool ExtraDismemberedLimbs::GetExplodedTorso() {
+    for (DismemberedLimb *&it : DismemberedLimbs) {
+        if (!it->cLimb && it->bLimbExploded)
+            return true;
+    }
+    return false;
 }
 
 bool ExtraStartingPosition::CompareImpl(const BSExtraData &arCompare) const {
@@ -306,6 +352,11 @@ ExtraLeveledCreature::ExtraLeveledCreature() : BSExtraData(45), pOriginalBase(0)
 
 ExtraTeleport::ExtraTeleport(DoorTeleportData *apTeleport) : BSExtraData(43), pTeleportData(apTeleport) {}
 
+ExtraTeleport::~ExtraTeleport() {
+    DoorTeleportData *pTeleportData2 = pTeleportData;
+    delete pTeleportData2;
+}
+
 bool ExtraTeleport::CompareImpl(const BSExtraData &arCompare) const {
     return pTeleportData->Compare(static_cast<const ExtraTeleport &>(arCompare).pTeleportData);
 }
@@ -315,6 +366,11 @@ bool ExtraTeleportName::CompareImpl(const BSExtraData &arCompare) const {
 }
 
 ExtraMapMarker::ExtraMapMarker(MapMarkerData *apMapData) : BSExtraData(44), pMapData(apMapData) {}
+
+ExtraMapMarker::~ExtraMapMarker() {
+    MapMarkerData *pMapData2 = pMapData;
+    delete pMapData2;
+}
 
 bool ExtraMapMarker::CompareImpl(const BSExtraData &arCompare) const {
     return pMapData->Compare(static_cast<const ExtraMapMarker &>(arCompare).pMapData);
@@ -504,6 +560,11 @@ ExtraRagDollData::ExtraRagDollData() {
     pRagDollData = 0;
 }
 
+ExtraRagDollData::~ExtraRagDollData() {
+    RagDollData *pRagDollData2 = pRagDollData;
+    delete pRagDollData2;
+}
+
 bool ExtraRagDollData::CompareImpl(const BSExtraData &arCompare) const {
     RagDollData *leftEntry = pRagDollData;
     if (!leftEntry) {
@@ -573,6 +634,16 @@ bool ExtraLinkedRef::IsTransientLinkedRefKeyword(const BGSKeyword *apKeyword) {
 
 ExtraLinkedRef::ExtraLinkedRef() : BSExtraData(80), bTransientRefs(false) {}
 
+bool ExtraLocationRefType::CompareImpl(const BSExtraData &arCompare) const {
+    bool bEqual = false;
+    if (LocRefTypeA.QSize() == static_cast<const ExtraLocationRefType &>(arCompare).LocRefTypeA.QSize()) {
+        bEqual = true;
+        for (unsigned int i = 0; i < static_cast<const ExtraLocationRefType &>(arCompare).LocRefTypeA.QSize() && bEqual; ++i)
+            bEqual = static_cast<const ExtraLocationRefType &>(arCompare).LocRefTypeA[i] == LocRefTypeA[i];
+    }
+    return !bEqual;
+}
+
 ExtraLeveledItemBase::ExtraLeveledItemBase() {
     cEtype = 144;
     pLevItem = 0;
@@ -584,6 +655,35 @@ bool ExtraLeveledItemBase::CompareImpl(const BSExtraData &arCompare) const {
 
 ExtraAshPileRef::ExtraAshPileRef() : BSExtraData(133) {}
 
+REF_ACTIVATE_DATA *GetActivateDataFromList(TESObjectREFR *apRef, BSSimpleList<REF_ACTIVATE_DATA *> *apList) {
+    if (!apRef)
+        return 0;
+    BSPointerHandle<TESObjectREFR> href = apRef->GetHandle();
+    if (!apList)
+        return 0;
+    for (BSSimpleList<REF_ACTIVATE_DATA *> *plist = apList; plist && (plist->GetNext() || plist->GetItem()); plist = plist->GetNext()) {
+        REF_ACTIVATE_DATA *pdata = plist->GetItem();
+        if (pdata->hActivateRef == href)
+            return pdata;
+    }
+    return 0;
+}
+
+const REF_ACTIVATE_DATA *GetActivateDataFromList(TESObjectREFR *apRef, const BSSimpleList<REF_ACTIVATE_DATA *> *apList) {
+    if (!apRef)
+        return 0;
+    BSPointerHandle<TESObjectREFR> href = apRef->GetHandle();
+    if (!apList)
+        return 0;
+    for (const BSSimpleList<REF_ACTIVATE_DATA *> *plist = apList; plist && (plist->GetNext()
+        || plist->GetItem()); plist = plist->GetNext()) {
+        REF_ACTIVATE_DATA *pdata = plist->GetItem();
+        if (pdata->hActivateRef == href)
+            return pdata;
+    }
+    return 0;
+}
+
 ExtraActivateRefChildren::ExtraActivateRefChildren() : BSExtraData(83), fActivateChildrenTimer(0.0f) {}
 
 ExtraActivateRefChildren::~ExtraActivateRefChildren() {
@@ -592,6 +692,26 @@ ExtraActivateRefChildren::~ExtraActivateRefChildren() {
 
 ExtraActivateRef::~ExtraActivateRef() {
     FreeActivateList(&ParentList);
+}
+
+REF_ACTIVATE_DATA *ExtraActivateRef::GetData(TESObjectREFR *apRef) {
+    if (apRef) {
+        BSPointerHandle<TESObjectREFR> href = apRef->GetHandle();
+        BSSimpleList<REF_ACTIVATE_DATA *> *plist = &ParentList;
+        if (plist) {
+            void *next;
+            do {
+                next = plist->GetNext();
+                if (!next && !plist->GetItem())
+                    break;
+                REF_ACTIVATE_DATA *pdata = plist->GetItem();
+                if (pdata->hActivateRef == href)
+                    return pdata;
+                plist = static_cast<BSSimpleList<REF_ACTIVATE_DATA *> *>(next);
+            } while (next);
+        }
+    }
+    return 0;
 }
 
 void ExtraWaterLightRefs::Copy(BSExtraData *apCopy) {
@@ -604,9 +724,9 @@ void ExtraWaterLightRefs::Copy(BSExtraData *apCopy) {
     }
 }
 
-void ExtraWaterLightRefs::RemoveReference(TESObjectREFR *apRef) {
-    AutoMemContext tempMemContext49(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
-    RefList.Remove(*reinterpret_cast<TESObjectREFR *const *>(&apRef), 0, 0);
+void ExtraReflectorRefs::ClearReferenceData() {
+    AutoMemContext tempMemContext(MC_GAME_EXTRADATA, true, BS_FILE, 2509);
+    RefList.Clear(true);
 }
 
 void ExtraLitWaterRefs::Copy(BSExtraData *apCopy) {
@@ -618,11 +738,6 @@ void ExtraLitWaterRefs::Copy(BSExtraData *apCopy) {
             AddReference(plist->GetItem());
     }
     etMemContextS = tempMemContext56.iOldMemContext;
-}
-
-void ExtraLitWaterRefs::RemoveReference(TESObjectREFR *apRef) {
-    AutoMemContext tempMemContext57(MC_GAME_EXTRADATA, false, __FILE__, __LINE__);
-    RefList.Remove(*reinterpret_cast<TESObjectREFR *const *>(&apRef), 0, 0);
 }
 
 SettingT<GameSettingCollection> fLeveledActorMultEasy("fLeveledActorMultEasy", 0.25f);
@@ -806,6 +921,16 @@ ExtraHasNoRumors::ExtraHasNoRumors(bool abVal) : BSExtraData(77), bNoRumors(abVa
 ExtraSound::~ExtraSound() {
 }
 
+void ExtraCreatureAwakeSound::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&Data.fVolume, 4, 0);
+    apSaveGameBuffer->SaveData(reinterpret_cast<const hkVector4f *>(&Data.eState), 4, 0);
+}
+
+void ExtraCreatureAwakeSound::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadDataEndian(&Data.fVolume, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&Data.eState, 4, 4);
+}
+
 bool ExtraCreatureAwakeSound::CompareImpl(const BSExtraData &arCompare) const {
     const ExtraCreatureAwakeSound *lhs = this;
     const BSExtraData *rhs = &arCompare;
@@ -839,6 +964,38 @@ void ExtraFactionChanges::ExpelFromFaction(TESFaction *apFaction) {
         AddToFaction(apFaction, -1);
 }
 
+bool ExtraFactionChanges::SetFactionRank(TESFaction *apFaction, int aiRank) {
+    unsigned int size = FactionChangesA.QSize();
+    FACTION_RANK *end = 0;
+    FACTION_RANK *current = end;
+    if (size) {
+        current = &FactionChangesA.GetFirst();
+        end = &current[size];
+    }
+    bool bfound = false;
+    for (; current != end; ++current) {
+        bfound = current->pFaction == apFaction;
+        if (bfound) {
+            current->cRank = aiRank;
+            break;
+        }
+    }
+    return bfound;
+}
+
+void ExtraFactionChanges::AddFactionChanges(const BSTArray<FACTION_RANK> &arOther) {
+    for (const FACTION_RANK &rFACTION_RANK : arOther) {
+        bool bfound = false;
+        for (FACTION_RANK &otherRFACTION_RANK : FactionChangesA) {
+            bfound = otherRFACTION_RANK.pFaction == rFACTION_RANK.pFaction;
+            if (bfound)
+                otherRFACTION_RANK.cRank = rFACTION_RANK.cRank;
+        }
+        if (!bfound)
+            FactionChangesA.Add(rFACTION_RANK);
+    }
+}
+
 void RADIO_DATA::Copy(RADIO_DATA *apCopy) {
     if (apCopy) {
         fRadioStation = apCopy->fRadioStation;
@@ -850,6 +1007,18 @@ void RADIO_DATA::Copy(RADIO_DATA *apCopy) {
 
 bool ExtraCombatStyle::CompareImpl(const BSExtraData &arCompare) const {
     return static_cast<const ExtraCombatStyle &>(arCompare).pCombatStyle != pCombatStyle;
+}
+
+void ExtraPrimitive::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    delete pPrimitive;
+    pPrimitive = 0;
+    BGSPrimitive::PRIMITIVE_TYPE type;
+    NiPoint3 radii;
+    NiColorA color;
+    apLoadGameBuffer->LoadData(reinterpret_cast<int *>(&type), 4);
+    apLoadGameBuffer->LoadData(&radii, 12);
+    apLoadGameBuffer->LoadData(&color, 16);
+    pPrimitive = BGSPrimitive::CreateAbstract(type, radii, color);
 }
 
 bool ExtraPrimitive::CompareImpl(const BSExtraData &arCompare) const {
@@ -946,7 +1115,80 @@ int ExtraAliasInstanceArray::PrioritySortFunc(const BGSRefAliasInstanceData &arA
     return y > uiValue ? 1 : y < uiValue ? -1 : 0;
 }
 
+void ExtraAliasInstanceArray::RemoveAlias(const BGSRefAlias *apAlias) {
+    AutoMemContext tempMemContext69(MC_GAME_EXTRADATA, true, __FILE__, __LINE__);
+
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autolock(AliasArrayLock);
+    pAliasArrayA.ConditionalRemove([apAlias](const BGSRefAliasInstanceData &arData, bool &arbRemove) -> BSContainer::ForEachResult {
+        BSContainer::ForEachResult eresult = BSContainer::Continue;
+        if (arData.pAlias == apAlias) {
+            arbRemove = true;
+            eresult = BSContainer::Stop;
+        }
+        return eresult;
+    });
+}
+
+void ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(IDebugText *apDebugText) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autolock(AliasArrayLock);
+    for (BGSRefAliasInstanceData &rData : pAliasArrayA) {
+        const char *pAliasName = rData.pAlias->QName().QString();
+        apDebugText->PrintLine(DTL_LEFT, DTJ_LEFT, "Quest: %s(Alias: %s) Package List ", rData.pQuest->GetFormEditorID(), pAliasName);
+        if (rData.pInstancedPackagesA) {
+            for (unsigned int j = 0; j < rData.pInstancedPackagesA->QSize(); ++j) {
+                TESPackage *pcompare = (&rData.pInstancedPackagesA->GetFirst())[j];
+                if (pcompare)
+                    apDebugText->PrintLine(DTL_LEFT, DTJ_LEFT, "Pack %s", pcompare->GetFormEditorID());
+            }
+        }
+    }
+}
+
+void BGSRefAliasInstanceData::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    AutoMemContext tempMemContext(MC_GAME_EXTRADATA, true, BS_FILE, 3786);
+    apLoadGameBuffer->LoadFormID(pQuest);
+    unsigned int iid = 0;
+    apLoadGameBuffer->LoadData(&iid, 4);
+    if (pQuest)
+        pAlias = static_cast<const BGSRefAlias *>(pQuest->GetAlias(iid));
+    if (pAlias)
+        pInstancedPackagesA = const_cast<BGSRefAlias *>(pAlias)->QAliasPackageArray();
+}
+
+void ExtraAliasInstanceArray::FinishLoadGame(TESObjectREFR *apRef) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autolock(AliasArrayLock);
+    if (apRef) {
+        for (unsigned int i = 0; i < pAliasArrayA.QSize(); ++i) {
+            BGSRefAliasInstanceData data = pAliasArrayA[i];
+            if ((data.pAlias->QDataAlias() || data.pQuest->IsAliasedRef(data.pAlias->QID(), apRef->GetHandle()))
+                && (data.pQuest->QEnabled() || BGSStoryTeller::QInstance().GetIsQuestStarted(data.pQuest))) {
+                if (apRef->QExtra().HasExtra(EXTRA_RADIO_DATA))
+                    RadioManager::RegisterRadioTransmitter(*apRef, data.pQuest->GetFormID(), 0);
+            } else {
+                const_cast<BGSRefAlias *>(data.pAlias)->RemoveFromRef(apRef->GetHandle());
+                --i;
+            }
+        }
+    }
+}
+
 ExtraPromotedRef::ExtraPromotedRef() : BSExtraData(140) {}
+
+bool ExtraPromotedRef::IsOwner(TESForm *apOwner) const {
+    AutoMemContext tempMemContext(MC_GAME_EXTRADATA, true, BS_FILE, 3983);
+    BSAutoLock<BSSpinLock> lock(Lock);
+    int index = -1;
+    for (unsigned int i = 0; i < PromotedRefOwners.QSize() && index == -1; ++i) {
+        if ((&PromotedRefOwners.GetFirst())[i] == apOwner)
+            index = i;
+    }
+    return index != -1;
+}
+
+ExtraAnimationSequencer::~ExtraAnimationSequencer() {
+    BGSAnimationSequencer *pSequencer2 = pSequencer;
+    delete pSequencer2;
+}
 
 bool ExtraSceneData::CompareImpl(const BSExtraData &arCompare) const {
     return static_cast<const ExtraSceneData &>(arCompare).pScene != pScene;
@@ -977,6 +1219,20 @@ void ExtraAttachedArrows3D::Add(NiAVObject *ap3D, BGSProjectile *apSource) {
 
 SettingT<GameSettingCollection> fAttachedArrowAgeMax("fAttachedArrowAgeMax", 30.0f);
 
+void ExtraAttachedArrows3D::DataItem::FadeOut() {
+    NiAVObject *pObject = spArrow3D;
+    if (pObject) {
+        unsigned __int64 flags = pObject->QFlags();
+        if (pObject->QTopFadeNode()) {
+            NiAVObject *fadeNode = pObject->IsFadeNode();
+            if (fadeNode) {
+                fadeNode->SetFlags(fadeNode->QFlags() & ~0x8000);
+                fadeNode->SetFlags(fadeNode->QFlags() | 0x4000000000);
+            }
+        }
+    }
+}
+
 DataItemTraversalFunctor::DataItemTraversalFunctor(NiAVObject *ap3DRoot) : p3DRoot(ap3DRoot) {}
 
 BSContainer::ForEachResult DataItemTraversalFunctor::operator()(ExtraAttachedArrows3D::DataItem &arDataItem) {
@@ -991,6 +1247,17 @@ void ExtraAttachedArrows3D::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
         DataArray[i].LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&usNextStorage, 2, 2);
     apLoadGameBuffer->LoadDataEndian(&usOldestStorage, 2, 2);
+}
+
+bool ExtraAttachedArrows3D::DataItem::GetTreeIndex(NiAVObject *ap3DRoot, unsigned short &arusIndex) const {
+    bool bfound = false;
+    if (spArrow3D && ap3DRoot) {
+        bhkNPCollisionObject *pcol = bhkUtilFunctions::FindFirstCollisionObject(spArrow3D->GetParent());
+        int iindex = GetCollisionObjectIndexInSceneGraph(ap3DRoot, pcol, true, true, true);
+        bfound = iindex >= 0;
+        arusIndex = iindex;
+    }
+    return bfound;
 }
 
 bool ExtraAlphaCutoff::CompareImpl(const BSExtraData &arCompare) const {
@@ -1021,6 +1288,10 @@ TextPairParserFunc::TextPairParserFunc(const BSTArray<BSTTuple<BSFixedString, TE
 
 }  // namespace
 
+void ExtraTextDisplayData::ClearCachedName() {
+    DisplayName = BSFixedStringCS::QEmptyString();
+}
+
 void ExtraTextDisplayData::SetCustomName(const char *apName) {
     if (QCanHaveCustomName()) {
         DisplayName << apName;
@@ -1046,6 +1317,18 @@ ExtraPatrolRefData::~ExtraPatrolRefData() {
     Clear();
 }
 
+void ExtraPatrolRefData::Clear() {
+    PatrolRefData *pPatrolData2 = pPatrolData;
+    delete pPatrolData2;
+    pPatrolData = 0;
+}
+
+ExtraInteraction::ExtraInteraction(const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount> &arspInteraction) :
+                                   BSExtraData(169) {
+    BSASSERT(0x1437, arspInteraction != 0, "ExtraInteraction: Null interaction assigned to extra data.");
+    InteractionsA.Add(arspInteraction);
+}
+
 void ExtraInteraction::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
     if (InteractionsA.QSize() > 0)
         InteractionsA[0]->SaveGame(apSaveGameBuffer);
@@ -1055,8 +1338,32 @@ void ExtraInteraction::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     RefrInteraction::LoadGame(apLoadGameBuffer);
 }
 
+void ExtraInteraction::FinishLoadGame(Actor *apActor) {
+    if (InteractionsA.QSize() > 0) {
+        BSTSmartPointer<RefrInteraction> spinteraction(InteractionsA.GetFirst().GetPtr());
+        if (apActor && spinteraction) {
+            if (apActor->GetActorHandle() == spinteraction->QActorHandle())
+                spinteraction->FinishLoadGame();
+        }
+    }
+}
+
 ExtraPowerArmor::ExtraPowerArmor() : BSExtraData(187), hArmorFurniture(BSUntypedPointerHandle<21, 5>::hNull),
                                  uiArmorFurnitureCollisionGroup(0xFFFFFFFF), pArmorRace(0), cState(0), bAllowExit(true) {}
+
+void ExtraPowerArmor::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    Actor *pActor = apLoadGameBuffer->GetActor();
+    BSASSERT(0x1497, pActor != 0, "ExtraPowerArmor being loaded without an associated actor; something is very wrong here");
+    apLoadGameBuffer->LoadFormID(hArmorFurniture);
+    apLoadGameBuffer->LoadDataEndian(&cState, 1, 1);
+    if (apLoadGameBuffer->GetVersion() >= 16 && apLoadGameBuffer->GetVersion() < 61) {
+        int iValue;
+        apLoadGameBuffer->LoadDataEndian(&iValue, 1, 1);
+    }
+    bAllowExit = true;
+    if (pActor && cState == 2)
+        PowerArmor::LoadGame(*pActor);
+}
 
 void ExtraPowerArmor::FinishLoadGame(Actor &) {
 }
@@ -1096,6 +1403,17 @@ ExtraGroupConstraint::ExtraGroupConstraint(int aiConstraintType,
                                            AttachNodeNameB(arAttachNodeNameB), ConstraintOffsetA(arConstraintOffsetA),
                                            ConstraintOffsetB(arConstraintOffsetB), uiOriginalCollisionGroupB(auiOriginalCollisionGroupB),
                                            fDynamicMassScaleB(afDynamicMassScaleB) {}
+
+void ExtraGroupConstraint::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadDataEndian(&iConstraintType, 4, 4);
+    apLoadGameBuffer->LoadFormID(hEntityB);
+    apLoadGameBuffer->LoadStringA(AttachNodeNameA);
+    apLoadGameBuffer->LoadStringA(AttachNodeNameB);
+    apLoadGameBuffer->LoadDataEndian(&ConstraintOffsetA, 12, 4);
+    apLoadGameBuffer->LoadDataEndian(&ConstraintOffsetB, 12, 4);
+    apLoadGameBuffer->LoadDataEndian(&uiOriginalCollisionGroupB, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&fDynamicMassScaleB, 4, 4);
+}
 
 void ExtraGroupConstraint::FinishLoadGame(TESObjectREFR *apRef) {
 }
@@ -1202,6 +1520,14 @@ void ExtraInstanceData::Copy(const ExtraInstanceData *apCopy) {
 
 ExtraInputEnableLayer::ExtraInputEnableLayer() : BSExtraData(189) {}
 
+void ExtraInputEnableLayer::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    unsigned int uilayerID = !pLayer.GetPtr() ? 0xFFFFFFFF : pLayer->QLayerID();
+    if (4 == 4)
+        apSaveGameBuffer->SaveData(&uilayerID, 4, 0);
+    else
+        apSaveGameBuffer->SaveData(reinterpret_cast<const hkVector4f *>(&uilayerID), 4, 0);
+}
+
 bool ExtraInputEnableLayer::CompareImpl(const BSExtraData &arCompare) const {
     BSInputEnableLayer *lhsForm = pLayer.GetPtr();
     if (lhsForm) {
@@ -1233,6 +1559,22 @@ bool ExtraSoundOutputOverride::CompareImpl(const BSExtraData &arCompare) const {
     return pOutputModel != static_cast<const ExtraSoundOutputOverride &>(arCompare).pOutputModel;
 }
 
+void ExtraRadioReceiver::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    apSaveGameBuffer->SaveData(&Data.fFrequency, 4, 0);
+    apSaveGameBuffer->SaveData(&Data.fVolume, 4, 0);
+    apSaveGameBuffer->SaveData(&Data.bActive, 1, 0);
+    apSaveGameBuffer->SaveFormID(Data.pOutputOverride ? Data.pOutputOverride->GetFormID() : 0, 0);
+}
+
+void ExtraRadioReceiver::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadDataEndian(&Data.fFrequency, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&Data.fVolume, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&Data.bActive, 1, 1);
+    unsigned int uiValue = 0;
+    apLoadGameBuffer->LoadFormID(uiValue);
+    Data.pOutputOverride = dynamic_cast<BGSSoundOutput *>(TESForm::GetFormByNumericID(uiValue));
+}
+
 bool ExtraRadioReceiver::CompareImpl(const BSExtraData &arCompare) const {
     return !(Data == static_cast<const ExtraRadioReceiver &>(arCompare).Data);
 }
@@ -1249,6 +1591,19 @@ bool ExtraRadioRepeater::CompareImpl(const BSExtraData &arCompare) const {
         || InnerRadius != static_cast<const ExtraRadioRepeater &>(arCompare).InnerRadius
         || OuterRadius != static_cast<const ExtraRadioRepeater &>(arCompare).OuterRadius
         || UnlimitedRange != static_cast<const ExtraRadioRepeater &>(arCompare).UnlimitedRange;
+}
+
+bool ExtraAnimSounds::CompareImpl(const BSExtraData &arCompare) const {
+    const ExtraAnimSounds *pcomp = static_cast<const ExtraAnimSounds *>(&arCompare);
+    bool bdifferent = SoundsMap.QSize() != pcomp->SoundsMap.QSize();
+    if (!bdifferent) {
+        SoundsMap.ForEach([&](const BSFixedString &aKey, const SoundDataSmartPtr &aspMyData) -> BSContainer::ForEachResult {
+            SoundDataSmartPtr spotherData;
+            bdifferent = !pcomp->SoundsMap.GetAt(aKey, spotherData) || *aspMyData != *spotherData;
+            return bdifferent ? BSContainer::Stop : BSContainer::Continue;
+        });
+    }
+    return bdifferent;
 }
 
 ExtraRefWeaponSounds::ExtraRefWeaponSounds(const BGSSoundKeywordMapping &arMapping) : BSExtraData(210), pMapping(&arMapping) {}
@@ -1304,6 +1659,25 @@ SettingT<INISettingCollection> fBreakableFXStopTimeSec("fBreakableFXStopTimeSec:
 
 }  // namespace BreakableFXManager
 
+bool ExtraObjectBreakable::CompareImpl(const BSExtraData &arCompare) const {
+    ArrayEqualFunctor<float, float> compare;
+    return CompareArrays(static_cast<const ExtraObjectBreakable &>(arCompare).BodyHealthA, BodyHealthA, compare);
+}
+
+void ExtraObjectBreakable::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    unsigned int saveGameArrayCount = &BodyHealthA ? BodyHealthA.QSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+        apSaveGameBuffer->SaveData(&(&BodyHealthA.GetFirst())[arrayLoop], 4, 0);
+}
+
+void ExtraObjectBreakable::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    unsigned int saveGameArrayCount = apLoadGameBuffer->LoadVariableSizedValue();
+    BodyHealthA.SetSize(saveGameArrayCount);
+    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+        apLoadGameBuffer->LoadData(&(&BodyHealthA.GetFirst())[arrayLoop], 4);
+}
+
 void ExtraObjectBreakable::FinishLoadGame(TESObjectREFR &arRefr) {
     NiAVObject *pGet3D = arRefr.Get3D();
     if (pGet3D)
@@ -1328,6 +1702,13 @@ void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedActiveButReleasedSubgraph
     arSavedActiveButReleasedSubgraphHandleAC.CopyTo<BSTSmallArrayHeapAllocator<8>>(SavedActiveButReleasedSubgraphHandleA);
 }
 
+void ExtraIgnoredAttractKeywords::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
+    unsigned int saveGameArrayCount = &IgnoredKeywordsA ? IgnoredKeywordsA.QSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop)
+        apSaveGameBuffer->SaveFormID(IgnoredKeywordsA[arrayLoop], 0);
+}
+
 void ExtraIgnoredAttractKeywords::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     unsigned int uiLoadVariableSizedValue = apLoadGameBuffer->LoadVariableSizedValue();
     IgnoredKeywordsA.SetSize(uiLoadVariableSizedValue);
@@ -1350,6 +1731,39 @@ unsigned int ExtraAnimGraphPreload::GetGraphVariableCacheSize() const {
     return uiAnimationVariableCacheSizeS.uValue.i;
 }
 
+void ExtraAnimGraphPreload::ReleaseInitialSubgraphs() {
+    if (bTaskCompleted) {
+        BSTSmartPointer<BSAnimationGraphManager> spanimGraphMgr;
+        if (GetAnimationGraphManager(spanimGraphMgr)) {
+            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, SubGraphHandleA.GetFirst());
+            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, (&SubGraphHandleA.GetFirst())[2]);
+        }
+    }
+}
+
+void ExtraAnimGraphPreload::ReleaseFurnitureSubgraph() {
+    if (bTaskCompleted) {
+        BSTSmartPointer<BSAnimationGraphManager> spanimGraphMgr;
+        if (GetAnimationGraphManager(spanimGraphMgr))
+            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, (&SubGraphHandleA.GetFirst())[5]);
+    }
+}
+
+void ExtraAnimGraphPreload::ReloadWeaponGraph(Actor &arActor) {
+    if (bTaskCompleted) {
+        BSTSmartPointer<BSAnimationGraphManager> spanimGraphMgr;
+        if (GetAnimationGraphManager(spanimGraphMgr)) {
+            AnimationSystemUtils::ReleaseSubGraph(spanimGraphMgr, SubGraphHandleA[2]);
+            BSScrapArray<const IKeywordFormBase *> keywordBaseA(2);
+            MiddleHighUtil::AddActorWeaponsToTargetKeywords(arActor, keywordBaseA);
+            IO_TASK_PRIORITY priority = IO_TASK_PRIORITY_MID;
+            BGSAnimationSubGraphDataSingleton::Role role = BGSAnimationSubGraphDataSingleton::SGR_WEAPON;
+            BGSAnimationSystemUtils::RequestAnimationSubGraph(arActor, *pRace, *spanimGraphMgr, role, keywordBaseA, priority,
+                SubGraphHandleA[2], WeaponSubGraphID, &WeaponIdleManagerRootsA);
+        }
+    }
+}
+
 void ExtraEssentialProtected::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(&Essential, 1, 1);
     apLoadGameBuffer->LoadDataEndian(&Protected, 1, 1);
@@ -1358,6 +1772,27 @@ void ExtraEssentialProtected::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 void ExtraEssentialProtected::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     apSaveGameBuffer->SaveDataEndian(&Essential, 1, 1, 0);
     apSaveGameBuffer->SaveDataEndian(&Protected, 1, 1, 0);
+}
+
+void ExtraPowerLinks::Load(TESFile *apFile) {
+    if (apFile->GetTESChunk() == XPLK_ID) {
+        Element element;
+        if (apFile->GetChunkSize() != 8)
+            apFile->GetChunkData(&element, 4);
+        else
+            apFile->GetChunkData(&element, 8);
+        PowerLinksA.Add(element);
+    }
+}
+
+void ExtraPowerLinks::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) {
+    unsigned int saveGameArrayCount = &PowerLinksA ? PowerLinksA.QSize() : 0;
+    apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
+    for (unsigned int arrayLoop = 0; arrayLoop < saveGameArrayCount; ++arrayLoop) {
+        Element *items = &PowerLinksA.GetFirst();
+        apSaveGameBuffer->SaveFormID(items[arrayLoop].FormID, 0);
+        apSaveGameBuffer->SaveData(&items[arrayLoop].LinkType, 4, 0);
+    }
 }
 
 void ExtraInvestedGold::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {

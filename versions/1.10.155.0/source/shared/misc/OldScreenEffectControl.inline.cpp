@@ -6,3 +6,11 @@ class __declspec(dllexport) OldScreenEffectControl;
 #include "bscore/bstimer.h"
 #include "shared/misc/oldscreeneffectcontrol.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<float (*)(float, float), &fmod>;

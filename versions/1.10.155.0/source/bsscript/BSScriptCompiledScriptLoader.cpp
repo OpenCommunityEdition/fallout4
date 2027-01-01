@@ -1,5 +1,7 @@
 #include "bsscript/bsscriptcompiledscriptloader.h"
 #include "bsscript/bsscriptistore.h"
+#include "bsscript/bsscriptutilities.h"
+#include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
 namespace BSScript {
@@ -17,3 +19,11 @@ void CompiledScriptLoader::SetScriptStore(const BSTSmartPointer<IStore, BSTSmart
 }
 
 }  // namespace BSScript
+
+bool BSScript::CompiledScriptLoader::ReadDocString(BSFixedString &arsString) {
+    if (QLoadDocStrings())
+        return StringTable.ReadString(*pScriptStore, arsString);
+    bool bresult = StringTable.SkipString(*pScriptStore);
+    arsString = BSFixedString::QEmptyString();
+    return bresult;
+}

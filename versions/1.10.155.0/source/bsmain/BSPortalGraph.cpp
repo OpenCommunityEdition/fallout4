@@ -1,10 +1,19 @@
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
+#include "bscore/bsthashmap.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsportalgraph.h"
 #include "bsmain/bsportalgraph.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nirefobject.h"
+
+BSPortalGraphEntry::BSPortalGraphEntry() {
+    pPortalGraph = 0;
+    uiWorldID = 0;
+    bVisibleUnboundSpace = true;
+    bEnableAccumulation = true;
+}
 
 BSContainer::ForEachResult DoClearVisibilityMap::operator()(const void *apBuffer, BSCompoundFrustum *apCompoundFrustum) {
     BSCompoundFrustum::Free(apCompoundFrustum);

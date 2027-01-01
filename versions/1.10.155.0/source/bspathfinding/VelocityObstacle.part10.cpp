@@ -152,25 +152,6 @@ Object* VelocityObstacle_Polygon_ctor(Object* apThis)
 }
 }   // namespace f4m_142563330
 
-// @f4 0x1425633d0
-// VelocityObstacle::Polygon::Polygon   velocityobstacle.cpp:84
-namespace f4m_1425633e0 {
-void BSTArray_ctor(void* target, const void* source);
-
-// Copies the record: its six 32-bit values, then the part at +0x18 with BSTArray_ctor; returns the target.
-uint32_t* VelocityObstacle_Polygon_ctor_2(uint32_t* target, const uint32_t* source)
-{
-    target[0] = source[0];
-    target[1] = source[1];
-    target[2] = source[2];
-    target[3] = source[3];
-    target[4] = source[4];
-    target[5] = source[5];
-    BSTArray_ctor(target + 6, source + 6);
-    return target;
-}
-}   // namespace f4m_1425633e0
-
 // @f4 0x1425638e0
 // VelocityObstacle::Polygon::Write   velocityobstacle.cpp:262
 namespace f4m_1425638f0 {
@@ -721,18 +702,6 @@ bool BuildVOForMovingSphere(float afMyRadius, const NiPoint3& arTargetLocation, 
 }
 }   // namespace f4m_142564310
 
-// @f4 0x142564390
-// VelocityObstacle::Utilities::BuildVOsFromNavmeshEdges   velocityobstacle.cpp:1093
-namespace f4m_1425643a0 {
-void VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
-
-void VelocityObstacle_Utilities_BuildVOsFromNavmeshEdges(void)
-{
-    VelocityObstacle_Utilities_DoBuildVOsFromNavmeshEdges();
-    return;
-}
-}   // namespace f4m_1425643a0
-
 // @f4 0x142564fb0
 // BSTArray<NiPoint3,BSTSmallArrayHeapAllocator<120> >::CopyTo<NiPoint3,BSTSmallArrayHeapAllocator<120> >   bstarray.inl:166
 namespace f4m_142564fc0 {
@@ -908,30 +877,6 @@ extern "C" Cls_142566b10* BSScrapArray_scalar_deleting_destructor(Cls_142566b10*
     return self;
 }
 }   // namespace f4m_142566b10
-
-// @f4 0x142566ba0
-// VelocityObstacle::Utilities::BuildOpenEdgeListsVisitor::`scalar deleting destructor'
-namespace f4m_142566bb0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSPathing_EdgeFoundVisitor_dtor(void*, int);
-
-void* Utilities_BuildOpenEdgeListsVisitor_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSPathing_EdgeFoundVisitor_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142566bb0
 
 // @f4 0x142566d60
 // BSTArray<VelocityObstacle::ObstaclePolygon,BSTSmallArrayHeapAllocator<672> >::Add   bstarray.inl:616

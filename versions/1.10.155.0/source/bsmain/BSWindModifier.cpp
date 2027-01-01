@@ -1,3 +1,4 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bswindmodifier.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
@@ -7,6 +8,13 @@
 
 BSWindModifier::BSWindModifier() : fStrength(1.0f) {
     m_uiOrder = 4000;
+}
+
+NiObject *BSWindModifier::CreateClone(NiCloningProcess &arCloneData) {
+    BSWindModifier *pWindModifier = new BSWindModifier;
+    NiPSysModifier::CopyMembers(pWindModifier, arCloneData);
+    pWindModifier->fStrength = fStrength;
+    return pWindModifier;
 }
 
 void BSWindModifier::CopyMembers(BSWindModifier *apDest, NiCloningProcess &arCloneData) {

@@ -800,42 +800,6 @@ bool Scaleform::Render::ImageData::operator==(const ImageData& other) const
 }
 }   // namespace f4m_142138570
 
-// @f4 0x142138a80
-// Scaleform::Render::TextureManager::ServiceCommand::`scalar deleting destructor'
-namespace f4m_142138a90 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*, int);
-
-void* TextureManager_ServiceCommand_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142138a90
-
 // @f4 0x142138ac0
 // Scaleform::Render::SubImage::`scalar deleting destructor'
 namespace f4m_142138ad0 {
@@ -907,42 +871,6 @@ void* Render_TextureManager_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_142138ba0
-
-// @f4 0x142138c30
-// Scaleform::Render::ThreadCommand::`scalar deleting destructor'
-namespace f4m_142138c40 {
-struct Object;
-
-struct Object
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void vf12(void*);
-};
-
-extern Object* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(void*, int);
-
-void* Render_ThreadCommand_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        Scaleform_Memory_pGlobalHeap->vf12(apArg1);
-    }
-    return apArg1;
-}
-}   // namespace f4m_142138c40
 
 // @f4 0x142138c70
 // Scaleform::Render::ImageUpdateQueue::Add   render_image.cpp:1499
@@ -1498,38 +1426,6 @@ bool RawImage::Decode(ImageData *pdest, ScanlineCopy copyScanline, void *arg) co
 }
 }
 }   // namespace f4m_142139880
-
-// @f4 0x142139fa0
-// Scaleform::Render::TextureManager::ServiceCommand::Execute   render_image.h:1202
-namespace f4m_142139fb0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    uint8_t pad0[0x10];
-    Object2* m10; // +0x10
-};
-
-struct Object2
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-};
-
-
-void TextureManager_ServiceCommand_Execute(Object* apArg1)
-{
-    apArg1->m10->vf8();
-}
-}   // namespace f4m_142139fb0
 
 // @f4 0x142139fd0
 // Scaleform::Render::Color::FromColor32   render_color.h:219
@@ -3517,154 +3413,6 @@ void ImageData::Read(File& file, UInt32L version)
 
 }}
 }   // namespace f4m_14213bdb0
-
-// @f4 0x14213c570
-// Scaleform::Render::Image::SetMatrix   render_image.cpp:944
-namespace f4m_14213c580 {
-namespace Scaleform
-{
-typedef unsigned __int64 UPInt;
-
-struct AllocInfo;
-class SysAllocPaged;
-struct HeapDesc;
-class MemoryHeap;
-
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc);
-    virtual void DestroyArena(UPInt arena);
-    virtual bool ArenaIsEmpty(UPInt arena);
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc);
-    virtual void SetLimitHandler(void* handler);
-    virtual void SetLimit(UPInt newLimit);
-    virtual void AddRef();
-    virtual void Release();
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-    virtual void* AllocAutoHeapAligned(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info);
-    virtual void* AllocAutoHeapTracked(const void* thisPtr, UPInt size, const AllocInfo* info);
-    virtual MemoryHeap* GetAllocHeap(const void* thisPtr);
-};
-
-namespace Render
-{
-template <class T>
-class Matrix2x4
-{
-public:
-    T M[2][4];
-    Matrix2x4& Invert();
-};
-
-class Image
-{
-public:
-    virtual void SetMatrix(const Matrix2x4<float>& mat, MemoryHeap* heap);
-
-    void* pUnknown08;
-    void* pUnknown10;
-    void* pUnknown18;
-    Matrix2x4<float>* pInverseMatrix;
-};
-}
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;
-
-// src: PC_PDB_2019 0x14213c580
-void Scaleform::Render::Image::SetMatrix(const Matrix2x4<float>& mat, MemoryHeap* heap)
-{
-    if (!pInverseMatrix)
-    {
-        MemoryHeap* allocHeap = heap ? heap : Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
-        pInverseMatrix = (Matrix2x4<float>*)allocHeap->Alloc(sizeof(Matrix2x4<float>), 16, 0);
-    }
-    *pInverseMatrix = mat;
-    pInverseMatrix->Invert();
-}
-}   // namespace f4m_14213c580
-
-// @f4 0x14213c600
-// Scaleform::Render::Image::SetMatrixInverse   render_image.cpp:955
-namespace f4m_14213c610 {
-namespace Scaleform {
-
-class MemoryHeap {
-public:
-    virtual void vh0();
-    virtual void vh1();
-    virtual void vh2();
-    virtual void vh3();
-    virtual void vh4();
-    virtual void vh5();
-    virtual void vh6();
-    virtual void vh7();
-    virtual void vh8();
-    virtual void* Alloc(unsigned __int64 size, unsigned __int64 align, const void* info = 0);
-    virtual void vh9();
-    virtual void vh10();
-    virtual void vh11();
-    virtual void vh12();
-    virtual void vh13();
-    virtual MemoryHeap* GetAllocHeap(const void* thisPtr);
-};
-
-}
-
-extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Scaleform::Memory::pGlobalHeap
-
-namespace Scaleform { namespace Render {
-
-template <class T>
-struct Matrix2x4 {
-    Matrix2x4& operator=(const Matrix2x4& src)
-    {
-        M[0][0] = src.M[0][0]; M[0][1] = src.M[0][1]; M[0][2] = src.M[0][2]; M[0][3] = src.M[0][3];
-        M[1][0] = src.M[1][0]; M[1][1] = src.M[1][1]; M[1][2] = src.M[1][2]; M[1][3] = src.M[1][3];
-        return *this;
-    }
-    T M[2][4];
-};
-
-class Image {
-public:
-    virtual void vi0();
-    virtual void vi1();
-    virtual void vi2();
-    virtual void vi3();
-    virtual void vi4();
-    virtual void vi5();
-    virtual void vi6();
-    virtual void vi7();
-    virtual void vi8();
-    virtual void vi9();
-    virtual void vi10();
-    virtual void vi11();
-    virtual void vi12();
-    virtual void vi13();
-    virtual void vi14();
-    virtual void SetMatrixInverse(const Matrix2x4<float>& mat, MemoryHeap* heap);
-
-    char pad08[0x20 - 8];
-    Matrix2x4<float>* pInverseMatrix;   // 0x20
-};
-
-// src: PC_PDB_2019 0x14213c610
-void Image::SetMatrixInverse(const Matrix2x4<float>& mat, MemoryHeap* heap)
-{
-    if (!pInverseMatrix) {
-        MemoryHeap* h = heap ? heap : Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
-        pInverseMatrix = (Matrix2x4<float>*)h->Alloc(sizeof(Matrix2x4<float>), 16, 0);
-    }
-    *pInverseMatrix = mat;
-}
-}}
-}   // namespace f4m_14213c610
 
 // @f4 0x14213c740
 // Scaleform::Render::ImageData::SetPixelInScanline   render_image.cpp:321

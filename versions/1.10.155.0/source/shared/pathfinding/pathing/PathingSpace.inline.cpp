@@ -12,6 +12,14 @@ class __declspec(dllexport) BSPathingSpace;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/pathfinding/pathing/pathingspace.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSTSmartPointer<PathingSpace, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(PathingSpace *);
 template BSPathingSpace * BSTSmartPointer<BSPathingSpace, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template PathingSpace * BSTSmartPointer<PathingSpace, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
+template struct Emit<BSPathingSpace * (*)(const BSTSmartPointer<BSPathingSpace, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;

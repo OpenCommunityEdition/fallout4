@@ -5,50 +5,6 @@
 #include <d3d11.h>
 #include <string.h>
 
-// @f4 0x141d1ea90
-// BSCreateWindow   bscoreutils_win32.inl:619
-namespace f4m_141d1eaa0 {
-extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(
-    uint32_t dwExStyle,
-    const char* lpClassName,
-    const char* lpWindowName,
-    uint32_t dwStyle,
-    int X,
-    int Y,
-    int nWidth,
-    int nHeight,
-    void* hWndParent,
-    void* hMenu,
-    void* hInstance,
-    void* lpParam);
-
-extern "C" void* BSCreateWindow_f(
-    const char* lpClassName,
-    const char* lpWindowName,
-    uint32_t dwStyle,
-    int X,
-    int Y,
-    int nWidth,
-    int nHeight,
-    void* hWndParent,
-    void* hMenu,
-    void* hInstance,
-    void* lpParam)
-{
-    return CreateWindowExA(0, lpClassName, lpWindowName, dwStyle, X, Y, nWidth, nHeight,
-                           hWndParent, hMenu, hInstance, lpParam);
-}
-}   // namespace f4m_141d1eaa0
-
-// @f4 0x141d1eba0
-// BSGraphics::CheckCurrentThread   bsgraphicsrenderer.cpp:348
-namespace f4m_141d1ebb0 {
-// Does nothing (an empty override or callback).
-void BSGraphics_CheckCurrentThread()
-{
-}
-}   // namespace f4m_141d1ebb0
-
 // @f4 0x141d1ee20
 // BSTObjectArena<BSGraphics::StructuredBuffer *,BSTObjectArenaHeapAlloc,128>::ClearFront   bstobjectarena.h:346
 namespace f4m_141d1ee30 {

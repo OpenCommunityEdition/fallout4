@@ -34,7 +34,6 @@
 "?hkPackfileData_addImport@f4m_14193fb80@@YAXPEAUPairArrayOwner_14193fb80@1@PEAX1@Z": "?addImport@hkPackfileData@@QEAAXPEBDPEAPEAX@Z",
 "?hkPackfileData_getContentsTypeName@f4m_14193fa50@@YAPEAXPEAUHolder_14193fa50@1@@Z": "?getContentsTypeName@hkPackfileData@@UEBAPEBDXZ",
 "?hkPackfileData_setName@f4m_14193f840@@YAX_J_K@Z": "?setName@hkPackfileData@@QEAAXPEBD@Z",
-"?hkPackfileData_setPackfileClassNameRegistry@f4m_14193fc90@@YAXPEAUObject@1@PEAX@Z": "?setPackfileClassNameRegistry@hkPackfileData@@QEAAXPEBVhkClassNameRegistry@@@Z",
 "?hkString_strDup@f4m_14193f840@@YA_K_K@Z": "?strDup@hkString@@YAPEADPEBD@Z",
 "?isSuperClass@hkClass@f4m_14193fd30@@QEBA?AVhkBool@2@AEBV12@@Z": "?isSuperClass@hkClass@@QEBA?AVhkBool@@AEBV1@@Z",
 "?removeExport@hkPackfileData@f4m_14193fae0@@QEAAXPEAX@Z": "?removeExport@hkPackfileData@@QEAAXPEAX@Z",

@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -21,6 +23,13 @@ void NiPSysFieldAttenuationCtlr::GetTargetFloatValue(float &fValue) {
 
 void NiPSysFieldAttenuationCtlr::SetTargetFloatValue(float fValue) {
     static_cast<NiPSysFieldModifier *>(m_pkModifier)->SetAttenuation(fValue);
+}
+
+NiObject *NiPSysFieldAttenuationCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysFieldAttenuationCtlr *pPSysFieldAttenuationCtlr = new NiPSysFieldAttenuationCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysFieldAttenuationCtlr, kCloning);
+    return pPSysFieldAttenuationCtlr;
 }
 
 void NiPSysFieldAttenuationCtlr::CopyMembers(NiPSysFieldAttenuationCtlr *pkDest, NiCloningProcess &kCloning) {

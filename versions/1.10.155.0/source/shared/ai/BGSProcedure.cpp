@@ -1,9 +1,7 @@
 #include "bscore/bstarray.h"
-#include "bscore/bstsingleton.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
-#include "bssystem/bstfactory.h"
 #include "shared/ai/bgsnamedpackagedata.h"
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/ipackagedata.h"
@@ -25,12 +23,7 @@ void BGSProcedureBase::SetParameterListToPointerMode(const BGSPackageDataList &a
 }
 
 IProcedureTreeExecState *BGSProcedureBase::CreateExecState() const {
-    const BSFixedString &kType = QType();
-    const IBSTCreator<IProcedureTreeExecState> *pFactory = BSTSingletonImplicit<BSTFactoryManager<BSFixedString,
-        IBSTCreator<IProcedureTreeExecState>, 256, BSTSingletonImplicit> >::QInstance().GetFactory(kType);
-    if (pFactory)
-        return pFactory->Create();
-    return 0;
+    return BSTCreateFactoryManager<BSFixedString, IProcedureTreeExecState, 256>::Create(QType());
 }
 
 bool BGSProcedureBase::ValidateExecState(const IProcedureTreeExecState &arState) const {

@@ -15,6 +15,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) System; } }
 #ifdef BETAVERSION
 #include <deque>
 #include <iosfwd>
+#include <new>
 #include <xmemory0>
 #include <xstring>
 #include <xutility>
@@ -23,6 +24,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) System; } }
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bscoreutils.h"
+#include "bscore/newoverloads.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
@@ -39,6 +41,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) System; } }
 #include "game/interface/menus/console.h"
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/kernel/heapmh/heapmh_sysallocmalloc.h"
+#include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/kernel/sf_sysalloc.h"
 #include "scaleform/kernel/sf_system.h"
 #include "scaleform/kernel/sf_threads.h"
@@ -139,7 +142,19 @@ template void std::allocator<std::_Container_proxy>::deallocate(std::_Container_
 template void std::allocator<Json::Reader::ErrorInfo>::deallocate(Json::Reader::ErrorInfo *, unsigned __int64);
 template bool std::deque<Json::Value *, std::allocator<Json::Value *>>::empty() const;
 template bool std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>>::empty() const;
+template struct Emit<void * (*)(unsigned int, unsigned __int64), &ourMemalign>;
+template struct Emit<void (*)(void *), &ourMemalignFree>;
+template struct Emit<void * (*)(void *, const void *, unsigned __int64), &ourMemcpy>;
 template void std::deque<Json::Value *, std::allocator<Json::Value *>>::pop_back();
 template void std::deque<Json::Reader::ErrorInfo, std::allocator<Json::Reader::ErrorInfo>>::pop_back();
 template bool Scaleform::SysAllocBase_SingletonSupport<Scaleform::SysAllocMalloc, Scaleform::SysAlloc>::shutdownHeapEngine();
+template struct Emit<char * (*)(char *, int), &strrchr>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p, unsigned int a0, unsigned __int64 a1, unsigned __int64 a2, unsigned __int64 a3, unsigned __int64 a4, unsigned __int64 a5, unsigned __int64 a6, unsigned __int64 a7) { ::new (p) Scaleform::MemoryHeap::HeapDesc(a0, a1, a2, a3, a4, a5, a6, a7); }
+void EmitCall2(void *p) { ::new (p) Scaleform::MemoryHeap::RootHeapDesc(); }
+#endif
+#pragma inline_depth()

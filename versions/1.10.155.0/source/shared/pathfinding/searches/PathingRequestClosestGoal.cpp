@@ -1,3 +1,4 @@
+#include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -13,4 +14,11 @@ void PathingRequestClosestGoal::CopyTo(BSPathingRequest *apDest) const {
 
 void PathingRequestClosestGoal::SetGoals(const BSScrapArray<BSPathingLocation> &arGoals) {
     arGoals.CopyTo(Goals);
+}
+
+unsigned int PathingRequestClosestGoal::GetClassType() {
+    static unsigned int icrc = 0;
+    if (!icrc)
+        BSCRC32::GenerateCRC(icrc, "PathingRequestClosestGoal", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }

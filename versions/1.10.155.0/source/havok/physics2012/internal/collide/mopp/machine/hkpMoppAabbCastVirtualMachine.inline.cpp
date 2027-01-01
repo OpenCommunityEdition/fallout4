@@ -4,3 +4,5 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 
 template hkSimdFloat32 const hkSimdFloat32::getConstant<5>();
+
+

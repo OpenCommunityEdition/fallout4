@@ -10,67 +10,6 @@
 #include <intrin.h>
 #include <stddef.h>
 
-// @f4 0x140c3ae30
-// PipboyPlayerInfoData::PipboyPlayerInfoData   pipboyplayerinfodata.cpp:76
-namespace f4m_140c3ae40 {
-struct PipboyObject;
-struct PipboyDataGroupArg_FUN_140c05010;
-
-class PipboyDataGroup {
-public:
-    PipboyDataGroup(PipboyDataGroupArg_FUN_140c05010* manager, PipboyObject* parent);
-    virtual ~PipboyDataGroup();
-    char groupData[0x90];
-};
-
-template <class Event> struct BSTEventSource;
-template <class Event> class BSTEventSink {
-public:
-    virtual ~BSTEventSink() {}
-    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source);
-};
-
-struct ActorValueEvents { struct ActorValueChangedEvent; };
-struct BGSInventoryListEvent { struct Event; };
-struct ActorEquipManagerEvent { struct Event; };
-struct LevelIncrease { struct Event; };
-struct PerkPointIncreaseEvent;
-struct PerkValueEvents { struct PerkEntryUpdatedEvent; };
-struct HourPassed { struct Event; };
-struct SPECIALMenuEvent { struct NameChangedEvent; };
-struct PlayerUpdateEvent;
-struct BGSInventoryItemEvent { struct Event; };
-struct PlayerActiveEffectChanged { struct Event; };
-struct PlayerCharacterQuestEvent { struct Event; };
-struct PlayerDifficultySettingChanged { struct Event; };
-
-// src: RTTI (PipboyPlayerInfoData and its event sink vtables)
-class PipboyPlayerInfoData : public PipboyDataGroup,
-                             public BSTEventSink<ActorValueEvents::ActorValueChangedEvent>,
-                             public BSTEventSink<BGSInventoryListEvent::Event>,
-                             public BSTEventSink<ActorEquipManagerEvent::Event>,
-                             public BSTEventSink<LevelIncrease::Event>,
-                             public BSTEventSink<PerkPointIncreaseEvent>,
-                             public BSTEventSink<PerkValueEvents::PerkEntryUpdatedEvent>,
-                             public BSTEventSink<HourPassed::Event>,
-                             public BSTEventSink<SPECIALMenuEvent::NameChangedEvent>,
-                             public BSTEventSink<PlayerUpdateEvent>,
-                             public BSTEventSink<BGSInventoryItemEvent::Event>,
-                             public BSTEventSink<PlayerActiveEffectChanged::Event>,
-                             public BSTEventSink<PlayerCharacterQuestEvent::Event>,
-                             public BSTEventSink<PlayerDifficultySettingChanged::Event> {
-public:
-    PipboyPlayerInfoData(PipboyDataGroupArg_FUN_140c05010* manager, PipboyObject* parent);
-    virtual ~PipboyPlayerInfoData();
-    PipboyObject* playerInfoObject;
-};
-
-PipboyPlayerInfoData::PipboyPlayerInfoData(PipboyDataGroupArg_FUN_140c05010* manager, PipboyObject* parent)
-    : PipboyDataGroup(manager, parent), playerInfoObject(parent)
-{
-}
-}   // namespace f4m_140c3ae40
-
 // @f4 0x140c3bb50
 // PipboyPlayerInfoData::DoClearSink   pipboyplayerinfodata.cpp:91
 namespace f4m_140c3bb60 {
@@ -1449,62 +1388,6 @@ int PipboyPlayerInfoData_140c3c580::PipboyPlayerInfoData_ProcessEvent_3(const vo
 }
 }   // namespace f4m_140c3c580
 
-// @f4 0x140c3c690
-// PipboyPlayerInfoData::ProcessEvent   pipboyplayerinfodata.cpp:302
-namespace f4m_140c3c6a0 {
-class PipboyPlayerInfoData;
-class PipboyFormList;
-
-// src: reasoned layout from this function: a form (its type byte at +0x1A)
-struct PipboyInfoForm {
-    uint8_t unk00[0x1a];
-    uint8_t formType;   // 1A
-};
-
-// src: reasoned layout from this function: the inventory entry BGSInventoryInterface_RequestInventoryItem finds (its form first)
-struct PipboyInfoEntry {
-    PipboyInfoForm* form;   // 00
-};
-
-// src: reasoned layout from this function: the event (the owner's form ID, then the item's key)
-struct PipboyInfoEvent {
-    uint32_t ownerID;    // 00
-    uint8_t key[4];      // 04
-};
-
-extern uint32_t hPlayer;              // the player's form ID
-extern PipboyFormList* DAT_1458d4980;       // the list the entry is looked up in
-PipboyInfoEntry* BGSInventoryInterface_RequestInventoryItem(PipboyFormList* list, const void* key);    // finds the entry
-bool TESContainer_IsGold(PipboyInfoForm* form);                                 // whether the form is a special item
-void PipboyPlayerInfoData_UpdateGoldData(PipboyPlayerInfoData* data);                           // updates for a special item
-void PipboyPlayerInfoData_FillWeaponData(PipboyPlayerInfoData* data);                           // updates for type 0x2B
-void PipboyPlayerInfoData_FillArmorData(PipboyPlayerInfoData* data);                           // updates for type 0x1D
-void PipboyPlayerInfoData_UpdateCarryWeightData(PipboyPlayerInfoData* data);                           // the common update
-
-// src: RTTI (slot 1 of PipboyPlayerInfoData's vtable for its event sink at +0xE0); the function's name is not known.
-// For the player's events, runs the update for the entry's kind, then the common update. Continues the chain (0).
-uint32_t PipboyPlayerInfoData_ProcessEvent_5(void* sink, const PipboyInfoEvent* event)
-{
-    if (event->ownerID == hPlayer) {
-        PipboyInfoEntry* entry = BGSInventoryInterface_RequestInventoryItem(DAT_1458d4980, event->key);
-        if (entry) {
-            if (TESContainer_IsGold(entry->form)) {
-                PipboyPlayerInfoData_UpdateGoldData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
-            } else {
-                uint8_t type = entry->form->formType;
-                if (type == 0x2b) {
-                    PipboyPlayerInfoData_FillWeaponData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
-                } else if (type == 0x1d) {
-                    PipboyPlayerInfoData_FillArmorData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
-                }
-            }
-        }
-        PipboyPlayerInfoData_UpdateCarryWeightData(reinterpret_cast<PipboyPlayerInfoData*>(reinterpret_cast<char*>(sink) - 0xe0));
-    }
-    return 0;
-}
-}   // namespace f4m_140c3c6a0
-
 // @f4 0x140c3d440
 // PipboyPlayerInfoData::UpdateGoldData   pipboyplayerinfodata.cpp:586
 namespace f4m_140c3d450 {
@@ -2181,33 +2064,6 @@ void TESDataHandler_ForEachFormOfType(Owner* owner, int index, Query* query) {
     }
 }
 }   // namespace f4m_140c3e2d0
-
-// @f4 0x140c3eac0
-// PipboyPlayerInfoData::`scalar deleting destructor'
-namespace f4m_140c3ead0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-class PipboyPlayerInfoData;
-
-void PipboyPlayerInfoData_dtor(PipboyPlayerInfoData* object);  // PipboyPlayerInfoData's destructor
-
-// src: RTTI (slot 0 of PipboyPlayerInfoData's vtable, .?AVPipboyPlayerInfoData@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(PipboyPlayerInfoData* object, unsigned int flags)
-{
-    PipboyPlayerInfoData_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c3ead0
 
 // @f4 0x142a924e0
 // `dynamic initializer for 'PipboyPlayerInfoData::ActionPointKeySC''   pipboyplayerinfodata.cpp:51

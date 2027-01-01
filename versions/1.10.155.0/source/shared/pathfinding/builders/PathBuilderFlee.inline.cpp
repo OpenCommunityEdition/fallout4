@@ -6,6 +6,7 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 class __declspec(dllexport) BSPathingNode;
 
 #include "bscore/bscoremath.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
 #include "bspathfinding/bsnavmeshhandles.h"
@@ -25,12 +26,20 @@ class __declspec(dllexport) BSPathingNode;
 #include "shared/pathfinding/builders/pathbuilderflee.local.h"
 #include "shared/pathfinding/searches/pathingrequestflee.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned int BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::Add<NiPoint3, BSNavmeshInfo const *>(NiPoint3, BSNavmeshInfo const *);
 template void BSTArray<BSVirtualPathingNode, BSTSmallArrayHeapAllocator<112>>::ConstructItems<NiPoint3, BSNavmeshInfo const *>(unsigned int, unsigned int, NiPoint3, BSNavmeshInfo const *);
 template AutoRegisterPathBuilderFactory<PathingRequestFlee, PathBuilderFlee::PathBuilderFleePath>::AutoRegisterPathBuilderFactory(unsigned int);
 template BSTSmartPointer<BSPathingLockData, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template AutoRegisterPathBuilderFactory<PathingRequestFlee, PathBuilderFlee::PathBuilderFleePath>::~AutoRegisterPathBuilderFactory();
 template PathingRequestFlee & BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
+template struct Emit<float (*)(), &RandomFloatNegPiToPi>;
 
 #ifdef BETAVERSION
 template bool BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;

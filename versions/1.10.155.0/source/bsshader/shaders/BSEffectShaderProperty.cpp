@@ -11,11 +11,12 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Shaders\\BSEffectShaderProperty.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiObject *BSEffectShaderProperty::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 38);
     return new BSEffectShaderProperty;
 }
 
@@ -36,7 +37,7 @@ bool BSEffectShaderProperty::IsEqual(NiObject *pkObject) {
 }
 
 void BSEffectShaderProperty::PostLinkObject(NiStream &kStream) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 193);
     BSShaderProperty::PostLinkObject(kStream);
 }
 
@@ -61,7 +62,7 @@ NiObject *BSEffectShaderProperty::CreateClone(NiCloningProcess &arCloneData) {
 }
 
 void BSEffectShaderProperty::CopyMembers(BSEffectShaderProperty *pDest, NiCloningProcess &arCloneData) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 336);
     BSShaderProperty::CopyMembers(pDest, arCloneData);
 }
 

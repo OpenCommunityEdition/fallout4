@@ -52,22 +52,5 @@
 "BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
 "DoorTeleportData_GetTeleportCell": "?GetTeleportCell@DoorTeleportData@@QEAAPEAVTESObjectCELL@@XZ"
-},
-"3": {
-"?BGSLoadGameBuffer_LoadDataEndian@f4m_1400e0840@@YAXPEAX0II@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?BGSLoadGameBuffer_LoadFormID@f4m_1400e0840@@YAXPEAX0@Z": "??$LoadFormID@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@BGSLoadGameBuffer@@QEAA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@@Z",
-"?BSPointerHandleManager_HandleManagerLock@f4m_1429a77a0@@3EA": "?HandleManagerLock@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1VBSReadWriteLock@@A",
-"?BSReadWriteLock_ctor@f4m_1429a77a0@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
-"?DAT_1438cd038@f4m_1429a7770@@3PAEA": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
-"?DAT_1438cd038@f4m_142b55230@@3PAUObjectHandleSlot142b55230@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
-"?ReleaseObjectHandleTable_142b55230@f4m_142b55230@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?SerializeVectorPairRecord@f4m_1400e0840@@YAXPEAX0@Z": "?LoadGame@DoorTeleportData@@QEAAXPEAVBGSLoadGameBuffer@@@Z",
-"?atexit_f@f4m_1429a7770@@YAHP6AXXZ@Z": "atexit",
-"?destroy_HandleEntries@f4m_1429a7770@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?init_HandleEntries@f4m_1429a7770@@YAHXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
-"?init_HandleManagerLock@f4m_1429a77a0@@YAPEAXXZ": "`dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''",
-"BSPointerHandleManagerInterface_GetSmartPointer": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
-"BSTSmartPointerPrivate_IfHelperDummy": "?IfHelperDummy@BSTSmartPointerPrivate@@YAXXZ",
-"DoorTeleportData_GetTeleportCell": "?GetTeleportCell@DoorTeleportData@@QEAAPEAVTESObjectCELL@@XZ"
 }
 }

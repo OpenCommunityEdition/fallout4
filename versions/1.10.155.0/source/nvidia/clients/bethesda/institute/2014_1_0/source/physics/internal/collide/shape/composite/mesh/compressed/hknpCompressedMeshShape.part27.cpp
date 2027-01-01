@@ -2377,194 +2377,6 @@ void aabbOverlaps_141585990(const void* tree, const hkAabb_141585990& aabb, void
 }
 }   // namespace f4m_141585990
 
-// @f4 0x14158a3f0
-// hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::binary<hknpCompressedMeshShapeTree,hknpCompressedMeshShapeTree,hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryScaled>   hkcdtreequeries.inl:221
-namespace f4m_14158a400 {
-struct hkMemoryAllocator_14158a400 {
-    virtual void Pad0() = 0;
-    virtual void Pad1() = 0;
-    virtual void Pad2() = 0;
-    virtual void Pad3() = 0;
-    virtual void BlockFree(void* p, int32_t numBytes) = 0;
-};
-
-extern "C" {
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-__declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-void* __fastcall hkLifoAllocator_allocateFromNewSlab(void* lifo, int32_t alignedBytes);
-void __fastcall hkLifoAllocator_slowBlockFree(void* lifo, void* ptr, int32_t numBytes);
-void __fastcall hkcdTreeQueries_binary(bool flag, void* treeA, void* treeB, void* stack, void* cb, void* a5, void* a6);
-}
-
-struct Elem_14158a400 {
-    uint8_t raw[96];
-};
-
-struct hkLifoAllocator_14158a400 {
-    uint8_t pad00[0x10];
-    int32_t m_slabSize;
-    uint32_t pad14;
-    uint8_t* m_cur;
-    uint8_t* m_end;
-    void* m_firstNonCachedChunk;
-};
-
-struct hkLocalArray_14158a400 {
-    Elem_14158a400* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-    Elem_14158a400* m_localMemory;
-    int32_t m_initialCapacity;
-
-    __forceinline hkLocalArray_14158a400(int32_t capacity)
-        : m_data(0)
-        , m_size(0)
-        , m_capacityAndFlags(static_cast<int32_t>(0x80000000u))
-        , m_initialCapacity(capacity)
-    {
-        hkLifoAllocator_14158a400* lifo = static_cast<hkLifoAllocator_14158a400*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t alignedBytes = ((capacity * static_cast<int32_t>(sizeof(Elem_14158a400))) + 0x7f) & ~0x7f;
-        uint8_t* cur = lifo->m_cur;
-        uint8_t* next = cur + alignedBytes;
-        Elem_14158a400* mem;
-        if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
-            lifo->m_cur = next;
-            mem = reinterpret_cast<Elem_14158a400*>(cur);
-        } else {
-            mem = static_cast<Elem_14158a400*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
-        }
-        m_data = mem;
-        m_localMemory = mem;
-        m_capacityAndFlags = capacity | static_cast<int32_t>(0x80000000u);
-    }
-
-    __forceinline ~hkLocalArray_14158a400() {
-        if (m_localMemory == m_data) {
-            m_size = 0;
-        }
-        Elem_14158a400* mem = m_localMemory;
-        int32_t alignedBytes = ((m_initialCapacity * static_cast<int32_t>(sizeof(Elem_14158a400))) + 0x7f) & ~0x7f;
-        hkLifoAllocator_14158a400* lifo = static_cast<hkLifoAllocator_14158a400*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t chunkSize = (alignedBytes + 0xf) & ~0xf;
-        if (alignedBytes <= lifo->m_slabSize
-            && reinterpret_cast<uint8_t*>(mem) + chunkSize == lifo->m_cur
-            && lifo->m_firstNonCachedChunk != mem) {
-            lifo->m_cur = reinterpret_cast<uint8_t*>(mem);
-        } else {
-            hkLifoAllocator_slowBlockFree(lifo, mem, chunkSize);
-        }
-        int32_t cap = m_capacityAndFlags;
-        m_size = 0;
-        if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
-            reinterpret_cast<hkMemoryAllocator_14158a400*>(hkContainerHeapAllocator_s_alloc)->BlockFree(
-                m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(Elem_14158a400)));
-        }
-    }
-};
-
-// Allocates a LIFO-backed traversal stack and invokes the binary dynamic tree query helper.
-// src: PC_PDB_2019 0x14158a400
-void hkcdDynamicTree_binary_14158a400(bool flag, void* treeA, void* treeB, void* cb, void* a5, void* a6) {
-    hkLocalArray_14158a400 stack(0x40);
-    hkcdTreeQueries_binary(flag, treeA, treeB, &stack, cb, a5, a6);
-}
-}   // namespace f4m_14158a400
-
-// @f4 0x14158a560
-// hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::binary<hknpCompressedMeshShapeTree,hknpCompressedMeshShapeTree,hknpCompressedMeshShapeInternals::GetClosestPointsToMeshQueryUnscaled>   hkcdtreequeries.inl:221
-namespace f4m_14158a570 {
-struct hkMemoryAllocator_14158a570 {
-    virtual void Pad0() = 0;
-    virtual void Pad1() = 0;
-    virtual void Pad2() = 0;
-    virtual void Pad3() = 0;
-    virtual void BlockFree(void* p, int32_t numBytes) = 0;
-};
-
-extern "C" {
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-__declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-void* __fastcall hkLifoAllocator_allocateFromNewSlab(void* lifo, int32_t alignedBytes);
-void __fastcall hkLifoAllocator_slowBlockFree(void* lifo, void* ptr, int32_t numBytes);
-void __fastcall hkcdTreeQueries_binary_2(bool flag, void* treeA, void* treeB, void* stack, void* cb, void* a5, void* a6);
-}
-
-struct Elem_14158a570 {
-    uint8_t raw[96];
-};
-
-struct hkLifoAllocator_14158a570 {
-    uint8_t pad00[0x10];
-    int32_t m_slabSize;
-    uint32_t pad14;
-    uint8_t* m_cur;
-    uint8_t* m_end;
-    void* m_firstNonCachedChunk;
-};
-
-struct hkLocalArray_14158a570 {
-    Elem_14158a570* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
-    Elem_14158a570* m_localMemory;
-    int32_t m_initialCapacity;
-
-    __forceinline hkLocalArray_14158a570(int32_t capacity)
-        : m_data(0)
-        , m_size(0)
-        , m_capacityAndFlags(static_cast<int32_t>(0x80000000u))
-        , m_initialCapacity(capacity)
-    {
-        hkLifoAllocator_14158a570* lifo = static_cast<hkLifoAllocator_14158a570*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t alignedBytes = ((capacity * static_cast<int32_t>(sizeof(Elem_14158a570))) + 0x7f) & ~0x7f;
-        uint8_t* cur = lifo->m_cur;
-        uint8_t* next = cur + alignedBytes;
-        Elem_14158a570* mem;
-        if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
-            lifo->m_cur = next;
-            mem = reinterpret_cast<Elem_14158a570*>(cur);
-        } else {
-            mem = static_cast<Elem_14158a570*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
-        }
-        m_data = mem;
-        m_localMemory = mem;
-        m_capacityAndFlags = capacity | static_cast<int32_t>(0x80000000u);
-    }
-
-    __forceinline ~hkLocalArray_14158a570() {
-        if (m_localMemory == m_data) {
-            m_size = 0;
-        }
-        Elem_14158a570* mem = m_localMemory;
-        int32_t alignedBytes = ((m_initialCapacity * static_cast<int32_t>(sizeof(Elem_14158a570))) + 0x7f) & ~0x7f;
-        hkLifoAllocator_14158a570* lifo = static_cast<hkLifoAllocator_14158a570*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        int32_t chunkSize = (alignedBytes + 0xf) & ~0xf;
-        if (alignedBytes <= lifo->m_slabSize
-            && reinterpret_cast<uint8_t*>(mem) + chunkSize == lifo->m_cur
-            && lifo->m_firstNonCachedChunk != mem) {
-            lifo->m_cur = reinterpret_cast<uint8_t*>(mem);
-        } else {
-            hkLifoAllocator_slowBlockFree(lifo, mem, chunkSize);
-        }
-        int32_t cap = m_capacityAndFlags;
-        m_size = 0;
-        if ((cap & static_cast<int32_t>(0x80000000u)) == 0) {
-            reinterpret_cast<hkMemoryAllocator_14158a570*>(hkContainerHeapAllocator_s_alloc)->BlockFree(
-                m_data, (cap & 0x3fffffff) * static_cast<int32_t>(sizeof(Elem_14158a570)));
-        }
-    }
-};
-
-// Allocates a LIFO-backed traversal stack and invokes the binary dynamic tree query helper.
-// src: PC_PDB_2019 0x14158a570
-void hkcdDynamicTree_binary_14158a570(bool flag, void* treeA, void* treeB, void* cb, void* a5, void* a6) {
-    hkLocalArray_14158a570 stack(0x40);
-    hkcdTreeQueries_binary_2(flag, treeA, treeB, &stack, cb, a5, a6);
-}
-}   // namespace f4m_14158a570
-
 // @f4 0x141592910
 // hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::IfProcessChildren<hkcdTreeQueries<hkcdTreeQueriesStacks::Dynamic,64,0>::AabbCastWrapperExternal<hknpCompressedMeshShapeInternals::ShapeCastQueryUn   hkcdtreequeriesinternals.inl:123
 namespace f4m_141592920 {
@@ -27823,25 +27635,6 @@ void* hknpCompressedMeshShapeData::operator new(size_t nbytes)
 }
 }   // namespace f4m_1415d8ad0
 
-// @f4 0x1415d8c30
-// hkGeometryUtils::IVertices::operator delete   hkgeometryutils.h:49
-namespace f4m_1415d8c40 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkGeometryUtils_IVertices_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return;
-}
-}   // namespace f4m_1415d8c40
-
 // @f4 0x1415d8c70
 // hknpCompressedMeshShapeInternals::KeyMask::operator delete   hknpcompressedmeshshapeinternals.h:174
 namespace f4m_1415d8c80 {
@@ -27860,25 +27653,6 @@ void hknpCompressedMeshShapeInternals_KeyMask_op_delete(int64_t argument1)
   return;
 }
 }   // namespace f4m_1415d8c80
-
-// @f4 0x1415d8cb0
-// hkcdSimdTree::LeafCollector::operator delete   hkcdsimdtree.h:129
-namespace f4m_1415d8cc0 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkcdSimdTree_LeafCollector_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return;
-}
-}   // namespace f4m_1415d8cc0
 
 // @f4 0x1415d8cf0
 // hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache::operator delete   hknpcompressedmeshshapeinternals.h:155
@@ -28130,27 +27904,6 @@ ArrayHolder* ArrayHolder::hkcdStaticMeshTree_DynamicTree_scalar_deleting_destruc
 }
 }   // namespace f4m_1415d95b0
 
-// @f4 0x1415d9620
-// hkGeometryUtils::IVertices::`scalar deleting destructor'
-namespace f4m_1415d9630 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142dbdf08[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkGeometryUtils_IVertices_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dbdf08);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_1415d9630
-
 // @f4 0x1415d9660
 // hknpCompressedMeshShapeInternals::KeyMask::`scalar deleting destructor'
 namespace f4m_1415d9670 {
@@ -28217,27 +27970,6 @@ KeyMask* KeyMask_ScalarDeletingDestructor(KeyMask* self, int flags)
     return self;
 }
 }   // namespace f4m_1415d9670
-
-// @f4 0x1415d96f0
-// hkcdSimdTree::LeafCollector::`scalar deleting destructor'
-namespace f4m_1415d9700 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142dbdf30[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkcdSimdTree_LeafCollector_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142dbdf30);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_1415d9700
 
 // @f4 0x1415d9730
 // hknpCompressedMeshShapeInternals::GeometryProvider::PrimitiveCache::`scalar deleting destructor'
@@ -29662,20 +29394,6 @@ void hkcdStaticMeshTree_CustomGeometryConverter_appendVerticesAsConvexHull(__int
     return;
 }
 }   // namespace f4m_1415dd570
-
-// @f4 0x1415dec60
-// hknpCompressedMeshShapeInternals::KeyMask::calcSize   hknpcompressedmeshshapeinternalsqueries.inl:62
-namespace f4m_1415dec70 {
-struct Obj_1415dec70
-{
-    int hknpCompressedMeshShapeInternals_KeyMask_calcSize();
-};
-
-int Obj_1415dec70::hknpCompressedMeshShapeInternals_KeyMask_calcSize()
-{
-    return 0x20;
-}
-}   // namespace f4m_1415dec70
 
 // @f4 0x1415ded70
 // hkArrayBase<`anonymous namespace'::InternalEdgeSortingStruct>::clear   hkarray.inl:90
@@ -31272,213 +30990,6 @@ Elem12_1414b88f0* hkArray_expandOne_7(Array_1414b88f0* array)
     return &array->m_data[array->m_size++];
 }
 }   // namespace f4m_1415e4a50
-
-// @f4 0x1415e4ca0
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::fetchChildren   hkcdstatictree.inl:263
-#pragma push_macro("g_vectorfConstants")
-namespace f4m_1415e4cb0 {
-#define g_vectorfConstants g_vectorfConstants_f
-
-extern const __m128i hkcdStaticTree_Codec3Axis_v_mask;
-
-namespace hkcdStaticTree
-{
-struct Codec3Axis4
-{
-    hkUint32 m_packed;
-
-    int getRightChildOffset() const { return reinterpret_cast<const hkUint8*>(&m_packed)[3] & 0xfe; }
-
-    static void unpack(const hkAabb& parent, const Codec3Axis4& left, const Codec3Axis4& right,
-                       hkAabb& leftBounds, hkAabb& rightBounds);
-};
-
-class DynamicStorage4
-{
-protected:
-    hkArray<Codec3Axis4> m_nodes;
-    hkAabb m_domain;
-};
-
-template <class Storage>
-class Tree : public Storage
-{
-public:
-    struct NodeContext
-    {
-        hkAabb m_aabb;
-        int m_index;
-        __declspec(align(16)) const Codec3Axis4* m_node;
-    };
-
-    void fetchChildren(const NodeContext& parent, NodeContext* children, bool useParentBounds) const;
-};
-
-inline void Codec3Axis4::unpack(const hkAabb& parent, const Codec3Axis4& leftNode, const Codec3Axis4& rightNode,
-                              hkAabb& leftBounds, hkAabb& rightBounds)
-{
-    hkVector4f scale;
-    scale.setSub(parent.m_max, parent.m_min);
-    scale.mul(hkSimdFloat32::getConstant<HK_QUADREAL_INV_226>());
-
-    hkIntVector leftAxes, rightAxes;
-    leftAxes.loadNotAligned<1>(&leftNode.m_packed);
-    leftAxes.setSplit8To32(leftAxes);
-    rightAxes.loadNotAligned<1>(&rightNode.m_packed);
-    rightAxes.setSplit8To32(rightAxes);
-
-    hkIntVector nibbleMask;
-    nibbleMask.m_quad = hkcdStaticTree_Codec3Axis_v_mask;
-    hkIntVector highNibbles, lowNibbles;
-    hkVector4f leftLower, leftUpper, rightLower, rightUpper;
-
-    highNibbles.setShiftRight32<4>(leftAxes);
-    lowNibbles.setAnd(leftAxes, nibbleMask);
-    highNibbles.convertS32ToF32(leftLower);
-    lowNibbles.convertS32ToF32(leftUpper);
-    leftLower.mul(leftLower);
-    leftUpper.mul(leftUpper);
-    leftLower.mul(scale);
-    leftUpper.mul(scale);
-
-    highNibbles.setShiftRight32<4>(rightAxes);
-    lowNibbles.setAnd(rightAxes, nibbleMask);
-    highNibbles.convertS32ToF32(rightLower);
-    lowNibbles.convertS32ToF32(rightUpper);
-    rightLower.mul(rightLower);
-    rightUpper.mul(rightUpper);
-    rightLower.mul(scale);
-    rightUpper.mul(scale);
-
-    leftBounds.m_min.setAdd(parent.m_min, leftLower);
-    leftBounds.m_max.setSub(parent.m_max, leftUpper);
-    rightBounds.m_min.setAdd(parent.m_min, rightLower);
-    rightBounds.m_max.setSub(parent.m_max, rightUpper);
-}
-
-// src: PC_PDB_2019 0x1415e4cb0
-template <>
-void Tree<DynamicStorage4>::fetchChildren(const NodeContext& parent, NodeContext* children, bool) const
-{
-    children[0].m_index = parent.m_index + 1;
-    children[1].m_index = parent.m_node->getRightChildOffset() + parent.m_index;
-    children[0].m_node = &m_nodes[children[0].m_index];
-    children[1].m_node = &m_nodes[children[1].m_index];
-    Codec3Axis4::unpack(parent.m_aabb, *children[0].m_node, *children[1].m_node, children[0].m_aabb, children[1].m_aabb);
-}
-}
-}   // namespace f4m_1415e4cb0
-#pragma pop_macro("g_vectorfConstants")
-
-// @f4 0x1415e4da0
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::fetchChildren   hkcdstatictree.inl:263
-namespace f4m_1415e4db0 {
-// hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::fetchChildren(const NodeContext&, NodeContext*, bool) const
-// src: PC_PDB_2019 0x1415e4db0 (function and parameter names)
-// src: PDB 1.10.155 (hkcdStaticTree::Tree, DynamicStorage5, Codec3Axis, Codec3Axis5, Slot and NodeContext: their members and
-//      layouts; the unpack and getDelta bodies are read from the game's code, no header of them is shipped)
-
-// v_mask (Codec3Axis::v_mask, the 4-bit mask) has no name in the symbol map: its address is the placeholder below.
-extern const hkIntVector hkcdStaticTree_Codec3Axis_v_mask;
-
-namespace hkcdStaticTree
-{
-    // src: PDB 1.10.155 (Codec3Axis: m_xyz, the static unpack)
-    struct Codec3Axis
-    {
-        hkUint8 m_xyz[3];
-
-        /// the children's boxes: A takes the high nibbles of its three bytes, B the same of its own; the squared nibble
-        /// scales the parent's extent
-        static void unpack(const hkAabb& parent, const Codec3Axis& a, const Codec3Axis& b, hkAabb& aabbA, hkAabb& aabbB)
-        {
-            hkVector4 extent;
-            extent.setSub(parent.m_max, parent.m_min);
-            extent.mul(hkVector4::getConstant<HK_QUADREAL_INV_226>());
-
-            hkIntVector bitsA;
-            hkIntVector bitsB;
-            {
-                hkIntVector bytes;
-                bytes.load<1>((const hkUint32*)&a);
-                bitsA.setSplit8To32(bytes);
-                bytes.load<1>((const hkUint32*)&b);
-                bitsB.setSplit8To32(bytes);
-            }
-
-            hkIntVector iminA, imaxA, iminB, imaxB;
-            iminA.setShiftRight32<4>(bitsA);
-            imaxA.setAnd(bitsA, hkcdStaticTree_Codec3Axis_v_mask);
-            iminB.setShiftRight32<4>(bitsB);
-            imaxB.setAnd(bitsB, hkcdStaticTree_Codec3Axis_v_mask);
-
-            hkVector4 minA, maxA, minB, maxB;
-            iminA.convertS32ToF32(minA);
-            imaxA.convertS32ToF32(maxA);
-            iminB.convertS32ToF32(minB);
-            imaxB.convertS32ToF32(maxB);
-            minA.mul(minA);
-            maxA.mul(maxA);
-            minB.mul(minB);
-            maxB.mul(maxB);
-
-            aabbA.m_min.setAddMul(parent.m_min, minA, extent);
-            aabbA.m_max.setSubMul(parent.m_max, maxA, extent);
-            aabbB.m_min.setAddMul(parent.m_min, minB, extent);
-            aabbB.m_max.setSubMul(parent.m_max, maxB, extent);
-        }
-    };
-
-    struct Codec3Axis5 : public Codec3Axis
-    {
-        hkUint8 m_hiData;
-        hkUint8 m_loData;
-
-        int getDelta() const { return ((m_hiData & 0x7f) << 8) | m_loData; }
-    };
-
-    struct DynamicStorage5Base
-    {
-        const Codec3Axis5* getNode(int index, bool) const { return &m_nodes[index]; }
-
-        hkArray<Codec3Axis5, hkContainerHeapAllocator> m_nodes;
-    };
-
-    class DynamicStorage5 : public DynamicStorage5Base
-    {
-    };
-
-    template <typename StorageType>
-    class Tree : public StorageType
-    {
-    public:
-        struct Slot
-        {
-            hkAabb m_aabb;
-            hkPadSpu<int> m_index;
-        };
-
-        struct NodeContext : public Slot
-        {
-            const Codec3Axis5* m_node;
-        };
-
-        void fetchChildren(const NodeContext& context, NodeContext* children, bool useCache) const;
-
-        hkAabb m_domain;
-    };
-}
-
-template <>
-void hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>::fetchChildren(const NodeContext& context, NodeContext* children, bool useCache) const
-{
-    children[0].m_index = context.m_index + 1;
-    children[1].m_index = context.m_index + 2 * context.m_node->getDelta();
-    children[0].m_node = getNode(children[0].m_index, useCache);
-    children[1].m_node = getNode(children[1].m_index, useCache);
-    hkcdStaticTree::Codec3Axis::unpack(context.m_aabb, *children[0].m_node, *children[1].m_node, children[0].m_aabb, children[1].m_aabb);
-}
-}   // namespace f4m_1415e4db0
 
 // @f4 0x1415e4f80
 // hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage4>::findLeafByValue   hkcdstatictree.inl:134
@@ -33435,17 +32946,6 @@ Object2* hkcdStaticMeshTree_Iterator_isValid(Object* apArg1, Object2* apArg2)
     return apArg2;
 }
 }   // namespace f4m_1415e8ea0
-
-// @f4 0x1415e8ea0
-// hkGeometryUtils::IVertices::isWeldingAllowed   hkgeometryutils.h:54
-namespace f4m_1415e8eb0 {
-// A query that always answers "nothing went wrong".
-// src: PC_PDB_2019 0x1415e8eb0
-extern "C" bool hkGeometryUtils_IVertices_isWeldingAllowed()
-{
-    return true;
-}
-}   // namespace f4m_1415e8eb0
 
 // @f4 0x1415e8eb0
 // hknpCompressedMeshShapeInternals::KeyMask::keyToIndex   hknpcompressedmeshshapeinternalsqueries.inl:41

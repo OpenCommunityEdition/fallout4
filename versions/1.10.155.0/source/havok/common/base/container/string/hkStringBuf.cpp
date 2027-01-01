@@ -24,6 +24,14 @@ unsigned int hkStringBuf::operator==(const char *apString) const {
     return compareTo(apString) == 0 ? 1 : 0;
 }
 
+hkStringBuf &hkStringBuf::operator+=(const char *apString) {
+    if (apString) {
+        int iStrLen = hkString::strLen(apString);
+        m_string._insertAt(hkContainerTempAllocator::s_alloc, m_string.getSize() - 1, apString, iStrLen);
+    }
+    return *this;
+}
+
 hkStringBuf &hkStringBuf::setJoin(const char *apString, const char *apString2, const char *apString3, const char *apString4,
                                   const char *apString5, const char *apString6) {
     clear();

@@ -8,6 +8,7 @@ class __declspec(dllexport) NiTimeController;
 class __declspec(dllexport) NiQuatTransform;
 #endif
 
+#include <new>
 #include "gamebryo/corelibs/nianimation/niblendaccumtransforminterpolator.h"
 #include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
 #include "gamebryo/corelibs/nianimation/nitransforminterpolator.h"
@@ -24,3 +25,8 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template struct Emit<void (NiBlendAccumTransformInterpolator::AccumArrayItem::*)(), &NiBlendAccumTransformInterpolator::AccumArrayItem::ClearValues>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) NiBlendAccumTransformInterpolator::AccumArrayItem(); }
+#pragma inline_depth()

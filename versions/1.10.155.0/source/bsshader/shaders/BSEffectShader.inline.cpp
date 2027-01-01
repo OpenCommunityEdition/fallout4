@@ -11,6 +11,7 @@ class __declspec(dllexport) BSEffectShaderProperty;
 class __declspec(dllexport) BSMultiIndexTriShape;
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
 
+#include "bscore/bscoremath.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
@@ -26,3 +27,12 @@ namespace BSGraphics { class __declspec(dllexport) Renderer; }
 #include "gamebryo/corelibs/nimain/niparticles.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<unsigned int (*)(unsigned char, unsigned int), &BSMAX>;
+template struct Emit<int (*)(int, unsigned char), &BSMIN>;

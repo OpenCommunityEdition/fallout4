@@ -13,7 +13,12 @@ class __declspec(dllexport) BarterMenu;
 class __declspec(dllexport) ImageSpaceManager;
 
 #include <memory>
+#include <new>
 #include <xmemory0>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bscrc32.h"
@@ -25,8 +30,16 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallarray.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmaterialdb.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
 #include "bsmenu/bsmenuenums.h"
+#include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
 #include "bsmenu/iuimessagedata.h"
@@ -34,8 +47,12 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "bsmenu/ui.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/imagespacemanager.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/aiprocess.h"
 #include "game/interface/inventoryuseruiinterface.h"
 #include "game/interface/menus/bartermenu.h"
 #include "game/interface/menus/containermenubase.h"
@@ -44,8 +61,11 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_refcount.h"
 #include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/misc/bgsinventoryinterface.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
@@ -98,6 +118,8 @@ template BSGFxShaderFXTarget * std::addressof<BSGFxShaderFXTarget>(BSGFxShaderFX
 template InventoryUpdateData * std::addressof<InventoryUpdateData>(InventoryUpdateData &);
 template std::default_delete<InventoryUpdateData> && std::forward<std::default_delete<InventoryUpdateData>>(std::default_delete<InventoryUpdateData> &);
 template std::default_delete<OpenBarterMenuMessage> && std::forward<std::default_delete<OpenBarterMenuMessage>>(std::default_delete<OpenBarterMenuMessage> &);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, BSGFxShaderFXTarget, char const[28]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, BSGFxShaderFXTarget &, char const (&)[28]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, BSGFxShaderFXTarget, char const[42]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, BSGFxShaderFXTarget &, char const (&)[42]);
 template std::unique_ptr<InventoryUpdateData, std::default_delete<InventoryUpdateData>> && std::move<std::unique_ptr<InventoryUpdateData, std::default_delete<InventoryUpdateData>> &>(std::unique_ptr<InventoryUpdateData, std::default_delete<InventoryUpdateData>> &);
 template std::unique_ptr<OpenBarterMenuMessage, std::default_delete<OpenBarterMenuMessage>> && std::move<std::unique_ptr<OpenBarterMenuMessage, std::default_delete<OpenBarterMenuMessage>> &>(std::unique_ptr<OpenBarterMenuMessage, std::default_delete<OpenBarterMenuMessage>> &);
 template BSTDefaultScatterTable<InventoryInterface::Handle const, BarterMenu::ItemBarterData *>::BSTDefaultScatterTable();
@@ -281,3 +303,8 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, int, ::BSTScatt
 template InventoryUpdateData * std::unique_ptr<InventoryUpdateData, std::default_delete<InventoryUpdateData>>::get() const;
 template OpenBarterMenuMessage * std::unique_ptr<OpenBarterMenuMessage, std::default_delete<OpenBarterMenuMessage>>::get() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BarterMenu::ItemBarterData(); }
+#pragma inline_depth()

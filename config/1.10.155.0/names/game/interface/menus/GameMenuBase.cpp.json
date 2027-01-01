@@ -1,10 +1,4 @@
 {
-"2": {
-"?CacheShaderFXQuadsForRenderer_Impl@GameMenuBase@f4m_140b32870@@MEAA_NXZ": "?CacheShaderFXQuadsForRenderer_Impl@GameMenuBase@@MEAA_NXZ",
-"?LockForWrite@BSReadWriteLock@f4m_140b32870@@QEAAXXZ": "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
-"?UnlockWrite@BSReadWriteLock@f4m_140b32870@@QEAAXXZ": "?UnlockWrite@BSReadWriteLock@@QEAAXXZ",
-"?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "3": {
 "??0BSReadWriteLock@f4m_140b324e0@@QEAA@XZ": "??0BSReadWriteLock@@QEAA@XZ",
 "??0BSTAlignedHeapArrayAllocatorBase@f4m_140b324e0@@QEAA@XZ": "??0BSTAlignedHeapArrayAllocatorBase@@QEAA@XZ",

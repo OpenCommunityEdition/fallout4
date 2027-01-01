@@ -1,9 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSGFxShaderFXTarget.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-struct __declspec(dllexport) UIShaderFXInfo;
 struct __declspec(dllexport) UIShaderColors;
+struct __declspec(dllexport) UIShaderFXInfo;
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 
+#include <new>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -93,3 +94,8 @@ template BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrap
 #ifdef BETAVERSION
 template void BSTObjectArena<BSGFxShaderFXTarget::ShaderFXBounds, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const NiRect<float> & a0, float a1) { ::new (p) BSGFxShaderFXTarget::ShaderFXBounds(a0, a1); }
+#pragma inline_depth()

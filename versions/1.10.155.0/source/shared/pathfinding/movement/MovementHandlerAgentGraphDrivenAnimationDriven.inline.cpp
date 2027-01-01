@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) IMovementState;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -31,3 +32,8 @@ template AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentGraphDrivenAn
 template AutoRegisterMovementAgentCreator<MovementHandlerAgentGraphDrivenAnimationDriven>::~AutoRegisterMovementAgentCreator();
 template BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::~BSTDerivedCreator();
 template void BSTDerivedCreator<MovementHandlerAgentGraphDrivenAnimationDriven, MovementAgent>::Destroy(MovementAgent const *) const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementHandlerAgentGraphDrivenAnimationDriven::StateData(); }
+#pragma inline_depth()

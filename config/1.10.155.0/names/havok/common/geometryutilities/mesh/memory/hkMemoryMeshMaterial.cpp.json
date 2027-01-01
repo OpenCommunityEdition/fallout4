@@ -1,11 +1,8 @@
 {
 "2": {
-"??0hkMemoryMeshMaterial@f4m_141f599f0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkMemoryMeshMaterial@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
-"??0hkStringPtr@f4m_141f599f0@@QEAA@VhkFinishLoadedObjectFlag@1@@Z": "??0hkStringPtr@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "??1hkMemoryMeshMaterial@f4m_141f59a20@@UEAA@XZ": "??1hkMemoryMeshMaterial@@UEAA@XZ",
 "??1hkStringPtr@f4m_141f59a20@@QEAA@XZ": "??1hkStringPtr@@QEAA@XZ",
 "??_7hkBaseObject@f4m_141f59a20@@6B@": "??_7hkBaseObject@@6B@",
-"??_7hkMemoryMeshMaterial@f4m_141f599f0@@6B@": "??_7hkMemoryMeshMaterial@@6B@",
 "??_7hkMemoryMeshMaterial@f4m_141f59a20@@6B@": "??_7hkMemoryMeshMaterial@@6B@",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f59a20@@3VhkMemoryAllocator@1@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
 },
@@ -22,13 +19,9 @@
 "?hkArray_insertAt@f4m_141f5b0a0@@YAXPEAXH0@Z": "?insertAt@?$hkArray@V?$hkRefPtr@VhkMeshTexture@@@@UhkContainerHeapAllocator@@@@QEAAXHAEBV?$hkRefPtr@VhkMeshTexture@@@@@Z",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f59b10@@3UAllocator@hkContainerHeapAllocator@@A": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "?hkContainerHeapAllocator_s_alloc@f4m_141f5b0a0@@3PAEA": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
-"?hkMemoryMeshMaterial_createCompatibleVertexBuffer@f4m_141f59ca0@@YAPEAUObj@1@PEAXPEAU21@@Z": "?createCompatibleVertexBuffer@hkMemoryMeshMaterial@@UEAAPEAVhkMeshVertexBuffer@@PEAV2@@Z",
 "?hkMemoryMeshMaterial_ctor@f4m_141f59970@@YAPEAUMeshMaterial_141f59970@1@PEAU21@@Z": "??0hkMemoryMeshMaterial@@QEAA@PEBD@Z",
 "?hkMemoryMeshMaterial_getName@f4m_141f59e60@@YA_KPEAUUnkObject_141f59e60@1@@Z": "?getName@hkMemoryMeshMaterial@@UEBAPEBDXZ",
-"?hkMemoryMeshMaterial_getTexture@f4m_141f59e80@@YAPEAXPEAUTableHolder_141f59e80@1@H@Z": "?getTexture@hkMemoryMeshMaterial@@UEBAPEAVhkMeshTexture@@H@Z",
-"?hkMemoryMeshMaterial_setTexture@f4m_141f59ee0@@YAXPEAUObject@1@HPEAX@Z": "?setTexture@hkMemoryMeshMaterial@@UEAAXHPEAVhkMeshTexture@@@Z",
 "?hkStringPtr_ctor@f4m_141f59970@@YAXPEAX@Z": "??0hkStringPtr@@QEAA@PEBD@Z",
-"?target_141f5a7c0@f4m_141f5a7c0@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkMemoryMeshMaterial@@UEAAPEAXI@Z",
 "DAT_142ea39a8": "??_7hkMemoryMeshMaterial@@6B@",
 "hkMemoryMeshMaterial_dtor": "??1hkMemoryMeshMaterial@@UEAA@XZ",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A"

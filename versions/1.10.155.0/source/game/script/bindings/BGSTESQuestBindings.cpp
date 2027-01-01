@@ -1,7 +1,9 @@
 #include "bscore/memorycontexttracker.h"
+#include "bscore/win32/bsstring_win32.h"
 #include "bsscript/bsscripterrorlogger.h"
 #include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptnativefunctionbinding.h"
+#include "game/script/bgsgamescriptutils.h"
 #include "game/script/eventhandlers/bgsgamescriptquestcallbackmgr.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/radiant_story/bgsstorymanagertreeform.h"
@@ -34,6 +36,15 @@ void mem_Quest_CompleteQuest(BSScript::IVirtualMachine *apVM, unsigned int auiSt
 
 bool mem_Quest_HasObjective(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESQuest *apSelf, unsigned int arg1) {
     return apSelf->GetObjective(arg1) != 0;
+}
+
+bool mem_Quest_IsStageDone(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESQuest *apSelf, unsigned int arg1) {
+    if (arg1 <= 65535)
+        return apSelf->IsStageDone(arg1);
+    char serrorBuffer[260];
+    BSsprintf(serrorBuffer, 260, "stage index %u is out of range", arg1);
+    GameScript::LogFormError(apSelf, serrorBuffer, apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
+    return false;
 }
 
 void mem_Quest_Reset(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESQuest *apSelf) {

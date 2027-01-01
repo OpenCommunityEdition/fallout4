@@ -1,5 +1,6 @@
 #include "bscore/bsscraparray.h"
 #include "bssystem/bsfixedstring.h"
+#include "game/ai/actor.h"
 #include "game/ai/combat/combatanimation.h"
 #include "game/ai/tesactiondata.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -14,6 +15,10 @@ namespace AnimationSystemUtils { bool GetAnimationTranslation(const BSScrapArray
 namespace AnimationSystemUtils { bool GetAnimationTimeForDistance(const BSScrapArray<AnimationSystemUtils::UtilsClipData> &arClipData, float afDistance, float &arfTime); }
 namespace AnimationSystemUtils { bool GetEventTimeFromClipData(const BSScrapArray<UtilsClipData> &, const BSFixedString &, float &, bool); }
 namespace AnimationSystemUtils { float GetAnimationEndTime(const BSScrapArray<UtilsClipData> &); }
+
+Actor &CombatAnimation::QActor() const {
+    return static_cast<Actor &>(*ActionData.QRef());
+}
 
 bool CombatAnimation::CanExecute() const {
     return TESIdleManager::QInstance().HasAction(ActionData.QRef(), ActionData.QAction());

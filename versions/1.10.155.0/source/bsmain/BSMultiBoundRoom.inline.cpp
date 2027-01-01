@@ -1,11 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMultiBoundRoom.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSMultiBoundRoom;
+class __declspec(dllexport) BSCullingProcess;
 #ifdef BETAVERSION
 class __declspec(dllexport) NiCullingProcess;
 #endif
 
 #include "bscore/bstarray.h"
+#include "bsmain/bscullingprocess.h"
 #include "bsmain/bsmultibound.h"
 #include "bsmain/bsmultiboundroom.h"
 #include "bsmain/bsocclusionshape.h"

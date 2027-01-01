@@ -1,17 +1,20 @@
 #include "bscore/bstarray.h"
 #include "game/dialogue/dialogueitem.h"
 #include "game/dialogue/dialogueresponse.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#endif
 
-DialogueItem::DialogueItem() {
-    CurrentResponse = 0xFFFFFFFF;
-    pInfo = 0;
-    pTopic = 0;
-    pQuest = 0;
-    pSpeaker = 0;
-    bEndResponse = false;
-    bCanSkip = false;
-    bSubtitle = false;
-}
+namespace {
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bWarnWhenSayingEmptyInfos("bWarnWhenSayingEmptyInfos:General", false);
+#endif
+
+}  // namespace
+
+DialogueItem::DialogueItem() : pInfo(0), pTopic(0), pQuest(0), pSpeaker(0), CurrentResponse(0xFFFFFFFF), bEndResponse(false),
+                           bCanSkip(false), bSubtitle(false) {}
 
 bool DialogueItem::FirstResponse() {
     CurrentResponse = 0;

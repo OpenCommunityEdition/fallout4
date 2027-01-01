@@ -16,5 +16,27 @@
 "?fl_events_EventDispatcher_ctor_2@f4m_1424173f0@@YAPEAUMovieChild@1@PEAU21@PEAUMovieLoadContext@1@PEBUObjectDefinition@1@@Z": "??0EventDispatcher@fl_events@InstanceTraits@AS3@GFx@Scaleform@@QEAA@AEAVVM@345@AEBUClassInfo@345@@Z",
 "?fl_security_IURIDereferencer_MakeClassTraits@MovieInstance@f4m_1424174d0@@QEAAPEAU12@PEAUMovieLoadContext@2@@Z": "?MakeClassTraits@IURIDereferencer@fl_security@ClassTraits@AS3@GFx@Scaleform@@SA?AV?$Pickable@VTraits@ClassTraits@AS3@GFx@Scaleform@@@6@AEAVVM@456@@Z",
 "?fl_security_XMLSignatureValidator_MakeClassTraits@MovieInstance@f4m_1424173f0@@QEAAPEAU12@PEAUMovieLoadContext@2@@Z": "?MakeClassTraits@XMLSignatureValidator@fl_security@ClassTraits@AS3@GFx@Scaleform@@SA?AV?$Pickable@VTraits@ClassTraits@AS3@GFx@Scaleform@@@6@AEAVVM@456@@Z"
+},
+"3": {
+"?AS3_RefCountBaseGC_ReleaseInternal@f4m_142417610@@YAXPEAUCounted_142417610@1@@Z": "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@@AEBAXXZ",
+"?AS3_RefCountBaseGC_ReleaseInternal@f4m_142417670@@YAXPEAUScriptObject@1@@Z": "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@@AEBAXXZ",
+"?AS3_RefCountBaseGC_ReleaseInternal@f4m_1424176d0@@YAXPEAUCounted@1@@Z": "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@@AEBAXXZ",
+"?AS3_RefCountBaseGC_ReleaseInternal@f4m_142417740@@YAXPEAUCounted@1@@Z": "?ReleaseInternal@?$RefCountBaseGC@$0BEI@@AS3@GFx@Scaleform@@AEBAXXZ",
+"?AS3_Traits_dtor@Owner_142417610@f4m_142417610@@QEAAXXZ": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
+"?AS3_Traits_dtor@f4m_142417670@@YAXPEAUScriptBinding@1@@Z": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
+"?AS3_Traits_dtor@f4m_1424176d0@@YAXPEAUObject@1@@Z": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
+"?AS3_Traits_dtor@f4m_142417740@@YAXPEAUObject@1@@Z": "??1Traits@AS3@GFx@Scaleform@@UEAA@XZ",
+"?DAT_142f18fb0@f4m_1424175b0@@3DB": "??_7IURIDereferencer@fl_security@ClassTraits@AS3@GFx@Scaleform@@6B@",
+"?DAT_142f19010@f4m_1424175e0@@3QBQEBXB": "??_7XMLSignatureValidator@fl_security@ClassTraits@AS3@GFx@Scaleform@@6B@",
+"?Scaleform_Memory_pGlobalHeap@f4m_1424176d0@@3PEAUAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?Scaleform_Memory_pGlobalHeap@f4m_142417740@@3PEAUAllocator@1@EA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
+"?fl_Object_ctor@f4m_1424175b0@@YAXPEAUConstructedObject@1@@Z": "??0Object@fl@ClassTraits@AS3@GFx@Scaleform@@QEAA@AEAVVM@345@AEBUClassInfo@345@@Z",
+"?fl_events_EventDispatcher_ctor@f4m_1424175e0@@YAXPEAUCombatInventoryItem@1@@Z": "??0EventDispatcher@fl_events@ClassTraits@AS3@GFx@Scaleform@@QEAA@AEAVVM@345@AEBUClassInfo@345@@Z",
+"?fl_security_IURIDereferencer_ctor@f4m_1424175b0@@YAPEAUConstructedObject@1@PEAU21@@Z": "??0IURIDereferencer@fl_security@ClassTraits@AS3@GFx@Scaleform@@QEAA@AEAVVM@345@AEBUClassInfo@345@@Z",
+"?fl_security_IURIDereferencer_dtor@Owner_142417610@f4m_142417610@@QEAAXXZ": "??1IURIDereferencer@fl_security@ClassTraits@AS3@GFx@Scaleform@@UEAA@XZ",
+"?fl_security_IURIDereferencer_scalar_deleting_destructor@f4m_1424176d0@@YAPEAUObject@1@PEAU21@I@Z": "??_EIURIDereferencer@fl_security@ClassTraits@AS3@GFx@Scaleform@@UEAAPEAXI@Z",
+"?fl_security_XMLSignatureValidator_ctor@CombatInventoryItem@f4m_1424175e0@@QEAAPEAU12@XZ": "??0XMLSignatureValidator@fl_security@ClassTraits@AS3@GFx@Scaleform@@QEAA@AEAVVM@345@AEBUClassInfo@345@@Z",
+"?fl_security_XMLSignatureValidator_dtor@f4m_142417670@@YAXPEAUScriptBinding@1@@Z": "??1XMLSignatureValidator@fl_security@ClassTraits@AS3@GFx@Scaleform@@UEAA@XZ",
+"?fl_security_XMLSignatureValidator_scalar_deleting_destructor@f4m_142417740@@YAPEAUObject@1@PEAU21@I@Z": "??_EXMLSignatureValidator@fl_security@ClassTraits@AS3@GFx@Scaleform@@UEAAPEAXI@Z"
 }
 }

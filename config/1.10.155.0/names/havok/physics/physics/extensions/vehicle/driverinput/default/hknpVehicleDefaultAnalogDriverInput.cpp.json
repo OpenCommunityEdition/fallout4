@@ -3,12 +3,9 @@
 "?calcSteeringInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f96020@@QEBAMMPEBUhknpVehicleInstance@2@PEBUhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@12@@Z": "?calcSteeringInput@hknpVehicleDefaultAnalogDriverInput@@UEBAMMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z"
 },
 "3": {
-"?DAT_142e93200@f4m_141f95ae0@@3PAEA": "??_7hknpVehicleDriverInputAnalogStatus@@6B@",
 "?acquireReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?acquireReadAccess@hknpThreadSafetyCheck@@QEAAXXZ",
 "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@f4m_141f95b70@@UEAAXMPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcDriverInput@hknpVehicleDefaultAnalogDriverInput@@UEAAXMPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
 "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@f4m_141f95cd0@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@2@PEBVhknpVehicleDriverInputAnalogStatus@2@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@2@@Z": "?calcTryingToReverse@hknpVehicleDefaultAnalogDriverInput@@UEAA?AVhkBool@@MPEBVhknpVehicleInstance@@PEBVhknpVehicleDriverInputAnalogStatus@@AEAUFilteredDriverInputOutput@hknpVehicleDriverInput@@@Z",
-"?hkMemoryRouter_s_memoryRouter@f4m_141f95ae0@@3IA": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
-"?hknpVehicleDriverInputAnalogStatus_clone@f4m_141f95ae0@@YAPEAEPEAE@Z": "?clone@hknpVehicleDriverInputAnalogStatus@@UEBAPEAVhknpVehicleDriverInputStatus@@XZ",
 "?releaseReadAccess@hknpThreadSafetyCheck@f4m_141f95cd0@@QEAAXXZ": "?releaseReadAccess@hknpThreadSafetyCheck@@QEAAXXZ"
 }
 }

@@ -10,6 +10,9 @@
 #include "bsshader/bsresourcereloadmanager.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#ifdef BETAVERSION
+#include "bsshader/bsdirectorymonitor.h"
+#endif
 
 template BSTList<NiAVObject *, ::BSTListHeapAllocator>::BSTList();
 template BSTList<BSResourceReloadManager::MaterialReloadData, ::BSTListHeapAllocator>::BSTList();
@@ -90,3 +93,10 @@ template bool BSTList<BSResourceReloadManager::MaterialReloadData, ::BSTListHeap
 template void BSTList<BSFixedString, ::BSTListHeapAllocator>::Remove(BSTListNode<BSFixedString> *);
 template BSTListIterator<BSFixedString> BSTList<BSFixedString, ::BSTListHeapAllocator>::RemoveAt(BSTListIterator<BSFixedString>);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(BSDirectoryMonitor::NotificationReceiver *p, const char * a0) { p->BSDirectoryMonitor::NotificationReceiver::OnFileChanged(a0); }
+#endif
+#pragma inline_depth()

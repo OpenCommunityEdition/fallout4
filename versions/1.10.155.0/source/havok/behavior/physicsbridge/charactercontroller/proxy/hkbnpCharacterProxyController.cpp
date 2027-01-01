@@ -19,6 +19,10 @@ bool hkbnpCharacterProxyController::isIntegratedWithPhysics() const {
     return false;
 }
 
+void hkbnpCharacterProxyController::setPosition(const hkVector4f &arVector4f) {
+    m_characterProxy->setPosition(arVector4f);
+}
+
 hknpWorld *hkbnpCharacterProxyController::getWorld() const {
     return const_cast<hknpWorld *>(m_characterProxy->getWorld());
 }

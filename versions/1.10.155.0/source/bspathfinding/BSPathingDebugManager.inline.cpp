@@ -1,6 +1,11 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSPathingDebugManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSPathConstructor;
+struct __declspec(dllexport) IMovementControllerFunctor;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"

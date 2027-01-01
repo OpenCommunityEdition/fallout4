@@ -76,33 +76,6 @@ extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(const Vec2_142
 }
 }   // namespace f4m_1424e9ff0
 
-// @f4 0x1424ea050
-// MovementUtils::ComputePitchOffsetBetweenVectors   movementutils.cpp:174
-namespace f4m_1424ea060 {
-extern const float DAT_142c49ddc;
-extern const float DAT_142c54430;
-extern const float DAT_142c49dd8;
-extern const float DAT_142eac494;
-
-namespace MovementUtils
-{
-float ComputePitchOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoint3& aVectorTo);
-
-// src: PC_PDB_2019 0x1424ea060
-float ComputePitchOffsetBetweenVectors(const NiPoint3& aVectorFrom, const NiPoint3& aVectorTo)
-{
-    float toPitch = atan2f(aVectorTo.z, sqrtf(aVectorTo.x * aVectorTo.x + aVectorTo.y * aVectorTo.y));
-    float fromPitch = atan2f(aVectorFrom.z, sqrtf(aVectorFrom.x * aVectorFrom.x + aVectorFrom.y * aVectorFrom.y));
-    float diff = toPitch - fromPitch;
-    if (diff < DAT_142c49ddc)
-        diff += DAT_142c54430;
-    if (diff > DAT_142c49dd8)
-        diff += DAT_142eac494;
-    return diff;
-}
-}
-}   // namespace f4m_1424ea060
-
 // @f4 0x1424ea170
 // MovementUtils::ComputeCurrentSpeedForNormalizedDirection   movementutils.cpp:211
 namespace f4m_1424ea180 {
@@ -171,114 +144,6 @@ float ComputeCurrentSpeedForNormalizedDirection(
 }
 }
 }   // namespace f4m_1424ea180
-
-// @f4 0x1424ea310
-// MovementUtils::ComputeCurrentSpeedForDirection   movementutils.cpp:281
-namespace f4m_1424ea320 {
-class NiPoint3 {
-public:
-    float SqrLength() const { return x * x + y * y + z * z; }
-    float Length() const { return sqrtf(SqrLength()); }
-
-    float Unitize() {
-        float fLength = Length();
-        if (fLength > 1e-06f) {
-            float fRecip = 1.0f / fLength;
-            x *= fRecip;
-            y *= fRecip;
-            z *= fRecip;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-            z = 0.0f;
-            fLength = 0.0f;
-        }
-        return fLength;
-    }
-
-    float x;
-    float y;
-    float z;
-};
-
-namespace Movement {
-struct MaxSpeeds {
-    float Speeds[7][4];
-};
-}  // namespace Movement
-
-namespace MovementUtils {
-float ComputeCurrentSpeedForDirection(const NiPoint3& arUnitVector, float afSpeed,
-                                      const Movement::MaxSpeeds& arCurrentMaxSpeeds);
-
-// src: PC_PDB_2019 0x1424ea320
-float ComputeCurrentSpeedForDirection(const NiPoint3& arSpeedVector, const Movement::MaxSpeeds& arCurrentMaxSpeeds) {
-    NiPoint3 unitVector = arSpeedVector;
-    const float fSpeed = unitVector.Unitize();
-    return ComputeCurrentSpeedForDirection(unitVector, fSpeed, arCurrentMaxSpeeds);
-}
-}  // namespace MovementUtils
-}   // namespace f4m_1424ea320
-
-// @f4 0x1424ea3c0
-// MovementUtils::ComputeCurrentSpeedForDirection   movementutils.cpp:294
-namespace f4m_1424ea3d0 {
-namespace Movement {
-struct MaxSpeeds {
-  float speeds[7][4];
-};
-}
-
-namespace MovementUtils {
-// src: PC_PDB_2019 0x1424ea3d0
-float ComputeCurrentSpeedForDirection(const NiPoint3 &arDirectionVector, float afSpeedC, const Movement::MaxSpeeds &arCurrentMaxSpeeds) {
-  float fAbsX = fabsf(arDirectionVector.x);
-  float fAbsY = fabsf(arDirectionVector.y);
-  if (fAbsX + fAbsY > 0.0f) {
-    float fWalk = arCurrentMaxSpeeds.speeds[2][1];
-    float fRun = arCurrentMaxSpeeds.speeds[2][2];
-    float fNorm;
-    if (afSpeedC <= fWalk) {
-      if (fWalk > 0.0f)
-        fNorm = afSpeedC / fWalk;
-      else
-        fNorm = 0.0f;
-    } else if (afSpeedC >= fRun) {
-      if (fRun > 0.0f)
-        fNorm = afSpeedC / fRun + 1.0f;
-      else
-        fNorm = 0.0f;
-    } else {
-      float fRange = fRun - fWalk;
-      if (fRange > 0.0f)
-        fNorm = (afSpeedC - fWalk) / fRange + 1.0f;
-      else
-        fNorm = fWalk;
-    }
-    int iX = arDirectionVector.x >= 0.0f ? 1 : 0;
-    int iY = arDirectionVector.y < 0.0f ? 3 : 2;
-    float fSpeedX;
-    if (fNorm <= 1.0f)
-      fSpeedX = fNorm * arCurrentMaxSpeeds.speeds[iX][1];
-    else if (fNorm <= 2.0f)
-      fSpeedX = (2.0f - fNorm) * arCurrentMaxSpeeds.speeds[iX][1] + (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[iX][2];
-    else
-      fSpeedX = (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[iX][2];
-    fSpeedX *= fAbsX;
-    float fSpeedY;
-    if (fNorm <= 1.0f)
-      fSpeedY = fNorm * arCurrentMaxSpeeds.speeds[iY][1];
-    else if (fNorm <= 2.0f)
-      fSpeedY = (2.0f - fNorm) * arCurrentMaxSpeeds.speeds[iY][1] + (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[iY][2];
-    else
-      fSpeedY = (fNorm - 1.0f) * arCurrentMaxSpeeds.speeds[iY][2];
-    fSpeedY *= fAbsY;
-    return sqrtf(fSpeedX * fSpeedX + fSpeedY * fSpeedY);
-  }
-  return 0.0f;
-}
-}
-}   // namespace f4m_1424ea3d0
 
 // @f4 0x1424ea590
 // MovementUtils::CanStrafe   movementutils.cpp:338
@@ -459,38 +324,6 @@ bool ComputeSpeedForDistanceAndTargetSpeed(
 } // namespace MovementUtils
 }   // namespace f4m_1424eab50
 
-// @f4 0x1424eabc0
-// MovementUtils::LimitAngularVelocityComponent   movementutils.cpp:535
-namespace f4m_1424eabd0 {
-namespace MovementUtils {
-float LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afFrameDeltaTimeC, float afMaxAccelerationC, float afAngularDistanceC);
-}
-
-// src: PC_PDB_2019 0x1424eabd0
-float MovementUtils::LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afFrameDeltaTimeC, float afMaxAccelerationC, float afAngularDistanceC)
-{
-    if (afAngularDistanceC > 3.14159274f)
-        afAngularDistanceC = fmodf(afAngularDistanceC - -3.14159274f, 6.28318548f) - 3.14159274f;
-    else if (afAngularDistanceC < -3.14159274f)
-        afAngularDistanceC = fmodf(afAngularDistanceC - -3.14159274f, 6.28318548f) + 3.14159274f;
-    float fAbsVelocity = fabsf(afRequestedAngularVelocityC);
-    float fLimit = fAbsVelocity;
-    float fAbsDistance = fabsf(afAngularDistanceC);
-    float fAcceleration = (fAbsVelocity > 0.0f) ? -afMaxAccelerationC : afMaxAccelerationC;
-    float fRadicand = fAcceleration * -2.0f * fAbsDistance;
-    if (fRadicand >= 0.0f)
-        fLimit = sqrtf(fRadicand);
-    float fReduction = afFrameDeltaTimeC * 0.5f * afMaxAccelerationC;
-    if (fLimit <= fReduction)
-        fReduction = 0.0f;
-    fLimit -= fReduction;
-    float fResult = fAbsVelocity > fLimit ? fLimit : fAbsVelocity;
-    if (afRequestedAngularVelocityC < 0.0f)
-        fResult = -fResult;
-    return fResult;
-}
-}   // namespace f4m_1424eabd0
-
 // @f4 0x1424eb0d0
 // MovementUtils::NormalizeSpeed   movementutils.cpp:570
 namespace f4m_1424eb0e0 {
@@ -521,41 +354,6 @@ namespace MovementUtils {
     }
 }
 }   // namespace f4m_1424eb0e0
-
-// @f4 0x1424eb180
-// MovementUtils::DenormalizeSpeedForDirection   movementutils.cpp:618
-namespace f4m_1424eb190 {
-// src: PC_PDB_2019 0x1424eb190
-
-namespace Movement {
-enum SPEED_DIRECTION { SD_LEFT = 0, SD_RIGHT = 1, SD_FORWARD = 2, SD_BACK = 3, SD_ROTATE = 4 };
-
-// The maximum speeds per direction: a 0 entry, walk, run and sprint.
-struct MaxSpeeds {
-    float afSpeeds[5][4];
-};
-}
-
-namespace MovementUtils {
-float DenormalizeSpeedForDirection(float afSpeedC, const Movement::SPEED_DIRECTION& areDirectionC,
-                                   const Movement::MaxSpeeds& arCurrentMaxSpeedsC, bool abSprintingC);
-}
-
-// Converts a normalized speed (0..1 walk, 1..2 run) into a real speed for the direction; forward sprints use the
-// sprint speed.
-float MovementUtils::DenormalizeSpeedForDirection(float afSpeedC, const Movement::SPEED_DIRECTION& areDirectionC,
-                                                  const Movement::MaxSpeeds& arCurrentMaxSpeedsC, bool abSprintingC)
-{
-    if (areDirectionC == Movement::SD_FORWARD && abSprintingC && afSpeedC >= 1.99f)
-        return arCurrentMaxSpeedsC.afSpeeds[Movement::SD_FORWARD][3];
-    if (afSpeedC <= 1.0f)
-        return afSpeedC * arCurrentMaxSpeedsC.afSpeeds[areDirectionC][1];
-    if (afSpeedC <= 2.0f)
-        return (2.0f - afSpeedC) * arCurrentMaxSpeedsC.afSpeeds[areDirectionC][1] +
-               (afSpeedC - 1.0f) * arCurrentMaxSpeedsC.afSpeeds[areDirectionC][2];
-    return (afSpeedC - 1.0f) * arCurrentMaxSpeedsC.afSpeeds[areDirectionC][2];
-}
-}   // namespace f4m_1424eb190
 
 // @f4 0x1424eb200
 // MovementUtils::GetMaxRotationSpeedFromSpeed   movementutils.cpp:642
@@ -600,138 +398,6 @@ namespace MovementUtils
     }
 }
 }   // namespace f4m_1424eb210
-
-// @f4 0x1424eb320
-// MovementUtils::NormalizeAngleAcceleration   movementutils.cpp:686
-namespace f4m_1424eb330 {
-namespace Movement
-{
-    struct MaxSpeeds { float Speeds[7][4]; };
-}
-
-namespace MovementUtils
-{
-    inline float NormalizeSpeed(float speed, const Movement::MaxSpeeds& maxSpeeds)
-    {
-        const float walk = maxSpeeds.Speeds[2][1];
-        const float run = maxSpeeds.Speeds[2][2];
-        float result = 0.0f;
-        if (speed <= walk)
-        {
-            result = walk > 0.0f ? speed / walk : 0.0f;
-        }
-        else if (speed >= run)
-        {
-            result = run > 0.0f ? speed / run + 1.0f : 0.0f;
-        }
-        else
-        {
-            const float range = run - walk;
-            result = range > 0.0f ? (speed - walk) / range + 1.0f : walk;
-        }
-        return result;
-    }
-
-    inline void GetMaxRotationSpeedFromNormalizedSpeed(float normalized, const Movement::MaxSpeeds& speeds, NiPoint3& rotation)
-    {
-        if (normalized <= 1.0f)
-        {
-            rotation.x = speeds.Speeds[4][1];
-            rotation.y = speeds.Speeds[5][1];
-            rotation.z = speeds.Speeds[6][1];
-        }
-        else if (normalized <= 2.0f)
-        {
-            const float walk = 2.0f - normalized;
-            const float run = normalized - 1.0f;
-            rotation.x = walk * speeds.Speeds[4][1] + run * speeds.Speeds[4][2];
-            rotation.y = walk * speeds.Speeds[5][1] + run * speeds.Speeds[5][2];
-            rotation.z = walk * speeds.Speeds[6][1] + run * speeds.Speeds[6][2];
-        }
-        else
-        {
-            rotation.x = speeds.Speeds[4][2];
-            rotation.y = speeds.Speeds[5][2];
-            rotation.z = speeds.Speeds[6][2];
-        }
-    }
-
-    // src: PC_PDB_2019 0x1424eb330
-    float NormalizeAngleAcceleration(float afCurrentSpeedC, float afAccelerationC, const Movement::MaxSpeeds& arCurrentMaxSpeedsC)
-    {
-        const float speed = NormalizeSpeed(afCurrentSpeedC, arCurrentMaxSpeedsC);
-        NiPoint3 rotation;
-        GetMaxRotationSpeedFromNormalizedSpeed(speed, arCurrentMaxSpeedsC, rotation);
-        return afAccelerationC / rotation.z;
-    }
-}
-}   // namespace f4m_1424eb330
-
-// @f4 0x1424eb3d0
-// MovementUtils::DenormalizeAngleAcceleration   movementutils.cpp:703
-namespace f4m_1424eb3e0 {
-namespace Movement
-{
-    struct MaxSpeeds { float Speeds[7][4]; };
-}
-
-namespace MovementUtils
-{
-    inline float NormalizeSpeed(float speed, const Movement::MaxSpeeds& maxSpeeds)
-    {
-        const float walk = maxSpeeds.Speeds[2][1];
-        const float run = maxSpeeds.Speeds[2][2];
-        float result = 0.0f;
-        if (speed <= walk)
-        {
-            result = walk > 0.0f ? speed / walk : 0.0f;
-        }
-        else if (speed >= run)
-        {
-            result = run > 0.0f ? speed / run + 1.0f : 0.0f;
-        }
-        else
-        {
-            const float range = run - walk;
-            result = range > 0.0f ? (speed - walk) / range + 1.0f : walk;
-        }
-        return result;
-    }
-
-    inline void GetMaxRotationSpeedFromNormalizedSpeed(float normalized, const Movement::MaxSpeeds& speeds, NiPoint3& rotation)
-    {
-        if (normalized <= 1.0f)
-        {
-            rotation.x = speeds.Speeds[4][1];
-            rotation.y = speeds.Speeds[5][1];
-            rotation.z = speeds.Speeds[6][1];
-        }
-        else if (normalized <= 2.0f)
-        {
-            const float walk = 2.0f - normalized;
-            const float run = normalized - 1.0f;
-            rotation.x = walk * speeds.Speeds[4][1] + run * speeds.Speeds[4][2];
-            rotation.y = walk * speeds.Speeds[5][1] + run * speeds.Speeds[5][2];
-            rotation.z = walk * speeds.Speeds[6][1] + run * speeds.Speeds[6][2];
-        }
-        else
-        {
-            rotation.x = speeds.Speeds[4][2];
-            rotation.y = speeds.Speeds[5][2];
-            rotation.z = speeds.Speeds[6][2];
-        }
-    }
-
-    // src: PC_PDB_2019 0x1424eb3e0
-    float DenormalizeAngleAcceleration(float afCurrentSpeedC, float afAccelerationC, const Movement::MaxSpeeds& arCurrentMaxSpeedsC)
-    {
-        const float speed = NormalizeSpeed(afCurrentSpeedC, arCurrentMaxSpeedsC);
-        NiPoint3 rotation;
-        GetMaxRotationSpeedFromNormalizedSpeed(speed, arCurrentMaxSpeedsC, rotation);
-        return rotation.z * afAccelerationC;
-    }
-}
-}   // namespace f4m_1424eb3e0
 
 // @f4 0x1424eb480
 // MovementUtils::DampenMovementVector   movementutils.cpp:764
@@ -820,49 +486,6 @@ void MovementUtils_DampenMovementVector(const Movement &current, const Movement 
   }
 }
 }   // namespace f4m_1424eb490
-
-// @f4 0x1424ebea0
-// MovementUtils::ComputeSpeedToReachMaxSpeedOnCurveAtDistance   movementutils.cpp:927
-namespace f4m_1424ebeb0 {
-// src: PC_PDB_2019 0x1424ebeb0
-namespace MovementUtils
-{
-float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float aCurrentRotationSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC, float aDistanceC, float aYawDifferenceC)
-{
-	float time = 0.0f;
-	float dist = fabsf(aYawDifferenceC);
-	if (aRotationAccelerationC > 0.0f)
-	{
-		float speed = aCurrentRotationSpeedC;
-		if (aCurrentRotationSpeedC * aYawDifferenceC < 0.0f)
-		{
-			float s = fabsf(aCurrentRotationSpeedC);
-			time = fabsf(-s) / aRotationAccelerationC;
-			dist += (s + (0.0f - s) * 0.5f) * time;
-			speed = 0.0f;
-		}
-		speed = fabsf(speed);
-		float inv = 1.0f / aRotationAccelerationC;
-		float dv = aMaxRotationSpeedC - speed;
-		float t2 = fabsf(dv) * inv;
-		float d2 = (speed + dv * 0.5f) * t2;
-		if (d2 > dist)
-		{
-			time = (sqrtf(aRotationAccelerationC * 2.0f * dist + speed * speed) - speed) * inv;
-		}
-		else
-		{
-			time += (dist - d2) / aMaxRotationSpeedC + t2;
-		}
-	}
-	if (time > 0.0f)
-	{
-		return aDistanceC / time;
-	}
-	return FLT_MAX;
-}
-}
-}   // namespace f4m_1424ebeb0
 
 // @f4 0x1424ebfe0
 // MovementUtils::QuadraticSmoothing   movementutils.cpp:984

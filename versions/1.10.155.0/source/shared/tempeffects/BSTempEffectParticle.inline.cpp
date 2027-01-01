@@ -5,8 +5,10 @@ class __declspec(dllexport) NiPSysGravityModifier;
 class __declspec(dllexport) NiParticleSystem;
 class __declspec(dllexport) BSTempEffectParticle;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bsaudio/bssoundhandle.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstbtree.h"
 #include "bscore/bsthashmap.h"
@@ -20,8 +22,10 @@ class __declspec(dllexport) BSTempEffectParticle;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsresource/bsresourceutil.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "game/misc/bgsimpactmanager.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitlistbase.h"
@@ -30,8 +34,12 @@ class __declspec(dllexport) BSTempEffectParticle;
 #include "gamebryo/corelibs/niparticle/nipsysgravitymodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tempeffects/bstempeffectparticle.h"
 #include "shared/tempeffects/bstempeffectparticle.local.h"
+#include "shared/tesforms/gameplay/bgsimpactdata.h"
+#include "shared/tesforms/gameplay/bgsimpactdataset.h"
+#include "shared/tesforms/gameplay/bgsmaterialtype.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -86,12 +94,15 @@ template NiAVObject *const & BSTScrapSet<NiAVObject *>::Entry::QValue() const;
 template void NiPointer<BGSParticleObjectCloneTask>::Release(BGSParticleObjectCloneTask *);
 template void BSTScrapSet<NiAVObject *>::Entry::Set(NiAVObject *const &, NiAVObject *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<NiAVObject *, NiAVObject *, BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(NiAVObject *const &, NiAVObject *const &);
+template bool BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(NiAVObject *const &, NiAVObject *const &);
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTScrapSet<NiAVObject *>::Entry::SetValue(NiAVObject *const &);
 template void BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
 
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<NiAVObject *, NiAVObject *, BSTScrapSet<NiAVObject *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(NiAVObject *const &, NiAVObject *const &);
-#endif
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BGSImpactData & a0, const NiPoint3 & a1, NiAVObject * a2, bool a3, bool a4, bool a5, BSSoundHandle * a6, BSSoundHandle * a7, BGSImpactManager::SoundHandlePool * a8) { ::new (p) BGSImpactManager::ImpactSoundData(a0, a1, a2, a3, a4, a5, a6, a7, a8); }
+void EmitCall2(void *p, const TESForm * a0, const BGSMaterialType * a1, const BGSImpactDataSet * a2, BGSImpactManager::ISDD_LOG_LEVEL a3) { ::new (p) BGSImpactManager::ImpactSoundDebugData(a0, a1, a2, a3); }
+#pragma inline_depth()

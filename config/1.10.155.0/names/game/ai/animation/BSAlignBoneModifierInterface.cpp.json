@@ -12,12 +12,6 @@
 "?MemoryManager_UpdateInitState@f4m_140833c90@@YAXPEAVMemoryManager@@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiObjectNET_GetExtraData@f4m_140833c90@@YAPEAVUnkTable_140833c90@1@PEAX0@Z": "?GetExtraData@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z"
 },
-"3": {
-"?DirectX_g_XMMask3@f4m_140834280@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
-"?DirectX_g_XMMaskW@f4m_140834280@@3T__m128@@B": "?g_XMMaskW@DirectX@@3UXMVECTORI32@1@B",
-"?HK2NINS_f@f4m_140834280@@YAPEAUAlignedTransform@1@PEAU21@PEBUPackedTransform@1@@Z": "?HK2NINS@@YAAEAVNiTransform@@AEAV1@AEBVhkQsTransformf@@@Z",
-"?NiQuaternion_ToRotation@f4m_140834280@@YAXPEBUQuaternion@1@PEAUAlignedTransform@1@@Z": "?ToRotation@NiQuaternion@@QEBAXAEAVNiMatrix3@@@Z"
-},
 "4": {
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?WeaponForeGripTargetRootC_f@@3VBSFixedString@@A": "WeaponForeGripTargetRootC",
@@ -34,10 +28,7 @@
 "?BSReadWriteLock_ctor@f4m_142a6e100@@YAPEAXPEAX@Z": "??0BSReadWriteLock@@QEAA@XZ",
 "?DAT_142d073a8@f4m_140833330@@3QBQEBXB": "??_7BSAlignBoneModifierInterface@@6B@",
 "?DAT_145a59060@f4m_140833330@@3PEAULimbIKUtility_140833330@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSAlignBoneModifierInterface@@U?$BSTSingletonSDMOpStaticBuffer@VBSAlignBoneModifierInterface@@@@@@@@CAAEAPEAVBSAlignBoneModifierInterface@@XZ@4PEAV3@EA",
-"?DirectX_g_XMMask3@f4m_140834350@@3T__m128@@B": "?g_XMMask3@DirectX@@3UXMVECTORI32@1@B",
 "?MirrorTransform@?A0x@f4m_140833b70@@YAXAEBVhkQsTransformf@@AEAV3@@Z": "?MirrorTransform@?A0xf5904b08@@YAXAEBVhkQsTransformf@@AEAV2@@Z",
-"?NI2HKNS_f@f4m_140834350@@YAAEAUQsTransformLayout@1@AEAU21@AEBVNiTransform@1@@Z": "?NI2HKNS@@YAAEAVhkQsTransformf@@AEAV1@AEBVNiTransform@@@Z",
-"?NiQuaternion_FromRotation@NiQuaternion@f4m_140834350@@QEAAXAEBVNiMatrix3@2@@Z": "?FromRotation@NiQuaternion@@QEAAXAEBVNiMatrix3@@@Z",
 "?WeaponForeGripTargetRootC_f@f4m_142a6e1a0@@3UBSFixedString@1@A": "WeaponForeGripTargetRootC",
 "?WeaponForeGripTargetRootC_f@f4m_142bc35f0@@3DA": "WeaponForeGripTargetRootC",
 "?WeaponGripTargetRootC_f@f4m_142a6e1d0@@3UFixedString@1@A": "WeaponGripTargetRootC",

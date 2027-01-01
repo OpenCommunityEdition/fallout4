@@ -1,3 +1,4 @@
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/system/io/istream/hkistream.h"
 #include "havok/source/common/base/system/io/reader/hkstreamreader.h"
 
@@ -10,4 +11,8 @@ hkIstream &hkIstream::operator>>(char &arValue) {
 
 int hkIstream::read(void *apBuffer, int aiValue) {
     return m_streamReader->read(apBuffer, aiValue);
+}
+
+void hkIstream::setStreamReader(hkStreamReader *apStreamReader) {
+    m_streamReader = apStreamReader;
 }

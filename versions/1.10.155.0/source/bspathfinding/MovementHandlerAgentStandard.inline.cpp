@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace MovementLargeDelta { struct __declspec(dllexport) IdleSelectionData; }
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementquerydeltas.h"
@@ -30,3 +31,8 @@ template AutoRegisterMovementAgentCreator<MovementHandlerAgentStandard>::~AutoRe
 template BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::~BSTDerivedCreator();
 template MovementAgent * BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementHandlerAgentStandard, MovementAgent>::Destroy(MovementAgent const *) const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementHandlerAgentStandard::StateData(); }
+#pragma inline_depth()

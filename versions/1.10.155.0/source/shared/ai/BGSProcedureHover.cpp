@@ -1,9 +1,14 @@
+#include "bscore/bstsingleton.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorpackage.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
 #include "shared/ai/bgsprocedurehover.h"
 #include "shared/ai/bgsprocesscontext.h"
+#include "shared/ai/iaiworldlocation.h"
 #include "shared/pathfinding/pathing/pathingrequest.h"
 
 namespace {
@@ -28,14 +33,23 @@ bool BGSProcedureHover::GetContinueWhenDone() const {
     return true;
 }
 
-BGSProcedureHoverExecState::BGSProcedureHoverExecState() : pTargetLocation(0) {
-    spPathRequest = 0;
-    bHasPathingRequest = false;
-}
+BGSProcedureHoverExecState::BGSProcedureHoverExecState() : pTargetLocation(0), bHasPathingRequest(false) {}
 
 void BGSProcedureHoverExecState::CleanUp(BGSProcedureCleanUpContext &arCleanUpContext) {
 }
 
 BGSProcedureHoverExecState::~BGSProcedureHoverExecState() {
     BGSProcedureHoverExecState::RecycleChildren();
+}
+
+void BGSProcedureHoverExecState::RecycleChildren() {
+    const IAIWorldLocation *pTargetLocation2 = pTargetLocation;
+    if (pTargetLocation2) {
+        const BSFixedString &kType = pTargetLocation2->QType();
+        const IBSTCreator<IAIWorldLocation> *pFactory = BSTSingletonImplicit<BSTFactoryManager<BSFixedString,
+            IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> >::QInstance().GetFactory(kType);
+        if (pFactory)
+            pFactory->Destroy(pTargetLocation2);
+    }
+    pTargetLocation = 0;
 }

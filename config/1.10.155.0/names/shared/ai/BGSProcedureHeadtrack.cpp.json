@@ -66,7 +66,6 @@
 "?BSFixedString_dtor@f4m_142b519a0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142b519b0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
 "?BSFixedString_dtor@f4m_142b519c0@@YAXPEAX@Z": "??1BSFixedString@@QEAA@XZ",
-"?BSGetCurrentThreadID@f4m_140011700@@YAIXZ": "?BSGetCurrentThreadID@@YAIXZ",
 "?DAT_142c49c98@f4m_1429a04c0@@3PAEA": "??_7?$BGSPackageDataTypeCheck@VIAITarget@@VBGSPackageDataRef@@@@6B@",
 "?DAT_142c49cc8@f4m_1429a04c0@@3PAEA": "??_7?$BGSPackageDataTypeCheck@VBGSPackageDataBool@@V1@@@6B@",
 "?DAT_142c49cf0@f4m_1429a04c0@@3PAEA": "??_7?$BGSPackageDataTypeCheck@VBGSPackageDataFloat@@V1@@@6B@",

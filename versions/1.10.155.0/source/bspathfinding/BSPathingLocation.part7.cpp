@@ -470,39 +470,6 @@ Object_1424890c0* Object_1424890c0::BSPathingLocation_ctor_6(const Point_1424890
 }
 }   // namespace f4m_1424890c0
 
-// @f4 0x142489100
-// BSPathingLocation::BSPathingLocation   bspathinglocation.cpp:174
-namespace f4m_142489110 {
-extern uint64_t DAT_1458ceb18;
-void BSPathingLocation_SetupData(uint64_t, uint64_t, uint64_t);
-
-uint32_t * BSPathingLocation_ctor_7(uint32_t *argument1,uint32_t *argument2,uint64_t argument3)
-
-
-
-{
-
-  *argument1 = *argument2;
-
-  argument1[1] = argument2[1];
-
-  argument1[2] = argument2[2];
-
-  *(uint64_t *)(argument1 + 4) = 0;
-
-  *(uint64_t *)(argument1 + 6) = 0;
-
-  *(uint64_t *)(argument1 + 8) = 0;
-
-  argument1[10] = 0xffff;
-
-  BSPathingLocation_SetupData((uint64_t)(argument1),(uint64_t)(argument3),(uint64_t)(DAT_1458ceb18 + 8));
-
-  return argument1;
-
-}
-}   // namespace f4m_142489110
-
 // @f4 0x142489270
 // BSPathingLocation::SetNavMeshInfo   bspathinglocation.cpp:354
 namespace f4m_142489280 {
@@ -542,64 +509,6 @@ extern "C" void BSPathingLocation_SetNavMeshInfo(Cls_142489280* self, void* arg)
     self->unk28 = 0xFFFF;
 }
 }   // namespace f4m_142489280
-
-// @f4 0x1424892d0
-// BSPathingLocation::SetLocation   bspathinglocation.cpp:371
-namespace f4m_1424892e0 {
-class RefObject_1424892e0
-{
-public:
-    virtual void DeleteThis(uint32_t flags);   // 0x00
-    volatile long refCount;                    // 0x08
-};
-
-struct Manager_1424892e0
-{
-    virtual void v0();
-    virtual bool FUN_Lookup(void* key, RefObject_1424892e0** current, RefObject_1424892e0** found);   // 0x08
-};
-
-extern Manager_1424892e0* DAT_145a060e0;
-
-class Record_1424892e0
-{
-public:
-    void BSPathingLocation_SetLocation(const Record_1424892e0* other);
-
-    uint32_t a;                     // 0x00
-    uint32_t b;                     // 0x04
-    uint32_t c;                     // 0x08
-    char pad0c[0x20 - 0x0c];
-    RefObject_1424892e0* object;    // 0x20
-    uint16_t id;                    // 0x28
-};
-
-void BSPathingLocation_SetupData_2(Record_1424892e0* self, const Record_1424892e0* other, RefObject_1424892e0** object);
-
-void Record_1424892e0::BSPathingLocation_SetLocation(const Record_1424892e0* other)
-{
-    RefObject_1424892e0* found = 0;
-    a = other->a;
-    b = other->b;
-    c = other->c;
-    id = 0xffff;
-    bool ok = DAT_145a060e0->FUN_Lookup(this, &object, &found);
-    RefObject_1424892e0* newObj = found;
-    if (ok && newObj != object)
-    {
-        RefObject_1424892e0* old = object;
-        if (newObj)
-            _InterlockedIncrement(&newObj->refCount);
-        object = newObj;
-        if (old && _InterlockedDecrement(&old->refCount) == 0)
-            old->DeleteThis(1);
-        BSPathingLocation_SetupData_2(this, other, &object);
-    }
-    RefObject_1424892e0* p = found;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
-        p->DeleteThis(1);
-}
-}   // namespace f4m_1424892e0
 
 // @f4 0x1424893c0
 // BSPathingLocation::SetLocationAndCell   bspathinglocation.cpp:232
@@ -811,69 +720,6 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(Cls_142489990* self,
     return bl;
 }
 }   // namespace f4m_142489990
-
-// @f4 0x142489a80
-// BSPathingLocation::ResolveNavMeshInfo   bspathinglocation.cpp:594
-namespace f4m_142489a90 {
-// The object the global at 0x1458ceb18 points to; only its member at +8 is used here.
-struct Global_1458ceb18
-{
-	void* m_00;  // 00
-	void* m_08;  // 08
-};
-
-extern Global_1458ceb18* DAT_1458ceb18;
-
-void BSPathingLocation_ResolveNavMeshInfo(void* a_object, void** a_entry);
-
-// Calls BSPathingLocation_ResolveNavMeshInfo with the member at +8 of the object the global points to.
-void BSPathingLocation_ResolveNavMeshInfo_2(void* a_object)
-{
-	BSPathingLocation_ResolveNavMeshInfo(a_object, &DAT_1458ceb18->m_08);
-}
-}   // namespace f4m_142489a90
-
-// @f4 0x142489f80
-// BSPathingLocation::ResolveToClosestNavmeshAndTriangle   bspathinglocation.cpp:827
-namespace f4m_142489f90 {
-// The object the global at 0x1458ceb18 points to; only its member at +8 is used here.
-struct Global_1458ceb18
-{
-	void* m_00;  // 00
-	void* m_08;  // 08
-};
-
-extern Global_1458ceb18* DAT_1458ceb18;
-
-void BSPathingLocation_ResolveToClosestNavmeshAndTriangle(void* a_object, void** a_entry);
-
-// Calls BSPathingLocation_ResolveToClosestNavmeshAndTriangle with the member at +8 of the object the global points to.
-void BSPathingLocation_ResolveToClosestNavmeshAndTriangle_2(void* a_object)
-{
-	BSPathingLocation_ResolveToClosestNavmeshAndTriangle(a_object, &DAT_1458ceb18->m_08);
-}
-}   // namespace f4m_142489f90
-
-// @f4 0x14248a7e0
-// BSPathingLocation::ResolveNavMeshLocation   bspathinglocation.cpp:1048
-namespace f4m_14248a7f0 {
-// The object the global at 0x1458ceb18 points to; only its member at +8 is used here.
-struct Global_1458ceb18
-{
-	void* m_00;  // 00
-	void* m_08;  // 08
-};
-
-extern Global_1458ceb18* DAT_1458ceb18;
-
-void BSPathingLocation_ResolveNavMeshLocation(void* a_object, void** a_entry);
-
-// Calls BSPathingLocation_ResolveNavMeshLocation with the member at +8 of the object the global points to.
-void BSPathingLocation_ResolveNavMeshLocation_2(void* a_object)
-{
-	BSPathingLocation_ResolveNavMeshLocation(a_object, &DAT_1458ceb18->m_08);
-}
-}   // namespace f4m_14248a7f0
 
 // @f4 0x14248aa70
 // BSPathingLocation::PrintDebugText   bspathinglocation.cpp:1154

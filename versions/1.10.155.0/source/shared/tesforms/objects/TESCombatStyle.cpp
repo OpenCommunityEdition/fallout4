@@ -1,3 +1,6 @@
+#include "bscore/bstsingleton.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
 
 CombatStyleGeneralData::CombatStyleGeneralData() : fOffensiveMult(0.5f), fDefensiveMult(0.5f), fGroupOffensiveMult(1.0f),
@@ -25,5 +28,11 @@ CombatStyleCoverData::CombatStyleCoverData() : fCoverSearchDistanceMult(0.5f) {}
 CombatStyleFlightData::CombatStyleFlightData() : fHoverChance(0.5f), fDiveBombChance(1.0f), fGroundAttackChance(0.5f),
                                              fHoverTimeMult(0.5f), fGroundAttackTimeMult(0.5f), fPerchAttackChance(0.5f),
                                              fPerchAttackTimeMult(0.5f), fFlyingAttackChance(0.75f) {}
+
+TESCombatStyle *TESCombatStyle::GetDefaultCombatStyle() {
+    if (BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().GetInitialized())
+        return static_cast<TESCombatStyle *>(BGSDefaultObjectManager::GetDefaultObject(DO_COMBAT_STYLE));
+    return 0;
+}
 
 TESCombatStyle::~TESCombatStyle() {}

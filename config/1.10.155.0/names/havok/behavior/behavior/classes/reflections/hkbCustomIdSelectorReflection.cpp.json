@@ -1,8 +1,0 @@
-{
-"2": {
-"?hkClass_ctor@f4m_142af9690@@YAXPEAXPEBD0I_JH2H2H22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkReferencedObjectClass_f@f4m_142af9690@@3PAEA": "?hkReferencedObjectClass@@3VhkClass@@B",
-"?hkbCustomIdSelectorClass_f@f4m_142af9690@@3PAEA": "?hkbCustomIdSelectorClass@@3VhkClass@@B",
-"?init_hkbCustomIdSelectorClass@f4m_142af9690@@YAXXZ": "`dynamic initializer for 'hkbCustomIdSelectorClass''"
-}
-}

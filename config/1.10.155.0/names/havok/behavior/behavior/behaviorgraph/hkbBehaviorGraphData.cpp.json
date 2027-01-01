@@ -12,7 +12,6 @@
 },
 "6": {
 "?removeLastVariable@hkbBehaviorGraphData@f4m_1419afa20@@QEAAXXZ": "?removeLastVariable@hkbBehaviorGraphData@@QEAAXXZ",
-"?setStringData@hkbBehaviorGraphData@f4m_1419af870@@QEAAXPEAVhkbBehaviorGraphStringData@2@@Z": "?setStringData@hkbBehaviorGraphData@@QEAAXPEAVhkbBehaviorGraphStringData@@@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkbBehaviorGraphData_dtor": "??1hkbBehaviorGraphData@@UEAA@XZ"

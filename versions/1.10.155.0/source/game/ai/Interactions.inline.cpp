@@ -12,6 +12,7 @@
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -25,6 +26,7 @@
 #include "game/ai/interactions.h"
 #include "game/ai/refrinteraction.h"
 #include "shared/misc/lipsynchanimdb.h"
+#include "shared/pathfinding/movement/imovementplayercontrols.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 template BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTAnimationGraphDataChannel<Actor, int, ::ActorCopyGraphVariableChannel> *);
@@ -35,6 +37,7 @@ template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSma
 template unsigned int BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<BSTAnimationGraphDataChannel<Actor, float, ::ActorCopyGraphVariableChannel> *>(BSTAnimationGraphDataChannel<Actor, float, ::ActorCopyGraphVariableChannel> *);
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTAnimationGraphDataChannel<Actor, int, ::ActorCopyGraphVariableChannel> *>(unsigned int, unsigned int, BSTAnimationGraphDataChannel<Actor, int, ::ActorCopyGraphVariableChannel> *);
 template void BSTArray<BSTSmartPointer<BSAnimationGraphChannel, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTAnimationGraphDataChannel<Actor, float, ::ActorCopyGraphVariableChannel> *>(unsigned int, unsigned int, BSTAnimationGraphDataChannel<Actor, float, ::ActorCopyGraphVariableChannel> *);
+template IMovementSetPlayerControls * MovementControllerAI::GetInterface<IMovementSetPlayerControls>();
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>::UnsafeDowncast<Actor>(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template AutoRegisterCreator<MountInteraction, BSTCreateFactoryManager<RefrInteraction::INTERACT_METHOD, RefrInteraction, 2>>::AutoRegisterCreator(RefrInteraction::INTERACT_METHOD const &);
 template AutoRegisterFactory<BSTDerivedCreator<MountInteraction, RefrInteraction>, BSTCreateFactoryManager<RefrInteraction::INTERACT_METHOD, RefrInteraction, 2>>::AutoRegisterFactory(RefrInteraction::INTERACT_METHOD const &);

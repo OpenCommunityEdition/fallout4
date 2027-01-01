@@ -9,10 +9,13 @@ class __declspec(dllexport) NiCollisionObject;
 #include "bscore/bscrc32.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bshavokmigration/bhkmigrationutilfunctions.h"
+#include "bshavokmigration/bhknicollisionobject.local.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
@@ -34,8 +37,17 @@ template void NiBinaryStreamLoad<NiTFlags<unsigned short, bhkNiCollisionObject>>
 template void NiBinaryStreamSave<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiBinaryStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const *, unsigned int);
 template void NiStreamLoadBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> &);
 template void NiStreamSaveBinary<NiTFlags<unsigned short, bhkNiCollisionObject>>(NiStream &, NiTFlags<unsigned short, bhkNiCollisionObject> const &);
+#ifndef BETAVERSION
+template NiPointer<bhkWorldObject>::NiPointer();
+#endif
 template NiTFlags<unsigned short, bhkNiCollisionObject>::NiTFlags();
+#ifndef BETAVERSION
+template NiPointer<bhkWorldObject> & NiPointer<bhkWorldObject>::operator=(bhkWorldObject *);
+#endif
 template NiTFlags<unsigned short, bhkNiCollisionObject> & NiTFlags<unsigned short, bhkNiCollisionObject>::operator=(unsigned short const &);
+#ifndef BETAVERSION
+template bool NiPointer<bhkWorldObject>::operator==(bhkWorldObject *) const;
+#endif
 template struct EmitConversion<NiTFlags<unsigned short, bhkNiCollisionObject>, unsigned short>;
 template bool BSTHashMapBase<BSTHashMapTraits<NiObject *, NiObject *, NiCloningProcess::TableType<NiObject *, NiObject *>>>::GetAt(NiObject *const &, NiObject *&) const;
 template BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage>>, 256>>::GetAt(BSTScatterTableEntry<NiObject *, NiObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NiObject *const &) const;

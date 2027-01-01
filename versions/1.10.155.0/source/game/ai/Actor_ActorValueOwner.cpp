@@ -1,4 +1,3 @@
-#include "bscore/bstevent.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
@@ -14,10 +13,18 @@
 #include "shared/sharedenums.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
-namespace DragonSoulGained { namespace { BSTEventSource<DragonSoulGained::Event> &QEventSource(); } }
 extern BGSSaveLoadGame *pSaveLoadGame;
 
 SettingT<INISettingCollection> bPlayerUnequipAttackCondition("bPlayerUnequipAttackCondition:Combat", true);
+
+namespace DragonSoulGained { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace DragonSoulGained
 
 namespace DragonSoulGained {
 
@@ -30,8 +37,7 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 void NotifyOfDragonSoulGained() {
-    Event kEvent;
-    QEventSource().Notify(kEvent);
+    QEventSource().Notify(Event());
 }
 
 }  // namespace DragonSoulGained

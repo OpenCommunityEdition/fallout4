@@ -135,37 +135,6 @@ extern "C" void BSResource_MemoryFileLocation_dtor(Location_141b8cfb0* self)
 }
 }   // namespace f4m_141b8cfb0
 
-// @f4 0x141b8d3e0
-// BSResource::MemoryFileLocation::DoCreateStream   bsresourcememoryfiles.cpp:277
-namespace f4m_141b8d3f0 {
-typedef uint64_t vfunc_t(...);
-
-uint64_t BSResource_ID_ctor(uint8_t *, char *);
-uint32_t BSResource_MemoryFileLocation_CreateStream(uint8_t *, uint8_t *, uint8_t *);
-
-uint32_t BSResource_MemoryFileLocation_DoCreateStream(uint8_t *self,char *a1, uint8_t *a2, uint8_t **a3,bool a4,uint8_t *a5)
-{
-    uint32_t EVar1;
-    uint8_t *v2;
-    uint8_t s18[16];
-
-    if (a4) {
-        EVar1 = 8;
-    }
-    else {
-        v2 = (uint8_t *)BSResource_ID_ctor(s18,a1);
-        EVar1 = BSResource_MemoryFileLocation_CreateStream(self,v2,a2);
-        if (EVar1 == 0) {
-            *a3 = (uint8_t *)self;
-            if (a5 != (uint8_t *)0x0) {
-                (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)a5 + 8)))(a5,a1,self);
-            }
-        }
-    }
-    return EVar1;
-}
-}   // namespace f4m_141b8d3f0
-
 // @f4 0x141b8d4d0
 // BSResource::MkBuffer   bsresourcememoryfiles.cpp:45
 namespace f4m_141b8d4e0 {
@@ -592,37 +561,6 @@ extern "C" void BSTScatterTableEntry_dtor(Cls_141b8df30* self)
 }
 }   // namespace f4m_141b8df30
 
-// @f4 0x141b8dfa0
-// BSTSmartPointer<BSResource::MemoryFileBuffer,BSTSmartPointerIntrusiveRefCount>::~BSTSmartPointer<BSResource::MemoryFileBuffer,BSTSmartPointerIntrusiveRefCount>   bstsmartpointer.h:165
-namespace f4m_141b8dfb0 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-struct RefCounted_14016f680 {
-    volatile long refCount;
-    uint32_t unk04;
-    uint64_t unk08;
-    uint64_t unk10;
-};
-
-extern "C" void BSTSmartPointer_dtor(RefCounted_14016f680** self)
-{
-    RefCounted_14016f680* obj = *self;
-    if (obj != nullptr) {
-        if (_InterlockedDecrement(&obj->refCount) == 0) {
-            BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
-            if (DAT_1438cce00 != 2) {
-                MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(&DAT_1438cc980, obj, false);
-        }
-    }
-}
-}   // namespace f4m_141b8dfb0
-
 // @f4 0x141b8e010
 // BSResource::MemoryFileStream::~MemoryFileStream   bsresourcememoryfiles.cpp:63
 namespace f4m_141b8e020 {
@@ -758,30 +696,6 @@ Object* BSTScatterTableEntry_scalar_deleting_destructor(Object* apArg1, int apAr
 }
 }   // namespace f4m_141b8e170
 
-// @f4 0x141b8e210
-// BSResource::MemoryFileBuffer::`scalar deleting destructor'
-namespace f4m_141b8e220 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void BSFixedString_dtor(void*);
-
-void* BSResource_MemoryFileBuffer_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BSFixedString_dtor((char*)apArg1 + 0x10);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141b8e220
-
 // @f4 0x141b8e270
 // BSResource::MemoryFileLocation::`scalar deleting destructor'
 namespace f4m_141b8e280 {
@@ -832,35 +746,6 @@ Object_141b8e280* BSResource_MemoryFileLocation_scalar_deleting_destructor(Objec
     return object;
 }
 }   // namespace f4m_141b8e280
-
-// @f4 0x141b8e310
-// BSResource::MemoryFileStream::`scalar deleting destructor'
-namespace f4m_141b8e320 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-namespace BSResource {
-    class MemoryFileStream;
-}
-
-void BSResource_MemoryFileStream_dtor(BSResource::MemoryFileStream* object);  // BSResource::MemoryFileStream's destructor
-
-// src: RTTI (slot 0 of BSResource::MemoryFileStream's vtable, .?AVMemoryFileStream@BSResource@@: its scalar deleting destructor, written out). Destroys the object and
-// returns its memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(BSResource::MemoryFileStream* object, unsigned int flags)
-{
-    BSResource_MemoryFileStream_dtor(object);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_141b8e320
 
 // @f4 0x141b8e560
 // BSResource::MemoryFileStream::DoGetName   bsresourcememoryfiles.cpp:218
@@ -1026,33 +911,3 @@ void* BSResource_MemoryFileBuffer_QData(UnkObject* self) {
     return &self->unk18;
 }
 }   // namespace f4m_141b8e8f0
-
-// @f4 0x141b8ea80
-// BSTSmartPointerIntrusiveRefCount<BSResource::MemoryFileBuffer>::Release   bstsmartpointer.h:428
-namespace f4m_141b8ea90 {
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" void* DAT_1438cc980;
-
-struct Cls_141b8ea90 {
-    volatile long refCount;
-    uint8_t unk04[0xc];
-    uint8_t unk10[0x10];
-};
-
-extern "C" void BSTSmartPointerIntrusiveRefCount_Release(Cls_141b8ea90* self)
-{
-    if (self == nullptr) {
-        return;
-    }
-    if (_InterlockedDecrement(&self->refCount) == 0) {
-        BSFixedString_dtor(self->unk10);
-        if (DAT_1438cce00 != 2U) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-}
-}   // namespace f4m_141b8ea90

@@ -16,7 +16,6 @@
 "?sWaterTypeFactory_f@f4m_142b6acc0@@3V?$ConcreteFormFactory@VTESWaterForm@f4m_142b6acc0@@$0FH@@1@A": "sWaterTypeFactory"
 },
 "3": {
-"??4BSFixedString@f4m_14048a7c0@@QEAAAEAV01@PEBD@Z": "??6BSFixedString@@QEAAAEAV0@PEBD@Z",
 "??_R0?AVBGSMaterialType@f4m_14048a470@@@8": "??_R0?AVBGSMaterialType@@@8",
 "??_R0?AVSpellItem@f4m_14048a470@@@8": "??_R0?AVSpellItem@@@8",
 "??_R0?AVTESForm@f4m_14048a470@@@8": "??_R0?AVTESForm@@@8",
@@ -38,13 +37,11 @@
 "?DAT_1438cd038@f4m_1429ce830@@3PAEA": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A+0x8",
 "?DestroyNiPtrArray_142b6abf0@f4m_142b6abf0@@YAXXZ": "`dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''",
 "?IFormFactory_RegisterFormFactory@f4m_1429ce910@@YAXEPEAX@Z": "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z",
-"?Initialize@WaterShaderData@f4m_140488470@@QEAAXXZ": "?Initialize@WaterShaderData@@QEAAXXZ",
 "?MemoryManager_AutoScrapBuffer_ctor@f4m_140489ef0@@YAXPEAUScratchChunk@1@_K1@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "?MemoryManager_AutoScrapBuffer_dtor@f4m_140489ef0@@YAXPEAUScratchChunk@1@@Z": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?MemoryManager_Deallocate@f4m_14048b900@@YAXPEAX0I@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MemoryManager_UpdateInitState@f4m_14048b900@@YAXPEAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?RTDynamicCast@f4m_14048a400@@YA_K_KI00I@Z": "__RTDynamicCast",
-"?SetNoiseTextureName@TESWaterForm@f4m_14048a7c0@@QEAAXIPEBD@Z": "?SetNoiseTextureName@TESWaterForm@@QEAAXIPEBD@Z",
 "?TESFile_GetChunkData@f4m_140489ef0@@YA_NPEAVTESFile@1@PEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
 "?TESFile_GetChunkDataStructStream@f4m_140489ef0@@YA_NPEAVTESFile@1@PEAUWaterVisuals@1@@Z": "??$GetChunkDataStructStream@UWaterShaderData@@@TESFile@@QEAA_NAEAUWaterShaderData@@@Z",
 "?TESFile_GetTESChunk@f4m_140489ef0@@YAHPEAVTESFile@1@@Z": "?GetTESChunk@TESFile@@QEAA?AW4CHUNK_ID@@XZ",

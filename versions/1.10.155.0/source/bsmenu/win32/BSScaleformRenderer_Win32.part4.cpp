@@ -800,64 +800,6 @@ void D3D1x_HALInitParams_dtor(void* self) {
 }
 }   // namespace f4m_14204e530
 
-// @f4 0x14204e550
-// Scaleform::Render::HALInitParams::~HALInitParams
-namespace f4m_14204e560 {
-void Scaleform_RefCountImpl_Release(void* p) throw();
-
-struct Obj_14204e560 {
-    char pad[0x18];
-    void* a;
-    void* b;
-};
-
-void Render_HALInitParams_dtor(Obj_14204e560* self) {
-    if (self->b)
-        Scaleform_RefCountImpl_Release(self->b);
-    if (self->a)
-        Scaleform_RefCountImpl_Release(self->a);
-}
-}   // namespace f4m_14204e560
-
-// @f4 0x14204e580
-// Scaleform::Render::ImageData::~ImageData   render_image.h:554
-namespace f4m_14204e590 {
-uint64_t Render_ImageData_freePlanes();
-class DispatchInterface14204e590_2b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-uint64_t Render_ImageData_dtor(uint64_t arg1)
-{
-    const uint64_t callResult1 = Render_ImageData_freePlanes();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
-    if (value2 == 0) {
-        return callResult1;
-    }
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2)->fetch_sub(1) - 1);
-    if (atomicValue3 != 0) {
-        return callResult1;
-    }
-    const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<DispatchInterface14204e590_2b*>(value4)->Invoke(value2);
-}
-}   // namespace f4m_14204e590
-
 // @f4 0x14204e5c0
 // Scaleform::Render::D3D1x::MappedTexture::~MappedTexture
 namespace f4m_14204e5d0 {

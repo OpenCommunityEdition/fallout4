@@ -13,12 +13,23 @@ class __declspec(dllexport) CombatInventory;
 class __declspec(dllexport) CombatGroupMergedEvent;
 class __declspec(dllexport) AITimer;
 
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "game/ai/actor.h"
@@ -34,7 +45,9 @@ class __declspec(dllexport) AITimer;
 #include "game/ai/combat/combatinventory.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatobject.h"
+#include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatptr.h"
+#include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
@@ -58,12 +71,15 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 template CombatMathUtilities::GenericShape & CombatMathUtilities::GenericShape::operator=<CombatMathUtilities::Box>(CombatMathUtilities::ShapeT<CombatMathUtilities::Box> const &);
 template CombatMathUtilities::GenericShape & CombatMathUtilities::GenericShape::operator=<CombatMathUtilities::Sphere>(CombatMathUtilities::ShapeT<CombatMathUtilities::Sphere> const &);
 template struct EmitConversion<CombatPtr, CombatAreaHoldPosition *>;
+template void CombatBlackboard::Add<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>> const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template void BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyTo<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>(BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> &) const;
 template CombatDelegate<void (CombatActorKilledEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void, CombatActorKilledEvent const &>::CreateDelegate<&CombatAreaHoldPosition::ProcessEvent>(CombatAreaHoldPosition *);
 template CombatDelegate<void (CombatGroupMergedEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void, CombatGroupMergedEvent const &>::CreateDelegate<&CombatAreaHoldPosition::ProcessEvent>(CombatAreaHoldPosition *);
 template CombatDelegate<void (CombatHoldPositionAreaInvalidatedEvent const &)> CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void, CombatHoldPositionAreaInvalidatedEvent const &>::CreateDelegate<&CombatAreaHoldPosition::ProcessEvent>(CombatAreaHoldPosition *);
 template void BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::ForEach<BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>(BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::ForEachImpl<BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>>(BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>> const &) const;
+template BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> * CombatBlackboard::Get<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>> const &) const;
+template BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> & CombatBlackboard::GetData<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>> const &);
 template CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void, CombatActorKilledEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatAreaHoldPosition, void, CombatActorKilledEvent const &>(void (CombatAreaHoldPosition::*)(CombatActorKilledEvent const &));
 template CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void, CombatGroupMergedEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatAreaHoldPosition, void, CombatGroupMergedEvent const &>(void (CombatAreaHoldPosition::*)(CombatGroupMergedEvent const &));
 template CombatDelegateUtilities::CombatDelegateFactory1<CombatAreaHoldPosition, void, CombatHoldPositionAreaInvalidatedEvent const &> CombatDelegateUtilities::GetDelegateFactory<CombatAreaHoldPosition, void, CombatHoldPositionAreaInvalidatedEvent const &>(void (CombatAreaHoldPosition::*)(CombatHoldPositionAreaInvalidatedEvent const &));
@@ -172,6 +188,7 @@ template unsigned int CombatEventT<CombatActorKilledEvent>::QEventID();
 template unsigned int CombatEventT<CombatGroupMergedEvent>::QEventID();
 template unsigned int CombatEventT<CombatHoldPositionAreaInvalidatedEvent>::QEventID();
 template void CombatBlackboardMember<CombatBlackboardMemberBase, BSTSet<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>::SaveObject(BGSSaveGameBuffer *, void *) const;
+template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastAttackedTimeStamp>;
 
 #ifdef BETAVERSION
 template void CombatBlackboardUtilities::DisplayDebugText<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>>(CombatDebugText const &, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);

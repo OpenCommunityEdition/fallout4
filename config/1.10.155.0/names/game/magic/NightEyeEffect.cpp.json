@@ -2,7 +2,6 @@
 "2": {
 "?ActiveEffectFactory_AutoAERegistrar_ctor@f4m_142a973a0@@YAXPEAXI000@Z": "??0AutoAERegistrar@ActiveEffectFactory@@QEAA@W4ArchetypeID@EffectArchetypes@@P6APEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@ZP6A_NPEAVMagicCaster@@23AEAI@ZP6A_NAEAUCheckTargetArgs@1@@Z@Z",
 "?ActiveEffect_CheckTargetActorsOnly@f4m_142a973a0@@YAXXZ": "?CheckTargetActorsOnly@ActiveEffect@@SA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
-"?CreateEffect_140c76e20@f4m_140c76e20@@YAPEAXPEAX00@Z": "?Instantiate@NightEyeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?DAT_145a6ab08@f4m_142a973a0@@3PADA": "?nighteyeRegistrar@?A0x365084e4@@3VAutoAERegistrar@ActiveEffectFactory@@A",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?NightEyeEffect_Instantiate@f4m_142a973a0@@YAXXZ": "?Instantiate@NightEyeEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",

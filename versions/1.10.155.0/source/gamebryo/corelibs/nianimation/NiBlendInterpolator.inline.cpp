@@ -6,6 +6,7 @@ class __declspec(dllexport) NiInterpolator;
 #endif
 
 #include <limits>
+#include <new>
 #include "gamebryo/corelibs/nianimation/niblendinterpolator.h"
 #include "gamebryo/corelibs/nimain/niflags.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
@@ -44,3 +45,8 @@ template struct Emit<float (*)(), &std::numeric_limits<float>::max>;
 #ifdef BETAVERSION
 template bool NiTFlags<unsigned char, NiBlendInterpolator>::GetBit(unsigned char) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) NiBlendInterpolator::InterpArrayItem(); }
+#pragma inline_depth()

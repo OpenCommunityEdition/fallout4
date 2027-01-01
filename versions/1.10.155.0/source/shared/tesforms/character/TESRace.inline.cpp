@@ -21,11 +21,13 @@ class __declspec(dllexport) BGSHeadPart;
 class __declspec(dllexport) BGSAttackDataMap;
 #endif
 
+#include <new>
 #include "bsanimation/animationclipdatasingleton.h"
 #include "bsanimation/animationstancedata.h"
 #include "bsanimation/bsanimationdbdata.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
@@ -36,10 +38,17 @@ class __declspec(dllexport) BGSAttackDataMap;
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsbasicstreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
@@ -47,14 +56,19 @@ class __declspec(dllexport) BGSAttackDataMap;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
+#include "shared/facegen/bsfacegendb.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/misc/bipedanimdef.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/bgsbodypart.h"
+#include "shared/tesforms/character/bgsbodypartdata.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
 #include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgsequipslot.h"
@@ -85,6 +99,7 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><short>(short &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><BIPED_OBJECT>(BIPED_OBJECT &) const;
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><RACE_SIZE>(RACE_SIZE &) const;
+template unsigned int BSTArray<EquipSlotData, BSTArrayHeapAllocator>::Add<BGSEquipSlot *>(BGSEquipSlot *);
 template unsigned int BSTArray<BSFixedString, BSTArrayHeapAllocator>::Add<char const *>(char const *);
 template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Add<char const *>(char const *);
 template unsigned int BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>::Add<TESObjectWEAP const *>(TESObjectWEAP const *);
@@ -105,6 +120,7 @@ template void BSTArray<BGSCharacterMorph::FacialBoneRegion *, BSTArrayHeapAlloca
 template void BSTArray<TESNPC *, BSTArrayHeapAllocator>::ConstructItems<TESNPC *const &>(unsigned int, unsigned int, TESNPC *const &);
 template void BSTArray<TESRace::MOVEMENT_SPEED_OVERRIDE, BSTArrayHeapAllocator>::ConstructItems<TESRace::MOVEMENT_SPEED_OVERRIDE const &>(unsigned int, unsigned int, TESRace::MOVEMENT_SPEED_OVERRIDE const &);
 template void BSTArray<BGSCharacterMorph::Preset, BSTArrayHeapAllocator>::ConstructItems<BGSCharacterMorph::Preset const &>(unsigned int, unsigned int, BGSCharacterMorph::Preset const &);
+template void BSTArray<EquipSlotData, BSTArrayHeapAllocator>::ConstructItems<BGSEquipSlot *>(unsigned int, unsigned int, BGSEquipSlot *);
 template void BSTArray<BSFixedString, BSTArrayHeapAllocator>::ConstructItems<char const *>(unsigned int, unsigned int, char const *);
 template void BSTArray<IKeywordFormBase const *, BSScrapArrayAllocator>::ConstructItems<TESObjectWEAP const *>(unsigned int, unsigned int, TESObjectWEAP const *);
 template unsigned int Find<BGSCharacterMorph::Group *, ArrayEqualFunctor<BGSCharacterMorph::Group *, BGSCharacterMorph::Group *>, BSTArrayHeapAllocator, BGSCharacterMorph::Group *>(BSTArray<BGSCharacterMorph::Group *, BSTArrayHeapAllocator> const &, BGSCharacterMorph::Group *const &, unsigned int, ArrayEqualFunctor<BGSCharacterMorph::Group *, BGSCharacterMorph::Group *> const &);
@@ -586,3 +602,10 @@ template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceFireLocationData
 template BSTArrayIterator<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>> BSTArray<BSTTuple<unsigned int, AnimationStanceNodeLocationData<NiPoint3>>, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, bool * a0, const BSFixedString & a1) { ::new (p) BShkbHkxDB::DBTraits::ArgsType(a0, a1); }
+void EmitCall2(void *p) { ::new (p) TESRace::FaceRelatedData(); }
+void EmitCall3(void *p) { ::new (p) TESRace::MOVEMENT_SPEED_OVERRIDE(); }
+#pragma inline_depth()

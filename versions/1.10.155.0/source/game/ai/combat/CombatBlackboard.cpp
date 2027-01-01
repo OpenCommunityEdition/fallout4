@@ -6,14 +6,15 @@
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatblackboard.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "AI\\Combat\\CombatBlackboard.cpp"
 
 CombatBlackboardMemberBase::CombatBlackboardMemberBase(const char *apName) : Name(apName) {}
 
 CombatBlackboardMemberBase::~CombatBlackboardMemberBase() {}
 
 CombatBlackboardFlag::CombatBlackboardFlag(const char *apName, unsigned int auiIndex) : Name(apName), uiFlag(1 << auiIndex) {
-    AutoMemContext memContext(MC_AI_COMBAT, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AI_COMBAT, true, BS_FILE, 34);
     BSTSingletonImplicit<CombatBlackboardManager>::QInstance().AddFlag(this);
 }
 

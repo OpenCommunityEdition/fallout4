@@ -16,6 +16,7 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/common/base/math/vector/mx/hkmxvectorf.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/geometry/aabb16/hkaabb16.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 
 template <class Function, Function pFunction>
@@ -41,6 +42,7 @@ template struct Emit<void (*)(hkVector4f *, const hkVector4f *), &hkMxVectorf_Im
 template void hkMxVectorf_Implementation::setWMXV_MXV_MXV<2>(hkVector4f *, hkVector4f const *);
 template void hkMxVectorf_Implementation::setWMXV_MXV_MXV<3>(hkVector4f *, hkVector4f const *);
 template void hkMxVectorf_Implementation::setWMXV_MXV_MXV<4>(hkVector4f *, hkVector4f const *);
+template void hkAlgorithm::swap<hkAabb16>(hkAabb16 &, hkAabb16 &);
 template hkFixedArray<unsigned short>::hkFixedArray();
 template hkLocalBuffer<unsigned short>::hkLocalBuffer(int, char const *);
 template hkPadSpu<unsigned short *>::hkPadSpu();

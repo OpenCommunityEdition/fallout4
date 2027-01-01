@@ -7,7 +7,6 @@
 },
 "3": {
 "??_7?$ConcreteFormFactory@VTESCombatStyle@f4m_142b63c30@@$0FD@@f4m_142b63c30@@6B@": "??_7?$ConcreteFormFactory@VTESCombatStyle@@$0FD@@@6B@",
-"?BSTSingletonImplicit_QInstance@f4m_14030efa0@@YAPEAXXZ": "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@@@@SAAEAVBGSDefaultObjectManager@@XZ",
 "?Create@?$ConcreteFormFactory@VTESCombatStyle@f4m_142b63c30@@$0FD@@f4m_142b63c30@@UEAAPEAVTESForm_FUN_140151e30@2@XZ": "??0TESForm@@QEAA@XZ",
 "?DAT_142c758d8@f4m_1429c3330@@3PAPEAXA": "??_7?$ConcreteObjectFormFactory@VTESCombatStyle@@$0FD@$0BJ@$03@@6B@",
 "?DAT_1436e2d30@f4m_14030f3e0@@3PAUStyleSetting_14030f3e0@1@A": "?GeneralMembers@?A0xb3d265a9@@3PAUCombatStyleMember@1@A",
@@ -24,7 +23,6 @@
 "?DAT_1436e2f68@f4m_14030f3e0@@3PAUStyleSetting_14030f3e0@1@A": "?CoverMembers@?A0xb3d265a9@@3PAUCombatStyleMember@1@A",
 "?DAT_1436e2f78@f4m_14030f3e0@@3IA": "?uiFlightMemberCount@?A0xb3d265a9@@3IA",
 "?DAT_1436e2f80@f4m_14030f3e0@@3PAUStyleSetting_14030f3e0@1@A": "?FlightMembers@?A0xb3d265a9@@3PAUCombatStyleMember@1@A",
-"?GetInitializedRegistryObject25@f4m_14030efa0@@YAPEAXXZ": "?GetDefaultCombatStyle@TESCombatStyle@@SAPEAV1@XZ",
 "?IFormFactory_RegisterFormFactory@f4m_1429c3330@@YAXEPEAX@Z": "?RegisterFormFactory@IFormFactory@@SAXEPEAV1@@Z",
 "?IFormFactory_UnregisterFormFactory@f4m_142b63c30@@YAXE@Z": "?UnregisterFormFactory@IFormFactory@@SAXE@Z",
 "?IFormFactory_dtor@f4m_142b63c30@@YAXPEAX@Z": "??1IFormFactory@@UEAA@XZ",

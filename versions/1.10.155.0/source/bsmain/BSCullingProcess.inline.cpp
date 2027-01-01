@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 class __declspec(dllexport) BSShaderAccumulator;
+class __declspec(dllexport) BSCullingGroup;
 class __declspec(dllexport) NiCullingProcess;
 class __declspec(dllexport) BSCompoundFrustum;
 class __declspec(dllexport) BSCuller;

@@ -12,8 +12,6 @@
 "?DAT_145ad8390@f4m_14123b8e0@@3PEAVCombatTargetMap@1@EA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VCombatTargetMap@@U?$BSTSingletonSDMOpStaticBuffer@VCombatTargetMap@@@@@@@@CAAEAPEAVCombatTargetMap@@XZ@4PEAV3@EA",
 "?DEG_1_f@f4m_14123b8e0@@3MB": "DEG_1",
 "?hPlayer@f4m_14123b8e0@@3IA": "?hPlayer@@3V?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@A",
-"?lambda_b234320d@f4m_14123bb80@@YA_NPEAUUnkObject_14123bb80@1@G@Z": "<lambda_b234320dd108571be0a9083bc9c196d4>::<helper_func_cdecl>",
-"?lambda_b234320d_op_call@KeyComparer@f4m_14123bb70@@QEBA_NAEBGG@Z": "<lambda_b234320dd108571be0a9083bc9c196d4>::operator()",
 "?pPlayer@f4m_14123b8e0@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "Actor_GetCombatStyle": "?GetCombatStyle@Actor@@QEBAPEAVTESCombatStyle@@XZ",
 "CombatAIFormulas_CalcDefensiveMultOffset": "?CalcDefensiveMultOffset@CombatAIFormulas@@SAMPEAVActor@@@Z",

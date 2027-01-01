@@ -16,5 +16,6 @@ template NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<Ni
 template NiTPrimitiveArray<NiTObjectArray<NiPointer<NiAVObject>> *>::~NiTPrimitiveArray();
 template NiTObjectArray<NiPointer<NiAVObject>> ** NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>::Allocate(unsigned int);
 template void NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>::Deallocate(NiTObjectArray<NiPointer<NiAVObject>> **);
+template NiTObjectArray<NiPointer<NiAVObject>> * NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::RemoveEnd();
 template void NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::SetAt(unsigned int, NiTObjectArray<NiPointer<NiAVObject>> *const &);
 template void NiTArray<NiTObjectArray<NiPointer<NiAVObject>> *, NiTMallocInterface<NiTObjectArray<NiPointer<NiAVObject>> *>>::SetSize(unsigned int);

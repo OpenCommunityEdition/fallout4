@@ -141,3 +141,15 @@ WARNING: versions/1.10.155.0/source/external/tools/curl/7.37.0/lib/url.c is in n
 1.10.155.0/fallout4_pc_beta: 5025 objects, 4531 with source
 27 files are not built, because they need another compiler: see docs/setup.md
 WARNING: versions/1.10.155.0/source/external/tools/curl/7.37.0/lib/url.c is in no objects.json, so it is not built
+== python3 bootstrap.py 01:42:18
+1.10.155.0/fallout4_pc_final: 4108 objects, 4072 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4885 with source
+27 files are not built, because they need another compiler: see docs/setup.md
+== python3 bootstrap.py 02:02:52
+1.10.155.0/fallout4_pc_final: 4108 objects, 4072 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4885 with source
+27 files are not built, because they need another compiler: see docs/setup.md
+== python3 bootstrap.py 02:09:59
+1.10.155.0/fallout4_pc_final: 4108 objects, 4072 with source
+1.10.155.0/fallout4_pc_beta: 5025 objects, 4885 with source
+27 files are not built, because they need another compiler: see docs/setup.md

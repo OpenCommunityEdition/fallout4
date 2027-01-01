@@ -104,6 +104,8 @@ class __declspec(dllexport) BSFlattenedBoneRef;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
 #ifdef BETAVERSION
+#include "bsresource/bsresourceentryqueue.h"
+#include "bssystem/bssystemdir.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "havok/source/behavior/behavior/linker/hkbsymbolidmap.h"
@@ -405,6 +407,8 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned short, hkbSta
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTHashMapBase<BSTHashMapTraits<hkbNode *, hkbNode *, BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(hkbNode *const &, hkbNode *const &);
+template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(hkbNode *const &, hkbNode *const &);
+template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(hkbNode *const &, hkbNode *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned short>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, hkbStateMachine *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned short const &, hkbStateMachine *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, int const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSFixedString, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(BSFixedString const &, BSFixedString const &);
@@ -518,7 +522,6 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, int, ::BS
 template bool BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 template unsigned int BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 template void BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
-template bool BSTBTreePolicy<hkbNode *, hkbNode *, BSTScrapSet<hkbNode *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(hkbNode *const &, hkbNode *const &);
 template hkResult hkArrayBase<hkbNode *>::_reserve(hkMemoryAllocator &, int);
 template BSTArrayIterator<LoadedBehavior> BSTArray<LoadedBehavior, BSTSmallArrayHeapAllocator<16>>::begin();
 template BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BShkbUtils::StateMachineActivated, BSTObjectArenaScrapAlloc, 32>::begin() const;

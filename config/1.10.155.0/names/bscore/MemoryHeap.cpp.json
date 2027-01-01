@@ -15,7 +15,6 @@
 "?MergeFreeBlocks@AbstractHeap@f4m_141b1a630@@IEAAXPEAVHeapBlock@2@0@Z": "?MergeFreeBlocks@AbstractHeap@@IEAAXPEAVHeapBlock@@0@Z",
 "?TestMergeFreeBlocks@UnitTestMemoryHeap@f4m_141b1a630@@QEAA_NPEAX0@Z": "?TestMergeFreeBlocks@UnitTestMemoryHeap@@QEAA_NPEAX0@Z",
 "?UnitTestMemoryHeap_ctor@f4m_141b1a590@@YAPEAUObject@1@PEAU21@_K11EE@Z": "??0UnitTestMemoryHeap@@QEAA@_K0PEBD_N2@Z",
-"?UnitTestMemoryHeap_dtor@f4m_141b1a5f0@@YAXPEAX@Z": "??1UnitTestMemoryHeap@@UEAA@XZ",
 "AbstractHeap_AddBlockToFreeList": "?AddBlockToFreeList@AbstractHeap@@IEAAXPEAVHeapBlock@@@Z",
 "AbstractHeap_DeleteHeap": "?DeleteHeap@AbstractHeap@@IEAAXXZ",
 "AbstractHeap_dtor": "??1AbstractHeap@@UEAA@XZ",

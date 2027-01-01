@@ -10,6 +10,7 @@ class __declspec(dllexport) BSPathingSolution;
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bspathfind.h"
+#include "bspathfinding/bspathinglosmap.h"
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bsvirtualpathingnode.h"
 #include "bspathfinding/movementdefines.h"
@@ -38,6 +39,7 @@ template void BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::Constru
 template struct Emit<const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * (NavMeshSearchLOS::*)() const, &NavMeshSearchLOS::GetClosestNode>;
 template struct Emit<const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * (NavMeshSearchLOS::*)() const, &NavMeshSearchLOS::GetFirstIgnoredGoal>;
 template struct Emit<const AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * (NavMeshSearchLOS::*)() const, &NavMeshSearchLOS::GetLastValidNode>;
+template struct Emit<BSPathingLOSMap * (*)(const BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSFastNavmeshTriLocation, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator>::InitialSetup(unsigned int, unsigned int);

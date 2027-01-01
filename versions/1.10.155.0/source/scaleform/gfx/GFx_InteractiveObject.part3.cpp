@@ -973,48 +973,6 @@ bool InteractiveObject::IsFocusEnabled(FocusMovedType fmt) const
 }
 }   // namespace f4m_1422047b0
 
-// @f4 0x1422047e0
-// Scaleform::GFx::InteractiveObject::IsFocusRectEnabled   gfx_interactiveobject.cpp:342
-namespace f4m_1422047f0 {
-// src: reasoned name unknown; kept as the placeholder (Scaleform::GFx::InteractiveObject::IsFocusRectEnabled).
-// An explicit focus-rect setting (both flag bits set = enabled) wins; otherwise the answer comes from the parent
-// interactive object, and is true at the top.
-
-class InteractiveObject1422047f0
-{
-public:
-    virtual void v000();
-
-    bool GFx_InteractiveObject_IsFocusRectEnabled() const;
-
-    // Virtual functions at slots 68 (the parent interactive object) and 88 (this function).
-    InteractiveObject1422047f0* GetParentInteractive(bool flag) const
-    {
-        typedef InteractiveObject1422047f0* (*Fn)(const InteractiveObject1422047f0*, bool);
-        return ((Fn)(*(void* const* const*)this)[68])(this, flag);
-    }
-    bool CallIsFocusRectEnabled() const
-    {
-        typedef bool (*Fn)(const InteractiveObject1422047f0*);
-        return ((Fn)(*(void* const* const*)this)[88])(this);
-    }
-
-    uint8_t unk008[0xb8 - 0x08];
-    uint32_t Flags;
-};
-
-bool InteractiveObject1422047f0::GFx_InteractiveObject_IsFocusRectEnabled() const
-{
-    uint32_t focusRect = Flags & 0x180;
-    if (focusRect)
-        return focusRect == 0x180;
-    InteractiveObject1422047f0* parent = GetParentInteractive(true);
-    if (parent && parent != this)
-        return parent->CallIsFocusRectEnabled();
-    return true;
-}
-}   // namespace f4m_1422047f0
-
 // @f4 0x142204870
 // Scaleform::GFx::InteractiveObject::IsInPlayList   gfx_interactiveobject.cpp:111
 namespace f4m_142204880 {

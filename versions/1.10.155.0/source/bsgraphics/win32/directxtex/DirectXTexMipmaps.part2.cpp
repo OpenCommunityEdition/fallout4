@@ -934,39 +934,6 @@ long DirectX::GenerateMipMaps3D(const Image* srcImages, unsigned __int64 nimages
 }
 }   // namespace f4m_141d51bb0
 
-// @f4 0x141d51ec0
-// DirectX::_CalculateMipLevels   directxtexmipmaps.cpp:55
-namespace f4m_141d51ed0 {
-bool DirectX_CalculateMipLevels(uint64_t width, uint64_t height, uint64_t* out)
-{
-    uint64_t n = *out;
-    uint64_t count = 1;
-    if (n > 1) {
-        while (height > 1 || width > 1) {
-            if (height > 1)
-                height >>= 1;
-            if (width > 1)
-                width >>= 1;
-            ++count;
-        }
-        if (n > count)
-            return false;
-    } else {
-        if (n == 0) {
-            while (height > 1 || width > 1) {
-                if (height > 1)
-                    height >>= 1;
-                if (width > 1)
-                    width >>= 1;
-                ++count;
-            }
-        }
-        *out = count;
-    }
-    return true;
-}
-}   // namespace f4m_141d51ed0
-
 // @f4 0x141d51f30
 // DirectX::_CountMips3D   directxtexmipmaps.cpp:74
 namespace f4m_141d51f40 {

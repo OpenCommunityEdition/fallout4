@@ -29,37 +29,6 @@ void finishLoadedObjecthclPlaneShape_f(Object_141dff400* apArg1)
 }
 }   // namespace f4m_141dff400
 
-// @f4 0x141dff410
-// cleanupLoadedObjecthclPlaneShape   hclplaneshapereflection.cpp:73
-namespace f4m_141dff420 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclPlaneShape_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141dff420
-
-// @f4 0x141dff420
-// getVtablehclPlaneShape   hclplaneshapereflection.cpp:77
-namespace f4m_141dff430 {
-// src: reasoned name
-
-extern unsigned char DAT_142e8a5c8[];
-
-void* getVtablehclPlaneShape_f()
-{
-    return DAT_142e8a5c8;
-}
-}   // namespace f4m_141dff430
-
 // @f4 0x141dff430
 // hclPlaneShape::hclPlaneShape   hclplaneshape.h:57
 namespace f4m_141dff440 {
@@ -166,43 +135,3 @@ void hclPlaneShape_getClosestPointVirtual(Object* object, const __m128* point, v
     _mm_store_ps(projected, result);
 }
 }   // namespace f4m_141dffa90
-
-// @f4 0x142b0d730
-// `dynamic initializer for 'hclPlaneShapeClass''   hclplaneshapereflection.cpp:57
-namespace f4m_142b0d740 {
-extern unsigned char hclPlaneShape_Members[];
-extern unsigned char hclPlaneShapeClass_f[];
-extern unsigned char hclShapeClass[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclPlaneShapeClass()
-{
-    hkClass_ctor(hclPlaneShapeClass_f, "hclPlaneShape", hclShapeClass, 48, 0, 0, 0, 0, hclPlaneShape_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0d740
-
-// @f4 0x142b0d7a0
-// `dynamic initializer for 'hclPlaneShapeTypeInfo''   hclplaneshapereflection.cpp:99
-namespace f4m_142b0d7b0 {
-extern const char* hclPlaneShapeTypeInfo_f;
-extern const char* DAT_146572718;
-extern void* DAT_146572720;
-extern void* DAT_146572728;
-extern void* DAT_146572730;
-extern unsigned __int64 DAT_146572738;
-void* getVtablehclPlaneShape_f();
-void finishLoadedObjecthclPlaneShape_f(void* apObject);
-void cleanupLoadedObjecthclPlaneShape_f(void* apObject);
-
-void init_hclPlaneShapeTypeInfo()
-{
-	void* pType = getVtablehclPlaneShape_f();
-	hclPlaneShapeTypeInfo_f = "hclPlaneShape";
-	DAT_146572718 = "!hclPlaneShape";
-	DAT_146572720 = finishLoadedObjecthclPlaneShape_f;
-	DAT_146572728 = cleanupLoadedObjecthclPlaneShape_f;
-	DAT_146572730 = pType;
-	DAT_146572738 = 0x30;
-}
-}   // namespace f4m_142b0d7b0

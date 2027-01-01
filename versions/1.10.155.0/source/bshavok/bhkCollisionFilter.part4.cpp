@@ -105,42 +105,6 @@ void Palette_141d88fd0::bhkCollisionFilter_GetDebugColor(uint32_t index, float* 
 }
 }   // namespace f4m_141d88fd0
 
-// @f4 0x141d89030
-// bhkCollisionFilter::FindLayerByName   bhkcollisionfilter.cpp:986
-namespace f4m_141d89040 {
-class BSFixedString {
-public:
-    bool operator==(const BSFixedString& other) const { return data == other.data; }
-
-private:
-    const char* data;
-};
-
-enum COL_LAYER : int;
-
-class bhkCollisionFilter {
-public:
-    bool FindLayerByName(const BSFixedString& name, COL_LAYER& layer) const;
-
-private:
-    char filterData[0x3B0];
-    BSFixedString layerNames[64];
-};
-
-// src: PC_PDB_2019 0x141d89040
-bool bhkCollisionFilter::FindLayerByName(const BSFixedString& name, COL_LAYER& layer) const
-{
-    bool found = false;
-    for (unsigned int i = 0; i < 64 && !found; ++i) {
-        if (name == layerNames[i]) {
-            found = true;
-            layer = static_cast<COL_LAYER>(i);
-        }
-    }
-    return found;
-}
-}   // namespace f4m_141d89040
-
 // @f4 0x141d890a0
 // bhkCollisionFilter::filterBodyPairs   bhkcollisionfilter.cpp:997
 namespace f4m_141d890b0 {
@@ -1054,35 +1018,6 @@ void Matrix::bhkCollisionFilter_SetLayerCollision(int a, int b, bool set) {
     }
 }
 }   // namespace f4m_141d8b620
-
-// @f4 0x141d8b690
-// bhkCollisionFilter::SetMultiLayerCollision   bhkcollisionfilter.cpp:840
-namespace f4m_141d8b6a0 {
-struct Object
-{
-    uint8_t unknown000[0x1a0];
-    uint64_t bits[0x2f];
-};
-
-void bhkCollisionFilter_SetMultiLayerCollision(Object* object, int index, uint64_t value)
-{
-    uint64_t mask = 1;
-    uint64_t slot = mask << index;
-    object->bits[index] = value;
-    uint64_t* bits = &object->bits[0];
-    uint64_t count = 0x2f;
-    do
-    {
-        if ((value & mask) != 0)
-            *bits |= slot;
-        else
-            *bits &= ~slot;
-        mask += mask;
-        ++bits;
-        --count;
-    } while (count != 0);
-}
-}   // namespace f4m_141d8b6a0
 
 // @f4 0x141d8b850
 // hknpBSCustomCollisionFilter::isCollisionEnabled   bhkcollisionfilter.cpp:1127

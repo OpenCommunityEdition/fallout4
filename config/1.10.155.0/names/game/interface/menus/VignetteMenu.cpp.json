@@ -1,12 +1,6 @@
 {
 "3": {
-"??0MenuBase_FUN_140b324e0@f4m_140be9cb0@@IEAA@XZ": "??0GameMenuBase@@IEAA@XZ",
-"??0VignetteMenu@f4m_140be9cb0@@QEAA@XZ": "??0VignetteMenu@@QEAA@AEBVUIMessage@@@Z",
-"??_7VignetteMenu@f4m_140be9cb0@@6BBSInputEventUser@1@@": "??_7VignetteMenu@@6BBSInputEventUser@@@",
-"??_7VignetteMenu@f4m_140be9cb0@@6BSWFToCodeFunctionHandler@1@@": "??_7VignetteMenu@@6BSWFToCodeFunctionHandler@@@",
-"?BSScaleformManager_LoadMovie@f4m_140be9cb0@@YAXPEAXPEAVMenuBase_FUN_140b324e0@1@PEAPEAVMovie@1@PEBD3HM@Z": "?LoadMovie@BSScaleformManager@@QEAA_NAEAVIMenu@@AEAV?$Ptr@VMovie@GFx@Scaleform@@@Scaleform@@PEBD2W4ScaleModeType@Movie@GFx@4@M@Z",
 "?DAT_1458d0898@f4m_142a8d6d0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VUI@@U?$BSTSingletonSDMOpStaticBuffer@VUI@@@@@@@@CAAEAPEAVUI@@XZ@4PEAV3@EA",
-"?DAT_1458de410@f4m_140be9cb0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@VBSScaleformManager@@U?$BSTSingletonSDMOpStaticBuffer@VBSScaleformManager@@@@@@@@CAAEAPEAVBSScaleformManager@@XZ@4PEAV3@EA",
 "?DAT_145a66dd0@f4m_142a8d6d0@@3DA": "?cBuffer@?1??QBuffer@?$BSTSingletonSDMOpStaticBuffer@VUI@@@@SAPEAXXZ@4PADA",
 "?InitIdentityMatrix_142a8d680@f4m_142a8d680@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?Invoke@ObjectInterface@Value@GFx@Scaleform@f4m_140be9d60@@QEAA_NPEAXPEAV2345@PEBDPEBV2345@_K_N@Z": "?Invoke@ObjectInterface@Value@GFx@Scaleform@@QEAA_NPEAXPEAV234@PEBDPEBV234@_K_N@Z",

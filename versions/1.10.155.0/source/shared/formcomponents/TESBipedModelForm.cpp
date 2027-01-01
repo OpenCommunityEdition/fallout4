@@ -35,3 +35,7 @@ const char *TESBipedModelForm::GetIcon(SEX aeSex) {
         aeSex = SEX_MALE;
     return inventoryIcon[aeSex].GetTextureName();
 }
+
+void TESBipedModelForm::SetWorldModel(SEX aeSex, const char *apModelName) {
+    worldModel[aeSex].SetModel(apModelName);
+}

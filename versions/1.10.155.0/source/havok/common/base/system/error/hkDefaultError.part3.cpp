@@ -172,43 +172,6 @@ int hkDefaultError::message(Message msg, int id, const char* description, const 
 }
 }   // namespace f4m_1419972f0
 
-// @f4 0x1419973d0
-// hkDefaultError::sectionBegin   hkdefaulterror.cpp:162
-namespace f4m_1419973e0 {
-struct IntArray_1419973e0 {
-    int32_t* data;      
-    uint32_t unk08;     
-    uint32_t unk0c;     
-};
-
-struct IntArrayOwner_1419973e0 {
-    uint32_t unk00;     
-    uint32_t unk04;     
-    uint32_t unk08;     
-    uint32_t unk0c;     
-    uint32_t unk10;     
-    uint32_t unk14;     
-    uint32_t unk18;     
-    uint32_t unk1c;     
-    IntArray_1419973e0 array;  
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, IntArray_1419973e0* array, uint32_t allocatorTag);
-
-void hkDefaultError_sectionBegin(IntArrayOwner_1419973e0* owner, int32_t value)
-{
-    IntArray_1419973e0* array = &owner->array;
-
-    if (array->unk08 == (array->unk0c & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
-
-    array->data[(int64_t)(int32_t)array->unk08] = value;
-    array->unk08++;
-}
-}   // namespace f4m_1419973e0
-
 // @f4 0x141997420
 // hkDefaultError::sectionEnd   hkdefaulterror.cpp:167
 namespace f4m_141997430 {

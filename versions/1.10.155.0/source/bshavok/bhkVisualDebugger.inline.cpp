@@ -5,9 +5,12 @@ class __declspec(dllexport) hknpAllShapeViewer;
 class __declspec(dllexport) hkbCharacterControlCommand;
 class __declspec(dllexport) hclClothContext;
 class __declspec(dllexport) hkVisualDebugger;
+class __declspec(dllexport) hkbBehaviorContext;
 class __declspec(dllexport) hkbWorld;
 class __declspec(dllexport) hknpProcessContext;
 class __declspec(dllexport) hkProcessContext;
+class __declspec(dllexport) hknpShapeViewer;
+class __declspec(dllexport) hkbFootIkViewer;
 #endif
 
 #include "bshavok/bhkconvert.h"
@@ -21,9 +24,11 @@ class __declspec(dllexport) hkProcessContext;
 #include "bscore/bstset.h"
 #include "bscore/bsttuple.h"
 #include "bshavok/bhkvisualdebugger.local.h"
+#include "bsmain/bsnodevisitation.h"
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/behavior/utilities/visualdebugger/hkbskinloader.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -34,9 +39,11 @@ class __declspec(dllexport) hkProcessContext;
 #include "havok/common/visualize/hkprocesscontext.h"
 #include "havok/common/visualize/hkvisualdebugger.h"
 #include "havok/physics/physics/extensions/viewers/hknpprocesscontext.h"
+#include "havok/physics/physics/extensions/viewers/shape/hknpshapeviewer.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/visualdebugger/hkbbehaviorcontext.h"
 #include "havok/source/behavior/utilities/visualdebugger/hkbvdbcommands.h"
+#include "havok/source/behavior/utilities/visualdebugger/viewer/hkbfootikviewer.h"
 #include "havok/source/cloth/cloth/utilities/visualdebugger/hclclothcontext.h"
 #include "havok/source/cloth/cloth/world/hclworld.h"
 #include "havok/source/common/base/container/array/hkarray.h"

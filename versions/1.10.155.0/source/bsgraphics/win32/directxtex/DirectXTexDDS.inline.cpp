@@ -8,6 +8,13 @@ namespace DirectX { class __declspec(dllexport) ScratchImage; }
 #include "bsgraphics/win32/directxtex/directxtex.h"
 #include "bsgraphics/win32/directxtex/scoped.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned __int64 const & std::min<unsigned __int64>(unsigned __int64 const &, unsigned __int64 const &);
 template std::_Unique_ptr_base<unsigned int, std::default_delete<unsigned int[]>, 1>::_Unique_ptr_base(unsigned int *);
 template std::_Unique_ptr_base<DirectX::Image, std::default_delete<DirectX::Image[]>, 1>::_Unique_ptr_base(DirectX::Image *);
@@ -33,3 +40,4 @@ template std::default_delete<unsigned int[]> & std::_Unique_ptr_base<unsigned in
 template std::default_delete<DirectX::Image[]> & std::_Unique_ptr_base<DirectX::Image, std::default_delete<DirectX::Image[]>, 1>::get_deleter();
 template handle_closer & std::_Unique_ptr_base<void, handle_closer, 1>::get_deleter();
 template void std::unique_ptr<unsigned int[], std::default_delete<unsigned int[]>>::reset(unsigned int *);
+template struct Emit<void * (*)(void *), &safe_handle>;

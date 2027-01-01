@@ -17041,43 +17041,6 @@ void* MiddleHighProcessData_scalar_deleting_destructor(void* apArg1, int apArg2)
 }
 }   // namespace f4m_140e6b770
 
-// @f4 0x140e6b7c0
-// AIProcess::PendingActorHeadData::`scalar deleting destructor'
-namespace f4m_140e6b7d0 {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The base class destructor, called on this object.
-void BSFaceGenPendingHeadData_dtor(void* object);
-
-namespace AIProcess
-{
-// src: RTTI (AIProcess::PendingActorHeadData, vtable slot 0 is its scalar deleting destructor)
-	class PendingActorHeadData
-	{
-	public:
-		virtual ~PendingActorHeadData() { BSFaceGenPendingHeadData_dtor(this); }
-
-		void* AIProcess_PendingActorHeadData_scalar_deleting_destructor(unsigned int flags);
-	};
-
-	void* PendingActorHeadData::AIProcess_PendingActorHeadData_scalar_deleting_destructor(unsigned int flags)
-	{
-		this->PendingActorHeadData::~PendingActorHeadData();
-		if (flags & 1) {
-			if (DAT_1438cce00 != 2)
-				MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-			MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-		}
-		return this;
-	}
-}
-}   // namespace f4m_140e6b7d0
-
 // @f4 0x140e6b820
 // `anonymous namespace'::RandomDialogueStoryEventProcessor::`scalar deleting destructor'
 namespace f4m_140e6b830 {

@@ -3,6 +3,7 @@
 class __declspec(dllexport) IMovementQueryFlight;
 class __declspec(dllexport) BSBezierCurve;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bsmain/bsbeziercurve.h"
 #include "bspathfinding/bspathingstream.h"
@@ -39,3 +40,8 @@ template MovementMessageWarpToLocation * BSTSmartPointerIntrusiveRefCount<Moveme
 template MovementAgent * BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::Create() const;
 template void BSTDerivedCreator<MovementAgentPathFollowerFlight, MovementAgent>::Destroy(MovementAgent const *) const;
 template void BSTSmartPointerIntrusiveRefCount<MovementMessageWarpToLocation>::Release(MovementMessageWarpToLocation *);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementAgentPathFollowerFlight::StateData(); }
+#pragma inline_depth()

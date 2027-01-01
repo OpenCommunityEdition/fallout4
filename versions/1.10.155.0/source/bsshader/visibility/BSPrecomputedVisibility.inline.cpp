@@ -6,7 +6,11 @@ namespace BSPrecomputedVisibility { class __declspec(dllexport) TomeCollection; 
 namespace BSPrecomputedVisibility { class __declspec(dllexport) CellVisibilityData; }
 class __declspec(dllexport) IOTask;
 namespace Umbra { class __declspec(dllexport) OcclusionBuffer; }
+#ifdef BETAVERSION
+namespace Umbra { class __declspec(dllexport) DebugRenderer; }
+#endif
 
+#include <new>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -238,3 +242,8 @@ template void BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArr
 template void BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template bool BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord, BSTArrayHeapAllocator>::SetSize(unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask(); }
+#pragma inline_depth()

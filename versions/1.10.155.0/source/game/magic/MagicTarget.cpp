@@ -8,15 +8,20 @@
 #include "game/magic/magictarget.h"
 #include "game/magic/magictarget.local.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#include "shared/extradata/extradatalist.h"
+#include "shared/formcomponents/tesenchantableform.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/magic/alchemyitem.h"
 #include "shared/magic/effectarchetype.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/effectsetting.h"
+#include "shared/magic/enchantmentitem.h"
 #include "shared/magic/magicitem.h"
 #include "shared/magic/magicitemfindfunctor.h"
 #include "shared/magic/magicitemfindkeywordfunctor.h"
 #include "shared/magic/magicitemtraversalfunctor.h"
 #include "shared/magic/magicsystemdefs.h"
+#include "shared/magic/spellitem.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
@@ -75,6 +80,23 @@ bool IsSpellTypeTargetFunctor::QFound() const {
     return bFound;
 }
 
+bool MagicTarget::IsEnchantmentTarget(TESBoundObject *apEnchantmentSource, ExtraDataList *apExtra) {
+    bool bfound = false;
+    if (apEnchantmentSource) {
+        TBO_InstanceData *pinstdata = apExtra ? apExtra->GetInstanceData() : nullptr;
+        TESEnchantableForm::ForEachEnchantingOnForm(apEnchantmentSource, apExtra, pinstdata, [&](EnchantmentItem *apEnch) -> BSContainer::ForEachResult {
+            if (apEnch) {
+                ForEachActiveEffect([&](const BSTSmartPointer<ActiveEffect> &arspActiveEffect) -> BSContainer::ForEachResult {
+                    bfound = arspActiveEffect && arspActiveEffect->QSpell() == apEnch && arspActiveEffect->QEnchantmentSource() == apEnchantmentSource;
+                    return bfound ? BSContainer::Stop : BSContainer::Continue;
+                });
+            }
+            return bfound ? BSContainer::Stop : BSContainer::Continue;
+        });
+    }
+    return bfound;
+}
+
 FindEffectKeywordOnTargetFunctor::FindEffectKeywordOnTargetFunctor(const BGSKeyword *apKeyword) : MagicItemFindKeywordFunctor(apKeyword),
                                                                    pSpell(0) {}
 
@@ -82,13 +104,22 @@ MagicItem *FindEffectKeywordOnTargetFunctor::QSpell() const {
     return pSpell;
 }
 
+ActiveEffect *MagicTarget::FindEffect(MagicItem *apSpell, EffectItem *apEffectItem) {
+    ActiveEffect *pactiveEffect = nullptr;
+
+    ForEachActiveEffect([&](const BSTSmartPointer<ActiveEffect> &arspActiveEffect) -> BSContainer::ForEachResult {
+        if (arspActiveEffect && arspActiveEffect->QSpell() == apSpell && arspActiveEffect->QEffectItem() == apEffectItem)
+            pactiveEffect = arspActiveEffect.GetPtr();
+        return pactiveEffect ? BSContainer::Stop : BSContainer::Continue;
+    });
+    return pactiveEffect;
+}
+
 MagicTarget::IPostCreationModification::~IPostCreationModification() {}
 
 namespace {
 
-HasSameUsageEffect::HasSameUsageEffect(const EffectItem *apUsage) : pUsage(apUsage) {
-    spFoundEffect = 0;
-}
+HasSameUsageEffect::HasSameUsageEffect(const EffectItem *apUsage) : pUsage(apUsage) {}
 
 ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects(const MagicTarget::AddTargetData &arData, float afResistance) :
                                                                  rData(arData), fResistance(afResistance), bResetOne(false) {}
@@ -151,6 +182,19 @@ MagicTarget *MagicTarget::GetMagicTargetByNumericID(unsigned int aiFormID) {
     return 0;
 }
 
+bool MagicTarget::IsAddicted(AlchemyItem *apAddictedToPotion) {
+    BSContainer::ForEachResult eresult = BSContainer::Continue;
+    SpellItem *paddictionItem = apAddictedToPotion ? apAddictedToPotion->QAddictionItem() : nullptr;
+    if (paddictionItem) {
+        ForEachActiveEffect([&](const BSTSmartPointer<ActiveEffect> &arspActiveEffect) -> BSContainer::ForEachResult {
+            if (arspActiveEffect && arspActiveEffect->QSpell() == paddictionItem)
+                eresult = BSContainer::Stop;
+            return eresult;
+        });
+    }
+    return eresult == BSContainer::Stop;
+}
+
 void MagicTarget::TransferEffect(ActiveEffect *apEffect, MagicTarget *apNewTarget) {
     if (apEffect && apNewTarget)
         QueueTransferEffect(*apEffect, *apNewTarget);
@@ -170,9 +214,7 @@ bool MagicTarget::CheckAbsorb(Actor *apActor, MagicItem *apMagicItem, const Effe
     return false;
 }
 
-FindActiveEffectByIDFunctor::FindActiveEffectByIDFunctor(unsigned short ausID) : usID(ausID) {
-    spFoundEffect = 0;
-}
+FindActiveEffectByIDFunctor::FindActiveEffectByIDFunctor(unsigned short ausID) : usID(ausID) {}
 
 void MagicTarget::InvalidateCommandedActorEffect(ActiveEffect *apActiveEffect) {}
 

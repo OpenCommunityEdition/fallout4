@@ -340,52 +340,6 @@ void LevelUpMenu_AdvanceMovie(char* arg0)
 }
 }   // namespace f4m_140b38730
 
-// @f4 0x140b387f0
-// LevelUpMenu::MapCodeObjectFunctions   levelupmenu.cpp:211
-namespace f4m_140b38800 {
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(char*, const char*, uint32_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void LevelUpMenu_MapCodeObjectFunctions(char* arg0)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "RegisterPerkGridComponents", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlaySound", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlayZoomSound", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "PlayPerkSound", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "StopPerkSound", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "GetPerkInfoByRank", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "GetXPInfo", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "SelectPerk", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "onGridAddedToStage", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(arg0, "CloseMenu", 9);
-}
-}   // namespace f4m_140b38800
-
-// @f4 0x140b38c30
-// LevelUpMenu::ShouldHandleEvent   levelupmenu.cpp:497
-namespace f4m_140b38c40 {
-struct TargetStruct
-{
-    uint8_t unk00[0xe0];
-    uint32_t unkE0;
-    uint8_t unkE4[0x94];
-    uint8_t unk178;
-};
-
-extern "C" bool LevelUpMenu_ShouldHandleEvent(TargetStruct* self)
-{
-    if ((self->unkE0 & 0x8F) == 0xA)
-    {
-        if (self->unk178 != 0)
-        {
-            return true;
-        }
-    }
-
-    return false;
-}
-}   // namespace f4m_140b38c40
-
 // @f4 0x140b38c60
 // LevelUpMenu::HandleEvent   levelupmenu.cpp:505
 namespace f4m_140b38c70 {
@@ -427,31 +381,6 @@ void InputReceiver::LevelUpMenu_HandleEvent(InputEvent* event)
     event->response = 2;
 }
 }   // namespace f4m_140b38c70
-
-// @f4 0x140b38f40
-// LevelUpMenu::ProcessEvent   levelupmenu.cpp:553
-namespace f4m_140b38f50 {
-void Value_ObjectInterface_Invoke(char*, char*, uint32_t, const char*, char*, char*, uint8_t);
-extern char* TESObjectREFR_pPlayerRefr;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-uint32_t LevelUpMenu_ProcessEvent(char* arg0, char* arg1)
-{
-    char* value1 = *reinterpret_cast<char**>(arg1);
-    if (value1 != 0) {
-        char* value2 = TESObjectREFR_pPlayerRefr;
-        if (value1 == value2) {
-            uint32_t value3 = *reinterpret_cast<uint32_t*>((arg0 - 0xB8));
-            char* value4 = *reinterpret_cast<char**>((arg0 - 0xB0));
-            char* value5 = *reinterpret_cast<char**>((arg0 - 0xC0));
-            uint32_t value6 = value3 & 0x8f;
-            bool value7 = value6 == 0xA;
-            Value_ObjectInterface_Invoke(value5, value4, 0, "InvalidateGrid", 0, 0, value7);
-        }
-    }
-    return 0;
-}
-}   // namespace f4m_140b38f50
 
 // @f4 0x140b39590
 // LevelUpMenu::SelectPerk   levelupmenu.cpp:489
@@ -528,62 +457,6 @@ void LevelUpMenu_SelectPerk(PerkMenu* self, void* unused, int32_t firstRank)
     self->field18a = 1;
 }
 }   // namespace f4m_140b395a0
-
-// @f4 0x140b398c0
-// LevelUpMenu::PlayPerkSound   levelupmenu.cpp:562
-namespace f4m_140b398d0 {
-// Stops the object's sound handle (+0x180) and, when the form id names a form of type 0x5f, rebuilds the handle from
-// that form's sound data (+0x88 -> +0x20) through the audio manager and plays it. Real names unknown.
-
-struct TESForm140b398d0
-{
-    char unk00[0x1a];
-    uint8_t formType;   // 1a
-    char unk1b[0x88 - 0x1b];
-    struct SoundData140b398d0* sound;   // 88
-};
-
-struct SoundData140b398d0
-{
-    char unk00[0x20];
-    char descriptor[0x10];   // 20
-};
-
-TESForm140b398d0* TESForm_GetFormByNumericID(uint32_t formID);   // LookupFormByID
-
-struct BSSoundHandle140b398d0
-{
-    void BSSoundHandle_Stop();   // stop
-    void BSSoundHandle_Play();   // play
-};
-
-struct AudioManager140b398d0
-{
-    void BSAudioManager_GetSoundHandle(BSSoundHandle140b398d0* handle, void* descriptor, float volume, uint32_t flags, void* extra);
-};
-AudioManager140b398d0* BSAudioManager_QInstance();
-
-struct SoundOwner140b398d0
-{
-    void LevelUpMenu_PlayPerkSound(uint32_t formID);
-
-    char unk000[0x180];
-    BSSoundHandle140b398d0 handle;   // 180
-};
-
-void SoundOwner140b398d0::LevelUpMenu_PlayPerkSound(uint32_t formID)
-{
-    SoundData140b398d0* sound = 0;
-    TESForm140b398d0* form = TESForm_GetFormByNumericID(formID);
-    if (form && form->formType == 0x5f)
-        sound = form->sound;
-    handle.BSSoundHandle_Stop();
-    if (sound) {
-        BSAudioManager_QInstance()->BSAudioManager_GetSoundHandle(&handle, sound->descriptor, 0.0f, 0x10, 0);
-        handle.BSSoundHandle_Play();
-    }
-}
-}   // namespace f4m_140b398d0
 
 // @f4 0x140b39b10
 // PerkAccumulatorFunc::operator()   levelupmenu.cpp:622
@@ -1189,107 +1062,6 @@ void nsLevelUpMenu_OnLevelUpMessageDisplayed()
 }
 }   // namespace f4m_140b3a6c0
 
-// @f4 0x140b3b440
-// nsLevelUpMenu::LevelUpPromptRequest::LevelUpPromptRequest   levelupmenu.cpp:119
-namespace f4m_140b3b450 {
-class BSFixedString {
-public:
-    BSFixedString(const char* string) throw();
-
-    const char* data;
-};
-
-struct FUN_140b3b450_Layer {
-    uint32_t id;
-};
-
-struct FUN_140b3b450_Object {
-    void** vtable;
-    uint8_t base[8];
-    BSFixedString menuName;
-    uint8_t value[12];
-    uint8_t flag;
-    uint8_t pad[3];
-    FUN_140b3b450_Layer* layer;
-};
-
-void IPromptMenuRequest_ctor(FUN_140b3b450_Object* object);
-void BSFixedString_op_assign(BSFixedString* destination, BSFixedString* source);
-void BSFixedStringCS_op_shift_left(void* destination, void* source);
-void BSInputEnableManager_AllocateNewLayer(void* manager, FUN_140b3b450_Layer** layer, const char* name);
-void BSInputEnableManager_EnableOtherEvent(void* manager, uint32_t layer, int first, int second, int third);
-int atexit_f(void (*handler)()) throw();
-void QPipboy_2_destroy_PipboyStr();
-
-extern void* DAT_142d1dcd0[];
-extern BSFixedString DAT_145a67390;
-extern uint32_t DAT_145a67398;
-extern void* DAT_143731360;
-extern void* DAT_1458d0780;
-
-// Constructor of the level-up prompt request: sets the menu name and input layer used while the prompt is shown.
-FUN_140b3b450_Object* nsLevelUpMenu_LevelUpPromptRequest_ctor(FUN_140b3b450_Object* object)
-{
-    IPromptMenuRequest_ctor(object);
-    object->vtable = DAT_142d1dcd0;
-    object->layer = 0;
-    if (!(DAT_145a67398 & 1)) {
-        DAT_145a67398 |= 1;
-        new (&DAT_145a67390) BSFixedString("Pipboy");
-        atexit_f(QPipboy_2_destroy_PipboyStr);
-    }
-    BSFixedString_op_assign(&object->menuName, &DAT_145a67390);
-    BSFixedStringCS_op_shift_left(object->value, DAT_143731360);
-    object->flag = 1;
-    BSInputEnableManager_AllocateNewLayer(DAT_1458d0780, &object->layer, "LevelUp Prompt Input Layer");
-    BSInputEnableManager_EnableOtherEvent(DAT_1458d0780, object->layer->id, 0x40, 0, 2);
-    return object;
-}
-}   // namespace f4m_140b3b450
-
-// @f4 0x140b3b550
-// nsLevelUpMenu::LevelUpPromptRequest::~LevelUpPromptRequest
-namespace f4m_140b3b560 {
-// MemoryManager::Instance cbuffer and init fence  // src: PDB 1.10.155
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-struct BSInputEnableLayer;
-
-// BSInputEnableLayer::DecRef  // src: PDB 1.10.155
-extern int BSInputEnableLayer_DecRef(BSInputEnableLayer* layer);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool release);
-// IPromptMenuRequest::~IPromptMenuRequest  // src: PDB 1.10.155
-extern void IPromptMenuRequest_dtor(void* self);
-
-// Smart pointer member layout used by LevelUpPromptRequest::spInputLayer.  // src: PDB 1.10.155
-struct InputLayerRef {
-    BSInputEnableLayer* pPtr;
-};
-
-// nsLevelUpMenu::LevelUpPromptRequest  // src: PDB 1.10.155
-struct LevelUpPromptRequest {
-    char pad0[0x28];
-    InputLayerRef spInputLayer;
-};
-
-// nsLevelUpMenu::LevelUpPromptRequest::~LevelUpPromptRequest  // src: PDB 1.10.155
-void nsLevelUpMenu_LevelUpPromptRequest_dtor(LevelUpPromptRequest* self)
-{
-    BSInputEnableLayer* layer = self->spInputLayer.pPtr;
-    if (layer != nullptr && BSInputEnableLayer_DecRef(layer) == 0) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, layer, false);
-    }
-    IPromptMenuRequest_dtor(self);
-}
-}   // namespace f4m_140b3b560
-
 // @f4 0x140b3b5c0
 // PerkAccumulatorFunc::~PerkAccumulatorFunc
 namespace f4m_140b3b5d0 {
@@ -1362,75 +1134,6 @@ void *ObjectStub::LevelUpMenu_scalar_deleting_destructor(unsigned int flag)
 }
 }   // namespace f4m_140b3b6b0
 
-// @f4 0x140b3b6e0
-// nsLevelUpMenu::LevelUpPromptRequest::`scalar deleting destructor'
-namespace f4m_140b3b6f0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x28];
-    void* m28; // +0x28
-};
-
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void* IPromptMenuRequest_dtor(Object*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
-int BSInputEnableLayer_DecRef(void*, int);
-
-Object* nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_destructor(Object* apArg1, int apArg2)
-{
-    void* value5 = apArg1->m28;
-    if (apArg1->m28 != 0)
-    {
-        void* value = apArg1->m28;
-        int result = BSInputEnableLayer_DecRef(apArg1->m28, apArg2);
-        if (result == 0)
-        {
-            if (DAT_1438cce00 != 2)
-            {
-                MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-            }
-            MemoryManager_Deallocate(DAT_1438cc980, value, 0);
-        }
-        value5 = value;
-    }
-    IPromptMenuRequest_dtor(apArg1);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140b3b6f0
-
-// @f4 0x140b3b960
-// UserEvents::QPipboy   usereventdefines.h:152
-namespace f4m_140b3b970 {
-extern int DAT_145a67398;
-extern unsigned char DAT_145a67390[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QPipboy_2_destroy_PipboyStr();
-
-void* UserEvents_QPipboy()
-{
-    if ((DAT_145a67398 & 1) == 0)
-    {
-        DAT_145a67398 = DAT_145a67398 | 1;
-        BSFixedString_ctor(DAT_145a67390, "Pipboy");
-        atexit_f(QPipboy_2_destroy_PipboyStr);
-    }
-    return DAT_145a67390;
-}
-}   // namespace f4m_140b3b970
-
 // @f4 0x140b3b9d0
 // UserEvents::QZoomIn   usereventdefines.h:216
 namespace f4m_140b3b9e0 {
@@ -1499,17 +1202,6 @@ void init_g_LevelUpMenuFactory()
     UI_RegisterMenu(p, "LevelUpMenu", TMenuFactory_CreateMenu, 0);
 }
 }   // namespace f4m_142a84ab0
-
-// @f4 0x142bcc7d0
-// `UserEvents::QPipboy'::`2'::`dynamic atexit destructor for 'PipboyStr''
-namespace f4m_142bcc7e0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a67390;
-void BSFixedString_dtor(void *object);
-
-void QPipboy_2_destroy_PipboyStr() { BSFixedString_dtor(&DAT_145a67390); }
-}   // namespace f4m_142bcc7e0
 
 // @f4 0x142bcc7e0
 // `UserEvents::QZoomIn'::`2'::`dynamic atexit destructor for 'ZoomInStr''

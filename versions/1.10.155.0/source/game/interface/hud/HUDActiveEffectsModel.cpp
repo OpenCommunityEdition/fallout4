@@ -12,11 +12,20 @@
 #include "game/interface/hud/hudevents.h"
 #include "game/interface/pipboyinventorydata.h"
 #include "game/magic/activeeffect.h"
+#include "shared/formcomponents/ikeywordformbase.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/magic/effectitem.h"
 #include "shared/magic/effectsetting.h"
+#include "shared/magic/magicitem.h"
+#include "shared/magic/magicsystemdefs.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 
-namespace nsPipboyStatsData { bool ShouldDisplayEffect(const BSTSmartPointer<ActiveEffect> &arspEffect, float afDuration); }
 namespace nsHUDActiveEffects { extern SettingT<INIPrefSettingCollection> uHUDActiveEffectWidget; }
+extern BGSDefaultObject HardcoreIconColorKeywordOrange_DO;
+extern BGSDefaultObject HardcoreIconColorKeywordRed_DO;
+extern BGSDefaultObject HardcoreIconColorKeywordYellow_DO;
+namespace nsPipboyStatsData { bool ShouldDisplayEffect(const BSTSmartPointer<ActiveEffect> &arspEffect, float afDuration); }
 const unsigned int PlayerActiveEffectIcons::NumBytesInArray = EIC_COUNT * sizeof(BitFieldType);
 namespace nsPipboyStatsData { bool ShouldStoreEffectData(const BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount> &, PipboyInventoryData::ITEM_ICON_ID); }
 namespace PlayerActiveEffectChanged { void UnregisterSink(BSTEventSink<Event> *); }
@@ -37,6 +46,26 @@ unsigned int ClampSetting(unsigned int aSetting) {
 
 unsigned int GetCurrentSetting() {
     return ClampSetting(uHUDActiveEffectWidget.UInt());
+}
+
+void UpdateSetting(unsigned int aNewSetting) {
+    unsigned int limit = 2;
+    uHUDActiveEffectWidget.uValue.i = aNewSetting > limit ? limit : aNewSetting;
+}
+
+EffectIconColor CalculateIconColor(const BSTSmartPointer<ActiveEffect> &arspEffect) {
+    EffectIconColor retColor = EIC_GREEN;
+    MagicItem *source = arspEffect->QSpell();
+    if (source && source->GetFormTypeAsChar() == ALCH_ID) {
+        if (source->HasKeyword(static_cast<const BGSKeyword *>(HardcoreIconColorKeywordRed_DO.QForm()), 0)) {
+            retColor = EIC_RED;
+        } else if (source->HasKeyword(static_cast<const BGSKeyword *>(HardcoreIconColorKeywordOrange_DO.QForm()), 0)) {
+            retColor = EIC_ORANGE;
+        } else if (source->HasKeyword(static_cast<const BGSKeyword *>(HardcoreIconColorKeywordYellow_DO.QForm()), 0))
+            retColor = EIC_YELLOW;
+    } else if (arspEffect->QSpell() && arspEffect->QSpell()->GetSpellType() == MagicSystem::ADDICTION)
+        retColor = EIC_RED;
+    return retColor;
 }
 
 }  // namespace nsHUDActiveEffects

@@ -177,106 +177,6 @@ void Owner140307300::BGSTerminal_MenuItem_LoadDisplayResultString(void* source)
 }
 }   // namespace f4m_140307300
 
-// @f4 0x140307370
-// BGSTerminal::BGSTerminal   bgsterminal.cpp:83
-namespace f4m_140307380 {
-// addr: 0x140307380
-// src: PC_PDB_2019 0x140307380
-// src: RTTI class BGSTerminal (BGSTerminal::BGSTerminal, vftables)
-
-void TESFurniture_ctor(void* self);   // TESFurniture::TESFurniture
-void BSTArrayHeapAllocator_ctor(void* self);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
-void BSTArrayBase_ctor(void* self);   // BSTArrayBase::BSTArrayBase
-void BGSLocalizedString_ctor(void* self);   // BGSLocalizedString::BGSLocalizedString
-void TESFurniture_InitializeData(void* self);   // TESFurniture::InitializeData
-
-extern void* DAT_142c73f08[];   // BGSTerminal vftable (TESBoundAnimObject)
-extern void* DAT_142c74248[];   // BGSTerminal vftable (TESFullName)
-extern void* DAT_142c74298[];   // BGSTerminal vftable (BGSModelMaterialSwap)
-extern void* DAT_142c742f8[];   // BGSTerminal vftable (BGSDestructibleObjectForm)
-extern void* DAT_142c74338[];   // BGSTerminal vftable (BGSOpenCloseForm)
-extern void* DAT_142c74368[];   // BGSTerminal vftable (BaseFormComponent)
-extern void* DAT_142c743b0[];   // BGSTerminal vftable (IKeywordFormBase)
-extern void* DAT_142c743d8[];   // BGSTerminal vftable (BGSPropertySheet)
-extern void* DAT_142c74418[];   // BGSTerminal vftable (BGSForcedLocRefType)
-extern void* DAT_142c74458[];   // BGSTerminal vftable (BGSNativeTerminalForm)
-
-struct TESFurniture_140307380
-{
-    void** vftable;              // 000
-    uint8_t pad008[0x12];
-    uint8_t formType;            // 01A
-    uint8_t pad01B[0x68 - 0x1B];
-    void** fullNameVftable;      // 068
-    uint8_t pad070[0x08];
-    void** materialSwapVftable;  // 078
-    uint8_t pad080[0x38];
-    void** destructibleVftable;  // 0B8
-    uint8_t pad0C0[0x08];
-    void** openCloseVftable;     // 0C8
-    void** keywordFormVftable;   // 0D0
-    void** keywordBaseVftable;   // 0D8
-    uint8_t pad0E0[0x10];
-    void** propertySheetVftable; // 0F0
-    uint8_t pad0F8[0x08];
-    void** forcedLocVftable;     // 100
-    uint8_t pad108[0x08];
-    void** nativeTermVftable;    // 110
-    uint8_t pad118[0x1A0 - 0x118];
-};
-
-struct TerminalArray_140307380
-{
-    void Construct()
-    {
-        BSTArrayHeapAllocator_ctor(&alloc);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator alloc;
-    BSTArrayBase base;
-};
-
-struct BGSLocalizedString_140307380
-{
-    void Construct() { BGSLocalizedString_ctor(this); }
-
-    void* data;
-};
-
-struct BGSTerminal_140307380 : TESFurniture_140307380
-{
-    BGSTerminal_140307380* BGSTerminal_ctor();
-
-    TerminalArray_140307380 bodyText;          // 1A0
-    TerminalArray_140307380 menuItems;         // 1B8
-    BGSLocalizedString_140307380 headerText;   // 1D0
-    BGSLocalizedString_140307380 welcomeText;  // 1D8
-};
-
-BGSTerminal_140307380* BGSTerminal_140307380::BGSTerminal_ctor()
-{
-    TESFurniture_ctor(this);
-    vftable = DAT_142c73f08;
-    fullNameVftable = DAT_142c74248;
-    materialSwapVftable = DAT_142c74298;
-    destructibleVftable = DAT_142c742f8;
-    openCloseVftable = DAT_142c74338;
-    keywordFormVftable = DAT_142c74368;
-    keywordBaseVftable = DAT_142c743b0;
-    propertySheetVftable = DAT_142c743d8;
-    forcedLocVftable = DAT_142c74418;
-    nativeTermVftable = DAT_142c74458;
-    bodyText.Construct();
-    menuItems.Construct();
-    headerText.Construct();
-    welcomeText.Construct();
-    formType = 0x37;
-    TESFurniture_InitializeData(this);
-    return this;
-}
-}   // namespace f4m_140307380
-
 // @f4 0x140307560
 // BGSTerminal::ClearData   bgsterminal.cpp:107
 namespace f4m_140307570 {
@@ -1022,68 +922,6 @@ uint32_t BSTArray_ForEach_2(ElementArray* array, void* const* source)
 }
 }   // namespace f4m_140308c10
 
-// @f4 0x140308ec0
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::~BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>   bstarray.inl:155
-namespace f4m_140308ed0 {
-class BSTArrayHeapAllocator_FUN_141b11250 : public BSTArrayHeapAllocator
-{
-public:
-    ~BSTArrayHeapAllocator_FUN_141b11250() throw();
-};
-
-struct BSTArrayBase_FUN_141b10fc0 : public BSTArrayBase
-{
-    ~BSTArrayBase_FUN_141b10fc0() throw();
-};
-
-void BGSTerminal_MenuItem_ClearExistingResult(void* element) throw();
-void TESCondition_dtor(void* member) throw();
-void BSFixedStringCS_dtor(void* member) throw();
-
-struct Element_140308ed0
-{
-    ~Element_140308ed0() throw()
-    {
-        BGSTerminal_MenuItem_ClearExistingResult(this);
-        TESCondition_dtor(&member18);
-        BSFixedStringCS_dtor(&member08);
-        BSFixedStringCS_dtor(&member00);
-    }
-
-    void* member00;         // 0x00
-    void* member08;         // 0x08
-    char pad10[8];
-    char member18[0x10];    // 0x18
-};
-
-class Outer_FUN_140308ed0 : public BSTArrayHeapAllocator_FUN_141b11250, public BSTArrayBase_FUN_141b10fc0
-{
-public:
-    ~Outer_FUN_140308ed0() throw();
-};
-
-Outer_FUN_140308ed0::~Outer_FUN_140308ed0() throw()
-{
-    Element_140308ed0* items = (Element_140308ed0*)data;
-    if (items)
-    {
-        uint32_t count = size;
-        if (count)
-        {
-            uint64_t n = count;
-            do
-            {
-                items->~Element_140308ed0();
-                ++items;
-                --n;
-            } while (n != 0);
-        }
-        Deallocate();
-        size = 0;
-    }
-}
-}   // namespace f4m_140308ed0
-
 // @f4 0x1403091e0
 // BGSLocalizedString::`scalar deleting destructor'
 namespace f4m_1403091f0 {
@@ -1108,78 +946,6 @@ void* BGSLocalizedString_scalar_deleting_destructor(void* object, uint32_t flags
     return object;
 }
 }   // namespace f4m_1403091f0
-
-// @f4 0x140309240
-// BGSTerminal::`scalar deleting destructor'
-namespace f4m_140309250 {
-struct HeapManager;
-extern HeapManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
-
-struct Object
-{
-    void BGSTerminal_dtor();
-    Object* BGSTerminal_scalar_deleting_destructor(uint32_t flags);
-};
-
-// Scalar deleting destructor: runs the destructor and frees the block when bit 0 of the flags is set.
-Object* Object::BGSTerminal_scalar_deleting_destructor(uint32_t flags)
-{
-    BGSTerminal_dtor();
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, this, false);
-    }
-    return this;
-}
-}   // namespace f4m_140309250
-
-// @f4 0x140309310
-// BGSTerminal::MenuItem::`scalar deleting destructor'
-namespace f4m_140309320 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Member8
-{
-	char data[0x10];
-};
-
-struct Member18
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	char pad00[0x8];
-	Member8 k8;
-	Member18 k18;
-};
-void BGSTerminal_MenuItem_ClearExistingResult(Object* apThis);
-void TESCondition_dtor(void* apThis);
-void BSFixedStringCS_dtor(void* apThis);
-
-Object* BGSTerminal_MenuItem_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	BGSTerminal_MenuItem_ClearExistingResult(apThis);
-	TESCondition_dtor(&apThis->k18);
-	BSFixedStringCS_dtor(&apThis->k8);
-	BSFixedStringCS_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140309320
 
 // @f4 0x140309410
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::Add   bstarray.inl:616
@@ -1244,42 +1010,6 @@ uint32_t AddRecord(RecordArray* self)
 }
 }   // namespace f4m_140309420
 
-// @f4 0x1403095b0
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188
-namespace f4m_1403095c0 {
-void BGSTerminal_MenuItem_ClearExistingResult(uint64_t);
-void TESCondition_dtor(uint64_t);
-void BSFixedStringCS_dtor(uint64_t);
-void BSTArrayHeapAllocator_Deallocate(uint64_t);
-
-void BSTArray_Clear_2(int64_t *argument1,char argument2)
-
-{
-  int64_t value1;
-  uint64_t value2;
-  
-  value1 = *argument1;
-  if (value1 != 0) {
-    if (*(uint32_t *)(argument1 + 2) != 0) {
-      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
-      do {
-        BGSTerminal_MenuItem_ClearExistingResult((uint64_t)(value1));
-        TESCondition_dtor((uint64_t)(value1 + 0x18));
-        BSFixedStringCS_dtor((uint64_t)(value1 + 8));
-        BSFixedStringCS_dtor((uint64_t)(value1));
-        value1 = value1 + 0x28;
-        value2 = value2 - 1;
-      } while (value2 != 0);
-    }
-    if (argument2 != '\0') {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
-    }
-    *(uint32_t *)(argument1 + 2) = 0;
-  }
-  return;
-}
-}   // namespace f4m_1403095c0
-
 // @f4 0x1403096a0
 // BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::ConstructDefaultItems   bstarray.inl:1313
 namespace f4m_1403096b0 {
@@ -1334,41 +1064,6 @@ void BSTArray_ConstructDefaultItems(SlotTable* self, uint32_t first, uint32_t co
     }
 }
 }   // namespace f4m_1403096b0
-
-// @f4 0x1403097c0
-// BSTArray<BGSTerminal::MenuItem,BSTArrayHeapAllocator>::DestructItems   bstarray.inl:1452
-namespace f4m_1403097d0 {
-void BGSTerminal_MenuItem_ClearExistingResult(void* element);
-void TESCondition_dtor(void* member);
-void BSFixedStringCS_dtor(void* member);
-
-struct Element40_1403097d0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-};
-
-struct ElementTable_1403097d0
-{
-    Element40_1403097d0* items;
-};
-
-void BSTArray_DestructItems(ElementTable_1403097d0* table, uint32_t index, uint32_t count)
-{
-    Element40_1403097d0* item = &table->items[index];
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        BGSTerminal_MenuItem_ClearExistingResult(item);
-        TESCondition_dtor(&item->unk18);
-        BSFixedStringCS_dtor(&item->unk08);
-        BSFixedStringCS_dtor(item);
-        ++item;
-    }
-}
-}   // namespace f4m_1403097d0
 
 // @f4 0x1429c2b10
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534

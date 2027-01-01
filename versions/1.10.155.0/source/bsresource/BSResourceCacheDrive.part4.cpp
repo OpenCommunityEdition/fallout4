@@ -2757,35 +2757,6 @@ extern "C" void BSResource_CleanFilesFunctor_op_call(Holder* holder, void* argum
 }
 }   // namespace f4m_141b8bba0
 
-// @f4 0x141b8bdd0
-// BSResource::CacheDrive::Task::`scalar deleting destructor'
-namespace f4m_141b8bde0 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142e13cf8[];
-void BSTArray_dtor_2(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* CacheDrive_Task_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142e13cf8;
-    BSTArray_dtor_2(reinterpret_cast<uint8_t*>(self) + 16);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_141b8bde0
-
 // @f4 0x141b8bf00
 // BSResource::CacheDrive::ValidateContext::AllocatePartition   bsresourcecachedrive.cpp:62
 namespace f4m_141b8bf10 {

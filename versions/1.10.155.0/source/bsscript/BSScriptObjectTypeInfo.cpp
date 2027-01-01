@@ -2,6 +2,7 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstscraphashmap.h"
+#include "bsscript/bsscriptifunction.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptobjecttypeinfo.local.h"
 #include "bsscript/bsscripttypeinfo.h"
@@ -51,3 +52,25 @@ void ObjectTypeInfo::MergePropertyGroups(BSTArray<BSTSmartPointer<PropertyGroupI
 }
 
 }  // namespace BSScript
+
+BSScript::IFunction *BSScript::ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, const BSFixedString &asState,
+    const BSFixedString &asName) const {
+    IFunction *presult = 0;
+    void *node = pData;
+    if (node) {
+        while (node) {
+            if (presult)
+                break;
+            IFunction *pfunc = static_cast<UnlinkedNativeFunction *>(node)->spFunc.GetPtr();
+            if (pfunc && operator==(pfunc->GetName(), asName)) {
+                bool st = pfunc->GetIsStatic();
+                if (abStatic ? st : !st && operator==(pfunc->GetStateName(), asState)) {
+                    presult = pfunc;
+                    continue;
+                }
+            }
+            node = static_cast<UnlinkedNativeFunction *>(node)->pNext;
+        }
+    }
+    return presult;
+}

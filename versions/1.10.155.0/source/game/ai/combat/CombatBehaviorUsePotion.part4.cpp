@@ -426,15 +426,3 @@ Placement1411d8010 Buffer1411d8010::CombatBehaviorStack_Allocate(Getter1411d8010
     return placement;
 }
 }   // namespace f4m_1411d8010
-
-// @f4 0x1411d8440
-// CombatBehaviorContextUsePotion::CombatBehaviorContextUsePotion   combatbehaviorusepotion.h:27
-namespace f4m_1411d8450 {
-void CombatBehaviorContextMagic_ctor_2(void* apThis);
-
-void* CombatBehaviorContextUsePotion_ctor_2(void* apThis)
-{
-	CombatBehaviorContextMagic_ctor_2(apThis);
-	return apThis;
-}
-}   // namespace f4m_1411d8450

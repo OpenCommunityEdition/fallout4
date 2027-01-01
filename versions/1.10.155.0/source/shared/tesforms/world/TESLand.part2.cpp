@@ -1607,69 +1607,6 @@ void TESObjectLAND::MakeLandTriStrips(unsigned char aiBlock)
 }
 }   // namespace f4m_1403a6d40
 
-// @f4 0x1403a7ac0
-// TESObjectLAND::LoadedLandData::Request   tesland.cpp:6005
-namespace f4m_1403a7ad0 {
-extern "C" __declspec(thread) uint32_t etMemContextS;
-
-struct TLSAutoTag {
-    uint32_t prev;
-    inline TLSAutoTag(uint32_t tag) {
-        prev = etMemContextS;
-        etMemContextS = tag;
-    }
-    inline ~TLSAutoTag() {
-        etMemContextS = prev;
-    }
-};
-
-struct LoadedLandData {
-    uint8_t unk0[0x6570];
-    LoadedLandData* next;
-};
-
-extern "C" {
-    void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* tlsIdx);
-    LoadedLandData* __fastcall TESObjectLAND_LoadedLandData_ctor(void* mem);
-
-    extern BSSpinLock DAT_1459d6b98;
-    extern LoadedLandData* DAT_1459d6af8;
-    extern uint32_t DAT_1459d6af4;
-    extern uint32_t DAT_1459d6af0;
-    extern uint32_t DAT_1438cce00;
-    extern MemoryManager DAT_1438cc980;
-}
-
-// src: PC_PDB_2019 0x1403a7ad0
-LoadedLandData* __fastcall LoadedLandData_Request_1403a7ad0() {
-    LoadedLandData* res = nullptr;
-    {
-        BSAutoLock<BSSpinLock> guard(DAT_1459d6b98);
-        LoadedLandData* head = DAT_1459d6af8;
-        ++DAT_1459d6af4;
-        if (head) {
-            res = head;
-            LoadedLandData* next = head->next;
-            --DAT_1459d6af0;
-            DAT_1459d6af8 = next;
-        }
-    }
-    if (!res) {
-        TLSAutoTag tag(0x69);
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        void* mem = DAT_1438cc980.Allocate(0x6578, 0, false);
-        LoadedLandData* created = nullptr;
-        if (mem) {
-            created = TESObjectLAND_LoadedLandData_ctor(mem);
-        }
-        return created;
-    }
-    return res;
-}
-}   // namespace f4m_1403a7ad0
-
 // @f4 0x1429cb7a0
 // `dynamic initializer for 'bDrawQuadBorders''   tesland.cpp:544
 namespace f4m_1429cb7b0 {

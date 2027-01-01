@@ -1,5 +1,6 @@
 #include "bsaudio/bsaudiomanager.h"
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsassert.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
 #include "bscore/bsttuple.h"
@@ -17,6 +18,8 @@
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/tesobject.h"
 
+#undef BS_FILE
+#define BS_FILE "Interface\\Menus\\WorkbenchMenuBase.cpp"
 extern BSFixedString strWorkbenchItem3D;
 namespace { extern BSSoundHandle hCraftingSoundLoop; }
 extern BSTimer appTimer;
@@ -32,6 +35,7 @@ SettingT<INISettingCollection> fWorkbenchItemScreenScale("fWorkbenchItemScreenSc
 SettingT<INISettingCollection> uModConsumptionSoundTime("uModConsumptionSoundTime:Interface", 250u);
 
 void WorkbenchMenuBase::PreDisplay() {
+    BSASSERT(175, IsMenuDisplayEnabled(), "IsMenuDisplayEnabled()");
     _3DModelManager.Display();
 }
 
@@ -75,6 +79,10 @@ const WorkbenchMenuBase::ModChoiceData *WorkbenchMenuBase::QCurrentModChoiceData
     return 0;
 }
 
+void WorkbenchMenuBase::QueueCraftingComponent(TESForm *apComponent) {
+    QueuedCraftingComponentsA.Add(apComponent);
+}
+
 void WorkbenchMenuBase::StartCraftingSoundLoop(const BGSSoundDescriptorForm *apLoop) {
     if (hCraftingSoundLoop.IsValid())
         hCraftingSoundLoop.Stop();
@@ -94,6 +102,17 @@ bool WorkbenchMenuBase::GetWorkbenchHasInventory() const {
 
 void WorkbenchMenuBase::ShowBuildFailureMessage() {
     SendHUDMessage::ShowHUDMessage(sCannotBuildMessage.String(), 0, true, true);
+}
+
+void WorkbenchMenuBase::Update3DRendererPostEffect(Interface3D::Renderer *p3DRenderer) const {
+    Interface3D::PostEffect eeffect = Interface3D::PE_NONE;
+    if (spWorkbenchRef) {
+        if (eHighlightMode == Highlight_ModMenu)
+            eeffect = Interface3D::PE_MOD_MENU;
+        else if (eHighlightMode == Highlight_All)
+            eeffect = Interface3D::PE_MOD_MENU_HIGHLIGHT_ALL;
+    }
+    p3DRenderer->Offscreen_SetPostEffect(eeffect);
 }
 
 WorkbenchMenuBase::ModChoiceData::ModChoiceData(BGSConstructibleObject *apRecipe, BGSMod::Attachment::Mod *apMod, unsigned char acRank) :

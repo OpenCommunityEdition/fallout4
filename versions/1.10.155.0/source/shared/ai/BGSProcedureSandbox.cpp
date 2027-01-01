@@ -12,11 +12,26 @@
 #include "shared/ai/packagetarget.h"
 #include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "shared/misc/enums.h"
+
+namespace SandboxDebugStrings { extern const char *SitSleepStates[9]; }
+#endif
 
 SettingT<INISettingCollection> fStandingEnterOnlyWeightMultiplier("fStandingEnterOnlyWeightMultiplier:AI", 0.5f);
 SettingT<INISettingCollection> bSandboxSmoothPathDebug("bSandboxSmoothPathDebug:AI", false);
 SettingT<INISettingCollection> bSandboxStandingEnterDebug("bSandboxStandingEnterDebug:AI", false);
 SettingT<INISettingCollection> bSandboxPathFailedDebug("bSandboxPathFailedDebug:AI", false);
+
+namespace SandboxDebugStrings {
+
+#ifdef BETAVERSION
+const char *GetSitSleepString(SIT_SLEEP_STATE aeSitSleepStateC) {
+    return SitSleepStates[aeSitSleepStateC];
+}
+#endif
+
+}  // namespace SandboxDebugStrings
 
 unsigned int BGSProcedureSandbox::GetNumParamsExpected() const {
     return 16;
@@ -28,6 +43,14 @@ SandBoxTarget::SandBoxTarget() {
     iCachedScore = 0;
     eProcedure = BGSSandbox::PROCEDURE_NONE;
     iFurnitureIndex = 0xFFFFFFFF;
+}
+
+void SandBoxTarget::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadDataEndian(&eProcedure, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&iBaseScore, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&iCachedScore, 4, 4);
+    apLoadGameBuffer->LoadDataEndian(&iFurnitureIndex, 4, 4);
+    apLoadGameBuffer->LoadFormID(hTarget);
 }
 
 SandboxFurnitureInfo::SandboxFurnitureInfo() : uiCurrentPathToEntryIndex(0), uiCurrentPathToMarkerID(0xFFFFFFFF), bHasWalkingEnter(false) {}

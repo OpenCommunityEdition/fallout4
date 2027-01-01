@@ -2,9 +2,12 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/bsassert.h"
 #include "bscore/bscoremath.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPoint3.cpp"
 extern const float DEG_90;
 extern const float DEG_1;
 
@@ -30,6 +33,7 @@ float NiPoint3::GetUnclampedZAngleFromVector() const {
         return DEG_90;
     if (x != 0.0f)
         return DEG_1 * 270.0f;
+    BSASSERT(127, fY != 0.0f, "This vector has no zangle!");
     return FLT_MAX;
 }
 

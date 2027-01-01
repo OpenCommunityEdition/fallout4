@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingStreamWrite;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
@@ -25,8 +26,15 @@ struct Emit {
 template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
+template MovementControllerActiveSetDescription::Description::Description(BSFixedString const &, BSFixedString const &, char const (&)[4]);
 template BSPathingStreamSimpleBufferWrite::BSPathingStreamSimpleBufferWrite(char (&)[8]);
+template MovementControllerActiveSetDescription::Description::Description(BSFixedString const &, BSFixedString const &, char const (&)[8]);
 template BSPathingStreamSimpleBufferWrite::BSPathingStreamSimpleBufferWrite(char (&)[256]);
+template MovementControllerActiveSetDescription::Description::Description(BSFixedString const &, BSFixedString const &, char const (&)[256]);
+template void MovementControllerActiveSetDescription::AddAgent<4>(BSFixedString const &, BSFixedString const &, char const (&)[4]);
+template void MovementControllerActiveSetDescription::AddAgent<8>(BSFixedString const &, BSFixedString const &, char const (&)[8]);
+template void MovementControllerActiveSetDescription::AddArbiter<4>(BSFixedString const &, BSFixedString const &, char const (&)[4]);
+template void MovementControllerActiveSetDescription::AddArbiter<256>(BSFixedString const &, BSFixedString const &, char const (&)[256]);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<16>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<256>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
 template void BSTArray<BSFixedString, BSTSmallArrayHeapAllocator<24>>::ConstructItems<BSFixedString const &>(unsigned int, unsigned int, BSFixedString const &);
@@ -128,3 +136,8 @@ template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 3>>::Write(BSP
 template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 4>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 4> const &);
 template bool BSPathingStream::Trait<BSTSmallArray<BSFixedString, 5>>::Write(BSPathingStreamWrite &, BSTSmallArray<BSFixedString, 5> const &);
 template struct Emit<bool (*)(BSPathingStreamWrite &, const BSFixedString &), &BSPathingStream::Trait<BSFixedString>::Write>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const MovementControllerActiveSetDescription::Description & a0) { ::new (p) MovementControllerActiveSetDescription::Description(a0); }
+#pragma inline_depth()

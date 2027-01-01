@@ -6,59 +6,6 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 
-// @f4 0x1412b5250
-// TutorialMenu::TutorialMenu   tutorialmenu.cpp:35
-namespace f4m_1412b5260 {
-struct UI;
-struct MovieView;
-struct MovieObjectInterface;
-
-struct MovieValue
-{
-    MovieObjectInterface* objectInterface;
-    uint32_t type;
-    uint64_t payload;
-    void* managedValue;
-};
-
-struct TutorialMenu
-{
-    const void* vtable;
-    uint32_t referenceCount;
-    const void* inputVtable;
-    bool inputEnabled;
-    MovieValue menuObject;
-    MovieView* movie;
-    const char* customRendererName;
-    void* shaderEffectTarget;
-    uint32_t menuFlags;
-    uint32_t inputContext;
-    uint32_t advanceCount;
-    uint8_t depthPriority;
-};
-
-extern const void* DAT_142d8c7b8[];
-extern const void* DAT_142d8c868[];
-extern UI* DAT_1458de410;
-
-void GameMenuBase_ctor(TutorialMenu* menu);
-bool BSScaleformManager_LoadMovie(UI* ui, TutorialMenu* menu, MovieView** movie, const char* movieName,
-                  const char* rootName, uint32_t scaleMode, float backgroundAlpha);
-
-TutorialMenu* TutorialMenu_ctor(TutorialMenu* menu)
-{
-    GameMenuBase_ctor(menu);
-    menu->vtable = DAT_142d8c7b8;
-    menu->inputVtable = DAT_142d8c868;
-    menu->menuFlags |= 0x400439;
-    if (BSScaleformManager_LoadMovie(DAT_1458de410, menu, &menu->movie, "TutorialMenu", "Menu_mc", 1, 0.0f))
-    {
-        menu->depthPriority = 15;
-    }
-    return menu;
-}
-}   // namespace f4m_1412b5260
-
 // @f4 0x1412b5640
 // TutorialMenu::SaveGame   tutorialmenu.cpp:144
 namespace f4m_1412b5650 {
@@ -149,28 +96,6 @@ void TutorialMenu::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     }
 }
 }   // namespace f4m_1412b5650
-
-// @f4 0x1412b5850
-// TutorialMenu::Revert   tutorialmenu.cpp:174
-namespace f4m_1412b5860 {
-extern "C" {
-    void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
-}
-
-extern "C" {
-    extern BSTArrayHeapAllocator TutorialMenu_TutorialsShownA;
-    extern uint32_t DAT_145adc508;
-}
-
-void TutorialMenu_Revert()
-{
-    if (TutorialMenu_TutorialsShownA.data != nullptr)
-    {
-        BSTArrayHeapAllocator_Deallocate(&TutorialMenu_TutorialsShownA);
-        DAT_145adc508 = 0;
-    }
-}
-}   // namespace f4m_1412b5860
 
 // @f4 0x142acf3c0
 // `dynamic initializer for 'TutorialMenu::TutorialsShownA''   tutorialmenu.cpp:30

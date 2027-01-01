@@ -11,12 +11,13 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Shaders\\BSWaterShaderProperty.cpp"
 
 SettingT<INISettingCollection> BSWaterShaderProperty::bForceLowDetailWater("bForceLowDetailWater:Water", false);
 
 NiObject *BSWaterShaderProperty::CreateObject() {
-    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_SYSTEM, true, BS_FILE, 28);
     return new BSWaterShaderProperty;
 }
 

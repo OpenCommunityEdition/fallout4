@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsyssphericalcollider.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPSysSphericalCollider.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 void NiPSysSphericalCollider::CopyMembers(NiPSysSphericalCollider *pkDest, NiCloningProcess &kCloning) {
@@ -25,7 +27,7 @@ NiObject *Create() {
 }  // namespace CreateNS_NiPSysSphericalCollider
 
 NiObject *NiPSysSphericalCollider::CreateObject() {
-    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_PARTICLES, true, BS_FILE, 215);
     return new NiPSysSphericalCollider(1.0f, false, false, 0, 0, 1.0f);
 }
 

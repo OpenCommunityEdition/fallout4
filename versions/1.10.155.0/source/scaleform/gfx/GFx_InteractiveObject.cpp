@@ -28,6 +28,15 @@ bool InteractiveObject::OnUnloading() {
     return DisplayObjectBase::OnUnloading();
 }
 
+bool InteractiveObject::IsFocusRectEnabled() const {
+    if ((Flags & Mask_FocusRect) != 0)
+        return (Flags & Mask_FocusRect) == 384;
+    InteractiveObject *pTopParent = GetTopParent(true);
+    if (pTopParent && pTopParent != this)
+        return pTopParent->IsFocusRectEnabled();
+    return true;
+}
+
 ASStringManager *InteractiveObject::GetStringManager() const {
     return pASRoot->GetMovieImpl()->pASMovieRoot->GetStringManager();
 }

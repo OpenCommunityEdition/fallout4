@@ -1188,18 +1188,6 @@ hkObj* target_14005f280(hkObj* self, uint32_t flags) {
 }
 }   // namespace f4m_14005f280
 
-// @f4 0x14005f580
-// NiSinCos   nimath.inl:100
-namespace f4m_14005f580 {
-// src: PC_PDB_2019 0x14005f580 (function name)
-// src: PDB 1.10.155 (parameter names)
-void NiSinCos(float fRadians, float& fSin, float& fCos)
-{
-    fSin = sinf(fRadians);
-    fCos = cosf(fRadians);
-}
-}   // namespace f4m_14005f580
-
 // @f4 0x140060870
 // `anonymous namespace'::hknpBSHeightFieldShape::getQuadInfoAt   cellhfcollision.cpp:43
 namespace f4m_140060870 {

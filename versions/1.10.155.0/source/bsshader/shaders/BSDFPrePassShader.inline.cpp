@@ -40,7 +40,15 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "bsshader/shaders/bslightingshadermaterial.h"
 #include "bsshader/shadowscenenode.h"
 #include "gamebryo/corelibs/nimain/niintegersextradata.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::GetAt<BSGraphics::PixelShader *>(BSTScatterTableEntry<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::StoragePolicy> const *, unsigned int, unsigned int const &, BSGraphics::PixelShader *&) const;
 template bool BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::GetAt<BSGraphics::VertexShader *>(BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy> const *, unsigned int, unsigned int const &, BSGraphics::VertexShader *&) const;
@@ -59,6 +67,8 @@ template BSTScatterTableEntry<unsigned int, BSGraphics::PixelShader *, BSShaderT
 template BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy> const * BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::PixelShader *>>::HashToIndex(unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSShaderTechniqueIDMap::Traits<unsigned int, BSGraphics::VertexShader *>>::HashToIndex(unsigned int) const;
+template struct Emit<float (*)(float), &NiFastInvSqrt>;
+template struct Emit<float (*)(float), &NiFastSqrt>;
 template unsigned int const BSTScatterTableEntry<unsigned int, BSGraphics::PixelShader *, BSShaderTechniqueIDMap::StoragePolicy>::QKey() const;
 template unsigned int const BSTScatterTableEntry<unsigned int, BSGraphics::VertexShader *, BSShaderTechniqueIDMap::StoragePolicy>::QKey() const;
 template unsigned int BSShaderTechniqueIDMap::StoragePolicy<unsigned int, BSGraphics::PixelShader *>::QKey() const;

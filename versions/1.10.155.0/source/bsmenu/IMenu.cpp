@@ -2,8 +2,16 @@
 #include "bsmenu/imenu.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_memoryheap.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+#include "bsmenu/idebugtext.h"
+#endif
 
 namespace Scaleform { void *GetCurrentThreadId(); }
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bDebugCursor("bDebugCursor:Interface", false);
+#endif
 
 void IMenu::OnAddedToMenuStack() {
     uiMenuFlags |= 0x40;
@@ -74,3 +82,7 @@ void IMenu::SetMenuCodeObject(Scaleform::GFx::Movie &arMovie, const char *apMenu
     arMovie.GetVariable(&MenuObj, apMenuObjPath);
     RegisterCodeObject(arMovie, MenuObj);
 }
+
+#ifdef BETAVERSION
+void IMenu::DisplayDebugText(IDebugText &arIDebugText) {}
+#endif

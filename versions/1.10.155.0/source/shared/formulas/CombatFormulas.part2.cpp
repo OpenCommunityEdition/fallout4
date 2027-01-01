@@ -1211,12 +1211,3 @@ int GetCount_2(int64_t *arg1,uint64_t arg2)
   return value5;
 }
 }   // namespace f4m_140663270
-
-// @f4 0x140663550
-// NiMax   nimath.inl:142
-namespace f4m_140663560 {
-// Returns the larger of the two values.
-int NiMax(int a, int b) {
-    return a > b ? a : b;
-}
-}   // namespace f4m_140663560

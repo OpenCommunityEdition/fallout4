@@ -299,26 +299,6 @@ int getArraySizeInBytes_f(hkArray<hkPackfileSectionHeader, hkContainerHeapAlloca
 }
 }   // namespace f4m_1417e1430
 
-// @f4 0x1417e1540
-// hkRelocationInfo::Local::Local   hkrelocationinfo.h:42
-namespace f4m_1417e1550 {
-struct Object;
-
-struct Object
-{
-    int m0; // +0x0
-    int m4; // +0x4
-};
-
-
-Object* hkRelocationInfo_Local_ctor(Object* apArg1, int apArg2, int apArg3)
-{
-    apArg1->m0 = apArg2;
-    apArg1->m4 = apArg3;
-    return apArg1;
-}
-}   // namespace f4m_1417e1550
-
 // @f4 0x1417e17a0
 // hkBinaryPackfileWriter::SaveContext::~SaveContext
 namespace f4m_1417e17b0 {
@@ -412,43 +392,3 @@ hkBinaryPackfileWriter::SaveContext::~SaveContext() throw() {}
 
 }  // namespace hkBinaryPackfileWriter
 }   // namespace f4m_1417e17b0
-
-// @f4 0x1417e20e0
-// hkRelocationInfo::addLocal   hkrelocationinfo.h:108
-namespace f4m_1417e20f0 {
-template <typename T, typename Allocator>
-class hkStorageStringMap;
-
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-
-class hkRelocationInfo
-{
-public:
-    void addLocal(int fromOffset, int toOffset);
-
-private:
-    struct Local
-    {
-        int m_fromOffset;
-        int m_toOffset;
-
-        hkBool::CompileTimeTrueType operator==(const hkTrait::TypeIsPod&) const;
-    };
-    struct Global;
-    struct Finish;
-    struct Import;
-
-    hkArray<Local> m_local;
-    hkArray<Global> m_global;
-    hkArray<Finish> m_finish;
-    hkArray<Import> m_imports;
-    hkStorageStringMap<int, hkContainerHeapAllocator>* m_pool;
-};
-
-// src: PC_PDB_2019 0x1417e20f0
-void hkRelocationInfo::addLocal(int fromOffset, int toOffset)
-{
-    const Local relocation = { fromOffset, toOffset };
-    m_local._pushBack(hkContainerHeapAllocator_s_alloc, relocation);
-}
-}   // namespace f4m_1417e20f0

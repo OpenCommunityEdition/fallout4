@@ -16,6 +16,8 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/memorymanager.h"
+#include "bscore/newoverloads.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -213,3 +215,4 @@ template void BSTScatterTableDefaultKVStorage<unsigned int, ENUM_FORM_ID>::SetVa
 template void BSTScatterTableEntry<unsigned int, TESFile *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESFile *const &);
 template void BSTScatterTableEntry<unsigned int, ENUM_FORM_ID, ::BSTScatterTableDefaultKVStorage>::SetValue(ENUM_FORM_ID const &);
 template void NiTMapBase<DFALL<NiTMapItem<unsigned int, TESFile *>>, unsigned int, TESFile *>::SetValue(NiTMapItem<unsigned int, TESFile *> *, unsigned int, TESFile *);
+template struct Emit<void * (*)(void *, unsigned __int64), &ourRealloc>;

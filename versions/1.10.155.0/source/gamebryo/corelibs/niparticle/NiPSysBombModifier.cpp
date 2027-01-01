@@ -37,6 +37,16 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiPSysBombModifier
 
+void NiPSysBombModifier::LoadBinary(NiStream &kStream) {
+    NiPSysModifier::LoadBinary(kStream);
+    kStream.ReadLinkID();
+    m_kBombAxis.LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fDecay);
+    NiStreamLoadBinary(kStream, m_fDeltaV);
+    NiStreamLoadBinary(kStream, m_eDecayType);
+    NiStreamLoadBinary(kStream, m_eSymmType);
+}
+
 void NiPSysBombModifier::LinkObject(NiStream &kStream) {
     NiPSysModifier::LinkObject(kStream);
     m_pkBombObj = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());

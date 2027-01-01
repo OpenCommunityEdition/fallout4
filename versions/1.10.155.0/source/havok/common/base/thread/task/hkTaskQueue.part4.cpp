@@ -1665,25 +1665,6 @@ template void hkFreeListArray<hkTaskQueue::GraphInfo, hkHandle<uint8_t, 0xFF, hk
                               hkTaskQueue::GraphInfo::FreeListArrayOperations>::grow(int);
 }   // namespace f4m_1417643c0
 
-// @f4 0x1417644e0
-// hkTaskQueue::EmptyTask::process   hktaskqueue.h:265
-namespace f4m_1417644f0 {
-class hkTaskQueue
-{
-public:
-    class EmptyTask
-    {
-    public:
-        virtual void process();
-    };
-};
-
-// src: PC_PDB_2019 0x1417644f0
-void hkTaskQueue::EmptyTask::process()
-{
-}
-}   // namespace f4m_1417644f0
-
 // @f4 0x1417646b0
 // hkMinHeap<hkTaskQueue::PrioritizedTask,hkMinHeapDefaultOperations<hkTaskQueue::PrioritizedTask> >::upHeap   hkminheap.inl:11
 namespace f4m_1417646c0 {

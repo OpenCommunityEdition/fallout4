@@ -85,6 +85,13 @@ class __declspec(dllexport) hkpRagdollConstraintData;
 #include "havok/source/physics/physics/extensions/charactercontrol/proxy/hknpcharacterproxycinfo.h"
 #include "havok/source/physics/physics/extensions/charactercontrol/rigidbody/hknpcharacterrigidbodycinfo.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -122,6 +129,7 @@ template hkRefPtr<hknpGroupCollisionFilter>::hkRefPtr();
 template hkRefPtr<hknpWorld>::hkRefPtr();
 template hkbnpRefCountedId<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::hkbnpRefCountedId(hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>);
 template hkbnpRefCountedId<hknpBodyId>::hkbnpRefCountedId(hknpBodyId);
+template hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5, 5, 5, 16>>::hknpGroupCollisionFilterBase();
 template hkSignal3<hknpWorld *, hknpBodyCinfo const *, hknpBodyId>::MemberSlot<hkbnpPhysicsInterface, void (hkbnpPhysicsInterface::*)(hknpWorld *, hknpBodyCinfo const *, hknpBodyId)>::~MemberSlot();
 template hkSignal2<hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::MemberSlot<hkbnpPhysicsInterface, void (hkbnpPhysicsInterface::*)(hknpWorld *, hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>)>::~MemberSlot();
 template hkSignal2<hknpWorld *, hknpBodyId>::MemberSlot<hkbnpPhysicsInterface, void (hkbnpPhysicsInterface::*)(hknpWorld *, hknpBodyId)>::~MemberSlot();
@@ -193,3 +201,5 @@ template void hkRefPtr<hknpGroupCollisionFilter>::setAndDontIncrementRefCount(hk
 template hkTaskQueue * hkRefPtr<hkTaskQueue>::val() const;
 template hkThreadPool * hkRefPtr<hkThreadPool>::val() const;
 template hknpGroupCollisionFilter * hkRefPtr<hknpGroupCollisionFilter>::val() const;
+
+template struct Emit<void (hknpWorld::*)(hknpBodyId, unsigned short), &hknpWorld::clearBodyProperty>;

@@ -4,10 +4,11 @@
 #include <functional>
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
+#include "bscore/bstscattertable.h"
 #endif
 
 #ifdef BETAVERSION
-template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>();
+template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::BSTPoint2();
 template BSTPoint2Base<unsigned int>::BSTPoint2Base();
 template std::function<void (char const *)>::function(std::function<void (char const *)> const &);
 template BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>>::operator+(BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int>> const &) const;

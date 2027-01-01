@@ -20,8 +20,14 @@ MovementMessagePathEvent::~MovementMessagePathEvent() {}
 
 void MovementMessagePathEvent::FixupNumericID(BSPathingNumericIDVisitor &arPathingNumericIDVisitor) {}
 
+MovementMessagePathComplete::MovementMessagePathComplete() {}
+
 MovementMessagePathComplete::~MovementMessagePathComplete() {}
 
+MovementMessagePathFailed::MovementMessagePathFailed() {}
+
 MovementMessagePathFailed::~MovementMessagePathFailed() {}
+
+MovementMessagePathCleared::MovementMessagePathCleared() {}
 
 MovementMessagePathCleared::~MovementMessagePathCleared() {}

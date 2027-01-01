@@ -166,47 +166,6 @@ void ScreenShot_BufferScreenShot(Object* apArg1, int apArg2, int apArg3, int apA
 }
 }   // namespace f4m_140d56870
 
-// @f4 0x140d56950
-// ScreenShot::SaveScreenShot   screenshot.cpp:109
-namespace f4m_140d56960 {
-void BSGraphics_Renderer_Lock(char*);
-void BSGraphics_Renderer_MapTexture(char*, char*, uint32_t, void*);
-void BGSSaveLoadFile_Write(char*, char*, uint32_t);
-void BSGraphics_Renderer_UnmapTexture(char*, char*);
-void BSGraphics_Renderer_Unlock(char*);
-extern char BSGraphics_gRenderer[];
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void ScreenShot_SaveScreenShot(char* arg0, char* arg1)
-{
-    struct Local20 {
-        char* f0;
-        uint32_t unused8;
-        uint32_t fC;
-    };
-    Local20 out1;
-    BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
-    char* value2 = *reinterpret_cast<char**>(arg1);
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x38));
-    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, 1, &out1);
-    uint32_t value5 = out1.fC;
-    char* value6 = out1.f0;
-    BGSSaveLoadFile_Write(arg0, value6, value5);
-    char* value8 = *reinterpret_cast<char**>(arg1);
-    char* value9 = *reinterpret_cast<char**>((value8 + 0x38));
-    BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value9);
-    BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    char* value12 = *reinterpret_cast<char**>(arg1);
-    if (value12 != 0) {
-        long value13 = _InterlockedDecrement(reinterpret_cast<long*>((value12 + 0x8)));
-        if (value13 == 0) {
-            char* value14 = *reinterpret_cast<char**>(value12);
-            (*reinterpret_cast<void (***)(char*)>(value12))[1](value12);
-        }
-    }
-}
-}   // namespace f4m_140d56960
-
 // @f4 0x140d569e0
 // ScreenShot::GetScreenShotData   screenshot.cpp:132
 namespace f4m_140d569f0 {

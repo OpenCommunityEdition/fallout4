@@ -10,6 +10,7 @@ namespace BSScript { namespace Internal { class __declspec(dllexport) ScriptFunc
 namespace BSScript { namespace UnlinkedTypes { class __declspec(dllexport) InstructionBuilder; } }
 
 #include <functional>
+#include <new>
 #include <xtr1common>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
@@ -171,3 +172,8 @@ template BSTArrayIterator<BSScript::UnlinkedTypes::StructOrderInfo *> BSTArray<B
 template BSTArrayIterator<BSScript::UnlinkedTypes::FunctionDebugInfo *> BSTArray<BSScript::UnlinkedTypes::FunctionDebugInfo *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSScript::UnlinkedTypes::PropertyGroupInfo *> BSTArray<BSScript::UnlinkedTypes::PropertyGroupInfo *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BSScript::UnlinkedTypes::StructOrderInfo *> BSTArray<BSScript::UnlinkedTypes::StructOrderInfo *, BSScrapArrayAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSScript::Internal::NativeFunctionStub::CreationParameters(); }
+#pragma inline_depth()

@@ -806,29 +806,6 @@ namespace GFx
 }
 }   // namespace f4m_1422de3d0
 
-// @f4 0x1422de4c0
-// Scaleform::GFx::FontMap::MapEntry::MapEntry   gfx_loader.h:918
-namespace f4m_1422de4d0 {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    int m8; // +0x8
-    int mc; // +0xc
-};
-
-void Scaleform_String_ctor(void*);
-
-void* FontMap_MapEntry_ctor(Object* apArg1)
-{
-    Scaleform_String_ctor(apArg1);
-    apArg1->m8 = 0x3f800000;
-    apArg1->mc = 0x10;
-    return apArg1;
-}
-}   // namespace f4m_1422de4d0
-
 // @f4 0x1422de520
 // Scaleform::GFx::MovieDefImpl::SearchInfo::SearchInfo
 namespace f4m_1422de530 {

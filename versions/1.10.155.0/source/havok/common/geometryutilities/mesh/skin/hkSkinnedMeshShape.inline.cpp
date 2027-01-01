@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkSkinnedMeshShape;
 class __declspec(dllexport) hkStorageSkinnedMeshShape;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -14,11 +15,19 @@ class __declspec(dllexport) hkStorageSkinnedMeshShape;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/geometryutilities/mesh/hkmeshshape.h"
+#include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/common/geometryutilities/mesh/skin/hkskinnedmeshshape.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkhandle.h"
 #include "havok/source/common/base/types/hkrefptr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -106,7 +115,13 @@ template int hkArrayBase<hkSkinnedMeshShape::BoneSection>::getSize() const;
 template int hkArrayBase<hkSkinnedMeshShape::BoneSet>::getSize() const;
 template int hkArrayBase<hkSkinnedMeshShape::Part>::getSize() const;
 template hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant> hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>::invalid();
+template struct Emit<bool (*)(const hkSkinnedMeshShape::Part &, const hkSkinnedMeshShape::Part &), &hkSkinnedMeshShape::Part::less>;
 template void hkArray<hkSkinnedMeshShape::Part, hkContainerHeapAllocator>::pushBack(hkSkinnedMeshShape::Part const &);
 template void hkArray<hkMeshShape const *, hkContainerHeapAllocator>::setSize(int);
 template hkMeshShape * hkRefPtr<hkMeshShape>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hkSkinnedMeshShape::BoneSetIdDiscriminant>::value() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkMeshVertexBuffer::LockInput(); }
+#pragma inline_depth()

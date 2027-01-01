@@ -21,11 +21,5 @@
 "?destroy_MaxKeyValue_4@f4m_142b51660@@YAXXZ": "`dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",
 "?init_MaxKeyValue_4@f4m_14299fe90@@YAHXZ": "`dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource::EntryDBTraits<BSPrecomputedVisibility::BSVisDB::DBTraits,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >::CArgs>,BSResource::EntryDB<BSPrecomputedVisibility::BSVisDB::DBTraits> >,64>::MaxKeyValue''",
 "BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z"
-},
-"3": {
-"?BGSAIWorldLocationPointRadius_Allocate@f4m_140007d90@@YAXPEAX00M@Z": "?Allocate@BGSAIWorldLocationPointRadius@@SAPEAV1@AEBVNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@M@Z",
-"?BGSAIWorldLocationPointRadius_Clone@f4m_140007d90@@YAXPEAUBGSAIWorldLocationPointRadius@1@@Z": "?Clone@BGSAIWorldLocationPointRadius@@UEBAPEAVIAIWorldLocation@@XZ",
-"?etMemContextS@f4m_140007d90@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"BGSSaveGameBuffer_ExpandBuffer": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z"
 }
 }

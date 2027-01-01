@@ -1,3 +1,4 @@
+#include "bscore/bscrc32.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingstream.h"
 #include "shared/pathfinding/searches/pathingrequestfly.h"
@@ -14,6 +15,13 @@ PathingRequestFlyTakeOff &PathingRequestFlyTakeOff::operator=(const PathingReque
 
 void PathingRequestFlyTakeOff::CopyTo(BSPathingRequest *apDest) const {
     PathingRequestFly::CopyTo(apDest);
+}
+
+unsigned int PathingRequestFlyTakeOff::GetClassType() {
+    static unsigned int icrc = 0;
+    if (!icrc)
+        BSCRC32::GenerateCRC(icrc, "PathingRequestFlyTakeOff", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }
 
 void PathingRequestFlyTakeOff::Write(BSPathingStreamWrite &arStream) const {

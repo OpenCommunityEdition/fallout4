@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) BGSTerrainChunk;
+class __declspec(dllexport) WorldCamera;
 class __declspec(dllexport) NiPick;
 #endif
 
@@ -23,6 +24,7 @@ class __declspec(dllexport) NiPick;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
 #include "gamebryo/corelibs/nicollision/nipick.h"
+#include "shared/camera/tescamera.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #endif
@@ -43,6 +45,7 @@ template BSTPoint2<float, BSTPointDefaultOps<float>> BSTPoint2<float, BSTPointDe
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTPoint2<float, BSTPointDefaultOps<float>>::operator*=(float);
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTPoint2<float, BSTPointDefaultOps<float>>::operator+=(BSTPoint2<float, BSTPointDefaultOps<float>> const &);
 template BSTPoint2<float, BSTPointDefaultOps<float>> & BSTPoint2<float, BSTPointDefaultOps<float>>::operator/=(float);
+template struct Emit<float (*)(float), &BSASin>;
 template void BSTPointDefaultOps<float>::ComponentAdd(BSTPoint2Base<float> &, BSTPoint2Base<float> const &, BSTPoint2Base<float> const &);
 template void BSTPointDefaultOps<float>::ComponentDiv(BSTPoint2Base<float> &, BSTPoint2Base<float> const &, float);
 template void BSTPointDefaultOps<float>::ComponentMultiply(BSTPoint2Base<float> &, BSTPoint2Base<float> const &, float);
@@ -51,6 +54,7 @@ template float BSTPoint2<float, BSTPointDefaultOps<float>>::Dot(BSTPoint2<float,
 template float BSTPointDefaultOps<float>::Dot(BSTPoint2Base<float> const &, BSTPoint2Base<float> const &);
 template struct Emit<float (NiPick::Record::*)() const, &NiPick::Record::GetDistance>;
 template float BSTPoint2<float, BSTPointDefaultOps<float>>::Length() const;
+template struct Emit<const BSTPoint2<float, BSTPointDefaultOps<float> > & (TESCamera::*)(), &TESCamera::QRotationInput>;
 template float BSTPoint2<float, BSTPointDefaultOps<float>>::SqrLength() const;
 template float BSTPointDefaultOps<float>::SquareRoot(float);
 #endif

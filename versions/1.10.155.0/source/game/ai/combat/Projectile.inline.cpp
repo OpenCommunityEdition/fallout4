@@ -19,6 +19,7 @@ class __declspec(dllexport) BSMagicShaderParticles;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 struct __declspec(dllexport) hknpAabbQueryResult;
 
+#include <new>
 #include <xmmintrin.h>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -49,9 +50,14 @@ struct __declspec(dllexport) hknpAabbQueryResult;
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/hknptypes.h"
 #include "shared/animation/animationsystemfileloadutils.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/events/bgscombatevents.h"
@@ -84,6 +90,18 @@ Function Emit<Function, pFunction>::pAddress = pFunction;
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
+#endif
 template unsigned int BSTArray<BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager>>, BSTArrayHeapAllocator>::Add<BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<Projectile, BSUntypedPointerHandle<21, 5>>);
 template unsigned int BGSStoryEventManager::AddEvent<BGSTriggerMineExplosionEvent>(BGSTriggerMineExplosionEvent const &);
 template void BSTArray<BSTEventSink<InventoryKill::Event> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<InventoryKill::Event> *const &>(unsigned int, unsigned int, BSTEventSink<InventoryKill::Event> *const &);
@@ -213,3 +231,8 @@ template BSTArrayIterator<BSTEventSink<ProjectileBeginUpdateEvent> *> BSTArray<B
 template BSTArrayConstIterator<Projectile::ImpactData> BSTArray<Projectile::ImpactData, BSTArrayHeapAllocator>::end() const;
 template BSTArrayIterator<Projectile::WobbleControl> BSTArray<Projectile::WobbleControl, BSTArrayHeapAllocator>::end();
 template unsigned __int64 hkPadSpu<unsigned __int64>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Projectile::ImpactData(); }
+#pragma inline_depth()

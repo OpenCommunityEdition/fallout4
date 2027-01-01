@@ -1,9 +1,14 @@
+#include <float.h>
+#include <math.h>
 #include "bscore/bstarray.h"
+#include "bscore/memorymanager.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bspathingcell.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "shared/fileio/tes.h"
 #include "shared/formcomponents/tesform.h"
@@ -78,6 +83,11 @@ void NavMesh::FixPortalsFromNavMeshDeletion(BSTSmartPointer<NavMesh, BSTSmartPoi
 
 void NavMesh::CleanUpPortals() {}
 
+bool NavMesh::IsValidVertexLocation(const NiPoint3 &aLocation) {
+    return _finite(aLocation.x) && fabsf(aLocation.x) <= 1e+14f && _finite(aLocation.y) && fabsf(aLocation.y) <= 1e+14f
+        && _finite(aLocation.z) && fabsf(aLocation.z) <= 1e+14f;
+}
+
 void NavMesh::GetUnconnectedBorderEdges(bool abVerticalEdge, float afEdgeX, float afEdgeY,
                                         BSTArray<BSFastNavmeshEdgeHandle, BSTArrayHeapAllocator> *apReturnEdges) {}
 
@@ -89,6 +99,19 @@ bool NavMesh::CheckUnconnectedBorderEdges(const BSTSmartPointer<NavMesh, BSTSmar
 
 void NavMesh::SetNavMeshInfo(NavMeshInfo *apNavMeshInfo) {
     pNavmeshInfo = apNavMeshInfo;
+}
+
+bool NavMesh::UpdateNavMeshInfo() {
+    if (!pNavmeshInfo) {
+        NavMeshInfo *pnavInfo = new NavMeshInfo;
+        pnavInfo->CreateFromNavMesh(*this);
+        pnavInfo->SetNavMesh(this);
+        tes->GetNavMeshInfoMap()->AddNavMeshInfo(pnavInfo);
+        pNavmeshInfo = pnavInfo;
+    } else {
+        static_cast<NavMeshInfo *>(pNavmeshInfo)->CreateFromNavMesh(*this);
+    }
+    return !pNavmeshInfo->UnConnected();
 }
 
 NavMeshWarningData::NavMeshWarningData(NAV_WARNING_LEVEL aeLevel, NAV_WARNING_TYPE aeType, unsigned int aNavmeshID,

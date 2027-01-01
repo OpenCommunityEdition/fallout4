@@ -1,4 +1,5 @@
 #include <float.h>
+#include "bscore/bsassert.h"
 #include "bscore/memorymanager.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/setting.h"
@@ -16,12 +17,23 @@ extern SettingT<GameSettingCollection> fDangerousObjectExplosionDamage;
 extern SettingT<GameSettingCollection> fDangerousObjectExplosionRadius;
 namespace Destructible { NiTMap<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >, unsigned int> &QDestructibleObjects(); }
 
+DestructibleObjectData::~DestructibleObjectData() {
+    for (unsigned int i = 0; i < cNumStages; ++i)
+        delete pStagesArray[i];
+    delete[] pStagesArray;
+}
+
 void DestructibleObjectMapManager::KillSDM() {
     Destructible::QDestructibleObjects().RemoveAll();
 }
 
 DestructibleObjectStage::~DestructibleObjectStage() {
     delete pReplacementModel;
+}
+
+void DestructibleObjectStage::CreateReplacementModel() {
+    if (!pReplacementModel)
+        pReplacementModel = new BGSModelMaterialSwap;
 }
 
 BGSDestructibleObjectForm::BGSDestructibleObjectForm() : pData(0) {}
@@ -91,6 +103,21 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR *apRef, const BGSDama
     DamageObject(apRef, arDamageType.QResistance(), afDamage, abSelfDamage);
 }
 
+void BGSDestructibleObjectForm::DamageObject(TESObjectREFR *apRef, const ActorValueInfo *apResistance, float afDamage, bool abSelfDamage) {
+    float ffinalDamage = afDamage;
+    ForEachDamageType([&](TESForm *apForm, unsigned int auiValue) -> BSContainer::ForEachResult {
+        if (apForm && apForm->GetFormType() == DMGT_ID && auiValue) {
+            const BGSDamageType *pdamageType = static_cast<const BGSDamageType *>(apForm);
+            if (pdamageType->QResistance() == apResistance) {
+                float fresist = auiValue * 0.01f;
+                ffinalDamage *= 1.0f - (fresist > 1.0f ? 1.0f : fresist);
+            }
+        }
+        return BSContainer::Continue;
+    });
+    DamageObject(apRef, ffinalDamage, abSelfDamage);
+}
+
 bool BGSDestructibleObjectForm::IsDangerousObject(TESForm *apForm) {
     BGSDestructibleObjectForm *pdestructionForm = GetDestructionForm(apForm);
     if (pdestructionForm && pdestructionForm->GetData()) {
@@ -138,6 +165,16 @@ void BGSDestructibleObjectForm::ClearStages() {
     DestructibleObjectStage **payload = pData->pStagesArray;
     delete[] payload;
     pData->pStagesArray = 0;
+}
+
+DestructibleObjectStage **BGSDestructibleObjectForm::AllocateStages(unsigned char acStagesCount) {
+    if (!acStagesCount)
+        return nullptr;
+
+    DestructibleObjectStage **pstages = new DestructibleObjectStage *[acStagesCount];
+    for (unsigned int i = 0; i < acStagesCount; ++i)
+        pstages[i] = new DestructibleObjectStage;
+    return pstages;
 }
 
 void BGSDestructibleObjectForm::SortStages() {

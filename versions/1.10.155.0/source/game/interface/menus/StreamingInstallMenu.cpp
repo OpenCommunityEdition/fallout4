@@ -1,10 +1,13 @@
 #include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/bsmenuenums.h"
+#include "bsmenu/imenu.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bsmovie/movieplayer.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystemutilities/bsgamestreamutility.h"
 #include "game/interface/menus/streaminginstallmenu.h"
+#include "scaleform/gfx/gfx_player.h"
 
 extern MoviePlayer *pMoviePlayer;
 namespace InterfaceStrings { const BSFixedString &QStreamingInstallMenu(); }
@@ -34,4 +37,15 @@ void StreamingInstallMenu::ShuffleVideoPlaylist() {
 
 void StreamingInstallMenu::MapCodeObjectFunctions() {
     MapCodeMethodToASFunction("RequestRefreshInstallProgress", 0);
+}
+
+void StreamingInstallMenu::Call(const Scaleform::GFx::FunctionHandler::Params &params) {
+    if (!static_cast<int>(reinterpret_cast<unsigned __int64>(params.pUserData)) && !ReadyToStartGame) {
+        Scaleform::GFx::Value Progress;
+        float progress = BSGameStreamUtility::QInstance().GetInstallProgress();
+        if (progress >= 1.0f)
+            progress = 1.0f;
+        Progress.SetNumber(progress);
+        MenuObj.Invoke("SetInstallProgress", 0, &Progress, 1);
+    }
 }

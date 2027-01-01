@@ -10,7 +10,8 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_sync.local.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\TESForms\\World\\TESObjectREFR_Sync.cpp"
 
 namespace TESObjectREFRSync {
 
@@ -33,7 +34,7 @@ REFRSyncController::REFRSyncController() {
 }
 
 void REFRSyncController::CopyMembers(REFRSyncController *pDest, NiCloningProcess &arCloneData) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 195);
     NiTimeController::CopyMembers(pDest, arCloneData);
 }
 

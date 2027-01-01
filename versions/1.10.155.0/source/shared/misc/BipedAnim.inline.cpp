@@ -32,6 +32,7 @@ class __declspec(dllexport) NiAVObject;
 namespace BSSkin { class __declspec(dllexport) Instance; }
 class __declspec(dllexport) NiCloningProcess;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -115,6 +116,13 @@ class __declspec(dllexport) NiCloningProcess;
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -209,6 +217,7 @@ template NiObject * NiPointer<NiObject>::Acquire(NiObject *);
 template unsigned int BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::Add(BGSObjectInstance const &);
 template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Add(BSFixedString const &);
+template struct Emit<BSModelDB::HandleListHead::HandleList * (*)(BSModelDB::HandleListHead::HandleList *, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&), &BSModelDB::HandleListHead::HandleList::AddTo>;
 template unsigned int BSTArray<BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSObjectInstance, BSTArrayHeapAllocator>::AddUninitialized();
@@ -238,3 +247,8 @@ template hclBSWorld * hkRefPtr<hclBSWorld>::val() const;
 template BSBehaviorGraphExtraData * NiAssertCastHelper<BSBehaviorGraphExtraData, NiExtraData>(NiExtraData *);
 template BSClothExtraData * NiAssertCastHelper<BSClothExtraData, NiExtraData>(NiExtraData *);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > && a0) { ::new (p) BSModelDB::HandleListHead::HandleList(static_cast<const BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits> >::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits> > &&>(a0)); }
+#pragma inline_depth()

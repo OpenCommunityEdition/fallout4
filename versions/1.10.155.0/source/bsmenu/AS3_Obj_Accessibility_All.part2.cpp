@@ -1214,23 +1214,6 @@ extern "C" Result_1423bd1d0** fl_accessibility_AccessibilityImplementation_MakeI
 }
 }   // namespace f4m_1423bd1d0
 
-// @f4 0x1423bd240
-// Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityProperties::MakeInstance   as3_obj_accessibility_accessibilityproperties.h:115
-namespace f4m_1423bd250 {
-void *AS3_Traits_Alloc(void *key);
-void *fl_accessibility_AccessibilityProperties_ctor_3(void *parent, void *key);
-
-void **fl_accessibility_AccessibilityProperties_MakeInstance(void **slot, void *key)
-{
-    void *parent = AS3_Traits_Alloc(key);
-    if (parent)
-        *slot = fl_accessibility_AccessibilityProperties_ctor_3(parent, key);
-    else
-        *slot = 0;
-    return slot;
-}
-}   // namespace f4m_1423bd250
-
 // @f4 0x1423bd290
 // Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityImplementation::MakeObject   as3_obj_accessibility_accessibilityimplementation.cpp:99
 namespace f4m_1423bd2a0 {

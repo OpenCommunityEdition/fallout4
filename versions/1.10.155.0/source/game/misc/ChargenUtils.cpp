@@ -1,17 +1,27 @@
+#include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
 #include "game/ai/actor.h"
+#include "game/ai/playercharacter.h"
 #include "game/misc/chargenutils.h"
+#include "game/misc/taskqueueinterface.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/facegen/bsfacegenmanager.h"
+#include "shared/formcomponents/tesactorbasedata.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesraceform.h"
+#include "shared/misc/bgslocalizedstring.h"
 #include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgscharactermorph.h"
 #include "shared/tesforms/character/bgscharactertint.h"
 #include "shared/tesforms/character/bgscharactertintdef.h"
 #include "shared/tesforms/character/bgsheadpart.h"
+#include "shared/tesforms/character/tesactorbase.h"
 #include "shared/tesforms/character/tesnpc.h"
+#include "shared/tesforms/character/tesnpcdef.h"
 #include "shared/tesforms/character/tesrace.h"
 #include "shared/tesforms/gameplay/bgscolorform.h"
 
@@ -30,6 +40,25 @@ bool GetFaceExtraSlotUsesColors(BGSCharacterTint::EntrySlot aSlot) {
 }
 
 }  // namespace
+
+void BGSChargenUtils::ChangeSex(SEX aeSex) {
+    if (aeSex != pTargetNPC->GetSex()) {
+        pTargetNPC->SetFlagBit(1, aeSex == SEX_FEMALE, true);
+        pTargetNPC->ClearHeadParts();
+        BSScrapArray<BGSHeadPart *> defaultPartsA;
+        pTargetNPC->GenerateFlattenedHeadPartArray(defaultPartsA);
+        pTargetNPC->CopyHeadPartsFrom(defaultPartsA);
+        pTargetNPC->ReplaceInvalidFacePresets(false);
+        bNeedsFullUpdate = true;
+        Initialize(0, Mode_Remake);
+        pTargetNPC->AddChange(2048);
+        pTargetNPC->AddChange(16384);
+        if (pTargetNPC->GetChangeFlags() & 0x1000000)
+            pTargetNPC->RemoveChange(0x1000000);
+        else
+            pTargetNPC->AddChange(0x1000000);
+    }
+}
 
 void BGSChargenUtils::RandomizeAll() {
     RandomizeHead();
@@ -101,6 +130,28 @@ void BGSChargenUtils::SetComplexion(unsigned int auiIndex) {
         pTargetNPC->SetFaceDetails((*pComplexionsA)[auiIndex]);
         pTargetNPC->AddChange(2048);
         bNeedsFaceUpdate = true;
+    }
+}
+
+void BGSChargenUtils::SetHeadPart(BGSHeadPart::HeadPartType aeType, unsigned int auiIndex) {
+    BGSHeadPart *poldPart = pTargetNPC->GetHeadPart(aeType);
+    if (poldPart)
+        pTargetNPC->RemoveHeadPart(poldPart, true);
+    BGSHeadPart *pnewPart = auiIndex < HeadPartsA[aeType].QSize() ? (&HeadPartsA[aeType].GetFirst())[auiIndex] : 0;
+    if (!pnewPart) {
+        TESRace *race = pTargetNPC->GetRace();
+        pnewPart = race->GetDefaultHeadPart(pTargetNPC->GetSex(), aeType);
+    }
+    if (pnewPart)
+        pTargetNPC->AddHeadPart(pnewPart, true, false, true);
+    if (poldPart != pnewPart) {
+        pTargetNPC->AddChange(2048);
+        if (aeType == BGSHeadPart::HeadPartEyes) {
+            TaskQueueInterface *manager = TaskQueueInterface::GetInstance();
+            manager->QueueReplaceHeadPart(rTargetActor.GetActorHandle(), poldPart, pnewPart);
+        } else {
+            bNeedsFullUpdate = true;
+        }
     }
 }
 
@@ -198,6 +249,18 @@ unsigned int BGSChargenUtils::GetFacePartCustomizationEntryCount(unsigned int au
     return 0;
 }
 
+const char *BGSChargenUtils::GetFacePartCustomizationEntryName(unsigned int auiGroupIndex, unsigned int auiEntryIndex) const {
+    if (auiGroupIndex < FacePartCustomizationGroupEntriesA.QSize()) {
+        BSTArray<const BGSCharacterTint::Template::Entry *> *parray = (&FacePartCustomizationGroupEntriesA.GetFirst())[auiGroupIndex];
+        if (auiEntryIndex < parray->QSize()) {
+            const BGSCharacterTint::Template::Entry *pentry = (&parray->GetFirst())[auiEntryIndex];
+            if (pentry)
+                return pentry->QName();
+        }
+    }
+    return 0;
+}
+
 BGSCharacterTint::EntrySlot BGSChargenUtils::GetFacePartCustomizationEntrySlot(unsigned int auiGroupIndex,
                                                                                unsigned int auiEntryIndex) const {
     if (auiGroupIndex < FacePartCustomizationGroupEntriesA.QSize() &&
@@ -207,13 +270,64 @@ BGSCharacterTint::EntrySlot BGSChargenUtils::GetFacePartCustomizationEntrySlot(u
     return BGSCharacterTint::Slot_Count;
 }
 
+void BGSChargenUtils::ClearFaceExtras() {
+    for (BSTArray<const BGSCharacterTint::Template::Entry *> *a : FaceExtraEntriesA) {
+        for (const BGSCharacterTint::Template::Entry *ptemplate : *a) {
+            pTargetNPC->SetTintingData(ptemplate->QID(), 0.0f, 0xFFFFFFFF);
+            if (pPlayer->GetNPC() == pTargetNPC)
+                pPlayer->SetTintingData(ptemplate->QID(), 0.0f, 0xFFFFFFFF);
+        }
+    }
+    pTargetNPC->AddChange(2048);
+    bNeedsCustomizationUpdate = true;
+}
+
+void BGSChargenUtils::RemoveTemporaryFaceExtra(unsigned int aCurrentGroupIndex) {
+    if (aCurrentGroupIndex < FaceExtraEntriesA.QSize() && (&FaceExtraEntriesA.GetFirst())[aCurrentGroupIndex]) {
+        BSTArray<const BGSCharacterTint::Template::Entry *> *pgroup = (&FaceExtraEntriesA.GetFirst())[aCurrentGroupIndex];
+        if (uiTempFaceExtra < pgroup->QSize()) {
+            const BGSCharacterTint::Template::Entry *ptempTemplate = (&pgroup->GetFirst())[uiTempFaceExtra];
+            pTargetNPC->SetTintingData(ptempTemplate->QID(), 0.0f, -1);
+            if (pPlayer->GetNPC() == pTargetNPC)
+                pPlayer->SetTintingData(ptempTemplate->QID(), 0.0f, -1);
+            pTargetNPC->AddChange(2048);
+            bNeedsCustomizationUpdate = true;
+            uiTempFaceExtra = 0xFFFFFFFF;
+            return;
+        }
+        uiTempFaceExtra = 0xFFFFFFFF;
+        return;
+    }
+    uiTempFaceExtra = 0xFFFFFFFF;
+}
+
 unsigned int BGSChargenUtils::GetFaceExtraGroupCount() const {
     return FaceExtraEntriesA.QSize();
+}
+
+const char *BGSChargenUtils::GetFaceExtraGroupName(unsigned int aGroupIndex) const {
+    if (aGroupIndex < FaceExtraGroupsA.QSize()) {
+        const BGSCharacterTint::Template::Group *item = (&FaceExtraGroupsA.GetFirst())[aGroupIndex];
+        return item->QName();
+    }
+    return 0;
 }
 
 unsigned int BGSChargenUtils::GetFaceExtraCount(unsigned int aGroupIndex) const {
     if (aGroupIndex < FaceExtraGroupsA.QSize())
         return FaceExtraEntriesA[aGroupIndex]->QSize();
+    return 0;
+}
+
+const char *BGSChargenUtils::GetFaceExtraName(unsigned int aGroupIndex, unsigned int aEntryIndex) const {
+    if (aGroupIndex < FaceExtraEntriesA.QSize()) {
+        BSTArray<const BGSCharacterTint::Template::Entry *> *pgroup = (&FaceExtraEntriesA.GetFirst())[aGroupIndex];
+        if (pgroup && aEntryIndex < pgroup->QSize()) {
+            const BGSCharacterTint::Template::Entry *ptemplate = (&pgroup->GetFirst())[aEntryIndex];
+            if (ptemplate)
+                return ptemplate->QName();
+        }
+    }
     return 0;
 }
 

@@ -2,12 +2,18 @@
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) IMovementState;
 class __declspec(dllexport) LoadedReferenceMap;
+class __declspec(dllexport) PlayerRegionState;
 class __declspec(dllexport) TESHitEvent;
 namespace BSConnectPoint { class __declspec(dllexport) ChildOrigin; }
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) InventoryUpdateData;
 
 #include <limits>
+#include <new>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
@@ -19,23 +25,44 @@ class __declspec(dllexport) InventoryUpdateData;
 #include "bscore/bstsingleton.h"
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputdevicemanager.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bsconnectpoint.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/queuedfiles.h"
+#include "bsmain/setting.h"
 #include "bspathfinding/imovementstate.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bstsmartpointer.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/explosion.h"
 #include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
+#include "game/ai/playerregionstate.h"
 #include "game/ai/powerarmor.h"
 #include "game/ai/powerarmor.local.h"
 #include "game/interface/uimessagedata.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/extradatalist.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/formcomponents/tesleveledlist.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
+#include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/objects/bgsmod_object.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 #include "shared/tesforms/objects/tesobject.h"
@@ -140,3 +167,9 @@ template BSTArrayIterator<TESObjectARMO *> BSTArray<TESObjectARMO *, BSScrapArra
 template BSTArrayIterator<BSTTuple<TESObjectARMO *, unsigned int>> BSTArray<BSTTuple<TESObjectARMO *, unsigned int>, BSScrapArrayAllocator>::end();
 template BSTArrayConstIterator<Explosion::ExplodedLimb> BSTArray<Explosion::ExplodedLimb, BSTArrayHeapAllocator>::end() const;
 template struct Emit<unsigned char (*)(), &std::numeric_limits<unsigned char>::max>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, BGSMod::Attachment::Mod * a0, unsigned char a1, bool a2, bool * a3) { ::new (p) BGSInventoryItem::ModifyModDataFunctor(a0, a1, a2, a3); }
+void EmitCall2(void *p, float a0) { ::new (p) BGSInventoryItem::SetHealthFunctor(a0); }
+#pragma inline_depth()

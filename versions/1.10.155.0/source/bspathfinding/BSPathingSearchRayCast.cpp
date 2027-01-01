@@ -1,7 +1,12 @@
+#include <float.h>
+#include "bscore/bstarray.h"
+#include "bscore/win32/bscoremath_win32.inl"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
 #include "bspathfinding/bsnavmesh.h"
+#include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/bsnavmeshrender.h"
+#include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/bspathingsearchraycast.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -12,6 +17,31 @@
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 
 BSPathingSearchRayCast::~BSPathingSearchRayCast() {}
+
+void BSPathingSearchRayCast::ComputeBounds(const BSTArray<BSNavmeshEdgeLocation> &aEdges) {
+    BoundsMin = NiPoint3(FLT_MAX, FLT_MAX, FLT_MAX);
+    BoundsMax = NiPoint3(-FLT_MAX, -FLT_MAX, -FLT_MAX);
+    for (unsigned int i = 0; i < aEdges.QSize(); ++i) {
+        float a = aEdges[i].Location.x;
+        BoundsMin.x = BSMIN(a, BoundsMin.x);
+        float fValue = aEdges[i].Location.y;
+        BoundsMin.y = BSMIN(fValue, BoundsMin.y);
+        float aOther = aEdges[i].Location.z;
+        BoundsMin.z = BSMIN(aOther, BoundsMin.z);
+        float aNew = aEdges[i].Location.x;
+        BoundsMax.x = BSMAX(aNew, BoundsMax.x);
+        float aNext = aEdges[i].Location.y;
+        BoundsMax.y = BSMAX(aNext, BoundsMax.y);
+        float aLast = aEdges[i].Location.z;
+        BoundsMax.z = BSMAX(aLast, BoundsMax.z);
+    }
+    BoundsMin.x = BSMIN(GoalLocation.GetLocation().x, BoundsMin.x);
+    BoundsMin.y = BSMIN(GoalLocation.GetLocation().y, BoundsMin.y);
+    BoundsMin.z = BSMIN(GoalLocation.GetLocation().z, BoundsMin.z);
+    BoundsMax.x = BSMAX(GoalLocation.GetLocation().x, BoundsMax.x);
+    BoundsMax.y = BSMAX(GoalLocation.GetLocation().y, BoundsMax.y);
+    BoundsMax.z = BSMAX(GoalLocation.GetLocation().z, BoundsMax.z);
+}
 
 void BSPathingSearchRayCast::UpdateAndAttachDebugGeometry() {
     NiUpdateData kUpdateData;

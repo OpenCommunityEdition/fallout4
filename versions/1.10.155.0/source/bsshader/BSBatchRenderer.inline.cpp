@@ -12,6 +12,7 @@ class __declspec(dllexport) BSDynamicTriShape;
 class __declspec(dllexport) BSMultiStreamInstanceTriShape;
 class __declspec(dllexport) BSLines;
 
+#include <new>
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallindexscattertable.h"
@@ -68,6 +69,7 @@ template unsigned int BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator
 template unsigned int BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::AddUninitialized();
 template struct Emit<void (BSBatchRenderer::PassGroup::*)(BSRenderPass *), &BSBatchRenderer::PassGroup::AddUnsorted>;
+template bool BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::BaseInsert(unsigned int, BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> const &);
 template bool BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::BaseInsert(unsigned int, BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> const &);
 template void BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::Clear(bool);
@@ -84,13 +86,17 @@ template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::Insert(unsigned int, BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> const &);
 template struct Emit<unsigned short (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::QCommandBufferPasses>;
 template struct Emit<float (BSBatchRenderer::GeometryGroup::*)() const, &BSBatchRenderer::GeometryGroup::QDepth>;
+template struct Emit<unsigned int (*)(const BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> &, unsigned int), &BSBatchRenderer::CommandBufferPassesMapAccess::QKeyHash>;
+template struct Emit<unsigned int (*)(const BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> &, unsigned int), &BSBatchRenderer::RenderPassMapAccess::QKeyHash>;
 template struct Emit<unsigned int (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::QNextPassGroup>;
 template struct Emit<unsigned int (BSBatchRenderer::PassGroup::*)() const, &BSBatchRenderer::PassGroup::QPassEnum>;
 template void BSSimpleList<unsigned int>::RemoveAll(void (*)(BSSimpleList<unsigned int> *, void *), void *);
 template struct Emit<void (BSBatchRenderer::GeometryGroup::*)(), &BSBatchRenderer::GeometryGroup::RemoveHead>;
+template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::Resize(BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> const &);
 template void BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>, BSBatchRenderer::RenderPassMapAccess>>::Resize(BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator> const &);
 template struct Emit<void (BSBatchRenderer::PassGroup::*)(unsigned int), &BSBatchRenderer::PassGroup::SetCommandBufferPasses>;
 template struct Emit<void (BSBatchRenderer::GeometryGroup::*)(float), &BSBatchRenderer::GeometryGroup::SetDepth>;
+template struct Emit<void (BSBatchRenderer::GeometryGroup::*)(unsigned int, bool), &BSBatchRenderer::GeometryGroup::SetFlag>;
 template struct Emit<void (BSBatchRenderer::PassGroup::*)(unsigned int), &BSBatchRenderer::PassGroup::SetNextPassGroup>;
 template struct Emit<void (BSBatchRenderer::PassGroup::*)(unsigned int), &BSBatchRenderer::PassGroup::SetPassEnum>;
 template BSTArrayIterator<BSBatchRenderer::CommandBufferPassesDataEntry> BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::begin();
@@ -98,6 +104,10 @@ template BSTArrayIterator<BSBatchRenderer::PassGroup> BSTArray<BSBatchRenderer::
 template BSTArrayIterator<BSBatchRenderer::CommandBufferPassesDataEntry> BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSBatchRenderer::PassGroup> BSTArray<BSBatchRenderer::PassGroup, BSTArrayHeapAllocator>::end();
 
-#ifdef BETAVERSION
-template bool BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator>, BSBatchRenderer::CommandBufferPassesMapAccess>>::BaseInsert(unsigned int, BSTArray<BSBatchRenderer::CommandBufferPassesDataEntry, BSTArrayHeapAllocator> const &);
-#endif
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0) { ::new (p) BSBatchRenderer::GeometryGroup(a0); }
+void EmitCall2(void *p) { ::new (p) BSBatchRenderer::PassGroup(); }
+void EmitCall3(void *p) { ::new (p) BSBatchRenderer::SimpleListCache(); }
+void EmitCall4(BSBatchRenderer::PassGroup *p) { p->BSBatchRenderer::PassGroup::~PassGroup(); }
+#pragma inline_depth()

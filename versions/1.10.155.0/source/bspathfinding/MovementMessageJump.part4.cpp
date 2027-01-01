@@ -129,46 +129,6 @@ void MovementMessageJump_Read(Owner* self, Target* target)
 }
 }   // namespace f4m_142538ba0
 
-// @f4 0x142538c00
-// MovementMessageJump::Prepare   movementmessagejump.cpp:107
-namespace f4m_142538c10 {
-// The object reached through the message's path data; its second virtual
-// returns the current float value.  src: reasoned name
-struct IMovementValue {
-    virtual void Unused0();
-    virtual float GetValue();        // slot 1, offset 0x08
-};
-
-// The holder at message+0x20, with the value source at +0x100.
-// src: reasoned name
-struct MovementPathData {
-    unsigned char pad00[0x100];
-    IMovementValue* source;          // 0x100
-};
-
-// The message object this virtual is called on.  src: reasoned name
-struct MovementMessageJumpData {
-    unsigned char pad00[0x20];
-    MovementPathData* pathData;      // 0x20
-    void* field28;                   // 0x28
-    void* actor;                     // 0x30
-};
-
-extern "C" float IMovementState_DenormalizeSpeed(void* apActor, float aValue);
-
-// Returns the jump's current value through the result pointer.
-// src: reasoned name (MovementMessageJump virtual, vtable slot 10)
-bool MovementMessageJump_Prepare(void* self, MovementMessageJumpData* msg, float* result)
-{
-    (void)self;
-
-    IMovementValue* valueSource = *(IMovementValue**)((char*)msg->pathData + 0x100);
-    float value = valueSource->GetValue();
-    *result = IMovementState_DenormalizeSpeed(msg->actor, value);
-    return true;
-}
-}   // namespace f4m_142538c10
-
 // @f4 0x142539130
 // BSTDerivedCreator<MovementMessageJump,MovementMessage>::Create   bstcreatefactory.h:110
 namespace f4m_142539140 {

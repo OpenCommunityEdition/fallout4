@@ -26,6 +26,22 @@ void mem_Cell_EnableFastTravel(BSScript::IVirtualMachine *apVM, unsigned int aui
     apSelf->SetCantTravelFrom(!arg1);
 }
 
+TESNPC *mem_Cell_GetActorOwner(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESObjectCELL *apSelf) {
+    TESNPC *pretVal = 0;
+    TESForm *powner = apSelf->GetOwner();
+    if (powner && powner->IsActorBase())
+        pretVal = static_cast<TESNPC *>(powner);
+    return pretVal;
+}
+
+TESFaction *mem_Cell_GetFactionOwner(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESObjectCELL *apSelf) {
+    TESFaction *pretVal = 0;
+    TESForm *powner = apSelf->GetOwner();
+    if (powner && powner->GetFormTypeAsChar() == FACT_ID)
+        pretVal = static_cast<TESFaction *>(powner);
+    return pretVal;
+}
+
 bool mem_Cell_IsLoaded(BSScript::IVirtualMachine *apVM, unsigned int auiStackID, TESObjectCELL *apSelf) {
     return tes->IsCellLoaded(apSelf, false);
 }

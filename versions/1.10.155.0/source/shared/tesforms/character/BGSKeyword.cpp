@@ -3,6 +3,14 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesfullname.h"
 #include "shared/tesforms/character/bgskeyword.h"
+#ifdef BETAVERSION
+#include "sdk/jsoncpp/include/json/json.h"
+#include "shared/tesforms/character/bgskeyword.local.h"
+
+namespace TESFormJSON { void ApplyValues(TESForm *, const Json::Value &); }
+namespace TESFormJSON { void CollectValues(const TESForm *, Json::Value &); }
+namespace TESFormJSON { void CollectMetaData(Json::Value &); }
+#endif
 
 BGSKeyword::~BGSKeyword() {
     BGSKeyword::ClearData();
@@ -25,3 +33,41 @@ BGSKeyword *BGSKeyword::GetTypedKeywordByIndex(BGSKeyword::KeywordType aeType, u
 bool BGSKeyword::IsType(BGSKeyword::KeywordType aeType) const {
     return GetIndexForTypedKeyword(this, aeType) != 0xFFFF;
 }
+
+namespace {
+
+#ifdef BETAVERSION
+void BGSKeywordSerializer::DoApplyValues(BGSKeyword *apKeyword, const Json::Value &arRoot) {
+    TESFormJSON::ApplyValues(apKeyword, arRoot);
+}
+
+void BGSKeywordSerializer::DoCollectValues(const BGSKeyword *apKeyword, Json::Value &arRoot) {
+    TESFormJSON::CollectValues(apKeyword, arRoot);
+}
+
+void BGSKeywordSerializer::CollectMetaData(Json::Value &arRoot) {
+    Json::Value kValue(Json::nullValue);
+    TESFormJSON::CollectMetaData(arRoot);
+}
+#endif
+
+}  // namespace
+
+namespace BGSKeywordJSON {
+
+#ifdef BETAVERSION
+void ApplyValues(BGSKeyword *apKeyword, const Json::Value &arRoot) {
+    TESFormJSON::ApplyValues(apKeyword, arRoot);
+}
+
+void CollectValues(const BGSKeyword *apKeyword, Json::Value &arRoot) {
+    TESFormJSON::CollectValues(apKeyword, arRoot);
+}
+
+void BGSKeyword_MetaData(Json::Value &arRoot) {
+    Json::Value kValue(Json::nullValue);
+    TESFormJSON::CollectMetaData(arRoot);
+}
+#endif
+
+}  // namespace BGSKeywordJSON

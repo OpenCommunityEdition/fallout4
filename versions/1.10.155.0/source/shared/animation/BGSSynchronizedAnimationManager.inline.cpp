@@ -3,6 +3,7 @@
 class __declspec(dllexport) ISynchronizedAnimationSingleton;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) ActorState;
+class __declspec(dllexport) PlayerCamera;
 class __declspec(dllexport) TESRace;
 class __declspec(dllexport) BoundAnimationData;
 class __declspec(dllexport) VATS;
@@ -53,6 +54,7 @@ class __declspec(dllexport) BSTransformDeltaEvent;
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
 #include "game/ai/aiprocess.h"
+#include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/vats.h"
 #include "game/ai/playercharacter.h"
 #include "havok/source/animation/animation/playback/control/default/hkadefaultanimationcontrol.h"

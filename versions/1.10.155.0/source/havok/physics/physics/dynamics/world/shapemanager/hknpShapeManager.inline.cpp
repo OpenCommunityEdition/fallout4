@@ -58,3 +58,8 @@ template void hkArrayBase<hknpShapeManager::MutableShapeInfo *>::popBack(int);
 template void hkArray<hknpShapeManager::MutableShapeInfo *, hkContainerHeapAllocator>::pushBack(hknpShapeManager::MutableShapeInfo *const &);
 template void hkArrayBase<hknpShapeManager::MutableShapeInfo *>::removeAt(int);
 template void hkArrayBase<hknpBodyId>::removeAt(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkSignal0::Slot *p) { p->hkSignal0::Slot::~Slot(); }
+#pragma inline_depth()

@@ -23,6 +23,10 @@ SettingT<INISettingCollection> fVATSRotationSpring("fVATSRotationSpring:VATS", 1
 SettingT<INISettingCollection> fVATSLookAtPositionSpring("fVATSLookAtPositionSpring:VATS", 10.0f);
 SettingT<INISettingCollection> fVATSLookAtExtentSpring("fVATSLookAtExtentSpring:VATS", 10.0f);
 
+void VATSCamera::ModFuncStateCopy::Execute(StateOutput &arOutput, const StateOutput &arInput) {
+    arOutput = arInput;
+}
+
 namespace VATSCamera {
 
 ModFuncLookAtRefr::Data::Data(const NiPointer<TESObjectREFR> &arspTarget, BSSpring::SpringState<NiPoint3> &arPositionSpring,
@@ -71,6 +75,10 @@ void VATSCamera::BaseState::PostUpdate() {
 }
 
 void VATSCamera::BaseState::Deactivate() {
+}
+
+void VATSCamera::StationaryCameraState::Activate(const StateOutput &arStateData) {
+    StateData = arStateData;
 }
 
 VATSCamera::LookAtCameraState::Data::~Data() {

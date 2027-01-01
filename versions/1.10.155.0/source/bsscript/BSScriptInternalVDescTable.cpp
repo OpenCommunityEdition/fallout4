@@ -1,11 +1,16 @@
+#include "bscore/bsassert.h"
 #include "bscore/memorymanager.h"
 #include "bscore/scrapheap.h"
 #include "bsscript/bsscriptinternalvdesctable.h"
 
+#undef BS_FILE
+#define BS_FILE "BSScriptInternalVDescTable.cpp"
+
 namespace BSScript { namespace Internal { namespace {
 
 unsigned short CheckedConvert32(unsigned int auiValue) {
-    return auiValue;
+    BSASSERT(31, auiValue <= 0xFFFF, "Value out of 16-bit range");
+    return static_cast<unsigned short>(auiValue);
 }
 
 }}}  // namespace BSScript::Internal

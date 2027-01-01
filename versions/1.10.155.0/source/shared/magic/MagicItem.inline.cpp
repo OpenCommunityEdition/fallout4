@@ -11,8 +11,10 @@ class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) EffectItem;
 class __declspec(dllexport) EffectSetting;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsmallarray.h"
@@ -21,6 +23,7 @@ class __declspec(dllexport) EffectSetting;
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/iomanager.h"
 #include "bsmain/iomanagerdef.h"
+#include "bsmain/nibslodnodeenums.h"
 #include "bsmain/queuedfiles.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
@@ -87,6 +90,9 @@ template QueuedFile * BSTSmartPointerGamebryoRefCount<QueuedFile>::Acquire(Queue
 template AnimationSystemUtils::TESModelAndAnimationHandles * BSTSmartPointerGamebryoRefCount<AnimationSystemUtils::TESModelAndAnimationHandles>::Acquire(AnimationSystemUtils::TESModelAndAnimationHandles *);
 template unsigned int BSTArray<EffectItem *, BSTArrayHeapAllocator>::Add(EffectItem *const &);
 template unsigned int BSTArray<EffectItem *, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<int (*)(volatile int &), &BSAtomicDecrement>;
+template struct Emit<int (*)(volatile int &), &BSAtomicIncrement>;
+template struct Emit<int (*)(int, int), &BSMAX>;
 template void BSTArray<EffectItem *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::HandleEntry, BSTSmallArrayHeapAllocator<48>>::Clear(bool);
 template void BSTSmallArrayHeapAllocator<48>::Deallocate();
@@ -98,6 +104,7 @@ template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::DoRegisterPostFlush();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::ForceLoad();
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::GenerateKey();
+template struct Emit<QueuedFile * (*)(const BSTSmartPointer<QueuedFile, BSTSmartPointerGamebryoRefCount> &), &GetPtr>;
 template void BSTArray<EffectItem *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::OnErrorImpl(BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>, BSResource::EntryDBTraits<BSModelDB::DBTraits, BSResource::EntryDB<BSModelDB::DBTraits>>::CArgs>, BSResource::EntryDB<BSModelDB::DBTraits>> const &, BSFixedString const &, BSResource::ErrorCode);
 template void * BSTSmallArrayHeapAllocator<48>::QBuffer();
@@ -112,3 +119,8 @@ template BSTArrayConstIterator<EffectItem *> BSTArray<EffectItem *, BSTArrayHeap
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>, 2>::DoGetBusyHandleCount();
 template unsigned int BSTSmallArrayHeapAllocator<48>::QAllocSize() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, ENUM_LOD_MULT a0, bool a1, bool a2, unsigned int a3, bool a4, bool a5, bool a6, bool a7) { ::new (p) BSModelDB::DBTraits::ArgsType(a0, a1, a2, a3, a4, a5, a6, a7); }
+#pragma inline_depth()

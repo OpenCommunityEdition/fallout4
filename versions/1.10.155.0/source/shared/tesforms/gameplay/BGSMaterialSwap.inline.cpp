@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSMaterialSwap.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -109,3 +110,8 @@ template void BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTS
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BGSMaterialSwap::Entry, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSMaterialSwap::Entry(); }
+#pragma inline_depth()

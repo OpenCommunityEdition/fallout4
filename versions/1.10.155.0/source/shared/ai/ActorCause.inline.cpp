@@ -17,6 +17,13 @@ class __declspec(dllexport) ActorCause;
 #include "bsresource/bsresourcestreamer.h"
 #include "shared/ai/actorcause.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<ActorCause *, BSTArrayHeapAllocator>::ConstructItems<ActorCause *const &>(unsigned int, unsigned int, ActorCause *const &);
 template unsigned int Find<ActorCause *, ArrayEqualFunctor<ActorCause *, ActorCause *>, BSTArrayHeapAllocator, ActorCause *>(BSTArray<ActorCause *, BSTArrayHeapAllocator> const &, ActorCause *const &, unsigned int, ArrayEqualFunctor<ActorCause *, ActorCause *> const &);
 template unsigned int Find<ActorCause *, BSTArrayHeapAllocator, ActorCause *>(BSTArray<ActorCause *, BSTArrayHeapAllocator> const &, ActorCause *const &);
@@ -37,6 +44,8 @@ template BSTArrayIterator<ActorCause *> & BSTArrayIterator<ActorCause *>::operat
 template bool ArrayEqualFunctor<ActorCause *, ActorCause *>::operator()(ActorCause *const &, ActorCause *const &) const;
 template unsigned int BSTArray<ActorCause *, BSTArrayHeapAllocator>::Add(ActorCause *const &);
 template unsigned int BSTArray<ActorCause *, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<int (*)(int *, int), &BSAtomicAdd>;
+template struct Emit<int (*)(int *, int, int), &BSAtomicCompareExchange>;
 template void BSTArray<ActorCause *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<ActorCause *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template unsigned int BSTArray<ActorCause *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<ActorCause *>);

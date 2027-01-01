@@ -836,41 +836,6 @@ void AnimationSystemUtils_GetMotionStateFunctor_op_call(TestFunctor700* functor,
 }
 }   // namespace f4m_140802700
 
-// @f4 0x1408029e0
-// AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D   animationsystemutils.cpp:1207
-namespace f4m_1408029f0 {
-// src: modding community (BSFixedString: one pooled string handle).
-struct PooledStringHandle {
-    void* handle;  // 00
-};
-
-void BSFixedString_op_assign(PooledStringHandle* string, const PooledStringHandle* other);  // BSFixedString's assignment
-
-// src: reasoned name. What the lookup finds: its name at +0x18.
-struct NamedLookupEntry {
-    char unk00[0x18];
-    PooledStringHandle name;  // 18
-};
-
-struct LookupKey;
-extern LookupKey BSBehaviorGraphExtraData_TagS;  // the key looked up
-
-class NameTable;
-NamedLookupEntry* NiObjectNET_GetExtraData(NameTable* table, LookupKey* key);  // finds the entry for the key
-
-// src: reasoned name (the second parameter is unused). Copies the name found for the key into the result; false when
-// there is none.
-bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NameTable* table, void* unused, PooledStringHandle* result)
-{
-    NamedLookupEntry* entry = NiObjectNET_GetExtraData(table, &BSBehaviorGraphExtraData_TagS);
-    if (entry) {
-        BSFixedString_op_assign(result, &entry->name);
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1408029f0
-
 // @f4 0x140802aa0
 // AnimationSystemUtils::QMotionDrivenEvent   animationsystemutils.cpp:1265
 namespace f4m_140802ab0 {

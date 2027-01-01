@@ -12,6 +12,9 @@ SettingT<INISettingCollection> iMaxObstacleBuildPerFrame("iMaxObstacleBuildPerFr
 
 }  // namespace
 
+MovementNavmeshBoundsManager::MovementNavmeshBoundsManager() {
+}
+
 MovementNavmeshBoundsManager::~MovementNavmeshBoundsManager() {}
 
 bool MovementNavmeshBoundsManager::BuildVOsFromNavmeshEdges(BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,

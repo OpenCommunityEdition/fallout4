@@ -552,26 +552,6 @@ void BGSRelationship::InitItemImpl()
 }
 }   // namespace f4m_1405885a0
 
-// @f4 0x1405887a0
-// BGSRelationship::GetRelationshipLevel   bgsrelationship.cpp:352
-namespace f4m_1405887b0 {
-struct Record_1405887b0
-{
-    unsigned __int64 unk00;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-    unsigned __int64 unk28;
-    unsigned __int64 unk30;
-    unsigned int value;
-};
-unsigned int BGSRelationship_GetRelationshipLevel(const Record_1405887b0* record)
-{
-    return record->value & 0x7fffffffu;
-}
-}   // namespace f4m_1405887b0
-
 // @f4 0x1405888a0
 // BGSRelationship::GetFamilyRelationship   bgsrelationship.cpp:418
 namespace f4m_1405888b0 {
@@ -599,70 +579,6 @@ bool FUN_1405888b0_Object::BGSRelationship_GetFamilyRelationship() const
 }
 }   // namespace f4m_1405888b0
 
-// @f4 0x1405888c0
-// BGSRelationship::NumericValueToRelationship   bgsrelationship.cpp:508
-namespace f4m_1405888d0 {
-extern uint32_t BGSRelationship_iNumericValueForRelationShip[];
-
-uint32_t BGSRelationship_NumericValueToRelationship(uint32_t value)
-{
-    bool found = false;
-    uint32_t result = 4;
-    const uint32_t* current = BGSRelationship_iNumericValueForRelationShip;
-    uint32_t index = 0;
-
-    do
-    {
-        if (found)
-            break;
-        if (*current == value)
-        {
-            result = index;
-            found = true;
-        }
-        ++index;
-        ++current;
-    } while (index < 9);
-
-    return result;
-}
-}   // namespace f4m_1405888d0
-
-// @f4 0x140588c10
-// BGSRelationship::GetRelationshipLevel   bgsrelationship.cpp:595
-namespace f4m_140588c20 {
-// The rank of the relationship between two NPCs (its packed data without the top bit), or 4 when they have none.
-// Written after the matched Skyrim SE source of the same function (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-class TESNPC;
-
-// src: RTTI (BGSRelationship), members after CommonLibF4 TESForms.h
-class BGSRelationship
-{
-public:
-    virtual ~BGSRelationship();
-
-    unsigned char unknown008[0x18];
-    TESNPC* npc1;               // 20
-    TESNPC* npc2;               // 28
-    void* assocType;            // 30 (BGSAssociationType)
-    uint32_t packedData;        // 38
-};
-
-BGSRelationship* BGSRelationship_GetRelationship(TESNPC* first, TESNPC* second);
-
-int32_t BGSRelationship_GetRelationshipLevel_2(TESNPC* first, TESNPC* second)
-{
-    BGSRelationship* relationship = BGSRelationship_GetRelationship(first, second);
-    if (relationship)
-        return relationship->packedData & 0x7FFFFFFF;
-    return 4;
-}
-}   // namespace f4m_140588c20
-
 // @f4 0x140588c40
 // BGSRelationship::GetRelationshipLevelValue   bgsrelationship.cpp:610
 namespace f4m_140588c50 {
@@ -683,40 +599,6 @@ extern "C" uint32_t BGSRelationship_GetRelationshipLevelValue()
     return saved;
 }
 }   // namespace f4m_140588c50
-
-// @f4 0x140588c90
-// BGSRelationship::GetRelationshipFavorPointsValue   bgsrelationship.cpp:634
-namespace f4m_140588ca0 {
-// Returns the id (+8) of the table entry selected by the current object's index (+0x38, top bit masked off), or the
-// default entry's (index 4) id when there is no current object. Real name unknown.
-
-struct TableEntry140588ca0
-{
-    void* unk00;
-    uint32_t id;   // 08
-};
-
-struct Current140588ca0
-{
-    char unk00[0x38];
-    uint32_t index;   // 38 (top bit is a flag)
-};
-
-extern TableEntry140588ca0* FavorPointsValue[];
-Current140588ca0* BGSRelationship_GetRelationship();
-
-uint32_t BGSRelationship_GetRelationshipFavorPointsValue()
-{
-    TableEntry140588ca0* fallback = FavorPointsValue[4];
-    uint32_t fallbackID = fallback ? fallback->id : 0;
-    Current140588ca0* current = BGSRelationship_GetRelationship();
-    if (current) {
-        TableEntry140588ca0* entry = FavorPointsValue[current->index & 0x7fffffff];
-        return entry ? entry->id : 0;
-    }
-    return fallbackID;
-}
-}   // namespace f4m_140588ca0
 
 // @f4 0x140588d40
 // BGSRelationship::SaveGame   bgsrelationship.cpp:660

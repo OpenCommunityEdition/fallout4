@@ -227,6 +227,10 @@ void TESPackage::SetIsCreated(bool abVal) {
     }
 }
 
+bool TESPackage::GetLoadIntoFurniture() const {
+    return (PackData.iPackFlags & 0x1000) ? false : true;
+}
+
 void TESPackage::SetLoadIntoFurniture(bool abVal) {
     if (abVal)
         PackData.iPackFlags &= ~0x1000;

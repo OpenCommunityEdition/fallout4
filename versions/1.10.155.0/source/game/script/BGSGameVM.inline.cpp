@@ -24,6 +24,7 @@ namespace GameScript { class __declspec(dllexport) DelayFunctor; }
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -133,6 +134,7 @@ template GameScript::TimerEventHandler * BSTSingletonSDMOpStaticBuffer<GameScrip
 template std::function<bool (BSScrapArray<BSScript::Variable> &)> BSCore::CreateThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &), GameScript::SingleSimpleArgument<unsigned int> const &>(GameScript::SingleSimpleArgument<unsigned int> const &);
 template unsigned int Find<BSTEventSink<GameScript::StatsEvent> *, ArrayEqualFunctor<BSTEventSink<GameScript::StatsEvent> *, BSTEventSink<GameScript::StatsEvent> *>, BSTArrayHeapAllocator, BSTEventSink<GameScript::StatsEvent> *>(BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<GameScript::StatsEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<GameScript::StatsEvent> *, BSTEventSink<GameScript::StatsEvent> *> const &);
 template unsigned int Find<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator, BSTEventSink<GameScript::StatsEvent> *>(BSTArray<BSTEventSink<GameScript::StatsEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<GameScript::StatsEvent> *const &);
+template void BSTCommonLLMessageQueue<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::ForEach<ForEachCounter<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>>(ForEachCounter<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> &) const;
 template void ActiveEffectList::ForEach<EffectEventRelayFunctor>(EffectEventRelayFunctor &);
 template void BSTHashMapBase<BSTHashMapTraits<BSFixedString, BSScript::ErrorLogger *, BSTDefaultScatterTable<BSFixedString, BSScript::ErrorLogger *>>>::ForEach<SaveUserLogFunctor>(SaveUserLogFunctor &) const;
 template void MagicTarget::ForEachActiveEffect<EffectEventRelayFunctor>(EffectEventRelayFunctor &);
@@ -296,6 +298,8 @@ template BSTSingletonSDMOpStaticBuffer<GameVM>::BSTSingletonSDMOpStaticBuffer();
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<BSScript::IStore, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTStaticFreeList<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>, 512>::BSTStaticFreeList();
+template ForEachCounter<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::ForEachCounter();
 template std::_Unique_ptr_base<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>, 1>::_Unique_ptr_base(BaseCallbackAdapter *);
 template std::default_delete<BaseCallbackAdapter>::default_delete();
 template std::unique_ptr<BaseCallbackAdapter, std::default_delete<BaseCallbackAdapter>>::unique_ptr();
@@ -437,6 +441,7 @@ template BSTArrayIterator<BSTEventSink<GameScript::StatsEvent> *> & BSTArrayIter
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const & BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::operator++();
 template BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<BSTSmartPointer<BSScript::Object, ::BSTSmartPointerIntrusiveRefCount>, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template bool ArrayEqualFunctor<BSTEventSink<GameScript::StatsEvent> *, BSTEventSink<GameScript::StatsEvent> *>::operator()(BSTEventSink<GameScript::StatsEvent> *const &, BSTEventSink<GameScript::StatsEvent> *const &) const;
+template BSContainer::ForEachResult ForEachCounter<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::operator()(BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount> const &);
 template void std::_Func_class<void, BSFixedString &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSFixedString &) const;
 template bool std::_Func_class<bool, BSScrapArray<BSScript::Variable> &, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil, std::_Nil>::operator()(BSScrapArray<BSScript::Variable> &) const;
 template void std::default_delete<BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry>>::operator()(BSScrapArray<BSScript::Internal::ReadableStringTable::StringEntry> *) const;
@@ -503,6 +508,7 @@ template BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatt
 template BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::ErrorLogger *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template void BSTFreeList<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>>::Init(unsigned int, BSTFreeListElem<BSTSmartPointer<GameScript::DelayFunctor, ::BSTSmartPointerIntrusiveRefCount>> *);
 template void BSTSingletonSDM<GameScript::CombatEventHandler, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<GameScript::CustomEventHandler, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDM<GameScript::DistanceEventHandler, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -681,8 +687,50 @@ template bool ArrayEqualFunctor<BSTEventSink<BSScript::LogEvent> *, BSTEventSink
 template unsigned int BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<BSScript::LogEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTObjectArena<BSScript::Internal::ReadableStringTable::StringTableScrapPage, BSTObjectArenaScrapAlloc, 1>::ClearFront(bool);
+#ifndef BETAVERSION
+template DebugTextPapyrusEventReceiver * BSTSingletonSDMOpStaticBuffer<DebugTextPapyrusEventReceiver>::Create();
+#endif
+#ifndef BETAVERSION
+template PapyrusLogDataStore * BSTSingletonSDMOpStaticBuffer<PapyrusLogDataStore>::Create();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDMOpStaticBuffer<DebugTextPapyrusEventReceiver>::Destroy(DebugTextPapyrusEventReceiver *);
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDMOpStaticBuffer<PapyrusLogDataStore>::Destroy(PapyrusLogDataStore *);
+#endif
 template void BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#ifndef BETAVERSION
+template void BSTSingletonSDM<DebugTextPapyrusEventReceiver, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDM<PapyrusLogDataStore, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDMBase<BSTSDMTraits<DebugTextPapyrusEventReceiver, BSTSingletonSDMOpStaticBuffer<DebugTextPapyrusEventReceiver>>>::InitSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDMBase<BSTSDMTraits<PapyrusLogDataStore, BSTSingletonSDMOpStaticBuffer<PapyrusLogDataStore>>>::InitSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDM<DebugTextPapyrusEventReceiver, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDM<PapyrusLogDataStore, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDMBase<BSTSDMTraits<DebugTextPapyrusEventReceiver, BSTSingletonSDMOpStaticBuffer<DebugTextPapyrusEventReceiver>>>::KillSDM();
+#endif
+#ifndef BETAVERSION
+template void BSTSingletonSDMBase<BSTSDMTraits<PapyrusLogDataStore, BSTSingletonSDMOpStaticBuffer<PapyrusLogDataStore>>>::KillSDM();
+#endif
 template void BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+#ifndef BETAVERSION
+template void * BSTSingletonSDMOpStaticBuffer<DebugTextPapyrusEventReceiver>::QBuffer();
+#endif
+#ifndef BETAVERSION
+template void * BSTSingletonSDMOpStaticBuffer<PapyrusLogDataStore>::QBuffer();
+#endif
 template void BSTEventSource<BSScript::LogEvent>::RegisterSink(BSTEventSink<BSScript::LogEvent> *);
 template void BSTArray<BSTEventSink<BSScript::LogEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 #endif

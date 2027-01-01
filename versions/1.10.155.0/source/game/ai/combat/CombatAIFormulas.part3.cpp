@@ -73,32 +73,3 @@ float CombatAIFormulas::CalcGroupOffensiveMult(const Actor* apActor)
     return fMult;
 }
 }   // namespace f4m_14123b8e0
-
-// @f4 0x14123bb60
-// <lambda_b234320dd108571be0a9083bc9c196d4>::operator()   combatmathutilities.h:346
-namespace f4m_14123bb70 {
-// A comparer whose test is whether a 16-bit key equals the value it is given.
-struct KeyComparer
-{
-	bool lambda_b234320d_op_call(const unsigned short& a_key, unsigned short a_value) const;
-};
-
-bool KeyComparer::lambda_b234320d_op_call(const unsigned short& a_key, unsigned short a_value) const
-{
-	return a_key == a_value;
-}
-}   // namespace f4m_14123bb70
-
-// @f4 0x14123bb70
-// <lambda_b234320dd108571be0a9083bc9c196d4>::<helper_func_cdecl>   combatmathutilities.h:346
-namespace f4m_14123bb80 {
-struct UnkObject_14123bb80 {
-    uint16_t unk00;
-};
-
-// Compares the object's 16-bit value with a candidate.
-bool lambda_b234320d(UnkObject_14123bb80* obj, uint16_t candidate)
-{
-    return obj->unk00 == candidate;
-}
-}   // namespace f4m_14123bb80

@@ -78,7 +78,6 @@
 "?atexit_f@f4m_142b14a10@@YAHP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142b14a40@@YAHP6AXXZ@Z": "atexit",
 "?atexit_f@f4m_142b14a70@@YAHP6AXXZ@Z": "atexit",
-"?bhkQuadOrientationController_IsContactPointTooHighImpl@f4m_141e16e70@@YA_NPEAUObject@1@PEAUOther@1@MMHPEA_N@Z": "?IsContactPointTooHighImpl@bhkQuadOrientationController@@EEAA_NAEAVbhkCharacterController@@MMHAEA_N@Z",
 "?destroy_StabilityBackC@f4m_142b149e0@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'StabilityBackC''",
 "?destroy_StabilityBackC@f4m_142c00a20@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'StabilityBackC''",
 "?destroy_StabilityFrontC@f4m_142b14a10@@YAXXZ": "`anonymous namespace'::`dynamic atexit destructor for 'StabilityFrontC''",

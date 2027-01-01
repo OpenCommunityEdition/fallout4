@@ -58,6 +58,13 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -215,3 +222,5 @@ template void hkArray<hknpMotionId, hkContainerTempAllocator>::setSize(int);
 template hkpConstraintData * hkRefPtr<hkpConstraintData>::val() const;
 template hkBool hkLocalArray<int>::wasReallocated() const;
 template hkBool hkLocalArray<hkHandle<unsigned int, 2147483647, hknpConstraintIdDiscriminant>>::wasReallocated() const;
+
+template struct Emit<void (hknpWorld::*)(hknpBodyId, hknpBodyCinfo &) const, &hknpWorld::getBodyCinfo>;

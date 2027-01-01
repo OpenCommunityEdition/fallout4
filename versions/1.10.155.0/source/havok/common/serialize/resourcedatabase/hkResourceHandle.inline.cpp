@@ -10,6 +10,7 @@ class __declspec(dllexport) hkMemoryResourceHandle;
 class __declspec(dllexport) hkContainerResourceMap;
 class __declspec(dllexport) hkClassMember;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -140,3 +141,9 @@ template void hkArrayBase<hkRefPtr<hkMemoryResourceHandle>>::removeAtAndCopy(int
 template hkResult hkArray<hkResourceHandle::Link, hkContainerHeapAllocator>::reserve(int);
 template hkMemoryResourceContainer * hkRefPtr<hkMemoryResourceContainer>::val() const;
 template hkMemoryResourceHandle * hkRefPtr<hkMemoryResourceHandle>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkMemoryResourceHandle::ExternalLink(); }
+void EmitCall2(void *p) { ::new (p) hkResourceHandle::Link(); }
+#pragma inline_depth()

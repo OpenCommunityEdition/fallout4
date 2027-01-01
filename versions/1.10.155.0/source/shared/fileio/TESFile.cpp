@@ -1,8 +1,13 @@
 #include <string.h>
 #include <windows.h>
+#include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
+#include "bscore/newoverloads.inl"
 #include "bscore/scrapheap.h"
 #include "bscore/win32/bsstring_win32.h"
 #include "bsmain/xinisetting.h"
@@ -10,6 +15,9 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#include "gamebryo/corelibs/nimain/nitcollection.h"
+#include "gamebryo/corelibs/nimain/nitdefaultallocator.h"
 #include "gamebryo/corelibs/nimain/nitmap.h"
 #include "gamebryo/corelibs/nimain/nitmapbase.h"
 #include "gamebryo/corelibs/nisystem/nifile.h"
@@ -17,6 +25,7 @@
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
+#include "shared/tesforms/world/tesobjectcell.h"
 
 extern FORM_ENUM_STRING formEnumString[159];
 
@@ -50,6 +59,44 @@ void TESFile::GetLastWriteTime(_SYSTEMTIME *ptime) const {
     _FILETIME local;
     FileTimeToLocalFileTime(&m_FileInfo.ModifyTime, &local);
     FileTimeToSystemTime(&local, ptime);
+}
+
+bool TESFile::SetDependenciesChecked() {
+    bool bok = true;
+    LoadTESInfo(0);
+    GenIndexTable(TESDataHandler::QInstance().GetFileList(), bok);
+    float fVersion = 1.0f;
+    if (fileHeaderInfo.fVersion <= fVersion) {
+        unsigned int uicount = 0;
+        unsigned int uiindex = iMasterCount;
+        while (uicount < uiindex && bok) {
+            ++uicount;
+            TESFile *psearch = GetIndexFile(uicount);
+            bok = false;
+            if (psearch && psearch->fileHeaderInfo.fVersion <= fVersion) {
+                if (!psearch->GetChecked()) {
+                    psearch->m_Flags |= 4;
+                    bok = psearch->SetDependenciesChecked();
+                } else {
+                    bok = true;
+                    continue;
+                }
+            }
+            if (!bok) {
+                BSSimpleList<char *> *pList = GetMasterList();
+                if (pList->GetItem()) {
+                    for (unsigned int count = 1; count < uicount; ++count) {
+                        pList = pList->GetNext();
+                        if (!pList)
+                            break;
+                    }
+                }
+            }
+        }
+    } else {
+        m_Flags &= ~0xC;
+    }
+    return bok;
 }
 
 TESFile *TESFile::GetIndexFile(unsigned int index) {
@@ -94,6 +141,32 @@ unsigned int TESFile::GetFileIndex(TESFile *pFile) {
 
 void TESFile::ClearMasters() {
     ClearMasterLists();
+}
+
+bool TESFile::AddMasters(BSSimpleList<TESFile *> *apFileList) {
+    AutoMemContext tempMemContext(MC_GAME_MASTERFILE, false, __FILE__, __LINE__);
+    bool bchanged = false;
+    for (BSSimpleList<TESFile *> *plist = apFileList; plist; plist = plist->GetNext()) {
+        if (plist->IsEmpty())
+            break;
+        TESFile *pmaster = plist->GetItem();
+        if (pmaster->m_Flags & 1 && pmaster != this) {
+            BSSimpleList<char *> *pnamelist = GetMasterList();
+            bool bFound = false;
+            while (pnamelist && (pnamelist->GetNext() || pnamelist->GetItem())) {
+                if (!BSstricmp(pnamelist->GetItem(), pmaster->m_Filename)) {
+                    bFound = true;
+                    break;
+                }
+                pnamelist = pnamelist->GetNext();
+            }
+            if (!bFound) {
+                AddMaster(pmaster->GetFilename());
+                bchanged = true;
+            }
+        }
+    }
+    return bchanged;
 }
 
 bool TESFile::DependsOnMaster(const char *apMasterName) {
@@ -202,6 +275,24 @@ bool TESFile::SetFilename(char *newfilename) {
         return true;
     }
     return false;
+}
+
+void TESFile::TESRewind(bool getform) {
+    if (m_pFile)
+        m_pFile->Seek(0, NiFile::ms_iSeekSet);
+    m_fileoffset = 0;
+    m_formoffset = 0;
+    m_chunkoffset = 0;
+    ourMemset(&m_currentform, 0, 24);
+    if (getform) {
+        if (!m_currentform.form) {
+            if (!ReadFormHeader())
+                return;
+            ClearCurrentChunk();
+            ReadChunkHeader();
+        }
+        TESForm::GetFormTypeFromFormString(m_currentform.form);
+    }
 }
 
 unsigned int TESFile::GetOffsetChunk() {
@@ -368,6 +459,18 @@ void TESFile::FreeDecompressedBuffer() {
     }
 }
 
+void TESFile::ClearThreadSafeFiles() {
+    AutoMemContext tempMemContext44(MC_GAME_MASTERFILE, true, __FILE__, __LINE__);
+
+    if (ThreadSafeFileMap.QSize() > 0) {
+        auto clearFn = [](unsigned int, TESFile *apFile) -> BSContainer::ForEachResult {
+            delete apFile;
+            return BSContainer::Continue;
+        };
+        ThreadSafeFileMap.ClearEach(clearFn, true);
+    }
+}
+
 TESFile *TESFile::GetThreadSafeParent() {
     TESFile *pretfile = pThreadSafeParent;
     while (pretfile && pretfile->pThreadSafeParent)
@@ -388,6 +491,60 @@ void TESFile::SetTempIDOwner(bool abVal) {
         m_Flags |= 0x20;
     else
         m_Flags &= ~0x20;
+}
+
+void TESFile::RemoveFromOwnedIDMap() {
+    AutoMemContext tempMemContext(MC_GAME_MASTERFILE, false, __FILE__, __LINE__);
+    if (m_Flags & 0x20) {
+        m_Flags &= ~0x20;
+        if (!--iOwnerFileCount) {
+            pOwnedTempIDMap->RemoveAll();
+            delete pOwnedTempIDMap;
+            pOwnedTempIDMap = 0;
+        } else {
+            NiTPrimitiveArray<unsigned int> ownedIDs(100, 100);
+            unsigned int iindex = 0;
+            void *iter = pOwnedTempIDMap->GetFirstPos();
+            while (iter) {
+                unsigned int iid;
+                TESFile *pfile;
+                pOwnedTempIDMap->GetNext(iter, iid, pfile);
+                if (pfile == this)
+                    ownedIDs.SetAtGrow(iindex++, iid);
+            }
+            for (unsigned int i = 0; i < iindex; ++i)
+                pOwnedTempIDMap->RemoveAt(ownedIDs.GetAt(i));
+        }
+    }
+}
+
+bool TESFile::GetTempIDCanLoadFromFile(unsigned int aiID, TESFile *apFile) {
+    bool bretval = true;
+    if (pOwnedTempIDMap && aiID) {
+        NiTMap<unsigned int, TESFile *> *table = pOwnedTempIDMap;
+        unsigned int uiIndex = table->KeyToHashIndex(aiID);
+        for (NiTMapItem<unsigned int, TESFile *> *pkItem = table->m_ppkHashTable[uiIndex]; pkItem; pkItem = pkItem->m_pkNext) {
+            if (table->IsKeysEqual(aiID, pkItem->m_key)) {
+                TESFile *pownerfile = pkItem->m_val;
+                if (pownerfile) {
+                    TESFile *pcheckfile = apFile->pThreadSafeParent;
+                    if (pcheckfile) {
+                        bool bResult = false;
+                        while (!bResult) {
+                            if (!pcheckfile->pThreadSafeParent)
+                                bResult = true;
+                            else
+                                pcheckfile = pcheckfile->pThreadSafeParent;
+                        }
+                    }
+                    if (pownerfile != (!pcheckfile ? apFile : pcheckfile))
+                        bretval = false;
+                }
+                break;
+            }
+        }
+    }
+    return bretval;
 }
 
 TESFile *TESFile::GetFileForTempID(unsigned int aiID) {
@@ -414,6 +571,38 @@ void scrapFree(void *apBuffer, void *apBuffer2) {
 }
 
 }  // namespace
+
+unsigned int TESFile::GetTempOffsetForCell(TESObjectCELL *apCell) const {
+    BSTArray<InteriorCellOffsetDataStruct> *table = pInteriorCellOffsetData;
+    unsigned int uiret = 0;
+    unsigned int uicount = table->QSize();
+    unsigned int i = 0;
+    do {
+        if (i >= uicount)
+            break;
+        InteriorCellOffsetDataStruct *entry = &(&table->GetFirst())[i];
+        if (entry->uiCellID == apCell->GetFormID())
+            uiret = entry->uiTempOffset;
+        ++i;
+    } while (!uiret);
+    return uiret;
+}
+
+unsigned int TESFile::GetInteriorOffsetForCell(TESObjectCELL *apCell) const {
+    BSTArray<InteriorCellOffsetDataStruct> *table = pInteriorCellOffsetData;
+    unsigned int uiret = 0;
+    unsigned int uicount = table->QSize();
+    unsigned int i = uiret;
+    do {
+        if (i >= uicount)
+            break;
+        InteriorCellOffsetDataStruct *r = &(&table->GetFirst())[i];
+        if (r->uiCellID == apCell->GetFormID())
+            uiret = r->uiInteriorOffset;
+        ++i;
+    } while (!uiret);
+    return uiret;
+}
 
 TESPageCache::~TESPageCache() {}
 

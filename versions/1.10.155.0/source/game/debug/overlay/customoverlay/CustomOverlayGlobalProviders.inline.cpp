@@ -4,6 +4,14 @@
 #include "bscore/bscoremath.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 #ifdef BETAVERSION
 template double BSAbs<double>(double);
+template struct Emit<double (*)(double), &abs>;
 #endif

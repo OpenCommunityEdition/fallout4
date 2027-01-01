@@ -202,68 +202,6 @@ void NavMesh_CreateGroupData(Context_140749ea0* context, Result_140749ea0* resul
 }
 }   // namespace f4m_140749ea0
 
-// @f4 0x14074a330
-// NavMesh::GetFormDetailedString   navmesh_loadsave.cpp:636
-namespace f4m_14074a340 {
-extern "C" void* NavMesh_GetParentCell(void* self);
-extern "C" int BSsprintf(char* buffer, size_t size, const char* format, ...);
-extern "C" const char DAT_142cfea78[];
-
-struct Cls_14074a340 {
-    uint8_t unk00[0x14];
-    uint32_t unk14;
-    uint8_t unk18[0x48];
-    uint32_t unk60;
-};
-
-extern "C" int NavMesh_GetFormDetailedString(Cls_14074a340* self, char* buffer, uint32_t size)
-{
-    char text[0x200];
-    void* obj = NavMesh_GetParentCell(self);
-    if (obj != nullptr) {
-        void** vtbl = *reinterpret_cast<void***>(obj);
-        reinterpret_cast<void(*)(void*, char*, uint32_t)>(vtbl[0x1a])(obj, text, 0x200);
-    } else {
-        text[0] = 0;
-    }
-    return BSsprintf(buffer, size, DAT_142cfea78,
-                         self->unk14, self->unk60, text);
-}
-}   // namespace f4m_14074a340
-
-// @f4 0x14074a3d0
-// NavMesh::ForceSetFormID   navmesh_loadsave.cpp:1428
-namespace f4m_14074a3e0 {
-struct Factory_14074a3e0
-{
-    virtual void  unk00();
-    virtual void  unk01();
-    virtual void* Create(uint32_t id); // slot 2
-};
-
-extern Factory_14074a3e0* DAT_145a05f90;
-
-struct Object_14074a3e0;
-void TESForm_SetFormID(Object_14074a3e0* object, uint32_t id, void* extra);
-
-struct Object_14074a3e0
-{
-    void NavMesh_ForceSetFormID(uint32_t id);
-
-    uint8_t unk000[0x210];
-    void*   created; // 0x210
-};
-
-void Object_14074a3e0::NavMesh_ForceSetFormID(uint32_t id)
-{
-    TESForm_SetFormID(this, id, NULL);
-    if (id)
-    {
-        created = DAT_145a05f90->Create(id);
-    }
-}
-}   // namespace f4m_14074a3e0
-
 // @f4 0x14074a7a0
 // <lambda_fef6a1d21c9759a3961ba37ebc37cdba>::operator()   navmesh_loadsave.cpp:273
 namespace f4m_14074a7b0 {

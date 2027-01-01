@@ -22,22 +22,6 @@ int PathingRequestOptimalLocation_GetType()
 }
 }   // namespace f4m_140797ac0
 
-// @f4 0x140797af0
-// PathingRequestOptimalLocation::GetClassType   pathingrequestoptimallocation.cpp:76
-namespace f4m_140797b00 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestOptimalLocation_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestOptimalLocation", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140797b00
-
 // @f4 0x140797b30
 // PathingRequestOptimalLocation::Write   pathingrequestoptimallocation.cpp:87
 namespace f4m_140797b40 {

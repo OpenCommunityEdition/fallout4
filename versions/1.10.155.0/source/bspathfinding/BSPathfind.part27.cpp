@@ -314,34 +314,6 @@ extern "C" uint8_t BSPathing_Pathfind()
 }
 }   // namespace f4m_14248cb50
 
-// @f4 0x14248ccc0
-// BSPathing::FindClosestEdges   bspathfind.cpp:281
-namespace f4m_14248ccd0 {
-void FindClosestEdgesInternal(void* a, uint8_t b, uint32_t c, void* d, float e, void* f);
-
-void BSPathing_FindClosestEdges(void* unused, void* a, uint8_t b, uint32_t c, void* d, float e, void* f)
-{
-    FindClosestEdgesInternal(a, b, c, d, e, f);
-}
-}   // namespace f4m_14248ccd0
-
-// @f4 0x14248cd10
-// BSPathing::FindClosestEdges   bspathfind.cpp:294
-namespace f4m_14248cd20 {
-void FindClosestEdgesInternal_2(void* a, bool b, uint32_t c, void* d, float e, void* f);
-
-struct Object_14248cd20
-{
-    void BSPathing_FindClosestEdges_2(void* a, bool b, uint32_t c, void* d, float e, void* f);
-};
-
-// Forwards everything but the object.
-void Object_14248cd20::BSPathing_FindClosestEdges_2(void* a, bool b, uint32_t c, void* d, float e, void* f)
-{
-    FindClosestEdgesInternal_2(a, b, c, d, e, f);
-}
-}   // namespace f4m_14248cd20
-
 // @f4 0x14248cf70
 // BSPathing::FindIntersectingOpenEdges   bspathfind.cpp:499
 namespace f4m_14248cf80 {
@@ -437,96 +409,6 @@ bool BSPathing::FindIntersectingOpenEdges(const BSTSmartPointer<BSNavmesh, BSTSm
     return found;
 }
 }   // namespace f4m_14248cf80
-
-// @f4 0x14248e600
-// BSPathing::CheckLineOfSightRadius   bspathfind.cpp:1114
-namespace f4m_14248e610 {
-void BSPathingLocation_ctor(void*, void*, void*);
-void BSPathingLocation_dtor(void*);
-unsigned char BSPathing_CheckLineOfSightRadius(void*, void*, void*, float, void*, void*, void*, unsigned char);
-
-unsigned char BSPathing_CheckLineOfSightRadius_2(void* apArg1, void* apArg2, void* apArg3, float apArg4, void* apArg5, void* apArg6, unsigned char apArg7)
-{
-    unsigned char tmp[40];
-    BSPathingLocation_ctor(tmp, apArg2, apArg3);
-    unsigned char result2 = BSPathing_CheckLineOfSightRadius(apArg1, apArg2, apArg3, apArg4, tmp, apArg5, apArg6, apArg7);
-    BSPathingLocation_dtor(tmp);
-    return result2;
-}
-}   // namespace f4m_14248e610
-
-// @f4 0x14248f350
-// BSPathing::GetNavmeshNormalForLocation   bspathfind.cpp:1471
-namespace f4m_14248f360 {
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    NiPoint3 GetNormal(unsigned short triangle) const;
-};
-
-struct BSTSmartPointerIntrusiveRefCount
-{
-};
-
-template <class T, class Policy>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : pointer(0) {}
-    ~BSTSmartPointer()
-    {
-        T* p = pointer;
-        if (p && _InterlockedDecrement((long*)((uint8_t*)p + 8)) == 0)
-        {
-            void** vtable = *(void***)p;
-            ((void (__cdecl*)(T*, int))vtable[0])(p, 1);
-        }
-    }
-
-    T* pointer;
-};
-
-class BSPathingLocation
-{
-public:
-    bool ResolveNavMeshInfo();
-    bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& spmesh,
-        unsigned short& itriangle) const;
-};
-
-class BSPathing
-{
-public:
-    bool GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoint3& aRetNormal);
-};
-
-extern "C" bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* location);
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(BSPathingLocation* location,
-    BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>* spmesh, unsigned short* itriangle);
-extern "C" NiPoint3* BSNavmesh_GetNormal(BSNavmesh* mesh, NiPoint3* result, unsigned short itriangle);
-
-// src: PC_PDB_2019 0x14248f360
-bool BSPathing::GetNavmeshNormalForLocation(BSPathingLocation& aLocation, NiPoint3& aRetNormal)
-{
-    bool result = false;
-    if (BSPathingLocation_ResolveNavMeshInfo(&aLocation))
-    {
-        BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spmesh;
-        unsigned short itriangle = 0;
-        if (BSPathingLocation_GetNavMeshAndTriangle(&aLocation, &spmesh, &itriangle))
-        {
-            NiPoint3 normal;
-            NiPoint3* ret = BSNavmesh_GetNormal(spmesh.pointer, &normal, itriangle);
-            result = true;
-            *(uint32_t*)&aRetNormal.x = *(uint32_t*)&ret->x;
-            *(uint32_t*)&aRetNormal.y = *(uint32_t*)&ret->y;
-            *(uint32_t*)&aRetNormal.z = *(uint32_t*)&ret->z;
-        }
-    }
-    return result;
-}
-}   // namespace f4m_14248f360
 
 // @f4 0x14248f3f0
 // BSPathing::DoAABBsOverlap   bspathfind.cpp:1496
@@ -667,118 +549,6 @@ bool BSPathing::CheckSphereNoWater(const NiPoint3& arLocation, float afRadius, u
     return kVisitor.bResult;
 }
 }   // namespace f4m_142491170
-
-// @f4 0x1424919b0
-// BSPathing::ForEachOpenEdgeWithinRadius   bspathfind.cpp:2245
-namespace f4m_1424919c0 {
-void GatherOpenEdges();
-void ForEachEdgeWithinRadius_2(void (*function)());
-
-void BSPathing_ForEachOpenEdgeWithinRadius()
-{
-    ForEachEdgeWithinRadius_2(GatherOpenEdges);
-}
-}   // namespace f4m_1424919c0
-
-// @f4 0x1424919d0
-// BSPathing::ForEachOpenEdgeWithinRadius   bspathfind.cpp:2256
-namespace f4m_1424919e0 {
-class BSNavmesh;
-class NiPoint3;
-class BSNavmeshTriangle;
-struct BSTSmartPointerIntrusiveRefCount;
-template <class T, class RefCount> class BSTSmartPointer;
-class BSPathing
-{
-public:
-    struct EdgeFoundVisitor;
-    void ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, EdgeFoundVisitor& visitor) const;
-};
-extern bool GatherOpenEdges(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char);
-extern void ForEachEdgeWithinRadius(bool (*callback)(BSNavmesh*, unsigned short, int, const BSNavmeshTriangle&, unsigned char), const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, BSPathing::EdgeFoundVisitor& visitor);
-
-// src: PC_PDB_2019 0x1424919e0
-void BSPathing::ForEachOpenEdgeWithinRadius(const BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& mesh, const NiPoint3& location, float radius, unsigned char traversalFlags, EdgeFoundVisitor& visitor) const
-{
-    ForEachEdgeWithinRadius(GatherOpenEdges, mesh, location, radius, traversalFlags, visitor);
-}
-}   // namespace f4m_1424919e0
-
-// @f4 0x1424928d0
-// BSPathing::PiecewiseSmoothPath   bspathfind.cpp:3433
-namespace f4m_1424928e0 {
-// Forward declarations
-struct BSPathingRequest {};
-struct BSPathingSolution {};
-struct IPathSmootherRayCast {};
-struct BSFastNavmeshTriLocation {};
-struct BSFastNavmeshEdgeHandle {};
-
-// BSScrapArrayAllocator: pScrapHeap(8) + pBuffer(8) + uiAllocSize(4) + pad(4) = 24 bytes
-struct BSScrapArrayAllocator {
-    void* pScrapHeap;
-    void* pBuffer;
-    unsigned int uiAllocSize;
-};
-
-// BSScrapArray<T> = BSScrapArrayAllocator (24 bytes) + BSTArrayBase (4 bytes)
-template <class T>
-struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
-};
-
-// Callees
-extern "C" {
-    void BSTArrayBase_ctor(BSTArrayBase* pArrayBase);
-    void BSTArrayBase_dtor(BSTArrayBase* pArrayBase);
-    void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* pAlloc);
-    bool BSPathing_PiecewiseSmoothPath_f(
-        void* pThis,
-        BSPathingRequest* arRequest,
-        BSPathingSolution* arSolution,
-        IPathSmootherRayCast* arPreferredRayCast,
-        const NiPoint3* arStartLocation,
-        const NiPoint3* arGoalLocation,
-        BSScrapArray<BSFastNavmeshEdgeHandle>* ignoreBadNodes,
-        const BSScrapArray<BSFastNavmeshTriLocation>* arNodes,
-        const BSScrapArray<BSFastNavmeshEdgeHandle>* arLinks);
-}
-
-// BSPathing::PiecewiseSmoothPath  // src: PC_PDB_2019 0x1424928e0
-bool BSPathing_PiecewiseSmoothPath(
-    void* pThis,
-    BSPathingRequest* arRequest,
-    BSPathingSolution* arSolution,
-    IPathSmootherRayCast* arPreferredRayCast,
-    const NiPoint3* arStartLocation,
-    const NiPoint3* arGoalLocation,
-    const BSScrapArray<BSFastNavmeshTriLocation>* arNodes,
-    const BSScrapArray<BSFastNavmeshEdgeHandle>* arLinks)
-{
-    BSScrapArray<BSFastNavmeshEdgeHandle> ignoreBadNodes;
-    ignoreBadNodes.pScrapHeap = nullptr;
-    ignoreBadNodes.pBuffer = nullptr;
-    ignoreBadNodes.uiAllocSize = 0;
-    BSTArrayBase* pBase = (BSTArrayBase*)((char*)&ignoreBadNodes + 0x18);
-    BSTArrayBase_ctor(pBase);
-    bool result = BSPathing_PiecewiseSmoothPath_f(
-        pThis,
-        arRequest,
-        arSolution,
-        arPreferredRayCast,
-        arStartLocation,
-        arGoalLocation,
-        &ignoreBadNodes,
-        arNodes,
-        arLinks);
-    if (ignoreBadNodes.pBuffer != nullptr)
-    {
-        BSScrapArrayAllocator_Deallocate(&ignoreBadNodes);
-        ignoreBadNodes.size = 0;
-    }
-    BSTArrayBase_dtor(pBase);
-    return result;
-}
-}   // namespace f4m_1424928e0
 
 // @f4 0x1424941d0
 // BSPathing::UnlockExpiredNavMeshesForRead   bspathfind.cpp:3815
@@ -931,33 +701,6 @@ void fn_142494290(Obj2494290* self, RefObj* item) {
 }
 }   // namespace f4m_142494290
 
-// @f4 0x142494310
-// TrianglePathWaterAndLedgeSplitter::TrianglePathWaterAndLedgeSplitter   bspathfind.cpp:3142
-namespace f4m_142494320 {
-uint64_t GenerateNodeForArcParameters_ctor(uint64_t);
-uint64_t BSTArrayBase_ctor(uint64_t);
-
-extern unsigned char DAT_14302df60[];
-
-uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t arg1, uint64_t arg2)
-{
-    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = arg2;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_14302df60);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc0);
-    *reinterpret_cast<uint32_t*>((arg1 + 0x14) - 0x4) = value3;
-    GenerateNodeForArcParameters_ctor((arg1 + 0x14));
-    *reinterpret_cast<uint64_t*>(arg1 + 0x28) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x38) = 0;
-    BSTArrayBase_ctor(arg1 + 0x40);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x48) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x50) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x58) = 0;
-    BSTArrayBase_ctor(arg1 + 0x60);
-    return arg1;
-}
-}   // namespace f4m_142494320
-
 // @f4 0x142494c90
 // ExpiredNavmeshesAutoReadLock::ExpiredNavmeshesAutoReadLock   bspathfind.cpp:3836
 namespace f4m_142494ca0 {
@@ -1002,26 +745,6 @@ void ExpiredNavmeshesReadLock_Lock(uint64_t arg1)
     return;
 }
 }   // namespace f4m_142494cf0
-
-// @f4 0x142494d10
-// ExpiredNavmeshesReadLock::Unlock   bspathfind.cpp:3858
-namespace f4m_142494d20 {
-uint64_t BSPathing_UnlockExpiredNavMeshesForRead(uint64_t);
-
-extern uint64_t DAT_1458ceb18;
-
-void ExpiredNavmeshesReadLock_Unlock(uint64_t arg1)
-{
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1);
-    if (value1 == 0) {
-        return;
-    }
-    const uint64_t value2 = DAT_1458ceb18;
-    BSPathing_UnlockExpiredNavMeshesForRead(value2);
-    *reinterpret_cast<uint8_t*>(arg1) = 0;
-    return;
-}
-}   // namespace f4m_142494d20
 
 // @f4 0x142495420
 // `anonymous namespace'::TripleCheckRayFromEdge   bspathfind.cpp:3314
@@ -1727,70 +1450,6 @@ Object* Object::SortIntersectingEdgesFunctor_ctor(void* apArg2, float apArg3, fl
 }
 }   // namespace f4m_142499470
 
-// @f4 0x142499610
-// BSScrapArray<IPathingNodeGenerator *>::~BSScrapArray<IPathingNodeGenerator *>
-namespace f4m_142499620 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_142499620
-
-// @f4 0x142499640
-// BSScrapArray<ISmoothingRayValidator *>::~BSScrapArray<ISmoothingRayValidator *>
-namespace f4m_142499650 {
-// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
-struct ArrayCount {
-    uint32_t size;
-};
-
-struct AllocatorArray {
-    void* allocator;
-    void* data;
-    uint32_t capacity;
-    uint32_t unknown014;
-    ArrayCount count;
-
-    void BSScrapArray_dtor_2();
-};
-
-void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
-void BSTArrayBase_dtor(ArrayCount* count);
-
-// Frees the array's block, empties it and destroys the count.
-void AllocatorArray::BSScrapArray_dtor_2()
-{
-    if (data) {
-        BSScrapArrayAllocator_Deallocate(this);
-        count.size = 0;
-    }
-    BSTArrayBase_dtor(&count);
-}
-}   // namespace f4m_142499650
-
 // @f4 0x1424996a0
 // BSScrapArray<CrossedTriangle>::~BSScrapArray<CrossedTriangle>
 namespace f4m_1424996b0 {
@@ -2320,30 +1979,6 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 }
 }   // namespace f4m_14249a700
 
-// @f4 0x14249a970
-// TrianglePathWaterAndLedgeSplitter::`scalar deleting destructor'
-namespace f4m_14249a980 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void TrianglePathWaterAndLedgeSplitter_dtor(void*, int);
-
-void* TrianglePathWaterAndLedgeSplitter_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    TrianglePathWaterAndLedgeSplitter_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_14249a980
-
 // @f4 0x14249aec0
 // `anonymous namespace'::PathSmootherRayCastBuildNodesForLargeZDelta::CheckSegmentAgainstNavMesh   bspathfind.cpp:3041
 namespace f4m_14249aed0 {
@@ -2460,108 +2095,6 @@ void BSNavmeshMath_Find2DIntersection_2(const Point2& a, const Point2& b, const 
     BSNavmeshMath_Find2DIntersection(a, b, c, d);
 }
 }   // namespace f4m_14249b390
-
-// @f4 0x14249b4b0
-// `anonymous namespace'::GatherOpenOrWaterEdges   bspathfind.cpp:2067
-namespace f4m_14249b4c0 {
-// src: PC_PDB_2019 0x14249b4c0
-
-struct BSNavmeshTriangle
-{
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
-
-class BSIntrusiveRefCounted
-{
-public:
-    volatile long RefCount;
-};
-
-struct BSTSmartPointerIntrusiveRefCount {};
-
-template <class T, class P>
-class BSTSmartPointer
-{
-public:
-    T* ptr;
-
-    BSTSmartPointer() throw() : ptr(0) {}
-    ~BSTSmartPointer() throw()
-    {
-        T* p = ptr;
-        if (p && _InterlockedDecrement(&p->RefCount) == 0)
-        {
-            delete p;
-        }
-    }
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    T& operator[](unsigned int i) { return ((T*)data)[i]; }
-    const T& operator[](unsigned int i) const { return ((const T*)data)[i]; }
-};
-
-class BSNavmesh : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~BSNavmesh();
-
-    bool GetMatchingTri(
-        unsigned short ausTri,
-        int aiEdge,
-        BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount>& aspOtherMesh,
-        unsigned short& ausOtherTri) throw();
-
-    BSTArray<unsigned char, BSTArrayHeapAllocator> Vertices;
-    BSTArray<BSNavmeshTriangle, BSTArrayHeapAllocator> Triangles;
-};
-
-__declspec(noalias) bool TraversalFlagsAreCompatible(unsigned char aucFlags1, unsigned char aucFlags2) throw();
-
-namespace
-{
-    bool GatherOpenOrWaterEdges(
-        BSNavmesh* apNavmesh,
-        unsigned short ausTri,
-        int aiEdge,
-        BSNavmeshTriangle const& arTriangle,
-        unsigned char aucActorTraversalFlags)
-    {
-        bool bResult = (arTriangle.Triangles[aiEdge] == 0xffff);
-        if (!bResult)
-        {
-            bResult = true;
-            BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spotherMesh;
-            unsigned short usotherTri;
-            if (apNavmesh->GetMatchingTri(ausTri, aiEdge, spotherMesh, usotherTri))
-            {
-                const BSNavmeshTriangle* pOtherTri = &spotherMesh.ptr->Triangles[usotherTri];
-                if (pOtherTri)
-                {
-                    unsigned char ucOtherFlags = pOtherTri->ucTraversalFlags;
-                    if (TraversalFlagsAreCompatible(aucActorTraversalFlags, ucOtherFlags) &&
-                        ((arTriangle.ucTraversalFlags ^ ucOtherFlags) & 4) == 0)
-                    {
-                        bResult = false;
-                    }
-                    else
-                    {
-                        bResult = true;
-                    }
-                }
-            }
-        }
-        return bResult;
-    }
-}
-}   // namespace f4m_14249b4c0
 
 // @f4 0x14249ba90
 // BSTArray<CrossedTriangle,BSScrapArrayAllocator>::InitialSetup   bstarray.inl:1495

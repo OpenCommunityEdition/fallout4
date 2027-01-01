@@ -6,23 +6,6 @@
 #include "NiObject.h"
 #include "NiRefObject.h"
 
-// @f4 0x141d7f270
-// bhkNPCollisionObject::Getbhk   bhknpcollisionobject.cpp:648
-namespace f4m_141d7f280 {
-class bhkNPCollisionObject;
-struct hknpBodyId { unsigned int value; };
-class hknpThreadSafetyCheck { public: void acquireReadAccess(); void releaseReadAccess(); };
-struct ReadAccess { hknpThreadSafetyCheck& check; ReadAccess(hknpThreadSafetyCheck& c):check(c){check.acquireReadAccess();} ~ReadAccess(){check.releaseReadAccess();} };
-struct hknpBody {  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; unsigned __int64 field20; unsigned __int64 field28; unsigned __int64 field30; unsigned __int64 field38; unsigned __int64 field40; unsigned __int64 field48; unsigned __int64 field50; unsigned __int64 field58; unsigned __int64 field60; unsigned __int64 field68; unsigned __int64 field70; unsigned __int64 field78; unsigned __int64 field80; bhkNPCollisionObject* userData; };
-class hknpWorld { public:  unsigned __int64 field00; unsigned __int64 field08; unsigned __int64 field10; unsigned __int64 field18; hknpBody* bodies;  unsigned __int64 field028; unsigned __int64 field030; unsigned __int64 field038; unsigned __int64 field040; unsigned __int64 field048; unsigned __int64 field050; unsigned __int64 field058; unsigned __int64 field060; unsigned __int64 field068; unsigned __int64 field070; unsigned __int64 field078; unsigned __int64 field080; unsigned __int64 field088; unsigned __int64 field090; unsigned __int64 field098; unsigned __int64 field0a0; unsigned __int64 field0a8; unsigned __int64 field0b0; unsigned __int64 field0b8; unsigned __int64 field0c0; unsigned __int64 field0c8; unsigned __int64 field0d0; unsigned __int64 field0d8; unsigned __int64 field0e0; unsigned __int64 field0e8; unsigned __int64 field0f0; unsigned __int64 field0f8; unsigned __int64 field100; unsigned __int64 field108; unsigned __int64 field110; unsigned __int64 field118; unsigned __int64 field120; unsigned __int64 field128; unsigned __int64 field130; unsigned __int64 field138; unsigned __int64 field140; unsigned __int64 field148; unsigned __int64 field150; unsigned __int64 field158; unsigned __int64 field160; unsigned __int64 field168; unsigned __int64 field170; unsigned __int64 field178; unsigned __int64 field180; unsigned __int64 field188; unsigned __int64 field190; unsigned __int64 field198; unsigned __int64 field1a0; unsigned __int64 field1a8; unsigned __int64 field1b0; unsigned __int64 field1b8; unsigned __int64 field1c0; unsigned __int64 field1c8; unsigned __int64 field1d0; unsigned __int64 field1d8; unsigned __int64 field1e0; unsigned __int64 field1e8; unsigned __int64 field1f0; unsigned __int64 field1f8; unsigned __int64 field200; unsigned __int64 field208; unsigned __int64 field210; unsigned __int64 field218; unsigned __int64 field220; unsigned __int64 field228; unsigned __int64 field230; unsigned __int64 field238; unsigned __int64 field240; unsigned __int64 field248; unsigned __int64 field250; unsigned __int64 field258; unsigned __int64 field260; unsigned __int64 field268; unsigned __int64 field270; unsigned __int64 field278; unsigned __int64 field280; unsigned __int64 field288; unsigned __int64 field290; unsigned __int64 field298; unsigned __int64 field2a0; unsigned __int64 field2a8; unsigned __int64 field2b0; unsigned __int64 field2b8; unsigned __int64 field2c0; unsigned __int64 field2c8; unsigned __int64 field2d0; unsigned __int64 field2d8; unsigned __int64 field2e0; unsigned __int64 field2e8; unsigned __int64 field2f0; unsigned __int64 field2f8; unsigned __int64 field300; unsigned __int64 field308; unsigned __int64 field310; unsigned __int64 field318; unsigned __int64 field320; unsigned __int64 field328; unsigned __int64 field330; unsigned __int64 field338; unsigned __int64 field340; unsigned __int64 field348; unsigned __int64 field350; unsigned __int64 field358; unsigned __int64 field360; unsigned __int64 field368; unsigned __int64 field370; unsigned __int64 field378; unsigned __int64 field380; unsigned __int64 field388; unsigned __int64 field390; unsigned __int64 field398; unsigned __int64 field3a0; unsigned __int64 field3a8; unsigned __int64 field3b0; unsigned __int64 field3b8; unsigned __int64 field3c0; unsigned __int64 field3c8; unsigned __int64 field3d0; unsigned __int64 field3d8; unsigned __int64 field3e0; unsigned __int64 field3e8; unsigned __int64 field3f0; unsigned __int64 field3f8; unsigned __int64 field400; unsigned __int64 field408; unsigned __int64 field410; unsigned __int64 field418; unsigned __int64 field420; unsigned __int64 field428; unsigned __int64 field430; unsigned __int64 field438; unsigned __int64 field440; unsigned __int64 field448; unsigned __int64 field450; unsigned __int64 field458; unsigned __int64 field460; unsigned __int64 field468; unsigned __int64 field470; unsigned __int64 field478; unsigned __int64 field480; unsigned __int64 field488; unsigned __int64 field490; unsigned __int64 field498; unsigned __int64 field4a0; unsigned __int64 field4a8; unsigned __int64 field4b0; unsigned __int64 field4b8; unsigned __int64 field4c0; unsigned __int64 field4c8; unsigned __int64 field4d0; unsigned __int64 field4d8; unsigned __int64 field4e0; unsigned __int64 field4e8; unsigned __int64 field4f0; unsigned __int64 field4f8; unsigned __int64 field500; unsigned __int64 field508; unsigned __int64 field510; unsigned __int64 field518; unsigned __int64 field520; unsigned __int64 field528; unsigned __int64 field530; unsigned __int64 field538; unsigned __int64 field540; unsigned __int64 field548; unsigned __int64 field550; unsigned __int64 field558; unsigned __int64 field560; unsigned __int64 field568; unsigned __int64 field570; unsigned __int64 field578; unsigned __int64 field580; unsigned __int64 field588; unsigned __int64 field590; unsigned __int64 field598; unsigned __int64 field5a0; unsigned __int64 field5a8; unsigned __int64 field5b0; unsigned __int64 field5b8; unsigned __int64 field5c0; unsigned __int64 field5c8; unsigned __int64 field5d0; unsigned __int64 field5d8; unsigned __int64 field5e0; unsigned __int64 field5e8; unsigned __int64 field5f0; unsigned __int64 field5f8; unsigned __int64 field600; unsigned __int64 field608; unsigned __int64 field610; unsigned __int64 field618; unsigned __int64 field620; unsigned __int64 field628; unsigned __int64 field630; unsigned __int64 field638; unsigned __int64 field640; unsigned __int64 field648; unsigned __int64 field650; unsigned __int64 field658; unsigned __int64 field660; unsigned __int64 field668; unsigned __int64 field670; unsigned __int64 field678; unsigned __int64 field680; unsigned __int64 field688; mutable hknpThreadSafetyCheck threadSafety; const hknpBody& getBody(hknpBodyId id) const { ReadAccess access(threadSafety); return bodies[static_cast<int>(id.value)]; } };
-class hknpBSWorld:public hknpWorld {};
-class bhkNPCollisionObject { public: static bhkNPCollisionObject* Getbhk(const hknpBSWorld* apWorld,const hknpBodyId& aBodyId); };
-// src: PC_PDB_2019 0x141d7f280
-bhkNPCollisionObject* bhkNPCollisionObject::Getbhk(const hknpBSWorld* apWorld,const hknpBodyId& aBodyId) {
- if(!apWorld || aBodyId.value==0x7fffffff) return 0; return apWorld->getBody(aBodyId).userData;
-}
-}   // namespace f4m_141d7f280
-
 // @f4 0x141d7f2e0
 // bhkNPCollisionObject::Getbhk   bhknpcollisionobject.cpp:640
 namespace f4m_141d7f2f0 {
@@ -443,41 +426,6 @@ hknpBody* bhkNPCollisionObject::AccessBody() const
     return 0;
 }
 }   // namespace f4m_141d7f710
-
-// @f4 0x141d7f7b0
-// bhkNPCollisionObject::GetBodyId   bhknpcollisionobject.cpp:544
-namespace f4m_141d7f7c0 {
-struct IndexedSource_141d7f7c0
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* source;
-    uint32_t sourceKey;
-};
-
-uint32_t* bhkPhysicsSystem_GetBodyId(void* source, uint32_t* outValue, uint32_t key);
-
-uint32_t* bhkNPCollisionObject_GetBodyId(IndexedSource_141d7f7c0* self, uint32_t* result)
-{
-    uint32_t localValue;
-    uint32_t* found;
-
-    if (self->source != 0)
-    {
-        found = bhkPhysicsSystem_GetBodyId(self->source, &localValue, self->sourceKey);
-    }
-    else
-    {
-        localValue = 0x7fffffff;
-        found = &localValue;
-    }
-
-    *result = *found;
-    return result;
-}
-}   // namespace f4m_141d7f7c0
 
 // @f4 0x141d7f890
 // bhkNPCollisionObject::GetLinearVelocity   bhknpcollisionobject.cpp:662
@@ -1865,87 +1813,6 @@ bool HasWantedEntry(EntryHolder* self)
     return found;
 }
 }   // namespace f4m_141d80a50
-
-// @f4 0x141d80ad0
-// bhkNPCollisionObject::IsCompoundBody   bhknpcollisionobject.cpp:901
-namespace f4m_141d80ae0 {
-class hknpBSWorld;
-
-struct hknpBodyId
-{
-    int m_serialAndIndex;
-};
-
-class hknpBody
-{
-public:
-    unsigned char pad00[0x60];
-    hknpBodyId m_id;
-    hknpBodyId m_nextAttachedBodyId;
-};
-
-struct hknpMotionId
-{
-    unsigned int m_value;
-    bool isValid() const { return m_value != 0x7fffffff; }
-    bool operator==(hknpMotionId r) const { return m_value == r.m_value; }
-};
-struct hknpBodyCinfo
-{
-    unsigned char pad00[0xc];
-    hknpMotionId m_motionId;
-};
-
-class bhkPhysicsSystem
-{
-public:
-    const hknpBSWorld* getWorld() const;
-    
-};
-
-const hknpBodyCinfo* bhkPhysicsSystem_GetBodyCinfo(const bhkPhysicsSystem* apSystem, unsigned int auiIndex);
-unsigned int bhkPhysicsSystem_GetNumBodies(const bhkPhysicsSystem* apSystem);
-
-class bhkNPCollisionObject
-{
-public:
-    unsigned char pad00[0x20];
-    bhkPhysicsSystem* spSystem;
-    unsigned int uiSystemBodyIdx;
-
-    const hknpBody* GetBody() const;
-    bool IsCompoundBody() const;
-};
-
-// src: PC_PDB_2019 0x141d80ae0
-bool bhkNPCollisionObject::IsCompoundBody() const
-{
-    bool bResult = false;
-    if (spSystem)
-    {
-        if (spSystem->getWorld() && GetBody())
-        {
-            const hknpBody* pBody = GetBody();
-            bResult = pBody->m_nextAttachedBodyId.m_serialAndIndex != pBody->m_id.m_serialAndIndex
-                && pBody->m_nextAttachedBodyId.m_serialAndIndex != 0x7fffffff;
-        }
-        else
-        {
-            hknpMotionId motionId = bhkPhysicsSystem_GetBodyCinfo(spSystem, uiSystemBodyIdx)->m_motionId;
-            if (motionId.isValid())
-            {
-                unsigned int uiCount = bhkPhysicsSystem_GetNumBodies(spSystem);
-                for (unsigned int i = 0; i < uiCount && !bResult; ++i)
-                {
-                    if (i != uiSystemBodyIdx)
-                        bResult = bhkPhysicsSystem_GetBodyCinfo(spSystem, i)->m_motionId == motionId;
-                }
-            }
-        }
-    }
-    return bResult;
-}
-}   // namespace f4m_141d80ae0
 
 // @f4 0x141d80be0
 // bhkNPCollisionObject::IsBodyFirstAttachedToMotion   bhknpcollisionobject.cpp:929

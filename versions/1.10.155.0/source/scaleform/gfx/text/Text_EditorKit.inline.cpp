@@ -9,6 +9,7 @@ namespace Scaleform { namespace GFx { namespace Text { class __declspec(dllexpor
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) DocView; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) LineBuffer; } } }
 
+#include <new>
 #include "scaleform/gfx/gfx_loader.h"
 #include "scaleform/gfx/text/text_editorkit.h"
 #include "scaleform/kernel/sf_allocator.h"
@@ -118,3 +119,15 @@ template void Scaleform::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::
 template void Scaleform::ArrayDataBase<Scaleform::RangeData<void *>, Scaleform::AllocatorLH<Scaleform::RangeData<void *>, 2>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::RangeDataArray<void *, Scaleform::ArrayLH<Scaleform::RangeData<void *>, 2, Scaleform::ArrayDefaultPolicy>>::SetRange(__int64, unsigned __int64, void *const &);
 template void Scaleform::Render::Text::CachedValue<Scaleform::Render::Rect<float>>::SetValue(Scaleform::Render::Rect<float> const &, unsigned short);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned __int64 a0) { ::new (p) Scaleform::Render::Text::DocView::DeleteCharCommand(a0); }
+void EmitCall2(void *p, unsigned __int64 a0, unsigned __int64 a1) { ::new (p) Scaleform::Render::Text::DocView::DeleteTextCommand(a0, a1); }
+void EmitCall3(void *p, unsigned __int64 a0, wchar_t a1) { ::new (p) Scaleform::Render::Text::DocView::InsertCharCommand(a0, a1); }
+void EmitCall4(void *p, unsigned __int64 a0, const wchar_t * a1, unsigned __int64 a2) { ::new (p) Scaleform::Render::Text::DocView::InsertPlainTextCommand(a0, a1, a2); }
+void EmitCall5(void *p, unsigned __int64 a0, const Scaleform::Render::Text::StyledText * a1) { ::new (p) Scaleform::Render::Text::DocView::InsertStyledTextCommand(a0, a1); }
+void EmitCall6(void *p, unsigned __int64 a0, unsigned __int64 a1, wchar_t a2) { ::new (p) Scaleform::Render::Text::DocView::ReplaceTextByCharCommand(a0, a1, a2); }
+void EmitCall7(void *p, unsigned __int64 a0, unsigned __int64 a1, const wchar_t * a2, unsigned __int64 a3) { ::new (p) Scaleform::Render::Text::DocView::ReplaceTextByPlainTextCommand(a0, a1, a2, a3); }
+void EmitCall8(void *p, unsigned __int64 a0, unsigned __int64 a1, const Scaleform::Render::Text::StyledText * a2) { ::new (p) Scaleform::Render::Text::DocView::ReplaceTextByStyledTextCommand(a0, a1, a2); }
+#pragma inline_depth()

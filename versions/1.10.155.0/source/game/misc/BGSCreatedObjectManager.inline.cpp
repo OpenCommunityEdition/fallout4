@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSCreatedObjectManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bsthashmap.h"
@@ -204,3 +205,9 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSCreatedObjec
 template BSTScatterTableBase<BSTScatterTableTraits<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<MagicItem *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<MagicItem *, MagicItem *, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BGSCreatedObjectManager::CreatedMagicItemData, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, MagicItem * a0, unsigned int a1) { ::new (p) BGSCreatedObjectManager::CreatedMagicItemData(a0, a1); }
+void EmitCall2(void *p) { ::new (p) BGSCreatedObjectManager::CreatedMagicItemData(); }
+#pragma inline_depth()

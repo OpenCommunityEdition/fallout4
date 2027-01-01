@@ -3,5 +3,6 @@
 class __declspec(dllexport) hkContactPoint;
 
 #include "havok/common/base/types/physics/contactpoint/hkcontactpoint.h"
+#include "havok/physics2012/collide/agent/collidable/hkpcdpoint.h"
 #include "havok/source/common/base/types/physics/contactpoint/hkcontactpoint.h"
 

@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementquerytweener.h"
@@ -5,12 +6,15 @@
 #include "bspathfinding/imovementsettweener.h"
 #include "bspathfinding/imovementtweeneragent.h"
 #include "bspathfinding/ipipelinestageinterface.h"
+#include "bspathfinding/movementagent.h"
 #include "bspathfinding/movementagentdatatracker.h"
+#include "bspathfinding/movementarbiter.h"
 #include "bspathfinding/movementcorrection.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
 #include "bspathfinding/movementtweenerarbiter.h"
 #include "bspathfinding/movementupdatedata.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 
@@ -100,6 +104,21 @@ bool MovementTweenerArbiter::GetSpeeds(NiPoint3 &arRetSpeedVector, float &afRetR
 
 const MovementCorrection &MovementTweenerArbiter::GetCorrection() const {
     return ErrorCorrection;
+}
+
+bool MovementTweenerArbiter::AddAgent(const BSTSmartPointer<MovementAgent> &aspAgent) {
+    bool bret = false;
+    if (aspAgent.GetPtr()) {
+        IMovementTweenerAgent *ptweenerInterface = static_cast<IMovementTweenerAgent *>(aspAgent->GetPipelineStageInterface(GetPipelineStage()));
+        bret = ptweenerInterface ? true : false;
+        if (bret)
+            pAgentsA.Add(ptweenerInterface);
+    }
+    return bret;
+}
+
+void MovementTweenerArbiter::RemoveAllAgents() {
+    pAgentsA.Clear();
 }
 
 void MovementTweenerArbiter::SetDataTracker(IMovementAgentDataTracker<IMovementTweenerAgent, MovementTweenerAgentOutputData> &arTracker) {

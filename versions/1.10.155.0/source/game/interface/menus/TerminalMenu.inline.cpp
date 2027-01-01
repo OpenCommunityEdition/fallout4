@@ -5,6 +5,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 class __declspec(dllexport) BGSTerminal;
 class __declspec(dllexport) BGSHackTerminal;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -250,3 +251,8 @@ template BSTObjectArena<BSFixedStringCS, BSTObjectArenaScrapAlloc, 32>::Iterator
 #ifdef BETAVERSION
 template bool BSTSmartPointer<REFREventCallbacks::IEventCallback, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BGSTerminal::MenuItem & a0, const BGSTerminal * a1) { ::new (p) TerminalMenu::ListItem(a0, a1); }
+#pragma inline_depth()

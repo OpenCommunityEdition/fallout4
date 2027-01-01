@@ -8,6 +8,7 @@
 #include "game/interface/helpmessagemanager.h"
 #include "game/interface/menus/gamemenubase.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/gameplay/bgsmessage.h"
 
 HelpMessageManager::Data::Data(const BGSMessage *apMsg, const BSFixedString &arEvent, float afDuration, float afInterval, int aiMaxTimes,
@@ -26,6 +27,10 @@ void HelpMessageManager::Data::GetConvertedDescriptionFromMessageForm() {
 
 void HelpMessageManager::ResetHelpMessage(const BSFixedString &arEvent) {
     DeactivateMessageIndex(FindDataAndPreventCompletionEvent(arEvent));
+}
+
+void HelpMessageManager::DeactivateHelpMessage(const BGSMessage *apMessage) {
+    DeactivateMessageIndex(FindDataAndPreventCompletionEvent(*reinterpret_cast<BGSMessage const *const *>(&apMessage)));
 }
 
 void HelpMessageManager::ClearHelpMessages() {
@@ -63,6 +68,20 @@ void HelpMessageManager::EndCurrentShowing() {
             ActiveArray[uiCurrentMessageIndex].bActive = false;
         uiCurrentMessageIndex = 0xFFFFFFFF;
     }
+}
+
+void HelpMessageManager::Data::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadStringA(strEvent);
+    apLoadGameBuffer->LoadStringA(strMsg);
+    apLoadGameBuffer->LoadData(&fDuration, 4);
+    apLoadGameBuffer->LoadData(&fInterval, 4);
+    apLoadGameBuffer->LoadData(&uiShowingsLeft, 4);
+    apLoadGameBuffer->LoadData(&fTimeElapsed, 4);
+    apLoadGameBuffer->LoadStringA(strContext);
+    apLoadGameBuffer->LoadData(&iGroup, 4);
+    apLoadGameBuffer->LoadFormID(pMessageForm);
+    apLoadGameBuffer->LoadData(&bActive, 1);
+    apLoadGameBuffer->LoadData(&bGenerateCompletionEvent, 1);
 }
 
 void HelpMessageManager::FinishLoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {

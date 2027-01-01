@@ -4,6 +4,7 @@ class __declspec(dllexport) TESTexture1024;
 class __declspec(dllexport) BGSDirectionalAmbientLightingColors;
 class __declspec(dllexport) TESWeather;
 
+#include <new>
 #include "bscore/bssimplelist.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -96,3 +97,9 @@ template BSContainer::ForEachResult BSTArray<TESObjectSTAT *, BSTArrayHeapAlloca
 template void BGSJSONUtil::ValueFromArray<unsigned char>(Json::Value &, unsigned char const *, unsigned int);
 template void BGSJSONUtil::ValueFromArray<float>(Json::Value &, float const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESWeather::SpellData(); }
+void EmitCall2(void *p) { ::new (p) TESWeather::WeatherSound(); }
+#pragma inline_depth()

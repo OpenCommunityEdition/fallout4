@@ -1,58 +1,6 @@
 #include "f4_common.h"
 #include <intrin.h>
 
-// @f4 0x141c70280
-// NiPSysEmitterDeclinationCtlr::CreateClone   nipsysemitterdeclinationctlr.cpp:61
-namespace f4m_141c70290 {
-// NiPSysEmitterDeclinationCtlr::CreateClone (vtable slot 26): makes a new controller on the game
-// heap (memory context 0x3E) and copies the float-controller members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierFloatCtlr_ctor(void* self);
-void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e29628;  // NiPSysEmitterDeclinationCtlr vtable
-
-struct NiObject;
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c70290
-{
-	explicit ContextSave_FUN_141c70290(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysEmitterDeclinationCtlr
-{
-	void* vtbl;
-	char pad08[0x60 - 8];
-};
-
-NiObject* NiPSysEmitterDeclinationCtlr_CreateClone(NiPSysEmitterDeclinationCtlr* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c70290 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysEmitterDeclinationCtlr), 0, false);
-	NiPSysEmitterDeclinationCtlr* clone;
-	if (memory) {
-		NiPSysModifierFloatCtlr_ctor(memory);
-		clone = (NiPSysEmitterDeclinationCtlr*)memory;
-		clone->vtbl = &DAT_142e29628;
-	} else
-		clone = 0;
-	NiPSysModifierFloatCtlr_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c70290
-
 // @f4 0x141c704c0
 // NiPSysEmitterDeclinationCtlr::InterpTargetIsCorrectType   nipsysemitterdeclinationctlr.cpp:34
 namespace f4m_141c704d0 {

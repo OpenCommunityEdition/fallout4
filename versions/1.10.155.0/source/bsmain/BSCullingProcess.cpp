@@ -1,4 +1,6 @@
 #include <directxmath.h>
+#include "bscore/bsassert.h"
+#include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bsmain/bscompoundfrustum.h"
 #include "bsmain/bscullingprocess.h"
@@ -23,6 +25,8 @@ namespace CullingJob { namespace INI { extern SettingT<INISettingCollection> bBa
 namespace BSPreCulledObjects { bool QEnabled(); }
 namespace CullingJob { void InitSDM(); }
 namespace CullingJob { void KillSDM(); }
+#undef BS_FILE
+#define BS_FILE "BSCullingProcess.cpp"
 
 BSCuller::~BSCuller() {}
 
@@ -55,6 +59,21 @@ BatchCull::~BatchCull() {}
 
 void BatchCull::BeginBatch() {
     BatchList.Wait();
+}
+
+void BatchCull::AddGroupToBatch(BSCullingGroup *apGroup, bool abFirstStageOnly, bool abUseExistingVis, BSShaderAccumulator *apAccumulator,
+                                const NiCamera *apCustomCamera, const NiFrustumPlanes *apCustomPlanes) {
+    if (BatchParamA.QSize() < BatchParamA.QAllocSize()) {
+        BatchCull::BatchParam &kValue = BatchParamA[BatchParamA.Add()];
+        kValue.pCustomCamera = apCustomCamera;
+        kValue.pGroup = apGroup;
+        kValue.pCustomClipPlanes = apCustomPlanes;
+        kValue.spAccumulator = apAccumulator;
+        kValue.bFirstStageOnly = abFirstStageOnly;
+        kValue.bUseExistingVis = abUseExistingVis;
+    } else {
+        BSASSERT(896, false, "Out of culling batch parameters.");
+    }
 }
 
 }  // namespace CullingJob
@@ -113,10 +132,7 @@ void BSCullingGroup::CullerArenaAlloc::Deallocate(void *apBlock) {
 }
 
 BSCullingProcess::BSCullingProcess(NiVisibleArray *apVisibleSet) : NiCullingProcess(apVisibleSet), pPortalGraphEntry(0),
-                                   kCullMode(BSCP_CULL_NORMAL), iCTStackIndex(0), pCompoundFrustum(0) {
-    spAccumulator = 0;
-    bRecurseToGeometry = true;
-}
+                                   kCullMode(BSCP_CULL_NORMAL), iCTStackIndex(0), pCompoundFrustum(0), bRecurseToGeometry(true) {}
 
 BSCullingProcess::~BSCullingProcess() {
     delete pPortalGraphEntry;

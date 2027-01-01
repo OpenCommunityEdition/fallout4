@@ -45,6 +45,13 @@ class __declspec(dllexport) CountdownTimer;
 #include "shared/magic/effectsetting.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template unsigned int ArrayPartitionRecursive<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> &, ArrayQuickSortFunctor<float> const &, unsigned int, unsigned int);
 template void ArrayQuickSortRecursive<float, ArrayQuickSortFunctor<float>, BSTSmallArrayHeapAllocator<104>>(BSTArray<float, BSTSmallArrayHeapAllocator<104>> &, ArrayQuickSortFunctor<float> const &, unsigned int, unsigned int);
 template bool ConditionalClearValue<BSTValueEventSource<CurrentRadsDisplayMagnitude>>(BSTValueEventSource<CurrentRadsDisplayMagnitude> &, ClearValueCondition);
@@ -194,6 +201,7 @@ template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<128>>::Allocat
 template bool BSTSmallArrayHeapAllocator<104>::Allocate(unsigned int, unsigned int);
 template bool BSTSmallArrayHeapAllocator<128>::Allocate(unsigned int, unsigned int);
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 22>::Allocate(unsigned __int64, char *&);
+template struct Emit<double (*)(const char *, char **), &BSstrtod>;
 template void BSTValueEventSource<CurrentRadiationSourceCount>::BroadcastEvent();
 template void BSTValueEventSource<CurrentRadsDisplayMagnitude>::BroadcastEvent();
 template void BSTValueEventSource<CurrentRadsPercentOfLethal>::BroadcastEvent();
@@ -290,16 +298,22 @@ template BSTArrayIterator<BSTEventSink<CurrentRadsPercentOfLethal> *> BSTArray<B
 template BSTArrayIterator<PlayerRadiationDamageData> BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>>::end();
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<float> nsUIDebug::ConstructDebugStringMaker<float>(float const &);
+template nsUIDebug::DebugStringMaker<PlayerRadiationDamageData> nsUIDebug::ConstructDebugStringMaker<PlayerRadiationDamageData>(PlayerRadiationDamageData const &);
 template unsigned int Find<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>, PlayerRadiationDamageData>(BSTArray<PlayerRadiationDamageData, BSTSmallArrayHeapAllocator<128>> const &, PlayerRadiationDamageData const &);
 template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>(nsUIDebug::OverlayEventT<HUDRadiationOverlay> const &);
 template ActiveEffect & mustDerefHelper::mustDerefT<ActiveEffect>(ActiveEffect *, char const *);
 template EffectSetting & mustDerefHelper::mustDerefT<EffectSetting>(EffectSetting *, char const *);
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *const *);
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> **);
+template nsUIDebug::DebugStringMaker<float>::DebugStringMaker(float const &);
+template nsUIDebug::DebugStringMaker<PlayerRadiationDamageData>::DebugStringMaker(PlayerRadiationDamageData const &);
 template nsUIDebug::OverlayEventT<HUDRadiationOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::UIDebugLoggerT();
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::DebugStringMaker<float>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<PlayerRadiationDamageData>::~DebugStringMaker();
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDRadiationOverlay>>::~UIDebugLoggerT();
 template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *> const &) const;
 template BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDRadiationOverlay>> *>::operator*() const;

@@ -20,61 +20,6 @@ uint64_t Scaleform_Render_ComputeBoundsFill(uint64_t arg1, uint64_t arg2, uint64
 }
 }   // namespace f4m_142318700
 
-// @f4 0x142318ac0
-// Scaleform::Render::ComplexFill::ComplexFill   render_shapedatadefs.h:131
-namespace f4m_142318ad0 {
-// src: PC_PDB_2019 0x142318ad0
-
-extern "C" char DAT_142eafd50[]; // ComplexFill vftable
-extern "C" char DAT_142d274a0[]; // ??_7RefCountImplCore@Scaleform@@6B@
-extern "C" void Scaleform_RefCountImpl_AddRef(void*);
-
-struct ImageVTable { void* pad0; void (*addRef)(void*); };
-
-namespace Scaleform {
-namespace Render {
-
-struct ComplexFill {
-    void* vptr;                 // +0x00
-    volatile int RefCount;      // +0x08
-    int padC;                   // +0x0c
-    void* pImage;               // +0x10
-    void* pGradient;            // +0x18
-    int data[8];                // +0x20 .. +0x3f
-    unsigned char FillMode;     // +0x40
-    unsigned char pad41[3];
-    int BindIndex;              // +0x44
-    int pad48[2];
-
-    ComplexFill(ComplexFill const& o);
-};
-
-ComplexFill::ComplexFill(ComplexFill const& o)
-{
-    this->vptr = DAT_142d274a0;
-    this->RefCount = 1;
-    this->vptr = DAT_142eafd50;
-
-    void* img = o.pImage;
-    if (img) {
-        ImageVTable* vt = *(ImageVTable**)img;
-        vt->addRef(img);
-    }
-    this->pImage = o.pImage;
-
-    void* grad = o.pGradient;
-    if (grad) Scaleform_RefCountImpl_AddRef(grad);
-    this->pGradient = o.pGradient;
-
-    for (int i = 0; i < 8; ++i) this->data[i] = o.data[i];
-    this->FillMode = o.FillMode;
-    this->BindIndex = o.BindIndex;
-}
-
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_142318ad0
-
 // @f4 0x142318bb0
 // Scaleform::GFx::ConstShapeWithStyles::ConstShapeWithStyles   gfx_shapeswf.cpp:1361
 namespace f4m_142318bc0 {

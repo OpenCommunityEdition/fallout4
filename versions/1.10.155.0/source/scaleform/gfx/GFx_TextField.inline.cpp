@@ -23,7 +23,9 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) IMEManagerBase
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) StyledText; } } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) AvmDisplayObjBase; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_asimemanager.h"
+#include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/gfx/gfx_displayobject.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
 #include "scaleform/gfx/gfx_interactiveobject.h"
@@ -263,3 +265,26 @@ template void Scaleform::StringHashLH<Scaleform::Ptr<Scaleform::Render::Text::Im
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>::SetCachedHash(unsigned __int64);
 template void Scaleform::RangeDataArray<Scaleform::GFx::TextField::CSSHolderBase::UrlZone, Scaleform::Array<Scaleform::RangeData<Scaleform::GFx::TextField::CSSHolderBase::UrlZone>, 2, Scaleform::ArrayDefaultPolicy>>::SetRange(__int64, unsigned __int64, Scaleform::GFx::TextField::CSSHolderBase::UrlZone const &);
 template void Scaleform::HashSetBase<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeAltHashF, Scaleform::AllocatorLH<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<Scaleform::Ptr<Scaleform::Render::Text::ImageDesc>, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned char a0) { ::new (p) Scaleform::Render::Text::DocView::DocumentListener(a0); }
+void EmitCall2(void *p) { ::new (p) Scaleform::Render::TreeText::Filter(); }
+void EmitCall3(void *p, Scaleform::GFx::ASStringManager * a0) { ::new (p) Scaleform::GFx::TextField::ShadowParams(a0); }
+void EmitCall4(void *p) { ::new (p) Scaleform::GFx::Translator::TranslateInfo(); }
+void EmitCall5(void *p) { ::new (p) Scaleform::GFx::TextField::CSSHolderBase::UrlZone(); }
+void EmitCall6(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnChanged(a0); }
+void EmitCall7(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0, wchar_t a1) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnCharacter(a0, a1); }
+void EmitCall8(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0, bool a1) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnCursorBlink(a0, a1); }
+void EmitCall9(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnCursorMoved(a0); }
+void EmitCall10(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0, unsigned __int64 a1, unsigned __int64 a2, const wchar_t * a3) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnInsertingText(a0, a1, a2, a3); }
+void EmitCall11(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0, unsigned int a1) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnKey(a0, a1); }
+void EmitCall12(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::EditorKitBase & a0, unsigned __int64 a1, unsigned __int64 a2) { p->Scaleform::Render::Text::DocView::DocumentListener::Editor_OnRemovingText(a0, a1, a2); }
+void EmitCall13(Scaleform::Render::Text::DocView::DocumentListener *p) { p->Scaleform::Render::Text::DocView::DocumentListener::GetCharacterPath(); }
+void EmitCall14(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::DocView & a0) { p->Scaleform::Render::Text::DocView::DocumentListener::View_OnChanged(a0); }
+void EmitCall15(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::DocView & a0, unsigned int a1) { p->Scaleform::Render::Text::DocView::DocumentListener::View_OnHScroll(a0, a1); }
+void EmitCall16(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::DocView & a0, Scaleform::Render::Text::DocView::LineFormatDesc & a1) { p->Scaleform::Render::Text::DocView::DocumentListener::View_OnLineFormat(a0, a1); }
+void EmitCall17(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::DocView & a0) { p->Scaleform::Render::Text::DocView::DocumentListener::View_OnMaxScrollChanged(a0); }
+void EmitCall18(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::DocView & a0, unsigned int a1) { p->Scaleform::Render::Text::DocView::DocumentListener::View_OnVScroll(a0, a1); }
+void EmitCall19(Scaleform::Render::Text::DocView::DocumentListener *p, Scaleform::Render::Text::DocView & a0, const wchar_t * a1, unsigned __int64 a2, wchar_t * a3, unsigned int * a4, bool * a5) { p->Scaleform::Render::Text::DocView::DocumentListener::View_PrepareBidiText(a0, a1, a2, a3, a4, a5); }
+#pragma inline_depth()

@@ -4,6 +4,7 @@ class __declspec(dllexport) BGSSoundDescriptor;
 class __declspec(dllexport) BSISoundDescriptor;
 namespace BSResource { struct __declspec(dllexport) ID; }
 
+#include <new>
 #include "bsaudio/bsaudio.h"
 #include "bsaudio/bsisounddescriptor.h"
 #include "bscore/bsscraparray.h"
@@ -67,6 +68,7 @@ template BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> cons
 template void BSTArray<BGSAutoWeaponSoundDef::RateOfFireData, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSISoundDescriptor::Resolution, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSAudioMonitor::Request, BSTSmallArrayHeapAllocator<24>>::Clear(bool);
+template void BSTArray<BSISoundDescriptor::Resolution, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, 8, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int const &, IBSTCreator<BGSSoundDescriptor> const *const &);
 template void StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage>, 8>::Deallocate(BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTDerivedCreator<BGSAutoWeaponSoundDef, BGSSoundDescriptor>::Destroy(BGSSoundDescriptor const *) const;
@@ -107,3 +109,11 @@ template BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> cons
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, 8, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, IBSTCreator<BGSSoundDescriptor> const *&) const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, 8, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BGSSoundDescriptor> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0) { ::new (p) BGSAutoWeaponSoundDef::AutoWeaponResolutionData(a0); }
+void EmitCall2(void *p, unsigned int a0, void * a1) { ::new (p) BSISoundDescriptor::ExtraResolutionData(a0, a1); }
+void EmitCall3(void *p) { ::new (p) BGSAutoWeaponSoundDef::RateOfFireData(); }
+void EmitCall4(void *p) { ::new (p) BSISoundDescriptor::Resolution(); }
+#pragma inline_depth()

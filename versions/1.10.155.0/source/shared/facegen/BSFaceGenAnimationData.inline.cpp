@@ -15,7 +15,6 @@ class __declspec(dllexport) BSFaceGenManager;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/setting.h"
-#include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"

@@ -4,12 +4,14 @@ class __declspec(dllexport) hkStringBuf;
 namespace hkUtf8 { class __declspec(dllexport) Utf8FromWide; }
 namespace hkUtf8 { class __declspec(dllexport) WideFromUtf8; }
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/container/string/hkstringbuf.h"
 #include "havok/common/base/container/string/hkutf8.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/system/io/filesystem/hkfilesystem.h"
 #include "havok/common/base/system/io/platform/win32/hkwin32filesystem.h"
 #include "havok/common/base/system/io/writer/hkstreamwriter.h"
 #include "havok/common/base/types/hkbasetypes.h"
@@ -34,3 +36,8 @@ template wchar_t const * hkArrayBase<wchar_t>::begin() const;
 template void hkArrayBase<wchar_t>::clear();
 template void hkArray<wchar_t, hkContainerTempAllocator>::clearAndDeallocate();
 template int hkArrayBase<wchar_t>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned __int64 a0) { ::new (p) hkFileSystem::TimeStamp(a0); }
+#pragma inline_depth()

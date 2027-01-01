@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) BSFaceGenNiNode;
+class __declspec(dllexport) DebugTextFaceGen;
 #endif
 
 #ifdef BETAVERSION

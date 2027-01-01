@@ -11,12 +11,14 @@ class __declspec(dllexport) ButtonEvent;
 class __declspec(dllexport) ThumbstickEvent;
 class __declspec(dllexport) PlayerCamera;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
 #include "bscore/bstsingleton.h"
 #include "bsdevices/bsinputevent.h"
+#include "bshavok/bhkcharactercontroller.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -46,3 +48,8 @@ template BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectRE
 template BSIdleInputWatcher & BSTSingletonSDM<BSIdleInputWatcher, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSIdleInputWatcher & BSTSingletonSDMBase<BSTSDMTraits<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer<BSIdleInputWatcher>>>::QInstance();
 template BSIdleInputWatcher *& BSTSingletonSDMBase<BSTSDMTraits<BSIdleInputWatcher, BSTSingletonSDMOpStaticBuffer<BSIdleInputWatcher>>>::QInstancePtr();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) bhkCharacterController::CheckGoodType(); }
+#pragma inline_depth()

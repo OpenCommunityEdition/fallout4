@@ -216,36 +216,6 @@ void hkbWorld_deactivateAllCharacters(Container_1418c20b0* container)
 }
 }   // namespace f4m_1418c20b0
 
-// @f4 0x1418c20f0
-// hkbWorld::addListener   hkbworld.cpp:271
-namespace f4m_1418c2100 {
-struct PtrArray_1418c2100 {
-    void** data;        
-    uint32_t size;      
-    uint32_t capacity;  
-};
-
-struct PtrArrayOwner_1418c2100 {
-    uint8_t unk00[0x30];
-    PtrArray_1418c2100 array;  
-};
-
-extern uint32_t hkContainerHeapAllocator_s_alloc;
-
-void hkArrayUtil_reserveMore(void* lockBase, PtrArray_1418c2100* array, uint32_t allocatorTag);
-
-void hkbWorld_addListener(PtrArrayOwner_1418c2100* owner, void* value)
-{
-    PtrArray_1418c2100* array = &owner->array;
-
-    if (array->size == (array->capacity & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 8);
-
-    array->data[(int64_t)(int32_t)array->size] = value;
-    array->size++;
-}
-}   // namespace f4m_1418c2100
-
 // @f4 0x1418c21c0
 // hkbWorld::step   hkbworld.cpp:396
 namespace f4m_1418c21d0 {

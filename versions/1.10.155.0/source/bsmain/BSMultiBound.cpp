@@ -4,6 +4,9 @@
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#endif
 
 BSMultiBound::BSMultiBound() {
     spShape = 0;
@@ -57,6 +60,12 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_BSMultiBound
+
+#ifdef BETAVERSION
+void BSMultiBound::GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) {
+    NiObject::GetViewerStrings(apStrings);
+}
+#endif
 
 bool BSMultiBound::GetPointWithin(const NiPoint3 &aPoint) const {
     if (spShape)

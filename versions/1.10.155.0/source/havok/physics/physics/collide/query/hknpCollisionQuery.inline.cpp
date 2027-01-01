@@ -14,3 +14,11 @@ class __declspec(dllexport) hknpWorld;
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+template struct Emit<const hknpShapeTagCodec * (hknpWorld::*)() const, &hknpWorld::getShapeTagCodec>;

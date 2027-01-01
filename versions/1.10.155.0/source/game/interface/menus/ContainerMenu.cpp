@@ -1,6 +1,8 @@
 #include <float.h>
 #include "bscore/bscoretypes.h"
+#include "bsmain/bshandlerefobject.h"
 #include "bsmain/bspointerhandle.h"
+#include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
@@ -11,8 +13,11 @@
 #include "game/interface/menus/containermenu.local.h"
 #include "game/interface/menus/containermenubase.h"
 #include "game/interface/uimessagedata.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace InterfaceStrings { const BSFixedString &QContainerMenu(); }
 extern BSFixedString strTakeAllTheThings;
@@ -58,3 +63,14 @@ bool CanPickPocketAliasChecker::QCanPickpocket() const {
 }  // namespace nsContainerMenu
 
 SettingT<INISettingCollection> uConfirmContainerTakeAllMinimumItems("uConfirmContainerTakeAllMinimumItems:Interface", 11u);
+
+void ContainerMenu::RemoveTempItems() {
+    if (bAddedTempItems) {
+        NiPointer<TESObjectREFR> looked;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(QContainerRef(), looked);
+        TESObjectREFR *ref = looked;
+        if (ref)
+            ref->RemoveTemporaryInventoryItems();
+        bAddedTempItems = false;
+    }
+}

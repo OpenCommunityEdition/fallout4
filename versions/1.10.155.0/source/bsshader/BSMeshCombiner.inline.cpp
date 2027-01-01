@@ -5,6 +5,7 @@ struct __declspec(dllexport) MeshOffsetsEntry;
 class __declspec(dllexport) BSLeafAnimNode;
 class __declspec(dllexport) BSMeshLODTriShape;
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstbtree.h"
@@ -177,6 +178,7 @@ template BSTriShape const *const & BSTScrapSet<BSTriShape const *>::Entry::QValu
 template void BSTScrapSet<BSTriShape const *>::Entry::Set(BSTriShape const *const &, BSTriShape const *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSTriShape const *, BSTriShape const *, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(BSTriShape const *const &, BSTriShape const *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<void const *, unsigned short, BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(void const *const &, unsigned short const &, unsigned short &);
+template bool BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BSTriShape const *const &, BSTriShape const *const &);
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<void const *, unsigned short, MeshOffsetsEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
@@ -191,6 +193,9 @@ template BSTArrayIterator<NiPointer<BSTriShape>> BSTArray<NiPointer<BSTriShape>,
 template BSTArrayIterator<BSMeshCombiner::DescEntry> BSTArray<BSMeshCombiner::DescEntry, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<NiPointer<BSTriShape>> BSTArray<NiPointer<BSTriShape>, BSTArrayHeapAllocator>::end();
 
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<BSTriShape const *, BSTriShape const *, BSTScrapSet<BSTriShape const *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(BSTriShape const *const &, BSTriShape const *const &);
-#endif
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0) { ::new (p) BSMeshCombinerUtility::AutoBuffer(a0); }
+void EmitCall2(void *p) { ::new (p) BSMeshCombiner::ShapeEntry(); }
+void EmitCall3(BSMeshCombinerUtility::AutoBuffer *p) { p->BSMeshCombinerUtility::AutoBuffer::~AutoBuffer(); }
+#pragma inline_depth()

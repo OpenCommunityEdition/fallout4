@@ -26,30 +26,6 @@
 #include "NiPoint3.h"
 #include "Setting.h"
 
-// @f4 0x141caeb40
-// BSTextureStreamer::ChunkDesc::ChunkDesc   bstexturestreamer.cpp:98
-namespace f4m_141caeb50 {
-struct DataBlock
-{
-    uint64_t unk00;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint16_t unk10;
-    uint16_t unk12;
-};
-
-extern "C" DataBlock* BSTextureStreamer_ChunkDesc_ctor_2(DataBlock* self, DataBlock* source)
-{
-    self->unk00 = source->unk00;
-    self->unk08 = source->unk08;
-    self->unk0c = source->unk0c;
-    self->unk10 = source->unk10;
-    self->unk12 = source->unk12;
-
-    return self;
-}
-}   // namespace f4m_141caeb50
-
 // @f4 0x141caec70
 // BSTextureStreamer::CopyChunkData   bstexturestreamer.cpp:149
 namespace f4m_141caec80 {

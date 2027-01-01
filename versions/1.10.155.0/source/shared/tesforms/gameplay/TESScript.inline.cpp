@@ -4,6 +4,9 @@ struct __declspec(dllexport) SCRIPT_LOCAL;
 struct __declspec(dllexport) SCRIPT_REFERENCED_OBJECT;
 class __declspec(dllexport) BSCriticalSection;
 class __declspec(dllexport) TESQuest;
+#ifdef BETAVERSION
+class __declspec(dllexport) DebugText;
+#endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -13,6 +16,7 @@ class __declspec(dllexport) TESQuest;
 #include "bscore/bssimplelist.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/newoverloads.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -38,6 +42,9 @@ class __declspec(dllexport) TESQuest;
 #include "shared/tesforms/gameplay/tesscriptvariable.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "bsmenu/debugtext.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {

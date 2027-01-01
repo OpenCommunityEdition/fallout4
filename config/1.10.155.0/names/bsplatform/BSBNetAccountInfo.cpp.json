@@ -4,7 +4,6 @@
 "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@f4m_14256bd40@@@f4m_14256bd40@@QEAA_NPEBD_K@Z": "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBD_K@Z"
 },
 "3": {
-"?AcceptLegalDocument@BSBNetAccountInfo@BSPlatform@f4m_14256be00@@QEAAXH@Z": "?AcceptLegalDocument@BSBNetAccountInfo@BSPlatform@@QEAAXH@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?BSPlatform_BSBNetAccountInfo_ValidForQuickCreate@f4m_14256bf00@@YA_NPEBD@Z": "?ValidForQuickCreate@BSBNetAccountInfo@BSPlatform@@QEBA_NXZ",
 "?Clear@BSBNetAccountInfo@BSPlatform@f4m_14256bea0@@QEAAXXZ": "?Clear@BSBNetAccountInfo@BSPlatform@@QEAAXXZ",

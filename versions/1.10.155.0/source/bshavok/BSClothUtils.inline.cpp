@@ -7,7 +7,15 @@ class __declspec(dllexport) hclBuffer;
 class __declspec(dllexport) hclTransformSet;
 class __declspec(dllexport) NiMatrix3;
 class __declspec(dllexport) hkMatrix4f;
+#ifdef BETAVERSION
+class __declspec(dllexport) hclSceneDataSetupMesh;
+class __declspec(dllexport) hclSetupMesh;
+class __declspec(dllexport) hclSkeletonTransformSetSetupObject;
+class __declspec(dllexport) hclSimClothInstance;
+struct __declspec(dllexport) hclTransformSetUsage;
+#endif
 
+#include <new>
 #include <xmmintrin.h>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -47,6 +55,28 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/bitfield/hkbitfield.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
+#ifdef BETAVERSION
+#include "bscore/bscoretypes.h"
+#include "bscore/bscrc32.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstbtree.h"
+#include "bscore/bsthashmap.h"
+#include "bscore/bstscrapset.h"
+#include "havok/source/animation/animation/rig/hkaskeleton.h"
+#include "havok/source/cloth/cloth/buffer/hclbufferlayout.h"
+#include "havok/source/cloth/cloth/cloth/hclclothdata.h"
+#include "havok/source/cloth/cloth/simcloth/hclsimclothdata.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+#include "havok/source/common/scenedata/mesh/hkxvertexbuffer.h"
+#endif
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
@@ -157,3 +187,183 @@ template hkResult hkArray<unsigned short, hkContainerTempAllocator>::reserve(int
 template void hkArray<hclTransformSetUsage::TransformTracker, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkMatrix4f, hkContainerHeapAllocator>::setSize(int, hkMatrix4f const &);
 template void hkArray<hkQsTransformf, hkContainerHeapAllocator>::setSize(int, hkQsTransformf const &);
+
+#ifdef BETAVERSION
+template unsigned int BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Add<hclClothData *>(hclClothData *);
+template unsigned int BSCRC32::CRC<hclSetupMesh const *>(hclSetupMesh const *const &, unsigned int);
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template bool BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template bool BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template BSTBTree<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree(unsigned int);
+template BSTBTree<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTree();
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase(unsigned int);
+template BSTHashMapBase<BSTHashMapTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase();
+template BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
+template BSTScatterTableDefaultHashPolicy<hclSetupMesh const *>::BSTScatterTableDefaultHashPolicy();
+template BSTScrapSet<NiPointer<NiAVObject>>::BSTScrapSet(unsigned int);
+template BSTScrapSet<hkRefPtr<hkaSkeleton>>::BSTScrapSet();
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template BSTScrapSet<NiPointer<NiAVObject>>::Entry::Entry(BSTScrapSet<NiPointer<NiAVObject>>::Entry const &);
+template BSTScrapSet<NiPointer<NiAVObject>>::Entry::Entry();
+template BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry::Entry(BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry const &);
+template BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry::Entry();
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
+template BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Page **&);
+template BSTBTree<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
+template BSTBTree<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
+template BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase();
+template BSTHashMapBase<BSTHashMapTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase();
+template BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
+template BSTScatterTableDefaultHashPolicy<hclSetupMesh const *>::~BSTScatterTableDefaultHashPolicy();
+template BSTScrapSet<NiPointer<NiAVObject>>::~BSTScrapSet();
+template BSTScrapSet<hkRefPtr<hkaSkeleton>>::~BSTScrapSet();
+template BSTScrapSet<NiPointer<NiAVObject>>::Entry::~Entry();
+template BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry::~Entry();
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(NiPointer<NiAVObject> const &);
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(hkRefPtr<hkaSkeleton> const &);
+template void hkEnum<hclClothData::Platform, unsigned int>::operator=(hclClothData::Platform);
+template void hkEnum<hclBufferLayout::SlotFlags, unsigned char>::operator=(hclBufferLayout::SlotFlags);
+template void hkEnum<hclBufferLayout::TriangleFormat, unsigned char>::operator=(hclBufferLayout::TriangleFormat);
+template void hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::operator=(hclRuntimeConversionInfo::VectorConversion);
+template void hkRefPtr<hkaSkeleton>::operator=(hkRefPtr<hkaSkeleton> const &);
+template BSTScrapSet<NiPointer<NiAVObject>>::Entry const & BSTScrapSet<NiPointer<NiAVObject>>::Entry::operator=(BSTScrapSet<NiPointer<NiAVObject>>::Entry const &);
+template BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry const & BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry::operator=(BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry const &);
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(NiPointer<NiAVObject> const &);
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(hkRefPtr<hkaSkeleton> const &);
+template BSClothUtils::BSTransformSet::DeformationBone & BSTArray<BSClothUtils::BSTransformSet::DeformationBone, BSTArrayHeapAllocator>::operator[](unsigned int);
+#ifndef BETAVERSION
+template hkRefPtr<hclNamedSetupMesh> & hkArrayBase<hkRefPtr<hclNamedSetupMesh>>::operator[](int);
+#endif
+#ifndef BETAVERSION
+template struct EmitConversion<hkRefPtr<hclClothSetupObject>, hclClothSetupObject *>;
+#endif
+#ifndef BETAVERSION
+template struct EmitConversion<hkRefPtr<hclNamedSetupMesh>, hclNamedSetupMesh *>;
+#endif
+#ifndef BETAVERSION
+template hclClothSetupObject * hkRefPtr<hclClothSetupObject>::operator->() const;
+#endif
+#ifndef BETAVERSION
+template hclNamedSetupMesh * hkRefPtr<hclNamedSetupMesh>::operator->() const;
+#endif
+#ifndef BETAVERSION
+template hclNamedTransformSetSetupObject * hkRefPtr<hclNamedTransformSetSetupObject>::operator->() const;
+#endif
+template hkxVertexBuffer * hkRefPtr<hkxVertexBuffer>::operator->() const;
+template BSContainer::ForEachResult BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &);
+template BSContainer::ForEachResult BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator()(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &);
+template bool BSTScrapSet<NiPointer<NiAVObject>>::AddElement(NiPointer<NiAVObject> const &);
+template bool BSTScrapSet<hkRefPtr<hkaSkeleton>>::AddElementUnique(hkRefPtr<hkaSkeleton> const &);
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::AdoptNodeEntry(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int);
+template void BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
+template void BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearImpl(bool);
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ClearImpl(bool);
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::DeleteNode(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, bool);
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::DeleteNode(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, bool);
+template unsigned int BSTScatterTableDefaultHashPolicy<hclSetupMesh const *>::Hash(hclSetupMesh const *const &) const;
+#ifndef BETAVERSION
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+#endif
+#ifndef BETAVERSION
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveToNode(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+#endif
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NewNode();
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::NewNode();
+template bool BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
+template NiPointer<NiAVObject> const & BSTScrapSet<NiPointer<NiAVObject>>::Entry::QKey() const;
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QLeftEntryNode(unsigned int) const;
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QLeftEntryNode(unsigned int) const;
+template BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
+template BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node * BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::QRightEntryNode(unsigned int) const;
+template unsigned int BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::QSize() const;
+template unsigned int BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::QSize() const;
+template unsigned int BSTScrapSet<NiPointer<NiAVObject>>::QSize() const;
+template unsigned int BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::QSizeImpl() const;
+template NiPointer<NiAVObject> const & BSTScrapSet<NiPointer<NiAVObject>>::Entry::QValue() const;
+template void BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
+template void * BSTObjectArena<hkRefPtr<hclClothData>, BSTObjectArenaScrapAlloc, 32>::Reserve();
+template void BSTScrapSet<NiPointer<NiAVObject>>::Entry::Set(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &);
+template void BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry::Set(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &);
+template bool BSTHashMapBase<BSTHashMapTraits<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &);
+template bool BSTHashMapBase<BSTHashMapTraits<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &);
+template bool BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(hkRefPtr<hkaSkeleton> const &, hkRefPtr<hkaSkeleton> const &);
+template bool BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(NiPointer<NiAVObject> const &, NiPointer<NiAVObject> const &);
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
+#ifndef BETAVERSION
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+#endif
+#ifndef BETAVERSION
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+#endif
+#ifndef BETAVERSION
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+#endif
+#ifndef BETAVERSION
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
+#endif
+template void BSTScrapSet<NiPointer<NiAVObject>>::Entry::SetValue(NiPointer<NiAVObject> const &);
+template void BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry::SetValue(hkRefPtr<hkaSkeleton> const &);
+#ifndef BETAVERSION
+template void BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<NiPointer<NiAVObject>, NiPointer<NiAVObject>, BSTScrapSet<NiPointer<NiAVObject>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+#endif
+#ifndef BETAVERSION
+template void BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<hkRefPtr<hkaSkeleton>, hkRefPtr<hkaSkeleton>, BSTScrapSet<hkRefPtr<hkaSkeleton>>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);
+#endif
+#ifndef BETAVERSION
+template hclOperatorSetupObject const *const * hkArrayBase<hclOperatorSetupObject const *>::begin() const;
+#endif
+template hclSimClothData const ** hkArrayBase<hclSimClothData const *>::begin();
+#ifndef BETAVERSION
+template hkRefPtr<hclClothSetupObject> * hkArrayBase<hkRefPtr<hclClothSetupObject>>::begin();
+#endif
+#ifndef BETAVERSION
+template hkRefPtr<hclNamedSetupMesh> * hkArrayBase<hkRefPtr<hclNamedSetupMesh>>::begin();
+#endif
+#ifndef BETAVERSION
+template hkRefPtr<hclNamedTransformSetSetupObject> * hkArrayBase<hkRefPtr<hclNamedTransformSetSetupObject>>::begin();
+#endif
+#ifndef BETAVERSION
+template hclOperatorSetupObject const *const * hkArrayBase<hclOperatorSetupObject const *>::end() const;
+#endif
+template hclSimClothData const ** hkArrayBase<hclSimClothData const *>::end();
+#ifndef BETAVERSION
+template hkRefPtr<hclClothSetupObject> * hkArrayBase<hkRefPtr<hclClothSetupObject>>::end();
+#endif
+#ifndef BETAVERSION
+template hkRefPtr<hclNamedSetupMesh> * hkArrayBase<hkRefPtr<hclNamedSetupMesh>>::end();
+#endif
+#ifndef BETAVERSION
+template hkRefPtr<hclNamedTransformSetSetupObject> * hkArrayBase<hkRefPtr<hclNamedTransformSetSetupObject>>::end();
+#endif
+#ifndef BETAVERSION
+template int hkArrayBase<hkRefPtr<hclNamedSetupMesh>>::getSize() const;
+#endif
+#ifndef BETAVERSION
+template hclClothSetupObject * hkRefPtr<hclClothSetupObject>::val() const;
+#endif
+#ifndef BETAVERSION
+template hclNamedSetupMesh * hkRefPtr<hclNamedSetupMesh>::val() const;
+#endif
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hclTransformSetUsage::TransformTracker(); }
+#pragma inline_depth()

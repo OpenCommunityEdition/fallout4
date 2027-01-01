@@ -12,6 +12,9 @@ class __declspec(dllexport) BGSSoundCategory;
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/tesforms/gameplay/bgssoundcategory.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
+#ifdef BETAVERSION
+#include "shared/tesforms/gameplay/bgssoundcategory.local.h"
+#endif
 
 template void BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const &);
 template unsigned int Find<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, ArrayEqualFunctor<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *>, BSTArrayHeapAllocator, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *>(BSTArray<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *, BSTEventSink<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent> *> const &);

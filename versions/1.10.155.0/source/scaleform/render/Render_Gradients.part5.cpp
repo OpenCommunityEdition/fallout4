@@ -4,59 +4,6 @@
 #include <windows.h>
 #include <string.h>
 
-// @f4 0x142366820
-// Scaleform::Render::GradientData::GradientData   render_gradients.cpp:39
-namespace f4m_142366830 {
-extern "C" char DAT_142d274a0;
-extern "C" char DAT_142f00338;
-
-namespace Scaleform {
-namespace Render {
-
-struct GradientRecord;
-
-enum GradientType {
-    GRADIENT_Linear,
-    GRADIENT_Radial
-};
-
-struct RefCountImplCore {
-    void* volatile vtable;
-    unsigned int refCount;
-};
-
-class GradientData : public RefCountImplCore {
-public:
-    GradientData(GradientType type, unsigned short recordCount, bool linearRgb);
-    bool SetRecordCount(unsigned short recordCount, bool);
-
-    bool LinearRGB;
-    unsigned char Type;
-    unsigned short RecordCount;
-    GradientRecord* pRecords;
-    float FocalRatio;
-    const GradientData* pMorphTo;
-};
-
-// src: PC_PDB_2019 0x142366830
-GradientData::GradientData(GradientType type, unsigned short recordCount, bool linearRgb)
-{
-    this->vtable = &DAT_142d274a0;
-    this->vtable = &DAT_142f00338;
-    this->Type = static_cast<unsigned char>(type);
-    this->RecordCount = 0;
-    this->pRecords = nullptr;
-    this->FocalRatio = 0.0f;
-    this->pMorphTo = nullptr;
-    this->refCount = 1;
-    this->LinearRGB = linearRgb;
-    this->SetRecordCount(recordCount, false);
-}
-
-} // namespace Render
-} // namespace Scaleform
-}   // namespace f4m_142366830
-
 // @f4 0x142366950
 // Scaleform::Render::GradientRamp::GradientRamp   render_gradients.cpp:264
 namespace f4m_142366960 {

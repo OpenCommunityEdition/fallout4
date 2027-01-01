@@ -51,6 +51,33 @@ bhkThreadMemoryRouter::bhkThreadMemoryRouter(const BSFixedString &arName, unsign
         Init();
 }
 
+void *bhkMemoryAllocator::bufAlloc(int &aiReqNumInOut) {
+    void *p = MemoryManager::Instance().AllocateAligned(aiReqNumInOut, 16);
+    aiReqNumInOut = static_cast<unsigned int>(MemoryManager::Instance().Size(p));
+    return p;
+}
+
+void bhkMemoryAllocator::blockAllocBatch(void **apPtrsOut, int aiNumPtrs, int aiBlockSize) {
+    if (!aiNumPtrs)
+        return;
+    int n = aiNumPtrs;
+    __int64 sz = aiBlockSize;
+    do {
+        --n;
+        void *pData = MemoryManager::Instance().AllocateAligned(sz, 16);
+        *apPtrsOut = pData;
+        ++apPtrsOut;
+    } while (n);
+}
+
+void *bhkMemoryAllocator::blockAlloc(int ainBytes) {
+    return MemoryManager::Instance().AllocateAligned(ainBytes, 16);
+}
+
+void bhkMemoryAllocator::blockFree(void *apPtr, int) {
+    MemoryManager::Instance().DeallocateAligned(apPtr);
+}
+
 void bhkMemoryAllocator::getMemoryStatistics(hkMemoryAllocator::MemoryStatistics &arMemoryStatistics) const {}
 
 int bhkMemoryAllocator::getAllocatedSize(const void *apBuffer, int aiValue) const {

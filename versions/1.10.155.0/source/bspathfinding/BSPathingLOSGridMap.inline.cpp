@@ -2,12 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingLOSGrid;
 class __declspec(dllexport) BSPathingLOSGridCell;
+class __declspec(dllexport) BSPathingLOSMap;
 
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bspathinglosgridmap.h"
+#include "bspathfinding/bspathinglosmap.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bspathingstreamhelper.h"
 
@@ -24,9 +26,13 @@ template bool BSTArray<char, BSTArrayHeapAllocator>::CopyTo<char, BSTArrayHeapAl
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSPathingLOSGrid *>(BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSPathingLOSGrid *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSPathingLOSGrid *const &)>(void (&)(unsigned int const &, BSPathingLOSGrid *const &), bool);
 template bool BSPathingStreamRead::Read<BSTArray<char, BSTArrayHeapAllocator>>(BSTArray<char, BSTArrayHeapAllocator> &);
+template bool BSPathingStreamRead::Read<BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>>(BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator> &);
+template bool BSPathingStreamRead::Read<BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable>>(BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable> &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, unsigned int const &, BSPathingLOSGrid *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(unsigned int const &, BSPathingLOSGrid *const &, BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSPathingStreamWrite::Write<BSTArray<char, BSTArrayHeapAllocator>>(BSTArray<char, BSTArrayHeapAllocator> const &);
+template bool BSPathingStreamWrite::Write<BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>>(BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator> const &);
+template bool BSPathingStreamWrite::Write<BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable>>(BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable> const &);
 template BSPathingLOSGridCell *&& std::move<BSPathingLOSGridCell *&>(BSPathingLOSGridCell *&);
 template BSTArray<char, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>::BSTArray();
@@ -106,6 +112,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, BSPathingLOSGrid *, 
 template BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator const &, unsigned int &, BSPathingLOSGrid *&) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, BSPathingLOSGrid *&) const;
+template struct Emit<BSPathingLOSGrid * (*)(), &BSPathingStream::Trait<BSPathingLOSGrid *>::GetDefault>;
 template BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -122,7 +129,11 @@ template BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTabl
 template BSPathingLOSGrid *const & BSTScatterTableDefaultKVStorage<unsigned int, BSPathingLOSGrid *>::QValue() const;
 template BSPathingLOSGrid *const & BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template struct Emit<bool (*)(BSPathingStreamRead &, char &), &BSPathingStream::Trait<char>::Read>;
+template struct Emit<bool (*)(BSPathingStreamRead &, BSPathingLOSGrid *&), &BSPathingStream::Trait<BSPathingLOSGrid *>::Read>;
+template struct Emit<bool (*)(BSPathingStreamRead &, BSPathingLOSGridCell *&), &BSPathingStream::Trait<BSPathingLOSGridCell *>::Read>;
 template bool BSPathingStream::Trait<BSTArray<char, BSTArrayHeapAllocator>>::Read(BSPathingStreamRead &, BSTArray<char, BSTArrayHeapAllocator> &);
+template bool BSPathingStream::Trait<BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>>::Read(BSPathingStreamRead &, BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator> &);
+template bool BSPathingStream::Trait<BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable>>::Read(BSPathingStreamRead &, BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable> &);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Rehash();
 template bool BSTArray<char, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
@@ -135,7 +146,11 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSPathin
 template void BSTScatterTableDefaultKVStorage<unsigned int, BSPathingLOSGrid *>::SetValue(BSPathingLOSGrid *const &);
 template void BSTScatterTableEntry<unsigned int, BSPathingLOSGrid *, ::BSTScatterTableDefaultKVStorage>::SetValue(BSPathingLOSGrid *const &);
 template struct Emit<bool (*)(BSPathingStreamWrite &, char), &BSPathingStream::Trait<char>::Write>;
+template struct Emit<bool (*)(BSPathingStreamWrite &, const BSPathingLOSGrid *), &BSPathingStream::Trait<BSPathingLOSGrid *>::Write>;
+template struct Emit<bool (*)(BSPathingStreamWrite &, const BSPathingLOSGridCell *), &BSPathingStream::Trait<BSPathingLOSGridCell *>::Write>;
 template bool BSPathingStream::Trait<BSTArray<char, BSTArrayHeapAllocator>>::Write(BSPathingStreamWrite &, BSTArray<char, BSTArrayHeapAllocator> const &);
+template bool BSPathingStream::Trait<BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>>::Write(BSPathingStreamWrite &, BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator> const &);
+template bool BSPathingStream::Trait<BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable>>::Write(BSPathingStreamWrite &, BSTHashMap<unsigned int, BSPathingLOSGrid *, ::BSTDefaultScatterTable> const &);
 template BSTArrayConstIterator<char> BSTArray<char, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSPathingLOSGridCell *> BSTArray<BSPathingLOSGridCell *, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<char> BSTArray<char, BSTArrayHeapAllocator>::end() const;

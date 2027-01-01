@@ -7,13 +7,12 @@ class __declspec(dllexport) BSShaderAccumulator;
 class __declspec(dllexport) NiParticles;
 class __declspec(dllexport) BSShaderManager;
 class __declspec(dllexport) NiStream;
+class __declspec(dllexport) BSFadeNode;
 class __declspec(dllexport) BSRenderPass;
 class __declspec(dllexport) BSParticleShaderEmitter;
-#ifdef BETAVERSION
-class __declspec(dllexport) BSFadeNode;
-#endif
 
 #include "bsmain/bsnodevisitation.h"
+#include "bsshader/bsfadenode.h"
 #include "bsshader/bsrenderpass.h"
 #include "bsshader/bsshaderaccumulator.h"
 #include "bsshader/bsshadermanager.h"
@@ -32,9 +31,6 @@ class __declspec(dllexport) BSFadeNode;
 #include "gamebryo/corelibs/nisystem/nibinaryloadsave.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 #include "gamebryo/gamebryoenums.h"
-#ifdef BETAVERSION
-#include "bsshader/bsfadenode.h"
-#endif
 
 template void NiBinaryStreamLoad<NiColorA>(NiBinaryStream &, NiColorA *, unsigned int);
 template void NiBinaryStreamSave<NiColorA>(NiBinaryStream &, NiColorA const *, unsigned int);

@@ -10,22 +10,14 @@
 },
 "3": {
 "??0NiPSysVolumeEmitter@f4m_141c6c990@@IEAA@XZ": "??0NiPSysVolumeEmitter@@IEAA@XZ",
-"??0NiPSysVolumeEmitter@f4m_141c6cc60@@IEAA@XZ": "??0NiPSysVolumeEmitter@@IEAA@XZ",
 "??_7NiPSysBoxEmitter@f4m_141c6c990@@6B@": "??_7NiPSysBoxEmitter@@6B@",
-"??_7NiPSysBoxEmitter@f4m_141c6cc60@@6B@": "??_7NiPSysBoxEmitter@@6B@",
 "?Allocate@MemoryManager@f4m_141c6c990@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?CopyMembers@NiPSysVolumeEmitter@f4m_141c6c990@@QEAAXPEAV12@AEAVNiCloningProcess@2@@Z": "?CopyMembers@NiPSysVolumeEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
 "?CreateClone@NiPSysBoxEmitter@f4m_141c6c990@@UEAAPEAVNiObject@2@AEAVNiCloningProcess@2@@Z": "?CreateClone@NiPSysBoxEmitter@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
-"?CreateObject@NiPSysBoxEmitter@f4m_141c6cc60@@SAPEAVNiObject@2@XZ": "?CreateObject@NiPSysBoxEmitter@@SAPEAVNiObject@@XZ",
 "?DAT_1438cc980@f4m_141c6c990@@3PADA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141c6cc60@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c6c990@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141c6cc60@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141c6cc60@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141c6cc60@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?UpdateInitState@MemoryManager@f4m_141c6c990@@KAXPEADPEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c6c990@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_141c6cc60@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"?etMemContextS@f4m_141c6c990@@3W4MEM_CONTEXT@1@A": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
 "?ComputeVolumeInitialPositionAndVelocity@NiPSysBoxEmitter@f4m_141c6ce70@@MEAAXAEAVNiTransform@@AEAVNiPoint3@@1@Z": "?ComputeVolumeInitialPositionAndVelocity@NiPSysBoxEmitter@@MEAAXAEAVNiTransform@@AEAVNiPoint3@@1@Z",
@@ -39,9 +31,5 @@
 "?NiPSysVolumeEmitter_ms_RTTI@f4m_142af3060@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysVolumeEmitter@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af3060@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
 "?init_ms_RTTI@f4m_142af3060@@YAXXZ": "`dynamic initializer for 'NiPSysBoxEmitter::ms_RTTI''"
-},
-"6": {
-"?NiPSysBoxEmitter_LoadBinary@f4m_141c6cac0@@YAXPEAUNiPSysBoxEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysBoxEmitter@@UEAAXAEAVNiStream@@@Z",
-"?NiPSysVolumeEmitter_LoadBinary@f4m_141c6cac0@@YAXPEAUNiPSysBoxEmitter@1@PEAUNiStream@1@@Z": "?LoadBinary@NiPSysVolumeEmitter@@UEAAXAEAVNiStream@@@Z"
 }
 }

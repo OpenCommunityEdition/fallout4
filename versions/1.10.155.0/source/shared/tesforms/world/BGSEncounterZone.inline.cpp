@@ -28,6 +28,13 @@ class __declspec(dllexport) BGSLocation;
 #include "shared/fileio/tesfile.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template BSStreamer::BaseT<BSStreamer::ScrapAllocator> const & BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><char>(char &) const;
 template bool TESForm::InitItemT<BGSLocation>(BGSLocation *&, unsigned int &);
 template bool TESForm::InitItemT<BGSLocation>(BGSLocation *&, unsigned int &, TESForm *);
@@ -37,6 +44,7 @@ template ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::ConcreteObject
 template ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
 template ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::~ConcreteObjectFormFactory();
 template BGSLocation * TESForm::DefaultFormIDResolver<BGSLocation>::operator()(unsigned int &);
+template struct Emit<unsigned short (*)(unsigned char, unsigned short), &BSMIN>;
 template ENUM_FORM_ID ConcreteFormFactory<BGSEncounterZone, 106>::GetFormID() const;
 template char const * ConcreteFormFactory<BGSEncounterZone, 106>::GetFormName() const;
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<BGSEncounterZone, 106, 61, 7>::GetObjectCategory() const;

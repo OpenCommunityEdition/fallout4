@@ -1,6 +1,5 @@
 #include "bsanimation/bsanimationgraphmanager.h"
 #include "bscore/bscoretypes.h"
-#include "bscore/bstevent.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
@@ -49,12 +48,19 @@
 #include "shared/tesforms/objects/tessoulgem.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
-namespace SoulsTrapped { namespace { BSTEventSource<SoulsTrapped::Event> &QEventSource(); } }
-namespace SpellsLearned { namespace { BSTEventSource<SpellsLearned::Event> &QEventSource(); } }
 namespace MagicUtilities { float GetCooldownTimer(const MagicItem *apSpell); }
 namespace MagicUtilities { const ActorValueInfo *GetSpellResistance(const MagicItem &arSpell); }
 namespace MagicSystem { MagicSystem::FlareType CheckEffectFlares(const EffectSetting *__formal); }
 namespace MagicUtilities { const ActorValueInfo *GetAssociatedResource(const MagicItem *apSpell, MagicSystem::CastingSource aeSource); }
+
+namespace SoulsTrapped { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace SoulsTrapped
 
 namespace SoulsTrapped {
 
@@ -68,6 +74,15 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 
 }  // namespace SoulsTrapped
 
+namespace SpellsLearned { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace SpellsLearned
+
 namespace SpellsLearned {
 
 void RegisterSink(BSTEventSink<Event> *apSink) {
@@ -79,8 +94,7 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 void NotifyOfSpellLearned() {
-    Event kEvent;
-    QEventSource().Notify(kEvent);
+    QEventSource().Notify(Event());
 }
 
 }  // namespace SpellsLearned

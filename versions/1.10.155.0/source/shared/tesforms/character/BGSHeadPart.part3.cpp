@@ -536,29 +536,6 @@ bool BGSHeadPart_IsPlayable(const Record_140566bc0* record)
 }
 }   // namespace f4m_140566bc0
 
-// @f4 0x140566be0
-// BGSHeadPart::GetIsValidForRace   bgsheadpart.cpp:294
-namespace f4m_140566bf0 {
-struct FUN_140566bf0_Part;
-int32_t BGSListForm_GetItemIndex(FUN_140566bf0_Part* part);
-
-// Reasoned: whether the part (0x160) reports a non-negative result; true without one.
-struct FUN_140566bf0_Object
-{
-    bool BGSHeadPart_GetIsValidForRace() const;
-
-    uint8_t             unk00[0x160];
-    FUN_140566bf0_Part* part; // 0x160
-};
-
-bool FUN_140566bf0_Object::BGSHeadPart_GetIsValidForRace() const
-{
-    if (part)
-        return BGSListForm_GetItemIndex(part) >= 0;
-    return true;
-}
-}   // namespace f4m_140566bf0
-
 // @f4 0x140566c10
 // BGSHeadPart::GetMustHeadPartBeUnique   bgsheadpart.cpp:300
 namespace f4m_140566c20 {
@@ -575,35 +552,6 @@ bool IsSelectedValue(int value)
     return result;
 }
 }   // namespace f4m_140566c20
-
-// @f4 0x140566c40
-// BGSHeadPart::GetUniqueHeadPartTypeAtIndex   bgsheadpart.cpp:322
-namespace f4m_140566c50 {
-// BGSHeadPart::GetUniqueHeadPartTypeAtIndex  // src: PDB 1.10.155
-// Maps a compact index to the nth head-part type that is its own unique type.
-unsigned int BGSHeadPart_GetUniqueHeadPartTypeAtIndex(unsigned int auiIndex)
-{
-    int uniqueSeen = 0;
-    unsigned int result = 10;
-    int type = 0;
-
-    do
-    {
-        if ((unsigned int)type >= 0xA)
-            break;
-        if (type > 0 && (type <= 4 || type == 6 || (unsigned int)(type - 8) <= 1))
-        {
-            if (uniqueSeen == (int)auiIndex)
-                result = (unsigned int)type;
-            else
-                ++uniqueSeen;
-        }
-        ++type;
-    } while (result == 10);
-
-    return result;
-}
-}   // namespace f4m_140566c50
 
 // @f4 0x1405671a0
 // TESModelTri::TESModelTri

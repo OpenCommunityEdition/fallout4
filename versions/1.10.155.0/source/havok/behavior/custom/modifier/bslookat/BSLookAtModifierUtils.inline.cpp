@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSLookAtModifierUtils.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include <xmmintrin.h>
 #include "havok/behavior/custom/modifier/bslookat/bslookatmodifierutils.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
@@ -32,3 +33,9 @@ template hkBool hkEnum<BSLookAtModifier::TARGET, signed char>::operator!=(BSLook
 template struct EmitConversion<hkEnum<BSLookAtModifier::CHARACTER_TYPE, signed char>, BSLookAtModifier::CHARACTER_TYPE>;
 template struct Emit<void (BSLookAtModifierUtils::LimitAngles::*)(), &BSLookAtModifierUtils::LimitAngles::Reset>;
 template struct Emit<void (BSLookAtModifierUtils::TargetAngles::*)(), &BSLookAtModifierUtils::TargetAngles::Reset>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSLookAtModifierUtils::LimitAngles(); }
+void EmitCall2(void *p) { ::new (p) BSLookAtModifierUtils::TargetAngles(); }
+#pragma inline_depth()

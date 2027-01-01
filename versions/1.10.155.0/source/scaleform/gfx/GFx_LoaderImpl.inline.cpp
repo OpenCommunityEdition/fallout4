@@ -24,6 +24,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) StateBag; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ImageResource; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieDefImpl; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/gfx/gfx_imagepacker.h"
 #include "scaleform/gfx/gfx_imageresource.h"
@@ -189,4 +190,17 @@ template void Scaleform::HashSetBase<Scaleform::GFx::StateBagImpl::StatePtr, Sca
 #ifndef SF_BUILD_SHIPPING
 template Scaleform::RefCountBase<Scaleform::Log, 2>::RefCountBase();
 template Scaleform::RefCountBase<Scaleform::Log, 2>::~RefCountBase();
+template struct Emit<void (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::Align>;
+template struct Emit<bool (Scaleform::GFx::Stream::*)(int), &Scaleform::GFx::Stream::EnsureBufferSize>;
+template struct Emit<unsigned short (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU16>;
+template struct Emit<unsigned long (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::ReadU32>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::MovieBindProcess *), &Scaleform::GFx::LoadProcess::SetBindProcess>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::TempBindData *), &Scaleform::GFx::LoadProcess::SetTempBindData>;
+template struct Emit<int (Scaleform::GFx::Stream::*)(), &Scaleform::GFx::Stream::Tell>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::GFx::ResourceLib::BindHandle(); }
+void EmitCall2(Scaleform::GFx::ResourceLib::BindHandle *p) { p->Scaleform::GFx::ResourceLib::BindHandle::~BindHandle(); }
+#pragma inline_depth()

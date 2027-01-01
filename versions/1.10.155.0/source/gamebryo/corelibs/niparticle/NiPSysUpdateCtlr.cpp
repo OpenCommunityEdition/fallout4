@@ -1,5 +1,6 @@
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
@@ -8,6 +9,8 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysupdatectlr.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysUpdateCtlr::NiPSysUpdateCtlr() {
     m_fLoKeyTime = 0.0f;
@@ -47,6 +50,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysUpdateCtlr
+
+NiObject *NiPSysUpdateCtlr::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysUpdateCtlr;
+}
 
 void NiPSysUpdateCtlr::LoadBinary(NiStream &kStream) {
     NiTimeController::LoadBinary(kStream);

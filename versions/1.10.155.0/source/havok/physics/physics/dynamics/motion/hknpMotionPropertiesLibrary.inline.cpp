@@ -43,6 +43,7 @@ class __declspec(dllexport) hknpMotion;
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/source/physics/physics/dynamics/solver/hknpsolverinfo.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -89,13 +90,18 @@ template int hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::get(
 template int hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::getCapacity() const;
 template int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::getCapacity() const;
 template struct Emit<const hknpMotion & (hknpMotionManager::MotionIterator::*)() const, &hknpMotionManager::MotionIterator::getMotion>;
+template struct Emit<unsigned int (*)(const hknpMotionProperties &), &hknpMotionProperties::FreeListArrayOperations::getNext>;
 template int hkBitFieldStorage<hkLocalArray<unsigned int>>::getOffset() const;
 template int hkArrayBase<hkFreeListArrayElement<hknpMotionProperties>>::getSize() const;
 template hkArray<hknpMotionProperties, hkContainerHeapAllocator> const & hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::getStorage() const;
 template unsigned int hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::isAllocated(hknpMotionPropertiesId) const;
+template struct Emit<unsigned int (*)(const hknpMotionProperties &), &hknpMotionProperties::FreeListArrayOperations::isEmpty>;
 template struct Emit<bool (hknpMotionManager::MotionIterator::*)() const, &hknpMotionManager::MotionIterator::isValid>;
 template struct Emit<void (hknpMotionManager::MotionIterator::*)(), &hknpMotionManager::MotionIterator::next>;
 template void hkFreeListArray<hknpMotionProperties, hknpMotionPropertiesId, 8, hknpMotionProperties::FreeListArrayOperations>::release(hknpMotionPropertiesId);
 template hkResult hkArray<hkFreeListArrayElement<hknpMotionProperties>, hkContainerHeapAllocator>::reserveExactly(int);
 template void hkBitFieldBase<hkBitFieldStorage<hkLocalArray<unsigned int>>>::set(int);
+template struct Emit<void (*)(hknpMotionProperties &, unsigned int), &hknpMotionProperties::FreeListArrayOperations::setEmpty>;
 template hkBool hkLocalArray<unsigned int>::wasReallocated() const;
+
+template struct Emit<const hknpSolverInfo & (hknpWorld::*)() const, &hknpWorld::getSolverInfo>;

@@ -35,60 +35,6 @@ void PromptMenu_AcquireRequestObject(char* arg0, char* arg1)
 }
 }   // namespace f4m_140ba9050
 
-// @f4 0x140ba92f0
-// PromptMenu::ShouldHandleEvent   promptmenu.cpp:209
-namespace f4m_140ba9300 {
-struct Object;
-class Arg1;
-struct Type2_f0;
-
-struct Object
-{
-	char pad00[0x51];
-	unsigned char u51;
-	char pad52[0x9e];
-	Type2_f0* pf0;
-};
-
-class Arg1
-{
-
-public:
-	virtual void V0();
-	virtual unsigned char V1();
-	char pad08[0x20];
-	unsigned __int64 u28;
-};
-
-struct Type2_f0
-{
-	char pad00[0x10];
-	unsigned __int64 u10;
-};
-
-
-
-unsigned char PromptMenu_ShouldHandleEvent(Object* apThis, Arg1* apArg1)
-{
-	if (apThis->u51)
-	{
-	if (apThis->pf0)
-	{
-	unsigned char r0 = apArg1->V1();
-	if ((unsigned char)r0)
-	{
-	Type2_f0* v0 = apThis->pf0;
-	if (apArg1->u28 == apThis->pf0->u10)
-	{
-	return 1;
-	}
-	}
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140ba9300
-
 // @f4 0x140ba9c30
 // PromptMenu::`scalar deleting destructor'
 namespace f4m_140ba9c40 {

@@ -12,6 +12,15 @@ class __declspec(dllexport) hclMoveParticlesOperator;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>(int &);
 template void hkArrayUtil::construct<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>(hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
@@ -23,14 +32,18 @@ template void hkAlgorithm::quickSort<hclMoveParticlesOperator::VertexParticlePai
 template void hkAlgorithm::quickSortRecursive<hclMoveParticlesOperator::VertexParticlePair, bool (*)(hclMoveParticlesOperator::VertexParticlePair const &, hclMoveParticlesOperator::VertexParticlePair const &)>(hclMoveParticlesOperator::VertexParticlePair *, int, int, bool (*)(hclMoveParticlesOperator::VertexParticlePair const &, hclMoveParticlesOperator::VertexParticlePair const &));
 template hkArray<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray(int);
 template hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::hkArrayBase();
+
+
 template hkArray<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::operator delete(void *, unsigned __int64);
 template hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> & hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>::operator=(hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> const &);
 template hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator> & hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::operator[](int);
+
 template void hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::_pushBack(hkMemoryAllocator &, hclMoveParticlesOperator::VertexParticlePair const &);
 template hkResult hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::_reserve(hkMemoryAllocator &, int);
+
 template hclMoveParticlesOperator::VertexParticlePair * hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::begin();
 template void hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::clear();
 template void hkArray<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
@@ -38,3 +51,4 @@ template void hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::copy(hc
 template hkArrayBase<hclMoveParticlesOperator::VertexParticlePair> & hkArrayBase<hclMoveParticlesOperator::VertexParticlePair>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hclMoveParticlesOperator::VertexParticlePair> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>>::getCapacity() const;
 template void hkArray<hclMoveParticlesOperator::VertexParticlePair, hkContainerHeapAllocator>::pushBack(hclMoveParticlesOperator::VertexParticlePair const &);
+

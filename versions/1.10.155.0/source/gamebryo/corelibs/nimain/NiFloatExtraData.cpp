@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niextradata.h"
 #include "gamebryo/corelibs/nimain/nifloatextradata.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 void NiFloatExtraData::CopyMembers(NiFloatExtraData *pDest, NiCloningProcess &kCloning) {
     NiExtraData::CopyMembers(pDest, kCloning);
@@ -17,6 +22,11 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiFloatExtraData
+
+NiObject *NiFloatExtraData::CreateObject() {
+    AutoMemContext memContext(MC_GB_EXTRADATA, true, __FILE__, __LINE__);
+    return new NiFloatExtraData;
+}
 
 void NiFloatExtraData::LoadBinary(NiStream &kStream) {
     NiExtraData::LoadBinary(kStream);

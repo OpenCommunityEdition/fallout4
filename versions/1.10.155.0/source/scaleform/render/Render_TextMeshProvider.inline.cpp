@@ -9,6 +9,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) TextLayout;
 namespace Scaleform { namespace Render { class __declspec(dllexport) Font; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) StrokerAA; } }
 
+#include <new>
 #include "scaleform/kernel/sf_alg.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -123,3 +124,9 @@ template void Scaleform::Render::ArrayPaged<Scaleform::Render::TmpTextMeshEntry,
 template void Scaleform::Render::ArrayPaged<Scaleform::Render::TmpTextMeshLayer, 4, 4>::allocPage(unsigned __int64);
 template Scaleform::Render::TmpTextMeshEntry * Scaleform::Render::ArrayPaged<Scaleform::Render::TmpTextMeshEntry, 6, 4>::dataPtr();
 template Scaleform::Render::TmpTextMeshLayer * Scaleform::Render::ArrayPaged<Scaleform::Render::TmpTextMeshLayer, 4, 4>::dataPtr();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::GlyphCache * a0) { ::new (p) Scaleform::Render::TextMeshProvider::CmpEntries(a0); }
+void EmitCall2(void *p) { ::new (p) Scaleform::Render::TextMeshProvider::VertexCountType(); }
+#pragma inline_depth()

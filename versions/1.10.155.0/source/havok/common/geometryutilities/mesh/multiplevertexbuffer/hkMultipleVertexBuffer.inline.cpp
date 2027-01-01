@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkMultipleVertexBuffer;
 
+#include <new>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
@@ -98,3 +99,9 @@ template int hkArrayBase<hkMultipleVertexBuffer::VertexBufferInfo>::getSize() co
 template void hkArray<hkMultipleVertexBuffer::LockedElement, hkContainerHeapAllocator>::setSize(int);
 template void hkArrayBase<hkMultipleVertexBuffer::LockedElement>::setSizeUnchecked(int);
 template hkMemoryMeshVertexBuffer * hkRefPtr<hkMemoryMeshVertexBuffer>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkMeshVertexBuffer::PartialLockInput(); }
+void EmitCall2(void *p) { ::new (p) hkMultipleVertexBuffer::VertexBufferInfo(); }
+#pragma inline_depth()

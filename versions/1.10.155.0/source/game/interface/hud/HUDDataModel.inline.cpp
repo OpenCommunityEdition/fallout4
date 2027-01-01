@@ -49,7 +49,6 @@ class __declspec(dllexport) UI;
 #ifdef BETAVERSION
 #include "bscore/bsstring.h"
 #include "bscore/bstobjectarena.h"
-#include "bsmenu/uidebug.h"
 #endif
 
 template <class Function, Function pFunction>

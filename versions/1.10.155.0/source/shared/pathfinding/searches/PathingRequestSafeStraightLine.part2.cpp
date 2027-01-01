@@ -20,22 +20,6 @@ int PathingRequestSafeStraightLine_GetType()
 }
 }   // namespace f4m_1407986f0
 
-// @f4 0x140798720
-// PathingRequestSafeStraightLine::GetClassType   pathingrequestsafestraightline.cpp:67
-namespace f4m_140798730 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestSafeStraightLine_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestSafeStraightLine", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140798730
-
 // @f4 0x140798b00
 // BSTDerivedCreator<PathingRequestSafeStraightLine,BSPathingRequest>::Create   bstcreatefactory.h:110
 namespace f4m_140798b10 {

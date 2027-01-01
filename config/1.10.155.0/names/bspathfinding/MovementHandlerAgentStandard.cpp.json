@@ -1,15 +1,10 @@
 {
 "2": {
-"?ComputeSpeedForDistanceAndTargetSpeed@MovementUtils@f4m_1425539c0@@YA_NMMMMMAEAM0_N@Z": "?ComputeSpeedForDistanceAndTargetSpeed@MovementUtils@@YA_NMMMMMAEAM0_N@Z",
 "?DAT_142c48d68@f4m_142552c30@@3MB": "__real@7f7fffff",
 "?DAT_142c4b1b8@f4m_142552c30@@3MB": "__real@40a00000",
-"?DAT_142c4b1b8@f4m_1425539c0@@3MA": "__real@40a00000",
-"?DampenFacingVelocity@?A0x@f4m_142553f60@@YAXMMMMMMAEAM@Z": "?DampenFacingVelocity@?A0x93f70ee1@@YAXMMMMMMAEAM@Z",
 "?DenormalizeAcceleration@IMovementState@f4m_142552c30@@QEBAMM@Z": "?DenormalizeAcceleration@IMovementState@@QEBAMM@Z",
 "?EstimateTransitionDistance@MovementUtils@f4m_142552c30@@YA_NMMMMAEAM0@Z": "?EstimateTransitionDistance@MovementUtils@@YA_NMMMMAEAM0@Z",
 "?IMovementSelectIdle_TypeString@f4m_142552c30@@3DA": "?TypeString@IMovementSelectIdle@@2VBSFixedString@@B",
-"?LimitAngularVelocityComponent@MovementUtils@f4m_142553f60@@YAMMMMM@Z": "?LimitAngularVelocityComponent@MovementUtils@@YAMMMMM@Z",
-"?ShouldReduceSpeedForRemainingDistanceToGoal_f@f4m_1425539c0@@YA_NMMM_NPEAUMoveParams_1425539c0@1@M@Z": "?ShouldReduceSpeedForRemainingDistanceToGoal@?A0x93f70ee1@@YA_NMMM_NAEBVMovementVector@@M@Z",
 "?UpdateCurrentState@MovementHandlerAgentStandard@f4m_142552c30@@QEAAXAEBUMovementHandlerAgentUpdateDataSmallDelta@2@MMM_N1AEBV?$BSTSmartPointer@VBSPathingRequest@f4m_142552c30@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?UpdateCurrentState@MovementHandlerAgentStandard@@AEAAXAEBUMovementHandlerAgentUpdateDataSmallDelta@@MMM_N1AEBV?$BSTSmartPointer@VBSPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z"
 },
 "4": {

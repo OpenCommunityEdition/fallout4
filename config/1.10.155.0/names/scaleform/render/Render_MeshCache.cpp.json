@@ -27,8 +27,6 @@
 "?InitIdentityMatrix142b37f20@f4m_142b37f20@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
 "?IsPending@FenceImpl@Render@Scaleform@f4m_14243d130@@QEBA_NW4FenceType@234@@Z": "?IsPending@FenceImpl@Render@Scaleform@@QEBA_NW4FenceType@23@@Z",
 "?IsPending@FenceImpl@Render@Scaleform@f4m_14243d310@@QEBA_NW4FenceType@234@@Z": "?IsPending@FenceImpl@Render@Scaleform@@QEBA_NW4FenceType@23@@Z",
-"?MeshCache_MeshResult_ctor@f4m_14243c050@@YAPEAIPEAIPEBI@Z": "??0MeshResult@MeshCache@Render@Scaleform@@QEAA@AEBU0123@@Z",
-"?MeshCache_MeshResult_ctor_2@f4m_14243c060@@YAPEAUS14243c060@1@PEAU21@H@Z": "??0MeshResult@MeshCache@Render@Scaleform@@QEAA@W4ResultType@0123@@Z",
 "?MeshCache_StagingBufferPrep_GenerateMeshes@f4m_14243c0f0@@YAXPEAUPooledResourceScope@1@H@Z": "?GenerateMeshes@StagingBufferPrep@MeshCache@Render@Scaleform@@QEAAXPEAVMeshCacheItem@34@@Z",
 "?MeshCache_StagingBufferPrep_ctor@f4m_14243c0f0@@YAPEAUPooledResourceScope@1@PEAU21@PEAUPooledResourceBudget@1@PEAUPooledResourceList@1@PEAX_N@Z": "??0StagingBufferPrep@MeshCache@Render@Scaleform@@QEAA@PEAV123@AEAUMeshContent@MeshCacheItem@23@PEBUVertexFormat@23@_N@Z",
 "?MoveToCacheListFront@MeshCache@Render@Scaleform@f4m_14243c900@@QEAAXW4MeshCacheListType@234@PEAVMeshCacheItem@234@@Z": "?MoveToCacheListFront@MeshCache@Render@Scaleform@@QEAAXW4MeshCacheListType@23@PEAVMeshCacheItem@23@@Z",

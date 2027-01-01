@@ -3,6 +3,7 @@
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) Actor;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -30,3 +31,8 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CommandEffect::*)() const, &CommandEffect::QCommandedActor>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Actor::RagdollInstantData(); }
+#pragma inline_depth()

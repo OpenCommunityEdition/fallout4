@@ -4,6 +4,11 @@
 #include "bsshader/bsshaderutil.h"
 #include "game/misc/scenegraph.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
+#include "shared/fileio/tes.h"
+#include "shared/sky/sky.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesworldspace.h"
 
 extern SettingT<INISettingCollection> fDefaultFOV;
 
@@ -37,4 +42,30 @@ void SceneGraph::SetCustomFarDistance(float afDistance) {
 
 void SceneGraph::RestoreDefaultFarDistance() {
     bCustomFarDistanceActive = false;
+}
+
+float SceneGraph::GetFarDistance() {
+    float ffar;
+    if (bCustomFarDistanceActive) {
+        ffar = fCustomFarDistance;
+    } else if (bMenuSceneGraph) {
+        ffar = 20480.0f;
+    } else {
+        bool buseLODDist;
+        if (tes && tes->GetWorldSpace() && !tes->GetWorldSpace()->GetTerrainManager(false)->GetHasLOD()) {
+            ffar = fNoLODFarDistanceMax.uValue.f;
+            buseLODDist = false;
+        } else {
+            ffar = 353840.0f;
+            buseLODDist = true;
+        }
+        if (tes && tes->GetInterior() && tes->GetSky()->GetMode() == Sky::SM_INTERIOR) {
+            float finteriorDist = tes->GetInterior()->GetDataClipDist();
+            if (finteriorDist > 0.0f && finteriorDist < ffar)
+                ffar = finteriorDist;
+        }
+        if (!buseLODDist)
+            ffar = (ffar - fNoLODFarDistanceMin.uValue.f) * fNoLODFarDistancePct.uValue.f + fNoLODFarDistanceMin.uValue.f;
+    }
+    return ffar;
 }

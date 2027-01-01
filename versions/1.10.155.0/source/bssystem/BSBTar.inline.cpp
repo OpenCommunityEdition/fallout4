@@ -3,6 +3,7 @@
 namespace BTar { class __declspec(dllexport) SourceFile; }
 
 #include <memory>
+#include <new>
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -31,3 +32,8 @@ template BSTArrayConstIterator<BTar::SourceFile> BSTArray<BTar::SourceFile, BSTA
 template BSTArrayConstIterator<BTar::SourceFile> BSTArray<BTar::SourceFile, BSTArrayHeapAllocator>::end() const;
 template unsigned char * std::unique_ptr<unsigned char[], std::default_delete<unsigned char[]>>::get() const;
 template std::default_delete<unsigned char[]> & std::_Unique_ptr_base<unsigned char, std::default_delete<unsigned char[]>, 1>::get_deleter();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSFixedString & a0, unsigned __int64 a1) { ::new (p) BTar::ArchiveInfo::FileInfo(a0, a1); }
+#pragma inline_depth()

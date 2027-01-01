@@ -32,42 +32,6 @@ Cls1424cac60* Cls1424cac60::BSPathingNode_ctor()
 }
 }   // namespace f4m_1424cac60
 
-// @f4 0x1424cacd0
-// BSPathingNode::BSPathingNode   bspathingnode.cpp:53
-namespace f4m_1424cace0 {
-extern "C" void BSPathingLocation_ctor_2(void* self);
-
-struct Sub_1424cace0 {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-};
-
-struct Cls_1424cace0 {
-    uint8_t unk00[0x2B];
-    uint8_t unk2b;
-    uint8_t unk2c[0x04];
-    void* unk30;
-    uint32_t unk38;
-    uint32_t unk3c;
-    uint32_t unk40;
-};
-
-extern "C" Cls_1424cace0* BSPathingNode_ctor_3(Cls_1424cace0* self, void* a2, Sub_1424cace0* src)
-{
-    BSPathingLocation_ctor_2(self);
-    uint32_t v0 = src->unk00;
-    self->unk30 = nullptr;
-    self->unk38 = v0;
-    uint32_t v1 = src->unk04;
-    self->unk3c = v1;
-    uint32_t v2 = src->unk08;
-    self->unk40 = v2;
-    self->unk2b = 0;
-    return self;
-}
-}   // namespace f4m_1424cace0
-
 // @f4 0x1424cad20
 // BSPathingNode::BSPathingNode   bspathingnode.cpp:66
 namespace f4m_1424cad30 {

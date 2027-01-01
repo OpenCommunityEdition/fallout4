@@ -203,79 +203,6 @@ void MovementHandlerArbiter_UpdateSmallDelta_2(MovementHandlerArbiter* object, c
 }
 }   // namespace f4m_1424e80e0
 
-// @f4 0x1424e8110
-// MovementHandlerArbiter::AddAgent   movementhandlerarbiter.cpp:307
-namespace f4m_1424e8120 {
-class IMovementHandlerAgent;
-class MovementInterfaceType;
-
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    virtual void* UnknownVirtual08();
-    virtual void* UnknownVirtual10();
-    virtual IMovementHandlerAgent* QueryInterface(const MovementInterfaceType& arType);   // slot 3 (name is a guess)
-};
-
-template <class T, class Policy>
-class BSTSmartPointer {
-public:
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
-    T* pPtr;
-};
-struct BSTSmartPointerIntrusiveRefCount {};
-
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-    virtual const MovementInterfaceType& GetAgentInterfaceType() const;   // slot 1 (name is a guess)
-
-    uint64_t uiUnknown08;   // meaning unknown
-    uint64_t uiUnknown10;   // meaning unknown
-};
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    uint32_t Push(const T& aItem)
-    {
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        uint32_t uiIndex = AddUninitialized(functor, this->capacity, sizeof(T));
-        if (uiIndex != 0xFFFFFFFF)
-            new (static_cast<T*>(this->data) + uiIndex) T(aItem);
-        return uiIndex;
-    }
-};
-
-class MovementHandlerArbiter : public MovementArbiter {
-public:
-    virtual bool AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
-
-    uint64_t uiUnknown18;   // 0x18, start of State (meaning unknown)
-    uint64_t uiUnknown20;
-    uint64_t uiUnknown28;
-    uint64_t uiUnknown30;
-    uint64_t uiUnknown38;
-    uint32_t uiUnknown40;
-    uint32_t MyID;          // 0x44
-    BSTArray<IMovementHandlerAgent*, BSTArrayHeapAllocator> pAgentsA;   // 0x48
-};
-
-// src: PC_PDB_2019 0x1424e8120
-bool MovementHandlerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent)
-{
-    bool bAdded = false;
-    if (aspAgent) {
-        IMovementHandlerAgent* pHandler = aspAgent->QueryInterface(GetAgentInterfaceType());
-        bAdded = pHandler != 0;
-        if (bAdded)
-            pAgentsA.Push(pHandler);
-    }
-    return bAdded;
-}
-}   // namespace f4m_1424e8120
-
 // @f4 0x1424e81d0
 // MovementHandlerArbiter::RemoveAgent   movementhandlerarbiter.cpp:333
 namespace f4m_1424e81e0 {
@@ -323,22 +250,6 @@ bool MovementHandlerArbiter_RemoveAgent(Obj_1424e81e0* obj, Holder_1424e81e0** h
     return ok;
 }
 }   // namespace f4m_1424e81e0
-
-// @f4 0x1424e82b0
-// MovementHandlerArbiter::RemoveAllAgents   movementhandlerarbiter.cpp:358
-namespace f4m_1424e82c0 {
-class MovementHandlerArbiter;
-
-// src: RTTI (slot 17 of MovementHandlerArbiter's vtable); the function's name is not known. Resets the 32-bit value at
-// +0x58 when the pointer at +0x48 is set.
-void MovementHandlerArbiter_RemoveAllAgents(MovementHandlerArbiter* object)
-{
-    char* bytes = reinterpret_cast<char*>(object);
-    if (*reinterpret_cast<void**>(bytes + 0x48)) {
-        *reinterpret_cast<unsigned int*>(bytes + 0x58) = 0;
-    }
-}
-}   // namespace f4m_1424e82c0
 
 // @f4 0x1424e8310
 // MovementHandlerArbiter::UpdateSmallDelta   movementhandlerarbiter.cpp:242
@@ -526,34 +437,6 @@ void MovementHandlerArbiter::SendToHandlers(const MovementVector4& value)
     }
 }
 }   // namespace f4m_1424e8400
-
-// @f4 0x1424e8530
-// `anonymous namespace'::FindAgentByType   movementhandlerarbiter.cpp:192
-namespace f4m_1424e8540 {
-// Interned engine string (BSFixedString: one pointer into the string pool); equal strings share the pointer.
-struct FixedString
-{
-    const char* data;
-
-    bool operator==(const FixedString& other) const { return data == other.data; }
-};
-
-// Object that reports its name through slot 1.
-class NamedObject
-{
-public:
-    virtual ~NamedObject();
-    virtual const FixedString* GetName();
-};
-
-// True when the object exists and carries the given name.
-bool FindAgentByType_f(NamedObject* object, const FixedString* name)
-{
-    if (object)
-        return *object->GetName() == *name;
-    return false;
-}
-}   // namespace f4m_1424e8540
 
 // @f4 0x1424e8980
 // AutoRegisterMovementArbiterCreator<MovementHandlerArbiter>::AutoRegisterMovementArbiterCreator<MovementHandlerArbiter>   movementarbiter.h:157

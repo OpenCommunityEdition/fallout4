@@ -1,5 +1,6 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/xinisetting.h"
+#include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/extradata/teleportdata.h"
 #include "shared/formcomponents/tesform.h"
@@ -62,4 +63,11 @@ bool DoorTeleportData::Compare(DoorTeleportData *apCompare) {
     if (cFlags != apCompare->cFlags)
         return true;
     return false;
+}
+
+void DoorTeleportData::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
+    apLoadGameBuffer->LoadDataEndian(&position, 12, 4);
+    apLoadGameBuffer->LoadDataEndian(&rotation, 12, 4);
+    apLoadGameBuffer->LoadDataEndian(&cFlags, 1, 1);
+    apLoadGameBuffer->LoadFormID(hLinkedDoor);
 }

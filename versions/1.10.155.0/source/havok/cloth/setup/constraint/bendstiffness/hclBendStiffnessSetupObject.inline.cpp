@@ -22,15 +22,42 @@ float (*phkMath_floor)(const float) = &hkMath::floor;
 template void hkArrayUtil::construct<hclBendStiffnessConstraintSetMx::Batch>(hclBendStiffnessConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclBendStiffnessConstraintSet::Link>(hclBendStiffnessConstraintSet::Link *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclBendStiffnessConstraintSetMx::Single>(hclBendStiffnessConstraintSetMx::Single *, int, hkTrait::TraitBool<0>);
+
+
+
+
+
+
+
+
+
+
+
+
+
 template hclBendStiffnessConstraintSetMx::Batch & hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::operator[](int);
+
+
 template hclBendStiffnessConstraintSet::Link & hkArrayBase<hclBendStiffnessConstraintSet::Link>::operator[](int);
 template hclBendStiffnessConstraintSetMx::Single & hkArrayBase<hclBendStiffnessConstraintSetMx::Single>::operator[](int);
+
+
+
 template hkResult hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hclBendStiffnessConstraintSet::Link>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hclBendStiffnessConstraintSetMx::Single>::_reserve(hkMemoryAllocator &, int);
 template void hkArrayBase<hclBendStiffnessConstraintSetMx::Batch>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hclBendStiffnessConstraintSet::Link>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hclBendStiffnessConstraintSetMx::Single>::_setSize(hkMemoryAllocator &, int);
+
+
+
+
+
+
+
+
+
 template void hkArray<hclBendStiffnessConstraintSetMx::Batch, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclBendStiffnessConstraintSet::Link, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclBendStiffnessConstraintSetMx::Single, hkContainerHeapAllocator>::setSize(int);

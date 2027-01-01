@@ -237,6 +237,7 @@ template bool BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::SetAllocSize
 template bool BSTArray<BSPathSmootherPOVLink, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTArray<BSPathSmootherPOVNode, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>>>::SetAt(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
+template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
 template void AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::SetCost(float);
 template void BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::EntryAccum const &);
 template void AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>::SetHeuristic(float);
@@ -252,7 +253,3 @@ template void BSTArrayInternal::SwapItems<BSPathSmootherPOVLink, 96>::Swap(BSPat
 template void BSTArrayInternal::SwapItems<BSPathSmootherPOVNode, 16>::Swap(BSPathSmootherPOVNode *, BSPathSmootherPOVNode *);
 template BSTArrayIterator<BSPathSmootherPOV *> BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<BSPathSmootherPOV *> BSTArray<BSPathSmootherPOV *, BSScrapArrayAllocator>::end();
-
-#ifdef BETAVERSION
-template bool BSTBTreePolicy<unsigned __int64, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *, AStarSearch<BSPathSmootherPOVNode, BSPathSmootherPOVLink, 12>::MapEntry, BSTObjectArenaHeapAlloc, 2048, 0>::SetAtImpl(unsigned __int64 const &, AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink> *const &);
-#endif

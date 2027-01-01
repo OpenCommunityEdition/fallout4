@@ -1,6 +1,9 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
+#include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/imovementinterface.h"
 #include "bspathfinding/imovementqueryanimdeltas.h"
@@ -14,6 +17,8 @@
 #include "bspathfinding/movementcontrollerai.local.h"
 #include "bspathfinding/movementmanager.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstpointerandflags.h"
+#include "bssystem/bstsmartpointer.h"
 
 IMovementInterface::~IMovementInterface() {}
 
@@ -22,6 +27,27 @@ IPipelineStageInterface::~IPipelineStageInterface() {}
 IMovementQueryAnimDeltas::~IMovementQueryAnimDeltas() {}
 
 IMovementQueryDesiredDeltas::~IMovementQueryDesiredDeltas() {}
+
+MovementControllerAI::ActiveArbiterSmartPtr::ActiveArbiterSmartPtr(const BSTSmartPointer<MovementArbiter> &arspObj, bool abActive) : BaseClass(arspObj) {
+    SetFlag(0, abActive);
+}
+
+MovementControllerAI::ActiveArbiterSmartPtr::ActiveArbiterSmartPtr(const ActiveArbiterSmartPtr &arOther) : BaseClass(arOther) {}
+
+void MovementControllerAI::ActiveArbiterSmartPtr::SetActive(bool abActive) { SetFlag(0, abActive); }
+
+MovementControllerAI::ActiveAgentSmartPtr::ActiveAgentSmartPtr(const BSTSmartPointer<MovementAgent> &arspObj, bool abActive) : BaseClass(arspObj) {
+    SetFlag(0, abActive);
+}
+
+MovementControllerAI::ActiveAgentSmartPtr::ActiveAgentSmartPtr(const ActiveAgentSmartPtr &arOther) : BaseClass(arOther) {}
+
+void MovementControllerAI::ActiveAgentSmartPtr::SetActive(bool abActive) { SetFlag(0, abActive); }
+
+MovementControllerAI::MovementControllerAI(unsigned int aMyID) {
+    MyID = aMyID;
+    pDataTracker = &BSTSingletonImplicit<MovementControllerNullDataTracker>::QInstance();
+}
 
 MovementControllerAI::~MovementControllerAI() {
     DestroyAllAgents();

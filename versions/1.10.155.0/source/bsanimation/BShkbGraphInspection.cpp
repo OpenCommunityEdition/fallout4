@@ -1,4 +1,5 @@
 #include "bsanimation/bshkbgraphinspection.h"
+#include "bscore/bsassert.h"
 #include "bscore/bsscraparray.h"
 #include "havok/behavior/behavior/generator/blender/hkbblendergenerator.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
@@ -8,6 +9,9 @@
 #include "havok/source/behavior/behavior/modifier/hkbmodifier.h"
 #include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
+
+#undef BS_FILE
+#define BS_FILE "BShkbGraphInspection.cpp"
 
 namespace {
 
@@ -48,6 +52,9 @@ void GraphInspectionFunctor::operator()(const hkbContext &arHkbContext, hkbGener
 
 void GraphInspectionFunctor::ActivateBlenderGeneratorChild(const hkbContext &arHkbContext, hkbBlenderGenerator &arHkbBlenderGenerator,
                                                            const RecursionParameters &arRecursionParameters, int aiValue,
-                                                           RecursionParameters &arRecursionParameters2) {}
+                                                           RecursionParameters &arRecursionParameters2) {
+    BSASSERT(502, false,
+        "Precondition: If you are using 'bActivateWhileRecursing' configuration parameter, you need to implement this function.");
+}
 
 }  // namespace BShkbUtils

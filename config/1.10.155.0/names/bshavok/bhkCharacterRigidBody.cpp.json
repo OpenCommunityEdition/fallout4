@@ -1,6 +1,5 @@
 {
 "2": {
-"??0hknpBSCharacterRigidBody@f4m_141e1e8c0@@QEAA@AEBUhknpCharacterRigidBodyCinfo@1@@Z": "??0hknpBSCharacterRigidBody@@QEAA@AEBUhknpCharacterRigidBodyCinfo@@@Z",
 "??1bhkCharacterRigidBody@f4m_141e1e7e0@@UEAA@XZ": "??1bhkCharacterRigidBody@@UEAA@XZ",
 "??1hknpBSCharacterRigidBody@f4m_141e1d260@@UEAA@XZ": "??1hknpBSCharacterRigidBody@@UEAA@XZ",
 "??1hknpCharacterRigidBody@f4m_141e1d260@@UEAA@XZ": "??1hknpCharacterRigidBody@@UEAA@XZ",
@@ -9,7 +8,6 @@
 "??_7bhkCharacterRigidBody@f4m_141e1e7e0@@6B@": "??_7bhkCharacterRigidBody@@6B@",
 "??_7hknpBSCharacterRigidBody@f4m_141e1d260@@6B@": "??_7hknpBSCharacterRigidBody@@6B@",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?Init@bhkCharacterRigidBody@f4m_141e1e8c0@@QEAAXAEBUbhkCharacterRigidBodyCinfo@2@@Z": "?Init@bhkCharacterRigidBody@@QEAAXAEBUbhkCharacterRigidBodyCinfo@@@Z",
 "?NiRefObject_ms_uiObjects@f4m_141e1e7e0@@3JA": "?ms_uiObjects@NiRefObject@@0IA",
 "?SetLinearVelocity@bhkCharacterRigidBody@f4m_141e1e9b0@@QEAAXAEBVhkVector4f@@M@Z": "?SetLinearVelocity@bhkCharacterRigidBody@@QEAAXAEBVhkVector4f@@M@Z",
 "?bhkAutoWorldMark_UseEmptyMarks@f4m_141e1d260@@3_NA": "?UseEmptyMarks@bhkAutoWorldMark@@0_NA",
@@ -58,9 +56,7 @@
 "?hkSignal2_subscribe_2@f4m_141e1e1a0@@YA_K_K000@Z": "??$subscribe@VhknpBSCharacterRigidBody@@P8hknpCharacterRigidBody@@EAAXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@Z@?$hkSignal2@AEBUhknpEventHandlerInput@@AEBUhknpEvent@@@@QEAAPEAUSlot@0@PEAVhknpBSCharacterRigidBody@@P8hknpCharacterRigidBody@@EAAXAEBUhknpEventHandlerInput@@AEBUhknpEvent@@@ZPEBD@Z",
 "?hkSignal_unsubscribeAll@f4m_141e1e240@@YA_K_K0@Z": "?unsubscribeAll@hkSignal@@QEAAXPEAX@Z",
 "?hknpBSCharacterRigidBody_addWorldSubscriptions@f4m_141e1e1a0@@YAX_K@Z": "?addWorldSubscriptions@hknpBSCharacterRigidBody@@QEAAXXZ",
-"?hknpBSCharacterRigidBody_removeWorldSubscriptions@f4m_141e1d3f0@@YAPEAXPEAUObject@1@PEAX@Z": "?removeWorldSubscriptions@hknpBSCharacterRigidBody@@QEAAXXZ",
 "?hknpBSCharacterRigidBody_removeWorldSubscriptions@f4m_141e1e240@@YAX_K@Z": "?removeWorldSubscriptions@hknpBSCharacterRigidBody@@QEAAXXZ",
-"?hknpBSCharacterRigidBody_setWorld@f4m_141e1d3f0@@YAXPEAUObject@1@PEAX@Z": "?setWorld@hknpBSCharacterRigidBody@@QEAAXPEAVhknpBSWorld@@@Z",
 "?hknpCharacterRigidBody_onPostSolveSignal@f4m_141e1e1a0@@3PAEA": "?onPostSolveSignal@hknpCharacterRigidBody@@QEAAXPEAVhknpWorld@@@Z",
 "?hknpCharacterRigidBody_onPreCollideSignal@f4m_141e1e1a0@@3PAEA": "?onPreCollideSignal@hknpCharacterRigidBody@@QEAAXPEAVhknpWorld@@AEBUhknpStepInput@@@Z",
 "?hknpWorld_getEventSignal@f4m_141e1e1a0@@YA_K_KII@Z": "?getEventSignal@hknpWorld@@QEAAAEAUhknpEventSignal@@W4Enum@hknpEventType@@UhknpBodyId@@@Z",

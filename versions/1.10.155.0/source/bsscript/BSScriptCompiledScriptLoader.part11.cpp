@@ -12,62 +12,6 @@
 #include <stddef.h>
 #include "BSScrapArray.h"
 
-// @f4 0x14271dd30
-// BSScript::CompiledScriptLoader::ReadDocString   bsscriptcompiledscriptloader.cpp:119
-namespace f4m_14271dd40 {
-// ReadableStringTable subobject of the loader (src: PDB 1.10.155)
-struct ReadableStringTable {
-    char pad[0x1a];
-};
-
-// BSScript::CompiledScriptLoader layout (src: PDB 1.10.155)
-struct BSScript_CompiledScriptLoader {
-    char pad0[0x10];                        // +0x00
-    void* pScriptStore;                     // +0x10
-    ReadableStringTable StringTable;        // +0x18
-    unsigned char ucLoadFlags;              // +0x32
-};
-
-// Data declarations from DECLS.txt
-extern const unsigned char DAT_142c4bb83[]; // empty string literal (src: STRING "")
-extern unsigned char DAT_1458d4170[];       // static BSFixedString empty (src: PDB 1.10.155)
-extern unsigned int DAT_1458d4178;          // static guard (src: PDB 1.10.155)
-
-// BSScript::Internal::ReadableStringTable::ReadString  // src: PDB 1.10.155
-extern char __fastcall Internal_ReadableStringTable_ReadString(void* a_this, void* a_pScriptStore, BSFixedString* a_arsString);
-// BSScript::Internal::ReadableStringTable::SkipString  // src: PDB 1.10.155
-extern char __fastcall Internal_ReadableStringTable_SkipString(void* a_this, void* a_pScriptStore);
-
-// Function declarations (using a_this instead of 'this' to avoid reserved keyword)
-extern BSFixedString& __fastcall BSFixedString_ctor(BSFixedString* a_this, const char* src);       // BSFixedString::BSFixedString
-extern BSFixedString& __fastcall BSFixedString_op_assign(BSFixedString* a_this, BSFixedString* a_rhs); // BSFixedString::operator=
-extern void __fastcall atexit_f(void (__cdecl *)(void));                              // atexit
-extern void __cdecl QEmptyString_2_destroy_empty(void);                                                     // atexit destructor thunk
-
-// BSScript::CompiledScriptLoader::ReadDocString  // src: PDB 1.10.155
-char __fastcall BSScript_CompiledScriptLoader_ReadDocString(char* a_this, BSFixedString* a_arString)
-{
-    unsigned char ucLoadFlags = ((BSScript_CompiledScriptLoader*)a_this)->ucLoadFlags;
-    if ((ucLoadFlags & 1) != 0 && (ucLoadFlags & 2) != 0)
-    {
-        // ReadString(&this->StringTable, this->pScriptStore, arsString)
-        return Internal_ReadableStringTable_ReadString(&((BSScript_CompiledScriptLoader*)a_this)->StringTable, ((BSScript_CompiledScriptLoader*)a_this)->pScriptStore, a_arString);
-    }
-
-    unsigned char v5 = Internal_ReadableStringTable_SkipString(&((BSScript_CompiledScriptLoader*)a_this)->StringTable, ((BSScript_CompiledScriptLoader*)a_this)->pScriptStore);
-
-    if ((DAT_1458d4178 & 1) == 0)
-    {
-        DAT_1458d4178 |= 1;
-        BSFixedString_ctor((BSFixedString*)DAT_1458d4170, (const char*)DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-
-    BSFixedString_op_assign(a_arString, (BSFixedString*)DAT_1458d4170);
-    return v5;
-}
-}   // namespace f4m_14271dd40
-
 // @f4 0x14271e3e0
 // BSScript::CompiledScriptLoader::ReadStringTable   bsscriptcompiledscriptloader.cpp:277
 namespace f4m_14271e3f0 {

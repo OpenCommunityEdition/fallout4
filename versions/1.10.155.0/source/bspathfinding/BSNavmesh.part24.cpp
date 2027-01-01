@@ -162,50 +162,6 @@ BSNavmesh::BSNavmesh()
 }
 }   // namespace f4m_1424ac7e0
 
-// @f4 0x1424ad080
-// BSNavmesh::GetTriangle   bsnavmesh.cpp:364
-namespace f4m_1424ad090 {
-struct Entry_1424ad090
-{
-    char data[24];
-};
-
-
-class Holder_1424ad090
-{
-public:
-    virtual void* Destroy(uint32_t flags);
-    volatile long refCount;         // 0x08
-    char pad10[0x18];
-    Entry_1424ad090* entries;       // 0x28
-    char pad30[8];
-    uint32_t count;                 // 0x38
-};
-
-struct Handle_1424ad090
-{
-    void* object;                   // 0x00
-    uint16_t index;                 // 0x08
-};
-
-bool BSNavmeshInfo_GetNavMesh(void* object, Holder_1424ad090** out);
-
-Entry_1424ad090* BSNavmesh_GetTriangle(Handle_1424ad090* handle)
-{
-    Entry_1424ad090* result = 0;
-    Holder_1424ad090* holder = 0;
-    if (handle->object && BSNavmeshInfo_GetNavMesh(handle->object, &holder))
-    {
-        if (handle->index < holder->count)
-            result = holder->entries + handle->index;
-    }
-    Holder_1424ad090* p = holder;
-    if (p && _InterlockedDecrement(&p->refCount) == 0)
-        p->Destroy(1);
-    return result;
-}
-}   // namespace f4m_1424ad090
-
 // @f4 0x1424ae3f0
 // BSNavmesh::ClearDisabledTriangleLinks   bsnavmesh.cpp:3753
 namespace f4m_1424ae400 {
@@ -319,47 +275,6 @@ void LinkMissingTriangleNeighbors(BSNavmesh* mesh) {
     }
 }
 }   // namespace f4m_1424ae4d0
-
-// @f4 0x1424ae6e0
-// BSNavmesh::AddCoverEdge   bsnavmesh.cpp:775
-namespace f4m_1424ae6f0 {
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-public:
-    uint32_t Add(const T& item)
-    {
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
-        if (index != (uint32_t)-1) {
-            new (&static_cast<T*>(this->data)[index]) T(item);
-        }
-        return index;
-    }
-};
-
-class BSNavmeshCoverEdge
-{
-public:
-    uint16_t vertex[2];
-    uint32_t data;
-};
-
-class BSNavmesh
-{
-public:
-    unsigned short AddCoverEdge(const BSNavmeshCoverEdge& edge);
-
-    char pad000[0x88];
-    BSTArray<BSNavmeshCoverEdge> coverEdges;  // 88
-};
-
-// src: PC_PDB_2019 0x1424ae6f0
-unsigned short BSNavmesh::AddCoverEdge(const BSNavmeshCoverEdge& edge)
-{
-    return (unsigned short)coverEdges.Add(edge);
-}
-}   // namespace f4m_1424ae6f0
 
 // @f4 0x1424ae750
 // BSNavmesh::AddCoverToEdge   bsnavmesh.cpp:784
@@ -784,15 +699,6 @@ bool EventDispatcher::BSNavmesh_GetEdgeForCoverEdge(uint16_t eventId, EventArg* 
 }
 }   // namespace f4m_1424aebf0
 
-// @f4 0x1424aec30
-// BSNavmesh::QCoverEdgeCount   bsnavmesh.cpp:892
-namespace f4m_1424aec40 {
-uint32_t BSNavmesh_QCoverEdgeCount(const void* self)
-{
-    return *reinterpret_cast<const uint16_t*>(static_cast<const unsigned char*>(self) + 0x98);
-}
-}   // namespace f4m_1424aec40
-
 // @f4 0x1424aeca0
 // BSNavmesh::GetEdgeVertices   bsnavmesh.cpp:210
 namespace f4m_1424aecb0 {
@@ -829,62 +735,6 @@ uint16_t* BSNavmesh_GetEdge(TableHolder* holder, uint16_t* output, uint16_t firs
     return output;
 }
 }   // namespace f4m_1424aed10
-
-// @f4 0x1424aed60
-// BSNavmesh::GetEdgeVertices   bsnavmesh.cpp:231
-namespace f4m_1424aed70 {
-// src: reasoned from the heap-backed array layout
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* GetData() { return static_cast<T*>(this->data); }
-};
-
-// src: PC_PDB_2019 0x1424aed70 (mesh type names and member layout)
-struct BSNavmeshVertex {
-    float x;
-    float y;
-    float z;
-};
-
-struct BSNavmeshTriangle {
-    unsigned short Vertices[3];
-    unsigned short Triangles[3];
-    float fHeight;
-    unsigned int TriangleFlags;
-    unsigned char ucTraversalFlags;
-};
-
-struct BSNavmeshEdgeVertices {
-    BSNavmeshVertex* Vertices[2];
-};
-
-class BSIntrusiveRefCounted {
-    unsigned int refCount;
-};
-
-class BSNavmesh : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSNavmesh();
-    BSNavmeshEdgeVertices GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex);
-
-private:
-    BSTArray<BSNavmeshVertex> Vertices;
-    BSTArray<BSNavmeshTriangle> Triangles;
-};
-
-// src: PC_PDB_2019 0x1424aed70
-BSNavmeshEdgeVertices BSNavmesh::GetEdgeVertices(unsigned short ausTriIndex, int aiEdgeIndex) {
-    const unsigned short vertexIndices[2] = {
-        Triangles.GetData()[ausTriIndex].Vertices[static_cast<unsigned int>(aiEdgeIndex)],
-        Triangles.GetData()[ausTriIndex].Vertices[static_cast<unsigned int>((aiEdgeIndex + 1) % 3)],
-    };
-    BSNavmeshEdgeVertices edgeVertices;
-    edgeVertices.Vertices[0] = &Vertices.GetData()[vertexIndices[0]];
-    edgeVertices.Vertices[1] = &Vertices.GetData()[vertexIndices[1]];
-    return edgeVertices;
-}
-}   // namespace f4m_1424aed70
 
 // @f4 0x1424aede0
 // BSNavmesh::GetEdgeVertices   bsnavmesh.cpp:256
@@ -1147,43 +997,6 @@ bool BSNavmesh_GetMatchingTri_2(BSNavmesh* pMesh, const BSNavmeshEdgeHandle* arT
     return matched;
 }
 }   // namespace f4m_1424af030
-
-// @f4 0x1424af090
-// BSNavmesh::GetMatchingTri   bsnavmesh.cpp:379
-namespace f4m_1424af0a0 {
-class BSNavmesh;
-
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* navmesh;
-    unsigned short triangleIndex;
-};
-
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle {
-    int edgeIndex;
-};
-
-static_assert(sizeof(BSFastNavmeshTriHandle) == 0x10, "Triangle handle stride");
-static_assert(sizeof(BSFastNavmeshEdgeHandle) == 0x18, "Edge handle stride");
-
-class BSNavmesh {
-public:
-    static bool GetMatchingTri(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshTriHandle& triangle);
-    bool GetMatchingEdge(unsigned short triangleIndex, int edgeIndex, BSNavmesh*& matchingMesh,
-                         unsigned short& matchingTriangle, int& matchingEdge);
-};
-
-// src: PC_PDB_2019 0x1424af0a0
-bool BSNavmesh::GetMatchingTri(const BSFastNavmeshEdgeHandle& edge, BSFastNavmeshTriHandle& triangle)
-{
-    BSNavmesh* matchingMesh = 0;
-    int matchingEdge;
-    const bool found = edge.navmesh->GetMatchingEdge(edge.triangleIndex, edge.edgeIndex, matchingMesh,
-                                                    triangle.triangleIndex, matchingEdge);
-    if (found)
-        triangle.navmesh = matchingMesh;
-    return found;
-}
-}   // namespace f4m_1424af0a0
 
 // @f4 0x1424af0f0
 // BSNavmesh::GetMatchingEdge   bsnavmesh.cpp:419
@@ -1478,85 +1291,6 @@ bool BSNavmesh_GetConnectingEdge(const NavTriangleRef &from, const NavTriangleRe
   return foundEdge != ~0u;
 }
 }   // namespace f4m_1424af490
-
-// @f4 0x1424af6a0
-// BSNavmesh::GetEdgeType   bsnavmesh.cpp:547
-namespace f4m_1424af6b0 {
-struct Entry
-{
-    uint8_t unknown000[6];
-    uint16_t indices[5];
-    uint32_t flags;
-    uint8_t unknown014[4];
-};
-
-struct Table
-{
-    uint8_t unknown000[0x28];
-    Entry* entries;
-    uint8_t unknown030[0x10];
-    int32_t* values;
-};
-
-struct Container
-{
-    Table* table;
-    uint16_t count;
-    uint8_t unknown00a[6];
-    int32_t index;
-};
-
-int32_t BSNavmesh_GetEdgeType(Container* object)
-{
-    uint16_t count = object->count;
-    Entry* entry = &object->table->entries[count];
-    int32_t index = object->index;
-    if (entry->flags & (1u << index))
-    {
-        uint16_t value = entry->indices[index];
-        return object->table->values[value * 3];
-    }
-    return -1;
-}
-}   // namespace f4m_1424af6b0
-
-// @f4 0x1424af6e0
-// BSNavmesh::GetDoorPortalForTriangle   bsnavmesh.cpp:558
-namespace f4m_1424af6f0 {
-struct Entry
-{
-    uint8_t unknown000[0x8];
-    uint16_t unknown008;
-    uint8_t unknown00a[0x6];
-};
-
-struct Container
-{
-    uint8_t unknown000[0x58];
-    Entry* entries;
-    uint8_t unknown060[0x8];
-    uint32_t count;
-};
-
-Entry* BSNavmesh_GetDoorPortalForTriangle(Container* object, uint16_t value)
-{
-    uint32_t count = object->count;
-    Entry* result = 0;
-    uint32_t index = 0;
-    if (count != 0)
-    {
-        do
-        {
-            if (result != 0)
-                break;
-            if (object->entries[index].unknown008 == value)
-                result = object->entries + index;
-            ++index;
-        } while (index < count);
-    }
-    return result;
-}
-}   // namespace f4m_1424af6f0
 
 // @f4 0x1424af750
 // BSNavmesh::GetDoorPortalForTriangle   bsnavmesh.cpp:586
@@ -2529,66 +2263,6 @@ void BSNavmesh::GetCircumCenter2D(unsigned short triangleIndex, NiPoint3& center
 }
 }   // namespace f4m_1424b2010
 
-// @f4 0x1424b26a0
-// BSNavmesh::FindTriangleForLocation   bsnavmesh.cpp:1591
-namespace f4m_1424b26b0 {
-struct Holder1424b26b0 {
-    uint64_t pad00;
-    uint8_t member[8];   // 08
-};
-extern Holder1424b26b0* DAT_1458ceb18;
-uint16_t BSNavmesh_FindTriangleForLocation(void* a, void* b, void* c, void* out);
-
-uint16_t BSNavmesh_FindTriangleForLocation_2(void* a, void* b)
-{
-    uint64_t out;
-    return BSNavmesh_FindTriangleForLocation(a, b, DAT_1458ceb18->member, &out);
-}
-}   // namespace f4m_1424b26b0
-
-// @f4 0x1424b2880
-// BSNavmesh::FindClosestTriangleForLocation   bsnavmesh.cpp:1670
-namespace f4m_1424b2890 {
-extern unsigned __int64 DAT_1458ceb18;
-void BSNavmesh_FindClosestTriangleForLocation(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSNavmesh_FindClosestTriangleForLocation_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	BSNavmesh_FindClosestTriangleForLocation(auiArg0, auiArg1, DAT_1458ceb18 + 8, auiArg2, auiArg3, auiArg4);
-}
-}   // namespace f4m_1424b2890
-
-// @f4 0x1424b3110
-// BSNavmesh::IsPointInsideNavmesh   bsnavmesh.cpp:2159
-namespace f4m_1424b3120 {
-// The global owner of the queried object.  src: reasoned name
-extern "C" void* DAT_1458ceb18;
-
-// Queries the object for its identifier.  src: reasoned name
-extern "C" unsigned short BSNavmesh_FindTriangleForLocation(void* a1, void* a2, void* a3, void* aOut);
-
-// Reports whether the object has a valid identifier.
-// src: reasoned name
-bool BSNavmesh_IsPointInsideNavmesh(void* a1, void* a2)
-{
-    unsigned short local;
-    unsigned short id = BSNavmesh_FindTriangleForLocation(a1, a2, (char*)DAT_1458ceb18 + 8, &local);
-    return id != 0xFFFF;
-}
-}   // namespace f4m_1424b3120
-
-// @f4 0x1424b3170
-// BSNavmesh::IsPointInsideTriangle   bsnavmesh.cpp:2270
-namespace f4m_1424b3180 {
-extern unsigned __int64 DAT_1458ceb18;
-void BSNavmesh_IsPointInsideTriangle(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
-
-void BSNavmesh_IsPointInsideTriangle_2(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
-{
-	BSNavmesh_IsPointInsideTriangle(auiArg0, auiArg1, auiArg2, DAT_1458ceb18 + 8, auiArg3);
-}
-}   // namespace f4m_1424b3180
-
 // @f4 0x1424b31a0
 // BSNavmesh::IsPointInsideTriangle   bsnavmesh.cpp:2282
 namespace f4m_1424b31b0 {
@@ -3469,32 +3143,6 @@ void BSNavmesh_GetObstacleForTriangle(Object* apThis, unsigned short auiArg1, un
 	BSTScatterTableKernel_GetAt(t, t->u20, kLocal8.u0, &auiArg1, auiArg2);
 }
 }   // namespace f4m_1424b6590
-
-// @f4 0x1424b6fa0
-// BSNavmesh::GetTrianglesForGridCell   bsnavmesh.cpp:927
-namespace f4m_1424b6fb0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0xd0];
-	unsigned int ud0;
-	char padd4[0x24];
-	unsigned __int64 uf8;
-};
-
-
-
-unsigned __int64 BSNavmesh_GetTrianglesForGridCell(Object* apThis, unsigned int auiArg1)
-{
-	unsigned int v0 = apThis->ud0 * apThis->ud0;
-	if ((unsigned int)auiArg1 >= (v0))
-	{
-	return 0;
-	}
-	return apThis->uf8 + (((unsigned __int64)((unsigned int)auiArg1) * 3) * 8);
-}
-}   // namespace f4m_1424b6fb0
 
 // @f4 0x1424b6fd0
 // BSNavmesh::GetTrianglesForGridCell   bsnavmesh.cpp:933
@@ -6870,35 +6518,6 @@ int32_t BSTSetBase_SetForEachConstShimFunctor_op_call(Forwarder* self, uint32_t*
 }
 }   // namespace f4m_1424bebd0
 
-// @f4 0x1424bec40
-// `anonymous namespace'::OrphanVertexArray::operator()   bsnavmesh.cpp:4028
-namespace f4m_1424bec50 {
-namespace BSContainer { enum ForEachResult : uint32_t { kContinue = 1, kStop = 0, kOther = 1 }; }
-class BSScrapArrayAllocator {
-public:
-    void* unk00;
-    uint16_t* data;
-    uint32_t capacity;
-    uint32_t unk14;
-};
-struct OrphanVertexArray : BSScrapArrayAllocator {
-    BSTArrayBase array;
-    BSContainer::ForEachResult OrphanVertexArray_op_call(unsigned short ausIndex);
-};
-
-BSContainer::ForEachResult OrphanVertexArray::OrphanVertexArray_op_call(unsigned short ausIndex) {
-    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
-    uint32_t index = array.AddUninitialized(functor, capacity, sizeof(uint16_t));
-    switch (index) { case 0xFFFFFFFFu: break; default: goto after; }
-    return BSContainer::kContinue;
-after:
-    uint16_t* slot = data + index;
-    if (!slot) return BSContainer::kContinue;
-    *slot = ausIndex;
-    return BSContainer::kContinue;
-}
-}   // namespace f4m_1424bec50
-
 // @f4 0x1424becb0
 // BSTHashMap<unsigned short,NiPointer<BSNavmeshObstacleData>,BSTDefaultScatterTable>::`scalar deleting destructor'
 namespace f4m_1424becc0 {
@@ -7062,218 +6681,6 @@ extern "C" bool BSPathingStream_Trait_Read_11(Src_1424c0740* self, Dst_1424c0740
     return true;
 }
 }   // namespace f4m_1424c0740
-
-// @f4 0x1424c0850
-// BSPathingStream::Trait<BSTHashMap<unsigned short,unsigned short,BSTDefaultScatterTable> >::Read   bspathingstreamhelper.h:289
-namespace f4m_1424c0860 {
-struct MapEntry
-{
-    uint16_t mKey;
-    uint16_t mVal;
-    uint32_t mPad4;
-    MapEntry* mNext;
-};
-
-struct ScatterTable
-{
-    uint32_t mPad0;
-    uint32_t mCapacity;
-    uint32_t mFreeCount;
-    uint32_t mFreeIdx;
-    uint64_t mPad10;
-    uint64_t mPad18;
-    MapEntry* mEntries;
-};
-
-struct HashMap
-{
-    uint64_t mPad0;
-    ScatterTable mTable;
-};
-
-struct StreamRead
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void ReadUInt32(uint32_t& aOut); // +0x20
-    virtual void vf5();
-    virtual void ReadUInt16(uint16_t& aOut); // +0x30
-};
-
-void BSTScatterTableKernel_NoOpFunctor_2(uint16_t*, uint16_t*);
-void BSCRC32_GenerateCRC(uint32_t*, uint16_t, uint32_t);
-bool BSTScatterTableKernel_SetAt(ScatterTable*, MapEntry*, uint32_t, uint16_t*, uint16_t*, bool*);
-void BSTScatterTableBase_Rehash(ScatterTable*);
-
-static inline uint32_t CalcHash(uint16_t aKey)
-{
-    uint32_t h;
-    BSCRC32_GenerateCRC(&h, aKey, 0);
-    return h;
-}
-
-bool BSPathingStream_Trait_Read_13(StreamRead& aStream, HashMap& aMap)
-{
-    ScatterTable* tbl = &aMap.mTable;
-    MapEntry* cur = tbl->mEntries;
-    if (cur != 0)
-    {
-        uint32_t cap = tbl->mCapacity;
-        if (cap != 0)
-        {
-            do
-            {
-                --cap;
-                if (cur->mNext != 0)
-                {
-                    BSTScatterTableKernel_NoOpFunctor_2(&cur->mKey, &cur->mVal);
-                    cur->mNext = 0;
-                }
-                ++cur;
-            } while (cap != 0);
-        }
-    }
-    else
-    {
-        tbl->mCapacity = 0;
-    }
-    tbl->mFreeCount = tbl->mCapacity;
-    tbl->mFreeIdx = tbl->mCapacity;
-
-    uint32_t count;
-    aStream.ReadUInt32(count);
-    for (uint32_t i = 0; i < count; ++i)
-    {
-        uint16_t key;
-        uint16_t val;
-        aStream.ReadUInt16(key);
-        aStream.ReadUInt16(val);
-        uint32_t hash = CalcHash(key);
-        bool inserted;
-        while (!BSTScatterTableKernel_SetAt(tbl, tbl->mEntries, hash, &key, &val, &inserted))
-        {
-            BSTScatterTableBase_Rehash(tbl);
-        }
-    }
-    return true;
-}
-}   // namespace f4m_1424c0860
-
-// @f4 0x1424c15c0
-// BSTBTreePolicy<unsigned short,unsigned short,BSTScrapSet<unsigned short>::Entry,BSTObjectArenaScrapAlloc,128,0>::SetAtImpl   bstbtree.h:259
-namespace f4m_1424c15d0 {
-struct Object;
-struct Object2;
-struct Object3;
-struct Object4;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    int m8;
-    int mc;
-    void* m10;
-    Object2* m18;
-};
-
-struct Object2
-{
-    uint8_t pad0[0x18];
-    void* m18;
-};
-
-struct Object3
-{
-    uint8_t pad0[0x18];
-    void* m18;
-    uint8_t pad20[0x50];
-    int m70;
-};
-
-struct Object4
-{
-    unsigned short m0;
-    uint8_t pad2[0x16];
-    void* m18;
-    void* m20;
-    uint8_t pad28[0x48];
-    int m70;
-};
-
-struct StackObj40
-{
-    unsigned short m0;
-    uint8_t pad2[0x6];
-    void* m8;
-};
-
-struct StackObj50
-{
-    void* m0;
-    int m8;
-};
-
-void* BSTObjectArenaScrapAlloc_Allocate(void*, int);
-unsigned char BSTBTreePolicy_InsertEntry(void*, void*, void*, void*, void*, void*, void*, unsigned char);
-
-int BSTBTreePolicy_SetAtImpl_2(Object* apArg1, void* apArg2, void* apArg3)
-{
-    char tmp;
-    StackObj50 tmp2;
-    StackObj40 tmp3;
-    int tmp4;
-    if (apArg1->m10 == 0)
-    {
-        Object3* value4;
-        if (apArg1->m18 != 0)
-        {
-            void* value = apArg1->m18;
-            apArg1->m18 = (Object2*)apArg1->m18->m18;
-            value4 = (Object3*)value;
-        }
-        else
-        {
-            void* result = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
-            apArg1->mc += 0xa;
-            value4 = (Object3*)result;
-        }
-        value4->m70 = 0;
-        apArg1->m10 = value4;
-        value4->m18 = 0;
-    }
-    void* value5 = apArg1->m10;
-    tmp2.m0 = &tmp;
-    tmp3.m8 = 0;
-    tmp4 = 0;
-    tmp2.m8 = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry(apArg1, value5, &tmp4, &tmp3, apArg2, apArg3, &tmp2, 0);
-    if (tmp4 != 0)
-    {
-        Object4* value9;
-        if (apArg1->m18 != 0)
-        {
-            void* value7 = apArg1->m18;
-            apArg1->m18 = (Object2*)apArg1->m18->m18;
-            value9 = (Object4*)value7;
-        }
-        else
-        {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
-            apArg1->mc += 0xa;
-            value9 = (Object4*)result3;
-        }
-        value9->m70 = 1;
-        value9->m18 = value5;
-        value9->m0 = tmp3.m0;
-        value9->m20 = tmp3.m8;
-        apArg1->m10 = value9;
-    }
-    apArg1->m8 += tmp2.m8;
-    return result2;
-}
-}   // namespace f4m_1424c15d0
 
 // @f4 0x1424c1960
 // BSNavmeshGrid::SetTriangleData   bsnavmeshgrid.h:184

@@ -662,49 +662,6 @@ extern "C" void* MagicUtilities_GetSpellResistance(void* self)
 }
 }   // namespace f4m_140c73c50
 
-// @f4 0x140c73c80
-// MagicItemDataCollector::MagicItemDataCollector   magicutilities.cpp:295
-namespace f4m_140c73c90 {
-class BaseFormComponent {public:virtual ~BaseFormComponent();};
-class TESForm:public BaseFormComponent {
-public:
-    void* SourceFiles;
-    unsigned int iFormFlags,iFormID;
-    unsigned short sInGameFormFlags;
-    unsigned char cFormType;
-};
-class MagicItem:public TESForm {};
-class EffectItem;
-extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-extern "C" void BSTArrayBase_ctor(BSTArrayBase*);
-class ArrayAllocatorConstructor:public BSTArrayHeapAllocator {public:ArrayAllocatorConstructor(){BSTArrayHeapAllocator_ctor(this);}};
-class ArrayBaseConstructor:public BSTArrayBase {public:ArrayBaseConstructor(){BSTArrayBase_ctor(this);}};
-template<class T> class BSTArray:public ArrayAllocatorConstructor,public ArrayBaseConstructor {};
-class MagicItemTraversalFunctor {
-public:
-    SETTING_VALUE result;
-    MagicItemTraversalFunctor(){memset(&result,0,sizeof(result));}
-    virtual bool Visit(EffectItem* effect)=0;
-};
-class MagicItemDataCollector:public MagicItemTraversalFunctor {
-public:
-    BSTArray<EffectItem*> ProjectileEffectList;
-    EffectItem* pCostliestEffect;
-    int iHighestCost;
-    EffectItem* pLargestAreaEffect;
-    float fHighestArea;
-    unsigned int uiFlags;
-    bool bSummonsExtraLargeCreature;
-    MagicItemDataCollector(MagicItem& spell);
-    virtual bool Visit(EffectItem* effect);
-};
-// src: PC_PDB_2019 0x140c73c90
-MagicItemDataCollector::MagicItemDataCollector(MagicItem& spell)
-    :pCostliestEffect(0),iHighestCost(-1),pLargestAreaEffect(0),fHighestArea(0),uiFlags(0),bSummonsExtraLargeCreature(false) {
-    uiFlags=spell.cFormType==0x21?8:0;
-}
-}   // namespace f4m_140c73c90
-
 // @f4 0x140c73d00
 // MagicItemDataCollector::operator()   magicutilities.cpp:257
 namespace f4m_140c73d10 {

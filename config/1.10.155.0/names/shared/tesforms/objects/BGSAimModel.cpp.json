@@ -6,7 +6,6 @@
 "??_7BGSAimModel@f4m_1402e4940@@6B@": "??_7BGSAimModel@@6B@",
 "?BGSAimModel_InitializeData@f4m_1402e4a80@@YAXPEAUBGSAimModel@1@@Z": "?InitializeData@BGSAimModel@@UEAAXXZ",
 "?BGSAimModel_scalar_deleting_destructor@f4m_1402e5100@@YAPEAXPEAXI@Z": "??_EBGSAimModel@@UEAAPEAXI@Z",
-"?ClearData@BGSAimModel@f4m_1402e4b00@@UEAAXXZ": "?ClearData@BGSAimModel@@UEAAXXZ",
 "?DAT_142c6e918@f4m_1402e49e0@@3PAPEBXA": "??_7BGSAimModel@@6B@",
 "?DAT_142c6ebc8@f4m_1429c0ef0@@3PAPEAXA": "??_7?$ConcreteObjectFormFactory@VBGSAimModel@@$0IN@$0GM@$03@@6B@",
 "?DAT_1438cc980@f4m_1402e5100@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",

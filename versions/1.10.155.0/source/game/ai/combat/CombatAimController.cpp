@@ -23,6 +23,9 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/objects/bgsprojectile.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 namespace ActorUtils { float GetActorAimHeading(const NiPoint3 &arActorRotation, const NiPoint2 &arAimAngles); }
 
@@ -109,6 +112,14 @@ void CombatAimController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     UpdateTimer.SaveGame(apSaveGameBuffer);
 }
 
+#ifdef BETAVERSION
+void CombatAimController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("AimController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+#endif
+
 CombatTrackTargetAimController::CombatTrackTargetAimController(CombatController *apCombatController,
     CombatAimController::PRIORITY aePriority, float afMaxDistance, bool abTrackLastSeen) : CombatAimController(apCombatController,
     aePriority), fMaxDistance(afMaxDistance), bTrackLastSeen(abTrackLastSeen) {
@@ -126,6 +137,14 @@ void CombatTrackTargetAimController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffe
     apLoadGameBuffer->LoadData(&bTrackLastSeen, sizeof(bTrackLastSeen));
 }
 
+#ifdef BETAVERSION
+void CombatTrackTargetAimController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("TrackTargetAimController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+#endif
+
 void CombatMeleeAimController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatTrackTargetAimController::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&fMinDistance, sizeof(fMinDistance), 0);
@@ -135,6 +154,14 @@ void CombatMeleeAimController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     CombatTrackTargetAimController::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&fMinDistance, sizeof(fMinDistance));
 }
+
+#ifdef BETAVERSION
+void CombatMeleeAimController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("MeleeAimController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+#endif
 
 bool CombatProjectileAimController::CheckRange() {
     ForceUpdate();
@@ -197,10 +224,40 @@ void CombatProjectileAimController::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer
     apLoadGameBuffer->LoadStringA(FireNodeName);
 }
 
+#ifdef BETAVERSION
+void CombatProjectileAimController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("ProjectileAimController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+
+void CombatProjectileAimController::DisplayDebugTextInternal(const CombatDebugText &arDebugText) const {
+    CombatAimController::DisplayDebugTextInternal(arDebugText);
+    arDebugText.Print("Projectile: %s Fire Time: %.2f Impact Time: %.2f", pProjectile ? pProjectile->GetFormEditorID() : "None", fFireTime,
+        fImpactTime);
+}
+
+void CombatDisableAimController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("DisableAimController: ");
+    DisplayDebugTextInternal(arDebugText);
+    if ((Flags.QFlags() & ~0x7FFFFFFF) != 0)
+        arDebugText.Print("DISABLE ATTACKING  ");
+    arDebugText.FlushLine();
+}
+#endif
+
 CombatMatchTargetAimController::CombatMatchTargetAimController(CombatController *apCombatController, BSPointerHandle<Actor> ahTarget,
     CombatAimController::PRIORITY aePriority) : CombatAimController(apCombatController, aePriority) {
     SetTarget(ahTarget);
 }
+
+#ifdef BETAVERSION
+void CombatMatchTargetAimController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("MatchTargetAimController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+#endif
 
 CombatProjectileDebugData::ProjectileData::ProjectileData() {
 }

@@ -73,43 +73,6 @@ BSiStateTaggingGenerator::BSiStateTaggingGenerator(hkFinishLoadedObjectFlag flag
 }
 }   // namespace f4m_14171c540
 
-// @f4 0x14171c580
-// BSiStateTaggingGenerator::cloneNode   bsistatetagginggenerator.cpp:68
-namespace f4m_14171c590 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSiStateTaggingGenerator_ctor(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_14171c590(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0xa0);
-    return mem ? BSiStateTaggingGenerator_ctor(mem, arg) : 0;
-}
-}   // namespace f4m_14171c590
-
-// @f4 0x14171c5d0
-// BSiStateTaggingGenerator::getMaxNumChildren   bsistatetagginggenerator.cpp:75
-namespace f4m_14171c5e0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-bool BSiStateTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_14171c5e0
-
 // @f4 0x14171c5f0
 // BSiStateTaggingGenerator::getChildren   bsistatetagginggenerator.cpp:84
 namespace f4m_14171c600 {
@@ -199,26 +162,6 @@ void BSiStateTaggingGenerator::getChildren(int, ChildrenInfo& arChildrenInfo)
     }
 }
 }   // namespace f4m_14171c600
-
-// @f4 0x14171c6d0
-// BSiStateTaggingGenerator::isValid   bsistatetagginggenerator.cpp:97
-namespace f4m_14171c6e0 {
-struct Object
-{
-    uint8_t unknown000[0x90];
-    uint64_t unknown090;
-};
-
-void hkStringPtr_op_assign(void* context, const char* message);
-int hkStringPtr_getLength(void* context);
-
-bool BSiStateTaggingGenerator_isValid(Object* object, int flags, void* context)
-{
-    if (object->unknown090 == 0)
-        hkStringPtr_op_assign(context, "Default Generator not set.");
-    return hkStringPtr_getLength(context) == 0;
-}
-}   // namespace f4m_14171c6e0
 
 // @f4 0x14171c710
 // BSiStateTaggingGenerator::generate   bsistatetagginggenerator.cpp:111
@@ -334,60 +277,6 @@ void BSiStateTaggingGenerator_updateSync(Host* self, Arg2* arg2) {
     }
 }
 }   // namespace f4m_14171c7e0
-
-// @f4 0x14171c880
-// BSiStateTaggingGenerator::BSiStateTaggingGenerator   bsistatetagginggenerator.cpp:61
-namespace f4m_14171c890 {
-struct Object;
-struct Arg1;
-
-struct Member50_Object
-{
-	char data[0x28];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x28];
-	unsigned __int64 u30;
-	char pad38[0x18];
-	Member50_Object k50;
-	unsigned __int64 u78;
-	char pad80[0x10];
-	unsigned __int64 u90;
-	unsigned int u98;
-	unsigned int u9c;
-};
-
-struct Arg1
-{
-	char pad00[0x90];
-	unsigned __int64 u90;
-	unsigned int u98;
-	unsigned int u9c;
-};
-
-extern void* DAT_142dc2218[];
-extern void* DAT_142dc2368[];
-void hkbNode_ctor_2();
-void hkbGeneratorPartitionInfo_ctor(void*);
-
-Object* BSiStateTaggingGenerator_ctor(Object* apThis, Arg1* apArg1)
-{
-	hkbNode_ctor_2();
-	apThis->pVtable = DAT_142dc2218;
-	hkbGeneratorPartitionInfo_ctor(&apThis->k50);
-	apThis->u78 = 0;
-	apThis->pVtable = DAT_142dc2368;
-	apThis->u90 = apArg1->u90;
-	apThis->u98 = apArg1->u98;
-	unsigned int v0 = apArg1->u9c;
-	apThis->u30 = apThis->u30 | 1;
-	apThis->u9c = v0;
-	return apThis;
-}
-}   // namespace f4m_14171c890
 
 // @f4 0x14171c9c0
 // BSiStateTaggingStateListener::onEnterImplementation   bsistatetagginggenerator.cpp:181
@@ -514,29 +403,6 @@ extern "C" void hkbNode_dtor(Cls_14171ccb0* self)
     hkbBindable_dtor(self);
 }
 }   // namespace f4m_14171ccb0
-
-// @f4 0x14171d050
-// BSiStateTaggingGenerator::`scalar deleting destructor'
-namespace f4m_14171d060 {
-void hkbGenerator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI BSiStateTaggingGenerator; REASONED destroys the object and conditionally releases its storage.
-void* DeleteBSiStateTaggingGenerator(void* object, uint32_t flags) {
-    hkbGenerator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 160 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_14171d060
 
 // @f4 0x14171d170
 // hkbNode::`scalar deleting destructor'

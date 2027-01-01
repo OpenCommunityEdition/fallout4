@@ -3,6 +3,9 @@
 namespace DirectX { struct __declspec(dllexport) XMFLOAT4A; }
 class __declspec(dllexport) NiColorA;
 class __declspec(dllexport) ImageSpaceManager;
+#ifdef BETAVERSION
+class __declspec(dllexport) ImageSpaceEffectHUDGlass;
+#endif
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
@@ -10,4 +13,7 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/imagespacemanager.h"
 #include "gamebryo/corelibs/nimain/nicolor.h"
+#ifdef BETAVERSION
+#include "bsshader/imagespaceeffecthudglass.h"
+#endif
 

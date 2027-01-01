@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "game/ai/actorpackagedata.h"
 #include "game/ai/custompackages/custompackage.h"
 #include "shared/ai/bgsnamedpackagedata.h"
@@ -57,5 +59,9 @@ void CustomActorPackageData::ResetPackData(TESPackage *apPack) {
         TESCustomPackageData *pCustomPackageData = apPack->GetCustomPackageData();
         if (pCustomPackageData)
             PackageData.Copy(pCustomPackageData->QData());
+        else
+            BSWARNING(WARN_AI, "Unable to recreate default custom package data in ExtraDataList::InitLoadGame");
+    } else {
+        BSWARNING(WARN_AI, "Unable to recreate default custom package data in ExtraDataList::InitLoadGame");
     }
 }

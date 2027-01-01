@@ -1,8 +1,10 @@
 #include "havok/behavior/utilities/utils/hkbprojectassetmanager.h"
 #include "havok/behavior/utilities/utils/hkbscriptassetloader.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h"
 #include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
+#include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbragdollinterface.h"
 #include "havok/source/behavior/utilities/utils/hkbassetloader.h"
 #include "havok/source/behavior/utilities/utils/hkbbehaviorlinkingutils.h"
@@ -35,6 +37,18 @@ hkbAssetLoader *hkbProjectAssetManager::accessAssetLoader() const {
     return m_behaviorAssetLoader;
 }
 
+void hkbProjectAssetManager::setAssetLoader(hkbAssetLoader *apHkbAssetLoader) {
+    m_behaviorAssetLoader = apHkbAssetLoader;
+}
+
 hkbScriptAssetLoader *hkbProjectAssetManager::accessScriptAssetLoader() const {
     return m_scriptLoader;
+}
+
+void hkbProjectAssetManager::setScriptAssetLoader(hkbScriptAssetLoader *apHkbScriptAssetLoader) {
+    m_scriptLoader = apHkbScriptAssetLoader;
+}
+
+void hkbProjectAssetManager::setPhysicsInterface(hkbPhysicsInterface *apHkbPhysicsInterface) {
+    m_physicsInterface = apHkbPhysicsInterface;
 }

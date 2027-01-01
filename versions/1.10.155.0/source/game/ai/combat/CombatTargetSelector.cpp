@@ -19,6 +19,9 @@
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatTargetSelectorScorePreferredTarget;
 
@@ -55,6 +58,14 @@ void CombatTargetSelector::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
 void CombatTargetSelector::FinishLoadGame(BGSLoadGameBuffer *) {
 }
 
+#ifdef BETAVERSION
+void CombatTargetSelector::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("TargetSelector: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+#endif
+
 void CombatTargetSelectorStandard::ProcessEvent(const CombatUnreachableTargetAddedEvent &arEvent) {
     if (arEvent.QUnreachableTarget()->GetActorHandle() == hTarget)
         UpdateTimer.ForceTrigger();
@@ -72,3 +83,17 @@ float CombatTargetSelectorPreferred::CalculateTargetScore(Actor *apAttacker, con
         ftargetScore += fCombatTargetSelectorScorePreferredTarget.uValue.f;
     return ftargetScore;
 }
+
+#ifdef BETAVERSION
+void CombatTargetSelectorFixed::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("FixedTargetSelector: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+
+void CombatTargetSelectorRandom::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("RandomTargetSelector: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.PrintLine(" Chance %0.2f, Interval %0.2f", Chance, Interval);
+}
+#endif

@@ -1,4 +1,8 @@
 #include "bscompanion/bscompanionautodiscover.h"
+#include "bscore/bsassert.h"
+
+#undef BS_FILE
+#define BS_FILE "BSCompanionAutodiscover.cpp"
 
 BSCompanionAutodiscover::~BSCompanionAutodiscover() {}
 
@@ -13,6 +17,7 @@ void BSCompanionAutodiscover::Shutdown() {
 }
 
 unsigned int BSCompanionAutodiscover::sRun(void *apArg) {
+    BSASSERT(119, apArg != 0, "nullptr != pautoDiscover");
     static_cast<BSCompanionAutodiscover *>(apArg)->Run();
     return 0;
 }

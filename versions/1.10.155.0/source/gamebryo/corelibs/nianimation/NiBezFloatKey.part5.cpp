@@ -7,42 +7,6 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 
-// @f4 0x141c4ae20
-// NiBezFloatKey::LoadBinary   nibezfloatkey.cpp:186
-namespace f4m_141c4ae30 {
-uint64_t NiFloatKey_LoadBinary();
-class DispatchInterface141c4ae30_31 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-class DispatchInterface141c4ae30_4f {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
-};
-
-uint64_t NiBezFloatKey_LoadBinary(uint64_t arg1, uint64_t arg2)
-{
-    NiFloatKey_LoadBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult2 = reinterpret_cast<DispatchInterface141c4ae30_31*>(value2)->Invoke(arg1 + 0x8, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg2 + 0x398);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c4ae30_4f*>(value6)->Invoke(arg1 + 0xc, 4);
-    *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    return callResult3;
-}
-}   // namespace f4m_141c4ae30
-
 // @f4 0x141c4ae90
 // NiBezFloatKey::SaveToStream   nibezfloatkey.cpp:194
 namespace f4m_141c4aea0 {

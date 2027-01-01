@@ -5,12 +5,15 @@ namespace BGSMod { namespace Attachment { class __declspec(dllexport) Mod; } }
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) BSQueuedResourceCollectionBase;
 #ifdef BETAVERSION
+namespace TESFormUtils { class __declspec(dllexport) IDComparator; }
 namespace BGSMod { namespace Attachment { struct __declspec(dllexport) Instance; } }
+namespace TESFormUtils { struct __declspec(dllexport) SortedFormEntry; }
 class __declspec(dllexport) BGSKeyword;
 #endif
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
@@ -42,7 +45,6 @@ class __declspec(dllexport) BGSKeyword;
 #include "shared/tesforms/objects/tesobjectmisc.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bscoremath.h"
 #include "bscore/bstarray.inl"
 #include "bscore/bstarrayalg.inl"
 #include "bscore/bstbtree.h"
@@ -55,6 +57,7 @@ class __declspec(dllexport) BGSKeyword;
 #include "shared/formcomponents/bgsattachparentarray.h"
 #include "shared/formcomponents/bgsmod_container.h"
 #include "shared/misc/bgsjsonutil.h"
+#include "shared/tesforms/objects/bgsmod_object.local.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -134,6 +137,8 @@ template struct Emit<void (TESObjectREFR::*)(const BSResource::RHandleType<BSRes
 template unsigned int BSTArray<BGSMod::Attachment::Mod *, BSScrapArrayAllocator>::AddUninitialized();
 template BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSTypedKeywordValueArray<5> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, BGSTypedKeywordValueArray<5> *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<BGSMod::Attachment::Mod const *, TESObjectMISC *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSMod::Attachment::Mod const *, TESObjectMISC *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
+template struct Emit<int (*)(unsigned char, int), &BSMAX>;
+template struct Emit<unsigned char (*)(unsigned char, unsigned char), &BSMIN>;
 template void BGSTypedKeywordValue<4>::Clear();
 template void BGSTypedKeywordValue<5>::Clear();
 template void BGSTypedKeywordValueArray<4>::Clear();
@@ -221,8 +226,10 @@ template void BSTScatterTableEntry<BGSMod::Attachment::Mod const *, TESObjectMIS
 #ifdef BETAVERSION
 template unsigned int BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Add<BGSMod::Attachment::Instance *>(BGSMod::Attachment::Instance *);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::ClearEachImpl<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
+template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::ClearNode<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node **, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template void BSTArray<TESForm const *, BSScrapArrayAllocator>::ConstructItems<TESForm const *const &>(unsigned int, unsigned int, TESForm const *const &);
 template BGSAttachParentArray const * TESForm::GetFormComponentT<BGSAttachParentArray>() const;
+template bool BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntry<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *&, TESFormUtils::IDComparator const &, TESForm const *const &, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template bool BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::InsertEntryAtRoot<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(TESFormUtils::IDComparator const &, TESForm const *const &, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &, bool);
 template bool BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>(TESFormUtils::IDComparator const &, TESForm const *const &, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
 template void BGSJSONUtil::ValueFromArray<unsigned int>(Json::Value &, unsigned int const *, unsigned int);
@@ -238,15 +245,18 @@ template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtil
 template BSTHashMapBase<BSTHashMapTraits<TESFormUtils::IDComparator, TESForm const *, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>>>::BSTHashMapBase();
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::PreviousValueInvokedDetect(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor &);
+template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::EntryAccum();
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page::Page(BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Page **&);
 template BSTArray<TESForm const *, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<TESForm const *>::~BSTArrayConstIterator();
 template BSTArrayIterator<TESForm const *>::~BSTArrayIterator();
 template BSTBTree<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTree();
+template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::~BSTBTreePolicy();
 template BSTHashMapBase<BSTHashMapTraits<TESFormUtils::IDComparator, TESForm const *, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>>>::~BSTHashMapBase();
 template BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::~EntryAccum();
 template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor> const & BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::PreviousValueInvokedDetect<BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor>::operator=(TESForm const *const &);
+template BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const & BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum::operator=(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::NoOpFunctor::operator=(TESForm const *const &);
 template bool BSTArrayConstIterator<TESForm const *>::operator!=(BSTArrayConstIterator<TESForm const *> const &) const;
 template TESForm const *& BSTArray<TESForm const *, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -276,6 +286,7 @@ template void BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectAren
 template void * BSTObjectArena<BGSMod::Attachment::Instance const *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template bool BSTHashMapBase<BSTHashMapTraits<TESFormUtils::IDComparator, TESForm const *, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(TESFormUtils::IDComparator const &, TESForm const *const &);
 template bool BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(TESFormUtils::IDComparator const &, TESForm const *const &);
+template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::ShiftRight(BSTBTreePolicy<TESFormUtils::IDComparator, TESForm const *, TESFormUtils::SortedFormEntry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int);

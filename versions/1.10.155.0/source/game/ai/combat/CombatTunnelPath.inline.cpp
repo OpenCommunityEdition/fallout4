@@ -9,6 +9,7 @@ class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) bhkCharacterController;
 class __declspec(dllexport) CombatPathingRequest;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -42,6 +43,7 @@ class __declspec(dllexport) CombatPathingRequest;
 #include "game/ai/combat/combattunnelpath.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "shared/misc/bgsactiondata.h"
 #include "shared/tesforms/gameplay/bgsmaterialtype.h"
 
 template <class Function, Function pFunction>
@@ -71,11 +73,13 @@ template unsigned int CombatEventUtilities::GetEventID<CombatPathTeleportEvent>(
 template AITimer * CombatBehaviorStack::GetObjectA<AITimer>(unsigned int) const;
 template unsigned int CombatBehaviorStack::GetObjectSize<AITimer>();
 template unsigned int CombatBehaviorStackUtilities::GetObjectSize<AITimer>();
+template AITimer CombatBlackboard::GetValue<AITimer>(CombatBlackboardKey<AITimer> const &) const;
 template void CombatBlackboardUtilities::LoadObject<AITimer>(BGSLoadGameBuffer *, AITimer &);
 template bool CombatBlackboardUtilities::MergeObjects<AITimer>(AITimer &, AITimer const &);
 template void CombatEventSource::Register<CombatPathStartedEvent>(CombatDelegate<void (CombatPathStartedEvent const &)> const &);
 template void CombatEventSource::Register<CombatPathTeleportEvent>(CombatDelegate<void (CombatPathTeleportEvent const &)> const &);
 template void CombatBlackboardUtilities::SaveObject<AITimer>(BGSSaveGameBuffer *, AITimer &);
+template void CombatBlackboard::Set<AITimer>(CombatBlackboardKey<AITimer> const &, AITimer const &);
 template void CombatBlackboard::Set<AITimer, float>(CombatBlackboardKey<AITimer> const &, float const &);
 template void CombatEventSource::Unregister<CombatPathStartedEvent>(CombatPtr const &);
 template void CombatEventSource::Unregister<CombatPathTeleportEvent>(CombatPtr const &);
@@ -111,3 +115,8 @@ template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::SaveO
 template void CombatBlackboardUtilities::DisplayDebugText<AITimer>(CombatDebugText const &, AITimer const &);
 template void CombatBlackboardMember<CombatBlackboardMemberBase, AITimer>::DisplayDebugText(CombatDebugText const &, void *) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, bool a0) { ::new (p) ActionInput::Data(a0); }
+#pragma inline_depth()

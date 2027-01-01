@@ -31,6 +31,7 @@ class __declspec(dllexport) hkVector4f;
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "gamebryo/corelibs/niparticle/bspsyshavokupdatemodifier.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/gamebryoenums.h"
@@ -39,6 +40,13 @@ class __declspec(dllexport) hkVector4f;
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tempeffects/bsterraineffect.h"
 #include "shared/tempeffects/bsterraineffect.local.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PositionPlayerEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PositionPlayerEvent> *const &);
 template unsigned int Find<BSTEventSink<PositionPlayerEvent> *, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *>, BSTArrayHeapAllocator, BSTEventSink<PositionPlayerEvent> *>(BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<PositionPlayerEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSink<PositionPlayerEvent> *> const &);
@@ -64,6 +72,7 @@ template bool ArrayEqualFunctor<BSTEventSink<PositionPlayerEvent> *, BSTEventSin
 template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<PositionPlayerEvent> *const &);
 template unsigned int BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::AddUninitialized();
+template struct Emit<float (*)(float), &BSACos>;
 template void BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::Clear(bool);
 template BSTempEffect * ConcreteTempEffectFactory<BSTerrainEffect, 0>::Create();
 template void BSTArray<BSTEventSink<PositionPlayerEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
@@ -76,3 +85,8 @@ template bool BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::
 template void BSTEventSource<PositionPlayerEvent>::UnregisterSink(BSTEventSink<PositionPlayerEvent> *);
 template BSTArrayIterator<BSTerrainEffect::BoneAdjustment> BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTerrainEffect::BoneAdjustment> BSTArray<BSTerrainEffect::BoneAdjustment, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(BSPSysHavokUpdateModifier::ICollisionObjectHandler *p) { p->BSPSysHavokUpdateModifier::ICollisionObjectHandler::~ICollisionObjectHandler(); }
+#pragma inline_depth()

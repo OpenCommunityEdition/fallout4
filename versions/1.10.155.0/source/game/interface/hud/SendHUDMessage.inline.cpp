@@ -84,6 +84,7 @@ template BSTArrayIterator<BSTEventSink<PlayerSetWeaponStateEvent> *>::BSTArrayIt
 template BSTArrayIterator<BSTEventSink<PlayerWeaponReloadEvent> *>::BSTArrayIterator(BSTEventSink<PlayerWeaponReloadEvent> **);
 template BSTOptional<WEAPON_STATE>::BSTOptional(WEAPON_STATE const &);
 template BSTValueEvent<WEAPON_STATE>::BSTValueEvent(WEAPON_STATE const &);
+template NiRect<float>::NiRect(float, float, float, float);
 template std::_Unique_ptr_base<HUDData, std::default_delete<HUDData>, 1>::_Unique_ptr_base(HUDData *);
 template std::default_delete<HUDData>::default_delete();
 template std::unique_ptr<HUDData, std::default_delete<HUDData>>::unique_ptr(HUDData *);

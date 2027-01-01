@@ -17,7 +17,6 @@ class __declspec(dllexport) BSISoundDescriptor;
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
 #include "shared/tesforms/objects/tesobjectdef.h"
 #ifdef BETAVERSION
-#include "shared/misc/bgsjsonutil.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.local.h"
 #endif
 

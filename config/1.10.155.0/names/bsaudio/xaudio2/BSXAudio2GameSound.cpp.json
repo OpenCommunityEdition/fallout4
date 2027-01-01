@@ -150,7 +150,6 @@
 "?BSTObjectArenaScrapAlloc_Deallocate@f4m_141b00010@@YAXPEAUSlotPool@1@PEAUSlotBlock@1@@Z": "?Deallocate@BSTObjectArenaScrapAlloc@@QEBAXPEAX@Z",
 "?BSTObjectArena_ClearFront@SlotPool@f4m_141b00010@@QEAAX_N@Z": "?ClearFront@?$BSTObjectArena@PEAVBSCXAPOWrapper@@UBSTObjectArenaScrapAlloc@@$0CA@@@QEAAX_N@Z",
 "?BSTSmartPointer_op_assign@f4m_141afb550@@YAXPEAXPEBX@Z": "??4?$BSTSmartPointer@VBSXAudio2StreamState@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
-"?BSTSmartPointer_op_assign_2@SmartPointer141aff9f0@f4m_141aff9f0@@QEAAPEAU12@AEBU12@@Z": "??4?$BSTSmartPointer@VBSAudioDataSrcBase@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEBV0@AEBV0@@Z",
 "?BSXAudio2Audio_PatchVoiceToReverbIndex@f4m_141afd7e0@@YAXPEAX0GPEAUSubObject_141afd7e0@1@EM_N@Z": "?PatchVoiceToReverbIndex@BSXAudio2Audio@@QEAAXPEAUIXAudio2SourceVoice@@IAEBV?$BSTSmallArray@VRequest@BSAudioMonitor@@$02@@EM_N@Z",
 "?BSXAudio2Audio_QX3DAudioHandle@f4m_141b004d0@@YAPEAXPEAUUnkObject@1@@Z": "?QX3DAudioHandle@BSXAudio2Audio@@QEBAAEAY0BE@$$CBEXZ",
 "?BSXAudio2DataSrc_DoFinishAsyncOpen@f4m_141afb160@@YA_NPEAX@Z": "?DoFinishAsyncOpen@BSXAudio2DataSrc@@QEAA_NXZ",

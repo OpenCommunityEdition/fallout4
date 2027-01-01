@@ -52,7 +52,6 @@
 "?SaveFormID@BGSSaveGameBuffer@f4m_140165d30@@QEAAXPEBVTESForm@2@I@Z": "?SaveFormID@BGSSaveGameBuffer@@QEAAXPEBVTESForm@@I@Z",
 "?SaveGame@TESReactionForm@f4m_140165d30@@QEAAXPEAVBGSSaveFormBuffer@2@@Z": "?SaveGame@TESReactionForm@@QEAAXPEAVBGSSaveFormBuffer@@@Z",
 "?SaveVariableSizedValue@BGSSaveGameBuffer@f4m_140165d30@@QEAAXII@Z": "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXII@Z",
-"?SetFightReaction@TESReactionForm@f4m_140165be0@@QEAAXPEAVTESForm@2@H@Z": "?SetFightReaction@TESReactionForm@@QEAAXPEAVTESForm@@H@Z",
 "?StartVariableSizedValue@BGSSaveGameBuffer@f4m_140165d30@@QEAAIXZ": "?StartVariableSizedValue@BGSSaveGameBuffer@@QEAAIXZ",
 "?TESForm_GetFormByNumericID@f4m_140165e20@@YAPEAUTESForm@1@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?TESReactionForm_CopyComponent@TESReactionForm@f4m_1401652e0@@QEAAXPEAVBaseFormComponent@2@@Z": "?CopyComponent@TESReactionForm@@UEAAXPEAVBaseFormComponent@@@Z",

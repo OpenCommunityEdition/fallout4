@@ -1,6 +1,13 @@
+#include "bscore/bsassert.h"
+#include "bscore/memorycontexttracker.h"
+#include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsidlecollection.h"
-#include "shared/formcomponents/tesformdef.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/character/tesidleform.h"
+
+namespace LoadBGSIdleCollectionHelper {
+void LoadIdleArray(TESFile *apFile, unsigned char acIdleCount, TESIdleForm **&arpIdleArray);
+}
 
 BGSIdleCollection::BGSIdleCollection() : cIdleFlags(0), cIdleCount(0), pIdleArray(0), fTimerCheckForIdle(0.0f) {}
 
@@ -15,8 +22,102 @@ void BGSIdleCollection::InitializeDataComponent() {
     fTimerCheckForIdle = 0.0f;
 }
 
+void BGSIdleCollection::CopyComponent(BaseFormComponent *apCopyFC) {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\BGSIdleCollection.cpp", 87);
+    BGSIdleCollection *pcopy = dynamic_cast<BGSIdleCollection *>(apCopyFC);
+    if (pcopy) {
+        cIdleFlags = pcopy->cIdleFlags;
+
+        delete[] pIdleArray;
+        pIdleArray = nullptr;
+        cIdleCount = 0;
+
+        if (pcopy->cIdleCount) {
+            pIdleArray = new TESIdleForm *[pcopy->cIdleCount];
+            memcpy(pIdleArray, pcopy->pIdleArray, pcopy->cIdleCount * sizeof(TESIdleForm *));
+            cIdleCount = pcopy->cIdleCount;
+        }
+        fTimerCheckForIdle = pcopy->fTimerCheckForIdle;
+    }
+}
+
+void BGSIdleCollection::InitComponent(TESForm *apOwner) {
+#ifdef BETAVERSION
+    if (cIdleFlags & ICF_OLD_PICKCONDITIONS) {
+        cIdleFlags &= ~ICF_OLD_PICKCONDITIONS;
+        BSWARNING(WARN_MASTERFILE, "Idle collection on form '%s' (%08X) contains old condition pick type. Resetting to random.",
+                  apOwner->GetFormEditorID(), apOwner->GetFormID());
+    }
+#endif
+
+    for (unsigned int i = 0; i < cIdleCount; ++i) {
+        unsigned int iid = *reinterpret_cast<unsigned int *>(&pIdleArray[i]);
+        TESForm::AddCompileIndex(iid, apOwner->GetFile(-1));
+        TESIdleForm *pidle = dynamic_cast<TESIdleForm *>(TESForm::GetFormByNumericID(iid));
+        if (pidle) {
+            if (pidle->CheckIdleEvent()) {
+                pIdleArray[i] = pidle;
+            } else {
+                BSWARNING(WARN_MASTERFILE, "MBGSIdleCollection has an idle '%s' without an animation event on form '%s' (%08X).",
+                          pidle->GetFormEditorID(), apOwner->GetFormEditorID(), apOwner->GetFormID());
+                RemoveIdleAtIndex(i);
+                --i;
+            }
+        } else {
+            BSWARNING(WARN_MASTERFILE, "Unable to find Idle (%08X) on form '%s' (%08X).", iid, apOwner->GetFormEditorID(),
+                      apOwner->GetFormID());
+            RemoveIdleAtIndex(i);
+            --i;
+        }
+    }
+}
+
+void BGSIdleCollection::Load(TESFile *apFile) {
+    CHUNK_ID chunkid = apFile->GetTESChunk();
+    if (IsValidChunk(chunkid)) {
+        switch (chunkid) {
+        case IDLF_ID:
+            apFile->GetChunkData(&cIdleFlags, sizeof(cIdleFlags));
+            break;
+        case IDLC_ID: {
+            AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\BGSIdleCollection.cpp", 231);
+            if (apFile->GetChunkSize() == sizeof(cIdleCount)) {
+                apFile->GetChunkData(&cIdleCount, sizeof(cIdleCount));
+            } else {
+                unsigned int icount = 0;
+                apFile->GetChunkData(icount);
+                cIdleCount = static_cast<unsigned char>(icount);
+            }
+            if (cIdleCount) {
+                if (pIdleArray)
+                    delete[] pIdleArray;
+                pIdleArray = new TESIdleForm *[cIdleCount];
+                memset(pIdleArray, 0, cIdleCount * sizeof(TESIdleForm *));
+            }
+            break;
+        }
+        case IDLA_ID:
+            LoadBGSIdleCollectionHelper::LoadIdleArray(apFile, cIdleCount, pIdleArray);
+            break;
+        case IDLT_ID:
+            apFile->GetChunkData(fTimerCheckForIdle);
+            break;
+        }
+    }
+}
+
 bool BGSIdleCollection::IsValidChunk(CHUNK_ID aeChunk) {
-    return aeChunk == IDLF_ID || aeChunk == IDLA_ID || aeChunk == IDLB_ID || aeChunk == IDLC_ID || aeChunk == IDLN_ID || aeChunk == IDLT_ID;
+    switch (aeChunk) {
+    case IDLF_ID:
+    case IDLA_ID:
+    case IDLB_ID:
+    case IDLC_ID:
+    case IDLN_ID:
+    case IDLT_ID:
+        return true;
+    default:
+        return false;
+    }
 }
 
 BGSIdleCollection::PICK_TYPE BGSIdleCollection::GetPickType() {
@@ -33,6 +134,54 @@ void BGSIdleCollection::SetPickType(BGSIdleCollection::PICK_TYPE aeType) {
         break;
     default:
         break;
+    }
+}
+
+void BGSIdleCollection::InsertIdleAtIndex(TESIdleForm *apIdle, unsigned int aiIndex) {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\BGSIdleCollection.cpp", 284);
+    if (apIdle) {
+        if (!cIdleCount) {
+            cIdleCount = 1;
+            pIdleArray = new TESIdleForm *[1];
+            pIdleArray[0] = apIdle;
+        } else {
+            ++cIdleCount;
+            unsigned int max = cIdleCount - 1;
+            if (aiIndex > max)
+                aiIndex = max;
+
+            TESIdleForm **parray = new TESIdleForm *[cIdleCount];
+            if (aiIndex)
+                memcpy(parray, pIdleArray, aiIndex * sizeof(TESIdleForm *));
+            parray[aiIndex] = apIdle;
+            unsigned int icopycount = cIdleCount - aiIndex - 1;
+            if (icopycount)
+                memcpy(&parray[aiIndex + 1], &pIdleArray[aiIndex], icopycount * sizeof(TESIdleForm *));
+            delete[] pIdleArray;
+            pIdleArray = parray;
+        }
+    }
+}
+
+void BGSIdleCollection::RemoveIdleAtIndex(unsigned int aiIndex) {
+    AutoMemContext tempMemContext(MC_GAME_FORMS, true, "..\\Shared\\FormComponents\\BGSIdleCollection.cpp", 333);
+    if (aiIndex < cIdleCount) {
+        if (cIdleCount == 1) {
+            cIdleCount = 0;
+            delete[] pIdleArray;
+            pIdleArray = nullptr;
+        } else {
+            --cIdleCount;
+            TESIdleForm **parray = new TESIdleForm *[cIdleCount];
+            int icopycount = aiIndex;
+            if (icopycount > 0)
+                memcpy(parray, pIdleArray, icopycount * sizeof(TESIdleForm *));
+            icopycount = cIdleCount - aiIndex;
+            if (icopycount > 0)
+                memcpy(&parray[aiIndex], &pIdleArray[aiIndex + 1], icopycount * sizeof(TESIdleForm *));
+            delete[] pIdleArray;
+            pIdleArray = parray;
+        }
     }
 }
 

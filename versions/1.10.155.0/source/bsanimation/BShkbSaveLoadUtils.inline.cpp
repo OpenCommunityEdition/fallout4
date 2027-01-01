@@ -22,6 +22,7 @@ class __declspec(dllexport) hkQsTransformf;
 class __declspec(dllexport) hkbTransitionEffect;
 class __declspec(dllexport) hkaAnimationControl;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bshkbsaveloadutils.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -56,6 +57,7 @@ class __declspec(dllexport) hkaAnimationControl;
 #include "havok/source/behavior/behavior/modifier/eventdriven/hkbeventdrivenmodifier.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
 #include "havok/source/behavior/behavior/statemachine/hkbstatemachine.h"
+#include "havok/source/behavior/behavior/transitioneffect/blending/hkbblendingtransitioneffect.h"
 #include "havok/source/behavior/behavior/transitioneffect/generator/hkbgeneratortransitioneffect.h"
 #include "havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h"
 #include "havok/source/behavior/custom/generator/gamebryosequence/bgsgamebryosequencegenerator.h"
@@ -190,3 +192,10 @@ template hkbBehaviorGraph::GlobalTransitionData const * hkRefPtr<hkbBehaviorGrap
 template hkBool hkEnum<hkbLayerGenerator::LayerInternalState::FadingState, signed char>::operator!=(hkbLayerGenerator::LayerInternalState::FadingState) const;
 template bool hkFlags<hkbStateMachine::TransitionInfo::TransitionFlags, short>::allAreSet(short) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkbStateMachine::ActiveTransitionInfo(); }
+void EmitCall2(void *p) { ::new (p) hkbStateMachine::ProspectiveTransitionInfo(); }
+void EmitCall3(void *p) { ::new (p) hkbStateMachine::TransitionInfoReference(); }
+#pragma inline_depth()

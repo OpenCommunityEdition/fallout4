@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkbCharacterStringData;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -30,3 +31,8 @@ template void hkArray<hkbCharacterStringData::FileNameMeshNamePair, hkContainerH
 template void hkArray<hkbAssetBundleStringData, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkbCharacterStringData::FileNameMeshNamePair>::getCapacity() const;
 template int hkArrayBase<hkbAssetBundleStringData>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkbCharacterStringData::FileNameMeshNamePair(a0); }
+#pragma inline_depth()

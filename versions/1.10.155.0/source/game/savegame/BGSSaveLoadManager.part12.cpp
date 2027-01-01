@@ -49,36 +49,6 @@ uint32_t BGSSaveLoadThread_ThreadProc(char* arg0, char* arg1)
 }
 }   // namespace f4m_140cec450
 
-// @f4 0x140cec480
-// BGSSaveLoadThread::RequestTask   bgssaveloadmanager.cpp:811
-namespace f4m_140cec490 {
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
-
-struct Waiter_140cec490
-{
-    virtual void Unknown00();
-    virtual bool Poll(void* arg);       // 0x08
-};
-
-struct Owner_140cec490
-{
-    char pad00[0x58];
-    void* event;                        // 0x58
-    char pad60[0x20];
-    Waiter_140cec490 waiter;            // 0x80
-
-    void BGSSaveLoadThread_RequestTask(void* arg);
-};
-
-void Owner_140cec490::BGSSaveLoadThread_RequestTask(void* arg)
-{
-    while (!waiter.Poll(arg))
-    {
-    }
-    SetEvent(event);
-}
-}   // namespace f4m_140cec490
-
 // @f4 0x140cecaa0
 // BGSSaveLoadManager::GetSaveDirectoryPath   bgssaveloadmanager.cpp:956
 namespace f4m_140cecab0 {
@@ -1564,24 +1534,6 @@ void BGSSaveLoadManager_140cf0060::BGSSaveLoadManager_SetMostRecentSaveGame(cons
 }
 }   // namespace f4m_140cf0060
 #pragma pop_macro("MemoryManager_140cf0060")
-
-// @f4 0x140cf0160
-// BGSSaveLoadManager::LoadMostRecentSaveGame   bgssaveloadmanager.cpp:2903
-namespace f4m_140cf0170 {
-bool LoadGameJob_Run(char*, char*, uint32_t, uint32_t, uint8_t, uint8_t);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-bool BGSSaveLoadManager_LoadMostRecentSaveGame(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x60));
-    if (value1 == 0) {
-        return false;
-    }
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((arg0 + 0x68));
-    bool result3 = LoadGameJob_Run(arg0, value1, value2, 0, 0x1, 0x0);
-    return result3;
-}
-}   // namespace f4m_140cf0170
 
 // @f4 0x140cf01a0
 // BGSSaveLoadManager::ExecuteSystemUtilitySave   bgssaveloadmanager.cpp:4016
@@ -4723,17 +4675,6 @@ void* ScalarDeletingDestructor(PlayerIDUpdater* object, unsigned int flags)
     return object;
 }
 }   // namespace f4m_140cf8f40
-
-// @f4 0x140cf9220
-// BSprintf   bsstring_win32.h:47
-namespace f4m_140cf9230 {
-int BSprintf(const char* format, ...)
-{
-    va_list args;
-    va_start(args, format);
-    return vprintf(format, args);
-}
-}   // namespace f4m_140cf9230
 
 // @f4 0x140cfa550
 // SavefileMetadata::GetPlayerID   bgssaveloadmanager.cpp:671

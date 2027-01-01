@@ -1,4 +1,6 @@
 #include <windows.h>
+#include "bscore/bsassert.h"
+#include "bscore/bseventflags.h"
 #include "bscore/bstevent.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
@@ -8,6 +10,7 @@
 #include "bsmenu/bsuimessagedata.h"
 #include "bsmenu/ui.h"
 #include "bssystem/bsfixedstring.h"
+#include "bssystem/bstmessagequeue.h"
 #include "bssystemutilities/bssavedatasystemutility.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/menus/mainmenu.h"
@@ -16,6 +19,8 @@
 #include "game/savegame/bgssaveloadmanager.h"
 #include "game/savegame/bgssaveloadmanager.local.h"
 
+#undef BS_FILE
+#define BS_FILE "SaveGame\\BGSSaveLoadManager.cpp"
 extern MEM_CONTEXT etMemContextS;
 namespace InterfaceStrings { const BSFixedString &QPauseMenu(); }
 namespace InterfaceStrings { const BSFixedString &QPauseMenuBackOutFromLoadGame(); }
@@ -69,6 +74,12 @@ bool SavefileMetadata::QModded() const {
     return Modded;
 }
 
+void BGSSaveLoadThread::RequestTask(const BGSSaveLoadThread::AsyncRequest &aRequest) {
+    do {
+    } while (!AsyncSaveLoadOperationQueue.Push(aRequest));
+    HaveTask.Signal();
+}
+
 void BGSSaveLoadThread::Shutdown() {
     IsRunnning = false;
 }
@@ -87,7 +98,7 @@ bool BGSSaveLoadManager::SaveGameOnDisk(BGSSaveLoadFile *apfile, bool abAutoSave
 namespace {
 
 void RevertUIFromBadSave() {
-    AutoMemContext memContext(MC_UI_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_SYSTEM, true, BS_FILE, 1441);
     bool bMenuOpen = UI::QInstance().GetMenuOpen(InterfaceStrings::QPauseMenu());
     const BSFixedString *pFixedString;
     const BSFixedString *pFixedString2;
@@ -133,6 +144,7 @@ void Init() {}
 
 bool BGSSaveLoadManager::LoadGame(const char *apFileName, int aiDeviceID, unsigned int auiOutputStats, bool aCheckForMods,
                                   bool abIgnoreMissingContent) {
+    BSASSERT(1586, apFileName && *apFileName != 0, "BGSSaveLoadManager::LoadGame -- Empty filename!");
     return LoadGameJob::Run(*this, apFileName, aiDeviceID, auiOutputStats, aCheckForMods, abIgnoreMissingContent);
 }
 
@@ -154,6 +166,15 @@ int BGSSaveLoadManager::GetMajorVersion() {
 
 unsigned char BGSSaveLoadManager::GetMinorVersion() {
     return BGSSaveLoadHeader::CURRENT_MINOR_VERSION;
+}
+
+bool BGSSaveLoadManager::LoadMostRecentSaveGame() {
+    char *pMostRecentSaveGame2 = pMostRecentSaveGame;
+    if (!pMostRecentSaveGame2)
+        return false;
+    int iMostRecentSaveGameDeviceID2 = iMostRecentSaveGameDeviceID;
+    BSASSERT(1586, *pMostRecentSaveGame2 != 0, "BGSSaveLoadManager::LoadGame -- Empty filename!");
+    return LoadGameJob::Run(*this, pMostRecentSaveGame2, iMostRecentSaveGameDeviceID2, 0, true, false);
 }
 
 bool BGSSaveLoadManager::IsSaveFileNameGenerated(const char *apSaveFileName) {

@@ -1,5 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for HUDRollover.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#ifdef BETAVERSION
+namespace nsUIDebug { class __declspec(dllexport) DebugShowRolloverEvent; }
+#endif
+
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
@@ -254,3 +258,17 @@ template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEven
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverStateEvent>> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>> *, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template void BSTGlobalEvent::Notify<nsUIDebug::DebugShowRolloverEvent>(nsUIDebug::DebugShowRolloverEvent const &);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *const *);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::DebugShowRolloverEvent> **);
+template BSTArrayConstIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::~BSTArrayConstIterator();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::~BSTArrayIterator();
+template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *> const &) const;
+template BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *& BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::operator*() const;
+template BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *>::operator++();
+template void BSTEventSource<nsUIDebug::DebugShowRolloverEvent>::Notify(nsUIDebug::DebugShowRolloverEvent const &);
+template BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *> BSTArray<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *, BSTArrayHeapAllocator>::begin();
+template BSTArrayIterator<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *> BSTArray<BSTEventSink<nsUIDebug::DebugShowRolloverEvent> *, BSTArrayHeapAllocator>::end();
+#endif

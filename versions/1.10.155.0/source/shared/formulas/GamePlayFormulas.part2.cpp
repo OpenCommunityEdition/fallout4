@@ -189,69 +189,6 @@ extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float xmm0)
 }
 }   // namespace f4m_1406650e0
 
-// @f4 0x140665140
-// GamePlayFormulas::CalculateItemHealthArmorBonus   gameplayformulas.cpp:1640
-namespace f4m_140665150 {
-struct TESGlobal
-{
-	uint64_t unk00;  // 00
-	float    value;  // 08
-};
-
-extern TESGlobal* ExtraHealth_HealthPrefixData;  // minimum
-extern TESGlobal* DAT_1436d2858;  // maximum
-extern const float DAT_142c48d60;  // 1.0
-extern const float DAT_14372d188;  // scale
-extern const float DAT_142c49180;  // keyword multiplier
-
-class BGSKeywordForm
-{
-public:
-	virtual void Unk00();
-	virtual bool HasKeyword(void* a_keyword, void* a_data);  // 08
-};
-
-struct Actor
-{
-	uint8_t        unk000[0x210];
-	BGSKeywordForm keywords;  // 210
-};
-
-class BGSDefaultObjectManager  // src: RTTI
-{
-public:
-	uint8_t unk000[0xB28];
-	void*   keyword;  // B28
-};
-
-template <class T>
-class BSTSingletonImplicit  // src: symbol registry
-{
-public:
-	static T& QInstance();
-};
-
-float GamePlayFormulas_CalculateItemHealthArmorBonus(float a_value, Actor* a_actor, void* a_data)
-{
-	float minimum;
-	float range;
-	if (ExtraHealth_HealthPrefixData && DAT_1436d2858) {
-		minimum = ExtraHealth_HealthPrefixData->value;
-		range = DAT_1436d2858->value - minimum;
-		if (range == 0.0f)
-			range = DAT_142c48d60;
-	} else {
-		minimum = DAT_142c48d60;
-		range = DAT_142c48d60;
-	}
-	float result = (a_value - minimum) / range * (DAT_14372d188 - DAT_142c48d60) + DAT_142c48d60;
-	void* keyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().keyword;
-	if (keyword && a_actor && a_actor->keywords.HasKeyword(keyword, a_data))
-		result *= DAT_142c49180;
-	return result > 0.0f ? result : 0.0f;
-}
-}   // namespace f4m_140665150
-
 // @f4 0x140665360
 // GamePlayFormulas::GetAdjustedScrapCount   gameplayformulas.cpp:1753
 namespace f4m_140665370 {

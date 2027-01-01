@@ -54,8 +54,6 @@
 "hkReferencedObjectClass_f": "?hkReferencedObjectClass@@3VhkClass@@B"
 },
 "3": {
-"??0Options@hkPackfileWriter@f4m_141a9ca80@@QEAA@XZ": "??0Options@hkPackfileWriter@@QEAA@XZ",
-"??0hkStructureLayout@f4m_141a9ca80@@QEAA@XZ": "??0hkStructureLayout@@QEAA@XZ",
 "?hkClass_getName@f4m_141a9c9e0@@YAPEAXPEAX@Z": "?getName@hkClass@@QEBAPEBDXZ",
 "?hkReferencedObject_staticClass@f4m_141a9c9e0@@YAPEAXXZ": "?staticClass@hkReferencedObject@@SAAEBVhkClass@@XZ",
 "?hkResource_getContents@f4m_141a9c9e0@@YAXPEAUObject2@1@@Z": "??$getContents@VhkReferencedObject@@@hkResource@@QEBAPEAVhkReferencedObject@@XZ",

@@ -16,24 +16,37 @@ class __declspec(dllexport) BSPathingLOSGridMap;
 class __declspec(dllexport) DetectionState;
 class __declspec(dllexport) BSAutoReadAndWriteLock;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsprecisiontimer.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarray.inl"
+#include "bscore/bstarrayalg.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstset.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bspathinglosgridmap.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/combat/combatbehaviorstack.h"
 #include "game/ai/combat/combatblackboard.h"
 #include "game/ai/combat/combatdefs.h"
@@ -51,10 +64,10 @@ class __declspec(dllexport) BSAutoReadAndWriteLock;
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #ifdef BETAVERSION
-#include "bscore/bstarrayalg.h"
 #include "bspathfinding/bspathinglosmap.h"
 #endif
 
@@ -82,6 +95,7 @@ template unsigned int BSTArray<BSTTuple<float, BGSWorldLocation>, BSScrapArrayAl
 template unsigned int BSTObjectArena<BSTTuple<Actor *, CombatMember *>, BSTObjectArenaScrapAlloc, 32>::Add<Actor *, CombatMember *>(Actor *, CombatMember *);
 template unsigned int BSTArray<NiPointer<CombatCluster>, BSTArrayHeapAllocator>::Add<CombatCluster *>(CombatCluster *);
 template unsigned int BSTArray<CombatSearchDoor, BSTArrayHeapAllocator>::Add<TESObjectREFR *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>>(TESObjectREFR *, BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>>);
+template void CombatBlackboard::Add<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>> const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
 template unsigned int BSTArray<Actor *, BSScrapArrayAllocator>::Add<CombatHandlePtr<Actor>>(CombatHandlePtr<Actor>);
 template unsigned int BSTObjectArena<BSTTuple<Actor *, CombatMember *>, BSTObjectArenaScrapAlloc, 32>::Add<CombatHandlePtr<Actor>, CombatMember *>(CombatHandlePtr<Actor>, CombatMember *);
 template unsigned int BSTArray<NiPoint3, BSScrapArrayAllocator>::Add<NiPoint3A>(NiPoint3A);
@@ -107,7 +121,9 @@ template unsigned int FindFirstGreaterEqualSorted<BSTTuple<Actor *, float>, Tupl
 template unsigned int FindFirstGreaterEqualSorted<BSTTuple<Actor *, float>, TupleUtils::SecondObjectSortingFunctor<Actor *, float>, BSScrapArrayAllocator, BSTTuple<Actor *, float>>(BSTArray<BSTTuple<Actor *, float>, BSScrapArrayAllocator> const &, BSTTuple<Actor *, float> const &, TupleUtils::SecondObjectSortingFunctor<Actor *, float> const &, bool &);
 template void BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::ForEach<BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>(BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>> const &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::ForEachImpl<BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>>>(BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::SetForEachConstShimFunctor<BSTSetBase<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>::CopyValues<BSTSetTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy, ::BSTScatterTableHeapAllocator>>> const &) const;
+template BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> * CombatBlackboard::Get<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>(CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>> const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy>>, 8>>::GetAt<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTSetKeyValuePolicy> const *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> &) const;
+template BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> & CombatBlackboard::GetData<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>(CombatBlackboardKey<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>> const &);
 template BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> * CombatBehaviorStack::GetObjectA<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>(unsigned int) const;
 template BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy> * CombatBehaviorStack::ObjectPtr::GetObjectA<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>() const;
 template unsigned int CombatBehaviorStack::GetObjectSize<BSTSet<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, ::BSTScatterTableDefaultHashPolicy>>();

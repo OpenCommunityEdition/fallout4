@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for AIProcess_High.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) BSPathingAvoidNode;
+struct __declspec(dllexport) DetectionEvent;
 namespace NonMorphFaceManagement { struct __declspec(dllexport) InstanceData; }
 struct __declspec(dllexport) MiddleLowProcessData;
 class __declspec(dllexport) DetectionListener;
@@ -72,6 +73,9 @@ class __declspec(dllexport) BSPathingGoal;
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/imovementquerydesireddeltas.h"
+#include "bspathfinding/imovementsetstate.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentry.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -179,6 +183,8 @@ template unsigned int FindFirstGreaterEqualSorted<BSTTuple<unsigned int, NiPoint
 template BSContainer::ForEachResult BSTArray<QueuedDialogueType *, BSTArrayHeapAllocator>::ForEach<BSContainer::ArrayElementDeleter<QueuedDialogueType>>(BSContainer::ArrayElementDeleter<QueuedDialogueType> &);
 template BSContainer::ForEachResult BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::ForEach<RandomDialogueFunctor>(RandomDialogueFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<AITimeStamp>(BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSKeyword const *const &, AITimeStamp &) const;
+template IMovementQueryDesiredDeltas * MovementControllerAI::GetInterface<IMovementQueryDesiredDeltas>();
+template IMovementSetState * MovementControllerAI::GetInterface<IMovementSetState>();
 template bool IsInArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, ArrayEqualFunctor<AnimationSpeedInformationTypes::AnimationStateAdjustment, AnimationSpeedInformationTypes::AnimationStateAdjustment>, BSTArrayHeapAllocator, AnimationSpeedInformationTypes::AnimationStateAdjustment>(BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator> const &, AnimationSpeedInformationTypes::AnimationStateAdjustment const &, ArrayEqualFunctor<AnimationSpeedInformationTypes::AnimationStateAdjustment, AnimationSpeedInformationTypes::AnimationStateAdjustment> const &);
 template bool IsInArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator, AnimationSpeedInformationTypes::AnimationStateAdjustment>(BSTArray<AnimationSpeedInformationTypes::AnimationStateAdjustment, BSTArrayHeapAllocator> const &, AnimationSpeedInformationTypes::AnimationStateAdjustment const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSKeyword const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSKeyword const *, AITimeStamp, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSKeyword const *const &, AITimeStamp const &)>(void (&)(BGSKeyword const *const &, AITimeStamp const &), bool);

@@ -109,69 +109,6 @@ void BSPathingFaceTarget::Read(BSPathingStreamRead& arStream)
 }
 }   // namespace f4m_142534630
 
-// @f4 0x1425346c0
-// BSPathingFaceTarget::ComputeTargetAngle   bspathingfacetarget.cpp:62
-namespace f4m_1425346d0 {
-struct Source_1425346d0 {
-    virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
-    virtual void unk18(void* out) = 0;
-    virtual void unk20(void* out, void* tag) = 0;
-    virtual void unk28() = 0;
-    virtual void unk30() = 0;
-    virtual void unk38() = 0;
-    virtual void unk40() = 0;
-    virtual void unk48() = 0;
-    virtual void unk50() = 0;
-    virtual void unk58() = 0;
-    virtual void unk60() = 0;
-    virtual void unk68() = 0;
-    virtual void unk70() = 0;
-    virtual void unk78() = 0;
-    virtual float unk80() = 0;
-    virtual void unk88() = 0;
-    virtual void unk90() = 0;
-    virtual void unk98() = 0;
-    virtual void unka0() = 0;
-    virtual void unka8() = 0;
-    virtual void unkb0() = 0;
-    virtual void unkb8() = 0;
-    virtual void unkc0() = 0;
-    virtual void unkc8() = 0;
-    virtual void unkd0(void* out1, void* out2) = 0;
-    virtual bool unkd8() = 0;
-};
-
-struct FloatData_1425346d0 {
-    uint64_t unk00;   
-    float value;     
-};
-
-struct OpaqueData_1425346d0 {
-    uint64_t unk00;   
-    uint64_t unk08;   
-};
-
-void BSPathingFaceTarget_ComputeTargetAngle(void* result, void* out1, void* out2, void* out3, void* out4, void* tag, bool valid);
-
-void BSPathingFaceTarget_ComputeTargetAngle_2(void* result, Source_1425346d0* source, void* tag)
-{
-    FloatData_1425346d0 first;
-    OpaqueData_1425346d0 second;
-    OpaqueData_1425346d0 third;
-    OpaqueData_1425346d0 fourth;
-
-    source->unk20(&second, tag);
-    source->unk18(&first);
-    first.value += source->unk80();
-    source->unkd0(&fourth, &third);
-    bool valid = source->unkd8();
-
-    BSPathingFaceTarget_ComputeTargetAngle(result, &fourth, &third, &first, &second, tag, valid);
-}
-}   // namespace f4m_1425346d0
-
 // @f4 0x142b3c2e0
 // Movement::Constants::`dynamic initializer for 'fMaxAngleToConsiderForwardC''   movementdefines.h:247
 namespace f4m_142b3c2f0 {

@@ -12,6 +12,7 @@ class __declspec(dllexport) PlayerControls;
 class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 
 #include <memory>
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -30,6 +31,7 @@ class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 #include "bscore/bstsmallarray.h"
 #include "bscore/bsttuple.h"
 #include "bscore/bstvalueevent.h"
+#include "bsdevices/bsvirtualkeyboarddevice.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmaterialdb.h"
 #include "bsmain/bsmodeldb.h"
@@ -225,4 +227,31 @@ template ExamineMenu::FXExamineMenu * std::unique_ptr<ExamineMenu::FXExamineMenu
 #ifdef BETAVERSION
 template ExamineMenu & mustDerefHelper::mustDerefT<ExamineMenu>(ExamineMenu *, char const *);
 template ExamineMenu::FXExamineMenu & mustDerefHelper::mustDerefT<ExamineMenu::FXExamineMenu>(ExamineMenu::FXExamineMenu *, char const *);
+#ifndef BETAVERSION
+template BSTArrayIterator<IBSTextWidget *>::BSTArrayIterator(IBSTextWidget **);
 #endif
+#ifndef BETAVERSION
+template BSTArrayIterator<IBSTextWidget *>::~BSTArrayIterator();
+#endif
+#ifndef BETAVERSION
+template IBSTextWidget *& BSTArrayIterator<IBSTextWidget *>::operator*() const;
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<IBSTextWidget *> & BSTArrayIterator<IBSTextWidget *>::operator++();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<IBSTextWidget *> BSTArray<IBSTextWidget *, BSTArrayHeapAllocator>::begin();
+#endif
+#ifndef BETAVERSION
+template BSTArrayIterator<IBSTextWidget *> BSTArray<IBSTextWidget *, BSTArrayHeapAllocator>::end();
+#endif
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) ExamineMenu::ComponentBuilderFunctor(); }
+void EmitCall2(void *p) { ::new (p) ExamineMenu::PropertyModInfo(); }
+void EmitCall3(void *p, const char * a0) { ::new (p) BGSInventoryItem::WriteTextExtra(a0); }
+void EmitCall4(void *p) { ::new (p) BSVirtualKeyboardDevice::kbInfo(); }
+void EmitCall5(Scaleform::GFx::Value::ObjectInterface::ArrVisitor *p) { p->Scaleform::GFx::Value::ObjectInterface::ArrVisitor::~ArrVisitor(); }
+#pragma inline_depth()

@@ -126,35 +126,6 @@ uint64_t Render_Matrix4x4Ref_ctor(uint64_t a0)
 }
 }   // namespace f4m_1421cc590
 
-// @f4 0x1421cc7c0
-// Scaleform::Render::UserDataState::Data::Data   render_states.h:185
-namespace f4m_1421cc7d0 {
-// rewrite: vol (insights L0646)
-
-// src: PC_PDB_2019 0x1421cc7d0 (declaration types; members are read and written at byte offsets)
-
-extern uint8_t DAT_142d274a0[];
-extern uint8_t DAT_142ec9560[];
-uint8_t* Scaleform_StringLH_ctor(uint8_t*);
-
-struct Vol1421cc7d0_0_uint32_t
-{
-    uint32_t volatile f;
-};
-
-uint64_t UserDataState_Data_ctor(uint64_t a0)
-{
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x10) = (uint64_t)DAT_142d274a0;
-    ((Vol1421cc7d0_0_uint32_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x8))->f = 1;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(a0 + (uint64_t)0x10) - 0x10) = (uint64_t)DAT_142ec9560;
-    Scaleform_StringLH_ctor((uint8_t*)(a0 + (uint64_t)0x10));
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x18) = 0;
-    *(uint8_t*)((uint8_t*)(uint8_t*)a0 + 0x1c) = (uint8_t)0x0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)a0 + 0x20) = 0;
-    return a0;
-}
-}   // namespace f4m_1421cc7d0
-
 // @f4 0x1421cc9c0
 // Scaleform::Render::Scale9GridRect::Scale9GridRect
 namespace f4m_1421cc9d0 {
@@ -255,51 +226,6 @@ void Render_RectRef_dtor(void)
     return;
 }
 }   // namespace f4m_1421ccb00
-
-// @f4 0x1421ccb50
-// Scaleform::Render::UserDataState::Data::~Data
-namespace f4m_1421ccb60 {
-struct RefCountedBlock_1421ccb60
-{
-    uint64_t unk00;
-    uint64_t unk08;
-};
-
-struct Owner_1421ccb60
-{
-    uint8_t unk00[0x10];
-    uint64_t block;
-};
-
-struct Allocator_1421ccb60
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void unk60(void* block);
-};
-
-extern Allocator_1421ccb60* Scaleform_Memory_pGlobalHeap;
-
-void Scaleform_RefCountImplCore_dtor(Owner_1421ccb60* owner);
-
-void UserDataState_Data_dtor(Owner_1421ccb60* owner)
-{
-    RefCountedBlock_1421ccb60* block = (RefCountedBlock_1421ccb60*)(owner->block & 0xfffffffffffffffcu);
-    if (_InterlockedDecrement((long*)&block->unk08) == 0)
-        Scaleform_Memory_pGlobalHeap->unk60(block);
-    Scaleform_RefCountImplCore_dtor(owner);
-}
-}   // namespace f4m_1421ccb60
 
 // @f4 0x1421ccda0
 // Scaleform::Render::TreeNodeArray::operator=   render_treenode.cpp:615
@@ -487,67 +413,6 @@ void* Render_RectRef_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1421cd010
-
-// @f4 0x1421cd180
-// Scaleform::Render::UserDataState::Data::`scalar deleting destructor'
-namespace f4m_1421cd190 {
-struct Manager_1421c5040;
-struct Object_1421169e0;
-struct Owner_1421169e0;
-
-struct RefObj_1421cd190
-{
-    uint64_t unk00;
-    long refCount;           
-};
-
-struct AllocManager_1421cd190
-{
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-    virtual void unk20();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void unk38();
-    virtual void unk40();
-    virtual void unk48();
-    virtual void unk50();
-    virtual void unk58();
-    virtual void Release(void* object); 
-};
-
-struct SmartPtr_1421cd190
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t object;         
-};
-
-extern Manager_1421c5040* Scaleform_Memory_pGlobalHeap;
-void Scaleform_RefCountImplCore_dtor(Owner_1421169e0*);
-
-SmartPtr_1421cd190* UserDataState_Data_scalar_deleting_destructor(SmartPtr_1421cd190* ptr, uint32_t flags)
-{
-    RefObj_1421cd190* object = (RefObj_1421cd190*)(ptr->object & 0xfffffffffffffffc);
-    if (_InterlockedDecrement(&object->refCount) == 0)
-    {
-        AllocManager_1421cd190* manager = (*reinterpret_cast<AllocManager_1421cd190**>(reinterpret_cast<Object_1421169e0**>(&Scaleform_Memory_pGlobalHeap)));
-        manager->Release(object);
-    }
-
-    Scaleform_RefCountImplCore_dtor(reinterpret_cast<Owner_1421169e0*>(ptr));
-
-    if (flags & 1)
-    {
-        AllocManager_1421cd190* manager = (*reinterpret_cast<AllocManager_1421cd190**>(reinterpret_cast<Object_1421169e0**>(&Scaleform_Memory_pGlobalHeap)));
-        manager->Release(ptr);
-    }
-
-    return ptr;
-}
-}   // namespace f4m_1421cd190
 
 // @f4 0x1421cd1e0
 // Scaleform::Render::Scale9GridRect::`scalar deleting destructor'

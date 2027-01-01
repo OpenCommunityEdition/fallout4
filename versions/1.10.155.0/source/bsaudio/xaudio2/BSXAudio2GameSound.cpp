@@ -50,3 +50,9 @@ void BSXAudio2GameSound::OnBufferStart(void *apBuffer) {}
 void BSXAudio2GameSound::OnLoopEnd(void *apBuffer) {}
 
 void BSXAudio2GameSound::OnVoiceError(void *apBuffer, long aiValue) {}
+
+#ifdef BETAVERSION
+unsigned int BSXAudio2GameSound::GetChannels() const {
+    return DSPSettings.SrcChannelCount;
+}
+#endif

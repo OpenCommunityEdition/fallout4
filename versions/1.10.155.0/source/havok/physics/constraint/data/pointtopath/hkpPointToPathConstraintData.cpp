@@ -1,8 +1,18 @@
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
+#include "havok/source/physics/constraint/data/pointtopath/hkpparametriccurve.h"
 #include "havok/source/physics/constraint/data/pointtopath/hkppointtopathconstraintdata.h"
+
+void hkpPointToPathConstraintData::setPath(hkpParametricCurve *apParametricCurve) {
+    if (apParametricCurve)
+        apParametricCurve->addReference();
+    if (m_path)
+        m_path->removeReference();
+    m_path = apParametricCurve;
+}
 
 void hkpPointToPathConstraintData::getRuntimeInfo(hkBool aBool, hkpConstraintData::RuntimeInfo &arRuntimeInfo) const {
     arRuntimeInfo.m_numSolverResults = 8;

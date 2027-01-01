@@ -17,6 +17,8 @@ class __declspec(dllexport) BSNavmeshCoverEdge;
 #include "bspathfinding/bsnavmeshobstaclecutter.h"
 #include "bspathfinding/bsnavmeshobstaclecutter.local.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #ifdef BETAVERSION
 #include "bscore/bstarrayalg.inl"
@@ -92,6 +94,7 @@ template bool BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::Initial
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::Insert(unsigned int, ObstacleCoverEdgeSegment const &);
 template bool BSTArray<ObstacleCoverEdgeSegment, BSScrapArrayAllocator>::InsertUninitialized(unsigned int);
+template struct Emit<void (*)(NiPoint3A &, const NiMatrix3 &, const NiPoint3A &, const NiPoint3A &), &NiMatrixTimesPointPlusPoint>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BSNavmeshEdgeHandle const &, unsigned short const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BSNavmeshEdgeHandle, unsigned short, BSTDefaultScatterTable<BSNavmeshEdgeHandle, unsigned short>>>::QContainsKey(BSNavmeshEdgeHandle const &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSNavmeshEdgeHandle>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<BSNavmeshEdgeHandle, unsigned short, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSNavmeshEdgeHandle const &) const;

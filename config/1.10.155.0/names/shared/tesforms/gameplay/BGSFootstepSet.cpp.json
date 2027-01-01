@@ -35,7 +35,6 @@
 "??_R0?AVTESForm@f4m_1404aaee0@@@8": "??_R0?AVTESForm@@@8",
 "?AddCompileIndex@TESForm@f4m_1404aaee0@@SAXAEAIPEAVTESFile@2@@Z": "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BGSFootstepSet_FindFootstep@BGSFootstepSet_1404aa740@f4m_1404aa740@@QEBAPEAVBGSFootstep_1404aa740@2@IAEBUBSFixedString_1404aa740@2@@Z": "?FindFootstep@BGSFootstepSet@@QEBAPEAVBGSFootstep@@IAEBVBSFixedString@@@Z",
 "?BGSFootstepSet_InitializeData@f4m_1404aa7a0@@YAXXZ": "?InitializeData@BGSFootstepSet@@UEAAXXZ",
 "?BGSFootstepSet_ctor@f4m_1404aa6d0@@YA_K_K@Z": "??0BGSFootstepSet@@QEAA@XZ",
 "?BGSFootstepSet_dtor@f4m_1404ab2f0@@YAXPEAUObject_1404ab2f0@1@@Z": "??1BGSFootstepSet@@UEAA@XZ",

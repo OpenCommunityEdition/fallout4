@@ -9,6 +9,9 @@ class __declspec(dllexport) ImageSpaceManager;
 class __declspec(dllexport) ImageSpaceEffectRefraction;
 class __declspec(dllexport) BSShaderProperty;
 class __declspec(dllexport) BSShaderPropertyLightData;
+#ifdef BETAVERSION
+class __declspec(dllexport) BSSystemUtility;
+#endif
 
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bstexturedb.h"
@@ -28,6 +31,7 @@ class __declspec(dllexport) BSShaderPropertyLightData;
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
 #include "bsshader/bsfadenode.h"
+#include "bssystemutilities/bssystemutility.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -47,6 +51,7 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 
 template struct EmitConversion<NiPointer<BSShaderProperty>, BSShaderProperty *>;
 template struct Emit<BSBatchRenderer * (BSBatchRenderer::GeometryGroup::*)(), &BSBatchRenderer::GeometryGroup::GetBatchRenderer>;
+template struct Emit<bool (BSBatchRenderer::GeometryGroup::*)(unsigned int), &BSBatchRenderer::GeometryGroup::GetFlag>;
 template struct Emit<const NiPointer<BSShaderProperty> & (BSMultiIndexTriShape::*)() const, &BSMultiIndexTriShape::QAdditionalShaderProperty>;
 
 #ifdef BETAVERSION

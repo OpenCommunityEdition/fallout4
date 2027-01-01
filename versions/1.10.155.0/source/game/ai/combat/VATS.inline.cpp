@@ -4,10 +4,10 @@ class __declspec(dllexport) IValidateGoalFunctor;
 class __declspec(dllexport) Setting;
 class __declspec(dllexport) NiPoint2;
 class __declspec(dllexport) BGSCameraShot;
+class __declspec(dllexport) Projectile;
 class __declspec(dllexport) VATS;
 class __declspec(dllexport) BGSCameraPath;
 class __declspec(dllexport) ProjectileBeginUpdateEvent;
-class __declspec(dllexport) Projectile;
 class __declspec(dllexport) bhkWorld;
 
 #include <xmmintrin.h>

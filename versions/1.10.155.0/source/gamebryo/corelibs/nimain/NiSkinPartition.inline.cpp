@@ -32,3 +32,7 @@ template unsigned int NiTSet<NiSkinPartition::Interaction, NiTMallocInterface<Ni
 template void NiTSet<NiSkinPartition::Interaction, NiTMallocInterface<NiSkinPartition::Interaction>>::OrderedRemoveAt(unsigned int);
 template struct Emit<bool (NiSkinPartition::Partition::*)() const, &NiSkinPartition::Partition::QGlobalVB>;
 template void NiTSet<unsigned short, NiTMallocInterface<unsigned short>>::Realloc(unsigned int);
+
+#ifdef BETAVERSION
+template struct Emit<BSGeometrySegmentData * (NiSkinPartition::Partition::*)() const, &NiSkinPartition::Partition::QSegmentData>;
+#endif

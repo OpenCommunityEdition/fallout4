@@ -6,26 +6,6 @@
 #include "NiPoint3.h"
 #include "hkcdRay.h"
 
-// @f4 0x140105c50
-// GridCellArray::AutoDisableQueuedCellAttachDetach::AutoDisableQueuedCellAttachDetach   gridcell.h:248
-namespace f4m_140105c60 {
-struct Object;
-
-struct Object
-{
-	unsigned __int64 u0;
-};
-
-void GridCellArray_EnableQueuedCellAttachDetach(unsigned __int64, unsigned int);
-
-Object* GridCellArray_AutoDisableQueuedCellAttachDetach_ctor(Object* apThis, unsigned __int64 auiArg1)
-{
-	apThis->u0 = auiArg1;
-	GridCellArray_EnableQueuedCellAttachDetach(auiArg1, 0);
-	return apThis;
-}
-}   // namespace f4m_140105c60
-
 // @f4 0x140105d60
 // `anonymous namespace'::GatherQueuedRefFunctor::GatherQueuedRefFunctor
 namespace f4m_140105d70 {

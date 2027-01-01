@@ -2,12 +2,14 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSAnimGraphVisit { class __declspec(dllexport) BShkbVisitor; }
 
+#include <new>
 #include "bsanimation/bsanimationgraphvisitation.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/source/behavior/behavior/node/hkbnode.h"
 #include "havok/source/behavior/behavior/node/hkbnodeinfo.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
@@ -28,3 +30,8 @@ template void hkArray<hkbNodeChildInfo, hkContainerHeapAllocator>::clearAndDeall
 template int hkArrayBase<hkbNodeChildInfo>::getCapacity() const;
 template int hkArrayBase<hkbNodeChildInfo>::getSize() const;
 template hkBool hkLocalArray<hkbNodeChildInfo>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkArray<hkbNodeChildInfo, hkContainerHeapAllocator> & a0) { ::new (p) hkbNode::ChildrenInfo(a0); }
+#pragma inline_depth()

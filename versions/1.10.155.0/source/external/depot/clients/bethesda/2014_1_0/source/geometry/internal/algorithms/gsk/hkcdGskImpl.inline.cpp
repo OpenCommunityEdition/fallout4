@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkcdWingedEdge;
 
 #include <xmmintrin.h>
+#include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/algorithms/gsk/hkcdcvxcvxdistbyheuristicsampling.h"
 #include "external/depot/clients/bethesda/2014_1_0/source/geometry/internal/types/hkcdwingededge.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 

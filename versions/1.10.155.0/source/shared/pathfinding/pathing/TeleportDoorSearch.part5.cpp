@@ -9,59 +9,6 @@
 #include <atomic>
 #include <cstdint>
 
-// @f4 0x14077c890
-// TeleportDoorSearch::TeleportDoorSearch   teleportdoorsearch.cpp:32
-namespace f4m_14077c8a0 {
-struct Member170
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x168];
-	Member170 k170;
-};
-void AStarSearch_ctor(Object* apThis);
-extern void* DAT_142d00050[];
-void BSPathingLocation_ctor(void* apThis);
-
-Object* TeleportDoorSearch_ctor(Object* apThis)
-{
-	AStarSearch_ctor(apThis);
-	apThis->pVtable = DAT_142d00050;
-	BSPathingLocation_ctor(&apThis->k170);
-	return apThis;
-}
-}   // namespace f4m_14077c8a0
-
-// @f4 0x14077c8d0
-// TeleportDoorSearch::~TeleportDoorSearch   teleportdoorsearch.cpp:37
-namespace f4m_14077c8e0 {
-struct Member170
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x168];
-	Member170 k170;
-};
-extern void* DAT_142d00050[];
-void BSPathingLocation_dtor(void* apThis);
-void AStarSearch_dtor(Object* apThis);
-
-void TeleportDoorSearch_dtor(Object* apThis)
-{
-	apThis->pVtable = DAT_142d00050;
-	BSPathingLocation_dtor(&apThis->k170);
-	AStarSearch_dtor(apThis);
-}
-}   // namespace f4m_14077c8e0
-
 // @f4 0x14077c910
 // TeleportDoorSearch::BuildNodePath   teleportdoorsearch.cpp:56
 namespace f4m_14077c920 {
@@ -189,51 +136,6 @@ bool TeleportDoorSearch::TeleportDoorSearch_BuildNodePath(const BSPathingLocatio
     return AStarSearch_Search(apRetPath, &apRetPath->Doors, true);
 }
 }   // namespace f4m_14077c920
-
-// @f4 0x14077d080
-// TeleportDoorSearch::IsGoalNode   teleportdoorsearch.cpp:281
-namespace f4m_14077d090 {
-// addr: 0x14077d090
-// src: PC_PDB_2019 0x14077d090
-// src: reasoned
-
-struct WORLD_MAP_DATA_14077d090 {
-    int iUsableWidth;
-    int iUsableHeight;
-};
-
-// TESWorldSpace::GetWorldMapData
-extern "C" WORLD_MAP_DATA_14077d090* TESWorldSpace_GetWorldMapData(void* apWorldSpace);
-
-struct ParentSpaceNode_14077d090 {
-    bool bInterior;
-    void* pSpace;
-    void* pCell;
-};
-
-struct SearchNode_14077d090 {
-    void* pVtbl;
-    ParentSpaceNode_14077d090 Space;
-};
-
-struct TeleportDoorSearch_14077d090 {
-    char pad0[0x1a0];
-    ParentSpaceNode_14077d090 GoalNode;
-    int eRestriction;
-};
-
-bool TeleportDoorSearch_IsGoalNode(TeleportDoorSearch_14077d090* self, const SearchNode_14077d090* apNode) {
-    if (self->eRestriction == 3) {
-        WORLD_MAP_DATA_14077d090* pMap = apNode->Space.pSpace ? TESWorldSpace_GetWorldMapData(apNode->Space.pSpace) : 0;
-        if (!apNode->Space.bInterior || !pMap || !pMap->iUsableWidth || !pMap->iUsableHeight) {
-            return false;
-        }
-    } else if (apNode->Space.bInterior != self->GoalNode.bInterior || apNode->Space.pCell != self->GoalNode.pCell || apNode->Space.pSpace != self->GoalNode.pSpace) {
-        return false;
-    }
-    return true;
-}
-}   // namespace f4m_14077d090
 
 // @f4 0x14077dbd0
 // BSTBTreePolicy<unsigned __int64,AStarNode<ParentSpaceNode,TeleportLink> *,AStarSearch<ParentSpaceNode,TeleportLink,1>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>::InsertEntry<BSTBTreePolicy<unsigned __i   bstbtree.h:531
@@ -376,37 +278,6 @@ bool BTree::InsertIntoNode(BTreeNode* node, unsigned int& splitPending, BTreeSpl
 }
 }   // namespace f4m_14077dbe0
 
-// @f4 0x14077ebf0
-// TeleportDoorSearch::`scalar deleting destructor'
-namespace f4m_14077ec00 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-extern uint8_t DAT_142d00050[];
-void BSPathingLocation_dtor(void* ptr);
-void AStarSearch_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* TeleportDoorSearch_scalar_deleting_destructor(void** self, uint32_t flags) {
-    self[0] = DAT_142d00050;
-    BSPathingLocation_dtor(reinterpret_cast<uint8_t*>(self) + 368);
-    AStarSearch_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_14077ec00
-
 // @f4 0x14077f070
 // AStarSearch<ParentSpaceNode,TeleportLink,1>::BuildPathStart   astarsearch.h:502
 namespace f4m_14077f080 {
@@ -449,82 +320,6 @@ void AStarSearch_BuildPathStart(AStarSearch_1407881e0* self) {
     self->current = e;
 }
 }   // namespace f4m_14077f080
-
-// @f4 0x14077fbd0
-// BSTBTreePolicy<unsigned __int64,AStarNode<ParentSpaceNode,TeleportLink> *,AStarSearch<ParentSpaceNode,TeleportLink,1>::MapEntry,BSTObjectArenaHeapAlloc,2048,0>::SetAtImpl   bstbtree.h:259
-namespace f4m_14077fbe0 {
-struct TreeKey_14077fbe0 {
-    uint64_t low;
-    uint64_t high;
-};
-
-struct TreeNode_14077fbe0 {
-    TreeKey_14077fbe0 keys[84];
-    TreeNode_14077fbe0* children[85];
-    uint32_t keyCount;
-};
-
-struct TreeSplit_14077fbe0 {
-    TreeKey_14077fbe0 key;
-    TreeNode_14077fbe0* right;
-    TreeSplit_14077fbe0() : right(0) {}
-};
-
-struct TreePosition_14077fbe0 {
-    uint8_t* slot;
-    uint32_t added;
-    TreePosition_14077fbe0(uint8_t* where) : slot(where), added(1) {}
-};
-
-struct Tree_14077fbe0;
-void* BSTObjectArenaHeapAlloc_Allocate(Tree_14077fbe0* tree, uint32_t blockSize);
-bool BSTBTreePolicy_InsertEntry(Tree_14077fbe0* tree, TreeNode_14077fbe0* node, uint32_t& splitNeeded,
-                   TreeSplit_14077fbe0& split, const TreeKey_14077fbe0& key, const uint64_t& value,
-                   TreePosition_14077fbe0& position, bool replace);
-
-struct Tree_14077fbe0 {
-    uint32_t count;
-    uint32_t capacity;
-    TreeNode_14077fbe0* root;
-    TreeNode_14077fbe0* freeList;
-
-    TreeNode_14077fbe0* AllocNode() {
-        TreeNode_14077fbe0* node = freeList;
-        if (node) {
-            freeList = node->children[0];
-        } else {
-            node = (TreeNode_14077fbe0*)BSTObjectArenaHeapAlloc_Allocate(this, 0x800);
-            capacity += 0x54;
-        }
-        return node;
-    }
-};
-
-bool BSTBTreePolicy_SetAtImpl(Tree_14077fbe0* tree, const TreeKey_14077fbe0& key, const uint64_t& value) {
-    if (tree->root == 0) {
-        TreeNode_14077fbe0* first = tree->AllocNode();
-        first->keyCount = 0;
-        tree->root = first;
-        first->children[0] = 0;
-    }
-    TreeNode_14077fbe0* oldRoot = tree->root;
-    TreeSplit_14077fbe0 split;
-    uint32_t splitNeeded = 0;
-    uint8_t found;
-    TreePosition_14077fbe0 position(&found);
-    bool inserted = BSTBTreePolicy_InsertEntry(tree, oldRoot, splitNeeded, split, key, value, position, false);
-    if (splitNeeded) {
-        TreeNode_14077fbe0* newRoot = tree->AllocNode();
-        newRoot->keyCount = 1;
-        newRoot->children[0] = oldRoot;
-        newRoot->keys[0] = split.key;
-        newRoot->children[1] = split.right;
-        tree->root = newRoot;
-    }
-    tree->count += position.added;
-    return inserted;
-}
-}   // namespace f4m_14077fbe0
 
 // @f4 0x142bbe260
 // `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''

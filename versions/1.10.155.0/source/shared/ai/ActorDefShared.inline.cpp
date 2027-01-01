@@ -8,3 +8,13 @@ class __declspec(dllexport) ActorStance;
 #include "shared/ai/actordefshared.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<bool (*)(ACTOR_STANCE), &IsCoverStance>;
+#endif

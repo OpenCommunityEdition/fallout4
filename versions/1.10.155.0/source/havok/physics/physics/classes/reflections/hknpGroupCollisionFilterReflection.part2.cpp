@@ -4,51 +4,6 @@
 #include <stdint.h>
 #include <stddef.h>
 
-// @f4 0x141e062e0
-// finishLoadedObjecthknpGroupCollisionFilter   hknpgroupcollisionfilterreflection.cpp:63
-namespace f4m_141e062f0 {
-// Same code as 0x1417b9d40 (matched). Original name unknown.
-
-extern uint8_t DAT_142dd1ac8;
-
-void finishLoadedObjecthknpGroupCollisionFilter_f(void* p)
-{
-    if (p != nullptr)
-    {
-        *(void**)p = &DAT_142dd1ac8;
-    }
-}
-}   // namespace f4m_141e062f0
-
-// @f4 0x141e06300
-// cleanupLoadedObjecthknpGroupCollisionFilter   hknpgroupcollisionfilterreflection.cpp:69
-namespace f4m_141e06310 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthknpGroupCollisionFilter_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e06310
-
-// @f4 0x141e06310
-// getVtablehknpGroupCollisionFilter   hknpgroupcollisionfilterreflection.cpp:73
-namespace f4m_141e06320 {
-extern unsigned char DAT_142dd1ac8[];
-
-void* getVtablehknpGroupCollisionFilter_f()
-{
-    return DAT_142dd1ac8;
-}
-}   // namespace f4m_141e06320
-
 // @f4 0x141e06320
 // finishLoadedObjecthknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516   hknpgroupcollisionfilterreflection.cpp:132
 namespace f4m_141e06330 {
@@ -91,44 +46,6 @@ void* getVtablehknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55
 }
 }   // namespace f4m_141e06360
 
-// @f4 0x141e06360
-// hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5,5,5,16> >::hknpGroupCollisionFilterBase<hknpGroupCollisionFilterTypes::Config<5,5,5,16> >   hknpgroupcollisionfilter.h:95
-namespace f4m_141e06370 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd1a78[];
-
-Object* hknpGroupCollisionFilterBase_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd1a78;
-    return apArg1;
-}
-}   // namespace f4m_141e06370
-
-// @f4 0x141e06370
-// hknpGroupCollisionFilter::hknpGroupCollisionFilter   hknpgroupcollisionfilter.h:167
-namespace f4m_141e06380 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-extern unsigned char DAT_142dd1ac8[];
-
-Object* hknpGroupCollisionFilter_ctor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd1ac8;
-    return apArg1;
-}
-}   // namespace f4m_141e06380
-
 // @f4 0x142b10d30
 // `dynamic initializer for 'hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class''   hknpgroupcollisionfilterreflection.cpp:126
 namespace f4m_142b10d40 {
@@ -170,44 +87,3 @@ void init_hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Ty
 	DAT_146574cb8 = 0xb0;
 }
 }   // namespace f4m_142b10db0
-
-// @f4 0x142b10e00
-// `dynamic initializer for 'hknpGroupCollisionFilterClass''   hknpgroupcollisionfilterreflection.cpp:53
-namespace f4m_142b10e10 {
-extern unsigned char hknpGroupCollisionFilterClass_f[];
-extern unsigned char hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, uint32_t);
-
-void init_hknpGroupCollisionFilterClass()
-{
-    hkClass_ctor(hknpGroupCollisionFilterClass_f, "hknpGroupCollisionFilter", hknpGroupCollisionFilterBasehknpGroupCollisionFilterTypesConfig55516Class_f, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2);
-}
-}   // namespace f4m_142b10e10
-
-// @f4 0x142b10e60
-// `dynamic initializer for 'hknpGroupCollisionFilterTypeInfo''   hknpgroupcollisionfilterreflection.cpp:95
-namespace f4m_142b10e70 {
-extern const void* hknpGroupCollisionFilterTypeInfo_f;
-extern const void* DAT_146574c18;
-extern void (*DAT_146574c20)();
-extern void (*DAT_146574c28)();
-extern void* DAT_146574c30;
-extern unsigned __int64 DAT_146574c38;
-extern char DAT_142e91030[];
-extern char DAT_142e91050[];
-void* getVtablehknpGroupCollisionFilter_f();
-void finishLoadedObjecthknpGroupCollisionFilter_f();
-void cleanupLoadedObjecthknpGroupCollisionFilter_f();
-
-void init_hknpGroupCollisionFilterTypeInfo()
-{
-	void* pResult = getVtablehknpGroupCollisionFilter_f();
-	hknpGroupCollisionFilterTypeInfo_f = DAT_142e91030;
-	DAT_146574c18 = DAT_142e91050;
-	DAT_146574c20 = finishLoadedObjecthknpGroupCollisionFilter_f;
-	DAT_146574c28 = cleanupLoadedObjecthknpGroupCollisionFilter_f;
-	DAT_146574c30 = pResult;
-	DAT_146574c38 = 0xb0;
-}
-}   // namespace f4m_142b10e70

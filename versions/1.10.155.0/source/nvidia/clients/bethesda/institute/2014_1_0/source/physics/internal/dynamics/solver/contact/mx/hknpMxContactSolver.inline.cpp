@@ -35,6 +35,7 @@ class __declspec(dllexport) hkMatrix4f;
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/internal/dynamics/solver/contact/mx/hknpmxcontactjacobian.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
+#include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpconstraintsolver.h"
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 
@@ -70,6 +71,7 @@ template void hkMxVectorf_Implementation::addMulMX_SS<2>(hkVector4f *, hkVector4
 template void hkMxVectorf_Implementation::addMulMX_SS<3>(hkVector4f *, hkVector4f const &, hkVector4f const &);
 template void hkMxVectorf_Implementation::addMulMX_SS<4>(hkVector4f *, hkVector4f const &, hkVector4f const &);
 template hknpMxContactJacobianBase<1> const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpMxContactJacobianBase<1>>(int);
+template hknpMxContactJacobianBase<1> const * hkBlockStream<unsigned char>::Reader::advanceAndAccessNext<hknpMxContactJacobianBase<1>>();
 template void hkMxVectorf<1>::dot<3>(hkMxVectorf<1> const &, hkMxRealf<1> &) const;
 template void hknpSolverVelocity::getAll<hkMxVector<1>>(hknpSolverVelocity const **const, hkMxVector<1> &, hkMxVector<1> &, hkMxVector<1> &);
 template hkVector4f const & hkMatrix4f::getColumn<3>() const;
@@ -94,8 +96,10 @@ template void hkMxVectorf_Implementation::mulSH<3>(hkVector4f *, hkVector4f cons
 template struct Emit<void (*)(hkVector4f *, const hkSimdFloat32 *), &hkMxVectorf_Implementation::mulSHR<1>>;
 template void hkMxHalf8f_Implementation::packH8H<1>(hkVector4f *, hkVector4f const *__restrict, hkVector4f const *__restrict);
 template struct Emit<void (*)(hkVector4f *, hkVector4f const *__restrict, hkVector4f const *__restrict), &hkMxHalf8f_Implementation::packH8H<0>>;
+template hknpManifoldCollisionCache * hknpGskCollisionCache::promoteTo<hknpManifoldCollisionCache>(int);
 template struct Emit<void (*)(const hkVector4f *, hkVector4f &), &hkMxVectorf_Implementation::reduceAddH<1>>;
 template struct Emit<void (*)(hkVector4f *), &hkMxHalf8f_Implementation::reducePrecisionH8H<1>>;
+template hknpMxContactJacobianBase<1> * hkBlockStream<unsigned char>::Writer::reserve<hknpMxContactJacobianBase<1>>();
 template void hkMxHalf8<3>::scatter<16>(hkHalf *) const;
 template void hkMxHalf8<1>::scatter<32>(hkHalf *) const;
 template struct Emit<void (*)(hkVector4f *, const hkVector4f *, const hkVector4f *), &hkMxVectorf_Implementation::setAddH<1>>;

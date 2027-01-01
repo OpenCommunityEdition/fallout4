@@ -497,18 +497,6 @@ void NiTimeController_StopAnimations(Self_141ba6c40* self)
 }
 }   // namespace f4m_141ba6c40
 
-// @f4 0x141ba7160
-// NiFmod   nimath.inl:80
-namespace f4m_141ba7170 {
-void fmodf();
-
-void NiFmod_f(void)
-{
-    fmodf();
-    return;
-}
-}   // namespace f4m_141ba7170
-
 // @f4 0x142aeed30
 // `dynamic initializer for 'NiTimeController::ms_RTTI''   nitimecontroller.cpp:25
 namespace f4m_142aeed40 {

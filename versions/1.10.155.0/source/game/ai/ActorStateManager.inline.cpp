@@ -24,6 +24,14 @@ class __declspec(dllexport) TESIdleForm;
 #include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/tesidleform.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::ConstructItems<IDLE_REPLAY_DELAY const &>(unsigned int, unsigned int, IDLE_REPLAY_DELAY const &);
 template unsigned int BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::Add(IDLE_REPLAY_DELAY const &);
 template unsigned int BSTArray<IDLE_REPLAY_DELAY, BSTSmallArrayHeapAllocator<16>>::AddUninitialized();
+template struct Emit<unsigned int (*)(unsigned short, unsigned int), &BSMIN>;

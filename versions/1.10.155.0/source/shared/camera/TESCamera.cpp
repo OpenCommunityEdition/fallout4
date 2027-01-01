@@ -2,6 +2,7 @@
 #include "bscore/bstpoint3.h"
 #include "bscore/bstpointbase.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/camera/tescamera.h"
 #include "shared/camera/tescamerastate.h"
 
@@ -32,6 +33,11 @@ void TESCamera::SetState(TESCameraState *apState) {
 
 void TESCamera::SetCameraRoot(NiNode *apCameraRoot) {
     spCameraRoot = apCameraRoot;
+}
+
+bool TESCamera::GetCameraRoot(NiPointer<NiNode> &aspRoot) {
+    aspRoot = spCameraRoot;
+    return aspRoot != 0;
 }
 
 void TESCamera::SetEnabled(bool abEnabled) {

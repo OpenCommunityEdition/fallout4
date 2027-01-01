@@ -1,12 +1,17 @@
+#include "bscore/bsassert.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bsjobs.h"
 #include "bssystem/bstaskjobber.h"
+
+#undef BS_FILE
+#define BS_FILE "BSTaskJobber.cpp"
 
 BSTaskJobber::Task::Task() : pNext(0), pOwner(0) {}
 
 BSTaskJobber::Task::~Task() {}
 
 void BSTaskJobber::Task::TaskYield() {
+    BSASSERT(35, pOwner != 0, "Shouldn't be yielding without an owner.");
     pOwner->YieldTask(this);
 }
 

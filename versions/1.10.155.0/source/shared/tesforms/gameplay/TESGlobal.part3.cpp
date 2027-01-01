@@ -8,25 +8,6 @@
 #include <new>
 #include "MemoryManager.h"
 
-// @f4 0x1404def60
-// TESGlobal::TESGlobal   tesglobal.cpp:25
-namespace f4m_1404def70 {
-extern uint8_t DAT_142c97398[];
-void TESForm_ctor();
-
-uint64_t * TESGlobal_ctor(uint64_t *argument1)
-
-{
-  TESForm_ctor();
-  *argument1 = (uint64_t)DAT_142c97398;
-  argument1[4] = 0;
-  *(uint32_t *)(argument1 + 5) = 0;
-  *(uint32_t *)(argument1 + 6) = 0;
-  *(uint8_t *)((int64_t)argument1 + 0x1a) = 0xb;
-  return argument1;
-}
-}   // namespace f4m_1404def70
-
 // @f4 0x1404defa0
 // TESGlobal::~TESGlobal   tesglobal.cpp:31
 namespace f4m_1404defb0 {
@@ -384,31 +365,6 @@ const char *TESGlobal::GetTextForParsedSubTag(const BSFixedString &aSubTag) cons
   return pText;
 }
 }   // namespace f4m_1404df220
-
-// @f4 0x1404df550
-// TESGlobal::`scalar deleting destructor'
-namespace f4m_1404df560 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void TESGlobal_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TESGlobal_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    TESGlobal_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1404df560
 
 // @f4 0x1404df5b0
 // ConcreteFormFactory<TESGlobal,11>::Create   tesform.h:210

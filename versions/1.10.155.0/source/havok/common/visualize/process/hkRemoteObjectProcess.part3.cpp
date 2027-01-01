@@ -53,48 +53,6 @@ hkRemoteObjectProcess* hkRemoteObjectProcess::hkRemoteObjectProcess_ctor()
 }
 }   // namespace f4m_141a8f010
 
-// @f4 0x141a8f0c0
-// hkRemoteObjectProcess::addListener   hkremoteobjectprocess.cpp:39
-namespace f4m_141a8f0d0 {
-// src: PC_PDB_2019 0x141a8f0d0
-
-extern char hkContainerHeapAllocator_s_alloc;
-extern void hkArrayUtil_reserveMore(void*, void*, int);
-
-// A Havok array of pointers: data, size, and the capacity with its flag bits.
-struct Array_141a8f0d0
-{
-    void* m_data;
-    int m_size;
-    int m_capacity;
-};
-
-// The listener owner: its listener array at +0x40.
-struct Owner_141a8f0d0
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
-    Array_141a8f0d0 m_listeners;  // 40
-};
-
-// Appends a listener pointer to the owner's array, growing it by one step first when it is full.
-void hkRemoteObjectProcess_addListener(Owner_141a8f0d0* self, void* listener)
-{
-    Array_141a8f0d0& a = self->m_listeners;
-    int n = a.m_capacity & 0x3fffffff;
-    if (a.m_size == n)
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &a, 8);
-    ((void**)a.m_data)[a.m_size] = listener;
-    ++a.m_size;
-}
-}   // namespace f4m_141a8f0d0
-
 // @f4 0x141a8f180
 // hkRemoteObjectProcess::sendObject   hkremoteobjectprocess.cpp:53
 namespace f4m_141a8f190 {

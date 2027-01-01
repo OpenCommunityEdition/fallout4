@@ -1797,30 +1797,6 @@ void hkMeshVertexBufferUtil_computeMostFittingVertexFormat(int64_t argument1,int
 }
 }   // namespace f4m_1420033f0
 
-// @f4 0x142003440
-// hkMeshVertexBufferUtil::cloneBuffer   hkmeshvertexbufferutil.cpp:2691
-namespace f4m_142003450 {
-typedef uint64_t (*Callback1R)(uint64_t);
-typedef void (*Callback2V)(uint64_t, uint64_t);
-typedef uint64_t (*Callback3R)(uint64_t, uint64_t, uint64_t);
-extern void hkVertexFormat_ctor(uint64_t);
-extern void hkMeshVertexBufferUtil_convert(uint64_t, uint64_t);
-
-uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *argument1,int64_t *argument2)
-{
-  uint32_t value1;
-  uint64_t value2;
-  uint8_t buffer118 [272];
-
-  hkVertexFormat_ctor((uint64_t)(buffer118));
-  ((Callback2V)(*(uint64_t *)(*argument2 + 0x30)))((uint64_t)(argument2), (uint64_t)(buffer118));
-  value1 = (uint32_t)(((Callback1R)(*(uint64_t *)(*argument2 + 0x38)))((uint64_t)(argument2)));
-  value2 = ((Callback3R)(*(uint64_t *)(*argument1 + 0x50)))((uint64_t)(argument1), (uint64_t)(buffer118), (uint64_t)(value1));
-  hkMeshVertexBufferUtil_convert((uint64_t)(argument2), (uint64_t)(value2));
-  return value2;
-}
-}   // namespace f4m_142003450
-
 // @f4 0x1420034b0
 // hkMeshVertexBufferUtil_convertUint8DwordToUint8   hkmeshvertexbufferutil.cpp:790
 namespace f4m_1420034c0 {

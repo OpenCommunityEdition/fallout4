@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierboolctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr(const char *pcModifierName) : NiPSysModifierBoolCtlr(pcModifierName) {
 }
 
@@ -22,6 +24,13 @@ void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool &bValue) {
 void NiPSysModifierActiveCtlr::SetTargetBoolValue(bool bValue) {
     if (m_pkModifier->GetActive() != bValue)
         m_pkModifier->SetActive(bValue);
+}
+
+NiObject *NiPSysModifierActiveCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysModifierActiveCtlr *pPSysModifierActiveCtlr = new NiPSysModifierActiveCtlr;
+    NiPSysModifierBoolCtlr::CopyMembers(pPSysModifierActiveCtlr, kCloning);
+    return pPSysModifierActiveCtlr;
 }
 
 void NiPSysModifierActiveCtlr::CopyMembers(NiPSysModifierActiveCtlr *pkDest, NiCloningProcess &kCloning) {

@@ -1,7 +1,14 @@
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bssmallblockallocator.h"
+#ifdef BETAVERSION
+#include "bscore/memorydefs.h"
+#endif
+
+#undef BS_FILE
+#define BS_FILE "BSSmallBlockAllocator.cpp"
 
 namespace BSSmallBlockAllocatorUtil {
 
@@ -12,6 +19,7 @@ Pool::~Pool() {}
 void Pool::RemovePage(BlockPage *apPage) {
     BlockPage *pRight = apPage->pRight;
     if (pRight == apPage) {
+        BSASSERT(141, pRight == pPageList, "Not only page");
         pPageList = 0;
     } else {
         if (apPage == pPageList)
@@ -23,9 +31,8 @@ void Pool::RemovePage(BlockPage *apPage) {
         pCurrAlloc = 0;
     unsigned short usFreeElem = apPage->FreeElem;
     TotalFreeBlocks -= usFreeElem;
-    unsigned short usTotalElem = apPage->TotalElem;
+    TotalAllocatedBlocks += usFreeElem - apPage->TotalElem;
     TotalBytes -= 0x2000;
-    TotalAllocatedBlocks += usFreeElem - usTotalElem;
     apPage->pRight = 0;
     apPage->pLeft = 0;
 }
@@ -39,6 +46,8 @@ void Pool::UpdateTotalsFromPage(BlockPage *apPage) {
 }
 
 void Pool::InsertNonEmptyPage(BlockPage *apPage) {
+    BSASSERT(181, apPage->FreeElem != 0, "Page empty");
+    BSASSERT(182, !apPage->pLeft && !apPage->pRight, "Page still linked");
     unsigned short usFreeElem = apPage->FreeElem;
     TotalFreeBlocks += usFreeElem;
     unsigned short usTotalElem = apPage->TotalElem;
@@ -59,6 +68,8 @@ void Pool::InsertNonEmptyPage(BlockPage *apPage) {
 }
 
 void Pool::InsertEmptyPage(BlockPage *apPage) {
+    BSASSERT(272, apPage->FreeElem == 0, "Page not empty");
+    BSASSERT(273, !apPage->pLeft && !apPage->pRight, "Page still linked");
     unsigned short usFreeElem = apPage->FreeElem;
     TotalFreeBlocks += usFreeElem;
     unsigned short usTotalElem = apPage->TotalElem;
@@ -77,6 +88,21 @@ void Pool::InsertEmptyPage(BlockPage *apPage) {
 }
 
 }  // namespace BSSmallBlockAllocatorUtil
+
+#ifdef BETAVERSION
+void BSSmallBlockAllocator::SetBlockAllocContext(const void *apBlock, MEM_CONTEXT aeContext) {}
+
+bool BSSmallBlockAllocator::GetBlockAllocContext(const void *apBuffer, MEM_CONTEXT &arMEM_CONTEXT) const {
+    arMEM_CONTEXT = MC_CORE_SMALL_BLOCK;
+    return true;
+}
+
+unsigned int BSSmallBlockAllocator::GetBlockAllocCheckPoint(const void *apBlock) const {
+    return 0;
+}
+
+void BSSmallBlockAllocator::SetBlockAllocStackTrace(const void *apBlock, unsigned int auiCallStackRecord) {}
+#endif
 
 bool BSSmallBlockAllocator::GetPoolContextInfo(unsigned int *apInfoDest, unsigned int auiPoolIndex) const {
     return false;

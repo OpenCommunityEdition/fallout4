@@ -7,6 +7,7 @@ class __declspec(dllexport) TESObjectARMA;
 class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) BGSFootstep;
 
+#include <new>
 #include <xmmintrin.h>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -120,3 +121,9 @@ template BSTArrayIterator<BGSFootstepSet *> BSTArray<BGSFootstepSet *, BSScrapAr
 template BSTArrayIterator<BGSImpactManagerDebugDatum> BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSFootstepSet *> BSTArray<BGSFootstepSet *, BSScrapArrayAllocator>::end();
 template BSTArrayIterator<BGSImpactManagerDebugDatum> BSTArray<BGSImpactManagerDebugDatum, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, unsigned int a1, unsigned __int64 a2) { ::new (p) BGSImpactManager::CollisionSoundHistoryItem(a0, a1, a2); }
+void EmitCall2(void *p) { ::new (p) BGSImpactManager::SoundHandlePool::HandleEntry(); }
+#pragma inline_depth()

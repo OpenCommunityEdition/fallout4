@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysrotationmodifier.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysInitialRotSpeedVarCtlr::NiPSysInitialRotSpeedVarCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -21,6 +23,13 @@ void NiPSysInitialRotSpeedVarCtlr::GetTargetFloatValue(float &fValue) {
 
 void NiPSysInitialRotSpeedVarCtlr::SetTargetFloatValue(float fValue) {
     static_cast<NiPSysRotationModifier *>(m_pkModifier)->SetInitialRotSpeedVar(fValue);
+}
+
+NiObject *NiPSysInitialRotSpeedVarCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysInitialRotSpeedVarCtlr *pPSysInitialRotSpeedVarCtlr = new NiPSysInitialRotSpeedVarCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysInitialRotSpeedVarCtlr, kCloning);
+    return pPSysInitialRotSpeedVarCtlr;
 }
 
 void NiPSysInitialRotSpeedVarCtlr::CopyMembers(NiPSysInitialRotSpeedVarCtlr *pkDest, NiCloningProcess &kCloning) {

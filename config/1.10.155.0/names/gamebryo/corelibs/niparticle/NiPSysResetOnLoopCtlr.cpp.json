@@ -21,17 +21,9 @@
 "?etMemContextS@f4m_141c77c30@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
-"?DAT_142e2c208@f4m_141c77d60@@3PAPEBXA": "??_7NiPSysResetOnLoopCtlr@@6B@",
-"?DAT_1438cc980@f4m_141c77d60@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c77d60@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@f4m_141c77d60@@YAPEAXPEAUMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@f4m_141c77d60@@YAXPEAUMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?NiPSysResetOnLoopCtlr_CreateObject@f4m_141c77d60@@YAPEAUNiPSysResetOnLoopCtlr@1@XZ": "?CreateObject@NiPSysResetOnLoopCtlr@@SAPEAVNiObject@@XZ",
 "?NiPSysResetOnLoopCtlr_ms_RTTI@f4m_142af3be0@@3UTypeRegistration@1@A": "?ms_RTTI@NiPSysResetOnLoopCtlr@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af3be0@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",
-"?NiTimeController_ctor@f4m_141c77d60@@YAPEAUTimeController@1@PEAU21@@Z": "??0NiTimeController@@QEAA@XZ",
 "?NiTimeController_ms_RTTI@f4m_142af3be0@@3UTypeInfo@1@A": "?ms_RTTI@NiTimeController@@2VNiRTTI@@B",
-"?etMemContextS@f4m_141c77d60@@3HA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
 "?init_ms_RTTI@f4m_142af3be0@@YAXXZ": "`dynamic initializer for 'NiPSysResetOnLoopCtlr::ms_RTTI''"
 }
 }

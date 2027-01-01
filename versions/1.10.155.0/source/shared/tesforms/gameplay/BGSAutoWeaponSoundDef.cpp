@@ -6,10 +6,19 @@
 #include "shared/tesforms/gameplay/bgsautoweaponsounddef.h"
 #include "shared/tesforms/gameplay/bgssounddescriptor.h"
 #include "shared/tesforms/gameplay/bgssounddescriptorform.h"
+#ifdef BETAVERSION
+#include "sdk/jsoncpp/include/json/json.h"
+#endif
 
 BGSAutoWeaponSoundDef::BGSAutoWeaponSoundDef() : pBaseDescriptor(0) {}
 
 BGSAutoWeaponSoundDef::~BGSAutoWeaponSoundDef() {}
+
+#ifdef BETAVERSION
+void BGSAutoWeaponSoundDef::SetFromJSON(const Json::Value &arValue) {}
+
+void BGSAutoWeaponSoundDef::GetJSON(Json::Value &arValue) const {}
+#endif
 
 float BGSAutoWeaponSoundDef::DoGetMaxAudibleDistance() const {
     if (pBaseDescriptor)
@@ -30,6 +39,13 @@ bool BGSAutoWeaponSoundDef::DoMultiResolve(BSScrapArray<BSISoundDescriptor::Reso
     arResolutionA.SetSize(1);
     bool bDoResolve = DoResolve(arResolutionA[0], 0.0f, apData);
     return bDoResolve;
+}
+
+bool BGSAutoWeaponSoundDef::DoAudibilityTest(float afDistance) const {
+    BGSSoundDescriptorForm *container = pBaseDescriptor;
+    if (container && container->AudibilityTest(afDistance))
+        return true;
+    return false;
 }
 
 bool BGSAutoWeaponSoundDef::DoGetMultiResolves() const {

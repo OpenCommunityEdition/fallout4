@@ -6,7 +6,6 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 BSXFlags::BSXFlags() {
-    m_iValue = 0;
     SetName(TagS);
 }
 

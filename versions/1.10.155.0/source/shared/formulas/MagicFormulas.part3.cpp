@@ -121,58 +121,6 @@ float MagicFormulas_CalcAccumulatingModifierEffectRate(uint64_t arg1, float arg2
 }
 }   // namespace f4m_140665ff0
 
-// @f4 0x140666190
-// MagicFormulas::CalcMaxPlayerRunes   magicformulas.cpp:563
-namespace f4m_1406661a0 {
-uint64_t BGSEntryPoint_HandleEntryPoint(uint32_t, uint64_t, uint64_t);
-
-extern uint32_t DAT_14372e288;
-extern uint64_t pPlayer;
-
-uint32_t MagicFormulas_CalcMaxPlayerRunes()
-{
-    uint32_t outputValue1;
-    const uint32_t value1 = DAT_14372e288;
-    const uint64_t value2 = pPlayer;
-    outputValue1 = value1;
-    BGSEntryPoint_HandleEntryPoint(0x13, value2, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value5 = outputValue1;
-    return value5;
-}
-}   // namespace f4m_1406661a0
-
-// @f4 0x142a37c10
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a37c20 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a37c20
-
-// @f4 0x142a37c40
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a37c50 {
-extern uint8_t BSPointerHandleManager_HandleManagerLock;
-void* BSReadWriteLock_ctor(void*);
-
-void* init_HandleManagerLock(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a37c50
-
 // @f4 0x142a37c80
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTraits>    bsresourcestreamer.h:162
 namespace f4m_142a37c90 {
@@ -198,36 +146,6 @@ void init_VANSpellObject()
     atexit_f(destroy_VANSpellObject);
 }
 }   // namespace f4m_142a37cf0
-
-// @f4 0x142ba66e0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142ba66f0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142ba66f0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142ba66f0
 
 // @f4 0x142ba6770
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSModelDB::DBTraits,BSResource::EntryDB<BSModelDB::DBTr

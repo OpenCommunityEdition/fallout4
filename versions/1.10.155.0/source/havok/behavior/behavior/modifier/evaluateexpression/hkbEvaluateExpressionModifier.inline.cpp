@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkbExpressionDataArray;
 class __declspec(dllexport) hkbEvaluateExpressionModifier;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -54,3 +55,8 @@ template int hkArrayBase<hkbExpressionData>::getSize() const;
 template void hkRefPtr<hkbExpressionDataArray>::setAndDontIncrementRefCount(hkbExpressionDataArray *);
 template void hkArray<hkbEvaluateExpressionModifier::InternalExpressionData, hkContainerHeapAllocator>::setSize(int);
 template hkbExpressionDataArray * hkRefPtr<hkbExpressionDataArray>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkbEvaluateExpressionModifier::InternalExpressionData(); }
+#pragma inline_depth()

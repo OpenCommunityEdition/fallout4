@@ -89,41 +89,6 @@ void GridCellArray_dtor(GridCellArray* grid)
 }
 }   // namespace f4m_1401d2c30
 
-// @f4 0x1401d2d60
-// GridCellArray::Set   gridcell.cpp:124
-namespace f4m_1401d2d70 {
-struct Self
-{
-    virtual void V0();
-    virtual void V1();
-    virtual void V2();
-    virtual void V3();
-    virtual void V4();
-    virtual void V5();
-    virtual void V6();
-
-    uint8_t  m_auGap08[8];
-    uint32_t m_uWidth10;
-    uint8_t  m_auGap14[4];
-    void**   m_pData18;
-};
-
-void GridCellArray_Set_2(Self* self, uint32_t x, uint32_t y, void* value)
-{
-    if (value)
-    {
-        void** p = (x < self->m_uWidth10 && y < self->m_uWidth10)
-                 ? &self->m_pData18[x * self->m_uWidth10 + y]
-                 : NULL;
-        *p = value;
-    }
-    else
-    {
-        self->V6();
-    }
-}
-}   // namespace f4m_1401d2d70
-
 // @f4 0x1401d2da0
 // GridCellArray::GetAttached   gridcell.cpp:139
 namespace f4m_1401d2db0 {
@@ -284,53 +249,6 @@ bool GridCellArray_SetCenter(GridMover* mover, int32_t cellX, int32_t cellY) {
 }
 }   // namespace f4m_1401d2ec0
 
-// @f4 0x1401d30b0
-// GridCellArray::ClearItem   gridcell.cpp:274
-namespace f4m_1401d30c0 {
-// Clears a cell slot of the grid (no bounds: a null slot) and the flag at +0x64.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-
-class TESObjectCELL;
-
-// src: RTTI (GridArray)
-class GridArray
-{
-public:
-    virtual ~GridArray();
-
-    unsigned char unknown008[0x8];
-};
-
-// src: RTTI (GridCellArray); its fields are named by their offset
-class GridCellArray : public GridArray
-{
-public:
-    // The slot of a cell, or null outside the grid.
-    TESObjectCELL** GetCellSlot(uint32_t x, uint32_t y)
-    {
-        if (x < unknown010 && y < unknown010)
-            return &unknown018[x * unknown010 + y];
-        return NULL;
-    }
-
-    void GridCellArray_ClearItem(uint32_t x, uint32_t y);
-
-    uint32_t unknown010;          // 010
-    TESObjectCELL** unknown018;   // 018
-    unsigned char unknown020[0x44];
-    bool unknown064;              // 064
-};
-
-void GridCellArray::GridCellArray_ClearItem(uint32_t x, uint32_t y)
-{
-    *GetCellSlot(x, y) = NULL;
-    unknown064 = false;
-}
-}   // namespace f4m_1401d30c0
-
 // @f4 0x1401d3150
 // GridCellArray::SwapItem   gridcell.cpp:299
 namespace f4m_1401d3160 {
@@ -401,64 +319,6 @@ void GridCellArray::SwapItem(unsigned int aiX1, unsigned int aiY1, unsigned int 
     Set(aiX2, aiY2, &first);
 }
 }   // namespace f4m_1401d3160
-
-// @f4 0x1401d3710
-// GridCellArray::ShowLandBorders   gridcell.cpp:477
-namespace f4m_1401d3720 {
-// src: PC_PDB_2019 0x1401d3720
-class TESObjectLAND
-{
-public:
-    void DrawLandBorder(bool abShow, unsigned int auiColor);
-};
-
-class TESObjectCELL
-{
-public:
-    char pad[0x44];
-    unsigned char cCellState; // +0x44
-    TESObjectLAND* GetLand();
-};
-
-class GridArray
-{
-public:
-    void* vtbl;
-    char pad08[8];
-    unsigned int uiDimension; // +0x10
-};
-
-class GridCellArray : public GridArray
-{
-public:
-    TESObjectCELL** ppCells;  // +0x18
-
-    TESObjectCELL** GetCellPtr(unsigned int x, unsigned int y)
-    {
-        if (x < uiDimension && y < uiDimension)
-            return &ppCells[x * uiDimension + y];
-        return 0;
-    }
-    void ShowLandBorders(bool abShow);
-};
-
-void GridCellArray::ShowLandBorders(bool abShow)
-{
-    for (unsigned int x = 0; x < uiDimension; ++x)
-    {
-        for (unsigned int y = 0; y < uiDimension; ++y)
-        {
-            TESObjectCELL* pCell = *GetCellPtr(x, y);
-            if (pCell && pCell->cCellState == 8)
-            {
-                TESObjectLAND* pLand = pCell->GetLand();
-                if (pLand)
-                    pLand->DrawLandBorder(abShow, 0);
-            }
-        }
-    }
-}
-}   // namespace f4m_1401d3720
 
 // @f4 0x1401d3b80
 // GridCellArray::ReleaseCell   gridcell.cpp:724

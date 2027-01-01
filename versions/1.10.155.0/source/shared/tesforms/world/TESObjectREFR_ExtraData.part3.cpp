@@ -2,32 +2,6 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 
-// @f4 0x14047e400
-// TESObjectREFR::GetCurrentCharge   tesobjectrefr_extradata.cpp:681
-namespace f4m_14047e410 {
-// The host holds the object that supplies a displayed numeric value and the
-// source from which the current value is read.
-struct ValueHost {
-    char pad0[0xe0];
-    void* valueSource;   // +0xe0
-    char pad1[0x18];
-    void* readSource;    // +0x100
-};
-
-extern "C" float DAT_142c4b1f0;
-
-extern "C" float ExtraDataList_GetCurrentCharge(void* source);
-extern "C" uint16_t TESEnchantableForm_GetFormBaseCharge(void* valueSource, void* readSource);
-
-float TESObjectREFR_GetCurrentCharge(ValueHost* self)
-{
-    float value = ExtraDataList_GetCurrentCharge(self->readSource);
-    if (value == DAT_142c4b1f0)
-        return static_cast<float>(TESEnchantableForm_GetFormBaseCharge(self->valueSource, self->readSource));
-    return value;
-}
-}   // namespace f4m_14047e410
-
 // @f4 0x14047e450
 // TESObjectREFR::SetCurrentCharge   tesobjectrefr_extradata.cpp:1224
 namespace f4m_14047e460 {
@@ -251,55 +225,6 @@ float TESObjectREFR::GetRadius() const
     return radius;
 }
 }   // namespace f4m_14047e610
-
-// @f4 0x14047e9d0
-// TESObjectREFR::GetEndDistanceCap   tesobjectrefr_extradata.cpp:1517
-namespace f4m_14047e9e0 {
-// src: PDB 1.10.155
-struct TESForm
-{
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;
-};
-
-// src: PDB 1.10.155
-struct __declspec(align(16)) OBJ_REFR
-{
-    uint8_t pad00[0x20];        // Angle, Location
-    TESForm* pObjectReference;
-};
-
-struct ExtraDataList
-{
-    float GetLightEndDistanceCap() const;
-};
-
-// src: PDB 1.10.155
-struct TESObjectREFR
-{
-    uint8_t pad00[0xb8];
-    void* pParentCell;
-    OBJ_REFR data;
-    uint8_t padF0[0x10];        // pLoadedData, pInventoryList
-    ExtraDataList* spExtraList;
-
-    float GetRadius() const;
-    float GetEndDistanceCap() const;
-};
-
-// src: PC_PDB_2019 0x14047e9e0
-float TESObjectREFR::GetEndDistanceCap() const
-{
-    float result = 0.0f;
-    if (data.pObjectReference->cFormType == 34)
-    {
-        result = spExtraList->GetLightEndDistanceCap();
-        if (result == 0.0f)
-            result = GetRadius();
-    }
-    return result;
-}
-}   // namespace f4m_14047e9e0
 
 // @f4 0x14047eac0
 // TESObjectREFR::GetLightSpotNearClip   tesobjectrefr_extradata.cpp:1589

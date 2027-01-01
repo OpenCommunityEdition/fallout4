@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkSimdFloat32;
 class __declspec(dllexport) hkVector4f;
 class __declspec(dllexport) hkSweptTransformf;
+class __declspec(dllexport) hkpVelocityAccumulator;
 class __declspec(dllexport) hkIntVector;
 
 #include <xmmintrin.h>
@@ -21,8 +22,10 @@ __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadRecipr
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 int (*phkMath_max2_int_int)(int, int) = &hkMath::max2<int, int>;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+
 template void hkVector4f::setConstant<29>();
 template void hkVector4f::setConstant<30>();
 template void hkVector4f::setConstant<31>();
 template void hkEnum<hkpVelocityAccumulator::hkpAccumulatorContext, unsigned char>::operator=(hkpVelocityAccumulator::hkpAccumulatorContext);
 template void hkEnum<hkpVelocityAccumulator::hkpAccumulatorType, unsigned char>::operator=(hkpVelocityAccumulator::hkpAccumulatorType);
+

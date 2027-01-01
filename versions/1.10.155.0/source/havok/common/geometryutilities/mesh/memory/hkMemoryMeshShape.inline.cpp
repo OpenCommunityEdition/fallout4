@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkMeshShape;
 class __declspec(dllexport) hkMemoryMeshShape;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -54,3 +55,8 @@ template int hkArrayBase<hkMemoryMeshShape::Section>::getSize() const;
 template void hkArray<hkMemoryMeshShape::Section, hkContainerHeapAllocator>::setSize(int);
 template hkMeshMaterial * hkRefPtr<hkMeshMaterial>::val() const;
 template hkMeshVertexBuffer * hkRefPtr<hkMeshVertexBuffer>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkMemoryMeshShape::Section(); }
+#pragma inline_depth()

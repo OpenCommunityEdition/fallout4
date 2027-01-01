@@ -29,24 +29,6 @@ void finishLoadedObjecthkaParameterizedAnimationReferenceFrame_f(Object_141e1375
 }
 }   // namespace f4m_141e13750
 
-// @f4 0x141e13760
-// cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame   hkaparameterizedanimationreferenceframereflection.cpp:88
-namespace f4m_141e13770 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e13770
-
 // @f4 0x141e13770
 // getVtablehkaParameterizedAnimationReferenceFrame   hkaparameterizedanimationreferenceframereflection.cpp:92
 namespace f4m_141e13780 {
@@ -79,46 +61,3 @@ Object* hkaParameterizedAnimationReferenceFrame_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_141e13790
-
-// @f4 0x142b142b0
-// `dynamic initializer for 'hkaParameterizedAnimationReferenceFrameClass''   hkaparameterizedanimationreferenceframereflection.cpp:72
-namespace f4m_142b142c0 {
-extern unsigned char hkaParameterizedAnimationReferenceFrameEnums[];
-extern unsigned char hkaParameterizedAnimationReferenceFrameClass_Members[];
-extern unsigned char hkaDefaultAnimatedReferenceFrameClass[];
-extern unsigned char hkaParameterizedAnimationReferenceFrameClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkaParameterizedAnimationReferenceFrameClass()
-{
-    hkClass_ctor(hkaParameterizedAnimationReferenceFrameClass_f, "hkaParameterizedAnimationReferenceFrame", hkaDefaultAnimatedReferenceFrameClass, 128, 0, 0, hkaParameterizedAnimationReferenceFrameEnums, 1, hkaParameterizedAnimationReferenceFrameClass_Members, 2, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b142c0
-
-// @f4 0x142b14320
-// `dynamic initializer for 'hkaParameterizedAnimationReferenceFrameTypeInfo''   hkaparameterizedanimationreferenceframereflection.cpp:114
-namespace f4m_142b14330 {
-extern const void* hkaParameterizedAnimationReferenceFrameTypeInfo_f;
-extern const void* DAT_146576fd8;
-extern void (*DAT_146576fe0)();
-extern void (*DAT_146576fe8)();
-extern void* DAT_146576ff0;
-extern unsigned __int64 DAT_146576ff8;
-extern char DAT_142e98fd0[];
-extern char DAT_142e98ff8[];
-void* getVtablehkaParameterizedAnimationReferenceFrame_f();
-void finishLoadedObjecthkaParameterizedAnimationReferenceFrame_f();
-void cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame_f();
-
-void init_hkaParameterizedAnimationReferenceFrameTypeInfo()
-{
-	void* pResult = getVtablehkaParameterizedAnimationReferenceFrame_f();
-	hkaParameterizedAnimationReferenceFrameTypeInfo_f = DAT_142e98fd0;
-	DAT_146576fd8 = DAT_142e98ff8;
-	DAT_146576fe0 = finishLoadedObjecthkaParameterizedAnimationReferenceFrame_f;
-	DAT_146576fe8 = cleanupLoadedObjecthkaParameterizedAnimationReferenceFrame_f;
-	DAT_146576ff0 = pResult;
-	DAT_146576ff8 = 0x80;
-}
-}   // namespace f4m_142b14330

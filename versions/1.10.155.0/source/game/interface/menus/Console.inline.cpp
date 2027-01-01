@@ -28,6 +28,7 @@ class __declspec(dllexport) ConsoleLog;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/setting.h"
 #include "bsmenu/debugtext.h"
 #include "bsmenu/imenu.h"
 #include "bsmenu/menucursor.h"
@@ -109,6 +110,7 @@ template ConsoleMacro const & BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::Get
 template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::GetFirst();
 template struct Emit<unsigned int (Script::*)() const, &Script::GetTextLength>;
 template bool BSTArray<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTArrayHeapAllocator>::Insert(unsigned int, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
+template struct Emit<unsigned int (*)(unsigned int, unsigned int, unsigned int, unsigned int), &MakeRGBA>;
 template void BSTArray<ConsoleHotkey, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<ConsoleMacro, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void * BSTSingletonSDMOpStaticBuffer<ConsoleHotkeyManager>::QBuffer();
@@ -126,6 +128,7 @@ template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapA
 template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::begin();
 template BSTArrayIterator<ConsoleCommand> BSTArray<ConsoleCommand, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSStringT<char, -1, ::DynamicMemoryManagementPol>> BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSScrapArrayAllocator>::end();
+template struct Emit<char * (*)(char *, const char *), &strpbrk>;
 
 #ifdef BETAVERSION
 template BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSGUIOverlay *);

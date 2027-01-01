@@ -2,10 +2,13 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IMovementPlayIdleResult;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/bstsingleton.h"
 #include "bscore/bststatichashmap.h"
 #include "bscore/bsttuple.h"
 #include "bspathfinding/bspathingrequest.h"
@@ -13,7 +16,9 @@ class __declspec(dllexport) IMovementPlayIdleResult;
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/imovementselectidle.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/movement/pathingstreamsaveloadgame.h"
 
@@ -45,8 +50,9 @@ template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreato
 template BSTScatterTable<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator, 64>::BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::BSTScatterTableBase();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::BSTScatterTableKernel();
-template BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer(BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount> const &);
+template BSTSingletonImplicit<BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit>>::BSTSingletonImplicit();
 template BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTStaticHashMap<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::BSTStaticHashMap();
 template BSTTuple<BSPathingRequest *, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>>::BSTTuple(BSPathingRequest *const &, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTTuple<BSPathingSolution *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>>::BSTTuple(BSPathingSolution *const &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTTuple<IMovementPlayIdleResult *, BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>>::BSTTuple(IMovementPlayIdleResult *const &, BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount> const &);
@@ -54,10 +60,15 @@ template TupleUtils::FirstObjectComparisonFunctor<BSPathingRequest *, BSTSmartPo
 template TupleUtils::FirstObjectComparisonFunctor<BSPathingSolution *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>>::FirstObjectComparisonFunctor();
 template TupleUtils::FirstObjectComparisonFunctor<IMovementPlayIdleResult *, BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>>::FirstObjectComparisonFunctor();
 template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingSolution> const *>::ScatterTableType();
+template BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit>::~BSTFactoryManager();
+template BSTHashMap<unsigned int, IBSTCreator<BSPathingSolution> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType>::~BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingSolution> const *>>>::~BSTHashMapBase();
 template BSTScatterTable<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, ::BSTScatterTableDefaultHashPolicy, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator, 64>::~BSTScatterTable();
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::~BSTScatterTableBase();
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>::~BSTScatterTableEntry();
 template BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::~BSTScatterTableKernel();
+template BSTSingletonImplicit<BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit>>::~BSTSingletonImplicit();
+template BSTStaticHashMap<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::~BSTStaticHashMap();
 template BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingSolution> const *>::~ScatterTableType();
 template BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount> const & BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>::operator=(BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTTuple<BSPathingRequest *, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>> & BSTArray<BSTTuple<BSPathingRequest *, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>>, BSScrapArrayAllocator>::operator[](unsigned int);
@@ -73,13 +84,17 @@ template IMovementPlayIdleResult * BSTSmartPointerIntrusiveRefCount<IMovementPla
 template unsigned int BSTArray<BSTTuple<BSPathingRequest *, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<BSPathingSolution *, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>>, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BSTTuple<IMovementPlayIdleResult *, BSTSmartPointer<IMovementPlayIdleResult, ::BSTSmartPointerIntrusiveRefCount>>, BSScrapArrayAllocator>::AddUninitialized();
+template BSPathingSolution * BSTCreateFactoryManager<unsigned int, BSPathingSolution, 64>::Create(unsigned int const &);
 template void StaticAllocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Deallocate(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::DestructEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> *);
+template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingSolution> const *>>>::GetAt(unsigned int const &, IBSTCreator<BSPathingSolution> const *&) const;
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAtImpl(unsigned int const &, IBSTCreator<BSPathingSolution> const *&) const;
+template IBSTCreator<BSPathingSolution> const * BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit>::GetFactory(unsigned int const &);
 template BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToEntry(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpFunctor(unsigned int const &, IBSTCreator<BSPathingSolution> const *const &);
+template BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit> & BSTSingletonImplicit<BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit>>::QInstance();
 template struct Emit<PathingStreamScrapMaps & (*)(), &PathingStreamScrapMaps::QInstance>;
 template unsigned int const & BSTScatterTableDefaultKVStorage<unsigned int, IBSTCreator<BSPathingSolution> const *>::QKey() const;
 template unsigned int const & BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingSolution> const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
@@ -92,3 +107,10 @@ template struct Emit<bool (*)(BSPathingStreamRead &, BSTSmartPointer<IMovementPl
 template bool BSTPathingFactoryManager<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool BSTPathingFactoryManager<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template struct Emit<bool (*)(BSPathingStreamWrite &, const BSTSmartPointer<IMovementPlayIdleResult, BSTSmartPointerIntrusiveRefCount> &), &IMovementPlayIdleResultDummyFactory::Write>;
+
+#ifdef BETAVERSION
+template BSTFactoryManager<unsigned int, IBSTCreator<BSPathingSolution>, 64, ::BSTSingletonImplicit>::BSTFactoryManager();
+template BSTHashMap<unsigned int, IBSTCreator<BSPathingSolution> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType>::BSTHashMap();
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, IBSTCreator<BSPathingSolution> const *, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingSolution> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<unsigned int, IBSTCreator<BSPathingSolution> const *>>>::BSTHashMapBase();
+template struct Emit<bool (*)(), &PathingStreamScrapMaps::QInitialized>;
+#endif

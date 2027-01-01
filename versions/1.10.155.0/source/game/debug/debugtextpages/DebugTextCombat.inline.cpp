@@ -1,14 +1,24 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextCombat.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSGUIOverlay;
 class __declspec(dllexport) CombatManager;
 class __declspec(dllexport) DebugTextManager;
 class __declspec(dllexport) PlayerCharacter;
+class __declspec(dllexport) CombatCoverSearchData;
+class __declspec(dllexport) CombatProjectileDebugData;
+class __declspec(dllexport) CombatMeleeDebugData;
+class __declspec(dllexport) CombatAcquireSearchDebugData;
+class __declspec(dllexport) CombatCoveredPathDebugData;
+class __declspec(dllexport) CombatCoverSearchDebugData;
 class __declspec(dllexport) CombatPathingDebugData;
+class __declspec(dllexport) BasicOverlay;
 class __declspec(dllexport) CombatAcquireObject;
+class __declspec(dllexport) BSGUIWidget;
 #endif
 
 #ifdef BETAVERSION
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -16,6 +26,7 @@ class __declspec(dllexport) CombatAcquireObject;
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstpoint2.h"
 #include "bscore/bstpointbase.h"
@@ -30,6 +41,8 @@ class __declspec(dllexport) CombatAcquireObject;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmenu/bsguioverlay.h"
+#include "bsmenu/bsguiwidget.h"
+#include "bsmenu/ui.h"
 #include "bspathfinding/bsnavmeshhandles.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -42,6 +55,7 @@ class __declspec(dllexport) CombatAcquireObject;
 #include "game/ai/combat/combataimcontroller.h"
 #include "game/ai/combat/combatbehavioracquire.h"
 #include "game/ai/combat/combatbehaviormelee.h"
+#include "game/ai/combat/combatcoveredpath.h"
 #include "game/ai/combat/combatcoverutilities.h"
 #include "game/ai/combat/combatdebugmanager.h"
 #include "game/ai/combat/combatmanager.h"
@@ -75,9 +89,31 @@ Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator 
 #ifdef BETAVERSION
 template bool BGSObjectInstance::operator!=<TESBoundObject>(TESBoundObject *) const;
 template unsigned int BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::Add<float, float>(float, float);
+#ifndef BETAVERSION
+template unsigned int BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::Add<char const *, unsigned int>(char const *, unsigned int);
+#endif
+template void BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<DebugOverlayUpdateEvent> *const &>(unsigned int, unsigned int, BSTEventSink<DebugOverlayUpdateEvent> *const &);
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::ConstructItems<float, float>(unsigned int, unsigned int, float, float);
+#ifndef BETAVERSION
+template void BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::ConstructItems<char const *, unsigned int>(unsigned int, unsigned int, char const *, unsigned int);
+#endif
+template unsigned int Find<BSTEventSink<DebugOverlayUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<DebugOverlayUpdateEvent> *, BSTEventSink<DebugOverlayUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<DebugOverlayUpdateEvent> *>(BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<DebugOverlayUpdateEvent> *const &, unsigned int, ArrayEqualFunctor<BSTEventSink<DebugOverlayUpdateEvent> *, BSTEventSink<DebugOverlayUpdateEvent> *> const &);
+template unsigned int Find<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<DebugOverlayUpdateEvent> *>(BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<DebugOverlayUpdateEvent> *const &);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *&) const;
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<BSGUIOverlay> const *>(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, IBSTCreator<BSGUIOverlay> const *&) const;
+template bool IsInArray<BSTEventSink<DebugOverlayUpdateEvent> *, ArrayEqualFunctor<BSTEventSink<DebugOverlayUpdateEvent> *, BSTEventSink<DebugOverlayUpdateEvent> *>, BSTArrayHeapAllocator, BSTEventSink<DebugOverlayUpdateEvent> *>(BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<DebugOverlayUpdateEvent> *const &, ArrayEqualFunctor<BSTEventSink<DebugOverlayUpdateEvent> *, BSTEventSink<DebugOverlayUpdateEvent> *> const &);
+template bool IsInArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator, BSTEventSink<DebugOverlayUpdateEvent> *>(BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator> const &, BSTEventSink<DebugOverlayUpdateEvent> *const &);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::KillTable<void (BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &)>(void (&)(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &), bool);
+template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor &);
+template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor>(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor &);
 template BSScrapArray<BSTPoint2<float, BSTPointDefaultOps<float>>>::BSScrapArray(unsigned int);
+#ifndef BETAVERSION
+template BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::BSTArray(unsigned int);
+#endif
 template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::BSTArray(unsigned int);
 template BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>>::BSTArrayConstIterator(BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> const *);
 template BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIOverlay>, 64, ::BSTSingletonImplicit>::BSTFactoryManager();
@@ -97,8 +133,12 @@ template NiPointer<CombatAcquireSearchDebugData>::NiPointer(CombatAcquireSearchD
 template NiPointer<CombatProjectileDebugData>::NiPointer(NiPointer<CombatProjectileDebugData> const &);
 template NiPointer<CombatProjectileDebugData>::NiPointer(CombatProjectileDebugData *);
 template BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<BSGUIOverlay> const *>::ScatterTableType();
+#ifndef BETAVERSION
+template BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::~BSTArray();
+#endif
 template BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::~BSTArray();
 template BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>>::~BSTArrayConstIterator();
+template BSTEventSink<DebugOverlayUpdateEvent>::~BSTEventSink();
 template BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIOverlay>, 64, ::BSTSingletonImplicit>::~BSTFactoryManager();
 template BSTHashMap<BSFixedString, IBSTCreator<BSGUIOverlay> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType>::~BSTHashMap();
 template BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<BSGUIOverlay> const *>>>::~BSTHashMapBase();
@@ -116,6 +156,7 @@ template BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpPreviousValueFunctor::operator=(IBSTCreator<BSGUIOverlay> const *const &);
 template bool BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>>::operator!=(BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>> const &) const;
 template CombatPathingDebugData::PathData *const & BSTArray<CombatPathingDebugData::PathData *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template BSTEventSink<DebugOverlayUpdateEvent> *const & BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template CombatCoverSearchDebugData::EdgeData & BSTArray<CombatCoverSearchDebugData::EdgeData, BSTArrayHeapAllocator>::operator[](unsigned int);
 template BSStringT<char, -1, ::DynamicMemoryManagementPol> & BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template struct EmitConversion<NiPointer<CombatAcquireSearchDebugData>, CombatAcquireSearchDebugData *>;
@@ -125,16 +166,31 @@ template CombatMeleeDebugData * NiPointer<CombatMeleeDebugData>::operator->() co
 template CombatProjectileDebugData * NiPointer<CombatProjectileDebugData>::operator->() const;
 template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> const & BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>>::operator*() const;
 template BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>> & BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>>::operator++();
+template bool ArrayEqualFunctor<BSTEventSink<DebugOverlayUpdateEvent> *, BSTEventSink<DebugOverlayUpdateEvent> *>::operator()(BSTEventSink<DebugOverlayUpdateEvent> *const &, BSTEventSink<DebugOverlayUpdateEvent> *const &) const;
 template CombatAcquireSearchDebugData * NiPointer<CombatAcquireSearchDebugData>::Acquire(CombatAcquireSearchDebugData *);
 template CombatProjectileDebugData * NiPointer<CombatProjectileDebugData>::Acquire(CombatProjectileDebugData *);
+template unsigned int BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::Add(BSTEventSink<DebugOverlayUpdateEvent> *const &);
+template unsigned int BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::AddUninitialized();
+#ifndef BETAVERSION
+template unsigned int BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::AddUninitialized();
+#endif
 template unsigned int BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::AddUninitialized();
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Allocate(unsigned int) const;
+template struct Emit<unsigned char (*)(unsigned char, unsigned char), &BSMAX>;
+#ifndef BETAVERSION
+template void BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::Clear(bool);
+#endif
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::Clear(bool);
 template void BSTArray<BSStringT<char, -1, ::DynamicMemoryManagementPol>, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::ConstructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *, BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &);
 template void StaticAllocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>, 64>::Deallocate(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::DestructEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *);
+template void BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#ifndef BETAVERSION
+template void BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#endif
 template void BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+template CombatPathingDebugData * CombatDebugDataMap<CombatPathingDebugData>::GetActiveDebugData() const;
 template CombatProjectileDebugData::ProjectileData *const & BSTArray<CombatProjectileDebugData::ProjectileData *, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData>> const & BSTArray<BSTTuple<unsigned int, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>> const & BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
@@ -162,7 +218,19 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, B
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *&) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *&) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAtImpl(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *&) const;
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> * CombatDebugDataMap<CombatAcquireSearchDebugData>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> * CombatDebugDataMap<CombatCoverSearchDebugData>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoveredPathDebugData>>, BSTArrayHeapAllocator> * CombatDebugDataMap<CombatCoveredPathDebugData>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator> * CombatDebugDataMap<CombatMeleeDebugData>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> * CombatDebugDataMap<CombatPathingDebugData>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> * CombatDebugDataMap<CombatProjectileDebugData>::GetDebugDataArray(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
 template BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>> & BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator>::GetLast();
+template unsigned int CombatDebugDataMap<CombatAcquireSearchDebugData>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int CombatDebugDataMap<CombatCoverSearchDebugData>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int CombatDebugDataMap<CombatCoveredPathDebugData>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int CombatDebugDataMap<CombatMeleeDebugData>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int CombatDebugDataMap<CombatPathingDebugData>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
+template unsigned int CombatDebugDataMap<CombatProjectileDebugData>::GetLastDebugDataIndex(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>) const;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetNewEntry(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatAcquireSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatCoverSearchDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -177,10 +245,37 @@ template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandl
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::HashToIndex(unsigned int) const;
+#ifndef BETAVERSION
+template bool BSTArray<IBSButtonBar::ButtonDefinition, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
+#endif
 template bool BSTArray<BSTPoint2<float, BSTPointDefaultOps<float>>, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::InitializeTable(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTArray<float, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::NoOpFunctor(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &);
+template struct Emit<CombatDebugDataMap<CombatAcquireSearchDebugData> * (CombatDebugManager::*)(), &CombatDebugManager::QAcquireSearchDebugMap>;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatDebugDataMap<CombatAcquireSearchDebugData>::QActiveActor() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatDebugDataMap<CombatCoverSearchDebugData>::QActiveActor() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatDebugDataMap<CombatCoveredPathDebugData>::QActiveActor() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatDebugDataMap<CombatMeleeDebugData>::QActiveActor() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatDebugDataMap<CombatPathingDebugData>::QActiveActor() const;
+template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> CombatDebugDataMap<CombatProjectileDebugData>::QActiveActor() const;
+template unsigned int CombatDebugDataMap<CombatAcquireSearchDebugData>::QActiveIndex() const;
+template unsigned int CombatDebugDataMap<CombatCoverSearchDebugData>::QActiveIndex() const;
+template unsigned int CombatDebugDataMap<CombatCoveredPathDebugData>::QActiveIndex() const;
+template unsigned int CombatDebugDataMap<CombatMeleeDebugData>::QActiveIndex() const;
+template unsigned int CombatDebugDataMap<CombatPathingDebugData>::QActiveIndex() const;
+template unsigned int CombatDebugDataMap<CombatProjectileDebugData>::QActiveIndex() const;
+template unsigned int CombatDebugDataMap<CombatAcquireSearchDebugData>::QActiveSecondaryIndex() const;
+template unsigned int CombatDebugDataMap<CombatCoverSearchDebugData>::QActiveSecondaryIndex() const;
+template unsigned int CombatDebugDataMap<CombatCoveredPathDebugData>::QActiveSecondaryIndex() const;
+template unsigned int CombatDebugDataMap<CombatMeleeDebugData>::QActiveSecondaryIndex() const;
+template unsigned int CombatDebugDataMap<CombatPathingDebugData>::QActiveSecondaryIndex() const;
+template unsigned int CombatDebugDataMap<CombatProjectileDebugData>::QActiveSecondaryIndex() const;
+template unsigned int CombatDebugDataMap<CombatCoveredPathDebugData>::QActiveTertiaryIndex() const;
+template struct Emit<const NiPointer<CombatCoverSearch> & (CombatCoverSearchDebugData::*)() const, &CombatCoverSearchDebugData::QCoverSearch>;
+template struct Emit<const NiPointer<CombatCoverSearchDebugData> & (CombatCoveredPathDebugData::*)(unsigned int) const, &CombatCoveredPathDebugData::QCoverSearchDebugData>;
+template struct Emit<CombatDebugDataMap<CombatCoverSearchDebugData> * (CombatDebugManager::*)(), &CombatDebugManager::QCoverSearchDebugMap>;
 template struct Emit<const BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char> >, BSTArrayHeapAllocator> & (CombatPathingDebugData::*)(unsigned int) const, &CombatPathingDebugData::QGoalArray>;
 template BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIOverlay>, 64, ::BSTSingletonImplicit> & BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIOverlay>, 64, ::BSTSingletonImplicit>>::QInstance();
 template struct Emit<const BSTArray<BSNavmeshEdgeHandle, BSTArrayHeapAllocator> & (CombatPathingDebugData::*)(unsigned int) const, &CombatPathingDebugData::QInvalidEdgeArray>;
@@ -196,6 +291,10 @@ template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> BSTScatterTableEn
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
 template BSFixedString const & BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>::QKey() const;
+template struct Emit<CombatDebugDataMap<CombatMeleeDebugData> * (CombatDebugManager::*)(), &CombatDebugManager::QMeleeDebugMap>;
+template struct Emit<BSTEventSource<DebugOverlayUpdateEvent> & (UI::*)(), &UI::QOverlayUpdateSink>;
+template struct Emit<CombatDebugDataMap<CombatPathingDebugData> * (CombatDebugManager::*)(), &CombatDebugManager::QPathingDebugMap>;
+template struct Emit<CombatDebugDataMap<CombatProjectileDebugData> * (CombatDebugManager::*)(), &CombatDebugManager::QProjectileDebugMap>;
 template struct Emit<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > (CombatAcquireObject::*)() const, &CombatAcquireObject::QRef>;
 template BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::QTerminatorAddr();
 template struct Emit<const BSTArray<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTArrayHeapAllocator> & (CombatPathingDebugData::*)(unsigned int) const, &CombatPathingDebugData::QTriangleArray>;
@@ -213,10 +312,25 @@ template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>, BSTA
 template BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *const & BSTScatterTableEntry<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatProjectileDebugData>>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template IBSTCreator<BSGUIOverlay> const *const & BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>::QValue() const;
 template bool BSTFactoryManager<BSFixedString, IBSTCreator<BSGUIOverlay>, 64, ::BSTSingletonImplicit>::RegisterFactory(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *);
+template void BSTEventSource<DebugOverlayUpdateEvent>::RegisterSink(BSTEventSink<DebugOverlayUpdateEvent> *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::Rehash();
 template void NiPointer<CombatAcquireSearchDebugData>::Release(CombatAcquireSearchDebugData *);
 template void NiPointer<CombatProjectileDebugData>::Release(CombatProjectileDebugData *);
 template void BSTArray<float, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
+template void BSTArray<BSTEventSink<DebugOverlayUpdateEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
+template void CombatDebugDataMap<CombatAcquireSearchDebugData>::SetActiveIndex(unsigned int);
+template void CombatDebugDataMap<CombatCoverSearchDebugData>::SetActiveIndex(unsigned int);
+template void CombatDebugDataMap<CombatCoveredPathDebugData>::SetActiveIndex(unsigned int);
+template void CombatDebugDataMap<CombatMeleeDebugData>::SetActiveIndex(unsigned int);
+template void CombatDebugDataMap<CombatPathingDebugData>::SetActiveIndex(unsigned int);
+template void CombatDebugDataMap<CombatProjectileDebugData>::SetActiveIndex(unsigned int);
+template void CombatDebugDataMap<CombatAcquireSearchDebugData>::SetActiveSecondaryIndex(unsigned int);
+template void CombatDebugDataMap<CombatCoverSearchDebugData>::SetActiveSecondaryIndex(unsigned int);
+template void CombatDebugDataMap<CombatCoveredPathDebugData>::SetActiveSecondaryIndex(unsigned int);
+template void CombatDebugDataMap<CombatMeleeDebugData>::SetActiveSecondaryIndex(unsigned int);
+template void CombatDebugDataMap<CombatPathingDebugData>::SetActiveSecondaryIndex(unsigned int);
+template void CombatDebugDataMap<CombatProjectileDebugData>::SetActiveSecondaryIndex(unsigned int);
+template void CombatDebugDataMap<CombatCoveredPathDebugData>::SetActiveTertiaryIndex(unsigned int);
 template bool BSTHashMapBase<BSTHashMapTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::ScatterTableType<BSFixedString, IBSTCreator<BSGUIOverlay> const *>>>::SetAt(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetAt(BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTStaticHashMapBase<BSFixedString, IBSTCreator<BSGUIOverlay> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::SetAtImpl(BSFixedString const &, IBSTCreator<BSGUIOverlay> const *const &);
@@ -227,3 +341,13 @@ template void BSTScatterTableEntry<BSFixedString, IBSTCreator<BSGUIOverlay> cons
 template BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>> BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::begin() const;
 template BSTArrayConstIterator<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>> BSTArray<BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>, BSTArrayHeapAllocator>::end() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p, const char * a0, unsigned int a1) { ::new (p) IBSButtonBar::ButtonDefinition(a0, a1); }
+void EmitCall2(void *p, const BSFixedString & a0, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & a1, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & a2) { ::new (p) BasicOverlay::CInfo(a0, a1, a2); }
+void EmitCall3(void *p, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & a0, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & a1) { ::new (p) BSGUIOverlay::Info(a0, a1); }
+void EmitCall4(void *p, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & a0, const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & a1) { ::new (p) BSGUIWidget::Info(a0, a1); }
+#endif
+#pragma inline_depth()

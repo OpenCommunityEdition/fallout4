@@ -11,6 +11,7 @@ struct __declspec(dllexport) hknpManifoldCollisionCache;
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+template hknpRestitutionModifier::Data * hknpManifoldCollisionCache::accessProperty<hknpRestitutionModifier::Data>(hknpManifoldCollisionCache::PropertyKey) const;
 template hknpRestitutionModifier::Data * hknpManifoldCollisionCache::allocateProperty<hknpRestitutionModifier::Data>(hknpManifoldCollisionCache::PropertyKey, unsigned int);
 
 template void hkSimdFloat32::setReciprocal<(hkMathAccuracyMode)2, (hkMathDivByZeroMode)0>(hkSimdFloat32 const &);

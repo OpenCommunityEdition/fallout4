@@ -10,10 +10,11 @@
 #include "shared/magic/effectitem.h"
 #include "shared/magic/magicitem.h"
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "Magic\\DualValueModifierEffect.cpp"
 
 ActiveEffect *DualValueModifierEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
-    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, BS_FILE, 72);
     return new DualValueModifierEffect(apCaster, apSpell, apEffect);
 }
 
@@ -35,7 +36,7 @@ float DualValueModifierEffect::GetSecondaryAVWeight() const {
 }
 
 void DualValueModifierEffect::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
-    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, BS_FILE, 130);
     ActiveEffect::LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&fSecondaryAVWeight, 4, 4);
 }

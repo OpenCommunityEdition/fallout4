@@ -29,6 +29,7 @@ namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstsingleton.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bsbethesdaplatform.h"
@@ -61,6 +62,13 @@ namespace BSPlatform { class __declspec(dllexport) BSBNetEnvironment; }
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/product.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/serverinfo.h"
 #include "sdk/bethesdanet/bnet-sdk-cpp/include/uniqueptr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template std::pair<std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>>, bool>::pair(std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned __int64 const, BSPlatform::BSAsyncRequestBase *>>>> &, bool &&, void **);
 template std::pair<unsigned __int64, BSPlatform::BSAsyncRequestBase *>::pair(unsigned __int64 &, BSPlatform::BSAsyncRequestBase *&, void **);
@@ -265,6 +273,8 @@ template void bnet::_impl::_detail::FixedString<char, 256, 0, 1, bnet::_impl::St
 template void bnet::_impl::_detail::FixedString<char, 256, 0, 0, bnet::_impl::StdAllocator<char>>::Assert(bool, char const *);
 template void bnet::_impl::_detail::FixedString<char, 33, 0, 1, bnet::_impl::StdAllocator<char>>::Assert(bool, char const *);
 template void bnet::_impl::_detail::FixedString<char, 129, 0, 1, bnet::_impl::StdAllocator<char>>::Assert(bool, char const *);
+template struct Emit<void (*)(const wchar_t *, char *, unsigned __int64), &BSWideToMultiByteChar>;
+template struct Emit<bool (*)(const wchar_t *), &BSstrempty>;
 template bnet::UniquePtr<bnet::BaseCallback> bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>::BaseClone() const;
 template bnet::UniquePtr<bnet::BaseCallback> bnet::Callback<bnet::BNetError, bnet::HttpResponseInfo>::BaseClone() const;
 template void bnet::CallbackWrapper<bnet::Callback<bnet::BNetErrorResult, bnet::EmptyStatus>, void (*)(unsigned __int64, bnet::BNetErrorResult &&, bnet::BNetError, bnet::EmptyStatus const &)>::Call();

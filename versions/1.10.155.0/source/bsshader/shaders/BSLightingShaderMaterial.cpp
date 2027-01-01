@@ -15,6 +15,9 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#endif
 
 extern const BSTextureSet::PrefetchArgs ctextures[6];
 extern SettingT<INISettingCollection> fDefaultLandscape_WetnessControl_SpecScale;
@@ -52,6 +55,10 @@ unsigned int BSLightingShaderMaterialBase::GetFeature() const {
 unsigned int BSLightingShaderMaterialBase::GetType() const {
     return 2;
 }
+
+#ifdef BETAVERSION
+void BSLightingShaderMaterialBase::GetViewerStrings(NiTPrimitiveArray<const char *> *apTPrimitiveArray) {}
+#endif
 
 void BSLightingShaderMaterialBase::OnLoadTextureSet(const BSTextureSet *apTextureSet) {
     LoadBaseTextures(apTextureSet);

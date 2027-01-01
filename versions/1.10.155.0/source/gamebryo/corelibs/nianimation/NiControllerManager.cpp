@@ -15,6 +15,8 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nimain/nitset.h"
 
+#undef BS_FILE
+#define BS_FILE "NiControllerManager.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 bool NiControllerManager::CrossFade(NiControllerSequence *kSourceSequenceName, NiControllerSequence *kDestSequenceName, float fDuration,
@@ -96,7 +98,7 @@ bool NiControllerManager::TargetIsRequiredType() const {
 }
 
 NiObject *NiControllerManager::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 874);
     NiControllerManager *pControllerManager = new NiControllerManager;
     CopyMembers(pControllerManager, kCloning);
     return pControllerManager;
@@ -111,7 +113,7 @@ NiObject *Create() {
 }  // namespace CreateNS_NiControllerManager
 
 NiObject *NiControllerManager::CreateObject() {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 1003);
     return new NiControllerManager;
 }
 

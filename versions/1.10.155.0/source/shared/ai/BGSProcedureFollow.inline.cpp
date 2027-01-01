@@ -25,6 +25,8 @@ class __declspec(dllexport) DetectionState;
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bspathingstream.h"
 #include "bspathfinding/imovementparameters.h"
+#include "bspathfinding/imovementquerypathfollowing.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
@@ -59,6 +61,7 @@ template bool BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>
 template bool BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>::operator!=<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSPathingCell, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template bool BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>::operator!=<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template void BSSwap<BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> &, BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> &);
+template IMovementQueryPathFollowing * MovementControllerAI::GetInterface<IMovementQueryPathFollowing>();
 template bool BSPathingStreamRead::Read<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> &);
 template bool BSPathingStreamWrite::Write<BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount>>(BSTSmartPointer<BSPathingSolution, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> && std::move<BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> &>(BSTSmartPointer<PathingRequest, ::BSTSmartPointerIntrusiveRefCount> &);

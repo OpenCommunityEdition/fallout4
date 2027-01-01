@@ -20,6 +20,7 @@ class __declspec(dllexport) CombatPathingRequest;
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatpathingrequest.h"
 #include "game/ai/combat/combatsharedpath.h"
+#include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combattacticalutilities.h"
 
 template CombatTacticalUtilities::FIND_PARTNER_FLAGS CombatFlagsT<__int64>::ConvertFlag<CombatTacticalUtilities::FIND_PARTNER_FLAGS>(__int64, CombatTacticalUtilities::FIND_PARTNER_FLAGS) const;

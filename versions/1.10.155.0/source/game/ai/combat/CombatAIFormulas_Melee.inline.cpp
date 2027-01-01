@@ -15,4 +15,17 @@ class __declspec(dllexport) CombatState;
 #include "bsresource/bsresourcestreamer.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/combatthreatmap.h"
+#ifdef BETAVERSION
+#include "game/ai/aitimer.h"
+#endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<AITimeStamp (CombatState::*)(), &CombatState::GetLastIncapacitatedTimeStamp>;
+#endif

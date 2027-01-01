@@ -1,21 +1,30 @@
+#include <math.h>
 #include "bscore/bsrandom.h"
+#include "bscore/win32/bscoremath_win32.inl"
 #include "bsmain/setting.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/combat/combataiformulas.h"
 #include "game/ai/combat/combatcontroller.h"
 #include "game/ai/combat/combatstate.h"
 #include "game/ai/combat/hitdata.h"
 #include "shared/ai/actorvalueowner.h"
+#include "shared/formcomponents/bgskeywordform.h"
+#include "shared/formcomponents/ikeywordformbase.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"
 #include "shared/formulas/combatformulas.h"
 #include "shared/formulas/combatformulas.local.h"
 #include "shared/misc/xgamesetting.h"
+#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgsentrypoint.h"
+#include "shared/tesforms/character/bgskeyword.h"
+#include "shared/tesforms/gameplay/bgsdefaultobject.h"
 #include "shared/tesforms/objects/bgsexplosion.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesammo.h"
 #include "shared/tesforms/objects/tescombatstyle.h"
+#include "shared/tesforms/objects/tesobject.h"
 #include "shared/tesforms/objects/tesobjectweap.h"
 
 extern SettingT<GameSettingCollection> fCombatExplosionStaggerPowerThreshold;
@@ -39,6 +48,9 @@ extern SettingT<GameSettingCollection> fBloodSplatterCountBase;
 extern SettingT<GameSettingCollection> fBloodSplatterCountDamageBase;
 extern SettingT<GameSettingCollection> fBloodSplatterCountDamageMult;
 extern SettingT<GameSettingCollection> fBloodSplatterCountRandomMargin;
+extern SettingT<GameSettingCollection> iCombatDismemberPartChance;
+extern SettingT<GameSettingCollection> iCombatExplodePartChance;
+extern BGSDefaultObject IgnoreWeapAccBonusInUI;
 extern SettingT<GameSettingCollection> fAIMeleeHandMult;
 extern SettingT<GameSettingCollection> fAIMeleeWeaponMult;
 extern SettingT<GameSettingCollection> fAIRangedWeaponMult;
@@ -747,6 +759,24 @@ float CombatFormulas::CalcExplosionPower(float afExplosionInnerRadius, float afE
     return 0.0f;
 }
 
+float CombatFormulas::CalcExplosionPowerDistance(float afExplosionInnerRadius, float afExplosionOuterRadius, float afPower) {
+    float fresult = 1.0f - afPower;
+    if (fresult < 0.0f)
+        return 0.0f;
+    return BSSqrt(fresult) * (afExplosionOuterRadius - afExplosionInnerRadius) + afExplosionInnerRadius;
+}
+
+float CombatFormulas::CalcExplosionDamageDistance(float afExplosionInnerRadius, float afExplosionOuterRadius,
+    float afBaseExplosionDamage, float afActualDamage) {
+    float fresult = afActualDamage / afBaseExplosionDamage;
+    if (fresult > 1.0f)
+        return 0.0f;
+    float remaining = 1.0f - fresult;
+    if (remaining < 0.0f)
+        return 0.0f;
+    return BSSqrt(remaining) * (afExplosionOuterRadius - afExplosionInnerRadius) + afExplosionInnerRadius;
+}
+
 SettingT<GameSettingCollection> fCombatGrenadeBounceTimeMin("fCombatGrenadeBounceTimeMin", 0.5f);
 SettingT<GameSettingCollection> fCombatGrenadeBounceTimeMax("fCombatGrenadeBounceTimeMax", 5.0f);
 
@@ -858,6 +888,20 @@ ResistanceFactors::ResistanceFactors() {
     fMaxDamageReduction = 0.0f;
 }
 
+void ResistanceFactors::Set(const SettingT<GameSettingCollection> &arDamageFactor, const SettingT<GameSettingCollection> &arDamageBase,
+                            const SettingT<GameSettingCollection> &arResistanceFactor,
+                            const SettingT<GameSettingCollection> &arResistanceBase, const SettingT<GameSettingCollection> &arReductionExp,
+                            const SettingT<GameSettingCollection> &arMinDamageReduction,
+                            const SettingT<GameSettingCollection> &arMaxDamageReduction) {
+    *reinterpret_cast<unsigned int *>(&fDamageFactor) = arDamageFactor.UInt();
+    *reinterpret_cast<unsigned int *>(&fDamageBase) = arDamageBase.UInt();
+    *reinterpret_cast<unsigned int *>(&fResistanceFactor) = arResistanceFactor.UInt();
+    *reinterpret_cast<unsigned int *>(&fResistanceBase) = arResistanceBase.UInt();
+    *reinterpret_cast<unsigned int *>(&fReductionExp) = arReductionExp.UInt();
+    *reinterpret_cast<unsigned int *>(&fMinDamageReduction) = arMinDamageReduction.UInt();
+    *reinterpret_cast<unsigned int *>(&fMaxDamageReduction) = arMaxDamageReduction.UInt();
+}
+
 }  // namespace
 
 SettingT<GameSettingCollection> fShieldBashSkillUseBase("fShieldBashSkillUseBase", 5.0f);
@@ -925,6 +969,40 @@ float CombatFormulas::GetArrowPowerSpeedMult(float afProjectilePower) {
     return (afProjectilePower - fArrowMinPower.Float()) / (1.0f - fArrowMinPower.Float()) * (1.0f - fArrowMinVelocity.Float()) + fArrowMinVelocity.Float();
 }
 
+void CombatFormulas::CheckDismemberOrExplode(Actor *apAttacker, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, int aiExplodeChance,
+    int aiDismemberBonus, int aiExplodeBonus, bool abExplodeChanceAbsolute, float afDismemberExplodeChanceMult, bool &abDismember,
+    bool &abExplode) {
+    abDismember = false;
+    abExplode = false;
+    unsigned int roll = BSRandom::UnsignedInt(-1) % 100;
+    int idismemberChance;
+    if (abExplodeChanceAbsolute)
+        idismemberChance = aiExplodeBonus + aiExplodeChance;
+    else
+        idismemberChance = static_cast<int>((aiExplodeBonus + iCombatExplodePartChance.uValue.i) * (aiExplodeChance * 0.01f));
+    if (static_cast<int>(roll) < idismemberChance * afDismemberExplodeChanceMult) {
+        abExplode = true;
+    } else if (static_cast<int>(roll) < (iCombatDismemberPartChance.uValue.i + aiDismemberBonus) * afDismemberExplodeChanceMult)
+        abDismember = true;
+    if (arWeapon.IsValid() && (abExplode || abDismember)) {
+        WEAPONHITBEHAVIOR mode = arWeapon.QObject()->GetHitBehavior(static_cast<const TESObjectWEAP::InstanceData *>(arWeapon.QInstanceData()));
+        switch (mode) {
+        case WHB_DISMEMBER_ONLY:
+            abExplode = false;
+            abDismember = true;
+            break;
+        case WHB_EXPLODE_ONLY:
+            abExplode = true;
+            abDismember = false;
+            break;
+        case WHB_NO_DISMEMBER_OR_EXPLODE:
+            abExplode = false;
+            abDismember = false;
+            break;
+        }
+    }
+}
+
 SettingT<GameSettingCollection> fVATSChanceVisibilityMultiplier("fVATSChanceVisibilityMultiplier", 1.0f);
 SettingT<GameSettingCollection> fVATSChanceWeaponBaseMultiplier("fVATSChanceWeaponBaseMultiplier", 0.007f);
 SettingT<GameSettingCollection> fVATSChanceBodyPartMultiplier("fVATSChanceBodyPartMultiplier", 0.031f);
@@ -987,6 +1065,34 @@ float CombatFormulas::CalculateActorAccuracyMult(const Actor &arActor) {
     return faccuracyGroupMult;
 }
 
+float CombatFormulas::CalcWeaponRangeDamageMult(Actor *apShooter, const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, float afDistance) {
+    float fpct = 1.0f;
+    float ffixedPct = 0.0f;
+    float fminRange = fpct;
+    if (arWeapon.IsValid()) {
+        if (arWeapon.QInstanceData())
+            ffixedPct = arWeapon.QInstanceData()->fOutOfRangeDamageMult;
+        else
+            ffixedPct = arWeapon.QObject()->QWeaponData().fOutOfRangeDamageMult;
+        float fmaxRange = fpct;
+        if (apShooter)
+            BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_GUN_RANGE_MULT, apShooter, &arWeapon, &fmaxRange);
+        float frangeMult = arWeapon.QObject()->GetMinRange(static_cast<const TESObjectWEAP::InstanceData *>(arWeapon.QInstanceData()));
+        frangeMult *= fmaxRange;
+        float high = arWeapon.QObject()->GetMaxRange(static_cast<const TESObjectWEAP::InstanceData *>(arWeapon.QInstanceData()));
+        high *= fmaxRange;
+        if (afDistance <= frangeMult) {
+            fminRange = fpct;
+        } else if (afDistance >= high) {
+            fminRange = 0.0f;
+        } else if (high == frangeMult)
+            fminRange = fpct;
+        else
+            fminRange = (high - afDistance) / (high - frangeMult);
+    }
+    return (fpct - ffixedPct) * fminRange + ffixedPct;
+}
+
 float CombatFormulas::CalcScopeSteadyActionPointDrain(Actor &arActor, float afDeltaSec) {
     float fdrainMult = 1.0f;
     BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MOD_SCOPE_HOLD_BREATH_AP_DRAIN_MULT, &arActor, &fdrainMult);
@@ -1000,4 +1106,17 @@ float CombatFormulas::GetWeaponDisplayRateOfFire(const TESObjectWEAP &arWeapon, 
     float fshotsPerSec = arWeapon.GetShotsPerSecond(apInstanceData);
     float factor = fDispRoFMult.uValue.f;
     return fshotsPerSec * factor;
+}
+
+float CombatFormulas::GetWeaponDisplayAccuracy(const BGSObjectInstanceT<TESObjectWEAP> &arWeapon, Actor *apActor) {
+    float fchance = CalcWeaponAccuracy(arWeapon, apActor);
+    if (arWeapon.QInstanceData()) {
+        BGSKeywordForm *pkeywords = arWeapon.QInstanceData()->GetKeywordData();
+        if (pkeywords && pkeywords->HasKeyword(static_cast<const BGSKeyword *>(IgnoreWeapAccBonusInUI.QForm()), arWeapon.QInstanceData())) {
+            unsigned char ucIndex = arWeapon.QInstanceData() ? arWeapon.QInstanceData()->cAccuracyBonus : arWeapon.QObject()->QWeaponData().cAccuracyBonus;
+            fchance += ucIndex * -0.01f;
+        }
+    }
+    fchance *= 100.0f;
+    return fchance;
 }

@@ -6,32 +6,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140b37b40
-// nsHUDTypes::ObjectiveData::ObjectiveData   hudtypes.cpp:56
-namespace f4m_140b37b50 {
-extern "C" void BSFixedStringCS_ctor(void* self, void* other);
-extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
-
-struct Cls_140b37b50 {
-    uint8_t unk00[8];
-    bool field_08;
-    bool field_09;
-};
-
-extern "C" Cls_140b37b50* nsHUDTypes_ObjectiveData_ctor(Cls_140b37b50* self, void* other)
-{
-    BSFixedStringCS_ctor(self, static_cast<uint8_t*>(other) + 8);
-    self->field_08 = *static_cast<void**>(other) != HUDCRC32_HDT_OBJECTIVE_ADDED;
-    if (*static_cast<void**>(other) == HUDCRC32_HDT_OBJECTIVE_ADDED &&
-        (static_cast<uint8_t*>(*reinterpret_cast<void**>(static_cast<uint8_t*>(other) + 0x18))[0x20] & 1) > 0) {
-        self->field_09 = true;
-        return self;
-    }
-    self->field_09 = false;
-    return self;
-}
-}   // namespace f4m_140b37b50
-
 // @f4 0x142a843e0
 // `anonymous namespace'::`dynamic initializer for 'strCompleteQuestSound''   hudtypes.cpp:29
 namespace f4m_142a843f0 {

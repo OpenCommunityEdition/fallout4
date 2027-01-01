@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hclSimClothData;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -56,3 +57,12 @@ template int hkArrayBase<hclSimClothData::ParticleData>::getCapacity() const;
 
 template hkArray<hclAction const *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<hclAction const *>::hkArrayBase(hkFinishLoadedObjectFlag);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hclSimClothData::CollidableTransformMap(a0); }
+void EmitCall2(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hclSimClothData::LandscapeCollisionData(a0); }
+void EmitCall3(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hclSimClothData::OverridableSimulationInfo(a0); }
+void EmitCall4(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hclSimClothData::ParticleData(a0); }
+void EmitCall5(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hclSimClothData::TransferMotionData(a0); }
+#pragma inline_depth()

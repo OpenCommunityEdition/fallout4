@@ -1,18 +1,60 @@
 #include <windows.h>
 #include "bsaudio/bsaudiomanager.h"
+#include "bsaudio/bssoundhandle.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bsdevices/bsinputevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
+#include "bsresource/bsresourceentry.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/ai/playercharacter.h"
+#include "game/interface/backgroundscreenmodel.h"
+#include "game/interface/interface3drenderer.h"
 #include "game/interface/menus/loadingmenu.h"
 #include "game/interface/menus/loadingmenu.local.h"
 #include "game/misc/main.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/fileio/tes.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/vatseffectcontrol.h"
 #include "shared/tesforms/gameplay/tesloadscreen.h"
 
+extern SettingT<INISettingCollection> bLoadingModel_PlaySoundLoopDuringAutoSpin;
+extern SettingT<INISettingCollection> uLoadingModel_DelayBeforeSoundLoopEnds;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2DiffuseColorB;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2DiffuseColorG;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2DiffuseColorR;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2DimmerValue;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2SpotFOV;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2X;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2Y;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight2Z;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3DiffuseColorB;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3DiffuseColorG;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3DiffuseColorR;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3DimmerValue;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3SpotFOV;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3X;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3Y;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLight3Z;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightDiffuseColorB;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightDiffuseColorG;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightDiffuseColorR;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightDimmerValue;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightRadius;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightSpotFOV;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightX;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightY;
+extern SettingT<INISettingCollection> fLoadingMenuSceneLightZ;
+namespace UIUtils { void PlayMenuSound(const char *apSoundNameA); }
 extern Main *appMain;
 extern NiPointer<PlayerCharacter> pPlayer;
 extern TES *tes;
@@ -88,8 +130,47 @@ bool LoadingMenu::IsValidLoadScreen(TESLoadScreen *apScreen) const {
     return apScreen->CanDisplay();
 }
 
+void LoadingMenu::InitLighting() {
+    if (!bInitForegroundModel)
+        return;
+    BackgroundScreenModel::QInstance().GetRenderer()->MainScreen_AddSpotLight(NiPoint3(fLoadingMenuSceneLightX.Float(),
+        fLoadingMenuSceneLightY.Float(), fLoadingMenuSceneLightZ.Float()), NiPoint3::ZERO, spModel,
+        fLoadingMenuSceneLightSpotFOV.Float(), NiColor(fLoadingMenuSceneLightDiffuseColorR.Float(),
+        fLoadingMenuSceneLightDiffuseColorG.Float(), fLoadingMenuSceneLightDiffuseColorB.Float()), fLoadingMenuSceneLightRadius.Float(),
+        fLoadingMenuSceneLightDimmerValue.Float(), true);
+    BackgroundScreenModel::QInstance().GetRenderer()->MainScreen_AddSpotLight(NiPoint3(fLoadingMenuSceneLight2X.Float(),
+        fLoadingMenuSceneLight2Y.Float(), fLoadingMenuSceneLight2Z.Float()), NiPoint3::ZERO, spModel,
+        fLoadingMenuSceneLight2SpotFOV.Float(), NiColor(fLoadingMenuSceneLight2DiffuseColorR.Float(),
+        fLoadingMenuSceneLight2DiffuseColorG.Float(), fLoadingMenuSceneLight2DiffuseColorB.Float()),
+        fLoadingMenuSceneLightRadius.Float(), fLoadingMenuSceneLight2DimmerValue.Float(), true);
+    BackgroundScreenModel::QInstance().GetRenderer()->MainScreen_AddSpotLight(NiPoint3(fLoadingMenuSceneLight3X.Float(),
+        fLoadingMenuSceneLight3Y.Float(), fLoadingMenuSceneLight3Z.Float()), NiPoint3::ZERO, spModel,
+        fLoadingMenuSceneLight3SpotFOV.Float(), NiColor(fLoadingMenuSceneLight3DiffuseColorR.Float(),
+        fLoadingMenuSceneLight3DiffuseColorG.Float(), fLoadingMenuSceneLight3DiffuseColorB.Float()),
+        fLoadingMenuSceneLightRadius.Float(), fLoadingMenuSceneLight3DimmerValue.Float(), true);
+}
+
 bool LoadingMenu::ShouldHandleEvent(const InputEvent *apInputEvent) {
     return bInitForegroundModel || bTestingLoadingMenu_S;
+}
+
+void LoadingMenu::ToggleHoloMode() {
+    if (hForegroundModel.operator->()) {
+        unsigned int uicurrstate = hForegroundModel->QCtrl() & 0x70000000;
+        if (uicurrstate == 0x30000000 || uicurrstate == 0x40000000) {
+            HoloMode = !HoloMode;
+            if (HoloMode) {
+                BSTSmartPointer<VatsEffectTarget> spvatsTarget(new VatsEffectTarget(hForegroundModel->QData()));
+                VatsEffectControl::AddTarget(spvatsTarget);
+                VatsEffectControl::SetAlwaysRenderMask(true);
+                UIUtils::PlayMenuSound("UILoadScreenShaderEnter");
+            } else {
+                VatsEffectControl::Disable(true);
+                VatsEffectControl::SetAlwaysRenderMask(false);
+                UIUtils::PlayMenuSound("UILoadScreenShaderExit");
+            }
+        }
+    }
 }
 
 void LoadingMenu::StartTestingLoadingMenu() {
@@ -119,5 +200,24 @@ void LoadingMenu::ReleaseSounds() {
     if (hZoomSoundLoop.IsValid()) {
         hZoomSoundLoop.Stop();
         hZoomSoundLoop.Release(true);
+    }
+}
+
+void LoadingMenu::UpdateSounds(unsigned __int64 aTime, bool aAutoRotating) {
+    bool bResult = hRotationSoundLoop.IsValid();
+    if (bResult) {
+        if ((!aAutoRotating || bLoadingModel_PlaySoundLoopDuringAutoSpin.uValue.b)
+            && aTime - LastRotationTime < static_cast<unsigned int>(uLoadingModel_DelayBeforeSoundLoopEnds.uValue.i))
+            hRotationSoundLoop.Play();
+        else
+            hRotationSoundLoop.Stop();
+    }
+    bResult = hZoomSoundLoop.IsValid();
+    if (bResult) {
+        if (aTime - LastZoomTime < static_cast<unsigned int>(uLoadingModel_DelayBeforeSoundLoopEnds.uValue.i)
+            || aTime - LastPanTime < static_cast<unsigned int>(uLoadingModel_DelayBeforeSoundLoopEnds.uValue.i))
+            hZoomSoundLoop.Play();
+        else
+            hZoomSoundLoop.Stop();
     }
 }

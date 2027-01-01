@@ -5,8 +5,9 @@ namespace BSSkin { class __declspec(dllexport) BoneData; }
 namespace BSSkin { class __declspec(dllexport) Instance; }
 #ifdef BETAVERSION
 class __declspec(dllexport) NiSkinData;
-class __declspec(dllexport) NiSkinPartition;
 class __declspec(dllexport) NiSkinInstance;
+class __declspec(dllexport) NiSkinPartition;
+namespace BSGraphics { class __declspec(dllexport) TriShape; }
 class __declspec(dllexport) BSTriShape;
 #endif
 
@@ -19,6 +20,7 @@ class __declspec(dllexport) BSTriShape;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #ifdef BETAVERSION
+#include "bsgraphics/win32/bsgraphicsrenderer_win32.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niskindata.h"
 #include "gamebryo/corelibs/nimain/niskininstance.h"

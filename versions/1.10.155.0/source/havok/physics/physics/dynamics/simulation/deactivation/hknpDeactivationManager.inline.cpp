@@ -11,6 +11,7 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Range; }
 struct __declspec(dllexport) hknpCollisionCache;
 namespace hkBlockStreamBase { class __declspec(dllexport) Stream; }
 struct __declspec(dllexport) hknpDeactivationState;
+class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hknpGridSpaceSplitter;
 class __declspec(dllexport) hknpSingleCellSpaceSplitter;
 

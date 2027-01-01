@@ -25,58 +25,6 @@ int BGSMusicSilenceTrack_GetTrackTypeS()
 }
 }   // namespace f4m_1404b88d0
 
-// @f4 0x1404b8900
-// BGSMusicSilenceTrack::Load   bgsmusicsilencetrack.cpp:97
-namespace f4m_1404b8910 {
-// Loads a silence music track from its plugin record: each subrecord the base track knows is handed to it, and the
-// FLTV subrecord gives the duration.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class TESFile
-{
-public:
-    uint32_t TESFile_GetTESChunk();            // TESFile::GetTESChunk (src: CommonLibF4 TESFile.h, id 641361)
-    bool TESFile_NextChunk();                // moves to the next subrecord
-    void TESFile_GetChunkData(void* data, uint32_t size);
-};
-
-// src: RTTI (BGSMusicTrack)
-class BGSMusicTrack
-{
-public:
-    bool BGSMusicTrack_IsConditionChunk(uint32_t type);
-    void BGSMusicTrack_LoadConditions(TESFile* file);
-
-    unsigned char unknown000[0x18];
-};
-
-// src: RTTI (BGSMusicSilenceTrack); the field as the record format names it (xEdit: FLTV, Duration).
-class BGSMusicSilenceTrack : public BGSMusicTrack
-{
-public:
-    void BGSMusicSilenceTrack_Load(TESFile* file);
-
-    float duration;
-};
-
-void BGSMusicSilenceTrack::BGSMusicSilenceTrack_Load(TESFile* file)
-{
-    uint32_t type = file->TESFile_GetTESChunk();
-    while (type)
-    {
-        if (BGSMusicTrack_IsConditionChunk(type))
-            BGSMusicTrack_LoadConditions(file);
-        else if (type == 0x56544C46)     // 'FLTV'
-            file->TESFile_GetChunkData(&duration, sizeof(duration));
-        if (!file->TESFile_NextChunk())
-            break;
-        type = file->TESFile_GetTESChunk();
-    }
-}
-}   // namespace f4m_1404b8910
-
 // @f4 0x1404b8990
 // BGSMusicSilenceTrack::DoUpdate   bgsmusicsilencetrack.cpp:49
 namespace f4m_1404b89a0 {
@@ -211,24 +159,6 @@ void BGSMusicSilenceTrack::BGSMusicSilenceTrack_DoPause()
     trackStatus = 2;
 }
 }   // namespace f4m_1404b8a60
-
-// @f4 0x1404b8a80
-// BGSMusicSilenceTrack::DoFinish   bgsmusicsilencetrack.cpp:85
-namespace f4m_1404b8a90 {
-struct Object_1404b8a90
-{
-    void BGSMusicSilenceTrack_DoFinish();
-
-    uint8_t unk00[0x8];
-    uint32_t value; // 0x08
-};
-
-// Sets the field at 0x8 to 4.
-void Object_1404b8a90::BGSMusicSilenceTrack_DoFinish()
-{
-    value = 4;
-}
-}   // namespace f4m_1404b8a90
 
 // @f4 0x1404b8da0
 // BGSMusicSilenceTrack::GetType   bgsmusicsilencetrack.h:66

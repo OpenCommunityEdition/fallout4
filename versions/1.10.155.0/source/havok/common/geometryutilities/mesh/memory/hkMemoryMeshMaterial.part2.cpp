@@ -3,53 +3,6 @@
 #include <xmmintrin.h>
 #include <intrin.h>
 
-// @f4 0x141f599e0
-// hkMemoryMeshMaterial::hkMemoryMeshMaterial   hkmemorymeshmaterial.cpp:32
-namespace f4m_141f599f0 {
-// src: PC_PDB_2019 0x141f599f0 (class layout from the same build; stand-in types are named after the
-// field types, their members after offsets)
-
-class hkFinishLoadedObjectFlag { public: int unk00; };
-
-class hkMeshMaterial
-{
-public:
-    virtual ~hkMeshMaterial();
-
-    uint8_t pad08[0x8];
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr(hkFinishLoadedObjectFlag);
-    ~hkStringPtr();
-
-    uint8_t data[0x8];
-};
-
-class hkMemoryMeshMaterial : public hkMeshMaterial
-{
-public:
-    hkMemoryMeshMaterial(hkFinishLoadedObjectFlag);
-
-    hkStringPtr m_materialName;   // 10
-    uint8_t m_textures[0x18];   // 18 hkArray<hkRefPtr<hkMeshTexture>,hkContainerHeapAllocator>
-    uint8_t m_diffuseColor[0x10];   // 30 hkVector4f
-    uint8_t m_ambientColor[0x10];   // 40 hkVector4f
-    uint8_t m_specularColor[0x10];   // 50 hkVector4f
-    uint8_t m_emissiveColor[0x10];   // 60 hkVector4f
-    unsigned __int64 m_userData;   // 70
-    float m_tesselationFactor;   // 78
-    float m_displacementAmount;   // 7C
-};
-
-hkMemoryMeshMaterial::hkMemoryMeshMaterial(hkFinishLoadedObjectFlag flag)
-    : m_materialName(flag)
-{
-}
-}   // namespace f4m_141f599f0
-
 // @f4 0x141f59a10
 // hkMemoryMeshMaterial::~hkMemoryMeshMaterial   hkmemorymeshmaterial.cpp:36
 #pragma push_macro("HK_FORCE_INLINE")

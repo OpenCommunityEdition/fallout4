@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for bhkRagdollConstraint.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) bhkRagdollConstraint;
 class __declspec(dllexport) hkpRagdollConstraintData;
 #endif
 

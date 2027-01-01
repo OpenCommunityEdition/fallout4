@@ -3,28 +3,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x14055ac90
-// BGSAction::BGSAction   bgsaction.cpp:23
-namespace f4m_14055aca0 {
-uint64_t BGSKeyword_ctor();
-uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
-
-extern unsigned char DAT_142cb1da8[];
-extern uint32_t BGSAction_uiActionCount;
-
-uint64_t BGSAction_ctor(uint64_t arg1)
-{
-    BGSKeyword_ctor();
-    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 6;
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cb1da8);
-    TESForm_SetInitialized(arg1, 1);
-    const uint32_t value5 = BGSAction_uiActionCount;
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value5;
-    BGSAction_uiActionCount = (BGSAction_uiActionCount + 1);
-    return arg1;
-}
-}   // namespace f4m_14055aca0
-
 // @f4 0x14055af30
 // ConcreteFormFactory<BGSAction,6>::Create   tesform.h:210
 namespace f4m_14055af40 {

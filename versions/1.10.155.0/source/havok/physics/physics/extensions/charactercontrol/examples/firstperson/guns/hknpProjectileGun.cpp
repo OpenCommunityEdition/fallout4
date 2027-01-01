@@ -1,4 +1,5 @@
 #include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpfirstpersongun.h"
 #include "havok/physics/physics/extensions/charactercontrol/examples/firstperson/guns/hknpprojectilegun.h"
@@ -44,6 +45,12 @@ void hknpGunProjectile::update(hknpWorld *apHknpWorld, float afValue) {
 }
 
 hknpProjectileGun::hknpProjectileGun(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hknpFirstPersonGun(aFinishLoadedObjectFlag) {}
+
+void hknpProjectileGun::addProjectile(hknpWorld *apHknpWorld, hknpGunProjectile *apHknpGunProjectile) {
+    apHknpGunProjectile->addReference();
+    m_projectiles.pushBack(apHknpGunProjectile);
+    apHknpGunProjectile->addToWorld(apHknpWorld);
+}
 
 void hknpProjectileGun::fireGun(hknpWorld *apHknpWorld, const hkTransformf &arTransformf) {
     if (0.0f >= m_reload) {

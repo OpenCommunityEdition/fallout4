@@ -1,17 +1,27 @@
 #include <xmmintrin.h>
 #include "havok/common/base/math/vector/hkvector4f.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/geometryutilities/mesh/hkmeshtexture.h"
 #include "havok/common/geometryutilities/mesh/hkmeshvertexbuffer.h"
 #include "havok/common/geometryutilities/mesh/memory/hkmemorymeshmaterial.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 extern hkClass hkMemoryMeshVertexBufferClass;
+
+hkMemoryMeshMaterial::hkMemoryMeshMaterial(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) : hkMeshMaterial(aFinishLoadedObjectFlag),
+                                           m_materialName(aFinishLoadedObjectFlag), m_textures(aFinishLoadedObjectFlag) {}
 
 hkResult hkMemoryMeshMaterial::createCompatibleVertexFormat(const hkVertexFormat &arVertexFormat, hkVertexFormat &arVertexFormat2) {
     arVertexFormat2 = arVertexFormat;
     return hkResult(HK_SUCCESS);
+}
+
+hkMeshVertexBuffer *hkMemoryMeshMaterial::createCompatibleVertexBuffer(hkMeshVertexBuffer *apMeshVertexBuffer) {
+    apMeshVertexBuffer->addReference();
+    return apMeshVertexBuffer;
 }
 
 bool hkMemoryMeshMaterial::isCompatible(const hkMeshVertexBuffer *apMeshVertexBuffer) {
@@ -26,9 +36,18 @@ int hkMemoryMeshMaterial::getNumTextures() const {
     return m_textures.getSize();
 }
 
+hkMeshTexture *hkMemoryMeshMaterial::getTexture(int aiValue) const {
+    return m_textures[aiValue];
+}
+
 void hkMemoryMeshMaterial::addTexture(hkMeshTexture *apMeshTexture) {
     int iReserveTextureSlot = reserveTextureSlot(apMeshTexture);
     setTexture(iReserveTextureSlot, apMeshTexture);
+}
+
+void hkMemoryMeshMaterial::setTexture(int aiValue, hkMeshTexture *apMeshTexture) {
+    hkRefPtr<hkMeshTexture> *pRefPtr = &m_textures[0];
+    pRefPtr[aiValue] = apMeshTexture;
 }
 
 void hkMemoryMeshMaterial::getColors(hkVector4f &arVector4f, hkVector4f &arVector4f2, hkVector4f &arVector4f3,

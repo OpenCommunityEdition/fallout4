@@ -8,6 +8,7 @@ namespace Scaleform { namespace GFx { struct __declspec(dllexport) CharPosInfoFl
 namespace Scaleform { namespace GFx { class __declspec(dllexport) MovieImpl; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) CharPosInfo; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_characterdef.h"
 #include "scaleform/gfx/gfx_charposinfo.h"
 #include "scaleform/gfx/gfx_loadprocess.h"
@@ -106,3 +107,15 @@ template void Scaleform::ArrayDataBase<Scaleform::GFx::TimelineDef::Frame, Scale
 template void Scaleform::StringHashLH<unsigned int, 2, Scaleform::String::NoCaseHashFunctor, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::HashsetCachedNodeEntry<Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>, Scaleform::StringLH_HashNode<unsigned int, Scaleform::String::NoCaseHashFunctor>::NodeHashF>>::Set(Scaleform::String const &, unsigned int const &);
 template struct Emit<void (Scaleform::GFx::TimelineSnapshot::SourceTags::*)(Scaleform::GFx::GFxPlaceObjectBase *), &Scaleform::GFx::TimelineSnapshot::SourceTags::Union>;
 template Scaleform::GFx::TimelineSnapshot::SnapshotElement * Scaleform::ListAllocBase<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 50, Scaleform::AllocatorDH<Scaleform::GFx::TimelineSnapshot::SnapshotElement, 2>>::allocate();
+
+#ifndef SF_BUILD_SHIPPING
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(Scaleform::GFx::TimelineIODef *), &Scaleform::GFx::LoadProcess::EnterSpriteDef>;
+template struct Emit<const char * (Scaleform::GFx::LoadProcess::*)() const, &Scaleform::GFx::LoadProcess::GetFileURL>;
+template struct Emit<void (Scaleform::GFx::LoadProcess::*)(), &Scaleform::GFx::LoadProcess::LeaveSpriteDef>;
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::GFx::TimelineSnapshot::SnapshotElement(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::TimelineSnapshot::SourceTags(); }
+#pragma inline_depth()

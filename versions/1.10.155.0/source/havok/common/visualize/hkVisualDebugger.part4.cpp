@@ -562,55 +562,6 @@ void hkVisualDebugger::createRequiredAndDefaultProcessList(hkVisualDebuggerClien
 }
 }   // namespace f4m_1419c5d30
 
-// @f4 0x1419c6750
-// hkVisualDebugger::addContext   hkvisualdebugger.cpp:69
-namespace f4m_1419c6760 {
-typedef void (*Callback2V)(uint64_t, uint64_t);
-extern uint8_t hkContainerHeapAllocator_s_alloc[];
-extern void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
-
-void hkVisualDebugger_addContext(int64_t argument1,int64_t *argument2)
-{
-  ((Callback2V)(*(uint64_t *)(*argument2 + 0x10)))((uint64_t)(argument2), (uint64_t)(argument1));
-  if (*(uint32_t *)(argument1 + 0x38) == (*(uint32_t *)(argument1 + 0x3c) & 0x3fffffff)) {
-    hkArrayUtil_reserveMore((uint64_t)(hkContainerHeapAllocator_s_alloc), (uint64_t)(argument1 + 0x30), (uint64_t)(8));
-  }
-  *(int64_t **)(*(int64_t *)(argument1 + 0x30) + (int64_t)*(int *)(argument1 + 0x38) * 8) = argument2;
-  *(int *)(argument1 + 0x38) = *(int *)(argument1 + 0x38) + 1;
-  return;
-}
-}   // namespace f4m_1419c6760
-
-// @f4 0x1419c6830
-// hkVisualDebugger::addTrackedObjectCallback   hkvisualdebugger.cpp:444
-namespace f4m_1419c6840 {
-class hkClass;
-
-extern "C" {
-extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
-}
-
-class hkVisualDebugger : public hkReferencedObject {
-public:
-    typedef void (*TrackedObjectCallback)(void*, const hkClass*, hkBool, unsigned __int64, void*);
-
-    uint8_t pad10[0x40];
-    hkArray<TrackedObjectCallback> m_trackCallbacks;
-    hkArray<void*> m_trackCallbackHandles;
-
-    void addTrackedObjectCallback(TrackedObjectCallback callback, void* userHandle);
-};
-
-// src: PC_PDB_2019 0x1419c6840
-void hkVisualDebugger::addTrackedObjectCallback(
-    void (*callback)(void*, const hkClass*, hkBool, unsigned __int64, void*),
-    void* userHandle)
-{
-    m_trackCallbacks._pushBack(hkContainerHeapAllocator_s_alloc, callback);
-    m_trackCallbackHandles._pushBack(hkContainerHeapAllocator_s_alloc, userHandle);
-}
-}   // namespace f4m_1419c6840
-
 // @f4 0x1419c68d0
 // hkVisualDebugger::removeTrackedObjectCallback   hkvisualdebugger.cpp:450
 namespace f4m_1419c68e0 {

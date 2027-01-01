@@ -65,8 +65,6 @@
 "?HeapMH_RootMH_dtor@f4m_142039260@@YAXPEAXH@Z": "??1RootMH@HeapMH@Scaleform@@QEAA@XZ",
 "?HeapMH_RootMH_scalar_deleting_destructor@f4m_142039260@@YAPEAXPEAXH@Z": "??_GRootMH@HeapMH@Scaleform@@QEAAPEAXI@Z",
 "?HeapRootMemMH@f4m_14203a890@@3PAEA": "HeapRootMemMH",
-"?LockSafe_Locker_ctor@f4m_142039100@@YAPEA_KPEA_K_K@Z": "??0Locker@LockSafe@Scaleform@@QEAA@PEAV12@@Z",
-"?Lock_Locker_ctor@f4m_1420390e0@@YAPEA_KPEA_K_K@Z": "??0Locker@Lock@Scaleform@@QEAA@PEAV12@@Z",
 "?Release@MemoryHeapMH@Scaleform@f4m_14203a300@@UEAAXXZ": "?Release@MemoryHeapMH@Scaleform@@UEAAXXZ",
 "?Scaleform_HeapMH_GlobalRootMH@f4m_142039290@@3PEADEA": "?GlobalRootMH@HeapMH@Scaleform@@3PEAVRootMH@12@EA",
 "?Scaleform_HeapMH_GlobalRootMH@f4m_142039890@@3PEAUPool_142039890@1@EA": "?GlobalRootMH@HeapMH@Scaleform@@3PEAVRootMH@12@EA",

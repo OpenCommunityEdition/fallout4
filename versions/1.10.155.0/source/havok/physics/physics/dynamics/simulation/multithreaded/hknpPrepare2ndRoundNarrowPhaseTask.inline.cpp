@@ -13,7 +13,15 @@ class __declspec(dllexport) hknpPrepare2ndRoundNarrowPhaseTask;
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpnarrowphasetask.h"
 #include "havok/physics/physics/dynamics/simulation/multithreaded/hknpprepare2ndroundnarrowphasetask.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/physics/internal/dynamics/solver/constraintatom/hknpconstraintatomsolversetup.h"
 #include "havok/source/physics/physics/hknptypes.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template void hkArrayUtil::construct<hknpNarrowPhaseTask::NewPairSubTask>(hknpNarrowPhaseTask::NewPairSubTask *, int, hkTrait::TraitBool<0>);
 template hkResult hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::_reserve(hkMemoryAllocator &, int);
@@ -21,3 +29,4 @@ template hkResult hkArrayBase<hknpCollisionCacheRange>::_reserve(hkMemoryAllocat
 template hknpNarrowPhaseTask::NewPairSubTask * hkArrayBase<hknpNarrowPhaseTask::NewPairSubTask>::expandByUnchecked(int);
 template hkResult hkArray<hknpNarrowPhaseTask::NewPairSubTask, hkContainerHeapAllocator>::reserve(int);
 template hkResult hkArray<hknpCollisionCacheRange, hkContainerHeapAllocator>::reserve(int);
+template struct Emit<int (hknpConstraintAtomSolverSetup::ConstraintStates::*)() const, &hknpConstraintAtomSolverSetup::ConstraintStates::getFirstReactivatedIndex>;

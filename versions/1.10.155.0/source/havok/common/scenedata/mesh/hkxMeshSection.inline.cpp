@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkxMeshSection.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkMeshBoneIndexMapping;
+class __declspec(dllexport) hkxVertexDescription;
 class __declspec(dllexport) hkxVertexBuffer;
 
 #include "havok/common/base/container/array/hkarray.h"

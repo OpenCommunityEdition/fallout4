@@ -4,6 +4,7 @@ class __declspec(dllexport) NiPick;
 class __declspec(dllexport) NiCollisionData;
 class __declspec(dllexport) NiAVObject;
 
+#include <new>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bssystem/bstsmartpointer.h"
@@ -70,3 +71,10 @@ template struct Emit<void (NiPick::Record::*)(const NiPoint3 &), &NiPick::Record
 template void NiTArray<NiPick::Record *, NiTScrapHeapInterface<NiPick::Record *>>::SetSize(unsigned int);
 template BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<NiCollisionTraversals::IFindIntersections, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) NiCollisionGroup::Intersect(); }
+void EmitCall2(void *p, NiAVObject * a0, NiAVObject * a1, int a2, int a3) { ::new (p) NiCollisionGroup::Record(a0, a1, a2, a3); }
+void EmitCall3(void *p, NiAVObject * a0) { ::new (p) NiPick::Record(a0); }
+#pragma inline_depth()

@@ -1,6 +1,8 @@
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bsspring.h"
+#include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/gameplay/bgscamerashot.h"
@@ -15,11 +17,57 @@ SettingT<GameSettingCollection> fCameraShotPitchAdjustDist("fCameraShotPitchAdju
 SettingT<GameSettingCollection> fCameraShotTargetReferencePosSpring("fCameraShotTargetReferencePosSpring", 10.0f);
 SettingT<GameSettingCollection> fCameraShotRotationOffsetSpring("fCameraShotRotationOffsetSpring", 10.0f);
 
+BGSCameraShotContext::BGSCameraShotContext() : pPrevLocationNode(0), pPrevTargetNode(0), eCamUser(BGSCameraShot::CAM_NONE),
+    bResetSprings(true), bReferenceRelative(false), bEnableFOVChange(true) {
+    ResetCamera();
+}
+
 void BGSCameraShotContext::ResetPath() {
     bSynchronizedAnimActive = false;
     fCameraPosPitch = 0.0f;
     fCameraPosYaw = 0.0f;
 }
+
+void BGSCameraShotContext::ResetContext() {
+    LocationSpring.Reset();
+    LocationRadiusSpring.Reset();
+    TargetSpring.Reset();
+    RotationOffsetSpring.Reset();
+    PrevCameraModel = BSFixedString::QEmptyString();
+    bResetSprings = true;
+    pPrevLocationNode = 0;
+    pPrevTargetNode = 0;
+}
+
+namespace {
+
+#ifdef BETAVERSION
+BSFixedString camFlagsTag("iFlags");
+
+BSFixedString camActionTag("eCameraAction");
+
+BSFixedString camLocTag("eLocation");
+
+BSFixedString camTargetTag("eTarget");
+
+BSFixedString camPlayerMultTag("fPlayerTimeMult");
+
+BSFixedString camTargetMultTag("fTargetTimeMult");
+
+BSFixedString camGlobMultTag("fGlobalTimeMult");
+
+BSFixedString camMaxTag("fMaxTime");
+
+BSFixedString camMinTag("fMinTime");
+
+BSFixedString camTargetPctTag("fTargetPercentBetweenActors");
+
+BSFixedString camNearTargDistTag("fNearTargetDistance");
+
+BSFixedString camImageModTag("ImageSpace");
+#endif
+
+}  // namespace
 
 BGSCameraShot::~BGSCameraShot() {
     rContext.ResetCamera();

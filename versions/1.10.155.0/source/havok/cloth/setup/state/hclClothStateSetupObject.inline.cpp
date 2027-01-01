@@ -1,10 +1,12 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclClothStateSetupObject.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hclClothState;
+struct __declspec(dllexport) hclBufferUsage;
 
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/source/cloth/cloth/buffer/usage/hclbufferusage.h"
 #include "havok/source/cloth/cloth/state/hclclothstate.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 

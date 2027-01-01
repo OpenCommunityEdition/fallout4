@@ -65,7 +65,6 @@ struct __declspec(dllexport) BSNavmeshTriHandle;
 #ifdef BETAVERSION
 #include "bscore/bstsmallarray.h"
 #include "game/ai/aitimer.h"
-#include "game/ai/combat/combatdebugmanager.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #endif
 
@@ -214,6 +213,8 @@ template void BSTArray<CombatPathingLocationWeightedGoal, BSTArrayHeapAllocator>
 template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::Create() const;
 template CombatObjectBase * BSTDerivedCreator<CombatPathingSearchArea, CombatObjectBase>::Create() const;
 template CombatNavmeshSearch * CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CreateNavmeshSearch();
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
+template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 template void BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::Destroy(CombatObjectBase const *) const;
 template void BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
 template void BSTDerivedCreator<CombatPathingRequestMultiGoal, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
@@ -290,6 +291,7 @@ template BSTTuple<AITimeStamp, NiPointer<CombatPathingDebugData>>::BSTTuple(AITi
 template CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CombatNavmeshSearchT(CombatPathBuilder *, BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT(CombatPathBuilder *, BSTSmartPointer<CombatPathingRequest, ::BSTSmartPointerIntrusiveRefCount> const &);
 template NiPointer<CombatPathingDebugData>::NiPointer(NiPointer<CombatPathingDebugData> const &);
+template BSScrapArray<NiPointer<CombatPathingDebugData>>::~BSScrapArray();
 template BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>::~BSTArray();
 template BSTTuple<unsigned char, unsigned char> & BSTTuple<unsigned char, unsigned char>::operator=(BSTTuple<unsigned char, unsigned char> &&);
 template BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> & BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>::operator=(BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> &&);
@@ -314,10 +316,9 @@ template void BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>
 template CombatObjectBase * BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::Create() const;
 template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestAdapter, BSPathingRequest>::Create() const;
 template BSPathingRequest * BSTDerivedCreator<CombatPathingRequestStandard, BSPathingRequest>::Create() const;
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard>>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
-template AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> * CombatNavmeshSearchT<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::CreateNode(AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> const *, CombatNavmeshSearchNode const &, BSFastNavmeshEdgeHandle const &);
 template void BSTArray<NiPointer<CombatPathingDebugData>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 template CombatPathingDebugData::PathData *& BSTArray<CombatPathingDebugData::PathData *, BSTArrayHeapAllocator>::GetLast();
+template CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<CombatPathingGoalPolicyMultiGoal, CombatPathingSearchPolicyStandard>::Search();
 template void BSTTuple<unsigned char, unsigned char>::Set(BSTTuple<unsigned char, unsigned char> &&);
 template void BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>>::Set(BSTTuple<BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>, BSTTuple<unsigned char, unsigned char>> &&);
 template void BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation>::Set(BSTTuple<BSNavmeshTriLocation, BSNavmeshTriLocation> &&);

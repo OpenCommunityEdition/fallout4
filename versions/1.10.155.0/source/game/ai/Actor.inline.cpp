@@ -20,6 +20,7 @@ namespace AnimationSystemUtils { struct __declspec(dllexport) GetMotionStateFunc
 namespace InventoryInterface { class __declspec(dllexport) Handle; }
 class __declspec(dllexport) IPostAnimationChannelUpdateFunctor;
 struct __declspec(dllexport) IdleResultMovementData;
+struct __declspec(dllexport) MovementHandlerOutputDataSmallDelta;
 struct __declspec(dllexport) MovementTweenerOutputData;
 namespace PerkValueEvents { struct __declspec(dllexport) PerkValueChangedEvent; }
 class __declspec(dllexport) Perks;
@@ -157,6 +158,7 @@ class __declspec(dllexport) IMovementDirectControl;
 class __declspec(dllexport) IMovementPlannerDirectControl;
 #endif
 
+#include <new>
 #include <xmmintrin.h>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bsanimationgraphchannel.h"
@@ -217,15 +219,19 @@ class __declspec(dllexport) IMovementPlannerDirectControl;
 #include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/bstpathingsmartpointermap.h"
 #include "bspathfinding/idleselectionmovementdata.h"
+#include "bspathfinding/imovementmotiondrivencontrol.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/imovementquerydeltas.h"
+#include "bspathfinding/imovementquerypathingstate.h"
 #include "bspathfinding/imovementquerystate.h"
 #include "bspathfinding/imovementquerytweener.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/imovementsettweener.h"
 #include "bspathfinding/imovementstate.h"
 #include "bspathfinding/imovementstaticavoider.h"
+#include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementdefines.h"
+#include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementmessage.h"
 #include "bspathfinding/movementmessageactivatedoor.h"
 #include "bspathfinding/movementmessageanimationgraphcontrol.h"
@@ -546,6 +552,7 @@ template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils:
 template void IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::UpdateRagdollConstraintStateFunctor>(RagdollSystemUtils::UpdateRagdollConstraintStateFunctor &);
 template void BSAnimationGraphManager::ForEachAnimationGraph<RagdollSystemUtils::UpdateRagdollConstraints>(RagdollSystemUtils::UpdateRagdollConstraints &);
 template void IAnimationGraphManagerHolder::ForEachAnimationGraph<RagdollSystemUtils::UpdateRagdollConstraints>(RagdollSystemUtils::UpdateRagdollConstraints &);
+template void TESObjectREFR::ForEachEquippedItem<ActorUtils::ArmorRatingVisitor>(ActorUtils::ArmorRatingVisitor &) const;
 template void TESObjectREFR::ForEachEquippedItem<CalcEquippedWeightFunctor>(CalcEquippedWeightFunctor &) const;
 template void TESObjectREFR::ForEachEquippedItem<GetClothingValueVisitor>(GetClothingValueVisitor &) const;
 template void TESDataHandler::ForEachFormOfType<FindNPCActorInFactionFunctor>(ENUM_FORM_ID, FindNPCActorInFactionFunctor &);
@@ -561,6 +568,14 @@ template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTFreeL
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, IBSTCreator<BSPathingRequest> const *, 64, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage>>, 64>>::GetAt<IBSTCreator<BSPathingRequest> const *>(BSTScatterTableEntry<unsigned int, IBSTCreator<BSPathingRequest> const *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, IBSTCreator<BSPathingRequest> const *&) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>>(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount> &) const;
 template unsigned int CombatEventUtilities::GetEventID<CombatAnimationEvent const>();
+template IMovementQueryTweenerState * MovementControllerAI::GetInterface<IMovementQueryTweenerState>();
+template IMovementSetWarp * MovementControllerAI::GetInterface<IMovementSetWarp>();
+template IMovementDeltaStore * MovementControllerAI::GetInterface<IMovementDeltaStore>();
+template IMovementMotionDrivenControl * MovementControllerAI::GetInterface<IMovementMotionDrivenControl>();
+template IMovementQueryDeltas * MovementControllerAI::GetInterface<IMovementQueryDeltas>();
+template IMovementQueryPathingState * MovementControllerAI::GetInterface<IMovementQueryPathingState>();
+template IMovementSelectIdle * MovementControllerAI::GetInterface<IMovementSelectIdle>();
+template IMovementSetTweener * MovementControllerAI::GetInterface<IMovementSetTweener>();
 template bool CombatEventSource::IsEventRegistered<CombatAnimationEvent const>() const;
 template bool CombatEventSource::IsEventRegistered<CombatNonSupportContactEvent const>() const;
 template bool CombatEventSource::IsEventRegistered<CombatPathStartedEvent const>() const;
@@ -771,6 +786,7 @@ template BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNot
 template BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<AnimationSpeedContour, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
 template BSTSmartPointer<MovementControllerNPC, ::BSTSmartPointerIntrusiveRefCount>::BSTSmartPointer();
+template BSTStaticFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType, 16>::BSTStaticFreeList();
 template BSTValueEvent<COMMAND_TYPE>::BSTValueEvent(COMMAND_TYPE const &);
 template BSTValueEvent<COMMAND_TYPE>::BSTValueEvent();
 template CombatQueuedEventT<CombatAnimationEvent>::CombatQueuedEventT(CombatAnimationEvent const &);
@@ -1110,7 +1126,6 @@ template unsigned int BSTArray<BSTEventSink<bhkCharacterStateChangeEvent> *, BST
 template unsigned int BSTArray<SpellItem *, BSTSmallArrayHeapAllocator<8>>::AddUninitialized();
 template unsigned int BSTArray<TESPackage *, BSScrapArrayAllocator>::AddUninitialized();
 template unsigned int BSTArray<BGSObjectInstance, BSScrapArrayAllocator>::AddUninitialized();
-template bool BSTFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>::Allocate(BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *&);
 template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template BSTScatterTableEntry<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage> * StaticAllocator<BSTScatterTableEntry<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage>, 16>::Allocate(unsigned int) const;
 template BSTObjectArena<BGSBodyPartDefs::LIMB_ENUM, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<BGSBodyPartDefs::LIMB_ENUM, BSTObjectArenaScrapAlignAlloc<16>, 32>::Begin() const;
@@ -1212,6 +1227,7 @@ template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<IHandlerFunctor<Act
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage>>, 16>>::HashToIndex(unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
+template void BSTFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>::Init(unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *);
 template void BSTSingletonSDM<DefaultMessageMap, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<DefaultMessageMap, BSTSingletonSDMOpStaticBuffer<DefaultMessageMap>>>::InitSDM();
 template bool BSTArray<Actor *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
@@ -1221,6 +1237,7 @@ template bool BSTArray<BGSObjectInstance, BSScrapArrayAllocator>::InitialReserve
 template bool BSTArray<TESBoundObject *, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTStaticHashMapBase<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, 16, ::BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage>>, 16>>::InitializeTable(BSTScatterTableEntry<unsigned int, BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *, ::BSTScatterTableDefaultKVStorage> *);
 template void BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<bool (*)(ACTOR_STANCE), &IsCoverStance>;
 template bool BSTOptional<COMMAND_TYPE>::IsEqualValue(COMMAND_TYPE const &) const;
 template void BSTSingletonSDM<DefaultMessageMap, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<DefaultMessageMap, BSTSingletonSDMOpStaticBuffer<DefaultMessageMap>>>::KillSDM();
@@ -1455,9 +1472,19 @@ template void ProcessLists::ForHighProcessArray<ClearActorCachedFightReactionFun
 template void ProcessLists::ForHighProcessArray<FindActorsToRespondToCrimeinHighListVisitor>(FindActorsToRespondToCrimeinHighListVisitor &) const;
 template void ProcessLists::ForHighProcessArray<FindHorsetoRideFunctor>(FindHorsetoRideFunctor &) const;
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>>(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, ::DoNothingUnhandledPolicy>, ::BSTSmartPointerIntrusiveRefCount> &) const;
+template IMovementDirectControl * MovementControllerAI::GetInterface<IMovementDirectControl>();
+template IMovementPlannerDirectControl * MovementControllerAI::GetInterface<IMovementPlannerDirectControl>();
 template void BGSInventoryItem::Unequip<UnequipObjectFunctor>(UnequipObjectFunctor &);
 template BSTScatterTableBase<BSTScatterTableTraits<bhkNPCollisionObject *, DamageImpactData *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject *, DamageImpactData *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<bhkNPCollisionObject *, DamageImpactData *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<bhkNPCollisionObject *, DamageImpactData *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template bool BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, ::BSTSmartPointerIntrusiveRefCount>::operator!() const;
+template bool BSTFreeList<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType>::Allocate(BSTFreeListElem<ActorMovementMessageMap<16>::RawMessageHandlerWrapperType> *&);
 template void BSTObjectArena<NiAVObject *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTObjectArena<BGSBodyPartDefs::LIMB_ENUM, BSTObjectArenaScrapAlignAlloc<16>, 32>::ClearFront(bool);
+template struct Emit<bool (TESActorBaseData::*)(), &TESActorBaseData::GetEssential>;
+template struct Emit<bool (TESActorBaseData::*)(), &TESActorBaseData::GetProtected>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, TESBoundObject * a0, unsigned int a1) { ::new (p) BGSInventoryList::IsQuestObjectFunctor(a0, a1); }
+#pragma inline_depth()

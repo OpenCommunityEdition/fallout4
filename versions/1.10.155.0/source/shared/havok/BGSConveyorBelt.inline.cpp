@@ -131,3 +131,9 @@ template void hkRefPtr<hknpLinearSurfaceVelocity>::setAndDontIncrementRefCount(h
 template hknpLinearSurfaceVelocity * hkRefPtr<hknpLinearSurfaceVelocity>::val() const;
 template hknpMaterialLibrary * hkRefPtr<hknpMaterialLibrary>::val() const;
 template unsigned short hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+template struct Emit<hknpMaterialLibrary * (hknpWorld::*)(), &hknpWorld::accessMaterialLibrary>;
+template struct Emit<void (hknpWorld::*)(int) const, &hknpWorld::checkNotInSimulation>;
+template struct Emit<const hknpMaterialLibrary * (hknpWorld::*)() const, &hknpWorld::getMaterialLibrary>;
+#endif

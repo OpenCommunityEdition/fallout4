@@ -151,24 +151,6 @@ void TESObjectDOOR::ClearData()
 }
 }   // namespace f4m_14033b140
 
-// @f4 0x14033b710
-// TESObjectDOOR::InitItemImpl   tesobjectdoor.cpp:239
-namespace f4m_14033b720 {
-extern __declspec(thread) int etMemContextS;
-struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
-struct Form_FUN_14033b720;
-struct LinkFunctor_FUN_14033b720 { Form_FUN_14033b720* owner;unsigned* id; };
-struct Container_FUN_1403409f0 { void BSTArray_ConditionalRemove(LinkFunctor_FUN_14033b720*,bool); };
-void TESForm_AddCompileIndex(unsigned&,void*);void* BGSAudio_GetSoundDescriptor(unsigned);
-struct Form_FUN_14033b720 { char first[16];unsigned flags;char rest[0x104];void* sound1;void* sound2;void* sound3;void* p130;Container_FUN_1403409f0 links;
- bool IsDeleted()const{return(flags>>3)&1;}void* TESForm_GetFile(int);void TESForm_SetInitialized(bool);void TESObjectDOOR_InitItemImpl(); };
-void Form_FUN_14033b720::TESObjectDOOR_InitItemImpl(){Context context(0x62);if(!IsDeleted()){unsigned id=0;LinkFunctor_FUN_14033b720 linker={this,&id};links.BSTArray_ConditionalRemove(&linker,true);
- id=(unsigned)(size_t)sound1;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound1=BGSAudio_GetSoundDescriptor(id);}
- id=(unsigned)(size_t)sound2;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound2=BGSAudio_GetSoundDescriptor(id);}
- id=(unsigned)(size_t)sound3;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));sound3=BGSAudio_GetSoundDescriptor(id);}
- TESForm_SetInitialized(true);}}
-}   // namespace f4m_14033b720
-
 // @f4 0x14033d310
 // TESObjectDOOR::HandleOpenFinish   tesobjectdoor.cpp:1353
 namespace f4m_14033d320 {

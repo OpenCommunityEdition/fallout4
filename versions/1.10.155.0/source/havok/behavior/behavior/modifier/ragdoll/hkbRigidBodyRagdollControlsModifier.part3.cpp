@@ -163,66 +163,6 @@ void hkbRigidBodyRagdollControlsModifier_dtor(Object* apArg1)
 }
 }   // namespace f4m_141ef23a0
 
-// @f4 0x141ef2410
-// hkbRigidBodyRagdollControlsModifier::collectBindables   hkbrigidbodyragdollcontrolsmodifier.cpp:66
-namespace f4m_141ef2420 {
-struct Object;
-struct Object2;
-struct Object3;
-
-struct Object
-{
-    virtual void vf0(void*);
-};
-
-struct Object2
-{
-    uint8_t pad0[0xa0];
-    Object3* ma0; // +0xa0
-};
-
-struct Object3
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4(Object*);
-};
-
-
-void hkbRigidBodyRagdollControlsModifier_collectBindables(Object2* apArg1, Object* apArg2)
-{
-    apArg2->vf0(apArg1);
-    if (apArg1->ma0 != 0)
-    {
-        apArg1->ma0->vf4(apArg2);
-    }
-}
-}   // namespace f4m_141ef2420
-
-// @f4 0x141ef2460
-// hkbRigidBodyRagdollControlsModifier::cloneNode   hkbrigidbodyragdollcontrolsmodifier.cpp:78
-namespace f4m_141ef2470 {
-typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-extern void hkbRigidBodyRagdollControlsModifier_ctor(uint64_t, uint64_t);
-
-void hkbRigidBodyRagdollControlsModifier_cloneNode(uint64_t argument1)
-{
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xb0));
-  if (value1 == 0) {
-    return;
-  }
-  hkbRigidBodyRagdollControlsModifier_ctor((uint64_t)(value1), (uint64_t)(argument1));
-  return;
-}
-}   // namespace f4m_141ef2470
-
 // @f4 0x141ef24c0
 // hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier   hkbrigidbodyragdollcontrolsmodifier.cpp:49
 namespace f4m_141ef24d0 {

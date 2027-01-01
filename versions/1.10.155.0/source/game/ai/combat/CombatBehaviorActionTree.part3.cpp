@@ -83,55 +83,6 @@ int GetWeaponType_f(char* owner)
 }
 }   // namespace f4m_1410d99e0
 
-// @f4 0x1410dd7b0
-// CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,CombatBehaviorContextBase> >::CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext,   combatblackboard.inl:580
-namespace f4m_1410dd7c0 {
-// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
-class LayoutField {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Construct(void* part);  // 03 (reasoned name)
-
-    char unk08[8];
-    uint32_t offset;  // 10
-};
-
-// src: reasoned name. A data layout: its fields and the size of the block they describe.
-struct DataLayout {
-    LayoutField** fields;  // 00
-    uint32_t capacity;     // 08
-    char unk0C[4];
-    uint32_t count;        // 10
-    char unk14[4];
-    uint32_t size;         // 18
-};
-
-// src: reasoned name. An object whose data block at +0x18 is described by a layout.
-struct LayoutData18 {
-    char unk00[0x18];
-    char block[1];  // 18
-};
-
-DataLayout* BSTSingletonImplicit_QInstance();  // the layout of the block
-
-// src: reasoned name (one instance of a template). Clears the block and lets every field of the layout construct
-// its part; returns the object.
-LayoutData18* CombatStaticBlackboard_ctor(LayoutData18* object)
-{
-    DataLayout* layout = BSTSingletonImplicit_QInstance();
-    if (layout->count) {
-        memset(object->block, 0, layout->size);
-        for (uint32_t i = 0; i < layout->count; ++i) {
-            LayoutField* field = layout->fields[i];
-            field->Construct(reinterpret_cast<char*>(object) + field->offset);
-        }
-    }
-    return object;
-}
-}   // namespace f4m_1410dd7c0
-
 // @f4 0x142abc7f0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142abc800 {

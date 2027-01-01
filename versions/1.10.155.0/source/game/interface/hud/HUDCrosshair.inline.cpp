@@ -3,6 +3,7 @@
 class __declspec(dllexport) HUDCrosshair;
 class __declspec(dllexport) PlayerCharacter;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -25,6 +26,7 @@ class __declspec(dllexport) PlayerCharacter;
 #include "game/ai/playercharacter.h"
 #include "game/interface/hud/hudcrosshair.h"
 #include "game/interface/hud/hudevents.h"
+#include "scaleform/gfx/gfx_player.h"
 #include "scaleform/render/render_types2d.h"
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDCrosshair::FXCrosshairBase *>(HUDCrosshair::FXCrosshairBase *);
@@ -138,3 +140,9 @@ template float Scaleform::Render::Rect<float>::Y1() const;
 template float Scaleform::Render::Rect<float>::Y2() const;
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *> BSTArray<BSTEventSink<BSTValueRequestEvent<HUDRolloverIsCrime>> *, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const Scaleform::GFx::Value & a0) { ::new (p) HUDCrosshair::FXCrosshairBase(a0); }
+void EmitCall2(void *p, const Scaleform::GFx::Value & a0) { ::new (p) HUDCrosshair::FXCrosshairBase::FXCrosshairTicks(a0); }
+#pragma inline_depth()

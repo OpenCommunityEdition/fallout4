@@ -119,77 +119,6 @@ ClothBuffers* hclSimClothInstance_createCurrentPositionsPlug(ClothSource* src)
 }
 }   // namespace f4m_141dda810
 
-// @f4 0x141dda990
-// hclSimClothInstance::addAction   hclsimclothinstance.cpp:216
-namespace f4m_141dda9a0 {
-struct ArrayAllocator;
-struct ReferencedObject;
-
-struct ReferencedObject
-{
-    void* vtable;
-
-    union ReferenceState
-    {
-        long word;
-        struct
-        {
-            uint32_t references : 16;
-            uint32_t ownership : 16;
-        };
-    } state;
-
-    void AddReference()
-    {
-        if (state.ownership == 0)
-            return;
-
-        long expected;
-        long desired;
-        do
-        {
-            expected = state.word;
-            desired = (expected & ~0xffff) | ((expected + 1) & 0xffff);
-        } while (_InterlockedCompareExchange(&state.word, desired, expected) != expected);
-    }
-};
-struct ObjectArray;
-extern ArrayAllocator hkContainerHeapAllocator_s_alloc;
-void hkArrayUtil_reserveMore(ArrayAllocator* allocator, ObjectArray* array, int32_t elementSize);
-
-struct ObjectArray
-{
-    ReferencedObject** entries;
-    int32_t count;
-    int32_t capacityAndFlags;
-
-    void Append(ReferencedObject* object)
-    {
-        if (count == (capacityAndFlags & 0x3fffffff))
-        {
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, this, sizeof(ReferencedObject*));
-        }
-        entries[count] = object;
-        ++count;
-    }
-};
-
-struct Container
-{
-    uint8_t reserved[0x110];
-    ObjectArray objects;
-
-    void hclSimClothInstance_addAction(ReferencedObject* object);
-};
-
-// Takes a reference to the object and appends it to the container's object array.
-void Container::hclSimClothInstance_addAction(ReferencedObject* object)
-{
-    object->AddReference();
-    objects.Append(object);
-}
-}   // namespace f4m_141dda9a0
-
 // @f4 0x141ddaac0
 // hclSimClothInstance::updateParticlesAabb   hclsimclothinstance.cpp:463
 namespace f4m_141ddaad0 {
@@ -420,59 +349,6 @@ bool Controller::hclSimClothInstance_isPinchDetectionRequired()
     return count > 1;
 }
 }   // namespace f4m_141ddb240
-
-// @f4 0x141ddb470
-// hclSimClothInstance::removeLandscapeCollision   hclsimclothinstance.cpp:350
-namespace f4m_141ddb480 {
-struct SpinLockedResource_141ddb480 {
-    virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
-    virtual void unk18();
-};
-
-struct SpinGuardedBlock_141ddb480 {
-    uint8_t unk00[0x08];
-    union {
-        uint32_t lockWord;
-        struct {
-            uint16_t lockCount;
-            uint16_t waiterCount;
-        };
-    };
-};
-
-struct ResourceOwner_141ddb480 {
-    uint8_t unk00[0xf0];
-    SpinGuardedBlock_141ddb480* guard;
-    void* slotF8;
-    void* slot100;
-};
-
-void hclSimClothInstance_enableCollisionAabbsUpdate(ResourceOwner_141ddb480* owner, uint32_t mode);
-
-void hclSimClothInstance_removeLandscapeCollision(ResourceOwner_141ddb480* owner)
-{
-    SpinGuardedBlock_141ddb480* guard = owner->guard;
-    if (guard->waiterCount != 0) {
-        uint32_t observed;
-        uint32_t desired;
-        do {
-            observed = guard->lockWord;
-            desired = (observed - 1) ^ observed;
-            desired = (desired & 0xffff) ^ observed;
-        } while (_InterlockedCompareExchange((long*)&guard->lockWord, desired, observed) != observed);
-        if ((uint16_t)desired == 0) {
-            ((SpinLockedResource_141ddb480*)guard)->unk18();
-        }
-    }
-
-    owner->guard = nullptr;
-    owner->slotF8 = nullptr;
-    owner->slot100 = nullptr;
-    hclSimClothInstance_enableCollisionAabbsUpdate(owner, 0);
-}
-}   // namespace f4m_141ddb480
 
 // @f4 0x141ddb850
 // hclCollidable::~hclCollidable   hclcollidable.inl:26

@@ -2157,54 +2157,6 @@ void Actor_SetCachedActorValueDirty(uint64_t arg1, uint64_t arg2)
 }
 }   // namespace f4m_140df9000
 
-// @f4 0x140df9690
-// DragonSoulGained::`anonymous namespace'::QEventSource   actor_actorvalueowner.cpp:69
-namespace f4m_140df96a0 {
-extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
-extern void BSTArrayBase_ctor(BSTArrayBase* base);
-extern "C" int atexit_f(void (*function)());
-
-// BSSpinLock as the event source declares it: both words are shared between threads.  src: modding community
-struct EventSourceSpinLock {
-    EventSourceSpinLock() : owningThread(0), lockCount(0) {}
-    volatile uint32_t owningThread;
-    volatile uint32_t lockCount;
-};
-
-// BSTArray<BSTEventSink<Event>*>: heap allocator, then the element count.  src: modding community
-struct EventSinkArray {
-    EventSinkArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-// BSTEventSource<Event> (0x58 bytes); one copy of the template per event type.  src: modding community (layout)
-class BSTEventSource_140df96a0 {
-public:
-    BSTEventSource_140df96a0() : notifying(false) {}
-    EventSourceSpinLock lock;
-    EventSinkArray sinks;
-    EventSinkArray pendingRegisters;
-    EventSinkArray pendingUnregisters;
-    bool notifying;
-};
-
-extern uint32_t DAT_145ac6ff8;
-extern BSTEventSource_140df96a0 evtSource_f;
-void QEventSource_2_destroy_evtSource();
-
-// src: reasoned name (function-local static BSTEventSource<Event> singleton: guarded construction, atexit destructor)
-BSTEventSource_140df96a0* GetEventSource_140df96a0()
-{
-    if (!(DAT_145ac6ff8 & 1)) {
-        DAT_145ac6ff8 |= 1;
-        evtSource_f.BSTEventSource_140df96a0::BSTEventSource_140df96a0();
-        atexit_f(QEventSource_2_destroy_evtSource);
-    }
-    return &evtSource_f;
-}
-}   // namespace f4m_140df96a0
-
 // @f4 0x140df9760
 // `anonymous namespace'::SetCachedValueFlag   actor_actorvalueowner.cpp:348
 namespace f4m_140df9770 {
@@ -4472,58 +4424,6 @@ void BGSBodyPartData_ForEachPart(BodyPartData* self, CrippledVisitor* visitor)
 }
 }   // namespace f4m_140dfb920
 
-// @f4 0x140dfbbb0
-// BSTEventSource<DragonSoulGained::Event>::~BSTEventSource<DragonSoulGained::Event>
-namespace f4m_140dfbbc0 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_140dfbbc0
-
 // @f4 0x140dfbca0
 // HoldWardSpellsActiveEffectVisitor::operator()   actor_actorvalueowner.cpp:1806
 namespace f4m_140dfbcb0 {
@@ -4804,38 +4704,3 @@ void InitIdentityMatrix_142aa6a10()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142aa6a10
-
-// @f4 0x142bde8a0
-// `DragonSoulGained::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''
-namespace f4m_142bde8b0 {
-struct ElementArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArray_DestructItems(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-extern ElementArray DAT_145ac6fd8;
-extern ElementArray DAT_145ac6fc0;
-extern ElementArray DAT_145ac6fa8;
-
-// Releases the elements and storage of an array, then runs its member destructors.
-inline void DestroyArray(ElementArray* array) {
-    if (array->allocator.data) {
-        BSTArray_DestructItems(&array->allocator, 0, array->base.size);
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-// Exit-time teardown of three static arrays.
-void QEventSource_2_destroy_evtSource() {
-    DestroyArray(&DAT_145ac6fd8);
-    DestroyArray(&DAT_145ac6fc0);
-    DestroyArray(&DAT_145ac6fa8);
-}
-}   // namespace f4m_142bde8b0

@@ -35,6 +35,13 @@ class __declspec(dllexport) TESActorBaseData;
 #include "shared/tesforms/gameplay/bgslistform.h"
 #include "shared/tesforms/objects/bgsoutfit.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESClass)(const TESClass *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESClass>;
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_BGSListForm)(const BGSListForm *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<BGSListForm>;
 BSScript::Variable (*pBSScript_Internal_CreateVarFromValue_TESRace)(const TESRace *, BSScript::IVirtualMachine &) = &BSScript::Internal::CreateVarFromValue<TESRace>;
@@ -97,3 +104,8 @@ template BSScript::TypeInfo BSScript::TypeTraits<BGSListForm const *>::QTypeInfo
 template BSScript::TypeInfo BSScript::TypeTraits<TESClass const *>::QTypeInfo(BSScript::IVirtualMachine &);
 template bool BSScript::TypeTraits<TESNPC *>::TypeMatches(BSScript::Variable const &, BSScript::IVirtualMachine &);
 template TESNPC * BSScript::SelfTraits<TESNPC>::TypeToPointer(TESNPC *&);
+
+#ifdef BETAVERSION
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetInvulnerable>;
+template struct Emit<void (TESActorBaseData::*)(bool), &TESActorBaseData::SetProtected>;
+#endif

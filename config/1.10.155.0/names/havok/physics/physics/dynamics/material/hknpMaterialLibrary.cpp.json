@@ -43,7 +43,6 @@
 "?hkString_memCmp@f4m_1414b2250@@YAHPEBX0H@Z": "?memCmp@hkString@@YAHPEBX0H@Z",
 "?removeEntry@hknpMaterialLibrary@f4m_1414b1750@@QEAAXUhknpMaterialId@2@@Z": "?removeEntry@hknpMaterialLibrary@@QEAAXUhknpMaterialId@@@Z",
 "?synchronizeFlags@hknpMaterial@f4m_1414b1450@@QEAAXXZ": "?synchronizeFlags@hknpMaterial@@QEAAXXZ",
-"?target_1414b1c30@f4m_1414b1c30@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhknpMaterialLibrary@@UEAAPEAXI@Z",
 "hkContainerHeapAllocator_s_alloc": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
 "hkFreeListArray_grow": "?grow@?$hkFreeListArray@VhknpMaterial@@UhknpMaterialId@@$07UFreeListArrayOperations@1@@@QEAAXH@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",

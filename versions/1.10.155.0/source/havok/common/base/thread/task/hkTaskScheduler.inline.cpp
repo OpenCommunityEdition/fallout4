@@ -75,6 +75,8 @@ template int hkArrayBase<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDisc
 template int hkArrayBase<hkTaskGraph::Dependency>::getSize() const;
 template int hkArrayBase<hkTaskScheduler::TaskDepth>::getSize() const;
 template int hkArrayBase<hkTaskScheduler::TaskInfo>::getSize() const;
+template struct Emit<bool (*)(const hkTaskScheduler::TaskDepth &, const hkTaskScheduler::TaskDepth &), &hkTaskScheduler::TaskDepth::lessBreadthFirst>;
+template struct Emit<bool (*)(const hkTaskScheduler::TaskDepth &, const hkTaskScheduler::TaskDepth &), &hkTaskScheduler::TaskDepth::lessDepthFirst>;
 template void hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::pushBack(hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant> const &);
 template hkResult hkArray<hkHandle<unsigned short, 65535, hkTaskGraph::TaskIdDiscriminant>, hkContainerHeapAllocator>::reserve(int);
 template struct Emit<void (hkTaskScheduler::TaskInfo::*)(const hkTaskGraph::TaskInfo &), &hkTaskScheduler::TaskInfo::set>;

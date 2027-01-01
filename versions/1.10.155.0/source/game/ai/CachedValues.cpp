@@ -69,6 +69,10 @@ float CachedValues::GetCachedActorValue(const ActorValueInfo &arInfo) {
     return 0.0f;
 }
 
+bool CachedValues::IsActorValueDirty(const ActorValueInfo &arInfo) const {
+    return arInfo.QFullCacheIndex() >= 0 ? pActorValueCache[arInfo.QFullCacheIndex()].IsDirty() : false;
+}
+
 float CachedValues::GetCachedPermanentActorValue(const ActorValueInfo &arInfo) {
     if (arInfo.QPermanentCacheIndex() >= 0)
         return pPermanentActorValueCache[arInfo.QPermanentCacheIndex()].QValue();

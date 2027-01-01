@@ -10,21 +10,30 @@
 #include "bscore/bstscrapset.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsscript/bsscriptarray.h"
 #include "bsscript/bsscripterrorlogger.h"
+#include "bsscript/bsscriptinternalcodetasklet.h"
 #include "bsscript/bsscriptinternaleventrelay.h"
 #include "bsscript/bsscriptinternalifunccallquery.h"
 #include "bsscript/bsscriptinternalvirtualmachine.h"
 #include "bsscript/bsscriptinternalvirtualmachine.local.h"
+#include "bsscript/bsscriptivirtualmachine.h"
 #include "bsscript/bsscriptlinkerprocessor.h"
 #include "bsscript/bsscriptobject.h"
+#include "bsscript/bsscriptobjecttypeinfo.h"
 #include "bsscript/bsscriptstack.h"
 #include "bsscript/bsscriptstruct.h"
+#include "bsscript/bsscriptstructtypeinfo.h"
+#include "bsscript/bsscripttypeinfo.h"
+#include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsstorage.h"
 #include "bssystem/bstsmartpointer.h"
 #include "shared/tesforms/gameplay/genericstack.h"
 
+#undef BS_FILE
+#define BS_FILE "BSScriptInternalVirtualMachine.cpp"
 extern MEM_CONTEXT etMemContextS;
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -266,9 +275,18 @@ void SuspendedStack::PreSave(IVMSaveLoadInterface &arkSaveLoadInterface) const {
         pFuncCallQuery->PreSave(arkSaveLoadInterface);
 }
 
+void VMProcess(void *apData) {
+    static_cast<CodeTasklet *>(apData)->Process();
+}
+
 bool VirtualMachine::Initialize() {
     bInitialized = true;
     return true;
+}
+
+void VirtualMachine::SetLoader(ILoader *apNewLoader) {
+    BSAutoLock<BSSpinLock> autoLock(kTypeInfoLock);
+    kLinker.SetLoader(apNewLoader);
 }
 
 void VirtualMachine::SetLinkedCallback(ITypeLinkedCallback *apTypeLinkedCallback) {
@@ -282,24 +300,50 @@ void VirtualMachine::SetOverstressed(bool abOverstressed) {
 
 bool VirtualMachine::GetScriptObjectType(const BSFixedString &auiTypeID,
                                          BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &arObjType) {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 1872);
     BSAutoLock<BSSpinLock> autoLock(kTypeInfoLock);
     return GetObjectTypeImpl(auiTypeID, arObjType);
 }
 
 bool VirtualMachine::GetScriptStructType(const BSFixedString &asStructTypeName,
                                          BSTSmartPointer<StructTypeInfo, BSTSmartPointerIntrusiveRefCount> &arStructType) {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 2010);
     BSAutoLock<BSSpinLock> autoLock(kTypeInfoLock);
     return GetStructTypeImpl(asStructTypeName, arStructType);
 }
+
+}}  // namespace BSScript::Internal
+
+bool BSScript::Internal::VirtualMachine::CreateArray(BSScript::TypeInfo::RawType aeElementType,
+    const BSFixedString &asElementObjectTypeName, unsigned int auiElementCount, BSTSmartPointer<BSScript::Array> &arNewArray) {
+    TypeInfo newType(aeElementType);
+    bool bsuccess = true;
+    if (aeElementType == TypeInfo::OBJECT) {
+        BSTSmartPointer<ObjectTypeInfo> pobjType;
+        bsuccess = GetScriptObjectType(asElementObjectTypeName, pobjType) && pobjType.GetPtr();
+        if (bsuccess)
+            newType = TypeInfo(pobjType, false);
+    } else if (aeElementType == TypeInfo::STRUCT) {
+        BSTSmartPointer<StructTypeInfo> pstructType;
+        bsuccess = GetScriptStructType(asElementObjectTypeName, pstructType) && pstructType.GetPtr();
+        if (bsuccess)
+            newType = TypeInfo(pstructType, false);
+    }
+    if (bsuccess) {
+        BSAutoLock<BSSpinLock> autoLock(kArraysLock);
+        bsuccess = CreateArrayImpl(newType, auiElementCount, arNewArray);
+    }
+    return bsuccess;
+}
+
+namespace BSScript { namespace Internal {
 
 unsigned short VirtualMachine::GetSaveGameVersion() const {
     return usCurrentSaveGameVersion;
 }
 
 void VirtualMachine::CleanupSave() {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 2639);
     uiSaveStructCount = 0;
     uiSaveArrayCount = 0;
     uiSaveObjectCount = 0;
@@ -307,9 +351,33 @@ void VirtualMachine::CleanupSave() {
     kWritableTypeTable.Clear();
 }
 
+}}  // namespace BSScript::Internal
+
+unsigned __int64 BSScript::Internal::VirtualMachine::GetSaveHandleForObject(const BSScript::Object *apObj) const {
+    return reinterpret_cast<unsigned __int64>(apObj);
+}
+
+namespace BSScript { namespace Internal {
+
 void VirtualMachine::SetSaveHandleForObject(const Object *apObj, unsigned __int64 auiSaveHandle) {}
 
+}}  // namespace BSScript::Internal
+
+unsigned __int64 BSScript::Internal::VirtualMachine::GetSaveHandleForStruct(const BSScript::Struct *apStruct) const {
+    return reinterpret_cast<unsigned __int64>(apStruct);
+}
+
+namespace BSScript { namespace Internal {
+
 void VirtualMachine::SetSaveHandleForStruct(const Struct *apStruct, unsigned __int64 auiSaveHandle) {}
+
+}}  // namespace BSScript::Internal
+
+unsigned __int64 BSScript::Internal::VirtualMachine::GetSaveHandleForArray(const BSScript::Array *apArray) const {
+    return reinterpret_cast<unsigned __int64>(apArray);
+}
+
+namespace BSScript { namespace Internal {
 
 void VirtualMachine::SetSaveHandleForArray(const Array *apArray, unsigned __int64 auiSaveHandle) {}
 
@@ -340,6 +408,22 @@ const ReadableTypeTable &VirtualMachine::GetReadableTypeTable() const {
 void VirtualMachine::SetCallableFromTasklets(const char *asObjectName, const char *asFunctionName, bool abTaskletCallable) {
     SetCallableFromTasklets(asObjectName, 0, asFunctionName, abTaskletCallable);
 }
+
+}}  // namespace BSScript::Internal
+
+bool BSScript::Internal::VirtualMachine::GetVariableValue(unsigned __int64 ahCObjHandle, const BSFixedString &asScriptName,
+    unsigned int auiVarIndex, BSScript::Variable &arkVar) const {
+    arkVar = Variable::QNoneValue();
+    BSTSmartPointer<Object> pobj;
+    const char *intermediate = asScriptName.QString();
+    bool bisValid = const_cast<VirtualMachine *>(this)->FindBoundObject(ahCObjHandle, intermediate, true, pobj, false);
+    Object *slot = pobj.GetPtr();
+    bool bResult = bisValid && slot ? const_cast<VirtualMachine *>(this)->GetVariableValue(pobj, auiVarIndex, arkVar) : false;
+    slot = pobj.GetPtr();
+    return bResult;
+}
+
+namespace BSScript { namespace Internal {
 
 bool VirtualMachine::DispatchMethodCall(const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &aspSelf,
                                         const BSFixedString &aFuncName,
@@ -373,22 +457,22 @@ ISavePatcherInterface &VirtualMachine::GetSavePatcherInterface() {
 }
 
 void VirtualMachine::RegisterForLogEvent(BSTEventSink<LogEvent> *apSink) {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 4081);
     rkErrorLogger.RegisterSink(apSink);
 }
 
 void VirtualMachine::UnregisterForLogEvent(BSTEventSink<LogEvent> *apSink) {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 4089);
     rkErrorLogger.UnregisterSink(apSink);
 }
 
 void VirtualMachine::RegisterForStatsEvent(BSTEventSink<StatsEvent> *apSink) {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 0x1001);
     RegisterSink(apSink);
 }
 
 void VirtualMachine::UnregisterForStatsEvent(BSTEventSink<StatsEvent> *apSink) {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 0x1009);
     UnregisterSink(apSink);
 }
 
@@ -399,3 +483,11 @@ unsigned __int64 VirtualMachine::GetBoundHandle(const BSTSmartPointer<Object, BS
 }
 
 }}  // namespace BSScript::Internal
+
+void BSScript::Internal::VirtualMachine::StackIsFrozen(BSScript::Stack *apStack) {
+    apStack->SetFreezeState(Stack::FREEZE_FROZEN);
+    BSAutoLock<BSSpinLock> klock(kFrozenStacksLock);
+    apStack->SetNext(kFrozenStacksListHead);
+    kFrozenStacksListHead = apStack;
+    ++uiFrozenStackCount;
+}

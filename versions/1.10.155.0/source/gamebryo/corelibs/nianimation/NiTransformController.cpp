@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/niinterpolator.h"
 #include "gamebryo/corelibs/nianimation/nisingleinterpcontroller.h"
 #include "gamebryo/corelibs/nianimation/nitransformcontroller.h"
@@ -7,6 +10,8 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiTransformController::NiTransformController() {
 }
@@ -27,6 +32,13 @@ bool NiTransformController::InterpolatorIsCorrectType(NiInterpolator *pkInterpol
 
 bool NiTransformController::IsTransformController() const {
     return true;
+}
+
+NiObject *NiTransformController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    NiTransformController *pTransformController = new NiTransformController;
+    NiSingleInterpController::CopyMembers(pTransformController, kCloning);
+    return pTransformController;
 }
 
 void NiTransformController::CopyMembers(NiTransformController *pkDest, NiCloningProcess &kCloning) {

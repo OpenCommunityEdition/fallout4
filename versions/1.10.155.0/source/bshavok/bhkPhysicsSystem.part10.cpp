@@ -262,55 +262,6 @@ Int_141d83d10 View_141d83d10::bhkPhysicsSystem_GetBodyId(int index) const
 }
 }   // namespace f4m_141d83d10
 
-// @f4 0x141d83d30
-// bhkPhysicsSystem::ContainsBodyId   bhkphysicssystem.cpp:469
-namespace f4m_141d83d40 {
-struct NiRTTI;
-
-class NiObject : public NiRefObject {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
-
-class hknpWorld;
-class hknpPhysicsSystemData;
-struct hknpBodyIdDiscriminant;
-struct hknpBodyId : hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {};
-
-class hknpPhysicsSystem : public hkReferencedObject {
-public:
-    hkRefPtr<const hknpPhysicsSystemData> data;
-    hkRefPtr<hknpWorld> world;
-    hkArray<hknpBodyId> bodyIds;
-};
-
-class bhkWorld {
-public:
-    void AddPhysicsSystem(hknpPhysicsSystem& system, bool activate);
-    void RemovePhysicsSystem(hknpPhysicsSystem& system);
-};
-
-class bhkPhysicsSystem : public NiObject {
-public:
-    hkRefPtr<hknpPhysicsSystemData> data;
-    hkRefPtr<hknpPhysicsSystem> instance;
-    bool activate;
-
-    bool ContainsBodyId(hknpBodyId id) const;
-    bool AddToWorld();
-    bool RemoveFromWorld();
-};
-
-// src: PC_PDB_2019 0x141d83d40
-bool bhkPhysicsSystem::ContainsBodyId(hknpBodyId id) const
-{
-    bool contains = false;
-    if (instance)
-        contains = instance->bodyIds.indexOf(id) != -1;
-    return contains;
-}
-}   // namespace f4m_141d83d40
-
 // @f4 0x141d83d80
 // bhkPhysicsSystem::accessWorld   bhkphysicssystem.cpp:292
 namespace f4m_141d83d90 {
@@ -459,71 +410,6 @@ bool bhkPhysicsSystem_RemoveFromWorld(uint8_t* self)
     }
 }
 }   // namespace f4m_141d83e90
-
-// @f4 0x141d84f10
-// bhkRagdollSystem::LoadBinary   bhkphysicssystem.cpp:663
-namespace f4m_141d84f20 {
-// src: PC_PDB_2019 0x141d84f20
-// bhkRagdollSystem::LoadBinary -- virtual slot 27
-
-class NiStream {};
-class hkClass {};
-
-extern "C" hkClass const& hknpRagdollData_staticClass();
-
-namespace bhkStream {
-    unsigned int LoadBinary(NiStream& stream, void*& out, hkClass const& klass);
-}
-
-class hkReferencedObject {
-public:
-    virtual ~hkReferencedObject();
-    virtual void unknown1();
-    virtual void unknown2();
-    virtual void deleteThisReferencedObject() const;
-
-    union {
-        struct {
-            unsigned short m_memSizeAndFlags;
-            short m_referenceCount;
-        };
-        mutable volatile long m_sizeAndCount;
-    };
-
-    void removeReference() const
-    {
-        if (m_referenceCount != 0)
-        {
-            long oldVal, newVal;
-            do
-            {
-                oldVal = m_sizeAndCount;
-                newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xffff);
-            } while (_InterlockedCompareExchange(&m_sizeAndCount, newVal, oldVal) != oldVal);
-            if ((newVal & 0xffff) == 0)
-                deleteThisReferencedObject();
-        }
-    }
-};
-
-class bhkRagdollSystem {
-public:
-    virtual void LoadBinary(NiStream& arStream);
-    char pad[8];
-    hkReferencedObject* m_pkSystemData;  // offset 0x10
-};
-
-void bhkRagdollSystem::LoadBinary(NiStream& arStream)
-{
-    void* psystemData = nullptr;
-    bhkStream::LoadBinary(arStream, psystemData, hknpRagdollData_staticClass());
-    hkReferencedObject* old = static_cast<hkReferencedObject*>(m_pkSystemData);
-    hkReferencedObject* fresh = static_cast<hkReferencedObject*>(psystemData);
-    if (old && old != fresh)
-        old->removeReference();
-    m_pkSystemData = fresh;
-}
-}   // namespace f4m_141d84f20
 
 // @f4 0x141d85010
 // bhkRagdollSystem::CreateObject   bhkphysicssystem.cpp:679
@@ -698,37 +584,6 @@ void* bhkRagdollSystem_GetSkeleton(const char* object)
     return 0;
 }
 }   // namespace f4m_141d85da0
-
-// @f4 0x141d85dc0
-// bhkRagdollSystem::GetPoseWorldSpace   bhkphysicssystem.cpp:804
-namespace f4m_141d85dd0 {
-void** hkaPose_accessUnsyncedPoseModelSpace(void* source);
-void hknpRagdoll_getPoseWorldSpace(void* target, void* value);
-
-// Hands the value hkaPose_accessUnsyncedPoseModelSpace finds for the source to the object's owner (+0x18) with hknpRagdoll_getPoseWorldSpace; answers whether
-// there was an owner.
-bool bhkRagdollSystem_GetPoseWorldSpace(const char* object, void* source)
-{
-    void* owner = *reinterpret_cast<void* const*>(object + 0x18);
-    if (owner) {
-        hknpRagdoll_getPoseWorldSpace(owner, *hkaPose_accessUnsyncedPoseModelSpace(source));
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_141d85dd0
-
-// @f4 0x141d85e20
-// bhkRagdollSystem::CreateInstanceImpl   bhkphysicssystem.cpp:756
-namespace f4m_141d85e30 {
-struct Obj {
-    char m_pad_0[0x10];
-    void* m_v;
-};
-
-extern "C" void bhkWorld_CreateRagdollInstance(unsigned __int64, void*);
-void bhkRagdollSystem_CreateInstanceImpl(Obj* self, unsigned __int64 a) { bhkWorld_CreateRagdollInstance(a, self->m_v); }
-}   // namespace f4m_141d85e30
 
 // @f4 0x141d87ab0
 // bhkPhysicsSystem::bhkPhysicsSystem   bhkphysicssystem.h:62

@@ -1020,7 +1020,6 @@
 "?PredictVATSCommandHealthDamage@HitData@f4m_140fe6710@@SAMAEBV?$BSTSmartPointer@VVATSCommand@f4m_140fe6710@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?PredictVATSCommandHealthDamage@HitData@@SAMAEBV?$BSTSmartPointer@VVATSCommand@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?ProcessEvent@VATS@f4m_140fe5290@@UEAA?AW4BSEventNotifyControl@2@AEBVWeaponFiredEvent@2@PEAV?$BSTEventSource@VWeaponFiredEvent@f4m_140fe5290@@@2@@Z": "?ProcessEvent@VATS@@UEAA?AW4BSEventNotifyControl@@AEBVWeaponFiredEvent@@PEAV?$BSTEventSource@VWeaponFiredEvent@@@@@Z",
 "?Projectile_GetCollisionLayer@f4m_140fe8990@@YAIPEAVProjectile@1@@Z": "?GetCollisionLayer@Projectile@@QEBA?AW4COL_LAYER@@XZ",
-"?Projectile_GetImpactData@FUN_140fec300_Object@f4m_140fec300@@QEBAPEAXXZ": "?GetImpactData@Projectile@@QEBAPEBVImpactData@1@XZ",
 "?Projectile_GetProjectileBase@f4m_140fe8990@@YAPEBXPEAVProjectile@1@@Z": "?GetProjectileBase@Projectile@@QEBAPEAVBGSProjectile@@XZ",
 "?Projectile_Kill@f4m_140fe6690@@YAXPEAUObjectReference@1@@Z": "?Kill@Projectile@@QEAAXXZ",
 "?Projectile_SetCollisionController@f4m_140fe8990@@YAXPEAVProjectile@1@PEAUCollisionObject@1@@Z": "?SetCollisionController@Projectile@@QEAAXPEAVbhkNPCollisionObject@@@Z",

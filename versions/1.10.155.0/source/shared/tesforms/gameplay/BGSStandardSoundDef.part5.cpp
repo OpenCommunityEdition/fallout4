@@ -167,50 +167,6 @@ int BGSStandardSoundDef_DoGetType()
 }
 }   // namespace f4m_1404c1fe0
 
-// @f4 0x1404c2010
-// BGSStandardSoundDef::DoAudibilityTest   bgsstandardsounddef.cpp:294
-namespace f4m_1404c2020 {
-struct SoundSub_1404c2020 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual bool v7();
-};
-
-struct SoundRef_1404c2020 {
-    char pad[0x20];
-    SoundSub_1404c2020 sub;
-};
-
-extern void* pPlayer;
-bool TESCondition_IsTrue(void* self, void* a, void* b);
-
-class BGSStandardSoundDef {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual bool BGSStandardSoundDef_DoAudibilityTest();
-    char pad[0x40 - 8];
-    void* ref40;
-    SoundRef_1404c2020* ref48;
-};
-
-bool BGSStandardSoundDef::BGSStandardSoundDef_DoAudibilityTest()
-{
-    if (ref48 && ref48->sub.v7()) {
-        if (ref40 && !TESCondition_IsTrue(ref40, pPlayer, pPlayer))
-            return false;
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_1404c2020
-
 // @f4 0x1429d0a00
 // `anonymous namespace'::`dynamic initializer for 'registerBGSSoundDescriptorStandard''   bgsstandardsounddef.cpp:35
 namespace f4m_1429d0a10 {

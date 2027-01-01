@@ -20,6 +20,14 @@ class __declspec(dllexport) hkVector4f;
 #include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
+#include "havok/source/physics/physics/hknptypes.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -35,3 +43,4 @@ template hkSimdFloat32 const hkVector4f::horizontalMin<2>() const;
 template struct EmitConversion<hkEnum<hknpContactImpulseEvent::Status, unsigned char>, hknpContactImpulseEvent::Status>;
 
 template hkVector4f const & hkVector4f::getConstant<35>();
+template struct Emit<hknpContactSolverType::Enum (hknpWorld::*)() const, &hknpWorld::getContactSolverType>;

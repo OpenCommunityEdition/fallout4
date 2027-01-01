@@ -984,66 +984,6 @@ void WorldCameraMode_ReturnWorldToNormal()
 }
 }   // namespace f4m_1408415c0
 
-// @f4 0x140841840
-// <lambda_70ccfebf8e29bd4d833dc48cb6165915>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140841850 {
-class RegistryItem;
-
-// src: reasoned name. A singleton whose table at +0x200 receives registrations.
-struct RegistryHost {
-    char unk000[0x200];
-    char table[1];  // 200
-};
-
-// src: reasoned name. A functor carrying the id under which items are registered.
-struct RegistryKey {
-    uint32_t id;  // 00
-};
-
-extern RegistryHost* DAT_1438ccfd8;  // the host singleton
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
-
-// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
-// host's table under the functor's id; returns false so the caller's walk goes on.
-bool lambda_70ccfebf_op_call(const RegistryKey* key, RegistryItem* const& item)
-{
-    RegistryItem* entry = item;
-    if (entry) {
-        BSResource_Streamer_RescheduleEntry_2(DAT_1438ccfd8->table, entry, key->id);
-    }
-    return false;
-}
-}   // namespace f4m_140841850
-
-// @f4 0x140841950
-// <lambda_f148fc29c745e848579502f74808edf4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140841960 {
-extern void* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* context, void* entry);
-
-bool lambda_f148fc29_op_call(void*, void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140841960
-
-// @f4 0x140841970
-// <lambda_f148fc29c745e848579502f74808edf4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140841980 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_f148fc29(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_140841980
-
 // @f4 0x140841d70
 // `anonymous namespace'::CullCellNodeFunctor::operator()   worldcameramode.cpp:109
 namespace f4m_140841d80 {
@@ -1257,32 +1197,6 @@ void init_MapTimer()
 }
 }   // namespace f4m_142a6fbd0
 
-// @f4 0x142a6fbf0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DBTraits   bsresourcestreamer.h:162
-namespace f4m_142a6fc00 {
-void destroy_MaxKeyValue_3();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142a6fc00
-
-// @f4 0x142a6fc00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTraits> >:   bsresourcestreamer.h:162
-namespace f4m_142a6fc10 {
-void destroy_MaxKeyValue_4();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_4()
-{
-    atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_142a6fc10
-
 // @f4 0x142a6fc10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResource::Ent   bsresourcestreamer.h:162
 namespace f4m_142a6fc20 {
@@ -1343,77 +1257,6 @@ void atexit_f(void *object);
 
 void init_spCloudLayer() { atexit_f(&destroy_spCloudLayer); }
 }   // namespace f4m_142a6fc60
-
-// @f4 0x142a6fcb0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142a6fcc0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142a6fcc0
-
-// @f4 0x142a702a0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142a702b0 {
-// Dynamic initializer for vBS2HkScaleSC // src: PDB 1.10.155
-
-extern float fBS2HkScaleSC_f; // fBS2HkScaleSC // src: PDB 1.10.155
-
-struct __m128 // src: reasoned
-{
-    float m128_f32[4];
-};
-
-extern __m128 vBS2HkScaleSC_f; // vBS2HkScaleSC // src: PDB 1.10.155
-
-void bhkConvert_init_vBS2HkScaleSC(void)
-{
-    vBS2HkScaleSC_f.m128_f32[0] = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f.m128_f32[1] = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f.m128_f32[2] = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142a702b0
-
-// @f4 0x142a702d0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142a702e0 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145a59334;
-extern float DAT_145a59338;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-	vHk2BSScaleSC_f = fHk2BSScaleSC;
-	DAT_145a59334 = fHk2BSScaleSC;
-	DAT_145a59338 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142a702e0
-
-// @f4 0x142bc4320
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSDistantTreeBlock *,BSResource::EntryDBTraits<BGSBttDB::DBTraits,BSResource::EntryDB<BGSBttDB::DB
-namespace f4m_142bc4330 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142bc4330
-
-// @f4 0x142bc4330
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainChunk *,BSResource::EntryDBTraits<BGSBtrDB::DBTraits,BSResource::EntryDB<BGSBtrDB::DBTrai
-namespace f4m_142bc4340 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_4()
-{
-}
-}   // namespace f4m_142bc4340
 
 // @f4 0x142bc4340
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTraits<BGSTerrainVisibilityDataDB::DBTraits,BSResourc

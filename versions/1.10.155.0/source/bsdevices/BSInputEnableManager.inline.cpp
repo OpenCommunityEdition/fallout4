@@ -5,6 +5,7 @@ class __declspec(dllexport) InputEnableLayerDestroyedEvent;
 class __declspec(dllexport) OtherEventEnabledEvent;
 class __declspec(dllexport) UserEventEnabledEvent;
 
+#include <new>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -138,3 +139,8 @@ template BSTArrayIterator<BSTEventSink<OtherEventEnabledEvent> *> BSTArray<BSTEv
 template BSTArrayIterator<BSTEventSink<UserEventEnabledEvent> *> BSTArray<BSTEventSink<UserEventEnabledEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end();
 template BSTArrayConstIterator<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>> BSTArray<BSTSmartPointer<BSInputEnableLayer, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::end() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSInputEnableManager::EnableLayer(); }
+#pragma inline_depth()

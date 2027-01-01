@@ -4,43 +4,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1418a53a0
-// hkaPoseMatchingUtility::hkaPoseMatchingUtility   hkaposematchingutility.cpp:51
-namespace f4m_1418a53b0 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    unsigned int mc; // +0xc
-    __m128 m10; // +0x10
-    unsigned short m20; // +0x20
-    unsigned short m22; // +0x22
-    unsigned short m24; // +0x24
-};
-
-struct Object2
-{
-    __m128 m0; // +0x0
-};
-
-
-
-Object* hkaPoseMatchingUtility_ctor(Object* apArg1, unsigned short apArg2, unsigned short apArg3, unsigned short apArg4, Object2* apArg5)
-{
-    apArg1->mc = 0x80000000;
-    apArg1->m0 = 0;
-    (&apArg1->m20)[0] = apArg2;
-    (&apArg1->m8)[0] = 0;
-    apArg1->m22 = apArg3;
-    (&apArg1->m24)[0] = apArg4;
-    (&apArg1->m10)[0] = (&apArg5->m0)[0];
-    return apArg1;
-}
-}   // namespace f4m_1418a53b0
-
 // @f4 0x1418a53e0
 // hkaPoseMatchingUtility::findBestCandidatePoseIndex   hkaposematchingutility.cpp:87
 namespace f4m_1418a53f0 {

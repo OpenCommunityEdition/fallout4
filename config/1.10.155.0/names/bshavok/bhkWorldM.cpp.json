@@ -1,7 +1,6 @@
 {
 "2": {
 "?CalcNewCenter@bhkWorldM@f4m_141db5110@@IEAAXAEAVhkVector4f@2@@Z": "?CalcNewCenter@bhkWorldM@@IEAAXAEAVhkVector4f@@@Z",
-"?CalcNewCenter@bhkWorldM@f4m_141db51e0@@IEAAXAEAVhkVector4f@@@Z": "?CalcNewCenter@bhkWorldM@@IEAAXAEAVhkVector4f@@@Z",
 "?CheckForMove@bhkWorldM@f4m_141db5110@@QEAA_NAEBVhkVector4f@2@@Z": "?CheckForMove@bhkWorldM@@QEAA_NAEBVhkVector4f@@@Z",
 "?DAT_142c68f70@f4m_141db5110@@3T__m128@@B": "__xmm@3f0000003f0000003f0000003f000000",
 "?SethkOrigin@bhkWorld@f4m_141db5110@@QEAAXAEBVhkVector4f@2@@Z": "?SethkOrigin@bhkWorld@@QEAAXAEBVhkVector4f@@@Z"

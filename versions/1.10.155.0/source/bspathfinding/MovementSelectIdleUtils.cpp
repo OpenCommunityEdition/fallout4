@@ -3,7 +3,10 @@
 #include "bspathfinding/imovementquerypathfollowing.h"
 #include "bspathfinding/imovementselectidle.h"
 #include "bspathfinding/imovementstate.h"
+#include "bspathfinding/movementcorrection.h"
+#include "bspathfinding/movementmanager.h"
 #include "bspathfinding/movementselectidleutils.local.h"
+#include "bssystem/bsfixedstring.h"
 
 namespace {
 
@@ -27,7 +30,18 @@ unsigned int IMovementPlayIdleResult::SelectIdleResultDecRef() {
     return 1;
 }
 
+void IMovementSelectIdle::PlayIdle(unsigned int aIdleFormIDC, const BSFixedString &arDynamicIdleNameC,
+    const MovementCorrection &arCorrectionC) {
+    PlayIdle(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, MovementManager::QInstance().spNullPlayIdleResult);
+}
+
 ISelectIdleFilter::~ISelectIdleFilter() {}
+
+MovementSelectIdleUtils::PathEventIdleSelector::PathEventIdleSelector(const IMovementState &arState,
+    const IMovementQueryPathFollowing &arPathFollowing) : rState(arState), rPathFollowing(arPathFollowing) {
+    arState.GetLocation(Location);
+    rState.GetEulerAngles(Orientation);
+}
 
 namespace MovementSelectIdleUtils {
 

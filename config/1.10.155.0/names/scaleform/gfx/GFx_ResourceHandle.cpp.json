@@ -10,10 +10,7 @@
 },
 "3": {
 "?Destroy@f4m_1421ecea0@@YAXPEAX@Z": "?Destroy@ResourceBinding@GFx@Scaleform@@QEAAXXZ",
-"?GFx_ResourceBindData_ctor@f4m_1421ecdc0@@YAPEAXPEAUObject@1@PEAUObject2@1@@Z": "??0ResourceBindData@GFx@Scaleform@@QEAA@AEBU012@@Z",
 "?GFx_ResourceBinding_ctor@f4m_1421ece10@@YAPEAUObject@1@PEAU21@PEAX@Z": "??0ResourceBinding@GFx@Scaleform@@QEAA@PEAVMemoryHeap@2@@Z",
-"?GFx_Resource_AddRef@f4m_1421ecdc0@@YAXPEAXPEAUObject2@1@@Z": "?AddRef@Resource@GFx@Scaleform@@QEAAXXZ",
-"?GFx_Resource_Release@f4m_1421ecdc0@@YAXPEAX@Z": "?Release@Resource@GFx@Scaleform@@QEAAXXZ",
 "?Scaleform_Lock_ctor@f4m_1421ece10@@YAXPEAXH@Z": "??0Lock@Scaleform@@QEAA@I@Z",
 "?Scaleform_Memory_pGlobalHeap@f4m_1421ecea0@@3REAXEA": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA",
 "GFx_Resource_Release": "?Release@Resource@GFx@Scaleform@@QEAAXXZ"

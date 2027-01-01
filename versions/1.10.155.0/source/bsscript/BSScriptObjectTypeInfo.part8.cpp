@@ -1975,51 +1975,6 @@ static_assert(sizeof(ObjectTypeInfo::VariableInfo)==24,"Variable layout");
 }
 }   // namespace f4m_1426f78d0
 
-// @f4 0x1426f7960
-// BSScript::ObjectTypeInfo::FindUnlinkedFunction   bsscriptobjecttypeinfo.cpp:1452
-namespace f4m_1426f7970 {
-// src: PC_PDB_2019 0x1426f7970
-namespace BSScript {
-class IFunction {
-public:
-    virtual ~IFunction();
-    virtual BSFixedString const* GetName() const;
-    virtual void* slot02();
-    virtual BSFixedString const* GetState() const;
-    virtual void* slot04(); virtual void* slot05(); virtual void* slot06(); virtual void* slot07(); virtual void* slot08();
-    virtual bool IsStatic() const;
-};
-struct FuncNode { FuncNode* next; IFunction* func; };
-class ObjectTypeInfo {
-public:
-    char pad[0x50]; FuncNode* pData;
-private:
-    IFunction* FindUnlinkedFunction(bool abStatic, BSFixedString const& asState, BSFixedString const& asName) const;
-};
-
-IFunction* ObjectTypeInfo::FindUnlinkedFunction(bool abStatic, BSFixedString const& asState, BSFixedString const& asName) const
-{
-    IFunction* result = 0;
-    FuncNode* node = pData;
-    if (node) {
-        while (node) {
-            if (result) break;
-            IFunction* f = node->func;
-            if (f && f->GetName()->pData == asName.pData) {
-                bool st = f->IsStatic();
-                if (abStatic ? st : (!st && f->GetState()->pData == asState.pData)) {
-                    result = f;
-                    continue;
-                }
-            }
-            node = node->next;
-        }
-    }
-    return result;
-}
-}
-}   // namespace f4m_1426f7970
-
 // @f4 0x1426f7a20
 // BSScript::`anonymous namespace'::SignaturesMatch   bsscriptobjecttypeinfo.cpp:137
 namespace f4m_1426f7a30 {
@@ -3142,26 +3097,6 @@ Object_1426f9fa0* Object_1426f9fa0::ObjectTypeInfo_PropertyInfo_ctor_2()
     return this;
 }
 }   // namespace f4m_1426f9fa0
-
-// @f4 0x1426fa060
-// BSScript::ObjectTypeInfo::UserFlagInfo::UserFlagInfo   bsscriptobjecttypeinfo.h:248
-namespace f4m_1426fa070 {
-struct Object_1426f9f70 {
-    char head[8];
-    char value[1];  // 08
-};
-void BSFixedString_ctor_2(Object_1426f9f70* object);
-
-// Constructs the object (when there is one) through BSFixedString_ctor_2, then sets the flag bit in its first word.
-Object_1426f9f70* ObjectTypeInfo_UserFlagInfo_ctor(Object_1426f9f70* object, void* other, bool flag)
-{
-    if (object) {
-        BSFixedString_ctor_2(object);
-    }
-    *reinterpret_cast<uint64_t*>(object->head) |= static_cast<uint8_t>(flag);
-    return object;
-}
-}   // namespace f4m_1426fa070
 
 // @f4 0x1426fa0d0
 // BSScript::ObjectTypeInfo::VariableInfo::VariableInfo

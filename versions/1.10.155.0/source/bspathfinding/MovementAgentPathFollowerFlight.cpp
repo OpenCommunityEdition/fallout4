@@ -1,9 +1,11 @@
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bsreadwritelock.h"
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingfacetarget.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementqueryflight.h"
 #include "bspathfinding/imovementquerypathfollowing.h"
@@ -17,6 +19,12 @@
 #include "bspathfinding/movementplannerupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
+
+#undef BS_FILE
+#define BS_FILE "MovementAgentPathFollowerFlight.cpp"
 
 SettingT<INISettingCollection> fFlightPathFaceTargetDistScaleC("fFlightPathFaceTargetDistScale:Pathfinding", 1.5f);
 SettingT<INISettingCollection> fFlightSpeedGainC("fFlightSpeedGain:Pathfinding", 0.03f);
@@ -25,6 +33,11 @@ SettingT<INISettingCollection> fFlightDistToStopGoalForEaseInC("fFlightDistToSto
 SettingT<INISettingCollection> fFlightStopGoalEaseInScaleC("fFlightStopGoalEaseInScale:Pathfinding", 0.1f);
 SettingT<INISettingCollection> fFlightStopGoalEaseInGainC("fFlightStopGoalEaseInGain:Pathfinding", 0.1f);
 SettingT<INISettingCollection> fFlightBankScaleC("fFlightBankScale:Pathfinding", 1.0f);
+
+MovementAgentPathFollowerFlight::MovementAgentPathFollowerFlight() : fApproximateSolutionDistance(0.0f),
+    fSolutionDistanceTraveled(0.0f), uiCurPathNodeIndex(0), uiLastPathNodeIndex(0), MyID(0), pRegisterInterface(0),
+    Lock(BSReadWriteLock()) {
+}
 
 void MovementAgentPathFollowerFlight::UnregisterWithController() {
     if (pRegisterInterface) {
@@ -35,6 +48,14 @@ void MovementAgentPathFollowerFlight::UnregisterWithController() {
         pRegisterInterface = 0;
     }
 }
+
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementAgentPathFollowerFlight::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
 
 const BSFixedString &MovementAgentPathFollowerFlight::GetAgentType() const {
     static BSFixedString typeString("Path Follower Flight");
@@ -78,6 +99,7 @@ bool MovementAgentPathFollowerFlight::QLastPathInterrupted() const {
 }
 
 float MovementAgentPathFollowerFlight::QCurrentPathParameter() const {
+    BSASSERT(398, false, "MovementAgentPathFollowerFlight::QCurrentPathParaneter is unimplemented.");
     return 0.0f;
 }
 

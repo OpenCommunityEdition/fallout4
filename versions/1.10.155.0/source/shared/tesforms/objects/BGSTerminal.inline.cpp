@@ -5,6 +5,7 @@ struct __declspec(dllexport) REFR_LOCK;
 class __declspec(dllexport) ActorState;
 class __declspec(dllexport) ExtraLock;
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -93,3 +94,8 @@ template BSTArrayIterator<BGSTerminal::BodyTextItem> BSTArray<BGSTerminal::BodyT
 template BSTArrayIterator<BGSTerminal::MenuItem> BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BGSTerminal::BodyTextItem> BSTArray<BGSTerminal::BodyTextItem, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BGSTerminal::MenuItem> BSTArray<BGSTerminal::MenuItem, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSTerminal::BodyTextItem(); }
+#pragma inline_depth()

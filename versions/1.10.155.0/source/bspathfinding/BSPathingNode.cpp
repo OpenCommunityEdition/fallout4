@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/memorymanager.h"
 #include "bsmenu/idebugtext.h"
 #include "bspathfinding/bspathingdoor.h"
@@ -13,6 +15,10 @@
 BSPathingNode::BSPathingNode(const BSPathingNode &arNode) : Location(arNode.Location), spActionAtNode(arNode.spActionAtNode),
                              Tangent(arNode.Tangent) {}
 
+BSPathingNode::BSPathingNode(const BSPathingLocation &arLocation, const NiPoint3 &arTangent) : Location(arLocation), Tangent(arTangent) {
+    Location.SetClientByte(0);
+}
+
 BSPathingNode::~BSPathingNode() {}
 
 void BSPathingNode::SetTeleportDoor(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &aspDoor) {
@@ -20,7 +26,11 @@ void BSPathingNode::SetTeleportDoor(const BSTSmartPointer<BSPathingDoor, BSTSmar
     if (aspDoor) {
         if (aspDoor->GetThisSideDoorLoc(kPathingLocation))
             Location.SetLocation(kPathingLocation.GetLocation());
+        else
+            BSWARNING(WARN_PATHFINDING, "BSPathingNode::SetTeleportDoor() - Invalid door location");
         spActionAtNode = new MovementMessageActivateDoor(aspDoor);
+    } else {
+        BSWARNING(WARN_PATHFINDING, "nullptr Teleport door passed in to BSPathingNode::SetTeleportDoor");
     }
 }
 

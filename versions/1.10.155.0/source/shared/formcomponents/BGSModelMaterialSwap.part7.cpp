@@ -555,62 +555,6 @@ int BSVisit_TraverseScenegraphGeometries_2(Object_140053cb0* object, void* visit
 }
 }   // namespace f4m_140053cb0
 
-// @f4 0x140053f30
-// BSstristr   bsstring.h:173
-namespace f4m_140053f30 {
-// src: PC_PDB_2019 0x140053f30
-
-const char* BSstristr(const char* apString1, const char* apString2)
-{
-    int iLength = (int)strlen(apString1);
-    int iSubLength = (int)strlen(apString2);
-    for (int i = 0; i < iLength - iSubLength + 1; ++i)
-    {
-        int j = 0;
-        while (j < iSubLength && tolower(apString1[i + j]) == tolower(apString2[j]))
-            ++j;
-        if (j == iSubLength)
-            return &apString1[i];
-    }
-    return nullptr;
-}
-}   // namespace f4m_140053f30
-
-// @f4 0x140054170
-// BSShaderProperty::MakeUnique   bsshaderproperty.h:479
-namespace f4m_140054170 {
-class BSLightingShaderProperty;
-
-// A shader material: a count at 0x30 that must be 0 for the material to apply.  src: modding community (F4SE BSShaderMaterial)
-class BSShaderMaterial {
-public:
-    char unk00[0x30];
-    uint32_t unk30;
-};
-
-void BSShaderProperty_SetMaterial(BSLightingShaderProperty* property, BSShaderMaterial* material, bool unk);
-
-// A lighting shader property: its material at 0x58.  src: modding community (F4SE BSLightingShaderProperty)
-class BSLightingShaderProperty {
-public:
-    bool ApplyMaterial();
-
-    char unk00[0x58];
-    BSShaderMaterial* shaderMaterial;
-};
-
-// Sets the property's own material on it again when the material is free to apply.  src: modding community (F4SE 0.6.23)
-bool BSLightingShaderProperty::ApplyMaterial()
-{
-    BSShaderMaterial* material = shaderMaterial;
-    bool apply = material->unk30 == 0;
-    if (apply) {
-        BSShaderProperty_SetMaterial(this, material, true);
-    }
-    return apply;
-}
-}   // namespace f4m_140054170
-
 // @f4 0x140054330
 // BSLightingShaderProperty::QWritableLightingShaderMaterial   bslightingshaderproperty.h:241
 namespace f4m_140054330 {

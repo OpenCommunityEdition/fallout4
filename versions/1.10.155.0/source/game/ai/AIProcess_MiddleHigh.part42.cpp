@@ -10780,20 +10780,6 @@ BSVisitControl lambda_6edc271223f5d7331bb7f2dac675c051::operator()(NiAVObject* a
 }
 }   // namespace f4m_140e87a90
 
-// @f4 0x140e87c20
-// <lambda_a63e5e22a5b47a5ff15b6a38ac80703b>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140e87c30 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_a63e5e22_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140e87c30
-
 // @f4 0x140e87ca0
 // <lambda_0144167efafc915be564c11e15ff2372>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140e87cb0 {
@@ -10807,33 +10793,6 @@ bool lambda_0144167e_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140e87cb0
-
-// @f4 0x140e87e20
-// <lambda_73d12bbcaacda2f90c9ec0b6f3cbfa1d>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140e87e30 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_73d12bbc_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140e87e30
-
-// @f4 0x140e87e40
-// <lambda_73d12bbcaacda2f90c9ec0b6f3cbfa1d>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140e87e50 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_73d12bbc(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140e87e50
 
 // @f4 0x140e87e70
 // <lambda_bef645e392f4150625d3ee178765888b>::operator()   bsqueuedresourcecollection.h:251
@@ -12030,38 +11989,6 @@ uint32_t BSTArray_ForEach_9(EquippedArray* arr, FilterCtx* ctx) {
 }
 }   // namespace f4m_140e89580
 
-// @f4 0x140e896a0
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_b2d0fd8a81ab6495cca2bfe78c87c697> >   bstarray.h:712
-namespace f4m_140e89610 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_10(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140e89610
-
 // @f4 0x140e89720
 // BSTArray<BSTSmartPointer<ActiveEffect,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::ForEach<<lambda_d9fb567901e8fadb46218bb23b7692c6> >   bstarray.h:700
 namespace f4m_140e89730 {
@@ -12741,50 +12668,6 @@ BSContainer::ForEachResult BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Fo
     return result;
 }
 }   // namespace f4m_140e89df0
-
-// @f4 0x140e8a130
-// BGSEquipSlot::ForEachBaseSlot<<lambda_ef5c1925c7d23c99927830a2f1cbae9e>,<lambda_44942d8161c1230c9bb0a6d124d1aab1> >   bgsequipslot.h:126
-namespace f4m_140e8a140 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140e8a140
 
 // @f4 0x140e8a200
 // BipedAnim::ForEachBipedObject<<lambda_8fe55e6d25e303dcb51782a5501c1194> >   bipedanim.h:189
@@ -14284,21 +14167,6 @@ void InitializeCcedFixedString()
 }
 }   // namespace f4m_142aa88a0
 
-// @f4 0x142aa89b0
-// `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
-namespace f4m_142aa89c0 {
-extern unsigned char BGSProcedureTyped_ProcedureTypeName[];
-void BSFixedString_ctor_2(void*);
-void atexit_f(void (*)());
-void destroy_ProcedureTypeName();
-
-void init_ProcedureTypeName()
-{
-    BSFixedString_ctor_2(BGSProcedureTyped_ProcedureTypeName);
-    atexit_f(destroy_ProcedureTypeName);
-}
-}   // namespace f4m_142aa89c0
-
 // @f4 0x142aa89d0
 // `dynamic initializer for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName''   bgsprocedure.h:361
 namespace f4m_142aa89e0 {
@@ -14313,21 +14181,6 @@ void init_ProcedureTypeName_2()
     atexit_f(destroy_ProcedureTypeName_2);
 }
 }   // namespace f4m_142aa89e0
-
-// @f4 0x142aa89f0
-// `dynamic initializer for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
-namespace f4m_142aa8a00 {
-extern unsigned char BGSTypedItem_TypeName[];
-void BSFixedString_ctor_2(void*);
-void atexit_f(void (*)());
-void destroy_TypeName();
-
-void init_TypeName()
-{
-    BSFixedString_ctor_2(BGSTypedItem_TypeName);
-    atexit_f(destroy_TypeName);
-}
-}   // namespace f4m_142aa8a00
 
 // @f4 0x142aa8a10
 // `dynamic initializer for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName''   bgstypeditem.h:57
@@ -14533,18 +14386,6 @@ void init_WeaponCullBooleanNumBits()
 }
 }   // namespace f4m_142aa8c10
 
-// @f4 0x142aa9040
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aa9050 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aa9050
-
 // @f4 0x142aa9180
 // `anonymous namespace'::`dynamic initializer for 'spPoseBoundUnitBoxShape''   aiprocess_middlehigh.cpp:1009
 namespace f4m_142aa9190 {
@@ -14616,17 +14457,6 @@ void BSFixedString_dtor(void *object);
 void destroy_ExtraDataStr() { BSFixedString_dtor(&DAT_145ac79d0); }
 }   // namespace f4m_142bdf9f0
 
-// @f4 0x142bdfab0
-// `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName''
-namespace f4m_142bdfac0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSProcedureTyped_ProcedureTypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_ProcedureTypeName() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
-}   // namespace f4m_142bdfac0
-
 // @f4 0x142bdfac0
 // `dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSandboxParamTypes>::ProcedureTypeName''
 namespace f4m_142bdfad0 {
@@ -14637,17 +14467,6 @@ void BSFixedString_dtor(void *object);
 
 void destroy_ProcedureTypeName_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_2); }
 }   // namespace f4m_142bdfad0
-
-// @f4 0x142bdfad0
-// `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName''
-namespace f4m_142bdfae0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BGSTypedItem_TypeName;
-void BSFixedString_dtor(void *object);
-
-void destroy_TypeName() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
-}   // namespace f4m_142bdfae0
 
 // @f4 0x142bdfae0
 // `dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSandboxExecState,IProcedureTreeExecState>::TypeName''

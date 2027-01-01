@@ -70,7 +70,6 @@
 "?hkTaskScheduler_getNextTask@f4m_141762520@@YAIPEAVhkTaskGraph_141762520@1@@Z": "?getNextTask@hkTaskScheduler@@QEAAIXZ",
 "?imp_EnterCriticalSection@f4m_141762470@@3PEAXEA": "__imp_EnterCriticalSection",
 "?imp_LeaveCriticalSection@f4m_141762470@@3PEAXEA": "__imp_LeaveCriticalSection",
-"?process@EmptyTask@hkTaskQueue@f4m_1417644f0@@UEAAXXZ": "?process@EmptyTask@hkTaskQueue@@UEAAXXZ",
 "?processGraph@hkTaskQueue@f4m_141762200@@QEAAXU?$hkHandle@E$0PP@UGraphIdDiscriminant@hkTaskQueue@f4m_141762200@@@@W4WaitingMode@12@@Z": "?processGraph@hkTaskQueue@@QEAAXU?$hkHandle@E$0PP@UGraphIdDiscriminant@hkTaskQueue@@@@W4WaitingMode@1@@Z",
 "?processTasks@hkTaskQueue@f4m_141762160@@QEAAXW4WaitingMode@12@@Z": "?processTasks@hkTaskQueue@@QEAAXW4WaitingMode@1@@Z",
 "?release@hkSemaphore@f4m_1417622b0@@QEAAXH@Z": "?release@hkSemaphore@@QEAAXH@Z",

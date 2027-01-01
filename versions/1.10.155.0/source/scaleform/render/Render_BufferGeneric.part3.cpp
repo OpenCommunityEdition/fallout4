@@ -1686,64 +1686,6 @@ namespace RBGenericImpl
 }
 }   // namespace f4m_14233e180
 
-// @f4 0x14233e280
-// Scaleform::Render::RBGenericImpl::DepthStencilBuffer::initSurface   render_buffergeneric.h:261
-namespace f4m_14233e290 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x58];
-	unsigned __int64 u58;
-};
-
-void Scaleform_RefCountImpl_AddRef(unsigned __int64);
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-
-void RBGenericImpl_DepthStencilBuffer_initSurface(Object* apThis, unsigned __int64 auiArg1)
-{
-	if (auiArg1)
-	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
-	}
-	unsigned __int64 v0 = apThis->u58;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_Release(v0);
-	}
-	apThis->u58 = auiArg1;
-}
-}   // namespace f4m_14233e290
-
-// @f4 0x14233e2c0
-// Scaleform::Render::RBGenericImpl::RenderTarget::initTexture   render_buffergeneric.h:228
-namespace f4m_14233e2d0 {
-struct Object;
-
-struct Object
-{
-	char pad00[0x68];
-	unsigned __int64 u68;
-};
-
-void Scaleform_RefCountImpl_AddRef(unsigned __int64);
-void Scaleform_RefCountImpl_Release(unsigned __int64);
-
-void RBGenericImpl_RenderTarget_initTexture(Object* apThis, unsigned __int64 auiArg1)
-{
-	if (auiArg1)
-	{
-	Scaleform_RefCountImpl_AddRef(auiArg1);
-	}
-	unsigned __int64 v0 = apThis->u68;
-	if (v0)
-	{
-	Scaleform_RefCountImpl_Release(v0);
-	}
-	apThis->u68 = auiArg1;
-}
-}   // namespace f4m_14233e2d0
-
 // @f4 0x14233e430
 // Scaleform::Render::RBGenericImpl::RenderBufferManager::reserveSpace   render_buffergeneric.cpp:373
 namespace f4m_14233e440 {

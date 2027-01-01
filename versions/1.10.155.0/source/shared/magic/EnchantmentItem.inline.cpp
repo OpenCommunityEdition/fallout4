@@ -8,6 +8,7 @@ class __declspec(dllexport) MagicItem;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) TESObjectWEAP;
 
+#include <new>
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bsmain/bsmodeldb.h"
@@ -97,3 +98,8 @@ template struct Emit<void (EnchantmentItem::Data::*)(MagicSystem::Delivery), &En
 template struct Emit<void (EnchantmentItem::Data::*)(BGSListForm *), &EnchantmentItem::Data::SetWornRestrictions>;
 template BSTArrayIterator<EnchantmentItem *> BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<EnchantmentItem *> BSTArray<EnchantmentItem *, BSTArrayHeapAllocator>::end();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) EnchantmentItem::Data(); }
+#pragma inline_depth()

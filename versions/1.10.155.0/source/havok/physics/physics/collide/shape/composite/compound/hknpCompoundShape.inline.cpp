@@ -26,6 +26,8 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/physics/physics/collide/shape/composite/compound/hknpcompoundshape.h"
 #include "havok/physics/physics/collide/shape/composite/compound/hknpshapeinstance.h"
 #include "havok/physics/physics/collide/shape/decorator/scaled/hknpscaledconvexshape.h"
+#include "havok/physics/physics/collide/shape/hknpshape.h"
+#include "havok/physics/physics/collide/shape/hknpshapesignals.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"

@@ -104,52 +104,6 @@ void MovementHandlerAgentGraphDrivenAnimationDriven_Activate(Target* self) {
 }
 }   // namespace f4m_140282b80
 
-// @f4 0x140282c20
-// MovementHandlerAgentGraphDrivenAnimationDriven::Deactivate   movementhandleragentgraphdrivenanimationdriven.cpp:63
-namespace f4m_140282c30 {
-struct AnimationEventName;
-extern AnimationEventName IMovementMotionDrivenControl_TypeString;
-
-class MovementAnimationControl {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void Slot7();
-    virtual void SetActive(bool active);
-};
-
-class MovementAnimationGraph {
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual MovementAnimationControl* FindControl(const AnimationEventName* name);
-};
-
-struct AnimationMovementHandler {
-    char base[0x20];
-    unsigned int mode;
-    MovementAnimationGraph* graph;
-};
-
-void MovementHandlerAgentGraphDrivenAnimationDriven_Deactivate(AnimationMovementHandler* handler)
-{
-    if (handler->mode == 1) {
-        if (handler->graph) {
-            MovementAnimationControl* control = handler->graph->FindControl(&IMovementMotionDrivenControl_TypeString);
-            if (control)
-                control->SetActive(true);
-        }
-    }
-    handler->mode = 0;
-}
-}   // namespace f4m_140282c30
-
 // @f4 0x140282ea0
 // MovementHandlerAgentGraphDrivenAnimationDriven::SaveGame   movementhandleragentgraphdrivenanimationdriven.cpp:153
 namespace f4m_140282eb0 {

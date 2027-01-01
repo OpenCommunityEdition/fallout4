@@ -14,7 +14,6 @@
 "?CheckCommandSummonedTarget@f4m_142a94d80@@YAXXZ": "?CheckCommandSummonedTarget@?A0x029ecc21@@YA_NAEAUCheckTargetArgs@ActiveEffectFactory@@@Z",
 "?CommandSummonedEffect_Instantiate@f4m_142a94d80@@YAXXZ": "?Instantiate@CommandSummonedEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?CommandSummonedEffect_Start@Object@f4m_140c58b00@@QEAAXXZ": "?Start@CommandSummonedEffect@@MEAAXXZ",
-"?CreateEffect_140c58a40@f4m_140c58a40@@YAPEAXPEAX00@Z": "?Instantiate@CommandSummonedEffect@@SAPEAVActiveEffect@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "?DAT_145a6a050@f4m_142a94d80@@3PAEA": "?commandSummonedRegistrar@?A0x029ecc21@@3VAutoAERegistrar@ActiveEffectFactory@@A",
 "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z": "?Deallocate@MemoryManager@@IEAAXPEAX_N@Z",
 "?MagicTarget_GetTargetAsActor@f4m_140c58b00@@YAPEAXPEAX@Z": "?GetTargetAsActor@MagicTarget@@QEAAPEAVActor@@XZ",

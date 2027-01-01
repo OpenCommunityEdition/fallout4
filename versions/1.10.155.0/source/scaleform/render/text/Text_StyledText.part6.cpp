@@ -768,42 +768,6 @@ Paragraph::Paragraph(Allocator* ptextAllocator)
 }
 }   // namespace f4m_1422767d0
 
-// @f4 0x142276820
-// Scaleform::Render::Text::StyledText::ParagraphPtrWrapper::ParagraphPtrWrapper   text_styledtext.h:325
-namespace f4m_142276830 {
-// src: PC_PDB_2019 0x142276830
-
-namespace Scaleform
-{
-namespace Render
-{
-namespace Text
-{
-
-class Paragraph;
-
-class StyledText
-{
-public:
-    class ParagraphPtrWrapper
-    {
-    public:
-        ParagraphPtrWrapper(Paragraph *ptr);
-
-        Paragraph *pPara;   // 0x00
-    };
-};
-
-StyledText::ParagraphPtrWrapper::ParagraphPtrWrapper(Paragraph *ptr)
-    : pPara(ptr)
-{
-}
-
-}   // namespace Text
-}   // namespace Render
-}   // namespace Scaleform
-}   // namespace f4m_142276830
-
 // @f4 0x142276ae0
 // Scaleform::Render::Text::Paragraph::TextBuffer::TextBuffer   text_styledtext.cpp:41
 namespace f4m_142276af0 {

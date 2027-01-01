@@ -68,40 +68,6 @@ hkaSplineCompressedAnimation::AnimationCompressionParams::AnimationCompressionPa
 }
 }   // namespace f4m_141ec7bc0
 
-// @f4 0x141ec7e30
-// hkaSplineCompressedAnimation::write8   hkasplinecompressedanimationctor.cpp:717
-namespace f4m_141ec7e40 {
-struct Object;
-struct Object2;
-
-struct Object
-{
-    void* m0; // +0x0
-    int m8; // +0x8
-    int mc; // +0xc
-};
-
-struct Object2
-{
-    unsigned char m0; // +0x0
-};
-
-extern unsigned char hkContainerHeapAllocator_s_alloc[];
-void* hkArrayUtil_reserveMore(void*, Object*, int);
-
-Object2* hkaSplineCompressedAnimation_write8(unsigned char apArg1, Object* apArg2)
-{
-    if (apArg2->m8 == (apArg2->mc & 0x3fffffff))
-    {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, apArg2, 1);
-    }
-    Object2* sub = (Object2*)((uint8_t*)apArg2->m0 + (__int64)apArg2->m8);
-    sub->m0 = apArg1;
-    ++apArg2->m8;
-    return sub;
-}
-}   // namespace f4m_141ec7e40
-
 // @f4 0x141ec7e80
 // hkaSplineCompressedAnimation::write16   hkasplinecompressedanimationctor.cpp:725
 namespace f4m_141ec7e90 {
@@ -176,65 +142,6 @@ void hkaSplineCompressedAnimation::writeZeros( int n, hkArray< hkUint8 >& dataIn
 	}
 }
 }   // namespace f4m_141ec7f10
-
-// @f4 0x141ec7f60
-// hkaSplineCompressedAnimation::writeAlign   hkasplinecompressedanimationctor.cpp:763
-namespace f4m_141ec7f70 {
-// Havok 2014.1 hkaSplineCompressedAnimation.h
-
-class hkaSplineCompressedAnimation
-{
-	public:
-		static void writeAlign( int, hkArray< hkUint8 >& );
-};
-
-// src: PC_PDB_2019 0x141ec7f70
-void hkaSplineCompressedAnimation::writeAlign( int align, hkArray< hkUint8 >& dataInOut )
-{
-	while ( dataInOut.getSize() & ( align - 1 ) )
-	{
-		dataInOut.pushBack( 0 );
-	}
-}
-}   // namespace f4m_141ec7f70
-
-// @f4 0x141ec7fd0
-// hkaSplineCompressedAnimation::writeAlignQuaternion   hkasplinecompressedanimationctor.cpp:778
-namespace f4m_141ec7fe0 {
-// Havok 2014.1 hkaSplineCompressedAnimation.h
-
-class hkaSplineCompressedAnimation
-{
-	public:
-		struct TrackCompressionParams
-		{
-			enum RotationQuantization
-			{
-				POLAR32 = 0,
-				THREECOMP40 = 1,
-				THREECOMP48 = 2,
-				THREECOMP24 = 3,
-				STRAIGHT16 = 4,
-				UNCOMPRESSED = 5
-			};
-		};
-
-	private:
-		static void writeAlignQuaternion( TrackCompressionParams::RotationQuantization type, hkArray< hkUint8 >& );
-};
-
-// byte alignment mask per rotation quantization type (local table of writeAlignQuaternion)
-extern "C" const int s_writeAlignQuaternion_mask[];
-
-// src: PC_PDB_2019 0x141ec7fe0
-void hkaSplineCompressedAnimation::writeAlignQuaternion( TrackCompressionParams::RotationQuantization type, hkArray< hkUint8 >& dataInOut )
-{
-	while ( dataInOut.getSize() & s_writeAlignQuaternion_mask[type] )
-	{
-		dataInOut.pushBack( 0 );
-	}
-}
-}   // namespace f4m_141ec7fe0
 
 // @f4 0x141ec8040
 // hkaSplineCompressedAnimation::writeKnots   hkasplinecompressedanimationctor.cpp:683

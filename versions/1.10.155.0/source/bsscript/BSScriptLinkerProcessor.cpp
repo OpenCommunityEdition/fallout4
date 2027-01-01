@@ -10,6 +10,8 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 
+#undef BS_FILE
+#define BS_FILE "BSScriptLinkerProcessor.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 namespace BSScript {
@@ -21,7 +23,7 @@ LinkerProcessor::LinkerProcessor(ErrorLogger &arErrorHandler, BSTHashMap<BSFixed
                                  pTypeLinkedCallback(0), bForceReload(false), rClassMap(arClassMap), rStructMap(arStructMap) {}
 
 IObjectProcessor *LinkerProcessor::Clone() const {
-    AutoMemContext memContext(MC_VM_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_VM_SYSTEM, true, BS_FILE, 75);
     LinkerProcessor *pLinkerProcessor = new LinkerProcessor(rErrorHandler, rClassMap, rStructMap);
     pLinkerProcessor->pLoader = pLoader;
     return pLinkerProcessor;

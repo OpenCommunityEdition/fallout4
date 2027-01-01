@@ -4752,67 +4752,6 @@ void hknpClosestPointFuncs_compoundVsCompound(void* object, DispatchSource* sour
 }
 }   // namespace f4m_140fd8cb0
 
-// @f4 0x140fd98e0
-// InventoryKill::`anonymous namespace'::QEventSource   projectile.cpp:178
-namespace f4m_140fd98f0 {
-struct Array
-{
-	BSTArrayHeapAllocator kAlloc;
-	BSTArrayBase kBase;
-};
-struct EventSource
-{
-	volatile BSSpinLock kLock;
-	Array kSinks;
-	Array kPendingRegister;
-	Array kPendingUnregister;
-	uint8_t ucNotifying;
-};
-extern unsigned int DAT_145ad6fc8;
-extern EventSource evtSource_f;
-void QEventSource_2_destroy_evtSource();
-int atexit_f(void (*apFunc)());
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apThis);
-void BSTArrayBase_ctor(BSTArrayBase* apThis);
-
-inline void InitArray(Array* apArray)
-{
-	BSTArrayHeapAllocator_ctor(&apArray->kAlloc);
-	BSTArrayBase_ctor(&apArray->kBase);
-}
-
-EventSource* InventoryKill_QEventSource()
-{
-	if (!(DAT_145ad6fc8 & 1))
-	{
-		DAT_145ad6fc8 |= 1;
-		evtSource_f.kLock.owningThread = 0;
-		evtSource_f.kLock.lockCount = 0;
-		(void)evtSource_f.kLock;
-		InitArray(&evtSource_f.kSinks);
-		InitArray(&evtSource_f.kPendingRegister);
-		InitArray(&evtSource_f.kPendingUnregister);
-		evtSource_f.ucNotifying = 0;
-		atexit_f(QEventSource_2_destroy_evtSource);
-	}
-	return &evtSource_f;
-}
-}   // namespace f4m_140fd98f0
-
-// @f4 0x140fd9980
-// InventoryKill::NotifyOfInventoryKill   projectile.cpp:195
-namespace f4m_140fd9990 {
-uint64_t InventoryKill_QEventSource();
-void BSTEventSource_Notify(uint64_t object, uint64_t* values);
-
-void InventoryKill_NotifyOfInventoryKill(uint64_t first, uint64_t second, uint64_t third)
-{
-    uint64_t values[3] = { first, second, third };
-    uint64_t object = InventoryKill_QEventSource();
-    BSTEventSource_Notify(object, values);
-}
-}   // namespace f4m_140fd9990
-
 // @f4 0x140fd9a20
 // `anonymous namespace'::UpdateJob   projectile.cpp:267
 namespace f4m_140fd9a30 {
@@ -7531,58 +7470,6 @@ void BSTArray_dtor_4(ElementArray* self)
 }
 }   // namespace f4m_140fdd0d0
 
-// @f4 0x140fdd200
-// BSTEventSource<InventoryKill::Event>::~BSTEventSource<InventoryKill::Event>
-namespace f4m_140fdd210 {
-struct ArrayStorage {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-struct Object {
-    void* vtable;
-    ArrayStorage first;
-    ArrayStorage second;
-    ArrayStorage third;
-};
-
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-// Destroys the three arrays of the object, last member first.
-void BSTEventSource_dtor_2(Object* object) {
-    {
-        ArrayStorage& array = object->third;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->second;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-
-    {
-        ArrayStorage& array = object->first;
-        if (array.allocator.data) {
-            array.allocator.Deallocate();
-            array.base.size = 0;
-        }
-        BSTArrayBase_dtor(&array.base);
-        BSTArrayHeapAllocator_dtor(&array.allocator);
-    }
-}
-}   // namespace f4m_140fdd210
-
 // @f4 0x140fdd2a0
 // BSTEventSource<ProjectileBeginUpdateEvent>::~BSTEventSource<ProjectileBeginUpdateEvent>
 namespace f4m_140fdd2b0 {
@@ -8122,38 +8009,3 @@ void destroy_spPreCachedShape3S()
     Projectile_spPreCachedShape3S = 0;
 }
 }   // namespace f4m_142be8e50
-
-// @f4 0x142be8f80
-// `InventoryKill::`anonymous namespace'::QEventSource'::`2'::`dynamic atexit destructor for 'evtSource''
-namespace f4m_142be8f90 {
-struct ElementArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-void BSTArray_DestructItems(BSTArrayHeapAllocator* allocator, uint32_t first, uint32_t count);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-
-extern ElementArray DAT_145ad6fa8;
-extern ElementArray DAT_145ad6f90;
-extern ElementArray DAT_145ad6f78;
-
-// Releases the elements and storage of an array, then runs its member destructors.
-inline void DestroyArray(ElementArray* array) {
-    if (array->allocator.data) {
-        BSTArray_DestructItems(&array->allocator, 0, array->base.size);
-        array->allocator.Deallocate();
-        array->base.size = 0;
-    }
-    BSTArrayBase_dtor(&array->base);
-    BSTArrayHeapAllocator_dtor(&array->allocator);
-}
-
-// Exit-time teardown of three static arrays.
-void QEventSource_2_destroy_evtSource() {
-    DestroyArray(&DAT_145ad6fa8);
-    DestroyArray(&DAT_145ad6f90);
-    DestroyArray(&DAT_145ad6f78);
-}
-}   // namespace f4m_142be8f90

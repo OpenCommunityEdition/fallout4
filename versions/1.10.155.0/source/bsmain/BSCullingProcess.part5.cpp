@@ -2496,45 +2496,6 @@ uint32_t BatchParamArray::Add()
 }
 }   // namespace f4m_141cd07b0
 
-// @f4 0x141cd0870
-// CullingJob::BatchCull::AddGroupToBatch   bscullingprocess.cpp:883
-namespace f4m_141cd0880 {
-typedef uint64_t code_t(...);
-
-extern "C" uint64_t BSTArray_Add_2(int64_t *a1);
-
-void CullingJob_BatchCull_AddGroupToBatch(int64_t a1, uint64_t a2, uint8_t a3, uint8_t a4,
-                   int64_t *a5, uint64_t a6, uint64_t a7)
-{
-    uint32_t u3;
-    uint64_t *pu4;
-    int64_t *pl2;
-
-    if (*(uint32_t *)(a1 + 0x18) < *(uint32_t *)(a1 + 0x10)) {
-        u3 = (uint32_t)BSTArray_Add_2((int64_t *)(a1 + 8));
-        pu4 = (uint64_t *)((uint64_t)u3 * 0x68 + *(int64_t *)(a1 + 8));
-        *(pu4 + 1) = a6;
-        *pu4 = a2;
-        *(pu4 + 2) = a7;
-        pl2 = (int64_t *)pu4[3];
-        if (pl2 != a5) {
-            if (a5 != (int64_t *)0) {
-                _InterlockedIncrement((long *)((uint8_t *)a5 + 8));
-            }
-            pu4[3] = (uint64_t)a5;
-            if (pl2 != (int64_t *)0) {
-                long refCount = _InterlockedDecrement((long *)((uint8_t *)pl2 + 8));
-                if (refCount == 0) {
-                    (**(code_t **)(*pl2 + 8))();
-                }
-            }
-        }
-        *(uint8_t *)((uint8_t *)pu4 + 0x65) = a3;
-        *(uint8_t *)((uint8_t *)pu4 + 0x64) = a4;
-    }
-}
-}   // namespace f4m_141cd0880
-
 // @f4 0x141cd0910
 // BSCullingGroup::AddP1FadeNode   bscullingprocess.cpp:624
 namespace f4m_141cd0920 {
@@ -3805,17 +3766,6 @@ unsigned char BSCuller_QBeginGroupingAlphas(const Table_141cd2b60* table, unsign
 }
 }   // namespace f4m_141cd2b60
 
-// @f4 0x141cd2ba0
-// BSCullingGroup::QCallFadeNodeOnVisible   bscullingprocess.h:308
-namespace f4m_141cd2bb0 {
-// movzx eax, byte ptr [rcx + 0x169]. // src: reasoned name
-
-unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
-{
-    return *(unsigned char*)((char*)self + 0x169);
-}
-}   // namespace f4m_141cd2bb0
-
 // @f4 0x141cd2bb0
 // BSCullingGroup::QCamera   bscullingprocess.h:311
 namespace f4m_141cd2bc0 {
@@ -3848,16 +3798,6 @@ uint8_t BSCuller_QEndGroupingAlphas(TableOwner* self, uint32_t index)
 }
 }   // namespace f4m_141cd2c00
 
-// @f4 0x141cd2c00
-// BSCuller::QIgnorePrecull   bscullingprocess.h:129
-namespace f4m_141cd2c10 {
-// src: reasoned name; reads the object's byte-valued state flag.
-unsigned int GetObjectByteStateFlag(void* object)
-{
-    return *(static_cast<unsigned char*>(object) + 0x3a6f);
-}
-}   // namespace f4m_141cd2c10
-
 // @f4 0x141cd2cc0
 // BSCuller::QObj   bscullingprocess.h:125
 namespace f4m_141cd2cd0 {
@@ -3885,17 +3825,6 @@ void* BSCuller_QPlanes(void* object)
     return object;
 }
 }   // namespace f4m_141cd2ce0
-
-// @f4 0x141cd2d00
-// BSCuller::QSize   bscullingprocess.h:127
-namespace f4m_141cd2d10 {
-struct Obj {
-    char m_pad[0x3a68];
-    int m_value;
-};
-
-int BSCuller_QSize(Obj* self) { return self->m_value; }
-}   // namespace f4m_141cd2d10
 
 // @f4 0x141cd2d50
 // BSCuller::QVis   bscullingprocess.h:116

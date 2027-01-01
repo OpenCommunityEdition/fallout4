@@ -1,20 +1,15 @@
 {
 "2": {
-"??0HUDMarkerData@f4m_140a3c050@@QEAA@AEAVTESObjectREFR@@W4MarkerIconTypes@1@_N2@Z": "??0HUDMarkerData@@QEAA@AEAVTESObjectREFR@@W4MarkerIconTypes@@_N2@Z",
 "??Rlambda_a1f1457ea9b2191ce6ebf992608a68a1@f4m_140a3ca50@@QEBA?AW4ForEachResult@BSContainer@1@PEBVREF_DATA@TESQuestTarget@1@@Z": "<lambda_a1f1457ea9b2191ce6ebf992608a68a1>::operator()",
 "??Rlambda_e16ddf2766488de3515c3a6b5dab2970@f4m_140a3cbd0@@QEBA?AW4ForEachResult@BSContainer@1@AEBIAEA_N@Z": "<lambda_e16ddf2766488de3515c3a6b5dab2970>::operator()",
 "?ActorUtils_IsReconScopeTarget@f4m_140a3c750@@YA_NAEBVActor@1@@Z": "?IsReconScopeTarget@ActorUtils@@YA_NAEBVActor@@@Z",
-"?Add@?$BSTObjectArena@VHUDMarkerData@f4m_140a3c050@@UBSTObjectArenaHeapAlloc@2@$0DA@@f4m_140a3c050@@QEAAI$$QEAVHUDMarkerData@2@@Z": "?Add@?$BSTObjectArena@VHUDMarkerData@@UBSTObjectArenaHeapAlloc@@$0DA@@@QEAAI$$QEAVHUDMarkerData@@@Z",
-"?BSPointerHandleManager_HandleEntries@f4m_140a3c050@@3PAUHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
 "?BSPointerHandleManager_HandleEntries@f4m_140a3c750@@3PAUHandleEntry@1@A": "?HandleEntries@?$BSPointerHandleManager@V?$BSUntypedPointerHandle@$0BF@$04@@@@1PAVEntry@1@A",
 "?BSUntypedPointerHandle_hNull@f4m_140a3c750@@3V?$BSPointerHandle@VTESObjectREFR@f4m_140a3c750@@V?$BSUntypedPointerHandle@$0BF@$04@2@@1@A": "?hNull@?$BSUntypedPointerHandle@$0BF@$04@@2V1@B",
-"?CalculateCompassAngle@CalculateCompassMarkersFunctor@f4m_140a3c050@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140a3c050@@@2@W4MarkerIconTypes@2@_N2@Z": "?CalculateCompassAngle@CalculateCompassMarkersFunctor@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@W4MarkerIconTypes@@_N2@Z",
 "?CalculateCompassAngle@CalculateCompassMarkersFunctor@f4m_140a3c750@@QEAAXV?$BSPointerHandle@VTESObjectREFR@f4m_140a3c750@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@W4MarkerIconTypes@2@_N2@Z": "?CalculateCompassAngle@CalculateCompassMarkersFunctor@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@W4MarkerIconTypes@@_N2@Z",
 "?CalculateCompassAngle@CalculateCompassMarkersFunctor@f4m_140a3ca50@@QEAAXV?$BSPointerHandle@VTESObjectREFR@f4m_140a3ca50@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@W4MarkerIconTypes@2@_N2@Z": "?CalculateCompassAngle@CalculateCompassMarkersFunctor@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@W4MarkerIconTypes@@_N2@Z",
 "?GetAsActor_f@f4m_140a3ca50@@YAPEAVActor@1@PEAVTESObjectREFR@1@@Z": "?GetAsActor@@YAPEAVActor@@PEAVTESForm@@@Z",
 "?GetReference@REF_DATA@TESQuestTarget@f4m_140a3ca50@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@f4m_140a3ca50@@V?$BSUntypedPointerHandle@$0BF@$04@2@@3@_N@Z": "?GetReference@REF_DATA@TESQuestTarget@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@_N@Z",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@f4m_140a3c750@@VHandleManager@2@@f4m_140a3c750@@SA_NAEAV?$BSPointerHandle@VActor@f4m_140a3c750@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VActor@f4m_140a3c750@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
-"?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@f4m_140a3c050@@@f4m_140a3c050@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@f4m_140a3c050@@@2@AEAV?$NiPointer@VTESObjectREFR@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140a3ca50@@VHandleManager@2@@f4m_140a3ca50@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@f4m_140a3ca50@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140a3ca50@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@f4m_140a3cbd0@@VHandleManager@2@@f4m_140a3cbd0@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@f4m_140a3cbd0@@V?$BSUntypedPointerHandle@$0BF@$04@2@@2@AEAV?$NiPointer@VTESObjectREFR@f4m_140a3cbd0@@@2@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
 "?GetTrackingRef@REF_DATA@TESQuestTarget@f4m_140a3ca50@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@f4m_140a3ca50@@V?$BSUntypedPointerHandle@$0BF@$04@2@@3@XZ": "?GetTrackingRef@REF_DATA@TESQuestTarget@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@V?$BSUntypedPointerHandle@$0BF@$04@@@@XZ",
@@ -24,7 +19,6 @@
 "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@f4m_140a3ca50@@@f4m_140a3ca50@@SAAEAVBGSDefaultObjectManager@2@XZ": "?QInstance@?$BSTSingletonImplicit@VBGSDefaultObjectManager@@@@SAAEAVBGSDefaultObjectManager@@XZ",
 "?UpdateEnemyMarkers@CalculateCompassMarkersFunctor@f4m_140a3c750@@QEAAXXZ": "?UpdateEnemyMarkers@CalculateCompassMarkersFunctor@@QEAAXXZ",
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?pPlayer@f4m_140a3c050@@3PEAVTESObjectREFR@@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "?pPlayer@f4m_140a3c750@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A",
 "?pPlayer@f4m_140a3ca50@@3PEAVActor@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 },
@@ -50,9 +44,6 @@
 "?pPlayer@f4m_140a3c260@@3PEAVPlayerCharacter@1@EA": "?pPlayer@@3V?$NiPointer@VPlayerCharacter@@@@A"
 },
 "5": {
-"??0BSTArrayBase_FUN_141b10d00@f4m_140a3bff0@@QEAA@XZ": "??0BSTArrayBase@@QEAA@XZ",
-"??0BSTArrayHeapAllocator_FUN_141b10fd0@f4m_140a3bff0@@QEAA@XZ": "??0BSTArrayHeapAllocator@@QEAA@XZ",
-"??0Node_140a3bff0@f4m_140a3bff0@@QEAA@XZ": "??0CalculateCompassMarkersFunctor@@QEAA@XZ",
 "?ActorUtils_IsReconScopeTarget@f4m_140a3cd00@@YA_NPEAVTESObjectREFR@1@@Z": "?IsReconScopeTarget@ActorUtils@@YA_NAEBVActor@@@Z",
 "?BSPointerHandleManagerInterface_GetSmartPointer@f4m_140a3cd00@@YAXPEBUObjectRefHandle@1@PEAPEAVTESObjectREFR@1@@Z": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@VHandleManager@@@@SA_NAEAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BF@$04@@@@AEAV?$NiPointer@VActor@@@@@Z",
 "?BSSpinLock_Lock@f4m_140a3d3e0@@YAXPEAUBSSpinLock@@I@Z": "?Lock@BSSpinLock@@QEAAXPEBD@Z",

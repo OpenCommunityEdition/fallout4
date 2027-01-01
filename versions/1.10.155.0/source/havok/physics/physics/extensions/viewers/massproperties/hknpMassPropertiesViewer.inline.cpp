@@ -1,6 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hknpMassPropertiesViewer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkDisplayBox;
+class __declspec(dllexport) hknpMassPropertiesViewer;
+class __declspec(dllexport) hknpViewer;
 
 #include <xmmintrin.h>
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
@@ -8,6 +10,7 @@ class __declspec(dllexport) hkDisplayBox;
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/visualize/shape/hkdisplaybox.h"
+#include "havok/physics/physics/extensions/viewers/hknpviewer.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 

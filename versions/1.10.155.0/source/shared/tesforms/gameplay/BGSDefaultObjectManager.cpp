@@ -26,6 +26,15 @@ void BGSDefaultObjectManager::ClearAllData() {
     memset(pObjectInitArray, 0, 394);
 }
 
+DEFAULT_OBJECT BGSDefaultObjectManager::GetDefaultObjectForUniqueID(unsigned int auiUniqueID) {
+    unsigned int uiobject = 394;
+    for (unsigned int i = 0; i < 394 && uiobject == 394; ++i) {
+        if (pDefaultObjectData[i].uiUniqueID == auiUniqueID)
+            uiobject = i;
+    }
+    return static_cast<DEFAULT_OBJECT>(uiobject);
+}
+
 const DEFAULT_OBJECT_DATA &BGSDefaultObjectManager::GetDefaultObjectData(unsigned int auiObject) {
     return pDefaultObjectData[auiObject];
 }

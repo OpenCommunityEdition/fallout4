@@ -1,9 +1,5 @@
 {
 "4": {
-"?BSPathingSearchParameters_ctor@f4m_142562420@@YAPEAUInitRecord@1@PEAU21@@Z": "??0BSPathingSearchParameters@@QEAA@XZ",
-"?DAT_1438ad430@f4m_142562420@@3GA": "?iDefaultRetryCountC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438ad448@f4m_142562420@@3MA": "?fDefaultPreferredFactorC@?A0x01731d5b@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
-"?DAT_1438ad460@f4m_142562420@@3MA": "?fDefaultTangentSmoothingFactorC@@3V?$SettingT@VINISettingCollection@@@@A+0x8",
 "BSPathingSearchParameters_Read": "?Read@BSPathingSearchParameters@@QEAAXAEAVBSPathingStreamRead@@@Z",
 "BSPathingSearchParameters_Write": "?Write@BSPathingSearchParameters@@QEBAXAEAVBSPathingStreamWrite@@@Z"
 }

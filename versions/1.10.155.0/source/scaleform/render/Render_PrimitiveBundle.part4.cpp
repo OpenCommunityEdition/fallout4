@@ -1407,36 +1407,6 @@ void** SKI_MaskEnd_RQII_EndMask_scalar_deleting_destructor(void** apThis, unsign
 }
 }   // namespace f4m_142399c60
 
-// @f4 0x142399cb0
-// Scaleform::Render::SKI_ComplexPrimitive::`scalar deleting destructor'
-namespace f4m_142399cc0 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_ComplexPrimitive_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399cc0
-
-// @f4 0x142399d70
-// Scaleform::Render::SKI_Primitive::`scalar deleting destructor'
-namespace f4m_142399d80 {
-extern void* DAT_142f008a0[];
-void FreeDefaultAlignedAllocation(void* apMemory);
-
-void** Render_SKI_Primitive_scalar_deleting_destructor(void** apThis, unsigned int auiFlags)
-{
-	*apThis = DAT_142f008a0;
-	if (auiFlags & 1)
-		FreeDefaultAlignedAllocation(apThis);
-	return apThis;
-}
-}   // namespace f4m_142399d80
-
 // @f4 0x142399e90
 // Scaleform::Render::UserDataBundle::`scalar deleting destructor'
 namespace f4m_142399ea0 {

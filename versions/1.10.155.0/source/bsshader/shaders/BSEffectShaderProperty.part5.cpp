@@ -964,24 +964,6 @@ struct Obj {
 float BSShaderProperty_GetFadeAlpha(Obj* self) { return *(float*)(self->m_value + 0x1a0); }
 }   // namespace f4m_1427cbff0
 
-// @f4 0x1427cc070
-// BSFadeNode::IsMeshLODLevelChanged   bsfadenode.h:300
-namespace f4m_1427cc080 {
-// An object with packed flags at +0x108.  src: reasoned name
-struct Flags {
-    char unknown000[0x108];
-    uint64_t bits;
-
-    uint32_t BSFadeNode_IsMeshLODLevelChanged() const;
-};
-
-// The 1-bit field at bit 31.
-uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
-{
-    return (bits >> 31) & 1;
-}
-}   // namespace f4m_1427cc080
-
 // @f4 0x1427cc090
 // BSEffectShaderProperty::QBaseColorScale   bseffectshaderproperty.h:173
 namespace f4m_1427cc0a0 {

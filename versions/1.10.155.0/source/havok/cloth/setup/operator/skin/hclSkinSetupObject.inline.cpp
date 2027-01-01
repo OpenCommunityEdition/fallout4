@@ -44,6 +44,7 @@ template hkLocalArray<bool>::hkLocalArray(int);
 template hkLocalArray<bool>::~hkLocalArray();
 template hkArray<hkMatrix4f, hkContainerHeapAllocator> & hkArray<hkMatrix4f, hkContainerHeapAllocator>::operator=(hkArray<hkMatrix4f, hkContainerHeapAllocator> const &);
 template hclSkinOperator::BoneInfluence & hkArrayBase<hclSkinOperator::BoneInfluence>::operator[](int);
+
 template void hkArrayBase<hclSkinOperator::BoneInfluence>::_pushBack(hkMemoryAllocator &, hclSkinOperator::BoneInfluence const &);
 template void hkArrayBase<signed char>::_setSize(hkMemoryAllocator &, int, signed char const &);
 template void hkArray<hclSkinOperator::BoneInfluence, hkContainerHeapAllocator>::pushBack(hclSkinOperator::BoneInfluence const &);

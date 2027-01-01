@@ -6,36 +6,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x140821ab0
-// SimpleAnimationGraphManagerHolder::GetAnimationGraphManagerImpl   simpleanimationgraphmanagerholder.cpp:140
-namespace f4m_140821ac0 {
-struct RefCounted_140821ac0 {
-    void** vtable;
-    volatile long refCount;
-    uint32_t unk0c;
-};
-
-extern "C" bool SimpleAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(RefCounted_140821ac0* self, RefCounted_140821ac0** other)
-{
-    RefCounted_140821ac0* incoming = *(RefCounted_140821ac0**)((uint8_t*)self + 8);
-    RefCounted_140821ac0* cur = *other;
-    if (incoming != cur) {
-        if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->refCount);
-        }
-        *other = incoming;
-        if (cur != nullptr) {
-            if (_InterlockedDecrement(&cur->refCount) == 0) {
-                typedef void (*Dtor)(RefCounted_140821ac0*, int);
-                Dtor dtor = reinterpret_cast<Dtor>(cur->vtable[0]);
-                dtor(cur, 1);
-            }
-        }
-    }
-    return *other != nullptr;
-}
-}   // namespace f4m_140821ac0
-
 // @f4 0x140821b60
 // SimpleAnimationGraphManagerHolder::ConstructAnimationGraph   simpleanimationgraphmanagerholder.cpp:159
 namespace f4m_140821b70 {

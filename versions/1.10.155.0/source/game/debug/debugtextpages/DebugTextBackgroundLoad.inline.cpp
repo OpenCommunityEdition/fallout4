@@ -3,6 +3,7 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) IOManager;
 class __declspec(dllexport) TESObjectCELL;
+class __declspec(dllexport) IOTask;
 #endif
 
 #ifdef BETAVERSION

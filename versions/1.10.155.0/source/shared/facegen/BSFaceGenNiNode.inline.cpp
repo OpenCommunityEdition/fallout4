@@ -17,6 +17,7 @@ class __declspec(dllexport) BSFaceGenManager;
 #include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/bsskininstance.h"
+#include "gamebryo/corelibs/nimain/bstrishape.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nigeometrydataiterators.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -25,11 +26,13 @@ class __declspec(dllexport) BSFaceGenManager;
 #include "shared/facegen/bsfacegenanimationdata.h"
 #include "shared/facegen/bsfacegendb.h"
 #include "shared/facegen/bsfacegenmanager.h"
+#include "shared/facegen/bsfacegenmodel.h"
 #include "shared/facegen/bsfacegenninode.h"
 #include "shared/facegen/bsfacegenutils.h"
 #include "shared/misc/lipsynchanimdb.h"
 
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<NiAVObject *>(BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BSFixedString const &, NiAVObject *&) const;
+template BSFaceGenModelExtraData * BSFaceGenUtils::GetFaceGenExtraData<BSFaceGenModelExtraData>(BSTriShape *);
 template void BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BSFixedString const &, NiAVObject *const &)>(void (&)(BSFixedString const &, NiAVObject *const &), bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSFixedString const &, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSFixedString const &, NiAVObject *const &, BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, NiAVObject *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);

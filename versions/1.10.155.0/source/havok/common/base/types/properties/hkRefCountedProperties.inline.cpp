@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkRefCountedProperties.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -58,3 +59,8 @@ template void hkArrayBase<hkRefCountedProperties::Entry>::removeAt(int);
 template void hkRefPtr<hkReferencedObject>::setAndDontIncrementRefCount(hkReferencedObject *);
 template struct Emit<void (hkRefCountedProperties::Entry::*)(unsigned short), &hkRefCountedProperties::Entry::setKey>;
 template hkReferencedObject * hkRefPtr<hkReferencedObject>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkRefCountedProperties::Entry(); }
+#pragma inline_depth()

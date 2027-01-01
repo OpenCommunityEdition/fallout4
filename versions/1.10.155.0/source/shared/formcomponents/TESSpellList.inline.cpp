@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESSpellList.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -15,6 +16,7 @@
 #include "bsresource/bsresourcestreamer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "shared/formcomponents/tesleveledlist.h"
+#include "shared/formcomponents/tesspelllist.h"
 #include "shared/magic/spellitem.h"
 #include "shared/tesforms/gameplay/tesshout.h"
 #include "shared/tesforms/objects/teslevspell.h"
@@ -52,3 +54,9 @@ template void BSTArray<TESShout *, BSScrapArrayAllocator>::DestructItems(unsigne
 template bool BSTArray<SpellItem *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<TESLevSpell *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<TESShout *, BSScrapArrayAllocator>::InitialReserve(unsigned int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESSpellList::SpellData(); }
+void EmitCall2(TESSpellList::SpellData *p) { p->TESSpellList::SpellData::~SpellData(); }
+#pragma inline_depth()

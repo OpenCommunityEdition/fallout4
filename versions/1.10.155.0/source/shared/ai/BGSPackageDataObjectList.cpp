@@ -16,6 +16,15 @@ extern SettingT<GameSettingCollection> fAIDistanceRadiusMinLocation;
 ObjectListItem::ObjectListItem() : hRef(BSUntypedPointerHandle<21, 5>::hNull), pObject(0), iAmount(1), uiAcquireType(0xFFFFFFFF),
                                fSortDist(0.0f), fRadius(fAIDistanceRadiusMinLocation.Float()) {}
 
+ObjectListItem::~ObjectListItem() {
+    hRef = BSUntypedPointerHandle<21, 5>::hNull;
+    uiAcquireType = 0xFFFFFFFF;
+    pObject = 0;
+    iAmount = 0;
+    fSortDist = 0.0f;
+    fRadius = fAIDistanceRadiusMinLocation.Float();
+}
+
 bool ObjectListItem::operator>(const ObjectListItem &arThat) const {
     if (uiAcquireType == arThat.uiAcquireType)
         return arThat.fSortDist < fSortDist;

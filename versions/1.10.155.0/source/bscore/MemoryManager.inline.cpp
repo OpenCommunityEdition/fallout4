@@ -4,6 +4,9 @@ namespace MemoryManagement { struct __declspec(dllexport) PMPEvent; }
 class __declspec(dllexport) IMemoryStore;
 namespace CompactingStore { class __declspec(dllexport) Store; }
 class __declspec(dllexport) MemoryManager;
+#ifdef BETAVERSION
+class __declspec(dllexport) NullMemoryTracker;
+#endif
 
 #include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
@@ -15,6 +18,14 @@ class __declspec(dllexport) MemoryManager;
 #include "bscore/imemorystore.h"
 #include "bscore/memorymanager.h"
 #include "bscore/memorymanager.local.h"
+#include "bscore/newoverloads.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template MemoryManager::ThreadScrapHeap * BSAtomicCompareExchange<MemoryManager::ThreadScrapHeap *>(MemoryManager::ThreadScrapHeap *volatile *, MemoryManager::ThreadScrapHeap *, MemoryManager::ThreadScrapHeap *);
 template MemoryManager::ThreadScrapHeap * BSAtomicCompareExchange<MemoryManager::ThreadScrapHeap *>(MemoryManager::ThreadScrapHeap *volatile *, MemoryManager::ThreadScrapHeap *, MemoryManager::ThreadScrapHeap *, BSIntToType<8>);
@@ -43,6 +54,11 @@ template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapA
 template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTEventSource<MemoryManagement::PMPEvent>::Notify(MemoryManagement::PMPEvent const &);
+template struct Emit<void (*)(void *), &OriginalAlignedFree>;
+template struct Emit<void * (*)(unsigned __int64, unsigned __int64), &OriginalAlignedMalloc>;
+template struct Emit<void (*)(void *), &OriginalFree>;
+template struct Emit<void * (*)(unsigned __int64), &OriginalMalloc>;
+template struct Emit<unsigned __int64 (*)(const void *), &Originalmsize>;
 template void BSTEventSource<MemoryManagement::PMPEvent>::RegisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
 template void BSTArray<BSTEventSink<MemoryManagement::PMPEvent> *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEventSink<MemoryManagement::PMPEvent> *);
@@ -52,4 +68,9 @@ template BSTArrayIterator<BSTEventSink<MemoryManagement::PMPEvent> *> BSTArray<B
 #ifdef BETAVERSION
 template MemoryManagement::TrackExternalStoreEntry * BSAtomicCompareExchange<MemoryManagement::TrackExternalStoreEntry *>(MemoryManagement::TrackExternalStoreEntry *volatile *, MemoryManagement::TrackExternalStoreEntry *, MemoryManagement::TrackExternalStoreEntry *);
 template MemoryManagement::TrackExternalStoreEntry * BSAtomicCompareExchange<MemoryManagement::TrackExternalStoreEntry *>(MemoryManagement::TrackExternalStoreEntry *volatile *, MemoryManagement::TrackExternalStoreEntry *, MemoryManagement::TrackExternalStoreEntry *, BSIntToType<8>);
+template BSTSingletonExplicit<NullMemoryTracker>::BSTSingletonExplicit();
+template BSTSingletonExplicit<NullMemoryTracker>::~BSTSingletonExplicit();
+template bool BSTSingletonExplicit<NullMemoryTracker>::QInitialized();
+template NullMemoryTracker & BSTSingletonExplicit<NullMemoryTracker>::QInstance();
+template NullMemoryTracker *& BSTSingletonExplicit<NullMemoryTracker>::QinstancePtr();
 #endif

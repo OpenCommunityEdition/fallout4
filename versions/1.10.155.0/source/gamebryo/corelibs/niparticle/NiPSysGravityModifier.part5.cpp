@@ -358,18 +358,6 @@ void NiPSysGravityModifier_ProcessClone(NiPSysGravityModifier* self, NiCloningPr
 }
 }   // namespace f4m_141c601d0
 
-// @f4 0x141c60480
-// NiExp   nimath.inl:70
-namespace f4m_141c60490 {
-void expf();
-
-void NiExp_f(void)
-{
-    expf();
-    return;
-}
-}   // namespace f4m_141c60490
-
 // @f4 0x142af2540
 // `dynamic initializer for 'NiPSysGravityModifier::ms_RTTI''   nipsysgravitymodifier.cpp:21
 namespace f4m_142af2550 {

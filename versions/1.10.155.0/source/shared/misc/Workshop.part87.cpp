@@ -3,43 +3,6 @@
 #include <string.h>
 #include "BSTArray.h"
 
-// @f4 0x140211860
-// Workshop::RunBedChecks   workshop.cpp:7017
-namespace f4m_140211870 {
-struct Object;
-struct Local8;
-
-struct Object
-{
-	char pad00[0x100];
-	unsigned __int64 u100;
-};
-
-struct Local8
-{
-	char pad00[0x8];
-};
-
-extern unsigned char Workshop_PerformBedChecksG;
-extern unsigned __int64 DAT_1458dff40;
-void ExtraDataList_ForEachLinkedRefChild(unsigned __int64, void*, unsigned __int64);
-void Workshop_RecalculateResources(Object*);
-
-void Workshop_RunBedChecks(Object* apThis)
-{
-	Local8 kLocal8;
-	if (apThis)
-	{
-	if (Workshop_PerformBedChecksG)
-	{
-	ExtraDataList_ForEachLinkedRefChild(apThis->u100, &kLocal8, DAT_1458dff40);
-	Workshop_RecalculateResources(apThis);
-	Workshop_PerformBedChecksG = 0;
-	}
-	}
-}
-}   // namespace f4m_140211870
-
 // @f4 0x140211be0
 // <lambda_5fc654ea4451c2dd5cbcfa658c8007f3>::operator()   workshop.cpp:7098
 namespace f4m_140211bf0 {

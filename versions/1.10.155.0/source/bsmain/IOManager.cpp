@@ -11,10 +11,18 @@
 
 extern IOManager *pIOManager;
 
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bPerfBudgetManagerEnabled("bPerfBudgetManagerEnabled:General", true);
+#endif
+
+BSTaskThread::~BSTaskThread() {}
+
 void BSTaskThread::SignalTask() {
     if (GetCurrentThreadId() != m_ThreadID)
         TaskEvent.Signal();
 }
+
+IOManagerThread::~IOManagerThread() {}
 
 unsigned __int64 IOManagerScheduleAccess::QMaxKeyValue() {
     return 0x7FFFFFFFFFFFFFF;
@@ -93,6 +101,10 @@ void IOManager::RegisterResourceDB(BSResource::IEntryDB *apDB, unsigned int aBat
 
 unsigned __int64 IOManager::GetMaxKeyValue() const {
     return 0x7FFFFFFFFFFFFFF;
+}
+
+void IOManager::Notify(BSTaskManagerWaitAction aeAction) {
+    BSTEventSource<BSTaskManagerWaitAction>::Notify(aeAction);
 }
 
 void IOManager::Notify(const BSTaskManagerTaskCycleComleteEvent &aeAction) {

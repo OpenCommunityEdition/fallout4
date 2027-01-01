@@ -5,6 +5,7 @@ class __declspec(dllexport) ExtraDataList;
 class __declspec(dllexport) ActorValue;
 class __declspec(dllexport) BGSInventoryEquipSlots;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscompanion/bsbinaryserializer.h"
@@ -23,6 +24,7 @@ class __declspec(dllexport) BGSInventoryEquipSlots;
 #include "bscore/bstsingleton.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -453,3 +455,9 @@ template BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::Ite
 template BSTScatterTableBase<BSTScatterTableTraits<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, ::BSTSetKeyValuePolicy> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) PipboyInventoryData::ItemEntry(); }
+void EmitCall2(void *p, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > a0, TESBoundObject * a1) { ::new (p) PipboyInventoryData::StackEntry(a0, a1); }
+#pragma inline_depth()

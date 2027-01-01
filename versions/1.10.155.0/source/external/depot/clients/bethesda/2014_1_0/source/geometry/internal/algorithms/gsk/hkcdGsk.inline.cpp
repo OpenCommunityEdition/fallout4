@@ -67,3 +67,8 @@ template struct Emit<void (*)(const hkVector4f &, const hkVector4f &, const hkVe
 template int hkArrayBase<hkcdVertex>::getCapacity() const;
 template int hkPadSpu<int>::val() const;
 template hkBool hkLocalArray<hkcdVertex>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(hkcdGskBase::ShapeInterface *p) { p->hkcdGskBase::ShapeInterface::~ShapeInterface(); }
+#pragma inline_depth()

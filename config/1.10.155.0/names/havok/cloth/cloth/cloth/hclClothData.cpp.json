@@ -3,7 +3,6 @@
 "?DAT_142c4a7c0@f4m_141e180f0@@3PAPEAXA": "??_7hkBaseObject@@6B@",
 "?DAT_142e86fe8@f4m_141e180f0@@3PAPEAXA": "??_7hclClothData@@6B@",
 "?hclClothData_InstanceOptions_ctor@f4m_141e18700@@YAPEAURecord@1@PEAU21@@Z": "??0InstanceOptions@hclClothData@@QEAA@XZ",
-"?hclClothData_addAction@f4m_141e185f0@@YAXPEAUOwner@1@PEAURefObject@1@@Z": "?addAction@hclClothData@@QEAAXPEBVhclAction@@@Z",
 "?hclClothData_createInstance@f4m_141e18750@@YAX_JPEAI@Z": "?createInstance@hclClothData@@QEBAPEAVhclClothInstance@@AEBUInstanceOptions@1@@Z",
 "?hclClothData_dtor@Object@f4m_141e180f0@@QEAAXXZ": "??1hclClothData@@UEAA@XZ",
 "?hclClothData_findClothState@f4m_141e18570@@YAHPEAUOwner_141e18570@1@PEAX@Z": "?findClothState@hclClothData@@QEBAHPEBD@Z",

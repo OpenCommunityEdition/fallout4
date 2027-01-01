@@ -1,9 +1,14 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsyscylinderemitter.h"
 #include "gamebryo/corelibs/niparticle/nipsysvolumeemitter.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiPSysCylinderEmitter::NiPSysCylinderEmitter() {
     m_fEmitterRadius = 0.0f;
@@ -27,6 +32,17 @@ NiObject *Create() {
 }
 
 }  // namespace CreateNS_NiPSysCylinderEmitter
+
+NiObject *NiPSysCylinderEmitter::CreateObject() {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    return new NiPSysCylinderEmitter;
+}
+
+void NiPSysCylinderEmitter::LoadBinary(NiStream &kStream) {
+    NiPSysVolumeEmitter::LoadBinary(kStream);
+    NiStreamLoadBinary(kStream, m_fEmitterRadius);
+    NiStreamLoadBinary(kStream, m_fEmitterHeight);
+}
 
 void NiPSysCylinderEmitter::LinkObject(NiStream &kStream) {
     NiPSysVolumeEmitter::LinkObject(kStream);

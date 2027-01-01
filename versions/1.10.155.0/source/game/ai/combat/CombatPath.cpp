@@ -17,8 +17,15 @@
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/bgsworldlocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 static SettingT<GameSettingCollection> *pCombatPathSpeedValues[8];
+
+#ifdef BETAVERSION
+extern const float RAD_TO_DEG;
+#endif
 
 void CombatPath::SetLastState(CombatPath::STATE aeState) {
     eLastState = aeState;
@@ -207,6 +214,12 @@ void CombatPathRequestFlyingAttack::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer
     apLoadGameBuffer->LoadFormID(hTarget);
 }
 
+#ifdef BETAVERSION
+void CombatPathDestinationLocation::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("Radius: %.2f", fRadius);
+}
+#endif
+
 void CombatPathDestinationLocation::LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     Destination.LoadGame(apLoadGameBuffer);
     apLoadGameBuffer->LoadData(&fRadius, 4);
@@ -220,6 +233,13 @@ void CombatPathDestinationActor::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) c
     CombatPathDestinationRef::SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->SaveData(&fHeight, sizeof(fHeight), 0);
 }
+
+#ifdef BETAVERSION
+void CombatPathDestinationFollowActor::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatPathDestinationActor::DisplayDebugText(arDebugText);
+    arDebugText.Print(" Aim Heading: %.2f", RAD_TO_DEG * fAimHeading);
+}
+#endif
 
 void CombatPathController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::SaveGame(apSaveGameBuffer);

@@ -667,41 +667,6 @@ void FUN_1404bd750_Object::BGSSoundCategory_SetCategoryAttenuation(int32_t index
 }
 }   // namespace f4m_1404bd750
 
-// @f4 0x1404bd760
-// BGSSoundCategory::CategoryPaused   bgssoundcategory.cpp:362
-namespace f4m_1404bd770 {
-struct ChainNode {
-    char pad38[0x38];
-    ChainNode* next;
-    char pad40[0x30];
-    uint8_t flags;
-};
-
-struct ChainOwner {
-    char pad08[8];
-    ChainNode* chain;
-    char pad30[0x30];
-    uint16_t flags;
-};
-
-// Reports whether the owner or any node in its chain is marked.
-// src: reasoned name
-bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
-{
-    uint16_t flags = self->flags;
-    uint8_t a = (uint8_t)(flags >> 3);
-    uint8_t b = (uint8_t)(flags >> 2);
-    bool result = (a & 1) != 0 || (b & 1) != 0;
-    ChainNode* node = self->chain;
-    while (!result && node != NULL)
-    {
-        result = ((node->flags >> 2) & 1) != 0;
-        node = node->next;
-    }
-    return result;
-}
-}   // namespace f4m_1404bd770
-
 // @f4 0x1404bd7a0
 // BGSSoundCategory::CategoryMute   bgssoundcategory.cpp:376
 namespace f4m_1404bd7b0 {
@@ -815,44 +780,6 @@ float GetMaximumSoundCategoryValue(const void *category) {
   return value;
 }
 }   // namespace f4m_1404bd860
-
-// @f4 0x1404bd880
-// BGSSoundCategory::GetBlockSpeedChange   bgssoundcategory.cpp:295
-namespace f4m_1404bd890 {
-struct Object_1404bd890
-{
-    uint32_t BGSSoundCategory_GetBlockSpeedChange() const;
-
-    uint8_t unk00[0x30];
-    uint32_t unkBits : 2; // 0x30
-    uint32_t flag : 1;    // bit 2
-};
-
-// Returns flag bit 2.
-uint32_t Object_1404bd890::BGSSoundCategory_GetBlockSpeedChange() const
-{
-    return flag;
-}
-}   // namespace f4m_1404bd890
-
-// @f4 0x1404bd890
-// BGSSoundCategory::GetSkipOPMOverrides   bgssoundcategory.cpp:299
-namespace f4m_1404bd8a0 {
-struct Object_1404bd8a0
-{
-    uint32_t BGSSoundCategory_GetSkipOPMOverrides() const;
-
-    uint8_t unk00[0x30];
-    uint32_t unkBits : 5; // 0x30
-    uint32_t flag : 1;    // bit 5
-};
-
-// Returns flag bit 5.
-uint32_t Object_1404bd8a0::BGSSoundCategory_GetSkipOPMOverrides() const
-{
-    return flag;
-}
-}   // namespace f4m_1404bd8a0
 
 // @f4 0x1404bdc70
 // BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>::~BSTEventSource<BGSSoundCategoryUtils::MenuCategoryVolumeChangedEvent>

@@ -5,44 +5,6 @@
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141f770a0
-// DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator   dynamicanimationtagginggenerator.cpp:24
-namespace f4m_141f770b0 {
-// Minimal stand-ins for Havok generator types; fields sit at their exact offsets.
-struct GeneratorPartitionInfoStandIn {
-    unsigned char bytes[0x28];
-};
-
-struct GeneratorStandIn {
-    const void* vtable;                           // 0x00
-    unsigned char pad08[0x28];                    // 0x08
-    uint64_t flags;                               // 0x30
-    unsigned char pad38[0x18];                    // 0x38
-    GeneratorPartitionInfoStandIn partitionInfo;  // 0x50
-    uint64_t field78;                             // 0x78
-    unsigned char pad80[0x10];                    // 0x80
-    GeneratorStandIn* defaultGenerator;           // 0x90
-};
-
-extern "C" {
-void* hkbNode_ctor(GeneratorStandIn* node, int nodeType);
-void* hkbGeneratorPartitionInfo_ctor(GeneratorPartitionInfoStandIn* partitionInfo);
-extern const unsigned char DAT_142dc2218[];  // hkbGenerator vftable
-extern const unsigned char DAT_142ea6f38[];  // DynamicAnimationTaggingGenerator vftable
-}
-
-GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor(GeneratorStandIn* self) {
-    hkbNode_ctor(self, 0x15);
-    self->vtable = DAT_142dc2218;
-    hkbGeneratorPartitionInfo_ctor(&self->partitionInfo);
-    self->field78 = 0;
-    self->flags |= 1;
-    self->vtable = DAT_142ea6f38;
-    self->defaultGenerator = nullptr;
-    return self;
-}
-}   // namespace f4m_141f770b0
-
 // @f4 0x141f77100
 // DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator   dynamicanimationtagginggenerator.cpp:33
 namespace f4m_141f77110 {
@@ -95,43 +57,6 @@ DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator(hkFinishLoade
     }
 }
 }   // namespace f4m_141f77110
-
-// @f4 0x141f77150
-// DynamicAnimationTaggingGenerator::cloneNode   dynamicanimationtagginggenerator.cpp:54
-namespace f4m_141f77160 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* DynamicAnimationTaggingGenerator_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f77160(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0xa0);
-    return mem ? DynamicAnimationTaggingGenerator_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f77160
-
-// @f4 0x141f771a0
-// DynamicAnimationTaggingGenerator::getMaxNumChildren   dynamicanimationtagginggenerator.cpp:61
-namespace f4m_141f771b0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-bool DynamicAnimationTaggingGenerator_getMaxNumChildren(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141f771b0
 
 // @f4 0x141f771c0
 // DynamicAnimationTaggingGenerator::getChildren   dynamicanimationtagginggenerator.cpp:70
@@ -245,21 +170,6 @@ void DynamicAnimationTaggingGenerator::getChildren(int, hkbNode::ChildrenInfo& a
     }
 }
 }   // namespace f4m_141f771d0
-
-// @f4 0x141f772a0
-// DynamicAnimationTaggingGenerator::isValid   dynamicanimationtagginggenerator.cpp:84
-namespace f4m_141f772b0 {
-struct Obj { uint8_t unknown0[0x90]; void* f90; };
-void hkStringPtr_op_assign(void* ctx, const char* msg);
-int hkStringPtr_getLength(void* ctx);
-// Warns when no default generator is set, then reports whether the context is empty.
-bool DynamicAnimationTaggingGenerator_isValid(Obj* a, void* b, void* ctx)
-{
-    if (!a->f90)
-        hkStringPtr_op_assign(ctx, "Default Generator not set.");
-    return hkStringPtr_getLength(ctx) == 0;
-}
-}   // namespace f4m_141f772b0
 
 // @f4 0x141f772e0
 // DynamicAnimationTaggingGenerator::generate   dynamicanimationtagginggenerator.cpp:100
@@ -398,80 +308,3 @@ void DynamicAnimationTaggingGenerator_updateSync(Host* self, Arg2* arg2) {
     }
 }
 }   // namespace f4m_141f773b0
-
-// @f4 0x141f77450
-// DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator   dynamicanimationtagginggenerator.cpp:47
-namespace f4m_141f77460 {
-// hkbGenerator vftable  // src: PDB 1.10.155
-extern const unsigned char DAT_142dc2218[];
-// DynamicAnimationTaggingGenerator vftable  // src: PDB 1.10.155
-extern const unsigned char DAT_142ea6f38[];
-
-// hkbNode::hkbNode  // src: PDB 1.10.155
-extern void hkbNode_ctor_2(void *arThis, const void *arToCopy);
-// hkbGeneratorPartitionInfo::hkbGeneratorPartitionInfo  // src: PDB 1.10.155
-extern void hkbGeneratorPartitionInfo_ctor(void *arPartitionInfo);
-
-struct hkbGenerator;
-
-// src: PDB 1.10.155
-struct hkbGeneratorPartitionInfo
-{
-    unsigned int m_boneMask[8];
-    unsigned int m_partitionMask[1];
-    __int16 m_numBones;
-    __int16 m_numMaxPartitions;
-};
-
-// src: PDB 1.10.155
-struct DynamicAnimationTaggingGenerator
-{
-    const void *__vftable;                        // 0x00
-    unsigned char _pad0[0x30 - 0x08];             // 0x08
-    unsigned __int64 m_userData;                  // 0x30
-    unsigned char _pad1[0x50 - 0x38];             // 0x38
-    hkbGeneratorPartitionInfo m_partitionInfo;    // 0x50
-    void *m_syncInfo;                             // 0x78
-    unsigned char _pad2[0x90 - 0x80];             // 0x80
-    hkbGenerator *m_pDefaultGenerator;            // 0x90
-};
-
-// DynamicAnimationTaggingGenerator::DynamicAnimationTaggingGenerator  // src: PDB 1.10.155
-DynamicAnimationTaggingGenerator *DynamicAnimationTaggingGenerator_ctor_2(
-    DynamicAnimationTaggingGenerator *this_,
-    const DynamicAnimationTaggingGenerator *arToCopy)
-{
-    hkbNode_ctor_2(this_, arToCopy);
-    this_->__vftable = DAT_142dc2218;
-    hkbGeneratorPartitionInfo_ctor(&this_->m_partitionInfo);
-    this_->__vftable = DAT_142ea6f38;
-    this_->m_syncInfo = nullptr;
-    hkbGenerator *defaultGenerator = arToCopy->m_pDefaultGenerator;
-    this_->m_userData |= 1;
-    this_->m_pDefaultGenerator = defaultGenerator;
-    return this_;
-}
-}   // namespace f4m_141f77460
-
-// @f4 0x141f77540
-// DynamicAnimationTaggingGenerator::`scalar deleting destructor'
-namespace f4m_141f77550 {
-void hkbGenerator_dtor(void* object);
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
-
-// src: RTTI DynamicAnimationTaggingGenerator; REASONED destroys the object and conditionally releases its storage.
-void* DeleteDynamicAnimationTaggingGenerator(void* object, uint32_t flags) {
-    hkbGenerator_dtor(object);
-    if (flags & 1) {
-        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
-        const uint32_t size = storedSize == 0xFFFF ? 160 : storedSize;
-        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        void* allocator = *reinterpret_cast<void**>(context + 0x58);
-        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
-        methods[2](allocator, object, size);
-    }
-    return object;
-}
-}   // namespace f4m_141f77550

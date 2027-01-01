@@ -9,6 +9,8 @@ class __declspec(dllexport) BSGFxShaderFXTarget;
 class __declspec(dllexport) ButtonHintBar;
 
 #include <memory>
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstevent.h"
@@ -16,12 +18,19 @@ class __declspec(dllexport) ButtonHintBar;
 #include "bscore/bstoptional.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstvalueevent.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/components/bsgfxfunctionhandler.h"
 #include "bsmenu/components/bsgfxobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bsmenu/imenu.h"
 #include "bsmenu/tmenufactory.h"
 #include "bsmenu/uimessage.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "game/interface/components/buttonhintbar.h"
 #include "game/interface/hud/hudevents.h"
@@ -53,6 +62,8 @@ template void BSTGlobalEvent::RegisterSink<SaveLoadMessageStringEvent>(BSTEventS
 template void BSTGlobalEvent::UnregisterSink<ButtonBarMenuUpdateEvent>(BSTEventSink<ButtonBarMenuUpdateEvent> *);
 template void BSTGlobalEvent::UnregisterSink<SaveLoadMessageStringEvent>(BSTEventSink<SaveLoadMessageStringEvent> *);
 template std::default_delete<ButtonHintDataVector> && std::forward<std::default_delete<ButtonHintDataVector>>(std::default_delete<ButtonHintDataVector> &);
+template void BSGFxObject::make_unique_ptr<BSGFxDisplayObject, BSGFxShaderFXTarget, char const[10]>(std::unique_ptr<BSGFxDisplayObject, std::default_delete<BSGFxDisplayObject>> &, BSGFxShaderFXTarget &, char const (&)[10]);
+template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, BSGFxShaderFXTarget, char const[36]>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, BSGFxShaderFXTarget &, char const (&)[36]);
 template void BSGFxObject::make_unique_ptr<BSGFxShaderFXTarget, Scaleform::GFx::Value>(std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>> &, Scaleform::GFx::Value &);
 template void BSGFxObject::make_unique_ptr<ButtonHintDataVector, Scaleform::GFx::Movie>(std::unique_ptr<ButtonHintDataVector, std::default_delete<ButtonHintDataVector>> &, Scaleform::GFx::Movie &);
 template BSTArray<BSTEventSink<ButtonBarMenuUpdateEvent> *, BSTArrayHeapAllocator>::BSTArray();

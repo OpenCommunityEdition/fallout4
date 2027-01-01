@@ -251,63 +251,6 @@ extern "C" void MovementActorAvoidanceParameters_SetActorAvoidanceType(void* sel
 }
 }   // namespace f4m_1425627e0
 
-// @f4 0x142562820
-// MovementActorAvoidanceParameters::AddActor   movementactoravoidanceparameters.cpp:109
-namespace f4m_142562830 {
-template <uint32_t Size>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacity : 31;
-    uint32_t local : 1;
-    uint32_t pad04;
-    union {
-        void* heapData;
-        uint8_t localData[Size];
-    };
-
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
-};
-
-template <class T, uint32_t N>
-class BSTSmallArray : public BSTSmallArrayHeapAllocator<N * sizeof(T)>, public BSTArrayBase {
-public:
-    T& operator[](uint32_t index) { return static_cast<T*>(this->GetData())[index]; }
-
-    uint32_t Find(const T& item) {
-        uint32_t result = 0xFFFFFFFFu;
-        for (uint32_t i = 0; i < size && result == 0xFFFFFFFFu; ++i) {
-            if ((*this)[i] == item) {
-                result = i;
-            }
-        }
-        return result;
-    }
-
-    uint32_t Add(const T& item) {
-        BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<N * sizeof(T)> > functor(this);
-        uint32_t index = AddUninitialized(functor, this->capacity, sizeof(T));
-        if (index != 0xFFFFFFFFu) {
-            new (&(*this)[index]) T(item);
-        }
-        return index;
-    }
-};
-
-class MovementActorAvoidanceParameters {
-public:
-    void AddActor(unsigned int aiActorID);
-
-    BSTSmallArray<unsigned int, 1> actors;
-};
-
-// src: PC_PDB_2019 0x142562830
-void MovementActorAvoidanceParameters::AddActor(unsigned int aiActorID) {
-    if (actors.Find(aiActorID) == 0xFFFFFFFFu) {
-        actors.Add(aiActorID);
-    }
-}
-}   // namespace f4m_142562830
-
 // @f4 0x1425628d0
 // MovementActorAvoidanceParameters::RemoveActor   movementactoravoidanceparameters.cpp:120
 namespace f4m_1425628e0 {

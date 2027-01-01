@@ -72,44 +72,6 @@ StrokerAA::StrokerAA(LinearHeap* heap)
 }}
 }   // namespace f4m_1423898a0
 
-// @f4 0x142389970
-// Scaleform::Render::StrokerAA::VertexType::VertexType   render_strokeraa.h:58
-namespace f4m_142389980 {
-struct Record {
-    float    x;      // 0x0
-    float    y;      // 0x4
-    uint16_t a;      // 0x8
-    uint16_t b;      // 0xa
-};
-
-Record* StrokerAA_VertexType_ctor(Record* self, float x, float y, uint16_t a, uint16_t b)
-{
-    self->x = x;
-    self->y = y;
-    self->b = b;
-    self->a = a;
-    return self;
-}
-}   // namespace f4m_142389980
-
-// @f4 0x142389990
-// Scaleform::Render::StrokerAA::WidthsType::WidthsType   render_strokeraa.h:154
-namespace f4m_1423899a0 {
-struct InputState
-{
-    uint64_t inputSlots[7];
-    uint16_t inputFlags;
-};
-
-InputState* StrokerAA_WidthsType_ctor(InputState* state)
-{
-    for (size_t index = 0; index < 7; ++index)
-        state->inputSlots[index] = 0;
-    state->inputFlags = 0;
-    return state;
-}
-}   // namespace f4m_1423899a0
-
 // @f4 0x142389a40
 // Scaleform::Render::StrokerAA::`scalar deleting destructor'
 namespace f4m_142389a50 {

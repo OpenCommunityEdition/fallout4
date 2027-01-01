@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSMaterialDB.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
@@ -175,3 +176,8 @@ template BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialD
 template void BSTObjectArena<BSResource::Entry<BSShaderData *, BSResource::EntryDBTraits<BSMaterialDB::DBTraits, BSResource::EntryDB<BSMaterialDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>, 2>::DoGetBusyHandleCount();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, bool a0) { ::new (p) BSMaterialDB::DBTraits::ArgsType(a0); }
+#pragma inline_depth()

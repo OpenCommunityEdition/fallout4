@@ -1,81 +1,111 @@
+#include <stdio.h>
 #include "bsaudio/bssoundcategoryhandle.h"
 #include "bsaudio/bssoundhandle.h"
+#include "bscore/bsrandom.h"
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstevent.h"
 #include "bscore/bstimer.h"
 #include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsmain/setting.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/bsmenuenums.h"
 #include "bsmenu/bsuimessagedata.h"
+#include "bsmenu/imenu.h"
+#include "bsmenu/swftocodefunctionhandler.h"
+#include "bsmenu/ui.h"
 #include "bsmenu/uimessage.h"
 #include "bsmenu/uimessagequeue.h"
 #include "bsmovie/movieplayer.h"
 #include "bsplatform/bsbethesdaplatform.h"
 #include "bsplatform/bsbnetaccountinfo.h"
 #include "bsplatform/bslegaldocument.h"
+#include "bsplatform/bsplatformdefs.h"
+#include "bsplatform/bsplatformenums.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "bssystemutilities/bssavedatasystemutility.h"
 #include "bssystemutilities/bssystemutility.h"
+#include "game/ai/playercharacter.h"
 #include "game/gameenums.h"
 #include "game/interface/backgroundscreenmodel.h"
+#include "game/interface/menus/loadingmenu.h"
 #include "game/interface/menus/mainmenu.h"
 #include "game/interface/menus/mainmenu.local.h"
 #include "game/interface/menus/messageboxmenu.h"
+#include "game/interface/menus/startmenubase.h"
 #include "game/interface/uimessagedata.h"
 #include "game/interface/uisaveloadmanager.h"
 #include "game/misc/main.h"
 #include "game/savegame/bgssaveloadmanager.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "shared/fileio/tes.h"
+#include "shared/fileio/tesdatahandler.h"
+#include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/bgssoundcategory.h"
 
+extern SettingT<INISettingCollection> sMainMenuMusic;
+extern SettingT<INISettingCollection> uMainMenuMusicAttnmB;
+extern SettingT<INISettingCollection> uMainMenuMusicFadeTimeMS;
+extern SettingT<INISettingCollection> uModMenuMusicAttnmB;
+namespace nsMainMenu { extern BSSoundHandle hMainMenuMusicHandle; }
+namespace nsMainMenu { extern BSStaticStringT<260> strMainMenuMusicFilename; }
+namespace nsMainMenu { extern bool MusicCategoryApplied; }
+namespace nsMainMenu { extern unsigned short MainMusicAttenuation; }
+namespace nsMainMenu { extern bool MenuReadyForInput; }
+#undef BS_FILE
+#define BS_FILE "Interface\\Menus\\MainMenu.cpp"
+namespace LoginFunctions { extern Scaleform::GFx::Value LoginObj; }
+namespace LoginFunctions { extern Scaleform::GFx::Value ManagerObj; }
+namespace InterfaceStrings { const BSFixedString &QMainMenu(); }
+namespace nsMainMenu { extern bool bInitialLoad; }
+extern SettingT<INISettingCollection> sBNetDeveloperEmail;
+namespace LoginFunctions { extern bool bAutoAcceptEula; }
+namespace LoginFunctions { extern bool bDoUnamePassLoginAfterEula; }
+namespace LoginFunctions { extern bool bIsAccountLinked; }
+namespace LoginFunctions { void PopulateEmail(const char *apEmail); }
+namespace LoginFunctions { void RequestEulaDocs(); }
+namespace LoginFunctions { void ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult); }
+namespace LoginFunctions { void ShowSpinnerText(const char *astrText); }
+namespace LoginFunctions { void SteamAuthLoginCallback(int __formal); }
+extern BGSSaveLoadManager *pSaveLoadManager;
+extern SettingT<INISettingCollection> sCharGenQuest_G;
+namespace EyeTrackingService { extern bool bLookAtCamera; }
+namespace SendHUDMessage { void ShowHUD(); }
+namespace InterfaceStrings { const BSFixedString &QConsoleNativeUIMenu(); }
+namespace InterfaceStrings { const BSFixedString &QCreationClubMenu(); }
 extern MoviePlayer *pMoviePlayer;
 namespace LoginFunctions { extern int iAuthResult; }
 namespace AppResourceCaching { void Pause(); }
-namespace nsMainMenu { extern bool MenuReadyForInput; }
-namespace InterfaceStrings { const BSFixedString &QMainMenu(); }
 namespace LoginFunctions { extern BSStringT<char, -1, DynamicMemoryManagementPol> strEnteredText; }
 namespace LoginFunctions { extern bool bUsingVirtualKeyboard; }
 namespace LoginFunctions { void PopulateEmail(const char *); }
-namespace LoginFunctions { void RequestEulaDocs(); }
 namespace LoginFunctions { extern bool bNeedEula; }
-namespace LoginFunctions { extern bool bIsAccountLinked; }
 namespace LoginFunctions { void PopulateEULA(); }
-namespace LoginFunctions { extern bool bAutoAcceptEula; }
 namespace LoginFunctions { void DoLinkedLogin(); }
 namespace BGSAudio { BGSSoundCategory *QMasterSoundCategory(); }
-namespace nsMainMenu { extern BSSoundHandle hMainMenuMusicHandle; }
-namespace nsMainMenu { extern bool MusicCategoryApplied; }
 extern BSTimer appTimer;
-extern BGSSaveLoadManager *pSaveLoadManager;
 extern SettingT<INISettingCollection> bAutoSkipMainMenuLogin;
 extern SettingT<INISettingCollection> sBNetDeveloperUsername;
-extern SettingT<INISettingCollection> uMainMenuMusicFadeTimeMS;
 namespace AppResourceCaching { void Resume(); }
-namespace SendHUDMessage { void ShowHUD(); }
 namespace InterfaceStrings { const BSFixedString &QClosingAllMenus(); }
-namespace InterfaceStrings { const BSFixedString &QCreationClubMenu(); }
 namespace InterfaceStrings { const BSFixedString &QRefreshMenu(); }
-namespace LoginFunctions { extern Scaleform::GFx::Value ManagerObj; }
-namespace LoginFunctions { extern Scaleform::GFx::Value LoginObj; }
 namespace LoginFunctions { extern BSTArray<BSPlatform::BSLegalDocument> _LegalDocsA; }
 namespace LoginFunctions { extern BSTArray<bool> _DocsAcceptedA; }
 namespace LoginFunctions { extern BSString strLastUsername; }
 namespace LoginFunctions { extern BSString strLastPassword; }
 namespace LoginFunctions { extern float fEULATimeStamp; }
-namespace LoginFunctions { extern bool bDoUnamePassLoginAfterEula; }
 namespace LoginFunctions { extern bool bHasOpenedLogin; }
 namespace LoginFunctions { extern bool bIsDownloadingEULA; }
 namespace LoginFunctions { void BasicAuthCallback(int aResult); }
 namespace LoginFunctions { void BeginLogin(); }
 namespace LoginFunctions { void LoginCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID); }
-namespace LoginFunctions { void ReturnToLoginAfterFailure(BSPlatform::BNetResult aResult); }
 namespace LoginFunctions { void SteamAuthLinkCallback(int aResult); }
 namespace LoginFunctions { void SteamAuthLoginCallback(int aResult); }
 namespace LoginFunctions { bool AttemptLogin(const char *astrUsername, const char *astrPassword); }
-namespace LoginFunctions { void ShowSpinnerText(const char *astrText); }
 
 SettingT<INISettingCollection> sCharGenQuest_G("sCharGenQuest:General", "0001ED86");
 SettingT<INISettingCollection> bPlayMainMenuMusic("bPlayMainMenuMusic:General", true);
@@ -109,6 +139,14 @@ DLCChanged_ConfirmResetCallback::DLCChanged_ConfirmResetCallback(MainMenu *apThi
 
 }  // namespace nsMainMenu
 
+void nsMainMenu::DLCChanged_ConfirmResetCallback::operator()(char acButtonPressed) {
+    if (!acButtonPressed) {
+        pThisMenu->ShowLoading(false);
+        Main *settings = appMain;
+        settings->ForceFullReset();
+    }
+}
+
 namespace LoginFunctions {
 
 void PopulateEmailCallback(BSPlatform::BNetResult aeResult, unsigned __int64 auiRequestId, const char *apString1, const char *apString2) {
@@ -126,6 +164,41 @@ void DoLinkedLogin() {
 
 void OnLoginFinished() {
     ManagerObj.Invoke("OnLoginSuccess", NULL);
+}
+
+void LinkedLoginCallback(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID) {
+    if (!aeResult) {
+        bool match = ManagerObj.IsDisplayObject();
+        bIsAccountLinked = true;
+        ManagerObj.Invoke("OnLoginSuccess", 0);
+        return;
+    }
+    if (aeResult == BSPlatform::BNET_UNACCEPTED_LEGAL_DOCUMENT) {
+        bAutoAcceptEula = false;
+        bDoUnamePassLoginAfterEula = false;
+        RequestEulaDocs();
+        return;
+    }
+    int diff = aeResult - 107;
+    if (static_cast<unsigned int>(diff) > 1) {
+        ReturnToLoginAfterFailure(aeResult);
+        return;
+    }
+    const char *pcString = sBNetDeveloperEmail.uValue.str;
+    bAutoAcceptEula = true;
+    bIsAccountLinked = false;
+    PopulateEmail(pcString);
+    RequestEulaDocs();
+}
+
+void BnetServerStatusCallback(BSPlatform::BNetResult aeResult, unsigned __int64 auiRequestId,
+    const BSPlatform::BSExternalServerStatusInfo &arStatusInfo) {
+    if (!aeResult && ManagerObj.IsObject()) {
+        Scaleform::GFx::Value args[2];
+        args[0] = Scaleform::GFx::Value(!arStatusInfo.eCreationClubStatus);
+        args[1] = Scaleform::GFx::Value(!arStatusInfo.eModsStatus);
+        ManagerObj.Invoke("UpdateBnetStatus", 0, args, 2);
+    }
 }
 
 bool ProcessAuthResult() {
@@ -226,6 +299,23 @@ void CreateQuickAccount(Scaleform::GFx::Value &astrEmailAddress, bool aCoppaChec
         });
     if (requestId == static_cast<unsigned __int64>(-1))
         OnLoginFinished();
+}
+
+void LinkFirstPartyToBnet(BSPlatform::BNetResult aeResult, unsigned __int64 aRequestID) {
+    if (!aeResult) {
+        bIsAccountLinked = true;
+        BSPlatform::BSBethesdaPlatform::QInstance().Logout();
+        ShowSpinnerText("$Logging you in...");
+        BSSystemUtility::QInstance().SetUserAuthNotificationCallback(SteamAuthLoginCallback);
+        BSSystemUtility::QInstance().AuthenticateUser();
+    } else {
+        ReturnToLoginAfterFailure(aeResult);
+    }
+}
+
+void InitLoginObject(Scaleform::GFx::Value &armanagerObj, Scaleform::GFx::Value &arloginObj) {
+    LoginObj = arloginObj;
+    LoginObj.SetMember("UseSkipInsteadOfCancel", Scaleform::GFx::Value(true));
 }
 
 void ShowSpinnerText(const char *astrText) {
@@ -399,10 +489,46 @@ void MainMenu::OnNewUser() {}
 
 void MainMenu::OnUserRemoved() {}
 
+void MainMenu::MapCodeObjectFunctions() {
+    StartMenuBase::MapCodeObjectFunctions();
+    MapCodeMethodToASFunction("ShowCreditMenu", 53);
+    MapCodeMethodToASFunction("ShowChangeUser", 54);
+    MapCodeMethodToASFunction("ShowPlatformHelp", 55);
+    MapCodeMethodToASFunction("IsDLCReady", 57);
+    MapCodeMethodToASFunction("PopulateDLCList", 58);
+    MapCodeMethodToASFunction("PurchaseDLC", 59);
+    MapCodeMethodToASFunction("DeleteDLC", 60);
+    MapCodeMethodToASFunction("ReturnFromDLC", 61);
+    MapCodeMethodToASFunction("InitLoginObject", 62);
+    MapCodeMethodToASFunction("CClubBlockedByPermissions", 63);
+    MapCodeMethodToASFunction("CClubBlockedByBnet", 64);
+    MapCodeMethodToASFunction("ModsBlockedByBnet", 65);
+}
+
 void MainMenu::WarnMinimumDiskSpaceNotMet() {}
 
 void MainMenu::OnNewPress() {
     NotifyMenuOfNewGame();
+}
+
+void MainMenu::StartNewGame() {
+    Main::DoBeforeNewOrLoad();
+    Main::SetGameSystemsShouldUpdate(true);
+    unsigned int uimainQuestID = 0;
+    sscanf_s(sCharGenQuest_G.uValue.str, "%x", &uimainQuestID);
+    TESForm *pmainQuestForm = TESForm::GetFormByNumericID(uimainQuestID);
+    if (pmainQuestForm && pmainQuestForm->GetFormTypeAsChar() == QUST_ID) {
+        bool bdelayed = false;
+        if (static_cast<TESQuest *>(pmainQuestForm)->EnsureQuestStarted(bdelayed, true)) {
+            PlayerCharacter *player = pPlayer;
+            player->SetEverModded(TESDataHandler::QInstance().CheckModsLoaded(false));
+            pSaveLoadManager->CreateNewPlayerID();
+            SendHUDMessage::ShowHUD();
+            eMainMenuExitCondition = MMEC_NEW_GAME;
+        }
+    }
+    bNewGameSelected = true;
+    EyeTrackingService::bLookAtCamera = true;
 }
 
 void MainMenu::DoLoadGame(int aiSaveIndex) {
@@ -412,6 +538,123 @@ void MainMenu::DoLoadGame(int aiSaveIndex) {
     UISaveLoadManager::QInstance().LoadSavedGame(aiSaveIndex);
 }
 
+void MainMenu::OpenMainMenuAfterInstallScreen() {
+    nsMainMenu::bInitialLoad = true;
+    bShowIntroBink = false;
+    if (!pMenu_S) {
+        UIMessageQueue::QInstance().AddMessage(InterfaceStrings::QMainMenu(), UIMT_SHOW);
+        LoadingMenu::SetLoadingToMainMenu(true);
+    }
+}
+
 bool MainMenu::GetIsMenuReady() const {
     return nsMainMenu::MenuReadyForInput;
+}
+
+void MainMenu::ShowLoading(bool aShowBlack) {
+    nsMainMenu::MenuReadyForInput = false;
+    AutoMemContext tempMemContext(MC_UI_SCALEFORM, false, __FILE__, __LINE__);
+    Scaleform::GFx::Value showBlack(aShowBlack);
+    MenuObj.Invoke("SetToLoading", 0, &showBlack, 1);
+}
+
+void MainMenu::InvokeSetAllowSkip(bool aSkip, bool aSplash) {
+    AutoMemContext tempMemContext(MC_UI_SCALEFORM, true, BS_FILE, 2517);
+    Scaleform::GFx::Value args[2];
+    args[0] = Scaleform::GFx::Value(aSkip);
+    args[1] = Scaleform::GFx::Value(aSplash);
+    MenuObj.Invoke("SetAllowSkip", 0, args, 2);
+}
+
+BSEventNotifyControl MainMenu::ProcessEvent(const MenuOpenCloseEvent &arEvent, BSTEventSource<MenuOpenCloseEvent> *) {
+    bool MVar;
+    bool bResult;
+    const BSFixedString *pFixedString;
+    BSSystemUtility *pSystemUtility;
+    pFixedString = &InterfaceStrings::QConsoleNativeUIMenu();
+    if (arEvent.QMenuName() == *pFixedString) {
+        MVar = arEvent.QMenuOpening();
+        NativeConsolePanelIsOpen = MVar;
+        if (!MVar) {
+            UpdateDLCList(false);
+            return Continue;
+        }
+    } else {
+        pFixedString = &InterfaceStrings::QCreationClubMenu();
+        if (arEvent.QMenuName() == *pFixedString) {
+            if (arEvent.QMenuOpening() && (EnableModManagerMusic(true), arEvent.QMenuOpening()))
+                return Continue;
+            pSystemUtility = &BSSystemUtility::QInstance();
+            bResult = pSystemUtility->GetUserSignedIn();
+            if (bResult) {
+                ShowGamerTagAndIcon(true);
+                MenuObj.Invoke("ReturnToMainState", 0);
+            }
+            nsMainMenu::hMainMenuMusicHandle.FadeOutAndRelease(uMainMenuMusicFadeTimeMS.uValue.i);
+            nsMainMenu::MusicCategoryApplied = false;
+            nsMainMenu::strMainMenuMusicFilename.Set(sMainMenuMusic.uValue.str, 0);
+            nsMainMenu::MainMusicAttenuation = uMainMenuMusicAttnmB.uValue.i;
+            BSPlatform::BSBethesdaPlatform::QInstance().SubmitBizIntClientTrackingEvent(BSPlatform::BizInt::OpenMainMenu);
+        }
+    }
+    return Continue;
+}
+
+void MainMenu::EnableModManagerMusic(bool abEnable) {
+    nsMainMenu::hMainMenuMusicHandle.FadeOutAndRelease(uMainMenuMusicFadeTimeMS.uValue.i);
+    nsMainMenu::MusicCategoryApplied = false;
+    if (abEnable) {
+        unsigned int randMUSIndex = BSRandom::UnsignedInt(0, 13);
+        nsMainMenu::strMainMenuMusicFilename.Set("\\Data\\Music\\", 0);
+        switch (randMUSIndex) {
+        case 0:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Coast_Day_01.xwm";
+            break;
+        case 1:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Coast_Day_02.xwm";
+            break;
+        case 2:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Coast_Day_03.xwm";
+            break;
+        case 3:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Day_01.xwm";
+            break;
+        case 4:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Day_02.xwm";
+            break;
+        case 5:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Day_03.xwm";
+            break;
+        case 6:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Day_04.xwm";
+            break;
+        case 7:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Foothills_Day_01.xwm";
+            break;
+        case 8:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Foothills_Day_02.xwm";
+            break;
+        case 9:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Night_01.xwm";
+            break;
+        case 10:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Night_02.xwm";
+            break;
+        case 11:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Urban_Day_01.xwm";
+            break;
+        case 12:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Urban_Day_02.xwm";
+            break;
+        case 13:
+            nsMainMenu::strMainMenuMusicFilename += "MUS_Explore_Urban_Day_03.xwm";
+            break;
+        }
+    } else {
+        nsMainMenu::strMainMenuMusicFilename.Set(sMainMenuMusic.uValue.str, 0);
+        nsMainMenu::MainMusicAttenuation = static_cast<unsigned short>(uMainMenuMusicAttnmB.uValue.i);
+        BSPlatform::BSBethesdaPlatform::QInstance().SubmitBizIntClientTrackingEvent(BSPlatform::BizInt::OpenMainMenu);
+        return;
+    }
+    nsMainMenu::MainMusicAttenuation = uModMenuMusicAttnmB.uValue.i;
 }

@@ -139,7 +139,6 @@
 "?hkbClipGenerator_computeSpeed@f4m_1418ae070@@YAMPEAUScaleObject_1418ad890@1@@Z": "?computeSpeed@hkbClipGenerator@@AEBAMXZ",
 "?hkbClipGenerator_computeStartTime@hkbClipGenerator@f4m_1418ad8f0@@QEBAMXZ": "?computeStartTime@hkbClipGenerator@@AEBAMXZ",
 "?hkbClipGenerator_getDurationLocalTime@f4m_1418ad890@@YAMPEAX@Z": "?getDurationLocalTime@hkbClipGenerator@@QEBAMXZ",
-"?hkbClipGenerator_setAnimationControl@f4m_1418ac5f0@@YAXPEAUObject@1@PEAX@Z": "?setAnimationControl@hkbClipGenerator@@QEAAXPEAVhkaDefaultAnimationControl@@@Z",
 "?hkbClipTrigger_ctor_2@f4m_1418aebf0@@YAPEAXPEAUObject2@1@PEAUObject@1@@Z": "??0hkbClipTrigger@@QEAA@AEBV0@@Z",
 "?hkbClipTrigger_ctor_3@f4m_1418aecc0@@YAPEAUObject@1@PEAU21@MPEAUObject2@1@EEE@Z": "??0hkbClipTrigger@@QEAA@MAEBVhkbEventBase@@_N11@Z",
 "?hkbClipTrigger_op_assign@f4m_1418afaf0@@YAPEAXPEAUObject2@1@PEAUObject@1@@Z": "??4hkbClipTrigger@@QEAAAEAV0@AEBV0@@Z",

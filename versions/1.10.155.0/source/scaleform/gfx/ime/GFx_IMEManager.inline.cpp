@@ -4,8 +4,8 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) IMEManagerBase
 namespace Scaleform { namespace GFx { class __declspec(dllexport) TextField; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) ASIMEManager; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_asimemanager.h"
-#include "scaleform/gfx/gfx_moviedef.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/gfx/gfx_textfield.h"
 #include "scaleform/gfx/ime/gfx_imemanager.h"
@@ -91,3 +91,8 @@ template void Scaleform::Hash<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform:
 template unsigned __int64 Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>::SDBM_Hash(void const *, unsigned __int64, unsigned __int64);
 template void Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>::NodeHashF>::SetCachedHash(unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>::NodeHashF, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>::NodeAltHashF, Scaleform::AllocatorGH<Scaleform::GFx::Movie *, 2>, Scaleform::HashsetCachedNodeEntry<Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>, Scaleform::HashNode<Scaleform::GFx::Movie *, Scaleform::Ptr<Scaleform::GFx::ASIMEManager>, Scaleform::FixedSizeHash<Scaleform::GFx::Movie *>>::NodeHashF>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::GFx::IMEManagerBase * a0) { ::new (p) Scaleform::GFx::ASIMEManager::IMEFuncHandler(a0); }
+#pragma inline_depth()

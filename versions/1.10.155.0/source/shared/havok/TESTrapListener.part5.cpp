@@ -1535,24 +1535,6 @@ int BSVisit_TraverseScenegraphNPCollision(Node* node, Context* context)
 }
 }   // namespace f4m_140642da0
 
-// @f4 0x140643100
-// TrapEntry::TrapEntry   testraplistener.h:140
-namespace f4m_140643110 {
-uint64_t ZoneEntry_ctor(uint64_t, uint64_t);
-
-extern unsigned char DAT_142cbf3a8[];
-
-uint64_t TrapEntry_ctor(uint64_t arg1, uint64_t arg2)
-{
-    uint32_t outputValue1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    outputValue1 = value1;
-    ZoneEntry_ctor(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
-    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(DAT_142cbf3a8);
-    return arg1;
-}
-}   // namespace f4m_140643110
-
 // @f4 0x140643170
 // ActiveTriggers::TrapTriggerInfo::TrapTriggerInfo   testraplistener.cpp:243
 namespace f4m_140643180 {
@@ -1830,31 +1812,6 @@ int ActiveTriggers::RemoveFoundTrigger::operator()(const TrapTriggerInfo_1406437
     return 1;
 }
 }   // namespace f4m_140643780
-
-// @f4 0x1406438a0
-// TrapEntry::`scalar deleting destructor'
-namespace f4m_1406438b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void ZoneEntry_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* TrapEntry_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    ZoneEntry_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1406438b0
 
 // @f4 0x140643990
 // ActiveTriggers::`anonymous namespace'::hknpBSSpecificBodiesCollector::`scalar deleting destructor'

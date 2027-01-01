@@ -9,6 +9,9 @@
 #include "bspathfinding/movementplannerupdatedata.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#endif
 
 SettingT<INISettingCollection> fNavmeshBoundsMinTimeOfImpactSC("fNavmeshBoundsMinTimeOfImpact:Pathfinding", 0.0333f);
 
@@ -26,6 +29,14 @@ void MovementPlannerAgentNavmeshBounds::UnregisterWithController() {
     if (pRegisterInterface)
         pRegisterInterface = 0;
 }
+
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementPlannerAgentNavmeshBounds::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
 
 const BSFixedString &MovementPlannerAgentNavmeshBounds::GetAgentType() const {
     static BSFixedString typeString("NavMesh Bounds");

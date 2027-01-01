@@ -13,6 +13,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
+#include "gamebryo/gamebryoenums.h"
 
 BSMasterParticleSystem::BSMasterParticleSystem() : NiNode(0), uiIndex(0xFFFFFFFF), fMasterPSysTime(0.0f), usActiveEmitterObjCount(0),
                                                usMaxEmitterObj(20), usMaxParticlesPerFrame(0), bDestroyWhenNotInUse(false) {}
@@ -26,6 +27,12 @@ void BSMasterParticleSystem::SetMaxEmitterObj(unsigned short ausMaxEmitterObj) {
 namespace {
 
 FindNiParticlesFunctor::FindNiParticlesFunctor(BSTArray<NiParticles *, BSTArrayHeapAllocator> &arParticlesA) : rParticlesA(arParticlesA) {}
+
+BSVisit::BSVisitControl FindNiParticlesFunctor::operator()(NiAVObject *apObject) {
+    if (apObject && apObject->IsParticlesGeom())
+        rParticlesA.Add(static_cast<NiParticles *>(apObject));
+    return BSVisit::Continue;
+}
 
 SortFunctor::SortFunctor() : kCameraLoc(BSShaderManager::spMainCamera->GetWorldTransform().m_Translate) {}
 

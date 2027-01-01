@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "bscore/memoryheap.h"
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
 #include "scaleform/render/render_color.h"
@@ -89,6 +90,43 @@ void ImageBase::CopyScanlineDefault(unsigned char *apValue, const unsigned char 
 
 void Image::initTexture_NoAddRef(Texture *apTexture) {
     pTexture = apTexture;
+}
+
+void Image::SetMatrix(const Matrix2x4<float> &arMatrix2x4, MemoryHeap *apMemoryHeap) {
+    if (!pInverseMatrix) {
+        MemoryHeap *pMemoryHeap = apMemoryHeap;
+        if (!apMemoryHeap)
+            pMemoryHeap = Memory::pGlobalHeap->GetAllocHeap(this);
+        pInverseMatrix = static_cast<Matrix2x4<float> *>(pMemoryHeap->Alloc(32, 16, 0));
+    }
+    Matrix2x4<float> *pInverseMatrix2 = pInverseMatrix;
+    pInverseMatrix2->M[0][0] = arMatrix2x4.M[0][0];
+    pInverseMatrix2->M[0][1] = arMatrix2x4.M[0][1];
+    pInverseMatrix2->M[0][2] = arMatrix2x4.M[0][2];
+    pInverseMatrix2->M[0][3] = arMatrix2x4.M[0][3];
+    pInverseMatrix2->M[1][0] = arMatrix2x4.M[1][0];
+    pInverseMatrix2->M[1][1] = arMatrix2x4.M[1][1];
+    pInverseMatrix2->M[1][2] = arMatrix2x4.M[1][2];
+    pInverseMatrix2->M[1][3] = arMatrix2x4.M[1][3];
+    pInverseMatrix->Invert();
+}
+
+void Image::SetMatrixInverse(const Matrix2x4<float> &arMatrix2x4, MemoryHeap *apMemoryHeap) {
+    if (!pInverseMatrix) {
+        MemoryHeap *pMemoryHeap = apMemoryHeap;
+        if (!apMemoryHeap)
+            pMemoryHeap = Memory::pGlobalHeap->GetAllocHeap(this);
+        pInverseMatrix = static_cast<Matrix2x4<float> *>(pMemoryHeap->Alloc(32, 16, 0));
+    }
+    Matrix2x4<float> *pInverseMatrix2 = pInverseMatrix;
+    pInverseMatrix2->M[0][0] = arMatrix2x4.M[0][0];
+    pInverseMatrix2->M[0][1] = arMatrix2x4.M[0][1];
+    pInverseMatrix2->M[0][2] = arMatrix2x4.M[0][2];
+    pInverseMatrix2->M[0][3] = arMatrix2x4.M[0][3];
+    pInverseMatrix2->M[1][0] = arMatrix2x4.M[1][0];
+    pInverseMatrix2->M[1][1] = arMatrix2x4.M[1][1];
+    pInverseMatrix2->M[1][2] = arMatrix2x4.M[1][2];
+    pInverseMatrix2->M[1][3] = arMatrix2x4.M[1][3];
 }
 
 void Image::GetMatrix(Matrix2x4<float> *apMatrix2x4) const {

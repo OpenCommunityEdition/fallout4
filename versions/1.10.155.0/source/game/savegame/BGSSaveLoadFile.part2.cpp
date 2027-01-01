@@ -253,58 +253,6 @@ void BGSSaveLoadFileEntry_dtor(char* arg0)
 }
 }   // namespace f4m_140cda780
 
-// @f4 0x140cda8c0
-// BGSSaveLoadFileEntry::SaveGame   bgssaveloadfile.cpp:159
-namespace f4m_140cda8d0 {
-struct BGSSaveLoadFileEntry;
-
-class BGSSaveLoadManager
-{
-public:
-    void RemoveSaveGame(BGSSaveLoadFileEntry* entry);
-};
-
-struct SaveFile_140cda8d0
-{
-    char pad00;
-};
-
-struct BGSSaveLoadFileEntry
-{
-    SaveFile_140cda8d0* file;           // 0x00
-    char pad08[0x60 - 8];
-    uint32_t id;                        // 0x60
-
-    bool BGSSaveLoadFileEntry_SaveGame();
-};
-
-extern BGSSaveLoadManager* pSaveLoadManager_f;
-
-bool BGSSaveLoadManager_IsSaveFileNameGenerated(SaveFile_140cda8d0* file);
-bool BGSSaveLoadManager_IsSaveFileNameAutosave(SaveFile_140cda8d0* file);
-bool BGSSaveLoadManager_IsSaveFileNameQuicksave(SaveFile_140cda8d0* file);
-bool BGSSaveLoadManager_IsSaveFileNameExitsave(SaveFile_140cda8d0* file);
-bool BGSSaveLoadManager_SaveGame(BGSSaveLoadManager* manager, SaveFile_140cda8d0* file, uint32_t id, uint32_t flags, bool flag);
-void BGSSaveLoadManager_DeleteSaveFile(BGSSaveLoadManager* manager, SaveFile_140cda8d0* file, uint32_t id, uint32_t flags);
-
-bool BGSSaveLoadFileEntry::BGSSaveLoadFileEntry_SaveGame()
-{
-    if (BGSSaveLoadManager_IsSaveFileNameGenerated(file) || BGSSaveLoadManager_IsSaveFileNameAutosave(file) || BGSSaveLoadManager_IsSaveFileNameQuicksave(file) || BGSSaveLoadManager_IsSaveFileNameExitsave(file))
-    {
-        if (!BGSSaveLoadManager_SaveGame(pSaveLoadManager_f, 0, id, 0, true))
-            return false;
-        BGSSaveLoadManager_DeleteSaveFile(pSaveLoadManager_f, file, id, 0);
-    }
-    else
-    {
-        if (!BGSSaveLoadManager_SaveGame(pSaveLoadManager_f, file, id, 0, true))
-            return false;
-    }
-    pSaveLoadManager_f->RemoveSaveGame(this);
-    return true;
-}
-}   // namespace f4m_140cda8d0
-
 // @f4 0x140cda9f0
 // BGSSaveLoadFileEntry::GetPlayerName   bgssaveloadfile.cpp:355
 namespace f4m_140cdaa00 {

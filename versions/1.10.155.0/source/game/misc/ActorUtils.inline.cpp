@@ -5,6 +5,10 @@ class __declspec(dllexport) AIProcess;
 namespace ActorUtils { class __declspec(dllexport) ArmorRatingVisitorBase; }
 class __declspec(dllexport) ActorValue;
 
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
@@ -14,16 +18,38 @@ class __declspec(dllexport) ActorValue;
 #include "bscore/bstscattertable.h"
 #include "bscore/bstscraphashmap.h"
 #include "bscore/bsttuple.h"
+#include "bshavok/bhkconvert.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/misc/actorutils.h"
 #include "game/misc/actorutils.local.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/character/bgskeyword.h"
 #include "shared/tesforms/gameplay/bgsdamagetype.h"
 #include "shared/tesforms/objects/tesobjectarmo.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::Add<ActorValueInfo const &, float>(ActorValueInfo const &, float);
 template unsigned int BSCRC32::CRC<BGSDamageType const *>(BGSDamageType const *const &, unsigned int);
@@ -33,6 +59,8 @@ template void TESObjectREFR::ForEachEquippedItem<DamageResistanceCollector>(Dama
 template void BGSTypedFormValuePair::ForEachPair<ResistanceCollection>(ResistanceCollection const &, BSTArray<BSTTuple<TESForm *, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> const *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<int>(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, BGSDamageType const *const &, int &) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (BGSDamageType const *const &, int const &)>(void (&)(BGSDamageType const *const &, int const &), bool);
+template void ActorUtils::ModifyActorValueProperties<TESObjectARMO::InstanceData>(Actor &, TESObjectARMO::InstanceData const *, bool);
+template void ActorUtils::ModifyActorValueProperties<TESObjectWEAP::InstanceData>(Actor &, TESObjectWEAP::InstanceData const *, bool);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt<BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BGSDamageType const *const &, int const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl<BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor>(BGSDamageType const *const &, int const &, BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpPreviousValueFunctor &);
 template BSTArrayConstIterator<BGSKeyword *>::BSTArrayConstIterator(BGSKeyword *const *);
@@ -101,6 +129,7 @@ template BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefau
 template BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
 template unsigned int BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToIndex(unsigned int) const;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::InitializeTable(BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<float (*)(float), &NiASin>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSDamageType const *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSDamageType const *, int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(BGSDamageType const *const &, int const &);
 template char const * BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::PageEnd(BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::Page const *);
 template BSTTuple<ActorValueInfo const &, float> const * BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::PageEndT(BSTObjectArena<BSTTuple<ActorValueInfo const &, float>, BSTObjectArenaScrapAlloc, 32>::Page const *);

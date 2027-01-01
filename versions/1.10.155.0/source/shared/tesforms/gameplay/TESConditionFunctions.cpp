@@ -1,74 +1,70 @@
-#include "bscore/bscoretypes.h"
+#include <string.h>
+#include "bscore/bstarrayalg.h"
+#include "bscore/bstscrapfunction.h"
+#include "bscore/win32/bsmemoryutility_win32.inl"
 #include "bsmain/xinisetting.h"
 #include "bsscript/bsscriptivirtualmachine.h"
+#include "bsscript/bsscriptobject.h"
 #include "bsscript/bsscriptobjecttypeinfo.h"
+#include "bsscript/bsscriptvariable.h"
 #include "bssystem/bsfixedstring.h"
-#include "bssystem/bstsmartpointer.h"
+#include "game/ai/actor.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/playercharacter.h"
-#include "game/interface/menus/examinemenu.h"
-#include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "game/interface/menus/consolelog.h"
+#include "game/script/bgsgamescriptutils.h"
+#include "game/script/bgsgamevm.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/ai/tescondition.h"
-#include "shared/ai/tesparameters.h"
-#include "shared/events/bgsstoryeventscriptfunctions.h"
-#include "shared/formcomponents/baseformcomponent.h"
-#include "shared/formcomponents/bgsmod_template.h"
+#include "shared/animation/ianimationgraphmanagerholder.h"
 #include "shared/formcomponents/tesform.h"
-#include "shared/magic/effectitem.h"
-#include "shared/magic/effectsetting.h"
 #include "shared/magic/magicitem.h"
-#include "shared/magic/magicsystemdefs.h"
-#include "shared/sharedenums.h"
 #include "shared/tesforms/character/bgskeyword.h"
-#include "shared/tesforms/character/bgsvoicetype.h"
-#include "shared/tesforms/character/tesfaction.h"
-#include "shared/tesforms/character/tesquest.h"
 #include "shared/tesforms/gameplay/tesconditionfunctions.local.h"
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
 #include "shared/tesforms/world/bgslocation.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 
-extern NiPointer<PlayerCharacter> pPlayer;
-namespace { bool FindPapyrusObjectOnRef(TESObjectREFR *, const TESQuest *, const BSFixedString &, const BSFixedString &, float &); }
-extern TESFaction *pFaction;
-extern TESObjectREFR *pInFactionRef;
-extern float fInFaction;
-extern TESBoundObject *pOPTidobj;
-extern TESObjectREFR *pOPTidref;
-extern BGSVoiceType *pOPTvoice;
-extern TESObjectREFR *pOPTvoiceref;
-extern TESObjectREFR *pIsPlayableRaceRef;
-extern float fIsPlayableRace;
-
 namespace {
 
-FindAliasWithScript::FindAliasWithScript(const TESQuest *apScopeQuest,
-                                         const BSTSmartPointer<BSScript::ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> &apScriptType,
-                                         const BSFixedString &asVarName,
-                                         const BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> &apVM) :
-                                         pScopeQuest(apScopeQuest), pScriptType(apScriptType), sVarName(asVarName), pVM(apVM),
-                                         fFoundValue(0.0f), bFoundAlias(false) {}
+bool FindAndConvertPapyrusVariableValue(unsigned __int64 ahObj, const BSTSmartPointer<BSScript::ObjectTypeInfo> &apObjType,
+                                        const BSFixedString &asVarName, BSScript::IVirtualMachine &arkVM, float &arfValue) {
+    bool bfound = false;
+    arfValue = 0.0f;
+    unsigned int uivarIndex = apObjType->GetVariableIndex(asVarName);
+    if (uivarIndex != 0xFFFFFFFF) {
+        bfound = true;
+        BSScript::Variable vardata;
+        if (arkVM.GetVariableValue(ahObj, apObjType->QName(), uivarIndex, vardata)) {
+            switch (vardata.QType().GetRawType()) {
+            case BSScript::TypeInfo::BOOL:
+                if (vardata.AsBool())
+                    arfValue = 1.0f;
+                break;
+            case BSScript::TypeInfo::INT:
+                arfValue = static_cast<float>(vardata.AsInt());
+                break;
+            case BSScript::TypeInfo::FLOAT:
+                arfValue = vardata.AsFloat();
+                break;
+            }
+        }
+    }
+    return bfound;
+}
 
 bool FindAliasWithScript::GetFound(float &arfFoundValue) const {
     arfFoundValue = fFoundValue;
     return bFoundAlias;
 }
 
-}  // namespace
-
-bool Script::SameFactionAsPCConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    return SameFactionConditionFunction(arData, pPlayer, 0, afReturnValue);
+float ExtractFloatFromCFParam(void *apParam) {
+    float retval = 0.0f;
+    BSmemcpy(&retval, 4, &apParam, 4);
+    return retval;
 }
-
-bool Script::SameRaceAsPCConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    return SameRaceConditionFunction(arData, pPlayer, 0, afReturnValue);
-}
-
-bool Script::SameSexAsPCConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    return SameSexConditionFunction(arData, pPlayer, 0, afReturnValue);
-}
-
-namespace {
 
 unsigned int GetItemCountFunctor::QCount() const {
     return uiCount;
@@ -76,30 +72,33 @@ unsigned int GetItemCountFunctor::QCount() const {
 
 CheckIfItemIsEquippedFunctor::CheckIfItemIsEquippedFunctor(TESObjectREFR &arRef) : fReturn(0.0f), rRef(arRef) {}
 
-BSContainer::ForEachResult CheckIfItemIsEquippedFunctor::operator()(TESForm *apForm) {
-    if (apForm->IsBoundObject() && rRef.WearingObject(static_cast<TESBoundObject *>(apForm), 0)) {
-        fReturn = 1.0f;
-        return BSContainer::Stop;
-    }
-    return BSContainer::Continue;
-}
-
 }  // namespace
 
-bool Script::GetVMScriptVariableConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+bool Script::GetSpecificVMScriptVariableConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
-    if (arData.pActionRef && apParam1 && apParam2)
-        FindPapyrusObjectOnRef(arData.pActionRef, arData.pScopeQuest, *static_cast<const BSFixedString *>(apParam1),
-            *static_cast<const BSFixedString *>(apParam2), afReturnValue);
-    return true;
-}
 
-bool Script::GetDefaultOpenConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    if (!arData.pActionRef)
-        return false;
-    afReturnValue = 0.0f;
-    if (arData.pActionRef->GetAction(OBJECT_ACTION_OPEN_BY_DEFAULT))
-        afReturnValue = 1.0f;
+    TESForm *pform = static_cast<TESForm *>(apParam1);
+    BSFixedString *pstring = static_cast<BSFixedString *>(apParam2);
+    if (pform && pstring) {
+        BSTSmartPointer<BSScript::IVirtualMachine> pvm;
+        QGlobalScriptVM(pvm);
+        unsigned __int64 hobjHandle = pvm->GetObjectHandlePolicy().GetHandleForObject(pform->GetFormType(), pform);
+
+        bool bfound = false;
+        pvm->ForEachBoundObject(hobjHandle, [&](const BSScript::Object *apObj) -> BSContainer::ForEachResult {
+            if (apObj) {
+                BSTSmartPointer<BSScript::ObjectTypeInfo> pobjType;
+                apObj->QObjectType(pobjType);
+                if (pobjType->HasUserFlag(ScriptShared::sUserFlagConditional, true))
+                    bfound = FindAndConvertPapyrusVariableValue(hobjHandle, pobjType, *pstring, *pvm, afReturnValue);
+            }
+            return bfound ? BSContainer::Stop : BSContainer::Continue;
+        });
+
+        if (!bfound)
+            BSWARNING(WARN_SCRIPTS, "Unable to find variable '%s' in Papyrus data for form '%s' (%08X).", pstring->QString(),
+                      pform->GetFormEditorID(), pform->GetFormID());
+    }
     return true;
 }
 
@@ -128,21 +127,19 @@ bool Script::IsHorseStolenConditionFunction(ConditionCheckParams &arData, void *
     return true;
 }
 
-void Script::ClearCachedValues() {
-    pFaction = 0;
-    pInFactionRef = 0;
-    fInFaction = 0.0f;
-    pOPTidobj = 0;
-    pOPTidref = 0;
-    pOPTvoice = 0;
-    pOPTvoiceref = 0;
-    pIsPlayableRaceRef = 0;
-    fIsPlayableRace = 0.0f;
+bool Script::ExistsConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    if (arData.pActionRef && arData.pActionRef != apParam1)
+        afReturnValue = 1.0f;
+    else
+        afReturnValue = 0.0f;
+    return true;
 }
 
-bool Script::GetLastPlayerActionConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    afReturnValue = 0.0f;
-    afReturnValue = static_cast<float>(pPlayer->GetRecentAction());
+bool Script::DoesNotExistConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+    if (arData.pActionRef)
+        afReturnValue = 0.0f;
+    else
+        afReturnValue = 1.0f;
     return true;
 }
 
@@ -170,69 +167,131 @@ namespace {
 
 IsRefAtLocationFunctor::IsRefAtLocationFunctor(TESObjectREFR *apActionRef) : pRefObject(apActionRef), fReturn(0.0f) {}
 
-BSContainer::ForEachResult IsRefAtLocationFunctor::operator()(TESForm *apForm) {
-    if (apForm->GetFormTypeAsChar() == 107 && static_cast<BGSLocation *>(apForm)->IsRefAtLocation(pRefObject, false)) {
-        fReturn = 1.0f;
-        return BSContainer::Stop;
+bool CompareRefFilteredEditorLocations(TESObjectREFR *apRef, TESObjectREFR *apCompRef, BGSKeyword *apFilter) {
+    bool bretval = false;
+    if (apRef && apCompRef) {
+        BGSLocation *prefloc = apRef->GetEditorLocation();
+        if (prefloc) {
+            BGSLocation *pcomploc = prefloc->FindLocationWithKeyword(apFilter);
+            if (pcomploc) {
+                BGSLocation *compLocation = apCompRef->GetEditorLocation();
+                if (compLocation) {
+                    BGSLocation *compFound = compLocation->FindLocationWithKeyword(apFilter);
+                    bretval = pcomploc == compFound;
+                }
+            }
+        }
     }
-    return BSContainer::Continue;
+    return bretval;
+}
+
+bool CompareRefFilteredCurrentLocations(TESObjectREFR *apRef, TESObjectREFR *apCompRef, BGSKeyword *apFilter) {
+    if (apRef && apCompRef) {
+        BGSLocation *prefloc = apRef->GetCurrentLocation();
+        if (prefloc) {
+            BGSLocation *pcomploc = prefloc->FindLocationWithKeyword(apFilter);
+            if (pcomploc) {
+                BGSLocation *secondData = apCompRef->GetCurrentLocation();
+                if (secondData)
+                    return pcomploc == secondData->FindLocationWithKeyword(apFilter);
+            }
+            return false;
+        }
+    }
+    return false;
 }
 
 }  // namespace
 
-bool Script::GetEventDataConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    afReturnValue = 0.0f;
-    unsigned short usValue = 0;
-    unsigned short usValue2 = 0;
-    TESParameters::SplitParameter(apParam1, usValue, usValue2);
-    afReturnValue = static_cast<float>(BGSStoryEventScriptFunctions::GetEventData(pScopeEvent,
-        static_cast<BGSStoryEventScriptFunctions::FUNCTION>(usValue), usValue2, apParam2));
-    return true;
-}
-
 SettingT<INISettingCollection> bTestLeftSideCameras("bTestLeftSideCameras:Camera", false);
 
-bool Script::EPMagic_SpellHasSkillConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
-    afReturnValue = 0.0f;
-    if (arData.pActionRef && arData.pActionRef->GetObjectReference()->IsMagicItem() && apParam1)
-        afReturnValue = static_cast<MagicItem *>(arData.pActionRef->GetObjectReference())->GetCostliestEffect(MagicSystem::DELIVERY_COUNT,
-            false)->QEffectSetting()->QAssociatedSkill() == apParam1 ? 1.0f : 0;
+bool Script::HasTwoHandedWeaponEquippedConditionFunction(ConditionCheckParams &arData, void *, void *, float &arReturnValue) {
+    arReturnValue = 0.0f;
+
+    if (arData.pActionRef) {
+        const Actor *pactor = static_cast<const Actor *>(arData.pActionRef->IsActor());
+        if (pactor && pactor->GetCurrentAIProcess()) {
+            pactor->GetCurrentAIProcess()->ForEachEquippedWeapon([&](const EquippedWeapon &arEquippedWeapon) -> BSContainer::ForEachResult {
+                arReturnValue = arEquippedWeapon.QWeapon()->IsTwoHandedWeapon() ? 1.0f : 0.0f;
+                return arReturnValue > 0.0f ? BSContainer::Stop : BSContainer::Continue;
+            });
+        }
+    }
+
+    if (m_bSystemOutput)
+        ConsoleLog::QInstance().PrintLine("Has Two-Handed Weapon Equipped >> %0.2f", arReturnValue);
     return true;
 }
 
-bool Script::ObjectTemplateItemHasKeywordConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2,
-                                                           float &afReturnValue) {
+bool Script::ShouldAttackKillConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
-    if (apParam1 && arData.pObjectTemplateItem && arData.pObjectTemplateItem->QKeywordCount() != 0 &&
-        arData.pObjectTemplateItem->HasNameKeyword(static_cast<const BGSKeyword *>(apParam1)))
+    Actor *ptarget = static_cast<Actor *>(arData.pActionRef ? arData.pActionRef->GetFormTypeAsChar() == ACHR_ID ? arData.pActionRef : 0 : 0);
+    Actor *pactor = static_cast<Actor *>(apParam1 ? static_cast<Script *>(apParam1)->GetFormTypeAsChar() == ACHR_ID ? apParam1 : 0 : 0);
+    if (ptarget && pactor && ptarget->ShouldAttackKillActor(pactor))
         afReturnValue = 1.0f;
     return true;
 }
 
-bool Script::ObjectTemplateItemCheckNameConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2,
-                                                          float &afReturnValue) {
+bool Script::GetGraphVariableIntConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
-    if (apParam1 && arData.pObjectTemplateItem && arData.pObjectTemplateItem->HasNameKeyword(static_cast<const BGSKeyword *>(apParam1)))
-        afReturnValue = 1.0f;
-    return true;
+    bool bResult = arData.pActionRef && apParam1;
+    if (bResult) {
+        int ival = 0;
+        if (arData.pActionRef->GetGraphVariable(*static_cast<const BSFixedString *>(apParam1), ival)) {
+            afReturnValue = ival;
+            return true;
+        }
+        return false;
+    }
+    return false;
 }
 
-bool Script::ObjectTemplateItemGetLevelConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2,
-                                                         float &afReturnValue) {
+bool Script::GetGraphVariableFloatConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
-    if (arData.pObjectTemplateItem)
-        afReturnValue = static_cast<float>(arData.pObjectTemplateItem->QLevelMin());
-    return true;
+    bool bResult = arData.pActionRef && apParam1;
+    if (bResult) {
+        float fval = 0.0f;
+        if (arData.pActionRef->GetGraphVariable(*static_cast<const BSFixedString *>(apParam1), fval)) {
+            afReturnValue = fval;
+            return true;
+        }
+    }
+    return false;
 }
 
-bool Script::GetModdedItemHasKeywordConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
+bool Script::IsPoisonConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
-    if (apParam1 && ExamineMenu::ModdedItemHasKeyword(static_cast<BGSKeyword *>(apParam1)))
-        afReturnValue = 1.0f;
+    TESBoundObject *pitem = arData.pActionRef ? arData.pActionRef->GetObjectReference() : 0;
+    if (pitem) {
+        MagicItem *pspell = static_cast<MagicItem *>(pitem->IsMagicItem() ? pitem : 0);
+        afReturnValue = pspell && pspell->IsPoison() ? 1.0f : 0.0f;
+    }
     return true;
 }
 
 bool Script::DeprecatedConditionFunction(ConditionCheckParams &arData, void *apParam1, void *apParam2, float &afReturnValue) {
     afReturnValue = 0.0f;
+    return true;
+}
+
+bool Script::IsWeaponChargingHoldAttackConditionFunction(ConditionCheckParams &arData, void *, void *, float &afReturnValue) {
+    if (arData.pActionRef) {
+        const Actor *pactor = static_cast<const Actor *>(arData.pActionRef->IsActor());
+        if (pactor) {
+            BGSObjectInstanceT<TESObjectWEAP> weapon = pactor->GetCurrentWeapon(BGSEquipIndex::DEFAULT);
+            afReturnValue = weapon.QObject() && weapon->QHoldInputToPower(weapon.QInstanceData()) ? 1.0f : 0.0f;
+        }
+    }
+    return true;
+}
+
+bool Script::IsInWaterConditionFunction(ConditionCheckParams &arData, void *, void *, float &afReturnValue) {
+    TESObjectREFR *obj = arData.pActionRef;
+    float v;
+    if (obj && obj->IsInWater())
+        v = 1.0f;
+    else
+        v = 0.0f;
+    afReturnValue = v;
     return true;
 }

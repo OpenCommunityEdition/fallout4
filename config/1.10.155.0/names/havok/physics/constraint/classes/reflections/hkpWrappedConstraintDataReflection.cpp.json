@@ -1,9 +1,0 @@
-{
-"2": {
-"?hkClass_ctor@f4m_142b07a90@@YAXPEAXPEBD0I_JH2H0I22HH@Z": "??0hkClass@@QEAA@PEBDPEBV0@HPEAPEBV0@HPEBVhkClassEnum@@HPEBVhkClassMember@@HPEBXPEBVhkCustomAttributes@@II@Z",
-"?hkpConstraintDataClass@f4m_142b07a90@@3PAEA": "?hkpConstraintDataClass@@3VhkClass@@B",
-"?hkpWrappedConstraintDataClass_f@f4m_142b07a90@@3PAEA": "?hkpWrappedConstraintDataClass@@3VhkClass@@B",
-"?hkpWrappedConstraintData_Members@f4m_142b07a90@@3PAEA": "?Members@hkpWrappedConstraintData@@2QBUhkInternalClassMember@@B",
-"?init_hkpWrappedConstraintDataClass@f4m_142b07a90@@YAXXZ": "`dynamic initializer for 'hkpWrappedConstraintDataClass''"
-}
-}

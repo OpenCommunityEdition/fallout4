@@ -22,6 +22,7 @@ class __declspec(dllexport) HUDComponentBase;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -43,6 +44,7 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template unsigned int BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTArrayHeapAllocator>::Add<BSGFxShaderFXTarget *>(BSGFxShaderFXTarget *);
+template BSGFxShaderFXTarget & BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTArrayHeapAllocator>, BSGFxDisplayObject::DisplayObjectInit>(BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTArrayHeapAllocator> &, BSGFxDisplayObject::DisplayObjectInit const &);
 template void BSTArray<BSTEventSink<PlayerActiveEffectIconsEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<PlayerActiveEffectIconsEvent> *const &>(unsigned int, unsigned int, BSTEventSink<PlayerActiveEffectIconsEvent> *const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<PlayerActiveEffectIconsEvent>> *const &);
 template void BSTArray<std::unique_ptr<BSGFxShaderFXTarget, std::default_delete<BSGFxShaderFXTarget>>, BSTArrayHeapAllocator>::ConstructItems<BSGFxShaderFXTarget *>(unsigned int, unsigned int, BSGFxShaderFXTarget *);

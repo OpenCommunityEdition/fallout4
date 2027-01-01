@@ -66,55 +66,6 @@ namespace Scaleform
 }
 }   // namespace f4m_14203b120
 
-// @f4 0x14203b240
-// Scaleform::Waitable::HandlerArray::HandlerArray   sf_threads.h:366
-namespace f4m_14203b250 {
-// addr: 0x14203b250
-// src: reasoned lock initialization
-
-struct Object_14203b250 {
-    volatile unsigned int state;           
-    unsigned int unk04;
-    unsigned __int64 unk08;
-    unsigned __int64 unk10;
-    unsigned __int64 unk18;
-    unsigned __int64 unk20;
-};
-
-extern "C" void Scaleform_Lock_ctor(void *data, unsigned int value);
-
-Object_14203b250* Waitable_HandlerArray_ctor(Object_14203b250 *object) {
-    object->state;
-    object->state;
-    object->unk08 = 0;
-    object->unk10 = 0;
-    (object ? object : object)->unk18 = 0;
-    Scaleform_Lock_ctor(&object->unk20, 0);
-    object->state = 1;
-    return object;
-}
-}   // namespace f4m_14203b250
-
-// @f4 0x14203b2c0
-// Scaleform::Mutex::Locker::Locker   sf_threads.h:482
-namespace f4m_14203b2d0 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-};
-
-void Scaleform_Mutex_DoLock(void*, void*);
-
-void* Mutex_Locker_ctor(Object* apArg1, void* apArg2)
-{
-    apArg1->m0 = apArg2;
-    Scaleform_Mutex_DoLock(apArg2, apArg2);
-    return apArg1;
-}
-}   // namespace f4m_14203b2d0
-
 // @f4 0x14203b340
 // Scaleform::SemaphoreWaitableIncrement::SemaphoreWaitableIncrement   sf_threads.cpp:881
 namespace f4m_14203b350 {
@@ -819,33 +770,6 @@ bool    AcquireInterface_AcquireDesc::AddHandlers(Waitable::WaitHandler handler)
 }
 }
 }   // namespace f4m_14203d0b0
-
-// @f4 0x14203d420
-// Scaleform::Semaphore::CanAcquire   sf_threads.cpp:824
-namespace f4m_14203d430 {
-namespace Scaleform
-{
-
-class Semaphore
-{
-public:
-    virtual bool CanAcquire();
-
-private:
-    int m_iMax;             // +0x08
-    volatile int m_iValue;  // +0x0C
-};
-
-bool Semaphore::CanAcquire()
-{
-    if (m_iMax - m_iValue > 0)
-        return true;
-
-    return false;
-}
-
-}  // namespace Scaleform
-}   // namespace f4m_14203d430
 
 // @f4 0x14203d430
 // Scaleform::SemaphoreWaitableIncrement::CanAcquire   sf_threads.cpp:894

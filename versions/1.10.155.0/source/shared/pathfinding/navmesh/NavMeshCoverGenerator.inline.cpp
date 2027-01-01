@@ -51,12 +51,17 @@ struct __declspec(dllexport) hknpRayCastQueryResult;
 #include "bspathfinding/bsnavmeshvertex.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bssystem/bstsmartpointer.h"
+#include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionresult.h"
+#include "shared/fileio/tes.h"
+#include "shared/misc/gridcell.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesharray.h"
 #include "shared/pathfinding/navmesh/navmeshcovergenerator.h"
+#include "shared/tesforms/world/tesobjectcell.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -170,6 +175,7 @@ template BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableD
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<64>::Allocate(unsigned int, unsigned int);
 template bool BSTSmallArrayHeapAllocator<96>::Allocate(unsigned int, unsigned int);
+template struct Emit<unsigned char (*)(unsigned char, unsigned char), &BSMIN>;
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl();
 template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::Clear(bool);
 template void BSTArray<NiPoint3, BSScrapArrayAllocator>::Clear(bool);
@@ -194,8 +200,6 @@ template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefau
 template BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt(BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned __int64 const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned int const &, unsigned int &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAtImpl(unsigned __int64 const &, unsigned int &) const;
-template struct Emit<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> (NavMeshArray::*)(unsigned int), &NavMeshArray::GetNavMeshByID>;
-template struct Emit<BSTSmartPointer<NavMesh, BSTSmartPointerIntrusiveRefCount> (NavMeshArray::*)(unsigned int), &NavMeshArray::GetNavMeshByIndex>;
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
 template BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage> const *);
@@ -214,6 +218,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsi
 template void BSTSingletonSDM<NavMeshCoverGenerator, ::BSTSingletonSDMOpStaticBuffer>::KillSDM();
 template void BSTSingletonSDMBase<BSTSDMTraits<NavMeshCoverGenerator, BSTSingletonSDMOpStaticBuffer<NavMeshCoverGenerator>>>::KillSDM();
 template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<64>>::MoveItems(unsigned int, unsigned int, unsigned int);
+template struct Emit<void (*)(NiPoint3 &, const NiMatrix3 &, const NiPoint3 &, const NiPoint3 &), &NiMatrixTimesPointPlusPoint>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, unsigned int const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned __int64 const &, unsigned int const &);
 template unsigned int BSTSmallArrayHeapAllocator<64>::QAllocSize() const;

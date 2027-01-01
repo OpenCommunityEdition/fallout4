@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkBufferedStreamReader;
 class __declspec(dllexport) hkBufferedStreamWriter;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -59,3 +60,9 @@ template void hkArray<hkStringPtr, hkContainerHeapAllocator>::pushBack(hkStringP
 template struct Emit<void (hkFileSystem::DirectoryListing::*)(hkFileSystem *), &hkFileSystem::DirectoryListing::setFs>;
 template hkFileSystem::Iterator::Impl * hkRefNew<hkFileSystem::Iterator::Impl>::stealOwnership();
 template hkFileSystem::Iterator::Impl * hkRefPtr<hkFileSystem::Iterator::Impl>::val() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkFileSystem::Entry(); }
+void EmitCall2(void *p) { ::new (p) hkFileSystem::TimeStamp(); }
+#pragma inline_depth()

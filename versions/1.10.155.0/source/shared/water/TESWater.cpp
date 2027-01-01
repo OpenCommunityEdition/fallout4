@@ -1,11 +1,7 @@
 #include "bscore/bstarray.h"
 #include "bsdevices/xprefsettings.h"
 #include "bsmain/xinisetting.h"
-#include "bsshader/shaders/bswatershadermaterial.h"
-#include "gamebryo/corelibs/nimain/niavobject.h"
-#include "gamebryo/corelibs/nimain/niplane.h"
-#include "gamebryo/corelibs/nimain/nipoint3.h"
-#include "gamebryo/corelibs/nimain/nitexture.h"
+#include "gamebryo/corelibs/nimain/nitpointermap.h"
 #include "shared/water/teswater.h"
 #include "shared/water/teswater.local.h"
 
@@ -43,28 +39,17 @@ SettingT<INISettingCollection> TESWaterSystem::bUseBulletWaterDisplacements("bUs
 SettingT<INISettingCollection> TESWaterSystem::bUseWaterLOD("bUseWaterLOD:Water", true);
 SettingT<INISettingCollection> TESWaterSystem::iAnimFPS("uSurfaceFPS:Water", 12u);
 
-TESWaterObject *TESWaterSystem::FindWaterObject(const NiAVObject *apWaterObj) {
-    for (unsigned int i = 0; i < WaterObjects.QSize(); ++i) {
-        if (WaterObjects[i]->spWaterObject == apWaterObj)
-            return WaterObjects[i];
-    }
-    return 0;
-}
-
 DoRemoveWater::DoRemoveWater() {}
 
+void TESWaterSystem::ResetAllStencilBits() {
+    TESWaterDisplacement::uiCurrentStencilBit = 0;
+    for (unsigned int i = 0; i < WaterDisplacements.QSize(); ++i)
+        WaterDisplacements[i]->ResetStencilBit();
+}
+
+void TESWaterSystem::ResetWaterDisplacementSimulation() {
+    fTimeSinceLastRipplePlaced = 10.0f;
+    WadingWaterMap.RemoveAll();
+}
+
 DoFadeWaterRipples::DoFadeWaterRipples(float afFadeAmount) : fFadeAmount(afFadeAmount) {}
-
-void TESWaterReflections::SetStaticReflections(NiTexture *apTexture) {
-    spWaterMaterial->spStaticReflectionMap = apTexture;
-}
-
-NiTexture *TESWaterReflections::QStaticReflections() {
-    if (spWaterMaterial)
-        return spWaterMaterial->spStaticReflectionMap;
-    return 0;
-}
-
-void TESWaterReflections::SetPosition(const NiPoint3 &arPos) {
-    ReflectWaterPlane.m_fConstant = arPos.z;
-}

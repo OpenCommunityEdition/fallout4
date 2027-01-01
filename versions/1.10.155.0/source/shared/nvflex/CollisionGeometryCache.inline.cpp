@@ -8,6 +8,7 @@ class __declspec(dllexport) hknpBody;
 
 #include <list>
 #include <map>
+#include <new>
 #include <utility>
 #include <xmemory0>
 #include <xstddef>
@@ -512,3 +513,8 @@ template bool BSTHashMapBase<BSTHashMapTraits<NVFlex::CollisionGeometryCache::Sh
 template bool BSTScatterTableKernel<BSTScatterTableTraits<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NVFlex::CollisionGeometryCache::ShapeRef>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKey(BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, NVFlex::CollisionGeometryCache::ShapeRef const &) const;
 template bool BSTScatterTableBase<BSTScatterTableTraits<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NVFlex::CollisionGeometryCache::ShapeRef>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NVFlex::CollisionGeometryCache::ShapeRef, FlexTriangleMesh *, ::BSTScatterTableDefaultKVStorage>>, 8>>::QContainsKeyImpl(NVFlex::CollisionGeometryCache::ShapeRef const &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) NVFlex::CollisionGeometryCache::ShapeRef(); }
+#pragma inline_depth()

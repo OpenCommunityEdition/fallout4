@@ -4,3 +4,14 @@ class __declspec(dllexport) BSGameSound;
 
 #include "bsaudio/bsgamesound.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
+#ifdef BETAVERSION
+template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetPaused>;
+template struct Emit<void (BSGameSound::*)(bool), &BSGameSound::SetPlaying>;
+#endif

@@ -6,5 +6,6 @@
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 
+
 template void hkArrayBase<int>::_setSize(hkMemoryAllocator &, int, int const &);
 template void hkArray<int, hkContainerHeapAllocator>::setSize(int, int const &);

@@ -11,57 +11,6 @@
 #include <windows.h>
 #include "BSSpinLock.h"
 
-// @f4 0x141db5f60
-// bhkRagdollPenetrationUtil::ResetSystems   bhkragdollpenetrationutil.cpp:496
-namespace f4m_141db5f70 {
-extern const float DAT_142c54438;
-extern float BSPrecisionTimer_fFrequencyMS;
-extern float DAT_143853b50;
-
-// src: PDB 1.10.155
-struct RagdollDetector;
-
-// src: PDB 1.10.155
-struct RagdollConstrainedSystem {
-    void* pRoot3d;
-    void* spRagdollSystem;
-    RagdollDetector* pDetectionUtil;
-    char PenetratedBones[0x10];
-    bool bPenetrating;
-};
-
-// Layout of the ActiveSystems member: src: PDB 1.10.155
-struct ActiveSystemArray : BSTArrayHeapAllocator, BSTArrayBase {
-};
-
-extern void hkaNpRagdollPenetrationDetector_resetBoneStates(RagdollDetector* detector);
-extern int64_t BSPrecisionTimer_GetTimer();
-
-// src: PDB 1.10.155
-struct RagdollPenetrationUtil {
-    char BaseSubobjects[0x10];
-    ActiveSystemArray ActiveSystems;
-    const void* pWorld;
-    int64_t iStartTime;
-    int64_t iTargetTime;
-
-    // bhkRagdollPenetrationUtil::ResetSystems  // src: PDB 1.10.155
-    void bhkRagdollPenetrationUtil_ResetSystems();
-};
-
-void RagdollPenetrationUtil::bhkRagdollPenetrationUtil_ResetSystems()
-{
-    for (uint32_t i = 0; i < ActiveSystems.size; ++i) {
-        ((RagdollConstrainedSystem**)ActiveSystems.data)[i]->bPenetrating = true;
-        hkaNpRagdollPenetrationDetector_resetBoneStates(((RagdollConstrainedSystem**)ActiveSystems.data)[i]->pDetectionUtil);
-    }
-
-    float scaledUpdateTime = DAT_142c54438 * DAT_143853b50;
-    iStartTime = BSPrecisionTimer_GetTimer();
-    iTargetTime = (int64_t)(BSPrecisionTimer_fFrequencyMS * scaledUpdateTime);
-}
-}   // namespace f4m_141db5f70
-
 // @f4 0x141db5ff0
 // bhkRagdollPenetrationUtil::castRay   bhkragdollpenetrationutil.cpp:451
 #pragma push_macro("hkSse_floatTwo")
@@ -1099,30 +1048,6 @@ void hknpRagdollPenetrationHitCollector_op_delete(void* p)
     }
 }
 }   // namespace f4m_141db7de0
-
-// @f4 0x141db7fd0
-// bhkRagdollPenetrationUtil::ConstrainedSystem::`scalar deleting destructor'
-namespace f4m_141db7fe0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void*, int);
-
-void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_141db7fe0
 
 // @f4 0x141db8030
 // bhkRagdollPenetrationUtil::`scalar deleting destructor'

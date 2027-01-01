@@ -35,7 +35,6 @@
 "5": {
 "?ApplyRotationToFirstChild@?A0x@f4m_1401e4070@@YAXAEAVNiAVObject@2@AEBVNiMatrix3@2@@Z": "?ApplyRotationToFirstChild@?A0x8b3a790e@@YAXAEAVNiAVObject@@AEBVNiMatrix3@@@Z",
 "?BSVisit_TraverseScenegraphNPCollision@f4m_1401e47b0@@YA?AW4VisitResult@1@PEAUSceneObject@1@AEBUCollisionVisitContext@1@@Z": "??$TraverseScenegraphNPCollision@V<lambda_10e7051753dd422ef460698c15e9bac6>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_10e7051753dd422ef460698c15e9bac6>@@@Z",
-"?Copy@RagDollData@f4m_1401e32d0@@QEAAXPEAV12@@Z": "?Copy@RagDollData@@QEAAXPEAV1@@Z",
 "?CreateRagDollBoneArray@RagDollData@f4m_1401e3a20@@IEAAXPEAUTESObjectREFR@2@@Z": "?CreateRagDollBoneArray@RagDollData@@IEAAXPEAVTESObjectREFR@@@Z",
 "?DAT_1438cc980@f4m_1401e3150@@3UMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_1401e3150@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

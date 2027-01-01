@@ -1256,34 +1256,6 @@ void InstantiateVtable_140fba80c() {
 template void InstantiateVtable_140fba80c<GrenadeProjectile>();
 }   // namespace f4m_140fba80c
 
-// @f4 0x140fba780
-// Projectile::ImpactCreation::ImpactCreation   projectile.h:220
-namespace f4m_140fba818 {
-struct GrenadeProjectilePrimaryBase_140fba818 {
-    virtual ~GrenadeProjectilePrimaryBase_140fba818();
-    char pad[0x48];
-};
-
-struct GrenadeProjectileSecondaryBase_140fba818 {
-    virtual ~GrenadeProjectileSecondaryBase_140fba818();
-};
-
-class GrenadeProjectile : public GrenadeProjectilePrimaryBase_140fba818, public GrenadeProjectileSecondaryBase_140fba818 {
-public:
-    // src: RTTI 0x140fba818
-    virtual ~GrenadeProjectile();
-};
-
-
-template <class T>
-void InstantiateVtable_140fba818() {
-    T obj;
-    (void)&obj;
-}
-
-template void InstantiateVtable_140fba818<GrenadeProjectile>();
-}   // namespace f4m_140fba818
-
 // @f4 0x140fba820
 // GrenadeProjectile::`scalar deleting destructor'
 namespace f4m_140fba830 {

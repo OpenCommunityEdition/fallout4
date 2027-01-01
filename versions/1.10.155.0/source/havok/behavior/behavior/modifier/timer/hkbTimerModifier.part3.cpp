@@ -5,40 +5,6 @@
 #include "havok_base.h"
 #include <new>
 
-// @f4 0x141ef5fa0
-// hkbTimerModifier::hkbTimerModifier   hkbtimermodifier.cpp:20
-namespace f4m_141ef5fb0 {
-struct Object;
-
-struct Object
-{
-    void* __restrict m0;
-    uint8_t pad8[0x48];
-    unsigned char m50;
-    uint8_t pad51[0x7];
-    int m58;
-    uint8_t pad5c[0x4];
-    unsigned int m60;
-    uint8_t pad64[0x4];
-    void* m68;
-    int32_t m70;
-};
-
-extern unsigned char DAT_142ea0d78[];
-void hkbNode_ctor(void*, int) throw();
-void* hkbTimerModifier_ctor(Object* apArg1)
-{
-    hkbNode_ctor(apArg1, 0x59);
-    apArg1->m50 = 1;
-    (&apArg1->m0)[0] = DAT_142ea0d78;
-    (&apArg1->m58)[0] = 0;
-    apArg1->m68 = 0;
-    (&apArg1->m60)[0] = 0xffffffff;
-    apArg1->m70 = 0;
-    return apArg1;
-}
-}   // namespace f4m_141ef5fb0
-
 // @f4 0x141ef60e0
 // hkbTimerModifier::update   hkbtimermodifier.cpp:53
 namespace f4m_141ef60f0 {

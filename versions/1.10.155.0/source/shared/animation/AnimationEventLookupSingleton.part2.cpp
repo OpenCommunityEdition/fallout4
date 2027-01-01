@@ -1244,16 +1244,3 @@ void* BehaviorGraphSpecificDataLookupSingleton_scalar_deleting_destructor(void* 
     return object;
 }
 }   // namespace f4m_14002e1b0
-
-// @f4 0x14002e650
-// BSstrempty   bsstring.h:350
-namespace f4m_14002e650 {
-// True when the string is missing or empty.
-bool BSstrempty(const char* text)
-{
-    if (text == NULL || *text == 0) {
-        return true;
-    }
-    return false;
-}
-}   // namespace f4m_14002e650

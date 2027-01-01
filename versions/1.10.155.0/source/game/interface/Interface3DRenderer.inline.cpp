@@ -47,6 +47,7 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "gamebryo/corelibs/nimain/bsgeometry.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
 #include "gamebryo/corelibs/nimain/nilight.h"
+#include "gamebryo/corelibs/nimain/nirect.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "scaleform/gfx/gfx_asmovierootbase.h"
 #include "scaleform/render/render_viewport.h"
@@ -54,6 +55,8 @@ namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 #include "shared/misc/vatseffectcontrol.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bsshader/shaders/bsimagespaceshaderhudglass.h"
 #endif
 
@@ -125,6 +128,7 @@ template void BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocat
 template void BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template struct Emit<BSRenderPass * (BSShaderProperty::RenderPassArray::*)() const, &BSShaderProperty::RenderPassArray::QHead>;
+template struct Emit<NiRect<float> (UIShaderFXInfo::*)() const, &UIShaderFXInfo::QScreenSpaceBackgroundRect>;
 template void NiPointer<ShadowSceneNode>::Release(ShadowSceneNode *);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 template void BSTArray<Interface3D::Renderer *, BSTArrayHeapAllocator>::Swap(unsigned int, unsigned int);
@@ -137,4 +141,5 @@ template BSTArrayIterator<NiPointer<BSGeometry>> BSTArray<NiPointer<BSGeometry>,
 #ifdef BETAVERSION
 template BSImagespaceShaderHUDGlassCopy & mustDerefHelper::mustDerefT<BSImagespaceShaderHUDGlassCopy>(BSImagespaceShaderHUDGlassCopy *, char const *);
 template ImageSpaceEffectHUDGlass & mustDerefHelper::mustDerefT<ImageSpaceEffectHUDGlass>(ImageSpaceEffectHUDGlass *, char const *);
+template struct Emit<void (*)(MEM_CONTEXT), &SetMemContext>;
 #endif

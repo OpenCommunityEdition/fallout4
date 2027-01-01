@@ -116,6 +116,13 @@ void BGSProcedureTreeProcedure::ReceiveVisitor(IProcedureTreeVisitor &arVisitor)
     arVisitor.EndVisitTreeNode(this);
 }
 
+#ifdef BETAVERSION
+void BGSProcedureTreeProcedure::RenderDebugInfo(BGSProcedureTreeDebugInfoContext &arDebugInfoContext) const {
+    if (pProcedure)
+        pProcedure->RenderDebugInfo(arDebugInfoContext);
+}
+#endif
+
 void BGSProcedureTreeBranch::InitItem(TESForm *apForm) {
     QCondition().InitItem(apForm);
     unsigned int uiSize = ChildrenA.QSize();

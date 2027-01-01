@@ -22,6 +22,10 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 void CombatBehaviorTrackTarget::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Save(apSaveGameBuffer, spAimController);
@@ -104,6 +108,14 @@ void CombatBehaviorFollowPath::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFollowPath::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 CombatBehaviorTreeReturnToCombatArea::CombatBehaviorTreeReturnToCombatArea() : CombatBehaviorTree("ReturnToCombatArea") {
 }
 
@@ -145,6 +157,14 @@ void CombatBehaviorReturnToCombatArea::LoadGame(BGSLoadFormBuffer *apLoadGameBuf
     CombatObject::Load(apLoadGameBuffer, spPath);
     CombatObject::Load(apLoadGameBuffer, spCombatArea);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorReturnToCombatArea::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 CombatBehaviorTreeFindValidLocation::CombatBehaviorTreeFindValidLocation() : CombatBehaviorTree("FindValidLocation") {
 }
@@ -190,6 +210,14 @@ void CombatBehaviorFindValidLocation::SaveGame(BGSSaveFormBuffer *apSaveGameBuff
 void CombatBehaviorFindValidLocation::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorFindValidLocation::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 AutoRegisterCombatObject<CombatDisableActionController> registerCombatDisableActionController;
 

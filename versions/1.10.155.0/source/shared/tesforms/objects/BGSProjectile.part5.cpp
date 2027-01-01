@@ -89,46 +89,6 @@ void SavedRecord::BGSProjectileData_LoadFrom(SavedRecordReader* reader) {
 }
 }   // namespace f4m_1402f9850
 
-// @f4 0x1402f9f70
-// BGSProjectile::~BGSProjectile   bgsprojectile.cpp:230
-namespace f4m_1402f9f80 {
-class DispatchInterface1402f9f80_68 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t TESModel_dtor(uint64_t);
-uint64_t BGSDestructibleObjectForm_dtor(uint64_t);
-uint64_t BSFixedStringCS_dtor(uint64_t);
-uint64_t TESBoundObject_dtor(uint64_t);
-
-extern unsigned char DAT_142c72688[];
-extern unsigned char DAT_142c729c8[];
-extern unsigned char DAT_142c72a18[];
-extern unsigned char DAT_142c72a78[];
-extern unsigned char DAT_142c72ac8[];
-extern unsigned char DAT_142c4bf38[];
-
-uint64_t BGSProjectile_dtor(uint64_t arg1)
-{
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0x150) = reinterpret_cast<uintptr_t>(DAT_142c72688);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xe8) = reinterpret_cast<uintptr_t>(DAT_142c729c8);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xd8) = reinterpret_cast<uintptr_t>(DAT_142c72a18);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa8) = reinterpret_cast<uintptr_t>(DAT_142c72a78);
-    *reinterpret_cast<uint64_t*>((arg1 + 0x150) - 0xa0) = reinterpret_cast<uintptr_t>(DAT_142c72ac8);
-    reinterpret_cast<DispatchInterface1402f9f80_68*>((arg1 + 0x150))->Invoke();
-    TESModel_dtor(arg1 + 0x150);
-    BGSDestructibleObjectForm_dtor(arg1 + 0xb0);
-    *reinterpret_cast<uint64_t*>(arg1 + 0xa8) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
-    TESModel_dtor(arg1 + 0x78);
-    BSFixedStringCS_dtor(arg1 + 0x70);
-    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(DAT_142c4bf38);
-    return TESBoundObject_dtor(arg1);
-}
-}   // namespace f4m_1402f9f80
-
 // @f4 0x1402fa040
 // BGSProjectile::InitializeData   bgsprojectile.cpp:236
 namespace f4m_1402fa050 {
@@ -599,23 +559,6 @@ void BGSProjectile::InitItemImpl() {
   }
 }
 }   // namespace f4m_1402fa6c0
-
-// @f4 0x1402faa00
-// BGSProjectile::ClearData   bgsprojectile.cpp:251
-namespace f4m_1402faa10 {
-struct Base {
-    virtual void a0();
-    virtual void a1();
-    virtual void a2();
-    virtual void target();
-};
-struct Obj {
-    char m_pad_0[0x150];
-    Base m_base;
-};
-
-void BGSProjectile_ClearData(Obj* self) { self->m_base.target(); }
-}   // namespace f4m_1402faa10
 
 // @f4 0x1402faa20
 // BGSProjectile::Clone3D   bgsprojectile.cpp:351
@@ -1439,31 +1382,6 @@ void BGSProjectile_QueueModelsImpl(Node_1402fb240* object, void* argument, uint3
         host->unkc0.unk38(argument, count, tag, 0);
 }
 }   // namespace f4m_1402fb240
-
-// @f4 0x1402fb9a0
-// BGSProjectile::`scalar deleting destructor'
-namespace f4m_1402fb9b0 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSProjectile_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSProjectile_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSProjectile_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1402fb9b0
 
 // @f4 0x1429c2310
 // `dynamic initializer for 'DefaultRicochetSound_DO''   bgsprojectile.cpp:712

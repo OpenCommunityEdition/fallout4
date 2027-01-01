@@ -54,6 +54,14 @@ void BSPSysInheritVelocityModifier::SaveBinary(NiStream &arStream) {
     NiStreamSaveBinary(arStream, fVelocityVariation);
 }
 
+void BSPSysInheritVelocityModifier::LoadBinary(NiStream &arStream) {
+    NiPSysModifier::LoadBinary(arStream);
+    arStream.ReadLinkID();
+    NiStreamLoadBinary(arStream, fChanceToInherit);
+    NiStreamLoadBinary(arStream, fVelocityMultiplier);
+    NiStreamLoadBinary(arStream, fVelocityVariation);
+}
+
 void BSPSysInheritVelocityModifier::LinkObject(NiStream &arStream) {
     NiPSysModifier::LinkObject(arStream);
     pEmitter = static_cast<NiAVObject *>(arStream.GetObjectFromLinkID());

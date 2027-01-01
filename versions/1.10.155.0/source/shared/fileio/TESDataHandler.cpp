@@ -1,6 +1,8 @@
 #include <string.h>
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bssimplelist.h"
 #include "bscore/bsspinlock.h"
@@ -15,6 +17,8 @@
 #include "bsmain/xinisetting.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bsjobs.h"
+#include "bssystemutilities/bsgamedatasystemutility.h"
+#include "game/ai/playercharacter.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
@@ -36,10 +40,16 @@
 
 static BSSpinLock NextIDLock;
 extern unsigned int iFormsLoaded;
-extern MEM_CONTEXT etMemContextS;
+namespace BGSMessageHandler { const char *QWarningFileName(WARNING_TYPES); }
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\FileIO\\TESDataHandler.cpp"
 extern BGSSaveLoadGame *pSaveLoadGame;
 extern TES *tes;
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
+#ifdef BETAVERSION
+extern const char pcombined[5];
+#endif
 
 SettingT<INISettingCollection> sResourcePrefixList("sResourcePrefixList:Archive",
     "TEXTURES\\, MESHES\\, FACEGEN\\, INTERFACE\\ , MUSIC\\, SOUND\\, SCRIPTS\\, MAXHEIGHTS\\, VIS\\, GRASS\\, STRINGS\\, MATERIALS\\, LODSETTINGS\\, MISC\\, SHADERSFX\\, PROGRAMS\\");
@@ -58,6 +68,11 @@ SettingT<INISettingCollection> bFileSkipIconChecks("bFileSkipIconChecks:TestAllC
 SettingT<INISettingCollection> bFileShowIcons("bFileShowIcons:TestAllCells", true);
 SettingT<INISettingCollection> bFileShowTextures("bFileShowTextures:TestAllCells", true);
 SettingT<GameSettingCollection> iUpdateESMVersion("iUpdateESMVersion", 0);
+
+#ifdef BETAVERSION
+SettingT<INISettingCollection> bAllowGameStartFromEditor("bAllowGameStartFromEditor:General", false);
+#endif
+
 SettingT<INISettingCollection> bSkipAnimationTextExport("bSkipAnimationTextExport:Animation", false);
 
 namespace {
@@ -117,8 +132,20 @@ void InitJL::DoGetNVInfoMap(void *apBuffer) {
 }  // namespace
 
 void TESDataHandler::ClearFileList() {
-    AutoMemContext memContext(MC_GAME_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_SYSTEM, true, BS_FILE, 787);
     TESFile::DeleteFileList(&listFiles);
+}
+
+bool TESDataHandler::LoadForm(TESForm *apForm, TESFile *apFile) {
+    bool success = apForm->GetMaster();
+    bool master = apForm->Load(apFile);
+    if (!success)
+        apForm->SetMaster(apFile->GetMaster());
+    else
+        apForm->SetMaster(true);
+    if (apFile->GetActive())
+        apForm->SetAltered(true);
+    return master;
 }
 
 const char *TESDataHandler::GetFormName(unsigned char aeType) const {
@@ -190,6 +217,19 @@ TESForm *TESDataHandler::GetFormOfTypeAtIndex(unsigned char aeType, unsigned int
     return 0;
 }
 
+unsigned int TESDataHandler::GetIndexOfTypeForm(unsigned char aeType, const TESForm *apForm) {
+    BSTArray<TESForm *> *array = &pFormArrayA[aeType];
+    unsigned int found = 0xFFFFFFFF;
+    unsigned int count = array->QSize();
+    for (unsigned int index = 0; index < count; ++index) {
+        if (found != 0xFFFFFFFF)
+            break;
+        if ((&array->GetFirst())[index] == apForm)
+            found = index;
+    }
+    return found;
+}
+
 bool TESDataHandler::IsIndexValidForType(unsigned char aeType, unsigned int uiIndex) {
     return uiIndex < pFormArrayA[aeType].QSize();
 }
@@ -244,7 +284,7 @@ void TESDataHandler::RegenFileListIndexTables() {
 }
 
 void TESDataHandler::CreateThreadSafeFiles() {
-    AutoMemContext memContext(MC_GAME_MASTERFILE, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_MASTERFILE, true, BS_FILE, 3517);
     for (BSSimpleList<TESFile *> *pSimpleList = &listFiles; pSimpleList; pSimpleList = pSimpleList->GetNext()) {
         if (!pSimpleList->GetNext() && !pSimpleList->GetItem())
             break;
@@ -270,6 +310,50 @@ TESFile *TESDataHandler::GetListFile(const char *pname) {
 }
 
 void TESDataHandler::UpdateCachedFiles() {}
+
+int TESDataHandler::CountCheckedFiles(COUNT_TYPE type) {
+    int count = 0;
+    for (BSSimpleList<TESFile *> *pList = GetFileList(); pList; pList = pList->GetNext()) {
+        TESFile *pfile = pList->GetItem();
+        if (!pfile)
+            break;
+        switch (type) {
+        case COUNT_ALL:
+            if (pfile->GetChecked())
+                ++count;
+            break;
+        case COUNT_MASTERS:
+            if (pfile->GetMaster() && pfile->GetChecked())
+                ++count;
+            break;
+        case COUNT_PLUGINS:
+            if (!pfile->GetMaster() && pfile->GetChecked())
+                ++count;
+            break;
+        case COUNT_ACTIVE:
+            if (!pfile->GetMaster() && pfile->GetActive())
+                ++count;
+            break;
+        }
+    }
+    return count;
+}
+
+bool TESDataHandler::CheckModsLoaded(bool abEverModded) {
+    bool bmodded = false;
+
+    if (abEverModded)
+        bmodded = pPlayer && pPlayer->QEverModded();
+
+    if (!bmodded) {
+        CompiledFileCollection.ForEachFile([&](TESFile *apFile) -> BSContainer::ForEachResult {
+            if (apFile && apFile->IsCompiledFile() && apFile->GetCompileIndex() && !BSGameDataSystemUtility::IsDLCMasterOrCCFile(apFile->GetFilename()))
+                bmodded = true;
+            return bmodded ? BSContainer::Stop : BSContainer::Continue;
+        });
+    }
+    return bmodded;
+}
 
 namespace {
 
@@ -319,7 +403,13 @@ bool TESDataHandler::IsFormIDCreated(unsigned int aiFormID) {
     return aiFormID >= 0xFF000000;
 }
 
-void TESDataHandler::DataError(DAT_ERROR error) {}
+void TESDataHandler::DataError(DAT_ERROR error) {
+    if (error != DAT_ERROR_UNKNOWN_FORM)
+        BSWARNING(WARN_DEFAULT, "internal error");
+    else
+        BSWARNING(WARN_MASTERFILE, "unrecognized form\r\nLook in the %s file for more info.\r\n",
+            BGSMessageHandler::QWarningFileName(WARN_MASTERFILE));
+}
 
 namespace {
 
@@ -328,7 +418,21 @@ BSContainer::ForEachResult FormAdder::operator()(TESForm *apForm) {
     return BSContainer::Continue;
 }
 
+#ifdef BETAVERSION
+SettingT<INISettingCollection> iMinGeomTriCount("iMinGeomTriCount:TestAllCells", 40);
+
+SettingT<INISettingCollection> iMinColTriCount("iMinColTriCount:TestAllCells", 40);
+
+bool NotCombined(const char *apFileName) {
+    return strncmp(apFileName, pcombined, 4) != 0;
+}
+#endif
+
 }  // namespace
+
+#ifdef BETAVERSION
+void TESDataHandler::OutputModelSizeList() {}
+#endif
 
 void TESDataHandler::RemoveDuplicateReferences() {}
 
@@ -340,7 +444,7 @@ bool BarterFindFunctor::QFound() const {
 }
 
 void TESDataHandler::ClearBarterContainer() {
-    AutoMemContext memContext(MC_GAME_INVENTORY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_INVENTORY, true, BS_FILE, 11343);
     if (spBarterContainer) {
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::Destroy(spBarterContainer->GetHandle());
         spBarterContainer = 0;

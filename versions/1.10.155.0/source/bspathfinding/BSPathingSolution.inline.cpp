@@ -4,6 +4,7 @@ class __declspec(dllexport) BSPathingSolution;
 class __declspec(dllexport) BSPathingGoal;
 class __declspec(dllexport) BSPathingNode;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -175,3 +176,8 @@ template BSTArrayConstIterator<BSNavmeshSearchDebugData> BSTArray<BSNavmeshSearc
 template BSTArrayConstIterator<BSPathSmootherPOVDebugPOV> BSTArray<BSPathSmootherPOVDebugPOV, BSTArrayHeapAllocator>::end() const;
 template BSTArrayConstIterator<BSPathSmootherPOVDebugRayTest> BSTArray<BSPathSmootherPOVDebugRayTest, BSTArrayHeapAllocator>::end() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const NiPoint3 & a0) { ::new (p) BSPathingSpline::SqrLengthFromPointFunctor(a0); }
+#pragma inline_depth()

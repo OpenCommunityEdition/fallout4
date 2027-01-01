@@ -5,6 +5,9 @@ class __declspec(dllexport) CombatDebugManager;
 class __declspec(dllexport) CombatManager;
 class __declspec(dllexport) CombatController;
 class __declspec(dllexport) Actor;
+#ifdef BETAVERSION
+class __declspec(dllexport) CombatDebugText;
+#endif
 
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"

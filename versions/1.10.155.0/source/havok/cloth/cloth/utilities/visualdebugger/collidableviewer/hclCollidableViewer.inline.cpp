@@ -1,13 +1,22 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hclCollidableViewer.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) hclCollidableViewer;
 class __declspec(dllexport) hclClothContextWorldListener;
+class __declspec(dllexport) hclCollidableViewer;
+class __declspec(dllexport) hclTaperedCapsuleShape;
+class __declspec(dllexport) hclCapsuleShape;
 class __declspec(dllexport) hclConvexHeightFieldShape;
+class __declspec(dllexport) hclClothContext;
+class __declspec(dllexport) hclPlaneShape;
 class __declspec(dllexport) hclCollidable;
+class __declspec(dllexport) hclSphereShape;
 
 #include <xmmintrin.h>
+#include "havok/cloth/cloth/collide/shape/capsule/hclcapsuleshape.h"
 #include "havok/cloth/cloth/collide/shape/convexheightfield/hclconvexheightfieldshape.h"
 #include "havok/cloth/cloth/collide/shape/hclshape.h"
+#include "havok/cloth/cloth/collide/shape/plane/hclplaneshape.h"
+#include "havok/cloth/cloth/collide/shape/sphere/hclsphereshape.h"
+#include "havok/cloth/cloth/collide/shape/taperedcapsule/hcltaperedcapsuleshape.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/collide/hclcollidable.h"

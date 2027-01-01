@@ -3,10 +3,16 @@
 #include <string.h>
 #include "scaleform/kernel/sf_memory.h"
 #include "scaleform/kernel/sf_memoryheap.h"
+#include "scaleform/kernel/sf_refcount.h"
 #include "scaleform/render/render_gradients.h"
 #include "scaleform/render/render_gradients.local.h"
 
 namespace Scaleform { namespace Render {
+
+GradientData::GradientData(GradientType aeGradientType, unsigned short ausValue, bool abValue) : LinearRGB(abValue),
+                           Type(static_cast<unsigned char>(aeGradientType)), RecordCount(0), pRecords(0), FocalRatio(0.0f), pMorphTo(0) {
+    SetRecordCount(ausValue, false);
+}
 
 GradientData::~GradientData() {
     if (pRecords)

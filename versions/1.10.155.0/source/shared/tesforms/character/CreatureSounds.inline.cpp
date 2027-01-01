@@ -85,7 +85,6 @@ template BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::E
 template BGSKeyword *const & BSTScrapSet<BGSKeyword *>::Entry::QValue() const;
 template void BSTScrapSet<BGSKeyword *>::Entry::Set(BGSKeyword *const &, BGSKeyword *const &);
 template bool BSTHashMapBase<BSTHashMapTraits<BGSKeyword *, BGSKeyword *, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAt(BGSKeyword *const &, BGSKeyword *const &);
-template bool BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(BGSKeyword *const &, BGSKeyword *const &);
 template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template void BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetRightEntryNode(unsigned int, BSTBTreePolicy<BGSKeyword *, BGSKeyword *, BSTScrapSet<BGSKeyword *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);

@@ -1,7 +1,13 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbBehaviorContext.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) hkbWorldListener;
 class __declspec(dllexport) hkbCharacterDebugData;
+class __declspec(dllexport) hkbSkinLoader;
+class __declspec(dllexport) hkbBehaviorServer;
+class __declspec(dllexport) hkbCharacterViewer;
+class __declspec(dllexport) hkxSceneViewer;
 
+#include "havok/behavior/behavior/world/hkbworldlistener.h"
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -40,11 +46,13 @@ template hkArrayBase<hkbBehaviorContextWorldListener *>::hkArrayBase();
 template hkArrayBase<hkbWorld *>::hkArrayBase();
 template hkPointerMap<hkbCharacter *, hkbCharacterDebugData *, hkContainerHeapAllocator>::hkPointerMap();
 template hkRefPtr<hkbAssetLoader>::hkRefPtr(hkbAssetLoader *);
+template hkRefPtr<hkbSkinLoader>::hkRefPtr(hkbSkinLoader *);
 template hkArray<hkbBehaviorContextWorldListener *, hkContainerHeapAllocator>::~hkArray();
 template hkArray<hkbWorld *, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkbBehaviorContextWorldListener *>::~hkArrayBase();
 template hkArrayBase<hkbWorld *>::~hkArrayBase();
 template hkPointerMap<hkbCharacter *, hkbCharacterDebugData *, hkContainerHeapAllocator>::~hkPointerMap();
+template hkRefPtr<hkbSkinLoader>::~hkRefPtr();
 template hkbBehaviorContextWorldListener *& hkArrayBase<hkbBehaviorContextWorldListener *>::operator[](int);
 template hkbWorld *& hkArrayBase<hkbWorld *>::operator[](int);
 template struct EmitConversion<hkRefPtr<hkbSkinLoader>, hkbSkinLoader *>;
@@ -75,4 +83,5 @@ template void hkArray<hkbWorld *, hkContainerHeapAllocator>::pushBack(hkbWorld *
 template hkResult hkPointerMap<hkbCharacter *, hkbCharacterDebugData *, hkContainerHeapAllocator>::remove(hkbCharacter *);
 template void hkArrayBase<hkbBehaviorContextWorldListener *>::removeAt(int);
 template void hkArrayBase<hkbWorld *>::removeAt(int);
+template void hkRefPtr<hkbSkinLoader>::setAndDontIncrementRefCount(hkbSkinLoader *);
 template hkbSkinLoader * hkRefPtr<hkbSkinLoader>::val() const;

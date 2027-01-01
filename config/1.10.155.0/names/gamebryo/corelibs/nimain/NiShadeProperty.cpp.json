@@ -1,6 +1,5 @@
 {
 "2": {
-"?CreateGuardedProperty_141bcf340@f4m_141bcf340@@YAPEAXPEAX0@Z": "?CreateClone@NiShadeProperty@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?DAT_142e19308@f4m_141bcf470@@3DB": "??_7NiShadeProperty@@6B@",
 "?DAT_1438cc980@f4m_141bcf470@@3VMemoryManager@@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141bcf470@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",

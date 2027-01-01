@@ -6,6 +6,9 @@ struct __declspec(dllexport) MovementHandlerUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 class __declspec(dllexport) MovementArbiter;
+#ifdef BETAVERSION
+class __declspec(dllexport) IMovementDebugRenderingInterface;
+#endif
 
 #include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
@@ -33,6 +36,7 @@ class __declspec(dllexport) MovementArbiter;
 #include "bssystem/bstfactory.h"
 #ifdef BETAVERSION
 #include "bspathfinding/bspathingdebugmanager.h"
+#include "bspathfinding/imovementdebugrenderinginterface.h"
 #endif
 
 template <class Function, Function pFunction>

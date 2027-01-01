@@ -5,36 +5,6 @@
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 
-// @f4 0x1417fb3f0
-// hkStaticClassNameRegistry::hkStaticClassNameRegistry   hkstaticclassnameregistry.cpp:20
-namespace f4m_1417fb400 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    unsigned int m8; // +0x8
-    uint8_t padc[0x4];
-    void* m10; // +0x10
-    void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-};
-
-extern unsigned char DAT_142dca788[];
-
-Object* hkStaticClassNameRegistry_ctor(Object* apArg1, void* apArg2, int apArg3, void* apArg4)
-{
-    apArg1->m8 = 0xffff0001;
-    apArg1->m18 = apArg2;
-    apArg1->m0 = DAT_142dca788;
-    apArg1->m20 = apArg3;
-    apArg1->m24 = 1;
-    apArg1->m10 = apArg4;
-    return apArg1;
-}
-}   // namespace f4m_1417fb400
-
 // @f4 0x1417fb430
 // hkStaticClassNameRegistry::getClassByName   hkstaticclassnameregistry.cpp:45
 namespace f4m_1417fb440 {

@@ -1,8 +1,15 @@
 #include "game/ai/actor.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/tesforms/objects/bgstalkingactivator.h"
 #include "shared/tesforms/objects/tesobjectacti.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+
+BGSTalkingActivator::BGSTalkingActivator() {
+    SetFormType(TACT_ID);
+    pVoiceType = 0;
+    TESObjectACTI::InitializeData();
+}
 
 BGSTalkingActivator::~BGSTalkingActivator() {
     TESObjectACTI::ClearData();

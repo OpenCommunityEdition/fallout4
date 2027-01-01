@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkObjectSerialize.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -8,11 +9,13 @@
 #include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/common/serialize/packfile/hkpackfilewriter.h"
 #include "havok/common/serialize/resource/hkresource.h"
 #include "havok/common/serialize/serialize/hkrelocationinfo.h"
 #include "havok/common/visualize/serialize/hkobjectserialize.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/serialize/packfile/hkpackfilewriter.h"
 
 template void hkArrayUtil::construct<hkObjectSerialize::GlobalFixup>(hkObjectSerialize::GlobalFixup *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hkObjectSerialize::LocalFixup>(hkObjectSerialize::LocalFixup *, int, hkTrait::TraitBool<0>);
@@ -39,3 +42,8 @@ template hkBool hkPointerMap<void const *, hkClass const *, hkContainerHeapAlloc
 template hkResult hkArray<hkObjectSerialize::GlobalFixup, hkContainerHeapAllocator>::reserve(int);
 template void hkArray<hkObjectSerialize::GlobalFixup, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hkObjectSerialize::LocalFixup, hkContainerHeapAllocator>::setSize(int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkPackfileWriter::Options(); }
+#pragma inline_depth()

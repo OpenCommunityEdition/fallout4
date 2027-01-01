@@ -112,9 +112,7 @@ AvmInteractiveObj::~AvmInteractiveObj() {}
 
 FrameCounter::FrameCounter(MovieDefImpl *apMovieDefImpl, ASMovieRootBase *apASMovieRootBase, InteractiveObject *apInteractiveObject,
                            ResourceId aResourceId) : InteractiveObject(apMovieDefImpl, apASMovieRootBase, apInteractiveObject,
-                           aResourceId) {
-    pRoot = 0;
-}
+                           aResourceId) {}
 
 FrameCounter::~FrameCounter() {}
 

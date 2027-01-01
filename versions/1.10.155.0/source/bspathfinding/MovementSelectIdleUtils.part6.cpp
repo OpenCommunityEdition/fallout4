@@ -6,25 +6,6 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 
-// @f4 0x1424f3b90
-// IMovementSelectIdle::PlayIdle   movementselectidleutils.cpp:72
-namespace f4m_1424f3ba0 {
-extern char* DAT_146593dc0;  // a manager singleton
-
-struct Self_1424f3ba0 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Run(void* first, void* second, void* third, void* context);
-};
-
-// Calls the object's fourth virtual function with its three arguments and the member at +0x28 of DAT_146593dc0.
-void IMovementSelectIdle_PlayIdle(Self_1424f3ba0* object, void* first, void* second, void* third)
-{
-    object->Run(first, second, third, DAT_146593dc0 + 0x28);
-}
-}   // namespace f4m_1424f3ba0
-
 // @f4 0x1424f3bc0
 // MovementSelectIdleUtils::PickPathStartIdle   movementselectidleutils.cpp:401
 namespace f4m_1424f3bd0 {
@@ -468,29 +449,6 @@ void IdleResultMovementData_Read(char* object, Stream_1424f4570* stream)
     stream->ReadValue(object + 0xD8);
 }
 }   // namespace f4m_1424f4570
-
-// @f4 0x1424f4600
-// MovementSelectIdleUtils::PathEventIdleSelector::PathEventIdleSelector   movementselectidleutils.cpp:115
-namespace f4m_1424f4610 {
-struct Source_1424f4610 {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void ReadFirst(void* target);
-    virtual void ReadSecond(void* target);
-};
-
-// Binds the reader to its source and context, then fills the parts at +0x10 and +0x20 from the source; returns the
-// reader.
-void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source_1424f4610* source, void* context)
-{
-    reader[0] = source;
-    reader[1] = context;
-    source->ReadFirst(reader + 2);
-    static_cast<Source_1424f4610*>(reader[0])->ReadSecond(reader + 4);
-    return reader;
-}
-}   // namespace f4m_1424f4610
 
 // @f4 0x1424f4640
 // MovementSelectIdleUtils::PathStartIdleSelector::PathStartIdleSelector   movementselectidleutils.cpp:153

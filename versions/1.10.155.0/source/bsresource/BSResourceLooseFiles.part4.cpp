@@ -99,133 +99,6 @@ void LooseFileLocation::BuildCannonicalNames(const char* apPath, char* apDirName
 } // namespace BSResource
 }   // namespace f4m_141b84010
 
-// @f4 0x141b840b0
-// BSResource::LooseFileLocation::RenameFile   bsresourceloosefiles.cpp:1451
-namespace f4m_141b840c0 {
-class BSSystemFile {
-public:
-    enum ErrorCode { SYSERR_NONE = 0 };
-    static ErrorCode RenameFile(const char* apSource, const char* apDest, bool abOverwrite);
-};
-
-namespace BSResource {
-    enum ErrorCode {
-        // enumerator names after the community CommonLibF4 headers (guess, not from the pdb)
-        kNone = 0,
-        kNotExist = 1,
-        kInvalidPath = 2,
-        kFileError = 3
-    };
-
-    unsigned int QPathSeparator();
-
-    class Location {
-    public:
-        virtual ~Location();
-        virtual void Unused08();
-        unsigned long long uiUnknown08;
-    };
-
-    class LooseFileLocation : public Location {
-    public:
-        BSFixedString Prefix;
-        unsigned int uiMinimumAsyncPacketSize;
-        bool bAsyncSupported;
-
-        ErrorCode RenameFile(char const* apSourcePath, char const* apDestPath);
-    };
-}
-
-// src: PC_PDB_2019 0x141b840c0
-BSResource::ErrorCode BSResource::LooseFileLocation::RenameFile(char const* apSourcePath, char const* apDestPath)
-{
-    char sourcePath[259];
-    char destPath[259];
-
-    strcpy_s(sourcePath, 259, Prefix.QString());
-    strcat_s(sourcePath, 259, apSourcePath);
-    {
-        const char* pSrc = sourcePath;
-        char* pDst = sourcePath;
-        int c;
-        while ((c = *pSrc++) != 0) {
-            if (c == '/' || c == '\\')
-                *pDst++ = (char)BSResource::QPathSeparator();
-            else
-                *pDst++ = (char)c;
-        }
-    }
-
-    strcpy_s(destPath, 259, Prefix.QString());
-    strcat_s(destPath, 259, apDestPath);
-    {
-        const char* pSrc = destPath;
-        char* pDst = destPath;
-        int c;
-        while ((c = *pSrc++) != 0) {
-            if (c == '/' || c == '\\')
-                *pDst++ = (char)BSResource::QPathSeparator();
-            else
-                *pDst++ = (char)c;
-        }
-    }
-
-    switch (BSSystemFile::RenameFile(sourcePath, destPath, true)) {
-    case 0: return kNone;
-    case 1: return kFileError;
-    case 2: return kNotExist;
-    case 4: return kInvalidPath;
-    default: return kFileError;
-    }
-}
-}   // namespace f4m_141b840c0
-
-// @f4 0x141b84200
-// BSResource::LooseFileLocation::DeleteFileA   bsresourceloosefiles.cpp:1467
-namespace f4m_141b84210 {
-const char* BSFixedString_QString(void* p);
-char BSResource_QPathSeparator();
-int BSSystemFile_DeleteFileA(const char* path);
-
-struct PathOwner_141b84210 {
-    char pad[0x10];
-    char root[16];
-
-    int BSResource_LooseFileLocation_DeleteFileA(const char* relative);
-};
-
-int PathOwner_141b84210::BSResource_LooseFileLocation_DeleteFileA(const char* relative)
-{
-    char path[0x103];
-    strcpy_s(path, 0x103, BSFixedString_QString(root));
-    strcat_s(path, 0x103, relative);
-    int c = path[0];
-    const char* read = path;
-    char* write = path;
-    while (c != 0) {
-        ++read;
-        if (c == '/' || c == 0x5c)
-            *write = BSResource_QPathSeparator();
-        else
-            *write = (char)c;
-        c = *read;
-        ++write;
-    }
-    switch (BSSystemFile_DeleteFileA(path)) {
-    case 0:
-        return 0;
-    case 1:
-        return 3;
-    case 2:
-        return 1;
-    case 4:
-        return 2;
-    default:
-        return 3;
-    }
-}
-}   // namespace f4m_141b84210
-
 // @f4 0x141b842f0
 // BSResource::LooseFileLocation::ConvertSeparators   bsresourceloosefiles.cpp:1428
 namespace f4m_141b84300 {
@@ -553,36 +426,6 @@ int Folder141b84820::BSResource_LooseFileLocation_DoDelete(void* entry)
     }
 }
 }   // namespace f4m_141b84820
-
-// @f4 0x141b84920
-// BSResource::`anonymous namespace'::BuildLooseFilePath   bsresourceloosefiles.cpp:157
-namespace f4m_141b84930 {
-struct Object;
-
-struct Object
-{
-	unsigned char u0;
-};
-
-extern "C" __declspec(dllimport) int __cdecl strcat_s(char*, size_t, const char*);
-
-void BSResource_BuildLooseFilePath(Object* apThis, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
-{
-	apThis->u0 = 0;
-	if (auiArg2)
-	{
-	strcat_s((char*)apThis, (unsigned int)auiArg1, (const char*)auiArg2);
-	}
-	if (auiArg3)
-	{
-	strcat_s((char*)apThis, (unsigned __int64)((unsigned int)auiArg1), (const char*)auiArg3);
-	}
-	if (auiArg4)
-	{
-	strcat_s((char*)apThis, (unsigned __int64)((unsigned int)auiArg1), (const char*)auiArg4);
-	}
-}
-}   // namespace f4m_141b84930
 
 // @f4 0x141b849f0
 // BSResource::`anonymous namespace'::LooseFileAsyncChild::LooseFileAsyncChild   bsresourceloosefiles.cpp:678
@@ -2816,37 +2659,6 @@ uint32_t Stream_141b867d0::BSResource_LooseFileAsyncStream_DoStartRead(void* buf
     return reader.BSResource_LooseFileAsyncBase_StartRead(buffer, bytes, read, &request);
 }
 }   // namespace f4m_141b867d0
-
-// @f4 0x141b867e0
-// BSResource::`anonymous namespace'::LooseFileStream::DoStartTaggedPrioritizedRead   bsresourceloosefiles.cpp:1124
-namespace f4m_141b867f0 {
-struct Part28_FUN_141b867f0 { void* a; void* b; };
-struct Part38_FUN_141b867f0 { void* a; };
-
-uint32_t BSSystemFileStreamer_ReadAtAsync(Part28_FUN_141b867f0* first, Part38_FUN_141b867f0* second, void* a, void* b, void* c,
-                       uint32_t d, void* e, void* f, void* g, bool flag, void* zero);
-
-class Holder_FUN_141b867f0 {
-public:
-    uint32_t BSResource_LooseFileStream_DoStartTaggedPrioritizedRead(void* a, void* b, void* c, uint32_t d, void* e, void* f, void* g);
-
-    void* f00;
-    void* f08;
-    void* f10;
-    void* f18;
-    void* f20;
-    Part28_FUN_141b867f0 part28;
-    Part38_FUN_141b867f0 part38;
-};
-
-uint32_t Holder_FUN_141b867f0::BSResource_LooseFileStream_DoStartTaggedPrioritizedRead(void* a, void* b, void* c, uint32_t d, void* e, void* f, void* g)
-{
-    uint32_t result = 8;
-    if (!BSSystemFileStreamer_ReadAtAsync(&part28, &part38, a, b, c, d, e, f, g, true, 0))
-        result = 0;
-    return result;
-}
-}   // namespace f4m_141b867f0
 
 // @f4 0x141b86860
 // BSResource::`anonymous namespace'::LooseFileAsyncStream::DoStartWrite   bsresourceloosefiles.cpp:643

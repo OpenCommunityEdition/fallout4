@@ -12,6 +12,7 @@ namespace BGSCharacterTint { class __declspec(dllexport) TextureSetEntry; }
 namespace BGSCharacterTint { class __declspec(dllexport) Entries; }
 class __declspec(dllexport) BGSColorForm;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -168,6 +169,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<BGSCharacterTint::Entry 
 template unsigned int BSTArray<BGSCharacterTint::Entry *, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BGSCharacterTint::Entry *>);
 template unsigned int BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>::GetIndex(BSTArrayIterator<BGSCharacterTint::Template::Palette::ColorValue>);
 template BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSCharacterTint::Entry *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetNewEntry(BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage> *);
+template struct Emit<unsigned int (*)(), &BGSCharacterTint::Template::Palette::ColorValue::GetSaveSize>;
 template unsigned int BSTScatterTableDefaultHashPolicy<BGSCharacterTint::Entry *>::Hash(BGSCharacterTint::Entry *const &) const;
 template BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSCharacterTint::Entry *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
 template BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage> const * BSTScatterTableKernel<BSTScatterTableTraits<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSCharacterTint::Entry *>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<BGSCharacterTint::Entry *, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int) const;
@@ -226,3 +228,8 @@ template BSTArrayConstIterator<BGSCharacterTint::Template::Palette::ColorValue> 
 #ifdef BETAVERSION
 template bool BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>::CopyTo<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator>(BSTArray<BGSCharacterTint::Template::Palette::ColorValue, BSTArrayHeapAllocator> &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSCharacterTint::Template::Palette::ColorValue(); }
+#pragma inline_depth()

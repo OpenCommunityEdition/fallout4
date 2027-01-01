@@ -1,12 +1,17 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BSOverlayManager.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSGUIOverlay;
+#endif
+
+#ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
 #include "bsmenu/bsguioverlay.h"
 #include "bsmenu/bsoverlaymanager.h"
+#include "bsmenu/bsoverlaymanager.local.h"
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
@@ -18,9 +23,11 @@ template bool BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>:
 template void BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &>(unsigned int, unsigned int, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &);
 template unsigned int Find<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSGUIOverlay *>, BSTArrayHeapAllocator, BSGUIOverlay *>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSGUIOverlay *const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSGUIOverlay *> const &);
 template unsigned int Find<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template unsigned int Find<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, OverlayMatchFunctor, BSTArrayHeapAllocator, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &, unsigned int, OverlayMatchFunctor const &);
 template unsigned int Find<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSGUIOverlay *>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSGUIOverlay *const &);
 template unsigned int Find<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &);
 template bool IsInArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>, BSTArrayHeapAllocator, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &, ArrayEqualFunctor<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> const &);
+template bool IsInArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, OverlayMatchFunctor, BSTArrayHeapAllocator, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &, OverlayMatchFunctor const &);
 template bool IsInArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>(BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> const &, BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTArray<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
 template BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTArrayConstIterator<BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>> const &);

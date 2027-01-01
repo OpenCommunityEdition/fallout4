@@ -13,6 +13,16 @@ class __declspec(dllexport) hclGatherSomeVerticesOperator;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
+
+// A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
+template <class Class, class Type>
+struct EmitConversion {
+    static Type (Class::*pAddress)() const;
+};
+template <class Class, class Type>
+Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 template hkArray<int, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<int, hkContainerHeapAllocator>>(int &);
 template hkArray<hkBool, hkContainerHeapAllocator> * hkMemoryAllocator::_bufAlloc<hkArray<hkBool, hkContainerHeapAllocator>>(int &);
@@ -23,13 +33,21 @@ template hclGatherSomeVerticesOperator::VertexPair const * hkAddByteOffsetConst<
 template hkArray<int, hkContainerHeapAllocator> const * hkAddByteOffsetConst<hkArray<int, hkContainerHeapAllocator>>(hkArray<int, hkContainerHeapAllocator> const *, __int64);
 template hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray(int);
 template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::hkArrayBase();
+
+
 template hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<hkBool>::operator delete(void *, unsigned __int64);
 template hkArray<hkBool, hkContainerHeapAllocator> & hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::operator[](int);
+
+
+
 template void hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclGatherSomeVerticesOperator::VertexPair>::_pushBack(hkMemoryAllocator &, hclGatherSomeVerticesOperator::VertexPair const &);
+
+
 template void hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::clear();
 template void hkArray<hkArray<hkBool, hkContainerHeapAllocator>, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkArray<hkBool, hkContainerHeapAllocator>>::getCapacity() const;
 template void hkArray<hclGatherSomeVerticesOperator::VertexPair, hkContainerHeapAllocator>::pushBack(hclGatherSomeVerticesOperator::VertexPair const &);
+

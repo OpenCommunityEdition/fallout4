@@ -55,33 +55,6 @@ void* PNG_MemoryBufferImage_ctor(void* pThis, int format, const void* size, unsi
 }
 }   // namespace f4m_142421190
 
-// @f4 0x142421270
-// Scaleform::Render::PNG::PNGFileImageSource::PNGFileImageSource   png_imagereader.cpp:442
-namespace f4m_142421280 {
-struct Object;
-
-struct Object
-{
-	char* p0;
-	char pad08[0x30];
-	unsigned int u38;
-	char pad3c[0x4];
-	unsigned __int64 u40;
-};
-
-extern char DAT_142f1ab90[];
-void Render_FileImageSource_ctor(Object*, unsigned __int64, unsigned __int64, unsigned int);
-
-Object* PNG_PNGFileImageSource_ctor(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
-{
-	Render_FileImageSource_ctor(apThis, auiArg1, auiArg2, 0);
-	apThis->p0 = DAT_142f1ab90;
-	apThis->u38 = 0;
-	apThis->u40 = 0;
-	return apThis;
-}
-}   // namespace f4m_142421280
-
 // @f4 0x142421300
 // Scaleform::Render::PNG::LibPNGInput::~LibPNGInput   png_imagereader.cpp:403
 namespace f4m_142421310 {

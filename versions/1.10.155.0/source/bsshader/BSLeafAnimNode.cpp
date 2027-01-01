@@ -14,18 +14,14 @@ namespace BSRandom { float FloatTwoPi(); }
 SettingT<INISettingCollection> fDefaultLeafAmplitudeRef("fDefaultLeafAmplitudeRef:Graphics", 10.0f);
 SettingT<INISettingCollection> fDefaultLeafFrequency("fDefaultLeafFrequency:Graphics", 4.0f);
 
-BSLeafAnimNode::BSLeafAnimNode() : fSqrDistanceToCamera(0.0f), fLeafAmplitudeRefr(fDefaultLeafAmplitudeRef.Float()) {
-    float fFloat = fDefaultLeafFrequency.Float();
-    fPreviousTimer = 0.0f;
-    fLeafFrequency = fFloat;
+BSLeafAnimNode::BSLeafAnimNode() : fSqrDistanceToCamera(0.0f), fLeafAmplitudeRefr(fDefaultLeafAmplitudeRef.Float()),
+                               fLeafFrequency(fDefaultLeafFrequency.Float()), fPreviousTimer(0.0f) {
     fRunningTime = BSRandom::FloatTwoPi();
 }
 
 BSLeafAnimNode::BSLeafAnimNode(NiNode *apNode) : BSFadeNode(apNode), fSqrDistanceToCamera(0.0f),
-                               fLeafAmplitudeRefr(fDefaultLeafAmplitudeRef.Float()) {
-    float fFloat = fDefaultLeafFrequency.Float();
-    fPreviousTimer = 0.0f;
-    fLeafFrequency = fFloat;
+                               fLeafAmplitudeRefr(fDefaultLeafAmplitudeRef.Float()), fLeafFrequency(fDefaultLeafFrequency.Float()),
+                               fPreviousTimer(0.0f) {
     fRunningTime = BSRandom::FloatTwoPi();
 }
 

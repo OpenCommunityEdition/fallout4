@@ -8,16 +8,6 @@
 "ISQRT_ADDITIVE_CONSTANT_f": "ISQRT_ADDITIVE_CONSTANT",
 "ISQRT_FACTOR_f": "ISQRT_FACTOR"
 },
-"3": {
-"??0NiPSysModifier@f4m_141c6dc20@@IEAA@XZ": "??0NiPSysModifier@@IEAA@XZ",
-"??_7NiPSysColorModifier@f4m_141c6dc20@@6B@": "??_7NiPSysColorModifier@@6B@",
-"?CreateObject@NiPSysColorModifier@f4m_141c6dc20@@SAPEAVNiObject@2@XZ": "?CreateObject@NiPSysColorModifier@@SAPEAVNiObject@@XZ",
-"?DAT_1438cc980@f4m_141c6dc20@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cce00@f4m_141c6dc20@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?MemoryManager_Allocate@MemoryManager@f4m_141c6dc20@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141c6dc20@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?etMemContextS@f4m_141c6dc20@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
-},
 "4": {
 "??0BSFixedString@f4m_141c6dcd0@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
 "??0NiPSysColorModifier@f4m_141c6dcd0@@QEAA@PEBDPEAVNiColorData@1@@Z": "??0NiPSysColorModifier@@QEAA@PEBDPEAVNiColorData@@@Z",

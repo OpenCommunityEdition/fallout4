@@ -12,6 +12,7 @@ class __declspec(dllexport) hknpBody;
 #include <xmmintrin.h>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -74,9 +75,15 @@ template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::op
 template hknpBody const & hkArrayBase<hknpBody>::operator[](int) const;
 template struct EmitConversion<hkRefPtr<BGSMotorAction::Action>, BGSMotorAction::Action *>;
 template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::operator->() const;
+template struct Emit<bool (*)(float, float, float), &BSCloseTo>;
 template void BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Destroy(InitActionI const *) const;
 template unsigned int hkFlags<void, int>::anyIsSet(int) const;
 template int hkArrayBase<hknpBody>::getCapacity() const;
 template bool hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::isValid() const;
 template BGSMotorAction::Action * hkRefPtr<BGSMotorAction::Action>::val() const;
 template unsigned int hkHandle<unsigned int, 2147483647, hknpBodyIdBaseDiscriminant>::value() const;
+
+#ifdef BETAVERSION
+template struct Emit<const hknpBody & (hknpWorld::*)(hknpBodyId) const, &hknpWorld::getBodyUnchecked>;
+template struct Emit<unsigned int (hknpWorld::*)(hknpBodyId) const, &hknpWorld::isBodyValid>;
+#endif

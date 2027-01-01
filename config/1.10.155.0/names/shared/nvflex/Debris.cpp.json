@@ -130,7 +130,6 @@
 "?NVFlex_CalculateBaseDebrisType@f4m_14025e6c0@@YAHPEBDPEBX0@Z": "?CalculateBaseDebrisType@NVFlex@@YA?AW4DebrisType@1@PEBDAEBVBSFixedString@@0@Z",
 "?NVFlex_CollectMeshes_ctor@f4m_140260c50@@YAPEAUObj@1@PEAU21@@Z": "??0CollectMeshes@NVFlex@@QEAA@XZ",
 "?NVFlex_CollectMeshes_dtor@f4m_1402610b0@@YAXPEAUArr@1@@Z": "??1CollectMeshes@NVFlex@@QEAA@XZ",
-"?NVFlex_CollectMeshes_op_call@PointerArray_140261300@f4m_140261300@@QEAAIPEAVSource_140261300@2@@Z": "??RCollectMeshes@NVFlex@@QEAA?AW4BSVisitControl@BSVisit@@PEAVNiAVObject@@@Z",
 "?NVFlex_StringToDebrisType@f4m_14025dfc0@@YAHPEBD@Z": "?StringToDebrisType@NVFlex@@YA?AW4DebrisType@1@PEBD@Z",
 "?NVFlex_UnloadDebris@f4m_14025f930@@YAXPEAUObject@1@@Z": "?UnloadDebris@NVFlex@@YAXPEAUDebrisTemplate@1@@Z",
 "?NVFlex_creatureTemplates@NVFlex@f4m_14025e450@@3U?$DebrisArray@PEAUDebrisGeometry@NVFlex@f4m_14025e450@@@12@A": "?creatureTemplates@NVFlex@@3V?$BSTArray@PEAUCreatureTemplate@NVFlex@@VBSTArrayHeapAllocator@@@@A",

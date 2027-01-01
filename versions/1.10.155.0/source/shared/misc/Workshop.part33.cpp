@@ -959,34 +959,6 @@ int lambda_ecc49ca6_op_call(Target** slot)
 }
 }   // namespace f4m_14021db70
 
-// @f4 0x14021dba0
-// <lambda_85e211b492137e5cf6c92216639c308c>::operator()   aiprocess.h:1441
-namespace f4m_14021dbb0 {
-// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
-struct Form {
-    char unknown000[0x1a];
-    uint8_t formType;
-};
-
-struct Target;
-
-// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
-struct TypeMatcher {
-    const uint8_t* type;
-    Target*** target;
-};
-
-void BSTArray_Add(Target* target, Form** slot);
-
-// Passes the form to the target when it has the wanted type; always continues.
-int lambda_85e211b4_op_call(TypeMatcher* matcher, Form** slot)
-{
-    if ((*slot)->formType == *matcher->type)
-        BSTArray_Add(**matcher->target, slot);
-    return 1;
-}
-}   // namespace f4m_14021dbb0
-
 // @f4 0x14021dc00
 // <lambda_1e44b046de0b2f675cffab26b3ecdfa3>::operator()   bgsobjectinstanceextra.h:190
 namespace f4m_14021dc10 {

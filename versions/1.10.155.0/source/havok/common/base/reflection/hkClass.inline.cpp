@@ -21,6 +21,11 @@ struct EmitConversion {
 template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
+template hkCrcStreamWriter<unsigned int, 3988292384>::hkCrcStreamWriter(unsigned int);
 template hkFlags<hkClass::FlagValues, unsigned int>::hkFlags(unsigned int);
+template hkCrcStreamWriter<unsigned int, 3988292384>::~hkCrcStreamWriter();
 template void hkEnum<hkClassMember::Type, int>::operator=(hkClassMember::Type);
 template struct EmitConversion<hkEnum<hkClassMember::Type, unsigned char>, hkClassMember::Type>;
+template unsigned int hkCrcStreamWriter<unsigned int, 3988292384>::calcPermute(unsigned int);
+template unsigned int hkCrcStreamWriter<unsigned int, 3988292384>::getCrc() const;
+template int hkCrcStreamWriter<unsigned int, 3988292384>::write(void const *, int);

@@ -26,3 +26,19 @@ template BSTSmartPointer<PathingRequestFlee, ::BSTSmartPointerIntrusiveRefCount>
 template BSFastNavmeshTriLocation & BSTArray<BSFastNavmeshTriLocation, BSScrapArrayAllocator>::GetLast();
 template unsigned __int64 AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>::QKey() const;
 template AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle> * AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>::QStartNode();
+
+#ifdef BETAVERSION
+// template void BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::ConstructItems<BSNavmeshSearchDebugData const &>(unsigned int, unsigned int, BSNavmeshSearchDebugData const &);
+#ifndef BETAVERSION
+template unsigned int BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::Add(BSNavmeshSearchDebugData const &);
+#endif
+#ifndef BETAVERSION
+template unsigned int BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::AddUninitialized();
+#endif
+#ifndef BETAVERSION
+template void BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::Clear(bool);
+#endif
+#ifndef BETAVERSION
+template void BSTArray<BSNavmeshSearchDebugData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
+#endif
+#endif

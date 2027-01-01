@@ -10,6 +10,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysGravityStrengthCtlr::NiPSysGravityStrengthCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -23,6 +25,13 @@ void NiPSysGravityStrengthCtlr::GetTargetFloatValue(float &fValue) {
 void NiPSysGravityStrengthCtlr::SetTargetFloatValue(float fValue) {
     NiPSysModifier *nested = m_pkModifier;
     static_cast<NiPSysGravityModifier *>(nested)->SetStrength(fValue);
+}
+
+NiObject *NiPSysGravityStrengthCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysGravityStrengthCtlr *pPSysGravityStrengthCtlr = new NiPSysGravityStrengthCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysGravityStrengthCtlr, kCloning);
+    return pPSysGravityStrengthCtlr;
 }
 
 void NiPSysGravityStrengthCtlr::CopyMembers(NiPSysGravityStrengthCtlr *pkDest, NiCloningProcess &kCloning) {

@@ -4,6 +4,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) FontHandle; } 
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontHandle; } } }
 namespace Scaleform { namespace Render { namespace Text { class __declspec(dllexport) FontManagerBase; } } }
 
+#include <new>
 #include "scaleform/gfx/gfx_fontlib.h"
 #include "scaleform/gfx/gfx_fontmanager.h"
 #include "scaleform/gfx/gfx_fontresource.h"
@@ -93,6 +94,7 @@ template void Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCas
 template Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Iterator Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Begin();
 template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::Iterator Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::Begin();
 template Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::ConstIterator Scaleform::HashSetBase<Scaleform::String, Scaleform::String::NoCaseHashFunctor, Scaleform::String::NoCaseHashFunctor, Scaleform::AllocatorGH<Scaleform::String, 2>, Scaleform::HashsetCachedEntry<Scaleform::String, Scaleform::String::NoCaseHashFunctor>>::Begin() const;
+template struct Emit<unsigned __int64 (*)(const char *, unsigned __int64, unsigned int), &Scaleform::GFx::FontManager::FontKey::CalcHashCode>;
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::CheckExpand(void *);
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Clear();
 template void Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::Clear();
@@ -120,3 +122,12 @@ template bool Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr
 template void Scaleform::HashSetBase<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::GFx::FontManager::NodePtrHashOp, Scaleform::AllocatorLH<Scaleform::GFx::FontManager::NodePtr, 2>, Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>>::Iterator::Remove();
 template void Scaleform::HashsetCachedEntry<Scaleform::GFx::FontManager::NodePtr, Scaleform::GFx::FontManager::NodePtrHashOp>::SetCachedHash(unsigned __int64);
 template struct Emit<unsigned int (Scaleform::GFx::FontMap::MapEntry::*)(unsigned int), &Scaleform::GFx::FontMap::MapEntry::UpdateFontFlags>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const char * a0, unsigned int a1) { ::new (p) Scaleform::GFx::FontManager::FontKey(a0, a1); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::FontLib::FontResult(); }
+void EmitCall3(void *p) { ::new (p) Scaleform::GFx::FontMap::MapEntry(); }
+void EmitCall4(void *p, const Scaleform::GFx::FontManager::NodePtr & a0) { ::new (p) Scaleform::GFx::FontManager::NodePtr(a0); }
+void EmitCall5(void *p, Scaleform::GFx::FontHandle * a0) { ::new (p) Scaleform::GFx::FontManager::NodePtr(a0); }
+#pragma inline_depth()

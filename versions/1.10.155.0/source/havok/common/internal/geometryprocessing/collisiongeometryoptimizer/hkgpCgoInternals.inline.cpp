@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkgpCgoInternals.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -118,6 +119,7 @@ template hkgpCgoInternal::EdgeInfo ** hkArrayBase<hkgpCgoInternal::EdgeInfo *>::
 template hkgpCgo::ClusterData * hkArrayBase<hkgpCgo::ClusterData>::begin();
 template hkgpCgoInternal::HTriangle * hkArrayBase<hkgpCgoInternal::HTriangle>::begin();
 template hkgpCgoInternal::Set * hkArrayBase<hkgpCgoInternal::Set>::begin();
+template struct Emit<int (*)(const hkgpCgoInternal::EdgeInfo *, const hkgpCgoInternal::EdgeInfo *), &hkgpCgoInternal::EdgeInfo::compare>;
 template hkgpCgoInternal::TriangleInfo & hkArray<hkgpCgoInternal::TriangleInfo, hkContainerHeapAllocator>::expandOne();
 template hkgpIndexedMeshDefinitions::Vertex * hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpAbstractMeshDefinitions::List<hkgpIndexedMeshDefinitions::Vertex, hkgpIndexedMeshDefinitions::VertexBase, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::Item, hkGeometryProcessing::PoolAllocator<hkgpIndexedMeshDefinitions::Vertex, 32, hkContainerHeapAllocator>>::getFirst() const;
 template int hkSortedTree<hkgpCgoInternal::EdgeInfo *, hkgpCgoInternal::EdgeInfo, int, 16>::getFirst() const;
@@ -154,3 +156,13 @@ template void hkArray<hkAabb, hkContainerHeapAllocator>::setSize(int, hkAabb con
 template void hkArray<int, hkContainerHeapAllocator>::swap(hkArray<int, hkContainerHeapAllocator> &);
 template void hkArray<hkgpCgoInternal::HTriangle, hkContainerHeapAllocator>::swap(hkArray<hkgpCgoInternal::HTriangle, hkContainerHeapAllocator> &);
 template struct Emit<hkgpIndexedMeshDefinitions::Triangle * (hkgpCgoInternal::HTriangle::*)() const, &hkgpCgoInternal::HTriangle::triangle>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned int a0, unsigned int a1) { ::new (p) hkgpCgoInternal::Action(a0, a1); }
+void EmitCall2(void *p, hkgpIndexedMeshDefinitions::Triangle * a0) { ::new (p) hkgpCgoInternal::HTriangle(a0); }
+void EmitCall3(void *p, hkgpCgoInternal * a0, hkgpCgoInternal::EdgeInfo ** a1, int a2) { ::new (p) hkgpCgoInternal::UpdateJob(a0, a1, a2); }
+void EmitCall4(hkgpIndexedMesh::EdgeBarrier *p) { p->hkgpIndexedMesh::EdgeBarrier::~EdgeBarrier(); }
+void EmitCall5(const hkgpIndexedMesh::EdgeBarrier *p, hkgpIndexedMeshDefinitions::Edge a0) { p->hkgpIndexedMesh::EdgeBarrier::isBlocked(a0); }
+void EmitCall6(hkgpCgoInternal::ICollapse *p, hkgpIndexedMeshDefinitions::Vertex * a0) { p->hkgpCgoInternal::ICollapse::removeVertex(a0); }
+#pragma inline_depth()

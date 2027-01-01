@@ -423,42 +423,6 @@ void BGSStoryTeller_MakeSureStartUpQuestsRunning(Object* apThis)
 }
 }   // namespace f4m_1407fa810
 
-// @f4 0x1407fa840
-// BGSStoryTeller::HandleGoDormant   bgsstoryteller.cpp:733
-namespace f4m_1407fa850 {
-class TESQuest;
-
-bool TESQuest_IsSafeToFreeInfos(TESQuest* arQuest);
-void TESQuest_FreeAllChildData(TESQuest* arQuest, bool abFlag);
-
-struct QuestArray : BSTArrayHeapAllocator {
-    BSTArrayBase base;
-};
-
-class BGSStoryTeller {
-public:
-    void HandleGoDormant(TESQuest& arQuest);
-
-    uint8_t immediateEventsA[0x88];
-    QuestArray infoClearQuestsA;
-};
-
-void BGSStoryTeller::HandleGoDormant(TESQuest& arQuest)
-{
-    if (TESQuest_IsSafeToFreeInfos(&arQuest)) {
-        TESQuest_FreeAllChildData(&arQuest, false);
-        return;
-    }
-
-    QuestArray* arr = &infoClearQuestsA;
-    uint64_t index = arr->base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(arr), arr->capacity, 8);
-    TESQuest** slot = (TESQuest**)arr->data + index;
-    if (slot) {
-        *slot = &arQuest;
-    }
-}
-}   // namespace f4m_1407fa850
-
 // @f4 0x1407fad90
 // BGSStoryTeller::ShutDownQuestHelper   bgsstoryteller.cpp:366
 namespace f4m_1407fada0 {

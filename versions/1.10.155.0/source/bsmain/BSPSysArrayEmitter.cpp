@@ -1,3 +1,4 @@
+#include "bscore/memorymanager.h"
 #include "bsmain/bspsysarrayemitter.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/nimain/nicloningprocess.h"
@@ -21,6 +22,12 @@ BSPSysArrayEmitter::BSPSysArrayEmitter() : eType(PAT_NODES) {}
 
 void BSPSysArrayEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &arTransform, NiPoint3 &arPoint3, NiPoint3 &arPoint32) {
     GetAPoint(arPoint3, arPoint32);
+}
+
+NiObject *BSPSysArrayEmitter::CreateClone(NiCloningProcess &arCloneData) {
+    BSPSysArrayEmitter *pPSysArrayEmitter = new BSPSysArrayEmitter;
+    CopyMembers(pPSysArrayEmitter, arCloneData);
+    return pPSysArrayEmitter;
 }
 
 namespace CreateNS_BSPSysArrayEmitter {

@@ -6,6 +6,7 @@
 #include "game/interface/pipboyquestdata.local.h"
 #include "game/interface/pipboythrottlemanager.h"
 #include "shared/formcomponents/tesform.h"
+#include "shared/tesforms/character/bgsinstancedquestobjective.h"
 #include "shared/tesforms/character/bgsquestobjective.h"
 #include "shared/tesforms/character/tesquest.h"
 
@@ -35,9 +36,26 @@ void PipboyQuestData::DoClearSink() {
     TESQuestEvent::UnregisterSink(this);
 }
 
+PipboyObject *PipboyQuestData::CreateQuest(const BGSInstancedQuestObjective *apQuestObjective) {
+    PipboyObject *pquest = nullptr;
+    if (IsMiscQuest(apQuestObjective->QOwner()))
+        pquest = GenerateMiscQuest();
+    else
+        pquest = GenerateStandardQuest(apQuestObjective);
+    return pquest;
+}
+
 TESQuest *PipboyQuestData::GetQuestFromInfo(unsigned int auiFormID) {
     TESForm *pFormByNumericID = TESForm::GetFormByNumericID(auiFormID);
     if (pFormByNumericID && pFormByNumericID->GetFormTypeAsChar() == 80)
         return static_cast<TESQuest *>(pFormByNumericID);
     return 0;
+}
+
+bool PipboyQuestData::IsMiscQuest(const TESQuest *apQuest) {
+    return apQuest && apQuest->QQuestType() == QTYPE_MISCELLANEOUS;
+}
+
+bool PipboyQuestData::IsMiscObjective(const BGSInstancedQuestObjective *apObjective) {
+    return apObjective && IsMiscQuest(apObjective->QOwner());
 }

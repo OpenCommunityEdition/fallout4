@@ -1475,17 +1475,6 @@ bool AbsorbEffect::ActiveEffect_ShouldDispelOnDeath() const
 }
 }   // namespace f4m_140c4ffd0
 
-// @f4 0x140c4fff0
-// ActiveEffect::SetExplosionLocation   activeeffect.cpp:1237
-namespace f4m_140c50000 {
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void ActiveEffect_SetExplosionLocation(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    (*reinterpret_cast<void (***)(char*)>((arg0 + 0x10)))[30]((arg0 + 0x10));
-}
-}   // namespace f4m_140c50000
-
 // @f4 0x140c50140
 // ActiveEffect::CanFinish   activeeffect.cpp:967
 namespace f4m_140c50150 {
@@ -2279,34 +2268,6 @@ const char* ActiveEffectReplaceTagsFunc::ActiveEffectReplaceTagsFunc_op_call(con
 }
 }   // namespace f4m_140c51a50
 
-// @f4 0x140c51cd0
-// `anonymous namespace'::CollectUsedUniqueIDsFunctor::operator()   activeeffect.cpp:96
-namespace f4m_140c51ce0 {
-struct ScrapArray16_140c51ce0 : BSScrapArrayAllocator {
-    BSTArrayBase base;
-};
-struct Source_140c51ce0 {
-    char pad[0x8c];
-    uint16_t value;
-};
-
-int CollectUsedUniqueIDsFunctor_op_call(ScrapArray16_140c51ce0* array, Source_140c51ce0** source) {
-    Source_140c51ce0* s = *source;
-    if (s) {
-        uint16_t value = s->value;
-        if (value) {
-            uint32_t capacity = array->capacity;
-            BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
-            uint32_t index = array->base.AddUninitialized(functor, capacity, 2);
-            uint16_t* slot = (uint16_t*)array->data + index;
-            if (slot)
-                *slot = value;
-        }
-    }
-    return 1;
-}
-}   // namespace f4m_140c51ce0
-
 // @f4 0x140c51d60
 // `anonymous namespace'::FindAppropriateDisplaceEffect::operator()   activeeffect.cpp:266
 namespace f4m_140c51d70 {
@@ -2444,38 +2405,6 @@ int FindAppropriateDisplaceEffect_op_call(Matcher_140c51d70* apMatcher, Effect_1
     return apMatcher->bMatched ? 0 : 1;
 }
 }   // namespace f4m_140c51d70
-
-// @f4 0x140c51ec0
-// ActiveEffect::ForEachHitEffectVisitor::`scalar deleting destructor'
-namespace f4m_140c51ed0 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVForEachHitEffectVisitor@ActiveEffect@@)
-class ActiveEffect {
-public:
-    class ForEachHitEffectVisitor {
-    public:
-        virtual ~ForEachHitEffectVisitor() {}
-    };
-};
-
-// src: RTTI (slot 0 of ActiveEffect::ForEachHitEffectVisitor's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(ActiveEffect::ForEachHitEffectVisitor* object, unsigned int flags)
-{
-    object->ActiveEffect::ForEachHitEffectVisitor::~ForEachHitEffectVisitor();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140c51ed0
 
 // @f4 0x140c51f10
 // `anonymous namespace'::StopHitEffectsVisitor::`scalar deleting destructor'

@@ -3,6 +3,7 @@
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 namespace BSScript { class __declspec(dllexport) TypeInfo; }
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
@@ -278,3 +279,8 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmallSha
 template void BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template bool BSTArray<BSTSmartPointer<BSScript::BoundScript, ::BSTSmartPointerIntrusiveRefCount>, BSScrapArrayAllocator>::SetSize(unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BSScript::BoundScript::SimpleValue(); }
+#pragma inline_depth()

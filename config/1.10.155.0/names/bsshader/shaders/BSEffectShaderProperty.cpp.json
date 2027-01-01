@@ -32,9 +32,6 @@
 "NiColorA_WHITE": "?WHITE@NiColorA@@2V1@B",
 "QEmptyString_2_destroy_empty": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ"
 },
-"4": {
-"?BSEffectShaderProperty_SetMaterialAlpha@FUN_1427cc150_Owner@f4m_1427cc150@@QEAAXM@Z": "?SetMaterialAlpha@BSEffectShaderProperty@@UEAAXM@Z"
-},
 "5": {
 "?BSEffectShaderProperty_DetermineTechniqueID@f4m_1427cb800@@YAIPEAUBSEffectShaderProperty@1@PEAUEffectGeometry@1@PEAUEffectAlpha@1@@Z": "?DetermineTechniqueID@BSEffectShaderProperty@@QEBAIPEAVBSGeometry@@PEAVNiAlphaProperty@@@Z",
 "?BSEffectShaderProperty_ForEachTexture@f4m_1427cb710@@YAHPEAUEffectShaderProperty@1@PEAUEffectValueSink@1@@Z": "?ForEachTexture@BSEffectShaderProperty@@UEAAHAEAVForEachVisitor@BSShaderProperty@@@Z",
@@ -55,7 +52,6 @@
 "?BSEffectShaderProperty_ms_RTTI@f4m_1427cbe60@@3PAEA": "?ms_RTTI@BSEffectShaderProperty@@2VNiRTTI@@B",
 "?BSEffectShaderProperty_ms_RTTI@f4m_1427cbef0@@3PAEA": "?ms_RTTI@BSEffectShaderProperty@@2VNiRTTI@@B",
 "?BSEffectShaderProperty_ms_RTTI@f4m_142b49c50@@3UTypeRegistration@1@A": "?ms_RTTI@BSEffectShaderProperty@@2VNiRTTI@@B",
-"?BSFadeNode_IsMeshLODLevelChanged@Flags@f4m_1427cc080@@QEBAIXZ": "?IsMeshLODLevelChanged@BSFadeNode@@QEBA_NXZ",
 "?BSFixedString_QLength@f4m_1427cab60@@YAIPEBUTextureName@1@@Z": "?QLength@BSFixedString@@QEBAIXZ",
 "?BSFixedString_QLength@f4m_1427cb800@@YAIPEBUTextureName@1@@Z": "?QLength@BSFixedString@@QEBAIXZ",
 "?BSFixedString_QString@f4m_1427ca810@@YAPEBDPEBUObject_1427ca810@1@@Z": "?QString@BSFixedString@@QEBAPEBDXZ",

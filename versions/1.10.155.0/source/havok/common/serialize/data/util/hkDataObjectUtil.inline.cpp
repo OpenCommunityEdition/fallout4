@@ -11,6 +11,7 @@ class __declspec(dllexport) hkDataArray;
 class __declspec(dllexport) hkDataClass;
 class __declspec(dllexport) hkReferencedObject;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -18,6 +19,7 @@ class __declspec(dllexport) hkReferencedObject;
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/memory/memoryclasses/hkmemoryclasses.h"
 #include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hkrefptr.h"
@@ -190,3 +192,8 @@ template void hkMapBase<hkDataObject_Handle, Copier::LiveObjectInfo, hkMapOperat
 template unsigned int hkMap<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>, hkContainerHeapAllocator>::tryInsert(hkDataObject_Handle, hkDataObject_Handle, hkResult &);
 template hkPackfileData * hkRefPtr<hkPackfileData>::val() const;
 template hkBool hkMapBase<hkDataObject_Handle, hkDataObject_Handle, hkMapOperations<hkDataObject_Handle>>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, void * a0, int a1, HK_MEMORY_CLASS a2) { ::new (p) hkPackfileData::Chunk(a0, a1, a2); }
+#pragma inline_depth()

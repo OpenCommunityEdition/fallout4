@@ -33,6 +33,13 @@ class __declspec(dllexport) PipboyCommandResult;
 #include "sdk/jsoncpp/include/json/json.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> & std::basic_string<char, std::char_traits<char>, std::allocator<char>>::assign<std::_String_iterator<std::_String_val<std::_Simple_types<char>>>>(std::_String_iterator<std::_String_val<std::_Simple_types<char>>>, std::_String_iterator<std::_String_val<std::_Simple_types<char>>>);
 template std::basic_string<char, std::char_traits<char>, std::allocator<char>> && std::forward<std::basic_string<char, std::char_traits<char>, std::allocator<char>>>(std::basic_string<char, std::char_traits<char>, std::allocator<char>> &);
 template BSCompanionService<PipboyCompanionService>::BSCompanionService();
@@ -51,6 +58,7 @@ template std::basic_string<char, std::char_traits<char>, std::allocator<char>> &
 template bool std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::operator==(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
 template __int64 std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>>::operator-(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
 template __int64 std::_String_iterator<std::_String_val<std::_Simple_types<char>>>::operator-(std::_String_const_iterator<std::_String_val<std::_Simple_types<char>>> const &) const;
+template struct Emit<int (*)(volatile int *, int, int), &BSAtomicCompareExchange>;
 template void BSCompanionService<PipboyCompanionService>::CloseConnections();
 template PipboyCompanionService * BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::Create();
 template void BSTSingletonSDMOpStaticBuffer<PipboyCompanionService>::Destroy(PipboyCompanionService *);

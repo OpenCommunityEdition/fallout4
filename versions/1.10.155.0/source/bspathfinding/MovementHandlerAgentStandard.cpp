@@ -4,8 +4,12 @@
 #include "bspathfinding/movementhandleragentupdatedata.h"
 #include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementtweeneragentoutputdata.h"
+#include "bspathfinding/movementtypes.h"
 #include "bssystem/bsfixedstring.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+namespace MovementUtils { float LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afFrameDeltaTimeC, float afMaxAccelerationC, float afAngularDistanceC); }
+namespace MovementUtils { bool ComputeSpeedForDistanceAndTargetSpeed(float afAcceleration, float afDeceleration, float afCurrentSpeed, float afTargetSpeed, float afDistance, float &arfOutTime, float &arfOutSpeed, bool abValidateAcceleration); }
 
 namespace {
 
@@ -57,6 +61,49 @@ void MovementHandlerAgentStandard::UnregisterWithController() {
     if (pRegisterInterface)
         pRegisterInterface = 0;
 }
+
+namespace {
+
+void DampenFacingVelocity(float aCurrentYawVelocityC, float aYawDistanceRemainingC, float afTimeDelta, float aMaxVelocityCCW,
+    float aMaxVelocityCW, float afMaxAngularAcceleration, float &arDampedYawVelocity) {
+    if (afTimeDelta > 1e-05f) {
+        float desiredYawAcceleration = 1.0f / afTimeDelta;
+        float clampedDesiredYawAcceleration = (MovementUtils::LimitAngularVelocityComponent(desiredYawAcceleration * aYawDistanceRemainingC, afTimeDelta, afMaxAngularAcceleration, aYawDistanceRemainingC) - aCurrentYawVelocityC) * desiredYawAcceleration;
+        float deltaYawVelocity = -afMaxAngularAcceleration;
+        float finalYawVelocity = (clampedDesiredYawAcceleration > afMaxAngularAcceleration ? afMaxAngularAcceleration : clampedDesiredYawAcceleration < deltaYawVelocity ? deltaYawVelocity : clampedDesiredYawAcceleration) * afTimeDelta + aCurrentYawVelocityC;
+        arDampedYawVelocity = finalYawVelocity > aMaxVelocityCW ? aMaxVelocityCW : finalYawVelocity < aMaxVelocityCCW ? aMaxVelocityCCW : finalYawVelocity;
+    } else {
+        arDampedYawVelocity = aCurrentYawVelocityC;
+    }
+}
+
+bool ShouldReduceSpeedForRemainingDistanceToGoal(float aGoalSpeedC, float aGoalDistanceC, float aTimeDeltaC, bool abSoftGoalRadius,
+    const MovementVector &arInOutVector, float aAccelAndDeceleration) {
+    if (aGoalDistanceC <= 0.0f && aGoalSpeedC < 5.0f)
+        return true;
+    float fgoalSpeed = 5.0f;
+    if (!abSoftGoalRadius && aGoalSpeedC < fgoalSpeed)
+        aGoalSpeedC = fgoalSpeed;
+    float ftimeToReachTarget = 0.0f;
+    float fspeedToReachTarget = arInOutVector.QSpeed();
+    float rem = aGoalDistanceC - fspeedToReachTarget * aTimeDeltaC;
+    if (rem <= 0.0f)
+        rem = 0.0f;
+    MovementUtils::ComputeSpeedForDistanceAndTargetSpeed(aAccelAndDeceleration, aAccelAndDeceleration, fspeedToReachTarget, aGoalSpeedC,
+        rem, ftimeToReachTarget, fspeedToReachTarget, true);
+    float now = arInOutVector.QSpeed();
+    if (now > aGoalSpeedC) {
+        if (now > fspeedToReachTarget)
+            return true;
+    }
+    if (now < aGoalSpeedC) {
+        if (now < fspeedToReachTarget)
+            return true;
+    }
+    return false;
+}
+
+}  // namespace
 
 void MovementHandlerAgentStandard::UpdateLargeDelta(MovementHandlerAgentUpdateDataLargeDelta &arMovementHandlerAgentUpdateDataLargeDelta) {}
 

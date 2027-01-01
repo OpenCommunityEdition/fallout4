@@ -1010,53 +1010,6 @@ bool Owner::BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(const
 }
 }   // namespace f4m_140811870
 
-// @f4 0x140811af0
-// BGSSynchronizedAnimationManager::AreReferencesInSameScene   bgssynchronizedanimationmanager.cpp:2340
-namespace f4m_140811b00 {
-void BSTArrayBase_ctor(BSTArrayBase* base);
-void BSTArrayBase_dtor(BSTArrayBase* base);
-
-struct IDScrapArray
-{
-    BSScrapArrayAllocator allocator;
-    BSTArrayBase base;
-
-    uint32_t* GetData() const { return static_cast<uint32_t*>(allocator.data); }
-};
-
-struct LinkedIDSource
-{
-    void BGSSynchronizedAnimationManager_FindSceneCharacters(const uint32_t& key, IDScrapArray& results);
-    bool BGSSynchronizedAnimationManager_AreReferencesInSameScene(const uint32_t& key, const uint32_t& value);
-};
-
-bool LinkedIDSource::BGSSynchronizedAnimationManager_AreReferencesInSameScene(const uint32_t& key, const uint32_t& value)
-{
-    IDScrapArray results;
-    results.allocator.heap = 0;
-    results.allocator.data = 0;
-    results.allocator.capacity = 0;
-    BSTArrayBase_ctor(&results.base);
-    uint32_t id = key;
-    BGSSynchronizedAnimationManager_FindSceneCharacters(id, results);
-    uint32_t index = 0xFFFFFFFF;
-    uint32_t count = results.base.size;
-    for (uint32_t i = 0; i < count && index == 0xFFFFFFFF; ++i)
-    {
-        if (results.GetData()[i] == value)
-            index = i;
-    }
-    bool found = index != 0xFFFFFFFF;
-    if (results.allocator.data)
-    {
-        results.allocator.Deallocate();
-        results.base.size = 0;
-    }
-    BSTArrayBase_dtor(&results.base);
-    return found;
-}
-}   // namespace f4m_140811b00
-
 // @f4 0x140812320
 // BGSSynchronizedAnimationManager::Revert   bgssynchronizedanimationmanager.cpp:2521
 namespace f4m_140812330 {
@@ -1182,68 +1135,6 @@ SceneEventData::SceneEventData(const NiTransform& arOffset, unsigned int auiLink
 }
 }
 }   // namespace f4m_1408123b0
-
-// @f4 0x1408123f0
-// BGSSynchronizedAnimationManager::SceneEventData::SceneEventData   bgssynchronizedanimationmanager.cpp:2647
-namespace f4m_140812400 {
-class BSFixedString
-{
-public:
-    BSFixedString();
-    BSFixedString(const BSFixedString&);
-    ~BSFixedString();
-
-private:
-    const char* data;
-};
-
-class NiMatrix3
-{
-public:
-    NiMatrix3(const NiMatrix3& other)
-    {
-        _mm_store_ps(rows[0].m128_f32, _mm_load_ps(other.rows[0].m128_f32));
-        _mm_store_ps(rows[1].m128_f32, _mm_load_ps(other.rows[1].m128_f32));
-        _mm_store_ps(rows[2].m128_f32, _mm_load_ps(other.rows[2].m128_f32));
-    }
-
-    __m128 rows[3];
-};
-
-class NiTransform
-{
-public:
-    NiTransform(const NiTransform& other) : rotation(other.rotation), scale(1.0f)
-    {
-        // Translation and scale share the last SIMD lane group.
-        _mm_store_ps(&translation.x, _mm_load_ps(&other.translation.x));
-    }
-
-    NiMatrix3 rotation;
-    NiPoint3 translation;
-    float scale;
-};
-
-extern const NiTransform NiTransform_IDENTITY; // NiTransform::IDENTITY.
-
-class BGSSynchronizedAnimationManager
-{
-public:
-    struct SceneEventData
-    {
-        SceneEventData();
-
-        NiTransform transform;
-        unsigned int eventFlags;
-        BSFixedString eventName;
-    };
-};
-
-// src: PDB 1.10.155
-BGSSynchronizedAnimationManager::SceneEventData::SceneEventData()
-    : transform(NiTransform_IDENTITY), eventFlags(0), eventName()
-{}
-}   // namespace f4m_140812400
 
 // @f4 0x140812780
 // BGSSynchronizedAnimationManager::ClearAllSyncAnimData   bgssynchronizedanimationmanager.cpp:2579
@@ -1428,47 +1319,6 @@ int lambda_47fb4189_op_call(Owner* const* owner, Item* item)
     return 1;
 }
 }   // namespace f4m_140812c70
-
-// @f4 0x140813440
-// ReadSyncAnimData   bgssynchronizedanimationmanager.cpp:441
-namespace f4m_140813450 {
-class BSResourceNiBinaryStream {
-public:
-    virtual ~BSResourceNiBinaryStream();
-    virtual operator bool() const;
-    unsigned int GetLine(char* buffer, unsigned int capacity, int delimiter);
-};
-
-namespace BSStringUtilities {
-char* Rstrip(char* string);
-}
-
-class SyncData;
-SyncData* ReadSyncAnimDataForSubgraph(BSResourceNiBinaryStream& stream, unsigned int version,
-                                     bool hasSubgraphs);
-
-// src: PC_PDB_2019 0x140813450
-SyncData* ReadSyncAnimData(BSResourceNiBinaryStream& stream)
-{
-    SyncData* result = nullptr;
-    if (stream) {
-        char line[1024];
-        stream.GetLine(line, sizeof(line), '\n');
-        BSStringUtilities::Rstrip(line);
-        const unsigned short version = static_cast<unsigned short>(atoi(line + 1));
-        unsigned int subgraphCount = 1;
-        if (version > 1) {
-            stream.GetLine(line, sizeof(line), '\n');
-            BSStringUtilities::Rstrip(line);
-            subgraphCount = static_cast<unsigned int>(_strtoui64(line, nullptr, 10));
-        }
-
-        for (unsigned int i = 0; i != subgraphCount; ++i)
-            result = ReadSyncAnimDataForSubgraph(stream, version, version > 1);
-    }
-    return result;
-}
-}   // namespace f4m_140813450
 
 // @f4 0x140813be0
 // GetSynchronizedEventData   bgssynchronizedanimationmanager.cpp:551

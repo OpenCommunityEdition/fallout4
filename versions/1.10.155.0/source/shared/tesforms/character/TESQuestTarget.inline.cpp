@@ -5,6 +5,7 @@ class __declspec(dllexport) BSPathingRequest;
 class __declspec(dllexport) BSPathingGoal;
 class __declspec(dllexport) BSPathingActorAttributes;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -85,3 +86,8 @@ template BSTArrayIterator<TESQuestTarget::REF_DATA *> BSTArray<TESQuestTarget::R
 template TESQuest * BSBetaDyncast<TESQuest *, TESForm *>(TESForm *);
 template bool TESFile::GetChunkDataStructStream<QUEST_TARGET_FILEDATA>(QUEST_TARGET_FILEDATA &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESQuestTarget::REF_DATA(); }
+#pragma inline_depth()

@@ -4,6 +4,9 @@
 #include "bsshader/bslight.h"
 #include "bsshader/visibility/bsdynamicobjectquerymanager.local.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 
 namespace BSDynamicObjectQueryManager { extern bool Active; }
 namespace BSDynamicObjectQueryManager { extern bool Enabled; }
@@ -12,6 +15,10 @@ namespace BSDynamicObjectQueryManager { extern BSScrapArray<QueryData> QueriesA;
 namespace BSPreCulledObjects { void TrackVisibility(NiAVObject *); }
 
 namespace BSDynamicObjectQueryManager {
+
+#ifdef BETAVERSION
+static BSFixedString JobNameC("BSDynamicObjectQueryManager-Job");
+#endif
 
 AddFadeNodeToLightTask::AddFadeNodeToLightTask(BSLight *apLight, BSFadeNode *apFadeNode) : pLight(apLight), pFadeNode(apFadeNode) {}
 

@@ -2119,57 +2119,6 @@ int32_t PassList::Render_Mesh_GetUseStatus() {
 }
 }   // namespace f4m_14232d1b0
 
-// @f4 0x14232d270
-// Scaleform::Render::VertexFormat::HasUsage   render_vertex.h:215
-namespace f4m_14232d280 {
-// src: PC_PDB_2019 0x14232d280
-
-namespace Scaleform { namespace Render {
-
-enum VertexElementType : int;
-
-struct VertexElement
-{
-    uint32_t unk00;
-    uint32_t Data;
-};
-
-class VertexFormat
-{
-public:
-    uint32_t Size;
-    VertexElement* pElements;
-    void* pSysFormat;
-
-    bool HasUsage(VertexElementType usage) const;
-};
-
-bool VertexFormat::HasUsage(VertexElementType usage) const
-{
-    VertexElement* e = pElements;
-    uint32_t data = e->Data;
-    if (data != 0)
-    {
-loop:
-        if ((data & 0xF00) == (uint32_t)usage)
-            goto found;
-        data = e[1].Data;
-        ++e;
-        if (data != 0)
-            goto loop;
-        e = 0;
-    }
-    else
-    {
-        e = 0;
-    }
-found:
-    return e != 0;
-}
-
-} }
-}   // namespace f4m_14232d280
-
 // @f4 0x14232d760
 // Scaleform::Render::Primitive::Insert   render_primitive.cpp:506
 namespace f4m_14232d770 {

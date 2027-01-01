@@ -1489,21 +1489,6 @@ void TESIdleFormPtrArrayScrap::BSScrapArray_dtor()
 }
 }   // namespace f4m_14070b180
 
-// @f4 0x14070b4c0
-// BSAngleWrap   movementdefines.h:279
-namespace f4m_14070b4d0 {
-// src: PC_PDB_2019 0x14070b4d0
-float BSAngleWrap(float angle)
-{
-    if (angle > 3.1415927f) {
-        return fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
-    } else if (!(angle >= -3.1415927f)) {
-        return fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
-    }
-    return angle;
-}
-}   // namespace f4m_14070b4d0
-
 // @f4 0x142a60770
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
 namespace f4m_142a60780 {

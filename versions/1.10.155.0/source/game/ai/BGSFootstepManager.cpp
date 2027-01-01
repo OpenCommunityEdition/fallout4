@@ -9,7 +9,8 @@
 #include "game/misc/mainstatus.h"
 
 namespace MainStatus { void RegisterForStageEvents(BSTEventSink<MainStatus::StageEvent> *apSink); }
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "AI\\BGSFootstepManager.cpp"
 namespace { void InitCachedFormData(); }
 namespace { extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> ValidFootstepTags; }
 namespace { extern BSTSet<BSFixedString, BSTScatterTableDefaultHashPolicy> ValidMidairTags; }
@@ -20,7 +21,7 @@ BGSFootstepManager::BGSFootstepManager() {
 
 BSEventNotifyControl BGSFootstepManager::ProcessEvent(const MainStatus::StageEvent &arEvent,
                                                       BSTEventSource<MainStatus::StageEvent> *apSource) {
-    AutoMemContext memContext(MC_AUDIO_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SYSTEM, true, BS_FILE, 86);
     if (arEvent.QStage() == MainStatus::StageEvent::InitialLoad)
         InitCachedFormData();
     return Continue;

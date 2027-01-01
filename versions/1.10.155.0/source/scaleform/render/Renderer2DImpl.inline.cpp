@@ -15,6 +15,7 @@ namespace Scaleform { namespace Render { class __declspec(dllexport) TreeCacheNo
 namespace Scaleform { namespace Render { class __declspec(dllexport) Viewport; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) Renderer2DImpl; } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -101,3 +102,9 @@ template void Scaleform::ListNode<Scaleform::Render::HALNotify>::RemoveNode();
 template void Scaleform::Render::Point<int>::SetPoint(int, int);
 template void Scaleform::Render::Rect<int>::SetRect(Scaleform::Render::Point<int> const &, Scaleform::Render::Size<int> const &);
 template void Scaleform::Render::Rect<int>::SetRect(int, int, Scaleform::Render::Size<int> const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, Scaleform::Render::ContextImpl::RenderNotify * a0) { ::new (p) Scaleform::Render::ContextImpl::RenderNotify::ServiceCommand(a0); }
+void EmitCall2(Scaleform::Render::ContextImpl::RenderNotify::ServiceCommand *p) { p->Scaleform::Render::ContextImpl::RenderNotify::ServiceCommand::Execute(); }
+#pragma inline_depth()

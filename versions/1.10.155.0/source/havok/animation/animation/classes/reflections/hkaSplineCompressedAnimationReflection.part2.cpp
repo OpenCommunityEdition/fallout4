@@ -5,24 +5,6 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 
-// @f4 0x141ddf390
-// cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams   hkasplinecompressedanimationreflection.cpp:107
-namespace f4m_141ddf3a0 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthkaSplineCompressedAnimationTrackCompressionParams_f()
-{
-}
-}   // namespace f4m_141ddf3a0
-
-// @f4 0x141ddf3a0
-// cleanupLoadedObjecthkaSplineCompressedAnimationAnimationCompressionParams   hkasplinecompressedanimationreflection.cpp:154
-namespace f4m_141ddf3b0 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthkaSplineCompressedAnimationAnimationCompressionParams_f()
-{
-}
-}   // namespace f4m_141ddf3b0
-
 // @f4 0x141ddf3b0
 // finishLoadedObjecthkaSplineCompressedAnimation   hkasplinecompressedanimationreflection.cpp:214
 namespace f4m_141ddf3c0 {
@@ -47,36 +29,6 @@ void finishLoadedObjecthkaSplineCompressedAnimation_f(hkaSplineCompressedAnimati
 }
 }   // namespace f4m_141ddf3c0
 
-// @f4 0x141ddf3d0
-// cleanupLoadedObjecthkaSplineCompressedAnimation   hkasplinecompressedanimationreflection.cpp:220
-namespace f4m_141ddf3e0 {
-struct Object_141ddf3e0
-{
-    virtual void Call(uint32_t flags); // slot 0
-
-    void cleanupLoadedObjecthkaSplineCompressedAnimation_f();
-};
-
-// Calls virtual function 0 with 0.
-void Object_141ddf3e0::cleanupLoadedObjecthkaSplineCompressedAnimation_f()
-{
-    Call(0);
-}
-}   // namespace f4m_141ddf3e0
-
-// @f4 0x141ddf3e0
-// getVtablehkaSplineCompressedAnimation   hkasplinecompressedanimationreflection.cpp:224
-namespace f4m_141ddf3f0 {
-// src: reasoned name
-
-extern unsigned char DAT_142e46528[];
-
-void* getVtablehkaSplineCompressedAnimation_f()
-{
-    return DAT_142e46528;
-}
-}   // namespace f4m_141ddf3f0
-
 // @f4 0x141ddf430
 // hkaSplineCompressedAnimation::hkaSplineCompressedAnimation   hkasplinecompressedanimation.h:190
 namespace f4m_141ddf440 {
@@ -94,105 +46,6 @@ uint64_t hkaSplineCompressedAnimation_ctor(uint64_t arg1, uint64_t arg2)
     return arg1;
 }
 }   // namespace f4m_141ddf440
-
-// @f4 0x142af9370
-// `dynamic initializer for 'hkaSplineCompressedAnimationAnimationCompressionParamsClass''   hkasplinecompressedanimationreflection.cpp:144
-namespace f4m_142af9380 {
-extern unsigned char hkaSplineCompressedAnimation_AnimationCompressionParamsClass_Members[];
-extern unsigned char hkaSplineCompressedAnimationAnimationCompressionParamsClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hkaSplineCompressedAnimationAnimationCompressionParamsClass()
-{
-    hkClass_ctor(hkaSplineCompressedAnimationAnimationCompressionParamsClass_f, "hkaSplineCompressedAnimationAnimationCompressionParams", 0, 4, 0, 0, 0, 0, hkaSplineCompressedAnimation_AnimationCompressionParamsClass_Members, 2, 0, 0, 0, 0);
-}
-}   // namespace f4m_142af9380
-
-// @f4 0x142af93d0
-// `dynamic initializer for 'hkaSplineCompressedAnimationClass''   hkasplinecompressedanimationreflection.cpp:204
-namespace f4m_142af93e0 {
-extern char hkaSplineCompressedAnimationClass_f;
-extern char hkaSplineCompressedAnimation_Members;
-extern char hkaAnimationClass;
-
-extern void hkClass_ctor(
-    void*, const char*, void*, int,
-    uint64_t, uint32_t, uint64_t, uint32_t,
-    void*, uint32_t, uint64_t, uint64_t,
-    uint32_t, uint32_t);
-
-void init_hkaSplineCompressedAnimationClass()
-{
-    hkClass_ctor(
-        &hkaSplineCompressedAnimationClass_f,
-        "hkaSplineCompressedAnimation",
-        &hkaAnimationClass,
-        0xb0,
-        0,
-        0,
-        0,
-        0,
-        &hkaSplineCompressedAnimation_Members,
-        0xd,
-        0,
-        0,
-        0,
-        0);
-}
-}   // namespace f4m_142af93e0
-
-// @f4 0x142af9440
-// `dynamic initializer for 'hkaSplineCompressedAnimationTrackCompressionParamsClass''   hkasplinecompressedanimationreflection.cpp:97
-namespace f4m_142af9450 {
-struct HkClass;
-struct HkClassInterface;
-struct HkClassEnum;
-struct HkClassMember;
-struct HkCustomAttributes;
-
-extern HkClass hkaSplineCompressedAnimationTrackCompressionParamsClass_f;
-extern const HkClassEnum hkaSplineCompressedAnimationTrackCompressionParamsEnums[];
-extern const HkClassMember hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members_f[];
-
-HkClass* hkClass_ctor(HkClass* descriptor, const char* name, const HkClass* parent,
-                      int32_t objectSize, const HkClassInterface* interfaces, int32_t interfaceCount,
-                      const HkClassEnum* enums, int32_t enumCount,
-                      const HkClassMember* members, int32_t memberCount,
-                      const void* defaults, const HkCustomAttributes* attributes,
-                      uint32_t flags, int32_t version);
-
-void init_hkaSplineCompressedAnimationTrackCompressionParamsClass()
-{
-    hkClass_ctor(&hkaSplineCompressedAnimationTrackCompressionParamsClass_f, "hkaSplineCompressedAnimationTrackCompressionParams", 0, 0x1c,
-                  0, 0, hkaSplineCompressedAnimationTrackCompressionParamsEnums, 2, hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members_f, 12, 0, 0, 0, 0);
-}
-}   // namespace f4m_142af9450
-
-// @f4 0x142af94b0
-// `dynamic initializer for 'hkaSplineCompressedAnimationTypeInfo''   hkasplinecompressedanimationreflection.cpp:246
-namespace f4m_142af94c0 {
-extern const char* hkaSplineCompressedAnimationTypeInfo_f;
-extern const char* DAT_1465656d8;
-extern void* DAT_1465656e0;
-extern void* DAT_1465656e8;
-extern void* DAT_1465656f0;
-extern unsigned __int64 DAT_1465656f8;
-void* getVtablehkaSplineCompressedAnimation_f();
-void finishLoadedObjecthkaSplineCompressedAnimation_f(void* apObject);
-void cleanupLoadedObjecthkaSplineCompressedAnimation_f(void* apObject);
-
-void init_hkaSplineCompressedAnimationTypeInfo()
-{
-	void* pType = getVtablehkaSplineCompressedAnimation_f();
-	hkaSplineCompressedAnimationTypeInfo_f = "hkaSplineCompressedAnimation";
-	DAT_1465656d8 = "!hkaSplineCompressedAnimation";
-	DAT_1465656e0 = finishLoadedObjecthkaSplineCompressedAnimation_f;
-	DAT_1465656e8 = cleanupLoadedObjecthkaSplineCompressedAnimation_f;
-	DAT_1465656f0 = pType;
-	DAT_1465656f8 = 0xb0;
-}
-}   // namespace f4m_142af94c0
 
 // @f4 0x142af9510
 // `dynamic initializer for 'hkaSplineCompressedAnimation_TrackCompressionParamsClass_Members''   hkasplinecompressedanimationreflection.cpp:78

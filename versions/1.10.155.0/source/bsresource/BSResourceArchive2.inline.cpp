@@ -5,6 +5,9 @@ namespace BSResource { class __declspec(dllexport) StreamBase; }
 namespace BSResource { class __declspec(dllexport) AsyncStream; }
 namespace BSResource { class __declspec(dllexport) Location; }
 namespace BSResource { namespace Archive2 { class __declspec(dllexport) DataReader; } }
+#ifdef BETAVERSION
+namespace BSResource { namespace Archive2 { class __declspec(dllexport) ReaderStream; } }
+#endif
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bscoreutils.h"
@@ -15,6 +18,7 @@ namespace BSResource { namespace Archive2 { class __declspec(dllexport) DataRead
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstsingleton.h"
 #include "bscore/bstsmallindexscattertable.h"
+#include "bscore/newoverloads.h"
 #include "bsresource/bsresource.h"
 #include "bsresource/bsresourcearchive2.h"
 #include "bsresource/bsresourcearchive2.local.h"
@@ -27,6 +31,13 @@ namespace BSResource { namespace Archive2 { class __declspec(dllexport) DataRead
 #include "bsresource/bsresourceutil.h"
 #include "bssystem/bstbtreefile.h"
 #include "bssystem/bstsmartpointer.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -215,6 +226,7 @@ template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::GetLeftSibling(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr &, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *, unsigned int) const;
 template unsigned int BSTSmallIndexScatterTable<BSTSmallIndexScatterTableTraits<BSResource::ID *, BSResource::Archive2::Index::NameIDAccess>>::GetNext(unsigned int) const;
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::GetPage(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr &, unsigned __int64) const;
+template struct Emit<BSResource::SDirectory2::Cursor * (*)(const BSTSmartPointer<BSResource::SDirectory2::Cursor, BSResource::SDirectory2::WriterHandlePolicy> &), &GetPtr>;
 template bool BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::GetRightSibling(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr &, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *, unsigned int) const;
 template unsigned int BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::GetSiblings(BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr &, BSBTreeFile::BPTree<BSResource::Archive2::Index::Pager, BSBTreeFile::PGFSEDL<BSResource::Archive2::Index::Entry, BSResource::ID, 4096>, 16>::PagePtr &, BSBTreeFile::PageBasics<BSResource::ID, 4096>::InteriorNode const *, unsigned int) const;
 template void BSTSingletonSDM<BSResource::Archive2::Manager, ::BSTSingletonSDMOpStaticBuffer>::InitSDM();
@@ -297,6 +309,8 @@ template BSTArrayIterator<BSTEventSink<BSResource::Archive2::ClearRegistryEvent>
 template BSTArrayIterator<BSTEventSink<BSResource::Archive2::RegisteredEvent> *> BSTArray<BSTEventSink<BSResource::Archive2::RegisteredEvent> *, BSTArrayHeapAllocator>::end();
 template BSTArrayIterator<BSResource::SDirectory2::Cursor *> BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator>::end();
 template BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSResource::Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::end() const;
+template struct Emit<void (*)(void *, void *), &simpleFree>;
+template struct Emit<void * (*)(void *, unsigned int, unsigned int), &simpleMalloc>;
 
 #ifdef BETAVERSION
 template void ClearArray<BSResource::SDirectory2::Cursor, BSTArrayHeapAllocator>(BSTArray<BSResource::SDirectory2::Cursor *, BSTArrayHeapAllocator> &, bool);

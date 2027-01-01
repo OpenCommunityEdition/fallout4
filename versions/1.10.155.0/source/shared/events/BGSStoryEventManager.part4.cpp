@@ -8,52 +8,6 @@
 #include "MemoryManager.h"
 #include <new>
 
-// @f4 0x1407ecf60
-// BGSRegisteredStoryEvent::GetMemberByID   bgsstoryeventmanager.cpp:55
-namespace f4m_1407ecf70 {
-struct Entry
-{
-    uint8_t unknown000[0x4];
-    uint32_t value;
-    uint8_t unknown008[0x10];
-};
-
-struct EntryArray
-{
-    Entry* entries;
-    uint8_t unknown008[0x8];
-    uint32_t count;
-};
-
-struct Object
-{
-    uint8_t unknown000[0x8];
-    EntryArray* array;
-};
-
-Entry* BGSRegisteredStoryEvent_GetMemberByID(Object* object, uint32_t value)
-{
-    EntryArray* array = object->array;
-    if (array)
-    {
-        uint32_t count = array->count;
-        uint32_t index = 0;
-        if (count != 0)
-        {
-            Entry* entry = array->entries;
-            do
-            {
-                if (entry->value == value)
-                    return entry;
-                ++index;
-                ++entry;
-            } while (index < count);
-        }
-    }
-    return nullptr;
-}
-}   // namespace f4m_1407ecf70
-
 // @f4 0x1407ed260
 // BGSStoryEventManager::GetEventIndex   bgsstoryeventmanager.cpp:130
 namespace f4m_1407ed270 {
@@ -241,42 +195,6 @@ unsigned int BGSStoryEventManager::GetEventIndex(unsigned int auiUniqueID) const
 }
 }   // namespace f4m_1407ed270
 
-// @f4 0x1407ed2f0
-// BGSStoryEventManager::GetEventMemberIndex   bgsstoryeventmanager.cpp:143
-namespace f4m_1407ed300 {
-struct Elem {
-    uint32_t pad;
-    uint32_t key;
-    uint32_t rest[4];
-};
-struct ElemArray {
-    Elem *data;
-    uint32_t capacity;
-    uint32_t pad;
-    uint32_t size;
-};
-struct Slot {
-    uint64_t pad;
-    ElemArray *array;
-    uint64_t rest[3];
-};
-struct Table {
-    Slot *slots;
-    int BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key);
-};
-int Table::BGSStoryEventManager_GetEventMemberIndex(uint32_t index, uint32_t key) {
-    int result = -1;
-    ElemArray *arr = slots[index].array;
-    for (uint32_t i = 0; i < arr->size; ++i) {
-        if (result != -1)
-            break;
-        if (arr->data[i].key == key)
-            result = i;
-    }
-    return result;
-}
-}   // namespace f4m_1407ed300
-
 // @f4 0x1407ed560
 // BGSStoryEventManager::BuildDisplayStringForEvent   bgsstoryeventmanager.cpp:296
 namespace f4m_1407ed570 {
@@ -305,76 +223,6 @@ void BGSStoryEventManager_BuildDisplayStringForEvent(void* arg0, char* buffer, u
     }
 }
 }   // namespace f4m_1407ed570
-
-// @f4 0x1407ed600
-// BGSStoryEventManager::ProcessEvents   bgsstoryeventmanager.cpp:191
-namespace f4m_1407ed610 {
-// src: PC_PDB_2019 0x1407ed610
-
-class BGSStoryEvent {
-public:
-    uint8_t pad[0x38];
-};
-
-class BGSStoryTeller {
-public:
-    void AddStoryEvent(const BGSStoryEvent& aEvent);
-};
-
-extern BGSStoryTeller* DAT_1458d0778;
-
-template <class T>
-class BSTSingletonImplicit {
-};
-
-class BGSRegisteredStoryEvent;
-
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T& operator[](uint32_t idx) {
-        return static_cast<T*>(data)[idx];
-    }
-    void Clear() {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-
-typedef struct MemCtxGuard {
-    uint32_t prev;
-    MemCtxGuard(uint32_t ctx) throw() : prev(etMemContextS) {
-        etMemContextS = ctx;
-    }
-    ~MemCtxGuard() throw() {
-        etMemContextS = prev;
-    }
-} MemCtxGuard;
-
-class BGSStoryEventManager : public BSTSingletonImplicit<BGSStoryEventManager> {
-public:
-    void ProcessEvents() throw();
-
-    BSTArray<BGSRegisteredStoryEvent, BSTArrayHeapAllocator> RegisteredEventArray;
-    uint8_t RegisteredEventIDMap[0x30];
-    BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> EventArray;
-    BSSpinLock EventArrayLock;
-};
-
-void BGSStoryEventManager::ProcessEvents() throw() {
-    MemCtxGuard guard(108);
-    if (EventArray.size != 0) {
-        EventArrayLock.Lock();
-        for (uint32_t i = 0; i < EventArray.size; ++i) {
-            DAT_1458d0778->AddStoryEvent(EventArray[i]);
-        }
-        EventArray.Clear();
-        EventArrayLock.Unlock();
-    }
-}
-}   // namespace f4m_1407ed610
 
 // @f4 0x1407ed6d0
 // BGSStoryEventManager::SaveGame   bgsstoryeventmanager.cpp:317

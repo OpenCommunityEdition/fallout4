@@ -41,6 +41,7 @@ class __declspec(dllexport) ActorState;
 #include "game/ai/combat/combatdefs.h"
 #include "game/ai/combat/combatmathutilities.h"
 #include "game/ai/combat/combatpathingrequest.h"
+#include "game/ai/combat/combatsharedpath.inl"
 #include "game/ai/combat/combatutilities.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
@@ -167,6 +168,7 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorStrafe>::CombatBehaviorT
 template CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>, OpNot>>>::CombatBehaviorTreeValueNodeT(CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>, OpNot>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTreeValueNodeT<float, CombatBehaviorExpression<CombatBehaviorFunc2<float (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>>>::CombatBehaviorTreeValueNodeT(CombatBehaviorExpression<CombatBehaviorFunc2<float (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>, OpNot>::CombatBehaviorUnaryExpression(CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const> const &);
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextRangedMovement, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextRangedMovement, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template TupleUtils::SecondObjectSortingFunctor<NiPoint3, float>::SecondObjectSortingFunctor();
 template BSTArray<BSTTuple<NiPoint3, float>, BSTSmallArrayHeapAllocator<80>>::~BSTArray();

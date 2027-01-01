@@ -1,7 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ArrowProjectile.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
-class __declspec(dllexport) BGSMaterialType;
 class __declspec(dllexport) Projectile;
+class __declspec(dllexport) BGSMaterialType;
 
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"

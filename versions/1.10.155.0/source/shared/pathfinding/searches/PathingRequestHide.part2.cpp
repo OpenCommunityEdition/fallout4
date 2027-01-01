@@ -6,84 +6,6 @@
 #include <intrin.h>
 #include <stdint.h>
 
-// @f4 0x1407965c0
-// PathingRequestHide::PathingRequestHide   pathingrequesthide.cpp:25
-namespace f4m_1407965d0 {
-extern const void* const DAT_142d00ea8[];
-
-struct RequestPart_1407965d0
-{
-    uint64_t unk00;                  
-    uint64_t unk08;                  
-    uint64_t unk10;                  
-    uint64_t unk18;                  
-    uint64_t unk20;                  
-    uint64_t unk28;                  
-};
-
-struct HideRequestState_1407965d0
-{
-    const void* const* vtable;       
-    uint64_t unk08;                  
-    uint64_t unk10;                  
-    uint64_t unk18;                  
-    uint64_t unk20;                  
-    uint64_t unk28;                  
-    uint64_t unk30;                  
-    uint64_t unk38;                  
-    uint64_t unk40;                  
-    uint64_t unk48;                  
-    uint64_t unk50;                  
-    uint64_t unk58;                  
-    uint64_t unk60;                  
-    uint64_t unk68;                  
-    uint64_t unk70;                  
-    uint64_t unk78;                  
-    uint16_t unk80;                  
-    uint8_t flags;                   
-    uint8_t unk83;                   
-    uint64_t unk88;                  
-    uint64_t unk90;                  
-    uint64_t unk98;                  
-    uint64_t unkA0;                  
-    uint64_t unkA8;                  
-    uint64_t unkB0;                  
-    uint64_t unkB8;                  
-    uint64_t unkC0;                  
-    uint64_t unkC8;                  
-    uint64_t unkD0;                  
-    uint64_t unkD8;                  
-    uint64_t unkE0;                  
-    uint64_t unkE8;                  
-    uint64_t unkF0;                  
-    uint64_t unkF8;                  
-    uint64_t unk100;                 
-    uint64_t unk108;                 
-    uint64_t unk110;                 
-    uint64_t unk118;                 
-    uint64_t unk120;                 
-    uint64_t unk128;                 
-    uint64_t unk130;                 
-    uint64_t unk138;                 
-    RequestPart_1407965d0 part;      
-    uint32_t value;                  
-};
-
-void PathingRequest_ctor(HideRequestState_1407965d0* object);
-void BSPathingLocation_ctor(RequestPart_1407965d0* part);
-
-HideRequestState_1407965d0* PathingRequestHide_ctor(HideRequestState_1407965d0* object)
-{
-    PathingRequest_ctor(object);
-    object->vtable = DAT_142d00ea8;
-    BSPathingLocation_ctor(&object->part);
-    uint32_t* valueSlot = &object->value;
-    *valueSlot = 0x43000000;
-    object->flags |= 2;
-    return object;
-}
-}   // namespace f4m_1407965d0
-
 // @f4 0x140796610
 // PathingRequestHide::PathingRequestHide   pathingrequesthide.cpp:34
 namespace f4m_140796620 {
@@ -142,22 +64,6 @@ int PathingRequestHide_GetType()
     return icrc;
 }
 }   // namespace f4m_140796710
-
-// @f4 0x140796740
-// PathingRequestHide::GetClassType   pathingrequesthide.cpp:71
-namespace f4m_140796750 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestHide_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestHide", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140796750
 
 // @f4 0x140796780
 // PathingRequestHide::Write   pathingrequesthide.cpp:82
@@ -237,31 +143,6 @@ void PathingRequestHide_Read(Object* apThis, Arg1* apArg1)
 	apArg1->V1(&apThis->k170);
 }
 }   // namespace f4m_1407967e0
-
-// @f4 0x140796b30
-// PathingRequestHide::`scalar deleting destructor'
-namespace f4m_140796b40 {
-extern "C" void BSPathingLocation_dtor(void* self);
-extern "C" void PathingRequest_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t DAT_1438cce00;
-extern "C" uint8_t DAT_1438cc980;
-
-extern "C" void* PathingRequestHide_scalar_deleting_destructor(void* self, uint32_t flags)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    BSPathingLocation_dtor(p + 0x140);
-    PathingRequest_dtor(self);
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(&DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140796b40
 
 // @f4 0x140796ba0
 // BSTDerivedCreator<PathingRequestHide,BSPathingRequest>::Create   bstcreatefactory.h:110

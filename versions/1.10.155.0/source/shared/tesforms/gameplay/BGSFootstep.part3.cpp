@@ -6,38 +6,6 @@
 #include <stdint.h>
 #include <new>
 
-// @f4 0x1404aa010
-// BGSFootstep::BGSFootstep   bgsfootstep.cpp:27
-namespace f4m_1404aa020 {
-struct Member20
-{
-	char data[0x8];
-};
-
-struct Object
-{
-	void** pVtable;
-	char pad08[0x12];
-	unsigned char u1a;
-	char pad1b[0x5];
-	Member20 k20;
-	unsigned __int64 u28;
-};
-void TESForm_ctor(Object* apThis);
-extern void* DAT_142c8ee28[];
-void BSFixedString_ctor(void* apThis);
-
-Object* BGSFootstep_ctor(Object* apThis)
-{
-	TESForm_ctor(apThis);
-	apThis->pVtable = DAT_142c8ee28;
-	BSFixedString_ctor(&apThis->k20);
-	apThis->u28 = 0;
-	apThis->u1a = 0x72;
-	return apThis;
-}
-}   // namespace f4m_1404aa020
-
 // @f4 0x1404aa050
 // BGSFootstep::InitializeData   bgsfootstep.cpp:33
 namespace f4m_1404aa060 {
@@ -74,92 +42,6 @@ void BGSFootstep_InitializeData()
     TESForm_dtor(buf);
 }
 }   // namespace f4m_1404aa060
-
-// @f4 0x1404aa320
-// BGSFootstep::InitItemImpl   bgsfootstep.cpp:87
-namespace f4m_1404aa330 {
-// Finishes initializing a footstep form the first time: unless form flag bit 3 is already set, turns the form ID
-// stored in the impact set slot into the impact data set it names, then calls the form step that sets that flag.
-// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
-
-// Private stand-ins until include/ has the types.
-class TESFile;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    bool TestFlag(uint32_t bit) const { return ((formFlags >> bit) & 1) != 0; }
-    TESFile* GetFile(int index);                                    // name from the shared symbol map
-    static void AddCompileIndex(unsigned int& formID, TESFile* file);   // name from the shared symbol map
-    static TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-    void TESForm_SetInitialized(bool value);
-
-    unsigned char unknown008[0x8];
-    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
-    unsigned char unknown014[0xC];
-};
-
-// src: RTTI (BGSImpactDataSet)
-class BGSImpactDataSet : public TESForm
-{
-};
-
-// src: RTTI (BGSFootstep); fields after CommonLibF4 TESForms.h.
-class BGSFootstep : public TESForm
-{
-public:
-    void BGSFootstep_InitItemImpl();
-
-    BSFixedString tagString;
-    BGSImpactDataSet* impactSet;
-};
-
-void BGSFootstep::BGSFootstep_InitItemImpl()
-{
-    if (!TestFlag(3))
-    {
-        uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(impactSet));
-        if (formID)
-        {
-            TESForm::AddCompileIndex(formID, GetFile(-1));
-            impactSet = dynamic_cast<BGSImpactDataSet*>(TESForm::TESForm_GetFormByNumericID(formID));
-        }
-        TESForm_SetInitialized(true);
-    }
-}
-}   // namespace f4m_1404aa330
-
-// @f4 0x1404aa560
-// BGSFootstep::`scalar deleting destructor'
-namespace f4m_1404aa570 {
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980[];
-void BSFixedString_dtor(void* ptr);
-void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (DAT_1438cce00 != 2) {
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    }
-    MemoryManager_Deallocate(DAT_1438cc980, ptr, 0);
-}
-
-void* BGSFootstep_scalar_deleting_destructor(uint8_t* self, uint32_t flags) {
-    BSFixedString_dtor(self + 0x20);
-    TESForm_dtor(self);
-    if (flags & 1) {
-        HeapFree(self);
-    }
-    return self;
-}
-}   // namespace f4m_1404aa570
 
 // @f4 0x1404aa5d0
 // ConcreteFormFactory<BGSFootstep,114>::Create   tesform.h:210

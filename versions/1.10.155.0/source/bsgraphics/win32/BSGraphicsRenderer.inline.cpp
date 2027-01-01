@@ -17,18 +17,21 @@ class __declspec(dllexport) NiPoint4;
 namespace BSGraphics { class __declspec(dllexport) OcclusionQuery; }
 namespace DirectX { struct __declspec(dllexport) Rect; }
 namespace BSGraphics { struct __declspec(dllexport) RenderTargetProperties; }
+namespace BSGraphics { struct __declspec(dllexport) RendererData; }
+namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 namespace BSGraphics { struct __declspec(dllexport) RendererWindow; }
 namespace DirectX { class __declspec(dllexport) ScratchImage; }
 namespace BSGraphics { class __declspec(dllexport) Texture; }
 namespace BSGraphics { class __declspec(dllexport) TriShape; }
+namespace BSGraphics { struct __declspec(dllexport) ViewData; }
 namespace BSGraphics { struct __declspec(dllexport) ResourceCacheAllocator; }
 namespace BSGraphics { class __declspec(dllexport) Renderer; }
-namespace BSGraphics { struct __declspec(dllexport) RendererShadowState; }
 namespace BSGraphics { class __declspec(dllexport) ComputeShader; }
 namespace BSGraphics { class __declspec(dllexport) DomainShader; }
 namespace BSGraphics { class __declspec(dllexport) HullShader; }
 namespace BSGraphics { class __declspec(dllexport) VertexShader; }
 class __declspec(dllexport) BSGeometrySegmentData;
+namespace BSGraphics { struct __declspec(dllexport) TextureStreamData; }
 class __declspec(dllexport) BSDynamicTriShape;
 class __declspec(dllexport) BSMergeInstancedTriShape;
 class __declspec(dllexport) BSSubIndexTriShape;
@@ -37,6 +40,7 @@ namespace BSGraphics { struct __declspec(dllexport) TextureHeader; }
 class __declspec(dllexport) BSCriticalSection;
 
 #include <d3d11.h>
+#include <windows.h>
 #include "bscore/bscoretypes.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsnonreentrantspinlock.h"
@@ -48,6 +52,7 @@ class __declspec(dllexport) BSCriticalSection;
 #include "bscore/bstlocklessqueue.h"
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsgraphics/bsgraphicsresourcecache.h"
@@ -68,6 +73,10 @@ class __declspec(dllexport) BSCriticalSection;
 #include "gamebryo/corelibs/nimain/bsgeometrysegmentdata.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
 #include "sdk/nvidia/include/gfsdk_ssao.h"
+#ifdef BETAVERSION
+#include <comdef.h>
+#include <new>
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -148,6 +157,9 @@ template void * BSSmallBlockAllocatorUtil::TLockingUserPool<40, BSGraphics::Reso
 template void * BSSmallBlockAllocatorUtil::TLockingUserPool<48, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate();
 template void * BSSmallBlockAllocatorUtil::TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate();
 template void * BSSmallBlockAllocatorUtil::TLockingUserPool<64, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Allocate();
+template struct Emit<HWND__ * (*)(const char *, const char *, unsigned long, int, int, int, int, HWND__ *, HMENU__ *, HINSTANCE__ *, void *), &BSCreateWindow>;
+template struct Emit<unsigned short (*)(tagWNDCLASSA *), &BSRegisterClass>;
+template struct Emit<int (*)(const char *, HINSTANCE__ *), &BSUnregisterClass>;
 template BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Begin() const;
 template void BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Clear(bool);
 template void BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>::Clear();
@@ -159,6 +171,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, ID3D
 template unsigned int * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 4, 0>, unsigned int, 2, 0>::Consume();
 template unsigned int * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 256, 0>, unsigned int, 128, 0>::Consume();
 template unsigned int * BSTLocklessQueue::ObjQueueBase<BSTLocklessQueue::PtrMultiProdCons<unsigned int, 32, 0>, unsigned int, 16, 0>::Consume();
+template struct Emit<unsigned int (*)(unsigned int, unsigned int, unsigned int), &D3D11CalcSubresource>;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage> *) const;
 template void BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Deallocate(void *);
 template void BSSmallBlockAllocatorUtil::TLockingUserPool<40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Deallocate(void *);
@@ -221,6 +234,7 @@ template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, ID3D11
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetTableCounters(unsigned int);
 template void BSTScatterTableDefaultKVStorage<unsigned __int64, ID3D11InputLayout *>::SetValue(ID3D11InputLayout *const &);
 template void BSTScatterTableEntry<unsigned __int64, ID3D11InputLayout *, ::BSTScatterTableDefaultKVStorage>::SetValue(ID3D11InputLayout *const &);
+template struct Emit<void (BSD3DResourceCreator::BufferCreationRequest::*)(BSD3DResourceCreator::ResourceType, unsigned int), &BSD3DResourceCreator::BufferCreationRequest::Setup>;
 template struct Emit<void (BSD3DResourceCreator::StructuredBufferCreationRequest::*)(unsigned int, unsigned int, bool, bool, bool), &BSD3DResourceCreator::StructuredBufferCreationRequest::Setup>;
 template void BSGraphics::ResourceCache<BSGraphics::DynamicLineShape>::Shutdown();
 template void BSGraphics::ResourceCache<BSGraphics::DynamicTriShape>::Shutdown();
@@ -235,3 +249,26 @@ template void BSTLocklessQueue::PtrMultiProdCons<BSGraphics::OcclusionQuery, 512
 template bool BSTLocklessQueue::PtrMultiProdCons<ID3D11Query, 256, 0>::TryAdd(ID3D11Query *);
 template BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::begin() const;
 template BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::Iterator BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::end() const;
+
+#ifdef BETAVERSION
+template void BSTObjectArena<BSGraphics::StructuredBuffer *, BSTObjectArenaHeapAlloc, 128>::ClearFront(bool);
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<48, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Lock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<32, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<40, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<48, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+template void BSSmallBlockAllocatorUtil::TLockingUserPool<56, BSGraphics::ResourceCacheAllocator, BSNonReentrantSpinLock>::Unlock();
+template struct Emit<const char * (_com_error::*)() const, &_com_error::ErrorMessage>;
+template struct Emit<unsigned short (*)(long), &_com_error::HRESULTToWCode>;
+template struct Emit<unsigned short (_com_error::*)() const, &_com_error::WCode>;
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p, long a0, IErrorInfo * a1, bool a2) { ::new (p) _com_error(a0, a1, a2); }
+void EmitCall2(_com_error *p) { p->_com_error::~_com_error(); }
+#endif
+#pragma inline_depth()

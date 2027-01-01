@@ -29,6 +29,7 @@ class __declspec(dllexport) hkSimdFloat32;
 #include "havok/physics/physics/dynamics/solver/event/hknpsolverevents.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/physics/physics/dynamics/solver/hknpsolvervelocity.inl"
+#include "havok/source/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/source/common/base/types/geometry/intspaceutil/hkintspaceutil.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/physics/dynamics/solver/event/hknpsolverevents.h"
@@ -58,6 +59,8 @@ template void hkMxVectorf_Implementation::addMulSH<2>(hkVector4f *, hkVector4f c
 template void hkMxVectorf_Implementation::addMulSH<3>(hkVector4f *, hkVector4f const *, hkVector4f const &);
 template void hkMxVectorf_Implementation::addMulSH<4>(hkVector4f *, hkVector4f const *, hkVector4f const &);
 template unsigned int hkVector4f::allEqualZero<3>(hkSimdFloat32 const &) const;
+template void hkCheckDeterminismUtil::checkMtCrc<hknpSolverSumVelocity>(int, hknpSolverSumVelocity const *, int, int *);
+template void hkCheckDeterminismUtil::checkMtCrc<hknpSolverVelocity>(int, hknpSolverVelocity const *, int, int *);
 template struct Emit<void (*)(const hkSimdFloat32 *, const hkSimdFloat32 *, hkVector4fComparison *), &hkMxRealf_Implementation::compareGreaterThanHR<1>>;
 template void hkMxRealf_Implementation::compareGreaterThanHR<2>(hkSimdFloat32 const *, hkSimdFloat32 const *, hkVector4fComparison *);
 template void hkMxRealf_Implementation::compareGreaterThanHR<3>(hkSimdFloat32 const *, hkSimdFloat32 const *, hkVector4fComparison *);

@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for BGSDamageType.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
@@ -33,3 +34,8 @@ template OBJECT_TYPE ConcreteObjectFormFactory<BGSDamageType, 12, 118, 4>::GetOb
 template bool TESFile::GetChunkDataStructStream<BGSDamageType::Data>(BGSDamageType::Data &);
 template bool TESFile::GetChunkDataStructStream<OLD_Data>(OLD_Data &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSDamageType::Data(); }
+#pragma inline_depth()

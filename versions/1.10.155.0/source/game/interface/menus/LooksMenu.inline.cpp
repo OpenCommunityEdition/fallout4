@@ -12,6 +12,7 @@ class __declspec(dllexport) ActorState;
 class __declspec(dllexport) PlayerCharacter;
 
 #include <memory>
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -203,3 +204,9 @@ template BSTArrayIterator<BSTEventSink<LooksMenuEvent> *> BSTArray<BSTEventSink<
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BGSHeadPart::HeadPartType>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BGSHeadPart::HeadPartType, unsigned int, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) LooksMenu::QueuedPresetIntensityChangeData(); }
+void EmitCall2(void *p) { ::new (p) LooksMenu::QueuedSaveData(); }
+#pragma inline_depth()

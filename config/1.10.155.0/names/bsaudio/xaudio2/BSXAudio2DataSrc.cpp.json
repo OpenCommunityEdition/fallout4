@@ -104,7 +104,6 @@
 "?BSXAudio2DataSrc_AlignForFormat@f4m_141af6f20@@YAXPEAUObject@1@PEAI_N@Z": "?AlignForFormat@BSXAudio2DataSrc@@QEBAXAEAI_N@Z",
 "?BSXAudio2DataSrc_FuzExt@f4m_142aebf40@@3UID@BSResource@1@A": "?FuzExt@BSXAudio2DataSrc@@2USupportedAudioExtension@?$BSAudioDataSrc@VBSXAudio2DataSrc@@@@B",
 "?BSXAudio2DataSrc_GetDataOffsetForSample@f4m_141af6dd0@@YAIPEAUObject@1@I@Z": "?GetDataOffsetForSample@BSXAudio2DataSrc@@QEBAII@Z",
-"?BSXAudio2DataSrc_GetPlayBegin@FUN_141af6da0_Value@f4m_141af6da0@@QEBAIXZ": "?GetPlayBegin@BSXAudio2DataSrc@@QEBAIXZ",
 "?BSXAudio2DataSrc_GetStreamPacket@f4m_141af7180@@YAPEAUSoundBuffer@1@XZ": "?GetStreamPacket@BSXAudio2DataSrc@@SAPEAUStreamPacket@1@XZ",
 "?BSXAudio2DataSrc_GetTotalSamples@Ranged141af6cd0@f4m_141af6cd0@@QEAAIXZ": "?GetTotalSamples@BSXAudio2DataSrc@@QEBAIXZ",
 "?BSXAudio2DataSrc_KillSDM@f4m_141af5ab0@@YAXXZ": "?KillSDM@BSXAudio2DataSrc@@SAXXZ",

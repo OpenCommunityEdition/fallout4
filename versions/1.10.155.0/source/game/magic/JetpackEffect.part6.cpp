@@ -5,58 +5,6 @@
 #include <intrin.h>
 #include "BSTArray.h"
 
-// @f4 0x140c606d0
-// JetpackEffect::JetpackEffect   jetpackeffect.cpp:69
-namespace f4m_140c606e0 {
-struct Object;
-
-struct SoundHandle
-{
-    uint32_t low; // +0x0
-    uint32_t high; // +0x4
-};
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0xa0];
-    void* __restrict ma8; // +0xa8
-    unsigned int mb0; // +0xb0
-    uint8_t padb4[4u];
-    void* __restrict mb8; // +0xb8
-    uint8_t mc0; // +0xc0
-    uint8_t padc1[0x7u];
-    void* mc8; // +0xc8
-    uint32_t md0; // +0xd0
-    uint32_t md4; // +0xd4
-    uint8_t md8; // +0xd8
-    uint8_t padd9[0x3u];
-    SoundHandle mdc; // +0xdc
-};
-
-extern uint8_t DAT_142d2faf8[];
-extern char DAT_142d2fc10[];
-extern unsigned char DAT_142d2fc28[];
-extern uint32_t DAT_142d2fc78[];
-extern SoundHandle BSSoundHandle_NullHandle;
-void ValueModifierEffect_ctor(void*) throw();
-void* JetpackEffect_ctor(Object* apArg1)
-{
-    ValueModifierEffect_ctor(apArg1);
-    apArg1->mb0 = 0xffffffff;
-    (&apArg1->m0)[0] = DAT_142d2faf8;
-    (&apArg1->mc0)[0] = 1;
-    (&apArg1->ma8)[0] = DAT_142d2fc10;
-    (&apArg1->mb8)[0] = DAT_142d2fc28;
-    apArg1->mc8 = DAT_142d2fc78;
-    apArg1->md0 = 0;
-    apArg1->md4 = 0;
-    apArg1->md8 = 0;
-    apArg1->mdc = BSSoundHandle_NullHandle;
-    return apArg1;
-}
-}   // namespace f4m_140c606e0
-
 // @f4 0x140c60810
 // JetpackEffect::FinishLoadGame   jetpackeffect.cpp:137
 namespace f4m_140c60820 {
@@ -403,39 +351,6 @@ void JetpackEffect_UnregisterHandlers(Object* apThis)
 	}
 }
 }   // namespace f4m_140c610a0
-
-// @f4 0x140c61700
-// JetpackEffect::`scalar deleting destructor'
-namespace f4m_140c61710 {
-extern MemoryManager DAT_1438cc980;
-extern int DAT_1438cce00;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-struct Object
-{
-	char pad00[0xb8];
-	void** pVtableb8;
-	char padc0[0x8];
-	void** pVtablec8;
-};
-extern void* DAT_142d189b0[];
-extern void* DAT_142c5fba8[];
-void ActiveEffect_dtor(Object* apThis);
-
-Object* JetpackEffect_scalar_deleting_destructor(Object* apThis, unsigned int auiFlags)
-{
-	apThis->pVtablec8 = DAT_142d189b0;
-	apThis->pVtableb8 = DAT_142c5fba8;
-	ActiveEffect_dtor(apThis);
-	if (auiFlags & 1)
-	{
-		if (DAT_1438cce00 != 2)
-			MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-		DAT_1438cc980.Deallocate(apThis, false);
-	}
-	return apThis;
-}
-}   // namespace f4m_140c61710
 
 // @f4 0x142a96540
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534

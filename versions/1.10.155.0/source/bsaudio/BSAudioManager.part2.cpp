@@ -1621,55 +1621,6 @@ void BSAudioManager::CloneSound(unsigned int auiSourceID, unsigned int auiDestID
 }
 }   // namespace f4m_141accc40
 
-// @f4 0x141acd1d0
-// BSAudioManager::Precache   bsaudiomanager.cpp:2015
-namespace f4m_141acd1e0 {
-extern __declspec(thread) uint32_t etMemContextS;
-
-// Switches the thread's memory context for the lifetime of the scope.
-struct MemoryContextScope
-{
-    MemoryContextScope(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
-    ~MemoryContextScope() { etMemContextS = saved; }
-
-    uint32_t saved;
-};
-
-class BSISoundDescriptor
-{
-public:
-    struct ExtraResolutionData;
-};
-
-struct BSAudioCallbacks
-{
-    void* pCallback00;
-    bool (*pGetSoundDescriptor)(const char* apName, BSISoundDescriptor** appDescriptor);
-    void* pCallback10;
-};
-
-class BSAudioManager
-{
-public:
-    void Precache(const char* apToCache, float afDistance, unsigned int auiFlags);
-    void PrecacheDescriptor(const BSISoundDescriptor& arDescriptor, float afDistance, unsigned int auiFlags, BSISoundDescriptor::ExtraResolutionData* apExtraData);
-
-    uint8_t unk000[0x220];
-    BSAudioCallbacks AudioCallbacks;
-};
-
-// src: PC_PDB_2019 0x141acd1e0
-void BSAudioManager::Precache(const char* apToCache, float afDistance, unsigned int auiFlags)
-{
-    MemoryContextScope scope(0x2f);
-    BSISoundDescriptor* pdescriptor = 0;
-    if (AudioCallbacks.pGetSoundDescriptor && AudioCallbacks.pGetSoundDescriptor(apToCache, &pdescriptor) && pdescriptor)
-    {
-        PrecacheDescriptor(*pdescriptor, afDistance, auiFlags, 0);
-    }
-}
-}   // namespace f4m_141acd1e0
-
 // @f4 0x141acdef0
 // BSAudioManager::ProcessMessages   bsaudiomanager.cpp:2066
 namespace f4m_141acdf00 {

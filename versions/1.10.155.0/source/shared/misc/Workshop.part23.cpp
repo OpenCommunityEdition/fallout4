@@ -37,68 +37,6 @@ BoundedValue_140236160* Workshop_MatchingConnectPoint_ctor(BoundedValue_14023616
 }
 }   // namespace f4m_140236160
 
-// @f4 0x140236500
-// TESObjectREFR::RemoveItemData::RemoveItemData   tesobjectrefr.h:971
-namespace f4m_140236510 {
-// The allocator that keeps a bounded array's first elements inside itself.  src: RTTI
-template <unsigned int InlineBytes>
-class BSTSmallArrayHeapAllocator {
-public:
-    uint32_t capacityAndFlags;
-
-    union {
-        uint32_t inlineEntries[InlineBytes / sizeof(uint32_t)];
-        uint32_t* heapEntries;
-    };
-
-    uint32_t* Data()
-    {
-        return capacityAndFlags & 0x80000000u ? inlineEntries : heapEntries;
-    }
-};
-
-typedef BSTSmallArrayHeapAllocator<16> IndexStorage;
-typedef BSTArrayAllocatorFunctor<IndexStorage> IndexAllocatorFunctor;
-
-void BSTArrayBase_ctor(BSTArrayBase* size);
-
-// A selection over a range of element indices, with its small index array inline.
-struct IndexSelection {
-    IndexStorage storage;
-    BSTArrayBase size;
-    void* source;
-    uint32_t first;
-    uint32_t length;
-    void* owner;
-    void* filter;
-    void* context;
-};
-
-// Fills in a selection and seeds its index array with the initial index.
-IndexSelection* TESObjectREFR_RemoveItemData_ctor(IndexSelection* selection, void* source, uint32_t first, uint32_t length,
-                             uint32_t initialIndex, void* owner, void* filter, void* context)
-{
-    selection->storage.capacityAndFlags = 0x80000000u;
-    BSTArrayBase_ctor(&selection->size);
-    selection->source = source;
-    selection->owner = owner;
-    selection->filter = filter;
-    selection->first = first;
-    selection->length = length;
-    selection->context = context;
-
-    if (initialIndex != UINT32_MAX)
-    {
-        IndexAllocatorFunctor allocator(&selection->storage);
-        uint32_t index = selection->size.AddUninitialized(
-            allocator, selection->storage.capacityAndFlags & 0x7fffffffu, sizeof(initialIndex));
-        if (index != UINT32_MAX)
-            new (selection->storage.Data() + index) uint32_t(initialIndex);
-    }
-    return selection;
-}
-}   // namespace f4m_140236510
-
 // @f4 0x140236630
 // Workshop::RequestScrapCallback::RequestScrapCallback   workshop.cpp:8183
 namespace f4m_140236640 {

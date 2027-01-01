@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DynamicIdleDataSingleton.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
@@ -10,6 +13,11 @@
 #include "bscore/bstobjectarena.h"
 #include "bscore/bstscattertable.h"
 #include "bscore/bstsingleton.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bsfixedstring.h"
 #include "shared/animation/dynamicidledatasingleton.local.h"
 
@@ -28,10 +36,13 @@ struct EmitConversion {
 template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
+template unsigned int AddUnique<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>(BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> &, DynamicIdleDataSingletonHelper::FileInfo const &);
 template void BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>>>::ClearEach<BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>>(BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *> &, bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ClearEachImpl<BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>>(BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *> &, bool);
 template void BSContainer::ClearHashMap<BSTHashMapTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>>>(BSTHashMapBase<BSTHashMapTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, BSTDefaultScatterTable<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>>> &, bool);
 template void BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>::ConstructItems<DynamicIdleDataSingletonHelper::FileInfo const &>(unsigned int, unsigned int, DynamicIdleDataSingletonHelper::FileInfo const &);
+template unsigned int Find<DynamicIdleDataSingletonHelper::FileInfo, ArrayEqualFunctor<DynamicIdleDataSingletonHelper::FileInfo, DynamicIdleDataSingletonHelper::FileInfo>, BSTArrayHeapAllocator, DynamicIdleDataSingletonHelper::FileInfo>(BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> const &, DynamicIdleDataSingletonHelper::FileInfo const &, unsigned int, ArrayEqualFunctor<DynamicIdleDataSingletonHelper::FileInfo, DynamicIdleDataSingletonHelper::FileInfo> const &);
+template unsigned int Find<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator, DynamicIdleDataSingletonHelper::FileInfo>(BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> const &, DynamicIdleDataSingletonHelper::FileInfo const &);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetAt<BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>(BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int, unsigned int const &, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *&) const;
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<void (unsigned int const &, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *const &)>(void (&)(unsigned int const &, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *const &), bool);
 template void BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::KillTable<BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>>(BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *> &, bool);
@@ -93,6 +104,7 @@ template DynamicIdleDataSingletonHelper::FileInfo & BSTArrayIterator<DynamicIdle
 template BSFixedString & BSTArrayIterator<BSFixedString>::operator*() const;
 template BSTArrayIterator<DynamicIdleDataSingletonHelper::FileInfo> & BSTArrayIterator<DynamicIdleDataSingletonHelper::FileInfo>::operator++();
 template BSTArrayIterator<BSFixedString> & BSTArrayIterator<BSFixedString>::operator++();
+template bool ArrayEqualFunctor<DynamicIdleDataSingletonHelper::FileInfo, DynamicIdleDataSingletonHelper::FileInfo>::operator()(DynamicIdleDataSingletonHelper::FileInfo const &, DynamicIdleDataSingletonHelper::FileInfo const &) const;
 template BSContainer::ForEachResult BSContainer::HashMapDeleter<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *>::operator()(unsigned int const &, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *);
 template BSStaticStringT<260> & BSStaticStringT<260>::operator+=(char const *);
 template BSStringT<char, 260, ::FixedLengthMemoryManagementPol> & BSStringT<char, 260, ::FixedLengthMemoryManagementPol>::operator+=(char const *);
@@ -101,6 +113,10 @@ template unsigned int BSTArray<BSFixedString, BSScrapArrayAllocator>::Add(BSFixe
 template unsigned int BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>::AddUninitialized();
 template BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 template unsigned __int64 FixedLengthMemoryManagementPol<char, 260>::Allocate(unsigned __int64, char *&);
+template struct Emit<unsigned __int64 (*)(unsigned __int64, unsigned __int64), &BSMAX>;
+template struct Emit<unsigned __int64 (*)(unsigned __int64, unsigned __int64), &BSMIN>;
+template struct Emit<unsigned __int64 (*)(const char *), &BSstrlen>;
+template struct Emit<int (*)(const char *, const char *, unsigned __int64), &BSstrnicmp>;
 template void BSTArray<DynamicIdleDataSingletonHelper::FileInfo, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSFixedString, BSScrapArrayAllocator>::Clear(bool);
 template void BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Clear(bool);

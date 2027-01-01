@@ -8,10 +8,12 @@
 #include "gamebryo/corelibs/niparticle/nipsysairfieldmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysfieldmodifier.h"
 
+#undef BS_FILE
+#define BS_FILE "NiPSysAirFieldModifier.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 NiObject *NiPSysAirFieldModifier::CreateClone(NiCloningProcess &kCloning) {
-    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_PARTICLES, true, BS_FILE, 310);
     NiPSysAirFieldModifier *pPSysAirFieldModifier = new NiPSysAirFieldModifier;
     NiPSysFieldModifier::CopyMembers(pPSysAirFieldModifier, kCloning);
     pPSysAirFieldModifier->SetDirection(m_kDirection);
@@ -32,7 +34,7 @@ NiObject *Create() {
 }  // namespace CreateNS_NiPSysAirFieldModifier
 
 NiObject *NiPSysAirFieldModifier::CreateObject() {
-    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_PARTICLES, true, BS_FILE, 348);
     return new NiPSysAirFieldModifier;
 }
 

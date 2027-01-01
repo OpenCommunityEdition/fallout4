@@ -426,64 +426,6 @@ void Owner_1401b9080::BGSObjectVisibilityManager_RemoveReference(Source_1401b908
 }
 }   // namespace f4m_1401b9080
 
-// @f4 0x1401b90f0
-// BGSObjectVisibilityManager::CalculateVisibilityCount   bgsobjectvisibilitymanager.cpp:152
-namespace f4m_1401b9100 {
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-
-    Point3() {}
-    Point3(const Point3& source) : x(source.x), y(source.y), z(source.z) {}
-};
-
-struct SegmentQuery
-{
-    Point3 origin;
-    Point3 direction;
-    float lengthSquared;
-
-    SegmentQuery(const Point3& start, const Point3& end)
-        : origin(start)
-    {
-        direction.x = end.x - origin.x;
-        direction.y = end.y - origin.y;
-        direction.z = end.z - origin.z;
-        lengthSquared = (direction.y * direction.y + direction.x * direction.x)
-                      + direction.z * direction.z;
-    }
-};
-
-struct SegmentVisitor
-{
-    const SegmentQuery* query;
-    uint32_t* result;
-    const uint32_t* filter;
-};
-
-struct SegmentTable;
-struct SegmentIndex
-{
-    uint32_t BGSObjectVisibilityManager_CalculateVisibilityCount(const Point3& start, const Point3& end, uint32_t filter);
-};
-
-void BSTScatterTableBase_ForEachImpl_2(SegmentTable* table, const SegmentVisitor& visitor);
-
-uint32_t SegmentIndex::BGSObjectVisibilityManager_CalculateVisibilityCount(const Point3& start, const Point3& end, uint32_t filter)
-{
-    const SegmentQuery query(start, end);
-    uint32_t result = 0;
-    const SegmentVisitor visitor = { &query, &result, &filter };
-    const size_t segmentTableOffset = 0x58;
-    SegmentTable* table = reinterpret_cast<SegmentTable*>(reinterpret_cast<uint8_t*>(this)
-                                                         + segmentTableOffset);
-    BSTScatterTableBase_ForEachImpl_2(table, visitor);
-    return result;
-}
-}   // namespace f4m_1401b9100
-
 // @f4 0x1401b91a0
 // BGSObjectVisibilityManager::ObjectVisibilityData::LoadFrom   bgsobjectvisibilitymanager.cpp:104
 namespace f4m_1401b91b0 {
@@ -651,57 +593,6 @@ int32_t lambda_731d8674(uint32_t formID)
 }
 }   // namespace f4m_1401b9260
 
-// @f4 0x1401b92d0
-// <lambda_66bfe804fe6ad94aaf6eb9165926edb7>::operator()   bgsobjectvisibilitymanager.cpp:158
-namespace f4m_1401b92e0 {
-struct SphereQuery1401b92e0 {
-    uint16_t flags;
-    uint8_t layer;
-    uint8_t mode;
-    float x;
-    float y;
-    float z;
-    float radius;
-};
-
-struct QueryTarget1401b92e0 {
-    char pad[0x40];
-    float x;
-    float y;
-    float z;
-    char pad4c[0x14];
-    float radius;
-};
-
-struct CountingVisitor1401b92e0 {
-    void* context;
-    uint32_t* found;
-    uint32_t* limit;
-
-    int Visit(void* unused, QueryTarget1401b92e0& target);
-};
-
-extern uint8_t CombatMathUtilities_ShapeT_uiShapeType;
-bool CombatMathUtilities_CheckIntersection(void* context, SphereQuery1401b92e0* query);
-bool CombatMathUtilities_CheckIntersection_2(void* context, QueryTarget1401b92e0* target);
-
-// src: reasoned name (counts targets that pass both tests; keeps going while under the limit)
-int CountingVisitor1401b92e0::Visit(void* unused, QueryTarget1401b92e0& target)
-{
-    SphereQuery1401b92e0 query;
-    query.flags = 0;
-    query.layer = CombatMathUtilities_ShapeT_uiShapeType;
-    query.mode = 0;
-    query.x = target.x;
-    query.y = target.y;
-    query.z = target.z;
-    query.radius = target.radius;
-    if (CombatMathUtilities_CheckIntersection(context, &query) && CombatMathUtilities_CheckIntersection_2(context, &target))
-        ++*found;
-    return *found < *limit;
-}
-}   // namespace f4m_1401b92e0
-
 // @f4 0x1401b95c0
 // BSStreamer::BaseT<BSStreamer::ScrapAllocator>::operator>><NiPoint3>   bsbasicstreamer.h:157
 namespace f4m_1401b95d0 {
@@ -734,81 +625,6 @@ Stream_1401b95d0* Stream_1401b95d0::BSStreamer_BaseT_op_shift_right(uint8_t* dst
     return this;
 }
 }   // namespace f4m_1401b95d0
-
-// @f4 0x1401b9740
-// BSTScatterTableBase<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTTuple<CombatMathUtilities::Box,float>,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHa   bstscattertable.h:1505
-namespace f4m_1401b9750 {
-// src: PC_PDB_2019 0x1401b9750
-
-namespace BSContainer
-{
-    enum ForEachResult
-    {
-        kStop = 0,
-        kContinue = 1
-    };
-}
-
-struct QueryTarget1401b92e0
-{
-    float fData[28];
-};
-
-struct CountingVisitor1401b92e0
-{
-    int Visit(void* apUnused, QueryTarget1401b92e0& arTarget);
-};
-
-// src: PC_PDB_2019 (BSTScatterTableEntry of a handle/box pair)
-struct VisibilityBoxEntry
-{
-    unsigned int uiHandle;
-    __declspec(align(16)) float fBoxData[28];
-    VisibilityBoxEntry* pNext;
-};
-
-// src: PC_PDB_2019 (BSTScatterTableBase), the fields ForEachImpl reads
-class VisibilityBoxTable
-{
-public:
-    unsigned int uiPad00;
-    unsigned int uiCapacity;
-    char pad08[0x20 - 0x08];
-    VisibilityBoxEntry* pTable;
-};
-
-static bool IsEmpty(const VisibilityBoxEntry* cur, const VisibilityBoxEntry* end)
-{
-    return cur < end && cur->pNext == 0;
-}
-
-void BSTScatterTableBase_ForEachImpl_2(const VisibilityBoxTable* t, CountingVisitor1401b92e0& aFunctor)
-{
-    VisibilityBoxEntry* end = 0;
-    VisibilityBoxEntry* it = 0;
-    VisibilityBoxEntry* pEnd = 0;
-    if (t->pTable) {
-        it = t->pTable;
-        pEnd = t->pTable + t->uiCapacity;
-        while (IsEmpty(it, pEnd))
-            ++it;
-    }
-    if (t->pTable)
-        end = t->pTable + t->uiCapacity;
-
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
-    while (it != end) {
-        if (eResult != BSContainer::kContinue)
-            break;
-        char cUnused;
-        eResult = static_cast<BSContainer::ForEachResult>(
-            aFunctor.Visit(&cUnused, *reinterpret_cast<QueryTarget1401b92e0*>(&it->fBoxData)));
-        do {
-            ++it;
-        } while (it < pEnd && !it->pNext);
-    }
-}
-}   // namespace f4m_1401b9750
 
 // @f4 0x1401b9800
 // BSTScatterTableBase<BSTScatterTableTraits<unsigned int,BGSObjectVisibilityManager::ObjectVisibilityData,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<unsigned int>,BSTScatterTableHe   bstscattertable.h:1505

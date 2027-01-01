@@ -1620,25 +1620,6 @@ struct hkArray_1419f56d0 {
 template struct hkArray_1419f56d0<Elem_1419f56d0>;
 }   // namespace f4m_1419f56d0
 
-// @f4 0x1419f5830
-// hkgpIndexedMesh::EdgeBarrier::operator delete   hkgpindexedmesh.h:122
-namespace f4m_1419f5840 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-void hkgpIndexedMesh_EdgeBarrier_op_delete(int64_t argument1)
-{
-  int64_t value1;
-
-  if (argument1 != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return;
-}
-}   // namespace f4m_1419f5840
-
 // @f4 0x1419f5870
 // hkgpCgoInternal::ICollapse::operator delete   hkgpcgointernals.h:133
 namespace f4m_1419f5880 {
@@ -1690,27 +1671,6 @@ void hkgpCgoInternal_ICollapse_op_delete(void* p)
 }
 }   // namespace f4m_1419f5880
 
-// @f4 0x1419f5c00
-// hkgpIndexedMesh::EdgeBarrier::`scalar deleting destructor'
-namespace f4m_1419f5c10 {
-typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
-extern uint8_t DAT_142df14a8[];
-extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
-
-uint64_t * hkgpIndexedMesh_EdgeBarrier_scalar_deleting_destructor(uint64_t *argument1,uint64_t argument2)
-{
-  int64_t value1;
-
-  *argument1 = reinterpret_cast<uint64_t>(DAT_142df14a8);
-  if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(8));
-  }
-  return argument1;
-}
-}   // namespace f4m_1419f5c10
-
 // @f4 0x1419f5c40
 // hkgpCgoInternal::ICollapse::`scalar deleting destructor'
 namespace f4m_1419f5c50 {
@@ -1753,33 +1713,6 @@ int32_t hkSortedTree_insert(int64_t *a1,int64_t *a2)
   return i1;
 }
 }   // namespace f4m_1419f65c0
-
-// @f4 0x1419f6710
-// hkgpIndexedMesh::EdgeBarrier::isBlocked   hkgpindexedmesh.h:125
-namespace f4m_1419f6720 {
-// src: PC_PDB_2019 0x1419f6720 - only the declarations this function needs.
-namespace hkgpIndexedMeshDefinitions {
-
-struct Edge {
-    uint64_t data[2];  // size 0x10
-};
-
-} // namespace hkgpIndexedMeshDefinitions
-
-namespace hkgpIndexedMesh {
-
-// src: PC_PDB_2019 0x1419f6720 - barrier interface, virtual function slot 1.
-struct EdgeBarrier {
-    virtual bool isBlocked(hkgpIndexedMeshDefinitions::Edge e) const;
-};
-
-} // namespace hkgpIndexedMesh
-
-bool hkgpIndexedMesh::EdgeBarrier::isBlocked(hkgpIndexedMeshDefinitions::Edge e) const // src: PC_PDB_2019 0x1419f6720
-{
-    return false;
-}
-}   // namespace f4m_1419f6720
 
 // @f4 0x1419f6800
 // hkSortedTree<hkgpCgoInternal::EdgeInfo *,hkgpCgoInternal::EdgeInfo,int,16>::remove   hksortedtree.inl:98
@@ -2335,23 +2268,3 @@ __forceinline bool			hkSortedTree<T,COMP,INDEX,GROWTH>::checkIntegrity() const
 namespace hkgpCgoInternal { struct EdgeInfo { unsigned long long x; }; }
 void (hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::* g_rm)(int) = &hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::removeNode;
 }   // namespace f4m_1419f6930
-
-// @f4 0x1419f6ae0
-// hkgpCgoInternal::ICollapse::removeVertex   hkgpcgointernals.h:138
-namespace f4m_1419f6af0 {
-namespace hkgpIndexedMeshDefinitions {
-struct Vertex;
-}
-
-namespace hkgpCgoInternal {
-
-class ICollapse {
-public:
-    virtual void removeVertex(hkgpIndexedMeshDefinitions::Vertex* vertex);
-};
-
-} // namespace hkgpCgoInternal
-
-// src: PC_PDB_2019 0x1419f6af0
-void hkgpCgoInternal::ICollapse::removeVertex(hkgpIndexedMeshDefinitions::Vertex* vertex) {}
-}   // namespace f4m_1419f6af0

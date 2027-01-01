@@ -3,6 +3,7 @@
 class __declspec(dllexport) hclBufferDefinition;
 struct __declspec(dllexport) hclBufferLayout;
 
+#include <new>
 #include "havok/cloth/cloth/buffer/hclbufferdefinition.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/cloth/cloth/buffer/hclbufferdefinition.h"
@@ -13,3 +14,9 @@ struct __declspec(dllexport) hclBufferLayout;
 template hkEnum<hclBufferLayout::SlotFlags, unsigned char>::hkEnum();
 template hkEnum<hclBufferLayout::TriangleFormat, unsigned char>::hkEnum();
 template hkEnum<hclRuntimeConversionInfo::VectorConversion, unsigned char>::hkEnum();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hclBufferLayout::BufferElement(); }
+void EmitCall2(void *p) { ::new (p) hclBufferLayout::Slot(); }
+#pragma inline_depth()

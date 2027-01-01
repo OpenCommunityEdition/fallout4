@@ -1,6 +1,9 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkbWorld.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 struct __declspec(dllexport) hkJob;
+class __declspec(dllexport) hkbBehaviorJob;
+class __declspec(dllexport) hkbGenerateBehaviorGraphJob;
+class __declspec(dllexport) hkbUpdateCharacterJob;
 class __declspec(dllexport) hkbAttachmentFixupSceneModifier;
 class __declspec(dllexport) hkbAttachmentManager;
 class __declspec(dllexport) hkbAttachmentSceneModifier;
@@ -32,6 +35,7 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/common/base/container/pointermap/hkpointermap.h"
 #include "havok/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/common/base/math/functions/hkmathfuncs.h"
+#include "havok/common/base/math/qstransform/hkqstransformf.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
 #include "havok/common/base/memory/router/hkmemoryrouter.h"
 #include "havok/common/base/thread/jobqueue/hkjobqueue.h"
@@ -42,11 +46,13 @@ class __declspec(dllexport) hkbBehaviorGraph;
 #include "havok/source/behavior/behavior/context/hkbcontext.h"
 #include "havok/source/behavior/behavior/generator/clip/hkbunloadedanimationlistener.h"
 #include "havok/source/behavior/behavior/generator/hkbgeneratoroutput.h"
+#include "havok/source/behavior/behavior/multithreaded/hkbbehaviorjob.h"
 #include "havok/source/behavior/behavior/world/hkbworld.h"
 #include "havok/source/behavior/utilities/physics/interface/hkbphysicsinterface.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/localarray/hklocalarray.h"
 #include "havok/source/common/base/container/pointermap/hkpointermap.h"
+#include "havok/source/common/base/debugutil/determinismutil/hkcheckdeterminismutil.h"
 #include "havok/source/common/base/thread/jobqueue/hkjobqueue.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkrefptr.h"
@@ -66,6 +72,7 @@ template unsigned __int64 hkPointerMap<hkbCharacter const *, int, hkContainerHea
 template unsigned __int64 hkPointerMap<hkbCharacter const *, hkbEventQueue *, hkContainerHeapAllocator>::StoreCast<hkbEventQueue *>(hkbEventQueue *);
 template unsigned __int64 hkPointerMap<hkbCharacter const *, int, hkContainerHeapAllocator>::StoreCast<hkbCharacter const *>(hkbCharacter const *);
 template unsigned __int64 hkPointerMap<hkbCharacter const *, hkbEventQueue *, hkContainerHeapAllocator>::StoreCast<hkbCharacter const *>(hkbCharacter const *);
+template void hkCheckDeterminismUtil::checkMt<hkQsTransformf>(int, hkQsTransformf const &);
 template void hkArrayUtil::constructWithCopy<hkbSceneCharacters::SceneCharacterInfo *>(hkbSceneCharacters::SceneCharacterInfo **, int, hkbSceneCharacters::SceneCharacterInfo *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkbWorldListener *>(hkbWorldListener **, int, hkbWorldListener *const &, hkTrait::TraitBool<1>);
 template void hkArrayUtil::constructWithCopy<hkRefPtr<hkbSceneModifier>>(hkRefPtr<hkbSceneModifier> *, int, hkRefPtr<hkbSceneModifier> const &, hkTrait::TraitBool<0>);

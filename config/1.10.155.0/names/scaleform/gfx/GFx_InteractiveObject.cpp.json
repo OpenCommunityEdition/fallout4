@@ -25,7 +25,6 @@
 "?GFx_InteractiveObject_GetCursorType@f4m_142204570@@YAIQEBUInteractiveObject@GFx@Scaleform@1@@Z": "?GetCursorType@InteractiveObject@GFx@Scaleform@@UEBAIXZ",
 "?GFx_InteractiveObject_GetFocusGroupMask_2@f4m_142204750@@YAGPEAUMaskNode_142204750@1@@Z": "?GetFocusGroupMask@InteractiveObject@GFx@Scaleform@@QEAAGXZ",
 "?GFx_InteractiveObject_IsFocusAllowed@f4m_142204750@@YA_NPEAUMaskNode_142204750@1@PEAEI@Z": "?IsFocusAllowed@InteractiveObject@GFx@Scaleform@@UEBA_NPEAVMovieImpl@23@I@Z",
-"?GFx_InteractiveObject_IsFocusRectEnabled@InteractiveObject1422047f0@f4m_1422047f0@@QEBA_NXZ": "?IsFocusRectEnabled@InteractiveObject@GFx@Scaleform@@UEBA_NXZ",
 "?GFx_InteractiveObject_IsInPlayList@InteractiveObject@GFx@Scaleform@f4m_142203f40@@QEBA_NXZ": "?IsInPlayList@InteractiveObject@GFx@Scaleform@@QEBA_NXZ",
 "?GFx_InteractiveObject_IsTabable@f4m_1422048b0@@YA_NPEBUInteractiveObject@GFx@Scaleform@1@@Z": "?IsTabable@InteractiveObject@GFx@Scaleform@@UEBA_NXZ",
 "?GFx_InteractiveObject_IsValidOptAdvListMember@f4m_1422048f0@@YA_NPEAUSource_1422048f0@1@PEAUTarget_1422048f0@1@@Z": "?IsValidOptAdvListMember@InteractiveObject@GFx@Scaleform@@QEBA_NPEAVMovieImpl@23@@Z",

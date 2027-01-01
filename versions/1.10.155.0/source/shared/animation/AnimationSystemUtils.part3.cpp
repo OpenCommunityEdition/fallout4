@@ -100,58 +100,6 @@ bool GetTimesForClipDataFromEvent(const BSScrapArray<UtilsClipData> &arClipData,
 } // namespace AnimationSystemUtils
 }   // namespace f4m_1407fff40
 
-// @f4 0x140800130
-// AnimationSystemUtils::GetAnimationEndTime   animationsystemutils.cpp:457
-namespace f4m_140800140 {
-// Scrap-heap allocator block of a BSScrapArray.  src: PC_PDB_2019 (BSScrapArrayAllocator)
-class BSScrapArrayAllocator {
-public:
-    void* pScrapHeap;
-    void* pData;
-    uint32_t uiCapacity;
-};
-
-// src: PC_PDB_2019 (BSScrapArray<T> : BSTArray<T, BSScrapArrayAllocator>)
-template <class T>
-class BSScrapArray {
-public:
-    BSScrapArrayAllocator kAllocator;
-    uint32_t uiSize;
-
-    uint32_t size() const { return uiSize; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(kAllocator.pData)[i]; }
-};
-
-namespace AnimationSystemUtils {
-
-// One clip being played.  src: PC_PDB_2019 (AnimationSystemUtils::UtilsClipData)
-struct UtilsClipData {
-    const float* pStartTime;
-    const float* pEndTime;
-    float fPlaybackSpeed;
-    const void* pUserData;  // not read here; keeps the 32-byte stride
-};
-
-// src: PC_PDB_2019 0x140800140
-float GetAnimationEndTime(const BSScrapArray<UtilsClipData>& arClipData) {
-    float fEndTime = 0.0f;
-    for (uint32_t i = 0; i < arClipData.size(); ++i) {
-        if (arClipData[i].pEndTime && arClipData[i].pStartTime) {
-            float fTime = arClipData[i].pEndTime[12] - arClipData[i].pStartTime[3];
-            if (fabsf(arClipData[i].fPlaybackSpeed) > FLT_EPSILON) {
-                fTime /= fabsf(arClipData[i].fPlaybackSpeed);
-            }
-            if (fEndTime <= fTime) {
-                fEndTime = fTime;
-            }
-        }
-    }
-    return fEndTime;
-}
-
-}
-}   // namespace f4m_140800140
-
 // @f4 0x1408002d0
 // AnimationSystemUtils::GetAnimationMaxDuration   animationsystemutils.cpp:474
 namespace f4m_1408002e0 {

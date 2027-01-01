@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
 class __declspec(dllexport) BSPrecisionTimer;
+class __declspec(dllexport) BasicOverlay;
 #endif
 
 #ifdef BETAVERSION
@@ -17,9 +18,15 @@ class __declspec(dllexport) BSPrecisionTimer;
 #include "bsmenu/bsguioverlay.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bssystem/bstsmartpointer.h"
-#include "game/debug/overlay/basicoverlay.h"
 #include "shared/formcomponents/tesform.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
 template char *&& std::_Move<char *&>(char *&);
@@ -60,6 +67,9 @@ template void FixedLengthMemoryManagementPol<char, 520>::Deallocate(char *&);
 template BSGUIOverlay * BSTSmartPointer<BSGUIOverlay, ::BSTSmartPointerIntrusiveRefCount>::GetPtr() const;
 template void BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::Init();
 template unsigned __int64 BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::QMaxLength() const;
+#ifndef BETAVERSION
+template struct Emit<const BSTPoint2<unsigned int, BSTPointDefaultOps<unsigned int> > & (BasicOverlay::*)() const, &BasicOverlay::QSize>;
+#endif
 template char const * BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::QString() const;
 template int BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::SPrintF(char const *, ...);
 template bool BSStringT<char, 520, ::FixedLengthMemoryManagementPol>::Set(char const *, unsigned __int64);

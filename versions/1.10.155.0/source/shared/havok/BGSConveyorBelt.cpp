@@ -14,6 +14,12 @@ namespace BGSConveyorBelt {
 ConveyorBelt::ConveyorBelt(const BSFixedString &arTarget, const hkVector4f &arLinVelLS, bool aOn, bool aReverse) : Target(arTarget),
                            LinVelLS(arLinVelLS), On(aOn), Reverse(aReverse) {}
 
+#ifdef BETAVERSION
+const BSFixedString &ConveyorBelt::QTarget() const {
+    return Target;
+}
+#endif
+
 const hkVector4f &ConveyorBelt::QLinVelLS() const {
     return LinVelLS;
 }

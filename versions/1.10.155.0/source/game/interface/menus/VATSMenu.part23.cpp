@@ -865,86 +865,6 @@ uint8_t VATSMenuPrivate_ProcessPotentialTargets()
 }
 }   // namespace f4m_140bd52a0
 
-// @f4 0x140bd5620
-// VATSMenuPrivate::CanShowMenu   vatsmenu.cpp:495
-namespace f4m_140bd5630 {
-class ActorState
-{
-public:
-    virtual ~ActorState();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual int GetSitSleepState() const;
-
-    bool IsSwimming() const
-    {
-        return DoGetMoveModeBits(0x400);
-    }
-
-protected:
-    bool DoGetMoveModeBits(unsigned short ausBits) const;
-};
-
-class Actor
-{
-public:
-    unsigned char pad0[0x128];
-    ActorState state;
-
-    bool IsOnMount() const;
-};
-
-class BSInputEnableManager
-{
-public:
-    bool UserEventEnabled(unsigned int auiMask) const;
-    bool OtherEventEnabled(unsigned int auiMask) const;
-};
-
-template <class T>
-struct NiPointer
-{
-    T* m_pObject;
-    T* operator->() const { return m_pObject; }
-    operator T*() const { return m_pObject; }
-};
-
-extern NiPointer<Actor> pPlayer_f;
-extern BSInputEnableManager* DAT_1458d0780;
-
-namespace VATSMenuPrivate
-{
-// src: PC_PDB_2019 0x140bd5630
-bool CanShowMenu()
-{
-    return pPlayer_f &&
-        pPlayer_f->state.GetSitSleepState() == 0 &&
-        !pPlayer_f->IsOnMount() &&
-        !pPlayer_f->state.IsSwimming() &&
-        DAT_1458d0780->UserEventEnabled(0x800) &&
-        DAT_1458d0780->OtherEventEnabled(0x10);
-}
-}
-}   // namespace f4m_140bd5630
-
 // @f4 0x140bd56c0
 // <lambda_518534b998ce1e85f4f66caf8692cad4>::operator()   vatsmenu.cpp:517
 namespace f4m_140bd56d0 {
@@ -1763,81 +1683,6 @@ void VATSMenuPrivate::VatsMenuObj::Update(float afTimeDelta)
 }
 }   // namespace f4m_140bd6ce0
 
-// @f4 0x140bd6df0
-// VATSMenuPrivate::VatsMenuObj::HandleMessage   vatsmenu.cpp:3100
-namespace f4m_140bd6e00 {
-// Scaleform key event: type 5 is a key press, keyCode follows the Windows arrow-key codes.
-struct KeyEvent {
-    int type;
-    int unk04;
-    int keyCode;
-};
-
-struct UIMessageData {
-    const void* const* vtable;
-    uint64_t unk08;
-    uint64_t unk10;
-    KeyEvent* scaleformEvent;
-};
-
-class UIMessage {
-public:
-    virtual ~UIMessage();
-    virtual UIMessageData* QData();
-    virtual const UIMessageData* QDataConst();
-
-    uint64_t menu;
-    int type;
-};
-
-extern float DAT_1436db8d0;
-extern float DAT_1436db8e8;
-extern float DAT_1458df584;
-extern float DAT_1458df588;
-
-struct SelectionMenu {
-    int VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(int forward);
-    void VATSMenuPrivate_VatsMenuObj_SelectPart(int index);
-    void VATSMenuPrivate_VatsMenuObj_SetMenuState(int mode);
-    void VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message);
-
-    int GetState() const { return *reinterpret_cast<const int*>(reinterpret_cast<const uint8_t*>(this) + 0x1238); }
-};
-
-// Moves the selection when an arrow key press arrives while the menu is in state 3 or 4.
-void SelectionMenu::VATSMenuPrivate_VatsMenuObj_HandleMessage(UIMessage* message)
-{
-    if (message->QDataConst() && message->type == 5) {
-        const UIMessageData* data = message->QDataConst();
-        if (GetState() == 3 || GetState() == 4) {
-            KeyEvent* key = data->scaleformEvent;
-            if (key && key->type == 5) {
-                int forward;
-                switch (key->keyCode) {
-                case 0x25:
-                case 0x28:
-                    forward = 1;
-                    break;
-                case 0x26:
-                case 0x27:
-                    forward = 0;
-                    break;
-                default:
-                    return;
-                }
-                int index = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(forward);
-                if (index != -1) {
-                    VATSMenuPrivate_VatsMenuObj_SelectPart(index);
-                    VATSMenuPrivate_VatsMenuObj_SetMenuState(3);
-                    DAT_1458df584 = DAT_1436db8d0;
-                    DAT_1458df588 = DAT_1436db8e8;
-                }
-            }
-        }
-    }
-}
-}   // namespace f4m_140bd6e00
-
 // @f4 0x140bd9660
 // VATSMenuPrivate::VatsMenuObj::StartPlayback   vatsmenu.cpp:2678
 namespace f4m_140bd9670 {
@@ -1891,30 +1736,6 @@ void VATSMenuPrivate_VatsMenuObj_StartPlayback(Object* __restrict a1)
     }
 }
 }   // namespace f4m_140bd9670
-
-// @f4 0x140bd96d0
-// VATSMenuPrivate::VatsMenuObj::CycleBodyPart   vatsmenu.cpp:2697
-namespace f4m_140bd96e0 {
-extern "C" int VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(void* self, int flag);
-extern "C" void VATSMenuPrivate_VatsMenuObj_SelectPart(void* self, int index);
-extern "C" void VATSMenuPrivate_VatsMenuObj_SetMenuState(void* self, int mode);
-extern "C" float DAT_1436db8d0;
-extern "C" float DAT_1436db8e8;
-extern "C" float DAT_1458df584;
-extern "C" float DAT_1458df588;
-
-extern "C" void VATSMenuPrivate_VatsMenuObj_CycleBodyPart(void* self, uint8_t flag)
-{
-    int index = VATSMenuPrivate_VatsMenuObj_FindNewPartSelection(self, flag == 0 ? 1 : 0);
-    if (index == -1) {
-        return;
-    }
-    VATSMenuPrivate_VatsMenuObj_SelectPart(self, index);
-    VATSMenuPrivate_VatsMenuObj_SetMenuState(self, 3);
-    DAT_1458df584 = DAT_1436db8d0;
-    DAT_1458df588 = DAT_1436db8e8;
-}
-}   // namespace f4m_140bd96e0
 
 // @f4 0x140bd9730
 // VATSMenuPrivate::VatsMenuObj::CycleTarget   vatsmenu.cpp:2687
@@ -2442,24 +2263,6 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, Object* apArg2)
     return true;
 }
 }   // namespace f4m_140bd9b60
-
-// @f4 0x140bd9f40
-// VATSMenuPrivate::VatsMenuObj::HandleEvent   vatsmenu.cpp:3341
-namespace f4m_140bd9f50 {
-void VATSMenuPrivate_VatsMenuObj_MousePickLimb(char*);
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_VatsMenuObj_HandleEvent(char* arg0, char* arg1)
-{
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x1188));
-    if (value1 != 5) {
-        VATSMenuPrivate_VatsMenuObj_MousePickLimb((arg0 - 0xB0));
-        *reinterpret_cast<uint32_t*>((arg1 + 0x24)) = 2;
-        return;
-    }
-    *reinterpret_cast<uint32_t*>((arg1 + 0x24)) = 2;
-}
-}   // namespace f4m_140bd9f50
 
 // @f4 0x140bda0c0
 // VATSMenuPrivate::VatsMenuObj::AppendShaderFXInfos   vatsmenu.cpp:1335
@@ -4679,48 +4482,6 @@ uint32_t BSTArray_Add_9(Object_140be0440* array, uint32_t action, float value, R
     return index;
 }
 }   // namespace f4m_140be0440
-
-// @f4 0x140be0560
-// BSGFxDisplayObject::AddChild<BSTSmallArray<std::unique_ptr<VATSMenuPrivate::VatsMenuObj::FXPartInfo,std::default_delete<VATSMenuPrivate::VatsMenuObj::FXPartInfo> >,16>,VATSMenuPrivate::VatsMenuObj::FX   bsgfxdisplayobject.h:72
-namespace f4m_140be0570 {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, bool aligned, uint32_t extra);
-extern "C" void* VatsMenuObj_FXPartInfo_ctor(void* memory, void* first, void* third);
-extern "C" void BSTArray_Add_10(void* list, void* item);
-
-extern "C" uint32_t DAT_1438cce00;
-extern "C" char DAT_1438cc980[];
-
-// The list the item is added to: a flag word, an inline/heap union at +8 and a count at +0x88.
-// src: reasoned name
-struct ItemList {
-    uint32_t flags;   // +0x00
-    char pad4[4];
-    void* data;       // +0x08 (or the inline first element)
-    char pad10[0x78];
-    uint32_t count;   // +0x88
-};
-
-// Creates the item and registers it, returning the most recently added element.
-// src: reasoned name
-void* AddItem(void* first, ItemList* list, void* third)
-{
-    if (DAT_1438cce00 != 2)
-        MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-    void* memory = MemoryManager_Allocate(DAT_1438cc980, 0x218, false, 0);
-    if (memory != NULL)
-        memory = VatsMenuObj_FXPartInfo_ctor(memory, first, third);
-    BSTArray_Add_10(list, memory);
-
-    void** data;
-    if ((list->flags & 0x80000000u) != 0)
-        data = reinterpret_cast<void**>(reinterpret_cast<char*>(list) + 8);
-    else
-        data = *reinterpret_cast<void***>(reinterpret_cast<char*>(list) + 8);
-    uint32_t index = list->count - 1;
-    return data[index];
-}
-}   // namespace f4m_140be0570
 
 // @f4 0x140be07f0
 // ArrayPartitionRecursive<unsigned int,<lambda_3cc52c5bc63062d21b6b33555d838b96>,BSScrapArrayAllocator>   bstarrayalg.inl:49
@@ -7063,24 +6824,6 @@ void* ScalarDeletingDestructor(VATSMenuPrivate::VatsMenuObj* object, unsigned in
 }
 }   // namespace f4m_140be5750
 
-// @f4 0x140be5d40
-// BSWrap   bscoremath.inl:80
-namespace f4m_140be5d50 {
-void BSWrap_f(uint64_t arg1, uint32_t arg2, uint32_t arg3)
-{
-    if (!(static_cast<int32_t>(arg2) >= static_cast<int32_t>(arg3))) {
-        const uint32_t value111 = *reinterpret_cast<const uint32_t*>(arg1);
-        if (!(static_cast<int32_t>(value111) >= static_cast<int32_t>(arg2))) {
-            *reinterpret_cast<uint32_t*>(arg1) = ((arg3 - static_cast<uint32_t>((static_cast<int32_t>(((arg2 - value111) - 1)) % static_cast<int32_t>((arg3 - arg2))))) - 1);
-        } else {
-            if (!(static_cast<int32_t>(value111) < static_cast<int32_t>(arg3))) {
-                *reinterpret_cast<uint32_t*>(arg1) = (static_cast<uint32_t>((static_cast<int32_t>((value111 - arg2)) % static_cast<int32_t>((arg3 - arg2)))) + arg2);
-            }
-        }
-    }
-}
-}   // namespace f4m_140be5d50
-
 // @f4 0x140be61b0
 // BSTArray<VATSMenuPrivate::PartInfo,BSTSmallArrayHeapAllocator<896> >::Clear   bstarray.inl:1188
 namespace f4m_140be61c0 {
@@ -7257,31 +7000,6 @@ void BSTArray<VATSMenuPrivate::PartInfo, BSTSmallArrayHeapAllocator<896>>::Destr
         item[i].~PartInfo();
 }
 }   // namespace f4m_140be6700
-
-// @f4 0x140be6aa0
-// VATSMenuPrivate::PartInfo::IssueOcclusionQueries   vatsmenu.cpp:748
-namespace f4m_140be6ab0 {
-void VatsEffectTarget_CreateOcclusionQueries(char*);
-void TaskQueueInterface_QueueVATSOcclusionQuery(char*, char*);
-void VATSMenuPrivate_PartInfo_IssueRaycast(char*);
-extern char* TaskQueueInterface_pInstance;
-
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-void VATSMenuPrivate_PartInfo_IssueOcclusionQueries(char* arg0)
-{
-    char* value1 = *reinterpret_cast<char**>((arg0 + 0x10));
-    char* value2 = *reinterpret_cast<char**>((value1 + 0x88));
-    if (value2 == 0) {
-        char* value3 = *reinterpret_cast<char**>((value1 + 0x90));
-        if (value3 == 0) {
-            VatsEffectTarget_CreateOcclusionQueries(value1);
-            char* value5 = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueVATSOcclusionQuery(value5, (arg0 + 0x10));
-        }
-    }
-    VATSMenuPrivate_PartInfo_IssueRaycast(arg0);
-}
-}   // namespace f4m_140be6ab0
 
 // @f4 0x140be6af0
 // VATSMenuPrivate::PartInfo::IssueRaycast   vatsmenu.cpp:721

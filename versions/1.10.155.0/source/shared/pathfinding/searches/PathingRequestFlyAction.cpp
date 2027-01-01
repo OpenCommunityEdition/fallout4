@@ -1,3 +1,4 @@
+#include "bscore/bscrc32.h"
 #include "bsmain/bspointerhandle.h"
 #include "bspathfinding/bspathingrequest.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
@@ -26,4 +27,11 @@ void PathingRequestFlyAction::CopyTo(BSPathingRequest *apDest) const {
     static_cast<PathingRequestFlyAction *>(apDest)->bDisableCollisionChecks = bDisableCollisionChecks;
     static_cast<PathingRequestFlyAction *>(apDest)->uiTargetCollisionGroup = uiTargetCollisionGroup;
     PathingRequestFly::CopyTo(apDest);
+}
+
+unsigned int PathingRequestFlyAction::GetClassType() {
+    static unsigned int icrc = 0;
+    if (!icrc)
+        BSCRC32::GenerateCRC(icrc, "PathingRequestFlyAction", BSCRC32::FORCE_CASE_NONE, 0);
+    return icrc;
 }

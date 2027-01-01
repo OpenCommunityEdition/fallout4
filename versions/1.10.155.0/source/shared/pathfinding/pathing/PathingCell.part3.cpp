@@ -6,38 +6,6 @@
 #include <stdlib.h>
 #include <cstdint>
 
-// @f4 0x1407761a0
-// PathingCell::GetClassType   pathingcell.cpp:50
-namespace f4m_1407761b0 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingCell_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingCell", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_1407761b0
-
-// @f4 0x1407761e0
-// PathingCell::GetType   pathingcell.cpp:60
-namespace f4m_1407761f0 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingCell_GetType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingCell", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_1407761f0
-
 // @f4 0x140776220
 // PathingCell::Write   pathingcell.cpp:151
 namespace f4m_140776230 {
@@ -154,33 +122,6 @@ void PathingCell_Read(PathingCellIDs* ids, PathingCellStream* stream)
     }
 }
 }   // namespace f4m_140776280
-
-// @f4 0x1407763a0
-// PathingCell::FixupNumericID   pathingcell.cpp:198
-namespace f4m_1407763b0 {
-struct Cls_1407763b0 {
-    uint8_t unk00[0x10];
-    uint32_t field10;
-    uint32_t field14;
-};
-
-extern "C" void PathingCell_FixupNumericID(Cls_1407763b0* self, void* obj)
-{
-    uint32_t value = self->field10;
-    if (value != 0) {
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(obj, &value);
-        self->field10 = value;
-    } else {
-        value = self->field14;
-        void** vtable = *reinterpret_cast<void***>(obj);
-        typedef void (*Fn)(void*, uint32_t*);
-        reinterpret_cast<Fn>(vtable[1])(obj, &value);
-        self->field14 = value;
-    }
-}
-}   // namespace f4m_1407763b0
 
 // @f4 0x140776400
 // PathingCell::GetParentSpace   pathingcell.cpp:219
@@ -370,79 +311,6 @@ TESObjectCELL* PathingCell::GetCell() const
     return FormCast<TESObjectCELL>(DAT_1458cd038->GetFormByNumericID(Info.uiCellID), 0x3f);
 }
 }   // namespace f4m_140776520
-
-// @f4 0x140776590
-// PathingCell::IsEqual   pathingcell.cpp:68
-namespace f4m_1407765a0 {
-extern uint32_t icrc;
-void BSCRC32_GenerateCRC(uint32_t* typeId, const char* name, uint32_t a, uint32_t b);
-
-struct PathingCellHandle;
-
-class PathingCell {
-public:
-    virtual void cellSlot0() = 0;
-    virtual uint32_t GetType() const = 0;
-
-    int unk08;
-    int unk0C;
-    int gridX;
-    int gridY;
-
-    bool operator==(const PathingCellHandle& other) const;
-};
-
-struct PathingCellHandle {
-    PathingCell* cell;
-};
-
-// src: RTTI (slot 5 of ??_7PathingCell@@6B@); equality of two pathing cells.
-bool PathingCell::operator==(const PathingCellHandle& other) const {
-    PathingCell* p = other.cell;
-    if (p != this) {
-        if (p) {
-            uint32_t type = icrc;
-            if (!type) {
-                BSCRC32_GenerateCRC(&icrc, "PathingCell", 0, 0);
-                type = icrc;
-            }
-            if (p->GetType() != type || other.cell->gridX != gridX || other.cell->gridY != gridY)
-                return false;
-        } else {
-            return false;
-        }
-    }
-    return true;
-}
-}   // namespace f4m_1407765a0
-
-// @f4 0x140776720
-// PathingCell::QAttached   pathingcell.cpp:111
-namespace f4m_140776730 {
-struct Result0;
-
-struct Result0
-{
-	char pad00[0x44];
-	unsigned char u44;
-};
-
-Result0* PathingCell_GetCell();
-
-unsigned char PathingCell_QAttached()
-{
-	Result0* r0 = PathingCell_GetCell();
-	Result0* v0 = r0;
-	if (v0)
-	{
-	if (v0->u44 == 8)
-	{
-	return 1;
-	}
-	}
-	return 0;
-}
-}   // namespace f4m_140776730
 
 // @f4 0x140776750
 // PathingCell::QLoaded   pathingcell.cpp:122

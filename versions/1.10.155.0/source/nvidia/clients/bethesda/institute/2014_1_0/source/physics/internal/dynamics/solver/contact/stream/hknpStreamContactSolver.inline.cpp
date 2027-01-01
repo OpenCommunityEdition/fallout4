@@ -17,13 +17,14 @@ namespace hkBlockStreamBase { class __declspec(dllexport) Writer; }
 struct __declspec(dllexport) hknpContactPointSolverProperties;
 struct __declspec(dllexport) hknpManifoldCollisionCache;
 class __declspec(dllexport) hkp1Lin2AngJacobian;
+class __declspec(dllexport) hknpSpaceSplitter;
 struct __declspec(dllexport) hknpSolverInfo;
 struct __declspec(dllexport) hknpSolverStep;
 class __declspec(dllexport) hknpModifierManager;
-class __declspec(dllexport) hknpSpaceSplitter;
 class __declspec(dllexport) hkHalf;
 class __declspec(dllexport) hkVector4f;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/blockstream/hkblockstream.h"
@@ -157,3 +158,8 @@ template unsigned int hkHandle<unsigned int, 2147483647, hknpSolverIdDiscriminan
 
 template float * hkAddByteOffset<float>(float *, __int64);
 template void hkVector4f::store<4>(float *) const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hknpCsContactJacWriter::SolveStateInfo(); }
+#pragma inline_depth()

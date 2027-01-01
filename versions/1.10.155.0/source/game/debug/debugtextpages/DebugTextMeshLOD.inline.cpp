@@ -3,7 +3,9 @@
 #ifdef BETAVERSION
 class __declspec(dllexport) BSMultiIndexTriShape;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BSPSysLODModifier;
 class __declspec(dllexport) NiParticleSystem;
+class __declspec(dllexport) BSLODMultiIndexTriShape;
 #endif
 
 #ifdef BETAVERSION
@@ -20,7 +22,14 @@ class __declspec(dllexport) NiParticleSystem;
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsfadenode.h"
+#include "bsshader/bslodmultiindextrishape.h"
 #include "bsshader/bsmultiindextrishape.h"
+#include "bsshader/bspsyslodmodifier.h"
+#include "gamebryo/corelibs/nimain/niavobject.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
+#include "gamebryo/gamebryoenums.h"
 #endif
 
+#ifdef BETAVERSION
+// template BSVisit::BSVisitControl BSVisit::TraverseScenegraphGeometries<DoPrintMeshLODGeom>(NiAVObject *, DoPrintMeshLODGeom &);
+#endif

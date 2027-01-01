@@ -7,4 +7,5 @@
 #include "havok/source/physics/physics/collide/narrowphase/detector/convexconvex/hknpconvexconvexcollisioncache.h"
 
 __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
+template hknpSoftContactModifier::SoftContactProperties * hknpManifoldCollisionCache::accessProperty<hknpSoftContactModifier::SoftContactProperties>(hknpManifoldCollisionCache::PropertyKey) const;
 template hknpSoftContactModifier::SoftContactProperties * hknpManifoldCollisionCache::allocateProperty<hknpSoftContactModifier::SoftContactProperties>(hknpManifoldCollisionCache::PropertyKey, unsigned int);

@@ -74,64 +74,6 @@ hkClass* hkPlatformObjectWriter::Cache::get( const hkClass* klass, const hkStruc
 }
 }   // namespace f4m_141934f30
 
-// @f4 0x141935130
-// hkPlatformObjectWriter::~hkPlatformObjectWriter   hkplatformobjectwriter.cpp:66
-namespace f4m_141935140 {
-struct Object;
-
-struct Object
-{
-    void* m0; // +0x0
-    uint8_t pad8[0x8];
-    void* m10; // +0x10
-    void* m18; // +0x18
-};
-
-
-extern unsigned char DAT_142c4a7c0[];
-extern unsigned char DAT_142dd7568[];
-
-struct HkReferencedObject
-{
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    unsigned int m8; // +0x8
-};
-
-static inline void HkRemoveReference(void* p)
-{
-    HkReferencedObject* o = (HkReferencedObject*)p;
-    if (((o->m8 >> 16) & 0xffff) != 0)
-    {
-        long* word = (long*)&o->m8;
-        long oldVal, newVal;
-        do
-        {
-            oldVal = *word;
-            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
-        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
-        if ((newVal & 0xffff) == 0)
-        {
-            o->vf3();
-        }
-    }
-}
-
-void* hkPlatformObjectWriter_dtor(Object* apArg1)
-{
-    apArg1->m0 = DAT_142dd7568;
-    HkRemoveReference(apArg1->m10);
-    if (apArg1->m18 != 0)
-    {
-        HkRemoveReference(apArg1->m18);
-    }
-    apArg1->m0 = DAT_142c4a7c0;
-    return DAT_142c4a7c0;
-}
-}   // namespace f4m_141935140
-
 // @f4 0x141935470
 // hkPlatformObjectWriter::Cache::operator new   hkplatformobjectwriter.h:26
 namespace f4m_141935480 {

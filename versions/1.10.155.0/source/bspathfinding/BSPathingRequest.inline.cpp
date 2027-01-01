@@ -10,6 +10,7 @@ class __declspec(dllexport) NullPathBuilderTracker;
 class __declspec(dllexport) BSPathingSearchParameters;
 class __declspec(dllexport) BSPathingRequest;
 
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
@@ -27,6 +28,7 @@ class __declspec(dllexport) BSPathingRequest;
 #include "bspathfinding/bstpathingfactory.h"
 #include "bspathfinding/imovementparameters.h"
 #include "bspathfinding/ipathbuilder.h"
+#include "bspathfinding/movementdefines.h"
 #include "bssystem/bstcreatefactory.h"
 #include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
@@ -61,7 +63,9 @@ template bool BSTArrayConstIterator<BSPathingAvoidNode>::operator!=(BSTArrayCons
 template BSPathingAvoidNode & BSTArrayIterator<BSPathingAvoidNode>::operator*() const;
 template BSTArrayIterator<BSPathingAvoidNode> & BSTArrayIterator<BSPathingAvoidNode>::operator++();
 template unsigned int BSTArray<BSPathingStart, BSTArrayHeapAllocator>::Add(BSPathingStart const &);
+template unsigned int BSTArray<BSPathingStart, BSTArrayHeapAllocator>::Add();
 template unsigned int BSTArray<BSPathingStart, BSTArrayHeapAllocator>::AddUninitialized();
+template void BSTArray<BSPathingStart, BSTArrayHeapAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 template IMovementParameters * BSTCreateFactoryManager<unsigned int, IMovementParameters, 64>::Create(unsigned int const &);
 template BSPathingRequest * BSTDerivedCreator<BSPathingRequest, BSPathingRequest>::Create() const;
 template void BSTDerivedCreator<BSPathingRequest, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
@@ -80,6 +84,11 @@ template BSTArrayIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTAr
 template BSTArrayIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::RemoveFast(BSTArrayIterator<BSPathingAvoidNode>);
 template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template bool BSTArray<BSPathingStart, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
+template bool BSTArray<BSPathingStart, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template bool BSTPathingFactoryManager<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount, 64>::Write(BSPathingStreamWrite &, BSTSmartPointer<IMovementParameters, ::BSTSmartPointerIntrusiveRefCount> const &);
 template BSTArrayIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::begin();
 template BSTArrayIterator<BSPathingAvoidNode> BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::end();
+
+#ifdef BETAVERSION
+template bool BSTArray<BSPathingStart, BSTArrayHeapAllocator>::CopyTo<BSPathingStart, BSTArrayHeapAllocator>(BSTArray<BSPathingStart, BSTArrayHeapAllocator> &) const;
+#endif

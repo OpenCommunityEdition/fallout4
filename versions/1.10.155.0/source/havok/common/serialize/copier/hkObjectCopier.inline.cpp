@@ -1,8 +1,10 @@
 // The inline functions and templates of headers that the original's compiler wrote out for hkObjectCopier.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) hkObjectCopier;
+class __declspec(dllexport) hkRelocationInfo;
 class __declspec(dllexport) hkClassMember;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -10,6 +12,7 @@ class __declspec(dllexport) hkClassMember;
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/container/relarray/hkrelarray.h"
 #include "havok/common/base/memory/allocator/hkmemoryallocator.h"
+#include "havok/common/base/reflection/hkclass.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/serialize/copier/hkobjectcopier.h"
@@ -46,3 +49,9 @@ template void hkArray<hkRelocationInfo::Finish, hkContainerHeapAllocator>::pushB
 template void hkArray<hkRelocationInfo::Global, hkContainerHeapAllocator>::pushBack(hkRelocationInfo::Global const &);
 template void hkArray<RelArrayFixup, hkContainerTempAllocator>::pushBack(RelArrayFixup const &);
 template hkBool hkLocalArray<char>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0, const char * a1) { ::new (p) hkRelocationInfo::Finish(a0, a1); }
+void EmitCall2(void *p, int a0, void * a1, const hkClass * a2, unsigned int a3) { ::new (p) hkRelocationInfo::Global(a0, a1, a2, a3); }
+#pragma inline_depth()

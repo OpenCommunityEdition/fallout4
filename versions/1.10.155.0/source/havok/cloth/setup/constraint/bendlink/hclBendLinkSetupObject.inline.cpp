@@ -21,6 +21,8 @@ class __declspec(dllexport) hclStandardLinkConstraintSetMx;
 #include "havok/common/geometryutilities/misc/hkgeometryutils.h"
 #include "havok/source/cloth/cloth/constraint/hclconstraintset.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkbasetypes.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 template void hkArrayUtil::construct<hclBendLinkConstraintSetMx::Batch>(hclBendLinkConstraintSetMx::Batch *, int, hkTrait::TraitBool<0>);
@@ -30,12 +32,35 @@ template void hkArrayUtil::construct<hclStandardLinkConstraintSet::Link>(hclStan
 template void hkArrayUtil::construct<hclBendLinkConstraintSetMx::Single>(hclBendLinkConstraintSetMx::Single *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::construct<hclStandardLinkConstraintSetMx::Single>(hclStandardLinkConstraintSetMx::Single *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithCopy<hclConstraintSet *>(hclConstraintSet **, int, hclConstraintSet *const &, hkTrait::TraitBool<1>);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 template hclBendLinkConstraintSetMx::Batch & hkArrayBase<hclBendLinkConstraintSetMx::Batch>::operator[](int);
 template hclStandardLinkConstraintSetMx::Batch & hkArrayBase<hclStandardLinkConstraintSetMx::Batch>::operator[](int);
+
+
 template hclBendLinkConstraintSet::Link & hkArrayBase<hclBendLinkConstraintSet::Link>::operator[](int);
 template hclStandardLinkConstraintSet::Link & hkArrayBase<hclStandardLinkConstraintSet::Link>::operator[](int);
 template hclBendLinkConstraintSetMx::Single & hkArrayBase<hclBendLinkConstraintSetMx::Single>::operator[](int);
 template hclStandardLinkConstraintSetMx::Single & hkArrayBase<hclStandardLinkConstraintSetMx::Single>::operator[](int);
+
+
+
+
+
 template hkResult hkArrayBase<hclBendLinkConstraintSetMx::Batch>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hclStandardLinkConstraintSetMx::Batch>::_reserve(hkMemoryAllocator &, int);
 template hkResult hkArrayBase<hclBendLinkConstraintSet::Link>::_reserve(hkMemoryAllocator &, int);
@@ -48,9 +73,18 @@ template void hkArrayBase<hclBendLinkConstraintSet::Link>::_setSize(hkMemoryAllo
 template void hkArrayBase<hclStandardLinkConstraintSet::Link>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hclBendLinkConstraintSetMx::Single>::_setSize(hkMemoryAllocator &, int);
 template void hkArrayBase<hclStandardLinkConstraintSetMx::Single>::_setSize(hkMemoryAllocator &, int);
+
+
+
+
 template int hkArrayBase<hclConstraintSet *>::getCapacity() const;
+
+
+
+
 template int hkArrayBase<hkGeometryUtils::Node>::getSize() const;
 template void hkArray<hclConstraintSet *, hkContainerHeapAllocator>::pushBack(hclConstraintSet *const &);
+
 template void hkArray<hclBendLinkConstraintSetMx::Batch, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclStandardLinkConstraintSetMx::Batch, hkContainerHeapAllocator>::setSize(int);
 template void hkArray<hclBendLinkConstraintSet::Link, hkContainerHeapAllocator>::setSize(int);

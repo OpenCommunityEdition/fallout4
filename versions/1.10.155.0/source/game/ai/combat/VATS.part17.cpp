@@ -5171,28 +5171,6 @@ extern "C" void VATSCameraContext_EndPlayback(Cls_140febd60* self)
 }
 }   // namespace f4m_140febd60
 
-// @f4 0x140fec2f0
-// Projectile::GetImpactData   projectile.h:581
-namespace f4m_140fec300 {
-// Reasoned: the object at 0x110 while the count at 0x120 is nonzero, else NULL.
-struct FUN_140fec300_Object
-{
-    void* Projectile_GetImpactData() const;
-
-    uint8_t  unk000[0x110];
-    void*    object; // 0x110
-    uint8_t  unk118[8];
-    uint32_t count;  // 0x120
-};
-
-void* FUN_140fec300_Object::Projectile_GetImpactData() const
-{
-    if (count == 0)
-        return NULL;
-    return object;
-}
-}   // namespace f4m_140fec300
-
 // @f4 0x140fed090
 // BSTArray<BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>,BSTArrayHeapAllocator>::RRemoveAt   bstarray.inl:1098
 namespace f4m_140fed0a0 {

@@ -19,7 +19,6 @@
 #include "shared/tempeffects/bsdismemberutils.local.h"
 
 namespace BSDismember { unsigned __int64 GenerateTriID(unsigned short aui0, unsigned short aui1, unsigned short aui2); }
-namespace FixedStrings { extern const BSFixedString strSkinnedDecalNode; }
 namespace BSDismember { void CalculateBoneOriginOffset(Actor *apActor); }
 namespace BSDismember { void CalculateBoneOriginOffset(Actor *apActor, BSGeometry *apGeometry); }
 namespace BSDismember { void CalculateBoneOriginOffset(TESRace *apRace, BSGeometry *apGeometry, SEX aeGender); }

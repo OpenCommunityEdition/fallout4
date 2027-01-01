@@ -9,6 +9,8 @@
 #include "gamebryo/corelibs/niparticle/nipsysmodifierctlr.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifierfloatctlr.h"
 
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
+
 NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr(const char *pcModifierName) : NiPSysModifierFloatCtlr(pcModifierName) {
 }
 
@@ -17,6 +19,13 @@ NiPSysAirFieldSpreadCtlr::NiPSysAirFieldSpreadCtlr() {
 
 void NiPSysAirFieldSpreadCtlr::GetTargetFloatValue(float &fValue) {
     fValue = static_cast<NiPSysAirFieldModifier *>(m_pkModifier)->GetSpread();
+}
+
+NiObject *NiPSysAirFieldSpreadCtlr::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    NiPSysAirFieldSpreadCtlr *pPSysAirFieldSpreadCtlr = new NiPSysAirFieldSpreadCtlr;
+    NiPSysModifierFloatCtlr::CopyMembers(pPSysAirFieldSpreadCtlr, kCloning);
+    return pPSysAirFieldSpreadCtlr;
 }
 
 void NiPSysAirFieldSpreadCtlr::CopyMembers(NiPSysAirFieldSpreadCtlr *pkDest, NiCloningProcess &kCloning) {

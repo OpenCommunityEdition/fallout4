@@ -1,6 +1,41 @@
+#include "bscore/bscoretypes.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/misc/bgslocalizedstring.h"
+
+namespace { const ActorValueInfo *FromCacheIndex(ActorValue::Flags aeFlag, unsigned int auiIndex); }
+
+namespace {
+
+const ActorValueInfo *FromCacheIndex(ActorValue::Flags aeFlag, unsigned int auiIndex) {
+    const ActorValueInfo *presult = nullptr;
+
+    ActorValue::ForEachActorValue([&](const ActorValueInfo &arInfo) -> BSContainer::ForEachResult {
+        const int iindex = aeFlag == ActorValue::CACHE ? arInfo.QFullCacheIndex() : arInfo.QPermanentCacheIndex();
+
+        if (iindex == auiIndex)
+            presult = &arInfo;
+
+        return presult ? BSContainer::Stop : BSContainer::Continue;
+    }, ActorValue::TYPE_COUNT);
+    return presult;
+}
+
+}  // namespace
+
+const ActorValueInfo *ActorValue::RemapActorValueIndex(int aiOldActorValue) {
+    const ActorValueInfo *presult = nullptr;
+
+    if (aiOldActorValue >= 0) {
+        ForEachActorValue([&](const ActorValueInfo &arInfo) -> BSContainer::ForEachResult {
+            if (arInfo.IsFlagSet(HARDCODED) && arInfo.iOldActorValue == aiOldActorValue)
+                presult = &arInfo;
+            return presult ? BSContainer::Stop : BSContainer::Continue;
+        }, TYPE_COUNT);
+    }
+    return presult;
+}
 
 bool ActorValueInfo::HasImplicitBaseValue(float &afBaseValue) const {
     afBaseValue = 0.0f;

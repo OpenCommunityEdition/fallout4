@@ -3,58 +3,6 @@
 #include "NiPoint3.h"
 #include <float.h>
 
-// @f4 0x141c76cf0
-// NiPSysPositionModifier::CreateClone   nipsyspositionmodifier.cpp:69
-namespace f4m_141c76d00 {
-// NiPSysPositionModifier::CreateClone (vtable slot 26): makes a new object on the game
-// heap (memory context 0x3E) and copies the base members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifier_ctor(void* self);
-void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e2bee8;  // NiPSysPositionModifier vtable
-
-struct NiObject;
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c76d00
-{
-	explicit ContextSave_FUN_141c76d00(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysPositionModifier
-{
-	void* vtbl;
-	char pad08[0x30 - 8];
-};
-
-NiObject* NiPSysPositionModifier_CreateClone(NiPSysPositionModifier* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c76d00 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysPositionModifier), 0, false);
-	NiPSysPositionModifier* clone;
-	if (memory) {
-		NiPSysModifier_ctor(memory);
-		clone = (NiPSysPositionModifier*)memory;
-		clone->vtbl = &DAT_142e2bee8;
-	} else
-		clone = 0;
-	NiPSysModifier_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c76d00
-
 // @f4 0x141c76e20
 // NiPSysPositionModifier::CreateObject   nipsyspositionmodifier.cpp:81
 namespace f4m_141c76e30 {

@@ -12,6 +12,11 @@ BGSCameraPath *BGSCameraPathManager::GetDefaultPath() {
     return pDefaultPath;
 }
 
+void BGSCameraPathManager::RemoveLoadedPath(BGSCameraPath *apPath) {
+    if (apPath)
+        LoadedPathArray.Remove(apPath);
+}
+
 NiFormArray *BGSCameraPathManager::GetRootPathArray() {
     return &PathArray;
 }

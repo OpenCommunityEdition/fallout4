@@ -26,7 +26,6 @@
 "?MemoryManager_UpdateInitState@f4m_142539140@@YAXPEAVMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?MovementMessageJump_GetClassType@f4m_142538b10@@YAIXZ": "?GetClassType@MovementMessageJump@@SAIXZ",
 "?MovementMessageJump_GetType@f4m_142538ac0@@YAIXZ": "?GetType@MovementMessageJump@@UEBAIXZ",
-"?MovementMessageJump_Prepare@f4m_142538c10@@YA_NPEAXPEAUMovementMessageJumpData@1@PEAM@Z": "?Prepare@MovementMessageJump@@UEAA_NAEBUPathFollowerStateUpdateData@@AEAUPathFollowerActionPrepareData@@@Z",
 "?MovementMessageJump_Read@f4m_142538ba0@@YAXPEAUOwner@1@PEAUTarget@1@@Z": "?Read@MovementMessageJump@@UEAAXAEAVBSPathingStreamRead@@@Z",
 "?MovementMessageJump_Write@Cls142538b60@f4m_142538b60@@QEAAXPEAVV142538b60@2@@Z": "?Write@MovementMessageJump@@UEBAXAEAVBSPathingStreamWrite@@@Z",
 "?atexit_f@f4m_142b3c790@@YAXP6AXXZ@Z": "atexit",

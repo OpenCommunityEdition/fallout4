@@ -65,7 +65,6 @@
 "?BSTArray_ForEach@StaticArray_14048e270@f4m_14048e270@@QEAA?AW4ForEachResult_14048e270@BSContainer@2@AEAUInitSkyStaticFunctor_14048e270@SkyStaticFunctors@2@@Z": "??$ForEach@UInitSkyStaticFunctor@SkyStaticFunctors@@@?$BSTArray@PEAVTESObjectSTAT@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUInitSkyStaticFunctor@SkyStaticFunctors@@@Z",
 "?BSTArray_ForEach@f4m_14048d330@@YAXPEAUWeatherFormArray@1@AEBUFormVisitor@1@@Z": "??$ForEach@UInitSkyStaticFunctor@SkyStaticFunctors@@@?$BSTArray@PEAVTESObjectSTAT@@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEAUInitSkyStaticFunctor@SkyStaticFunctors@@@Z",
 "?BlendWeatherAlphaRows@f4m_14048e170@@YAXPEAMIIIII@Z": "??$AverageData@M@@YAXPEAMIIIII@Z",
-"?BlendWeatherColorRows@f4m_14048dde0@@YAXPEAIIIIII@Z": "?AverageDataColors@@YAXPEAIIIIII@Z",
 "?ClearData@TESForm@f4m_14048d960@@UEAAXXZ": "?ClearData@TESForm@@UEAAXXZ",
 "?ClearData@TESWeather@f4m_14048d960@@UEAAXXZ": "?ClearData@TESWeather@@UEAAXXZ",
 "?DAT_142c8a3c8@f4m_14048c090@@3QBQEAXB": "??_7TESTexture1024@@6B@",

@@ -5,8 +5,14 @@ class __declspec(dllexport) BGSLOSSparseQuad;
 class __declspec(dllexport) BGSLOSQuadExterior;
 class __declspec(dllexport) BGSLOSQuadGrid;
 class __declspec(dllexport) BGSLOSQuadInterior;
+class __declspec(dllexport) BGSLOSGenParallelTask;
+class __declspec(dllexport) BGSLOSGenQuad;
+class __declspec(dllexport) BGSLOSGenCellGrid;
 class __declspec(dllexport) BGSLOSGenerator;
 class __declspec(dllexport) BGSLOSData;
+class __declspec(dllexport) BGSLOSGenGridConstructor;
+class __declspec(dllexport) BGSLOSGenQuadGroup;
+class __declspec(dllexport) BGSLOSGenQuadGrid;
 class __declspec(dllexport) BGSLOSGridData;
 #endif
 
@@ -24,16 +30,18 @@ class __declspec(dllexport) BGSLOSGridData;
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/los/bgslosdata.h"
 #include "shared/los/bgslosgenerator.h"
-#include "shared/los/bgslosgengridconstructor.h"
-#include "shared/los/bgslosgenparalleltaskmanager.h"
-#include "shared/los/bgslosgenquad.h"
-#include "shared/los/bgslosgenquadgrid.h"
 #include "shared/los/bgslosgriddata.h"
 #include "shared/los/bgslosquad.h"
 #include "shared/los/bgslosquadgrid.h"
-#include "shared/los/bgslosquadgriddefault.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -49,8 +57,17 @@ template NiPoint3::operator BSTPoint3<int, BSTPointDefaultOps<int>>();
 template void BSTArray<BGSLOSGenCellGrid *, BSTArrayHeapAllocator>::ConstructItems<BGSLOSGenCellGrid *const &>(unsigned int, unsigned int, BGSLOSGenCellGrid *const &);
 template void BSTArray<BGSLOSGenQuadGroup const *, BSTArrayHeapAllocator>::ConstructItems<BGSLOSGenQuadGroup const *const &>(unsigned int, unsigned int, BGSLOSGenQuadGroup const *const &);
 template void BGSLOSGenParallelTaskManager::RunParallelTask<BGSLOSGenCellGrid>(BGSLOSGenCellGrid *, void (BGSLOSGenCellGrid::*)()) const;
+#ifndef BETAVERSION
+template void BGSLOSGenParallelTaskManager::RunParallelTask<HammingWeightComputer>(HammingWeightComputer *, void (HammingWeightComputer::*)()) const;
+#endif
 template BGSLOSGenParallelTaskDelegate<BGSLOSGenCellGrid>::BGSLOSGenParallelTaskDelegate(BGSLOSGenCellGrid *, void (BGSLOSGenCellGrid::*)());
+#ifndef BETAVERSION
+template BGSLOSGenParallelTaskDelegate<HammingWeightComputer>::BGSLOSGenParallelTaskDelegate(HammingWeightComputer *, void (HammingWeightComputer::*)());
+#endif
 template BGSLOSGenParallelTaskDispatcher<BGSLOSGenCellGrid>::BGSLOSGenParallelTaskDispatcher(BGSLOSGenParallelTaskManager const *);
+#ifndef BETAVERSION
+template BGSLOSGenParallelTaskDispatcher<HammingWeightComputer>::BGSLOSGenParallelTaskDispatcher(BGSLOSGenParallelTaskManager const *);
+#endif
 template BGSLOSQuadGridDefault<BGSLOSQuadExterior>::BGSLOSQuadGridDefault();
 template BGSLOSQuadGridDefault<BGSLOSQuadInterior>::BGSLOSQuadGridDefault();
 template BGSLOSQuadGridSparse<BGSLOSQuadExterior>::BGSLOSQuadGridSparse();
@@ -76,6 +93,9 @@ template NiPointer<BGSLOSData>::NiPointer();
 template NiPointer<BGSLOSQuadGrid>::NiPointer(NiPointer<BGSLOSQuadGrid> const &);
 template NiPointer<BGSLOSQuadGrid>::NiPointer();
 template BGSLOSGenParallelTaskDelegate<BGSLOSGenCellGrid>::~BGSLOSGenParallelTaskDelegate();
+#ifndef BETAVERSION
+template BGSLOSGenParallelTaskDelegate<HammingWeightComputer>::~BGSLOSGenParallelTaskDelegate();
+#endif
 template BSTArray<BGSLOSGenCellGrid *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSLOSGenQuadGroup const *, BSTArrayHeapAllocator>::~BSTArray();
 template BSTArray<BGSLOSSparseQuad, BSTArrayHeapAllocator>::~BSTArray();
@@ -134,12 +154,26 @@ template unsigned int BGSLOSQuadGridDefault<BGSLOSQuadExterior>::GetQuadOffset(u
 template unsigned int BGSLOSQuadGridDefault<BGSLOSQuadInterior>::GetQuadOffset(unsigned short) const;
 template void BGSLOSQuadGridDefault<BGSLOSQuadExterior>::GetTrueDimensions(BSTPoint2<int, BSTPointDefaultOps<int>> &) const;
 template void BGSLOSQuadGridDefault<BGSLOSQuadInterior>::GetTrueDimensions(BSTPoint2<int, BSTPointDefaultOps<int>> &) const;
+template struct Emit<const BSTArray<TESObjectCELL *, BSTArrayHeapAllocator> * (BGSLOSGenQuadGrid::*)() const, &BGSLOSGenQuadGrid::QCellArray>;
+template struct Emit<const BSTPoint2<int, BSTPointDefaultOps<int> > & (BGSLOSGenCellGrid::*)() const, &BGSLOSGenCellGrid::QDimensions>;
+template struct Emit<const BSTPoint2<int, BSTPointDefaultOps<int> > & (BGSLOSGenQuad::*)() const, &BGSLOSGenQuad::QGridPoint>;
+template struct Emit<const NiPointer<BGSLOSData> & (BGSLOSGridData::*)() const, &BGSLOSGridData::QLOSData>;
+template struct Emit<const BSTPoint3<int, BSTPointDefaultOps<int> > & (BGSLOSGenCellGrid::*)() const, &BGSLOSGenCellGrid::QMaxCorner>;
+template struct Emit<const BSTPoint3<int, BSTPointDefaultOps<int> > & (BGSLOSGenCellGrid::*)() const, &BGSLOSGenCellGrid::QMinCorner>;
+template struct Emit<const BSTPoint3<int, BSTPointDefaultOps<int> > & (BGSLOSGenQuadGrid::*)() const, &BGSLOSGenQuadGrid::QMinCorner>;
+template struct Emit<const BSTPoint2<int, BSTPointDefaultOps<int> > & (BGSLOSGenCellGrid::*)() const, &BGSLOSGenCellGrid::QMinGridCorner>;
 template BGSLOSQuadExterior const * BGSLOSQuadGridDefault<BGSLOSQuadExterior>::QQuad(unsigned int) const;
 template BGSLOSQuadInterior const * BGSLOSQuadGridDefault<BGSLOSQuadInterior>::QQuad(unsigned int) const;
 template void NiPointer<BGSLOSData>::Release(BGSLOSData *);
 template void NiPointer<BGSLOSQuadGrid>::Release(BGSLOSQuadGrid *);
 template void BGSLOSGenParallelTaskDispatcher<BGSLOSGenCellGrid>::RunParallelTask(void (BGSLOSGenCellGrid::*)());
+#ifndef BETAVERSION
+template void BGSLOSGenParallelTaskDispatcher<HammingWeightComputer>::RunParallelTask(void (HammingWeightComputer::*)());
+#endif
 template void BGSLOSGenParallelTaskDelegate<BGSLOSGenCellGrid>::RunTask();
+#ifndef BETAVERSION
+template void BGSLOSGenParallelTaskDelegate<HammingWeightComputer>::RunTask();
+#endif
 template bool BSTArray<BGSLOSGenCellGrid *, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void BGSLOSQuadGridDefault<BGSLOSQuadExterior>::SetDimensions(BSTPoint2<int, BSTPointDefaultOps<int>> const &);
 template void BGSLOSQuadGridDefault<BGSLOSQuadInterior>::SetDimensions(BSTPoint2<int, BSTPointDefaultOps<int>> const &);

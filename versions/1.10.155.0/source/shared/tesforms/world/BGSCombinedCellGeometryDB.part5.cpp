@@ -1,74 +1,80 @@
 #include "f4_common.h"
-#define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "TESForm.h"
+#include "BSReadWriteLock.h"
+#include "BSTEventSink.h"
+#include "BSTSingletonSDM.h"
+#include <string.h>
+#include <new>
+#include "MemoryManager.h"
+#include <atomic>
+#include <cstring>
+#include <Windows.h>
+#include <emmintrin.h>
+#include <windows.h>
+#include "BSTEventSource.h"
+#include <type_traits>
 
-// @f4 0x14035dea0
-// BGSCombinedCellGeometryDB::CDX::GetRefrKeys   bgscombinedcellgeometrydb.cpp:1309
-#pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
-namespace f4m_14035deb0 {
-#define BSTARRAY_SPECIAL_MEMBERS
-
-void BSBTreeFile_BPTree_CursorGoto(void* a, void* b, void* c);
-bool BSBTreeFile_BPTree_CursorNext(void* a, void* b, void* c);
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-public:
-    void push_back(const T& val) {
-        uint32_t idx = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), capacity, sizeof(T));
-        T* dst = (T*)data + idx;
-        if (dst) {
-            *dst = val;
-        }
-    }
-};
-
-namespace BGSCombinedCellGeometryDB {
-
-struct CDXInfoKey {
-    uint64_t a;
-    uint64_t b;
-};
-
-struct LoadTask {
-    uint8_t pad0[0x100];
-    BSTArray<uint32_t> refrKeys;
-    uint8_t pad1[0x1c];
-    uint32_t cellId;
-};
-
-struct CDX {
-    uint8_t pad0[0x18];
-    uint8_t Tr;
-
-    void BGSCombinedCellGeometryDB_CDX_GetRefrKeys(void* aCursor, const CDXInfoKey& aCellKey, LoadTask* apTask);
-};
-
-void CDX::BGSCombinedCellGeometryDB_CDX_GetRefrKeys(void* aCursor, const CDXInfoKey& aCellKey, LoadTask* apTask)
+// @f4 0x14035c280
+// BGSCombinedCellGeometryDB::ModelDB::DBTraits::StorageType::operator=   bgscombinedcellgeometrydb.cpp:2494
+namespace f4m_14035c290 {
+// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
+inline long AtomicDecrement(volatile long* value)
 {
-    if (apTask->refrKeys.size == 0) {
-        uint64_t keyPrefix = (aCellKey.a & 0xffffffffffffff86ULL) | 6;
-        CDXInfoKey workingKey;
-        {
-            CDXInfoKey startRefrKey;
-            startRefrKey.b = 0;
-            workingKey.a = 0;
-            workingKey.b = 0;
-            startRefrKey.a = keyPrefix;
-            BSBTreeFile_BPTree_CursorGoto(&Tr, aCursor, &startRefrKey);
-        }
-        if (BSBTreeFile_BPTree_CursorNext(&Tr, aCursor, &workingKey) && workingKey.a == keyPrefix) {
-            uint32_t prev = apTask->cellId & 0xff000000;
-            apTask->cellId = (uint32_t)(workingKey.b >> 32);
-            *((uint8_t*)&apTask->cellId + 3) = 0;
-            apTask->cellId |= prev;
-            do {
-                apTask->refrKeys.push_back((uint32_t)workingKey.b);
-            } while (BSBTreeFile_BPTree_CursorNext(&Tr, aCursor, &workingKey) && workingKey.a == keyPrefix);
-        }
-    }
+    long count = _InterlockedDecrement(value);
+    return count;
 }
 
+
+class First_14035c290
+{
+public:
+    virtual void Unused0();
+    virtual void Destroy();                 // +8
+    volatile long refCount;                 // 0x08
+};
+
+class Second_14035c290
+{
+public:
+    virtual void* Delete(uint32_t flags);   // +0
+    char pad08[0x28];
+    volatile long refCount;                 // 0x30
+};
+
+struct Handles_14035c290
+{
+    First_14035c290* first;
+    Second_14035c290* second;
+
+    Handles_14035c290* DBTraits_StorageType_op_assign(Handles_14035c290* other);
+};
+
+Handles_14035c290* Handles_14035c290::DBTraits_StorageType_op_assign(Handles_14035c290* other)
+{
+    First_14035c290* oldFirst = first;
+    First_14035c290* newFirst = other->first;
+    if (oldFirst != newFirst)
+    {
+        if (newFirst)
+            _InterlockedIncrement(&newFirst->refCount);
+        first = newFirst;
+        if (oldFirst && AtomicDecrement(&oldFirst->refCount) == 0)
+            oldFirst->Destroy();
+    }
+    Second_14035c290* oldSecond = second;
+    Second_14035c290* newSecond = other->second;
+    if (oldSecond != newSecond)
+    {
+        if (newSecond)
+            _InterlockedIncrement(&newSecond->refCount);
+        second = newSecond;
+        if (oldSecond && AtomicDecrement(&oldSecond->refCount) == 0)
+            oldSecond->Delete(1);
+    }
+    return this;
 }
-}   // namespace f4m_14035deb0
-#pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
+}   // namespace f4m_14035c290

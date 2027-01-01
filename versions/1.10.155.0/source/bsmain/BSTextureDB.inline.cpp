@@ -4,6 +4,7 @@ namespace BSGraphics { struct __declspec(dllexport) TextureHeader; }
 class __declspec(dllexport) ITextureDB;
 class __declspec(dllexport) NiTexture;
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bstarray.h"
@@ -154,3 +155,9 @@ template BSResource::ErrorCode BSResource::EntryDB<BSTextureDB::DBTraits>::WaitF
 #ifdef BETAVERSION
 template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> * BSResource::REntryCache<BSResource::EntryCacheTraits<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs, BSResource::DAP, 64>>::AcquireFresh(BSResource::ID const &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSTextureDB::DBTraits::ArgsType & a0) { ::new (p) BSTextureDB::DBTraits::ArgsType(a0); }
+void EmitCall2(void *p, unsigned int a0, bool a1, bool a2, bool a3, bool a4, bool a5) { ::new (p) BSTextureDB::DBTraits::ArgsType(a0, a1, a2, a3, a4, a5); }
+#pragma inline_depth()

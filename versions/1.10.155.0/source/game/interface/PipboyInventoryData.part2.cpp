@@ -1755,60 +1755,6 @@ PipboyObject& PipboyInventoryData::BaseAddItemCardInfoEntry(const BSFixedStringC
 }
 }   // namespace f4m_140c0f7c0
 
-// @f4 0x140c0fca0
-// PipboyInventoryData::PopulateComparisonInfoForItem   pipboyinventorydata.cpp:790
-namespace f4m_140c0fcb0 {
-// The block of a BSScrapArray (scrap-heap backed).  src: RTTI (class key)
-class BSScrapArrayAllocator
-{
-public:
-    BSScrapArrayAllocator() throw() : heap(0), data(0), capacity(0) {}
-    void Deallocate();
-
-    void* heap;             // 0x00
-    void* data;             // 0x08
-    uint32_t capacity;      // 0x10
-};
-
-class SizeBase_FUN_141b10fc0
-{
-public:
-    ~SizeBase_FUN_141b10fc0() throw();
-
-    uint32_t size;
-};
-
-void BSTArrayBase_ctor(void* base) throw();
-
-class ScrapArray_140c0fcb0 : public BSScrapArrayAllocator
-{
-public:
-    ScrapArray_140c0fcb0() throw() { BSTArrayBase_ctor(&base); }
-
-    SizeBase_FUN_141b10fc0 base;    // 0x18
-};
-
-class Owner_140c0fcb0
-{
-public:
-    void PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value);
-    void PipboyInventoryData_GetComparisonItems(uint32_t index, ScrapArray_140c0fcb0* array);
-    void PipboyInventoryData_PopulateComparisonInfo(uint32_t index, void* value, ScrapArray_140c0fcb0* array);
-};
-
-void Owner_140c0fcb0::PipboyInventoryData_PopulateComparisonInfoForItem(uint32_t index, void* value)
-{
-    ScrapArray_140c0fcb0 array;
-    PipboyInventoryData_GetComparisonItems(index, &array);
-    PipboyInventoryData_PopulateComparisonInfo(index, value, &array);
-    if (array.data)
-    {
-        array.Deallocate();
-        array.base.size = 0;
-    }
-}
-}   // namespace f4m_140c0fcb0
-
 // @f4 0x140c0fd30
 // PipboyInventoryData::GetComparisonItems   pipboyinventorydata.cpp:799
 namespace f4m_140c0fd40 {
@@ -4062,69 +4008,6 @@ public:
 // src: PC_PDB_2019 0x140c15e70
 template BSContainer::ForEachResult BSTArray<PipboyObject*, BSTArrayHeapAllocator>::ForEach<lambda_88d973a9abc28ee6f881faad85d12ae9>(const lambda_88d973a9abc28ee6f881faad85d12ae9& functor);
 }   // namespace f4m_140c15e70
-
-// @f4 0x140c16910
-// TESObjectREFR::ForEachInventoryItem<<lambda_54ba5e51ac661bf7c867c673ae1edc29> >   tesobjectrefr.h:1031
-namespace f4m_140c16920 {
-
-struct Manager;
-struct Lock {
-    uint32_t owningThread;
-    uint32_t lockCount;
-};
-struct Inner {
-    char pad_00[0x20];
-};
-struct Owner {
-    char pad_00[0x58];
-    Inner inner;
-    Lock lock;
-};
-struct Pair {
-    void* first;
-    void* second;
-};
-struct Holder {
-    char pad_00[0xf8];
-    Owner* owner;
-};
-
-void BSReadWriteLock_LockForRead(Lock* lock);
-void BSReadWriteLock_UnlockRead(Lock* lock);
-void BSTArray_ForEach(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
-void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject(Manager* manager, Pair* pair);
-
-// Scoped hold of a lock for the duration of a block.
-struct LockHold {
-    Lock* lock;
-    LockHold(Lock* target) {
-        lock = target;
-        BSReadWriteLock_LockForRead(lock);
-    }
-    ~LockHold() {
-        if (lock) BSReadWriteLock_UnlockRead(lock);
-    }
-};
-
-// Applies a value to the owner's sub-object under its lock, or forwards it to a manager.
-void TESObjectREFR_ForEachInventoryItem(Holder* holder, void* value, bool skip) {
-    Owner* owner = holder->owner;
-    if (owner) {
-        LockHold hold(&owner->lock);
-        BSTArray_ForEach(&owner->inner, value);
-    } else if (!skip) {
-        Manager* manager = TESObjectREFR_HasContainer();
-        if (manager) {
-            Pair pair;
-            pair.first = BGSInventoryItem_GetScratchItem();
-            pair.second = value;
-            TESContainer_ForEachContainerObject(manager, &pair);
-        }
-    }
-}
-}   // namespace f4m_140c16920
 
 // @f4 0x140c169a0
 // TESObjectREFR::ForEachInventoryItem<<lambda_b561313f7b826fcb73d25c44a067876e> >   tesobjectrefr.h:1031

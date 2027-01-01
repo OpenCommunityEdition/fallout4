@@ -1,16 +1,27 @@
+#include "bscore/bsassert.h"
+#include "bscore/bsautolock.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bsreadwritelock.h"
+#include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.h"
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bsmain/xinisetting.h"
 #include "bsmenu/idebugtext.h"
 #include "bsmenu/idebugtextdefs.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshobstacledata.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.h"
 #include "shared/pathfinding/obstacle/navmeshobstaclemanager.local.h"
 #include "shared/pathfinding/obstacle/navmeshobstacletask.h"
+#include "shared/tesforms/world/tesobjectrefr.h"
 
 namespace { extern BSReadWriteLock UpdateLock; }
+#undef BS_FILE
+#define BS_FILE "..\\Shared\\Pathfinding\\Obstacle\\NavMeshObstacleManager.cpp"
 
 SettingT<INISettingCollection> bBackgroundNavmeshUpdate("bBackgroundNavmeshUpdate:Pathfinding", true);
 SettingT<INISettingCollection> fObstacleUpdateDeltaWhenMoving("fObstacleUpdateDeltaWhenMoving:Pathfinding", 1.0f);
@@ -29,8 +40,28 @@ BSContainer::ForEachResult NavMeshObstacleManager::RemoveColObjHelper(const bhkN
     return BSContainer::Continue;
 }
 
+void NavMeshObstacleManager::AddObstacleForReference(TESObjectREFR *apRef) {
+    if (apRef && !apRef->CheckFormFlags(0x800) && !apRef->CheckFormFlags(0x20) && apRef->GetFormID()) {
+        MEM_CONTEXT saved = etMemContextS;
+        etMemContextS = MC_NM_OBSTACLE;
+        UpdateLock.LockForWrite();
+        AddUnique(QueuedRefsToAddA, *reinterpret_cast<TESObjectREFR *const *>(&apRef));
+        UpdateLock.UnlockWrite();
+        etMemContextS = saved;
+    }
+}
+
 void NavMeshObstacleManager::QueueUpdateAllObstacle() {
     bUpdateAllObstacles = true;
+}
+
+bool NavMeshObstacleManager::DeleteCurrentTasks() {
+    unsigned int icount = ProcessedTasks.QSize();
+    for (unsigned int t = 0; t < icount; ++t)
+        delete (&ProcessedTasks.GetFirst())[t];
+    ProcessedTasks.Clear(true);
+    BackgroundTasks.Clear(true);
+    return true;
 }
 
 void NavMeshObstacleManager::CheckObstaclesMotion() {}
@@ -38,6 +69,7 @@ void NavMeshObstacleManager::CheckObstaclesMotion() {}
 namespace {
 
 BSContainer::ForEachResult ValidateFormID(unsigned int auiFormID, const NiPointer<BSNavmeshReferenceObstacleArray> &arspArray) {
+    BSASSERT(2205, auiFormID == arspArray->SourceFormID, "Map check failed");
     return BSContainer::Continue;
 }
 
@@ -56,10 +88,29 @@ BSContainer::ForEachResult DebugTextPrinterFunctor::operator()(unsigned int auiF
 
 }  // namespace
 
+bool NavMeshObstacleManager::IsDoorInLists(TESObjectREFR *apDoor) const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> locker(UpdateLock);
+    unsigned int found = 0xFFFFFFFF;
+    for (unsigned int i = 0; i < QueuedClosedDoorA.QSize() && found == 0xFFFFFFFF; ++i) {
+        if ((&QueuedClosedDoorA.GetFirst())[i] == apDoor)
+            found = i;
+    }
+    return found != 0xFFFFFFFF;
+}
+
 NavMeshObstacleManagerAutoLock::NavMeshObstacleManagerAutoLock() {
     UpdateLock.LockForRead();
 }
 
 NavMeshObstacleManagerAutoLock::~NavMeshObstacleManagerAutoLock() {
     UpdateLock.UnlockRead();
+}
+
+void NavMeshObstacleManager::Resume() {
+    switch (eState) {
+    case OBSTACLE_MANAGER_BACKGROUND_STATE_PAUSE_REQUESTED:
+    case OBSTACLE_MANAGER_BACKGROUND_STATE_PAUSED:
+        eState = OBSTACLE_MANAGER_BACKGROUND_STATE_PROCESSING_OBSTACLES;
+        break;
+    }
 }

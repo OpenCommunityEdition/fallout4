@@ -43,40 +43,6 @@ void BSPathingSpline::FindTangentAndAccelerationOnSpline(float afParameter, NiPo
 }
 }   // namespace f4m_1424d6370
 
-// @f4 0x1424d64c0
-// BSPathingSpline::FindCurvatureOnSpline   bspathingspline.cpp:124
-namespace f4m_1424d64d0 {
-extern const float DAT_142c48f30;
-extern const float DAT_142c5442c;
-extern const float DAT_142c48d60;
-
-class NiPoint3 { public: float x, y, z; float Length() const { return sqrtf(x * x + y * y + z * z); } };
-
-class BSPathingSpline {
-public:
-    void FindTangentAndAccelerationOnSpline(float parameter, NiPoint3& tangent, NiPoint3& acceleration) const;
-    float FindCurvatureOnSpline(float parameter) const;
-};
-
-// src: PC_PDB_2019 0x1424d64d0
-float BSPathingSpline::FindCurvatureOnSpline(float parameter) const
-{
-    NiPoint3 v1;
-    NiPoint3 v2;
-    FindTangentAndAccelerationOnSpline(parameter, v1, v2);
-    float second = v1.y * v2.x;
-    float first = v2.y * v1.x;
-    float det = first - second;
-    if (fabsf(det) > DAT_142c5442c)
-    {
-        float s = v1.Length();
-        float t = s * s * s / det;
-        return DAT_142c48d60 / fabsf(t);
-    }
-    return 0.0f;
-}
-}   // namespace f4m_1424d64d0
-
 // @f4 0x1424d6560
 // BSPathingSpline::ApproxLength   bspathingspline.cpp:44
 namespace f4m_1424d6570 {

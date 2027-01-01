@@ -2,6 +2,8 @@
 // Once the code there uses them itself, their lines can go.
 namespace Scaleform { namespace GFx { class __declspec(dllexport) Value; } }
 
+#include <new>
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #include "scaleform/gfx/gfx_player.h"
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
@@ -26,3 +28,9 @@ template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scal
 template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetYRotation>;
 template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetYScale>;
 template struct Emit<void (Scaleform::GFx::Value::DisplayInfo::*)(double), &Scaleform::GFx::Value::DisplayInfo::SetZScale>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, float a0, float a1) { ::new (p) BSGFxDisplayObject::InitialDisplayState(a0, a1); }
+void EmitCall2(void *p) { ::new (p) BSGFxDisplayObject::InitialDisplayState(); }
+#pragma inline_depth()

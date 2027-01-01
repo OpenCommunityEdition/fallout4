@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bsshader/bslightingshaderpropertyushortcontroller.h"
@@ -10,7 +12,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSLightingShaderPropertyUShortController.cpp"
 
 namespace CreateNS_BSLightingShaderPropertyUShortController {
 
@@ -31,7 +34,7 @@ void BSLightingShaderPropertyUShortController::LoadBinary(NiStream &kStream) {
 }
 
 void BSLightingShaderPropertyUShortController::LinkObject(NiStream &kStream) {
-    AutoMemContext memContext(MC_RENDER_PROPERTY, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_RENDER_PROPERTY, true, BS_FILE, 57);
     NiFloatInterpController::LinkObject(kStream);
 }
 
@@ -61,7 +64,9 @@ bool BSLightingShaderPropertyUShortController::InterpTargetIsCorrectType(NiObjec
     return false;
 }
 
-void BSLightingShaderPropertyUShortController::Update(NiUpdateData &arUpdateData) {}
+void BSLightingShaderPropertyUShortController::Update(NiUpdateData &arUpdateData) {
+    BSWARNING(WARN_MODELS, "BSLightingShaderPropertyUShortController is unsupported");
+}
 
 void BSLightingShaderPropertyUShortController::InitSDM() {
     uiUShortOffsetTableA[0] >>= 1;

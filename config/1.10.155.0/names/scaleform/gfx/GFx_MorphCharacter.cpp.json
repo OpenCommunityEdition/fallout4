@@ -37,9 +37,6 @@
 "6": {
 "??1?$Array@UStrokeStyleType@Render@Scaleform@f4m_14231fb80@@$01UArrayDefaultPolicy@34@@Scaleform@f4m_14231fb80@@QEAA@XZ": "??1?$Array@UStrokeStyleType@Render@Scaleform@@$01UArrayDefaultPolicy@3@@Scaleform@@QEAA@XZ",
 "??1?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@f4m_14231fb80@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@f4m_14231fb80@@$01@34@UArrayDefaultPolicy@34@@Scaleform@f4m_14231fb80@@QEAA@XZ": "??1?$ArrayDataBase@UStrokeStyleType@Render@Scaleform@@U?$AllocatorGH@UStrokeStyleType@Render@Scaleform@@$01@3@UArrayDefaultPolicy@3@@Scaleform@@QEAA@XZ",
-"?GFx_MorphCharacterDef_GetRectBoundsLocal@f4m_142320120@@YA_KPEAVObject@1@_K@Z": "?GetRectBoundsLocal@MorphCharacterDef@GFx@Scaleform@@UEBA?AV?$Rect@M@Render@3@M@Z",
-"?GFx_MorphCharacterDef_GetShape@Unknown142320140@f4m_142320140@@QEAAPEAXXZ": "?GetShape@MorphCharacterDef@GFx@Scaleform@@UEAAPEAVShapeDataInterface@Render@3@XZ",
-"?GFx_MorphCharacterDef_NeedsResolving@FUN_142320160_Object@f4m_142320160@@QEBA_NXZ": "?NeedsResolving@MorphCharacterDef@GFx@Scaleform@@UEBA_NXZ",
 "?Render_Matrix3x4_Identity@f4m_142b245f0@@3UNiMatrix3@1@A": "?Identity@?$Matrix3x4@M@Render@Scaleform@@2V123@A",
 "?Scaleform_ArrayDataBase_dtor@f4m_14231fb70@@YAXXZ": "??1?$ArrayDataBase@UFillStyleType@Render@Scaleform@@U?$AllocatorGH@UFillStyleType@Render@Scaleform@@$01@3@UArrayDefaultPolicy@3@@Scaleform@@QEAA@XZ",
 "?Scaleform_Array_dtor@f4m_14231fb70@@YAXXZ": "??1?$Array@UFillStyleType@Render@Scaleform@@$01UArrayDefaultPolicy@3@@Scaleform@@QEAA@XZ",

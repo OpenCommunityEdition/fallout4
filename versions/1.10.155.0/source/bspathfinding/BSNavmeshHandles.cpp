@@ -50,3 +50,10 @@ BSNavmeshTriLocation::BSNavmeshTriLocation(const BSFastNavmeshTriLocation &aTriH
     usTriangle = aTriHandle.usTriangle;
     Location = aTriHandle.Location;
 }
+
+BSNavmeshEdgeLocation::BSNavmeshEdgeLocation(const BSFastNavmeshEdgeLocation &aTriHandle) {
+    pNavMeshInfo = aTriHandle.pNavMesh->QNavmeshInfo();
+    usTriangle = aTriHandle.usTriangle;
+    iEdgeIndex = aTriHandle.iEdgeIndex;
+    Location = aTriHandle.Location;
+}

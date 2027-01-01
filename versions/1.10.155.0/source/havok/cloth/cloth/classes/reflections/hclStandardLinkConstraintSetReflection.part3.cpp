@@ -1,33 +1,6 @@
 #include "f4_common.h"
 #include "hkPlanarPrelude.h"
 
-// @f4 0x141e02160
-// cleanupLoadedObjecthclStandardLinkConstraintSetLink   hclstandardlinkconstraintsetreflection.cpp:70
-namespace f4m_141e02170 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthclStandardLinkConstraintSetLink_f()
-{
-}
-}   // namespace f4m_141e02170
-
-// @f4 0x141e021b0
-// cleanupLoadedObjecthclStandardLinkConstraintSet   hclstandardlinkconstraintsetreflection.cpp:124
-namespace f4m_141e021c0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclStandardLinkConstraintSet_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e021c0
-
 // @f4 0x141e02220
 // hclStandardLinkConstraintSet::hclStandardLinkConstraintSet   hclstandardlinkconstraintset.h:86
 namespace f4m_141e02230 {
@@ -67,57 +40,3 @@ hclStandardLinkConstraintSet::hclStandardLinkConstraintSet()
     type = 1;
 }
 }   // namespace f4m_141e02230
-
-// @f4 0x142b0eba0
-// `dynamic initializer for 'hclStandardLinkConstraintSetClass''   hclstandardlinkconstraintsetreflection.cpp:108
-namespace f4m_142b0ebb0 {
-extern unsigned char hclStandardLinkConstraintSetClass_Members[];
-extern unsigned char hclStandardLinkConstraintSetClass_f[];
-extern unsigned char hclConstraintSetClass[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclStandardLinkConstraintSetClass()
-{
-    hkClass_ctor(hclStandardLinkConstraintSetClass_f, "hclStandardLinkConstraintSet", hclConstraintSetClass, 48, 0, 0, 0, 0, hclStandardLinkConstraintSetClass_Members, 1, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0ebb0
-
-// @f4 0x142b0ec10
-// `dynamic initializer for 'hclStandardLinkConstraintSetLinkClass''   hclstandardlinkconstraintsetreflection.cpp:60
-namespace f4m_142b0ec20 {
-extern unsigned char hclStandardLinkConstraintSet_LinkClass_Members[];
-extern unsigned char hclStandardLinkConstraintSetLinkClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclStandardLinkConstraintSetLinkClass()
-{
-    hkClass_ctor(hclStandardLinkConstraintSetLinkClass_f, "hclStandardLinkConstraintSetLink", 0, 12, 0, 0, 0, 0, hclStandardLinkConstraintSet_LinkClass_Members, 4, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0ec20
-
-// @f4 0x142b0ec70
-// `dynamic initializer for 'hclStandardLinkConstraintSetTypeInfo''   hclstandardlinkconstraintsetreflection.cpp:150
-namespace f4m_142b0ec80 {
-extern const char* hclStandardLinkConstraintSetTypeInfo_f;
-extern const char* DAT_146573588;
-extern void* DAT_146573590;
-extern void* DAT_146573598;
-extern void* DAT_1465735a0;
-extern unsigned __int64 DAT_1465735a8;
-void* getVtablehclStandardLinkConstraintSet();
-void finishLoadedObjecthclStandardLinkConstraintSet(void* apObject);
-void cleanupLoadedObjecthclStandardLinkConstraintSet_f(void* apObject);
-
-void init_hclStandardLinkConstraintSetTypeInfo()
-{
-	void* pType = getVtablehclStandardLinkConstraintSet();
-	hclStandardLinkConstraintSetTypeInfo_f = "hclStandardLinkConstraintSet";
-	DAT_146573588 = "!hclStandardLinkConstraintSet";
-	DAT_146573590 = finishLoadedObjecthclStandardLinkConstraintSet;
-	DAT_146573598 = cleanupLoadedObjecthclStandardLinkConstraintSet_f;
-	DAT_1465735a0 = pType;
-	DAT_1465735a8 = 0x30;
-}
-}   // namespace f4m_142b0ec80

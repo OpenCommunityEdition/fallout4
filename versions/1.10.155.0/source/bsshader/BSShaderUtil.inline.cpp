@@ -20,6 +20,7 @@ class __declspec(dllexport) NiAVObject;
 class __declspec(dllexport) BSLight;
 class __declspec(dllexport) BSLightingShaderMaterialEnvmap;
 class __declspec(dllexport) BSFadeNode;
+class __declspec(dllexport) BSShaderProperty;
 #endif
 
 #include "bscore/bsscraparray.h"
@@ -205,6 +206,7 @@ template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointe
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(NiAVObject *const &, NiPointer<NiAVObject> const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<NiAVObject *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiAVObject *, NiPointer<NiNode>, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(NiAVObject *const &, NiPointer<NiNode> const &);
 template struct Emit<const NiPointer<BSShaderProperty> & (BSMultiIndexTriShape::*)() const, &BSMultiIndexTriShape::QAdditionalShaderProperty>;
+template struct Emit<const BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator> & (BSFadeNode::*)(), &BSFadeNode::QGeomArray>;
 template NiAVObject *const & BSTScatterTableDefaultKVStorage<NiAVObject *, NiPointer<NiAVObject>>::QKey() const;
 template NiAVObject *const & BSTScatterTableDefaultKVStorage<NiAVObject *, NiPointer<NiNode>>::QKey() const;
 template NiAVObject *const & BSTScatterTableEntry<NiAVObject *, NiPointer<NiAVObject>, ::BSTScatterTableDefaultKVStorage>::QKey() const;

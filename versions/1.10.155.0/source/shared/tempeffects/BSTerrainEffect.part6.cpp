@@ -10,22 +10,6 @@
 #include <new>
 #include "BSSpinLock.h"
 
-// @f4 0x14073aa30
-// BSTerrainEffect::BoneAdjustment::SampleHeight   bsterraineffect.cpp:153
-namespace f4m_14073aa40 {
-extern "C" void* tes_f;
-extern "C" void TES_GetLandHeight(void* a, void* b, float* out);
-
-extern "C" void BSTerrainEffect_BoneAdjustment_SampleHeight(void* self, float value)
-{
-    uint8_t* p = reinterpret_cast<uint8_t*>(self);
-    void* rdx = *reinterpret_cast<void**>(p + 0x30);
-    float result;
-    TES_GetLandHeight(tes_f, reinterpret_cast<uint8_t*>(rdx) + 0xA0, &result);
-    *reinterpret_cast<float*>(p + 0x38) = result - value;
-}
-}   // namespace f4m_14073aa40
-
 // @f4 0x14073b2b0
 // BSTerrainEffect::SetupTerrainEffect   bsterraineffect.cpp:394
 namespace f4m_14073b2c0 {
@@ -1275,40 +1259,6 @@ void* BSTerrainEffect_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_14073cfc0
-
-// @f4 0x14073d010
-// BSPSysHavokUpdateModifier::ICollisionObjectHandler::`scalar deleting destructor'
-namespace f4m_14073d020 {
-// Heap singleton and its initialisation state.
-extern uint32_t DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-extern char DAT_142cfe3a0;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
-struct PolymorphicObject {
-    void* vtable;
-};
-
-// Stores the base class vtable, then frees the object when the low flag bit is set.
-void* BSPSysHavokUpdateModifier_ICollisionObjectHandler_scalar_deleting_destructor(PolymorphicObject* object, uint32_t flags)
-{
-    object->vtable = &DAT_142cfe3a0;
-
-    if ((flags & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-
-    return object;
-}
-}   // namespace f4m_14073d020
 
 // @f4 0x14073d060
 // `anonymous namespace'::PhysicsWorldHandler::`scalar deleting destructor'

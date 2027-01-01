@@ -4,6 +4,9 @@
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitransform.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#endif
 
 BSMultiBoundShape::BSMultiBoundShape() : kCullResult(BS_CULL_UNTESTED) {}
 
@@ -41,3 +44,9 @@ void BSMultiBoundShape::SaveBinary(NiStream &arStream) {
 bool BSMultiBoundShape::IsEqual(NiObject *apObject) {
     return NiObject::IsEqual(apObject);
 }
+
+#ifdef BETAVERSION
+void BSMultiBoundShape::GetViewerStrings(NiTPrimitiveArray<const char *> *apStrings) {
+    NiObject::GetViewerStrings(apStrings);
+}
+#endif

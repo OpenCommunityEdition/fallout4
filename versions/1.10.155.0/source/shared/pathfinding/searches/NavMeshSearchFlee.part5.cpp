@@ -5,30 +5,6 @@
 #include "NiPoint3.h"
 #include <cstdint>
 
-// @f4 0x1407891c0
-// NavMeshSearchFlee::NavMeshSearchFlee   navmeshsearchflee.cpp:42
-namespace f4m_1407891d0 {
-struct Object
-{
-	void** pVtable;
-	char pad08[0x160];
-	unsigned __int64 u168;
-	char pad170[0x30];
-	unsigned char u1a0;
-};
-extern void* DAT_142d00260[];
-void AStarSearch_ctor(Object* apThis);
-
-Object* NavMeshSearchFlee_ctor(Object* apThis)
-{
-	AStarSearch_ctor(apThis);
-	apThis->pVtable = DAT_142d00260;
-	apThis->u168 = 0;
-	apThis->u1a0 = 0;
-	return apThis;
-}
-}   // namespace f4m_1407891d0
-
 // @f4 0x140789250
 // NavMeshSearchFlee::BuildNodePath   navmeshsearchflee.cpp:62
 namespace f4m_140789260 {

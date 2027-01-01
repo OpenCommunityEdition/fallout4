@@ -1,15 +1,19 @@
 #include <float.h>
 #include <math.h>
 #include "bsmain/setting.h"
+#include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalueowner.h"
 #include "shared/formulas/magicformulas.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/sharedenums.h"
+#include "shared/tesforms/character/bgsentrypoint.h"
 
 extern SettingT<GameSettingCollection> fMagicExplosionAgilityMult;
 extern SettingT<GameSettingCollection> fMagicExplosionPowerBase;
 extern SettingT<GameSettingCollection> fMagicExplosionPowerMult;
 extern SettingT<GameSettingCollection> fWortcraftStrCostDenom;
+extern SettingT<GameSettingCollection> iMaxPlayerRunes;
 extern SettingT<GameSettingCollection> fMagicEnchantmentChargeMult;
 extern SettingT<GameSettingCollection> fMagicEnchantmentChargeBase;
 extern SettingT<GameSettingCollection> fMagickaReturnMult;
@@ -304,3 +308,12 @@ SOUL_LEVEL MagicFormulas::GetActorSoulLevel(unsigned int auiActorLevel, bool abA
 }
 
 SettingT<GameSettingCollection> iMaxPlayerRunes("iMaxPlayerRunes", 6);
+
+unsigned int MagicFormulas::CalcMaxPlayerRunes() {
+    int outputValue;
+    int iValue = iMaxPlayerRunes.uValue.i;
+    PlayerCharacter *pPlayerCharacter = pPlayer;
+    outputValue = iValue;
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::MODIFY_MAX_PLACEABLE_MINES, pPlayerCharacter, &outputValue);
+    return static_cast<unsigned int>(outputValue);
+}

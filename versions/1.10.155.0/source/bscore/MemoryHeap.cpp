@@ -2,6 +2,9 @@
 #include "bscore/heapblocks.h"
 #include "bscore/memoryheap.h"
 #include "bscore/memoryreportingstructs.h"
+#ifdef BETAVERSION
+#include "bscore/imemorymanagerfile.h"
+#endif
 
 MemoryHeap::MemoryHeap(unsigned __int64 aiSize, unsigned __int64 aiInitialSize, const char *apName, bool abSupportsSwapping,
                        bool abAllowDecommits) : AbstractHeap(aiSize, aiInitialSize, apName, 0x10000, abSupportsSwapping, abAllowDecommits),
@@ -37,6 +40,25 @@ int MemoryHeap::GetReportedMemoryUsed() {
 void MemoryHeap::GetHeapStats(HeapStats *apStats, bool abFullBlockInfo) {
     AbstractHeap::GetHeapStats(apStats, abFullBlockInfo);
 }
+
+#ifdef BETAVERSION
+int MemoryHeap::OutputBucketInfo(IMemoryManagerFile *apFile) {
+    return AbstractHeap::OutputBucketInfo(apFile);
+}
+
+int MemoryHeap::OutputBlockInfo(IMemoryManagerFile *apFile, bool abOutputWalk) {
+    int iValue;
+    if (!bSupportsSwapping) {
+        iValue = AbstractHeap::OutputBlockInfo(apFile, abOutputWalk);
+    } else {
+        int iValue2 = 0;
+        iValue = apFile->Write(&iValue2, 4);
+    }
+    return iValue;
+}
+#endif
+
+UnitTestMemoryHeap::~UnitTestMemoryHeap() {}
 
 const unsigned int UnitTestMemoryHeap::QLargeBlockSize() {
     return 528;

@@ -392,47 +392,6 @@ bool BGSEntryPoint::HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor *apPerkOwne
 }
 }   // namespace f4m_140560d00
 
-// @f4 0x140560ef0
-// BGSEntryPoint::SetConditionParams   bgsentrypoint.cpp:340
-namespace f4m_140560f00 {
-class TESForm;
-
-// One condition tab of a perk entry point: its label and whether its argument is a form to collect.
-struct EntryPointConditionTab
-{
-    const char* label;       // 00
-    bool        collectArg;  // 08
-};
-
-// src: string in the exe (the perk entry point table: "Mod Breath Timer", ...)
-struct EntryPointInfo
-{
-    const char*             name;      // 00
-    uint8_t                 numTabs;   // 08
-    EntryPointConditionTab* tabs;      // 10
-    void*                   function;  // 18
-};
-
-extern EntryPointInfo BGSEntryPoint_EntryPoints[];  // the perk entry point table
-
-// A short list of up to five forms (cleared by ConditionCheckParams_ClearExtraForms, added to without duplicates by ConditionCheckParams_AddExtraForm).
-struct EntryPointFormList;
-
-void ConditionCheckParams_ClearExtraForms(EntryPointFormList* list);                  // clears the list
-void ConditionCheckParams_AddExtraForm(EntryPointFormList* list, TESForm* form);   // adds a form unless already there
-
-// reasoned name: gathers the form arguments of an entry point's condition tabs
-void CollectEntryPointArgumentForms(int entryPoint, EntryPointFormList* list, TESForm** const* args)
-{
-    ConditionCheckParams_ClearExtraForms(list);
-    for (uint32_t i = 0; i < BGSEntryPoint_EntryPoints[entryPoint].numTabs; ++i)
-    {
-        if (BGSEntryPoint_EntryPoints[entryPoint].tabs[i].collectArg)
-            ConditionCheckParams_AddExtraForm(list, *args[i]);
-    }
-}
-}   // namespace f4m_140560f00
-
 // @f4 0x1429d2d20
 // `dynamic initializer for 'BGSEntryPoint::EntryPoints''   bgsentrypoint.cpp:64
 namespace f4m_1429d2d30 {

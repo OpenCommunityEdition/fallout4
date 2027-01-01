@@ -1,11 +1,7 @@
 {
 "2": {
 "??_7PathingSpace@f4m_14077bab0@@6B@": "??_7PathingSpace@@6B@",
-"?BSCRC32_GenerateCRC@f4m_14077bb70@@YA_K_K0II@Z": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z",
-"?DAT_142cfffa8@f4m_14077bb70@@3PAEA": "??_C@_0N@BPMENMOI@PathingSpace?$AA@",
 "?IsEqual@PathingSpace@f4m_14077bbb0@@UEBA_NAEBV?$BSTSmartPointer@VBSPathingSpace@f4m_14077bbb0@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?IsEqual@PathingSpace@@UEBA_NAEBV?$BSTSmartPointer@VBSPathingSpace@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?PathingSpace_GetClassType@f4m_14077bb70@@YAIXZ": "?GetClassType@PathingSpace@@SAIXZ",
-"?PathingSpace_GetType@f4m_14077bb30@@YAHH@Z": "?GetType@PathingSpace@@UEBAIXZ",
 "?PathingSpace_ctor@f4m_14077bab0@@YAPEAUPathingSpace@1@PEAU21@PEAUWorldSpace@1@PEAUCell@1@@Z": "??0PathingSpace@@QEAA@PEAVTESWorldSpace@@PEAVTESObjectCELL@@@Z",
 "BSCRC32_GenerateCRC": "?GenerateCRC@BSCRC32@@YAIAEAIPEIBDW4ForceCaseMode@1@I@Z"
 }

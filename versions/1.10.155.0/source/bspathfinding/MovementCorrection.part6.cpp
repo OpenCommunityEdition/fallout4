@@ -5,62 +5,6 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 
-// @f4 0x142536d40
-// MovementCorrection::MovementCorrection   movementcorrection.cpp:63
-namespace f4m_142536d50 {
-extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
-
-struct Cls_142536d50 {
-    uint32_t f00;
-    uint8_t unk04[0x78];
-    uint32_t f7c;
-    uint32_t f80;
-    uint32_t f84;
-    uint32_t f88;
-    uint32_t f8c;
-};
-
-extern "C" Cls_142536d50* MovementCorrection_ctor_2(Cls_142536d50* dst, Cls_142536d50* src)
-{
-    dst->f00 = src->f00;
-    dst->f7c = src->f7c;
-    dst->f80 = src->f80;
-    dst->f84 = src->f84;
-    dst->f88 = src->f88;
-    dst->f8c = src->f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &src->f00 + 1, 0x78);
-    return dst;
-}
-}   // namespace f4m_142536d50
-
-// @f4 0x142536db0
-// MovementCorrection::operator=   movementcorrection.cpp:72
-namespace f4m_142536dc0 {
-extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
-
-struct Cls_142536d50 {
-    uint32_t f00;
-    uint8_t unk04[0x78];
-    uint32_t f7c;
-    uint32_t f80;
-    uint32_t f84;
-    uint32_t f88;
-    uint32_t f8c;
-};
-
-extern "C" Cls_142536d50* MovementCorrection_op_assign(Cls_142536d50* dst, Cls_142536d50* src)
-{
-    dst->f00 = src->f00;
-    dst->f7c = src->f7c;
-    dst->f80 = src->f80;
-    dst->f84 = src->f84;
-    dst->f88 = src->f88;
-    dst->f8c = src->f8c;
-    memcpy_s(&dst->f00 + 1, 0x78, &src->f00 + 1, 0x78);
-    return dst;
-}
-}   // namespace f4m_142536dc0
-
 // @f4 0x142536e20
 // MovementCorrection::SetupCorrectionTargetPosVelAndIdle   movementcorrection.cpp:116
 namespace f4m_142536e30 {

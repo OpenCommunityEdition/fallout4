@@ -77,29 +77,6 @@ TaggedValue& TaggedValue::ByteCode_Argument_op_assign(const TaggedValue& other) 
 }
 }   // namespace f4m_142788cb0
 
-// @f4 0x142788d70
-// BSScript::ByteCode::Argument::Swap   bsscriptbytecode.cpp:131
-namespace f4m_142788d80 {
-extern "C" void* imp_memcpy_s;
-
-extern "C" void ByteCode_Argument_Swap(void* a, void* b)
-{
-    if (b == a) {
-        return;
-    }
-    void* rbx = a;
-    uint32_t r8d = *static_cast<uint32_t*>(b);
-    uint32_t eax = *static_cast<uint32_t*>(a);
-    *static_cast<uint32_t*>(b) = eax;
-    *static_cast<uint32_t*>(a) = r8d;
-    void* rdi = static_cast<uint8_t*>(b) + 4;
-    uint8_t buf[8];
-    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(buf, 8, rdi, 8);
-    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(rdi, 8, static_cast<uint8_t*>(rbx) + 4, 8);
-    reinterpret_cast<void(*)(void*, size_t, const void*, size_t)>(imp_memcpy_s)(static_cast<uint8_t*>(rbx) + 4, 8, buf, 8);
-}
-}   // namespace f4m_142788d80
-
 // @f4 0x142788df0
 // BSScript::ByteCode::Argument::GetVarName   bsscriptbytecode.cpp:146
 namespace f4m_142788e00 {

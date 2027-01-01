@@ -212,30 +212,6 @@ QueuedEvent* EventQueue::MessageMenuManager_GetNextMessage()
 }
 }   // namespace f4m_1412adc30
 
-// @f4 0x1412addc0
-// MessageBoxMenu::~MessageBoxMenu   messageboxmenu.cpp:286
-namespace f4m_1412addd0 {
-void BSTEventSource_UnregisterSink(char*, char*);
-void GameMenuBase_dtor(char*);
-extern char DAT_142d189b0[];
-extern char DAT_142d8bcf8[];
-extern char DAT_142d8bda8[];
-extern char DAT_142d8bdf8[];
-extern char* DAT_1458d0898;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void MessageBoxMenu_dtor(char* p0)
-{
-    *reinterpret_cast<char**>(p0) = DAT_142d8bcf8;
-    *reinterpret_cast<char**>((p0 + 0x10)) = DAT_142d8bda8;
-    *reinterpret_cast<char**>((p0 + 0xE0)) = DAT_142d8bdf8;
-    char* v1 = DAT_1458d0898;
-    BSTEventSource_UnregisterSink((v1 + 0x70), (p0 + 0xE0));
-    *reinterpret_cast<char**>((p0 + 0xE0)) = DAT_142d189b0;
-    GameMenuBase_dtor(p0);
-}
-}   // namespace f4m_1412addd0
-
 // @f4 0x1412ade70
 // MessageBoxMenu::Call   messageboxmenu.cpp:345
 namespace f4m_1412ade80 {
@@ -675,47 +651,6 @@ Object* MessageBoxMenu_FXMessageBoxMenu_scalar_deleting_destructor(Object* apThi
 	return apThis;
 }
 }   // namespace f4m_1412af6a0
-
-// @f4 0x1412af760
-// MessageBoxMenu::`scalar deleting destructor'
-namespace f4m_1412af770 {
-extern "C" void MessageBoxMenu_dtor(void *obj);
-
-struct AllocatorStub
-{
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void Free(void *block);
-};
-
-extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
-
-struct ObjectStub
-{
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
-    void *MessageBoxMenu_scalar_deleting_destructor(unsigned int flag);
-};
-
-void *ObjectStub::MessageBoxMenu_scalar_deleting_destructor(unsigned int flag)
-{
-    MessageBoxMenu_dtor(this);
-
-    if (flag & 1)
-        Scaleform_Memory_pGlobalHeap->Free(this);
-
-    return this;
-}
-}   // namespace f4m_1412af770
 
 // @f4 0x142ace870
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615

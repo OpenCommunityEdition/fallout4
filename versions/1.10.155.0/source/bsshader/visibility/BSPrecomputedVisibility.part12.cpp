@@ -3071,53 +3071,6 @@ Object* BSPrecomputedVisibility_BackgroundQuery_ctor(Object* apThis)
 }
 }   // namespace f4m_1427b3990
 
-// @f4 0x1427b3b30
-// BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask::TomeCollectionBuildTask   bsprecomputedvisibility.h:298
-namespace f4m_1427b3b40 {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-
-enum IO_TASK_PRIORITY {
-    IO_TASK_PRIORITY_LOW = 3
-};
-
-class IOTask {
-public:
-    IOTask(IO_TASK_PRIORITY priority, bool init);
-    virtual void GenerateKey();
-    char pad[0x38];
-};
-
-struct CellArray {
-    BSTArrayHeapAllocator heap;
-    BSTArrayBase base;
-    CellArray() {
-        BSTArrayHeapAllocator_ctor(&heap);
-        BSTArrayBase_ctor(&base);
-    }
-};
-
-namespace BSPrecomputedVisibility {
-namespace MultiCellVisibilityData {
-
-class TomeCollectionBuildTask : public IOTask {
-public:
-    void* spTomeCollection;
-    void* spPreviousTomeCollection;
-    CellArray cell;
-    TomeCollectionBuildTask();
-    virtual void GenerateKey() {}
-};
-
-// src: PC_PDB_2019 0x1427b3b40
-TomeCollectionBuildTask::TomeCollectionBuildTask()
-    : IOTask(IO_TASK_PRIORITY_LOW, false), spTomeCollection(0), spPreviousTomeCollection(0) {
-}
-
-} // namespace MultiCellVisibilityData
-} // namespace BSPrecomputedVisibility
-}   // namespace f4m_1427b3b40
-
 // @f4 0x1427b3b80
 // BSScrapArray<Umbra::Tome const *>::~BSScrapArray<Umbra::Tome const *>
 namespace f4m_1427b3b90 {
@@ -3532,30 +3485,6 @@ void* Umbra_TomeCollection_scalar_deleting_destructor(void* apArg1, int apArg2)
     return apArg1;
 }
 }   // namespace f4m_1427b4a10
-
-// @f4 0x1427b4a60
-// BSPrecomputedVisibility::MultiCellVisibilityData::TomeCollectionBuildTask::`scalar deleting destructor'
-namespace f4m_1427b4a70 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-void MultiCellVisibilityData_TomeCollectionBuildTask_dtor(void*, int);
-
-void* MultiCellVisibilityData_TomeCollectionBuildTask_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    MultiCellVisibilityData_TomeCollectionBuildTask_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_1427b4a70
 
 // @f4 0x1427b5090
 // BSTArray<BSPrecomputedVisibility::CellVisibilityDataRecord,BSTArrayHeapAllocator>::Clear   bstarray.inl:1188

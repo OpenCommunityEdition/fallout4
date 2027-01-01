@@ -2,6 +2,9 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) IStaticAvoidNodeManager;
 struct __declspec(dllexport) StaticAvoidNodeArray;
+#ifdef BETAVERSION
+class __declspec(dllexport) StaticAvoidNodeManager;
+#endif
 
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"

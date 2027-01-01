@@ -6,79 +6,6 @@
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
 
-// @f4 0x1402ef730
-// BGSLensFlare::BGSLensFlare   bgslensflare.cpp:42
-namespace f4m_1402ef740 {
-void BSTArrayHeapAllocator_ctor(void* self);
-void BSTArrayBase_ctor(void* self);
-void TESForm_ctor(void* self);
-
-// Stand-in for the base form; its out-of-line constructor does the real work.
-class __declspec(novtable) TESForm {
-public:
-    TESForm() { TESForm_ctor(this); }
-    virtual void Unk00();
-
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-    uint8_t unk1b;
-};
-
-struct BSLensFlareSpriteArray {
-    BSLensFlareSpriteArray()
-    {
-        BSTArrayHeapAllocator_ctor(&allocator);
-        BSTArrayBase_ctor(&base);
-    }
-
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-};
-
-union LensFlarePair {
-    LensFlarePair()
-    {
-        first = 0;
-        second = 0;
-    }
-
-    struct {
-        volatile uint32_t first;
-        volatile uint32_t second;
-    };
-    volatile uint64_t whole;
-};
-
-class BSLensFlareRenderData {
-public:
-    BSLensFlareRenderData()
-    {
-        unk48 = 0;
-    }
-
-    float fadeDistRadiusScale;
-    float colorInfluence;
-    BSLensFlareSpriteArray sprites;
-    LensFlarePair unk40;
-    uint32_t unk48;
-};
-
-// src: PC_PDB_2019 0x1402ef740
-class BGSLensFlare : public TESForm, public BSLensFlareRenderData {
-public:
-    BGSLensFlare();
-};
-
-BGSLensFlare::BGSLensFlare()
-{
-    formType = 0x9b;
-    fadeDistRadiusScale = 1.0f;
-    colorInfluence = 0.0f;
-}
-}   // namespace f4m_1402ef740
-
 // @f4 0x1402ef790
 // BGSLensFlare::~BGSLensFlare   bgslensflare.cpp:50
 namespace f4m_1402ef7a0 {
@@ -240,31 +167,6 @@ void BGSLensFlare_1402efbb0::BGSLensFlare_ClearData()
     sprites.Clear();
 }
 }   // namespace f4m_1402efbb0
-
-// @f4 0x1402efff0
-// BGSLensFlare::`scalar deleting destructor'
-namespace f4m_1402f0000 {
-// Engine globals for the heap hooks and the shared heap state.
-extern int DAT_1438cce00;
-extern uint8_t DAT_1438cc980;
-
-void BGSLensFlare_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
-
-// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
-void* BGSLensFlare_scalar_deleting_destructor(void* object, uint32_t flags)
-{
-    BGSLensFlare_dtor(object);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, object, 0);
-    }
-    return object;
-}
-}   // namespace f4m_1402f0000
 
 // @f4 0x1402f0120
 // ConcreteFormFactory<BGSLensFlare,155>::Create   tesform.h:210

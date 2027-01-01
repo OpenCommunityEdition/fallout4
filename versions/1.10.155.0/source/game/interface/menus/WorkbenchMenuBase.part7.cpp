@@ -515,30 +515,6 @@ void WorkbenchMenuBase::PlayCraftingUseSound(TESForm* apComponent, bool abIsFina
 }
 }   // namespace f4m_140beafb0
 
-// @f4 0x140beb050
-// WorkbenchMenuBase::QueueCraftingComponent   workbenchmenubase.cpp:525
-namespace f4m_140beb060 {
-struct FUN_140beb060_Owner {
-    uint8_t unk0[0x310];
-    BSTArrayHeapAllocator allocator; // 0x310
-    BSTArrayBase base;               // 0x320
-};
-
-void WorkbenchMenuBase_QueueCraftingComponent(FUN_140beb060_Owner* owner, void* value) {
-    BSTArrayHeapAllocator* allocator = &owner->allocator;
-    BSTArrayBase* base = (BSTArrayBase*)(allocator + 1);
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
-    uint32_t index = base->AddUninitialized(functor, allocator->capacity, 8);
-    if (index != (uint32_t)-1) {
-        void** data = (void**)allocator->data;
-        void** slot = data + index;
-        if (slot) {
-            *slot = value;
-        }
-    }
-}
-}   // namespace f4m_140beb060
-
 // @f4 0x140bebbb0
 // WorkbenchMenuBase::ModChoiceData::ModChoiceData   workbenchmenubase.cpp:880
 namespace f4m_140bebbc0 {

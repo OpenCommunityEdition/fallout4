@@ -263,32 +263,6 @@ void BSCyclicBlendTransitionGenerator::BSCyclicBlendTransitionGenerator_handleEv
 }
 }   // namespace f4m_141f64310
 
-// @f4 0x141f643a0
-// BSCyclicBlendTransitionGenerator::cloneNode   bscyclicblendtransitiongenerator.cpp:238
-namespace f4m_141f643b0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void* BSCyclicBlendTransitionGenerator_ctor_2(void* mem, void* arg);
-
-struct hkMemoryAllocator {
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int numBytes);
-    virtual void blockFree(void* p, int numBytes);
-};
-
-struct hkMemoryRouter {
-    uint64_t unk00[11];
-    hkMemoryAllocator* m_heap;
-};
-
-// src: Havok SDK (hkMemoryRouter heap alloc + construct)
-void* AllocAndConstruct_141f643b0(void* arg) {
-    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* mem = router->m_heap->blockAlloc(0x120);
-    return mem ? BSCyclicBlendTransitionGenerator_ctor_2(mem, arg) : 0;
-}
-}   // namespace f4m_141f643b0
-
 // @f4 0x141f64400
 // BSCyclicBlendTransitionGenerator::getChildren   bscyclicblendtransitiongenerator.cpp:256
 namespace f4m_141f64410 {
@@ -609,35 +583,6 @@ fail:
     return nullptr;
 }
 }   // namespace f4m_141f64780
-
-// @f4 0x141f647c0
-// BSCyclicBlendTransitionGenerator::GetCurrentNumberOfChildren   bscyclicblendtransitiongenerator.cpp:363
-namespace f4m_141f647d0 {
-struct Obj {
-    char m_pad_0x0[0x90];
-    void* m_value;
-};
-
-bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(Obj* self) { return self->m_value != 0; }
-}   // namespace f4m_141f647d0
-
-// @f4 0x141f64bc0
-// BSCyclicBlendTransitionGenerator::~BSCyclicBlendTransitionGenerator
-namespace f4m_141f64bd0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
-extern unsigned hkMemoryRouter_s_memoryRouter;
-extern void* DAT_142dc2f38[];extern void* DAT_142c4a7c0[];
-struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;
-struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};
-struct Ref {virtual void Delete(unsigned);virtual void v1();virtual void v2();virtual void Release();union{long refs;struct{unsigned short count,flags;};};void Drop(){if(flags){long old,next;do{old=refs;next=(old&0xffff0000)|((old-1)&0xffff);}while(_InterlockedCompareExchange(&refs,next,old)!=old);if((unsigned short)next==0)Release();}}};
-inline void Reset(Ref*& p){if(p)p->Drop();p=0;}
-struct Pool {virtual void v0();virtual void v1();virtual void Free(void*,unsigned);};struct TLS {void* fields[11];Pool* pool;};
-inline void PoolFree(void* p,unsigned bytes){((TLS*)TlsGetValue(hkMemoryRouter_s_memoryRouter))->pool->Free(p,bytes);}
-extern Heap hkContainerTempAllocator_s_alloc;
-struct Object{char fields0[0xa0];Ref* pa0;void* pa8;Ref* pb0;void* pb8;Ref* pc0;void* pc8;Ref* pd0;void* pd8;void* pe0;Array ae8,af8;void hkbGenerator_dtor();void BSCyclicBlendTransitionGenerator_dtor();};
-void Object::BSCyclicBlendTransitionGenerator_dtor(){af8.Clear(2);ae8.Clear(8);Reset(pd0);Reset(pc0);Reset(pb0);Reset(pa0);hkbGenerator_dtor();}
-}   // namespace f4m_141f64bd0
 
 // @f4 0x141f64e50
 // BSCyclicBlendTransitionGenerator::`scalar deleting destructor'

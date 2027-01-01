@@ -7,6 +7,8 @@
 #include "havok/source/physics/constraint/motor/hkpconstraintmotor.h"
 
 template hkArray<int, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
+
 template hkArray<hkpConstraintMotor *, hkContainerHeapAllocator>::hkArray(hkFinishLoadedObjectFlag);
 template hkArrayBase<int>::hkArrayBase(hkFinishLoadedObjectFlag);
+
 template hkArrayBase<hkpConstraintMotor *>::hkArrayBase(hkFinishLoadedObjectFlag);

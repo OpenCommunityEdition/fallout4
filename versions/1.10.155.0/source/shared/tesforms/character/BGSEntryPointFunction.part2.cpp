@@ -502,52 +502,6 @@ void BGSEntryPointFunction::SetBooleanGraphVariableFunction(TESObjectREFR* apPer
 }
 }   // namespace f4m_140561f20
 
-// @f4 0x1405627f0
-// BGSEntryPointFunctionDataBooleanGraphVariable::LoadImpl   bgsentrypointfunction.cpp:888
-namespace f4m_140562800 {
-extern __declspec(thread) int etMemContextS;
-
-void BSStringT_Set(void*, void*, int);
-bool TESFile_GetChunkData(void*, char*) throw();
-
-struct TESFile_140562800
-{
-    uint8_t pad0[0x2b8];
-    uint32_t uiChunkSize;
-};
-
-struct MemoryContextScope_140562800
-{
-    int iSaved;
-
-    MemoryContextScope_140562800(int aiContext) throw()
-        : iSaved(etMemContextS)
-    {
-        etMemContextS = aiContext;
-    }
-
-    ~MemoryContextScope_140562800() throw()
-    {
-        etMemContextS = iSaved;
-    }
-};
-
-struct BGSEntryPointFunctionDataBooleanGraphVariable_140562800
-{
-    bool BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl(TESFile_140562800* apFile);
-};
-
-bool BGSEntryPointFunctionDataBooleanGraphVariable_140562800::BGSEntryPointFunctionDataBooleanGraphVariable_LoadImpl(TESFile_140562800* apFile)
-{
-    MemoryContextScope_140562800 scope(0x62);
-    MemoryManager::AutoScrapBuffer buffer(apFile->uiChunkSize, 8);
-    char* pBuffer = static_cast<char*>(buffer.pPtr);
-    TESFile_GetChunkData(apFile, pBuffer);
-    BSStringT_Set((uint8_t*)this + 0x18, pBuffer, 0);
-    return true;
-}
-}   // namespace f4m_140562800
-
 // @f4 0x140562ff0
 // BSAnimationGraphManager::ForEachAnimationGraph<`anonymous namespace'::ApplyOnAddAnimationGraphVisitor>   bsanimationgraphmanager.h:157
 namespace f4m_140563000 {

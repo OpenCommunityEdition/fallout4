@@ -4,7 +4,9 @@
 #include "bsmain/xinisetting.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bspathfinding/bspathinglocation.h"
+#include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bspathfinding/bspathingsolution.h"
 #include "bspathfinding/imovementpathmanageragent.h"
 #include "bspathfinding/imovementregisteragent.h"
 #include "bspathfinding/movementavoidboxquery.h"
@@ -14,6 +16,10 @@
 #include "bssystem/bsfixedstring.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#ifdef BETAVERSION
+#include "bspathfinding/imovementdebugrenderinginterface.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
 
 extern SettingT<INISettingCollection> bUseActorAvoidBox;
 extern SettingT<INISettingCollection> fDefaultAvoidBoxAvoidNodeRadiusSC;
@@ -22,6 +28,10 @@ SettingT<INISettingCollection> bUseActorAvoidBox("bUseActorAvoidBox:Pathfinding"
 SettingT<INISettingCollection> fDefaultAvoidBoxAvoidNodeRadiusSC("fDefaultAvoidBoxAvoidNodeRadius:Pathfinding", 32.0f);
 SettingT<INISettingCollection> bAvoidBoxTriggersFailure("bAvoidBoxTriggersFailure:Pathfinding", false);
 SettingT<INISettingCollection> fMaxDistanceToOpenDoor("fMaxDistanceToOpenDoor:Pathfinding", 150.0f);
+
+MovementPathManagerAgentAvoidBox::MovementPathManagerAgentAvoidBox() : MyID(0), pRegisterInterface(0), eState(IDLE),
+    fNormalizedDeceleration(0.0f) {
+}
 
 const BSFixedString &MovementPathManagerAgentAvoidBox::GetAgentType() const {
     static BSFixedString typeString("Avoid Box");
@@ -49,6 +59,14 @@ void MovementPathManagerAgentAvoidBox::UnregisterWithController() {
     if (pRegisterInterface)
         pRegisterInterface = 0;
 }
+
+#ifdef BETAVERSION
+IMovementDebugRenderingInterface *MovementPathManagerAgentAvoidBox::GetDebugRenderingInterface() {
+    if (this)
+        return this;
+    return 0;
+}
+#endif
 
 void MovementPathManagerAgentAvoidBox::Deactivate() {
     ClearPath();
@@ -89,3 +107,9 @@ bool IsClosedDoorOnPath::QDoorOnPath() const {
 
 void MovementPathManagerAgentAvoidBox::AddRestrictionsForRepath(const BSTSmartPointer<BSPathingRequest,
                                                                 BSTSmartPointerIntrusiveRefCount> &arTSmartPointer) {}
+
+#ifdef BETAVERSION
+void MovementPathManagerAgentAvoidBox::EnableDebugRendering() {
+    CreateDebugGeometry(NiColorA::BLUE);
+}
+#endif

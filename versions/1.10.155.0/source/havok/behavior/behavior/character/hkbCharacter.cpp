@@ -1,4 +1,5 @@
 #include "havok/common/base/object/hkreferencedobject.h"
+#include "havok/source/behavior/behavior/character/hkbanimationbindingset.h"
 #include "havok/source/behavior/behavior/character/hkbcharacter.h"
 #include "havok/source/behavior/behavior/character/hkbcharacterdata.h"
 #include "havok/source/behavior/behavior/character/hkbcharactersetup.h"
@@ -70,6 +71,10 @@ void *hkbCharacter::getLuaState() const {
     return m_characterLuaState;
 }
 
+void hkbCharacter::setAnimationBindingSet(hkbAnimationBindingSet *apHkbAnimationBindingSet) {
+    m_animationBindingSet = apHkbAnimationBindingSet;
+}
+
 void hkbCharacter::setCapabilities(int aiValue) {
     int iEffectiveCapabilities = m_effectiveCapabilities;
     m_capabilities = aiValue;
@@ -85,4 +90,11 @@ void hkbCharacter::optimizeCapabilities() {
     clearUnsupportedBits(m_effectiveCapabilities, true);
     if (iEffectiveCapabilities != m_effectiveCapabilities)
         refreshOutput();
+}
+
+void hkbCharacter::setRagdollInterface(hkbRagdollInterface *apHkbRagdollInterface) {
+    m_ragdollInterface = apHkbRagdollInterface;
+    if (m_ragdollDriver)
+        m_ragdollDriver->setRagdollInterface(apHkbRagdollInterface);
+    refreshOutput();
 }

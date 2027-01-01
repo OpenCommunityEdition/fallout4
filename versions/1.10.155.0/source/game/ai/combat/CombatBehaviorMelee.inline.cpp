@@ -9,6 +9,7 @@ class __declspec(dllexport) CombatBehaviorAccessors;
 class __declspec(dllexport) CombatMotionStateChangeEvent;
 class __declspec(dllexport) BGSAttackData;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -60,9 +61,6 @@ class __declspec(dllexport) BGSAttackData;
 #include "shared/ai/bgsattackdata.h"
 #include "shared/misc/bgsinteractionutils.h"
 #include "shared/tesforms/character/bgsequipslot.h"
-#ifdef BETAVERSION
-#include "game/ai/combat/combatdebugmanager.h"
-#endif
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -134,6 +132,7 @@ template CombatBehaviorTreeNodeObjectBase<CombatBehaviorRetargetAttack>::CombatB
 template CombatBehaviorTreeNodeObjectBase<CombatBehaviorSpecialAttack>::CombatBehaviorTreeNodeObjectBase();
 template CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>::CombatBlackboardMember(char const *);
 template CombatDelegate<void (CombatMotionStateChangeEvent &)>::CombatDelegate(CombatBehaviorThread *, void const *, void (*)(CombatPtr const &, CombatMotionStateChangeEvent &));
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template NiPointer<CombatMeleeAimController>::NiPointer();
 template AutoRegisterCombatObject<CombatMeleeDebugData>::~AutoRegisterCombatObject();
 template AutoRegisterCreator<CombatMeleeDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
@@ -253,6 +252,7 @@ template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::BSTAr
 template BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>::BSTTuple(AITimeStamp const &, NiPointer<CombatMeleeDebugData> const &);
 template CombatStaticBlackboardMember<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextMelee, CombatBehaviorContextBase>, AITimer>::CombatStaticBlackboardMember(char const *);
 template NiPointer<CombatMeleeDebugData>::NiPointer(NiPointer<CombatMeleeDebugData> const &);
+template BSScrapArray<NiPointer<CombatMeleeDebugData>>::~BSScrapArray();
 template BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::~BSTArray();
 template unsigned int BSTArray<CombatMeleeDebugData::AttackData, BSTArrayHeapAllocator>::Add(CombatMeleeDebugData::AttackData &&);
 template unsigned int BSTArray<NiPointer<CombatMeleeDebugData>, BSScrapArrayAllocator>::Add(NiPointer<CombatMeleeDebugData> const &);
@@ -267,3 +267,8 @@ template void CombatBlackboardMember<CombatStaticBlackboardMemberBase, AITimer>:
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTArray<BSTTuple<AITimeStamp, NiPointer<CombatMeleeDebugData>>, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) CombatMeleeDebugData::AttackData(); }
+#pragma inline_depth()

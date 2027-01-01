@@ -1,8 +1,5 @@
 {
 "3": {
-"??0BGSSaveFormBuffer@f4m_140d09300@@QEAA@XZ": "??0BGSSaveFormBuffer@@QEAA@XZ",
-"??0BGSSaveGameBuffer@f4m_140d09300@@QEAA@XZ": "??0BGSSaveGameBuffer@@QEAA@XZ",
-"??_7BGSSaveFormBuffer@f4m_140d09300@@6B@": "??_7BGSSaveFormBuffer@@6B@",
 "?BGSSaveFormBuffer_GetOverhead@f4m_140d095c0@@YA_K_K@Z": "?GetOverhead@BGSSaveFormBuffer@@QEAAIXZ",
 "?GetSizeTypeForSize@f4m_140d095c0@@YA_KI@Z": "?GetSizeTypeForSize@@YA?AW4SIZE_TYPE@@I@Z",
 "?GetSizeTypeSize@f4m_140d095c0@@YA_KI@Z": "?GetSizeTypeSize@@YAIW4SIZE_TYPE@@@Z"

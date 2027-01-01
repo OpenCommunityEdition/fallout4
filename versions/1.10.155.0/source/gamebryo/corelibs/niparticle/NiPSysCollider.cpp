@@ -13,9 +13,7 @@
 NiPSysCollider::NiPSysCollider(float fBounce, bool bSpawnOnCollide, bool bDieOnCollide, NiPSysSpawnModifier *pkSpawnModifier) :
                                m_fBounce(fBounce), m_bSpawnOnCollide(bSpawnOnCollide), m_bDieOnCollide(bDieOnCollide),
                                m_pkSpawnModifier(pkSpawnModifier), m_kCollisionPoint(NiPoint3::ZERO), m_fCollisionTime(0.0f),
-                               m_pkManager(0) {
-    m_spNext = 0;
-}
+                               m_pkManager(0) {}
 
 NiPSysCollider::NiPSysCollider() : m_fBounce(1.0f), m_bSpawnOnCollide(false), m_bDieOnCollide(false), m_pkSpawnModifier(0),
     m_kCollisionPoint(NiPoint3::ZERO), m_fCollisionTime(0.0f), m_pkManager(0) {

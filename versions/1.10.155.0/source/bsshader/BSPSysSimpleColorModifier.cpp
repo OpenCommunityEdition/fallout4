@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "bsshader/bspsyssimplecolormodifier.h"
 #include "bsshader/bspsyssimplecolormodifier.local.h"
 #include "bsshader/bsshadermaterial.h"
@@ -9,6 +12,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 #include "gamebryo/gamebryoenums.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSPSysSimpleColorModifier::BSPSysSimpleColorModifier() : fFadeInPct(0.0f), fFadeOutPct(0.0f), fColor1EndPct(0.0f), fColor2StartPct(0.0f),
                                                      fColor2EndPct(0.0f), fColor3StartPct(0.0f), bSetupSystem(false) {}
@@ -34,6 +39,11 @@ void BSPSysSimpleColorModifier::CopyMembers(BSPSysSimpleColorModifier *pkDest, N
     pkDest->fColor2StartPct = fColor2StartPct;
     pkDest->fColor2EndPct = fColor2EndPct;
     pkDest->fColor3StartPct = fColor3StartPct;
+}
+
+NiObject *BSPSysSimpleColorModifier::CreateObject() {
+    AutoMemContext memContext(MC_GB_SYSTEM, true, __FILE__, __LINE__);
+    return new BSPSysSimpleColorModifier;
 }
 
 namespace CreateNS_BSPSysSimpleColorModifier {

@@ -15,9 +15,9 @@ class __declspec(dllexport) hkAabb;
 class __declspec(dllexport) hkVector4f;
 struct __declspec(dllexport) hknpAabbQuery;
 struct __declspec(dllexport) hknpClosestPointsQuery;
+class __declspec(dllexport) hknpCollisionQueryDispatcherBase;
 struct __declspec(dllexport) hknpMaterialId;
 struct __declspec(dllexport) hknpRayCastQuery;
-class __declspec(dllexport) hknpCollisionQueryDispatcherBase;
 class __declspec(dllexport) hknpCapsuleShape;
 class __declspec(dllexport) hknpConvexShape;
 class __declspec(dllexport) hknpDynamicCompoundShape;
@@ -60,7 +60,6 @@ struct __declspec(dllexport) hknpCollisionResult;
 struct __declspec(dllexport) hknpAabbQueryResult;
 class __declspec(dllexport) hkMonitorStream;
 class __declspec(dllexport) hknpModifierManager;
-class __declspec(dllexport) hknpWorld;
 class __declspec(dllexport) hkMatrix3f;
 struct __declspec(dllexport) hknpShapeCastQueryResult;
 struct __declspec(dllexport) hknpRayCastQueryResult;
@@ -70,19 +69,26 @@ class __declspec(dllexport) hknpLodShape;
 class __declspec(dllexport) hkVector4fComparison;
 class __declspec(dllexport) hkSimdFloat32;
 #ifdef BETAVERSION
+class __declspec(dllexport) IDebugTextPage;
 class __declspec(dllexport) DebugTextManager;
 class __declspec(dllexport) hkDebugDisplayProcess;
 #endif
 
 #include <functional>
+#include <new>
 #include <xmemory0>
 #include <xmmintrin.h>
 #include <xtr1common>
+#include "bsanimation/animationspeedinformation.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bscrc32.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
+#include "bscore/bstarrayalg.inl"
 #include "bscore/bstbtree.h"
 #include "bscore/bstevent.h"
 #include "bscore/bsthashmap.h"
@@ -96,24 +102,38 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "bscore/bsttuple.h"
 #include "bsdevices/bsinputenablemanager.h"
 #include "bshavok/bhkcollisionfilter.h"
+#include "bshavok/bhkconvert.h"
 #include "bshavok/bhknpcollisionobject.h"
 #include "bshavok/bhkworld.h"
 #include "bshavok/bsconnectpoint.h"
 #include "bshavok/hknpuniquebodyidhitcollector.h"
+#include "bsmain/bsmaterialdb.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsnodevisitation.h"
 #include "bsmain/bspointerhandle.h"
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bspointerhandlesmartpointer.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bstexturedb.h"
+#include "bsmain/setting.h"
 #include "bspathfinding/bsdynamicnavmesh.h"
+#include "bspathfinding/movementdefines.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bsshader/bsshaderproperty.h"
+#include "bsshader/visibility/bsvisdb.h"
 #include "bssystem/bsfile.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorstate.h"
+#include "game/ai/aiprocess.h"
 #include "game/ai/bgsplayerevents.h"
 #include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/projectile.h"
 #include "game/ai/playercharacter.h"
 #include "game/interface/menus/consolelog.h"
+#include "game/interface/menus/examineconfirmmenu.h"
 #include "game/interface/uimessagedata.h"
 #include "game/misc/main.h"
 #include "gamebryo/corelibs/nimain/niavobject.h"
@@ -127,6 +147,7 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/common/base/container/hkcontainerallocators.h"
 #include "havok/common/base/math/header/hkmathheaderenums.h"
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
+#include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
 #include "havok/common/base/math/vector/hksimdfloat32.h"
 #include "havok/common/base/math/vector/hkvector4f.h"
@@ -150,6 +171,7 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
 #include "havok/source/physics/physics/collide/filter/hknpcollisionfilter.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpanyhitcollector.h"
+#include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
 #include "havok/source/physics/physics/collide/query/collector/hknpflippedshapecastquerycollector.h"
 #include "havok/source/physics/physics/collide/query/dispatcher/hknpcollisionquerydispatcher.h"
 #include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
@@ -162,26 +184,37 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/source/physics/physics/collide/shape/convex/polytope/hknpconvexpolytopeshape.h"
 #include "havok/source/physics/physics/collide/shape/convex/triangle/hknptriangleshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
-#include "havok/source/physics/physics/collide/shape/tagcodec/hknpshapetagcodec.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapequeryinterface.h"
+#include "havok/source/physics/physics/collide/shape/hknpshapetype.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/dynamics/body/hknpbodyid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/physics/physics/dynamics/motion/hknpmotionpropertieslibrary.h"
-#include "havok/source/physics/physics/dynamics/solver/hknpsolvervelocity.h"
 #include "havok/source/physics/physics/dynamics/world/events/hknpeventdispatcher.h"
 #include "havok/source/physics/physics/dynamics/world/hknpworld.h"
 #include "havok/source/physics/physics/dynamics/world/modifiermanager/hknpmodifiermanager.h"
 #include "havok/source/physics/physics/extensions/physicssystem/hknpphysicssystem.h"
+#include "havok/source/physics/physics/hknptypes.h"
 #include "shared/ai/actorvalue.h"
+#include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/extradata/bgsobjectinstanceextra.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/extradata/extradataobjects.h"
+#include "shared/fileio/tes.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/fileio/tesfile.h"
 #include "shared/formcomponents/bgsnativeterminalform.h"
+#include "shared/formcomponents/tescontainer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesproduceform.h"
+#include "shared/misc/bgsinventoryitem.h"
+#include "shared/misc/bgsinventorylist.h"
+#include "shared/misc/enums.h"
+#include "shared/misc/gridcell.h"
 #include "shared/misc/handlemanager.h"
+#include "shared/misc/lipsynchanimdb.h"
 #include "shared/misc/vatseffectcontrol.h"
 #include "shared/misc/workshop.h"
 #include "shared/misc/workshop.local.h"
@@ -208,6 +241,7 @@ class __declspec(dllexport) hkDebugDisplayProcess;
 #include "havok/common/visualize/hkdebugdisplay.h"
 #include "havok/common/visualize/process/hkdebugdisplayprocess.h"
 #include "havok/source/common/base/object/hksingleton.h"
+#include "havok/source/common/visualize/process/hkdebugdisplayprocess.h"
 #endif
 
 template <class Function, Function pFunction>
@@ -231,6 +265,18 @@ __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 __m128 (*phkMath_quadAsin)(const __m128 &) = &hkMath::quadAsin;
 __m128 (*phkMath_quadAcos)(const __m128 &) = &hkMath::quadAcos;
 int (*phkMath_min2_int_int)(int, int) = &hkMath::min2<int, int>;
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &notImplementedClosestPoints>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *), &nopClosestPoints>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &notImplementedShapeCast>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), &nopShapeCast>;
+#endif
 template bool BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>::operator==<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount>(BSTSmartPointer<BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> const &) const;
 template unsigned int BSTArray<BSTTuple<TESBoundObject *, unsigned int>, BSScrapArrayAllocator>::Add<TESBoundObject *, unsigned int>(TESBoundObject *, unsigned int);
 template unsigned int BSTArray<BSTTuple<TESForm *, unsigned int>, BSScrapArrayAllocator>::Add<TESForm *, unsigned int>(TESForm *, unsigned int);
@@ -1047,6 +1093,7 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSet<PowerUti
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::BeginImpl() const;
 template BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::ConstIterator BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::BeginImpl() const;
+template struct Emit<float (*)(float), &ClampAngle>;
 template void BSTArray<unsigned int, BSTSmallArrayHeapAllocator<16>>::Clear(bool);
 template void BSTArray<Workshop::MatchingConnectPoint *, BSTArrayHeapAllocator>::Clear(bool);
 template void BSTArray<BSTEventSink<Workshop::BuildableAreaEvent> *, BSTArrayHeapAllocator>::Clear(bool);
@@ -1161,6 +1208,10 @@ template BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, :
 template BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::GetOccupied(BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *);
 template BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy> * BSTScatterTableKernel<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::GetOccupied(BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy> *, BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy> const *);
 template struct Emit<TESWaterForm * (TESObjectREFR::*)() const, &TESObjectREFR::GetRelevantWaterType>;
+template struct Emit<NiMatrix3 & (*)(NiMatrix3 &, const hkRotationf &), &HK2NI>;
+template struct Emit<NiPoint3 & (*)(NiPoint3 &, const hkVector4f &), &HK2NI>;
+template struct Emit<NiTransform & (*)(NiTransform &, const hkTransformf &), &HK2NI>;
+template struct Emit<float (*)(float), &HK2NI>;
 template bool BGSTypedKeywordValueArray<9>::HasKeyword(BGSKeyword *) const;
 template unsigned int BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>::Hash(PowerUtils::GridConnection const &) const;
 template BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage> * BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::HashToEntry(BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int);
@@ -1198,6 +1249,9 @@ template void BSTArray<BSTEventSink<Workshop::WorkshopModeEvent> *, BSTArrayHeap
 template void BSTArray<PowerUtils::PowerGrid *, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveLeft(BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int, unsigned int);
 template void BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::MoveRight(BSTBTreePolicy<TESObjectREFR *, TESObjectREFR *, BSTScrapSet<TESObjectREFR *>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *, unsigned int, unsigned int, unsigned int);
+template struct Emit<hkRotationf & (*)(hkRotationf &, const NiMatrix3 &), &NI2HK>;
+template struct Emit<hkTransformf & (*)(hkTransformf &, const NiTransform &), &NI2HK>;
+template struct Emit<hkVector4f & (*)(hkVector4f &, const NiPoint3 &), &NI2HKNS>;
 template void BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(unsigned int const &, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::NoOpFunctor(TESObjectREFR *const &, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *const &);
 template void BSTScatterTableKernel<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::NoOpFunctor(PowerUtils::GridConnection const &, PowerUtils::GridConnection const &);
@@ -1343,6 +1397,7 @@ template bool BSTHashMapBase<BSTHashMapTraits<TESObjectREFR *, BSTArray<BSTTuple
 template bool BSTScatterTableKernel<BSTScatterTableTraits<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAt(BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, unsigned int, BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *);
 template bool BSTScatterTableKernel<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::SetAt(BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy> *, unsigned int, BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy> *);
+template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(unsigned int const &, unsigned int const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(unsigned int const &, BSTSet<PowerUtils::GridConnection, ::BSTScatterTableDefaultHashPolicy> *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<TESObjectREFR *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR *, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::SetAtImpl(TESObjectREFR *const &, BSTArray<BSTTuple3<TESObjectREFR *, float, unsigned int>, BSTArrayHeapAllocator> *const &);
 template bool BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::SetAtImpl(PowerUtils::GridConnection const &, PowerUtils::GridConnection const &);
@@ -1381,6 +1436,21 @@ template void std::_Func_class<BSContainer::ForEachResult, PowerUtils::GridConne
 template void hkArrayBase<hknpShapeInstance>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hkAabb>::_clearAndDeallocate(hkMemoryAllocator &);
 template hknpBodyCinfo & hkArrayBase<hknpBodyCinfo>::_expandOne(hkMemoryAllocator &);
+#ifdef BETAVERSION
+// template struct Emit<hknpCollisionQueryDispatcherBase::BaseType (*)(hknpShapeType::Enum), &_getDefaultBaseType>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeGetClosestPoints>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeShapeCast>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpClosestPointsQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *)> &), &_initializeUnwrapClosestPointsFunctions>;
+#endif
+#ifdef BETAVERSION
+// template struct Emit<void (*)(unsigned int, hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, const hknpShapeCastQuery &, const hknpShapeQueryInfo &, const hknpShape *, const hknpQueryFilterData &, const hknpShapeQueryInfo &, const hkTransformf &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)> &), &_initializeUnwrapShapeCastFunctions>;
+#endif
 template void hkArrayBase<hkAabb>::_pushBack(hkMemoryAllocator &, hkAabb const &);
 template void hkRelArray<unsigned char>::_setOffset(int);
 template void hkRelArray<hknpConvexPolytopeShape::Face>::_setOffset(int);
@@ -1497,12 +1567,15 @@ template hknpShape const *& hkPadSpu<hknpShape const *>::ref() const;
 template void hkArrayBase<hknpShapeInstance>::removeAt(int);
 template void hkRefPtr<hknpPhysicsSystemData>::setAndDontIncrementRefCount(hknpPhysicsSystemData *);
 template void hkRefPtr<hknpTriangleShape>::setAndDontIncrementRefCount(hknpTriangleShape *);
+template void hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, hknpClosestPointsQuery const &, hknpShapeQueryInfo const &, hknpShape const *, hknpQueryFilterData const &, hknpShapeQueryInfo const &, hkTransformf const &, bool, hknpCollisionQueryCollector *)>::setFunction(hknpCollisionQueryDispatcherBase::BaseType, hknpCollisionQueryDispatcherBase::BaseType, void (*)(hknpCollisionQueryContext *, hknpClosestPointsQuery const &, hknpShapeQueryInfo const &, hknpShape const *, hknpQueryFilterData const &, hknpShapeQueryInfo const &, hkTransformf const &, bool, hknpCollisionQueryCollector *), unsigned int);
+template void hknpCollisionQueryDispatcherBase::DispatchTable<void (*)(hknpCollisionQueryContext *, hknpShapeCastQuery const &, hknpShapeQueryInfo const &, hknpShape const *, hknpQueryFilterData const &, hknpShapeQueryInfo const &, hkTransformf const &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *)>::setFunction(hknpCollisionQueryDispatcherBase::BaseType, hknpCollisionQueryDispatcherBase::BaseType, void (*)(hknpCollisionQueryContext *, hknpShapeCastQuery const &, hknpShapeQueryInfo const &, hknpShape const *, hknpQueryFilterData const &, hknpShapeQueryInfo const &, hkTransformf const &, bool, hknpCollisionQueryCollector *, hknpCollisionQueryCollector *), unsigned int);
 template char * hkPadSpu<char *>::val() const;
 template hknpCollisionFilter * hkRefPtr<hknpCollisionFilter>::val() const;
 template hknpPhysicsSystemData * hkRefPtr<hknpPhysicsSystemData>::val() const;
 template hknpTriangleShape * hkRefPtr<hknpTriangleShape>::val() const;
 template hkBool hkLocalArray<hknpShapeInstance>::wasReallocated() const;
 template hkBool hkLocalArray<hkAabb>::wasReallocated() const;
+template struct Emit<hknpCollisionFilter * (hknpWorld::*)() const, &hknpWorld::getCollisionFilter>;
 
 #ifdef BETAVERSION
 template void ClearArray<Workshop::WorkshopMenuNode, BSTArrayHeapAllocator>(BSTArray<Workshop::WorkshopMenuNode *, BSTArrayHeapAllocator> &, bool);
@@ -1519,8 +1592,13 @@ template void BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 3
 template void BSTObjectArena<PowerUtils::GridSaveLoadData, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template void BSTObjectArena<hknpBodyId, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
 template bool BSTScatterTableBase<BSTScatterTableTraits<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy<PowerUtils::GridConnection>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<PowerUtils::GridConnection, PowerUtils::GridConnection, ::BSTSetKeyValuePolicy>>, 8>>::GetAtImpl(PowerUtils::GridConnection const &, PowerUtils::GridConnection &) const;
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtImpl(unsigned int const &, unsigned int const &);
 template void BSTArray<TESObjectREFR *, BSScrapArrayAllocator>::Swap(unsigned int, unsigned int);
 template void BSTArrayInternal::SwapItems<TESObjectREFR *, 8>::Swap(TESObjectREFR **, TESObjectREFR **);
 template hkDebugDisplay & hkSingleton<hkDebugDisplay>::getInstance();
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, TESBoundObject * a0, int a1, ITEM_REMOVE_REASON a2, unsigned int a3, TESObjectREFR * a4, const NiPoint3 * a5, const NiPoint3 * a6) { ::new (p) TESObjectREFR::RemoveItemData(a0, a1, a2, a3, a4, a5, a6); }
+void EmitCall2(ExamineConfirmMenu::ICallback *p) { p->ExamineConfirmMenu::ICallback::~ICallback(); }
+#pragma inline_depth()

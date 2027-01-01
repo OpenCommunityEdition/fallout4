@@ -17,7 +17,6 @@
 "?AnimateValueT_f@f4m_140311dd0@@YA?AVNiColorA@1@PEBMPEBV21@IM@Z": "??$AnimateValueT@VNiColorA@@@?A0x2f5c8714@@YA?AVNiColorA@@PEBMPEBV1@IM@Z",
 "?AnimateValueT_f@f4m_140312b10@@YA?AVNiColorA@1@PEBMPEBV21@IM@Z": "??$AnimateValueT@VNiColorA@@@?A0x2f5c8714@@YA?AVNiColorA@@PEBMPEBV1@IM@Z",
 "?DAT_142c5b73c@f4m_140311dd0@@3MB": "__real@3b808081",
-"?NiMin@f4m_1403132a0@@YAMMM@Z": "?NiMin@@YAMMM@Z",
 "?TESEffectShader_AnimateValue@f4m_140311dd0@@YAMPEAVTESEffectShader@1@MMM_NMMMMMM@Z": "?AnimateValue@TESEffectShader@@QEAAMMMM_NMMMMMM@Z",
 "?fEffectShaderFillEdgeMinFadeRate@f4m_140311dd0@@3V?$SettingT@VGameSettingCollection@@@@A": "?fEffectShaderFillEdgeMinFadeRate@@3V?$SettingT@VGameSettingCollection@@@@A"
 },
@@ -83,7 +82,6 @@
 "?MemoryManager_AutoScrapBuffer_ctor@ScrapBuffer@f4m_140311210@@QEAAX_K0@Z": "??0AutoScrapBuffer@MemoryManager@@QEAA@_K0@Z",
 "?MemoryManager_AutoScrapBuffer_dtor@ScrapBuffer@f4m_140311210@@QEAAXXZ": "??1AutoScrapBuffer@MemoryManager@@QEAA@XZ",
 "?NextChunk@TESFile@f4m_140311210@@QEAA_NXZ": "?NextChunk@TESFile@@QEAA_NXZ",
-"?NiMax@f4m_140313290@@YAMMM@Z": "?NiMax@@YAMMM@Z",
 "?StartEffectShader_8_destroy_screenDustGeomName@f4m_140311af0@@3EA": "`TESEffectShader::StartEffectShader'::`8'::`dynamic atexit destructor for 'screenDustGeomName''",
 "?StartEffectShader_8_destroy_screenDustGeomName_2@f4m_142b63cf0@@YAXXZ": "`TESEffectShader::StartEffectShader'::`8'::`dynamic atexit destructor for 'screenDustGeomName''",
 "?StartEffectShader_8_destroy_screenGeomName@f4m_140311af0@@3EA": "`TESEffectShader::StartEffectShader'::`8'::`dynamic atexit destructor for 'screenGeomName''",

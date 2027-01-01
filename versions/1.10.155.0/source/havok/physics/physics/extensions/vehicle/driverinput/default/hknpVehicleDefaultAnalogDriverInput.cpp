@@ -9,6 +9,15 @@ hknpVehicleDefaultAnalogDriverInput::hknpVehicleDefaultAnalogDriverInput() : m_s
     m_autoReverse = false;
 }
 
+hknpVehicleDriverInputStatus *hknpVehicleDriverInputAnalogStatus::clone() const {
+    hknpVehicleDriverInputAnalogStatus *pHknpVehicleDriverInputAnalogStatus = new hknpVehicleDriverInputAnalogStatus;
+    pHknpVehicleDriverInputAnalogStatus->m_positionX = m_positionX;
+    pHknpVehicleDriverInputAnalogStatus->m_positionY = m_positionY;
+    pHknpVehicleDriverInputAnalogStatus->m_handbrakeButtonPressed = m_handbrakeButtonPressed;
+    pHknpVehicleDriverInputAnalogStatus->m_reverseButtonPressed = m_reverseButtonPressed;
+    return pHknpVehicleDriverInputAnalogStatus;
+}
+
 float hknpVehicleDefaultAnalogDriverInput::calcAcceleratorInput(float afValue, const hknpVehicleInstance *apHknpVehicleInstance,
                                                                 const hknpVehicleDriverInputAnalogStatus *apHknpVehicleDriverInputAnalogStatus, hknpVehicleDriverInput::FilteredDriverInputOutput &arFilteredDriverInputOutput) const {
     float fValue = apHknpVehicleInstance->m_isReversing && m_autoReverse ? -apHknpVehicleDriverInputAnalogStatus->m_positionY :

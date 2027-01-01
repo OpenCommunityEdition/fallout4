@@ -2,6 +2,10 @@
 #include "game/misc/seendata.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "game/savegame/buffers/bgssaveformbuffer.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
+#endif
 
 SettingT<INISettingCollection> iNumBitsForFullySeen("iNumBitsForFullySeen:General", 248);
 
@@ -37,3 +41,12 @@ void SeenData::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
 IntSeenData::~IntSeenData() {
     delete pNextSection;
 }
+
+#ifdef BETAVERSION
+void IntSeenData::DrawSeenData(NiNode *apDrawNode, const NiPoint3 &aSeenStart, bool abDrawSeen) {
+    NiPoint3 kPoint3(static_cast<float>((cSectionX << 12) + 2048), static_cast<float>((cSectionY << 12) + 2048), aSeenStart.z);
+    SeenData::DrawSeenData(apDrawNode, kPoint3, abDrawSeen);
+    if (pNextSection)
+        pNextSection->DrawSeenData(apDrawNode, aSeenStart, abDrawSeen);
+}
+#endif

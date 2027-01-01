@@ -25,7 +25,6 @@
 "4": {
 "??0MovementTweenerArbiter@f4m_1424f6470@@QEAA@XZ": "??0MovementTweenerArbiter@@QEAA@XZ",
 "??_7?$IBSTCreator@VMovementArbiter@f4m_1424f7900@@@f4m_1424f7900@@6B@": "??_7?$IBSTCreator@VMovementArbiter@@@@6B@",
-"?AddAgent@MovementTweenerArbiter@f4m_1424f6b30@@UEAA_NAEBV?$BSTSmartPointer@VMovementAgent@f4m_1424f6b30@@UBSTSmartPointerIntrusiveRefCount@2@@2@@Z": "?AddAgent@MovementTweenerArbiter@@UEAA_NAEBV?$BSTSmartPointer@VMovementAgent@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
 "?AutoRegisterMovementArbiterCreator_ctor@f4m_1424f7550@@YAPEAUCreatorObject@1@PEAU21@PEAX_N@Z": "??0?$AutoRegisterMovementArbiterCreator@VMovementTweenerArbiter@@@@QEAA@AEBVBSFixedString@@E@Z",
 "?AutoRegisterMovementArbiterCreator_scalar_deleting_destructor@?$IBSTCreator@VMovementArbiter@f4m_1424f7900@@@f4m_1424f7900@@QEAAPEAXI@Z": "??_E?$AutoRegisterMovementArbiterCreator@VMovementTweenerArbiter@@@@UEAAPEAXI@Z",
@@ -90,7 +89,6 @@
 "?MovementTweenerArbiter_Activate@f4m_1424f6810@@YAXPEAVMovementTweenerArbiter@1@@Z": "?Activate@MovementTweenerArbiter@@UEAAXXZ",
 "?MovementTweenerArbiter_GetTweenerActive@f4m_1424f6a80@@YA_NPEAVMovementTweenerArbiter@1@@Z": "?GetTweenerActive@MovementTweenerArbiter@@UEBA_NXZ",
 "?MovementTweenerArbiter_InitTweeningCorrection@f4m_1424f6900@@YAXPEAVMovementTweenerArbiterView@1@@Z": "?InitTweeningCorrection@MovementTweenerArbiter@@UEAAXXZ",
-"?MovementTweenerArbiter_RemoveAllAgents@f4m_1424f6cd0@@YAXPEAVMovementTweenerArbiter@1@@Z": "?RemoveAllAgents@MovementTweenerArbiter@@UEAAXXZ",
 "?MovementTweenerArbiter_SaveGame@MovementTweenerArbiter@f4m_1424f6cf0@@UEAAXPEAVStream_1424f6cf0@2@@Z": "?SaveGame@MovementTweenerArbiter@@UEBAXAEAVBSPathingStreamWrite@@@Z",
 "?MovementTweenerArbiter_Update@f4m_1424f68a0@@YAXPEAVMovementTweenerArbiter@1@PEAX1@Z": "?Update@MovementTweenerArbiter@@AEAAXAEBUMovementHandlerOutputDataSmallDelta@@AEAUMovementTweenerOutputData@@@Z",
 "?MovementTweenerArbiter_UpdateSmallDelta@f4m_1424f68a0@@YAXPEAVMovementTweenerArbiter@1@PEAD@Z": "?UpdateSmallDelta@MovementTweenerArbiter@@UEAAXAEAUMovementUpdateDataSmallDelta@@@Z",

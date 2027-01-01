@@ -50,7 +50,6 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern float fCellAppTime;
-namespace InventoryKill { namespace { BSTEventSource<InventoryKill::Event> &QEventSource(); } }
 extern SettingT<GameSettingCollection> fArrowWobbleAmplitude;
 extern SettingT<GameSettingCollection> fArrowWobbleCurve;
 extern SettingT<GameSettingCollection> fArrowWobbleDuration;
@@ -67,6 +66,15 @@ SettingT<INISettingCollection> fProjectileNearMissDist("fProjectileNearMissDist:
 SettingT<INISettingCollection> fProjectileMaxPenetration("fProjectileMaxPenetration:Combat", 120.0f);
 SettingT<INISettingCollection> fProjectileDefaultWaterSplashSize("fProjectileDefaultWaterSplashSize:Combat", 10.0f);
 
+namespace InventoryKill { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace InventoryKill
+
 namespace InventoryKill {
 
 void RegisterSink(BSTEventSink<Event> *apSink) {
@@ -75,6 +83,10 @@ void RegisterSink(BSTEventSink<Event> *apSink) {
 
 void UnregisterSink(BSTEventSink<Event> *apSink) {
     QEventSource().UnregisterSink(apSink);
+}
+
+void NotifyOfInventoryKill(const Actor *apTarget, const Actor *apPlacer, const Projectile *apProjectile) {
+    QEventSource().Notify(Event(apTarget, apPlacer, apProjectile));
 }
 
 }  // namespace InventoryKill

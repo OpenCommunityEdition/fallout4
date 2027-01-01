@@ -1,5 +1,6 @@
 // The inline functions and templates of headers that the original's compiler wrote out for TESLoadScreen.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -29,3 +30,8 @@ template char const * ConcreteFormFactory<TESLoadScreen, 84>::GetFormName() cons
 template OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectCategory() const;
 template char const * ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectName() const;
 template OBJECT_TYPE ConcreteObjectFormFactory<TESLoadScreen, 84, 26, 4>::GetObjectType() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESLoadScreen::LoadNIFData(); }
+#pragma inline_depth()

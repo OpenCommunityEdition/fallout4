@@ -279,55 +279,6 @@ struct Object:TESForm{void* field18;void* field20;void* field28;void* field30;vo
 void Object::BGSMessage_InitItemImpl(){if(IsDeleted())return;unsigned id=(unsigned)(size_t)icon;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));icon=dynamic_cast<BGSMenuIcon*>(TESForm_GetFormByNumericID(id));}id=(unsigned)(size_t)quest;if(id){TESForm_AddCompileIndex(id,TESForm_GetFile(-1));quest=dynamic_cast<TESQuest*>(TESForm_GetFormByNumericID(id));}Node* n=&list;while(n){if(!n->next&&!n->value)break;Element* value=n->value;n=n->next;value->component.TESCondition_InitItem(this);}TESForm_SetInitialized(true);}
 }   // namespace f4m_1404b5310
 
-// @f4 0x1404b5400
-// BGSMessage::ClearData   bgsmessage.cpp:76
-namespace f4m_1404b5410 {
-// Static empty string BSFixedStringCS::QEmptyString returns, its initialization guard,
-// and the empty string literal both it and ClearData pass as the source.
-extern unsigned char DAT_1458d0680[];
-extern unsigned int DAT_1458d0688;
-extern const char DAT_142c4bb83[]; // ""
-
-// BGSMessage // src: PDB 1.10.155 (class layout; RTTI: BGSMessage, vtable slot 8)
-class BGSMessage
-{
-public:
-    unsigned char baseComponents[0x48]; // TESForm, TESFullName and TESDescription data
-    void* pIcon;                        // BGSMenuIcon* // src: PDB 1.10.155
-    void* pOwnerQuest;                  // TESQuest* // src: PDB 1.10.155
-    void* buttonList[2];                // BSSimpleList<MESSAGEBOX_BUTTON *> // src: PDB 1.10.155
-    unsigned char swfFile[8];           // BSFixedStringCS SWFFile // src: PDB 1.10.155
-    unsigned char shortName[8];         // BGSLocalizedString ShortName // src: PDB 1.10.155
-
-    void ClearData();
-};
-
-void BGSMessage_ClearButtonList(BGSMessage* message);                // BGSMessage::ClearButtonList // src: PDB 1.10.155
-void BSFixedStringCS_ctor_2(void* emptyString, const char* src); // BSFixedStringCS::BSFixedStringCS // src: PDB 1.10.155
-void BSFixedStringCS_op_assign(void* self, const void* other);      // BSFixedStringCS::operator= // src: PDB 1.10.155
-void BGSLocalizedString_SetString(void* self, const char* src);        // BGSLocalizedString::SetString // src: PDB 1.10.155
-void atexit_f(void (*callback)());                 // atexit // src: PDB 1.10.155
-void QEmptyString_2_destroy_empty();                                   // dynamic atexit destructor of the static empty string // src: PDB 1.10.155
-
-// Releases everything the message holds: the icon, the buttons, the SWF file name and the short name. // src: PDB 1.10.155
-void BGSMessage::ClearData()
-{
-    pIcon = nullptr;
-    BGSMessage_ClearButtonList(this);
-
-    // Build the static empty string once; BSFixedStringCS::QEmptyString hands it out.
-    if ((DAT_1458d0688 & 1) == 0)
-    {
-        DAT_1458d0688 |= 1;
-        BSFixedStringCS_ctor_2(DAT_1458d0680, DAT_142c4bb83);
-        atexit_f(QEmptyString_2_destroy_empty);
-    }
-
-    BSFixedStringCS_op_assign(swfFile, DAT_1458d0680);
-    BGSLocalizedString_SetString(shortName, DAT_142c4bb83);
-}
-}   // namespace f4m_1404b5410
-
 // @f4 0x1404b54a0
 // BGSMessage::ClearButtonList   bgsmessage.cpp:211
 namespace f4m_1404b54b0 {

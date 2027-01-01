@@ -178,22 +178,6 @@ bool BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile_readHeader(void* b
 }
 }   // namespace f4m_14066a2a0
 
-// @f4 0x14066a380
-// BSResourceFaceGenBinaryFile::valid   bsfacegenbinaryfile.cpp:225
-namespace f4m_14066a390 {
-// Private stand-in (Q5 debt): object with an optional attached resource.
-struct Attached12ed {
-    unsigned long long f0000[10];
-    void* attached;              // 0x50
-};
-
-// True while the attached resource is live.
-bool BSResourceFaceGenBinaryFile_valid(Attached12ed* self)
-{
-    return self->attached != NULL;
-}
-}   // namespace f4m_14066a390
-
 // @f4 0x14066a510
 // std::operator==<char,std::char_traits<char>,std::allocator<char> >   string:188
 namespace f4m_14066a520 {

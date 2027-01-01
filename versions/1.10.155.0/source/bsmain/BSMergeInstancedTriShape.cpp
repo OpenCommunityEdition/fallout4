@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsmain/bsmergeinstancedtrishape.h"
 #include "gamebryo/corelibs/nimain/bstrishape.h"
@@ -6,6 +7,8 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 
 namespace BSGraphics { extern Renderer gRenderer; }
+#undef BS_FILE
+#define BS_FILE "BSMergeInstancedTriShape.cpp"
 
 BSMergeInstancedTriShape::BSMergeInstancedTriShape() : pShapeDataBuffer(0), pLookupTableBuffer(0) {}
 
@@ -40,7 +43,9 @@ NiObject *Create() {
 
 }  // namespace CreateNS_BSMergeInstancedTriShape
 
-void BSMergeInstancedTriShape::LoadBinary(NiStream &kStream) {}
+void BSMergeInstancedTriShape::LoadBinary(NiStream &kStream) {
+    BSASSERT(88, false, "Trying to load a type that can't be saved : BSMergeInstancedTriShape");
+}
 
 void BSMergeInstancedTriShape::LinkObject(NiStream &kStream) {
     BSTriShape::LinkObject(kStream);
@@ -50,7 +55,9 @@ bool BSMergeInstancedTriShape::RegisterStreamables(NiStream &kStream) {
     return BSTriShape::RegisterStreamables(kStream);
 }
 
-void BSMergeInstancedTriShape::SaveBinary(NiStream &kStream) {}
+void BSMergeInstancedTriShape::SaveBinary(NiStream &kStream) {
+    BSASSERT(104, false, "Trying to save a type that can't be saved : BSMergeInstancedTriShape");
+}
 
 bool BSMergeInstancedTriShape::IsEqual(NiObject *pkObject) {
     return false;

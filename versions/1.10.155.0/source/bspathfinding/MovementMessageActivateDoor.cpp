@@ -6,9 +6,7 @@
 #include "bspathfinding/movementmessageactivatedoor.h"
 #include "bssystem/bstsmartpointer.h"
 
-MovementMessageDoor::MovementMessageDoor() {
-    spDoor = 0;
-}
+MovementMessageDoor::MovementMessageDoor() {}
 
 MovementMessageDoor::MovementMessageDoor(const BSTSmartPointer<BSPathingDoor, BSTSmartPointerIntrusiveRefCount> &aspDoor) :
                                          spDoor(aspDoor) {}

@@ -2,6 +2,9 @@
 #include "bsanimation/bshkbglobaltransitiondata.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bshkbhkxdb.local.h"
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
+#include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/xinisetting.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
@@ -18,6 +21,7 @@
 
 extern BSFixedString hkxDBDataName;
 extern BSFixedString ProjecthkxDBDataName;
+bool operator!=(const BSFixedString &, const char *);
 extern BSFixedString HkxExtensionSC;
 extern BSFixedString HktExtensionSC;
 extern BSFixedString TxtExtensionSC;
@@ -116,7 +120,10 @@ void QueuedHandles::SetCallback(void *apArg, void (*apCallback)(void *)) {
 void QueuedHandles::OnErrorImpl(const BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,
                                 BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> >::CArgs>,
                                 BSResource::EntryDB<DBTraits> > &arRHandleType, const BSFixedString &arFixedString,
-                                BSResource::ErrorCode aeErrorCode) {}
+                                BSResource::ErrorCode aeErrorCode) {
+    if (bWarnOnError)
+        BSWARNING(WARN_ANIMATION, "Could not load animation %s\n", arFixedString != 0 ? arFixedString.QString() : "(null)");
+}
 
 void QueuedHandles::DoOnCollectionFinished() {
     if (pCallback)

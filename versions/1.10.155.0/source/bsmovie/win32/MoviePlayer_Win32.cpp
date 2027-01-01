@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/memorymanager.h"
 #include "bsgraphics/bsgraphicsrenderer.h"
 #include "bsgraphics/bsgraphicstypes.h"
@@ -14,14 +15,21 @@ extern MoviePlayer *pMoviePlayer;
 void Close_RAD_3D_image_pow2(BINKTEXTURESET *);
 namespace { extern BSGraphics::VertexShader *pVertexShader; }
 namespace { extern BSGraphics::PixelShader *pPixelShader; }
+#undef BS_FILE
+#define BS_FILE "Win32\\MoviePlayer_Win32.cpp"
 extern const unsigned char MoviePlayer_v[636];
 extern const unsigned char MoviePlayer_p[696];
 
 namespace {
 
 void CreateShaders() {
-    pVertexShader = BSGraphics::gRenderer.CreateVertexShaderFromBuffer(MoviePlayer_v, 636, 0, 0xC0300000000FFF, 0, 0);
-    pPixelShader = BSGraphics::gRenderer.CreatePixelShaderFromBuffer(MoviePlayer_p, 696, 0, 0, 0);
+    BSGraphics::VertexShader *pCreateVertexShaderFromBuffer = BSGraphics::gRenderer.CreateVertexShaderFromBuffer(MoviePlayer_v, 636, 0,
+        0xC0300000000FFF, 0, 0);
+    pVertexShader = pCreateVertexShaderFromBuffer;
+    BSASSERT(92, pCreateVertexShaderFromBuffer != 0, "pVertexShader");
+    BSGraphics::PixelShader *pCreatePixelShaderFromBuffer = BSGraphics::gRenderer.CreatePixelShaderFromBuffer(MoviePlayer_p, 696, 0, 0, 0);
+    pPixelShader = pCreatePixelShaderFromBuffer;
+    BSASSERT(96, pCreatePixelShaderFromBuffer != 0, "pPixelShader");
 }
 
 }  // namespace

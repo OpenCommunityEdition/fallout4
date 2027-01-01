@@ -12,11 +12,13 @@
 #include "shared/magic/magicitem.h"
 #include "shared/misc/xgamesetting.h"
 
+#undef BS_FILE
+#define BS_FILE "Magic\\AccumulatingValueModifierEffect.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern SettingT<GameSettingCollection> fMagicAccumulatingModifierEffectHoldDuration;
 
 ActiveEffect *AccumulatingValueModifierEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
-    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, BS_FILE, 64);
     return new AccumulatingValueModifierEffect(apCaster, apSpell, apEffect);
 }
 

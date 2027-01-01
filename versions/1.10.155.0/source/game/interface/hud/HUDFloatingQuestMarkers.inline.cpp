@@ -19,6 +19,7 @@
 #include "game/interface/hud/hudmarkerdata.h"
 #ifdef BETAVERSION
 #include "bscore/bscoremessage.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #endif
 
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDFloatingQuestMarkers::QuestMarker *>(HUDFloatingQuestMarkers::QuestMarker *);
@@ -89,6 +90,7 @@ template HUDFloatingQuestMarkers::QuestMarker * std::unique_ptr<HUDFloatingQuest
 template std::default_delete<HUDFloatingQuestMarkers::QuestMarker> & std::_Unique_ptr_base<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>, 1>::get_deleter();
 
 #ifdef BETAVERSION
+template HUDFloatingQuestMarkers::QuestMarker & BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>, BSTArrayHeapAllocator>, BSGFxDisplayObject::DisplayObjectInit>(BSTArray<std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker, std::default_delete<HUDFloatingQuestMarkers::QuestMarker>>, BSTArrayHeapAllocator> &, BSGFxDisplayObject::DisplayObjectInit const &);
 template HUDMarkerData & mustDerefHelper::mustDerefT<HUDMarkerData>(HUDMarkerData *, char const *);
 template HUDFloatingQuestMarkers::QuestMarker & mustDerefHelper::mustDerefT<HUDFloatingQuestMarkers::QuestMarker>(HUDFloatingQuestMarkers::QuestMarker *, char const *);
 #endif

@@ -1,3 +1,4 @@
+#include "bscore/bstarray.h"
 #include "game/ai/actor.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/actorvalueowner.h"
@@ -41,6 +42,22 @@ void SpellItem::AdjustCost(float &arfCost, Actor *apActor) const {
         int index = static_cast<int>(apActor->GetClampedActorValue(*pinfo));
         arfCost = MagicFormulas::AdjustMagicSpellCost(apActor, arfCost, index);
     }
+}
+
+float SpellItem::GetChargeTime() const {
+    float fresult = data.QChargeTime();
+    if (IsAutoCalc()) {
+        float maxMagnitude = 0.0f;
+        for (unsigned int i = 0; i < listOfEffects.QSize(); ++i) {
+            EffectSetting *pSetting = (&listOfEffects.GetFirst())[i]->QEffectSetting();
+            if (!(&listOfEffects.GetFirst())[i]->IsDisabled()) {
+                if (pSetting->QSpellmakingChargeTime() > maxMagnitude)
+                    maxMagnitude = pSetting->QSpellmakingChargeTime();
+            }
+        }
+        return maxMagnitude;
+    }
+    return fresult;
 }
 
 void SpellItem::SetCastingType(MagicSystem::CastingType aeCastingType) {

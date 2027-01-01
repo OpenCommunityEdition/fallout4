@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSBaseAlias;
 class __declspec(dllexport) BGSRefAlias;
 class __declspec(dllexport) BGSInventoryList;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -134,3 +135,8 @@ template BSTArrayIterator<BGSInventoryItem> BSTArray<BGSInventoryItem, BSTArrayH
 #ifdef BETAVERSION
 template void BGSInventoryList::ForEach<SaveGameFunctor>(SaveGameFunctor &) const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, unsigned char a0) { ::new (p) BGSInventoryItem::HasExtraDataFunctor(a0); }
+#pragma inline_depth()

@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 namespace BSSHA1 { class __declspec(dllexport) Value; }
 
+#include <new>
 #include "bscore/bscoretypes.h"
 #include "bscore/bssafesleep.h"
 #include "bscore/bssha1.h"
@@ -325,3 +326,12 @@ template unsigned int BSQueuedResourceCollection<BSResource::EntryDB<BSStaticTri
 template BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::LeafNode const * BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::QLeafNode(void const *);
 template bool BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::TryReplaceAt(BSBTreeFile::PGFSEDL<BSStaticTriShapeDB::Index::Entry, BSResource::ID, 4096>::LeafNode *, BSStaticTriShapeDB::Index::Entry const &, unsigned int, BSStaticTriShapeDB::Index::Entry &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSStaticTriShapeDB::DBTraits::ArgsType & a0) { ::new (p) BSStaticTriShapeDB::DBTraits::ArgsType(a0); }
+void EmitCall2(void *p, unsigned int a0, unsigned __int64 a1, unsigned int a2, unsigned int a3, bool a4) { ::new (p) BSStaticTriShapeDB::DBTraits::ArgsType(a0, a1, a2, a3, a4); }
+void EmitCall3(void *p) { ::new (p) BSStaticTriShapeDB::Builder::BTEntry(); }
+void EmitCall4(void *p, const BSStaticTriShapeDB::Builder::DataList & a0) { ::new (p) BSStaticTriShapeDB::Builder::DataList(a0); }
+void EmitCall5(void *p) { ::new (p) BSStaticTriShapeDB::Builder::DataList(); }
+#pragma inline_depth()

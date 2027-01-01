@@ -5,6 +5,10 @@
 #include "shared/tesforms/character/bgsequipslot.h"
 #include "shared/tesforms/objects/bgsobjectinstance.h"
 #include "shared/tesforms/objects/tesobject.h"
+#include "shared/tesforms/objects/tesobjectweap.h"
+
+extern const char *weaponTypeShortString[];
+static const char *pEquipTypeNames[BGSEquipType::EIT_COUNT - BGSEquipType::EIT_START] = {"Spell", "Shield", "Torch"};
 
 BGSEquipType::BGSEquipType() : pEquipSlot(0) {}
 
@@ -46,4 +50,14 @@ const BGSEquipSlot *BGSEquipType::GetEquipSlot(const BGSObjectInstance &arObject
             return pretslot->GetBaseSlot(auiSlotIndex);
     }
     return 0;
+}
+
+const char *BGSEquipType::GetEquipTypeName(BGSEquipType::EQUIPPED_ITEM_TYPE aeEquipType) {
+    return aeEquipType < WEAPON_TYPE_COUNT ? weaponTypeString[aeEquipType]
+                                  : aeEquipType >= EIT_START && aeEquipType < EIT_COUNT ? pEquipTypeNames[aeEquipType - EIT_START] : nullptr;
+}
+
+const char *BGSEquipType::GetEquipTypeShortName(BGSEquipType::EQUIPPED_ITEM_TYPE aeEquipType) {
+    return aeEquipType < WEAPON_TYPE_COUNT ? weaponTypeShortString[aeEquipType]
+                                  : aeEquipType >= EIT_START && aeEquipType < EIT_COUNT ? pEquipTypeNames[aeEquipType - EIT_START] : nullptr;
 }

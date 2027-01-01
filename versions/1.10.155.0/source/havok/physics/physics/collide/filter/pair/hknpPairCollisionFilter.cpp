@@ -5,6 +5,9 @@
 #include "havok/source/physics/physics/dynamics/body/hknpbody.h"
 #include "havok/source/physics/physics/hknptypes.h"
 
+hknpPairCollisionFilter::hknpPairCollisionFilter(hkFinishLoadedObjectFlag aFinishLoadedObjectFlag) :
+                                                 hknpCollisionFilter(aFinishLoadedObjectFlag), m_childFilter(aFinishLoadedObjectFlag) {}
+
 void hknpPairCollisionFilter::clearAll() {
     m_disabledPairs.clear();
 }

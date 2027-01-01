@@ -341,21 +341,6 @@ bool SharedObjectQuery::PathSmootherActorWidthCast_CheckSegmentAgainstNavMesh(vo
 }
 }   // namespace f4m_14252af20
 
-// @f4 0x14252b020
-// BSPathSmootherRayCast::SimpleCheckArcAgainstNavMesh   bspathsmootherraycast.cpp:669
-namespace f4m_14252b030 {
-typedef int (*ElementCallback)(void* context, void* element);
-
-int BSPathSmootherRayCast_SimpleStraightLineRayCast(void* context, void* element);
-int CheckArcAgainstNavMesh_2(ElementCallback callback, void* first, void* second, void* third, void* fourth);
-
-// Runs the walk with the default element callback.
-int BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* first, void* second, void* third, void* fourth)
-{
-    return CheckArcAgainstNavMesh_2(BSPathSmootherRayCast_SimpleStraightLineRayCast, first, second, third, fourth);
-}
-}   // namespace f4m_14252b030
-
 // @f4 0x14252b050
 // BSPathSmootherRayCast::SimpleStraightLineRayCast   bspathsmootherraycast.cpp:655
 namespace f4m_14252b060 {

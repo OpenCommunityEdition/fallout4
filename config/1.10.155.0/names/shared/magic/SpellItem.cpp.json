@@ -35,7 +35,6 @@
 "?DAT_1458cd0a0@f4m_14007e0f0@@3PEAXEA": "?pinstanceS@?1??QInstancePtr@?$BSTSingletonSDMBase@U?$BSTSDMTraits@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@U?$BSTSingletonSDMOpStaticBuffer@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@@@@@@CAAEAPEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@XZ@4PEAV34@EA",
 "?DAT_1458d0580@f4m_14007d540@@3PEAXEA": "?SpellEquipSlot@@3VBGSDefaultObject@@A+0x20",
 "?DAT_1458d0580@f4m_14007d5c0@@3_KA": "?SpellEquipSlot@@3VBGSDefaultObject@@A+0x20",
-"?GetChargeTime@SpellItem@f4m_14007d990@@QEBAMXZ": "?GetChargeTime@SpellItem@@UEBAMXZ",
 "?GetChunkData@TESFile@f4m_14007db50@@QEAA_NPEAXI@Z": "?GetChunkData@TESFile@@QEAA_NPEAXI@Z",
 "?GetCost@EffectItem@f4m_14007d890@@QEBAMPEAVActor@2@@Z": "?GetCost@EffectItem@@QEBAMPEAVActor@@@Z",
 "?GetCostliestEffect@MagicItem@f4m_14007d890@@QEBAPEAVEffectItem@2@W4Delivery@MagicSystem@2@_N@Z": "?GetCostliestEffect@MagicItem@@QEBAPEAVEffectItem@@W4Delivery@MagicSystem@@_N@Z",

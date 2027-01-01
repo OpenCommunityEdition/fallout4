@@ -7,6 +7,11 @@ namespace BSCoreMessage { extern bool bConvertMessageNewlines; }
 namespace BSCoreMessage { extern const char *WarningContextStrings[34]; }
 namespace BSCoreMessage { extern __declspec(thread) WARNING_TYPES sCurrentWarningContext; }
 
+#ifdef BETAVERSION
+extern bool bAssertsWithoutDebuggerS;
+extern bool bNoBreaksForAsserts;
+#endif
+
 namespace BSCoreMessage {
 
 void SetWarningDisabled(WARNING_TYPES aeType, bool abTF) {
@@ -20,6 +25,16 @@ bool QWarningDisabled(WARNING_TYPES aeType) {
 void SetConvertNewlineMessages(bool abSet) {
     bConvertMessageNewlines = abSet;
 }
+
+#ifdef BETAVERSION
+void SetAssertsWithoutDebugger(bool abAllowAssertsWithoutDebuggerC) {
+    bAssertsWithoutDebuggerS = abAllowAssertsWithoutDebuggerC;
+}
+
+void SetNoBreaksForAsserts(bool abNoBreaksForAssertsC) {
+    bNoBreaksForAsserts = abNoBreaksForAssertsC;
+}
+#endif
 
 bool QMessageEnabled(MessageEventType aeType) {
     return bMessageEnabledA[aeType];

@@ -27,35 +27,6 @@ void finishLoadedObjecthclConvexHeightFieldShape_f(hclConvexHeightFieldShape_141
 }
 }   // namespace f4m_141dfb0d0
 
-// @f4 0x141dfb0e0
-// cleanupLoadedObjecthclConvexHeightFieldShape   hclconvexheightfieldshapereflection.cpp:82
-namespace f4m_141dfb0f0 {
-// Tail call through the object's vtable: the first virtual slot is invoked
-// with a single zeroed integer argument.  src: instruction bytes at 0x141dfb0f0
-struct DispatchHost {
-    virtual void primary(int arg);
-
-    void cleanupLoadedObjecthclConvexHeightFieldShape_f();
-};
-
-void DispatchHost::cleanupLoadedObjecthclConvexHeightFieldShape_f() {
-    primary(0);
-}
-}   // namespace f4m_141dfb0f0
-
-// @f4 0x141dfb0f0
-// getVtablehclConvexHeightFieldShape   hclconvexheightfieldshapereflection.cpp:86
-namespace f4m_141dfb100 {
-// src: reasoned name
-
-extern unsigned char DAT_142e880c8[];
-
-void* getVtablehclConvexHeightFieldShape_f()
-{
-    return DAT_142e880c8;
-}
-}   // namespace f4m_141dfb100
-
 // @f4 0x141dfb100
 // hclConvexHeightFieldShape::hclConvexHeightFieldShape   hclconvexheightfieldshape.h:138
 namespace f4m_141dfb110 {
@@ -107,55 +78,3 @@ void hclConvexHeightFieldShape_getClosestPointVirtual(void)
     return;
 }
 }   // namespace f4m_141dfb210
-
-// @f4 0x142b0c3b0
-// `dynamic initializer for 'hclConvexHeightFieldShapeClass''   hclconvexheightfieldshapereflection.cpp:66
-namespace f4m_142b0c3c0 {
-struct hkClass;
-struct hkClassMember;
-struct hkClassEnum;
-struct hkCustomAttributes;
-
-extern hkClass hclConvexHeightFieldShapeClass_f;
-extern hkClass hclShapeClass;
-extern const hkClassMember hclConvexHeightFieldShape_Members[];
-
-// hkClass constructor: name, parent, object size, interfaces, enums, members, defaults, attributes, flags, version.
-hkClass* hkClass_ctor(hkClass* klass, const char* className, const hkClass* parentClass, int objectSize,
-    const hkClass** implementedInterfaces, int numImplementedInterfaces, const hkClassEnum* declaredEnums,
-    int numDeclaredEnums, const hkClassMember* declaredMembers, int numDeclaredMembers, const void* defaults,
-    const hkCustomAttributes* attributes, uint32_t flags, int describedVersion);
-
-// Static initializer: registers the reflection class of hclConvexHeightFieldShape.
-void init_hclConvexHeightFieldShapeClass()
-{
-    hkClass_ctor(&hclConvexHeightFieldShapeClass_f, "hclConvexHeightFieldShape", &hclShapeClass, 0xb0, 0, 0, 0, 0,
-        hclConvexHeightFieldShape_Members, 7, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0c3c0
-
-// @f4 0x142b0c420
-// `dynamic initializer for 'hclConvexHeightFieldShapeTypeInfo''   hclconvexheightfieldshapereflection.cpp:108
-namespace f4m_142b0c430 {
-const void* getVtablehclConvexHeightFieldShape_f();
-void finishLoadedObjecthclConvexHeightFieldShape_f(void* object, int32_t finishing);
-void cleanupLoadedObjecthclConvexHeightFieldShape_f(void* object);
-
-extern const char* hclConvexHeightFieldShapeTypeInfo_f;
-extern const char* DAT_146571a98;
-extern void (*DAT_146571aa0)(void*, int32_t);
-extern void (*DAT_146571aa8)(void*);
-extern const void* DAT_146571ab0;
-extern size_t DAT_146571ab8;
-
-void init_hclConvexHeightFieldShapeTypeInfo()
-{
-    const void* vtable = getVtablehclConvexHeightFieldShape_f();
-    hclConvexHeightFieldShapeTypeInfo_f = "hclConvexHeightFieldShape";
-    DAT_146571a98 = "!hclConvexHeightFieldShape";
-    DAT_146571aa0 = finishLoadedObjecthclConvexHeightFieldShape_f;
-    DAT_146571aa8 = cleanupLoadedObjecthclConvexHeightFieldShape_f;
-    DAT_146571ab0 = vtable;
-    DAT_146571ab8 = 0xb0;
-}
-}   // namespace f4m_142b0c430

@@ -8,51 +8,6 @@
 #include <intrin.h>
 #include <string.h>
 
-// @f4 0x14031fc90
-// TESObjectLIGH::~TESObjectLIGH   teslight.cpp:541
-namespace f4m_14031fca0 {
-struct Base{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;unsigned long long unk40;unsigned long long unk48;unsigned long long unk50;unsigned long long unk58;unsigned long long unk60;void TESBoundAnimObject_dtor();};
-struct Model{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;unsigned long long unk20;unsigned long long unk28;unsigned long long unk30;unsigned long long unk38;void BGSModelMaterialSwap_dtor();};
-struct Texture{void** vtable;unsigned long long unk08;void TESTexture_dtor();};
-struct Message{void** vtable;unsigned long long unk08;unsigned long long unk10;void BGSMessageIcon_dtor();};
-struct Weight{void** vtable;unsigned long long unk08;void TESWeightForm_dtor();};
-struct Value{void** vtable;unsigned long long unk08;void TESValueForm_dtor();};
-struct Destructible{void** vtable;unsigned long long unk08;void BGSDestructibleObjectForm_dtor();};
-struct Equip{void** vtable;unsigned long long unk08;};
-struct Property{void** vtable;unsigned long long unk08;void BGSPropertySheet_dtor();};
-struct OpenClose{void** vtable;};
-struct Keyword{void** vtable;unsigned long long unk08;unsigned long long unk10;unsigned long long unk18;void BGSKeywordForm_dtor();};
-extern void* DAT_142c790f8[];
-extern void* DAT_142c79438[];
-extern void* DAT_142c79498[];
-extern void* DAT_142c794f8[];
-extern void* DAT_142c79538[];
-extern void* DAT_142c79578[];
-extern void* DAT_142c795b8[];
-extern void* DAT_142c795f8[];
-extern void* DAT_142c79648[];
-extern void* DAT_142c79688[];
-extern void* DAT_142c796b8[];
-extern void* DAT_142c79700[];
-extern void* DAT_142c790c8[];
-extern void* DAT_142c4bf38[];
-struct Object{Base p0;Model p68;Texture pa8;Message pb8;Weight pd0;Value pe0;Destructible pf0;Equip p100;Property p110;OpenClose p120;Keyword p128;unsigned long long unk148;unsigned long long unk150;unsigned long long unk158;unsigned long long unk160;unsigned long long unk168;unsigned long long unk170;unsigned long long unk178;unsigned long long unk180;unsigned long long unk188;Texture gobo;void TESObjectLIGH_dtor();};
-// src: PC_PDB_2019 0x14031fca0
-void Object::TESObjectLIGH_dtor(){
-p0.vtable=DAT_142c790f8;
-p68.vtable=DAT_142c79438;
-pa8.vtable=DAT_142c79498;
-pb8.vtable=DAT_142c794f8;
-pd0.vtable=DAT_142c79538;
-pe0.vtable=DAT_142c79578;
-pf0.vtable=DAT_142c795b8;
-p100.vtable=DAT_142c795f8;
-p110.vtable=DAT_142c79648;
-p120.vtable=DAT_142c79688;
-p128.vtable=DAT_142c796b8;
-*reinterpret_cast<void***>(&p128.unk08)=DAT_142c79700;gobo.TESTexture_dtor();p128.BGSKeywordForm_dtor();p120.vtable=DAT_142c790c8;p110.BGSPropertySheet_dtor();p100.vtable=DAT_142c4bf38;pf0.BGSDestructibleObjectForm_dtor();pe0.TESValueForm_dtor();pd0.TESWeightForm_dtor();pb8.BGSMessageIcon_dtor();pa8.TESTexture_dtor();p68.BGSModelMaterialSwap_dtor();p0.TESBoundAnimObject_dtor();}
-}   // namespace f4m_14031fca0
-
 // @f4 0x14031fe10
 // TESObjectLIGH::InitializeData   teslight.cpp:260
 namespace f4m_14031fe20 {
@@ -681,67 +636,6 @@ uint32_t BSVisit_TraverseScenegraphNodes(NiAVObject* object, Visitor* visitor)
     return result;
 }
 }   // namespace f4m_140322b20
-
-// @f4 0x140323050
-// TESObjectLIGH::`scalar deleting destructor'
-namespace f4m_140323060 {
-extern unsigned char DAT_1438cc980[];
-extern unsigned DAT_1438cce00;
-
-struct TESObjectLIGH;  // src: PDB 1.10.155
-
-void TESObjectLIGH_dtor(TESObjectLIGH* self);                      // TESObjectLIGH::~TESObjectLIGH  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool shouldFree); // MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);           // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-
-// TESObjectLIGH::`scalar deleting destructor' (virtual slot 0)  // src: PDB 1.10.155
-TESObjectLIGH* TESObjectLIGH_scalar_deleting_destructor(TESObjectLIGH* self, int flags)
-{
-    TESObjectLIGH_dtor(self);
-    if (flags & 1)
-    {
-        if (DAT_1438cce00 != 2)
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(DAT_1438cc980, self, false);
-    }
-    return self;
-}
-}   // namespace f4m_140323060
-
-// @f4 0x140323300
-// NiSinCosQ   nimath.h:106
-namespace f4m_140323310 {
-struct ImageLayout
-{
-    uint8_t unknown000[0x5c09030];
-    uint32_t unknown5c09030[0x200];
-    uint32_t unknown5c09830[0x200];
-};
-
-extern float DAT_142c4b1dc;
-extern float NI_TWO_PI;
-extern ImageLayout DAT_140000000;
-
-void NiSinCosQ_f(float value, uint32_t* firstResult, uint32_t* secondResult)
-{
-    int32_t index = (int32_t)(DAT_142c4b1dc / NI_TWO_PI * value) & 0x1ff;
-    *firstResult = DAT_140000000.unknown5c09030[index];
-    *secondResult = DAT_140000000.unknown5c09830[index];
-}
-}   // namespace f4m_140323310
-
-// @f4 0x140323340
-// NiSinQ   nimath.h:90
-namespace f4m_140323350 {
-extern float DAT_142c4b1dc;
-extern float NI_TWO_PI;
-extern float s_fSinTableA[];
-
-float NiSinQ(float value)
-{
-    return s_fSinTableA[(int)(DAT_142c4b1dc / NI_TWO_PI * value) & 0x1ff];
-}
-}   // namespace f4m_140323350
 
 // @f4 0x140323370
 // FixedStrings::QAttachLightOverride   globalfunc.h:552

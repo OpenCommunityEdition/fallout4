@@ -66,34 +66,3 @@ void* BGSCraftingUseSound_GetCraftingUseSound(void* a)
     return nullptr;
 }
 }   // namespace f4m_1400499f0
-
-// @f4 0x140049a40
-// TESForm::InitItemTT<BGSSoundDescriptorForm,BGSAudio::SoundResolver>   tesform.h:1165
-namespace f4m_140049a40 {
-struct FileList;
-struct PluginFile;
-struct FormData;
-
-union SavedFormReference
-{
-    uint32_t formId;
-    FormData* data;
-};
-
-PluginFile* TESForm_GetFile(const FileList* files, int32_t index);
-void TESForm_AddCompileIndex(uint32_t* formId, const PluginFile* file);
-FormData* BGSAudio_GetSoundDescriptor(uint32_t formId);
-
-bool TESForm_InitItemTT(SavedFormReference* reference, uint32_t& formId, const FileList* files)
-{
-    formId = reference->formId;
-    if (formId && files)
-    {
-        const PluginFile* file = TESForm_GetFile(files, -1);
-        TESForm_AddCompileIndex(&formId, file);
-        reference->data = BGSAudio_GetSoundDescriptor(formId);
-        return reference->data != 0;
-    }
-    return true;
-}
-}   // namespace f4m_140049a40

@@ -59,12 +59,10 @@
 "?BSPathingLocation_dtor@f4m_1407a1490@@YAXPEAVBSPathingLocation@1@@Z": "??1BSPathingLocation@@QEAA@XZ",
 "?BSTArray_Add@f4m_1407a1490@@YAIPEAV?$BSTArray@VBSPathingNode@f4m_1407a1490@@VBSTArrayHeapAllocator@@@1@PEAVBSPathingLocation@1@PEAVNiPoint3@@@Z": "??$Add@VBSPathingLocation@@VNiPoint3@@@?$BSTArray@VBSPathingNode@@VBSTArrayHeapAllocator@@@@QEAAIVBSPathingLocation@@VNiPoint3@@@Z",
 "?GetCell@BSPathingLocation@f4m_1407a1490@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@f4m_1407a1490@@UBSTSmartPointerIntrusiveRefCount@2@@2@XZ": "?GetCell@BSPathingLocation@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
-"?IsSegmentClear@PathBuilderFlight@f4m_1407a11a0@@YA_NPEAXAEBUNiPoint3@2@1M@Z": "?ValidateVector@PathBuilderFlight@@YA_NAEBVPathingRequestFly@@AEBVNiPoint3@@1M@Z",
 "?NiPoint3_ZERO@f4m_1407a1490@@3VNiPoint3@@B": "?ZERO@NiPoint3@@2V1@B",
 "?NiPoint3_ZERO@f4m_1407a1670@@3UNiPoint3@1@B": "?ZERO@NiPoint3@@2V1@B",
 "?PadSolution@PathBuilderFlight@f4m_1407a1490@@YAXAEBV?$BSTSmartPointer@VPathingRequestFly@f4m_1407a1490@@UBSTSmartPointerIntrusiveRefCount@2@@2@AEBV?$BSTSmartPointer@VBSPathingSolution@f4m_1407a1490@@UBSTSmartPointerIntrusiveRefCount@2@@2@M@Z": "?PadSolution@PathBuilderFlight@@YAXAEBV?$BSTSmartPointer@VPathingRequestFly@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@M@Z",
 "?PathBuilderFlight_CalculateTangents@f4m_1407a1670@@YAXPEBQEAUPathData@1@@Z": "?CalculateTangents@PathBuilderFlight@@YAXAEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
-"?PathBuilderFlight_ValidateFlightPathLocation@f4m_1407a11a0@@YA_NPEAXAEAUNiPoint3@1@M@Z": "?ValidateFlightPathLocation@PathBuilderFlight@@YA_NAEBVPathingRequestFly@@AEAVNiPoint3@@M@Z",
 "?ValidateFlightPathLocation@PathBuilderFlight@f4m_1407a1490@@YA_NAEBVPathingRequestFly@2@AEAVNiPoint3@@M@Z": "?ValidateFlightPathLocation@PathBuilderFlight@@YA_NAEBVPathingRequestFly@@AEAVNiPoint3@@M@Z"
 },
 "4": {

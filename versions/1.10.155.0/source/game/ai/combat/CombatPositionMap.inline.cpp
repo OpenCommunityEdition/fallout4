@@ -9,6 +9,7 @@ class __declspec(dllexport) CombatMovementEvent;
 class __declspec(dllexport) PlayerCharacter;
 class __declspec(dllexport) CombatInventory;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -41,6 +42,9 @@ class __declspec(dllexport) CombatInventory;
 #include "game/ai/combat/combatptr.h"
 #include "game/ai/combat/combatutilities.h"
 #include "game/ai/playercharacter.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugmanager.h"
+#endif
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -170,4 +174,11 @@ template void BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BST
 
 #ifdef BETAVERSION
 template BSTScatterTableBase<BSTScatterTableTraits<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<CombatPositionMap::Key>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<CombatPositionMap::Key, CombatPosition, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
+template struct Emit<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > (CombatDebugManager::*)() const, &CombatDebugManager::QDebugActor>;
+template struct Emit<CombatPositionMap::POSITION (CombatPositionMap::Key::*)() const, &CombatPositionMap::Key::QPosition>;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > a0, unsigned int a1) { ::new (p) CombatPositionMap::Key(a0, a1); }
+#pragma inline_depth()

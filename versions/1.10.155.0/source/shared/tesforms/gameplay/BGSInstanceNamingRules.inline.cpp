@@ -5,7 +5,13 @@ class __declspec(dllexport) BGSInstanceNamingRules;
 
 #include "bscore/bsstring.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsmodeldb.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsmain/bsstatictrishapedb.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/bgskeywordform.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/formcomponents/tesformdef.h"

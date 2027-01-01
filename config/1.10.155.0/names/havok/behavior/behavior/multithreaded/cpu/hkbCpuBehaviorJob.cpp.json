@@ -15,7 +15,6 @@
 "6": {
 "?DAT_142c630d0@f4m_141fae630@@3QBDB": "??_C@_02DNLMNFDE@Et?$AA@",
 "?DAT_142dba830@f4m_141fae630@@3QBDB": "??_C@_02KCAKIFL@lt?$AA@",
-"?addAttributesToJob_f@f4m_141fb0280@@YAXPEAUBGSTargetObject@1@PEAUBGSSourceObject@1@@Z": "?addAttributesToJob@@YAXAEAVhkbGenerateNodesJob@@AEBVhkbBehaviorGraph@@@Z",
 "?flattenModifiers@hkbCpuUtils@f4m_141fae630@@SAXPEAVhkbModifier@2@AEAVhkbBehaviorGraph@2@AEAV?$hkArray@PEAVhkbModifier@f4m_141fae630@@UhkContainerHeapAllocator@@@@@Z": "?flattenModifiers@hkbCpuUtils@@SAXPEAVhkbModifier@@AEAVhkbBehaviorGraph@@AEAV?$hkArray@PEAVhkbModifier@@UhkContainerHeapAllocator@@@@@Z",
 "?hkArrayUtil_reserveMore@f4m_141fae630@@YAXAEAVhkMemoryAllocator@@PEAXH@Z": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
 "?hkJobQueue_finishJobAndGetNextJob@f4m_141fae530@@YAHPEAUCharacterJobQueue@1@AEBUCharacterJob@1@AEAU31@H@Z": "?finishJobAndGetNextJob@hkJobQueue@@QEAA?AW4JobStatus@1@PEBUJobQueueEntry@1@AEAU31@W4WaitStatus@1@@Z",
@@ -24,7 +23,6 @@
 "?hkMonitorStream_m_instance@f4m_141fae630@@3KA": "?hkMonitorStream__m_instance@@3V?$hkThreadLocalData@PEAVhkMonitorStream@@@@A",
 "?hkbBehaviorGraph_getNodeClone@f4m_141fae630@@YAPEAVhkbNode@1@PEBVhkbBehaviorGraph@1@PEAV21@@Z": "?getNodeClone@hkbBehaviorGraph@@QEBAPEAVhkbNode@@PEAV2@@Z",
 "?hkbBehaviorGraph_getNumAttributes@f4m_141fae630@@YAHPEBVhkbBehaviorGraph@1@@Z": "?getNumAttributes@hkbBehaviorGraph@@QEBAHXZ",
-"?hkbBehaviorGraph_getNumAttributes@f4m_141fb0280@@YAHPEAUBGSSourceObject@1@@Z": "?getNumAttributes@hkbBehaviorGraph@@QEBAHXZ",
 "?hkbCpuBehaviorJob_processUpdateCharacterJob@f4m_141fae530@@YAHPEAUCharacterJobQueue@1@AEAUCharacterJob@1@@Z": "?processUpdateCharacterJob@hkbCpuBehaviorJob@@SA?AW4JobStatus@hkJobQueue@@AEAV3@AEAUJobQueueEntry@3@@Z",
 "?hkbWorld_updateCharacter@f4m_141fae530@@YAXMPEAXPEAUCharacterWorld@1@0@Z": "?updateCharacter@hkbWorld@@KAXMAEBVhkbContext@@AEAVhkbCharacter@@PEAV1@@Z",
 "?initNodeSetup@hkbCpuBehaviorJob@f4m_141fae630@@SAXAEAUhkbGenerateNodesJobNodeSetup@2@AEAVhkbGenerateNodesJob@2@AEAVGenerateWorkingData@hkbBehaviorGraph@2@@Z": "?initNodeSetup@hkbCpuBehaviorJob@@CAXAEAUhkbGenerateNodesJobNodeSetup@@AEAVhkbGenerateNodesJob@@AEAVGenerateWorkingData@hkbBehaviorGraph@@@Z",

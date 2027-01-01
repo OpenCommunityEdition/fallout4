@@ -4,6 +4,8 @@
 #include "bsanimation/bshkbanimationgraph.local.h"
 #include "bsanimation/bshknontransformcontroller.h"
 #include "bsanimation/bsiragdolldriver.h"
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsttuple.h"
@@ -35,6 +37,8 @@
 namespace { extern SettingT<INISettingCollection> fAnimInterpNearDistS; }
 namespace { void SetNumData(hkbGeneratorOutput &, unsigned int, const hkaSkeleton &); }
 namespace BSRagdollUtils { hkbnpRagdollInterface *GetNPRagdollInterface(hkbRagdollInterface *); }
+#undef BS_FILE
+#define BS_FILE "BShkbAnimationGraph.cpp"
 namespace { bool ReplaceRagdoll(hkbCharacter &, NiAVObject &, const BSTArray<BSFlattenedBoneRef, BSTArrayHeapAllocator> &); }
 
 SettingT<INISettingCollection> bAlwaysSaveAllInfoS("bAlwaysSaveAllInfo:Animation", true);
@@ -198,6 +202,9 @@ bool BShkbAnimationGraph::IsGraphUpdatable() const {
 }
 
 bool BShkbAnimationGraph::IsGraphValid() const {
+    if (sphkbBehaviorGraph && !sphkbBehaviorGraph->isActive())
+        BSWARNING(WARN_ANIMATION,
+            "Using any function on an animation graph before it's active is bad.  This would normally cause a crash, but it is failing gracefully no doubt causing other bugs.");
     return sphkbBehaviorGraph && sphkbBehaviorGraph->isActive();
 }
 
@@ -234,6 +241,7 @@ void BShkbAnimationGraph::UpdateRagdollConstraintStateImpl() {}
 void BShkbAnimationGraph::RemoveAttachmentsFromWorldImpl() {}
 
 void BShkbAnimationGraph::RagdollInstanceCreatedImpl(hknpBSWorld *apHknpBSWorld) {
+    BSASSERT(4036, spSkeletonRoot != 0, "");
     ReplaceRagdoll(CharacterInstance, *spSkeletonRoot, BoneMappingA);
 }
 

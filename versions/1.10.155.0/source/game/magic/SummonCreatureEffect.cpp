@@ -18,6 +18,8 @@
 #include "shared/tempeffects/bstempeffect.h"
 #include "shared/tesforms/objects/bgsartobject.h"
 
+#undef BS_FILE
+#define BS_FILE "Magic\\SummonCreatureEffect.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 extern BSFixedString PlaceActorTagC;
 
@@ -70,7 +72,7 @@ void SummonCreatureEffect::ClearTargetImpl() {
 }
 
 ActiveEffect *SummonCreatureEffect::Instantiate(Actor *apCaster, MagicItem *apSpell, EffectItem *apEffect) {
-    AutoMemContext memContext(MC_GAME_EFFECTS, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GAME_EFFECTS, true, BS_FILE, 431);
     return new SummonCreatureEffect(apCaster, apSpell, apEffect);
 }
 

@@ -27,6 +27,16 @@ namespace BSGraphics { class __declspec(dllexport) State; }
 #include "gamebryo/corelibs/nimain/nitexture.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #include "shared/sky/sky.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -44,3 +54,19 @@ template BSFogProperty * NiPointer<BSFogProperty>::operator->() const;
 template BSFogProperty * NiPointer<BSFogProperty>::Acquire(BSFogProperty *);
 template void NiPointer<BSFogProperty>::Release(BSFogProperty *);
 template void NiTFlags<unsigned short, NiFogProperty>::SetBit(bool, unsigned short);
+
+#ifdef BETAVERSION
+template struct Emit<const float (Sky::*)() const, &Sky::GetFogClamp>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetFogColorFar>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetFogColorHighFar>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetFogColorHighNear>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetFogColorNear>;
+template struct Emit<const float * (Sky::*)() const, &Sky::GetFogDistances>;
+template struct Emit<const float (Sky::*)() const, &Sky::GetFogHeight>;
+template struct Emit<const float (Sky::*)() const, &Sky::GetFogHighDensityScale>;
+template struct Emit<const float (Sky::*)() const, &Sky::GetFogPower>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetHorizonColor>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetLowerSkyColor>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetUpperSkyColor>;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetWaterFogColor>;
+#endif

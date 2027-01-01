@@ -17,6 +17,7 @@ struct __declspec(dllexport) PathingCellInfo;
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/bsnavmeshinfo.h"
+#include "bspathfinding/bsnavmeshinfomap.h"
 #include "bspathfinding/bspathingcell.h"
 #include "bspathfinding/bspathingdoor.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -283,3 +284,8 @@ template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BS
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned int>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned int, NavMeshInfo *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage>>, 8>>::Iterator::Iterator(BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTArray<BSNavmeshInfo *, BSTArrayHeapAllocator> *, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(BSNavmeshInfoMap::IVisitor *p) { p->BSNavmeshInfoMap::IVisitor::~IVisitor(); }
+#pragma inline_depth()

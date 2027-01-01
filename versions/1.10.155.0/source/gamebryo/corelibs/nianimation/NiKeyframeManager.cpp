@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
@@ -8,6 +9,9 @@
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
+
+#undef BS_FILE
+#define BS_FILE "NiKeyframeManager.cpp"
 
 bool NiKeyframeManager::TargetIsRequiredType() const {
     NiObjectNET *child = m_pkTarget;
@@ -38,10 +42,12 @@ NiObject *NiKeyframeManager::CreateObject() {
 }
 
 bool NiKeyframeManager::RegisterStreamables(NiStream &kStream) {
+    BSASSERT(141, false, "This object should never be streamed to disk.");
     return NiTimeController::RegisterStreamables(kStream);
 }
 
 void NiKeyframeManager::SaveBinary(NiStream &kStream) {
+    BSASSERT(147, false, "This object should never be streamed to disk.");
     NiTimeController::SaveBinary(kStream);
 }
 

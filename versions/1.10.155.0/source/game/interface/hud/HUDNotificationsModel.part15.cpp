@@ -392,59 +392,6 @@ uint32_t Obj::target(const float* v) {
 }
 }   // namespace f4m_140a658d0
 
-// @f4 0x140a659c0
-// HUDNotificationsModel::UpdateNotificationVignette   hudnotificationsmodel.cpp:217
-namespace f4m_140a659d0 {
-extern "C" void BSFixedString_ctor(void* self, const void* other);
-extern "C" void BSFixedString_dtor(void* self);
-extern "C" bool nsHUDNotifications_IsObjectiveNotification(void* self);
-extern "C" bool nsHUDNotifications_IsQuestNotification(void* self);
-extern "C" bool nsHUDNotifications_IsLocationDiscoveredNotification(void* self);
-extern "C" void HUDNotificationsModel_UpdateObjectivesVignette(void* self);
-extern "C" void HUDNotificationsModel_UpdateQuestVignette(void* self);
-extern "C" void HUDNotificationsModel_UpdateLocationVignette(void* self);
-extern "C" uint64_t DAT_145b5b6d8;
-
-struct Cls_140a659d0 {
-    uint8_t unk00[0x98];
-    uint8_t* unk98;
-};
-
-struct Sub_140a659d0 {
-    uint8_t unk00[0x30];
-    uint8_t unk30[0x18];
-    uint64_t unk48;
-    uint8_t unk50;
-};
-
-extern "C" void HUDNotificationsModel_UpdateNotificationVignette(Cls_140a659d0* self)
-{
-    uint8_t buf[8];
-    BSFixedString_ctor(buf, self->unk98 + 0x30);
-    Sub_140a659d0* sub = reinterpret_cast<Sub_140a659d0*>(self->unk98);
-    bool bl;
-    if (sub->unk50 != 0 && DAT_145b5b6d8 >= sub->unk48) {
-        bl = true;
-    } else {
-        bl = false;
-    }
-    if (nsHUDNotifications_IsObjectiveNotification(buf)) {
-        if (bl) {
-            HUDNotificationsModel_UpdateObjectivesVignette(self);
-        }
-    } else if (nsHUDNotifications_IsQuestNotification(buf)) {
-        if (bl) {
-            HUDNotificationsModel_UpdateQuestVignette(self);
-        }
-    } else if (nsHUDNotifications_IsLocationDiscoveredNotification(buf)) {
-        if (bl) {
-            HUDNotificationsModel_UpdateLocationVignette(self);
-        }
-    }
-    BSFixedString_dtor(buf);
-}
-}   // namespace f4m_140a659d0
-
 // @f4 0x140a65a70
 // HUDNotificationsModel::UpdateObjectivesVignette   hudnotificationsmodel.cpp:248
 namespace f4m_140a65a80 {
@@ -1249,39 +1196,6 @@ void PopFrontPage_140a70220(ChunkQueue_140a70220* q, bool freePages)
 }
 }   // namespace f4m_140a70220
 
-// @f4 0x142a7fd10
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a7fd20 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a7fd20
-
-// @f4 0x142a7fd40
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a7fd50 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a7fd50
-
 // @f4 0x142a7fd50
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a7fd60 {
@@ -1317,33 +1231,3 @@ void init_Identity()
     basis.zx_zy.packed = 0;
 }
 }   // namespace f4m_142a7fd60
-
-// @f4 0x142bca2f0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bca300 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bca300() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bca300

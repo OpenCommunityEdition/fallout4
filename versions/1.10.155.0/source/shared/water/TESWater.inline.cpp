@@ -98,6 +98,13 @@ class __declspec(dllexport) BSSpinLock;
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
 struct EmitConversion {
@@ -274,4 +281,5 @@ template bool BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>::Appe
 template BSGeometry * NiAssertCastHelper<BSGeometry, NiAVObject>(NiAVObject *);
 template NiGeometry * NiAssertCastHelper<NiGeometry, NiAVObject>(NiAVObject *);
 template NiPointer<TESWaterObject> const & BSTArray<NiPointer<TESWaterObject>, BSTArrayHeapAllocator>::operator[](unsigned int) const;
+template struct Emit<const NiColor & (Sky::*)() const, &Sky::GetWaterMultiplierColor>;
 #endif

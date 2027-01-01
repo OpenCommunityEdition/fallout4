@@ -3,6 +3,7 @@
 class __declspec(dllexport) NiPoint3A;
 class __declspec(dllexport) AimModel;
 
+#include <new>
 #include <xmmintrin.h>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
@@ -14,18 +15,21 @@ class __declspec(dllexport) AimModel;
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
+#include "bsmain/bspointerhandlesmartpointer.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
 #include "bsresource/bsresourcestreamer.h"
 #include "bsshader/visibility/bsvisdb.h"
+#include "game/ai/actor.h"
 #include "game/ai/aiprocess.h"
 #include "game/ai/combat/aimmodel.h"
 #include "game/ai/combat/aimmodelplayercomponent.h"
 #include "game/ai/processlists.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
+#include "shared/misc/handlemanager.h"
 #include "shared/misc/lipsynchanimdb.h"
 
 template <class Function, Function pFunction>
@@ -67,3 +71,8 @@ template void const * BSTSmallArrayHeapAllocator<96>::QBuffer() const;
 template bool BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<96>>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int) const;
 template bool BSTSmallArrayHeapAllocator<96>::Reallocate(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
 template void BSTArray<AimModelPlayerComponent::ActorTarget, BSTSmallArrayHeapAllocator<96>>::RemoveLast();
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager> > & a0, float a1) { ::new (p) AimModelPlayerComponent::ActorTarget(a0, a1); }
+#pragma inline_depth()

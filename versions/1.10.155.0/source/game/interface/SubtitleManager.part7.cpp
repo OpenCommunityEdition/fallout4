@@ -68,35 +68,6 @@ void SubtitleManager_UpdateSubtitles(Registry* self)
 }
 }   // namespace f4m_1412b33e0
 
-// @f4 0x1412b3470
-// SubtitleManager::SetGeneralSubtitlesEnabled   subtitlemanager.cpp:315
-namespace f4m_1412b3480 {
-extern char bGeneralSubtitles_G;
-extern uint8_t DAT_143809e28;
-void SettingHandlerMap_SettingUpdated(void *object);
-
-void SubtitleManager_SetGeneralSubtitlesEnabled(void *, uint8_t value) {
-  void *global = &bGeneralSubtitles_G;
-  DAT_143809e28 = value;
-  SettingHandlerMap_SettingUpdated(global);
-}
-}   // namespace f4m_1412b3480
-
-// @f4 0x1412b3490
-// SubtitleManager::SetDialogueSubtitlesEnabled   subtitlemanager.cpp:316
-namespace f4m_1412b34a0 {
-void SettingHandlerMap_SettingUpdated(char*);
-extern char bDialogueSubtitles_G[];
-extern uint8_t DAT_143809e40;
-
-// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
-void SubtitleManager_SetDialogueSubtitlesEnabled(void* p0, uint8_t p1)
-{
-    DAT_143809e40 = p1;
-    SettingHandlerMap_SettingUpdated(bDialogueSubtitles_G);
-}
-}   // namespace f4m_1412b34a0
-
 // @f4 0x1412b39c0
 // <lambda_28f1639018a5d2e442513a87856fbc6f>::operator()   subtitlemanager.cpp:62
 namespace f4m_1412b39d0 {

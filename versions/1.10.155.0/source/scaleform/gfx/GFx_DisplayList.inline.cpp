@@ -7,6 +7,7 @@ namespace Scaleform { namespace GFx { class __declspec(dllexport) CharPosInfo; }
 namespace Scaleform { namespace GFx { struct __declspec(dllexport) CharPosInfoFlags; } }
 namespace Scaleform { namespace GFx { class __declspec(dllexport) DisplayObjectBase; } }
 
+#include <new>
 #include "scaleform/gfx/gfx_asstring.h"
 #include "scaleform/gfx/gfx_charposinfo.h"
 #include "scaleform/gfx/gfx_displaylist.h"
@@ -93,3 +94,11 @@ template void Scaleform::ArrayDataBase<Scaleform::GFx::DisplayList::DisplayEntry
 template struct Emit<void (Scaleform::GFx::DisplayList::DisplayEntry::*)(Scaleform::GFx::DisplayObjectBase *), &Scaleform::GFx::DisplayList::DisplayEntry::SetDisplayObject>;
 template struct Emit<void (Scaleform::GFx::DisplayList::DepthToIndexContainer::*)(unsigned __int64, int, unsigned int), &Scaleform::GFx::DisplayList::DepthToIndexContainer::SetElement>;
 template struct Emit<void (Scaleform::GFx::DisplayList::DepthToIndexContainer::*)(unsigned __int64), &Scaleform::GFx::DisplayList::DepthToIndexContainer::SetSize>;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, int a0, unsigned int a1) { ::new (p) Scaleform::GFx::DisplayList::DepthToIndexMapElem(a0, a1); }
+void EmitCall2(void *p, const Scaleform::GFx::DisplayList::DisplayEntry & a0) { ::new (p) Scaleform::GFx::DisplayList::DisplayEntry(a0); }
+void EmitCall3(void *p) { ::new (p) Scaleform::GFx::DisplayList::DisplayEntry(); }
+void EmitCall4(Scaleform::GFx::DisplayList::DisplayEntry *p) { p->Scaleform::GFx::DisplayList::DisplayEntry::~DisplayEntry(); }
+#pragma inline_depth()

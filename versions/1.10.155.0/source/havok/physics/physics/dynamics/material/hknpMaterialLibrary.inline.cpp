@@ -16,6 +16,7 @@ struct __declspec(dllexport) hkSlot;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hksignalslots.h"
 #include "havok/common/base/types/hktrait.h"
+#include "havok/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/physics/physics/dynamics/material/hknpmateriallibrary.h"
 #include "havok/source/common/base/container/array/hkarray.h"
 #include "havok/source/common/base/container/freelistarray/hkfreelistarray.h"
@@ -27,6 +28,13 @@ struct __declspec(dllexport) hkSlot;
 #include "havok/source/physics/physics/dynamics/material/hknpmaterial.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmaterialid.h"
 #include "havok/source/physics/physics/dynamics/material/hknpmateriallibrary.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -65,11 +73,14 @@ template hkFreeListArrayElement<hknpMaterial> * hkArrayBase<hkFreeListArrayEleme
 template void hkSignal1<hknpMaterialId>::fire(hknpMaterialId);
 template int hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::getCapacity() const;
 template int hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::getCapacity() const;
+template struct Emit<unsigned int (*)(const hknpMaterial &), &hknpMaterial::FreeListArrayOperations::getNext>;
 template int hkArrayBase<hkFreeListArrayElement<hknpMaterial>>::getSize() const;
 template hkArray<hknpMaterial, hkContainerHeapAllocator> const & hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::getStorage() const;
 template unsigned int hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::isAllocated(hknpMaterialId) const;
+template struct Emit<unsigned int (*)(const hknpMaterial &), &hknpMaterial::FreeListArrayOperations::isEmpty>;
 template bool hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>::isValid() const;
 template void hkFreeListArray<hknpMaterial, hknpMaterialId, 8, hknpMaterial::FreeListArrayOperations>::release(hknpMaterialId);
 template hkResult hkArray<hkFreeListArrayElement<hknpMaterial>, hkContainerHeapAllocator>::reserveExactly(int);
+template struct Emit<void (*)(hknpMaterial &, unsigned int), &hknpMaterial::FreeListArrayOperations::setEmpty>;
 template void hkPtrAndInt<hkSlot, unsigned int, 3>::setInt(unsigned int);
 template hknpRefMaterial * hkRefPtr<hknpRefMaterial>::val() const;

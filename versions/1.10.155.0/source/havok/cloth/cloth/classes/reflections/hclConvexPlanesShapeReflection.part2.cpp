@@ -27,36 +27,6 @@ void finishLoadedObjecthclConvexPlanesShape_f(hclConvexPlanesShape_141dfb230* sh
 }
 }   // namespace f4m_141dfb230
 
-// @f4 0x141dfb240
-// cleanupLoadedObjecthclConvexPlanesShape   hclconvexplanesshapereflection.cpp:81
-namespace f4m_141dfb250 {
-struct Object_141dfb250
-{
-    virtual void Call(uint32_t flags); // slot 0
-
-    void cleanupLoadedObjecthclConvexPlanesShape_f();
-};
-
-// Calls virtual function 0 with 0.
-void Object_141dfb250::cleanupLoadedObjecthclConvexPlanesShape_f()
-{
-    Call(0);
-}
-}   // namespace f4m_141dfb250
-
-// @f4 0x141dfb250
-// getVtablehclConvexPlanesShape   hclconvexplanesshapereflection.cpp:85
-namespace f4m_141dfb260 {
-// src: reasoned name
-
-extern unsigned char DAT_142e882f8[];
-
-void* getVtablehclConvexPlanesShape_f()
-{
-    return DAT_142e882f8;
-}
-}   // namespace f4m_141dfb260
-
 // @f4 0x141dfb260
 // hclConvexPlanesShape::hclConvexPlanesShape   hclconvexplanesshape.h:82
 namespace f4m_141dfb270 {
@@ -198,45 +168,3 @@ void hclConvexPlanesShape_getClosestPointVirtual(void)
     return;
 }
 }   // namespace f4m_141dfb640
-
-// @f4 0x142b0c480
-// `dynamic initializer for 'hclConvexPlanesShapeClass''   hclconvexplanesshapereflection.cpp:65
-namespace f4m_142b0c490 {
-extern unsigned char hclConvexPlanesShape_Members[];
-extern unsigned char hclShapeClass[];
-extern unsigned char hclConvexPlanesShapeClass_f[];
-
-void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
-
-void init_hclConvexPlanesShapeClass()
-{
-    hkClass_ctor(hclConvexPlanesShapeClass_f, "hclConvexPlanesShape", hclShapeClass, 224, 0, 0, 0, 0, hclConvexPlanesShape_Members, 5, 0, 0, 0, 0);
-}
-}   // namespace f4m_142b0c490
-
-// @f4 0x142b0c4f0
-// `dynamic initializer for 'hclConvexPlanesShapeTypeInfo''   hclconvexplanesshapereflection.cpp:107
-namespace f4m_142b0c500 {
-extern const void* hclConvexPlanesShapeTypeInfo_f;
-extern const void* DAT_146571b18;
-extern void (*DAT_146571b20)();
-extern void (*DAT_146571b28)();
-extern void* DAT_146571b30;
-extern unsigned __int64 DAT_146571b38;
-extern char DAT_142e88330[];
-extern char DAT_142e88348[];
-void* getVtablehclConvexPlanesShape_f();
-void finishLoadedObjecthclConvexPlanesShape_f();
-void cleanupLoadedObjecthclConvexPlanesShape_f();
-
-void init_hclConvexPlanesShapeTypeInfo()
-{
-	void* pResult = getVtablehclConvexPlanesShape_f();
-	hclConvexPlanesShapeTypeInfo_f = DAT_142e88330;
-	DAT_146571b18 = DAT_142e88348;
-	DAT_146571b20 = finishLoadedObjecthclConvexPlanesShape_f;
-	DAT_146571b28 = cleanupLoadedObjecthclConvexPlanesShape_f;
-	DAT_146571b30 = pResult;
-	DAT_146571b38 = 0xe0;
-}
-}   // namespace f4m_142b0c500

@@ -69,5 +69,20 @@
 "DAT_142d48458": "??_7MovementMessage@@6B@",
 "DAT_143035d78": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VMovementMessageNewPath@@VMovementMessage@@@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@6B@",
 "DAT_143035d98": "??_7?$AutoRegisterCreator@VMovementMessageNewPath@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@6B@"
+},
+"3": {
+"??0MovementMessagePathEvent@f4m_1425541a0@@QEAA@XZ": "??0MovementMessagePathEvent@@IEAA@XZ",
+"??_7MovementMessageNewPath@f4m_142555080@@6B@": "??_7MovementMessageNewPath@@6B@",
+"??_7MovementMessagePathEvent@f4m_1425541a0@@6B@": "??_7MovementMessagePathEvent@@6B@",
+"?Create@?$BSTDerivedCreator@VMovementMessageNewPath@f4m_142555080@@VMovementMessage@2@@f4m_142555080@@UEBAPEAVMovementMessage@2@XZ": "?Create@?$BSTDerivedCreator@VMovementMessageNewPath@@VMovementMessage@@@@UEBAPEAVMovementMessage@@XZ",
+"?DAT_1438cc980@f4m_142555080@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
+"?DAT_1438cce00@f4m_142555080@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
+"?MemoryManager_Allocate@f4m_142555080@@YAPEAXPEAVMemoryManager@1@_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
+"?MemoryManager_UpdateInitState@f4m_142555080@@YAXPEAVMemoryManager@1@PEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
+"BSTScatterTableBase_SetAtImpl": "?SetAtImpl@?$BSTScatterTableBase@U?$BSTScatterTableTraits@IPEBU?$IBSTCreator@VMovementMessage@@@@UBSTScatterTableDefaultKVStorage@@U?$BSTScatterTableDefaultHashPolicy@I@@U?$Allocator@U?$BSTScatterTableEntry@IPEBU?$IBSTCreator@VMovementMessage@@@@UBSTScatterTableDefaultKVStorage@@@@@?$BSTStaticHashMapBase@IPEBU?$IBSTCreator@VMovementMessage@@@@$0EA@UBSTScatterTableDefaultHashPolicy@@@@$0EA@@@@@IEAA_NAEBIAEBQEBU?$IBSTCreator@VMovementMessage@@@@@Z",
+"BSTSingletonImplicit_QInstance": "?QInstance@?$BSTSingletonImplicit@V?$BSTFactoryManager@IU?$IBSTCreator@VMovementMessage@@@@$0EA@VBSTSingletonImplicit@@@@@@SAAEAV?$BSTFactoryManager@IU?$IBSTCreator@VMovementMessage@@@@$0EA@VBSTSingletonImplicit@@@@XZ",
+"DAT_142d48458": "??_7MovementMessage@@6B@",
+"DAT_143035d78": "??_7?$AutoRegisterFactory@U?$BSTDerivedCreator@VMovementMessageNewPath@@VMovementMessage@@@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@6B@",
+"DAT_143035d98": "??_7?$AutoRegisterCreator@VMovementMessageNewPath@@V?$BSTSmartPointerPathingFactoryManager@VMovementMessage@@$0EA@@@@@6B@"
 }
 }

@@ -819,87 +819,6 @@ void Render_GlyphQueue_dtor(Object_142432a30* object)
 }
 }   // namespace f4m_142432a30
 
-// @f4 0x142432bd0
-// Scaleform::Render::GlyphTextureMapper::~GlyphTextureMapper
-namespace f4m_142432be0 {
-uint64_t Render_ImageData_freePlanes(uint64_t);
-struct InterlockedWord4At0 {
-    volatile long value;
-};
-class DispatchInterface142432be0_5b {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual void ReservedSlot2() = 0;
-    virtual void ReservedSlot3() = 0;
-    virtual void ReservedSlot4() = 0;
-    virtual void ReservedSlot5() = 0;
-    virtual void ReservedSlot6() = 0;
-    virtual void ReservedSlot7() = 0;
-    virtual void ReservedSlot8() = 0;
-    virtual void ReservedSlot9() = 0;
-    virtual void ReservedSlot10() = 0;
-    virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
-};
-class DispatchInterface142432be0_32 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-class DispatchInterface142432be0_23 {
-public:
-    virtual void ReservedSlot0() = 0;
-    virtual void ReservedSlot1() = 0;
-    virtual uint64_t Invoke() = 0;
-};
-uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
-
-extern uint64_t Scaleform_Memory_pGlobalHeap;
-
-struct ObservedLayout1 {
-    uint8_t unknown0[56];
-    uint64_t field38;
-    uint8_t unknown40[32];
-    uint64_t field60;
-    uint64_t field68;
-    uint64_t field70;
-};
-
-uint64_t Render_GlyphTextureMapper_dtor(const ObservedLayout1* typed1)
-{
-    const uint64_t value91 = typed1->field70;
-    if (!(value91 == 0)) {
-        Scaleform_RefCountNTSImpl_Release(value91);
-    }
-    const uint64_t value231 = typed1->field68;
-    if (!(value231 == 0)) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<DispatchInterface142432be0_23*>(value231)->Invoke();
-    }
-    const uint64_t value381 = typed1->field60;
-    if (!(value381 == 0)) {
-        const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-        reinterpret_cast<DispatchInterface142432be0_32*>(value381)->Invoke();
-    }
-    const uint64_t callResult571 = Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
-    const uint64_t value621 = typed1->field38;
-    if (value621 == 0) {
-        return callResult571;
-    } else {
-        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(value621)->value));
-        if (atomicValue711 != 0) {
-            return callResult571;
-        } else {
-            const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<DispatchInterface142432be0_5b*>(value761)->Invoke(value621);
-        }
-    }
-}
-}   // namespace f4m_142432be0
-
 // @f4 0x142432c50
 // Scaleform::Render::VectorGlyphShape::~VectorGlyphShape   render_textmeshprovider.h:126
 namespace f4m_142432c60 {
@@ -1065,28 +984,6 @@ void* Render_VectorGlyphShape_scalar_deleting_destructor(void* apThis, unsigned 
 	return apThis;
 }
 }   // namespace f4m_142433650
-
-// @f4 0x1424337b0
-// Scaleform::Render::GlyphCache::EvictNotifier::ApplyInUseList   render_glyphcache.h:258
-namespace f4m_1424337c0 {
-class PinnedArrayAllocator;
-void Render_GlyphCache_ApplyInUseList(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void GlyphCache_EvictNotifier_ApplyInUseList();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::GlyphCache_EvictNotifier_ApplyInUseList()
-{
-    Render_GlyphCache_ApplyInUseList(allocator);
-}
-}   // namespace f4m_1424337c0
 
 // @f4 0x1424337c0
 // Scaleform::Render::GlyphCache::ApplyInUseList   render_glyphcache.cpp:792
@@ -1675,17 +1572,6 @@ void GlyphCache::Destroy()
 
 } }
 }   // namespace f4m_142434940
-
-// @f4 0x142434aa0
-// Scaleform::Render::GlyphCache::EvictNotifier::Evict   render_glyphcache.h:257
-namespace f4m_142434ab0 {
-extern void Render_TextMeshProvider_OnEvictSlots(void* value);
-
-void GlyphCache_EvictNotifier_Evict(void*, void* value)
-{
-    Render_TextMeshProvider_OnEvictSlots(value);
-}
-}   // namespace f4m_142434ab0
 
 // @f4 0x142434b10
 // Scaleform::Render::GlyphCache::FindGlyph   render_glyphcache.cpp:732
@@ -4900,28 +4786,6 @@ bool Render_GlyphTextureMapper_Update(Owner_142437550* owner, void* data, uint32
     return false;
 }
 }   // namespace f4m_142437550
-
-// @f4 0x1424375a0
-// Scaleform::Render::GlyphCache::EvictNotifier::UpdatePinList   render_glyphcache.h:259
-namespace f4m_1424375b0 {
-class PinnedArrayAllocator;
-void Render_GlyphCache_UpdatePinList(PinnedArrayAllocator* allocator);
-
-class PinnedArrayAllocatorFunctor
-{
-public:
-    void GlyphCache_EvictNotifier_UpdatePinList();
-
-private:
-    const void* vtable;
-    PinnedArrayAllocator* allocator;
-};
-
-void PinnedArrayAllocatorFunctor::GlyphCache_EvictNotifier_UpdatePinList()
-{
-    Render_GlyphCache_UpdatePinList(allocator);
-}
-}   // namespace f4m_1424375b0
 
 // @f4 0x1424375b0
 // Scaleform::Render::GlyphCache::UpdatePinList   render_glyphcache.cpp:813

@@ -175,6 +175,7 @@ template CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<Com
 template CombatBehaviorTreeValueNodeT<unsigned int, COMBAT_WEAPON_TYPE>::CombatBehaviorTreeValueNodeT(COMBAT_WEAPON_TYPE const &, CombatBehaviorTreeNode *);
 template CombatBehaviorTreeValueNodeT<unsigned int, CombatInventoryItem::TYPE>::CombatBehaviorTreeValueNodeT(CombatInventoryItem::TYPE const &, CombatBehaviorTreeNode *);
 template CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext, bool (CombatBehaviorEquipContext::*)()>, OpNot>::CombatBehaviorUnaryExpression(CombatBehaviorMemberFunc<CombatBehaviorEquipContext, bool (CombatBehaviorEquipContext::*)()> const &);
+template CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::CombatStaticBlackboard();
 template CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>::CombatStaticBlackboardMemberArray();
 template BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorEquipContext, CombatBehaviorContextBase>>>::~BSTSingletonImplicit();
 template CombatBehaviorContext<CombatBehaviorEquipContext>::~CombatBehaviorContext();

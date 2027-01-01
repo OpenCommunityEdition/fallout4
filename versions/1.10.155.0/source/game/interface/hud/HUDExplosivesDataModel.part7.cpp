@@ -40,59 +40,6 @@ extern "C" void* HUDExplosivesDataModel_ctor(Cls_140a30a60* self)
 }
 }   // namespace f4m_140a30a60
 
-// @f4 0x140a31550
-// <lambda_598f664a146d83291167b7301a9d453b>::operator()   projectile.h:361
-namespace f4m_140a31560 {
-struct Item_140a31560;
-
-bool Projectile_Manager_IsProjectileCellAttached(Item_140a31560* item);
-int lambda_e0dea8c4_op_call(void* target, Item_140a31560* item);
-
-struct Holder_140a31560
-{
-    void* target;   // 0x00
-
-    int lambda_598f664a_op_call(Item_140a31560* item);
-};
-
-int Holder_140a31560::lambda_598f664a_op_call(Item_140a31560* item)
-{
-    if (Projectile_Manager_IsProjectileCellAttached(item))
-        return lambda_e0dea8c4_op_call(target, item);
-    return 1;
-}
-}   // namespace f4m_140a31560
-
-// @f4 0x140a31850
-// ArrayQuickSortRecursive<HUDExplosiveIndicatorData,<lambda_f3a9d83c3fcc977f7c8c586f248b6a10>,BSTArrayHeapAllocator>   bstarrayalg.inl:75
-namespace f4m_140a31860 {
-class SortCompare10;
-
-// src: reasoned name. A sorted array whose 32-bit count is at +0x10.
-struct SortedArray10 {
-    char unk00[0x10];
-    uint32_t count;  // 10
-};
-
-uint32_t ArrayPartitionRecursive(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high);  // partitions
-
-// src: reasoned name (one instance of a quicksort template). Sorts [low, high]: partitions, sorts the lower part
-// recursively and continues with the upper part in place.
-void ArrayQuickSortRecursive_f(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high)
-{
-    while (low < high) {
-        uint32_t pivot = ArrayPartitionRecursive(array, compare, low, high);
-        if (pivot > 0) {
-            ArrayQuickSortRecursive_f(array, compare, low, pivot - 1);
-        }
-        if (pivot >= array->count - 1) {
-            break;
-        }
-        low = pivot + 1;
-    }
-}
-}   // namespace f4m_140a31860
-
 // @f4 0x140a31b60
 // BSTArray<HUDExplosiveIndicatorData,BSTArrayHeapAllocator>::CopyTo<HUDExplosiveIndicatorData,BSTArrayHeapAllocator>   bstarray.inl:166
 namespace f4m_140a31b70 {
@@ -226,137 +173,6 @@ uint32_t BSTArray_ForEach(FilteredElementArray* array, FilterVisitor** visitor)
 }
 }   // namespace f4m_140a31e40
 
-// @f4 0x140a31fc0
-// Projectile::Manager::ForEachProjectile<<lambda_e0dea8c47c70707a7e491184c964368c> >   projectile.h:354
-namespace f4m_140a31fd0 {
-// src: PC_PDB_2019 (projectile array element type)
-class Projectile;
-class HandleManager;
-class TESObjectREFR;
-
-template <class Object, class Manager>
-class BSPointerHandleManagerInterface;
-
-template <class HandleInterface>
-class BSPointerHandleSmartPointer {
-public:
-    TESObjectREFR* const& GetReference() const { return reference; }
-
-private:
-    TESObjectREFR* reference;
-};
-
-// src: PC_PDB_2019 (iterator type returned by array removal)
-template <class T>
-class BSTArrayIterator {
-public:
-    explicit BSTArrayIterator(T* item) : item(item) {}
-
-    T& operator*() const { return *item; }
-    BSTArrayIterator& operator++()
-    {
-        ++item;
-        return *this;
-    }
-    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
-
-private:
-    T* item;
-};
-
-// src: PC_PDB_2019 (collector result type, continuation value inferred from traversal)
-enum class ForEachResult { Continue = 1 };
-
-// src: PC_PDB_2019 (projectile array layout and ForEach member)
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    BSTArrayIterator<T> begin()
-    {
-        T* first = nullptr;
-        if (size)
-            first = static_cast<T*>(this->data);
-        return BSTArrayIterator<T>(first);
-    }
-
-    BSTArrayIterator<T> end()
-    {
-        return BSTArrayIterator<T>(!size ? nullptr : static_cast<T*>(this->data) + size);
-    }
-
-    template <class Functor>
-    ForEachResult ForEach(Functor& visit)
-    {
-        // Q14: Bind the starting iterator to its temporary for the duration of the traversal.
-        auto&& current = begin();
-        const auto last = end();
-        for (; current != last; ++current) {
-            const auto result = visit(*current);
-            if (result != ForEachResult::Continue)
-                return result;
-        }
-        return ForEachResult::Continue;
-    }
-};
-
-// src: PC_PDB_2019 (manager base)
-template <class T>
-struct BSTSingletonSDM {
-    uint8_t singletonBasePad;
-};
-
-// src: PC_PDB_2019 0x140a30ef0
-class ExplosiveIndicatorCollector {
-public:
-    ForEachResult operator()(TESObjectREFR* const& reference) const throw(); // Q14: The collector has no unwind path.
-};
-
-class Projectile {
-public:
-    class Manager;
-};
-
-// src: PC_PDB_2019 (manager fields)
-class Projectile::Manager : public BSTSingletonSDM<Projectile::Manager> {
-public:
-    template <class Functor>
-    void ForEachProjectile(
-        const Functor& arFunctor, bool abIncludeUnlimited, bool abIncludeLimited, bool abIncludePending);
-
-    typedef BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Projectile, HandleManager> > ProjectilePointer;
-
-    static bool IsProjectileCellAttached(const ProjectilePointer& projectile) throw(); // Q14: The attachment check has no unwind path.
-
-private:
-
-    BSTArray<ProjectilePointer> UnlimitedA;
-    BSTArray<ProjectilePointer> LimitedA;
-    BSTArray<ProjectilePointer> PendingA;
-    BSSpinLock ProjectileLock;
-};
-
-// src: PC_PDB_2019 0x140a31fd0
-template <>
-void Projectile::Manager::ForEachProjectile(
-    const ExplosiveIndicatorCollector& arFunctor, bool abIncludeUnlimited, bool abIncludeLimited, bool abIncludePending)
-{
-    BSAutoLock<BSSpinLock> lock(ProjectileLock);
-
-    const auto visitAttached = [&arFunctor](const ProjectilePointer& projectile) throw() {
-        if (IsProjectileCellAttached(projectile))
-            return arFunctor(projectile.GetReference());
-        return ForEachResult::Continue;
-    };
-
-    if (abIncludeUnlimited)
-        UnlimitedA.ForEach(visitAttached);
-    if (abIncludeLimited)
-        LimitedA.ForEach(visitAttached);
-    if (abIncludePending)
-        PendingA.ForEach(visitAttached);
-}
-}   // namespace f4m_140a31fd0
-
 // @f4 0x140a32160
 // LoadedReferenceMap::ForEachRef<<lambda_28899d4a1dd87cda080105e5209b22bb> >   bgsloadedreferencecollection.h:59
 namespace f4m_140a32170 {
@@ -410,36 +226,6 @@ void LockedItemList::LoadedReferenceMap_ForEachRef(void* a_item)
 }
 }   // namespace f4m_140a32170
 
-// @f4 0x140a32430
-// QuickSort<HUDExplosiveIndicatorData,<lambda_f3a9d83c3fcc977f7c8c586f248b6a10>,BSTArrayHeapAllocator>   bstarrayalg.inl:99
-namespace f4m_140a32440 {
-// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
-struct CountedList {
-    void* field_00;
-    void* field_08;
-    uint32_t count;
-};
-
-uint32_t ArrayPartitionRecursive(CountedList* list, void* key, uint32_t first, uint32_t last);
-void ArrayQuickSortRecursive_f(CountedList* list, void* key, uint32_t first, uint32_t last);
-
-void QuickSort_f(CountedList* list, void* key) {
-    uint32_t count = list->count;
-    if (count > 1) {
-        uint32_t last = count - 1;
-        if (last != 0) {
-            uint32_t found = ArrayPartitionRecursive(list, key, 0, last);
-            if (found != 0) {
-                ArrayQuickSortRecursive_f(list, key, 0, found - 1);
-            }
-            if (found < list->count - 1) {
-                ArrayQuickSortRecursive_f(list, key, found + 1, last);
-            }
-        }
-    }
-}
-}   // namespace f4m_140a32440
-
 // @f4 0x140a333c0
 // HUDExplosivesDataModel::`scalar deleting destructor'
 namespace f4m_140a333d0 {
@@ -464,39 +250,6 @@ void* HUDExplosivesDataModel_scalar_deleting_destructor(void* apArg1, int apArg2
 }
 }   // namespace f4m_140a333d0
 
-// @f4 0x142a79f60
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a79f70 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a79f70
-
-// @f4 0x142a79f90
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a79fa0 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a79fa0
-
 // @f4 0x142a79fa0
 // `dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''   bsresourceentrydb.h:534
 namespace f4m_142a79fb0 {
@@ -513,33 +266,3 @@ void InitIdentityMatrix_142a79fb0()
     Render_Matrix3x4_Identity[2][2] = 1.0f;
 }
 }   // namespace f4m_142a79fb0
-
-// @f4 0x142bc8ab0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bc8ac0 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bc8ac0() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bc8ac0

@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for ImageSpaceEffectTemporalAA.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) ImageSpaceEffectTemporalAA;
 class __declspec(dllexport) BSImagespaceShader;
 class __declspec(dllexport) ImageSpaceEffect;
 #endif
@@ -8,6 +9,7 @@ class __declspec(dllexport) ImageSpaceEffect;
 #ifdef BETAVERSION
 #include "bsshader/imagespaceeffect.h"
 #include "bsshader/imagespaceeffectparam.h"
+#include "bsshader/imagespaceeffecttemporalaa.h"
 #include "bsshader/shaders/bsimagespaceshader.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"

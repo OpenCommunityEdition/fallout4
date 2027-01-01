@@ -5,6 +5,7 @@ class __declspec(dllexport) NiPSysBoundUpdateModifier;
 class __declspec(dllexport) NiParticlesData;
 class __declspec(dllexport) NiParticleSystem;
 
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/niparticlesdata.h"
 #include "gamebryo/corelibs/niparticle/bsstrippsysdata.h"
 #include "gamebryo/corelibs/niparticle/niparticlesystem.h"
@@ -18,4 +19,5 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template struct Emit<int (BSStripPSysData::StripData::*)(int), &BSStripPSysData::StripData::NextIndex>;
+template struct Emit<int (*)(int, int), &NiMin>;
 template struct Emit<int (BSStripPSysData::StripData::*)(int), &BSStripPSysData::StripData::NormalizeIndex>;

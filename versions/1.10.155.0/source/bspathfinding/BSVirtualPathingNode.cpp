@@ -12,7 +12,6 @@ BSVirtualPathingNode::BSVirtualPathingNode(const BSVirtualPathingNode &arNode) :
                                            spActionAtNode(arNode.spActionAtNode) {}
 
 BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation &arLocation, unsigned char aspDoor) : Location(arLocation) {
-    spActionAtNode = 0;
     Location.SetClientByte(aspDoor);
 }
 

@@ -19,22 +19,14 @@
 },
 "3": {
 "??0Ctor_FUN_141c7f930@f4m_141c79410@@QEAA@XZ": "??0NiPSysVolumeEmitter@@IEAA@XZ",
-"??0NiPSysVolumeEmitter@f4m_141c79630@@IEAA@XZ": "??0NiPSysVolumeEmitter@@IEAA@XZ",
 "??_7NiPSysSphereEmitter@f4m_141c79410@@6B@": "??_7NiPSysSphereEmitter@@6B@",
-"??_7NiPSysSphereEmitter@f4m_141c79630@@6B@": "??_7NiPSysSphereEmitter@@6B@",
-"?CreateObject@NiPSysSphereEmitter@f4m_141c79630@@SAPEAVNiObject@@XZ": "?CreateObject@NiPSysSphereEmitter@@SAPEAVNiObject@@XZ",
 "?DAT_1438cc980@f4m_141c79410@@3UHeap@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
-"?DAT_1438cc980@f4m_141c79630@@3VMemoryManager@1@A": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c79410@@3HA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
-"?DAT_1438cce00@f4m_141c79630@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Allocate@Heap@f4m_141c79410@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
-"?MemoryManager_Allocate@MemoryManager@f4m_141c79630@@QEAAPEAX_KI_N@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",
 "?MemoryManager_UpdateInitState@Heap@f4m_141c79410@@QEAAXPEAH@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
-"?MemoryManager_UpdateInitState@MemoryManager@f4m_141c79630@@SAXPEAV12@PEAI@Z": "?UpdateInitState@MemoryManager@@KAXPEADPEAI@Z",
 "?NiPSysSphereEmitter_CreateClone@NiPSysSphereEmitter@f4m_141c79410@@QEAAPEAU12@AEAUClone@2@@Z": "?CreateClone@NiPSysSphereEmitter@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?NiPSysVolumeEmitter_CopyMembers@Ctor_FUN_141c7f930@f4m_141c79410@@QEAAXPEAU12@PEAUClone@2@@Z": "?CopyMembers@NiPSysVolumeEmitter@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
-"?etMemContextS@f4m_141c79410@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A",
-"?etMemContextS@f4m_141c79630@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
+"?etMemContextS@f4m_141c79410@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
 "??0NiPSysSphereEmitter@f4m_141c796e0@@QEAA@PEBDPEAVNiAVObject@1@MMMMMMMVNiColorA@1@MMMM@Z": "??0NiPSysSphereEmitter@@QEAA@PEBDPEAVNiAVObject@@MMMMMMMVNiColorA@@MMMM@Z",

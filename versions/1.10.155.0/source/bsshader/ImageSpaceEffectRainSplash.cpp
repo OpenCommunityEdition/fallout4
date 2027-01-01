@@ -18,3 +18,9 @@ ImageSpaceEffectRainSplash::ImageSpaceEffectRainSplash() : NextSlot(0) {
 }
 
 void ImageSpaceEffectRainSplash::Render(BSTriShape *apTriShape, ImageSpaceEffectParam *apImageSpaceEffectParam) {}
+
+#ifdef BETAVERSION
+const char *ImageSpaceEffectRainSplash::GetEffectName() {
+    return "ImageSpaceEffectRainSplash";
+}
+#endif

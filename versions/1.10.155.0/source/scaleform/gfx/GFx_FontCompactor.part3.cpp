@@ -132,29 +132,6 @@ FontCompactor::FontCompactor(ArrayPagedLH_POD<unsigned char, 12, 256, 261>& data
 } // namespace Scaleform
 }   // namespace f4m_142424cc0
 
-// @f4 0x142424d60
-// Scaleform::GFx::FontCompactor::GlyphKeyType::GlyphKeyType   gfx_fontcompactor.h:577
-namespace f4m_142424d70 {
-// A record of a pointer and two 32-bit values.
-struct PointerAndPair_142424d70
-{
-	void* m_pointer;        // 00
-	unsigned int m_first;   // 08
-	unsigned int m_second;  // 0C
-
-	PointerAndPair_142424d70* FontCompactor_GlyphKeyType_ctor(void* a_pointer, unsigned int a_first, unsigned int a_second);
-};
-
-// Sets the pointer and both values; returns this record.
-PointerAndPair_142424d70* PointerAndPair_142424d70::FontCompactor_GlyphKeyType_ctor(void* a_pointer, unsigned int a_first, unsigned int a_second)
-{
-	m_pointer = a_pointer;
-	m_first = a_first;
-	m_second = a_second;
-	return this;
-}
-}   // namespace f4m_142424d70
-
 // @f4 0x142424dc0
 // Scaleform::ArrayPagedPOD<Scaleform::GFx::FontCompactor::ContourType,6,64,261>::~ArrayPagedPOD<Scaleform::GFx::FontCompactor::ContourType,6,64,261>
 namespace f4m_142424dd0 {
@@ -2261,33 +2238,6 @@ unsigned int Scaleform::GFx::PathDataEncoder<Scaleform::ArrayPagedLH_POD<unsigne
     return 10;
 }
 }   // namespace f4m_142427c40
-
-// @f4 0x1424296f0
-// Scaleform::GFx::FontCompactor::cmpKerningPairs   gfx_fontcompactor.h:602
-namespace f4m_142429700 {
-namespace Scaleform { namespace GFx {
-
-class FontCompactor
-{
-public:
-    struct KerningPairType
-    {
-        uint16_t char1;
-        uint16_t char2;
-        int16_t adjustment;
-    };
-};
-
-// src: reasoned name (the order in which FontCompactor::EndFont sorts the kerning pairs)
-bool KerningPairLess(const FontCompactor::KerningPairType& a, const FontCompactor::KerningPairType& b)
-{
-    if (a.char1 != b.char1)
-        return a.char1 < b.char1;
-    return a.char2 < b.char2;
-}
-
-} }
-}   // namespace f4m_142429700
 
 // @f4 0x142429710
 // Scaleform::GFx::FontCompactor::computeBounds   gfx_fontcompactor.cpp:149

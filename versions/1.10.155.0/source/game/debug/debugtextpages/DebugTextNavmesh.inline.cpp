@@ -1,6 +1,7 @@
 // The inline functions and templates of headers that the original's compiler wrote out for DebugTextNavmesh.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #ifdef BETAVERSION
+class __declspec(dllexport) BSNavmesh;
 class __declspec(dllexport) BSNavmeshCoverEdge;
 #endif
 
@@ -13,6 +14,7 @@ class __declspec(dllexport) BSNavmeshCoverEdge;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bspathfinding/bsnavmesh.h"
 #include "bspathfinding/bsnavmeshcoveredge.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"

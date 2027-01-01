@@ -6,6 +6,7 @@ struct __declspec(dllexport) MovementTweenerAgentOutputData;
 struct __declspec(dllexport) IMovementSetCorrectionData;
 class __declspec(dllexport) MovementCorrection;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -53,3 +54,8 @@ template void BSTArray<IMovementTweenerAgent *, BSTArrayHeapAllocator>::MoveItem
 template MovementAgentNullTracker<IMovementTweenerAgent, MovementTweenerAgentOutputData> & BSTSingletonImplicit<MovementAgentNullTracker<IMovementTweenerAgent, MovementTweenerAgentOutputData>>::QInstance();
 template void BSTArray<IMovementTweenerAgent *, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 template void MovementAgentNullTracker<IMovementTweenerAgent, MovementTweenerAgentOutputData>::TrackAgentData(IMovementTweenerAgent const &, MovementTweenerAgentOutputData const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementTweenerArbiter::StateData(); }
+#pragma inline_depth()

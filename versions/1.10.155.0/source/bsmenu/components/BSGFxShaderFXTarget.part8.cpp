@@ -741,27 +741,6 @@ Result* BSGFxShaderFXTarget_GetColorMultipliersFromType(Obj* self, Result* out)
 }
 }   // namespace f4m_1420f2c90
 
-// @f4 0x1420f2d80
-// ShaderFXUtils::TransformQuad   bsgfxshaderfxtarget.cpp:327
-namespace f4m_1420f2d90 {
-// src: modding community (NiRect<float>)
-struct NiRectF_1420f2d90
-{
-    NiRectF_1420f2d90(float l, float r, float t, float b) : left(l), right(r), top(t), bottom(b) {}
-
-    float left;   // 0x00
-    float right;  // 0x04
-    float top;    // 0x08
-    float bottom; // 0x0C
-};
-
-// Offsets the rectangle (x by dx, y by dy) and scales the result (x by sx, y by sy).
-NiRectF_1420f2d90 ShaderFXUtils_TransformQuad(const NiRectF_1420f2d90& rect, float dx, float dy, float sx, float sy)
-{
-    return NiRectF_1420f2d90((dx + rect.left) * sx, (dx + rect.right) * sx, (dy + rect.top) * sy, (dy + rect.bottom) * sy);
-}
-}   // namespace f4m_1420f2d90
-
 // @f4 0x1420f2e30
 // BSTArray<UIShaderFXInfo,BSTAlignedHeapArrayAllocator<16>::Allocator>::Add<NiRect<float>,UIShaderColors>   bstarray.inl:641
 namespace f4m_1420f2e40 {

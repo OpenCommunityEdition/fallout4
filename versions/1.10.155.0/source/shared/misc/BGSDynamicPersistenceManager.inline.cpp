@@ -182,6 +182,7 @@ template void BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 
 template void * BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::Reserve();
 template void BSTScrapSet<unsigned int>::Entry::Set(unsigned int const &, unsigned int const &);
 template bool BSTHashMapBase<BSTHashMapTraits<unsigned int, unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>>>::SetAtIfNotPresent(unsigned int const &, unsigned int const &);
+template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(unsigned int const &, unsigned int const &);
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetFromAccum(unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::EntryAccum const &);
 template void BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node::SetLeftEntryNode(unsigned int, BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::Node *);
 template struct Emit<void (TESDataHandler::*)(bool), &TESDataHandler::SetPromoteReferences>;
@@ -199,5 +200,4 @@ template BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::
 
 #ifdef BETAVERSION
 template void BSTObjectArena<UnloadedRefData const *, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);
-template bool BSTBTreePolicy<unsigned int, unsigned int, BSTScrapSet<unsigned int>::Entry, BSTObjectArenaScrapAlloc, 128, 0>::SetAtIfNotPresentImpl(unsigned int const &, unsigned int const &);
 #endif

@@ -5,6 +5,7 @@ namespace hkSerializeUtil { struct __declspec(dllexport) ErrorDetails; }
 #endif
 
 #ifdef BETAVERSION
+#include <xmmintrin.h>
 #include "havok/common/base/container/localarray/hklocalbuffer.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/common/base/types/hkbasetypes.h"
@@ -20,6 +21,7 @@ template <class Class, class Type>
 Type (Class::*EmitConversion<Class, Type>::pAddress)() const = &Class::operator Type;
 
 #ifdef BETAVERSION
+__m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 template hkEnum<hkSerializeUtil::ErrorDetails::ErrorID, int>::hkEnum(hkSerializeUtil::ErrorDetails::ErrorID);
 template hkFixedArray<char>::hkFixedArray();
 template hkLocalBuffer<char>::hkLocalBuffer(int, char const *);

@@ -1,3 +1,5 @@
+#include "bscore/bsassert.h"
+#include "bscore/bscoremessage.h"
 #include "bsdevices/controlmap.h"
 #include "bsdevices/usereventdefines.h"
 #include "bsmain/bspointerhandle.h"
@@ -24,30 +26,20 @@ void SitWaitMenu::OnExitFurniture() {
 }
 
 UI_MESSAGE_RESULTS SitWaitMenu::ProcessMessage(UIMessage &arMessage) {
+    BSWARNING(WARN_MENUS, "SitWaitMenu::ProcessMessage");
     if (arMessage.QType() != UIMT_UPDATE) {
         if (QMenuCanBeVisible())
             return IMenu::ProcessMessage(arMessage);
         return UIMR_PASS_ON;
     }
-    if (arMessage.QMenu() == InterfaceStrings::QSitWaitMenu()) {
-        bool bMenuCanBeVisible2 = QMenuCanBeVisible();
-        UpdateSitWaitVisibility();
-        if (bMenuCanBeVisible2 != QMenuCanBeVisible()) {
-            ControlMap::QInstance().SetInputContext(UserEvents::ICI_SITWAIT, QMenuCanBeVisible());
-            eInputContext = QMenuCanBeVisible() ? UserEvents::ICI_SITWAIT : UserEvents::ICI_NONE;
-        }
-    }
+    if (arMessage.QMenu() == InterfaceStrings::QSitWaitMenu())
+        UpdateSitWaitVisibilityAndInputContext();
     return UIMR_PASS_ON;
 }
 
 void SitWaitMenu::OnMenuStackChanged(const BSFixedString &arTopMenuName, bool abPassesTopMenuTest) {
     IMenu::OnMenuStackChanged(arTopMenuName, abPassesTopMenuTest);
-    bool bMenuCanBeVisible2 = QMenuCanBeVisible();
-    UpdateSitWaitVisibility();
-    if (bMenuCanBeVisible2 != QMenuCanBeVisible()) {
-        ControlMap::QInstance().SetInputContext(UserEvents::ICI_SITWAIT, QMenuCanBeVisible());
-        eInputContext = QMenuCanBeVisible() ? UserEvents::ICI_SITWAIT : UserEvents::ICI_NONE;
-    }
+    UpdateSitWaitVisibilityAndInputContext();
 }
 
 void SitWaitMenu::UpdateSitWaitVisibilityAndInputContext() {

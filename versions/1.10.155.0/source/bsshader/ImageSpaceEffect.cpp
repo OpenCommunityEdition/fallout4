@@ -1,9 +1,15 @@
+#include "bscore/bsassert.h"
 #include "bsshader/imagespaceeffect.h"
 #include "bsshader/imagespaceeffectparam.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 
+#undef BS_FILE
+#define BS_FILE "ImageSpaceEffect.cpp"
+
 void ImageSpaceEffect::Dispatch(ImageSpaceEffectParam *apImageSpaceEffectParam, bool abValue, unsigned int auiValue,
-                                ImageSpaceEffect::EffectDesc *apEffectDesc) {}
+                                ImageSpaceEffect::EffectDesc *apEffectDesc) {
+    BSASSERT(291, false, "Only BSImagespaceComputeShaders should call dispatch.");
+}
 
 void ImageSpaceEffect::SetEffectCount(int aiCount) {
     pEffectList.SetSize(aiCount);

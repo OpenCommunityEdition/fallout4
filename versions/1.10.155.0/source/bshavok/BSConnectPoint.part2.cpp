@@ -440,70 +440,6 @@ void Parents::LoadBinary(NiStream& arStream) {
 }
 }   // namespace f4m_141d67440
 
-// @f4 0x141d67790
-// BSConnectPoint::Parents::CreateObject   bsconnectpoint.cpp:1072
-namespace f4m_141d677a0 {
-class BSFixedString {
-public:
-    BSFixedString(const char*);
-    const char* data;
-};
-extern unsigned int DAT_1438cce00, DAT_1458d4178;
-extern char DAT_1438cc980[];
-extern BSFixedString BSFurnitureMarkerNode_TagS, DAT_1458d4170;
-extern const char DAT_142c4bb83[];
-extern void QEmptyString_2_destroy_empty();
-class MemoryManager {
-public:
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    static MemoryManager* GetInstance() {
-        if (DAT_1438cce00 != 2) UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        return reinterpret_cast<MemoryManager*>(DAT_1438cc980);
-    }
-    void* Allocate(uint64_t, unsigned int, bool);
-};
-class NiExtraData : public NiObject {
-public:
-    NiExtraData(const BSFixedString&);
-    const char* name;
-};
-void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
-void BSTArrayBase_ctor(BSTArrayBase*);
-extern BSFixedString BSConnectPoint_Parents_TagS;
-class NiExtraDataNamed : public NiObject {};
-namespace BSConnectPoint {
-struct ParentArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-    ParentArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
-};
-class Parents : public NiExtraData {
-public:
-    ParentArray parents;
-    Parents();
-    virtual ~Parents();
-    static NiObject* CreateObject();
-};
-}namespace BSConnectPoint {
-inline Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS) {}
-}
-void NiExtraData_SetName(NiExtraData*, const BSFixedString&);
-// src: PC_PDB_2019 0x141d677a0
-NiObject* BSConnectPoint::Parents::CreateObject() {
-    void* storage = MemoryManager::GetInstance()->Allocate(sizeof(Parents), 0, false);
-    Parents* node = storage ? new(storage) Parents : 0;
-    if (!(DAT_1458d4178 & 1)) {
-        DAT_1458d4178 |= 1;
-        new(&DAT_1458d4170) BSFixedString(DAT_142c4bb83);
-        atexit(QEmptyString_2_destroy_empty);
-    }
-    NiExtraData_SetName(node, DAT_1458d4170);
-    return node;
-}
-}   // namespace f4m_141d677a0
-
 // @f4 0x141d678b0
 // BSConnectPoint::Parents::Parents   bsconnectpoint.cpp:955
 namespace f4m_141d678c0 {
@@ -817,51 +753,6 @@ ParentPtr Parents::FindMatch(const ConnectPointName& arName) const {
 }
 }
 }   // namespace f4m_141d67b50
-
-// @f4 0x141d68000
-// BSConnectPoint::GetNewName   bsconnectpoint.cpp:385
-namespace f4m_141d68010 {
-// BSConnectPoint::GetNewName  src: PDB 1.10.155
-
-class BSFixedString {
-public:
-    BSFixedString(const char* str);
-    BSFixedString& operator=(const BSFixedString& other);
-    BSFixedString& operator=(BSFixedString&& other);
-    ~BSFixedString();
-
-    const char* QString() const;
-
-private:
-    void* m_data;
-};
-
-bool BSConnectPoint_GetNewName(const BSFixedString& base, const char* name, BSFixedString& result)
-{
-    bool ok = false;
-    if (name && *name) {
-        const char* path = base.QString();
-        const char* bar = strrchr(path, '|');
-        if (bar && bar[1] == '0') {
-            const size_t prefixLen = static_cast<size_t>(bar - path) + 1;
-            const size_t nameLen = strlen(name);
-            ok = prefixLen + 1 + nameLen < 0x100;
-            if (ok) {
-                char buffer[0x100];
-                strncpy_s(buffer, prefixLen + 1, path, prefixLen);
-                strncpy_s(buffer + prefixLen, nameLen + 1, name, nameLen);
-                result = BSFixedString(buffer);
-            }
-        } else {
-            ok = false;
-        }
-    }
-    if (!ok) {
-        result = base;
-    }
-    return ok;
-}
-}   // namespace f4m_141d68010
 
 // @f4 0x141d6b940
 // BSConnectPoint::SkinAttach::KillOldBones   bsconnectpoint.cpp:462

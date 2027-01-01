@@ -2089,30 +2089,6 @@ void BGSRangeFormationsSingleton_Revert(__int64 a0)
 }
 }   // namespace f4m_14001ae50
 
-// @f4 0x14001b0c0
-// <lambda_86af4137fffb48eb2099e079b2f6e26f>::operator()   aiprocess.h:1380
-namespace f4m_14001b0c0 {
-void BSTArray_Add(void*);
-
-int lambda_86af4137_op_call(void** self)
-{
-    BSTArray_Add(*self);
-    return 1;
-}
-}   // namespace f4m_14001b0c0
-
-// @f4 0x14001b0f0
-// <lambda_78ddb68117edb6b5be588a7d21c1fe74>::operator()   aiprocess.h:1395
-namespace f4m_14001b0f0 {
-void BSTArray_Add_2(void*);
-
-int lambda_78ddb681_op_call(void** self)
-{
-    BSTArray_Add_2(*self);
-    return 1;
-}
-}   // namespace f4m_14001b0f0
-
 // @f4 0x14001b790
 // `anonymous namespace'::SetDesiredMoveModeAndPathingSpeed   bgsprocedurerange.cpp:283
 namespace f4m_14001b790 {
@@ -2206,134 +2182,6 @@ int lambda_544a6126(int* self, int* a)
     return lambda_544a6126_op_call(0, &v2, &v1);
 }
 }   // namespace f4m_14001ba50
-
-// @f4 0x14001bc80
-// <lambda_07d5c107cc953301aa17cb28afa84bec>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_14001bc80 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_3(void* list, void* item, uint32_t key);
-
-// Passes a non-null item and its key to the global manager's second list; always returns false.
-bool lambda_07d5c107_op_call(const uint32_t& key, void* const& item)
-{
-    if (item) {
-        BSResource_Streamer_RescheduleEntry_3(static_cast<char*>(DAT_1438ccfd8) + 0x200, item, key);
-    }
-    return false;
-}
-}   // namespace f4m_14001bc80
-
-// @f4 0x14001be00
-// <lambda_7036b973b8d3bb8661eb56b28bba76a4>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_14001be00 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager (the first argument is not used); always returns true.
-bool lambda_7036b973_op_call(void* context, void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14001be00
-
-// @f4 0x14001be20
-// <lambda_7036b973b8d3bb8661eb56b28bba76a4>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_14001be20 {
-extern void* DAT_1438ccfd8;
-
-void BSResource_EntryDB_Force(void* manager, void* const& item);
-
-// Hands the item to the global manager; always returns true.
-bool lambda_7036b973(void* const& item)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, item);
-    return true;
-}
-}   // namespace f4m_14001be20
-
-// @f4 0x14001beb0
-// <lambda_4f851cc7b5f5ec4e00b5a5c946d78568>::operator()   aiprocess.h:1441
-namespace f4m_14001beb0 {
-class TESForm;
-class FormEntryArray;
-
-struct FormEntry14001beb0 {
-    TESForm* form;
-};
-
-struct FormTypeCollector14001beb0 {
-    const uint8_t* formType;
-    FormEntryArray** output;
-};
-
-uint32_t BSTArray_Add(FormEntryArray* output, const FormEntry14001beb0* entry);
-
-// src: reasoned name from comparing the form type before appending its entry.
-int CollectMatchingFormType_14001beb0(FormTypeCollector14001beb0* collector, const FormEntry14001beb0& entry)
-{
-    const uint8_t wantedType = *collector->formType;
-    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
-    if (entryType == wantedType) {
-        BSTArray_Add(*collector->output, &entry);
-    }
-    return 1;
-}
-}   // namespace f4m_14001beb0
-
-// @f4 0x14001bef0
-// <lambda_ab1a202e38189c20b382b399613d5887>::operator()   aiprocess.h:1453
-namespace f4m_14001bef0 {
-extern "C" void BSTArray_Add_2(void*);
-
-int lambda_ab1a202e_op_call(void** self)
-{
-    void* p = *self;
-    void* q = *(void**)p;
-    BSTArray_Add_2(q);
-    return 1;
-}
-}   // namespace f4m_14001bef0
-
-// @f4 0x14001bf30
-// <lambda_fecbe0909fabaa6e5da9ca3ad2757b75>::operator()   aiprocess.h:1441
-namespace f4m_14001bf30 {
-struct Form_14001bf30
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint16_t unk18;
-    uint8_t formType;
-};
-
-struct Collector_14001bf30
-{
-    void* unk00;
-};
-
-void BSTArray_Add_2(void* collector, Form_14001bf30** form);
-
-struct Functor_14001bf30
-{
-    const uint8_t* formType;
-    Collector_14001bf30** collector;
-
-    uint32_t operator()(Form_14001bf30** form) const
-    {
-        if ((*form)->formType == *formType)
-            BSTArray_Add_2((*collector)->unk00, form);
-        return 1;
-    }
-};
-
-uint32_t lambda_fecbe090_op_call(Functor_14001bf30* self, Form_14001bf30** form)
-{
-    return (*self)(form);
-}
-}   // namespace f4m_14001bf30
 
 // @f4 0x14001bfc0
 // AddUnique<BGSProcedureRangeExecState::WaypointRecord,BSTArrayHeapAllocator>   bstarrayalg.h:351
@@ -3147,31 +2995,6 @@ hknpClosestHitCollector::hknpClosestHitCollector()
 }
 }   // namespace f4m_14001f8a0
 
-// @f4 0x14001f990
-// hknpCollisionQueryCollector::hknpCollisionQueryCollector   hknpcollisionquerycollector.h:34
-namespace f4m_14001f990 {
-extern char DAT_142c4a7d8;
-extern __m128 DAT_143828670;
-
-class hknpCollisionQueryCollector {
-public:
-    hknpCollisionQueryCollector();
-
-    void* vtable;
-    uint32_t field_08;
-    uint32_t field_0c;
-    __m128 field_10;
-};
-
-// src: RTTI (class and vtable ??_7hknpCollisionQueryCollector@@6B@)
-hknpCollisionQueryCollector::hknpCollisionQueryCollector()
-{
-    field_08 = 0;
-    vtable = &DAT_142c4a7d8;
-    field_10 = DAT_143828670;
-}
-}   // namespace f4m_14001f990
-
 // @f4 0x14001fa70
 // hknpRayCastQueryResult::hknpRayCastQueryResult
 namespace f4m_14001fa70 {
@@ -3334,21 +3157,6 @@ uint32_t MovementParameters_GetClassType()
     return DAT_1458ceaf0;
 }
 }   // namespace f4m_140023350
-
-// @f4 0x140023710
-// GetPtr   bstsmartpointer.h:74
-namespace f4m_140023710 {
-// Object read by this accessor: the pointer it holds sits at 0.
-struct PointerField
-{
-    void* unk00;
-};
-
-void* GetPtr_f(PointerField* self)
-{
-    return self->unk00;
-}
-}   // namespace f4m_140023710
 
 // @f4 0x140023a30
 // MovementParameters::GetType   movementparameters.h:135
@@ -3606,21 +3414,6 @@ void BSTBTreePolicy<Key, T, Entry, Allocator, ulNodeSize, ulNodeLevelCount>::Mov
 typedef BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTObjectArenaHeapAlloc, 128, 0> SettingTreePolicy;
 template class BSTBTreePolicy<BSFixedString, Setting*, SettingCollectionMapEntry, BSTObjectArenaHeapAlloc, 128, 0>;
 }   // namespace f4m_140024650
-
-// @f4 0x140024d90
-// RandomFloatTwoPi   bsrandom.h:101
-namespace f4m_140024d90 {
-namespace BSRandom
-{
-    float FloatTwoPi();
-}
-
-// src: PC_PDB_2019 0x140024d90
-float RandomFloatTwoPi()
-{
-    return BSRandom::FloatTwoPi();
-}
-}   // namespace f4m_140024d90
 
 // @f4 0x140025720
 // SettingCollectionMap<Setting>::Remove   setting.h:664
@@ -3891,32 +3684,6 @@ int hknpClosestHitCollector_reset(Object* apArg1)
 }
 }   // namespace f4m_1400273f0
 
-// @f4 0x1429a0ad0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_1429a0ae0 {
-void destroy_MaxKeyValue_3();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_3()
-{
-    return atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_1429a0ae0
-
-// @f4 0x1429a0ae0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_1429a0af0 {
-void destroy_MaxKeyValue_4();
-int atexit_f(void (*fn)());
-
-// Registers an exit-time cleanup routine.
-int init_MaxKeyValue_4()
-{
-    return atexit_f(destroy_MaxKeyValue_4);
-}
-}   // namespace f4m_1429a0af0
-
 // @f4 0x1429a0af0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_1429a0b00 {
@@ -4104,31 +3871,6 @@ void init_TypeName_12() {
 }
 }   // namespace f4m_1429a0cc0
 
-// @f4 0x1429a0de0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_1429a0df0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_1429a0df0
-
-// @f4 0x1429a0e20
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_1429a0e30 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_1429a0e30
-
 // @f4 0x1429a15f0
 // `dynamic initializer for 'kProcedureRangeParamTypes''   bgsprocedurerange.cpp:418
 namespace f4m_1429a1600 {
@@ -4308,69 +4050,6 @@ void init_kProcedureRangeParamTypes()
     kProcedureRangeParamTypes_f[14].unk10 = false;
 }
 }   // namespace f4m_1429a1600
-
-// @f4 0x1429a1aa0
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_1429a1ab0 {
-extern "C" float fBS2HkScaleSC_f;
-extern "C" float vBS2HkScaleSC_f;
-extern "C" float DAT_1458cead4;
-extern "C" float DAT_1458cead8;
-
-// src: reasoned name - copies the source float into the three component globals.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    float v = fBS2HkScaleSC_f;
-    vBS2HkScaleSC_f = v;
-    DAT_1458cead4 = v;
-    DAT_1458cead8 = v;
-}
-}   // namespace f4m_1429a1ab0
-
-// @f4 0x1429a1ad0
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_1429a1ae0 {
-// bhkConvert_init_vHk2BSScaleSC: static initialiser: sets all three components of the global point
-// vHk2BSScaleSC_f to the global value fHk2BSScaleSC.
-
-struct Point3
-{
-    float x;
-    float y;
-    float z;
-};
-
-extern float fHk2BSScaleSC;
-extern Point3 vHk2BSScaleSC_f;
-
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    float value = fHk2BSScaleSC;
-    vHk2BSScaleSC_f.x = value;
-    vHk2BSScaleSC_f.y = value;
-    vHk2BSScaleSC_f.z = value;
-}
-}   // namespace f4m_1429a1ae0
-
-// @f4 0x142b51c30
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142b51c40 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_9()
-{
-}
-}   // namespace f4m_142b51c40
-
-// @f4 0x142b51c40
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142b51c50 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_10()
-{
-}
-}   // namespace f4m_142b51c50
 
 // @f4 0x142b51c50
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

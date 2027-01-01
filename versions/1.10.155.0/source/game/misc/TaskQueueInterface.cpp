@@ -4,6 +4,11 @@
 #include "bssystem/bspackedtaskqueue.h"
 #include "game/misc/taskqueueinterface.h"
 #include "game/misc/taskqueueinterface.local.h"
+#ifdef BETAVERSION
+#include "bsmain/xinisetting.h"
+
+SettingT<INISettingCollection> bRunProcessQueueTiming("bRunProcessQueueTiming:General", false);
+#endif
 
 TaskQueueInterface::TaskQueueInterface(BSPackedTaskQueue &apQueue, BSPackedTaskQueue &apSecondaryQueue) : pQueue(&apQueue),
                                        pSecondaryQueue(&apSecondaryQueue), pActiveQueue(&apQueue) {}

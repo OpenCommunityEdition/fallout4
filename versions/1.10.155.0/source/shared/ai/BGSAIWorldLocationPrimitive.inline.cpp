@@ -18,6 +18,7 @@ class __declspec(dllexport) NiRefObject;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bsautolock.h"
+#include "bscore/bscoremath.h"
 #include "bscore/bsreadwritelock.h"
 #include "bscore/bstsingleton.h"
 #include "bsmain/bshandlerefobject.h"
@@ -37,6 +38,7 @@ class __declspec(dllexport) NiRefObject;
 #include "bssystem/bstsmartpointer.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nimatrix3.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nipoint4.h"
@@ -100,6 +102,8 @@ template BSHandleRefObject * NiPointer<BSHandleRefObject>::operator->() const;
 template TESObjectREFR * NiPointer<TESObjectREFR>::operator->() const;
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::Acquire(BSHandleRefObject *);
 template TESObjectREFR * NiPointer<TESObjectREFR>::Acquire(TESObjectREFR *);
+template struct Emit<unsigned int (*)(unsigned int &), &BSAtomicIncrement>;
+template struct Emit<float (*)(float, float), &BSMIN>;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::CreateHandle(TESObjectREFR *);
 template struct Emit<const NiPoint3A & (TESObjectREFR::*)() const, &TESObjectREFR::GetAngleOnReference>;
 template BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetCurrentHandle(TESObjectREFR const *);
@@ -114,6 +118,7 @@ template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Ent
 template bool BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::IsValid(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> const &);
 template bool BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::IsValid(unsigned int) const;
 template void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Lock(BSReadWriteLock &);
+template struct Emit<float (*)(float), &NiSqrt>;
 template unsigned int BSUntypedPointerHandle<21, 5>::QAge() const;
 template unsigned int BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::QAge() const;
 template struct Emit<ExtraDataList & (TESObjectREFR::*)(), &TESObjectREFR::QExtra>;
@@ -130,3 +135,4 @@ template void BSUntypedPointerHandle<21, 5>::SetBitwiseNull();
 template void BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry::SetInUse();
 template void BSAutoLockWriteLockPolicy<BSReadWriteLock>::Unlock(BSReadWriteLock &);
 template BSHandleRefObject * NiPointer<BSHandleRefObject>::getPtr() const;
+template struct Emit<float (*)(float), &sqrt>;

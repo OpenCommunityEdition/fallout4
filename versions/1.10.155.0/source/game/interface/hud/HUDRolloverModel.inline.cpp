@@ -68,6 +68,13 @@ class __declspec(dllexport) ActorValue;
 #include "bsmenu/uidebug.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 template void BSSwap<char *>(char *&, char *&);
 template void BSTArray<BSTEventSink<HUDCommmandModeEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDCommmandModeEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDCommmandModeEvent> *const &);
 template void BSTArray<BSTEventSink<HUDReinitializedEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<HUDReinitializedEvent> *const &>(unsigned int, unsigned int, BSTEventSink<HUDReinitializedEvent> *const &);
@@ -1144,18 +1151,41 @@ template BSTArrayIterator<BSTEventSink<PlayerActivatePickRefEvent> *> BSTArray<B
 template BSTArrayIterator<BSTEventSink<PlayerCrosshairModeEvent> *> BSTArray<BSTEventSink<PlayerCrosshairModeEvent> *, BSTArrayHeapAllocator>::end();
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<Actor *> nsUIDebug::ConstructDebugStringMaker<Actor *>(Actor *const &);
+template nsUIDebug::DebugStringMaker<BSStringT<char, -1, ::DynamicMemoryManagementPol>> nsUIDebug::ConstructDebugStringMaker<BSStringT<char, -1, ::DynamicMemoryManagementPol>>(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
+template nsUIDebug::DebugStringMaker<BGSObjectInstance> nsUIDebug::ConstructDebugStringMaker<BGSObjectInstance>(BGSObjectInstance const &);
+template nsUIDebug::DebugStringMaker<COMMAND_TYPE> nsUIDebug::ConstructDebugStringMaker<COMMAND_TYPE>(COMMAND_TYPE const &);
 template void BSTGlobalEvent::Notify<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>(nsUIDebug::OverlayEventT<HUDPickRefOverlay> const &);
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::BSTArrayConstIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *const *);
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::BSTArrayIterator(BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> **);
+template nsUIDebug::DebugStringMaker<Actor *>::DebugStringMaker(Actor *const &);
+template nsUIDebug::DebugStringMaker<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::DebugStringMaker(BSStringT<char, -1, ::DynamicMemoryManagementPol> const &);
+template nsUIDebug::DebugStringMaker<BGSObjectInstance>::DebugStringMaker(BGSObjectInstance const &);
+template nsUIDebug::DebugStringMaker<COMMAND_TYPE>::DebugStringMaker(COMMAND_TYPE const &);
 template nsUIDebug::OverlayEventT<HUDPickRefOverlay>::OverlayEventT(BSTObjectArena<BSStaticStringT<384>, BSTObjectArenaHeapAlloc, 64> const &);
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::UIDebugLoggerT();
 template BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::~BSTArrayConstIterator();
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::~BSTArrayIterator();
+template nsUIDebug::DebugStringMaker<Actor *>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BGSKeyword *>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<TESBoundObject *>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<TESFlora *>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<ViewCasterData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSStringT<char, -1, ::DynamicMemoryManagementPol>>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTOptional<BGSLocalizedString>>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BGSObjectInstance>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<CompanionMenuEnabled>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<MultiActivateUseRolloverEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<RolloverSuppressedEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<ViewCasterUpdateEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<COMMAND_TYPE>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<MultiActivateRolloverMode>::~DebugStringMaker();
 template nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::~UIDebugLoggerT();
 template bool BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::operator!=(BSTArrayConstIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> const &) const;
 template BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *& BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::operator*() const;
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> & BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *>::operator++();
 template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::ClearLogStrings();
+template struct Emit<bool (TESActorBaseData::*)() const, &TESActorBaseData::GetNoActivation>;
 template void BSTEventSource<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::Notify(nsUIDebug::OverlayEventT<HUDPickRefOverlay> const &);
 template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDPickRefOverlay>>::SendDebugLogEvent();
 template BSTArrayIterator<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *> BSTArray<BSTEventSink<nsUIDebug::OverlayEventT<HUDPickRefOverlay>> *, BSTArrayHeapAllocator>::begin();

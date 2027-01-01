@@ -1501,32 +1501,6 @@ void BSCompoundFrustum_SetActivePlaneState(Skeleton_141cf27c0* skeleton, uint32_
 }
 }   // namespace f4m_141cf27c0
 
-// @f4 0x141cf2800
-// BSCompoundFrustum::RemoveEmptyGroups   bscompoundfrustum.cpp:970
-namespace f4m_141cf2810 {
-struct Entry_FUN_141cf2810 {int type;int a,b;};
-struct Object_FUN_141cf2810 {char first[0x18];Entry_FUN_141cf2810* data;char unknown20[0xa4];int count;void BSCompoundFrustum_RemoveEmptyGroups();};
-void Object_FUN_141cf2810::BSCompoundFrustum_RemoveEmptyGroups() {
- int original = 0;
- int removed = count;
- for (int i = 0; i < count; i++) {
-  while (i < count && count > 0 && (data[(unsigned)(i + original)].type == 4 || data[(unsigned)(i + original)].type == 5) && data[(unsigned)(i + original + 1)].type == 6) {
-   original += 2;
-   count -= 2;
-  }
-  if (i + original < removed) {
-   int* source = &data[(unsigned)(i + original)].type;
-   data[(unsigned)(i)].type = *source;
-   if (data[(unsigned)(i)].type == 7 || data[(unsigned)(i)].type == 8) {
-    int* next = &data[(unsigned)(i + original + 1)].type;
-    data[(unsigned)(i + 1)].type = *next;
-    i++;
-   }
-  }
- }
-}
-}   // namespace f4m_141cf2810
-
 // @f4 0x141cf2da0
 // BSCompoundFrustum::VerifyGroups   bscompoundfrustum.cpp:1273
 namespace f4m_141cf2db0 {

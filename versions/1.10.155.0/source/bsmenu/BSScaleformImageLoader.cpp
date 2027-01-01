@@ -3,11 +3,7 @@
 #include "scaleform/gfx/gfx_imagecreator.h"
 #include "scaleform/render/render_image.h"
 
-BSScaleformImageLoader::TextureEntry::TextureEntry() {
-    spScaleformTexture = 0;
-    pGamebryoTexture = 0;
-    uiUseCount = 0;
-}
+BSScaleformImageLoader::TextureEntry::TextureEntry() : pGamebryoTexture(0), uiUseCount(0) {}
 
 BSScaleformImageLoader::TextureEntry::~TextureEntry() {}
 

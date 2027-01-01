@@ -23,6 +23,7 @@ namespace Scaleform { namespace Render { struct __declspec(dllexport) RQEmitBuff
 namespace Scaleform { namespace Render { class __declspec(dllexport) Mesh; } }
 namespace Scaleform { namespace Render { class __declspec(dllexport) CacheablePrimitive; } }
 
+#include <new>
 #include "scaleform/kernel/sf_allocator.h"
 #include "scaleform/kernel/sf_array.h"
 #include "scaleform/kernel/sf_hash.h"
@@ -241,3 +242,11 @@ template void Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, 
 template void Scaleform::Render::Matrix2x4<float>::SetZero();
 template void Scaleform::HashSetBase<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::Render::GradientImage::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::GradientImage *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::GradientImage *, Scaleform::Render::GradientImage::PtrHashFunctor>>::setRawCapacity(void *, unsigned __int64);
 template void Scaleform::HashSetBase<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::Render::PrimitiveFill::PtrHashFunctor, Scaleform::AllocatorLH<Scaleform::Render::PrimitiveFill *, 2>, Scaleform::HashsetCachedEntry<Scaleform::Render::PrimitiveFill *, Scaleform::Render::PrimitiveFill::PtrHashFunctor>>::setRawCapacity(void *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::Render::ComplexMesh::UpdateNode(); }
+void EmitCall2(Scaleform::Render::RenderQueueItem::Interface *p) { p->Scaleform::Render::RenderQueueItem::Interface::~Interface(); }
+void EmitCall3(Scaleform::Render::RenderQueueItem::Interface *p, Scaleform::Render::RenderQueueItem & a0, Scaleform::Render::RenderQueueProcessor & a1) { p->Scaleform::Render::RenderQueueItem::Interface::EmitToHAL(a0, a1); }
+void EmitCall4(Scaleform::Render::RenderQueueItem::Interface *p, Scaleform::Render::RenderQueueItem & a0, Scaleform::Render::RenderQueueProcessor & a1, bool a2) { p->Scaleform::Render::RenderQueueItem::Interface::Prepare(a0, a1, a2); }
+#pragma inline_depth()

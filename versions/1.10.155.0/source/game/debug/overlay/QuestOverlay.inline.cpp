@@ -7,6 +7,7 @@ class __declspec(dllexport) BGSStoryTeller;
 #ifdef BETAVERSION
 #include "bscore/bstarray.h"
 #include "bscore/bstscattertable.h"
+#include "shared/events/bgsstoryevent.h"
 #include "shared/radiant_story/bgsstoryteller.h"
 #include "shared/tesforms/character/bgsbasealias.h"
 #include "shared/tesforms/character/tesquest.h"
@@ -20,5 +21,9 @@ template <class Function, Function pFunction>
 Function Emit<Function, pFunction>::pAddress = pFunction;
 
 #ifdef BETAVERSION
+template struct Emit<const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QImmediateEvents>;
 template struct Emit<const BSTArray<TESQuest *, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QRunningQuests>;
+template struct Emit<const BSTArray<TESQuest *, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QStartQuests>;
+template struct Emit<const BSTArray<TESQuest *, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QStopQuests>;
+template struct Emit<const BSTArray<BGSStoryEvent, BSTArrayHeapAllocator> & (BGSStoryTeller::*)(), &BGSStoryTeller::QStoryEventQueue>;
 #endif

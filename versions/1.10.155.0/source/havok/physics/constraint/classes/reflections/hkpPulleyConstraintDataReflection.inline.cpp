@@ -3,7 +3,13 @@
 struct __declspec(dllexport) hkpPulleyConstraintAtom;
 class __declspec(dllexport) hkpPulleyConstraintData;
 
+#include <new>
+#include "havok/common/base/types/hkbasetypes.h"
 #include "havok/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/physics/constraint/data/pulley/hkppulleyconstraintdata.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkpPulleyConstraintData::Atoms(a0); }
+#pragma inline_depth()

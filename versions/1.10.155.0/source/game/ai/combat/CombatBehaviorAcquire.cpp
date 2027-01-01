@@ -21,8 +21,12 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatAcquireObjectScoreRatioMax;
+extern SettingT<GameSettingCollection> fCombatUseTurretInitialUpdateTime;
 extern BSFixedString CombatMovementResource;
 extern BSFixedString CombatActionResource;
 
@@ -111,6 +115,20 @@ bool CombatBehaviorFindObject::ObjectData::operator>(const CombatBehaviorFindObj
     return fScore < arObjectData.fScore;
 }
 
+#ifdef BETAVERSION
+void CombatBehaviorFindObject::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    DisplayDebugTextHeader(arDebugText);
+    CombatBehaviorContextAcquireObject *pContext = CombatBehaviorContext<CombatBehaviorContextAcquireObject>::GetContext();
+    if (0.0f <= pContext->QObject().QRadius())
+        pContext->QObject().DisplayDebugText(arDebugText);
+    if (0.0f <= pContext->QSecondaryObject().QRadius())
+        pContext->QSecondaryObject().DisplayDebugText(arDebugText);
+    arDebugText.FlushLine();
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
 void CombatBehaviorAcquireItem::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObject::Save(apSaveGameBuffer, spPath);
     Item.SaveGame(apSaveGameBuffer);
@@ -133,6 +151,20 @@ void CombatBehaviorAcquireFurniture::SaveGame(BGSSaveFormBuffer *apSaveGameBuffe
 void CombatBehaviorAcquireFurniture::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatObject::Load(apLoadGameBuffer, spPath);
     Furniture.LoadGame(apLoadGameBuffer);
+}
+
+#ifdef BETAVERSION
+void CombatBehaviorAcquireFurniture::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    DisplayDebugTextHeader(arDebugText);
+    Furniture.DisplayDebugText(arDebugText);
+    arDebugText.FlushLine();
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
+
+void CombatBehaviorUseTurret::Enter() {
+    UpdateTimer.Reset(fCombatUseTurretInitialUpdateTime.Float());
 }
 
 void CombatBehaviorUseTurret::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {

@@ -1,6 +1,7 @@
 #include "havok/common/base/math/matrix/hkmatrix3f.h"
 #include "havok/common/base/math/matrix/hkrotationf.h"
 #include "havok/common/base/math/matrix/hktransformf.h"
+#include "havok/common/base/object/hkreferencedobject.h"
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/source/physics/constraint/atom/hkpconstraintatom.h"
 #include "havok/source/physics/constraint/data/hkpconstraintdata.h"
@@ -50,6 +51,14 @@ void hkpRagdollConstraintData::getTarget(hkMatrix3f &arMatrix3f) {
 
 hkpConstraintMotor *hkpRagdollConstraintData::getTwistMotor() const {
     return m_atoms.m_ragdollMotors.m_motors[0];
+}
+
+void hkpRagdollConstraintData::setMotor(hkpRagdollConstraintData::MotorIndex aeMotorIndex, hkpConstraintMotor *apConstraintMotor) {
+    if (apConstraintMotor)
+        apConstraintMotor->addReference();
+    if (m_atoms.m_ragdollMotors.m_motors[aeMotorIndex])
+        m_atoms.m_ragdollMotors.m_motors[aeMotorIndex]->removeReference();
+    m_atoms.m_ragdollMotors.m_motors[aeMotorIndex] = apConstraintMotor;
 }
 
 void hkpRagdollConstraintData::setTwistMotor(hkpConstraintMotor *apConstraintMotor) {

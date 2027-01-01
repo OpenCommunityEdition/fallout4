@@ -14,11 +14,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
-BSMultiBoundNode::BSMultiBoundNode() {
-    spMultiBound = 0;
-    CullingMode = BSCullingProcess::BSCP_CULL_NORMAL;
-    fLastAccumTime = 0.0f;
-}
+BSMultiBoundNode::BSMultiBoundNode() : CullingMode(BSCullingProcess::BSCP_CULL_NORMAL), fLastAccumTime(0.0f) {}
 
 BSMultiBoundNode *BSMultiBoundNode::IsMultiBoundNode() {
     return this;
@@ -33,11 +29,8 @@ BSMultiBoundRoom *BSMultiBoundNode::GetMultiBoundRoom() {
     return 0;
 }
 
-BSMultiBoundNode::BSMultiBoundNode(NiNode *apNode) : BSNiNode(apNode, true) {
-    spMultiBound = 0;
-    CullingMode = BSCullingProcess::BSCP_CULL_NORMAL;
-    fLastAccumTime = 0.0f;
-}
+BSMultiBoundNode::BSMultiBoundNode(NiNode *apNode) : BSNiNode(apNode, true), CullingMode(BSCullingProcess::BSCP_CULL_NORMAL),
+                                   fLastAccumTime(0.0f) {}
 
 BSMultiBoundNode::~BSMultiBoundNode() {
     spMultiBound = 0;

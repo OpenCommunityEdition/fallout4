@@ -12,6 +12,7 @@ class __declspec(dllexport) hclLocalRangeConstraintSet;
 #include "havok/common/base/types/hkrefptr.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/source/common/base/container/array/hkarray.h"
+#include "havok/source/common/base/types/hkrefptr.h"
 
 template void hkArrayUtil::construct<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>(hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator> *, int, hkTrait::TraitBool<0>);
 template void hkArrayUtil::constructWithArray<hclLocalRangeConstraintSet::LocalConstraint>(hclLocalRangeConstraintSet::LocalConstraint *, int, hclLocalRangeConstraintSet::LocalConstraint const *, hkTrait::TraitBool<0>);
@@ -21,10 +22,13 @@ template hclLocalRangeConstraintSet::LocalConstraint const * hkAddByteOffsetCons
 template void hkAlgorithm::quickSort<hclLocalRangeConstraintSet::LocalConstraint, hkBool (*)(hclLocalRangeConstraintSet::LocalConstraint const &, hclLocalRangeConstraintSet::LocalConstraint const &)>(hclLocalRangeConstraintSet::LocalConstraint *, int, hkBool (*)(hclLocalRangeConstraintSet::LocalConstraint const &, hclLocalRangeConstraintSet::LocalConstraint const &));
 template hkArray<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>, hkContainerHeapAllocator>::hkArray();
 template hkArrayBase<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>::hkArrayBase();
+
 template hkArray<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>, hkContainerHeapAllocator>::~hkArray();
 template hkArrayBase<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>::~hkArrayBase();
 template void hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint>::operator delete(void *, unsigned __int64);
 template hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator> & hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>::operator=(hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator> const &);
+
+
 template hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator> & hkArrayBase<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>::operator[](int);
 template void hkArrayBase<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>::_clearAndDeallocate(hkMemoryAllocator &);
 template void hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint>::_pushBack(hkMemoryAllocator &, hclLocalRangeConstraintSet::LocalConstraint const &);
@@ -37,5 +41,6 @@ template void hkArray<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkCon
 template void hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint>::copy(hclLocalRangeConstraintSet::LocalConstraint *, hclLocalRangeConstraintSet::LocalConstraint const *, int);
 template hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint> & hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint>::copyFromArray(hkMemoryAllocator &, hkArrayBase<hclLocalRangeConstraintSet::LocalConstraint> const &, hkTrait::TraitBool<0>);
 template int hkArrayBase<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>>::getCapacity() const;
+
 template void hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>::pushBack(hclLocalRangeConstraintSet::LocalConstraint const &);
 template void hkArray<hkArray<hclLocalRangeConstraintSet::LocalConstraint, hkContainerHeapAllocator>, hkContainerHeapAllocator>::setSize(int);

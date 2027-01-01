@@ -22,6 +22,7 @@ class __declspec(dllexport) HUDCompassMarker;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmenu/components/bsgfxdisplayobject.h"
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -44,6 +45,7 @@ template unsigned int BSTArray<std::unique_ptr<HUDCompassDirectionMarker, std::d
 template unsigned int BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::Add<HUDCompassMarker *>(HUDCompassMarker *);
 template unsigned int BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>, BSTArrayHeapAllocator>::Add<HUDCompassMarker *>(HUDCompassMarker *);
 template unsigned int BSTArray<HUDMarkerData const *, BSScrapArrayAllocator>::Add<HUDMarkerData *>(HUDMarkerData *);
+template HUDCompassMarker & BSGFxDisplayObject::AddChild<BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>, BSTArrayHeapAllocator>, BSGFxDisplayObject::DisplayObjectInit>(BSTArray<std::unique_ptr<HUDCompassMarker, std::default_delete<HUDCompassMarker>>, BSTArrayHeapAllocator> &, BSGFxDisplayObject::DisplayObjectInit const &);
 template void BSTArray<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *const &>(unsigned int, unsigned int, BSTEventSink<BSTValueRequestEvent<ShowingLongSubtitleEvent>> *const &);
 template void BSTArray<BSTEventSink<ShowingLongSubtitleEvent> *, BSTArrayHeapAllocator>::ConstructItems<BSTEventSink<ShowingLongSubtitleEvent> *const &>(unsigned int, unsigned int, BSTEventSink<ShowingLongSubtitleEvent> *const &);
 template void BSTArray<BSGFxShaderFXTarget *, BSTArrayHeapAllocator>::ConstructItems<HUDCompassDirectionMarker *>(unsigned int, unsigned int, HUDCompassDirectionMarker *);

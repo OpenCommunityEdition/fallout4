@@ -17,7 +17,6 @@
 },
 "4": {
 "??_7NiBlendTransformInterpolator@f4m_141c24760@@6B@": "??_7NiBlendTransformInterpolator@@6B@",
-"?CreateGuardedProperty_141c24620@f4m_141c24620@@YAPEAXPEAX0@Z": "?CreateClone@NiBlendTransformInterpolator@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?DAT_1438cc980@f4m_141c24760@@3EA": "?cbuffer@?1??Instance@MemoryManager@@SAAEAV2@XZ@4PADA",
 "?DAT_1438cce00@f4m_141c24760@@3IA": "?uiinitFence@?1??Instance@MemoryManager@@SAAEAV2@XZ@4IA",
 "?MemoryManager_Allocate@f4m_141c24760@@YAPEAXPEAXIII@Z": "?Allocate@MemoryManager@@IEAAPEAX_KI_N@Z",

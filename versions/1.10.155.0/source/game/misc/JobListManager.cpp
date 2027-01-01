@@ -18,6 +18,7 @@
 #include "game/ai/actor.h"
 #include "game/ai/animation/animationobjects.h"
 #include "game/ai/attractionobjectlos.h"
+#include "game/ai/camera/playercamera.h"
 #include "game/ai/combat/combatmanager.h"
 #include "game/ai/combat/hazard.h"
 #include "game/ai/detection/actorknowledge.h"
@@ -35,11 +36,13 @@
 #include "game/misc/memorylevelmanager.h"
 #include "game/script/bgsgamevm.h"
 #include "gamebryo/corelibs/nimain/niobjectgarbage.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/animation/bgsfootikraycastinterfacedb.h"
 #include "shared/distantterrain/bgsdistantobjectblock.h"
 #include "shared/distantterrain/bgsdistanttreeblock.h"
 #include "shared/distantterrain/bgsterrainchunk.h"
+#include "shared/distantterrain/bgsterrainmanager.h"
 #include "shared/fileio/modelloader.h"
 #include "shared/fileio/tes.h"
 #include "shared/formcomponents/bgsdestructibleobjectform.h"
@@ -50,6 +53,7 @@
 #include "shared/tesforms/gameplay/tesscript.h"
 #include "shared/tesforms/world/tesobjectcell.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#include "shared/tesforms/world/tesworldspace.h"
 #include "shared/water/bgswateraudio.h"
 
 namespace JobListManager { extern unsigned int ActorProcessJobListIndex; }
@@ -325,6 +329,12 @@ void _ObstacleManager() {
     NavMeshObstacleManager::QInstance().Update();
 }
 
+#ifdef BETAVERSION
+void PathingDebugDrawUpdates(void *apBuffer) {
+    appMain->OnIdle_UpdatePathingDebugDraws();
+}
+#endif
+
 void MemCleanup_Scaleform(void *apBuffer) {
     BSScaleformFileOpener::FlushReleases(false);
 }
@@ -366,6 +376,10 @@ void UpdateHUDDataModel(void *apBuffer) {
     GameUIModel::QInstance().UpdateDataModels();
 }
 
+void SetThreadStageJob(void *apData) {
+    BSThreadStagesManager::SetThreadStage(reinterpret_cast<unsigned int>(apData));
+}
+
 void FinishClothStep(void *apBuffer) {
     if (pPlayer->GetParentCell()) {
         bhkWorld *pGetbhkWorld = pPlayer->GetParentCell()->GetbhkWorld();
@@ -381,6 +395,28 @@ void UpdateProcessListsGlobalEffects(void *apBuffer) {
 
 void UpdateProcessListsMagicEffects(void *apBuffer) {
     ProcessLists::QInstance().UpdateMagicEffects(appTimer.QDeltaSeconds());
+}
+
+void UpdatePartialBGSTerrainManager(void *) {
+    bool bFixedWorldspace = false;
+    if (!tes->GetInterior()) {
+        TESWorldSpace *pworldSpace = tes->GetWorldSpace();
+        if (pworldSpace && pworldSpace->GetFixedWorld())
+            bFixedWorldspace = true;
+    }
+    TESObjectCELL *pCell = tes->GetCurrentCell();
+    TESWorldSpace *pTESWorldSpace = BGSTerrainManager::GetLODWorld(pCell);
+    if (pTESWorldSpace) {
+        if (PlayerCamera::QInstance().QIsInFreeCameraMode() || bFixedWorldspace)
+            return;
+        BGSTerrainManager *pterrainManager = pTESWorldSpace->GetTerrainManager(false);
+        NiPoint3 cameraPos;
+        PlayerCamera::QInstance().GetCameraPosition(cameraPos, true);
+        BGSTerrainManager::UPDATE_TYPE eType = BGSTerrainManager::PARTIAL;
+        pterrainManager->Update(cameraPos, eType, false);
+    } else {
+        BGSTerrainManager::Hide();
+    }
 }
 
 void AudioUpdate(void *apBuffer) {
@@ -426,5 +462,11 @@ void SerializePipboyChanges(void *apBuffer) {
 BSJobs::JobList *GetUpdateUIJobList() {
     return pJobListA[ActorProcessJobListIndex];
 }
+
+#ifdef BETAVERSION
+bool IsAIThread(unsigned int auiThreadID) {
+    return false;
+}
+#endif
 
 }  // namespace JobListManager

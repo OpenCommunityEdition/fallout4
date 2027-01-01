@@ -3,8 +3,6 @@
 #include "bspathfinding/movementmessageplayidle.h"
 #include "bssystem/bstsmartpointer.h"
 
-MovementMessagePlayIdle::MovementMessagePlayIdle() {
-    spRequester = 0;
-}
+MovementMessagePlayIdle::MovementMessagePlayIdle() {}
 
 MovementMessagePlayIdle::~MovementMessagePlayIdle() {}

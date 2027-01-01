@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "bscore/bsassert.h"
 #include "bscore/bsautolock.h"
 #include "bscore/bscriticalsection.h"
 #include "bscore/bsspinlock.h"
@@ -13,8 +14,13 @@
 #include "sdk/umbra/interface/runtime/umbraquery.hpp"
 #include "sdk/umbra/interface/runtime/umbratome.hpp"
 #include "sdk/umbra/interface/umbradefs.hpp"
+#ifdef BETAVERSION
+#include "bssystem/bsfixedstring.h"
+#endif
 
 namespace BSPrecomputedVisibility { namespace DoorStateData { extern bool bDoorStateChanged; } }
+#undef BS_FILE
+#define BS_FILE "Visibility\\BSPrecomputedVisibility.cpp"
 namespace BSPrecomputedVisibility { extern bool bUseCameraBufferZone; }
 namespace BSPrecomputedVisibility { extern bool bUseCameraZShift; }
 namespace BSPrecomputedVisibility { extern SettingT<INISettingCollection> fAccurateOcclusionThresholdDefault; }
@@ -41,6 +47,10 @@ SettingT<INISettingCollection> fPreVisCameraBufferNear("fPreVisCameraBufferNear:
 SettingT<INISettingCollection> fPreVisCameraZShift("fPreVisCameraZShift:General", 18.0f);
 SettingT<INISettingCollection> DoMultithreadedVisQuery("bDoMultithreadedVisQuery:General", true);
 SettingT<INISettingCollection> fAccurateOcclusionThresholdDefault("fAccurateOcclusionThreshold:General", 768.0f);
+
+#ifdef BETAVERSION
+static BSFixedString UmbraDebugNodeName("UmbraDebugVis");
+#endif
 
 void EnableCameraBufferZone(bool abEnable) {
     bUseCameraBufferZone = abEnable;
@@ -93,6 +103,7 @@ void BackgroundShadowQuery::Query() {
 }
 
 void BackgroundQuery::SetJobIndex(int aJobIndex) {
+    BSASSERT(1000, aJobIndex < 4, "aJobIndex < VisQueryJobCountSC");
     JobIndex = aJobIndex;
 }
 
@@ -107,6 +118,7 @@ Umbra::Query::ErrorCode BackgroundQuery::GetLastError() {
 }
 
 void MultiCellVisibilityData::LaunchQueryFn(void *apData) {
+    BSASSERT(1095, apData != 0, "apData");
     static_cast<BackgroundQuery *>(apData)->Query();
 }
 

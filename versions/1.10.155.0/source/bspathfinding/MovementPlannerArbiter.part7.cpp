@@ -314,94 +314,6 @@ void MovementPlannerArbiter_14253b3e0::MovementPlannerArbiter_UpdateLargeDelta(I
 }
 }   // namespace f4m_14253b3e0
 
-// @f4 0x14253b440
-// MovementPlannerArbiter::AddAgent   movementplannerarbiter.cpp:617
-namespace f4m_14253b450 {
-class BSFixedString;
-struct IMovementPlannerAgent;
-
-// The engine's dynamic array: the allocator holds the buffer, BSTArrayBase the element count.  src: PC_PDB_2019 (layout)
-template <class T, class Allocator>
-class BSTArray : public Allocator, public BSTArrayBase {
-public:
-    T* QData() { return static_cast<T*>(this->data); }
-
-    unsigned int Add(const T& aValue) {
-        unsigned int uiCapacity = this->capacity;
-        BSTArrayAllocatorFunctor<Allocator> functor(this);
-        unsigned int uiIndex = AddUninitialized(functor, uiCapacity, sizeof(T));
-        if (uiIndex != (unsigned int)-1) {
-            ConstructItems<const T&>(uiIndex, 1, aValue);
-        }
-        return uiIndex;
-    }
-
-private:
-    template <class P0>
-    void ConstructItems(unsigned int uiStart, unsigned int uiCount, P0 aP0) {
-        T* pItem = QData() + uiStart;
-        for (unsigned int i = 0; i < uiCount; ++i, ++pItem) {
-            new (pItem) T(aP0);
-        }
-    }
-};
-
-struct BSTSmartPointerIntrusiveRefCount;
-
-template <class T, class RefManager>
-class BSTSmartPointer {
-public:
-    T* operator->() const { return pPtr; }
-    operator T*() const { return pPtr; }
-
-    T* pPtr;
-};
-
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual IMovementPlannerAgent* QueryArbiterInterface(const BSFixedString& arArbiterType);   // vtable +0x18
-};
-
-class MovementArbiter {
-public:
-    virtual ~MovementArbiter();
-    virtual const BSFixedString& QArbiterType() const;   // vtable +0x08
-
-    uint8_t pad08[0x10];
-};
-
-class IMovementPlannerSetArbitration {
-public:
-    virtual ~IMovementPlannerSetArbitration();
-};
-
-class MovementPlannerArbiter : public MovementArbiter, public IMovementPlannerSetArbitration {
-public:
-    virtual bool AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent);
-
-    uint64_t State;      // MovementPlannerArbiter::StateData
-    unsigned int MyID;
-    BSTArray<IMovementPlannerAgent*, BSTArrayHeapAllocator> pAgentsA;
-};
-
-// src: PC_PDB_2019 0x14253b450
-bool MovementPlannerArbiter::AddAgent(const BSTSmartPointer<MovementAgent, BSTSmartPointerIntrusiveRefCount>& aspAgent)
-{
-    bool bAdded = false;
-    if (aspAgent) {
-        IMovementPlannerAgent* pAgent = aspAgent->QueryArbiterInterface(QArbiterType());
-        bAdded = pAgent != 0;
-        if (bAdded) {
-            pAgentsA.Add(pAgent);
-        }
-    }
-    return bAdded;
-}
-}   // namespace f4m_14253b450
-
 // @f4 0x14253b500
 // MovementPlannerArbiter::RemoveAgent   movementplannerarbiter.cpp:644
 namespace f4m_14253b510 {
@@ -447,19 +359,6 @@ bool MovementPlannerArbiter_RemoveAgent(Obj_14253b510* obj, Holder_14253b510** h
     return ok;
 }
 }   // namespace f4m_14253b510
-
-// @f4 0x14253b5d0
-// MovementPlannerArbiter::RemoveAllAgents   movementplannerarbiter.cpp:669
-namespace f4m_14253b5e0 {
-struct Obj {
-    char m_pad_0x0[0x30];
-    void* m_guard;
-    char m_pad_0x38[0x8];
-    int m_value;
-};
-
-void MovementPlannerArbiter_RemoveAllAgents(Obj* self) { if (self->m_guard) self->m_value = 0; }
-}   // namespace f4m_14253b5e0
 
 // @f4 0x14253b6e0
 // MovementPlannerArbiter::SaveGame   movementplannerarbiter.cpp:746

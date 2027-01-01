@@ -2,9 +2,15 @@
 #include "bsaudio/bsaudiomanager.h"
 #include "bsaudio/bsisoundcategory.h"
 #include "bsaudio/bssoundcategoryhandle.h"
+#include "bscore/bsassert.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 
-BSSoundCategoryHandle::BSSoundCategoryHandle(BSISoundCategory *apCategory) : pCategory(apCategory) {}
+#undef BS_FILE
+#define BS_FILE "BSSoundCategoryHandle.cpp"
+
+BSSoundCategoryHandle::BSSoundCategoryHandle(BSISoundCategory *apCategory) : pCategory(apCategory) {
+    BSASSERT(23, apCategory != 0, "BSSoundCategoryHandle created with nullptr category pointer.");
+}
 
 void BSSoundCategoryHandle::Pause(bool abExclusive, unsigned short ausFadeOverMS) {
     if (pCategory)

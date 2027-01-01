@@ -38,6 +38,7 @@ class __declspec(dllexport) CombatState;
 #include "game/ai/combat/combatthreatmap.h"
 #include "game/ai/combat/hitdata.h"
 #include "game/ai/playercharacter.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "shared/ai/actorvalue.h"
 #include "shared/ai/bgsattackdata.h"
@@ -73,6 +74,11 @@ template NiPointer<BGSAttackData>::NiPointer(BGSAttackData *);
 template struct EmitConversion<NiPointer<EquippedItemData>, EquippedItemData *>;
 template BGSAttackData * NiPointer<BGSAttackData>::Acquire(BGSAttackData *);
 template TESObjectWEAP::InstanceData const * BGSObjectInstanceT<TESObjectWEAP>::GetObjectInstanceData(BGSObjectInstanceT<TESObjectWEAP> const &);
+template struct Emit<int (*)(int, int), &NiMax>;
 template struct Emit<float (HitData::*)() const, &HitData::QPercentBlocked>;
 template struct Emit<STAGGER_MAGNITUDE (HitData::*)() const, &HitData::QStagger>;
 template struct Emit<float (HitData::*)() const, &HitData::QTotalDamage>;
+
+#ifdef BETAVERSION
+template struct Emit<bool (CombatState::*)() const, &CombatState::QTargetLost>;
+#endif

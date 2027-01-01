@@ -371,42 +371,6 @@ hkcdPlanarCsgOperand::GeomSource* hkcdPlanarCsgOperand::addGeometrySource(const 
 }
 }   // namespace f4m_141eff610
 
-// @f4 0x141f00df0
-// hkcdPlanarSolid::ArrayMgr::ArrayMgr   hkcdplanarsolid.inl:289
-namespace f4m_141f00e00 {
-struct ArrayMgr_141f00e00 {
-    const void* vtable;
-    uint32_t unk08;
-    uint32_t unk0c;
-    uint64_t unk10;
-    uint32_t unk18;
-    uint32_t unk1c;
-    uint8_t unk20[0xd70];
-    uint64_t unkd90;
-    uint32_t unkd98;
-    uint8_t unkd9c[8];
-};
-
-void hkcdPlanarGeometryPrimitives_Collection_clear(ArrayMgr_141f00e00* object);
-
-extern const char DAT_142ea1728;
-
-ArrayMgr_141f00e00* hkcdPlanarSolid_ArrayMgr_ctor(ArrayMgr_141f00e00* object)
-{
-    object->unk08 = 0xffff0001u;
-    object->unk10 = 0;
-    object->unk18 = 0;
-    object->unk1c = 0x80000000u;
-    const void** vtableSlot = &object->vtable;
-    *vtableSlot = &DAT_142ea1728;
-    object->unkd90 = 0;
-    object->unkd98 = 0;
-    *(uint64_t*)&object->unkd9c[0] = 0xffffffff80000000ull;
-    hkcdPlanarGeometryPrimitives_Collection_clear(object);
-    return object;
-}
-}   // namespace f4m_141f00e00
-
 // @f4 0x141f019e0
 // hkcdPlanarSolid::ArrayMgr::operator new   hkcdplanarsolid.h:171
 namespace f4m_141f019f0 {
@@ -449,81 +413,6 @@ void* hkcdConvexCellsCollection::operator new(size_t nbytes)
 	return router->heap->blockAlloc(static_cast<int32_t>(nbytes));
 }
 }   // namespace f4m_141f019f0
-
-// @f4 0x141f01bb0
-// hkcdPlanarSolid::ArrayMgr::operator delete   hkcdplanarsolid.h:171
-namespace f4m_141f01bc0 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-struct GameObject
-{
-    uint8_t unknown000[0xa];
-    uint16_t storedIndex;
-};
-
-struct Handler;
-
-struct ThreadData
-{
-    uint8_t unknown000[0x58];
-    Handler* handler;
-};
-
-struct Handler
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010(GameObject* object, unsigned int index);
-};
-
-void hkcdPlanarSolid_ArrayMgr_op_delete(GameObject* object, uint64_t index)
-{
-    uint16_t stored = object->storedIndex;
-    if (stored != 0xffff)
-        index = stored;
-    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
-}
-}   // namespace f4m_141f01bc0
-
-// @f4 0x141f02470
-// hkcdPlanarSolid::ArrayMgr::`scalar deleting destructor'
-namespace f4m_141f02480 {
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
-extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
-extern "C" void hkcdPlanarSolid_ArrayMgr_dtor(void* self);
-
-struct Allocator {
-    virtual void v0();
-    virtual void v1();
-    virtual void Free(void* p, uint32_t size);
-};
-
-struct TlsBlock {
-    uint8_t unk00[0x58];
-    Allocator* alloc58;
-};
-
-struct hkObj {
-    void* vtbl;
-    uint16_t unk08;
-    uint16_t memSizeAndFlags;
-};
-
-hkObj* target_141f02480(hkObj* self, uint32_t flags) {
-    hkcdPlanarSolid_ArrayMgr_dtor(self);
-    if (flags & 1) {
-        uint16_t sz = self->memSizeAndFlags;
-        uint32_t allocSize = (sz == 0xffff) ? 0xda8 : sz;
-        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-        tls->alloc58->Free(self, allocSize);
-    }
-    return self;
-}
-}   // namespace f4m_141f02480
 
 // @f4 0x141f02760
 // hkFreeListArray<hkcdPlanarSolid::ArraySlot,hkHandle<unsigned int,4294967295,hkcdPlanarSolid::ArrayIdDiscriminant>,128,hkDefaultFreeListArrayOperations<hkcdPlanarSolid::ArraySlot> >::_clear   hkfreelistarray.inl:48

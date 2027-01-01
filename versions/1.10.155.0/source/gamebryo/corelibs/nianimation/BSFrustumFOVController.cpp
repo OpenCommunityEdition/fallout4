@@ -1,3 +1,6 @@
+#include "bscore/memorycontexttracker.h"
+#include "bscore/memorydefs.h"
+#include "bscore/memorymanager.h"
 #include "gamebryo/corelibs/nianimation/bsfrustumfovcontroller.h"
 #include "gamebryo/corelibs/nianimation/nifloatinterpcontroller.h"
 #include "gamebryo/corelibs/nimain/nicamera.h"
@@ -6,6 +9,8 @@
 #include "gamebryo/corelibs/nimain/niobjectnet.h"
 #include "gamebryo/corelibs/nimain/nirtti.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+
+extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSFrustumFOVController::BSFrustumFOVController() {
 }
@@ -20,6 +25,13 @@ bool BSFrustumFOVController::InterpTargetIsCorrectType(NiObjectNET *pkTarget) co
         pkTmp = pkTmp->GetBaseRTTI();
     }
     return false;
+}
+
+NiObject *BSFrustumFOVController::CreateClone(NiCloningProcess &kCloning) {
+    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    BSFrustumFOVController *pFrustumFOVController = new BSFrustumFOVController;
+    NiFloatInterpController::CopyMembers(pFrustumFOVController, kCloning);
+    return pFrustumFOVController;
 }
 
 void BSFrustumFOVController::CopyMembers(BSFrustumFOVController *pkDest, NiCloningProcess &kCloning) {

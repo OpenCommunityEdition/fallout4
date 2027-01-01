@@ -10,112 +10,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 
-// @f4 0x140b3bc90
-// LooksMenuUtils::ResetLooksMenuUtilsOnModGameReset   looksmenu.cpp:162
-namespace f4m_140b3bca0 {
-// LooksMenuUtils::ResetLooksMenuUtilsOnModGameReset // src: PDB 1.10.155
-// Unloads both cached chargen preset-texture sets, drops the face-gen mesh
-// cache and releases the two BGSChargenUtils singletons.
-
-extern void *LooksMenuUtils_pChargenUtils[2];          // LooksMenuUtils::pChargenUtils[2]
-extern void *DAT_1458d0880;             // BSFaceGenManager pinstanceS
-extern unsigned char DAT_1438cc980[];   // MemoryManager instance buffer
-extern unsigned int DAT_1438cce00;      // MemoryManager uiinitFence
-
-void BGSChargenUtils_UnloadAllPresetTextures(void *);                       // BGSChargenUtils::UnloadAllPresetTextures
-void BSFaceGenManager_UnloadAllCachedModelMeshData(void *);                       // BSFaceGenManager::UnloadAllCachedModelMeshData
-void BGSChargenUtils_dtor(void *);                       // BGSChargenUtils::~BGSChargenUtils
-void MemoryManager_UpdateInitState(void *, void *);               // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(void *, void *, bool);         // MemoryManager::Deallocate
-
-void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
-{
-    if (LooksMenuUtils_pChargenUtils[0])
-        BGSChargenUtils_UnloadAllPresetTextures(LooksMenuUtils_pChargenUtils[0]);
-    if (LooksMenuUtils_pChargenUtils[1])
-        BGSChargenUtils_UnloadAllPresetTextures(LooksMenuUtils_pChargenUtils[1]);
-
-    BSFaceGenManager_UnloadAllCachedModelMeshData(DAT_1458d0880);
-
-    void *pChargen0 = LooksMenuUtils_pChargenUtils[0];
-    if (pChargen0)
-    {
-        BGSChargenUtils_dtor(pChargen0);
-        if (DAT_1438cce00 != 2u)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, pChargen0, false);
-    }
-
-    void *pChargen1 = LooksMenuUtils_pChargenUtils[1];
-    if (pChargen1)
-    {
-        BGSChargenUtils_dtor(pChargen1);
-        if (DAT_1438cce00 != 2u)
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        MemoryManager_Deallocate(&DAT_1438cc980, pChargen1, false);
-    }
-
-    LooksMenuUtils_pChargenUtils[1] = LooksMenuUtils_pChargenUtils[0] = nullptr;
-}
-}   // namespace f4m_140b3bca0
-
-// @f4 0x140b3bd70
-// LooksInputRepeatHandler::LooksInputRepeatHandler   looksmenu.cpp:2550
-namespace f4m_140b3bd80 {
-struct Object_140b3bd80 {
-    void* data;                       
-};
-
-struct Handler_140b3bd80 {
-    const void* dispatch;             
-    bool enabled;                     
-    uint32_t unk0c;                   
-    uint32_t counts[3];               
-    float slowThreshold;              
-    float fastThreshold;              
-    Object_140b3bd80* names[3];  
-    bool active[3];                   
-    bool unk43;                       
-    bool unk44;                       
-    bool finalFlag;                   
-};
-
-extern const void* const DAT_142d1e288[];
-extern float DAT_14377e200;
-extern float DAT_14377e1e8;
-extern Object_140b3bd80 DAT_1458d4170;
-extern uint32_t DAT_1458d4178;
-extern const char DAT_142c4bb83[];
-extern uint8_t QEmptyString_2_destroy_empty;
-
-void BSFixedString_ctor(Object_140b3bd80* string, const char* text);
-void atexit_f(void* target);
-
-Handler_140b3bd80* LooksInputRepeatHandler_ctor(Handler_140b3bd80* handler)
-{
-    handler->enabled = true;
-    handler->dispatch = DAT_142d1e288;
-    handler->slowThreshold = DAT_14377e200;
-    handler->fastThreshold = DAT_14377e1e8;
-    handler->unk43 = false;
-    handler->unk44 = false;
-    handler->finalFlag = true;
-
-    for (uint32_t i = 0; i < 3; ++i) {
-        handler->counts[i] = 0;
-        if ((DAT_1458d4178 & 1) == 0) {
-            DAT_1458d4178 |= 1;
-            BSFixedString_ctor(&DAT_1458d4170, DAT_142c4bb83);
-            atexit_f(&QEmptyString_2_destroy_empty);
-        }
-        handler->names[i] = &DAT_1458d4170;
-        handler->active[i] = false;
-    }
-
-    return handler;
-}
-}   // namespace f4m_140b3bd80
-
 // @f4 0x140b3be50
 // LooksInputRepeatHandler::ShouldHandleEvent   looksmenu.cpp:2565
 namespace f4m_140b3be60 {
@@ -321,59 +215,6 @@ void LooksInputRepeatHandler::SetBumpersRepeat(bool abVal)
     }
 }
 }   // namespace f4m_140b3c280
-
-// @f4 0x140b3ef60
-// LooksMenu::MapCodeObjectFunctions   looksmenu.cpp:1316
-namespace f4m_140b3ef70 {
-// Registers the character editing menu's script callbacks by name, each with its own index.
-
-struct CharacterMenu_140b3ef70;
-
-void SWFToCodeFunctionHandler_MapCodeMethodToASFunction(CharacterMenu_140b3ef70* menu, const char* name, uint32_t index);
-
-void LooksMenu_MapCodeObjectFunctions(CharacterMenu_140b3ef70* menu)
-{
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ConfirmAndCloseMenu", 0);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeSex", 1);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeCharacterPreset", 2);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "HighlightBoneRegion", 3);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ClearBoneRegionTint", 4);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeBoneRegionAxis", 5);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeBoneRegionMorphSlider", 6);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangePreset", 7);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangePresetIntensity", 8);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetLastCharacterPreset", 9);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "StartBodyEdit", 10);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "EndBodyEdit", 11);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SetSculptMode", 12);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SetFeatureMode", 13);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SetBumpersRepeat", 14);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeBeard", 15);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeHairStyle", 16);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeHairColor", 17);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ChangeColor", 18);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetStepperMax", 19);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetStepperCurrent", 20);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "NotifyForWittyBanter", 21);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SetHairHighlight", 22);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "CreateUndoPoint", 23);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "UndoLastAction", 24);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "CreateSavePoint", 25);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "LoadLastSave", 26);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDetailIntensity", 27);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SetDetailIntensity", 28);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDetailColorCount", 29);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetDetailColor", 30);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "SetDetailColor", 31);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ClearDetails", 32);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ClearTemporaryDetail", 33);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetHasDetailsApplied", 34);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetFeatureData", 35);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "GetExtraGroupName", 36);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "ClearPickData", 37);
-    SWFToCodeFunctionHandler_MapCodeMethodToASFunction(menu, "WeightPointChange", 38);
-}
-}   // namespace f4m_140b3ef70
 
 // @f4 0x140b41150
 // LooksMenu::CommitCharacterPresetChange   looksmenu.cpp:2440
@@ -742,90 +583,6 @@ bool LooksMenu::ChangeHeadPart(const BGSHeadPart::HeadPartType type, const uint3
     return requestedIndex != previousPart;
 }
 }   // namespace f4m_140b420b0
-
-// @f4 0x140b421f0
-// LooksMenu::ChangePresetIntensity   looksmenu.cpp:2420
-namespace f4m_140b42200 {
-struct AIProcess
-{
-    bool QFaceGenLoadPending() const;
-};
-
-struct ChargenActor
-{
-    uint64_t unk00[0x60];
-    AIProcess* currentProcess;
-};
-
-struct BGSChargenUtils
-{
-    uint64_t unk00[0x0B];
-    ChargenActor* actor;
-
-    float GetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int& auiActivePreset) const;
-    void SetFacialMorphPresetValue(unsigned int auiRegionID, unsigned int auiActivePreset, float afIntensity);
-};
-
-extern unsigned int LooksMenu_uiSelectedCharacter;
-extern BGSChargenUtils* LooksMenuUtils_pChargenUtils[];
-
-class GameMenuBase
-{
-public:
-    uint64_t unk00[28];
-};
-
-class LooksMenu : public GameMenuBase
-{
-public:
-    struct QueuedPresetIntensityChangeData
-    {
-        unsigned int uiRegionID;
-        float fIntensity;
-    };
-
-    struct QueuedSaveData
-    {
-        unsigned int uiType;
-        unsigned int uiValue;
-    };
-
-    uint64_t unkE0;
-    void* spInputLayer;
-    uint64_t InputRepeatHandler[9];
-    void* pBracketExtents;
-    uint64_t hFacePickMask[2];
-    unsigned int uiCurrentRegionID;
-    unsigned int uiLastRegionID;
-    QueuedPresetIntensityChangeData QueuedPresetIntensityChange[2];
-    uint64_t QueuedHeadPartChange[12];
-    unsigned int QueuedEyeColorChange[2];
-    unsigned int QueuedHairColorChange[2];
-    unsigned int QueuedSkinColorChange[2];
-    QueuedSaveData QueuedSave;
-
-protected:
-    void ChangePresetIntensity(unsigned int auiRegionID, float afNewIntensity);
-};
-
-// src: PC_PDB_2019 0x140b42200
-void LooksMenu::ChangePresetIntensity(unsigned int auiRegionID, float afNewIntensity)
-{
-    AIProcess* process = LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->actor->currentProcess;
-    unsigned int bQueued = (QueuedSave.uiType != 8);
-    if (process->QFaceGenLoadPending() || bQueued)
-    {
-        QueuedPresetIntensityChange[bQueued].fIntensity = afNewIntensity;
-        QueuedPresetIntensityChange[bQueued].uiRegionID = auiRegionID;
-    }
-    else
-    {
-        unsigned int uiactivePreset = 0;
-        LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetFacialMorphPresetValue(auiRegionID, uiactivePreset);
-        LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->SetFacialMorphPresetValue(auiRegionID, uiactivePreset, afNewIntensity);
-    }
-}
-}   // namespace f4m_140b42200
 
 // @f4 0x140b42d80
 // <lambda_f0b5b0e1d4bfd6710731a62570848487>::operator()   looksmenu.cpp:590
@@ -1220,65 +977,6 @@ Object* IDEvent_ctor(Object* apArg1)
     return apArg1;
 }
 }   // namespace f4m_140b43fd0
-
-// @f4 0x140b445d0
-// BGSChargenUtils::`scalar deleting destructor'
-namespace f4m_140b445e0 {
-extern int DAT_1438cce00;
-extern unsigned char DAT_1438cc980[];
-void BGSChargenUtils_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void* BGSChargenUtils_scalar_deleting_destructor(void* apArg1, int apArg2)
-{
-    BGSChargenUtils_dtor(apArg1, apArg2);
-    if ((apArg2 & 1) != 0)
-    {
-        if (DAT_1438cce00 != 2)
-        {
-            MemoryManager_UpdateInitState(DAT_1438cc980, &DAT_1438cce00);
-        }
-        MemoryManager_Deallocate(DAT_1438cc980, apArg1, 0);
-    }
-    return apArg1;
-}
-}   // namespace f4m_140b445e0
-
-// @f4 0x140b44800
-// LooksInputRepeatHandler::`scalar deleting destructor'
-namespace f4m_140b44810 {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager DAT_1438cc980;  // the heap manager singleton
-extern int DAT_1438cce00;            // its construction state, 2 once constructed
-
-// src: RTTI (.?AVBSInputEventUser@@)
-class BSInputEventUser {
-public:
-    virtual ~BSInputEventUser() {}
-};
-
-// src: RTTI (.?AULooksInputRepeatHandler@@)
-struct LooksInputRepeatHandler : public BSInputEventUser {
-public:
-    virtual ~LooksInputRepeatHandler() {}
-};
-
-// src: RTTI (slot 0 of LooksInputRepeatHandler's vtable: its scalar deleting destructor, written out). Runs the destructor
-// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
-void* ScalarDeletingDestructor(LooksInputRepeatHandler* object, unsigned int flags)
-{
-    object->LooksInputRepeatHandler::~LooksInputRepeatHandler();
-    if (flags & 1) {
-        if (DAT_1438cce00 != 2) {
-            MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-        }
-        DAT_1438cc980.Deallocate(object, false);
-    }
-    return object;
-}
-}   // namespace f4m_140b44810
 
 // @f4 0x140b44850
 // LooksMenu::`scalar deleting destructor'
@@ -1675,17 +1373,6 @@ void destroy_MaxKeyValue_6()
 {
 }
 }   // namespace f4m_142bcca10
-
-// @f4 0x142bcca10
-// `anonymous namespace'::`dynamic atexit destructor for 'BodyCameraRotationSC''
-namespace f4m_142bcca20 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char BodyCameraRotationSC_f;
-void BSFixedString_dtor(void *object);
-
-void destroy_BodyCameraRotationSC() { BSFixedString_dtor(&BodyCameraRotationSC_f); }
-}   // namespace f4m_142bcca20
 
 // @f4 0x142bcca20
 // `anonymous namespace'::`dynamic atexit destructor for 'DoNotInterruptSC''

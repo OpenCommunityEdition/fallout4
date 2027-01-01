@@ -6,9 +6,7 @@
 #include "gamebryo/corelibs/nimain/nistream.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
-BSPSysScaleModifier::BSPSysScaleModifier() {
-    spTableCurve = 0;
-}
+BSPSysScaleModifier::BSPSysScaleModifier() {}
 
 BSPSysScaleModifier::~BSPSysScaleModifier() {
     spTableCurve = 0;

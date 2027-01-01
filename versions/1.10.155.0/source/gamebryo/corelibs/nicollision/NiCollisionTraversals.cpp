@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bscoretypes.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nicollision/nicollisiondata.h"
@@ -11,13 +12,13 @@
 
 namespace NiCollisionUtils { bool TriToBndVolTestIntersect(float fTime, NiAVObject *pkTBG, NiAVObject *pkOther, bool &bCollision); }
 namespace NiCollisionUtils { bool BoundingVolumeTestIntersect(float fTime, NiAVObject *pkObj1, NiAVObject *pkObj2); }
+#undef BS_FILE
+#define BS_FILE "NiCollisionTraversals.cpp"
 namespace NiCollisionUtils { int TriToBndVolFindIntersect(float, NiAVObject *, NiAVObject *, bool, NiCollisionGroup::Intersect &, bool &); }
 
 namespace NiCollisionTraversals { namespace {
 
-InstalledIntersectionTests::FindApplicableTest::FindApplicableTest(NiNode *apNode) : pNode(apNode) {
-    pApplicableTest = 0;
-}
+InstalledIntersectionTests::FindApplicableTest::FindApplicableTest(NiNode *apNode) : pNode(apNode) {}
 
 BSContainer::ForEachResult InstalledIntersectionTests::FindApplicableTest::operator()(const BSTSmartPointer<IFindIntersections,
                                                                                     BSTSmartPointerIntrusiveRefCount> &arTest) {
@@ -46,12 +47,17 @@ void CreateCollisionData(NiAVObject *, NiCollisionData::CollisionMode) {
 }
 
 int BoundsTestCheck(float afValue, NiAVObject *apAVObject, NiAVObject *apAVObject2, NiCollisionData::CollisionTest aeCollisionTest) {
+    BSASSERT(398, false, "unused");
     return 1;
 }
 
-void CreateOBB(NiAVObject *apAVObject, int aiValue) {}
+void CreateOBB(NiAVObject *apAVObject, int aiValue) {
+    BSASSERT(1229, false, "unused");
+}
 
-void DestroyOBB(NiAVObject *apAVObject) {}
+void DestroyOBB(NiAVObject *apAVObject) {
+    BSASSERT(1234, false, "unused");
+}
 
 int Find_TRIvsABV(float fDeltaTime, NiAVObject *pkObj1, NiAVObject *pkObj2, bool bCalcNormals, NiCollisionGroup::Intersect &kIntr,
                   bool &bCollision) {

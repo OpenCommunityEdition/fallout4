@@ -4,6 +4,7 @@
 #include "bsmenu/components/bsgfxshaderfxtarget.h"
 #include "game/interface/hud/hudcomponentbase.h"
 #include "game/interface/hud/hudfloatingquestmarkers.h"
+#include "game/interface/hud/hudmarkerdata.h"
 #include "game/interface/hud/hudmodes.h"
 #include "scaleform/gfx/gfx_player.h"
 
@@ -18,6 +19,12 @@ HUDFloatingQuestMarkers::QuestMarker::QuestMarker(BSGFxDisplayObject &arParentOb
 
 void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerColor() {
     SetToHUDColor(bShowHUDWarningColor);
+}
+
+void HUDFloatingQuestMarkers::QuestMarker::SetCompassMarkerDataInvalid() {
+    CompassMarkerData.eMarkerIconType = MIT_MARKER_INVALID;
+    BSGFxDisplayObjectScopedUpdate kGFxDisplayObjectScopedUpdate(*this);
+    kGFxDisplayObjectScopedUpdate.SetAlpha(0.0f);
 }
 
 HUDFloatingQuestMarkers::HUDFloatingQuestMarkers(const Scaleform::GFx::Value &arFlashObject, const char *apMemberName) :

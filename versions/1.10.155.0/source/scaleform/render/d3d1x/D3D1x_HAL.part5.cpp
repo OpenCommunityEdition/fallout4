@@ -1,18 +1,6 @@
 #include "f4_common.h"
 #include <d3d11.h>
 
-// @f4 0x14214d070
-// Scaleform::Render::Color::GetRGBAFloat   render_color.h:517
-namespace f4m_14214d080 {
-extern void Render_Color_GetRGBAFloat(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-
-void Render_Color_GetRGBAFloat_2(uint64_t argument1,int64_t argument2)
-{
-  Render_Color_GetRGBAFloat((uint64_t)(argument1), (uint64_t)(argument2), (uint64_t)(argument2 + 4), (uint64_t)(argument2 + 8), (uint64_t)(argument2 + 0xc));
-  return;
-}
-}   // namespace f4m_14214d080
-
 // @f4 0x14214d1a0
 // Scaleform::Render::D3D1x::HAL::GetRenderSync   d3d1x_hal.h:190
 namespace f4m_14214d1b0 {

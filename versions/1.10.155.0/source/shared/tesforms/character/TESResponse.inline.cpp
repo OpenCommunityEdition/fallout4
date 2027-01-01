@@ -4,6 +4,7 @@ struct __declspec(dllexport) RESPONSE_DATA_FILE;
 class __declspec(dllexport) TESResponse;
 class __declspec(dllexport) TESTopicInfo;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -316,3 +317,8 @@ template void BSTScatterTableEntry<TESResponse const *, BGSCameraPath *, ::BSTSc
 template void BSTScatterTableEntry<TESResponse const *, BGSSoundDescriptorForm *, ::BSTScatterTableDefaultKVStorage>::SetValue(BGSSoundDescriptorForm *const &);
 template void BSTScatterTableEntry<TESResponse const *, TESIdleForm *, ::BSTScatterTableDefaultKVStorage>::SetValue(TESIdleForm *const &);
 template void BSTScatterTableEntry<TESResponse const *, bool, ::BSTScatterTableDefaultKVStorage>::SetValue(bool const &);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESResponse::RespData(); }
+#pragma inline_depth()

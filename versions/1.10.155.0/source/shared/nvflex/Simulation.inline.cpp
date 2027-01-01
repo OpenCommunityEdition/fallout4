@@ -195,3 +195,7 @@ template bool BSTArray<NiPoint4, BSTArrayHeapAllocator>::SetSize(unsigned int);
 template struct Emit<const hknpBody & (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::getBody>;
 template struct Emit<bool (hknpBodyManager::BodyIterator::*)() const, &hknpBodyManager::BodyIterator::isValid>;
 template struct Emit<void (hknpBodyManager::BodyIterator::*)(), &hknpBodyManager::BodyIterator::next>;
+
+#ifdef BETAVERSION
+template struct Emit<hknpBodyManager::BodyIterator (hknpWorld::*)() const, &hknpWorld::getBodyIterator>;
+#endif

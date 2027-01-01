@@ -10,7 +10,9 @@ namespace bnet { namespace _detail { class __declspec(dllexport) UgcFilterInfo; 
 #include <vector>
 #include <xmemory0>
 #include <xtr1common>
+#include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
+#include "bscore/bstarrayalg.inl"
 #include "bshavok/bhkcharactercontroller.h"
 #include "bsplatform/bsasyncrequest.h"
 #include "bsplatform/bscreationclubmanager.h"
@@ -449,3 +451,5 @@ template unsigned __int64 bnet::_impl::FixedVector<bnet::VCCS::Fulfillment::Item
 template void bnet::UniquePtr<bnet::VCCS::Wallet::Balance>::swap(bnet::UniquePtr<bnet::VCCS::Wallet::Balance> &);
 template void bnet::UniquePtr<bnet::VCCS::Catalog::Item>::swap(bnet::UniquePtr<bnet::VCCS::Catalog::Item> &);
 template void bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult>::swap(bnet::UniquePtr<bnet::VCCS::Wallet::PurchaseResult> &);
+template struct Emit<const char * (bnet::VCCS::Fulfillment::Item::*)() const, &bnet::VCCS::Fulfillment::Item::GetDeliverableId>;
+template struct Emit<bnet::VCCS::Fulfillment::DetailsType (bnet::VCCS::Fulfillment::Item::*)() const, &bnet::VCCS::Fulfillment::Item::GetType>;

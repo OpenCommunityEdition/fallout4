@@ -19,11 +19,9 @@
 "?hkSimpleLocalFrame_getLocalTransform@f4m_14198b8a0@@YAXPEAUSourceData@1@PEAT__m128@@@Z": "?getLocalTransform@hkSimpleLocalFrame@@UEBAXAEAVhkTransformf@@@Z",
 "?hkSimpleLocalFrame_getName@f4m_14198bc50@@YA_KPEAUUnkObject_14198bc50@1@@Z": "?getName@hkSimpleLocalFrame@@UEBAPEBDXZ",
 "?hkSimpleLocalFrame_getParentFrame@Obj_14198bc60@f4m_14198bc60@@QEAA_JXZ": "?getParentFrame@hkSimpleLocalFrame@@UEBAPEBVhkLocalFrame@@XZ",
-"?hkSimpleLocalFrame_setGroup@f4m_14198ba40@@YAXPEAUObject@1@PEAX@Z": "?setGroup@hkSimpleLocalFrame@@UEAAXPEBVhkLocalFrameGroup@@@Z",
 "?hkSimpleLocalFrame_setLocalTransform@f4m_14198b8d0@@YAXPEAVhkSimpleLocalFrame@1@AEBUhkTransformf@1@@Z": "?setLocalTransform@hkSimpleLocalFrame@@UEAAXAEBVhkTransformf@@@Z",
 "?hkVector4f_setTransformedPos@f4m_14198b620@@YAX_K00@Z": "?setTransformedPos@hkVector4f@@QEAAXAEBVhkTransformf@@AEBV1@@Z",
 "?setParentFrame@hkSimpleLocalFrame@f4m_14198bc70@@UEAAXPEBVhkLocalFrame@2@@Z": "?setParentFrame@hkSimpleLocalFrame@@UEAAXPEBVhkLocalFrame@@@Z",
-"?target_14198bb80@f4m_14198bb80@@YAPEAUhkObj@1@PEAU21@I@Z": "??_EhkSimpleLocalFrame@@UEAAPEAXI@Z",
 "hkMemoryRouter_s_memoryRouter": "?s_memoryRouter@hkMemoryRouter@@1V?$hkThreadLocalData@PEAVhkMemoryRouter@@@@A",
 "hkSimpleLocalFrame_dtor": "??1hkSimpleLocalFrame@@UEAA@XZ"
 }

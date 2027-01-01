@@ -6,6 +6,14 @@ namespace CompactingStore { class __declspec(dllexport) Accessor; }
 #include "bscore/bstobjectarena.h"
 #include "bscore/compactingstore.h"
 #include "bscore/compactingstorecommon.h"
+#include "bscore/win32/bscoreutils_win32.inl"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 template BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Iterator::Iterator(CompactingStore::HandleType *, BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Page *);
@@ -17,6 +25,10 @@ template bool BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAll
 template CompactingStore::HandleType & BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Iterator::operator*();
 template BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Iterator & BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Iterator::operator++();
 template unsigned int BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Add(CompactingStore::HandleType const &);
+template struct Emit<unsigned int (*)(), &BSTlsAlloc>;
+template struct Emit<void (*)(unsigned int), &BSTlsFree>;
+template struct Emit<void * (*)(unsigned int), &BSTlsGetValue>;
+template struct Emit<void (*)(unsigned int, void *), &BSTlsSetValue>;
 template BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 template void BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 template void BSTObjectArena<CompactingStore::HandleType, BSTObjectArenaScrapAlloc, 32>::ClearFront(bool);

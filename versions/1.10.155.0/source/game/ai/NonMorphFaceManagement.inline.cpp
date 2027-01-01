@@ -1,10 +1,16 @@
 // The inline functions and templates of headers that the original's compiler wrote out for NonMorphFaceManagement.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
 #include "bsanimation/bsanimationgraphmanager.h"
+#include "bsanimation/bshkbhkxdb.h"
+#include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bstarray.h"
+#include "bsmain/bsqueuedresourcecollection.h"
+#include "bsresource/bsresourceentrydb.h"
+#include "bsresource/bsresourcestreamer.h"
 #include "bssystem/bstpointerandflags.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/nonmorphfacemanagement.local.h"
+#include "shared/misc/lipsynchanimdb.h"
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>

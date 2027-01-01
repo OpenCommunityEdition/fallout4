@@ -443,35 +443,6 @@ void BSTempEffectSPG::FinishLoadGame(BGSLoadGameBuffer*)
 }
 }   // namespace f4m_140737840
 
-// @f4 0x140737930
-// BSTempEffectSPG::CreateGeometry   bstempeffectspg.cpp:144
-namespace f4m_140737940 {
-uint64_t Sky_GetInstance();
-uint64_t BGSShaderParticleGeometryData_CreateShaderGeometry(uint64_t, float, float, uint64_t);
-
-extern float DAT_143718b98;
-
-void BSTempEffectSPG_CreateGeometry(uint64_t arg1)
-{
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (value1 == 0) {
-        return;
-    }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
-    if (value2 != 0) {
-        return;
-    }
-    const uint64_t callResult1 = Sky_GetInstance();
-    const float value4 = *reinterpret_cast<const float*>(callResult1 + 0x320);
-    const uint64_t callResult2 = Sky_GetInstance();
-    const float value6 = DAT_143718b98;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    const float value8 = *reinterpret_cast<const float*>(callResult2 + 0x31c);
-    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, arg1 + 0x38);
-    return;
-}
-}   // namespace f4m_140737940
-
 // @f4 0x1407379a0
 // BSTempEffectSPG::KeepVisible   bstempeffectspg.cpp:132
 namespace f4m_1407379b0 {
@@ -718,39 +689,6 @@ Result1* ConcreteTempEffectFactory_Create()
 }
 }   // namespace f4m_140738600
 
-// @f4 0x142a640a0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
-namespace f4m_142a640b0 {
-extern unsigned char DAT_1438cd038[];
-void destroy_HandleEntries();
-int atexit_f(void (*callback)());
-
-// src: REASONED; clears the entry pointers and registers the exit callback.
-int init_HandleEntries() {
-    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
-    const int entryCount = 0x200000;
-    int remaining = entryCount - 1;
-    auto entry = reinterpret_cast<StaticPointerTableEntry*>(DAT_1438cd038);
-    do {
-        entry->pointer = nullptr;
-        ++entry;
-    } while (--remaining >= 0);
-    return atexit_f(destroy_HandleEntries);
-}
-}   // namespace f4m_142a640b0
-
-// @f4 0x142a640d0
-// `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleManagerLock''   bspointerhandlemanager.h:614
-namespace f4m_142a640e0 {
-void BSReadWriteLock_ctor(void* object);
-extern char BSPointerHandleManager_HandleManagerLock;
-
-void init_HandleManagerLock()
-{
-    BSReadWriteLock_ctor(&BSPointerHandleManager_HandleManagerLock);
-}
-}   // namespace f4m_142a640e0
-
 // @f4 0x142a64100
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
 namespace f4m_142a64110 {
@@ -831,36 +769,6 @@ void BSTScatterTableBase_dtor(void *object);
 
 void destroy_AllEffectsMap() { BSTScatterTableBase_dtor(&DAT_143743bb0); }
 }   // namespace f4m_142bbd4f0
-
-// @f4 0x142bbd4f0
-// `dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''
-namespace f4m_142bbd500 {
-struct NiRefObj {
-    virtual ~NiRefObj();
-    virtual void DeleteThis();
-    long refCount;
-};
-
-struct NiPtrElem {
-    NiRefObj* ptr;
-    uint64_t unk08;
-};
-
-extern "C" extern NiPtrElem DAT_1458cd038[];
-
-// src: reasoned name (atexit NiPointer array destructor)
-void DestroyNiPtrArray_142bbd500() {
-    int i = 0x1fffff;
-    NiPtrElem* p = DAT_1458cd038;
-    for (; i >= 0; --i) {
-        --p;
-        NiRefObj* obj = p->ptr;
-        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
-            obj->DeleteThis();
-        }
-    }
-}
-}   // namespace f4m_142bbd500
 
 // @f4 0x142bbd580
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

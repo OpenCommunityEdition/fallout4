@@ -9,6 +9,9 @@
 #include "game/savegame/buffers/bgssavegamebuffer.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 namespace {
 
@@ -30,6 +33,20 @@ void CombatViewController::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
 
 void CombatViewController::FinishLoadGame(BGSLoadGameBuffer *) {
 }
+
+#ifdef BETAVERSION
+void CombatViewController::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("ViewController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+
+void CombatViewControllerStandard::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    arDebugText.Print("StandardViewController: ");
+    DisplayDebugTextInternal(arDebugText);
+    arDebugText.FlushLine();
+}
+#endif
 
 void CombatViewControllerGlance::SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) const {
     CombatViewController::SaveGame(apSaveGameBuffer);

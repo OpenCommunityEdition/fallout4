@@ -29,6 +29,10 @@
 #include "shared/misc/handlemanager.h"
 #include "shared/misc/xgamesetting.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
+#ifdef BETAVERSION
+#include "game/ai/combat/combatbehavior.h"
+#include "game/ai/combat/combatdebugtext.h"
+#endif
 
 extern SettingT<GameSettingCollection> fCombatChargingProblematicTargetIgnoreSeconds;
 extern SettingT<GameSettingCollection> uiCombatChargingRepathThresholdGoDirect;
@@ -443,6 +447,14 @@ void CombatBehaviorWithdraw::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     apLoadGameBuffer->LoadDataEndian(&eGoalSpeed, sizeof(eGoalSpeed), sizeof(eGoalSpeed));
     apLoadGameBuffer->LoadData(&bRelentMode, sizeof(bRelentMode));
 }
+
+#ifdef BETAVERSION
+void CombatBehaviorWithdraw::DisplayDebugText(const CombatDebugText &arDebugText) const {
+    CombatBehavior::DisplayDebugText(arDebugText);
+    if (spPath)
+        spPath->DisplayDebugText(arDebugText);
+}
+#endif
 
 void CombatBehaviorSprintAway::SaveGame(BGSSaveFormBuffer *apSaveGameBuffer) const {
     CombatObject::Save(apSaveGameBuffer, spPath);

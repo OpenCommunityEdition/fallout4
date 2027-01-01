@@ -10,6 +10,7 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
+#include "bscore/bscoretypes.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstimer.h"
 #include "bshavok/bhkconvert.h"
@@ -23,9 +24,12 @@ class __declspec(dllexport) PlayerCharacter;
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/combat/vats.h"
 #include "game/ai/playercharacter.h"
+#include "game/debug/debugtextpages/debugtextvats.local.h"
 #endif
 
 #ifdef BETAVERSION
+template BSContainer::ForEachResult BSTArray<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<DebugCommands>(DebugCommands const &) const;
+template void VATS::ForEachCommand<DebugCommands>(DebugCommands const &) const;
 template BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::BSTArrayConstIterator(BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount> const *);
 template BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::~BSTArrayConstIterator();
 template bool BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>>::operator!=(BSTArrayConstIterator<BSTSmartPointer<VATSCommand, ::BSTSmartPointerIntrusiveRefCount>> const &) const;

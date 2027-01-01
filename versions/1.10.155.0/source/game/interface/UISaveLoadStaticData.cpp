@@ -4,8 +4,23 @@
 #include "game/interface/pipboymanager.h"
 #include "game/interface/questmenuutils.h"
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
+#include "game/savegame/buffers/bgssavegamebuffer.h"
+#include "game/savegame/buffers/bgssaveloadbuffer.h"
 
 namespace UISaveLoadStaticData {
+
+void SaveGame(BGSSaveGameBuffer *apSaveGameBuffer) {
+    if (apSaveGameBuffer) {
+        char bmisc = 1;
+        if (1 == 1)
+            apSaveGameBuffer->SaveData(&bmisc, 1, 0);
+        else
+            apSaveGameBuffer->SaveDataEndian(&bmisc, 1, 1, 0);
+        HelpMessageManager::QInstance().SaveGame(apSaveGameBuffer);
+        FavoritesManager::QInstance().SaveGame(apSaveGameBuffer);
+        HolotapeDataManager::QInstance().SaveGame(apSaveGameBuffer);
+    }
+}
 
 void LoadGame(BGSLoadGameBuffer *apLoadGameBuffer) {
     if (apLoadGameBuffer) {

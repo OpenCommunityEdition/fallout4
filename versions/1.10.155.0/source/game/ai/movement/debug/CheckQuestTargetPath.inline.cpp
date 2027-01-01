@@ -10,6 +10,7 @@ class __declspec(dllexport) BSNavmeshInfo;
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstevent.h"
+#include "bscore/bstsingleton.h"
 #include "bshavok/bhkconvert.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bspointerhandlemanager.h"
@@ -39,8 +40,14 @@ template BSTSmartPointer<PathingDoor, BSTSmartPointerIntrusiveRefCount> EmitCopy
 template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Add<PathingDoor *>(PathingDoor *);
 template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ConstructItems<PathingDoor *>(unsigned int, unsigned int, PathingDoor *);
 template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::BSTArray();
+#ifndef BETAVERSION
+template BSTSingletonImplicit<CheckQuestTargetPath>::BSTSingletonImplicit();
+#endif
 template BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::~BSTArray();
 template BSTEventSink<TESActivateEvent>::~BSTEventSink();
+#ifndef BETAVERSION
+template BSTSingletonImplicit<CheckQuestTargetPath>::~BSTSingletonImplicit();
+#endif
 template BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount> & BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::operator[](unsigned int);
 template unsigned int BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<BSTSmartPointer<PathingDoor, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::Clear(bool);

@@ -56,8 +56,6 @@
 "?etMemContextS@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "4": {
-"??0BSFixedString@f4m_14067f750@@QEAA@PEBD@Z": "??0BSFixedString@@QEAA@PEBD@Z",
-"??0Object_14067f750@f4m_14067f750@@QEAA@EIEEPEBD@Z": "??0ArgsType@DBTraits@TRI@BSFaceGenDB@@QEAA@_NI00PEBD@Z",
 "??1BSFaceGenModelMeshData@f4m_14067f080@@QEAA@XZ": "??1BSFaceGenModelMeshData@@QEAA@XZ",
 "?BSFaceGenModelExtraData_ms_RTTI@f4m_142a53a90@@3PAEA": "?ms_RTTI@BSFaceGenModelExtraData@@2VNiRTTI@@B",
 "?BSFaceGenModelExtraData_sTag@f4m_142a53ab0@@3_KA": "?sTag@BSFaceGenModelExtraData@@2VBSFixedString@@A",

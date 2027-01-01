@@ -1,5 +1,8 @@
 // The inline functions and templates of headers that the original's compiler wrote out for CombatBehaviorFlight.cpp, because its code used them.
 // Once the code there uses them itself, their lines can go.
+class __declspec(dllexport) CombatBehaviorFlyingAttack;
+class __declspec(dllexport) CombatBehaviorLand;
+class __declspec(dllexport) CombatBehaviorLandNearby;
 class __declspec(dllexport) CombatBehaviorRepeat;
 class __declspec(dllexport) WeightedRandomChildSelector;
 
@@ -98,6 +101,13 @@ template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNodeT<unsig
 template CombatBehaviorTree::TreeBuilder CombatBehaviorTree::AddValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>>>(char const *, CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>> const &, CombatBehaviorTreeNode *);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorDiveBomb>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFlyingAttack>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorGroundAttack>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorHover>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorLand>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorLand, float>(float const &);
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorLandNearby>();
+template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorLandNearby, float>(float const &);
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorOrbit>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorOrbitDistant>();
 template CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorPerchAttack>();
@@ -130,6 +140,10 @@ template CombatBehaviorTreeNode * CombatBehaviorTree::CreateObject<CombatBehavio
 template void CombatBehaviorStack::Deallocate<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorDiveBomb>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorFlyingAttack>();
+template void CombatBehaviorStack::Deallocate<CombatBehaviorGroundAttack>();
+template void CombatBehaviorStack::Deallocate<CombatBehaviorHover>();
+template void CombatBehaviorStack::Deallocate<CombatBehaviorLand>();
+template void CombatBehaviorStack::Deallocate<CombatBehaviorLandNearby>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorOrbit>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorOrbitDistant>();
 template void CombatBehaviorStack::Deallocate<CombatBehaviorPerchAttack>();
@@ -191,6 +205,9 @@ template CombatBehaviorFallbackSelector<WeightedRandomChildSelector>::CombatBeha
 template CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>::CombatBehaviorFunc2(bool (*const)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker const &, CombatBehaviorTree::CombatBehaviorTarget const &);
 template CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>::CombatBehaviorMemberFunc(FLY_STATE (ActorState::*)() const);
 template CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>::CombatBehaviorMemberFunc(bool (ActorState::*)() const);
+template CombatBehaviorTrackedFlightAction<CombatBehaviorGroundAttack>::CombatBehaviorTrackedFlightAction();
+template CombatBehaviorTrackedFlightAction<CombatBehaviorHover>::CombatBehaviorTrackedFlightAction();
+template CombatBehaviorTrackedFlightAction<CombatBehaviorLand>::CombatBehaviorTrackedFlightAction();
 template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>::CombatBehaviorTreeConditionalNode(CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>> const &, bool);
 template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>>::CombatBehaviorTreeConditionalNode(CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>> const &, bool);
 template CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>::CombatBehaviorTreeNodeCondition(CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>> const &);
@@ -229,6 +246,9 @@ template AutoRegisterFactory<BSTDerivedCreator<DiveBombPathController, CombatObj
 template BSTArray<Actor *, BSTSmallArrayHeapAllocator<1024>>::~BSTArray();
 template BSTArray<BSPathingGoal, BSScrapArrayAllocator>::~BSTArray();
 template BSTDerivedCreator<DiveBombPathController, CombatObjectBase>::~BSTDerivedCreator();
+template CombatBehaviorTrackedFlightAction<CombatBehaviorGroundAttack>::~CombatBehaviorTrackedFlightAction();
+template CombatBehaviorTrackedFlightAction<CombatBehaviorHover>::~CombatBehaviorTrackedFlightAction();
+template CombatBehaviorTrackedFlightAction<CombatBehaviorLand>::~CombatBehaviorTrackedFlightAction();
 template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>::~CombatBehaviorTreeConditionalNode();
 template CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>>::~CombatBehaviorTreeConditionalNode();
 template CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>::~CombatBehaviorTreeNodeCondition();
@@ -289,9 +309,15 @@ template void CombatBehaviorFallbackSelector<WeightedRandomChildSelector>::Enter
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorFunc2<bool (*)(Actor *, Actor *), CombatBehaviorTree::CombatBehaviorAttacker, CombatBehaviorTree::CombatBehaviorTarget>, OpNot>>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeCondition<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<Actor, FLY_STATE (ActorState::*)() const>, FLY_STATE, OpEquals>>>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorLand, float>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby, float>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject1<CombatBehaviorRepeat, CombatBehaviorRepeat::FLAGS>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorDiveBomb>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorFlyingAttack>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorHover>::Enter(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObject<CombatBehaviorLand>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorOrbit>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorOrbitDistant>::Enter(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObject<CombatBehaviorPerchAttack>::Enter(CombatBehaviorThread *) const;
@@ -299,6 +325,10 @@ template void CombatBehaviorTreeNodeObject<CombatBehaviorTakeoff>::Enter(CombatB
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::Exit(CombatBehaviorThread *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorOrbit>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorOrbitDistant>::Exit(CombatBehaviorThread *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::Exit(CombatBehaviorThread *) const;
@@ -337,8 +367,16 @@ template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorE
 template unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression<CombatBehaviorMemberFunc<Actor, bool (ActorState::*)() const>>>::GetValue() const;
 template void CombatBehaviorFallbackSelector<WeightedRandomChildSelector>::LoadGame(BGSLoadFormBuffer *);
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
+template unsigned int CombatBehaviorTrackedFlightAction<CombatBehaviorGroundAttack>::QActiveCount();
+template unsigned int CombatBehaviorTrackedFlightAction<CombatBehaviorHover>::QActiveCount();
+template unsigned int CombatBehaviorTrackedFlightAction<CombatBehaviorLand>::QActiveCount();
 template void NiPointer<CombatTargetSelectorFixed>::Release(CombatTargetSelectorFixed *);
 template void CombatBehaviorFallbackSelector<WeightedRandomChildSelector>::SaveGame(BGSSaveFormBuffer *) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<WeightedRandomChildSelector>>::SaveGame(CombatBehaviorThread *, BGSSaveFormBuffer *) const;
@@ -381,19 +419,4 @@ template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::Disp
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
 template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorTakeoff>::DisplayDebugText(CombatBehaviorThread const *, CombatDebugText const &) const;
-template void CombatBehaviorTreeNodeObject1<CombatBehaviorLand, float>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject1<CombatBehaviorLandNearby, float>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject<CombatBehaviorFlyingAttack>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject<CombatBehaviorGroundAttack>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject<CombatBehaviorHover>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObject<CombatBehaviorLand>::Enter(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::Exit(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::Exit(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::Exit(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::Exit(CombatBehaviorThread *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorHover>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLand>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
-template void CombatBehaviorTreeNodeObjectBase<CombatBehaviorLandNearby>::LoadGame(CombatBehaviorThread *, BGSLoadFormBuffer *) const;
 #endif

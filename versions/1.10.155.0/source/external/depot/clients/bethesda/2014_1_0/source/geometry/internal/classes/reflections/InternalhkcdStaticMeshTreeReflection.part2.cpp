@@ -123,20 +123,6 @@ void cleanupLoadedObjecthkcdStaticMeshTreeDefaultDataRun_f() {
 }
 }   // namespace f4m_141dee4b0
 
-// @f4 0x141dee4b0
-// hkcdStaticMeshTreeBase::Section::Section   hkcdstaticmeshtree.h:143
-namespace f4m_141dee4c0 {
-struct Obj_141dee4c0
-{
-    void* hkcdStaticMeshTreeBase_Section_ctor();
-};
-
-void* Obj_141dee4c0::hkcdStaticMeshTreeBase_Section_ctor()
-{
-    return this;
-}
-}   // namespace f4m_141dee4c0
-
 // @f4 0x141dee4c0
 // hkcdStaticMeshTreeBase::Section::operator new   hkcdstaticmeshtree.h:127
 namespace f4m_141dee4d0 {

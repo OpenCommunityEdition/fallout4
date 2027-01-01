@@ -8094,27 +8094,6 @@ extern "C" bool CreationClub_DownloadedTextureData_IsTextureNameMatch(void* self
 }
 }   // namespace f4m_140b5d6c0
 
-// @f4 0x140b5dc80
-// Scaleform::GFx::Value::SetNull   gfx_player.h:945
-namespace f4m_140b5dc90 {
-uint64_t Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
-
-void GFx_Value_SetNull(uint64_t arg1)
-{
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x8);
-    if (!((static_cast<uint8_t>((value1 >> 6)) & 1) == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg1);
-        Value_ObjectInterface_ObjectRelease(value3, arg1, value2);
-        *reinterpret_cast<uint64_t*>(arg1) = 0;
-        *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 1;
-        return;
-    }
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 1;
-    return;
-}
-}   // namespace f4m_140b5dc90
-
 // @f4 0x142a858b0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a858c0 {

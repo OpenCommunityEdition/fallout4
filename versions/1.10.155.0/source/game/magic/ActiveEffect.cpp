@@ -1,13 +1,18 @@
 #include "bscore/bscoretypes.h"
+#include "bscore/bsscraparray.h"
 #include "bscore/bsstring.h"
+#include "bscore/bstarray.h"
+#include "bssystem/bstsmartpointer.h"
 #include "game/magic/activeeffect.h"
 #include "game/magic/activeeffect.local.h"
 #include "game/magic/magictarget.h"
 #include "game/magic/referenceeffect.h"
+#include "game/magic/referenceeffectcontrollers.h"
 #include "game/misc/bgscreatedobjectmanager.h"
 #include "game/savegame/bgssaveloadgame.h"
 #include "game/savegame/buffers/bgsloadformbuffer.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
+#include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/fileio/tesdatahandler.h"
 #include "shared/formcomponents/tesform.h"
 #include "shared/magic/alchemyitem.h"
@@ -20,6 +25,17 @@
 #include "shared/tesforms/world/tesobjectrefr.h"
 
 extern BGSSaveLoadGame *pSaveLoadGame;
+
+namespace {
+
+BSContainer::ForEachResult CollectUsedUniqueIDsFunctor::operator()(const BSTSmartPointer<ActiveEffect,
+                                                                 BSTSmartPointerIntrusiveRefCount> &arspEffect) {
+    if (arspEffect && arspEffect->QUniqueID() != 0)
+        kUsedIDs.Add(arspEffect->QUniqueID());
+    return BSContainer::Continue;
+}
+
+}  // namespace
 
 void ActiveEffect::ClearTarget() {
     if (!TESDataHandler::QInstance().GetClearingData()) {
@@ -96,6 +112,10 @@ bool ActiveEffect::CheckCustomSkillUseConditions() const {
 
 float ActiveEffect::GetCustomSkillUseMagnitudeMultiplier(float afValue) const {
     return 1.0f;
+}
+
+void ActiveEffect::SetExplosionLocation(const NiPoint3 &arExplosionLocation) {
+    HitEffectController.SetWindPoint(arExplosionLocation);
 }
 
 bool ActiveEffect::IsCausingHealthDamage() {

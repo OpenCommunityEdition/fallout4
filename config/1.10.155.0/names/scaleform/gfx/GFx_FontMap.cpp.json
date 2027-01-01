@@ -21,8 +21,6 @@
 "Scaleform_Memory_pGlobalHeap": "?pGlobalHeap@Memory@Scaleform@@2PEAVMemoryHeap@2@EA"
 },
 "4": {
-"??0MapEntry@FontMap@GFx@Scaleform@f4m_1422e49c0@@QEAA@AEBVString@34@W4MapFontFlags@1234@M@Z": "??0MapEntry@FontMap@GFx@Scaleform@@QEAA@AEBVString@3@W4MapFontFlags@123@M@Z",
-"??0String@Scaleform@f4m_1422e49c0@@QEAA@AEBV012@@Z": "??0String@Scaleform@@QEAA@AEBV01@@Z",
 "?DAT_142eb8ff8@f4m_1422e4b30@@3PAEA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142eb8ff8@f4m_1422e4ce0@@3PEAXEA": "??_7State@GFx@Scaleform@@6B@",
 "?DAT_142ee80f0@f4m_1422e4b30@@3PAEA": "??_7FontMap@GFx@Scaleform@@6B@",

@@ -11,6 +11,10 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
 #include "shared/misc/xgamesetting.h"
+#ifdef BETAVERSION
+#include "bsmain/bsgeometryconstructor.h"
+#include "gamebryo/corelibs/nimain/nicolor.h"
+#endif
 
 static unsigned int uiShapeTypeCounter = 0;
 extern SettingT<GameSettingCollection> fCombatPathingFloatHeightOffset;
@@ -23,6 +27,10 @@ namespace CombatMathUtilities { float CalculateDistanceSquared(const Cone &, con
 namespace CombatMathUtilities { float CalculateDistanceSquared(const AABB &, const NiPoint3 &); }
 namespace CombatMathUtilities { float CalculateDistanceSquared(const Box &, const NiPoint3 &); }
 namespace CombatMathUtilities { float CalculateDistanceSquared(const AABB &, const AABB &); }
+
+#ifdef BETAVERSION
+namespace CombatMathUtilities { extern ShapeData *pShapeDataArray; }
+#endif
 
 namespace CombatMathUtilities {
 
@@ -294,5 +302,12 @@ void Load(BGSLoadGameBuffer *apLoadGameBuffer, Shape &arShape) {
         arShape.SetType(255);
     }
 }
+
+#ifdef BETAVERSION
+void CreateDebugGeometry(BSGeometryConstructor &arConstructor, const Shape &arShape, const NiColorA &arColor, bool abWireFrame) {
+    if (arShape.QType() < 255)
+        pShapeDataArray[arShape.QType()].pCreateDebugGeometryFunction(arConstructor, arShape, arColor, abWireFrame);
+}
+#endif
 
 }  // namespace CombatMathUtilities

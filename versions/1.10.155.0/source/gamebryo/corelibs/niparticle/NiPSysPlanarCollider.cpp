@@ -23,6 +23,15 @@ NiObject *Create() {
 
 }  // namespace CreateNS_NiPSysPlanarCollider
 
+void NiPSysPlanarCollider::LoadBinary(NiStream &kStream) {
+    NiPSysCollider::LoadBinary(kStream);
+    kStream.ReadLinkID();
+    NiStreamLoadBinary(kStream, m_fWidth);
+    NiStreamLoadBinary(kStream, m_fHeight);
+    m_kXAxis.LoadBinary(kStream);
+    m_kYAxis.LoadBinary(kStream);
+}
+
 void NiPSysPlanarCollider::LinkObject(NiStream &kStream) {
     NiPSysCollider::LinkObject(kStream);
     m_pkColliderObj = static_cast<NiAVObject *>(kStream.GetObjectFromLinkID());

@@ -129,6 +129,13 @@ bool ReferenceEffectController::GetAllowNo3D() const {
     return false;
 }
 
+#ifdef BETAVERSION
+void ReferenceEffectController::GetTypeName(BSFixedString &arOut) {
+    static BSFixedString myName("ReferenceEffectController(base class)");
+    arOut = myName;
+}
+#endif
+
 bool OwnedCameraEffectController::EffectAttachesToCamera() const {
     return true;
 }
@@ -140,6 +147,13 @@ bool OwnedCameraEffectController::EffectRotatesWithCamera() const {
 bool OwnedCameraEffectController::GetClearWhenCellIsUnloaded() const {
     return true;
 }
+
+#ifdef BETAVERSION
+void OwnedCameraEffectController::GetTypeName(BSFixedString &arOut) {
+    static BSFixedString myName("OwnedCameraEffectController");
+    arOut = myName;
+}
+#endif
 
 NiAVObject *OwnedController::GetAttachRoot() const {
     if (!spAttachRootOverride) {
@@ -166,6 +180,13 @@ bool OwnedController::EffectShouldFaceTarget() const {
 bool OwnedController::GetManagerHandlesSaveLoad() const {
     return true;
 }
+
+#ifdef BETAVERSION
+void OwnedController::GetTypeName(BSFixedString &arOut) {
+    static BSFixedString myName("OwnedController");
+    arOut = myName;
+}
+#endif
 
 ActiveEffectReferenceEffectController::~ActiveEffectReferenceEffectController() {}
 
@@ -204,6 +225,15 @@ void ActiveEffectReferenceEffectController::LoadGame(BGSLoadGameBuffer *apLoadGa
 bool ActiveEffectReferenceEffectController::GetManagerHandlesSaveLoad() const {
     return false;
 }
+
+#ifdef BETAVERSION
+void ActiveEffectReferenceEffectController::GetTypeName(BSFixedString &arOut) {
+    static BSFixedString myName("ActiveEffectReferenceEffectController");
+    arOut = myName;
+}
+#endif
+
+WeaponEnchantmentController::~WeaponEnchantmentController() {}
 
 bool WeaponEnchantmentController::GetDoParticles() const {
     return true;
@@ -249,6 +279,13 @@ bool WeaponEnchantmentController::GetIsRootActor() const {
     return false;
 }
 
+#ifdef BETAVERSION
+void WeaponEnchantmentController::GetTypeName(BSFixedString &arOut) {
+    static BSFixedString myName("WeaponEnchantmentController");
+    arOut = myName;
+}
+#endif
+
 BGSArtObject *SkyEffectController::GetHitEffectArt() const {
     return Sky::GetCurrentEffectArt();
 }
@@ -282,3 +319,10 @@ bool SkyEffectController::EffectAttachesToCamera() const {
 NiAVObject *SkyEffectController::GetAttachRoot() const {
     return Main::WeatherRootNode();
 }
+
+#ifdef BETAVERSION
+void SkyEffectController::GetTypeName(BSFixedString &arOut) {
+    static BSFixedString myName("SkyEffectController");
+    arOut = myName;
+}
+#endif

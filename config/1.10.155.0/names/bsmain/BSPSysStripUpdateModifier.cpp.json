@@ -14,7 +14,6 @@
 "?BSPSysStripUpdateModifier_ms_RTTI@f4m_142af5980@@3UTypeRegistration@1@A": "?ms_RTTI@BSPSysStripUpdateModifier@@2VNiRTTI@@B",
 "?BSStripPSysData_GetPointLastUpdateTime@f4m_141cfd8b0@@YAMPEAUStripParticleData@1@G@Z": "?GetPointLastUpdateTime@BSStripPSysData@@QEBAMG@Z",
 "?BSStripPSysData_UpdatePoints@f4m_141cfd8b0@@YAXPEAUStripParticleData@1@GMPEAX1@Z": "?UpdatePoints@BSStripPSysData@@QEAAXGMPEAVNiPoint3@@PEAVNiColorA@@@Z",
-"?CreateGuardedProperty_141cfd590@f4m_141cfd590@@YAPEAXPEAX0@Z": "?CreateClone@BSPSysStripUpdateModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z",
 "?Create_BSPSysStripUpdateModifier_141cfd780@f4m_141cfd780@@YAPEAXXZ": "?CreateObject@BSPSysStripUpdateModifier@@SAPEAVNiObject@@XZ",
 "?NiPSysModifier_ms_RTTI@f4m_142af5980@@3UTypeInfo@1@A": "?ms_RTTI@NiPSysModifier@@2VNiRTTI@@B",
 "?NiRTTI_ctor@f4m_142af5980@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z": "??0NiRTTI@@QEAA@PEBDPEBV0@@Z",

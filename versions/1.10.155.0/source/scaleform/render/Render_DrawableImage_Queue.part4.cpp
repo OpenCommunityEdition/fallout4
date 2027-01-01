@@ -256,66 +256,6 @@ DICommandQueue::DICommandQueue(DrawableImageContext* dicontext) throw()
 }
 }   // namespace f4m_1423f47f0
 
-// @f4 0x1423f4940
-// Scaleform::Render::DICommandQueue::ExecuteCommand::ExecuteCommand   render_drawableimage_queue.h:341
-namespace f4m_1423f4950 {
-extern uint8_t DAT_142d274a0;
-extern uint8_t DAT_142f0f8f8;
-
-void Scaleform_Event_ctor(void* sub, uint32_t first, uint32_t second);
-
-struct SubObject_1423f4950 {
-    uint64_t unk00;     
-    uint64_t unk08;     
-};
-
-struct NativeObject_1423f4950 {
-    void* vtable;               
-    volatile uint32_t refCount;
-    uint32_t unk0c;             
-    void* arg;                  
-    SubObject_1423f4950 sub;    
-};
-
-NativeObject_1423f4950* DICommandQueue_ExecuteCommand_ctor(NativeObject_1423f4950* self, void* arg)
-{
-    self->arg = arg;
-    self->vtable = &DAT_142d274a0;
-    self->refCount = 1;
-    self->vtable = &DAT_142f0f8f8;
-    Scaleform_Event_ctor(&self->sub, 0, 0);
-    return self;
-}
-}   // namespace f4m_1423f4950
-
-// @f4 0x1423f4ac0
-// Scaleform::Render::DICommandQueue::ExecuteCommand::~ExecuteCommand
-namespace f4m_1423f4ad0 {
-// DICommandQueue_ExecuteCommand_dtor: runs Scaleform_Event_dtor on its part at +0x18, then Scaleform_RefCountImplCore_dtor on itself.
-// src: reasoned (name unknown)
-struct Inner_1423f4ad0 {
-    uint64_t unk00;  // 00
-
-    void Scaleform_Event_dtor();
-};
-
-struct Object_1423f4ad0 {
-    uint64_t unk00;  // 00
-    uint64_t unk08;  // 08
-    uint64_t unk10;  // 10
-    Inner_1423f4ad0 part;  // 18
-
-    void Scaleform_RefCountImplCore_dtor();
-    void DICommandQueue_ExecuteCommand_dtor();
-};
-
-void Object_1423f4ad0::DICommandQueue_ExecuteCommand_dtor()
-{
-    part.Scaleform_Event_dtor();
-    Scaleform_RefCountImplCore_dtor();
-}
-}   // namespace f4m_1423f4ad0
-
 // @f4 0x1423f4b60
 // Scaleform::Render::DICommandQueue::`scalar deleting destructor'
 namespace f4m_1423f4b70 {
@@ -348,51 +288,6 @@ void* Render_DICommandQueue_scalar_deleting_destructor(void* apThis, unsigned in
 	return apThis;
 }
 }   // namespace f4m_1423f4b70
-
-// @f4 0x1423f4ba0
-// Scaleform::Render::DICommandQueue::ExecuteCommand::`scalar deleting destructor'
-namespace f4m_1423f4bb0 {
-// Saves and restores state around the target object's deferred operations.
-// The two helpers are the game's own routines at their bound addresses.
-extern "C" void Scaleform_Event_dtor(void* field, int flag);
-extern "C" void Scaleform_RefCountImplCore_dtor(void* object);
-
-// A listener with a notification virtual at vtable slot 12 (src: RTTI/vtable).
-class GlobalListener {
-public:
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Slot5() = 0;
-    virtual void Slot6() = 0;
-    virtual void Slot7() = 0;
-    virtual void Slot8() = 0;
-    virtual void Slot9() = 0;
-    virtual void Slot10() = 0;
-    virtual void Slot11() = 0;
-    virtual void Notify(void* object) = 0;
-};
-
-extern "C" GlobalListener* Scaleform_Memory_pGlobalHeap;
-
-// The target object: a small state block whose flag word sits at offset 0x18.
-struct Target {
-    char unk00[0x18];  // 0x00
-    int  flag;         // 0x18
-};
-
-Target* DICommandQueue_ExecuteCommand_scalar_deleting_destructor(Target* object, int flag)
-{
-    Scaleform_Event_dtor(&object->flag, flag);
-    Scaleform_RefCountImplCore_dtor(object);
-    if (flag & 1) {
-        Scaleform_Memory_pGlobalHeap->Notify(object);
-    }
-    return object;
-}
-}   // namespace f4m_1423f4bb0
 
 // @f4 0x1423f4c70
 // Scaleform::Render::DICommandQueue::DiscardCommands   render_drawableimage_queue.cpp:455

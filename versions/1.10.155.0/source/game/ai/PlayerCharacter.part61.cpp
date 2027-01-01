@@ -26419,62 +26419,6 @@ int WornOffChemNotifier::operator()(MagicItem* apItem, bool* apOut) const
 }
 }   // namespace f4m_140ec8770
 
-// @f4 0x140ec8880
-// <lambda_cbfdd822774f01782a20e5817603190a>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140ec8890 {
-// Object whose first word keys the handle it owns.
-struct HandleOwner
-{
-    uint32_t key;   // +0x00
-};
-
-// Opaque entry of the global handle store.
-struct HandleEntry;
-
-// The store keeps its entry table 0x200 bytes into the global object.
-extern HandleEntry* DAT_1438ccfd8;
-
-void BSResource_Streamer_RescheduleEntry_2(void* table, void* entry, uint32_t key);
-
-// Drops the handle held through the pointer to pointer when it is set.
-bool lambda_cbfdd822_op_call(HandleOwner* owner, void** handle)
-{
-    void* entry = *handle;
-    if (entry)
-    {
-        BSResource_Streamer_RescheduleEntry_2((char*)DAT_1438ccfd8 + 0x200, entry, owner->key);
-    }
-    return false;
-}
-}   // namespace f4m_140ec8890
-
-// @f4 0x140ec8b10
-// <lambda_a65e0e57775a71afb036d1bcafe097c7>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140ec8b20 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_a65e0e57_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140ec8b20
-
-// @f4 0x140ec8b30
-// <lambda_a65e0e57775a71afb036d1bcafe097c7>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140ec8b40 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* apManager, void* apArg);
-
-bool lambda_a65e0e57(void* apArg)
-{
-	BSResource_EntryDB_Force(DAT_1438ccfd8, apArg);
-	return true;
-}
-}   // namespace f4m_140ec8b40
-
 // @f4 0x140ec8f50
 // <lambda_12f48140264077f02ff866c37512314f>::operator()   aiprocess.h:1458
 namespace f4m_140ec8f60 {
@@ -27263,24 +27207,6 @@ bool BSTArray<uint32_t, BSTSmallArrayHeapAllocator<16> >::CopyTo<uint32_t, BSTSm
 }
 }   // namespace f4m_140ecbb40
 
-// @f4 0x140ecbca0
-// BSTHashMapBase<BSTHashMapTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTDefaultScatterTable<BSPointerHandle<T   bsthashmap.inl:35
-namespace f4m_140ecbcb0 {
-extern "C" void BSTScatterTableKernel_NoOpFunctor_2();
-extern "C" void BSTScatterTableBase_KillTable(void* self, void* fn, bool flag);
-extern "C" void BSTScatterTableBase_ForEachImpl_3(void* self, void* ptr);
-
-extern "C" void BSTHashMapBase_CopyTo(void* self, void* other)
-{
-    if (self == other) {
-        return;
-    }
-    BSTScatterTableBase_KillTable(reinterpret_cast<uint8_t*>(other) + 8, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_2), true);
-    void* tmp = other;
-    BSTScatterTableBase_ForEachImpl_3(reinterpret_cast<uint8_t*>(self) + 8, &tmp);
-}
-}   // namespace f4m_140ecbcb0
-
 // @f4 0x140ecd7a0
 // Find<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,<lambda_7864a3a78b7564ed4b5c1c2048ad3876>,BSTArrayHeapAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<2   bstarrayalg.h:197
 namespace f4m_140ecd7b0 {
@@ -27886,38 +27812,6 @@ int BSTArray_ForEach_6(ElementList* list, void* context)
     return result;
 }
 }   // namespace f4m_140ece280
-
-// @f4 0x140ece2e0
-// BSTArray<BGSEquipSlot *,BSTArrayHeapAllocator>::ForEach<<lambda_a34b04ad3165ded14dc2a6a7aba9e117> >   bstarray.h:712
-namespace f4m_140ece2f0 {
-// Each element is tested against two values carried by the caller's context.
-int BGSEquipSlot_ForEachBaseSlot(void* element, void* first, void* second);
-
-struct MatchContext {
-    void* first;
-    void* second;
-};
-
-struct PointerList {
-    void** entries;
-    uint64_t allocator;
-    uint32_t count;
-
-    void** begin() const { return count == 0 ? 0 : entries; }
-    void** end() const { return count == 0 ? 0 : entries + count; }
-};
-
-// Returns the failing test result, or 1 when every entry passed.
-int BSTArray_ForEach_7(PointerList* list, MatchContext* context) {
-    int result = 1;
-    for (void* element : *list) {
-        result = BGSEquipSlot_ForEachBaseSlot(element, context->first, context->second);
-        if (result != 1)
-            break;
-    }
-    return result;
-}
-}   // namespace f4m_140ece2f0
 
 // @f4 0x140ece360
 // BSTArray<EquippedItem,BSScrapArrayAllocator>::ForEach<<lambda_a9a889ce7eb889ac65e5fa8e614b21d9> >   bstarray.h:700
@@ -28576,50 +28470,6 @@ finish:
   return 1;
 }
 }   // namespace f4m_140ecee30
-
-// @f4 0x140eceed0
-// BGSEquipSlot::ForEachBaseSlot<<lambda_8d8ba3eb15dea204872bbba10ff01053>,<lambda_0a768029a087e1784105f1348650b3bc> >   bgsequipslot.h:126
-namespace f4m_140eceee0 {
-struct ItemList;
-struct Key;
-
-// The engine array as the shared header lays it out: allocator (data, capacity), then the count.
-struct ItemArray {
-    BSTArrayHeapAllocator allocator;
-    BSTArrayBase base;
-
-    ItemList** begin() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data); }
-    ItemList** end() const { return base.size == 0 ? 0 : static_cast<ItemList**>(allocator.data) + base.size; }
-};
-
-struct ItemList {
-    void* field_00[4];
-    ItemArray entries;
-    uint32_t flags;
-    uint32_t field_3c;
-    Key* key;
-
-    bool IsNotFlagged() const { return ((~(flags >> 1)) & 1) != 0; }
-};
-
-// Checks each child recursively until one returns something other than 1.
-uint32_t BGSEquipSlot_ForEachBaseSlot(ItemList* list, void* arg, Key** keyRef)
-{
-    if (list->entries.base.size != 0) {
-        if (list->IsNotFlagged()) {
-            uint32_t result = 1;
-            for (ItemList* item : list->entries) {
-                result = BGSEquipSlot_ForEachBaseSlot(item, arg, keyRef);
-                if (result != 1)
-                    break;
-            }
-            return result;
-        }
-        return 1;
-    }
-    return list->key != *reinterpret_cast<Key**>(*keyRef);
-}
-}   // namespace f4m_140eceee0
 
 // @f4 0x140ecf350
 // CombatManager::ForEachCombatGroupTargetingActor<`anonymous namespace'::CombatingAGuardFunctor>   combatmanager.h:183
@@ -31149,67 +30999,6 @@ bool Owner_140ed15f0::AnimationSystemUtils_GetEventSourcePointerFromGraph_4(void
 }
 }   // namespace f4m_140ed15f0
 
-// @f4 0x140ed1670
-// AnimationSystemUtils::GetEventSourcePointersFromGraph<BSMovementDataChangedEvent>   animationsystemmanagerutils.h:92
-namespace f4m_140ed1680 {
-struct Result
-{
-    void* unknown000;
-    bool unknown008;
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph_3(void* object, Result* result);
-
-bool AnimationSystemUtils_GetEventSourcePointersFromGraph(void* const& holder, void* value)
-{
-    void* object = holder;
-    if (object != NULL)
-    {
-        Result result;
-        result.unknown000 = value;
-        Result* resultPtr = &result;
-        result.unknown008 = false;
-        BSAnimationGraphManager_ForEachAnimationGraph_3(object, resultPtr);
-        return result.unknown008;
-    }
-    return false;
-}
-}   // namespace f4m_140ed1680
-
-// @f4 0x140ed16b0
-// AnimationSystemUtils::GetEventSourcePointersFromGraph<BSTransformDeltaEvent>   animationsystemmanagerutils.h:92
-namespace f4m_140ed16c0 {
-struct Inner_140ed16c0;
-
-struct Query_140ed16c0
-{
-    void* argument;     // 0x00
-    bool result;        // 0x08
-};
-
-struct Outer_140ed16c0
-{
-    bool AnimationSystemUtils_GetEventSourcePointersFromGraph_2(void* argument);
-
-    Inner_140ed16c0* inner;     // 0x00
-};
-
-void BSAnimationGraphManager_ForEachAnimationGraph_4(Inner_140ed16c0* inner, Query_140ed16c0* query);
-
-bool Outer_140ed16c0::AnimationSystemUtils_GetEventSourcePointersFromGraph_2(void* argument)
-{
-    if (inner)
-    {
-        Query_140ed16c0 query;
-        query.argument = argument;
-        query.result = false;
-        BSAnimationGraphManager_ForEachAnimationGraph_4(inner, &query);
-        return query.result;
-    }
-    return false;
-}
-}   // namespace f4m_140ed16c0
-
 // @f4 0x140ed3390
 // IsInArray<BSTTuple<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,float>,<lambda_7864a3a78b7564ed4b5c1c2048ad3876>,BSTArrayHeapAllocator,BSPointerHandle<TESObjectREFR,BSUntypedPointerHan   bstarrayalg.h:305
 namespace f4m_140ed33a0 {
@@ -31261,231 +31050,6 @@ void MemoryLevelManager_OnMemoryFree(Object* self, void* unused)
     MemoryLevelManager_EndMemoryFree(self, &status);
 }
 }   // namespace f4m_140ed3db0
-
-// @f4 0x140ed47b0
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStor   bstscattertable.h:438
-namespace f4m_140ed47c0 {
-struct RefCounted_140ed47c0 {
-    volatile long refCount;
-};
-
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
-void VatsEffectTarget_dtor(RefCounted_140ed47c0* obj);
-}
-
-struct SmartPtr_140ed47c0 {
-    RefCounted_140ed47c0* ptr;
-
-    __forceinline SmartPtr_140ed47c0& operator=(const SmartPtr_140ed47c0& other) {
-        RefCounted_140ed47c0* old = ptr;
-        RefCounted_140ed47c0* p = other.ptr;
-        if (p != old) {
-            if (p) {
-                _InterlockedIncrement(&p->refCount);
-            }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                VatsEffectTarget_dtor(old);
-                if (DAT_1438cce00 != 2) {
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                }
-                DAT_1438cc980.Deallocate(old, false);
-            }
-        }
-        return *this;
-    }
-
-    SmartPtr_140ed47c0(const SmartPtr_140ed47c0& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
-        }
-    }
-};
-
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry {
-    uint32_t key;
-    SmartPtr_140ed47c0 value;
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* next;
-
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry(const uint32_t& newKey, const SmartPtr_140ed47c0& newValue, BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
-};
-
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntryKernel;
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntryKernel {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* sentinel;
-
-    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* entries);
-
-    // src: reasoned name (insert key / smart-pointer entry into scatter table without growing)
-    bool InsertEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* entries, uint32_t hash, const uint32_t* key, const SmartPtr_140ed47c0* value);
-};
-
-bool BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntryKernel::InsertEntry(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* entries, uint32_t hash, const uint32_t* key, const SmartPtr_140ed47c0* value) {
-    bool result = false;
-    if (entries) {
-        BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    cur->value = *value;
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* freeEntry = GetNewEntry(entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry), entry, sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry));
-                        home->next = freeEntry;
-                        new (entry) BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerVatsEffectTargetBSTSmartPointerIntrusiveRefCountEntry(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140ed47c0
-
-// @f4 0x140ed4990
-// BSTScatterTableKernel<BSTScatterTableTraits<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >,BSTSmartPointer<VatsEffectTarget,BSTSmartPointerIntrusiveRefCount>,BSTScatterTableDefaultKVStor   bstscattertable.h:438
-namespace f4m_140ed49a0 {
-struct RefCounted_140ed49a0 {
-    volatile long refCount;
-};
-
-extern "C" {
-extern uint32_t DAT_1438cce00;
-extern MemoryManager DAT_1438cc980;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
-void VatsEffectTarget_dtor(RefCounted_140ed49a0* obj);
-}
-
-struct SmartPtr_140ed49a0 {
-    RefCounted_140ed49a0* ptr;
-
-    __forceinline SmartPtr_140ed49a0& operator=(const SmartPtr_140ed49a0& other) {
-        RefCounted_140ed49a0* old = ptr;
-        RefCounted_140ed49a0* p = other.ptr;
-        if (p != old) {
-            if (p) {
-                _InterlockedIncrement(&p->refCount);
-            }
-            ptr = p;
-            if (old && _InterlockedDecrement(&old->refCount) == 0) {
-                VatsEffectTarget_dtor(old);
-                if (DAT_1438cce00 != 2) {
-                    MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-                }
-                DAT_1438cc980.Deallocate(old, false);
-            }
-        }
-        return *this;
-    }
-
-    SmartPtr_140ed49a0(const SmartPtr_140ed49a0& other) : ptr(other.ptr) {
-        if (other.ptr) {
-            _InterlockedIncrement(&other.ptr->refCount);
-        }
-    }
-};
-
-struct ScatterEntry_140ed49a0 {
-    uint32_t key;
-    SmartPtr_140ed49a0 value;
-    ScatterEntry_140ed49a0* next;
-
-    ScatterEntry_140ed49a0(const uint32_t& newKey, const SmartPtr_140ed49a0& newValue, ScatterEntry_140ed49a0* nextEntry)
-        : key(newKey), value(newValue), next(nextEntry) {}
-};
-
-struct ScatterTable_140ed49a0;
-extern ScatterEntry_140ed49a0* BSTScatterTableKernel_GetNewEntry_3(ScatterTable_140ed49a0* table, ScatterEntry_140ed49a0* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable_140ed49a0 {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry_140ed49a0* sentinel;
-
-    // src: reasoned name (insert key / smart-pointer entry into scatter table without growing)
-    bool InsertEntry(ScatterEntry_140ed49a0* entries, uint32_t hash, const uint32_t* key, const SmartPtr_140ed49a0* value);
-};
-
-bool ScatterTable_140ed49a0::InsertEntry(ScatterEntry_140ed49a0* entries, uint32_t hash, const uint32_t* key, const SmartPtr_140ed49a0* value) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry_140ed49a0* entry = &entries[hash & (capacity - 1)];
-        if (!entry->next) {
-            new (entry) ScatterEntry_140ed49a0(*key, *value, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry_140ed49a0* cur = entry;
-            do {
-                if (cur->key == *key) {
-                    cur->value = *value;
-                    result = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterEntry_140ed49a0* freeEntry = BSTScatterTableKernel_GetNewEntry_3(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, entry->key, 0);
-                    ScatterEntry_140ed49a0* home = &entries[existingHash & (capacity - 1)];
-                    if (entry == home) {
-                        new (freeEntry) ScatterEntry_140ed49a0(*key, *value, entry->next);
-                        entry->next = freeEntry;
-                    } else {
-                        while (home->next != entry) {
-                            home = home->next;
-                        }
-                        memcpy_s(freeEntry, sizeof(ScatterEntry_140ed49a0), entry, sizeof(ScatterEntry_140ed49a0));
-                        home->next = freeEntry;
-                        new (entry) ScatterEntry_140ed49a0(*key, *value, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace f4m_140ed49a0
 
 // @f4 0x140ed4f60
 // SortedInsert<TESObjectREFR *,<lambda_2a26719a3a9a1578481f7fae8dc7df56>,BSScrapArrayAllocator>   bstarrayalg.inl:336
@@ -34898,41 +34462,6 @@ void BSTInterpolatorNiPoint2EaseOutInterpolatorGetCurrentPositionFunctor::GetCur
 }
 }   // namespace f4m_140ee3020
 
-// @f4 0x140eed9c0
-// PlayerRegionState::QLastTestInBorderRegion   playerregionstate.h:60
-namespace f4m_140eed9d0 {
-struct UnkObject {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
-    uint8_t unk60;
-    uint8_t unk61;
-};
-
-unsigned int PlayerRegionState_QLastTestInBorderRegion(UnkObject* self) {
-    return self->unk61;
-}
-}   // namespace f4m_140eed9d0
-
-// @f4 0x140eeda00
-// OtherEventEnabledEvent::QOtherEventFlag   bsinputenablemanager.h:55
-namespace f4m_140eeda10 {
-// Reads the 32-bit value the pointer refers to.
-int32_t OtherEventEnabledEvent_QOtherEventFlag(const int32_t* value)
-{
-    return *value;
-}
-}   // namespace f4m_140eeda10
-
 // @f4 0x140eeda20
 // FixedStrings::QPlayerResponse   globalfunc.h:585
 namespace f4m_140eeda30 {
@@ -35182,19 +34711,6 @@ void InitIdentityMatrix_142aa9b80()
 }
 }   // namespace f4m_142aa9b80
 
-// @f4 0x142aa9c00
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
-namespace f4m_142aa9c10 {
-void destroy_MaxKeyValue_5();
-void atexit_f(void (*cleanup)());
-
-// Registers the static object's teardown with the engine atexit helper.
-void init_MaxKeyValue_5()
-{
-    atexit_f(destroy_MaxKeyValue_5);
-}
-}   // namespace f4m_142aa9c10
-
 // @f4 0x142aa9c10
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSResource:   bsresourcestreamer.h:162
 namespace f4m_142aa9c20 {
@@ -35331,18 +34847,6 @@ void SpellExpiredFeedback_init_RWLock()
 }
 }   // namespace f4m_142aa9e10
 
-// @f4 0x142aaad20
-// AnimationSpeedInformationConstants::`dynamic initializer for 'fMaxDirectionAngleDifferenceToDetermineAlignedSC''   animationspeedinformation.h:148
-namespace f4m_142aaad30 {
-extern float DEG_15_f;
-extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_f;
-
-void AnimationSpeedInformationConstants_init_fMaxDirectionAngleDifferenceToDetermineAlignedSC()
-{
-    fMaxDirectionAngleDifferenceToDetermineAlignedSC_f = DEG_15_f;
-}
-}   // namespace f4m_142aaad30
-
 // @f4 0x142aab9c0
 // PerkUtilities::`dynamic initializer for 'hGrenadeTrajectory''   playercharacter.cpp:16996
 namespace f4m_142aab9d0 {
@@ -35410,16 +34914,6 @@ void PerkUtilities_init_spGrenadeTrajectoryPreload()
     atexit_f(PerkUtilities_destroy_spGrenadeTrajectoryPreload);
 }
 }   // namespace f4m_142aabc70
-
-// @f4 0x142be02a0
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD
-namespace f4m_142be02b0 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_5()
-{
-}
-}   // namespace f4m_142be02b0
 
 // @f4 0x142be02b0
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVisibilityData,BSTSmartPointerIntrusiveRefCount>,BSRes

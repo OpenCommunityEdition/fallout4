@@ -241,47 +241,6 @@ Object_1421e3d50* DisplayObjectBase_IndirectTransformDataType_ctor(Object_1421e3
 }
 }   // namespace f4m_1421e3d50
 
-// @f4 0x1421e3d80
-// Scaleform::GFx::DisplayObjectBase::PerspectiveDataType::PerspectiveDataType   gfx_displayobject.h:191
-namespace f4m_1421e3d90 {
-struct Transform_1421e3d90
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    float unk10;
-    float unk14;
-    uint64_t unk18;
-    float f20;
-    uint32_t pad24;
-    uint32_t pad28;
-    uint32_t pad2c;
-    uint32_t pad30;
-    float f34;
-    uint32_t pad38;
-    uint32_t pad3c;
-    uint32_t pad40;
-    uint32_t pad44;
-    float f48;
-};
-
-double GFx_NumberUtil_NaN();
-
-Transform_1421e3d90* DisplayObjectBase_PerspectiveDataType_ctor(Transform_1421e3d90* transform)
-{
-    transform->unk00 = 0;
-    transform->unk08 = 0;
-    memset(&transform->f20, 0, 0x30);
-    transform->f20 = 1.0f;
-    transform->f34 = 1.0f;
-    transform->f48 = 1.0f;
-    float x = (float)GFx_NumberUtil_NaN();
-    transform->unk10 = x;
-    float y = (float)GFx_NumberUtil_NaN();
-    transform->unk14 = y;
-    return transform;
-}
-}   // namespace f4m_1421e3d90
-
 // @f4 0x1421e3e10
 // Scaleform::GFx::DisplayObject::ScrollRectInfo::ScrollRectInfo
 namespace f4m_1421e3e20 {

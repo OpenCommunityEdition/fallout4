@@ -198,44 +198,6 @@ void PipboyStatsData_DoClearData(PipboyStatsData* a)
 }
 }   // namespace f4m_140c40a40
 
-// @f4 0x140c40b30
-// PipboyStatsData::DoClearSink   pipboystatsdata.cpp:144
-namespace f4m_140c40b40 {
-class PlayerCharacter;
-
-// src: reasoned (the data object seen as one of its event-sink bases: null stays null)
-inline void* PipboyStatsSink(void* data, size_t offset) throw()
-{
-    return data ? static_cast<char*>(data) + offset : 0;
-}
-
-extern uint8_t* DAT_145a64378;            // an event source (its dispatcher at +0x10)
-extern PlayerCharacter* pPlayer;    // the player character (modding community: PlayerCharacter singleton)
-void BSTEventSource_UnregisterSink(void* dispatcher, void* sink);           // removes the sink
-void BSTEventSource_UnregisterSink_2(void* dispatcher, void* sink);           // removes the sink from the player's +0x60 dispatcher
-void TESObjectREFR_UnregisterInventoryEventSink(PlayerCharacter* player, void* sink);    // removes the sink from the player
-void PlayerActiveEffectChanged_UnregisterSink(void* sink);                             // removes the sink from its global source
-void ActorItemEquipped_UnregisterSink(void* sink);                             // removes the sink from its global source
-void BGSInventoryItemEvent_UnregisterSink(void* sink);                             // removes the sink from its global source
-
-// src: RTTI (slot 3 of PipboyStatsData's vtable); the function's name is not known. Unregisters the data's event
-// sinks (its bases at +0x98 to +0xC0) from their sources.
-void PipboyStatsData_DoClearSink(void* data)
-{
-    void* sinkB0 = PipboyStatsSink(data, 0xb0);
-    if (DAT_145a64378) {
-        BSTEventSource_UnregisterSink(DAT_145a64378 + 0x10, sinkB0);
-    }
-    if (pPlayer) {
-        BSTEventSource_UnregisterSink_2(reinterpret_cast<char*>(pPlayer) + 0x60, PipboyStatsSink(data, 0x98));
-        TESObjectREFR_UnregisterInventoryEventSink(pPlayer, PipboyStatsSink(data, 0xa0));
-    }
-    PlayerActiveEffectChanged_UnregisterSink(PipboyStatsSink(data, 0xa8));
-    ActorItemEquipped_UnregisterSink(PipboyStatsSink(data, 0xb8));
-    BGSInventoryItemEvent_UnregisterSink(PipboyStatsSink(data, 0xc0));
-}
-}   // namespace f4m_140c40b40
-
 // @f4 0x140c40c40
 // PipboyStatsData::ProcessEvent   pipboystatsdata.cpp:456
 namespace f4m_140c40c50 {

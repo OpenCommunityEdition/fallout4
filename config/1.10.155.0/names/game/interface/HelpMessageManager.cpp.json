@@ -37,11 +37,7 @@
 "?etMemContextS@f4m_141276800@@3IA": "?etMemContextS@@3W4MEM_CONTEXT@@A"
 },
 "3": {
-"??_R0?AVBGSMessage@f4m_1412777a0@@@8": "??_R0?AVBGSMessage@@@8",
 "?AddUninitialized@BSTArrayBase@@QEAAIAEAUIAllocatorFunctor@1@II@Z": "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@1@II@Z",
-"?BGSLoadGameBuffer_LoadDataEndian@Buffer@f4m_1412777a0@@QEAAXPEAXII@Z": "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
-"?BGSLoadGameBuffer_LoadFormID@Buffer@f4m_1412777a0@@QEAAXPEAI@Z": "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
-"?BGSLoadGameBuffer_LoadStringA@Buffer@f4m_1412777a0@@QEAAXPEAX@Z": "?LoadStringA@BGSLoadGameBuffer@@QEAAXAEAVBSFixedString@@@Z",
 "?BGSMessage_GetConvertedDescription@f4m_141277930@@YAIPEAD0@Z": "?GetConvertedDescription@BGSMessage@@QEBAIAEAVBSFixedString@@@Z",
 "?BGSSaveGameBuffer_ExpandBuffer@f4m_141276e30@@YAXPEAUSaveBuffer141276e30@1@I@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?BGSSaveGameBuffer_SaveVariableSizedValue@f4m_141276e30@@YAXPEAUSaveBuffer141276e30@1@I@Z": "?SaveVariableSizedValue@BGSSaveGameBuffer@@QEAAXI@Z",
@@ -56,7 +52,6 @@
 "?EndCurrentShowing@HelpMessageManager@f4m_141276bf0@@IEAAXXZ": "?EndCurrentShowing@HelpMessageManager@@IEAAXXZ",
 "?ExpandBuffer@BGSSaveGameBuffer@f4m_141277600@@IEAAXI@Z": "?ExpandBuffer@BGSSaveGameBuffer@@IEAAXI@Z",
 "?GetConvertedDescription@BGSMessage@f4m_141276bf0@@QEBAIAEAVBSFixedString@@@Z": "?GetConvertedDescription@BGSMessage@@QEBAIAEAVBSFixedString@@@Z",
-"?HelpMessageManager_Data_LoadGame@Object@f4m_1412777a0@@QEAAXPEAUBuffer@2@@Z": "?LoadGame@Data@HelpMessageManager@@IEAAXPEAVBGSLoadGameBuffer@@@Z",
 "?HelpMessageManager_Data_SaveGame@f4m_141276e30@@YAXPEAUEntry141276e30@1@PEAUSaveBuffer141276e30@1@@Z": "?SaveGame@Data@HelpMessageManager@@IEBAXPEAVBGSSaveGameBuffer@@@Z",
 "?HelpMessageManager_SaveGame@f4m_141276e30@@YAXPEAUEntryList141276e30@1@PEAUSaveBuffer141276e30@1@@Z": "?SaveGame@HelpMessageManager@@QEAAXPEAVBGSSaveGameBuffer@@@Z",
 "?InitIdentityMatrix_142ac8c30@f4m_142ac8c30@@YAXXZ": "`dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity''",
@@ -69,7 +64,6 @@
 "?SaveGame@Data@HelpMessageManager@f4m_141277600@@QEBAXPEAVBGSSaveGameBuffer@3@@Z": "?SaveGame@Data@HelpMessageManager@@IEBAXPEAVBGSSaveGameBuffer@@@Z",
 "?SaveString@BGSSaveGameBuffer@f4m_141277600@@QEAAXPEBDI@Z": "?SaveString@BGSSaveGameBuffer@@QEAAXPEBDI@Z",
 "?ShowHelpMessage@HelpMessageManager@f4m_141276bf0@@IEAAXI@Z": "?ShowHelpMessage@HelpMessageManager@@IEAAXI@Z",
-"?TESForm_GetFormByNumericID@f4m_1412777a0@@YAPEAVTESForm@@I@Z": "?GetFormByNumericID@TESForm@@SAPEAV1@I@Z",
 "?UpdateHelpMessages@HelpMessageManager@f4m_141276bf0@@QEAAXAEAV?$BSTOptional@VBSFixedString@@@2@@Z": "?UpdateHelpMessages@HelpMessageManager@@QEAAXAEAV?$BSTOptional@VBSFixedString@@@@@Z",
 "?lambda_94bd1de9_op_call@f4m_141277930@@YAIPEAD0@Z": "<lambda_94bd1de932f707d9daa8c4a03bd20401>::operator()",
 "BGSMessage_GetConvertedDescription": "?GetConvertedDescription@BGSMessage@@QEBAIAEAVBSFixedString@@@Z",

@@ -10,7 +10,8 @@
 #include "bsresource/bsresourceid.h"
 #include "bssystem/bsfixedstring.h"
 
-extern MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSNullImplAudio.cpp"
 extern BSFixedString NullAudioName;
 
 const BSFixedString &BSNullImplAudio::GetNullImplSystemName() {
@@ -22,25 +23,25 @@ const BSFixedString &BSNullImplAudio::GetSystemName() {
 }
 
 bool BSNullImplAudio::Init() {
-    AutoMemContext memContext(MC_AUDIO_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SYSTEM, true, BS_FILE, 45);
     pListener = new BSNullImplAudioListener;
     bInitialized = true;
     return true;
 }
 
 void BSNullImplAudio::Shutdown() {
-    AutoMemContext memContext(MC_AUDIO_SYSTEM, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SYSTEM, true, BS_FILE, 55);
     bInitialized = false;
     delete pListener;
     pListener = 0;
 }
 
 BSGameSound *BSNullImplAudio::GetGameSound(const BSResource::ID &arFile) {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 65);
     return new BSNullImplGameSound(arFile);
 }
 
 void BSNullImplAudio::ReleaseGameSound(BSGameSound *apSound) {
-    AutoMemContext memContext(MC_AUDIO_SOUND, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_AUDIO_SOUND, true, BS_FILE, 74);
     delete apSound;
 }

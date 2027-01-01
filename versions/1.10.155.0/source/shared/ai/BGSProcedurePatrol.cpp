@@ -1,8 +1,12 @@
 #include "bscore/bsscraparray.h"
+#include "bscore/bstsingleton.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/bspathinggoal.h"
 #include "bspathfinding/bspathinglocation.h"
 #include "bspathfinding/bspathingrequest.h"
+#include "bssystem/bsfixedstring.h"
+#include "bssystem/bstcreatefactory.h"
+#include "bssystem/bstfactory.h"
 #include "bssystem/bstsmartpointer.h"
 #include "game/ai/actor.h"
 #include "game/ai/actorpackage.h"
@@ -13,7 +17,10 @@
 #include "shared/ai/bgsprocedure.h"
 #include "shared/ai/bgsprocedurepatrol.h"
 #include "shared/ai/bgsprocedurepatrol.local.h"
+#include "shared/ai/bgsproceduresleep.h"
+#include "shared/ai/bgsprocedureuseidlemarker.h"
 #include "shared/ai/ipackagedata.h"
+#include "shared/ai/iproceduretreeitem.h"
 #include "shared/ai/packagedatapatrol.h"
 #include "shared/extradata/extradatalist.h"
 #include "shared/misc/xgamesetting.h"
@@ -78,4 +85,30 @@ void SetDesiredMoveModeAndPathingSpeed(Actor &arActor, AIProcess &arProcess, Pat
 
 bool BGSProcedurePatrolExecState::QHasPatrolPoints() const {
     return pPatrolData->QHasPatrolPoints();
+}
+
+void BGSProcedurePatrolExecState::RecycleChildren() {
+    PatrolActorPackageData *pPatrolData2 = pPatrolData;
+    delete pPatrolData2;
+    BGSProcedureUseIdleMarkerExecState *pUseIdleMarkerExecState2 = pUseIdleMarkerExecState;
+    pPatrolData = 0;
+    if (pUseIdleMarkerExecState2) {
+        const BSFixedString &kType = pUseIdleMarkerExecState2->QType();
+        const IBSTCreator<IProcedureTreeExecState> *pFactory =
+            BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256,
+            BSTSingletonImplicit> >::QInstance().GetFactory(kType);
+        if (pFactory)
+            pFactory->Destroy(pUseIdleMarkerExecState2);
+    }
+    BGSProcedureSitSleepExecState *pSitSleepExecState2 = pSitSleepExecState;
+    pUseIdleMarkerExecState = 0;
+    if (pSitSleepExecState2) {
+        const BSFixedString &kType2 = pSitSleepExecState2->QType();
+        const IBSTCreator<IProcedureTreeExecState> *pFactory2 =
+            BSTSingletonImplicit<BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeExecState>, 256,
+            BSTSingletonImplicit> >::QInstance().GetFactory(kType2);
+        if (pFactory2)
+            pFactory2->Destroy(pSitSleepExecState2);
+    }
+    pSitSleepExecState = 0;
 }

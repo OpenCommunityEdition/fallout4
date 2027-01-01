@@ -1,8 +1,12 @@
+#include "bscore/bsassert.h"
 #include "bscore/memorycontexttracker.h"
 #include "bscore/memorydefs.h"
 #include "bscore/memorymanager.h"
 #include "bssystem/bssystemfile.h"
 #include "bssystem/bstbtreefile.h"
+
+#undef BS_FILE
+#define BS_FILE "BSTBTreeFile.cpp"
 
 BSSystemFile::ErrorCode BSBTreeFile::PageFile::Read(void *apDest, unsigned __int64 auiPageIndex) {
     unsigned __int64 uioffset = 0;
@@ -27,6 +31,7 @@ BSBTreeFile::PageInfoTable::~PageInfoTable() {
 namespace BSBTreeFile {
 
 void PageInfoTable::RemoveFromLRU(PageInfo *apPage) {
+    BSASSERT(324, (apPage->uiFlags & 0x40000000) != 0, "Page on release queue that isn't marked for release");
     PageInfo *pRight = apPage->pRight;
     if (pRight == apPage) {
         pLRU = 0;

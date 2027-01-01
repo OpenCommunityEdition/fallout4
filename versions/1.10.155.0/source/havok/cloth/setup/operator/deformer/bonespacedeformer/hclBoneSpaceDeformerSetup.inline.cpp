@@ -23,16 +23,23 @@ template hclBoneSpaceDeformer::LocalBlockUnpackedPNTB const * hkAddByteOffsetCon
 template hclBoneSpaceDeformer::OneBlendEntryBlock const * hkAddByteOffsetConst<hclBoneSpaceDeformer::OneBlendEntryBlock>(hclBoneSpaceDeformer::OneBlendEntryBlock const *, __int64);
 template hclBoneSpaceDeformer::ThreeBlendEntryBlock const * hkAddByteOffsetConst<hclBoneSpaceDeformer::ThreeBlendEntryBlock>(hclBoneSpaceDeformer::ThreeBlendEntryBlock const *, __int64);
 template hclBoneSpaceDeformer::TwoBlendEntryBlock const * hkAddByteOffsetConst<hclBoneSpaceDeformer::TwoBlendEntryBlock>(hclBoneSpaceDeformer::TwoBlendEntryBlock const *, __int64);
+
+
+
+
 template hclBoneSpaceDeformer::FourBlendEntryBlock & hkArrayBase<hclBoneSpaceDeformer::FourBlendEntryBlock>::operator[](int);
 template hclBoneSpaceDeformer::OneBlendEntryBlock & hkArrayBase<hclBoneSpaceDeformer::OneBlendEntryBlock>::operator[](int);
 template hclBoneSpaceDeformer::ThreeBlendEntryBlock & hkArrayBase<hclBoneSpaceDeformer::ThreeBlendEntryBlock>::operator[](int);
 template hclBoneSpaceDeformer::TwoBlendEntryBlock & hkArrayBase<hclBoneSpaceDeformer::TwoBlendEntryBlock>::operator[](int);
+
 template void hkArrayBase<hclBoneSpaceDeformer::FourBlendEntryBlock>::_pushBack(hkMemoryAllocator &, hclBoneSpaceDeformer::FourBlendEntryBlock const &);
 template void hkArrayBase<hclBoneSpaceDeformer::LocalBlockPNTB>::_pushBack(hkMemoryAllocator &, hclBoneSpaceDeformer::LocalBlockPNTB const &);
 template void hkArrayBase<hclBoneSpaceDeformer::LocalBlockUnpackedPNTB>::_pushBack(hkMemoryAllocator &, hclBoneSpaceDeformer::LocalBlockUnpackedPNTB const &);
 template void hkArrayBase<hclBoneSpaceDeformer::OneBlendEntryBlock>::_pushBack(hkMemoryAllocator &, hclBoneSpaceDeformer::OneBlendEntryBlock const &);
 template void hkArrayBase<hclBoneSpaceDeformer::ThreeBlendEntryBlock>::_pushBack(hkMemoryAllocator &, hclBoneSpaceDeformer::ThreeBlendEntryBlock const &);
 template void hkArrayBase<hclBoneSpaceDeformer::TwoBlendEntryBlock>::_pushBack(hkMemoryAllocator &, hclBoneSpaceDeformer::TwoBlendEntryBlock const &);
+
+
 template void hkArray<hclBoneSpaceDeformer::FourBlendEntryBlock, hkContainerHeapAllocator>::pushBack(hclBoneSpaceDeformer::FourBlendEntryBlock const &);
 template void hkArray<hclBoneSpaceDeformer::LocalBlockPNTB, hkContainerHeapAllocator>::pushBack(hclBoneSpaceDeformer::LocalBlockPNTB const &);
 template void hkArray<hclBoneSpaceDeformer::LocalBlockUnpackedPNTB, hkContainerHeapAllocator>::pushBack(hclBoneSpaceDeformer::LocalBlockUnpackedPNTB const &);

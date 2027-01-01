@@ -1336,30 +1336,6 @@ void* ScrapHeap::ScrapHeap_scalar_deleting_destructor(uint32_t flags)
 }
 }   // namespace f4m_141b15260
 
-// @f4 0x141b152d0
-// BSPlatformVirtualCommit   bscorememory_win32.inl:36
-namespace f4m_141b152e0 {
-extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, unsigned long long size, unsigned long allocationType, unsigned long protect);
-
-// src: Windows import (VirtualAlloc with MEM_COMMIT, PAGE_READWRITE); true when the pages were committed. Name unknown.
-bool BSPlatformVirtualCommit_f(void* unused, void* address, unsigned long long size)
-{
-    return VirtualAlloc(address, size, 0x1000, 4) != 0;
-}
-}   // namespace f4m_141b152e0
-
-// @f4 0x141b15300
-// BSPlatformVirtualDeCommit   bscorememory_win32.inl:44
-namespace f4m_141b15310 {
-extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, unsigned long long size, unsigned long freeType);
-
-// src: Windows import (VirtualFree with MEM_DECOMMIT); true when the pages were decommitted. Name unknown.
-bool BSPlatformVirtualDeCommit(void* address, unsigned long long size)
-{
-    return VirtualFree(address, size, 0x4000) == 1;
-}
-}   // namespace f4m_141b15310
-
 // @f4 0x141b15360
 // BSTIntrusiveRBTree<ScrapHeap::FreeTreeNode,unsigned __int64,`anonymous namespace'::FreeTreeNodeAccess>::Insert   bstintrusiverbtree.h:94
 namespace f4m_141b15370 {

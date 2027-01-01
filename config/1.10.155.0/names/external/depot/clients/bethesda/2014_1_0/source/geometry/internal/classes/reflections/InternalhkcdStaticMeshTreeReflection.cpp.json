@@ -39,7 +39,6 @@
 "?hkcdStaticMeshTreeBase_PrimitiveClass_Members@f4m_142b047c0@@3PAEA": "hkcdStaticMeshTreeBase_PrimitiveClass_Members",
 "?hkcdStaticMeshTreeBase_PrimitiveDataRunBase_Members@f4m_142b04830@@3PAEA": "?Members@?$PrimitiveDataRunBase@G@hkcdStaticMeshTreeBase@@2QBUhkInternalClassMember@@B",
 "?hkcdStaticMeshTreeBase_SectionClass_Members@f4m_142b04890@@3PAEA": "hkcdStaticMeshTreeBase_SectionClass_Members",
-"?hkcdStaticMeshTreeBase_Section_ctor@Obj_141dee4c0@f4m_141dee4c0@@QEAAPEAXXZ": "??0Section@hkcdStaticMeshTreeBase@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkcdStaticMeshTreeBase_ctor@f4m_141dee470@@YAXPEAX@Z": "??0hkcdStaticMeshTreeBase@@QEAA@VhkFinishLoadedObjectFlag@@@Z",
 "?hkcdStaticMeshTreeBase_dtor@f4m_141dee490@@YAXXZ": "??1hkcdStaticMeshTreeBase@@QEAA@XZ",
 "?hkcdStaticMeshTreeBase_op_delete@f4m_141dee4f0@@YAXPEAX@Z": "??3hkcdStaticMeshTreeBase@@SAXPEAX_K@Z",

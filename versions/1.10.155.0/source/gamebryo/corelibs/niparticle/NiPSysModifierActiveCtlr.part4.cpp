@@ -5,58 +5,6 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 
-// @f4 0x141c74df0
-// NiPSysModifierActiveCtlr::CreateClone   nipsysmodifieractivectlr.cpp:67
-namespace f4m_141c74e00 {
-// NiPSysModifierActiveCtlr::CreateClone (vtable slot 26): makes a new object on the game
-// heap (memory context 0x3E) and copies the base members into it.
-
-extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-void NiPSysModifierBoolCtlr_ctor(void* self);
-void NiPSysModifierBoolCtlr_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int DAT_1438cce00;
-extern char DAT_1438cc980;
-extern void* DAT_142e2bb08;  // NiPSysModifierActiveCtlr vtable
-
-struct NiObject;
-struct NiCloningProcess;
-
-struct ContextSave_FUN_141c74e00
-{
-	explicit ContextSave_FUN_141c74e00(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
-	void Restore() { etMemContextS = old; }
-	uint32_t old;
-};
-
-struct NiPSysModifierActiveCtlr
-{
-	void* vtbl;
-	char pad08[0x60 - 8];
-};
-
-NiObject* NiPSysModifierActiveCtlr_CreateClone(NiPSysModifierActiveCtlr* self, NiCloningProcess* cloning)
-{
-	ContextSave_FUN_141c74e00 save(0x3E);
-	if (DAT_1438cce00 != 2)
-		MemoryManager_UpdateInitState(&DAT_1438cc980, &DAT_1438cce00);
-	void* memory = MemoryManager_Allocate(&DAT_1438cc980, sizeof(NiPSysModifierActiveCtlr), 0, false);
-	NiPSysModifierActiveCtlr* clone;
-	if (memory) {
-		NiPSysModifierBoolCtlr_ctor(memory);
-		clone = (NiPSysModifierActiveCtlr*)memory;
-		clone->vtbl = &DAT_142e2bb08;
-	} else
-		clone = 0;
-	NiPSysModifierBoolCtlr_CopyMembers(self, clone, cloning);
-	save.Restore();
-	return (NiObject*)clone;
-}
-}   // namespace f4m_141c74e00
-
 // @f4 0x141c75030
 // NiPSysModifierActiveCtlr::InterpTargetIsCorrectType   nipsysmodifieractivectlr.cpp:33
 namespace f4m_141c75040 {

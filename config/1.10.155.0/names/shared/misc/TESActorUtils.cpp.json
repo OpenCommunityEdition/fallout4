@@ -47,7 +47,6 @@
 "?FixedStrings_strWeapon@f4m_1401e6c30@@3VBSFixedString@1@B": "?strWeapon@FixedStrings@@3VBSFixedString@@B",
 "?FixedStrings_strWeaponLeft@f4m_1401e6c30@@3VBSFixedString@1@B": "?strWeaponLeft@FixedStrings@@3VBSFixedString@@B",
 "?GetWeaponBoneName@ActorUtils@f4m_1401e6c30@@YAAEBVBSFixedString@2@AEBVTESRace@2@VBGSEquipIndex@2@@Z": "?GetWeaponBoneName@ActorUtils@@YAAEBVBSFixedString@@AEBVTESRace@@VBGSEquipIndex@@@Z",
-"?IsImmobile@ActorUtils@f4m_1401e6cd0@@YA_NAEBVTESObjectREFR@2@@Z": "?IsImmobile@ActorUtils@@YA_NAEBVTESObjectREFR@@@Z",
 "?PassengerMountCanFastTravel_DO_f@f4m_1429b3b70@@3PAEA": "?PassengerMountCanFastTravel_DO@@3VBGSDefaultObject@@A",
 "?PassengerMountCanFastTravel_DO_f@f4m_142b5b490@@3DA": "?PassengerMountCanFastTravel_DO@@3VBGSDefaultObject@@A",
 "?QEmptyString_2_destroy_empty@f4m_1401e6c30@@YAXXZ": "??__Fempty@?1??QEmptyString@BSFixedString@@SAAEBV1@XZ@YAXXZ",

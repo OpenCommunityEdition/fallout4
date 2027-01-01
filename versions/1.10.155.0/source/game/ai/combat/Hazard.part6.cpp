@@ -2117,20 +2117,6 @@ namespace
 }
 }   // namespace f4m_140fbc840
 
-// @f4 0x140fbc960
-// <lambda_d5b7ebdabdda3a7591d0694056877490>::operator()   bsqueuedresourcecollection.h:216
-namespace f4m_140fbc970 {
-extern unsigned char* DAT_1438ccfd8;
-void BSResource_Streamer_RescheduleEntry_3(void* apList, void* apObject, unsigned int auiValue);
-
-bool lambda_d5b7ebda_op_call(unsigned int* apValue, void** appObject)
-{
-	if (*appObject)
-		BSResource_Streamer_RescheduleEntry_3(DAT_1438ccfd8 + 0x200, *appObject, *apValue);
-	return false;
-}
-}   // namespace f4m_140fbc970
-
 // @f4 0x140fbc9e0
 // <lambda_eaf2eac6eba8d0ec3f4301faae173805>::operator()   bsqueuedresourcecollection.h:216
 namespace f4m_140fbc9f0 {
@@ -2144,33 +2130,6 @@ bool lambda_eaf2eac6_op_call(unsigned int* apValue, void** appObject)
 	return false;
 }
 }   // namespace f4m_140fbc9f0
-
-// @f4 0x140fbcb40
-// <lambda_c159825e5e635d7d914e1f2912566b74>::operator()   bsqueuedresourcecollection.h:251
-namespace f4m_140fbcb50 {
-// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
-extern unsigned char* DAT_1438ccfd8;
-extern void BSResource_EntryDB_Force(void* database, void** handle);
-
-bool lambda_c159825e_op_call(void*, void** handle)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, handle);
-    return true;
-}
-}   // namespace f4m_140fbcb50
-
-// @f4 0x140fbcb60
-// <lambda_c159825e5e635d7d914e1f2912566b74>::<helper_func_cdecl>   bsqueuedresourcecollection.h:251
-namespace f4m_140fbcb70 {
-extern void* DAT_1438ccfd8;
-void BSResource_EntryDB_Force(void* owner, void* entry);
-
-bool lambda_c159825e(void* entry)
-{
-    BSResource_EntryDB_Force(DAT_1438ccfd8, entry);
-    return true;
-}
-}   // namespace f4m_140fbcb70
 
 // @f4 0x140fbcbb0
 // <lambda_f83d673596f2c5eb6039ca5d07cbd94c>::operator()   bsqueuedresourcecollection.h:251
@@ -2199,108 +2158,6 @@ bool lambda_f83d6735_op_call(void* context, ManagedObject* const& object)
     return true;
 }
 }   // namespace f4m_140fbcbc0
-
-// @f4 0x140fbccd0
-// Find<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >,ArrayEqualFunctor<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >,Hazard *>,BSTArrayHeapAllocator,Hazard *>   bstarrayalg.h:197
-namespace f4m_140fbcce0 {
-class TESForm {
-public:
-    virtual ~TESForm();
-    void* sourceFiles;
-    unsigned formFlags, formID;
-    unsigned short inGameFormFlags;
-    unsigned char formType;
-};
-class Hazard : public TESObjectREFR {};
-template<unsigned IndexBits, unsigned AgeBits>
-struct BSUntypedPointerHandle {
-    unsigned value;
-};
-template<class T, class Handle>
-struct BSPointerHandle : Handle {
-    BSPointerHandle() {}
-    BSPointerHandle(const BSPointerHandle& other) { value = other.value; }
-};
-typedef BSPointerHandle<Hazard, BSUntypedPointerHandle<21,5> > HazardHandle;
-extern HazardHandle BSUntypedPointerHandle_hNull;
-extern HazardHandle BSPointerHandleManagerInterface_CreateHandle(Hazard* apPtr);
-
-template<class T, class A> struct BSTArray : A, BSTArrayBase {};
-static inline HazardHandle GetHandle(Hazard* ptr) {
-    if (!(ptr->m_uiRefCount & 0x3ff))
-        return BSUntypedPointerHandle_hNull;
-    return BSPointerHandleManagerInterface_CreateHandle(ptr);
-}
-template<class T, class U> struct ArrayEqualFunctor {
-    bool operator()(T handle, U ptr) const {
-        return (ptr && GetHandle(ptr).value == handle.value) ||
-               (!ptr && handle.value == BSUntypedPointerHandle_hNull.value);
-    }
-};
-template<class T, class F, class A, class U>
-unsigned Find(const BSTArray<T,A>&, const U&, unsigned, const F&);
-typedef ArrayEqualFunctor<HazardHandle, Hazard*> HazardEqual;
-template<>
-// src: PC_PDB_2019 0x140fbcce0
-unsigned Find<HazardHandle, HazardEqual, BSTArrayHeapAllocator, Hazard*>(
-    const BSTArray<HazardHandle,BSTArrayHeapAllocator>& arArray, Hazard* const& arValue,
-    unsigned aiStartIndex, const HazardEqual& arFunctor)
-{
-    unsigned found = -1;
-    unsigned size = arArray.size;
-    for (unsigned i = aiStartIndex; i < size && found == -1; ++i)
-        if (arFunctor(static_cast<const HazardHandle*>(arArray.data)[i], arValue))
-            found = i;
-    return found;
-}
-}   // namespace f4m_140fbcce0
-
-// @f4 0x140fbd3f0
-// ArrayEqualFunctor<BSPointerHandle<Hazard,BSUntypedPointerHandle<21,5> >,Hazard *>::operator()   bstarrayalg.h:184
-namespace f4m_140fbd400 {
-// The part of a handle-bearing object this comparison inspects.  src: reasoned
-// name (BSHandleRefObject and its handle word)
-struct HandleRefObject {
-    unsigned char pad00[0x28];
-    uint32_t handleBits;             // 0x28
-};
-
-// The handle value that means "no object".  src: modded community
-extern "C" uint32_t BSUntypedPointerHandle_hNull;
-
-// Gets the object's handle, creating one when it does not have it yet.
-// src: reasoned name (handle get-or-create)
-extern "C" void BSPointerHandleManagerInterface_CreateHandle(uint32_t* apHandle, HandleRefObject* apObject);
-
-// Compares a stored handle with the handle of the given object.  src: reasoned
-// name (handle equality test)
-bool ArrayEqualFunctor_op_call(void* unused, const uint32_t* value, HandleRefObject** objectPtr)
-{
-    (void)unused;
-
-    uint32_t stored = *value;
-    HandleRefObject* object = *objectPtr;
-
-    if (object) {
-        uint32_t handle;
-        if ((object->handleBits & 0x3ff) == 0)
-            handle = BSUntypedPointerHandle_hNull;
-        else
-            BSPointerHandleManagerInterface_CreateHandle(&handle, object);
-
-        if (handle == stored)
-            goto pass;
-    } else if (stored == BSUntypedPointerHandle_hNull) {
-        // A null object only matches the "no object" handle.
-        goto pass;
-    }
-
-    return false;
-
-pass:
-    return true;
-}
-}   // namespace f4m_140fbd400
 
 // @f4 0x140fbd450
 // `anonymous namespace'::CheckHazardLimitVisitor::operator()   hazard.cpp:208
@@ -2542,18 +2399,6 @@ void* ScalarDeletingDestructor(Hazard* object, unsigned int flags)
 }
 }   // namespace f4m_140fbd8a0
 
-// @f4 0x142ab53d0
-// `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::DBTrai   bsresourcestreamer.h:162
-namespace f4m_142ab53e0 {
-void atexit_f(void (*)());
-void destroy_MaxKeyValue_3();
-
-void init_MaxKeyValue_3()
-{
-    atexit_f(destroy_MaxKeyValue_3);
-}
-}   // namespace f4m_142ab53e0
-
 // @f4 0x142ab53e0
 // `dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimDB::DBT   bsresourcestreamer.h:162
 namespace f4m_142ab53f0 {
@@ -2589,63 +2434,6 @@ void init_MaxKeyValue_6()
     atexit_f(destroy_MaxKeyValue_6);
 }
 }   // namespace f4m_142ab5410
-
-// @f4 0x142ab54c0
-// bhkConvert::`dynamic initializer for 'fBS2HkScaleSC''   bhkconvert.h:58
-namespace f4m_142ab54d0 {
-extern float fHk2BSScaleSC;
-extern float fBS2HkScaleSC_f;
-
-// Derives one global setting from another at startup.
-void bhkConvert_init_fBS2HkScaleSC()
-{
-    fBS2HkScaleSC_f = 1.0f / fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab54d0
-
-// @f4 0x142ab5540
-// bhkConvert::`dynamic initializer for 'vBS2HkScaleSC''   bhkconvert.h:61
-namespace f4m_142ab5550 {
-extern float fBS2HkScaleSC_f;
-extern float vBS2HkScaleSC_f;
-extern float DAT_145ad6df4;
-extern float DAT_145ad6df8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vBS2HkScaleSC()
-{
-    vBS2HkScaleSC_f = fBS2HkScaleSC_f;
-    DAT_145ad6df4 = fBS2HkScaleSC_f;
-    DAT_145ad6df8 = fBS2HkScaleSC_f;
-}
-}   // namespace f4m_142ab5550
-
-// @f4 0x142ab5570
-// bhkConvert::`dynamic initializer for 'vHk2BSScaleSC''   bhkconvert.h:55
-namespace f4m_142ab5580 {
-extern float fHk2BSScaleSC;
-extern float vHk2BSScaleSC_f;
-extern float DAT_145ad6de4;
-extern float DAT_145ad6de8;
-
-// Fills three global settings from one at startup.
-void bhkConvert_init_vHk2BSScaleSC()
-{
-    vHk2BSScaleSC_f = fHk2BSScaleSC;
-    DAT_145ad6de4 = fHk2BSScaleSC;
-    DAT_145ad6de8 = fHk2BSScaleSC;
-}
-}   // namespace f4m_142ab5580
-
-// @f4 0x142be8900
-// `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BShkbHkxDB::DBTraits,BSResource::EntryDB<BShkbHkxDB::
-namespace f4m_142be8910 {
-// Same code as 0x140043a30 (matched). Original name unknown.
-
-void destroy_MaxKeyValue_3()
-{
-}
-}   // namespace f4m_142be8910
 
 // @f4 0x142be8910
 // `dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSynchAnimDB::DBTraits,BSResource::EntryDB<LipSynchAnimD

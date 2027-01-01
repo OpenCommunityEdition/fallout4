@@ -8,6 +8,14 @@ void hkBufferedStreamWriter::flush() {
         m_stream->flush();
 }
 
+hkBool hkBufferedStreamWriter::isOk() const {
+    return m_stream ? m_stream->isOk() : hkBool(m_bufSize != m_bufCapacity);
+}
+
+hkBool hkBufferedStreamWriter::seekTellSupported() const {
+    return m_stream ? m_stream->seekTellSupported() : hkBool(true);
+}
+
 hkBool hkBufferedStreamWriter::isBuffered() const {
     return hkBool(true);
 }

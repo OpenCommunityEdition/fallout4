@@ -230,51 +230,6 @@ namespace hkAlgorithm
 }
 }   // namespace f4m_141797940
 
-// @f4 0x1417979a0
-// hkAlgorithm::insertionSort<hkAabb16,hkAlgorithm::less<hkAabb16> >   hksort.inl:76
-namespace f4m_1417979b0 {
-typedef unsigned short hkUint16;
-
-struct __declspec(align(16)) hkAabb16
-{
-    bool operator<(const hkAabb16& other) const { return m_min[0] < other.m_min[0]; }
-
-    hkUint16 m_min[3];
-    hkUint16 m_key;
-    hkUint16 m_max[3];
-    hkUint16 m_key1;
-};
-
-namespace hkAlgorithm
-{
-    template<typename T>
-    class less
-    {
-    public:
-        bool operator()(const T& a, const T& b) { return a < b; }
-    };
-
-    // src: PC_PDB_2019 0x1417979b0
-    template<typename T, typename L>
-    void insertionSort(T* pArr, int size, L cmpLess)
-    {
-        for (int i = 0; i < size; i++)
-        {
-            const T temp = pArr[i];
-            int j = i;
-            while (j > 0 && cmpLess(temp, pArr[j - 1]))
-            {
-                pArr[j] = pArr[j - 1];
-                j--;
-            }
-            pArr[j] = temp;
-        }
-    }
-
-    template void insertionSort<hkAabb16, less<hkAabb16> >(hkAabb16* pArr, int size, less<hkAabb16> cmpLess);
-}
-}   // namespace f4m_1417979b0
-
 // @f4 0x141797ab0
 // hkAlgorithm::quickSortRecursive<hkRadixSort::SortData32,Less>   hksort.inl:92
 namespace f4m_141797ac0 {
@@ -438,84 +393,6 @@ namespace hkAlgorithm
     template void quickSortRecursive<TreeSortData, less<TreeSortData> >(TreeSortData* pArr, int d, int h, less<TreeSortData> cmpLess);
 }
 }   // namespace f4m_141797b90
-
-// @f4 0x141797c50
-// hkAlgorithm::quickSortRecursive<hkAabb16,hkAlgorithm::less<hkAabb16> >   hksort.inl:92
-namespace f4m_141797c60 {
-struct __declspec(align(16)) hkAabb16
-{
-    bool operator<(const hkAabb16& other) const { return m_min[0] < other.m_min[0]; }
-
-    unsigned short m_min[3];
-    unsigned short m_key;
-    unsigned short m_max[3];
-    unsigned short m_key1;
-};
-
-namespace hkAlgorithm
-{
-    template<typename T>
-    inline void swap(T& x, T& y)
-    {
-        T t(y);
-        y = x;
-        x = t;
-    }
-
-    template<typename T>
-    class less
-    {
-    public:
-        bool operator()(const T& a, const T& b) { return a < b; }
-    };
-
-    // Sorts pArr[d..h] (inclusive): partition around the middle element, recurse left, loop right.
-    // src: PC_PDB_2019 0x141797c60
-    template<typename T, typename L>
-    void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
-    {
-        int i;
-        int j;
-        T str;
-    begin:
-        i = d;
-        j = h;
-        str = pArr[(d + h) >> 1];
-        do
-        {
-            while (cmpLess(pArr[i], str))
-            {
-                i++;
-            }
-            while (cmpLess(str, pArr[j]))
-            {
-                j--;
-            }
-            if (j >= i)
-            {
-                if (j != i)
-                {
-                    swap(pArr[i], pArr[j]);
-                }
-                j--;
-                i++;
-            }
-        } while (i <= j);
-
-        if (d < j)
-        {
-            quickSortRecursive(pArr, d, j, cmpLess);
-        }
-        if (i < h)
-        {
-            d = i;
-            goto begin;
-        }
-    }
-
-    template void quickSortRecursive<hkAabb16, less<hkAabb16> >(hkAabb16* pArr, int d, int h, less<hkAabb16> cmpLess);
-}
-}   // namespace f4m_141797c60
 
 // @f4 0x141797da0
 // TraverseHelper<unsigned int,unsigned int,hkAabb16>::TraverseHelper<unsigned int,unsigned int,hkAabb16>   hknphybridbroadphaseutils.cxx:451

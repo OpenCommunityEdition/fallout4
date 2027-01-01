@@ -13,10 +13,18 @@ class __declspec(dllexport) BSFlattenedBoneRef;
 #include "bsshader/shaders/bsparticleshaderemitter.h"
 #include "bsshader/shaders/bsparticleshaderproperty.h"
 #include "gamebryo/corelibs/nimain/bsflattenedbonetree.h"
+#include "gamebryo/corelibs/nimain/nimath.h"
 #include "gamebryo/corelibs/nimain/ninode.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BSTArray<BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAllocator>::BSTArray();
 template BSTArray<BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAllocator>::~BSTArray();
@@ -34,6 +42,8 @@ template void BSTArray<BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAl
 template BSParticleShaderGeometryEmitter::EmissionSource const & BSTArray<BSParticleShaderGeometryEmitter::EmissionSource, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 template NiPointer<NiNode> const & NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode>>>::GetAt(unsigned int) const;
 template unsigned int NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode>>>::GetSize() const;
+template struct Emit<unsigned int (*)(unsigned int, unsigned int), &NiMin>;
+template struct Emit<int (*)(), &NiRand>;
 template bool BSTArray<BSParticleShaderGeometryEmitter::BonePair, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 template void NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode>>>::SetAt(unsigned int, NiPointer<NiNode> const &);
 template unsigned int NiTArray<NiPointer<NiNode>, NiTNewInterface<NiPointer<NiNode>>>::SetAtGrow(unsigned int, NiPointer<NiNode> const &);

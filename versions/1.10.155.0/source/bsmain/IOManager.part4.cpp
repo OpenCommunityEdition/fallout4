@@ -48,32 +48,6 @@ BSTaskThread::BSTaskThread()
 }
 }   // namespace f4m_141ca21b0
 
-// @f4 0x141ca21f0
-// BSTaskThread::~BSTaskThread   iomanager.cpp:66
-namespace f4m_141ca2200 {
-void BSThread_dtor(void* object);
-
-class BSTaskThread
-{
-public:
-    virtual void unknown000();
-
-    ~BSTaskThread()
-    {
-        CloseHandle(threadHandle);
-        BSThread_dtor(this);
-    }
-
-    uint8_t unknown008[0x80];
-    HANDLE threadHandle;
-};
-
-void BSTaskThread_dtor(BSTaskThread* object)
-{
-    object->~BSTaskThread();
-}
-}   // namespace f4m_141ca2200
-
 // @f4 0x141ca2270
 // BSTaskThread::Pause   iomanager.cpp:94
 namespace f4m_141ca2280 {
@@ -1318,34 +1292,6 @@ void IOManager_UnregisterAllResourceDB(Object_141ca41b0* object)
     }
 }
 }   // namespace f4m_141ca41b0
-
-// @f4 0x141ca41c0
-// IOManager::Notify   iomanager.cpp:1666
-namespace f4m_141ca41d0 {
-struct EventSource
-{
-    uint32_t lockOwner;
-    uint32_t lockDepth;
-};
-
-struct EventCode
-{
-    uint32_t value;
-};
-
-struct EventOwner
-{
-    void* vtable;
-    EventSource events;
-};
-
-void BSTEventSource_Notify(EventSource* source, const EventCode& event);
-
-void IOManager_Notify(EventOwner* owner, EventCode event)
-{
-    BSTEventSource_Notify(&owner->events, event);
-}
-}   // namespace f4m_141ca41d0
 
 // @f4 0x141ca4220
 // IOManager::GetBestTask   iomanager.cpp:1201
@@ -3972,32 +3918,6 @@ void IOManager_DBEntryArray::BSTArray_dtor_3()
     BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace f4m_141ca5f20
-
-// @f4 0x141ca6100
-// IOManagerThread::~IOManagerThread   iomanager.cpp:154
-namespace f4m_141ca6110 {
-void BSThread_dtor(void* object);
-
-class BSTaskThread
-{
-public:
-    virtual void unknown000();
-
-    ~BSTaskThread()
-    {
-        CloseHandle(threadHandle);
-        BSThread_dtor(this);
-    }
-
-    uint8_t unknown008[0x80];
-    HANDLE threadHandle;
-};
-
-void IOManagerThread_dtor(BSTaskThread* object)
-{
-    object->~BSTaskThread();
-}
-}   // namespace f4m_141ca6110
 
 // @f4 0x141ca6270
 // BSTaskThread::`scalar deleting destructor'

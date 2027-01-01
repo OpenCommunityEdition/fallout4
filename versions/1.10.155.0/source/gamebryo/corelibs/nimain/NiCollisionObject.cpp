@@ -3,10 +3,20 @@
 #include "gamebryo/corelibs/nimain/nicollisionobject.h"
 #include "gamebryo/corelibs/nimain/niobject.h"
 #include "gamebryo/corelibs/nimain/nistream.h"
+#ifdef BETAVERSION
+#include "gamebryo/corelibs/nimain/nitarray.h"
+#endif
 
 NiCollisionObject::NiCollisionObject() : m_pkSceneObject(0) {}
 
 NiCollisionObject::~NiCollisionObject() {}
+
+#ifdef BETAVERSION
+void NiCollisionObject::GetViewerStrings(NiTPrimitiveArray<const char *> *pkStrings) {
+    NiObject::GetViewerStrings(pkStrings);
+    AddViewerStrings(pkStrings);
+}
+#endif
 
 void NiCollisionObject::CopyMembers(NiCollisionObject *pDest, NiCloningProcess &kCloning) {
     NiObject::CopyMembers(pDest, kCloning);

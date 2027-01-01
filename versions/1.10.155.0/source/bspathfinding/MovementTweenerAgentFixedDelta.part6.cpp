@@ -6,52 +6,6 @@
 #include "NiPoint3.h"
 #include "MemoryManager.h"
 
-// @f4 0x1424f7ef0
-// MovementTweenerAgentFixedDelta::MovementTweenerAgentFixedDelta   movementtweeneragentfixeddelta.cpp:76
-namespace f4m_1424f7f00 {
-extern uint8_t DAT_14302f8c8[];
-extern uint8_t DAT_14302f940[];
-extern uint8_t DAT_14302f960[];
-extern uint8_t DAT_14302f978[];
-extern float NiPoint3_ZERO;
-extern float DAT_145c08da4;
-extern float DAT_145c08da8;
-extern void MovementTweenerAgent_ctor(void);
-
-uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *argument1)
-{
-  MovementTweenerAgent_ctor();
-  *argument1 = reinterpret_cast<uint64_t>(DAT_14302f8c8);
-  argument1[3] = reinterpret_cast<uint64_t>(DAT_14302f940);
-  argument1[4] = reinterpret_cast<uint64_t>(DAT_14302f960);
-  argument1[5] = reinterpret_cast<uint64_t>(DAT_14302f978);
-  argument1[6] = 0;
-  *(float *)(argument1 + 7) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x3c) = DAT_145c08da4;
-  *(float *)(argument1 + 8) = DAT_145c08da8;
-  *(float *)((int64_t)argument1 + 0x44) = NiPoint3_ZERO;
-  *(float *)(argument1 + 9) = DAT_145c08da4;
-  *(float *)((int64_t)argument1 + 0x4c) = DAT_145c08da8;
-  *(float *)(argument1 + 10) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x54) = DAT_145c08da4;
-  *(float *)(argument1 + 0xb) = DAT_145c08da8;
-  *(float *)((int64_t)argument1 + 0x5c) = NiPoint3_ZERO;
-  *(float *)(argument1 + 0xc) = DAT_145c08da4;
-  *(float *)((int64_t)argument1 + 100) = DAT_145c08da8;
-  *(float *)(argument1 + 0xd) = NiPoint3_ZERO;
-  *(float *)((int64_t)argument1 + 0x6c) = DAT_145c08da4;
-  *(float *)(argument1 + 0xe) = DAT_145c08da8;
-  *(float *)((int64_t)argument1 + 0x74) = NiPoint3_ZERO;
-  *(float *)(argument1 + 0xf) = DAT_145c08da4;
-  *(float *)((int64_t)argument1 + 0x7c) = DAT_145c08da8;
-  argument1[0x10] = 0;
-  argument1[0x11] = 0;
-  *(uint32_t *)(argument1 + 0x12) = 0;
-  argument1[0x13] = 0;
-  return argument1;
-}
-}   // namespace f4m_1424f7f00
-
 // @f4 0x1424f8110
 // MovementTweenerAgentFixedDelta::Activate   movementtweeneragentfixeddelta.cpp:89
 namespace f4m_1424f8120 {
@@ -70,68 +24,6 @@ void MovementTweenerAgentFixedDelta_Activate(MovementTweenerAgentFixedDelta* obj
     *reinterpret_cast<uint32_t*>(bytes + 0x34) = (*reinterpret_cast<Source_1424f8120**>(bytes + 0x10))->GetValue();
 }
 }   // namespace f4m_1424f8120
-
-// @f4 0x1424f8140
-// MovementTweenerAgentFixedDelta::Init   movementtweeneragentfixeddelta.cpp:102
-namespace f4m_1424f8150 {
-// A point or vector of three floats.
-struct NiPoint3
-{
-	float x;  // 00
-	float y;  // 04
-	float z;  // 08
-
-	NiPoint3& operator=(const NiPoint3& a_other)
-	{
-		x = a_other.x;
-		y = a_other.y;
-		z = a_other.z;
-		return *this;
-	}
-};
-
-// A global point every vector here is reset to (zero-initialised storage, set elsewhere).
-extern NiPoint3 NiPoint3_ZERO;
-
-// The object reset here. Its first 0x30 bytes are not touched by this function.
-struct VectorSetOwner
-{
-	void* unk00;          // 00
-	void* unk08;          // 08
-	void* unk10;          // 10
-	void* unk18;          // 18
-	void* unk20;          // 20
-	void* unk28;          // 28
-	int m_count;          // 30
-	int unk34;            // 34
-	NiPoint3 m_vector38;  // 38
-	NiPoint3 m_vector44;  // 44
-	NiPoint3 m_vector50;  // 50
-	NiPoint3 m_vector5C;  // 5C
-	NiPoint3 m_vector68;  // 68
-	NiPoint3 m_vector74;  // 74
-	void* m_pointer80;    // 80
-	void* m_pointer88;    // 88
-	int m_value90;        // 90
-
-	void MovementTweenerAgentFixedDelta_Init();
-};
-
-// Clears the count, sets the six vectors to the global point and clears the trailing fields.
-void VectorSetOwner::MovementTweenerAgentFixedDelta_Init()
-{
-	m_count = 0;
-	m_vector5C = NiPoint3_ZERO;
-	m_vector38 = NiPoint3_ZERO;
-	m_vector44 = NiPoint3_ZERO;
-	m_vector50 = NiPoint3_ZERO;
-	m_vector68 = NiPoint3_ZERO;
-	m_vector74 = NiPoint3_ZERO;
-	m_pointer80 = 0;
-	m_pointer88 = 0;
-	m_value90 = 0;
-}
-}   // namespace f4m_1424f8150
 
 // @f4 0x1424f8250
 // MovementTweenerAgentFixedDelta::RegisterWithController   movementtweeneragentfixeddelta.cpp:124

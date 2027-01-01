@@ -53,7 +53,6 @@
 "?NiMeshPSysData_GetPool@f4m_141c66d50@@YA_K_K0@Z": "?GetPool@NiMeshPSysData@@QEAAPEAV?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@I@Z",
 "?NiPSysData_ResolveAddedParticles@f4m_141c66cd0@@YAXPEAVNiMeshPSysData@1@@Z": "?ResolveAddedParticles@NiPSysData@@UEAAXXZ",
 "?NiPSysData_SaveBinary@f4m_141c66590@@YAXPEAUNiMeshPSysData@1@PEAUNiStream@1@@Z": "?SaveBinary@NiPSysData@@UEAAXAEAVNiStream@@@Z",
-"?NiTArray_RemoveEnd@f4m_141c67390@@YAPEAXPEAUObjectPool@1@@Z": "?RemoveEnd@?$NiTArray@PEAV?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@V?$NiTMallocInterface@PEAV?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@@@@@QEAAPEAV?$NiTObjectArray@V?$NiPointer@VNiAVObject@@@@@@XZ",
 "?ResetMeshes@f4m_141c66cd0@@YAXPEAVNiMeshPSysData@1@@Z": "?ResolveAddedParticles@NiMeshPSysData@@UEAAXXZ",
 "?SaveBinary@NiMeshPSysData@f4m_141c66590@@UEAAXPEAUNiStream@2@@Z": "?SaveBinary@NiMeshPSysData@@UEAAXAEAVNiStream@@@Z",
 "?SetNumGenerations@NiMeshPSysData@f4m_141c66e40@@QEAAXI@Z": "?SetNumGenerations@NiMeshPSysData@@QEAAXI@Z",

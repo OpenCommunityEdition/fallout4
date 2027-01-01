@@ -15,16 +15,22 @@
 #include "game/savegame/buffers/bgsloadgamebuffer.h"
 #include "gamebryo/corelibs/nimain/nipoint2.h"
 #include "gamebryo/corelibs/nimain/nismartpointer.h"
-#include "shared/magic/magicitem.h"
 #include "shared/misc/bgsactiondata.h"
 #include "shared/tesforms/gameplay/bgsdefaultobjectmanager.h"
 #include "shared/tesforms/world/tesobjectrefr.h"
 #include "shared/tesforms/world/tesobjectrefr_events.h"
+#ifdef BETAVERSION
+#include "bscore/bstarray.h"
+#include "bscore/bstsmallarray.h"
+#endif
 
-namespace SpellAttack { namespace { BSTEventSource<SpellAttack::Event> &QEventSource(); } }
 namespace PlayerControlsUtils { void ProcessLookControls(PlayerControlsData &); }
 namespace SpellAttack { namespace { BSTEventSource<Event> &QEventSource(); } }
 extern BSTimer appTimer;
+
+#ifdef BETAVERSION
+namespace PlayerControlsUtils { extern BSTSmallArray<DebugData, 1> FrameInputData; }
+#endif
 
 SettingT<INISettingCollection> fReverseDirThreshold_G("fReverseDirThreshold:Controls", 0.3f);
 SettingT<INISettingCollection> fMovementAxisDeadzone_G("fMovementAxisDeadzone:Controls", 0.0f);
@@ -67,6 +73,15 @@ SettingT<INISettingCollection> fTriggerLatchEngagePercent("fTriggerLatchEngagePe
 SettingT<INISettingCollection> fTriggerLatchReleasePercent("fTriggerLatchReleasePercent:Controls", 0.15f);
 SettingT<INISettingCollection> fAttackQueueThresholdSec("fAttackQueueThresholdSec:Controls", 0.1667f);
 
+namespace SpellAttack { namespace {
+
+BSTEventSource<Event> &QEventSource() {
+    static BSTEventSource<Event> evtSource;
+    return evtSource;
+}
+
+}}  // namespace SpellAttack
+
 namespace SpellAttack {
 
 void RegisterSink(BSTEventSink<Event> *apSink) {
@@ -78,8 +93,7 @@ void UnregisterSink(BSTEventSink<Event> *apSink) {
 }
 
 void NotifyOfSpellAttack(MagicItem *apSpell) {
-    MagicItem *pValue = apSpell;
-    QEventSource().Notify(*reinterpret_cast<const Event *>(&pValue));
+    QEventSource().Notify(Event(apSpell));
 }
 
 }  // namespace SpellAttack
@@ -104,6 +118,21 @@ void RemoveDeadzone(NiPoint2 &arInput, float afDeadzone) {
     else
         arInput.y = (absY - afDeadzone) * signY / (1.0f - afDeadzone);
 }
+
+#ifdef BETAVERSION
+unsigned int QNumControlSchemes() {
+    return 1;
+}
+
+const DebugData &QDebugData(unsigned int uiIndex) {
+    DebugData &kValue = FrameInputData[uiIndex];
+    return kValue;
+}
+
+unsigned int QDebugDataSize() {
+    return FrameInputData.QSize();
+}
+#endif
 
 }  // namespace PlayerControlsUtils
 

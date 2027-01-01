@@ -602,18 +602,6 @@ void JobListManager_MemCleanup_Material(void* unused)
 }
 }   // namespace f4m_140cbde60
 
-// @f4 0x140cbdf30
-// JobListManager::SetThreadStageJob   joblistmanager.cpp:1222
-namespace f4m_140cbdf40 {
-void BSThreadStagesManager_SetThreadStage();
-
-void JobListManager_SetThreadStageJob(void)
-{
-    BSThreadStagesManager_SetThreadStage();
-    return;
-}
-}   // namespace f4m_140cbdf40
-
 // @f4 0x140cbdf40
 // JobListManager::PlayerClothFilter   joblistmanager.cpp:1232
 namespace f4m_140cbdf50 {

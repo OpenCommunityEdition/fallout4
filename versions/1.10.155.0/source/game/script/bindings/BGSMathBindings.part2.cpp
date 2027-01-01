@@ -80,22 +80,6 @@ float GameScript_st_Math_asin(int64_t *a1,uint32_t a2,uint64_t a3,float a4)
 }
 }   // namespace f4m_1413d4e90
 
-// @f4 0x1413d4f50
-// GameScript::`anonymous namespace'::st_Math_Ceiling   bgsmathbindings.cpp:66
-namespace f4m_1413d4f60 {
-namespace BSScript { class IVirtualMachine; }
-
-namespace GameScript {
-
-// src: STRING "Ceiling" (native function of the script class Math)
-int st_Math_Ceiling(BSScript::IVirtualMachine*, unsigned int, void*, float afValue)
-{
-    return static_cast<int>(ceilf(afValue));
-}
-
-}
-}   // namespace f4m_1413d4f60
-
 // @f4 0x1413d4f90
 // GameScript::`anonymous namespace'::st_Math_cos   bgsmathbindings.cpp:78
 namespace f4m_1413d4fa0 {
@@ -136,22 +120,6 @@ float GameScript_st_Math_cos(void* vm, uint32_t stackId, void* base, float afVal
     return cosf(afValue);
 }
 }   // namespace f4m_1413d4fa0
-
-// @f4 0x1413d5060
-// GameScript::`anonymous namespace'::st_Math_Floor   bgsmathbindings.cpp:106
-namespace f4m_1413d5070 {
-namespace BSScript { class IVirtualMachine; }
-
-namespace GameScript {
-
-// src: STRING "Floor" (native function of the script class Math)
-int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float afValue)
-{
-    return static_cast<int>(floorf(afValue));
-}
-
-}
-}   // namespace f4m_1413d5070
 
 // @f4 0x1413d50a0
 // GameScript::`anonymous namespace'::st_Math_pow   bgsmathbindings.cpp:119

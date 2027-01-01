@@ -22,22 +22,6 @@ int PathingRequestFlee_GetType()
 }
 }   // namespace f4m_140791fd0
 
-// @f4 0x140792000
-// PathingRequestFlee::GetClassType   pathingrequestflee.cpp:67
-namespace f4m_140792010 {
-extern int icrc;
-void BSCRC32_GenerateCRC(void*, const char*, int, int);
-
-int PathingRequestFlee_GetClassType()
-{
-    if (icrc == 0)
-    {
-        BSCRC32_GenerateCRC(&icrc, "PathingRequestFlee", 0, 0);
-    }
-    return icrc;
-}
-}   // namespace f4m_140792010
-
 // @f4 0x140792040
 // PathingRequestFlee::Write   pathingrequestflee.cpp:78
 namespace f4m_140792050 {

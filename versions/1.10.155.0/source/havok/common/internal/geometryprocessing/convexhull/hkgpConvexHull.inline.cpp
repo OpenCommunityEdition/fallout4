@@ -8,6 +8,7 @@ class __declspec(dllexport) hkMatrix4f;
 class __declspec(dllexport) hkSphere;
 struct __declspec(dllexport) hkGeometryProcessing;
 
+#include <new>
 #include <xmmintrin.h>
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/container/array/hkarray.h"
@@ -35,6 +36,7 @@ struct __declspec(dllexport) hkGeometryProcessing;
 #include "havok/common/base/types/hkbasetypes.h"
 #include "havok/common/base/types/hktrait.h"
 #include "havok/common/internal/geometryprocessing/abstractmesh/hkgpabstractmesh.h"
+#include "havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpcgo.h"
 #include "havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.h"
 #include "havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.local.h"
 #include "havok/common/internal/geometryprocessing/convexhull/hkgpconvexhullinternals.h"
@@ -399,6 +401,8 @@ template hkgpConvexHullImpl::SortedTriangle * hkArrayBase<hkgpConvexHullImpl::So
 template hkgpConvexHullImpl::SortedEdge & hkArray<hkgpConvexHullImpl::SortedEdge, hkContainerHeapAllocator>::expandOne();
 template hkSphere & hkArray<hkSphere, hkContainerTempAllocator>::expandOne();
 template hkVector4f & hkArray<hkVector4f, hkContainerTempAllocator>::expandOne();
+template struct Emit<const hkVector4f & (*)(const hkgpConvexHullImpl *, const hkgpConvexHullImpl::Vertex *), &hkgpConvexHullImpl::PositionAsSource::get>;
+template struct Emit<hkVector4f (*)(const hkgpConvexHullImpl *, const hkgpConvexHullImpl::Vertex *), &hkgpConvexHullImpl::PositionAsTransform::get>;
 template int hkArrayBase<hkgpConvexHullImpl::Triangle *>::getCapacity() const;
 template int hkArrayBase<hkgpConvexHullImpl::Vertex *>::getCapacity() const;
 template int hkArrayBase<hkgpConvexHull *>::getCapacity() const;
@@ -515,3 +519,14 @@ template hkMxVector<4> * hkPadSpu<hkMxVector<4> *>::val() const;
 template hkgpConvexHullImpl::Vertex *& hkgpAbstractMeshDefinitions::Triangle<hkgpConvexHullImpl::Triangle, hkgpConvexHull::Triangle, hkgpConvexHullImpl::Vertex *>::vertex(int);
 template hkgpConvexHullImpl::Vertex * hkgpAbstractMeshDefinitions::Triangle<hkgpConvexHullImpl::Triangle, hkgpConvexHull::Triangle, hkgpConvexHullImpl::Vertex *>::vertex(int) const;
 template hkBool hkLocalArray<VertexInfo>::wasReallocated() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) hkgpCgo::Config(); }
+void EmitCall2(void *p, hkgpConvexHullImpl::Triangle * a0, int a1) { ::new (p) hkgpConvexHullImpl::Edge(a0, a1); }
+void EmitCall3(void *p) { ::new (p) hkgpConvexHullImpl::Edge(); }
+void EmitCall4(void *p, unsigned __int64 a0) { ::new (p) hkgpConvexHullImpl::Edge(a0); }
+void EmitCall5(void *p) { ::new (p) hkgpConvexHullImpl::FanIncrementAndCheck(); }
+void EmitCall6(void *p) { ::new (p) hkgpConvexHullImpl::Plane(); }
+void EmitCall7(void *p) { ::new (p) hkgpConvexHullImpl::Vertex(); }
+#pragma inline_depth()

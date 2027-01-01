@@ -417,95 +417,6 @@ UI_MESSAGE_RESULTS ExamineConfirmMenu::ProcessMessage(UIMessage& arMessage)
 }
 }   // namespace f4m_140b14fd0
 
-// @f4 0x140b15110
-// ExamineConfirmMenu::ShouldHandleEvent   examineconfirmmenu.cpp:264
-namespace f4m_140b15120 {
-// src: PC_PDB_2019 0x140b15120
-
-extern "C" int atexit(void (*)());
-
-class BSFixedString
-{
-public:
-    BSFixedString() throw();
-    BSFixedString(char const* apText) throw();
-    ~BSFixedString() throw();
-    BSFixedString& operator=(BSFixedString const& arOther) throw();
-    char const* m_data;
-};
-
-namespace UserEvents
-{
-    BSFixedString const& QActivate();
-    BSFixedString const& QCancel();
-}
-
-class InputEvent
-{
-public:
-    virtual void Unk00();
-    virtual void Unk08();
-    virtual BSFixedString* GetName() const;
-    unsigned int eDevice;
-    int iDeviceID;
-    unsigned int eEventType;
-    InputEvent* pNext;
-    unsigned int uiTimeCode;
-    unsigned int eHandled;
-    void* pUserData;
-};
-
-class ExamineConfirmMenu
-{
-public:
-    virtual bool ShouldHandleEvent(InputEvent const* apEvent);
-};
-
-extern "C" BSFixedString DAT_145a671a8;
-extern "C" unsigned int DAT_145a671b0;
-extern "C" char DAT_142d1bd38[];
-extern "C" void QLeftStick_2_destroy_LeftStickStr();
-
-extern "C" BSFixedString DAT_145a67198;
-extern "C" unsigned int DAT_145a671a0;
-extern "C" char DAT_142cde5d0[];
-extern "C" void QAccept_2_destroy_AcceptStr();
-
-inline void* operator new(size_t, void* apWhere) throw() { return apWhere; }
-
-bool ExamineConfirmMenu::ShouldHandleEvent(InputEvent const* apEvent)
-{
-    if (!(DAT_145a671b0 & 1))
-    {
-        DAT_145a671b0 |= 1;
-        new (&DAT_145a671a8) BSFixedString(DAT_142d1bd38);
-        atexit(QLeftStick_2_destroy_LeftStickStr);
-    }
-
-    if (apEvent->GetName()->m_data != DAT_145a671a8.m_data)
-    {
-        if (!(DAT_145a671a0 & 1))
-        {
-            DAT_145a671a0 |= 1;
-            new (&DAT_145a67198) BSFixedString(DAT_142cde5d0);
-            atexit(QAccept_2_destroy_AcceptStr);
-        }
-
-        if (apEvent->GetName()->m_data != DAT_145a67198.m_data)
-        {
-            if (apEvent->eEventType != 0 || apEvent->pUserData != UserEvents::QActivate().m_data)
-            {
-                BSFixedString const* cancel = &UserEvents::QCancel();
-                if (apEvent->GetName()->m_data != cancel->m_data)
-                    return false;
-            }
-        }
-    }
-
-    return true;
-}
-}   // namespace f4m_140b15120
-
 // @f4 0x140b15200
 // ExamineConfirmMenu::HandleEvent   examineconfirmmenu.cpp:290
 namespace f4m_140b15210 {
@@ -1398,48 +1309,6 @@ void* ExamineConfirmMenu_InitDataScrap_scalar_deleting_destructor(void* apArg1, 
 }
 }   // namespace f4m_140b171c0
 
-// @f4 0x140b17450
-// UserEvents::QAccept   usereventdefines.h:100
-namespace f4m_140b17460 {
-extern int DAT_145a671a0;
-extern unsigned char DAT_145a67198[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QAccept_2_destroy_AcceptStr_2();
-
-void* UserEvents_QAccept()
-{
-    if ((DAT_145a671a0 & 1) == 0)
-    {
-        DAT_145a671a0 = DAT_145a671a0 | 1;
-        BSFixedString_ctor(DAT_145a67198, "Accept");
-        atexit_f(QAccept_2_destroy_AcceptStr_2);
-    }
-    return DAT_145a67198;
-}
-}   // namespace f4m_140b17460
-
-// @f4 0x140b174d0
-// UserEvents::QLeftStick   usereventdefines.h:129
-namespace f4m_140b174e0 {
-extern int DAT_145a671b0;
-extern unsigned char DAT_145a671a8[];
-void BSFixedString_ctor(void*, const char*);
-void atexit_f(void (*)());
-void QLeftStick_2_destroy_LeftStickStr_2();
-
-void* UserEvents_QLeftStick()
-{
-    if ((DAT_145a671b0 & 1) == 0)
-    {
-        DAT_145a671b0 = DAT_145a671b0 | 1;
-        BSFixedString_ctor(DAT_145a671a8, "LeftStick");
-        atexit_f(QLeftStick_2_destroy_LeftStickStr_2);
-    }
-    return DAT_145a671a8;
-}
-}   // namespace f4m_140b174e0
-
 // @f4 0x142a835a0
 // `dynamic initializer for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries''   bspointerhandlemanager.h:615
 namespace f4m_142a835b0 {
@@ -1545,25 +1414,3 @@ void destroy_HandleEntries()
     }
 }
 }   // namespace f4m_142bcbf10
-
-// @f4 0x142bcbf80
-// `UserEvents::QAccept'::`2'::`dynamic atexit destructor for 'AcceptStr''
-namespace f4m_142bcbf90 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a67198;
-void BSFixedString_dtor(void *object);
-
-void QAccept_2_destroy_AcceptStr_2() { BSFixedString_dtor(&DAT_145a67198); }
-}   // namespace f4m_142bcbf90
-
-// @f4 0x142bcbf90
-// `UserEvents::QLeftStick'::`2'::`dynamic atexit destructor for 'LeftStickStr''
-namespace f4m_142bcbfa0 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
-
-extern char DAT_145a671a8;
-void BSFixedString_dtor(void *object);
-
-void QLeftStick_2_destroy_LeftStickStr_2() { BSFixedString_dtor(&DAT_145a671a8); }
-}   // namespace f4m_142bcbfa0

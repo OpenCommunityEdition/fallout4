@@ -7,6 +7,8 @@
 #include "bssystem/bsfixedstring.h"
 #include "scaleform/kernel/sf_file.h"
 
+#undef BS_FILE
+#define BS_FILE "BSScaleformFileOpener.cpp"
 extern MEM_CONTEXT etMemContextS;
 
 namespace ScaleformFile {
@@ -30,9 +32,8 @@ MemoryFile::~MemoryFile() {}
 BSScaleformFileOpener::~BSScaleformFileOpener() {}
 
 Scaleform::File *BSScaleformFileOpener::OpenFile(const char *purl, int flags, int mode) {
-    AutoMemContext memContext(MC_UI_FILE, true, __FILE__, __LINE__);
-    Scaleform::File *pOpenFileEx = OpenFileEx(purl, 0, flags, mode);
-    return pOpenFileEx;
+    AutoMemContext memContext(MC_UI_FILE, true, BS_FILE, 153);
+    return OpenFileEx(purl, 0, flags, mode);
 }
 
 __int64 BSScaleformFileOpener::GetFileModifyTime(const char *apString) {
@@ -40,6 +41,6 @@ __int64 BSScaleformFileOpener::GetFileModifyTime(const char *apString) {
 }
 
 void BSScaleformFileOpener::FlushReleases(bool abAllBuckets) {
-    AutoMemContext memContext(MC_UI_FILE, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_UI_FILE, true, BS_FILE, 219);
     BSResource::EntryDB<ScaleformFile::DBTraits>::QInstance().FlushReleases(abAllBuckets);
 }

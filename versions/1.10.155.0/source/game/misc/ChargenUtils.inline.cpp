@@ -12,6 +12,7 @@ namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Pa
 namespace BGSCharacterTint { namespace Template { class __declspec(dllexport) Entry; } }
 namespace BGSCharacterMorph { struct __declspec(dllexport) Preset; }
 
+#include <new>
 #include "bsanimation/animationspeedinformation.h"
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
@@ -34,7 +35,6 @@ namespace BGSCharacterMorph { struct __declspec(dllexport) Preset; }
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
 #include "bsmain/bstexturedb.h"
-#include "bsmain/xinisetting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceconstants.h"
 #include "bsresource/bsresourceentry.h"
@@ -591,3 +591,9 @@ template BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTex
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString const &>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString const &, float, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template void BSTObjectArena<BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs> *, BSTObjectArenaScrapAlloc, 128>::ClearFront(bool);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) BGSChargenUtils::AxisRemappingData(); }
+void EmitCall2(void *p) { ::new (p) BGSChargenUtils::UndoData(); }
+#pragma inline_depth()

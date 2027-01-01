@@ -4,33 +4,6 @@
 #include "BSTArray.h"
 #include <stdint.h>
 
-// @f4 0x141e03d40
-// cleanupLoadedObjecthclTransitionConstraintSetPerParticle   hcltransitionconstraintsetreflection.cpp:72
-namespace f4m_141e03d50 {
-// Does nothing (an empty override or callback).
-void cleanupLoadedObjecthclTransitionConstraintSetPerParticle_f()
-{
-}
-}   // namespace f4m_141e03d50
-
-// @f4 0x141e03d90
-// cleanupLoadedObjecthclTransitionConstraintSet   hcltransitionconstraintsetreflection.cpp:130
-namespace f4m_141e03da0 {
-// Same code as 0x14174c600 (matched). Original name unknown.
-
-struct Object;
-
-struct Object
-{
-    virtual void vf0(int);
-};
-
-void cleanupLoadedObjecthclTransitionConstraintSet_f(Object* apArg1)
-{
-    apArg1->vf0(0);
-}
-}   // namespace f4m_141e03da0
-
 // @f4 0x141e03e00
 // hclTransitionConstraintSet::hclTransitionConstraintSet   hcltransitionconstraintset.h:181
 namespace f4m_141e03e10 {
@@ -70,66 +43,3 @@ hclTransitionConstraintSet::hclTransitionConstraintSet()
     type = 8;
 }
 }   // namespace f4m_141e03e10
-
-// @f4 0x142b0f9c0
-// `dynamic initializer for 'hclTransitionConstraintSetClass''   hcltransitionconstraintsetreflection.cpp:114
-namespace f4m_142b0f9d0 {
-// The dynamic initializer of a static object, written out as the function the compiler generates, because the
-// checker binds only placeholders.
-
-extern unsigned char hclTransitionConstraintSetClass_Members[];
-extern unsigned char hclConstraintSetClass[];
-extern unsigned char hclTransitionConstraintSetClass_f[];
-
-void hkClass_ctor(void* registry, const char* name, void* typeInfo, int typeSize,
-                   void* primary, int primaryFlags, void* secondary, int secondaryFlags,
-                   void* tertiary, int tertiaryFlags, void* auxiliary, void* context,
-                   int auxiliaryFlags, int contextFlags);
-
-void init_hclTransitionConstraintSetClass()
-{
-    hkClass_ctor(hclTransitionConstraintSetClass_f, "hclTransitionConstraintSet", hclConstraintSetClass, 0x48,
-                  0, 0, 0, 0, hclTransitionConstraintSetClass_Members, 6, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0f9d0
-
-// @f4 0x142b0fa30
-// `dynamic initializer for 'hclTransitionConstraintSetPerParticleClass''   hcltransitionconstraintsetreflection.cpp:62
-namespace f4m_142b0fa40 {
-extern unsigned char hclTransitionConstraintSet_PerParticleClass_Members[];
-extern unsigned char hclTransitionConstraintSetPerParticleClass_f[];
-
-void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
-
-void init_hclTransitionConstraintSetPerParticleClass()
-{
-    hkClass_ctor(hclTransitionConstraintSetPerParticleClass_f, "hclTransitionConstraintSetPerParticle", 0, 16, 0, 0, 0, 0, hclTransitionConstraintSet_PerParticleClass_Members, 5, 0, 0, 0, 1);
-}
-}   // namespace f4m_142b0fa40
-
-// @f4 0x142b0faa0
-// `dynamic initializer for 'hclTransitionConstraintSetTypeInfo''   hcltransitionconstraintsetreflection.cpp:156
-namespace f4m_142b0fab0 {
-extern const void* hclTransitionConstraintSetTypeInfo_f;
-extern const void* DAT_146573ed8;
-extern void (*DAT_146573ee0)();
-extern void (*DAT_146573ee8)();
-extern void* DAT_146573ef0;
-extern unsigned __int64 DAT_146573ef8;
-extern char DAT_142ddf4f0[];
-extern char DAT_142e8ef18[];
-void* getVtablehclTransitionConstraintSet();
-void finishLoadedObjecthclTransitionConstraintSet();
-void cleanupLoadedObjecthclTransitionConstraintSet_f();
-
-void init_hclTransitionConstraintSetTypeInfo()
-{
-	void* pResult = getVtablehclTransitionConstraintSet();
-	hclTransitionConstraintSetTypeInfo_f = DAT_142ddf4f0;
-	DAT_146573ed8 = DAT_142e8ef18;
-	DAT_146573ee0 = finishLoadedObjecthclTransitionConstraintSet;
-	DAT_146573ee8 = cleanupLoadedObjecthclTransitionConstraintSet_f;
-	DAT_146573ef0 = pResult;
-	DAT_146573ef8 = 0x48;
-}
-}   // namespace f4m_142b0fab0

@@ -3,6 +3,7 @@
 class __declspec(dllexport) hkxEnum;
 class __declspec(dllexport) hkxSparselyAnimatedEnum;
 
+#include <new>
 #include "havok/common/base/container/array/hkarray.h"
 #include "havok/common/base/container/array/hkarrayutil.h"
 #include "havok/common/base/container/hkcontainerallocators.h"
@@ -26,3 +27,8 @@ template void hkArrayBase<hkxEnum::Item>::_clearAndDeallocate(hkMemoryAllocator 
 template void hkArrayBase<hkxEnum::Item>::clear();
 template void hkArray<hkxEnum::Item, hkContainerHeapAllocator>::clearAndDeallocate();
 template int hkArrayBase<hkxEnum::Item>::getCapacity() const;
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, hkFinishLoadedObjectFlag a0) { ::new (p) hkxEnum::Item(a0); }
+#pragma inline_depth()

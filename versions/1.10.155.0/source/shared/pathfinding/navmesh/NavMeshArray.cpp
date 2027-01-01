@@ -1,5 +1,9 @@
+#include "bscore/bsautolock.h"
+#include "bscore/bsreadwritelock.h"
+#include "bscore/bstarray.h"
 #include "bssystem/bstsmartpointer.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+#include "shared/formcomponents/tesform.h"
 #include "shared/pathfinding/navmesh/navmesh.h"
 #include "shared/pathfinding/navmesh/navmesharray.h"
 
@@ -7,6 +11,28 @@ void NavMeshArray::RemoveNavMeshByIndex(unsigned int aiNavMeshIndex) {
     ArrayAccessLock.LockForWrite();
     RemoveNavMeshByIndexInternal(aiNavMeshIndex);
     ArrayAccessLock.UnlockWrite();
+}
+
+void NavMeshArray::RemoveMeshPointer(BSTSmartPointer<NavMesh> apNavMesh) {
+    BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> autolock(ArrayAccessLock);
+    unsigned int iindex = 0xFFFFFFFF;
+    for (unsigned int i = 0; i < NavMeshes.QSize() && iindex == 0xFFFFFFFF; ++i) {
+        if ((&NavMeshes.GetFirst())[i].GetPtr() == apNavMesh.GetPtr())
+            iindex = i;
+    }
+    unsigned int uiIndex = iindex;
+    if (uiIndex != 0xFFFFFFFF)
+        RemoveNavMeshByIndexInternal(uiIndex);
+}
+
+unsigned int NavMeshArray::GetNonDeletedNavMeshCount() const {
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> autolock(ArrayAccessLock);
+    unsigned int itotal = 0;
+    for (unsigned int i = 0; i < NavMeshes.QSize(); ++i) {
+        if (!(&NavMeshes.GetFirst())[i]->CheckFormFlags(0x20))
+            ++itotal;
+    }
+    return itotal;
 }
 
 bool NavMeshArray::FindClosestNavmeshForPoint(const NiPoint3 &aPoint,

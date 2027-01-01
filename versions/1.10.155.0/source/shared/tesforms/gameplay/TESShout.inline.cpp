@@ -4,6 +4,7 @@ class __declspec(dllexport) TESWordOfPower;
 class __declspec(dllexport) TESForm;
 class __declspec(dllexport) TESShout;
 
+#include <new>
 #include "bscore/bstarray.h"
 #include "bsmain/bsmodeldb.h"
 #include "bsmain/bsqueuedresourcecollection.h"
@@ -43,3 +44,8 @@ template struct Emit<bool (TESShout::Variation::*)() const, &TESShout::Variation
 #ifdef BETAVERSION
 template bool TESFile::GetChunkDataStructStream<TESShout::Variation>(TESShout::Variation &);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) TESShout::Variation(); }
+#pragma inline_depth()

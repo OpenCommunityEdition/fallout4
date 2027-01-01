@@ -9,6 +9,7 @@ class __declspec(dllexport) NiStream;
 
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bscore/win32/bscoreutils_win32.inl"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsreference.h"
 #include "bsmain/bsstream.h"
@@ -25,6 +26,13 @@ class __declspec(dllexport) NiStream;
 #ifdef BETAVERSION
 #include "gamebryo/corelibs/nimain/nistream.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 // A conversion operator is only compiled where its address is used: an explicit instantiation of one has no effect.
 template <class Class, class Type>
@@ -58,6 +66,7 @@ template BSNodeReferences * NiPointer<BSNodeReferences>::Acquire(BSNodeReference
 template BSReference * NiPointer<BSReference>::Acquire(BSReference *);
 template BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> * BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>::Allocate(unsigned int) const;
 template NiAVObject ** NiTMallocInterface<NiAVObject *>::Allocate(unsigned int);
+template struct Emit<unsigned long (*)(const char *, const char *, const char *, char *, unsigned long, const char *), &BSGetPrivateProfileString>;
 template void NiTMallocInterface<NiAVObject *>::Deallocate(NiAVObject **);
 template bool BSTHashMapBase<BSTHashMapTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::MPol<char const *, NiObjectNET *>>>::GetAt(char const *const &, NiObjectNET *&) const;
 template BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> const * BSTScatterTableKernel<BSTScatterTableTraits<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol, BSTScatterTableDefaultHashPolicy<char const *>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol>>, 8>>::GetAt(BSTScatterTableEntry<char const *, NiObjectNET *, BSStreamObjectRefMap::KVSPol> const *, unsigned int, char const *const &) const;

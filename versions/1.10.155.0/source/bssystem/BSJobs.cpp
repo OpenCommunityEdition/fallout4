@@ -1,3 +1,4 @@
+#include "bscore/bsassert.h"
 #include "bscore/bssemaphore.h"
 #include "bscore/bstarray.h"
 #include "bscore/bsthread.h"
@@ -12,6 +13,12 @@ namespace BSJobs { extern void (*pInitCallback)(const BSThread *, unsigned int);
 namespace BSJobs { extern void (*pThreadEntryCallback)(const BSThread *); }
 namespace BSJobs { extern BSJobs::ThreadProperties DefaultThreadPropertiesA[32]; }
 extern bool bPrioritize;
+#undef BS_FILE
+#define BS_FILE "BSJobs.cpp"
+
+#ifdef BETAVERSION
+extern bool bRecordLongJobTrace;
+#endif
 
 namespace BSJobs {
 
@@ -32,6 +39,12 @@ void GetCPUCount(int &arLogicalNum, int &arCoreNum, int &arPackageNum) {
     arLogicalNum = cpuInfo.logicalProcessorCount;
     arPackageNum = cpuInfo.processorPackageCount;
 }
+
+#ifdef BETAVERSION
+void SetRecordLongJobTrace(bool abTF) {
+    bRecordLongJobTrace = abTF;
+}
+#endif
 
 ThreadJobListState::ThreadJobListState(bool abSingleThreaded) : pJobList(0), Version(-1), SignalIndex(0), LastJobIndex(0), NextJobIndex(0),
                                        bSingleThreaded(abSingleThreaded), Priority(0) {}
@@ -328,11 +341,18 @@ void JobList::SetConcurrencyParameters(unsigned char aPriority, unsigned int aNu
     pJob->SetConcurrencyParameters(aPriority, aNumThreads);
 }
 
+bool JobList::GetSingleThreaded() const {
+    BSASSERT(1996, pJob != 0, "Null pJob");
+    return pJob->QNumUsedThreads() == 0;
+}
+
 unsigned int JobList::GetNumPendingJobsInList() const {
+    BSASSERT(2003, pJob != 0, "Null pJob");
     return pJob->QNumJobs();
 }
 
 unsigned int JobList::GetNumUsedThreads() const {
+    BSASSERT(2012, pJob != 0, "Null pJob");
     return pJob->QNumUsedThreads();
 }
 

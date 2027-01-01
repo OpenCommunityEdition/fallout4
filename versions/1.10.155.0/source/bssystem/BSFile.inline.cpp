@@ -32,6 +32,7 @@ template bool BSTSmartPointer<BSFile::PageCache, ::BSTSmartPointerIntrusiveRefCo
 template BSFile::PageCache * BSTSmartPointer<BSFile::PageCache, ::BSTSmartPointerIntrusiveRefCount>::operator->() const;
 template BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol> & BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>::operator+=(wchar_t const *);
 template void * BSBTreeFile::PageCache<16>::Acquire(unsigned __int64, unsigned __int64 &, unsigned __int64 &, unsigned __int64);
+template struct Emit<unsigned __int64 (*)(const wchar_t *), &BSstrlen>;
 template void BSStringT<wchar_t, -1, ::DynamicMemoryManagementPol>::CopyFrom(unsigned __int64, wchar_t const *, unsigned __int64);
 template void DynamicMemoryManagementPol<wchar_t, -1>::Deallocate(wchar_t *&);
 template struct Emit<const wchar_t * (*)(), &BSStringHelperStruct::EmptyString<wchar_t>::QEmpty>;

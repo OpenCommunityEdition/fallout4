@@ -74,6 +74,9 @@ template void BSTArray<BSPathingSolution, BSScrapArrayAllocator>::ConstructDefau
 template void BSTDerivedCreator<PathingRequestClosestGoal, BSPathingRequest>::Destroy(BSPathingRequest const *) const;
 template void BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 template void BSTArray<BSPathingSolution, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
+#ifdef BETAVERSION
+// template struct Emit<BSPathingSolution * (*)(const BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> &), &GetPtr>;
+#endif
 template bool BSTArray<BSPathingSolution, BSScrapArrayAllocator>::InitialReserve(unsigned int);
 template bool BSTArray<BSPathingSolution, BSScrapArrayAllocator>::InitialSetup(unsigned int, unsigned int);
 template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::QAllocSize() const;

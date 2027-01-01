@@ -3,6 +3,9 @@
 class __declspec(dllexport) NiColorA;
 namespace BSGraphics { class __declspec(dllexport) RenderTargetManager; }
 class __declspec(dllexport) ImageSpaceManager;
+#ifdef BETAVERSION
+class __declspec(dllexport) ImageSpaceEffectBokehDepthOfField;
+#endif
 
 #include "bsgraphics/bsgraphicsrendertargetmanager.h"
 #include "bsshader/imagespacemanager.h"
@@ -10,6 +13,9 @@ class __declspec(dllexport) ImageSpaceManager;
 #include "gamebryo/corelibs/nimain/nicolor.h"
 #include "gamebryo/corelibs/nimain/nitarray.h"
 #include "gamebryo/corelibs/nimain/nitcollection.h"
+#ifdef BETAVERSION
+#include "bsshader/imagespaceeffectbokehdepthoffield.h"
+#endif
 
 template NiTArray<bool, NiTMallocInterface<bool>>::NiTArray(unsigned int, unsigned int);
 template NiTPrimitiveArray<bool>::NiTPrimitiveArray(unsigned int, unsigned int);

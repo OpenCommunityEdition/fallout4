@@ -10,7 +10,8 @@
 #include "gamebryo/corelibs/niparticle/bspsysrecycleboundmodifier.h"
 #include "gamebryo/corelibs/niparticle/nipsysmodifier.h"
 
-extern __declspec(thread) MEM_CONTEXT etMemContextS;
+#undef BS_FILE
+#define BS_FILE "BSPSysRecycleBoundModifier.cpp"
 
 BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier() : NiPSysModifier(ModifierTagS, 6500), BoundOffset(NiPoint3::ZERO),
     BoundExtents(NiPoint3::ZERO) {
@@ -30,7 +31,7 @@ void BSPSysRecycleBoundModifier::CopyMembers(BSPSysRecycleBoundModifier *apDest,
 }
 
 NiObject *BSPSysRecycleBoundModifier::CreateObject() {
-    AutoMemContext memContext(MC_GB_PARTICLES, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_PARTICLES, true, BS_FILE, 116);
     return new BSPSysRecycleBoundModifier;
 }
 

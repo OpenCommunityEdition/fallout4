@@ -9,6 +9,7 @@ class __declspec(dllexport) AlchemyItem;
 class __declspec(dllexport) ActiveEffect;
 class __declspec(dllexport) Actor;
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -131,3 +132,8 @@ template BSTArrayIterator<ActiveEffect *> BSTArray<ActiveEffect *, BSScrapArrayA
 template BSContainer::ForEachResult BSTArray<BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::ForEach<KeywordDispelFunctor>(KeywordDispelFunctor &);
 template ActiveEffect & BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount>::operator*() const;
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MagicTarget::SpellDispelData(); }
+#pragma inline_depth()

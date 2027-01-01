@@ -1,7 +1,17 @@
 #include "bsmain/bsiostream.h"
 #include "bsshader/bsshader.h"
+#ifdef BETAVERSION
+#include "bscore/memorymanager.h"
+#include "bscore/scrapheap.h"
+#endif
 
 void BSShader::RecreateRendererData() {}
+
+#ifdef BETAVERSION
+void BSShader::FreeFileBuffer(char *apBuffer) {
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apBuffer);
+}
+#endif
 
 void BSShader::ReloadShaders(bool apStream) {
     DeleteShaders();

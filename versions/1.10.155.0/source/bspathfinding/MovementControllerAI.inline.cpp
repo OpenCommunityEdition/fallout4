@@ -3,15 +3,19 @@
 class __declspec(dllexport) BSPathingStreamSimpleBufferRead;
 class __declspec(dllexport) IMovementControllerDataTracker;
 class __declspec(dllexport) MovementControllerNullDataTracker;
+struct __declspec(dllexport) MovementHandlerOutputDataSmallDelta;
 struct __declspec(dllexport) MovementHandlerUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementPathManagerUpdateData;
 struct __declspec(dllexport) MovementPlannerUpdateDataLargeDelta;
 struct __declspec(dllexport) MovementPlannerUpdateDataSmallDelta;
-struct __declspec(dllexport) MovementHandlerOutputDataSmallDelta;
 struct __declspec(dllexport) MovementUpdateDataSmallDelta;
 class __declspec(dllexport) MovementAgent;
 class __declspec(dllexport) MovementArbiter;
+#ifdef BETAVERSION
+class __declspec(dllexport) MovementControllerAI;
+#endif
 
+#include "bscore/bscoremath.h"
 #include "bscore/bsscraparray.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -27,6 +31,7 @@ class __declspec(dllexport) MovementArbiter;
 #include "bspathfinding/movementcontrollerai.h"
 #include "bspathfinding/movementcontrollerai.local.h"
 #include "bspathfinding/movementcontrollerdescription.h"
+#include "bspathfinding/movementdefines.h"
 #include "bspathfinding/movementhandleroutputdata.h"
 #include "bspathfinding/movementhandlerupdatedata.h"
 #include "bspathfinding/movementpathmanagerupdatedata.h"

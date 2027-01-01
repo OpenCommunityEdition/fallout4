@@ -34,8 +34,11 @@ class __declspec(dllexport) hkDisplayGeometry;
 #include "havok/source/common/visualize/shape/hkdisplaycapsule.h"
 #include "havok/source/common/visualize/shape/hkdisplaygeometry.h"
 #include "havok/source/geometry/internal/types/hkcdvertex.h"
+#include "havok/source/physics/physics/collide/query/collector/hknpcollisionquerycollector.h"
+#include "havok/source/physics/physics/collide/query/hknpcollisionquery.h"
 #include "havok/source/physics/physics/collide/shape/convex/hknpconvexshape.h"
 #include "havok/source/physics/physics/collide/shape/hknpshape.h"
+#include "havok/source/physics/physics/hknptypes.h"
 
 template <class Function, Function pFunction>
 struct Emit {
@@ -48,6 +51,10 @@ __m128 (*phkMath_quadReciprocal)(const __m128 &) = &hkMath::quadReciprocal;
 __m128 (*phkMath_quadReciprocalSquareRoot)(const __m128 &) = &hkMath::quadReciprocalSquareRoot;
 __m128 (*phkMath_quadFabs)(const __m128 &) = &hkMath::quadFabs;
 bool (*phkMath_equal)(float, float) = &hkMath::equal;
+
+
+
+
 float (*phkMath_max2_float_double)(float, double) = &hkMath::max2<float, double>;
 float (*phkMath_max2_float_hkPadSpu_float)(float, hkPadSpu<float>) = &hkMath::max2<float, hkPadSpu<float> >;
 template void hkArrayUtil::construct<hkcdVertex>(hkcdVertex *, int, hkTrait::TraitBool<1>);
@@ -73,6 +80,7 @@ template void hkArrayBase<hkcdVertex>::_setSize(hkMemoryAllocator &, int);
 template void hkArray<hkVector4f, hkContainerTempAllocator>::clearAndDeallocate();
 template void hkArray<hkcdVertex, hkContainerTempAllocator>::clearAndDeallocate();
 template hkVector4f * hkArray<hkVector4f, hkContainerTempAllocator>::expandBy(int);
+template struct Emit<hknpShape::MassConfig (*)(float, float, hknpShape::MassConfig::Quality), &hknpShape::MassConfig::fromMass>;
 template int hkArrayBase<hkDisplayGeometry *>::getCapacity() const;
 template int hkArrayBase<hknpConvexShape const *>::getCapacity() const;
 template int hkArrayBase<hkTransformf>::getCapacity() const;

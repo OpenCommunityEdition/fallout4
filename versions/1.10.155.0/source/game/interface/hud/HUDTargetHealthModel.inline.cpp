@@ -14,6 +14,7 @@ struct __declspec(dllexport) HUDEnemyHealthDisplayData;
 #include "bsmain/bspointerhandlemanager.h"
 #include "bsmain/bsqueuedresourcecollection.h"
 #include "bsmain/bsstatictrishapedb.h"
+#include "bsmain/bsutilities.h"
 #include "bsmain/setting.h"
 #include "bspathfinding/movementdefines.h"
 #include "bsresource/bsresourceentrydb.h"
@@ -29,6 +30,13 @@ struct __declspec(dllexport) HUDEnemyHealthDisplayData;
 #include "bscore/bscoremessage.h"
 #include "bsmenu/uidebug.h"
 #endif
+
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
 
 template BGSScene *&& std::move<BGSScene *&>(BGSScene *&);
 template BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData && std::move<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData &>(BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData &);
@@ -78,6 +86,7 @@ template void BSTOptional<BSTValueEventSink<PlayerAutoAimActorEvent>::BSTEventVa
 template void BSTOptional<BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData>::DestructValue();
 template void BSTOptional<BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData>::DestructValue();
 template void BSTOptional<EnemyHealthTargetType>::DestructValue();
+template struct Emit<int (*)(float), &FloatToIntCeil>;
 template bool BSTOptional<HUDEnemyHealthDisplayData>::IsEqualValue(HUDEnemyHealthDisplayData const &) const;
 template void BSTOptional<BGSScene *>::OnCreated();
 template void BSTOptional<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData>::OnCreated();
@@ -132,5 +141,22 @@ template bool BSTOptional<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<
 template bool BSTValueEventSource<HUDEnemyHealthDisplayEvent>::SetValueIfDifferent(HUDEnemyHealthDisplayData const &);
 
 #ifdef BETAVERSION
+template nsUIDebug::DebugStringMaker<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>> nsUIDebug::ConstructDebugStringMaker<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
+template nsUIDebug::DebugStringMaker<EnemyHealthTargetType> nsUIDebug::ConstructDebugStringMaker<EnemyHealthTargetType>(EnemyHealthTargetType const &);
 template Actor & mustDerefHelper::mustDerefT<Actor>(Actor *, char const *);
+template nsUIDebug::DebugStringMaker<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::DebugStringMaker(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> const &);
+template nsUIDebug::DebugStringMaker<EnemyHealthTargetType>::DebugStringMaker(EnemyHealthTargetType const &);
+template nsUIDebug::DebugStringMaker<BGSScene *>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerActivatePickRefEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<PlayerAutoAimActorEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<VATSCommandTargetEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<BSTValueEventSink<VATSForcedEnemyHealthPercentEvent>::BSTEventValueData>::~DebugStringMaker();
+template nsUIDebug::DebugStringMaker<EnemyHealthTargetType>::~DebugStringMaker();
+#ifndef BETAVERSION
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>>::ClearLogStrings();
+#endif
+#ifndef BETAVERSION
+template void nsUIDebug::UIDebugLoggerT<nsUIDebug::OverlayEventT<HUDEnemyHealthOverlay>>::SendDebugLogEvent();
+#endif
 #endif

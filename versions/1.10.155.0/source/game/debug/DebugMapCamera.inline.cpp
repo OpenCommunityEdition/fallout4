@@ -5,9 +5,11 @@ class __declspec(dllexport) BSInputEventReceiver;
 class __declspec(dllexport) BSInputEventUser;
 class __declspec(dllexport) ButtonEvent;
 class __declspec(dllexport) InputEvent;
+class __declspec(dllexport) WorldCamera;
 #endif
 
 #ifdef BETAVERSION
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoremath.h"
@@ -26,9 +28,42 @@ class __declspec(dllexport) InputEvent;
 #include "shared/distantterrain/bgsterrainvisibilitydatadb.h"
 #endif
 
+template <class Function, Function pFunction>
+struct Emit {
+    static Function pAddress;
+};
+template <class Function, Function pFunction>
+Function Emit<Function, pFunction>::pAddress = pFunction;
+
 #ifdef BETAVERSION
+// template BSTSingletonSDM<DebugMapCamera, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
+#ifndef BETAVERSION
+template BSTSingletonSDMBase<BSTSDMTraits<DebugMapCamera, BSTSingletonSDMOpStaticBuffer<DebugMapCamera>>>::BSTSingletonSDMBase();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMOpStaticBuffer<DebugMapCamera>::BSTSingletonSDMOpStaticBuffer();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDM<DebugMapCamera, ::BSTSingletonSDMOpStaticBuffer>::~BSTSingletonSDM();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMBase<BSTSDMTraits<DebugMapCamera, BSTSingletonSDMOpStaticBuffer<DebugMapCamera>>>::~BSTSingletonSDMBase();
+#endif
+#ifndef BETAVERSION
+template BSTSingletonSDMOpStaticBuffer<DebugMapCamera>::~BSTSingletonSDMOpStaticBuffer();
+#endif
 template bool BSTSingletonSDMBase<BSTSDMTraits<PlayerControls, BSTSingletonSDMOpStaticBuffer<PlayerControls>>>::QInitialized();
 template BSInputEventQueue & BSTSingletonSDM<BSInputEventQueue, ::BSTSingletonSDMOpStaticBuffer>::QInstance();
 template BSInputEventQueue & BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>::QInstance();
 template BSInputEventQueue *& BSTSingletonSDMBase<BSTSDMTraits<BSInputEventQueue, BSTSingletonSDMOpStaticBuffer<BSInputEventQueue>>>::QInstancePtr();
+#ifndef BETAVERSION
+template struct Emit<void (DebugMapCamera::InputHandler::*)(WorldCamera *), &DebugMapCamera::InputHandler::SetCamera>;
 #endif
+#endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+#ifdef BETAVERSION
+void EmitCall1(void *p) { ::new (p) DebugMapCamera::InputHandler(); }
+#endif
+#pragma inline_depth()

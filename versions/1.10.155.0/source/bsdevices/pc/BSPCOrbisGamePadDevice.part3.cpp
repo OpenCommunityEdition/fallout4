@@ -1,26 +1,6 @@
 #include "f4_common.h"
 #include <stdint.h>
 
-// @f4 0x141b33820
-// BSPCOrbisGamepadDevice::Initialize   bspcorbisgamepaddevice.cpp:58
-namespace f4m_141b33830 {
-extern "C" void NiMemStream_ctor(void* self, void* src, uint32_t size);
-extern "C" void BSInputDevice_LoadButtonInfoFromStream(void* self, void* src);
-extern "C" void ControlMap_SwitchGamepadBindings(void* self, uint32_t flag);
-extern "C" void NiMemStream_dtor(void* self);
-extern "C" char OrbisGamepadString;
-extern "C" void* DAT_1459da210;
-
-extern "C" void BSPCOrbisGamepadDevice_Initialize(void* self)
-{
-    uint8_t buf[0x40];
-    NiMemStream_ctor(buf, &OrbisGamepadString, 0x10F);
-    BSInputDevice_LoadButtonInfoFromStream(self, buf);
-    ControlMap_SwitchGamepadBindings(DAT_1459da210, 1);
-    NiMemStream_dtor(buf);
-}
-}   // namespace f4m_141b33830
-
 // @f4 0x141b33c30
 // BSPCOrbisGamepadDevice::Shutdown   bspcorbisgamepaddevice.cpp:67
 namespace f4m_141b33c40 {

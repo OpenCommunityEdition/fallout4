@@ -3,4 +3,5 @@
 #include "havok/common/base/algorithm/sort/hksort.h"
 #include "havok/common/base/types/hkbasetypes.h"
 
+
 template void hkAlgorithm::swap<unsigned char>(unsigned char &, unsigned char &);

@@ -5,6 +5,7 @@ namespace BSScript { class __declspec(dllexport) Struct; }
 namespace BSScript { class __declspec(dllexport) StructTypeInfo; }
 namespace BSScript { class __declspec(dllexport) BoundScript; }
 
+#include <new>
 #include "bsanimation/bshkbhkxdb.h"
 #include "bsanimation/bssubgraphdatatypes.h"
 #include "bscore/bscoretypes.h"
@@ -297,3 +298,11 @@ template void BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSma
 template BSTScatterTableBase<BSTScatterTableTraits<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableScrapAllocator<BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<BSFixedString, BSScript::BoundScript::SimpleValue, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 template BSTScatterTableBase<BSTScatterTableTraits<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<unsigned __int64>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage>>, 8>>::ConstIterator::ConstIterator(BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage> *, BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>, ::BSTScatterTableDefaultKVStorage> const *, unsigned int);
 #endif
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p, GameScript::ObjectBindPolicy & a0) { ::new (p) GameScript::ObjectBindPolicy::InitQueuedObjects(a0); }
+void EmitCall2(void *p, const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> & a0, const BSScript::MergedBoundScript & a1) { ::new (p) GameScript::ObjectBindPolicy::QueuedObject(a0, a1); }
+void EmitCall3(void *p, GameScript::ObjectBindPolicy & a0) { ::new (p) GameScript::ObjectBindPolicy::ResolveObjectListFunctor(a0); }
+void EmitCall4(void *p, unsigned __int64 a0, GameScript::ObjectBindPolicy & a1) { ::new (p) GameScript::ObjectBindPolicy::ResolveQueuedObjectFunctor(a0, a1); }
+#pragma inline_depth()

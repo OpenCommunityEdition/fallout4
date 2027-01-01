@@ -6,8 +6,6 @@
 "??_7ScrapHeap@f4m_141b13df0@@6B@": "??_7ScrapHeap@@6B@",
 "??_7ScrapHeap@f4m_141b15260@@6B@": "??_7ScrapHeap@@6B@",
 "?Allocate@ScrapHeap@f4m_141b13f70@@QEAAPEAX_K0@Z": "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
-"?BSPlatformVirtualCommit_f@f4m_141b152e0@@YA_NPEAX0_K@Z": "?BSPlatformVirtualCommit@@YA_NPEBDPEAX_KI_N@Z",
-"?BSPlatformVirtualDeCommit@f4m_141b15310@@YA_NPEAX_K@Z": "?BSPlatformVirtualDeCommit@@YA_NPEAX_K@Z",
 "?BSTIntrusiveRBTree_Insert@f4m_141b14870@@YAXPEAUFreeBlockTree@1@PEAUFreeBlock@1@PEAPEAU31@@Z": "?Insert@?$BSTIntrusiveRBTree@UFreeTreeNode@ScrapHeap@@_KUFreeTreeNodeAccess@?A0x1a615e90@@@@SAXAEAPEAUFreeTreeNode@ScrapHeap@@PEAU23@0@Z",
 "?BSTIntrusiveRBTree_Insert@f4m_141b15370@@YAXPEAPEAUScrapHeap_FreeTreeNode@1@PEAU21@0@Z": "?Insert@?$BSTIntrusiveRBTree@UFreeTreeNode@ScrapHeap@@_KUFreeTreeNodeAccess@?A0x1a615e90@@@@SAXAEAPEAUFreeTreeNode@ScrapHeap@@PEAU23@0@Z",
 "?BSTIntrusiveRBTree_RebalanceAfterRemove@f4m_141b15580@@YA_NPEAPEAUTaggedRBNode_141b15580@1@AEAPEAU21@1@Z": "??$RebalanceAfterRemove@ULeftRight@?$BSTIntrusiveRBTree@UFreeTreeNode@ScrapHeap@@_KUFreeTreeNodeAccess@?A0x1a615e90@@@@@?$BSTIntrusiveRBTree@UFreeTreeNode@ScrapHeap@@_KUFreeTreeNodeAccess@?A0x1a615e90@@@@CA_NAEAPEAUFreeTreeNode@ScrapHeap@@00@Z",

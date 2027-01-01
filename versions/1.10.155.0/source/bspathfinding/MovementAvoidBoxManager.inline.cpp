@@ -2,6 +2,7 @@
 // Once the code there uses them itself, their lines can go.
 class __declspec(dllexport) MovementAvoidBoxQuery;
 
+#include <new>
 #include "bscore/bscoremath.h"
 #include "bscore/bstarray.h"
 #include "bscore/bstarrayalg.h"
@@ -10,6 +11,7 @@ class __declspec(dllexport) MovementAvoidBoxQuery;
 #include "bspathfinding/movementavoidboxmanager.h"
 #include "bspathfinding/movementavoidboxmanager.local.h"
 #include "bspathfinding/movementavoidboxquery.h"
+#include "bspathfinding/movementavoidboxresultsignal.h"
 
 template BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::BSTArray();
 template BSTSingletonSDM<MovementAvoidBoxManager, ::BSTSingletonSDMOpStaticBuffer>::BSTSingletonSDM();
@@ -22,3 +24,8 @@ template MovementAvoidBoxOperation & BSTArray<MovementAvoidBoxOperation, BSTArra
 template MovementAvoidBoxOperation const & BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::operator[](unsigned int) const;
 template unsigned int BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::AddUninitialized();
 template void BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) MovementAvoidBoxResultSignal::Result(); }
+#pragma inline_depth()

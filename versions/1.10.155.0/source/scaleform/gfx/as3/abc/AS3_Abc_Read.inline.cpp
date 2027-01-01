@@ -11,6 +11,7 @@ namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __de
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) MethodBodyInfo; } } } }
 namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc { class __declspec(dllexport) Reader; } } } }
 
+#include <new>
 #include "scaleform/gfx/as3/abc/as3_abc.h"
 #include "scaleform/gfx/as3/abc/as3_abc_constpool.h"
 #include "scaleform/kernel/sf_allocator.h"
@@ -164,3 +165,9 @@ template void Scaleform::ArrayDataBase<unsigned int, Scaleform::AllocatorLH_POD<
 template void Scaleform::ArrayDataBase<long, Scaleform::AllocatorLH_POD<long, 338>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::MetadataInfo::Item, 338>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
 template void Scaleform::ArrayDataBase<Scaleform::GFx::AS3::Abc::ValueDetail, Scaleform::AllocatorLH<Scaleform::GFx::AS3::Abc::ValueDetail, 338>, Scaleform::ArrayDefaultPolicy>::ResizeNoConstruct(void const *, unsigned __int64);
+
+// Constructors, destructors and virtual functions of nested classes: compiled because they are called here without inlining.
+#pragma inline_depth(0)
+void EmitCall1(void *p) { ::new (p) Scaleform::GFx::AS3::Abc::MetadataInfo::Item(); }
+void EmitCall2(void *p) { ::new (p) Scaleform::GFx::AS3::Abc::TraitInfo::MetaInfo(); }
+#pragma inline_depth()

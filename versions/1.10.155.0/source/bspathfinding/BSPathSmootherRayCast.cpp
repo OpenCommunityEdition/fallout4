@@ -1,14 +1,19 @@
 #include "bscore/bsscraparray.h"
 #include "bscore/bsthashmap.h"
 #include "bscore/bstscattertable.h"
+#include "bspathfinding/anglesincos.h"
 #include "bspathfinding/bsfastnavmeshhandles.h"
 #include "bspathfinding/bsfastnavmeshlocation.h"
+#include "bspathfinding/bsnavmeshprimitives.h"
 #include "bspathfinding/bsnavmeshtriangle.h"
 #include "bspathfinding/bspathinglockdata.h"
 #include "bspathfinding/bspathsmootherraycast.h"
 #include "bspathfinding/bspathsmootherraycast.local.h"
 #include "bspathfinding/ipathsmootherraycast.h"
 #include "gamebryo/corelibs/nimain/nipoint3.h"
+
+namespace BSPathSmootherRayCast { bool SimpleStraightLineRayCast(const BSFastNavmeshEdgeLocation &arStartLocation, const NiPoint3 &arEndLocation, BSFastNavmeshEdgeLocation &arReturnLocation); }
+namespace { template <class T> bool CheckArcAgainstNavMesh(bool (__cdecl &)(BSFastNavmeshEdgeLocation const &, NiPoint3 const &, BSFastNavmeshEdgeLocation &), const BSFastNavmeshEdgeLocation &, const Sphere &, const AngleSinCosArc &, BSFastNavmeshEdgeLocation &); }
 
 IPathSmootherRayCast::~IPathSmootherRayCast() {}
 
@@ -40,3 +45,13 @@ bool PathSmootherActorWidthCast::CheckSegmentAgainstNavMeshAndComputeCost(const 
                                                                           float &arfRetCost) const {
     return rCostComputingRaycast.CheckSegmentAgainstNavMesh(arStartLocation, arEndLocation, arReturnLocation, arfRetCost);
 }
+
+namespace BSPathSmootherRayCast {
+
+bool SimpleCheckArcAgainstNavMesh(const BSFastNavmeshEdgeLocation &arEntryLocation, const Sphere &arSphere, const AngleSinCosArc &arArc,
+    BSFastNavmeshEdgeLocation &arReturnLocation) {
+    return CheckArcAgainstNavMesh<bool __cdecl(BSFastNavmeshEdgeLocation const &, NiPoint3 const &,
+        BSFastNavmeshEdgeLocation &)>(SimpleStraightLineRayCast, arEntryLocation, arSphere, arArc, arReturnLocation);
+}
+
+}  // namespace BSPathSmootherRayCast

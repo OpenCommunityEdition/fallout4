@@ -13,13 +13,15 @@
 #include "gamebryo/corelibs/nimain/nitimecontroller.h"
 #include "gamebryo/corelibs/nisystem/nibinarystream.h"
 
+#undef BS_FILE
+#define BS_FILE "BSLagBoneController.cpp"
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
 BSLagBoneController::BSLagBoneController() : LocalRotation(NiQuaternion::IDENTITY), LocalPosition(NiPoint3::ZERO), fLinVelocity(10.0f),
                                          fRotVelocity(1.57f), fMaxDistance(-1.0f) {}
 
 NiObject *BSLagBoneController::CreateClone(NiCloningProcess &arCloneData) {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 48);
     BSLagBoneController *pLagBoneController = new BSLagBoneController;
     CopyMembers(pLagBoneController, arCloneData);
     return pLagBoneController;
@@ -42,7 +44,7 @@ void BSLagBoneController::SaveBinary(NiStream &arStream) {
 }
 
 NiObject *BSLagBoneController::CreateObject() {
-    AutoMemContext memContext(MC_GB_ANIMATION, true, __FILE__, __LINE__);
+    AutoMemContext memContext(MC_GB_ANIMATION, true, BS_FILE, 160);
     return new BSLagBoneController;
 }
 
